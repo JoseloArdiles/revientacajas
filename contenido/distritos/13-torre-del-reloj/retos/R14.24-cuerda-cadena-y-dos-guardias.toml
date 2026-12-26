@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.24"
+tipo = "senalar"
+titulo = "Cuerda, cadena y dos guardias"
+nivel = "N2"
+conceptos = ["C14.4", "C14.3"]
+estado = "borrador"
+enunciado = "Tres funciones reciben textos prestados, y en ninguna firma hay un hilo escrito. A dos no les hace falta; con la otra, el programa no compila:"
+codigo = '''
+fn tramo(cuerda: &str, letras: usize) -> &str {
+    &cuerda[..letras]
+}
+
+fn sumar(cuerda: &str, cadena: &str) -> usize {
+    cuerda.len() + cadena.len()
+}
+
+fn cambiar(sale: &str, entra: &str) -> &str {
+    println!("Entra {entra}");
+    sale
+}
+
+fn main() {
+    println!("{}", tramo("nudo y lazo", 4));
+    println!("{}", sumar("nudo", "eslabón"));
+    println!("Sale {}", cambiar("Blas", "Lola"));
+}
+'''
+libro = "10.3"
+explicacion = """
+En `tramo` solo entra un pase, y el segundo [[elision|sello]] ata la salida a él. De `sumar` sale un número: no hay nada que atar. En `cambiar` entran dos pases y
+sale uno, y ningún sello dice de cuál es: artículo E0106. Que siempre sale `sale` se ve en el cuerpo, y ahí el Escribano no mira.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "A cada firma, dos preguntas: ¿sale algún pase? ¿Cuántos entran?" },
+    { herramienta = "rayos_x", texto = "Lee las tres firmas como si los cuerpos estuvieran tapados.", lineas = [1, 5, 9] },
+    { herramienta = "chuleta", texto = "`fn iguales(a: &str, b: &str) -> bool` vale así: entran dos pases, pero no sale ninguno." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 9 }]
+
+[senalar]
+pregunta = "Toca la firma a la que le falta un hilo escrito."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "Entran dos pases, y cada uno necesita su hilo escrito", malentendido = "hay-que-escribir-todos-los-hilos" },
+    { texto = "En su cuerpo no queda claro qué texto se devuelve", malentendido = "el-escribano-mira-el-cuerpo" },
+    { texto = "Entran dos pases, sale uno, y la firma no dice de cuál es", correcta = true },
+]

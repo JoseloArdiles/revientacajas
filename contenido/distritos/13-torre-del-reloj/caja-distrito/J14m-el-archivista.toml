@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J14: su `buscar`, con un `main` en el que la palabra se va antes de que se lean las líneas halladas. Solo compila porque el hilo va
+# solo en `contenido`. Primero va la firma, que los otros dos pasos ya enseñan; el arreglo va el último, porque dice lo que tiene que salir.
+id = "J14m"
+tipo = "montaje"
+titulo = "El archivista"
+nivel = "J"
+conceptos = ["C14.3", "C14.7", "C14.1"]
+estado = "borrador"
+enunciado = "La hora de la cámara está en los partes del vigilante, y no puede faltar ni una hoja. Acaba la firma de `buscar`, di qué líneas salen y arregla la copia del Palanca:"
+libro = "10.3"
+explicacion = """
+`buscar` no copia ni mueve nada: cada línea hallada es un pase a un trozo de los partes, y ahí siguen, en su montón. La firma solo dice de dónde
+salen, para que quien las lea sepa qué no puede faltar. Y ya hay hora: las 02:30.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿de quién son las letras que da `buscar`?" },
+    { herramienta = "rayos_x", texto = "Aquí nacen los partes, y aquí, la palabra. Solo uno de los dos sigue ahí cuando se leen las líneas.", lineas = [15, 24, 27] },
+    { herramienta = "chuleta", texto = "`fn desde<'a>(minimo: &u32, horas: &'a [u32]) -> &'a [u32]` da un trozo de `horas`, y no copia ninguna." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Cada entrada va en su línea para que los hilos se lean bien en un móvil: rustfmt pondría la firma en una sola."
+salida = '''
+02:30 El Banco abre
+04:10 El Banco cierra
+'''
+
+[montaje]
+de = "J14"
+programa = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+
+fn main() {
+    let partes = [
+        "01:15 Engraso la rueda",
+        "02:30 El Banco abre",
+        "02:50 Cojea el banco",
+        "04:10 El Banco cierra",
+    ]
+    .join("\n");
+    let halladas;
+    {
+        let palabra = String::from("Banco");
+        halladas = buscar(&palabra, &partes);
+    }
+    for linea in halladas {
+        println!("{linea}");
+    }
+}
+'''
+pasos = ["R14.47", "R14.48", "R14.49"]
+invitacion = "Busca `banco` en vez de `Banco`, y di qué sale. Y en la versión de escritorio, escribe `buscar`: el taller la prueba con partes que no has visto."

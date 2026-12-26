@@ -1,0 +1,129 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.32-un-parte-en-voz-alta.toml
+---
+{
+  "reto": "R14.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Anoche: dos gatos y un farol\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cabecera=impl Parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0726",
+          "mensaje": "implicit elided lifetime not allowed here",
+          "linea": 5,
+          "columna": 6,
+          "texto": "error[E0726]: implicit elided lifetime not allowed here\n --> src/main.rs:5:6\n  |\n5 | impl Parte {\n  |      ^^^^^ expected lifetime parameter\n  |\nhelp: indicate the anonymous lifetime\n  |\n5 | impl Parte<'_> {\n  |           ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected lifetime parameter",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "indicate the anonymous lifetime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cabecera=impl Parte<'a>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n --> src/main.rs:5:12\n  |\n5 | impl Parte<'a> {\n  |            ^^ undeclared lifetime\n  |\nhelp: consider introducing lifetime `'a` here\n  |\n5 | impl<'a> Parte<'a> {\n  |     ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cabecera=impl Parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0726",
+          "mensaje": "implicit elided lifetime not allowed here",
+          "linea": 5,
+          "columna": 6,
+          "texto": "error[E0726]: implicit elided lifetime not allowed here\n --> src/main.rs:5:6\n  |\n5 | impl Parte {\n  |      ^^^^^ expected lifetime parameter\n  |\nhelp: indicate the anonymous lifetime\n  |\n5 | impl Parte<'_> {\n  |           ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected lifetime parameter",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "indicate the anonymous lifetime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cabecera=impl<'a> Parte<'a>",
+      "compila": true,
+      "salida": "Anoche: dos gatos y un farol\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas cabecera=impl Parte<'a>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n --> src/main.rs:5:12\n  |\n5 | impl Parte<'a> {\n  |            ^^ undeclared lifetime\n  |\nhelp: consider introducing lifetime `'a` here\n  |\n5 | impl<'a> Parte<'a> {\n  |     ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

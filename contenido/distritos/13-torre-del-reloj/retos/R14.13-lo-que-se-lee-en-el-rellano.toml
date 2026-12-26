@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.13"
+tipo = "senalar"
+titulo = "Lo que se lee en el rellano"
+nivel = "N1"
+conceptos = ["C14.6", "C07.2"]
+estado = "borrador"
+enunciado = "Aquí nacen cuatro variables. Tres solo miran, y una de esas tres es un `&'static str`. ¿Cuál?"
+codigo = '''
+fn main() {
+    let parte = String::from("Todo en orden");
+    let entero = &parte;
+    let lema = "Siempre en punto";
+    let trozo = &parte[..4];
+    println!("{entero}: {trozo}");
+    println!("{lema}");
+}
+'''
+libro = "10.3"
+explicacion = """
+Las letras de un [[literal]] van dentro del propio programa, y `lema` las mira ahí: es un [[static|`&'static str`]]. `entero` y `trozo` también miran, pero sus
+letras son de `parte`, y su taquilla se vacía en la `}`. Un trozo del rótulo, como `&lema[..7]`, sí seguiría siendo `'static`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada texto, la misma pregunta: ¿sus letras están en una taquilla o en la pared?" },
+    { herramienta = "rayos_x", texto = "Solo una de estas tres variables tiene letras suyas. Las otras dos, ¿a quién miran?", lineas = [2, 3, 5] },
+    { herramienta = "chuleta", texto = "`fn saludo() -> &'static str { \"Buenas\" }` compila: aunque la función acabe, sus letras siguen en la pared." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Todo en orden: Todo
+Siempre en punto
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que nace el pase a un rótulo de la pared."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Sus letras están en el programa, y no en una taquilla", correcta = true },
+    { texto = "No lleva `&` delante, así que tiene letras suyas", malentendido = "string-y-str-iguales" },
+    { texto = "Es un `&str`, y todos los `&str` miran la pared", malentendido = "todo-str-es-un-rotulo" },
+]

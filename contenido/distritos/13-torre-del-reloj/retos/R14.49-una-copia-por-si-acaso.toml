@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J14m: dice lo que tiene que salir. En la zona no se escribe `lines()`, para que el arreglo sea corto y no haya que teclear los
+# paréntesis. El E0515 de una copia no trae `help:`, así que la ficha del Escribano no regala la respuesta.
+id = "R14.49"
+tipo = "arreglar"
+titulo = "Una copia, por si acaso"
+nivel = "N2"
+conceptos = ["C14.7", "C14.3"]
+estado = "borrador"
+enunciado = "Para no tocar los partes, el Palanca busca en una copia. La firma está bien, y aun así la lista no puede salir. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in @@texto:contenido.to_string()@@.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+
+fn main() {
+    let partes = [
+        "01:15 Engraso la rueda",
+        "02:30 El Banco abre",
+        "02:50 Cojea el banco",
+        "04:10 El Banco cierra",
+    ]
+    .join("\n");
+    let halladas;
+    {
+        let palabra = String::from("Banco");
+        halladas = buscar(&palabra, &partes);
+    }
+    for linea in halladas {
+        println!("{linea}");
+    }
+}
+'''
+libro = "10.3"
+explicacion = """
+`to_string()` fabrica un texto nuevo, y es de `buscar`: se va en su `}`. Las líneas serían trozos de algo que ya no está: artículo E0515, y
+ningún hilo lo arregla. De `contenido` sí pueden salir, porque su dueño está en `main`. Y la copia sobraba: con un `&` solo se mira, así que los
+partes se quedan como estaban.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las líneas salen de la función. ¿De quién es el texto del que son un trozo?" },
+    { herramienta = "rayos_x", texto = "La firma promete trozos de esta entrada, y la lista guarda trozos de otra cosa.", lineas = [3, 6, 8] },
+    { herramienta = "chuleta", texto = "`&nombre.to_string()[..3]` no puede salir de una función; `&nombre[..3]`, sí, si `nombre` es un pase que ha recibido." },
+]
+
+[verificacion]
+resultado = "no_compila"
+rustfmt = false
+motivo_formato = "Cada entrada va en su línea para que los hilos se lean bien en un móvil: rustfmt pondría la firma en una sola."
+errores = [{ codigo = "E0515", linea = 11 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+02:30 El Banco abre
+04:10 El Banco cierra
+'''
+
+[[arreglar.arreglos]]
+zonas = { texto = "contenido" }
+recomendado = true
+
+[[arreglar.incorrectos]]
+zonas = { texto = "String::from(contenido)" }
+malentendido = "devolver-un-pase-local"
+feedback = "Es la misma copia, hecha de otra manera. Sigue siendo de `buscar`, y se va con ella antes de que nadie lea la lista."
+resultado = "no_compila"
+errores = [{ codigo = "E0515", linea = 11 }]
+
+[[arreglar.incorrectos]]
+zonas = { texto = "&contenido" }
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "Vas bien: hay que mirar en `contenido`. Pero ya es un pase, y no necesita otro `&`. Ahí delante, además, le cae a lo que da `lines()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 6 }]

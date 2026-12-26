@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 12, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 13, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -1108,3 +1108,68 @@ libro = "10.1"
 llave = "Una copia por cada tipo"
 prerrequisitos = ["C13.1"]
 guion = "G13-el-molde"
+
+# 13-torre-del-reloj
+
+[[concepto]]
+id = "C14.1"
+nombre = "*Lifetime*: lo que dura un pase, hasta su último uso; solo existe al compilar"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "La cinta de tiempo"
+prerrequisitos = ["C06.4"]
+guion = "G14-dos-cintas"
+
+[[concepto]]
+id = "C14.2"
+nombre = "E0597: el dueño desaparece antes que el pase"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "El dueño se va antes"
+prerrequisitos = ["C14.1", "C06.6"]
+guion = "G14-la-nota-del-cenicero"
+
+[[concepto]]
+id = "C14.3"
+nombre = "La anotación `'a` en una función: ata la salida a sus entradas"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "El hilo que ata"
+prerrequisitos = ["C14.1", "C13.1"]
+guion = "G14-el-hilo-de-laton"
+
+[[concepto]]
+id = "C14.4"
+nombre = "Las tres reglas de elisión: cuándo no hace falta escribir `'a`"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Los tres sellos"
+prerrequisitos = ["C14.3", "C07.3"]
+guion = "G14-los-tres-sellos"
+
+[[concepto]]
+id = "C14.5"
+nombre = "Un `struct` que guarda una referencia: `struct Aviso<'a>`"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "La ficha con un recorte"
+prerrequisitos = ["C14.3", "C08.1"]
+guion = "G14-una-ficha-con-un-recorte"
+
+[[concepto]]
+id = "C14.6"
+nombre = "`'static`: los textos literales, y por qué no lo arregla todo"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Pintado en la pared"
+prerrequisitos = ["C14.1", "C07.2"]
+guion = "G14-pintado-en-la-pared"
+
+[[concepto]]
+id = "C14.7"
+nombre = "Devolver un dato propio en vez de una referencia (E0515)"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Se entrega entero"
+prerrequisitos = ["C14.1", "C06.6"]
+guion = "G14-la-pista-inventada"

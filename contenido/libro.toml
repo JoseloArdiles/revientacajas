@@ -186,6 +186,12 @@ es = "https://book.rustlang-es.org/ch10-02-traits.html"
 en = "https://doc.rust-lang.org/book/ch10-02-traits.html"
 
 [[seccion]]
+id = "10.3"
+titulo = "Validar referencias con lifetimes"
+es = "https://book.rustlang-es.org/ch10-03-lifetime-syntax.html"
+en = "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+
+[[seccion]]
 id = "18.2"
 titulo = "Objetos trait: usar tipos distintos por lo que saben hacer"
 es = "https://book.rustlang-es.org/ch18-02-trait-objects.html"

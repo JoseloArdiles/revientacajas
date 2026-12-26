@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.31"
+tipo = "arreglar"
+titulo = "Un letrero de quita y pon"
+nivel = "N2"
+conceptos = ["C14.6", "C14.2"]
+estado = "borrador"
+enunciado = "`aviso` se lee cuando `texto` ya no está, y el Escribano no deja pasar la línea 5. ¿Cómo tienen que quedar los dos trozos marcados?"
+codigo = '''
+fn main() {
+    let aviso;
+    {
+        let texto = @@texto:String::from("En obras")@@;
+        aviso = @@pase:&texto@@;
+    }
+    println!("{aviso}");
+}
+'''
+libro = "10.3"
+explicacion = """
+`String::from` copia las letras a una taquilla, que se vacía con `texto`. Con el [[literal]] a secas, las letras están en la pared, y `texto` ya es un pase hasta ellas: un
+[[static|`&'static str`]]. Ese pase es el que hay que dar. `&texto` sería un pase a la variable, y la variable se va en la `}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la última línea solo quedan `aviso` y la pared. ¿A quién puede mirar `aviso`?" },
+    { herramienta = "rayos_x", texto = "Son dos preguntas: dónde están las letras, y a quién lleva el pase.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con `let a = \"seis\"; let b = a;` las dos miran la pared. Con `let b = &a;`, `b` mira a `a`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 5 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+En obras
+'''
+
+[[arreglar.propuestas]]
+zonas = { texto = "\"En obras\"", pase = "&texto" }
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "Las letras ya están en la pared, pero ese `&` no las mira a ellas: mira a `texto`, que se va en la `}`."
+
+[[arreglar.propuestas]]
+zonas = { texto = "\"En obras\"", pase = "texto" }
+correcta = true
+feedback = "Las letras están en la pared, y `aviso` se lleva el pase que llega hasta ellas."
+
+[[arreglar.propuestas]]
+zonas = { texto = "String::from(\"En obras\")", pase = "&texto[..]" }
+malentendido = "el-recorte-copia"
+feedback = "Un recorte no guarda letras, ni siquiera cuando las coge todas. Mira la misma taquilla, y se vacía igual."

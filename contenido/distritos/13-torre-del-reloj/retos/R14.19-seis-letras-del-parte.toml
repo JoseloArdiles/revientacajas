@@ -1,0 +1,48 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.19"
+tipo = "senalar"
+titulo = "Seis letras del parte"
+nivel = "N1"
+conceptos = ["C14.4", "C07.3"]
+estado = "borrador"
+enunciado = "`principio` devuelve un trozo de un texto, y en su firma no hay ningún hilo escrito. Aun así compila, y `trozo` va atado a alguien:"
+codigo = '''
+fn principio(texto: &str, largo: usize) -> &str {
+    &texto[..largo]
+}
+
+fn main() {
+    let largo = 6;
+    let parte = String::from("Niebla en la plaza");
+    let trozo = principio(&parte, largo);
+    println!("{trozo}");
+}
+'''
+libro = "10.3"
+explicacion = """
+Entran dos cosas, pero solo una es un pase: `texto`. El número entra fotocopiado, y no tiene cinta. Como no hay duda, el Escribano pone el hilo él solo y
+ata la salida a `texto`: es su segundo sello, la [[elision|elisión]]. Por eso `trozo` vale mientras siga ahí `parte`. No ha mirado la línea 2: le ha
+bastado con la firma.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De lo que entra en `principio`, ¿qué es un pase y qué no?" },
+    { herramienta = "rayos_x", texto = "Cuenta los `&` que hay entre los paréntesis, y mira qué se entrega en cada sitio.", lineas = [1, 8] },
+    { herramienta = "chuleta", texto = "Con `fn cola(fila: &[u32], n: usize) -> &[u32]`, lo que sale de `cola(&horas, 2)` va atado a `horas`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Niebla
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que nace el dueño al que va atado `trozo`."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "El Escribano ha leído el cuerpo, y ahí se recorta `texto`", malentendido = "el-escribano-mira-el-cuerpo" },
+    { texto = "Solo entra un pase, y la salida se ata a él", correcta = true },
+    { texto = "Sin un `'a`, la salida va suelta, y vale siempre", malentendido = "sin-hilo-escrito-no-hay-atadura" },
+]

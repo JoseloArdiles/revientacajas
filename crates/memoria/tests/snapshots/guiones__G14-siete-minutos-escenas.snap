@@ -1,0 +1,95 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `torre` (String) es dueño de la taquilla 08: «04:00», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+── Paso 3 · línea 3
+   Línea 3: `reloj` recibe un pase de visita sobre `torre`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p6
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: `reloj` usa su pase de visita.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p6
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4
+── Paso 5 · línea 5
+   Línea 5: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p6
+     bloque a8 (línea 5)
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4, caducado
+── Paso 6 · línea 6
+   Línea 6: `plaza` (String) es dueño de la taquilla 09: «04:07», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p6
+     bloque a8 (línea 5)
+     c11 plaza: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4, caducado
+── Paso 7 · línea 7
+   Línea 7: `reloj` recibe un pase de visita sobre `plaza`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p12
+     bloque a8 (línea 5)
+     c11 plaza: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), ocupada
+   pase p12 Visita sobre Casillero { casillero: "c11" }, titular Some("c7"), cinta 7-8
+── Paso 8 · línea 8
+   Línea 8: `reloj` usa su pase de visita.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p12
+     bloque a8 (línea 5)
+     c11 plaza: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), ocupada
+   pase p12 Visita sobre Casillero { casillero: "c11" }, titular Some("c7"), cinta 7-8
+── Paso 9 · línea 9
+   Línea 9: La taquilla 09 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p12
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), vaciada en la línea 9
+   pase p12 Visita sobre Casillero { casillero: "c11" }, titular Some("c7"), cinta 7-8, caducado
+── Paso 10 · línea 10
+   Línea 10: `reloj` recibe un pase de visita sobre `torre`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p13
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), vaciada en la línea 9
+   pase p13 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 10-11
+── Paso 11 · línea 11
+   Línea 11: `reloj` usa su pase de visita.
+   bandeja b1 de main
+     c5 torre: String, vivo, llave l4 de t3
+     c7 mut reloj: &String, vivo, pase p13
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), ocupada
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), vaciada en la línea 9
+   pase p13 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 10-11
+── Paso 12 · línea 12
+   Línea 12: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «04:00», 5 de Some(5), vaciada en la línea 12
+   taquilla t9 n.º 09: «04:07», 5 de Some(5), vaciada en la línea 9
+cinta p6 (Some("reloj"), Visita): líneas 3 a 4
+cinta p12 (Some("reloj"), Visita): líneas 7 a 8
+cinta p13 (Some("reloj"), Visita): líneas 10 a 11

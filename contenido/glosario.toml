@@ -1200,3 +1200,39 @@ metafora = "contratar sin saber quién vendrá"
 definicion = "Un valor del que solo se sabe qué *trait* cumple. Cómo hace cada cosa se mira al ejecutar."
 libro = "18.2"
 distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "lifetime"
+termino = "lifetime"
+original = "lifetime"
+metafora = "una cinta de tiempo"
+definicion = "De qué línea a qué línea vale una referencia: desde que nace hasta su último uso. Solo existe al compilar."
+libro = "10.3"
+distrito = "13-torre-del-reloj"
+
+[[termino]]
+id = "anotacion-de-lifetime"
+termino = "anotación `'a`"
+original = "lifetime annotation"
+metafora = "un hilo de latón"
+definicion = "Un nombre que ata unas referencias con otras en una firma. No cambia cuánto duran: solo dice cuáles van juntas."
+libro = "10.3"
+distrito = "13-torre-del-reloj"
+
+[[termino]]
+id = "elision"
+termino = "elisión"
+original = "lifetime elision"
+metafora = "los tres sellos del Escribano"
+definicion = "Las tres reglas con las que el compilador pone los `'a` que no se escriben. Si no le bastan, los pide."
+libro = "10.3"
+distrito = "13-torre-del-reloj"
+
+[[termino]]
+id = "static"
+termino = "`'static`"
+original = "static lifetime"
+metafora = "pintado en la pared"
+definicion = "Lo que está durante todo el programa, como los textos literales. El tipo de un literal es `&'static str`."
+libro = "10.3"
+distrito = "13-torre-del-reloj"

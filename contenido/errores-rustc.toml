@@ -29,13 +29,14 @@ patron = '`#\[(?:warn|deny)\((?P<l>[^)]+)\)\]`.* on by default'
 texto = "El Escribano revisa siempre esto. En su registro se llama `{l}`."
 
 # ---------------------------------------------------------------------------------------------
-# sintaxis: el código no está bien escrito. Es el primer filtro, y no lleva número
+# sintaxis: los que no llevan número. Casi todos son de escritura, el primer filtro; no todos: en la Torre
+# del Reloj sale «lifetime may not live long enough». Por eso su ficha no dice que el código esté mal escrito
 # ---------------------------------------------------------------------------------------------
 
 [[error]]
 codigo = "sintaxis"
-titulo = "El código no está bien escrito"
-articulo = "Error de escritura: no lleva número de artículo."
+titulo = "Un error sin número: casi siempre, de escritura"
+articulo = "Este error no lleva número de artículo."
 libro = "1.2"
 
 [[error.mensajes]]
@@ -471,12 +472,64 @@ patron = 'consider implementing `(?P<m>[^`]+)` for your type manually'
 texto = "Sugerencia: escriba usted el examen, `impl {m} for ...`."
 valoracion = "util"
 
+[[error.mensajes]]
+patron = 'lifetime may not live long enough'
+texto = "Hay un pase que quizá no dure lo que promete la firma."
+
+[[error.etiquetas]]
+patron = "let's call the lifetime of this reference `(?P<l>[^`]+)`"
+texto = "A la cinta de este pase la llamo `{l}`."
+
+[[error.etiquetas]]
+patron = '(?:method|function) was supposed to return data with lifetime `(?P<a>[^`]+)` but it is returning data with lifetime `(?P<b>[^`]+)`'
+texto = "La firma promete algo atado a `{a}`, y lo que se devuelve aquí es de `{b}`."
+
+[[error.etiquetas]]
+patron = 'lifetime `(?P<l>[^`]+)` defined here'
+texto = "Aquí se anuncia el hilo `{l}`."
+
+[[error.etiquetas]]
+patron = "(?:returning this value|assignment|argument) requires that `(?P<a>[^`]+)` must outlive `'static`"
+texto = "Para que esto valga, `{a}` tendría que durar todo el programa."
+
+[[error.etiquetas]]
+patron = '(?:returning this value|assignment|argument) requires that `(?P<a>[^`]+)` must outlive `(?P<b>[^`]+)`'
+texto = "Para que esto valga, `{a}` tendría que durar por lo menos lo que `{b}`."
+
+[[error.mensajes]]
+patron = 'borrow expressions cannot be annotated with lifetimes'
+texto = "Al prestar no se escribe ningún hilo: los hilos son cosa de los tipos."
+
+[[error.etiquetas]]
+patron = 'annotated with lifetime here'
+texto = "Este hilo sobra."
+
+[[error.ayudas]]
+patron = 'remove the lifetime annotation'
+texto = "Sugerencia: quite el hilo y deje solo el `&`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider introducing a named lifetime parameter and update trait if needed'
+texto = "Sugerencia: anuncie un hilo y ate con él lo que se devuelve."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'consider reusing a named lifetime parameter and update trait if needed'
+texto = "Sugerencia: ate también este pase con el hilo que ya está anunciado."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider adding the following bound: `(?P<c>[^`]+)`'
+texto = "Con `{c}`, la firma promete que una cinta cabe en la otra. Casi siempre basta con un solo hilo para los dos."
+valoracion = "a_veces"
+
 [[error.arreglos]]
-texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
+texto = "Ve al sitio que señala la flecha `-->`, lee lo que pone junto a `^^^` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Si la línea parece bien, mira el final de la anterior: muchas veces falta ahí un `;`, una comilla o una llave."
+texto = "Si es de escritura y la línea parece bien, mira el final de la anterior: puede faltar ahí un `;`, una comilla o una llave."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -813,7 +866,7 @@ texto = "Falta decir de dónde sale lo prestado."
 
 [[error.etiquetas]]
 patron = 'expected named lifetime parameter'
-texto = "Esto es un pase, y no consta de quién es lo que enseña."
+texto = "Aquí hay un pase, y no consta de quién es lo que enseña."
 
 [[error.ayudas]]
 patron = "this function's return type contains a borrowed value, but there is no value for it to be borrowed from"
@@ -821,7 +874,7 @@ texto = "El taller promete algo prestado, pero no recibe nada que pueda prestar.
 valoracion = "util"
 
 [[error.ayudas]]
-patron = "consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`"
+patron = "consider using the `'static` lifetime, but this is (?:uncommon unless you're returning a borrowed value from a `const` or a `static`|likely not what you want)"
 texto = "Con `'static` se promete algo que dura todo el programa. Lo que nace en un taller no dura tanto."
 valoracion = "trampa"
 
@@ -830,12 +883,48 @@ patron = 'instead, you are more likely to want to return an owned value'
 texto = "Sugerencia: entregue el valor, con su llave, y no un pase."
 valoracion = "util"
 
+[[error.ayudas]]
+patron = "this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `(?P<a>[^`]+)` or `(?P<b>[^`]+)`"
+texto = "El taller promete algo prestado, y en la firma no consta si sale de `{a}` o de `{b}`."
+
+[[error.ayudas]]
+patron = "this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `(?P<a>[^`]+)`, `(?P<b>[^`]+)`, or `(?P<c>[^`]+)`"
+texto = "El taller promete algo prestado, y en la firma no consta si sale de `{a}`, de `{b}` o de `{c}`."
+
+[[error.ayudas]]
+patron = "this function's return type contains a borrowed value, but the signature does not say (?:whether it is borrowed from|which) one of `(?P<a>[^`]+)`'s \\d+ lifetimes.*"
+texto = "Dentro de `{a}` hay más de un pase, y en la firma no consta de cuál sale lo que se devuelve."
+
+[[error.ayudas]]
+patron = 'consider introducing a named lifetime parameter'
+texto = "Sugerencia: anuncie un hilo, `<'a>`, y ate con él los pases. Queda como aquí debajo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = "consider using the `(?P<l>'[^`]+)` lifetime"
+texto = "Sugerencia: ate este pase con `{l}`, que ya está anunciado."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'instead, you are more likely to want to change the argument to be borrowed\.\.\.'
+texto = "Sugerencia: reciba el dato prestado, con `&`, y devuelva un pase hasta él..."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = '\.\.\.or alternatively, you might want to return an owned value'
+texto = "...o entregue el valor, con su llave, y no un pase."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Si el valor nace en la función, devuélvelo entero: `-> String`, y al final la variable, sin `&`."
 coste = "Ninguno: se entrega la llave y no se copia nada."
 
 [[error.arreglos]]
 texto = "Si ya existía fuera, que la función lo reciba prestado y devuelva un pase hasta él."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si entran varios pases, o lo guarda un `struct`, di con un hilo de dónde sale: `<'a>` y `&'a str` (parada 13)."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -907,6 +996,37 @@ valoracion = "util"
 
 [[error.arreglos]]
 texto = "Escribe el tipo delante de la variante: `Prenda::Paraguas`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0261: un hilo que nadie ha anunciado
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0261"
+titulo = "Usas un hilo que nadie ha anunciado"
+articulo = "Artículo E0261: un hilo se anuncia entre `<` y `>` antes de atar nada con él."
+libro = "10.3"
+
+[[error.mensajes]]
+patron = 'use of undeclared lifetime name `(?P<l>[^`]+)`'
+texto = "El hilo `{l}` no está anunciado."
+
+[[error.etiquetas]]
+patron = 'undeclared lifetime'
+texto = "Se usa aquí, y no consta de dónde sale."
+
+[[error.ayudas]]
+patron = 'consider introducing lifetime `(?P<l>[^`]+)` here'
+texto = "Sugerencia: anuncie `{l}` aquí."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Anúncialo detrás del nombre: `fn elegir<'a>(...)`, `struct Aviso<'a>`. En un `impl`, delante: `impl<'a> Aviso<'a>`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si solo entra un pase, quita los hilos: ese ya lo ata el Escribano."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -984,6 +1104,10 @@ patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Un número suelto no se puede recorrer con un `for`."
 
 [[error.mensajes]]
+patron = '`&std::\w+::\w+(?:<[^`]*>)?` is not an iterator'
+texto = "Un `&` delante de lo que da las piezas: así, un `for` no lo puede recorrer."
+
+[[error.mensajes]]
 patron = 'the `\?` operator can only be used in an? (?:function|method) that returns `Result` or `Option` \(or another type that implements `FromResidual`\)'
 texto = "Un `?` solo puede ir en una función que devuelva un `Result` o un `Option`."
 
@@ -1058,6 +1182,10 @@ texto = "Este es el hueco en el que iba."
 [[error.etiquetas]]
 patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Aquí iba algo con varias piezas, y esto es un solo número."
+
+[[error.etiquetas]]
+patron = '`&std::\w+::\w+(?:<[^`]*>)?` is not an iterator'
+texto = "Con el `&` delante, esto es un pase: deja mirar, pero no da la pieza siguiente."
 
 [[error.etiquetas]]
 patron = 'cannot use the `\?` operator in an? (?:function|method) that returns `\(\)`'
@@ -1200,12 +1328,24 @@ patron = 'the trait `Iterator` is not implemented for `(?:\{integer\}|[iu](?:8|1
 texto = "Lo mismo, con nombres de oficio: un número no sabe dar sus piezas de una en una."
 
 [[error.ayudas]]
+patron = 'the trait `Iterator` is not implemented for `&std::\w+::\w+(?:<[^`]*>)?`'
+texto = "Lo mismo, con nombres de oficio: un pase `&` no sabe dar las piezas de una en una."
+
+[[error.ayudas]]
+patron = '`Iterator` is implemented for `&mut std::\w+::\w+(?:<[^`]*>)?`, but not for `&std::\w+::\w+(?:<[^`]*>)?`'
+texto = "Dar una pieza cambia a quien la da. Con un `&mut` se podría; con un `&`, no."
+
+[[error.ayudas]]
 patron = 'if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start\.\.end` or the inclusive range syntax `start\.\.=end`'
 texto = "Sugerencia: para ir de un número a otro, escriba un rango: `0..5` se para antes del 5; `0..=5` lo incluye."
 valoracion = "util"
 
 [[error.ayudas]]
 patron = 'required for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))` to implement `IntoIterator`'
+texto = "Lo pide el `for`, que necesita algo que recorrer."
+
+[[error.ayudas]]
+patron = 'required for `&std::\w+::\w+(?:<[^`]*>)?` to implement `IntoIterator`'
 texto = "Lo pide el `for`, que necesita algo que recorrer."
 
 [[error.ayudas]]
@@ -1554,6 +1694,11 @@ valoracion = "util"
 [[error.ayudas]]
 patron = 'consider mutably borrowing here'
 texto = "Sugerencia: preste el valor con `&mut` en lugar de entregarlo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'try removing the method call'
+texto = "Sugerencia: quite la llamada al método y deje solo el valor."
 valoracion = "util"
 
 [[error.ayudas]]
@@ -2208,6 +2353,49 @@ texto = "Si es un parámetro, el `mut` va en la firma: `fn gastar(mut botin: u32
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0392: algo anunciado entre `<` y `>` que no usa ningún campo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0392"
+titulo = "Anuncias algo entre `<` y `>`, y ningún campo lo usa"
+articulo = "Artículo E0392: lo que se anuncia entre `<` y `>` lo usa algún campo, o sobra."
+libro = "10.3"
+
+[[error.mensajes]]
+patron = 'lifetime parameter `(?P<l>[^`]+)` is never used'
+texto = "El hilo `{l}` está anunciado, y no ata ningún campo."
+
+[[error.mensajes]]
+patron = 'type parameter `(?P<t>[^`]+)` is never used'
+texto = "El hueco `{t}` está anunciado, y no lo usa ningún campo."
+
+[[error.etiquetas]]
+patron = 'unused lifetime parameter'
+texto = "Este hilo no ata nada."
+
+[[error.etiquetas]]
+patron = 'unused type parameter'
+texto = "Este hueco no se usa."
+
+[[error.ayudas]]
+patron = 'consider removing `(?P<l>[^`]+)`, referring to it in a field, or using a marker such as `PhantomData`'
+texto = "Sugerencia: quite `{l}`, o úselo en algún campo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if you intended `(?P<t>[^`]+)` to be a const parameter, use `[^`]+` instead'
+texto = "Entre `<` y `>` también puede ir un número fijo, pero se anuncia con `const`."
+
+[[error.arreglos]]
+texto = "Si los campos guardan valores suyos, como un `String`, quita lo que va entre `<` y `>`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si un campo guarda un pase, átalo: `texto: &'a str`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0403: dos huecos del mismo molde con el mismo nombre
 # ---------------------------------------------------------------------------------------------
 
@@ -2791,6 +2979,104 @@ texto = "Si necesitas guardar cómo estaba antes, pide una taquilla gemela: `.cl
 coste = "Una taquilla nueva con una copia de las letras."
 
 # ---------------------------------------------------------------------------------------------
+# E0505: entregar un valor que todavía está prestado
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0505"
+titulo = "Entregas la llave mientras alguien sigue mirando"
+articulo = "Artículo E0505: se entrega un valor que todavía está prestado."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'cannot move out of `(?P<v>[^`]+)` because it is borrowed'
+texto = "No se puede entregar `{v}`: todavía lo está mirando alguien."
+
+[[error.etiquetas]]
+patron = 'binding `(?P<v>[^`]+)` declared here'
+texto = "Aquí nace `{v}`."
+
+[[error.etiquetas]]
+patron = 'borrow of `(?P<v>[^`]+)` occurs here'
+texto = "Aquí se presta `{v}`."
+
+[[error.etiquetas]]
+patron = 'move out of `(?P<v>[^`]+)` occurs here'
+texto = "Aquí se entrega su llave."
+
+[[error.etiquetas]]
+patron = 'borrow later used here'
+texto = "Aquí se vuelve a usar el pase, o algo que va atado a él."
+
+[[error.etiquetas]]
+patron = 'consider implementing `Clone` for this type'
+texto = "Encima de este iría `#[derive(Clone)]`."
+
+[[error.etiquetas]]
+patron = 'you could clone this value'
+texto = "Y aquí iría el `.clone()`."
+
+[[error.ayudas]]
+patron = 'consider cloning the value if the performance cost is acceptable'
+texto = "Sugerencia: preste una taquilla gemela, con `.clone()`, si el coste le parece aceptable."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'if `(?P<t>[^`]+)` implemented `Clone`, you could clone the value'
+texto = "Con `#[derive(Clone)]` encima de `{t}`, se podría encargar otra igual."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Usa el pase por última vez antes de entregar la llave: a menudo basta con cambiar una línea de sitio."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si hacen falta las dos cosas, guarda un valor propio en vez del pase: `.to_string()` o `.clone()`."
+coste = "Una taquilla nueva con una copia de las letras."
+
+# ---------------------------------------------------------------------------------------------
+# E0506: cambiar un valor que todavía está prestado
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0506"
+titulo = "Cambias algo mientras alguien lo mira"
+articulo = "Artículo E0506: se cambia un valor que todavía está prestado."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'cannot assign to `(?P<v>[^`]+)` because it is borrowed'
+texto = "No se puede cambiar `{v}`: todavía lo está mirando alguien."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is borrowed here'
+texto = "Aquí se presta `{v}`."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is assigned to here but it was already borrowed'
+texto = "Aquí se le da otro valor, y el préstamo no ha acabado."
+
+[[error.etiquetas]]
+patron = 'borrow later used here'
+texto = "Aquí se vuelve a usar el pase, o algo que va atado a él."
+
+[[error.ayudas]]
+patron = 'borrow occurs due to deref coercion to `(?P<t>[^`]+)`'
+texto = "Un pase a un `String` vale como pase a un `{t}`: por eso también cuenta como préstamo."
+
+[[error.ayudas]]
+patron = 'deref defined here'
+texto = "Esa conversión viene ya hecha con Rust, y se define aquí."
+
+[[error.arreglos]]
+texto = "Usa el pase por última vez antes del cambio."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si necesitas lo de antes y lo de ahora, guarda una copia: un número, sin `&`; un texto, con `.to_string()`."
+coste = "En un texto, una taquilla nueva con una copia de las letras."
+
+# ---------------------------------------------------------------------------------------------
 # E0507: entregar lo que solo se tiene prestado
 # ---------------------------------------------------------------------------------------------
 
@@ -2877,6 +3163,30 @@ texto = "No se puede devolver un pase a `{v}`: se va al terminar la función."
 [[error.etiquetas]]
 patron = 'returns a reference to data owned by the current function'
 texto = "Este pase lleva a algo de la propia función."
+
+[[error.mensajes]]
+patron = 'cannot return value referencing local variable `(?P<v>[^`]+)`'
+texto = "Lo que se devuelve mira `{v}`, que se va al terminar la función."
+
+[[error.mensajes]]
+patron = 'cannot return (?:reference to|value referencing) function parameter `(?P<v>[^`]+)`'
+texto = "Lo que se devuelve mira `{v}`: la función tiene su llave, y se va con ella."
+
+[[error.mensajes]]
+patron = 'cannot return (?:reference to|value referencing) temporary value'
+texto = "Lo que se devuelve mira un valor que no ha guardado nadie."
+
+[[error.etiquetas]]
+patron = 'returns a value referencing data owned by the current function'
+texto = "Lo que sale por aquí mira algo de la propia función."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is borrowed here'
+texto = "Aquí se presta `{v}`."
+
+[[error.etiquetas]]
+patron = 'temporary value created here'
+texto = "Este valor se crea aquí, y se va al terminar la función."
 
 [[error.arreglos]]
 texto = "Devuelve el valor entero: `-> String` en la firma, y al final la variable, sin `&`."
@@ -3233,6 +3543,22 @@ texto = "Aquí se va `{v}`, y el préstamo no ha acabado."
 [[error.etiquetas]]
 patron = 'borrow later used here'
 texto = "Aquí se vuelve a usar el pase."
+
+[[error.etiquetas]]
+patron = "(?:this usage|argument|type annotation|assignment|returning this value) requires that `(?P<v>[^`]+)` is borrowed for `'static`"
+texto = "Aquí se pide `'static`: `{v}` tendría que durar todo el programa."
+
+[[error.etiquetas]]
+patron = 'variable `(?P<v>[^`]+)` declared here'
+texto = "Aquí nace `{v}`, que es donde se guarda el pase."
+
+[[error.ayudas]]
+patron = '`(?P<l>[^`]+)` is a collection that stores borrowed references, but `(?P<v>[^`]+)` does not live long enough to be stored in it'
+texto = "En `{l}` se guardan pases, y `{v}` se va antes que la lista."
+
+[[error.ayudas]]
+patron = 'buffer reuse with borrowed references requires unsafe code or restructuring'
+texto = "Una lista de pases no puede durar más que lo que miran. Para eso, que guarde los valores, con su llave."
 
 [[error.arreglos]]
 texto = "Entrega la llave en vez de un pase: guarda el valor, sin `&`."
@@ -3693,6 +4019,41 @@ texto = "Si tiene que llevar uno, dilo en el `enum`: `As(u32)`."
 coste = "Habrá que darle ese dato siempre que se use."
 
 # ---------------------------------------------------------------------------------------------
+# E0621: la salida lleva un hilo, y lo que se devuelve no lo lleva
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0621"
+titulo = "A un pase le falta el hilo que promete la firma"
+articulo = "Artículo E0621: la firma pide algo atado a un hilo, y ese pase va suelto."
+libro = "10.3"
+
+[[error.mensajes]]
+patron = 'explicit lifetime required in the type of `(?P<v>[^`]+)`'
+texto = "El pase `{v}` va suelto, y aquí hace falta que vaya atado."
+
+[[error.etiquetas]]
+patron = "lifetime `'static` required"
+texto = "Aquí hace falta algo que dure todo el programa."
+
+[[error.etiquetas]]
+patron = 'lifetime `(?P<l>[^`]+)` required'
+texto = "Aquí hace falta algo atado con `{l}`."
+
+[[error.ayudas]]
+patron = 'add explicit lifetime `(?P<l>[^`]+)` to the type of `(?P<v>[^`]+)`'
+texto = "Sugerencia: ate también `{v}` con `{l}`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Pon el mismo hilo en cada pase que pueda acabar saliendo: `b: &'a str`."
+coste = "Lo que salga durará, como mucho, lo que la entrada atada más corta."
+
+[[error.arreglos]]
+texto = "Si ese pase no tenía que salir, revisa el cuerpo: quizá se devuelve lo que no era."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0624: un método que solo se llama en su módulo
 # ---------------------------------------------------------------------------------------------
 
@@ -3780,12 +4141,43 @@ patron = 'consider using a `let` binding to create a longer lived value'
 texto = "Sugerencia: guárdelo antes en una variable, con `let`."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = "(?:this usage|argument|type annotation|assignment|returning this value) requires that borrow lasts for `'static`"
+texto = "Aquí se pide `'static`, algo que dure todo el programa."
+
 [[error.arreglos]]
 texto = "Quédate con el valor: guárdalo sin `&`."
 coste = "Ninguno: la taquilla ya estaba encargada."
 
 [[error.arreglos]]
 texto = "Guárdalo primero en una variable que dure lo suficiente, y presta esa."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0726: un `impl` que se calla el hilo de su ficha
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0726"
+titulo = "Al `impl` le falta el hilo de su ficha"
+articulo = "Artículo E0726: esa ficha guarda un pase, y aquí no consta su hilo."
+libro = "10.3"
+
+[[error.mensajes]]
+patron = 'implicit elided lifetime not allowed here'
+texto = "En este sitio, el hilo no se puede callar."
+
+[[error.etiquetas]]
+patron = 'expected lifetime parameter'
+texto = "Esta ficha lleva un hilo, y no está escrito."
+
+[[error.ayudas]]
+patron = 'indicate the anonymous lifetime'
+texto = "Sugerencia: `<'_>` avisa de que hay un hilo, sin ponerle nombre."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Anuncia el hilo y pónselo a la ficha: `impl<'a> Aviso<'a>`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -4024,4 +4416,56 @@ coste = "El aviso sigue saliendo hasta que lo uses."
 
 [[error.arreglos]]
 texto = "Si sobra, quítalo, también de los `match`."
+coste = "Ninguno."
+
+[[error]]
+codigo = "mismatched_lifetime_syntaxes"
+titulo = "Un mismo hilo, escrito de dos maneras"
+articulo = "Norma `mismatched_lifetime_syntaxes`: que se vea que es el mismo hilo."
+libro = "10.3"
+
+[[error.mensajes]]
+patron = "hiding a lifetime that's (?:elided|named) elsewhere is confusing"
+texto = "Lo que sale lleva un hilo, y en la firma no se nota."
+
+[[error.mensajes]]
+patron = "eliding a lifetime that's named elsewhere is confusing"
+texto = "El hilo tiene nombre en un sitio, y en el otro no."
+
+[[error.etiquetas]]
+patron = 'the lifetime is elided here'
+texto = "Este pase lleva un hilo que no hace falta escribir."
+
+[[error.etiquetas]]
+patron = 'the lifetime is named here'
+texto = "Aquí el hilo tiene nombre."
+
+[[error.etiquetas]]
+patron = 'the same lifetime is hidden here'
+texto = "Aquí dentro va el mismo hilo, y no se ve."
+
+[[error.etiquetas]]
+patron = 'the same lifetime is elided here'
+texto = "Aquí es el mismo, y va sin nombre."
+
+[[error.ayudas]]
+patron = 'the same lifetime is referred to in inconsistent ways, making the signature confusing'
+texto = "Es un solo hilo escrito de dos maneras, y al leer la firma parece que son dos."
+
+[[error.ayudas]]
+patron = "use `'_` for type paths"
+texto = "Sugerencia: `<'_>` avisa de que esa ficha lleva un hilo, sin ponerle nombre."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = "consistently use `(?P<l>[^`]+)`"
+texto = "Sugerencia: ponga `{l}` en los dos sitios."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe el hilo también en lo que sale: `-> &'a str` o `-> Aviso<'a>`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si solo entra un pase, quítalo de los dos sitios."
 coste = "Ninguno."

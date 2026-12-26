@@ -1,0 +1,47 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.11"
+tipo = "senalar"
+titulo = "La plaza a estas horas"
+nivel = "N1"
+conceptos = ["C14.1", "C06.1"]
+estado = "borrador"
+enunciado = "Antes de cruzar la plaza, alguien se asoma. La cinta de `ojo` acaba en la línea 6, que es donde se lee. ¿Y dónde empieza?"
+codigo = '''
+fn main() {
+    let ojo;
+    let plaza = String::from("vacía");
+    println!("Abro el ventanuco");
+    ojo = &plaza;
+    println!("La plaza está {ojo}");
+    println!("Cierro el ventanuco");
+}
+'''
+libro = "10.3"
+explicacion = """
+Un pase nace con su `&`, y ahí empieza su [[lifetime|cinta]]: en la línea 5. `let ojo;` solo aparta un casillero con ese nombre, y todavía no mira nada. Si la
+cinta empezara en la 2, no cabría en la de `plaza`, que nace en la 3: nadie puede mirar algo que aún no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Mientras `ojo` no tenga valor, ¿hay algún pase?" },
+    { herramienta = "rayos_x", texto = "En una de estas líneas se crea un nombre; en otra, un dueño, y en otra, un pase.", lineas = [2, 3, 5] },
+    { herramienta = "chuleta", texto = "Con `let mejor;` en la línea 1, `let n = 7;` en la 2 y `mejor = &n;` en la 9, la cinta de `mejor` empieza en la 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abro el ventanuco
+La plaza está vacía
+Cierro el ventanuco
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que empieza la cinta de `ojo`."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "Una cinta empieza en el `let` de su nombre, sea de lo que sea", malentendido = "la-cinta-empieza-en-el-let" },
+    { texto = "La cinta de un pase empieza cuando se presta algo", correcta = true },
+    { texto = "La cinta de un pase empieza donde empieza la de su dueño", malentendido = "la-cinta-del-pase-es-la-del-dueno" },
+]

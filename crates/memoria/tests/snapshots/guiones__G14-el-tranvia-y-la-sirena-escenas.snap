@@ -1,0 +1,66 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `tranvia` (u32) guarda 6 en la bandeja.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+── Paso 3 · línea 7
+   Línea 7: `primero` (&u32) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, sin valor, gancho vacío
+── Paso 4 · línea 8
+   Línea 8: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, sin valor, gancho vacío
+     bloque a5 (línea 8)
+── Paso 5 · línea 9
+   Línea 9: `sirena` (u32) guarda 5 en la bandeja.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, sin valor, gancho vacío
+     bloque a5 (línea 8)
+     c6 sirena: u32, vivo, valor 5
+── Paso 6 · línea 10
+   Línea 10: Empieza `antes`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `tranvia`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `sirena`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, sin valor, gancho vacío
+     bloque a5 (línea 8)
+     c6 sirena: u32, vivo, valor 5
+   bandeja b9 de antes
+     c11 a: &u32, vivo, pase p7
+     c12 b: &u32, vivo, pase p8
+   pase p7 Visita sobre Casillero { casillero: "c3" }, titular Some("c11"), cinta 10-10
+   pase p8 Visita sobre Casillero { casillero: "c6" }, titular Some("c12"), cinta 10-10
+── Paso 7 · línea 2
+   Línea 2: `primero` recibe una fotocopia de `b`: las dos valen. Termina `antes`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, vivo, pase p13
+     bloque a5 (línea 8)
+     c6 sirena: u32, vivo, valor 5
+   pase p13 Visita sobre Casillero { casillero: "c6" }, titular Some("c4"), cinta 10-12
+── Paso 8 · línea 11
+   Línea 11: Se cierra el bloque. Artículo E0597: `sirena` se libera al cerrar el bloque en la línea 11, pero el pase de `primero` se usa todavía en la línea 12.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, vivo, pase p13
+   pase p13 Visita sobre Casillero { casillero: "c6" }, titular Some("c4"), cinta 10-12
+   ✕ E0597 en la línea 10, relacionadas [9, 11, 12], culpable Some("c6"), piezas ["p13", "c4"]
+── Paso 9 · línea 12
+   (lo que vendría después)
+   Línea 12, lo que vendría después (el programa no llega a existir): `primero` usa su pase de visita.
+   bandeja b1 de main
+     c3 tranvia: u32, vivo, valor 6
+     c4 primero: &u32, vivo, pase p13
+   pase p13 Visita sobre Casillero { casillero: "c6" }, titular Some("c4"), cinta 10-12
+cinta p7 (Some("a"), Visita): líneas 10 a 10
+cinta p8 (Some("b"), Visita): líneas 10 a 10
+cinta p13 (Some("primero"), Visita): líneas 10 a 12, atada con 'a a c6 y c3

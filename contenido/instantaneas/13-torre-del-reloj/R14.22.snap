@@ -1,0 +1,147 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.22-el-carillon-a-las-dos-y-cuarto.toml
+---
+{
+  "reto": "R14.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`hora` does not live long enough",
+          "linea": 11,
+          "columna": 32,
+          "texto": "error[E0597]: `hora` does not live long enough\n  --> src/main.rs:11:32\n   |\n10 |         let hora = String::from(\"02:15\");\n   |             ---- binding `hora` declared here\n11 |         nota = apuntar(&parte, &hora);\n   |                                ^^^^^ borrowed value does not live long enough\n12 |     }\n   |     - `hora` dropped here while still borrowed\n13 |     println!(\"{nota}\");\n   |                ---- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `hora` declared here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`hora` dropped here while still borrowed",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta entradas=texto: &str, hora: &'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `texto`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0621]: explicit lifetime required in the type of `texto`\n --> src/main.rs:3:5\n  |\n3 |     texto\n  |     ^^^^^ lifetime `'a` required\n  |\nhelp: add explicit lifetime `'a` to the type of `texto`\n  |\n1 | fn apuntar<'a>(texto: &'a str, hora: &'a str) -> &'a str {\n  |                        ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `texto`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`hora` does not live long enough",
+          "linea": 11,
+          "columna": 32,
+          "texto": "error[E0597]: `hora` does not live long enough\n  --> src/main.rs:11:32\n   |\n10 |         let hora = String::from(\"02:15\");\n   |             ---- binding `hora` declared here\n11 |         nota = apuntar(&parte, &hora);\n   |                                ^^^^^ borrowed value does not live long enough\n12 |     }\n   |     - `hora` dropped here while still borrowed\n13 |     println!(\"{nota}\");\n   |                ---- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `hora` declared here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`hora` dropped here while still borrowed",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta entradas=texto: &'a str, hora: &str",
+      "compila": true,
+      "salida": "A las 02:15:\nsuena el carillón\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta entradas=texto: &'a str, hora: &'static str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`hora` does not live long enough",
+          "linea": 11,
+          "columna": 32,
+          "texto": "error[E0597]: `hora` does not live long enough\n  --> src/main.rs:11:32\n   |\n10 |         let hora = String::from(\"02:15\");\n   |             ---- binding `hora` declared here\n11 |         nota = apuntar(&parte, &hora);\n   |                ----------------^^^^^-\n   |                |               |\n   |                |               borrowed value does not live long enough\n   |                argument requires that `hora` is borrowed for `'static`\n12 |     }\n   |     - `hora` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `hora` declared here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "argument requires that `hora` is borrowed for `'static`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`hora` dropped here while still borrowed",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

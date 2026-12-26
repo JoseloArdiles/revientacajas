@@ -1,0 +1,71 @@
+# Guion G14-el-tranvia-y-la-sirena: dos números atados, y uno se va antes (C14.1). Es el programa de R14.35. E0597.
+id = "G14-el-tranvia-y-la-sirena"
+titulo = "Un pase a un número que se va"
+escena = "memoria"
+codigo = '''
+fn antes<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
+    if a < b { a } else { b }
+}
+
+fn main() {
+    let tranvia = 6;
+    let primero;
+    {
+        let sirena = 5;
+        primero = antes(&tranvia, &sirena);
+    }
+    println!("Lo primero, a las {primero}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 10 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "tranvia", tipo = "u32", valor = { entero = 6 } }]
+narracion = "`tranvia` llega hasta la `}` de `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "primero", tipo = "&u32" }]
+narracion = "`primero` tiene su casillero fuera del bloque. Será un pase, y no un número."
+
+[[paso]]
+linea = 8
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 9
+ops = [{ op = "declarar", variable = "sirena", tipo = "u32", valor = { entero = 5 } }]
+narracion = "`sirena` es del bloque: su cinta acaba en la línea 11."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "antes", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&u32", valor = { pase = { de = "tranvia", tipo = "visita" } } },
+        { parametro = "b", tipo = "&u32", valor = { pase = { de = "sirena", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases con el mismo hilo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "b" }, a = "primero", hilos = ["a", "b"] }]
+narracion = "Sale el de `sirena`, y es un pase: el 5 sigue en el casillero de `sirena`."
+hipotesis = "¿Qué se guarda en `primero`: el 5, o el camino hasta él?"
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `sirena`, con su 5."
+
+[[paso]]
+linea = 12
+ops = [{ op = "usar", variable = "primero" }]
+narracion = "`primero` lleva a un número que ya no está: artículo E0597. Si en la línea 10 se hubiera copiado el 5, no haría falta nadie más."

@@ -1,0 +1,157 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.35-lo-primero-de-la-manana.toml
+---
+{
+  "reto": "R14.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`sirena` does not live long enough",
+          "linea": 10,
+          "columna": 35,
+          "texto": "error[E0597]: `sirena` does not live long enough\n  --> src/main.rs:10:35\n   |\n 9 |         let sirena = 5;\n   |             ------ binding `sirena` declared here\n10 |         primero = antes(&tranvia, &sirena);\n   |                                   ^^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `sirena` dropped here while still borrowed\n12 |     println!(\"Lo primero, a las {primero}\");\n   |                                  ------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `sirena` declared here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sirena` dropped here while still borrowed",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta valor=*antes(&tranvia, &sirena)",
+      "compila": true,
+      "salida": "Lo primero, a las 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta valor=antes(&sirena, &tranvia)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`sirena` does not live long enough",
+          "linea": 10,
+          "columna": 25,
+          "texto": "error[E0597]: `sirena` does not live long enough\n  --> src/main.rs:10:25\n   |\n 9 |         let sirena = 5;\n   |             ------ binding `sirena` declared here\n10 |         primero = antes(&sirena, &tranvia);\n   |                         ^^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `sirena` dropped here while still borrowed\n12 |     println!(\"Lo primero, a las {primero}\");\n   |                                  ------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `sirena` declared here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sirena` dropped here while still borrowed",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta valor=&antes(&tranvia, &sirena)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0716",
+          "mensaje": "temporary value dropped while borrowed",
+          "linea": 10,
+          "columna": 20,
+          "texto": "error[E0716]: temporary value dropped while borrowed\n  --> src/main.rs:10:20\n   |\n10 |         primero = &antes(&tranvia, &sirena);\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^- temporary value is freed at the end of this statement\n   |                    |\n   |                    creates a temporary value which is freed while still in use\n11 |     }\n12 |     println!(\"Lo primero, a las {primero}\");\n   |                                  ------- borrow later used here\n   |\n   = note: consider using a `let` binding to create a longer lived value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "creates a temporary value which is freed while still in use",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "temporary value is freed at the end of this statement",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "consider using a `let` binding to create a longer lived value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`sirena` does not live long enough",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0597]: `sirena` does not live long enough\n  --> src/main.rs:10:36\n   |\n 9 |         let sirena = 5;\n   |             ------ binding `sirena` declared here\n10 |         primero = &antes(&tranvia, &sirena);\n   |                                    ^^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `sirena` dropped here while still borrowed\n12 |     println!(\"Lo primero, a las {primero}\");\n   |                                  ------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `sirena` declared here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sirena` dropped here while still borrowed",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

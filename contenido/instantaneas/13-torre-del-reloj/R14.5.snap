@@ -1,0 +1,130 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.5-el-chivatazo.toml
+---
+{
+  "reto": "R14.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0106]: missing lifetime specifier\n --> src/main.rs:2:12\n  |\n2 |     texto: &str,\n  |            ^ expected named lifetime parameter\n  |\nhelp: consider introducing a named lifetime parameter\n  |\n1 ~ struct Chivatazo<'a> {\n2 ~     texto: &'a str,\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing a named lifetime parameter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campo=&'a str, dato=&t, ficha=Chivatazo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n --> src/main.rs:2:13\n  |\n2 |     texto: &'a str,\n  |             ^^ undeclared lifetime\n  |\nhelp: consider introducing lifetime `'a` here\n  |\n1 | struct Chivatazo<'a> {\n  |                 ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campo=&'static str, dato=&t, ficha=Chivatazo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`t` does not live long enough",
+          "linea": 7,
+          "columna": 32,
+          "texto": "error[E0597]: `t` does not live long enough\n --> src/main.rs:7:32\n  |\n6 |     let t = String::from(\"la caja está en el sótano\");\n  |         - binding `t` declared here\n7 |     let c = Chivatazo { texto: &t };\n  |                                ^^\n  |                                |\n  |                                borrowed value does not live long enough\n  |                                this usage requires that `t` is borrowed for `'static`\n8 |     println!(\"{}\", c.texto);\n9 | }\n  | - `t` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 7
+            },
+            {
+              "clase": "Principal",
+              "original": "this usage requires that `t` is borrowed for `'static`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `t` declared here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`t` dropped here while still borrowed",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campo=&'a str, dato=&t, ficha=Chivatazo<'a>",
+      "compila": true,
+      "salida": "la caja está en el sótano\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta campo=&'a str, dato=&'a t, ficha=Chivatazo<'a>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "borrow expressions cannot be annotated with lifetimes",
+          "linea": 7,
+          "columna": 32,
+          "texto": "error: borrow expressions cannot be annotated with lifetimes\n --> src/main.rs:7:32\n  |\n7 |     let c = Chivatazo { texto: &'a t };\n  |                                ^---^\n  |                                 |\n  |                                 annotated with lifetime here\n  |\nhelp: remove the lifetime annotation\n  |\n7 -     let c = Chivatazo { texto: &'a t };\n7 +     let c = Chivatazo { texto: &t };\n  |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "annotated with lifetime here",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the lifetime annotation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

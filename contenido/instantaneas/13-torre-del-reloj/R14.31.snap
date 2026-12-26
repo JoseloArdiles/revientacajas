@@ -1,0 +1,128 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.31-un-letrero-de-quita-y-pon.toml
+---
+{
+  "reto": "R14.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`texto` does not live long enough",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0597]: `texto` does not live long enough\n --> src/main.rs:5:17\n  |\n4 |         let texto = String::from(\"En obras\");\n  |             ----- binding `texto` declared here\n5 |         aviso = &texto;\n  |                 ^^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `texto` dropped here while still borrowed\n7 |     println!(\"{aviso}\");\n  |                ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `texto` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`texto` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta pase=&texto, texto=\"En obras\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`texto` does not live long enough",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0597]: `texto` does not live long enough\n --> src/main.rs:5:17\n  |\n4 |         let texto = \"En obras\";\n  |             ----- binding `texto` declared here\n5 |         aviso = &texto;\n  |                 ^^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `texto` dropped here while still borrowed\n7 |     println!(\"{aviso}\");\n  |                ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `texto` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`texto` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta pase=texto, texto=\"En obras\"",
+      "compila": true,
+      "salida": "En obras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta pase=&texto[..], texto=String::from(\"En obras\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`texto` does not live long enough",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0597]: `texto` does not live long enough\n --> src/main.rs:5:18\n  |\n4 |         let texto = String::from(\"En obras\");\n  |             ----- binding `texto` declared here\n5 |         aviso = &texto[..];\n  |                  ^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `texto` dropped here while still borrowed\n7 |     println!(\"{aviso}\");\n  |                ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `texto` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`texto` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

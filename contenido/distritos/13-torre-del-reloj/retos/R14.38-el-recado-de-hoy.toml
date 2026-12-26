@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.38"
+tipo = "opcion_multiple"
+titulo = "El recado de hoy"
+nivel = "N1"
+conceptos = ["C14.3"]
+estado = "borrador"
+enunciado = "`recado` devuelve uno de los dos textos que recibe. ¿Qué dice `'a` en su firma?"
+codigo = '''
+fn recado<'a>(hoy: &'a str, ayer: &'a str) -> &'a str {
+    if hoy.is_empty() { ayer } else { hoy }
+}
+
+fn main() {
+    let hoy = String::from("Falta aceite");
+    let ayer = String::from("Todo en hora");
+    println!("{}", recado(&hoy, &ayer));
+}
+'''
+libro = "10.3"
+explicacion = """
+`'a` es un nombre, como la `T` de los moldes: se anuncia en `<'a>`, y ata todo lo que lo lleva. Es el **hilo de latón**. Aquí ata la salida a las dos
+entradas, y quien llama ya sabe qué tiene que seguir ahí mientras use el recado: `hoy` y también `ayer`. Las cintas miden lo mismo con el hilo que sin él.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una anotación, ¿cambia lo que pasa o cuenta lo que pasa?" },
+    { herramienta = "rayos_x", texto = "`'a` sale en las dos entradas y en la salida. ¿Qué tienen que ver entre ellas?", lineas = [1] },
+    { herramienta = "chuleta", texto = "En `fn lado<T>(x: T, y: T) -> T`, la `T` no elige ningún tipo: solo dice que los tres van juntos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Falta aceite
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Que las dos entradas duren hasta que se use la salida"
+malentendido = "el-hilo-alarga-lo-que-ata"
+feedback = "Eso sería una orden, y `'a` no manda en nadie. Si un dueño se va antes, el Escribano protesta, pero no lo retiene."
+
+[[opcion_multiple.opciones]]
+texto = "Que las dos entradas duran las mismas líneas"
+malentendido = "el-hilo-iguala-las-cintas"
+feedback = "Pueden durar distinto. Lo que se mira es el rato en el que están las dos: ahí vale la salida."
+
+[[opcion_multiple.opciones]]
+texto = "Que la salida vale mientras valgan las dos entradas"
+correcta = true
+al_acertar = "Puede salir cualquiera de las dos, y por eso la salida va atada a ambas."
+
+[[opcion_multiple.opciones]]
+texto = "Cuántas líneas dura la salida: con `'b` serían otras"
+malentendido = "el-hilo-es-una-duracion-que-se-elige"
+feedback = "Con `'b` en los cuatro sitios sería la misma firma. La letra es un nombre, y no mide nada."
+
+[porque]
+razones = [
+    { texto = "`'a` ata cintas que ya están, y no cambia ninguna", correcta = true },
+    { texto = "`'a` le pide al Escribano que espere antes de vaciar una taquilla", malentendido = "el-hilo-alarga-lo-que-ata" },
+    { texto = "`'a` es la primera duración, y por eso es la más corta", malentendido = "el-hilo-es-una-duracion-que-se-elige" },
+]

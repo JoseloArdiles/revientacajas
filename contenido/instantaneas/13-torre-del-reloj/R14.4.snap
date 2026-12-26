@@ -1,0 +1,47 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.4-el-rumor-de-otra-noche.toml
+---
+{
+  "reto": "R14.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`rumor` does not live long enough",
+          "linea": 10,
+          "columna": 37,
+          "texto": "error[E0597]: `rumor` does not live long enough\n  --> src/main.rs:10:37\n   |\n 9 |         let rumor = String::from(\"ventana\");\n   |             ----- binding `rumor` declared here\n10 |         elegido = mas_largo(&plano, &rumor);\n   |                                     ^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `rumor` dropped here while still borrowed\n12 |     println!(\"{elegido}\");\n   |                ------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `rumor` declared here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`rumor` dropped here while still borrowed",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

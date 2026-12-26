@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.39"
+tipo = "hueco"
+titulo = "La ficha de las averías"
+nivel = "N1"
+conceptos = ["C14.5", "C14.3"]
+estado = "borrador"
+enunciado = "Esta ficha mira un texto del libro de averías, sin copiarlo. ¿De qué tipo es su campo?"
+codigo = '''
+struct Averia<'a> {
+    texto: @@tipo@@,
+}
+
+fn main() {
+    let libro = String::from("Rueda sin aceite");
+    let ficha = Averia { texto: &libro };
+    println!("Avería: {}", ficha.texto);
+}
+'''
+libro = "10.3"
+explicacion = """
+Un campo que guarda un pase lleva su hilo, y el hilo se anuncia arriba, en `<'a>`. Así queda escrito que `ficha` no puede durar más que `libro`. En un
+`struct` no hay sellos que lo pongan solo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El texto es de la ficha, o la ficha solo lo mira?" },
+    { herramienta = "rayos_x", texto = "Arriba se ha anunciado un hilo. Abajo se ve qué se guarda.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Una ficha que mira números: `struct Turno<'a> { horas: &'a [u32] }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Avería: Rueda sin aceite
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&str", "String", "&'a str"]
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 9
+aceptadas = [{ texto = "&'a str" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&str"
+malentendido = "un-campo-prestado-no-lleva-hilo"
+feedback = "En una función, a menudo, el Escribano pone el hilo él solo. En una ficha, no: pide que se escriba."
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "string-y-str-iguales"
+feedback = "Con un `String` la ficha tendría su propio texto, y no haría falta ningún hilo. Pero la línea 7 le da un pase."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }, { codigo = "E0392", linea = 1 }]

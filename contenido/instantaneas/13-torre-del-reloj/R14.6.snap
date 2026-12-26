@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.6-un-codigo-con-cuatro-ceros.toml
+---
+{
+  "reto": "R14.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return reference to local variable `falsa`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return reference to local variable `falsa`\n --> src/main.rs:3:5\n  |\n3 |     &falsa\n  |     ^^^^^^ returns a reference to data owned by the current function",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a reference to data owned by the current function",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

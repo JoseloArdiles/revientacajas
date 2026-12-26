@@ -1,0 +1,27 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.15"
+tipo = "leer_ficha"
+titulo = "La ficha de la combinación"
+nivel = "N2"
+conceptos = ["C14.2", "C00.9"]
+estado = "borrador"
+enunciado = "Alguien mira una nota cuando ya no está. El Escribano marca tres momentos: dónde nace la nota, dónde se va y dónde se usa tarde. Lee su ficha y contesta:"
+libro = "10.3"
+explicacion = """
+La [[lifetime|cinta]] de `nota` va de «declared here», la línea 4, a «dropped here», la `}` de la 6. La de su pase llega hasta «borrow later used here», la 7: ese
+es el trozo que sobresale. La flecha señala la 5, donde se pide el pase, pero ahí no hay nada mal escrito. Se arregla
+moviendo una de las otras tres.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son las dos puntas de la cinta del dueño y el final de la del pase. ¿En qué orden pasan?" },
+    { herramienta = "rayos_x", texto = "El número de cada línea está a la izquierda de su código. La marca va justo debajo, y su frase, al lado." },
+    { herramienta = "chuleta", texto = "«Declared» es «se crea»; «dropped», «se va»; «while still borrowed», «cuando aún está prestado», y «later used», «se usa después»." },
+]
+
+[leer_ficha]
+de = "R14.2"
+preguntas = [
+    { tipo = "linea_de_etiqueta", etiqueta = "declared here" },
+    { tipo = "linea_de_etiqueta", etiqueta = "dropped here while still borrowed" },
+    { tipo = "linea_de_etiqueta", etiqueta = "borrow later used here" },
+]

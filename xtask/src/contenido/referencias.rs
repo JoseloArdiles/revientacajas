@@ -19,9 +19,18 @@ use super::glosario;
 use super::leer::{Contenido, Distrito, RetoLeido};
 use super::validar::{codigo_canonico, codigo_resuelto};
 
-/// Las paradas cuyos retos N2 y N3 necesitan un guion propio (canon K96): propiedad, préstamos y
-/// tiempos de vida, donde lo que cuenta es seguir la llave línea a línea.
-const PARADAS_CON_GUION: [Parada; 3] = [Parada::Numero(5), Parada::Numero(6), Parada::Numero(13)];
+/// Los retos N2 y N3 que necesitan un guion propio (canon K96): propiedad, préstamos y tiempos de vida, donde lo que cuenta es
+/// seguir la llave línea a línea. En las paradas 5 y 6 son todos. En la 13, los que van de cintas: cuánto dura cada cosa (C14.1 y
+/// C14.2) y los difíciles de `'a` (C14.3). En los demás se lee una firma o un tipo, y basta la lámina de su concepto: con una por
+/// reto, el JSON de la Torre pasaría de los 40 KB que se descargan.
+fn necesita_guion_propio(parada: Parada, llave: &str, nivel: Nivel) -> bool {
+    match (parada, nivel) {
+        (Parada::Numero(5 | 6), Nivel::N2 | Nivel::N3) => true,
+        (Parada::Numero(13), Nivel::N2) => matches!(llave, "C14.1" | "C14.2"),
+        (Parada::Numero(13), Nivel::N3) => matches!(llave, "C14.1" | "C14.2" | "C14.3"),
+        _ => false,
+    }
+}
 
 /// La primera caja del distrito con un reto de escribir: hasta `J02` solo hay montaje (canon K98).
 const PRIMER_J_DE_ESCRIBIR: u32 = 3;
@@ -754,12 +763,12 @@ fn validar_guion_del_reto(
                 "guion",
                 "falta: la respuesta de una traza se calcula a partir de su guion",
             );
-        } else if matches!(f.nivel, Nivel::N2 | Nivel::N3)
-            && PARADAS_CON_GUION.contains(&distrito.fuente.parada)
-            && f.codigo.is_some()
+        } else if f.codigo.is_some()
+            && f.conceptos
+                .first()
+                .is_some_and(|llave| necesita_guion_propio(distrito.fuente.parada, llave, f.nivel))
         {
-            let mensaje =
-                "falta: en las paradas 5, 6 y 13, los retos N2 y N3 llevan su propia lámina";
+            let mensaje = "falta: los retos N2 y N3 de propiedad, de préstamos y de cintas llevan su propia lámina";
             if f.estado == Estado::Borrador {
                 problemas.aviso(ruta, "guion", mensaje);
             } else {
@@ -835,7 +844,9 @@ fn validar_ficha_leida(
 
 #[cfg(test)]
 mod pruebas {
-    use super::{ArchivoExtra, lleva_dentro, lo_que_adelanta};
+    use nucleo::Parada;
+
+    use super::{ArchivoExtra, Nivel, lleva_dentro, lo_que_adelanta, necesita_guion_propio};
 
     #[test]
     fn el_montaje_lleva_de_una_pieza_lo_que_la_solucion_reparte_en_archivos() {
@@ -862,6 +873,27 @@ mod pruebas {
         // De un solo archivo, letra por letra.
         assert!(lleva_dentro("fn a() {}\nfn main() {}", "fn a() {}\n", &[]));
         assert!(!lleva_dentro("fn  a() {}", "fn a() {}\n", &[]));
+    }
+
+    #[test]
+    fn en_la_torre_solo_los_retos_de_cintas_piden_su_lamina() {
+        let (archivo, torre) = (Parada::Numero(6), Parada::Numero(13));
+        assert!(necesita_guion_propio(archivo, "C06.5", Nivel::N2));
+        assert!(!necesita_guion_propio(archivo, "C06.5", Nivel::N1));
+        assert!(necesita_guion_propio(torre, "C14.2", Nivel::N2));
+        assert!(necesita_guion_propio(torre, "C14.3", Nivel::N3));
+        for (llave, nivel) in [
+            ("C14.1", Nivel::N1),
+            ("C14.3", Nivel::N2),
+            ("C14.4", Nivel::N3),
+        ] {
+            assert!(!necesita_guion_propio(torre, llave, nivel), "{llave}");
+        }
+        assert!(!necesita_guion_propio(
+            Parada::Numero(12),
+            "C13.3",
+            Nivel::N3
+        ));
     }
 
     #[test]

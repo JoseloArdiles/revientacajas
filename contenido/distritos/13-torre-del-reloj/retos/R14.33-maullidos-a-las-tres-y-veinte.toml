@@ -1,0 +1,45 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.33"
+tipo = "ordenar"
+titulo = "Maullidos a las tres y veinte"
+nivel = "N2"
+conceptos = ["C14.5", "C06.4"]
+estado = "borrador"
+enunciado = "De un parte se saca la hora, para leerla, y después el parte se guarda en el libro. Ordena las líneas de `main`:"
+codigo = '''
+struct Resumen<'a> {
+    hora: &'a str,
+}
+
+fn guardar(parte: String) {
+    println!("Al libro: {parte}");
+}
+
+fn main() {
+    let parte = String::from("03:20 maullidos");
+    let resumen = Resumen { hora: &parte[..5] };
+    println!("Hora: {}", resumen.hora);
+    guardar(parte);
+}
+'''
+libro = "10.3"
+explicacion = """
+`resumen` no tiene letras suyas: mira las de `parte`. Eso dice el `<'a>` de su `struct`. Hasta que se lee por última vez, `parte` está prestado, y entregarlo sería el
+artículo E0505. Después, sí se puede: no hace falta esperar a la `}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién tiene las letras? ¿Quién las necesita, y hasta cuándo?" },
+    { herramienta = "rayos_x", texto = "Una de las líneas entrega `parte` para siempre. Mira quién lo sigue usando." },
+    { herramienta = "chuleta", texto = "Con `let v = &lista;`, `cerrar(lista)` va detrás del último uso de `v`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hora: 03:20
+Al libro: 03:20 maullidos
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 6, 7, 9, 14]
+exhaustivo = true

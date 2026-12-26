@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.35"
+tipo = "arreglar"
+titulo = "Lo primero de la mañana"
+nivel = "N3"
+conceptos = ["C14.1", "C06.5"]
+estado = "borrador"
+enunciado = "`antes` dice qué suena primero, si el tranvía o la sirena. El Escribano no deja pasar la línea 10. ¿Qué tiene que ir en el trozo marcado?"
+codigo = '''
+fn antes<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
+    if a < b { a } else { b }
+}
+
+fn main() {
+    let tranvia = 6;
+    let primero;
+    {
+        let sirena = 5;
+        primero = @@valor:antes(&tranvia, &sirena)@@;
+    }
+    println!("Lo primero, a las {primero}");
+}
+'''
+guion = "G14-el-tranvia-y-la-sirena"
+libro = "10.3"
+explicacion = """
+La firma ata lo que sale a los dos números, y `sirena` se va en la línea 11. Un pase no puede llegar a la 12, pero una copia del número, sí: con el
+[[desreferenciar|`*`]], `primero` guarda un 5 suyo y ya no mira a nadie. Con un `String` haría falta `.clone()`, o sacar `sirena` del bloque.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La última línea, ¿necesita a `sirena`, o solo el número?" },
+    { herramienta = "rayos_x", texto = "Lee en la firma qué sale: ¿un número o un pase a un número?", lineas = [1, 11, 12] },
+    { herramienta = "chuleta", texto = "Con `let v = &n;`, `let copia = *v;` guarda el número. `copia` sigue valiendo aunque `n` se vaya." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 10 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Lo primero, a las 5
+'''
+
+[[arreglar.propuestas]]
+zonas = { valor = "*antes(&tranvia, &sirena)" }
+correcta = true
+feedback = "El pase se usa ahí mismo, y lo que se guarda es el número."
+
+[[arreglar.propuestas]]
+zonas = { valor = "antes(&sirena, &tranvia)" }
+malentendido = "basta-con-atar-una-entrada"
+feedback = "El orden no cambia nada: las dos entradas llevan el mismo hilo, y lo que sale va atado a las dos."
+
+[[arreglar.propuestas]]
+zonas = { valor = "&antes(&tranvia, &sirena)" }
+malentendido = "el-ampersand-sigue-la-flecha"
+feedback = "Eso es un pase a otro pase, y los dos se van. Para llegar al número hace falta el signo contrario."

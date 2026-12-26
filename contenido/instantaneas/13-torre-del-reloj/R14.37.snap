@@ -1,0 +1,165 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.37-el-farol-de-la-escalera.toml
+---
+{
+  "reto": "R14.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Farol encendido\nCierro la torre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`farol` does not live long enough",
+          "linea": 5,
+          "columna": 15,
+          "texto": "error[E0597]: `farol` does not live long enough\n --> src/main.rs:5:15\n  |\n4 |         let farol = String::from(\"encendido\");\n  |             ----- binding `farol` declared here\n5 |         ojo = &farol;\n  |               ^^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `farol` dropped here while still borrowed\n7 |         println!(\"Farol {ojo}\");\n  |                          --- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `farol` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`farol` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `ojo` isn't initialized on any path leading to this point",
+          "linea": 5,
+          "columna": 26,
+          "texto": "error[E0381]: used binding `ojo` isn't initialized on any path leading to this point\n --> src/main.rs:5:26\n  |\n2 |     let ojo;\n  |         --- binding declared here but left uninitialized\n...\n5 |         println!(\"Farol {ojo}\");\n  |                          ^^^ `ojo` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let ojo = &Default::default();\n  |             +++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`ojo` used here but it isn't initialized on any path leading to this point",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `ojo` is never read",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: value assigned to `ojo` is never read\n --> src/main.rs:6:9\n  |\n6 |         ojo = &farol;\n  |         ^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `farol` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `farol` in this scope\n --> src/main.rs:7:16\n  |\n7 |         ojo = &farol;\n  |                ^^^^^\n  |\nhelp: the binding `farol` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |         let farol = String::from(\"encendido\");\n  |             ^^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `farol` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `farol` in this scope",
+          "linea": 6,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `farol` in this scope\n --> src/main.rs:6:16\n  |\n6 |         ojo = &farol;\n  |                ^^^^^\n  |\nhelp: the binding `farol` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |         let farol = String::from(\"encendido\");\n  |             ^^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `farol` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `farol` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `farol` in this scope\n --> src/main.rs:7:16\n  |\n7 |         ojo = &farol;\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

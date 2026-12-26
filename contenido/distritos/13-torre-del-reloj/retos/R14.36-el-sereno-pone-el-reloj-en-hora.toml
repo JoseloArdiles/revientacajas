@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.36"
+tipo = "compila"
+titulo = "El sereno pone el reloj en hora"
+nivel = "N3"
+conceptos = ["C14.4", "C06.3"]
+estado = "borrador"
+enunciado = "El sereno mira la hora y adelanta el reloj. ¿Compila este programa?"
+codigo = '''
+struct Reloj {
+    hora: u32,
+}
+
+impl Reloj {
+    fn leer(&self, quien: &str) -> &u32 {
+        println!("{quien} mira el reloj");
+        &self.hora
+    }
+}
+
+fn main() {
+    let mut reloj = Reloj { hora: 4 };
+    let vista = reloj.leer("El sereno");
+    reloj.hora += 1;
+    println!("Antes, {vista}; ahora, {}", reloj.hora);
+}
+'''
+libro = "10.3"
+explicacion = """
+El tercer [[elision|sello]] ata lo que sale de `leer` a `reloj`. Hasta que `vista` se lee en la línea 16, la ficha está prestada: se mira y no se cambia. La 15
+la cambia antes de tiempo, y es el artículo E0506. Con `let vista = *reloj.leer("El sereno");` se guardaría el número, y compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un método, ¿a quién va atado lo que sale? ¿Y qué se hace aquí con él?" },
+    { herramienta = "rayos_x", texto = "Une la firma con la llamada, y busca dónde se usa `vista` por última vez.", lineas = [6, 14, 15, 16] },
+    { herramienta = "chuleta", texto = "Con `let v = lista.first();`, `lista.push(3);` tiene que esperar a que `v` se use por última vez." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0506", linea = 15 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`vista` va atada al texto que entra, y ese ya se ha ido"
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Ese texto es un literal, y no se va. Pero es que, en un método, el sello ata lo que sale a `self`."
+
+[[compila.motivos]]
+texto = "`vista` va atada al reloj, y se usa después de cambiarlo"
+correcto = true
+
+[[compila.motivos]]
+texto = "`leer` pide `&self`, y desde ahí el reloj ya no se cambia"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Solo mientras quede por usar lo que ha salido. Con la línea 15 detrás de la 16, compilaría."
+
+[[compila.salidas]]
+salida = '''
+El sereno mira el reloj
+Antes, 4; ahora, 5
+'''
+malentendido = "el-pase-guarda-una-foto"
+feedback = "Para acordarse del 4 habría que copiarlo. `vista` no guarda un número: lleva hasta el que hay en el reloj."
+
+[[compila.salidas]]
+salida = '''
+El sereno mira el reloj
+Antes, 5; ahora, 5
+'''
+malentendido = "visita-y-obra-conviven"
+feedback = "`vista` lleva hasta la hora, y vería el 5. Justo eso es lo que el Escribano no permite: cambiar algo mientras alguien lo mira."

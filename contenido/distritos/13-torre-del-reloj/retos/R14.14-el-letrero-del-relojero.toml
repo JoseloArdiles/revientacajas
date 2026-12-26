@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.14"
+tipo = "hueco"
+titulo = "El letrero del relojero"
+nivel = "N1"
+conceptos = ["C14.6", "C14.2"]
+estado = "borrador"
+enunciado = "El letrero de la puerta tiene que servir toda la noche, y su tipo lo dice: `&'static str`. ¿Qué se puede poner en el hueco?"
+codigo = '''
+fn main() {
+    let nota = String::from("Vuelvo a las seis");
+    let letrero: &'static str = @@que@@;
+    println!("En la puerta: {letrero}");
+    println!("En la mesa: {nota}");
+}
+'''
+libro = "10.3"
+explicacion = """
+[[static|`'static`]] promete letras que siguen ahí mientras dure el programa, y las de un [[literal]] lo cumplen: están pintadas en la pared. Las de `nota` están
+en una taquilla, que se vacía en la `}`. Un pase a ellas no llega tan lejos: artículo E0597. Pedir `'static` no alarga nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué letras siguen ahí cuando ya no queda ninguna variable?" },
+    { herramienta = "rayos_x", texto = "¿Dónde están las letras de esta variable, y hasta qué línea?", lineas = [2] },
+    { herramienta = "chuleta", texto = "`fn turno() -> &'static str { \"De noche\" }` compila. Con un pase a un `String` creado dentro, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+En la puerta: Cerrado
+En la mesa: Vuelvo a las seis
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&nota", "&nota[..6]", '"Cerrado"']
+
+[[hueco.huecos]]
+id = "que"
+ancho = 10
+aceptadas = [{ texto = '"Cerrado"' }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&nota"
+malentendido = "static-lo-arregla-todo"
+feedback = "Es un pase a un texto, sí. Pero `nota` se va en la `}`, y pedir `'static` no hace que se quede."
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&nota[..6]"
+malentendido = "todo-str-es-un-rotulo"
+feedback = "Un recorte es un `&str`, y aun así no vale: mira la taquilla de `nota`, y no la pared."
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 3 }]

@@ -3182,3 +3182,123 @@ id = "la-insignia-ya-es-un-tipo"
 concepto = "C13.8"
 descripcion = "Cree que el nombre de un *trait* se puede poner a secas donde va un tipo: `Box<Oficio>`."
 cuaderno = "Un *trait* no es un tipo. `dyn Oficio` sí: vale por cualquiera que lleve esa insignia."
+
+[[malentendido]]
+id = "la-cinta-del-pase-es-la-del-dueno"
+concepto = "C14.1"
+descripcion = "Cree que la cinta de un pase llega hasta donde llegue la de su dueño."
+cuaderno = "La cinta de un pase va de donde nace a su último uso. La de su dueño suele ser más larga, y no pasa nada."
+
+[[malentendido]]
+id = "la-cinta-empieza-en-el-let"
+concepto = "C14.1"
+descripcion = "Cree que la cinta de un pase empieza en el `let` de su nombre, aunque ahí todavía no mire nada."
+cuaderno = "Un pase nace con su `&`. Un `let` sin valor solo aparta el casillero: todavía no hay ningún pase."
+
+[[malentendido]]
+id = "los-hilos-existen-al-ejecutar"
+concepto = "C14.1"
+descripcion = "Cree que los *lifetimes* se comprueban mientras el programa se ejecuta, o que lo hacen más lento."
+cuaderno = "Las cintas y los hilos solo los mira el Escribano, al compilar. En el programa terminado no queda ninguno."
+
+[[malentendido]]
+id = "el-hilo-alarga-lo-que-ata"
+concepto = "C14.3"
+descripcion = "Cree que `'a` hace que un valor o un pase duren más."
+cuaderno = "`'a` no alarga nada: dice qué cintas van atadas, para que el Escribano lo compruebe."
+
+[[malentendido]]
+id = "el-hilo-es-una-duracion-que-se-elige"
+concepto = "C14.3"
+descripcion = "Cree que `'a` es un número de líneas, o una duración que elige quien escribe."
+cuaderno = "`'a` es un nombre, como la `T` de un molde. No dice cuánto dura nada: dice qué va atado a qué."
+
+[[malentendido]]
+id = "el-hilo-iguala-las-cintas"
+concepto = "C14.3"
+descripcion = "Cree que dos entradas con el mismo `'a` tienen que durar lo mismo."
+cuaderno = "Dos entradas con `'a` pueden durar distinto. Lo devuelto vale mientras valgan las dos."
+
+[[malentendido]]
+id = "hay-que-escribir-todos-los-hilos"
+concepto = "C14.4"
+descripcion = "Cree que hay que poner un `'a` en cada referencia."
+cuaderno = "Casi nunca hay que escribir hilos: el Escribano tiene tres sellos, y pone él los más habituales."
+
+[[malentendido]]
+id = "sin-hilo-escrito-no-hay-atadura"
+concepto = "C14.4"
+descripcion = "Cree que si en la firma no se lee ningún `'a`, lo que devuelve la función no va atado a nada."
+cuaderno = "Aunque no se escriba, el hilo está: con un solo pase de entrada, la salida va atada a él."
+
+[[malentendido]]
+id = "el-escribano-mira-el-cuerpo"
+concepto = "C14.4"
+descripcion = "Cree que el Escribano lee el cuerpo de la función para saber de quién es lo que devuelve."
+cuaderno = "Para comprobar una llamada, el Escribano lee solo la firma. Lo que haga el cuerpo no cuenta."
+
+[[malentendido]]
+id = "un-campo-prestado-no-lleva-hilo"
+concepto = "C14.5"
+descripcion = "Cree que un campo de un `struct` puede ser un `&str` sin decir a qué hilo va atado."
+cuaderno = "En los campos no hay sellos: una ficha que guarda un pase lleva siempre su `'a`, arriba y en el campo."
+
+[[malentendido]]
+id = "static-lo-arregla-todo"
+concepto = "C14.6"
+descripcion = "Cree que con `'static` en la firma compila cualquier función que devuelva una referencia."
+cuaderno = "`'static` promete algo que está toda la noche. Ponerlo no convierte un `String` en un rótulo de la pared."
+
+[[malentendido]]
+id = "un-literal-se-va-con-su-variable"
+concepto = "C14.6"
+descripcion = "Cree que las letras de un literal desaparecen al cerrar el bloque en el que se ha usado."
+cuaderno = "Un literal está pintado en la pared del programa. Se va la variable que lo miraba, pero sus letras siguen ahí."
+
+[[malentendido]]
+id = "la-sugerencia-siempre-basta"
+concepto = "C14.4"
+descripcion = "Cree que con aplicar el `help:` del compilador el programa ya queda bien."
+cuaderno = "Un `help:` es una sugerencia. Se aplica, se vuelve a compilar y se vuelve a leer lo que diga el Escribano."
+
+[[malentendido]]
+id = "el-escribano-sabe-lo-que-saldra"
+concepto = "C14.3"
+descripcion = "Cree que el Escribano tiene en cuenta cuál de las entradas devolverá la función en esa llamada."
+cuaderno = "El Escribano no ejecuta nada. Si la firma ata dos entradas, para él puede salir cualquiera de las dos."
+
+[[malentendido]]
+id = "el-hilo-se-entiende-solo"
+concepto = "C14.3"
+descripcion = "Cree que `'a` se puede usar sin anunciarlo antes entre `<` y `>`."
+cuaderno = "Un hilo se anuncia antes de atar nada con él, igual que la `T` de un molde: `<'a>`."
+
+[[malentendido]]
+id = "basta-con-atar-una-entrada"
+concepto = "C14.4"
+descripcion = "Cree que basta con atar una de las entradas, aunque la función pueda devolver otra."
+cuaderno = "Cada entrada que pueda acabar saliendo lleva el mismo hilo que la salida."
+
+[[malentendido]]
+id = "la-salida-va-atada-a-todo"
+concepto = "C14.4"
+descripcion = "Cree que lo que devuelve una función va atado a todos los pases que entran."
+cuaderno = "Lo que sale va atado a lo que diga la firma. Si no hay hilos escritos, a un solo pase: el único que entra, o `self`."
+
+[[malentendido]]
+id = "las-mayusculas-dan-igual"
+concepto = "C07.3"
+descripcion = "Cree que al buscar o comparar textos dan igual las mayúsculas."
+cuaderno = "`Banco` y `banco` son dos textos distintos: ni son iguales con `==`, ni uno lleva dentro al otro."
+
+[[malentendido]]
+id = "buscar-acaba-en-la-primera"
+concepto = "C04.7"
+descripcion = "Cree que un `for` que busca se para solo en la primera que encuentra."
+cuaderno = "Un `for` da todas sus vueltas. Solo acaba antes si dentro hay un `break` o un `return`."
+
+[[malentendido]]
+id = "todo-se-presta-con-ampersand"
+concepto = "C06.1"
+descripcion = "Cree que delante de cualquier cosa que se mira hay que poner un `&`, aunque ya sea un pase."
+cuaderno = "Un `&str` ya es un pase: se usa tal cual, sin otro `&` delante."

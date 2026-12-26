@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.16"
+tipo = "opcion_multiple"
+titulo = "Sesenta dientes de hierro"
+nivel = "N2"
+conceptos = ["C14.2", "C14.1"]
+estado = "borrador"
+enunciado = "Se quieren contar los dientes de una rueda, y la línea 9 da el artículo E0597. ¿Qué cambios lo arreglan, cada uno por su cuenta?"
+codigo = '''
+struct Rueda {
+    dientes: u32,
+}
+
+fn main() {
+    let vista;
+    {
+        let rueda = Rueda { dientes: 60 };
+        vista = &rueda;
+    }
+    println!("Dientes: {}", vista.dientes);
+}
+'''
+guion = "G14-la-rueda-que-se-va"
+libro = "10.3"
+explicacion = """
+`rueda` se va en la `}` de la línea 10, y `vista` se usa en la 11: su [[lifetime|cinta]] sobresale. O el dueño nace antes, fuera del bloque, o no se presta y se
+entrega la ficha entera. El tercer arreglo sería usar `vista` antes de esa `}`. Cambiar un tipo no mueve ninguna cinta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con cada cambio, la misma pregunta: ¿qué sigue existiendo en la última línea?" },
+    { herramienta = "rayos_x", texto = "Mira qué variable se va en la línea 10 y cuál hace falta en la 11.", lineas = [6, 8, 10, 11] },
+    { herramienta = "chuleta", texto = "Con una lista que está fuera, `v.push(&n)` no vale si `n` se va antes que ella. `v.push(n)`, sí: guarda el número." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 9 }]
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar la línea 6 por `let vista: &'static Rueda;`"
+malentendido = "static-lo-arregla-todo"
+feedback = "Da el mismo artículo. `'static` pide una rueda que dure todo el programa, y esta se va igual en la `}`."
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar la línea 9 por `vista = rueda;`"
+correcta = true
+al_acertar = "Ya no hay pase: `vista` se queda con la ficha y con su llave."
+
+[[opcion_multiple.opciones]]
+texto = "Sacar la línea 8 del bloque, y ponerla encima"
+correcta = true
+al_acertar = "El dueño dura entonces hasta el final de `main`."
+
+[[opcion_multiple.opciones]]
+texto = "Meter la línea 6 en el bloque, junto a la 8"
+malentendido = "el-bloque-no-se-cierra"
+feedback = "Así `vista` también se va en la `}`, y la última línea ya no la encuentra."
+
+[porque]
+razones = [
+    { texto = "Si nacen en el mismo bloque, las dos cintas miden lo mismo", malentendido = "la-cinta-del-pase-es-la-del-dueno" },
+    { texto = "O el dueño sigue ahí hasta el último uso, o no hay pase", correcta = true },
+    { texto = "Con `'static`, el dueño espera a que nadie lo mire", malentendido = "static-lo-arregla-todo" },
+]

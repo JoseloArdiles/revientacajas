@@ -1,51 +1,16 @@
-// Los cuatro minijuegos (plan 4.6.4 y 6.9.10), en su banco de pruebas. Los tres primeros están en el contenido; el de la
-// torre llega con su parada, así que aquí se mete en la del puerto.
+// Los cuatro minijuegos (plan 4.6.4 y 6.9.10), en su banco de pruebas y dentro del plan del Jefe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { partidaEnLaParada } from './jugador.ts';
 import { entrarCon, quieta } from './recorrido.ts';
 
-const M4 = {
-	id: 'M4-noche-en-la-torre',
-	titulo: 'El turno de guardia',
-	enunciado: 'Estira los pases para que siempre haya alguien de guardia, sin que ninguno dure más que su dueño.',
-	explicacion: 'Un pase no puede sobrevivir al dueño de lo que mira: al cerrar el bloque, el dueño desaparece.',
-	juego: {
-		tipo: 'guardia',
-		horas: 6,
-		cubrir: [1, 6],
-		duenos: [
-			{ nombre: 'farola', desde: 1, hasta: 3 },
-			{ nombre: 'torre', desde: 1, hasta: 6 },
-			{ nombre: 'campana', desde: 4, hasta: 5 }
-		],
-		pases: [
-			{ nombre: 'primera', sobre: 'farola', desde: 1 },
-			{ nombre: 'segunda', sobre: 'torre', desde: 3 },
-			{ nombre: 'tercera', sobre: 'campana', desde: 4 }
-		]
-	}
-};
-
-interface Distrito {
-	laminas: { minijuegos?: object[] };
-	plan: { pantallas: { bloques: { tipo: string; guion?: string }[] }[] };
-}
-async function cambiando(page: Page, parada: string, cambio: (distrito: Distrito) => void) {
-	await page.route(`**/contenido/distritos/${parada}-*.json`, async (ruta) => {
-		const respuesta = await ruta.fetch();
-		const distrito = (await respuesta.json()) as Distrito;
-		cambio(distrito);
-		await ruta.fulfill({ response: respuesta, json: distrito });
-	});
-}
+const TODOS = ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', 'M4-turno-de-guardia'];
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	page.on('pageerror', (e) => {
 		throw e;
 	});
-	await cambiando(page, '05', (d) => d.laminas.minijuegos?.push(M4));
 });
 
 async function abrir(page: Page, cual: string) {
@@ -129,13 +94,14 @@ test.describe('solo con el teclado', () => {
 	});
 
 	test('el turno de guardia', async ({ page }) => {
-		await abrir(page, M4.id);
-		// Cada pase empieza durando solo su primera hora. La farola se va a las 3.
-		await conTeclas(page, 0, ...veces(3, 'ArrowRight'));
+		await abrir(page, 'M4-turno-de-guardia');
+		// Cada pase empieza durando solo su primera hora. El farol, que es lo que mira el segundo, se va a la 3.
+		await expect(estado(page)).toContainText('A la hora 2 no hay nadie de guardia.');
+		await conTeclas(page, 1, 'ArrowRight');
 		await expect(estado(page)).toContainText('No compila: artículo E0597');
-		await conTeclas(page, 0, 'ArrowLeft');
-		await conTeclas(page, 1, ...veces(3, 'ArrowRight'));
-		await conTeclas(page, 2, 'ArrowRight');
+		await conTeclas(page, 1, 'ArrowLeft');
+		await conTeclas(page, 0, ...veces(4, 'ArrowRight'));
+		await conTeclas(page, 3, 'ArrowRight');
 		await resuelto(page);
 	});
 
@@ -211,7 +177,7 @@ test.describe('con el ratón', () => {
 for (const tema of ['noche', 'dia']) {
 	test(`se leen bien y sin fallos de accesibilidad (${tema})`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: tema === 'noche' ? 'dark' : 'light' });
-		for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', M4.id]) {
+		for (const cual of TODOS) {
 			await abrir(page, cual);
 			// Con una pieza en la mano salen los botones de los sitios.
 			await page.locator('button[data-pieza]').last().click();
@@ -224,7 +190,7 @@ for (const tema of ['noche', 'dia']) {
 
 test('en el móvil cabe a lo ancho y el aviso se queda a la vista', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 });
-	for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', M4.id]) {
+	for (const cual of TODOS) {
 		await abrir(page, cual);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 		await expect(estado(page)).toBeInViewport();
@@ -232,17 +198,14 @@ test('en el móvil cabe a lo ancho y el aviso se queda a la vista', async ({ pag
 });
 
 test('sale en el plan del Jefe como una lámina', async ({ page }) => {
-	await cambiando(page, '01', (d) => {
-		(d.laminas.minijuegos ??= []).push(M4);
-		d.plan.pantallas[0]!.bloques.unshift({ tipo: 'Lamina', guion: M4.id });
-	});
-	await entrarCon(page, partidaEnLaParada(1, 'Rosa'), '/distrito/1/plan');
-	await expect(page.getByRole('heading', { name: M4.titulo })).toBeVisible();
+	await entrarCon(page, partidaEnLaParada(13, 'Rosa'), '/distrito/13/plan?pagina=2');
+	const juego = page.getByRole('heading', { name: 'El turno de guardia' });
+	await expect(juego).toBeVisible();
 	await pieza(page, 0).focus();
 	await page.keyboard.press('Space');
 	await page.keyboard.press('ArrowRight');
 	// Las flechas son de la pieza: el plan no pasa de página.
-	await expect(page.getByRole('heading', { name: M4.titulo })).toBeVisible();
+	await expect(juego).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(pieza(page, 0)).toHaveAttribute('aria-pressed', 'false');
 });

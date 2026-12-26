@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.20"
+tipo = "opcion_multiple"
+titulo = "Tocan a niebla"
+nivel = "N1"
+conceptos = ["C14.4", "C08.6"]
+estado = "borrador"
+enunciado = "En `tocar` entran dos pases y sale uno, y nadie ha escrito ningún hilo. ¿A qué va atado lo que sale?"
+codigo = '''
+struct Campana {
+    nombre: String,
+}
+
+impl Campana {
+    fn tocar(&self, motivo: &str) -> &str {
+        println!("Tocan por {motivo}");
+        &self.nombre
+    }
+}
+
+fn main() {
+    let mayor = Campana {
+        nombre: String::from("la Gorda"),
+    };
+    println!("Suena {}", mayor.tocar("niebla"));
+}
+'''
+libro = "10.3"
+explicacion = """
+Primer [[elision|sello]]: cada pase que entra recibe su hilo. El segundo no sirve aquí, porque entran dos. El tercero, sí: hay un `&self`, y lo que sale se ata a
+`self`, que es la campana de la línea 13. Mientras se use su nombre, ella tiene que seguir ahí. `motivo`, en cambio, se puede ir en cuanto acabe la llamada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`tocar` es una función suelta o un método? Hay un sello para cada caso." },
+    { herramienta = "rayos_x", texto = "Lee solo la firma, y compara los dos pases que entran.", lineas = [6] },
+    { herramienta = "chuleta", texto = "En `fn rotulo(&self, sala: &str) -> &str`, de una `Puerta`, lo que sale va atado a la puerta, y no a `sala`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tocan por niebla
+Suena la Gorda
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "A `motivo`, que es el texto que le llega"
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Entra un `&str` y sale un `&str`, y parecen el mismo. Pero los sellos no miran si los tipos se parecen: buscan un `&self`."
+
+[[opcion_multiple.opciones]]
+texto = "A los dos, porque los dos son pases"
+malentendido = "la-salida-va-atada-a-todo"
+feedback = "Para eso habría que escribir el mismo `'a` en los dos. Los sellos solo la atan a uno."
+
+[[opcion_multiple.opciones]]
+texto = "A la campana, que entra como `&self`"
+correcta = true
+al_acertar = "Es el tercer sello: en un método, lo que sale va atado a `self`."
+
+[[opcion_multiple.opciones]]
+texto = "A nada, porque no hay ningún `'a`"
+malentendido = "sin-hilo-escrito-no-hay-atadura"
+feedback = "El hilo está, aunque no se lea: lo ha puesto el Escribano."
+
+[porque]
+razones = [
+    { texto = "Al ejecutar sale su nombre, y entonces se ata a ella", malentendido = "los-hilos-existen-al-ejecutar" },
+    { texto = "Si entra `&self`, el Escribano ata la salida a `self`", correcta = true },
+    { texto = "El Escribano ha leído la línea 8, y ahí pone `self`", malentendido = "el-escribano-mira-el-cuerpo" },
+]

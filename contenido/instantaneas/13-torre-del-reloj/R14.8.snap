@@ -1,0 +1,113 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.8-la-sombra-se-presenta.toml
+---
+{
+  "reto": "R14.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "lifetime may not live long enough",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error: lifetime may not live long enough\n  --> src/main.rs:10:13\n   |\n 6 |     fn presentarse(&self, saludo: &str) -> &str {\n   |                    -              - let's call the lifetime of this reference `'1`\n   |                    |\n   |                    let's call the lifetime of this reference `'2`\n...\n10 |             saludo\n   |             ^^^^^^ method was supposed to return data with lifetime `'2` but it is returning data with lifetime `'1`\n   |\nhelp: consider introducing a named lifetime parameter and update trait if needed\n   |\n 6 |     fn presentarse<'a>(&self, saludo: &'a str) -> &'a str {\n   |                   ++++                 ++          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method was supposed to return data with lifetime `'2` but it is returning data with lifetime `'1`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "let's call the lifetime of this reference `'1`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "let's call the lifetime of this reference `'2`",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing a named lifetime parameter and update trait if needed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta firma=presentarse<'a>(&self, saludo: &'a str) -> &'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "lifetime may not live long enough",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error: lifetime may not live long enough\n --> src/main.rs:8:13\n  |\n6 |     fn presentarse<'a>(&self, saludo: &'a str) -> &'a str {\n  |                    --  - let's call the lifetime of this reference `'1`\n  |                    |\n  |                    lifetime `'a` defined here\n7 |         if saludo.is_empty() {\n8 |             &self.apodo\n  |             ^^^^^^^^^^^ method was supposed to return data with lifetime `'a` but it is returning data with lifetime `'1`\n  |\nhelp: consider reusing a named lifetime parameter and update trait if needed\n  |\n6 |     fn presentarse<'a>(&'a self, saludo: &'a str) -> &'a str {\n  |                         ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method was supposed to return data with lifetime `'a` but it is returning data with lifetime `'1`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "let's call the lifetime of this reference `'1`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "lifetime `'a` defined here",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider reusing a named lifetime parameter and update trait if needed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta firma=presentarse<'a>(&'a self, saludo: &'a str) -> &'a str",
+      "compila": true,
+      "salida": "La Sombra\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta firma=presentarse<'a>(&'a self, saludo: &str) -> &'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `saludo`",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0621]: explicit lifetime required in the type of `saludo`\n  --> src/main.rs:10:13\n   |\n10 |             saludo\n   |             ^^^^^^ lifetime `'a` required\n   |\nhelp: add explicit lifetime `'a` to the type of `saludo`\n   |\n 6 |     fn presentarse<'a>(&'a self, saludo: &'a str) -> &'a str {\n   |                                           ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `saludo`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

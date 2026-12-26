@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J14m. Las líneas van sin tildes y son cortas, porque hay que escribirlas. Lo que imprime lo dice R14.49, que por eso va detrás.
+id = "R14.48"
+tipo = "predecir_salida"
+titulo = "Lo que vio el vigilante"
+nivel = "N2"
+conceptos = ["C14.3", "C14.1"]
+estado = "borrador"
+enunciado = "`lines()` da las líneas de un texto, de una en una, y `contains` dice si dentro va la palabra. ¿Qué imprime este programa?"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+
+fn main() {
+    let partes = [
+        "01:15 Engraso la rueda",
+        "02:30 El Banco abre",
+        "02:50 Cojea el banco",
+        "04:10 El Banco cierra",
+    ]
+    .join("\n");
+    let halladas;
+    {
+        let palabra = String::from("Banco");
+        halladas = buscar(&palabra, &partes);
+    }
+    for linea in halladas {
+        println!("{linea}");
+    }
+}
+'''
+libro = "10.3"
+explicacion = """
+Para `contains`, `Banco` y `banco` son textos distintos: las mayúsculas cuentan. Las líneas que sí la llevan van a la lista en su orden, y
+enteras. `palabra` se va en la línea 26, y no pasa nada: `halladas` no mira ahí. Mira trozos de `partes`, que dura hasta el final de `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué líneas llevan la palabra letra por letra? ¿Y qué se guarda de cada una: la palabra o la línea?" },
+    { herramienta = "rayos_x", texto = "Compara la palabra que se busca con cada uno de los partes.", lineas = [16, 17, 18, 19, 24] },
+    { herramienta = "chuleta", texto = "Con los partes `Sin luz`, `La luz vuelve` y `Luz verde`, buscar `luz` da los dos primeros." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Cada entrada va en su línea para que los hilos se lean bien en un móvil: rustfmt pondría la firma en una sola."
+salida = '''
+02:30 El Banco abre
+04:10 El Banco cierra
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+02:30 El Banco abre
+02:50 Cojea el banco
+04:10 El Banco cierra
+'''
+malentendido = "las-mayusculas-dan-igual"
+feedback = "Dos de las tres están bien. El `banco` de las 02:50 es un asiento, y va en minúscula: para `contains`, `B` y `b` son letras distintas."
+
+[[predecir_salida.conocidas]]
+salida = '''
+02:30 El Banco abre
+'''
+malentendido = "buscar-acaba-en-la-primera"
+feedback = "Esa es la primera, pero no la única. Nada para el `for`: mira también las líneas que quedan, y guarda todas las que la llevan."

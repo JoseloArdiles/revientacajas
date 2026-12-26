@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.9"
+tipo = "senalar"
+titulo = "Un vistazo a la esfera"
+nivel = "N1"
+conceptos = ["C14.1", "C06.4"]
+estado = "borrador"
+enunciado = "El Escribano pinta una cinta de tiempo junto a cada pase. ¿Hasta dónde llega la de `ojo`?"
+codigo = '''
+fn main() {
+    let esfera = String::from("las seis");
+    let ojo = &esfera;
+    println!("Miro: {ojo}");
+    println!("Dan {esfera}");
+    println!("Vámonos");
+}
+'''
+libro = "10.3"
+explicacion = """
+`ojo` nace en la línea 3, y la 4 es la última que lo usa: ahí acaba su cinta. Hasta la `}` llega la de `esfera`, porque es el dueño. La del pase cabe
+dentro, y no hay nada que corregir. Nadie ha elegido esas medidas: una cinta, o [[lifetime|*lifetime*]], solo cuenta lo que ya pone en el código.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cierra la cinta de un pase: una llave `}`, o que ya nadie lo use?" },
+    { herramienta = "rayos_x", texto = "Aquí hay un dueño y un pase. Busca en qué líneas se lee cada uno.", lineas = [2, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "Si `let v = &aguja;` está en la línea 2 y solo se lee `v` en la 7, su cinta va de la 2 a la 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Miro: las seis
+Dan las seis
+Vámonos
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que acaba la cinta de `ojo`."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "La cinta de un pase acaba donde acabe la de su dueño", malentendido = "la-cinta-del-pase-es-la-del-dueno" },
+    { texto = "La cinta de un pase acaba en su último uso", correcta = true },
+    { texto = "La cinta de un pase acaba en la `}` del bloque en el que nace", malentendido = "el-pase-dura-hasta-el-final" },
+]

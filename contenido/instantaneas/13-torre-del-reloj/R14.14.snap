@@ -1,0 +1,173 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.14-el-letrero-del-relojero.toml
+---
+{
+  "reto": "R14.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "En la puerta: Cerrado\nEn la mesa: Vuelvo a las seis\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta que=&nota",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nota` does not live long enough",
+          "linea": 3,
+          "columna": 33,
+          "texto": "error[E0597]: `nota` does not live long enough\n --> src/main.rs:3:33\n  |\n2 |     let nota = String::from(\"Vuelvo a las seis\");\n  |         ---- binding `nota` declared here\n3 |     let letrero: &'static str = &nota;\n  |                  ------------   ^^^^^ borrowed value does not live long enough\n  |                  |\n  |                  type annotation requires that `nota` is borrowed for `'static`\n...\n6 | }\n  | - `nota` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nota` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type annotation requires that `nota` is borrowed for `'static`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nota` dropped here while still borrowed",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta que=&nota[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nota` does not live long enough",
+          "linea": 3,
+          "columna": 34,
+          "texto": "error[E0597]: `nota` does not live long enough\n --> src/main.rs:3:34\n  |\n2 |     let nota = String::from(\"Vuelvo a las seis\");\n  |         ---- binding `nota` declared here\n3 |     let letrero: &'static str = &nota[..6];\n  |                  ------------    ^^^^ borrowed value does not live long enough\n  |                  |\n  |                  type annotation requires that `nota` is borrowed for `'static`\n...\n6 | }\n  | - `nota` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nota` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type annotation requires that `nota` is borrowed for `'static`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nota` dropped here while still borrowed",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=&nota",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nota` does not live long enough",
+          "linea": 3,
+          "columna": 33,
+          "texto": "error[E0597]: `nota` does not live long enough\n --> src/main.rs:3:33\n  |\n2 |     let nota = String::from(\"Vuelvo a las seis\");\n  |         ---- binding `nota` declared here\n3 |     let letrero: &'static str = &nota;\n  |                  ------------   ^^^^^ borrowed value does not live long enough\n  |                  |\n  |                  type annotation requires that `nota` is borrowed for `'static`\n...\n6 | }\n  | - `nota` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nota` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type annotation requires that `nota` is borrowed for `'static`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nota` dropped here while still borrowed",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=&nota[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nota` does not live long enough",
+          "linea": 3,
+          "columna": 34,
+          "texto": "error[E0597]: `nota` does not live long enough\n --> src/main.rs:3:34\n  |\n2 |     let nota = String::from(\"Vuelvo a las seis\");\n  |         ---- binding `nota` declared here\n3 |     let letrero: &'static str = &nota[..6];\n  |                  ------------    ^^^^ borrowed value does not live long enough\n  |                  |\n  |                  type annotation requires that `nota` is borrowed for `'static`\n...\n6 | }\n  | - `nota` dropped here while still borrowed",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nota` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type annotation requires that `nota` is borrowed for `'static`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nota` dropped here while still borrowed",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=\"Cerrado\"",
+      "compila": true,
+      "salida": "En la puerta: Cerrado\nEn la mesa: Vuelvo a las seis\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

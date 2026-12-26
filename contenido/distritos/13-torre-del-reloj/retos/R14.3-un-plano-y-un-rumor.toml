@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.3"
+tipo = "compila"
+titulo = "Un plano y un rumor"
+nivel = "N3"
+conceptos = ["C14.3", "C14.1"]
+estado = "borrador"
+enunciado = "La banda tiene dos pistas, y se queda con la que da más detalles. ¿Compila este programa?"
+codigo = '''
+fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    let plano = String::from("túnel bajo el banco");
+    {
+        let rumor = String::from("ventana");
+        let elegido = mas_largo(&plano, &rumor);
+        println!("{elegido}");
+    }
+}
+'''
+guion = "G14-elegir-dentro"
+libro = "10.3"
+explicacion = """
+El [[anotacion-de-lifetime|hilo]] ata `elegido` a las dos entradas: vale mientras sigan ahí las dos. `rumor` es la que se va primero, en la línea 11, y `elegido` se usa por
+última vez en la 10: cabe. Que `plano` dure más no molesta a nadie. Cuál de los dos textos sale lo decide el `if` al ejecutar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`elegido` va atado a dos dueños. ¿Hasta cuándo están los dos?" },
+    { herramienta = "rayos_x", texto = "Compara la línea en la que se va `rumor` con la última en la que se lee `elegido`.", lineas = [8, 10, 11] },
+    { herramienta = "chuleta", texto = "Si `mayor(&a, &b)` ata `a` con `b`, lo que da se puede leer hasta que se vaya el primero de los dos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+túnel bajo el banco
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Las dos entradas llevan el mismo hilo, y duran distinto"
+malentendido = "el-hilo-iguala-las-cintas"
+feedback = "Pueden durar distinto. `'a` no las iguala: solo dice que lo que sale vale mientras estén las dos."
+
+[[compila.motivos]]
+texto = "`rumor` se va antes que `plano`, y `elegido` podría ser él"
+malentendido = "la-cinta-del-pase-es-la-del-dueno"
+feedback = "Vas bien: podría serlo. Pero `elegido` acaba en la línea 10, y `rumor` sigue ahí hasta la 11."
+
+[[compila.motivos]]
+texto = "`&plano` es un `&String`, y la firma pide un `&str`"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "Rust lo convierte solo: un pase al texto entero vale donde se pide un `&str`."
+
+[[compila.salidas]]
+salida = '''
+túnel bajo el banco
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+ventana
+'''
+malentendido = "el-hilo-es-una-duracion-que-se-elige"
+feedback = "La entrada que menos dura pone el límite, pero no decide qué texto sale. Eso lo hace el `if`, y `plano` es más largo."

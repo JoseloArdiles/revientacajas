@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.30"
+tipo = "opcion_multiple"
+titulo = "Al pie de la escalera"
+nivel = "N2"
+conceptos = ["C14.6", "C14.2"]
+estado = "borrador"
+enunciado = "`colgar` solo admite rótulos pintados en la pared del programa. ¿Qué líneas se pueden poner en el sitio del comentario?"
+codigo = '''
+fn colgar(rotulo: &'static str) {
+    println!("Se lee: {rotulo}");
+}
+
+fn main() {
+    let parte = String::from("Falta aceite");
+    let lema = "Silencio en la torre";
+    colgar("No tocar la cuerda");
+    // Aquí va otra línea.
+    println!("{lema}. {parte}");
+}
+'''
+libro = "10.3"
+explicacion = """
+Lo que cuenta no es cómo se escribe el pase, sino dónde están las letras. Las de `lema` están en la pared, y un trozo suyo, también. Las de `parte` están en una taquilla, que se
+vacía en la `}`: pedir [[static|`'static`]] no la hace durar más, y sale el artículo E0597. Para admitir las dos cosas, en la firma basta con `&str`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada texto que se cuelga: ¿sus letras están en la pared o en una taquilla?" },
+    { herramienta = "rayos_x", texto = "Mira cómo nacen las dos variables. Solo una de las dos tiene letras suyas.", lineas = [1, 6, 7] },
+    { herramienta = "chuleta", texto = "Con `let n: &'static u32 = &60;` compila. Con `let m = vec![60]; let n: &'static u32 = &m[0];`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se lee: No tocar la cuerda
+Silencio en la torre. Falta aceite
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "`colgar(&lema[..8]);`"
+correcta = true
+al_acertar = "Un trozo de un rótulo sigue estando en la pared."
+
+[[opcion_multiple.opciones]]
+texto = "`colgar(&parte);`"
+malentendido = "static-lo-arregla-todo"
+feedback = "`parte` se va en la última `}`. Que la firma pida `'static` no hace que se quede."
+
+[[opcion_multiple.opciones]]
+texto = "`colgar(parte.as_str());`"
+malentendido = "todo-str-es-un-rotulo"
+feedback = "`as_str()` da un `&str`, pero no pinta nada en la pared: mira la misma taquilla."
+
+[[opcion_multiple.opciones]]
+texto = "`colgar(lema);`"
+correcta = true
+al_acertar = "`lema` ya es un pase a un rótulo de la pared."
+
+[porque]
+razones = [
+    { texto = "Entran como `&str`, y no como `String`", malentendido = "todo-str-es-un-rotulo" },
+    { texto = "Sus letras van dentro del programa, y siguen ahí hasta el final", correcta = true },
+    { texto = "Al entrar en `colgar`, las letras quedan pintadas en la pared", malentendido = "static-lo-arregla-todo" },
+]

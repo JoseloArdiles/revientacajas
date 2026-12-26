@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.26"
+tipo = "opcion_multiple"
+titulo = "Los rótulos del aprendiz"
+nivel = "N2"
+conceptos = ["C14.4", "C14.3"]
+estado = "borrador"
+enunciado = "Un aprendiz escribe los hilos en todas las firmas, por si acaso. ¿De cuál se pueden borrar todos sin tocar nada más?"
+codigo = '''
+fn corto<'a>(uno: &'a str, otro: &'a str) -> &'a str {
+    if uno.len() < otro.len() { uno } else { otro }
+}
+
+fn inicio<'a>(rotulo: &'a str, letras: usize) -> &'a str {
+    &rotulo[..letras]
+}
+
+fn colgar<'a>(rotulo: &'a str, sitio: &str) -> &'a str {
+    println!("Se cuelga en {sitio}");
+    rotulo
+}
+
+fn main() {
+    println!("{}", corto("Cuerda", "Péndulo"));
+    println!("{}", inicio("Carillón", 4));
+    println!("{}", colgar("Esfera", "la fachada"));
+}
+'''
+libro = "10.3"
+explicacion = """
+Los hilos se escriben cuando los [[elision|sellos]] no bastan. En `inicio` solo entra un pase: `fn inicio(rotulo: &str, letras: usize) -> &str` dice lo mismo, y el
+Escribano pone el hilo. En `corto` y en `colgar` entran dos. Sin hilos, la firma ya no diría de cuál es lo que sale: artículo E0106.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sin los hilos, ¿en qué firma seguiría estando claro de quién es lo que sale?" },
+    { herramienta = "rayos_x", texto = "Cuenta los pases que entran en cada firma. Un número no es un pase.", lineas = [1, 5, 9] },
+    { herramienta = "chuleta", texto = "`fn lomo<'a>(libro: &'a str) -> &'a str` y `fn lomo(libro: &str) -> &str` son la misma firma." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cuerda
+Cari
+Se cuelga en la fachada
+Esfera
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "De `corto`"
+malentendido = "la-salida-va-atada-a-todo"
+feedback = "La salida va atada a las dos entradas, sí, pero porque está escrito. Ningún sello ata a dos."
+
+[[opcion_multiple.opciones]]
+texto = "De `inicio`"
+correcta = true
+al_acertar = "Solo entra un pase, y el segundo sello ya ata la salida a él. `letras` entra fotocopiado."
+
+[[opcion_multiple.opciones]]
+texto = "De `colgar`"
+malentendido = "el-escribano-mira-el-cuerpo"
+feedback = "Siempre sale `rotulo`, pero eso está en el cuerpo. En la firma entran dos pases, y hay que decir cuál."
+
+[[opcion_multiple.opciones]]
+texto = "De ninguna"
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "Casi todas las firmas con pases van sin hilos, y compilan. Aquí también sobran en una."
+
+[porque]
+razones = [
+    { texto = "Entra un solo pase, y lo que sale no puede ser de otro", correcta = true },
+    { texto = "En su cuerpo se ve que recorta `rotulo`", malentendido = "el-escribano-mira-el-cuerpo" },
+    { texto = "Un trozo de un texto no va atado a nadie", malentendido = "sin-hilo-escrito-no-hay-atadura" },
+]

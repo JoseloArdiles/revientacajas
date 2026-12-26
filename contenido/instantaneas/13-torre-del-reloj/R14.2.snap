@@ -1,0 +1,47 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.2-la-primera-cifra-en-una-nota.toml
+---
+{
+  "reto": "R14.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nota` does not live long enough",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0597]: `nota` does not live long enough\n --> src/main.rs:5:17\n  |\n4 |         let nota = String::from(\"empieza por 4\");\n  |             ---- binding `nota` declared here\n5 |         pista = &nota;\n  |                 ^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `nota` dropped here while still borrowed\n7 |     println!(\"{pista}\");\n  |                ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nota` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nota` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

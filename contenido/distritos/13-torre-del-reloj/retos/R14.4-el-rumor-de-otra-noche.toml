@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.4"
+tipo = "compila"
+titulo = "El rumor de otra noche"
+nivel = "N3"
+conceptos = ["C14.1", "C14.3"]
+estado = "borrador"
+enunciado = "Las mismas dos pistas, otra noche. ¿Compila este programa?"
+codigo = '''
+fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    let plano = String::from("túnel bajo el banco");
+    let elegido;
+    {
+        let rumor = String::from("ventana");
+        elegido = mas_largo(&plano, &rumor);
+    }
+    println!("{elegido}");
+}
+'''
+guion = "G14-elegir-fuera"
+libro = "10.3"
+explicacion = """
+Al ejecutar saldría `plano`, y no pasaría nada. Pero el Escribano no ejecuta: lee la firma, y según ella `elegido` puede ser cualquiera de los dos. Solo vale
+mientras estén los dos. `rumor` se va en la línea 11, y `elegido` se usa en la 12: artículo E0597. El [[anotacion-de-lifetime|hilo]] no alarga ninguna cinta, solo dice
+qué va atado a qué. Se arregla declarando `rumor` junto a `plano`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿A quién va atado `elegido`? La respuesta está en la firma, y no en el `if`." },
+    { herramienta = "rayos_x", texto = "Lee la firma y, después, mira dónde acaba la cinta de cada variable.", lineas = [1, 6, 7, 9], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `mayor(&a, &b)` ata `a` con `b`, lo que da se puede leer hasta que se vaya el primero de los dos." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 10 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Las dos entradas llevan el mismo hilo, y duran distinto"
+malentendido = "el-hilo-iguala-las-cintas"
+feedback = "Eso está permitido: `'a` no las iguala. Lo que cuenta es hasta cuándo se usa lo que sale."
+
+[[compila.motivos]]
+texto = "A la firma le falta decir cuál de los dos textos sale"
+malentendido = "el-escribano-mira-el-cuerpo"
+feedback = "Con `'a` ya dice bastante: puede ser cualquiera de los dos. La firma está bien, y el fallo está en `main`."
+
+[[compila.motivos]]
+texto = "`elegido` podría ser `rumor`, que se va en la línea 11"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+túnel bajo el banco
+'''
+malentendido = "el-escribano-sabe-lo-que-saldra"
+feedback = "Tu cuenta es buena: el más largo es `plano`, y dura hasta el final. Pero eso se sabe al ejecutar. Por la firma, también puede salir `rumor`."
+
+[[compila.salidas]]
+salida = '''
+ventana
+'''
+malentendido = "el-hilo-alarga-lo-que-ata"
+feedback = "`rumor` se va en la línea 11, lleve hilo o no: `'a` no retiene a nadie. Además, el más largo es el otro."
