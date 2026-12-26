@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.37"
+tipo = "hueco"
+titulo = "Seis vigas de cartón"
+nivel = "N1"
+conceptos = ["C15.4", "C12.1"]
+estado = "borrador"
+enunciado = "La maqueta aguanta cinco vigas. Con seis se hunde, y eso es lo que se ensaya. ¿Qué va en `expected` para que la prueba salga verde?"
+codigo = '''
+fn poner(vigas: u32) {
+    if vigas > 5 {
+        panic!("La maqueta se hunde: sobran vigas");
+    }
+}
+
+#[test]
+#[should_panic(expected = @@trozo@@)]
+fn con_seis_vigas_se_hunde() {
+    poner(6);
+}
+'''
+libro = "11.1"
+explicacion = """
+`expected` se busca **dentro** del mensaje del pánico, letra por letra. `sobran vigas` está al final, y con eso basta: no hace falta copiar el mensaje
+entero. Si no lo encuentra, la prueba sale roja aunque haya llegado la inspectora, porque podría venir por otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe la prueba que el pánico es el que esperaba, y no otro?" },
+    { herramienta = "rayos_x", texto = "Pon cada texto encima del mensaje, y compáralos letra a letra.", lineas = [3, 8] },
+    { herramienta = "chuleta", texto = "Si el mensaje es `Sin cinta: no pega`, vale `expected = \"no pega\"`. `\"falta cinta\"`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test con_seis_vigas_se_hunde - should panic ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ['"Sobran vigas"', '"sobran vigas"', '"demasiadas vigas"']
+
+[[hueco.huecos]]
+id = "trozo"
+ancho = 18
+aceptadas = [{ texto = '"sobran vigas"' }]
+
+[[hueco.huecos.incorrectas]]
+texto = '"Sobran vigas"'
+malentendido = "las-mayusculas-dan-igual"
+feedback = "Casi. Pero en el mensaje, `sobran` va con minúscula, y se compara letra por letra."
+resultado = "compila"
+salida = '''
+test con_seis_vigas_se_hunde - should panic ... FAILED
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = '"demasiadas vigas"'
+malentendido = "expected-se-entiende-por-el-sentido"
+feedback = "Quiere decir lo mismo, pero en el mensaje no está escrito así. Nadie mira el sentido: se buscan esas letras."
+resultado = "compila"
+salida = '''
+test con_seis_vigas_se_hunde - should panic ... FAILED
+'''

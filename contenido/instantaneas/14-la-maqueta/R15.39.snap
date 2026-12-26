@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.39. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.39-sacos-por-el-ventanuco.toml
+---
+{
+  "reto": "R15.39",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test uno_de_ochenta_no_cabe ... ok\ntest uno_de_veinte_cabe ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.32"
+tipo = "opcion_multiple"
+titulo = "La rueda número tres"
+nivel = "N3"
+conceptos = ["C15.4", "C07.6"]
+estado = "borrador"
+enunciado = "Esta clave tiene las ruedas 0, 1 y 2. Se ensaya que con la 3 llegue la inspectora, y la prueba sale verde. ¿Qué ha pasado dentro?"
+codigo = '''
+fn cifra(clave: &[u8], rueda: usize) -> u8 {
+    if rueda > clave.len() {
+        panic!("Esa rueda no existe");
+    }
+    clave[rueda]
+}
+
+#[test]
+#[should_panic]
+fn la_rueda_3_no_existe() {
+    cifra(&[7, 1, 9], 3);
+}
+'''
+libro = "11.1"
+explicacion = """
+3 no es mayor que 3, así que el aviso de la función no llega a darse. Se lee `clave[3]`, que no existe, y ese otro pánico pone la prueba en verde. Con
+[[should-panic|`expected = "no existe"`]] habría salido roja, y se habría visto el fallo: en la línea 2 tiene que ir `>=`. Un verde por casualidad no avisa de nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Le importa a esta prueba qué pánico llega? ¿Y cuántos sitios hay aquí donde puede haber uno?" },
+    { herramienta = "rayos_x", texto = "Cambia los nombres por números: `rueda` es 3. ¿Cuánto vale `clave.len()`? ¿Se entra en el `if`?", lineas = [2, 5, 11] },
+    { herramienta = "chuleta", texto = "En una fila de cinco sillas, las posiciones van de la 0 a la 4. Pedir la 5 es un pánico, aunque nadie haya escrito `panic!`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+se_ve = true
+salida = '''
+test la_rueda_3_no_existe - should panic ... ok
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Un pánico en la línea 3: «Esa rueda no existe»"
+malentendido = "should-panic-reconoce-el-suyo"
+feedback = "Es el que se quería ensayar. Pero haz la cuenta del `if`: 3 no es mayor que 3, y por ahí no se entra."
+
+[[opcion_multiple.opciones]]
+texto = "Un pánico en la línea 5: se lee fuera de la clave"
+correcta = true
+al_acertar = "El `if` deja pasar la 3, y `clave[3]` no existe. A la prueba le ha valido igual."
+
+[[opcion_multiple.opciones]]
+texto = "Ningún pánico: por eso ha salido verde"
+malentendido = "un-panico-siempre-sale-rojo"
+feedback = "En una prueba normal, así sería. Con `#[should_panic]` es al revés: si no llega ninguno, sale roja."
+
+[porque]
+razones = [
+    { texto = "Sin `expected`, a la prueba le vale cualquier pánico", correcta = true },
+    { texto = "La prueba reconoce el `panic!` escrito en la función", malentendido = "should-panic-reconoce-el-suyo" },
+    { texto = "El nombre de la prueba dice qué pánico se espera", malentendido = "el-nombre-hace-la-prueba" },
+]

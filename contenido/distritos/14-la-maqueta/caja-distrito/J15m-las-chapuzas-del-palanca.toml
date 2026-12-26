@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J15: la función buena y sus tres pruebas. Es el primero que se prueba con `cargo test`. Primero va el hueco, porque su número se ve
+# en los otros dos pasos; y el arreglo va el último, porque dice cómo tienen que acabar las tres pruebas.
+#
+# Quien rellena, predice y arregla no llega a ver las tres chapuzas del Palanca en marcha: cada explicación dice cuál se escaparía sin esa prueba.
+id = "J15m"
+tipo = "montaje"
+titulo = "Las chapuzas del Palanca"
+nivel = "J"
+conceptos = ["C15.8", "C15.4", "C15.2"]
+estado = "borrador"
+enunciado = "La función reparte bien: lo que se monta son sus pruebas. Verdes con ella y, con cada una de las tres chapuzas del Palanca, al menos una roja. Acaba la primera, di qué luces se encienden y arregla la última:"
+libro = "11.1"
+explicacion = """
+`con_resto` descubre la chapuza que se olvida de lo que sobra. La que cuenta un ladrón de más la pone en rojo a ella y a `exacto`. Y la que no comprueba
+el cero cae en `sin_nadie`: para igual, pero dice otra cosa. Verde no quiere decir perfecto, solo que ha pasado lo que se ha ensayado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿en qué reparto se nota cada chapuza?" },
+    { herramienta = "rayos_x", texto = "Tres casos distintos: sobra algo, no sobra nada y no hay nadie.", lineas = [14, 19, 25] },
+    { herramienta = "chuleta", texto = "Si `doble` hiciera `n + 2`, con `doble(2)` no se notaría: da 4 igual. Con `doble(5)`, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[montaje]
+de = "J15"
+programa = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), (3, 1));
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+pasos = ["R15.47", "R15.48", "R15.49"]
+invitacion = "Pon `11` donde dice `9`, y di qué prueba sale roja. Y en la versión de escritorio, escribe tú las tres: el taller las pasa con cada chapuza."

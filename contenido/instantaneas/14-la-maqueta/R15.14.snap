@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.14-una-saca-de-papel-de-periodico.toml
+---
+{
+  "reto": "R15.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test luego_entran_cinco ... FAILED\ntest primero_entran_diez ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

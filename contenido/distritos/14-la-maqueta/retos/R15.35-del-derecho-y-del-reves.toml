@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.35"
+tipo = "senalar"
+titulo = "Del derecho y del revés"
+nivel = "N3"
+conceptos = ["C15.8", "C15.3"]
+estado = "borrador"
+enunciado = "`capicua` dice si una clave se lee igual del derecho y del revés, y su prueba sale verde. El Palanca la cambia por una chapuza que solo mira si la primera cifra y la última son iguales. ¿Qué comprobación la descubre?"
+codigo = '''
+fn capicua(clave: &[u8]) -> bool {
+    for i in 0..clave.len() {
+        if clave[i] != clave[clave.len() - 1 - i] {
+            return false;
+        }
+    }
+    true
+}
+
+#[test]
+fn claves_que_se_leen_al_reves() {
+    assert!(capicua(&[3, 8, 8, 3]));
+    assert!(!capicua(&[3, 8, 5, 3]));
+    assert!(!capicua(&[3, 8, 8, 5]));
+}
+'''
+libro = "11.1"
+explicacion = """
+`[3, 8, 5, 3]` empieza y acaba igual, pero del revés es `[3, 5, 8, 3]`. La función buena dice `false`, y la chapuza, `true`: con el `!` delante, esa línea sale roja. En las otras dos
+aciertan las dos versiones. Sin la línea 13, la prueba seguiría verde con la chapuza dentro.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué clave contestarían cosas distintas la función buena y la chapuza?" },
+    { herramienta = "rayos_x", texto = "Haz de chapuza: en cada una, tapa las cifras de en medio y contesta.", lineas = [12, 13, 14] },
+    { herramienta = "chuleta", texto = "Una versión que solo mire la primera letra confunde «mesa» con «mapa», y no «mesa» con «silla»." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test claves_que_se_leen_al_reves ... ok
+'''
+
+[senalar]
+pregunta = "Toca la línea que saldría roja con la chapuza."
+lineas = [13]
+
+[porque]
+razones = [
+    { texto = "Sus dos puntas son iguales, y lo de en medio no", correcta = true },
+    { texto = "Con otra función dentro, falla la primera que se mira", malentendido = "cualquier-caso-descubre-el-fallo" },
+    { texto = "Lleva un `!`, y eso solo se cumple con la función buena", malentendido = "la-exclamacion-no-cambia-nada" },
+]

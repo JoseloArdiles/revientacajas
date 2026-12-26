@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.32-la-rueda-numero-tres.toml
+---
+{
+  "reto": "R15.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test la_rueda_3_no_existe - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

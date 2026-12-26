@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J15m: dice cómo tienen que acabar las tres pruebas. Dos de los cuatro cambios valen, como en R05.49: con la función buena, un
+# `#[should_panic]` a secas también sale verde. Lo que le falta, que es descubrir la tercera chapuza, lo dice su comentario. La primera propuesta que
+# vale es la del programa de J15m, y tiene que ir antes que la otra. Al jugar, salen barajadas.
+id = "R15.49"
+tipo = "arreglar"
+titulo = "Escrito de memoria"
+nivel = "N2"
+conceptos = ["C15.4", "C15.3"]
+etiquetas = ["prueba-propia"]
+estado = "borrador"
+enunciado = "El Palanca ha escrito de memoria lo que tiene que decir la función. Es la buena, y aun así `sin_nadie` sale roja. De estos cuatro cambios, dos la ponen en verde. ¿Con cuál te quedas?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), (3, 1));
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    @@alarma:#[should_panic(expected = "aquí no hay nadie")]@@
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+libro = "11.1"
+explicacion = """
+La tercera chapuza **no comprueba el cero**. Entonces divide entre cero, y eso también es un pánico, pero con otro mensaje: `attempt to divide by zero`. A
+`#[should_panic]` a secas le vale cualquiera, y se le escaparía. Con un trozo del aviso en [[should-panic|`expected`]], esa chapuza sale roja.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Está ese texto en el mensaje de la función, letra por letra?" },
+    { herramienta = "rayos_x", texto = "Este es el mensaje de verdad. Compáralo con el de cada propuesta. Y piensa qué diría la función sin su `if`.", lineas = [2, 3, 23] },
+    { herramienta = "chuleta", texto = "Con `panic!(\"Falta la llave\")`, vale `expected = \"la llave\"`. `expected = \"No hay llave\"`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+se_ve = true
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... FAILED
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[[arreglar.propuestas]]
+zonas = { alarma = '#[should_panic(expected = "cero ladrones")]' }
+correcta = true
+feedback = "Está en el mensaje, tal cual. Y en el de la chapuza que no comprueba el cero, no: con ella, la prueba saldría roja. `#[should_panic]` a secas también vale, pero no la descubre."
+
+[[arreglar.propuestas]]
+zonas = { alarma = "#[should_panic]" }
+correcta = true
+feedback = "Sale verde. Pero con la chapuza que no comprueba el cero también saldría verde, y se te escaparía. El otro cambio que vale dice, además, qué se espera oír."
+
+[[arreglar.propuestas]]
+zonas = { alarma = '#[should_panic(expected = "Cero ladrones")]' }
+malentendido = "las-mayusculas-dan-igual"
+feedback = "Casi. En el mensaje, `cero` va con minúscula, y se compara letra por letra."
+
+[[arreglar.propuestas]]
+zonas = { alarma = '#[should_panic(expected = "divide by zero")]' }
+malentendido = "expected-se-entiende-por-el-sentido"
+feedback = "Eso lo dice Rust cuando de verdad se divide entre cero, y la función buena para antes, con su propio aviso. Así, solo saldría verde con la chapuza."

@@ -3302,3 +3302,357 @@ id = "todo-se-presta-con-ampersand"
 concepto = "C06.1"
 descripcion = "Cree que delante de cualquier cosa que se mira hay que poner un `&`, aunque ya sea un pase."
 cuaderno = "Un `&str` ya es un pase: se usa tal cual, sin otro `&` delante."
+
+[[malentendido]]
+id = "las-pruebas-van-en-orden"
+concepto = "C15.1"
+descripcion = "Cree que las pruebas se pasan una detrás de otra, en el orden en que están escritas."
+cuaderno = "Las pruebas se pasan a la vez y acaban en cualquier orden. Ninguna espera a otra, ni usa lo que otra ha dejado."
+
+[[malentendido]]
+id = "una-prueba-roja-para-las-demas"
+concepto = "C15.1"
+descripcion = "Cree que si una prueba falla, las que van detrás ya no se pasan."
+cuaderno = "Que una prueba falle no para a las demás: `cargo test` las pasa todas y dice cómo ha acabado cada una."
+
+[[malentendido]]
+id = "una-roja-las-pone-todas-rojas"
+concepto = "C15.1"
+descripcion = "Cree que si una prueba falla, las demás salen rojas con ella."
+cuaderno = "Cada prueba enciende su propia luz. Una roja no cambia el color de las otras."
+
+[[malentendido]]
+id = "las-pruebas-son-de-expertos"
+concepto = "C15.1"
+descripcion = "Cree que las pruebas son cosa de expertos, y que al empezar no hacen falta."
+cuaderno = "Una prueba es una función de tres líneas que te revisa la cerradura. Sirve desde el primer programa."
+
+[[malentendido]]
+id = "assert-pide-una-comparacion"
+concepto = "C15.2"
+descripcion = "Cree que dentro de `assert!` tiene que haber un `==`."
+cuaderno = "`assert!` pide un `bool`, venga de donde venga: de un `<`, de un `!` o de una función que lo devuelve."
+
+[[malentendido]]
+id = "assert-ne-pide-iguales"
+concepto = "C15.2"
+descripcion = "Cree que `assert_ne!` comprueba que dos valores son iguales, como `assert_eq!`."
+cuaderno = "`assert_eq!` pide dos valores iguales (*equal*). `assert_ne!`, dos distintos (*not equal*)."
+
+[[malentendido]]
+id = "left-es-lo-obtenido"
+concepto = "C15.3"
+descripcion = "Cree que `left` es siempre lo que ha salido, y `right`, lo que se esperaba."
+cuaderno = "`left` es el primer valor de la comprobación, y `right`, el segundo. Cuál va delante lo decide quien escribe la prueba."
+
+[[malentendido]]
+id = "una-prueba-roja-acusa-al-codigo"
+concepto = "C15.3"
+descripcion = "Cree que una prueba roja quiere decir siempre que la función está mal."
+cuaderno = "Una prueba roja dice que la función y la prueba no están de acuerdo. Hay que mirar cuál de las dos se equivoca."
+
+[[malentendido]]
+id = "no-compilar-es-salir-roja"
+concepto = "C15.3"
+descripcion = "Cree que una prueba que no compila sale roja, como las que fallan."
+cuaderno = "Si las pruebas no compilan, no se pasa ninguna: no hay ni verdes ni rojas."
+
+[[malentendido]]
+id = "expected-es-el-mensaje-entero"
+concepto = "C15.4"
+descripcion = "Cree que `expected` tiene que ser el mensaje entero del pánico."
+cuaderno = "A `expected` le basta con un trozo del mensaje. Eso sí, tiene que estar igual, letra por letra."
+
+[[malentendido]]
+id = "expected-se-entiende-por-el-sentido"
+concepto = "C15.4"
+descripcion = "Cree que a `expected` le vale otra frase que diga lo mismo que el mensaje."
+cuaderno = "`expected` se busca letra por letra dentro del mensaje. Otra frase con el mismo sentido no vale."
+
+[[malentendido]]
+id = "expected-no-se-mira"
+concepto = "C15.4"
+descripcion = "Cree que con que haya un pánico basta, ponga lo que ponga en `expected`."
+cuaderno = "Hacen falta las dos cosas: que haya un pánico y que su mensaje lleve dentro el trozo de `expected`."
+
+[[malentendido]]
+id = "cargo-run-pasa-las-pruebas"
+concepto = "C15.6"
+descripcion = "Cree que `cargo run` pasa las pruebas antes de empezar."
+cuaderno = "Las pruebas las pasa `cargo test`, cuando se lo pides. `cargo run` va directo a `main`."
+
+[[malentendido]]
+id = "los-bastidores-viajan-en-el-programa"
+concepto = "C15.6"
+descripcion = "Cree que las pruebas van dentro del programa de verdad, ocupando sitio."
+cuaderno = "Con `#[cfg(test)]`, los bastidores solo se compilan para `cargo test`. En el programa de verdad no están."
+
+[[malentendido]]
+id = "las-pruebas-se-quitan-al-acabar"
+concepto = "C15.6"
+descripcion = "Cree que las pruebas hay que borrarlas cuando el programa ya funciona."
+cuaderno = "Las pruebas se quedan junto al código. Sirven para el cambio siguiente, y no van en el programa de verdad."
+
+[[malentendido]]
+id = "desde-la-calle-se-entra-en-todo"
+concepto = "C15.7"
+descripcion = "Cree que una prueba de `tests/` puede usar cualquier función de la biblioteca."
+cuaderno = "Las pruebas de `tests/` se hacen desde la calle: solo pueden usar lo que lleva `pub`."
+
+[[malentendido]]
+id = "use-super-desde-la-calle"
+concepto = "C15.7"
+descripcion = "Cree que las pruebas de `tests/` necesitan `use super::*;`, como las de `mod tests`."
+cuaderno = "Lo de `tests/` es otro programa. Trae lo que necesita con el nombre de la biblioteca: `use banco::abrir;`."
+
+[[malentendido]]
+id = "cfg-test-en-la-calle"
+concepto = "C15.7"
+descripcion = "Cree que las pruebas de `tests/` también llevan `#[cfg(test)]`."
+cuaderno = "Cargo ya sabe que en la carpeta `tests/` solo hay pruebas. `#[cfg(test)]` es para las que van junto al código."
+
+[[malentendido]]
+id = "verde-es-sin-errores"
+concepto = "C15.8"
+descripcion = "Cree que si todas las pruebas salen verdes, el programa no tiene errores."
+cuaderno = "Verde quiere decir que pasa lo que se ha probado. De lo que no se ha probado no dice nada."
+
+[[malentendido]]
+id = "probar-dos-es-probar-lo-de-en-medio"
+concepto = "C15.8"
+descripcion = "Cree que si una función acierta con dos valores, acierta con todos los que hay entre ellos."
+cuaderno = "Una prueba mira sus valores, y ninguno más. Lo que más falla es el borde, y ese se prueba aparte."
+
+[[malentendido]]
+id = "verde-dice-que-la-prueba-esta-bien"
+concepto = "C15.8"
+descripcion = "Cree que si una prueba sale verde, es que está bien escrita."
+cuaderno = "Una prueba que no comprueba nada también sale verde. Por eso conviene verla roja primero."
+
+[[malentendido]]
+id = "verde-una-vez-verde-siempre"
+concepto = "C15.8"
+descripcion = "Cree que una prueba que ya ha salido verde no hace falta volver a pasarla."
+cuaderno = "Las pruebas se guardan para pasarlas otra vez después de cada cambio. Ahí es donde más avisan."
+
+[[malentendido]]
+id = "las-pruebas-piden-main"
+concepto = "C15.1"
+descripcion = "Cree que sin `fn main` no se puede pasar ninguna prueba."
+cuaderno = "`main` hace falta para `cargo run`. `cargo test` llama por su cuenta a cada función con `#[test]`."
+
+[[malentendido]]
+id = "left-es-lo-esperado"
+concepto = "C15.3"
+descripcion = "Cree que `left` es siempre lo que se esperaba, y `right`, lo que ha salido."
+cuaderno = "`left` es el primer valor de la comprobación, y `right`, el segundo. Si delante va la llamada, `left` es lo que ha salido."
+
+[[malentendido]]
+id = "la-funcion-da-lo-que-pide-la-prueba"
+concepto = "C15.3"
+descripcion = "Cree que el número escrito en una prueba es lo que da la función, y no hace la cuenta."
+cuaderno = "Lo que pone en una prueba es lo que alguien espera. Lo que da la función hay que calcularlo."
+
+[[malentendido]]
+id = "el-fallo-esta-donde-avisa"
+concepto = "C15.3"
+descripcion = "Cree que el fallo está en la línea que señala la prueba roja."
+cuaderno = "La línea que señala una prueba roja es la que lo ha notado. El fallo puede estar antes, en la función que prueba."
+
+[[malentendido]]
+id = "una-prueba-no-devuelve-nada"
+concepto = "C15.5"
+descripcion = "Cree que una prueba no puede devolver nada, o que si devuelve algo sale roja."
+cuaderno = "Una prueba puede devolver un `Result`. Con `Ok(())` sale verde y con un `Err`, roja."
+
+[[malentendido]]
+id = "la-interrogacion-pide-main"
+concepto = "C15.5"
+descripcion = "Cree que en una prueba no se puede usar `?`, porque no hay un `main` que recoja el error."
+cuaderno = "El `?` devuelve el error a quien llamó, y a una prueba la llama `cargo test`: lo recoge y la pone en rojo."
+
+[[malentendido]]
+id = "los-bastidores-ven-la-sala"
+concepto = "C15.6"
+descripcion = "Cree que dentro de `mod tests` se conocen las funciones de fuera sin traerlas."
+cuaderno = "`mod tests` es una habitación aparte. Con `use super::*;` se trae todo lo que hay fuera."
+
+[[malentendido]]
+id = "probar-pide-pub"
+concepto = "C15.6"
+descripcion = "Cree que solo se pueden probar las funciones que llevan `pub`."
+cuaderno = "Las pruebas de `mod tests` entran también en lo privado. Solo las de la carpeta `tests/` se quedan en la calle."
+
+[[malentendido]]
+id = "las-pruebas-solo-en-mod-tests"
+concepto = "C15.6"
+descripcion = "Cree que una prueba solo vale dentro de un `mod tests`."
+cuaderno = "Una prueba vale donde esté, si lleva `#[test]`. Lo de guardarlas en `mod tests` es una costumbre, y muy buena."
+
+[[malentendido]]
+id = "assert-eq-vale-para-todo"
+concepto = "C15.9"
+descripcion = "Cree que `assert_eq!` sabe comparar y enseñar cualquier tipo, también los que haces tú."
+cuaderno = "Un tipo tuyo necesita `#[derive(Debug, PartialEq)]`: una insignia para compararse y otra para enseñarse."
+
+[[malentendido]]
+id = "el-rango-se-salta-el-primero"
+concepto = "C04.6"
+descripcion = "Cree que un rango empieza en el número siguiente al que lleva escrito."
+cuaderno = "`3..6` empieza en el 3. El que se queda fuera es el último, el 6."
+
+[[malentendido]]
+id = "lo-que-sobra-da-igual"
+concepto = "C02.4"
+descripcion = "Cree que con la parte de cada cual ya está todo el reparto, y no cuenta lo que sobra."
+cuaderno = "Una división entre enteros se parte en dos: `/` da lo que toca, y `%`, lo que sobra. Si no se mira el resto, se pierde."
+
+[[malentendido]]
+id = "las-piezas-de-una-tupla-se-cambian"
+concepto = "C02.7"
+descripcion = "Cree que dos tuplas con las mismas piezas en otro orden son iguales."
+cuaderno = "En una tupla, cada pieza tiene su sitio: `(3, 1)` y `(1, 3)` son distintas."
+
+[[malentendido]]
+id = "un-panico-siempre-sale-rojo"
+concepto = "C15.4"
+descripcion = "Cree que una prueba en la que hay un pánico sale siempre roja, aunque lleve `#[should_panic]`."
+cuaderno = "Con `#[should_panic]`, el pánico es lo que se espera: si llega, la prueba sale verde."
+
+[[malentendido]]
+id = "sin-assert-no-hay-prueba"
+concepto = "C15.4"
+descripcion = "Cree que una prueba sin `assert` no comprueba nada, o que no se cuenta."
+cuaderno = "Con `#[should_panic]`, lo que se comprueba es que haya un pánico. No hace falta ningún `assert`."
+
+[[malentendido]]
+id = "el-nombre-hace-la-prueba"
+concepto = "C15.1"
+descripcion = "Cree que una función es una prueba por cómo se llama o por lo que dice su comentario."
+cuaderno = "A `cargo test` solo le importa `#[test]`. Sin él, una función no es una prueba, se llame como se llame."
+
+[[malentendido]]
+id = "cfg-test-hace-una-prueba"
+concepto = "C15.1"
+descripcion = "Cree que `#[cfg(test)]` convierte una función en una prueba."
+cuaderno = "`#[cfg(test)]` dice cuándo se compila algo: solo para los ensayos. La que marca una prueba es `#[test]`."
+
+[[malentendido]]
+id = "una-roja-no-sale-en-la-lista"
+concepto = "C15.1"
+descripcion = "Cree que las pruebas que fallan no salen en la lista de `cargo test`."
+cuaderno = "Las que fallan también salen, con `FAILED`. Si una no está en la lista, es que no se ha pasado."
+
+[[malentendido]]
+id = "una-prueba-sigue-a-la-otra"
+concepto = "C15.1"
+descripcion = "Cree que una prueba empieza con lo que ha dejado hecho la anterior."
+cuaderno = "Cada prueba empieza de cero y prepara lo que necesita. No sabe nada de las demás."
+
+[[malentendido]]
+id = "sin-assert-no-compila"
+concepto = "C15.1"
+descripcion = "Cree que una prueba tiene que llevar un `assert` para que compile."
+cuaderno = "Una prueba sin ningún `assert` compila y sale verde siempre. Por eso no sirve."
+
+[[malentendido]]
+id = "un-false-pone-la-prueba-roja"
+concepto = "C15.1"
+descripcion = "Cree que una prueba sale roja si la función da `false`, aunque nadie lo compruebe."
+cuaderno = "Una prueba sale roja si hay un pánico. Un `false` que nadie mira no lo provoca: hace falta un `assert!`."
+
+[[malentendido]]
+id = "lo-que-se-devuelve-hay-que-guardarlo"
+concepto = "C03.3"
+descripcion = "Cree que no compila llamar a una función y no guardar lo que devuelve."
+cuaderno = "Se puede llamar a una función y no usar lo que da. Compila, y ese valor se pierde."
+
+[[malentendido]]
+id = "assert-compara-dos-valores"
+concepto = "C15.2"
+descripcion = "Cree que `assert!` compara los dos valores que se le dan."
+cuaderno = "`assert!` recibe un solo `bool`. Para comparar dos valores están `assert_eq!` y `assert_ne!`."
+
+[[malentendido]]
+id = "el-mensaje-sale-siempre"
+concepto = "C15.2"
+descripcion = "Cree que el mensaje de un `assert` se imprime cada vez que se pasa por él."
+cuaderno = "El mensaje de un `assert` solo se ve si la comprobación no se cumple."
+
+[[malentendido]]
+id = "el-mensaje-es-un-comentario"
+concepto = "C15.2"
+descripcion = "Cree que el texto del final de un `assert` es una nota para quien lee el código, y que nunca sale."
+cuaderno = "Ese texto sale en el parte cuando la prueba falla, detrás de `failed:`."
+
+[[malentendido]]
+id = "assert-eq-compara-el-mensaje"
+concepto = "C15.2"
+descripcion = "Cree que `assert_eq!` compara también el mensaje."
+cuaderno = "`assert_eq!` compara los dos primeros valores. Lo que va detrás es el mensaje para cuando falle."
+
+[[malentendido]]
+id = "no-se-lee-la-linea-del-parte"
+concepto = "C15.3"
+descripcion = "Cree que el parte solo dice qué prueba ha fallado, y no hasta dónde ha llegado."
+cuaderno = "El parte dice la línea: lo de antes se ha cumplido, y lo de después no se ha mirado."
+
+[[malentendido]]
+id = "cfg-test-trae-los-planos"
+concepto = "C15.6"
+descripcion = "Cree que `#[cfg(test)]` trae a la habitación las funciones de fuera."
+cuaderno = "`#[cfg(test)]` dice cuándo se monta la habitación. Lo de fuera lo trae `use super::*;`."
+
+[[malentendido]]
+id = "use-se-trae-a-si-mismo"
+concepto = "C15.6"
+descripcion = "Cree que lo de fuera se pide con el nombre del módulo en el que está."
+cuaderno = "Dentro de `tests`, `tests` eres tú. Lo que hay alrededor se llama `super`."
+
+[[malentendido]]
+id = "la-insignia-se-pone-en-la-prueba"
+concepto = "C15.9"
+descripcion = "Cree que las insignias para comparar las tiene que llevar la prueba."
+cuaderno = "`#[derive(Debug, PartialEq)]` va encima del tipo que se compara, no de la prueba."
+
+[[malentendido]]
+id = "para-todas-basta-la-primera"
+concepto = "C04.5"
+descripcion = "Cree que para saber si todas cumplen algo basta con mirar la primera."
+cuaderno = "Para decir «todas» hay que llegar al final. Con una que no cumpla, ya se puede decir «no»."
+
+[[malentendido]]
+id = "la-prueba-entrega-lo-probado"
+concepto = "C15.5"
+descripcion = "Cree que una prueba que devuelve un `Result` tiene que entregar el valor que ha comprobado."
+cuaderno = "Una prueba solo dice si ha ido bien. Por eso acaba en `Ok(())`: no hay nada más que entregar."
+
+[[malentendido]]
+id = "una-roja-viene-de-un-assert"
+concepto = "C15.5"
+descripcion = "Cree que una prueba solo sale roja si no se cumple un `assert`."
+cuaderno = "Una prueba también sale roja si devuelve un `Err`. Entonces el parte dice `Error:`, sin `left` ni `right`."
+
+[[malentendido]]
+id = "lo-publico-no-usa-lo-privado"
+concepto = "C15.7"
+descripcion = "Cree que una función con `pub` no puede llamar a otra que no lo lleva."
+cuaderno = "`pub` dice quién puede llamar a una función desde fuera. Por dentro, esa función usa lo que necesite, también lo privado."
+
+[[malentendido]]
+id = "should-panic-reconoce-el-suyo"
+concepto = "C15.4"
+descripcion = "Cree que `#[should_panic]` a secas distingue el pánico que se espera de cualquier otro."
+cuaderno = "A `#[should_panic]` a secas le vale cualquier pánico. Para pedir uno en concreto está `expected`."
+
+[[malentendido]]
+id = "cualquier-caso-descubre-el-fallo"
+concepto = "C15.8"
+descripcion = "Cree que si una función está mal, cualquier prueba sale roja."
+cuaderno = "Un fallo solo se nota en los casos en que cambia el resultado. En los demás, la prueba sigue verde."
+
+[[malentendido]]
+id = "se-ordena-en-rojo"
+concepto = "C15.8"
+descripcion = "Cree que se puede ordenar el código mientras hay una prueba en rojo."
+cuaderno = "Primero, el cambio justo para llegar al verde. Se ordena después, cuando las pruebas ya pueden avisar de lo que se rompa."

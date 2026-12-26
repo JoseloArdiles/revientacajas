@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.10-un-guardia-de-plomo.toml
+---
+{
+  "reto": "R15.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test los_minutos_de_la_ronda ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

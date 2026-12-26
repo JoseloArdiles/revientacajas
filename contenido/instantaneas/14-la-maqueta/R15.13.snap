@@ -1,0 +1,35 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.13-media-hora-de-cinta-adhesiva.toml
+---
+{
+  "reto": "R15.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `justo_media_hora_aguanta` is never used",
+          "linea": 10,
+          "columna": 4,
+          "texto": "warning: function `justo_media_hora_aguanta` is never used\n  --> src/lib.rs:10:4\n   |\n10 | fn justo_media_hora_aguanta() {\n   |    ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "test con_diez_minutos_aguanta ... ok\ntest con_una_hora_se_suelta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

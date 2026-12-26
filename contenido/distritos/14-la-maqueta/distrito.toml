@@ -1,12 +1,64 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 14 de la Línea 1 (canon c.1).
+# Parada 14 de la Línea 1 (canon c.1): una prueba es un ensayo en la maqueta del Banco, con su luz verde o roja. `cargo test` los
+# pasa todos a la vez, y ninguno espera a otro. Ojo: la parada es la 14, y su capítulo, el 15: llaves C15.* y retos R15.*.
 #
-# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
-# llaves o todos los distritos saben que aún falta.
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de qué es una prueba y qué dice; los bastidores, de cómo se montan; y el estreno, de qué prueba
+# hace falta. Se llega con la parada 11 hecha, sin haber pasado por el Ayuntamiento, los Gremios ni la Torre: `mod`, `pub` y las
+# insignias se explican aquí desde cero. No lleva caja blindada ni minijuego.
+#
+# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "14-la-maqueta"
 parada = 14
 nombre = "La Maqueta"
 publicado = false
+capitulos_libro = ["11.1", "11.2", "11.3"]
 capitulos_temario = [15]
+conceptos = ["C15.1", "C15.2", "C15.3", "C15.4", "C15.5", "C15.6", "C15.7", "C15.8", "C15.9"]
+plan = "plan.md"
 desbloqueo = { tras = ["11-correos-y-telegrafos"] }
+pestillo = "Primero se ensaya"
 insignia = "ensayo_general"
+
+[[cajas]]
+id = "flexo"
+nombre = "La hucha del flexo"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C15.1", nivel = "N1", variantes = ["R15.7", "R15.8", "R15.9"] },
+    { concepto = "C15.2", nivel = "N1", variantes = ["R15.10", "R15.11", "R15.12"] },
+    { concepto = "C15.1", nivel = "N2", variantes = ["R15.13", "R15.14", "R15.15"] },
+    { concepto = "C15.3", nivel = "N2", variantes = ["R15.1", "R15.16", "R15.17"] },
+]
+
+[[cajas]]
+id = "bastidores"
+nombre = "La caja de los bastidores"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C15.6", nivel = "N1", variantes = ["R15.18", "R15.19", "R15.20"] },
+    { concepto = "C15.9", nivel = "N2", variantes = ["R15.2", "R15.21", "R15.22"] },
+    { concepto = "C15.6", nivel = "N2", variantes = ["R15.5", "R15.23", "R15.24"] },
+    { concepto = "C15.3", nivel = "N3", variantes = ["R15.4", "R15.25", "R15.26"] },
+]
+
+[[cajas]]
+id = "estreno"
+nombre = "La caja del estreno"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C15.5", nivel = "N2", variantes = ["R15.6", "R15.27", "R15.28"] },
+    { concepto = "C15.7", nivel = "N2", variantes = ["R15.29", "R15.30", "R15.31"] },
+    { concepto = "C15.4", nivel = "N3", variantes = ["R15.3", "R15.32", "R15.33"] },
+    { concepto = "C15.8", nivel = "N3", variantes = ["R15.34", "R15.35", "R15.36"] },
+]
+
+[caja_del_distrito]
+montaje = "J15m"
+reto = "J15"

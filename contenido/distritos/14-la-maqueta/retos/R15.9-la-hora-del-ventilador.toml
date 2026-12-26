@@ -1,0 +1,41 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.9"
+tipo = "ordenar"
+titulo = "La hora del ventilador"
+nivel = "N1"
+conceptos = ["C15.1", "C15.2"]
+estado = "borrador"
+enunciado = "El ventilador se para diez minutos después de cada hora en punto. Ordena las líneas para montar su ensayo:"
+codigo = '''
+fn se_para(minuto: u32) -> bool {
+    minuto == 10
+}
+
+#[test]
+fn a_y_diez_se_para() {
+    let parado = se_para(10);
+    assert!(parado);
+}
+'''
+libro = "11.1"
+etiquetas = ["prueba-propia"]
+explicacion = """
+`#[test]` va justo encima de la función a la que marca. Dentro, un ensayo tiene siempre los mismos pasos: se prepara lo que hace falta, se llama a la función y se
+comprueba lo que ha dado. La comprobación va la última, porque antes no hay nada que mirar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿A quién marca `#[test]`? ¿Y qué hace falta tener antes de comprobar nada?" },
+    { herramienta = "rayos_x", texto = "`se_para` ya está escrita. Lo que falta es quien la llama y mira lo que da.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Primero `#[test]`, luego `fn nombre() {`, dentro una llamada y un `assert!`, y al final `}`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test a_y_diez_se_para ... ok
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 9]
+exhaustivo = true

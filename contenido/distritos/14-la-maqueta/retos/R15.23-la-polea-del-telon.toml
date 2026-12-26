@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.23"
+tipo = "senalar"
+titulo = "La polea del telón"
+nivel = "N2"
+conceptos = ["C15.6"]
+estado = "borrador"
+enunciado = "El telón de la maqueta sube y baja con una polea. Al pasar `cargo test`, el Escribano no deja pasar una línea:"
+codigo = '''
+fn subir(altura: u32) -> u32 {
+    altura + 2
+}
+
+fn bajar(altura: u32) -> u32 {
+    altura - 2
+}
+
+#[cfg(test)]
+mod tests {
+    use super::subir;
+
+    #[test]
+    fn sube_y_baja() {
+        let arriba = subir(4);
+        assert_eq!(arriba, 6);
+        assert_eq!(bajar(arriba), 4);
+    }
+}
+'''
+libro = "11.3"
+explicacion = """
+`use super::subir;` baja un solo plano, el de `subir`. Dentro de `tests`, `bajar` sigue sin conocerse: artículo E0425. Se arregla con `use super::{bajar, subir};`, que trae los dos, o
+con `use super::*;`, que trae todos. Que `bajar` no lleve `pub` da igual: lo que falta es traerla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas funciones de fuera usa la prueba? ¿Y cuántas se han traído?" },
+    { herramienta = "rayos_x", texto = "Esta línea no acaba en `*`.", lineas = [11] },
+    { herramienta = "chuleta", texto = "Con `use super::abrir;` se conoce `abrir`, y nada más. Para dos: `use super::{abrir, cerrar};`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+pruebas = "lista"
+errores = [{ codigo = "E0425", linea = 17 }]
+
+[senalar]
+pregunta = "Toca la línea que señala el Escribano."
+lineas = [17]
+
+[porque]
+razones = [
+    { texto = "Ahí se usa una función que nadie ha traído", correcta = true },
+    { texto = "`bajar` no lleva `pub`, y no se puede probar", malentendido = "probar-pide-pub" },
+    { texto = "`arriba` ya se ha usado en la línea de antes", malentendido = "los-numeros-se-mueven" },
+]

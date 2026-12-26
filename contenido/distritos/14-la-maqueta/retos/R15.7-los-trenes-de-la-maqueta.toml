@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.7"
+tipo = "predecir_salida"
+titulo = "Los trenes de la maqueta"
+nivel = "N1"
+conceptos = ["C15.1"]
+estado = "borrador"
+enunciado = "Cada tren de juguete lleva cuatro vagones, y hay tres pruebas. ¿Qué dice `cargo test`?"
+codigo = '''
+fn vagones(trenes: u32) -> u32 {
+    trenes * 4
+}
+
+#[test]
+fn con_dos_trenes() {
+    assert_eq!(vagones(2), 8);
+}
+
+#[test]
+fn con_tres_trenes() {
+    assert_eq!(vagones(3), 14);
+}
+
+#[test]
+fn sin_trenes() {
+    assert_eq!(vagones(0), 0);
+}
+'''
+libro = "11.1"
+explicacion = """
+Tres por cuatro son 12, y la prueba de en medio espera 14: sale roja. A las otras dos no les afecta. [[cargo-test|`cargo test`]] pasa todos los ensayos, y
+cada uno enciende su luz. Así, con una sola orden se ve todo lo que falla, y no solo lo primero.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Le importa a una [[prueba]] lo que les pase a las demás?" },
+    { herramienta = "rayos_x", texto = "Haz las tres cuentas, y compara cada una con el número que espera su prueba.", lineas = [2, 7, 12, 17] },
+    { herramienta = "chuleta", texto = "Si hay cuatro pruebas y solo falla la primera, salen cuatro líneas: una con `FAILED` y tres con `ok`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test con_dos_trenes ... ok
+test con_tres_trenes ... FAILED
+test sin_trenes ... ok
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+test con_dos_trenes ... ok
+test con_tres_trenes ... FAILED
+'''
+malentendido = "una-prueba-roja-para-las-demas"
+feedback = "Tendría sentido si fueran una detrás de otra. Pero ninguna espera a las demás: se pasan las tres."
+
+[[predecir_salida.candidatas]]
+salida = '''
+test con_dos_trenes ... FAILED
+test con_tres_trenes ... FAILED
+test sin_trenes ... FAILED
+'''
+malentendido = "una-roja-las-pone-todas-rojas"
+feedback = "El conjunto sí falla, y al final se dice. Pero cada prueba tiene su propia luz, y dos de las cuentas salen bien."
+
+[porque]
+razones = [
+    { texto = "`cargo test` se para en la primera que falla", malentendido = "una-prueba-roja-para-las-demas" },
+    { texto = "Si falla una, la función está mal, y fallan todas", malentendido = "una-roja-las-pone-todas-rojas" },
+    { texto = "Cada prueba va por su cuenta y enciende su propia luz", correcta = true },
+]

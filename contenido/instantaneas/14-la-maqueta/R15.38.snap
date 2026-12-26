@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.38. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.38-tres-sacas-de-billetes.toml
+---
+{
+  "reto": "R15.38",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `contar` is private",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error[E0603]: function `contar` is private\n --> tests/sacas.rs:1:12\n  |\n1 | use banco::contar;\n  |            ^^^^^^ private function\n  |\nnote: the function `contar` is defined here\n --> src/lib.rs:5:1\n  |\n5 | fn contar(sacas: u32) -> u32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `contar` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

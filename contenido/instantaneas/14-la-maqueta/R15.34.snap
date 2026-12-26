@@ -1,0 +1,59 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.34. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.34-dos-pilas-por-timbre.toml
+---
+{
+  "reto": "R15.34",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta caso=0",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta caso=2",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas caso=0",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas caso=2",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas caso=3",
+      "compila": true,
+      "salida": "test aqui_se_nota_la_chapuza ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1236,3 +1236,102 @@ metafora = "pintado en la pared"
 definicion = "Lo que está durante todo el programa, como los textos literales. El tipo de un literal es `&'static str`."
 libro = "10.3"
 distrito = "13-torre-del-reloj"
+
+[[termino]]
+id = "prueba"
+termino = "prueba"
+original = "test"
+metafora = "un ensayo en la maqueta"
+definicion = "Una función con `#[test]` encima que comprueba si otra hace lo que debe. Si llega al final sin entrar en pánico, pasa."
+libro = "11.1"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "cargo-test"
+termino = "`cargo test`"
+original = "cargo test"
+metafora = "pasar los ensayos"
+definicion = "Compila el programa con sus pruebas, las pasa todas a la vez y dice cuáles van bien (`ok`) y cuáles fallan (`FAILED`)."
+libro = "11.2"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "asercion"
+termino = "aserción"
+original = "assertion"
+metafora = "lo que mira el ensayo"
+definicion = "`assert!`, `assert_eq!` o `assert_ne!`: dice qué tiene que cumplirse. Si no se cumple, hay un pánico y la prueba falla."
+libro = "11.1"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "left-y-right"
+termino = "`left` y `right`"
+original = "left, right"
+metafora = "las dos columnas del parte"
+definicion = "El primer valor y el segundo de un `assert_eq!`, en el orden en que están escritos. No dicen cuál es el bueno."
+libro = "11.1"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "should-panic"
+termino = "`#[should_panic]`"
+original = "should_panic"
+metafora = "la alarma que tiene que sonar"
+definicion = "Encima de una prueba: pasa si hay un pánico. Con `expected`, el mensaje tiene que llevar dentro ese trozo."
+libro = "11.1"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "mod-tests"
+termino = "`mod tests`"
+original = "tests module"
+metafora = "los bastidores"
+definicion = "El módulo en el que se guardan las pruebas, al final del mismo `.rs`. Se llama así por costumbre."
+libro = "11.3"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "cfg-test"
+termino = "`#[cfg(test)]`"
+original = "conditional compilation"
+metafora = "solo se monta para los ensayos"
+definicion = "Lo que lo lleva encima solo se compila con `cargo test`. En el programa de verdad no está."
+libro = "11.3"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "prueba-unitaria"
+termino = "prueba unitaria"
+original = "unit test"
+metafora = "un ensayo por dentro"
+definicion = "La que comprueba una pieza suelta. Va en `mod tests`, junto al código, y puede usar también lo privado."
+libro = "11.3"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "prueba-de-integracion"
+termino = "prueba de integración"
+original = "integration test"
+metafora = "un ensayo desde la calle"
+definicion = "La que usa tu biblioteca como lo haría otro programa. Va en la carpeta `tests/`, y solo puede usar lo que lleva `pub`."
+libro = "11.3"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "tdd"
+termino = "TDD"
+original = "test-driven development"
+metafora = "rojo, verde, mejorar"
+definicion = "Escribir primero la prueba, verla roja, ponerla verde con lo justo y mejorar después el código sin que deje de estarlo."
+libro = "11.1"
+distrito = "14-la-maqueta"
+
+[[termino]]
+id = "refactorizar"
+termino = "refactorizar"
+original = "refactor"
+metafora = "ordenar sin cambiar nada"
+definicion = "Mejorar cómo está escrito un código sin cambiar lo que hace. Las pruebas avisan si algo se ha roto."
+libro = "11.1"
+distrito = "14-la-maqueta"

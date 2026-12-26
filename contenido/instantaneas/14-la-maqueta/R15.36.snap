@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.36-cinco-minutos-por-guardia.toml
+---
+{
+  "reto": "R15.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_tres_guardias ... ok\ntest sin_guardias_no_se_espera ... FAILED\n\n---- sin_guardias_no_se_espera stdout ----\npanicked at src/lib.rs:18:5:\nassertion `left == right` failed\n  left: 1\n right: 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

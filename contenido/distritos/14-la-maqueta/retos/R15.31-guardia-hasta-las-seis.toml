@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.31"
+tipo = "senalar"
+titulo = "Guardia hasta las seis"
+nivel = "N2"
+conceptos = ["C15.7", "C15.6"]
+estado = "borrador"
+enunciado = "El Jefe ha llevado tres pruebas a `tests/`, y todas llaman a la biblioteca `banco`. Una no se puede hacer desde la calle, y el Escribano no la deja pasar:"
+codigo = '''
+#[test]
+fn a_las_dos_vigilan() {
+    assert!(banco::vigilan(2));
+}
+
+#[test]
+fn dos_guardias_seis_horas() {
+    assert_eq!(banco::horas(2), 6);
+}
+
+#[test]
+fn a_las_ocho_no_vigilan() {
+    assert!(!banco::vigilan(8));
+}
+'''
+libro = "11.3"
+explicacion = """
+`vigilan` lleva [[pub|`pub`]], y a `horas` le falta: artículo E0603. No hace falta ponérselo solo para probarla. Esa prueba se guarda en [[mod-tests|los bastidores]] de la biblioteca, que entran
+por todas partes, y las otras dos se quedan en `tests/`. Desde la calle se prueba lo que se ofrece, y desde dentro, también las piezas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué funciones atienden al público?" },
+    { herramienta = "rayos_x", texto = "Busca en `src/lib.rs` cada función a la que se llama aquí, y mira cómo empieza.", lineas = [3, 8, 13] },
+    { herramienta = "chuleta", texto = "`banco::abrir(3)`, con el camino entero, hace lo mismo que `use banco::abrir;` y luego `abrir(3)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+pruebas = "lista"
+ruta = "tests/guardia.rs"
+errores = [{ codigo = "E0603", linea = 8 }]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "banco"
+contenido = '''
+pub fn vigilan(hora: u32) -> bool {
+    hora < horas(2)
+}
+
+fn horas(guardias: u32) -> u32 {
+    guardias * 3
+}
+'''
+
+[senalar]
+pregunta = "Toca la línea que habría que llevarse a `mod tests`."
+lineas = [8]
+
+[porque]
+razones = [
+    { texto = "Es la única con `assert_eq!`, y esa va en los bastidores", malentendido = "las-pruebas-solo-en-mod-tests" },
+    { texto = "`horas` no lleva `pub`: solo se llega a ella desde dentro", correcta = true },
+    { texto = "Falta un `use banco::horas;` en la primera línea", malentendido = "sin-use-no-se-llega" },
+]

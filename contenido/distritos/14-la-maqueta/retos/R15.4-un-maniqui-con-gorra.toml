@@ -1,0 +1,125 @@
+#:schema ../../../esquema/reto.schema.json
+# También se puede arreglar en la línea 4, con `i != j`: por eso las dos cuentan como culpables.
+id = "R15.4"
+tipo = "encontrar_bug"
+titulo = "Un maniquí con gorra"
+nivel = "N3"
+conceptos = ["C15.3", "C04.6"]
+estado = "borrador"
+enunciado = "El maniquí de la puerta no deja pasar claves con cifras repetidas. En `[1, 2, 3]` no hay ninguna, y su prueba sale roja. Toca la línea culpable y arréglala:"
+codigo = '''
+fn digitos_distintos(codigo: &[u8]) -> bool {
+    for i in 0..codigo.len() {
+        for j in 0..codigo.len() {
+            if codigo[i] == codigo[j] {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn codigo_sin_repetidos() {
+        assert!(digitos_distintos(&[1, 2, 3]));
+    }
+
+    #[test]
+    fn codigo_con_repetidos() {
+        assert!(!digitos_distintos(&[1, 2, 1]));
+    }
+}
+'''
+guion = "G15-el-vigilante"
+libro = "11.1"
+explicacion = """
+Con `i` y `j` a 0, la primera cifra se compara con ella misma, y siempre es igual: para esta función, todas las claves tienen repetidas. Si `j` empieza en
+`i + 1`, cada una se compara solo con las de detrás. Pedir `i != j` en la línea 4 también vale. Y fíjate en la otra prueba: salía verde con la función mal
+hecha. Hacen falta casos que den `true` y casos que den `false`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué clave falla? Prueba a mano la primera vuelta, con `i = 0` y `j = 0`." },
+    { herramienta = "rayos_x", texto = "El fallo está en la función, y no en las pruebas. ¿Qué dos cifras se comparan primero?", lineas = [2, 3, 4], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto: cuántas parejas se pueden formar con `n` ladrones.", codigo = '''
+fn parejas(n: usize) -> usize {
+    let mut total = 0;
+    for i in 0..n {
+        // Nadie se empareja consigo mismo.
+        for _j in (i + 1)..n {
+            total += 1;
+        }
+    }
+    total
+}
+
+#[test]
+fn tres_ladrones_forman_tres_parejas() {
+    assert_eq!(parejas(3), 3);
+}
+''', salida = '''
+test tres_ladrones_forman_tres_parejas ... ok
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+salida = '''
+test tests::codigo_con_repetidos ... ok
+test tests::codigo_sin_repetidos ... FAILED
+
+---- tests::codigo_sin_repetidos stdout ----
+panicked at src/lib.rs:18:9:
+assertion failed: digitos_distintos(&[1, 2, 3])
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+test tests::codigo_con_repetidos ... ok
+test tests::codigo_sin_repetidos ... ok
+'''
+lineas_culpables = [3, 4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 3, texto = "        for j in (i + 1)..codigo.len() {" },
+    { linea = 3, texto = "        for j in i + 1..codigo.len() {" },
+    { linea = 3, texto = "        for j in 0..i {", nota = "También vale: así se compara con las de delante." },
+    { linea = 4, texto = "            if i != j && codigo[i] == codigo[j] {" },
+    { linea = 4, texto = "            if j != i && codigo[i] == codigo[j] {" },
+    { linea = 4, texto = "            if codigo[i] == codigo[j] && i != j {" },
+    { linea = 4, texto = "            if codigo[i] == codigo[j] && j != i {" },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "        for j in i..codigo.len() {"
+malentendido = "el-rango-se-salta-el-primero"
+feedback = "Vas bien: solo hay que mirar hacia delante. Pero `i..` empieza en la propia `i`, y se vuelve a comparar con ella misma."
+resultado = "compila"
+salida = '''
+test tests::codigo_con_repetidos ... ok
+test tests::codigo_sin_repetidos ... FAILED
+
+---- tests::codigo_sin_repetidos stdout ----
+panicked at src/lib.rs:18:9:
+assertion failed: digitos_distintos(&[1, 2, 3])
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 18
+malentendido = "el-fallo-esta-donde-avisa"
+feedback = "La prueba solo avisa, y lleva razón: en `[1, 2, 3]` no hay repetidas. El fallo está en la función que prueba."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 5
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Devuelve `false` porque la comparación de arriba se cumple cuando no debería. ¿Cuánto valen `i` y `j` la primera vez?"
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "el-rango-incluye-el-final"
+feedback = "El de fuera está bien: pasa por todas las cifras, y no se sale de la clave."

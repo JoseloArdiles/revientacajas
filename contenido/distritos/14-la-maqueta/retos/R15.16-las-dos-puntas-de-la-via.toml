@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.16"
+tipo = "opcion_multiple"
+titulo = "Las dos puntas de la vía"
+nivel = "N2"
+conceptos = ["C15.3", "C15.2"]
+estado = "borrador"
+enunciado = "El tren de juguete para en las dos puntas de la vía y donde se juntan dos tramos: con tres tramos, cuatro paradas. ¿Qué hay que cambiar?"
+codigo = '''
+fn paradas(tramos: u32) -> u32 {
+    tramos
+}
+
+#[test]
+fn con_tres_tramos() {
+    assert_eq!(4, paradas(3));
+}
+'''
+libro = "11.1"
+explicacion = """
+El parte señala la línea 7, que es donde se ha visto. Pero lo que dice la prueba es verdad: tres tramos, cuatro paradas. Quien se equivoca es la función, que olvida una
+punta. Aquí [[left-y-right|`left`]] es lo que se esperaba, porque el 4 va escrito delante.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién lleva razón, según el enunciado: el número que pide la prueba o el que da la función?" },
+    { herramienta = "rayos_x", texto = "`left` es el primer valor de la línea 7, y `right`, el segundo. ¿De dónde sale cada uno?", lineas = [2, 7] },
+    { herramienta = "chuleta", texto = "Si `doble(5)` da 7 y la prueba pide 10, se arregla `doble`: la prueba dice la verdad." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+se_ve = true
+salida = '''
+test con_tres_tramos ... FAILED
+
+---- con_tres_tramos stdout ----
+panicked at src/lib.rs:7:5:
+assertion `left == right` failed
+  left: 4
+ right: 3
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "La función: `tramos + 1`"
+correcta = true
+al_acertar = "La línea 2 olvida la última punta."
+
+[[opcion_multiple.opciones]]
+texto = "La prueba: pedir 3, en vez de 4"
+malentendido = "el-fallo-esta-donde-avisa"
+feedback = "Se pondría verde, y el tren se saltaría una parada. El 4 sale de contar en la vía, y está bien."
+
+[[opcion_multiple.opciones]]
+texto = "La prueba: `paradas(3)` va delante"
+malentendido = "left-es-lo-obtenido"
+feedback = "Si les das la vuelta, `left` será 3, y `right`, 4. Seguirán siendo distintos, y la prueba, roja."
+
+[porque]
+razones = [
+    { texto = "Cuando un ensayo sale rojo, siempre falla la función", malentendido = "una-prueba-roja-acusa-al-codigo" },
+    { texto = "El parte señala la línea 7, y ahí está el fallo", malentendido = "el-fallo-esta-donde-avisa" },
+    { texto = "Con tres tramos hay cuatro paradas, y la función da 3", correcta = true },
+]

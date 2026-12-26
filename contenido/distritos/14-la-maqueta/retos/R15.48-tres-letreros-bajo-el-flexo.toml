@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J15m. Se elige entre listas, y no se escriben: son tres líneas largas. Lo que sale lo dice también R15.49, que va detrás.
+id = "R15.48"
+tipo = "predecir_salida"
+titulo = "Tres letreros bajo el flexo"
+nivel = "N2"
+conceptos = ["C15.4", "C15.1"]
+estado = "borrador"
+enunciado = "Ya están las tres pruebas, y la función es la buena. ¿Qué dice `cargo test`?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), (3, 1));
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+libro = "11.1"
+explicacion = """
+En `sin_nadie` hay un pánico, y es el que se esperaba: verde, como las otras dos. Y si alguien cambia la función, avisan. Con la segunda chapuza, la que
+**cuenta un ladrón de más**, `con_resto` y `exacto` saldrían rojas: diez entre cuatro ya no son tres. Sin ellas, se escaparía.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las tres pruebas acaba en pánico. ¿Lo estaba esperando alguien?" },
+    { herramienta = "rayos_x", texto = "Sigue la llamada de `sin_nadie`, y compara el mensaje que encuentra con lo que lleva encima.", lineas = [2, 3, 23, 25] },
+    { herramienta = "chuleta", texto = "`#[should_panic]` le da la vuelta a la luz: si la función no entra en pánico, esa prueba sale roja." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... FAILED
+'''
+malentendido = "un-panico-siempre-sale-rojo"
+feedback = "Pánico hay, sí. Pero esa prueba lo estaba esperando, y el mensaje lleva dentro «cero ladrones»."
+
+[[predecir_salida.candidatas]]
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+'''
+malentendido = "sin-assert-no-hay-prueba"
+feedback = "No lleva ningún `assert`, es verdad. Lo que comprueba está encima: que haya un pánico, y con ese mensaje. Es una prueba como las demás."
+
+[porque]
+razones = [
+    { texto = "`sin_nadie` espera un pánico, y ha llegado justo ese", correcta = true },
+    { texto = "Un pánico dentro de una prueba la pone siempre en rojo", malentendido = "un-panico-siempre-sale-rojo" },
+    { texto = "Una prueba sin `assert` no comprueba nada, y no sale", malentendido = "sin-assert-no-hay-prueba" },
+]

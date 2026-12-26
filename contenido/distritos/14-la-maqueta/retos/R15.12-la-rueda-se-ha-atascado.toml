@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.12"
+tipo = "opcion_multiple"
+titulo = "La rueda se ha atascado"
+nivel = "N1"
+conceptos = ["C15.2", "C15.3"]
+estado = "borrador"
+enunciado = "Al final de la línea 7 hay un texto entre comillas. ¿Cuándo se lee?"
+codigo = '''
+fn vueltas(ruedas: u32) -> u32 {
+    ruedas * 2 + 1
+}
+
+#[test]
+fn con_una_rueda() {
+    assert_eq!(vueltas(1), 3, "la rueda se ha atascado");
+}
+'''
+libro = "11.1"
+explicacion = """
+Detrás de los valores cabe un mensaje propio. Aquí `vueltas(1)` da 3, que es lo que se pide, así que no hay nada que contar: en la lista solo sale `ok`. Si un
+día alguien estropea la función, el parte dirá `assertion ... failed: la rueda se ha atascado`, y se sabrá qué buscar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién necesita ese texto: alguien que ve una luz verde o alguien que ve una roja?" },
+    { herramienta = "rayos_x", texto = "Son tres cosas separadas por comas. Las dos primeras se comparan.", lineas = [7] },
+    { herramienta = "chuleta", texto = "`assert!(quedan > 0, \"no quedan llaves\")` se calla mientras quede alguna." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test con_una_rueda ... ok
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Cada vez que se pasa la prueba"
+malentendido = "el-mensaje-sale-siempre"
+feedback = "No es un `println!`. Si la comprobación se cumple, `assert_eq!` no dice nada."
+
+[[opcion_multiple.opciones]]
+texto = "Nunca: es como un comentario"
+malentendido = "el-mensaje-es-un-comentario"
+feedback = "Un comentario lleva `//`, y Rust se lo salta. Este texto se lo has dado a `assert_eq!`, y lo usa cuando hace falta."
+
+[[opcion_multiple.opciones]]
+texto = "Solo si `vueltas(1)` no da 3"
+correcta = true
+al_acertar = "Va dentro del parte de la inspectora, detrás de `failed:`."
+
+[porque]
+razones = [
+    { texto = "Explica el fallo, y sin fallo no hay nada que explicar", correcta = true },
+    { texto = "`assert_eq!` compara las tres cosas, y el texto también cuenta", malentendido = "assert-eq-compara-el-mensaje" },
+    { texto = "Lo que va entre comillas siempre acaba en la pantalla", malentendido = "el-mensaje-sale-siempre" },
+]

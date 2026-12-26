@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.17"
+tipo = "senalar"
+titulo = "Ida y vuelta por la madera"
+nivel = "N2"
+conceptos = ["C15.3"]
+estado = "borrador"
+enunciado = "Por el pasillo de madera, a la ida se dan dos pasos de más, y a la vuelta se quitan. Con 5 a la ida, a la vuelta tienen que quedar 5 otra vez:"
+codigo = '''
+fn ida(pasos: u32) -> u32 {
+    pasos + 2
+}
+
+fn vuelta(pasos: u32) -> u32 {
+    pasos * 2
+}
+
+#[test]
+fn se_vuelve_al_principio() {
+    let camino = ida(5);
+    assert_eq!(camino, 7);
+    assert_eq!(vuelta(camino), 5);
+}
+'''
+libro = "11.1"
+explicacion = """
+El parte dice `13:5`: la línea 13. La 12, entonces, se ha cumplido, y `ida` está bien. `left` es 14, lo que da `vuelta(7)`: 7 por 2. En la línea 6 había que quitar dos
+pasos, `pasos - 2`, y se multiplican. El parte dice dónde se ha visto, y desde ahí se busca de dónde viene.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué línea dice el parte que ha fallado? ¿Y qué función se llama ahí?" },
+    { herramienta = "rayos_x", texto = "La 12 se ha cumplido. En la 13, `left` es lo que da `vuelta(7)`.", lineas = [12, 13] },
+    { herramienta = "chuleta", texto = "`src/lib.rs:20:9` quiere decir línea 20, columna 9." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+se_ve = true
+salida = '''
+test se_vuelve_al_principio ... FAILED
+
+---- se_vuelve_al_principio stdout ----
+panicked at src/lib.rs:13:5:
+assertion `left == right` failed
+  left: 14
+ right: 5
+'''
+
+[senalar]
+pregunta = "Toca la línea que hay que arreglar."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "`vuelta(7)` tendría que dar 5, y da 14", correcta = true },
+    { texto = "La línea 13 espera un 5, y tendría que esperar un 14", malentendido = "la-funcion-da-lo-que-pide-la-prueba" },
+    { texto = "`ida` y `vuelta` se llaman en el orden equivocado", malentendido = "no-se-lee-la-linea-del-parte" },
+]

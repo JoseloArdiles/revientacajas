@@ -1,0 +1,85 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.50-dos-metros-de-palanca.toml
+---
+{
+  "reto": "R15.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test la_palanca_va_en_la_furgoneta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta pregunta=palanca",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/lib.rs:8:5\n  |\n8 |     assert!(palanca);\n  |     ^^^^^^^^^^^^^^^^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pregunta=!cabe(palanca)",
+      "compila": true,
+      "salida": "test la_palanca_va_en_la_furgoneta ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pregunta=palanca",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/lib.rs:8:5\n  |\n8 |     assert!(palanca);\n  |     ^^^^^^^^^^^^^^^^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pregunta=cabe(palanca)",
+      "compila": true,
+      "salida": "test la_palanca_va_en_la_furgoneta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pregunta=!cabe(palanca)",
+      "compila": true,
+      "salida": "test la_palanca_va_en_la_furgoneta ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

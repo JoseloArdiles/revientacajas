@@ -1,0 +1,43 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.33-la-novena-puerta.toml
+---
+{
+  "reto": "R15.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test la_9_no_tiene_llave - should panic ... FAILED\n\n---- la_9_no_tiene_llave stdout ----\nnote: test did not panic as expected at src/lib.rs:10:4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta mira=assert!(llave(9).is_ok());",
+      "compila": true,
+      "salida": "test la_9_no_tiene_llave - should panic ... FAILED\n\n---- la_9_no_tiene_llave stdout ----\npanicked at src/lib.rs:11:5:\nassertion failed: llave(9).is_ok()\nnote: panic did not contain expected string\n      panic message: \"assertion failed: llave(9).is_ok()\"\n expected substring: \"no tiene llave\"\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta trozo=\"esa no tiene llave\"",
+      "compila": true,
+      "salida": "test la_9_no_tiene_llave - should panic ... FAILED\n\n---- la_9_no_tiene_llave stdout ----\nnote: test did not panic as expected at src/lib.rs:10:4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta mira=llave(9).unwrap();",
+      "compila": true,
+      "salida": "test la_9_no_tiene_llave - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

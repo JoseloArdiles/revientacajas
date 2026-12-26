@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.25"
+tipo = "arreglar"
+titulo = "Todas las puertas de cartón"
+nivel = "N3"
+conceptos = ["C15.3", "C03.6"]
+estado = "borrador"
+enunciado = "`cerradas` tiene que decir si están cerradas **todas** las puertas. Lee lo que dice `cargo test`. ¿Qué cambio pone las dos pruebas en verde?"
+codigo = '''
+fn cerradas(puertas: &[bool]) -> bool {
+    for cerrada in puertas {
+        if @@si:*cerrada@@ {
+            return @@corta:true@@;
+        }
+    }
+    @@fin:false@@
+}
+
+#[test]
+fn con_una_abierta() {
+    assert!(!cerradas(&[true, false]));
+}
+
+#[test]
+fn con_las_dos_cerradas() {
+    assert!(cerradas(&[true, true]));
+}
+'''
+libro = "11.1"
+explicacion = """
+`assert!` no enseña `left` ni `right`: repite lo que no se ha cumplido. Con una puerta abierta, la función dice que están todas cerradas. Se fía de la primera, y el `return` no
+la deja mirar la segunda. Para decir «todas» hay que llegar al final. Lo que sí se puede decir enseguida es «no»: basta con una abierta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En `[true, false]`, ¿cuántas puertas llega a mirar la función?" },
+    { herramienta = "rayos_x", texto = "¿Cuándo se puede contestar sin mirar las demás: con una cerrada o con una abierta?", lineas = [3, 4, 7] },
+    { herramienta = "chuleta", texto = "Para saber si todos duermen: con el primero que esté despierto, «no». Si se acaba la ronda, «sí»." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+se_ve = true
+salida = '''
+test con_las_dos_cerradas ... ok
+test con_una_abierta ... FAILED
+
+---- con_una_abierta stdout ----
+panicked at src/lib.rs:12:5:
+assertion failed: !cerradas(&[true, false])
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+test con_las_dos_cerradas ... ok
+test con_una_abierta ... ok
+'''
+
+[[arreglar.propuestas]]
+zonas = { si = "*cerrada", corta = "false", fin = "true" }
+malentendido = "para-todas-basta-la-primera"
+feedback = "Ahora dice «no» en cuanto ve una cerrada. La prueba que estaba roja se pone verde, y la otra, roja."
+
+[[arreglar.propuestas]]
+zonas = { si = "!*cerrada", corta = "false", fin = "true" }
+correcta = true
+feedback = "Con la primera abierta contesta que no, y solo dice que sí cuando las ha mirado todas."
+
+[[arreglar.propuestas]]
+zonas = { si = "!*cerrada", corta = "true", fin = "false" }
+malentendido = "para-todas-basta-la-primera"
+feedback = "Busca la abierta, y ahí vas bien. Pero cuando la encuentra dice que están todas cerradas."

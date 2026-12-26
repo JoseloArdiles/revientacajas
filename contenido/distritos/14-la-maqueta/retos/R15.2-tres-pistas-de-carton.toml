@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.2"
+tipo = "compila"
+titulo = "Tres pistas de cartón"
+nivel = "N2"
+conceptos = ["C15.9"]
+estado = "borrador"
+enunciado = "Por cada cifra que se prueba, la maqueta levanta una de tres pistas de cartón. ¿Compila este programa con `cargo test`?"
+codigo = '''
+enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+fn pista(secreto: u8, intento: u8) -> Pista {
+    if secreto == intento {
+        Pista::Exacto
+    } else {
+        Pista::Ausente
+    }
+}
+
+#[test]
+fn acierto_exacto() {
+    assert_eq!(pista(4, 4), Pista::Exacto);
+}
+'''
+libro = "11.1"
+explicacion = """
+`assert_eq!` compara los dos valores y, si no coinciden, los enseña. Comparar es una insignia, [[partial-eq|`PartialEq`]] (artículo E0369), y enseñarse, otra,
+[[debug|`Debug`]] (artículo E0277). El Escribano pide las dos antes de empezar, aunque la prueba fuera a salir verde. Se ponen con
+`#[derive(Debug, PartialEq)]` encima del `enum`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos cosas hace `assert_eq!` con los valores que recibe?" },
+    { herramienta = "rayos_x", texto = "`Pista` es un tipo hecho en casa. Mira si lleva algo encima.", lineas = [1, 17] },
+    { herramienta = "chuleta", texto = "Con `#[derive(Debug, PartialEq)]` encima de `struct Llave(u8);`, vale `assert_eq!(Llave(7), Llave(7))`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+pruebas = "lista"
+errores = [
+    { codigo = "E0369", linea = 17 },
+    { codigo = "E0277", linea = 17 },
+]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`Desplazado` no se usa en ninguna parte"
+malentendido = "un-aviso-no-deja-compilar"
+feedback = "De eso saldría un aviso, y con un aviso se sigue. Mira lo que hace `assert_eq!`."
+
+[[compila.motivos]]
+texto = "A `Pista` nadie le ha enseñado a compararse"
+correcto = true
+
+[[compila.motivos]]
+texto = "La prueba está suelta: tiene que ir en un `mod tests`"
+malentendido = "las-pruebas-solo-en-mod-tests"
+feedback = "Es la costumbre, y ayuda a tenerlas juntas. Pero basta con el `#[test]`, esté donde esté."
+
+[[compila.salidas]]
+salida = '''
+test acierto_exacto ... ok
+'''
+malentendido = "assert-eq-vale-para-todo"
+feedback = "`pista(4, 4)` da `Exacto`, es verdad. Pero un tipo tuyo no se compara solo: hay que pedírselo con un `derive`."
+
+[[compila.salidas]]
+salida = '''
+test acierto_exacto ... FAILED
+'''
+malentendido = "no-compilar-es-salir-roja"
+feedback = "Has visto que algo falta. Pero si no compila, no se pasa ninguna prueba: no hay ni verde ni roja."

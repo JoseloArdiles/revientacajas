@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.31-guardia-hasta-las-seis.toml
+---
+{
+  "reto": "R15.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `horas` is private",
+          "linea": 8,
+          "columna": 23,
+          "texto": "error[E0603]: function `horas` is private\n --> tests/guardia.rs:8:23\n  |\n8 |     assert_eq!(banco::horas(2), 6);\n  |                       ^^^^^ private function\n  |\nnote: the function `horas` is defined here\n --> src/lib.rs:5:1\n  |\n5 | fn horas(guardias: u32) -> u32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `horas` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

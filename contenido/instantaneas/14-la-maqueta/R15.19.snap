@@ -1,0 +1,117 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.19-cuatro-focos-por-fila.toml
+---
+{
+  "reto": "R15.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test tests::tres_filas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta planos=use tests::*;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `tests`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `tests`\n --> src/lib.rs:7:9\n  |\n7 |     use tests::*;\n  |         ^^^^^\n  |\n  = note: `use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>\nhelp: a similar path exists\n  |\n7 |     use crate::tests::*;\n  |         +++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a similar path exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta planos=use focos;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `focos`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `focos`\n --> src/lib.rs:7:9\n  |\n7 |     use focos;\n  |         ^^^^^ no external crate `focos`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `focos`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas planos=use super::*;",
+      "compila": true,
+      "salida": "test tests::tres_filas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas planos=use tests::*;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `tests`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `tests`\n --> src/lib.rs:7:9\n  |\n7 |     use tests::*;\n  |         ^^^^^\n  |\n  = note: `use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>\nhelp: a similar path exists\n  |\n7 |     use crate::tests::*;\n  |         +++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a similar path exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas planos=use focos;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `focos`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `focos`\n --> src/lib.rs:7:9\n  |\n7 |     use focos;\n  |         ^^^^^ no external crate `focos`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `focos`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

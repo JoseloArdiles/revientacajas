@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.13"
+tipo = "senalar"
+titulo = "Media hora de cinta adhesiva"
+nivel = "N2"
+conceptos = ["C15.1"]
+estado = "borrador"
+enunciado = "La cinta adhesiva aguanta media hora, y hay tres ensayos escritos. Pero en la lista de `cargo test` solo salen dos:"
+codigo = '''
+fn aguanta(minutos: u32) -> bool {
+    minutos <= 30
+}
+
+#[test]
+fn con_diez_minutos_aguanta() {
+    assert!(aguanta(10));
+}
+
+fn justo_media_hora_aguanta() {
+    assert!(aguanta(30));
+}
+
+#[test]
+fn con_una_hora_se_suelta() {
+    assert!(!aguanta(60));
+}
+'''
+libro = "11.1"
+explicacion = """
+Tiene nombre de [[prueba]] y su `assert!`, pero encima no lleva `#[test]`. Para `cargo test` es una función cualquiera, y nadie la llama. No falla ni sale en rojo:
+no sale. El Escribano sí deja una nota, `function is never used`. Por eso conviene contar las líneas de la lista, y no mirar solo si están en verde.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué se fija `cargo test` para saber qué funciones tiene que pasar?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay justo encima de cada una de las tres.", lineas = [5, 10, 14] },
+    { herramienta = "chuleta", texto = "`fn prueba_de_la_llave()`, sin nada encima, es una función normal, se llame como se llame." },
+]
+
+[verificacion]
+resultado = "compila"
+avisos = ["dead_code"]
+pruebas = "lista"
+salida = '''
+test con_diez_minutos_aguanta ... ok
+test con_una_hora_se_suelta ... ok
+'''
+
+[senalar]
+pregunta = "Toca la línea donde empieza el ensayo que falta."
+lineas = [10]
+
+[porque]
+razones = [
+    { texto = "Falla, y las que fallan no salen en la lista", malentendido = "una-roja-no-sale-en-la-lista" },
+    { texto = "Está en medio, y `cargo test` ya iba por la otra", malentendido = "las-pruebas-van-en-orden" },
+    { texto = "Sin `#[test]`, es una función a la que nadie llama", correcta = true },
+]

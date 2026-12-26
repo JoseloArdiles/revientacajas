@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.38"
+tipo = "compila"
+titulo = "Tres sacas de billetes"
+nivel = "N1"
+conceptos = ["C15.7"]
+estado = "borrador"
+enunciado = "Esta prueba está en la carpeta `tests/`, y usa la biblioteca `banco` desde la calle. ¿Compila este programa?"
+codigo = '''
+use banco::contar;
+
+#[test]
+fn tres_sacas() {
+    assert_eq!(contar(3), 300);
+}
+'''
+libro = "11.3"
+explicacion = """
+Lo de `tests/` es otro programa, y mira el Banco desde la calle: solo puede usar lo que lleva [[pub|`pub`]]. `contar` no lo lleva, así que es artículo E0603.
+Desde fuera se prueba `total`, que es la puerta con atención al público. `contar` se prueba desde dentro, en `mod tests`, que entra por todas partes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se puede tocar del Banco sin pasar de la calle?" },
+    { herramienta = "rayos_x", texto = "Busca en `src/lib.rs` la función que trae esta línea, y mira cómo empieza la suya.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con `pub fn abrir()` y `fn engrasar()` en la biblioteca, una prueba de `tests/` puede llamar a `abrir`. A `engrasar`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 1 }]
+pruebas = "lista"
+ruta = "tests/sacas.rs"
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "banco"
+contenido = '''
+pub fn total(sacas: u32) -> u32 {
+    contar(sacas) + 50
+}
+
+fn contar(sacas: u32) -> u32 {
+    sacas * 100
+}
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta `use super::*;` para traer lo de fuera"
+malentendido = "use-super-desde-la-calle"
+feedback = "Eso es para los bastidores, que están dentro. Desde la calle se pide por su nombre, `use banco::...`, y ya está puesto."
+
+[[compila.motivos]]
+texto = "A `contar` le falta `pub`, y aquí se usa desde fuera"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `#[cfg(test)]` encima de la prueba"
+malentendido = "cfg-test-en-la-calle"
+feedback = "Cargo ya sabe que en `tests/` solo hay pruebas. Eso hace falta en las que van junto al código."
+
+[[compila.salidas]]
+salida = '''
+test tres_sacas ... ok
+'''
+malentendido = "desde-la-calle-se-entra-en-todo"
+feedback = "La cuenta saldría bien, pero `contar` no lleva `pub`. Desde la calle no se llega a ella."
+
+[[compila.salidas]]
+salida = '''
+test tres_sacas ... FAILED
+'''
+malentendido = "no-compilar-es-salir-roja"
+feedback = "Para salir roja tendría que pasarse, y no llega a tanto: si no compila, no hay ensayo."

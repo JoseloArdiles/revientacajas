@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.17-ida-y-vuelta-por-la-madera.toml
+---
+{
+  "reto": "R15.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test se_vuelve_al_principio ... FAILED\n\n---- se_vuelve_al_principio stdout ----\npanicked at src/lib.rs:13:5:\nassertion `left == right` failed\n  left: 14\n right: 5\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

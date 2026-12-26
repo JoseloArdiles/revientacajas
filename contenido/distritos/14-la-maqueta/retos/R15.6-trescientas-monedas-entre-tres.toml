@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.6"
+tipo = "predecir_salida"
+titulo = "Trescientas monedas entre tres"
+nivel = "N2"
+conceptos = ["C15.5", "C12.4"]
+estado = "borrador"
+enunciado = "Tres sacos con cien monedas, y tres ladrones. ¿Qué dice `cargo test`?"
+codigo = '''
+fn parte(botin: u32, ladrones: u32) -> Result<u32, String> {
+    if ladrones == 0 {
+        return Err(String::from("no hay ladrones"));
+    }
+    Ok(botin / ladrones)
+}
+
+#[test]
+fn reparto_justo() -> Result<(), String> {
+    let p = parte(300, 3)?;
+    assert_eq!(p, 100, "cada ladrón debería llevarse 100");
+    Ok(())
+}
+'''
+libro = "11.1"
+explicacion = """
+Una prueba puede devolver un `Result`: si llega a `Ok(())`, sale verde. Si un [[interrogacion|`?`]] se encuentra un `Err`, sale roja y enseña el motivo: con
+`parte(300, 0)` diría `Error: "no hay ladrones"`. Lo tercero de `assert_eq!` es un mensaje propio, que solo se ve cuando los dos valores no coinciden.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué telegrama llega de `parte(300, 3)`: un `Ok` o un `Err`?" },
+    { herramienta = "rayos_x", texto = "Sigue la prueba línea a línea. ¿Hay alguna que la corte antes de la última?", lineas = [10, 11, 12] },
+    { herramienta = "chuleta", texto = "En una prueba así, `let n: u32 = \"7\".parse()?;` deja un 7 en `n` y sigue. Con `\"siete\"`, la prueba acaba ahí, en rojo." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test reparto_justo ... ok
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+test reparto_justo ... FAILED
+'''
+malentendido = "una-prueba-no-devuelve-nada"
+feedback = "Una prueba puede devolver un `Result`, y entonces manda lo que devuelva: con un `Err`, roja. Aquí no sale ninguno."
+
+[[predecir_salida.candidatas]]
+salida = ''
+malentendido = "la-interrogacion-pide-main"
+feedback = "Para `cargo test` no hace falta `main`: llama a cada `#[test]`. Y al `?` le basta con que su función devuelva un `Result`."
+
+[porque]
+razones = [
+    { texto = "Una prueba no puede devolver nada", malentendido = "una-prueba-no-devuelve-nada" },
+    { texto = "Llega al final sin encontrar ningún `Err`", correcta = true },
+    { texto = "`?` necesita un `main` que recoja el error", malentendido = "la-interrogacion-pide-main" },
+]

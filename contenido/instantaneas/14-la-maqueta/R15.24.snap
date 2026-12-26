@@ -1,0 +1,127 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.24-tres-vueltas-de-cuerda.toml
+---
+{
+  "reto": "R15.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test tests::con_tres_vueltas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta quien=cuerda",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `cuerda` in this scope",
+          "linea": 9,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find function `cuerda` in this scope\n --> src/lib.rs:9:22\n  |\n9 |         let metros = cuerda(3);\n  |                      ^^^^^^ not found in this scope\n  |\nhelp: consider importing this function\n  |\n7 +     use crate::cuerda;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta quien=tests::cuerda",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `tests` in this scope",
+          "linea": 9,
+          "columna": 22,
+          "texto": "error[E0433]: cannot find module or crate `tests` in this scope\n --> src/lib.rs:9:22\n  |\n9 |         let metros = tests::cuerda(3);\n  |                      ^^^^^ use of unresolved module or unlinked crate `tests`\n  |\n  = help: you might be missing a crate named `tests`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `tests`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `tests`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=cuerda",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `cuerda` in this scope",
+          "linea": 9,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find function `cuerda` in this scope\n --> src/lib.rs:9:22\n  |\n9 |         let metros = cuerda(3);\n  |                      ^^^^^^ not found in this scope\n  |\nhelp: consider importing this function\n  |\n7 +     use crate::cuerda;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=tests::cuerda",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `tests` in this scope",
+          "linea": 9,
+          "columna": 22,
+          "texto": "error[E0433]: cannot find module or crate `tests` in this scope\n --> src/lib.rs:9:22\n  |\n9 |         let metros = tests::cuerda(3);\n  |                      ^^^^^ use of unresolved module or unlinked crate `tests`\n  |\n  = help: you might be missing a crate named `tests`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `tests`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `tests`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=super::cuerda",
+      "compila": true,
+      "salida": "test tests::con_tres_vueltas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.37-seis-vigas-de-carton.toml
+---
+{
+  "reto": "R15.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta trozo=\"Sobran vigas\"",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta trozo=\"demasiadas vigas\"",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas trozo=\"Sobran vigas\"",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas trozo=\"sobran vigas\"",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas trozo=\"demasiadas vigas\"",
+      "compila": true,
+      "salida": "test con_seis_vigas_se_hunde - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

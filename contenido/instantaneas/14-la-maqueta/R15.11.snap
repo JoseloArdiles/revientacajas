@@ -1,0 +1,111 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.11. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.11-cinco-casillas-de-tiza.toml
+---
+{
+  "reto": "R15.11",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test turnos_seguidos_no_se_pisan ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta mira=assert_eq!",
+      "compila": true,
+      "salida": "test turnos_seguidos_no_se_pisan ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta mira=assert!",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "format argument must be a string literal",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error: format argument must be a string literal\n --> src/lib.rs:7:25\n  |\n7 |     assert!(casilla(4), casilla(5));\n  |                         ^^^^^^^^^^\n  |\nhelp: you might be missing a string literal to format with\n  |\n7 |     assert!(casilla(4), \"{}\", casilla(5));\n  |                         +++++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a string literal to format with"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/lib.rs:7:5\n  |\n7 |     assert!(casilla(4), casilla(5));\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `u32`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `u32`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas mira=assert!",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "format argument must be a string literal",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error: format argument must be a string literal\n --> src/lib.rs:7:25\n  |\n7 |     assert!(casilla(4), casilla(5));\n  |                         ^^^^^^^^^^\n  |\nhelp: you might be missing a string literal to format with\n  |\n7 |     assert!(casilla(4), \"{}\", casilla(5));\n  |                         +++++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a string literal to format with"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/lib.rs:7:5\n  |\n7 |     assert!(casilla(4), casilla(5));\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `u32`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `u32`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas mira=assert_eq!",
+      "compila": true,
+      "salida": "test turnos_seguidos_no_se_pisan ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas mira=assert_ne!",
+      "compila": true,
+      "salida": "test turnos_seguidos_no_se_pisan ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.21"
+tipo = "hueco"
+titulo = "Turno de noche en cartón"
+nivel = "N2"
+conceptos = ["C15.9", "C08.5"]
+estado = "borrador"
+enunciado = "La prueba compara dos fichas `Turno` con `assert_eq!`. ¿Qué insignias hay que ponerle?"
+codigo = '''
+#[derive(@@insignias@@)]
+struct Turno {
+    horas: u32,
+}
+
+fn turno_doble() -> Turno {
+    Turno { horas: 16 }
+}
+
+#[test]
+fn son_dieciseis_horas() {
+    let doble = Turno { horas: 16 };
+    assert_eq!(turno_doble(), doble);
+}
+'''
+libro = "11.1"
+explicacion = """
+`assert_eq!` hace dos cosas con cada ficha: la compara, y para eso pide [[partial-eq|`PartialEq`]], y la enseña si no coinciden, y para eso pide [[debug|`Debug`]]. Las
+pide las dos antes de empezar, porque el Escribano no sabe si la prueba va a salir roja.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `assert_eq!` cuando los dos valores coinciden? ¿Y cuando no?" },
+    { herramienta = "rayos_x", texto = "El número de dentro ya sabe compararse y enseñarse. La ficha, todavía no.", lineas = [1, 2, 13] },
+    { herramienta = "chuleta", texto = "`{:?}` necesita una insignia, y `==`, otra. `assert_eq!` usa las dos cosas." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test son_dieciseis_horas ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["PartialEq", "Debug, PartialEq", "Debug"]
+
+[[hueco.huecos]]
+id = "insignias"
+ancho = 16
+aceptadas = [{ texto = "Debug, PartialEq" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "PartialEq"
+malentendido = "basta-con-una-insignia"
+feedback = "Con esa ya se comparan. Pero si algún día no coinciden, `assert_eq!` tiene que enseñarlas, y no sabrá."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 13 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Debug"
+malentendido = "basta-con-una-insignia"
+feedback = "Esa sirve para enseñarla, con `{:?}`. Pero comparar dos fichas con `==` es otra cosa, y es otra insignia."
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 13 }]

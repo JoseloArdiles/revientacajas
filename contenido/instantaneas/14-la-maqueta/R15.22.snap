@@ -1,0 +1,59 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.22-el-cable-azul-de-la-maqueta.toml
+---
+{
+  "reto": "R15.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Color` doesn't implement `Debug`",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0277]: `Color` doesn't implement `Debug`\n --> src/lib.rs:8:5\n  |\n6 | #[derive(Debug, PartialEq)]\n  |          ----- in this derive macro expansion\n7 | struct Cable {\n8 |     color: Color,\n  |     ^^^^^^^^^^^^ the trait `Debug` is not implemented for `Color`\n  |\nhelp: consider annotating `Color` with `#[derive(Debug)]`\n  |\n1 + #[derive(Debug)]\n2 | enum Color {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Color`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Color` with `#[derive(Debug)]`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `Color`",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `Color`\n --> src/lib.rs:8:5\n  |\n6 | #[derive(Debug, PartialEq)]\n  |                 --------- in this derive macro expansion\n7 | struct Cable {\n8 |     color: Color,\n  |     ^^^^^^^^^^^^\n  |\nnote: an implementation of `PartialEq` might be missing for `Color`\n --> src/lib.rs:1:1\n  |\n1 | enum Color {\n  | ^^^^^^^^^^ must implement `PartialEq`\nhelp: consider annotating `Color` with `#[derive(PartialEq)]`\n  |\n1 + #[derive(PartialEq)]\n2 | enum Color {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an implementation of `PartialEq` might be missing for `Color`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "must implement `PartialEq`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Color` with `#[derive(PartialEq)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

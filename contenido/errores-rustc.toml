@@ -1382,6 +1382,10 @@ patron = 'the trait `(?P<i>[^`]+)` is not implemented for `\{float\}`'
 texto = "Un número con decimales no ha pasado el examen de `{i}`."
 
 [[error.etiquetas]]
+patron = 'the trait `Debug` is not implemented for `(?P<t>[^`]+)`'
+texto = "A `{t}` le falta la insignia `Debug`, y sin ella no se puede enseñar."
+
+[[error.etiquetas]]
 patron = 'the trait `(?P<i>[^`]+)` is not implemented for `(?P<t>[^`]+)`'
 texto = "`{t}` no ha pasado el examen de `{i}`."
 
@@ -1446,7 +1450,7 @@ texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
-texto = "Para imprimir un `struct`, `#[derive(Debug)]` y `{:?}`, o su propio `impl fmt::Display`. De un `Option`, saca lo de dentro. Si es `()`, busca un `;` de más."
+texto = "Un tipo tuyo, con `#[derive(Debug)]`: lo piden `{:?}` y `assert_eq!`. Para `{}`, `impl fmt::Display`. De un `Option`, saca lo de dentro. Con `()`, sobra un `;`."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1680,6 +1684,11 @@ valoracion = "a_veces"
 patron = 'consider returning the local binding `(?P<v>[^`]+)`'
 texto = "Sugerencia: entregue `{v}`. Así compila, pero puede no ser el resultado que se busca."
 valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'try adding an expression at the end of the block'
+texto = "Sugerencia: añada una última línea que entregue lo que promete la firma."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'use a float literal'
@@ -2135,8 +2144,8 @@ texto = "Con un `Option`, mira antes si hay algo: `if let Some(n) = pista { ... 
 coste = "Ninguno. Con `pista.unwrap() + 1`, hay pánico si está vacío."
 
 [[error.arreglos]]
-texto = "En un molde ajustable, pide la insignia en la firma: `<T: PartialOrd>` para `<` y `>`; `<T: PartialEq>` para `==`."
-coste = "Ninguno: el molde ya solo admite a quien la lleva."
+texto = "A un tipo tuyo, ponle `#[derive(PartialEq)]` encima. En un molde ajustable, pide la insignia en la firma: `<T: PartialOrd>`, o `<T: PartialEq>` para `==`."
+coste = "Ninguno. El molde ya solo admite a quien la lleva."
 
 [[error.arreglos]]
 texto = "Para pegar dos textos, `format!(\"{uno}{otro}\")`. Con `+`, el de la izquierda tiene que ser un `String`."
@@ -2528,7 +2537,7 @@ texto = "No encuentro ningún tipo que se llame `{t}`."
 
 [[error.mensajes]]
 patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
-texto = "No encuentro ninguna función que se llame `{f}`."
+texto = "No encuentro aquí ninguna función que se llame `{f}`."
 
 [[error.mensajes]]
 patron = 'cannot find (?:function|value) `(?P<f>[^`]+)` in module `(?P<m>[^`]+)`'
@@ -2665,11 +2674,15 @@ texto = "Sugerencia: traiga ese tipo con un `use`, en la primera línea."
 valoracion = "util"
 
 [[error.arreglos]]
-texto = "Compara el nombre letra a letra con el de la línea del `let`."
+texto = "Compara el nombre letra a letra con el de la línea de su `let` o de su `fn`."
 coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si se creó dentro de un bloque `{ }`, úsala dentro o créala antes de abrirlo."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si está en otro módulo, tráelo con `use`. Dentro de `mod tests`, con `use super::*;`, que trae todo lo de fuera."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -2732,6 +2745,12 @@ texto = "En este módulo no hay ningún `{m}`."
 patron = 'no `(?P<n>[^`]+)` in the root'
 texto = "En la entrada del programa no hay ningún `{n}`."
 
+# Va antes que la general: `src/lib.rs` no es un módulo, sino otro *crate*.
+[[error.ayudas]]
+patron = 'to make use of source file .+, use `mod lib` in this file to declare the module'
+texto = "Sugerencia: no le haga caso. La biblioteca no se da de alta aquí: se la llama por su nombre."
+valoracion = "trampa"
+
 [[error.ayudas]]
 patron = 'to make use of source file .+, use `mod (?P<m>[^`]+)` in this file to declare the module'
 texto = "Sugerencia: `src/{m}.rs` está en la carpeta. Delo de alta aquí, con `mod {m};`."
@@ -2791,6 +2810,14 @@ libro = "5.3"
 [[error.mensajes]]
 patron = 'cannot find module or crate `(?P<m>[^`]+)` in this scope'
 texto = "No encuentro a qué se refiere `{m}`."
+
+[[error.mensajes]]
+patron = 'too many leading `super` keywords within `crate`'
+texto = "`super` sale a lo de fuera, y aquí ya no hay nada fuera."
+
+[[error.etiquetas]]
+patron = 'this `super` would go above the crate root'
+texto = "Esto ya es la entrada: por encima no hay nada."
 
 [[error.etiquetas]]
 patron = 'use of unresolved module or unlinked crate `(?P<m>[^`]+)`'
@@ -4406,6 +4433,10 @@ texto = "En todo el programa no se crea ningún `{v}`."
 patron = 'variants `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never constructed'
 texto = "En todo el programa no se crea ningún `{a}` ni ningún `{b}`."
 
+[[error.mensajes]]
+patron = 'function `(?P<f>[^`]+)` is never used'
+texto = "Nadie llama a la función `{f}`."
+
 [[error.etiquetas]]
 patron = 'variants? in this enum'
 texto = "Está en esta lista."
@@ -4413,6 +4444,10 @@ texto = "Está en esta lista."
 [[error.arreglos]]
 texto = "Si lo vas a usar más adelante, déjalo: es un aviso, y el programa compila."
 coste = "El aviso sigue saliendo hasta que lo uses."
+
+[[error.arreglos]]
+texto = "Si es una prueba, ponle `#[test]` encima: así la llama `cargo test`."
+coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si sobra, quítalo, también de los `match`."

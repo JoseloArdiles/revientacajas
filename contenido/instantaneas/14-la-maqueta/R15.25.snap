@@ -1,0 +1,43 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.25. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.25-todas-las-puertas-de-carton.toml
+---
+{
+  "reto": "R15.25",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_las_dos_cerradas ... ok\ntest con_una_abierta ... FAILED\n\n---- con_una_abierta stdout ----\npanicked at src/lib.rs:12:5:\nassertion failed: !cerradas(&[true, false])\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta corta=false, fin=true, si=*cerrada",
+      "compila": true,
+      "salida": "test con_las_dos_cerradas ... FAILED\ntest con_una_abierta ... ok\n\n---- con_las_dos_cerradas stdout ----\npanicked at src/lib.rs:17:5:\nassertion failed: cerradas(&[true, true])\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta corta=false, fin=true, si=!*cerrada",
+      "compila": true,
+      "salida": "test con_las_dos_cerradas ... ok\ntest con_una_abierta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta corta=true, fin=false, si=!*cerrada",
+      "compila": true,
+      "salida": "test con_las_dos_cerradas ... FAILED\ntest con_una_abierta ... FAILED\n\n---- con_las_dos_cerradas stdout ----\npanicked at src/lib.rs:17:5:\nassertion failed: cerradas(&[true, true])\n\n---- con_una_abierta stdout ----\npanicked at src/lib.rs:12:5:\nassertion failed: !cerradas(&[true, false])\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

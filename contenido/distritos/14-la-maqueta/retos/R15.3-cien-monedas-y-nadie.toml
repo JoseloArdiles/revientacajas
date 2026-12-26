@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.3"
+tipo = "predecir_salida"
+titulo = "Cien monedas y nadie"
+nivel = "N3"
+conceptos = ["C15.4"]
+estado = "borrador"
+enunciado = "Cien monedas sobre la mesa, y al reparto no ha venido nadie. ¿Qué dice `cargo test`?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> u32 {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    botin / ladrones
+}
+
+#[test]
+#[should_panic(expected = "cero ladrones")]
+fn aviso_en_plural() {
+    repartir(100, 0);
+}
+
+#[test]
+#[should_panic(expected = "cero ladrón")]
+fn aviso_en_singular() {
+    repartir(100, 0);
+}
+'''
+guion = "G15-cero-ladrones"
+libro = "11.1"
+explicacion = """
+A [[should-panic|`expected`]] le basta con un trozo del mensaje, pero tiene que estar tal cual. «cero ladrones» está: verde. «cero ladrón», no, porque «ladrones»
+va sin tilde: hay pánico, y aun así sale roja, con `panic did not contain expected string`. Así una prueba no da por bueno cualquier pánico, solo el que
+se esperaba.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`expected` es el mensaje entero o un trozo? ¿Y qué pasa si no aparece?" },
+    { herramienta = "rayos_x", texto = "Busca cada texto dentro del mensaje de la línea 3, letra a letra.", lineas = [3, 9, 15], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "Con `panic!(\"puerta cerrada\")`, vale `expected = \"cerrada\"`, y también `\"ta ce\"`. `\"Puerta\"`, con mayúscula, no." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test aviso_en_plural - should panic ... ok
+test aviso_en_singular - should panic ... FAILED
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+test aviso_en_plural - should panic ... ok
+test aviso_en_singular - should panic ... ok
+'''
+malentendido = "expected-no-se-mira"
+feedback = "Pánico hay en las dos, sí. Pero con `expected` también se mira lo que dice, y uno de los textos no está en el mensaje."
+
+[[predecir_salida.candidatas]]
+salida = '''
+test aviso_en_plural - should panic ... FAILED
+test aviso_en_singular - should panic ... FAILED
+'''
+malentendido = "expected-es-el-mensaje-entero"
+feedback = "Ninguno de los dos es el mensaje completo, y no hace falta: basta con un trozo. «cero ladrones» está."
+
+[porque]
+razones = [
+    { texto = "`expected` se busca tal cual dentro del mensaje", correcta = true },
+    { texto = "`expected` tiene que ser el mensaje entero", malentendido = "expected-es-el-mensaje-entero" },
+    { texto = "Basta con que haya un pánico, diga lo que diga", malentendido = "expected-no-se-mira" },
+]

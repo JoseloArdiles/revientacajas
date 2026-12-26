@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 13, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 14, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -1173,3 +1173,81 @@ libro = "10.3"
 llave = "Se entrega entero"
 prerrequisitos = ["C14.1", "C06.6"]
 guion = "G14-la-pista-inventada"
+
+# 14-la-maqueta
+
+[[concepto]]
+id = "C15.1"
+nombre = "`#[test]` y `cargo test`: una función que comprueba si otra hace lo que debe"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Pasar los ensayos"
+prerrequisitos = ["C03.3"]
+guion = "G15-tres-ensayos-a-la-vez"
+
+[[concepto]]
+id = "C15.2"
+nombre = "`assert!`, `assert_eq!` y `assert_ne!`; mensajes propios"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Tres maneras de comprobar"
+prerrequisitos = ["C15.1", "C04.2"]
+
+[[concepto]]
+id = "C15.3"
+nombre = "Leer una prueba que falla: su nombre, su línea, `left` y `right`"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Leer la luz roja"
+prerrequisitos = ["C15.2"]
+guion = "G15-una-luz-roja"
+
+[[concepto]]
+id = "C15.4"
+nombre = '`#[should_panic(expected = "...")]`: el pánico es lo que se espera'
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "La alarma tiene que sonar"
+prerrequisitos = ["C15.1", "C12.1"]
+guion = "G15-cero-ladrones"
+
+[[concepto]]
+id = "C15.5"
+nombre = "Pruebas que devuelven un `Result` y usan `?`"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "El ensayo con telegrama"
+prerrequisitos = ["C15.1", "C12.4"]
+guion = "G15-con-interrogacion"
+
+[[concepto]]
+id = "C15.6"
+nombre = "`#[cfg(test)]`, `mod tests` y `use super::*;`"
+distrito = "14-la-maqueta"
+libro = "11.3"
+llave = "Los bastidores"
+prerrequisitos = ["C15.1"]
+
+[[concepto]]
+id = "C15.7"
+nombre = "Pruebas unitarias, por dentro, y de integración, en `tests/`, desde fuera"
+distrito = "14-la-maqueta"
+libro = "11.3"
+llave = "Desde la calle"
+prerrequisitos = ["C15.6"]
+
+[[concepto]]
+id = "C15.8"
+nombre = "Rojo, verde, mejorar (TDD): primero la prueba y después el código"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Rojo, verde, mejorar"
+prerrequisitos = ["C15.3"]
+
+[[concepto]]
+id = "C15.9"
+nombre = "`#[derive(Debug, PartialEq)]` para comparar tipos propios en una prueba"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Fichas que se comparan"
+prerrequisitos = ["C15.2", "C08.5"]

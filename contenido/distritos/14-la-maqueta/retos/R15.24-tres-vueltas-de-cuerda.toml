@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.24"
+tipo = "hueco"
+titulo = "Tres vueltas de cuerda"
+nivel = "N2"
+conceptos = ["C15.6"]
+estado = "borrador"
+enunciado = "Con cada vuelta se gastan dos metros de cuerda. En estos bastidores no hay ningún `use`. ¿Cómo se llama a `cuerda` desde la prueba?"
+codigo = '''
+fn cuerda(vueltas: u32) -> u32 {
+    vueltas * 2
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn con_tres_vueltas() {
+        let metros = @@quien@@(3);
+        assert_eq!(metros, 6);
+    }
+}
+'''
+libro = "11.3"
+etiquetas = ["prueba-propia"]
+explicacion = """
+`use` sirve para no repetir de dónde sale cada cosa, pero no es obligatorio: `super::cuerda(3)` lo dice en la misma llamada. Para una sola prueba, basta. Con cinco, sale más
+corto un `use super::*;` al principio. Y `cuerda` no necesita `pub`: desde dentro se prueba todo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sin `use`, a secas no se conoce nada de fuera. ¿Cómo se dice «la de la sala de al lado»?" },
+    { herramienta = "rayos_x", texto = "`cuerda` está fuera de `tests`, justo alrededor.", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "`use super::*;` y luego `abrir(1)` hace lo mismo que `super::abrir(1)`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::con_tres_vueltas ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["cuerda", "tests::cuerda", "super::cuerda"]
+
+[[hueco.huecos]]
+id = "quien"
+ancho = 13
+aceptadas = [{ texto = "super::cuerda" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "cuerda"
+malentendido = "los-bastidores-ven-la-sala"
+feedback = "Así valdría con un `use super::*;` más arriba. Aquí no hay ninguno, y dentro de `tests` nadie la conoce."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "tests::cuerda"
+malentendido = "use-se-trae-a-si-mismo"
+feedback = "`tests` es la habitación en la que estás, y `cuerda` está fuera de ella."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 9 }]

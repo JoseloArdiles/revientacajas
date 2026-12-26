@@ -779,7 +779,8 @@ fn validar_pruebas(v: &Verificacion, f: &RetoFuente, ruta: &str, problemas: &mut
         let mensaje = "este tipo de reto no se prueba con `cargo test`";
         error("[verificacion].pruebas", mensaje);
     }
-    let codigo = f.codigo.as_deref().unwrap_or_default();
+    let del_montaje = f.montaje.as_ref().map(|m| m.programa.as_str());
+    let codigo = f.codigo.as_deref().or(del_montaje).unwrap_or_default();
     if !codigo.contains("#[test]") && f.tipo != Hueco {
         error("codigo", "con `pruebas` tiene que haber algún `#[test]`");
     }
@@ -1239,7 +1240,10 @@ fn validar_predecir(
             "para predecir la salida, el programa tiene que compilar",
         );
     }
+    let con_pruebas = v.is_some_and(|v| v.pruebas.is_some());
     match (t.modo, nivel) {
+        // La lista de `cargo test` no se escribe: son líneas largas, y lo que se pregunta es solo de qué color sale cada una.
+        (ModoSalida::Elegir, Nivel::N2 | Nivel::N3) if con_pruebas => {}
         (ModoSalida::Elegir, Nivel::N2 | Nivel::N3) => problemas.aviso(
             ruta,
             "[predecir_salida].modo",

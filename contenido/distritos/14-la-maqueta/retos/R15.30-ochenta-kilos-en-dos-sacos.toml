@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.30"
+tipo = "hueco"
+titulo = "Ochenta kilos en dos sacos"
+nivel = "N2"
+conceptos = ["C15.7"]
+estado = "borrador"
+enunciado = "La biblioteca se llama `banco`, y `pesar` está en su `src/lib.rs`. Esta prueba se hace desde la calle, en `tests/`. ¿Qué falta en la primera línea?"
+codigo = '''
+use @@camino@@;
+
+#[test]
+fn dos_sacos_pesan_ochenta() {
+    let kilos = pesar(2);
+    assert_eq!(kilos, 80);
+}
+'''
+libro = "11.3"
+etiquetas = ["prueba-propia"]
+explicacion = """
+Cada `.rs` de `tests/` es otro programa, y usa tu biblioteca como la usaría cualquiera: por su nombre. Ese nombre es el del paquete, `banco`, y no el del `.rs` en el que está escrita.
+Y solo se puede traer lo que lleva [[pub|`pub`]], como `pesar`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Desde otro programa, ¿por qué nombre se conoce una biblioteca?" },
+    { herramienta = "rayos_x", texto = "Dentro de esta prueba no se dice de dónde sale `pesar`. Eso se dice arriba.", lineas = [1, 5] },
+    { herramienta = "chuleta", texto = "Si la biblioteca se llama `muelle` y tiene `pub fn cargar()`, la primera línea es `use muelle::cargar;`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+ruta = "tests/sacos.rs"
+salida = '''
+test dos_sacos_pesan_ochenta ... ok
+'''
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "banco"
+contenido = '''
+pub fn pesar(sacos: u32) -> u32 {
+    sacos * 40
+}
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["super::pesar", "banco::pesar", "lib::pesar"]
+
+[[hueco.huecos]]
+id = "camino"
+ancho = 12
+aceptadas = [{ texto = "banco::pesar" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "super::pesar"
+malentendido = "use-super-desde-la-calle"
+feedback = "Así se hace en los bastidores, que tienen la sala alrededor. Aquí, alrededor solo está la calle."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "lib::pesar"
+malentendido = "la-biblioteca-se-llama-lib"
+feedback = "`lib.rs` es el sitio en el que está escrita, como casi todas. Desde fuera se la llama por el nombre de su paquete."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 1 }]

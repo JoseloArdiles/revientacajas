@@ -1,0 +1,173 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.27-a-y-catorce-en-la-calle.toml
+---
+{
+  "reto": "R15.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test saliendo_a_y_diez ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta final=Ok(minuto)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 8,
+          "texto": "error[E0308]: mismatched types\n  --> src/lib.rs:12:8\n   |\n12 |     Ok(minuto)\n   |     -- ^^^^^^ expected `()`, found `u32`\n   |     |\n   |     arguments to this enum variant are incorrect\n   |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n  --> src/lib.rs:12:5\n   |\n12 |     Ok(minuto)\n   |     ^^^------^\n   |        |\n   |        this argument influences the type of `Ok`\nnote: tuple variant defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `u32`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta final=()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/lib.rs:12:5\n   |\n 9 | fn saliendo_a_y_diez() -> Result<(), String> {\n   |                           ------------------ expected `Result<(), String>` because of return type\n...\n12 |     ()\n   |     ^^ expected `Result<(), String>`, found `()`\n   |\n   = note:   expected enum `Result<(), String>`\n           found unit type `()`\nhelp: try adding an expression at the end of the block\n   |\n12 ~     ();\n13 +     Ok(())\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<(), String>`, found `()`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<(), String>` because of return type",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<(), String>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding an expression at the end of the block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas final=Ok(minuto)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 8,
+          "texto": "error[E0308]: mismatched types\n  --> src/lib.rs:12:8\n   |\n12 |     Ok(minuto)\n   |     -- ^^^^^^ expected `()`, found `u32`\n   |     |\n   |     arguments to this enum variant are incorrect\n   |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n  --> src/lib.rs:12:5\n   |\n12 |     Ok(minuto)\n   |     ^^^------^\n   |        |\n   |        this argument influences the type of `Ok`\nnote: tuple variant defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `u32`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas final=()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/lib.rs:12:5\n   |\n 9 | fn saliendo_a_y_diez() -> Result<(), String> {\n   |                           ------------------ expected `Result<(), String>` because of return type\n...\n12 |     ()\n   |     ^^ expected `Result<(), String>`, found `()`\n   |\n   = note:   expected enum `Result<(), String>`\n           found unit type `()`\nhelp: try adding an expression at the end of the block\n   |\n12 ~     ();\n13 +     Ok(())\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<(), String>`, found `()`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<(), String>` because of return type",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<(), String>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding an expression at the end of the block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas final=Ok(())",
+      "compila": true,
+      "salida": "test saliendo_a_y_diez ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

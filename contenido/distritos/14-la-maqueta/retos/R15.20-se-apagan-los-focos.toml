@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.20"
+tipo = "senalar"
+titulo = "Se apagan los focos"
+nivel = "N1"
+conceptos = ["C15.6"]
+estado = "borrador"
+enunciado = "La función `quedan` está fuera de `tests`, y aun así la prueba la puede llamar en la línea 11:"
+codigo = '''
+fn quedan(focos: u32) -> u32 {
+    focos - 1
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn de_seis_quedan_cinco() {
+        assert_eq!(quedan(6), 5);
+    }
+}
+'''
+libro = "11.3"
+explicacion = """
+`mod tests` es una habitación con sus paredes, y `use super::*;` baja los planos de la sala de al lado. No hace falta que `quedan` lleve [[pub|`pub`]]: desde dentro
+del mismo programa se puede probar todo. Las otras dos líneas solo dicen que hay una habitación y cuándo se monta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea trae algo de otro sitio?" },
+    { herramienta = "rayos_x", texto = "Una dice cuándo se monta la habitación, otra le pone nombre, y otra trae lo de fuera.", lineas = [5, 6, 7] },
+    { herramienta = "chuleta", texto = "`use` siempre trae nombres. Lo que va detrás dice de dónde: `super` es lo que rodea a este módulo." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::de_seis_quedan_cinco ... ok
+'''
+
+[senalar]
+pregunta = "Toca la línea gracias a la que se conocen."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "Está en el mismo `.rs`, y ahí se conoce todo", malentendido = "los-bastidores-ven-la-sala" },
+    { texto = "`super` es lo de fuera, y `*`, todo lo que hay ahí", correcta = true },
+    { texto = "`#[cfg(test)]` les enseña las funciones a las pruebas", malentendido = "cfg-test-trae-los-planos" },
+]
