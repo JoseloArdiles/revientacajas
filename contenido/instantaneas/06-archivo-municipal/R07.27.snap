@@ -1,6 +1,5 @@
 ---
 source: xtask/src/contenido/instantaneas.rs
-assertion_line: 118
 description: "Lo que dijo rustc de R07.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
 input_file: contenido/distritos/06-archivo-municipal/retos/R07.27-el-titular-y-la-letra-pequena.toml
 ---
@@ -164,8 +163,7 @@ input_file: contenido/distritos/06-archivo-municipal/retos/R07.27-el-titular-y-l
             {
               "clase": "Etiqueta",
               "original": "mutable borrow later used here",
-              "linea": 148,
-              "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs"
+              "linea": 9
             }
           ]
         }

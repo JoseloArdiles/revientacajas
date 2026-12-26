@@ -79,8 +79,7 @@ input_file: contenido/distritos/13-torre-del-reloj/retos/R14.23-dos-luces-y-un-s
             {
               "clase": "Etiqueta",
               "original": "temporary value created here",
-              "linea": 115,
-              "archivo": "<biblioteca estándar de Rust>/alloc/src/macros.rs"
+              "linea": 3
             }
           ]
         }
@@ -158,8 +157,7 @@ input_file: contenido/distritos/13-torre-del-reloj/retos/R14.23-dos-luces-y-un-s
             {
               "clase": "Etiqueta",
               "original": "temporary value created here",
-              "linea": 115,
-              "archivo": "<biblioteca estándar de Rust>/alloc/src/macros.rs"
+              "linea": 3
             }
           ]
         }

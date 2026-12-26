@@ -73,7 +73,7 @@ input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.13-el-saludo-del-co
         {
           "nivel": "error",
           "mensaje": "macro expansion ignores `{` and any tokens following",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
           "linea": 147,
           "columna": 23,
           "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:2:9\n  |\n2 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
@@ -179,7 +179,7 @@ input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.13-el-saludo-del-co
         {
           "nivel": "error",
           "mensaje": "macro expansion ignores `{` and any tokens following",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
           "linea": 147,
           "columna": 23,
           "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:3:9\n  |\n3 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
@@ -376,7 +376,7 @@ input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.13-el-saludo-del-co
         {
           "nivel": "error",
           "mensaje": "macro expansion ignores `{` and any tokens following",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
           "linea": 147,
           "columna": 23,
           "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:1:9\n  |\n1 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
@@ -432,7 +432,7 @@ input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.13-el-saludo-del-co
         {
           "nivel": "error",
           "mensaje": "macro expansion ignores `{` and any tokens following",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
           "linea": 147,
           "columna": 23,
           "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:1:9\n  |\n1 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",

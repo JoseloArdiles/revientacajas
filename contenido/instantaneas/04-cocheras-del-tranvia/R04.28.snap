@@ -40,21 +40,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 5,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:5:9\n  |\n4 |             continue;\n  |             -------- any code following this expression is unreachable\n5 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 5
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -76,21 +74,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 6,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:6:9\n  |\n5 |             continue;\n  |             -------- any code following this expression is unreachable\n6 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 6
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -312,21 +308,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 4,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:4:9\n  |\n3 |             continue;\n  |             -------- any code following this expression is unreachable\n4 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 4
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -381,21 +375,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 4,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:4:9\n  |\n3 |             continue;\n  |             -------- any code following this expression is unreachable\n4 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 4
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -913,21 +905,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 5,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:5:9\n  |\n4 |             continue;\n  |             -------- any code following this expression is unreachable\n5 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 5
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -1395,21 +1385,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 6,
+          "columna": 9,
           "texto": "warning: unreachable statement\n --> src/main.rs:6:9\n  |\n5 |             continue;\n  |             -------- any code following this expression is unreachable\n6 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 6
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",

@@ -177,15 +177,14 @@ input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.4-el-triple.to
           "nivel": "error",
           "codigo": "E0308",
           "mensaje": "mismatched types",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 2,
+          "columna": 5,
           "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n2 |     println!(\"{}\", n * 3)\n  |     ^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `()`",
           "partes": [
             {
               "clase": "Principal",
               "original": "expected `u32`, found `()`",
-              "linea": 147
+              "linea": 2
             }
           ]
         }

@@ -107,21 +107,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.18-veinte-bill
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let billetes = loop {\n  |  ____________________-\n4 | |         vagones += 1;\n5 | |         if vagones == 3 {\n6 | |             return vagones * 20;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Billetes: {billetes}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -163,21 +161,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.18-veinte-bill
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let billetes = loop {\n  |  ____________________-\n4 | |         vagones += 1;\n5 | |         if vagones == 3 {\n6 | |             vagones * 20\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Billetes: {billetes}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",

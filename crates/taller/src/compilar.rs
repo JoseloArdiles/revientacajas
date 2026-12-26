@@ -362,7 +362,8 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                 .is_some_and(|s| !s.is_empty())
                 || v.get("code").is_some_and(|c| !c.is_null())
         })
-        .map(|v| {
+        .map(|mut v| {
+            traer_al_proyecto(&mut v);
             let marcas = v
                 .get("spans")
                 .and_then(|s| s.as_array())
@@ -413,9 +414,46 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
         .collect()
 }
 
+/// Lo que falla dentro de una macro de la biblioteca estándar (`assert_eq!(pista, otra)`), `rustc` lo apunta en el
+/// archivo de la macro, que quien juega no ha escrito, y dice aparte en qué línea se ha usado. Aquí solo cuenta esa.
+fn traer_al_proyecto(mensaje: &mut serde_json::Value) {
+    let marcas = mensaje.get_mut("spans").and_then(|s| s.as_array_mut());
+    for marca in marcas.into_iter().flatten() {
+        // Una macro puede usar otra: se sube hasta la primera línea del proyecto.
+        let mut donde = &*marca;
+        while es_de_fuera(donde)
+            && let Some(uso) = donde.pointer("/expansion/span")
+        {
+            donde = uso;
+        }
+        if es_de_fuera(donde) || std::ptr::eq(donde, marca) {
+            continue;
+        }
+        let donde = donde.clone();
+        for campo in [
+            "file_name",
+            "line_start",
+            "line_end",
+            "column_start",
+            "column_end",
+        ] {
+            marca[campo] = donde[campo].clone();
+        }
+    }
+    let hijos = mensaje.get_mut("children").and_then(|c| c.as_array_mut());
+    for hijo in hijos.into_iter().flatten() {
+        traer_al_proyecto(hijo);
+    }
+}
+
+/// Los archivos del proyecto van con su ruta relativa, `src/main.rs`; los de Rust, con la entera: `/rustc/…/library/…`.
+fn es_de_fuera(marca: &serde_json::Value) -> bool {
+    let ruta = marca.get("file_name").and_then(|f| f.as_str());
+    ruta.is_some_and(|r| r.starts_with(['/', '\\']) || r.get(1..2) == Some(":"))
+}
+
 /// Las líneas de las marcas secundarias que están en el mismo archivo del jugador que la marca
-/// principal (normalmente `src/main.rs`; las de las macros de la biblioteca estándar apuntan a
-/// otros archivos y no cuentan).
+/// principal (normalmente `src/main.rs`).
 fn relacionadas(marcas: &[serde_json::Value], archivo: &str, principal: Option<u32>) -> Vec<u32> {
     let mut lineas: Vec<u32> = marcas
         .iter()

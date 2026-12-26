@@ -420,21 +420,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -817,21 +815,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         viajeros += 15;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -864,21 +860,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         if viajeros > 40 {\n6 | |         viajeros += 15;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -911,21 +905,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -2509,21 +2501,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -3488,21 +3478,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -3648,21 +3636,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |     let mut viajeros = 0;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -3740,21 +3726,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         if viajeros > 40 {\n6 | |     let mut viajeros = 0;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -5954,21 +5938,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         viajeros += 15;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -6016,21 +5998,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         if viajeros > 40 {\n6 | |         viajeros += 15;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -6078,21 +6058,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -6344,21 +6322,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |     let mut viajeros = 0;\n5 | |         viajeros += 15;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6406,21 +6382,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |     let mut viajeros = 0;\n5 | |         if viajeros > 40 {\n6 | |         viajeros += 15;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6483,21 +6457,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |         viajeros += 15;\n5 | |     let mut viajeros = 0;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6575,21 +6547,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |         viajeros += 15;\n5 | |         if viajeros > 40 {\n6 | |     let mut viajeros = 0;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6652,21 +6622,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |         if viajeros > 40 {\n5 | |     let mut viajeros = 0;\n6 | |         viajeros += 15;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6744,21 +6712,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let salen = loop {\n  |  _________________-\n4 | |         if viajeros > 40 {\n5 | |         viajeros += 15;\n6 | |     let mut viajeros = 0;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 3,
-              "archivo": "src/main.rs"
+              "linea": 3
             },
             {
               "clase": "Nota",
@@ -6821,21 +6787,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n5 |       let salen = loop {\n  |  _________________-\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 5,
-              "archivo": "src/main.rs"
+              "linea": 5
             },
             {
               "clase": "Nota",
@@ -6981,21 +6945,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |     let mut viajeros = 0;\n6 | |         if viajeros > 40 {\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",
@@ -7073,21 +7035,19 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.19-el-tranvia-
           "nivel": "warning",
           "codigo": "unreachable_code",
           "mensaje": "unreachable statement",
-          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 9,
+          "columna": 5,
           "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n4 |       let salen = loop {\n  |  _________________-\n5 | |         if viajeros > 40 {\n6 | |     let mut viajeros = 0;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Salen {salen}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
           "partes": [
             {
               "clase": "Principal",
               "original": "unreachable statement",
-              "linea": 147
+              "linea": 9
             },
             {
               "clase": "Etiqueta",
               "original": "any code following this expression is unreachable",
-              "linea": 4,
-              "archivo": "src/main.rs"
+              "linea": 4
             },
             {
               "clase": "Nota",

@@ -452,7 +452,8 @@ fn poner_arnes(nuevo: &mut String, encontradas: &[Encontrada], ficha: &str) {
          \x20       resultado.terminar()\n\
          \x20   }\n}\n\n",
     );
-    nuevo.push_str("fn main() {\n");
+    // Sin ninguna prueba, el `println!` del final no se alcanza nunca.
+    nuevo.push_str("#[allow(unreachable_code)]\nfn main() {\n");
     nuevo.push_str("    let n = std::env::args().nth(1).and_then(|a| a.parse::<usize>().ok());\n");
     nuevo.push_str("    match n {\n");
     for (n, encontrada) in encontradas.iter().enumerate() {
@@ -489,7 +490,12 @@ fn recorrer(items: &[Item], ruta: &mut Vec<String>, recorrido: &mut Recorrido) {
                             // Del `#` al `]` que cierra el atributo.
                             let rango = atributo.pound_token.span.byte_range().start
                                 ..atributo.bracket_token.span.close().byte_range().end;
-                            recorrido.cambios.push((rango, Cambio::Borrar));
+                            let cambio = if es_test_a_secas(atributo) {
+                                Cambio::Poner(MARCA.into())
+                            } else {
+                                Cambio::Borrar
+                            };
+                            recorrido.cambios.push((rango, cambio));
                         }
                     }
                     recorrido.encontradas.push(Encontrada {
@@ -514,6 +520,17 @@ fn recorrer(items: &[Item], ruta: &mut Vec<String>, recorrido: &mut Recorrido) {
             _ => {}
         }
     }
+}
+
+/// Lo que ocupa el sitio de cada `#[test]` al compilar: mide lo mismo y no cambia nada de lo que se prueba. Sin un
+/// atributo ahí, el `use` que propone `rustc` iría entre el `#[test]` de quien juega y su función.
+const MARCA: &str = "#[cold]";
+
+/// `#[test]`, escrito así: con espacios dentro no mediría lo mismo que [`MARCA`].
+fn es_test_a_secas(atributo: &Attribute) -> bool {
+    let rango = atributo.pound_token.span.byte_range().start
+        ..atributo.bracket_token.span.close().byte_range().end;
+    atributo.path().is_ident("test") && rango.len() == MARCA.len()
 }
 
 /// Si la función lleva `#[test]`, la prueba con su `should_panic` y su `ignore`.
@@ -640,7 +657,13 @@ fn pasar_las_de(
         }
     };
     informe.compila = compilado.compila;
-    informe.diagnosticos.extend(compilado.diagnosticos);
+    // Si el dibujo de un error enseña esa línea, con lo que escribió quien juega.
+    let la_usa = archivos.iter().any(|a| a.codigo.contains(MARCA));
+    let mut diagnosticos = compilado.diagnosticos;
+    for diagnostico in diagnosticos.iter_mut().filter(|_| !la_usa) {
+        diagnostico.texto = diagnostico.texto.replace(MARCA, "#[test]");
+    }
+    informe.diagnosticos.extend(diagnosticos);
     informe.ms_compilacion += compilado.ms;
     if !compilado.compila {
         return;

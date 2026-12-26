@@ -66,15 +66,14 @@ input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.4-contar-mone
           "nivel": "error",
           "codigo": "E0308",
           "mensaje": "mismatched types",
-          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 7,
+          "columna": 9,
           "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:9\n  |\n7 |         println!(f, \"{} monedas\", self.0)\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<(), Error>`, found `()`\n  |\n  = note:   expected enum `Result<(), std::fmt::Error>`\n          found unit type `()`",
           "partes": [
             {
               "clase": "Principal",
               "original": "expected `Result<(), Error>`, found `()`",
-              "linea": 147
+              "linea": 7
             },
             {
               "clase": "Nota",
@@ -185,15 +184,14 @@ input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.4-contar-mone
           "nivel": "error",
           "codigo": "E0308",
           "mensaje": "mismatched types",
-          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 7,
+          "columna": 9,
           "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:9\n  |\n7 |         println!(f, \"{} monedas\", self.0)\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<(), Error>`, found `()`\n  |\n  = note:   expected enum `Result<(), std::fmt::Error>`\n          found unit type `()`",
           "partes": [
             {
               "clase": "Principal",
               "original": "expected `Result<(), Error>`, found `()`",
-              "linea": 147
+              "linea": 7
             },
             {
               "clase": "Nota",
@@ -452,15 +450,14 @@ input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.4-contar-mone
           "nivel": "error",
           "codigo": "E0308",
           "mensaje": "mismatched types",
-          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
-          "linea": 147,
-          "columna": 23,
+          "linea": 7,
+          "columna": 9,
           "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:9\n  |\n7 |         println!(f, \"{} monedas\", self.0)\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<(), Error>`, found `()`\n  |\n  = note:   expected enum `Result<(), std::fmt::Error>`\n          found unit type `()`",
           "partes": [
             {
               "clase": "Principal",
               "original": "expected `Result<(), Error>`, found `()`",
-              "linea": 147
+              "linea": 7
             },
             {
               "clase": "Nota",

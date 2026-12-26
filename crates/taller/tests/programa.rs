@@ -97,3 +97,52 @@ fn los_mensajes_de_rustc_dicen_src_main_rs() {
         error.texto
     );
 }
+
+/// `rustc` lo apunta en el archivo de `assert_eq!`, dentro de su biblioteca. Quien juega solo tiene su línea.
+#[test]
+fn lo_que_falla_dentro_de_un_assert_se_dice_en_la_linea_que_lo_usa() {
+    let Some(rustc) = rustc() else { return };
+    let codigo = "enum Pista {\n    Cerca,\n}\n\nfn main() {\n    assert_eq!(\n        Pista::Cerca,\n        Pista::Cerca\n    );\n}\n";
+    let compilado = compilar(&rustc, codigo).expect("el taller responde");
+    let errores = compilado.diagnosticos.iter().filter(|d| d.nivel == "error");
+    let errores: Vec<_> = errores
+        .map(|d| (d.codigo.as_deref(), d.archivo.as_deref(), d.linea))
+        .collect();
+    let aqui = |codigo| (Some(codigo), Some("src/main.rs"), Some(6));
+    assert_eq!(errores, [aqui("E0369"), aqui("E0277"), aqui("E0277")]);
+    // Y ninguna parte de su ficha habla de otro archivo.
+    let partes = compilado.diagnosticos.iter().flat_map(|d| &d.partes);
+    let de_fuera: Vec<_> = partes.filter_map(|p| p.archivo.as_ref()).collect();
+    assert!(de_fuera.is_empty(), "{de_fuera:?}");
+}
+
+/// Una biblioteca que solo se prueba desde `tests/` no tiene ninguna prueba dentro, y no por eso avisa de nada.
+#[test]
+fn un_programa_sin_pruebas_se_prueba_sin_avisos() {
+    let Some(rustc) = rustc() else { return };
+    let informe = taller::propias::probar(&rustc, "pub fn abrir() -> u8 {\n    7\n}\n");
+    assert!(informe.compila);
+    assert!(
+        informe.diagnosticos.is_empty(),
+        "{:#?}",
+        informe.diagnosticos
+    );
+}
+
+/// El `use` que propone `rustc` va delante del `#[test]`, como con `cargo test`, y no entre él y su función.
+#[test]
+fn la_ayuda_de_rustc_no_separa_una_prueba_de_su_test() {
+    let Some(rustc) = rustc() else { return };
+    let codigo = "pub fn abrir() -> u8 {\n    7\n}\n\nmod tests {\n    #[test]\n    fn abre() {\n        assert_eq!(abrir(), 7);\n    }\n}\n";
+    let informe = taller::propias::probar(&rustc, codigo);
+    let [error] = informe.diagnosticos.as_slice() else {
+        panic!("{:#?}", informe.diagnosticos);
+    };
+    assert_eq!(error.codigo.as_deref(), Some("E0425"));
+    assert!(
+        error.texto.contains("6 +     use crate::abrir;"),
+        "{}",
+        error.texto
+    );
+    assert!(!error.texto.contains("#[cold]"), "{}", error.texto);
+}
