@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F14), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F15), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -139,6 +139,22 @@
 			baranda: `M${punta(gira + 15)}L${punta(gira + 15, 46)}M${punta(gira, 36.5)}L${punta(gira + 30, 55.5)}`
 		};
 	});
+	/** Las latas de La Conservera, de pie en `y`: una cada `paso`, y siempre el mismo dibujo. Así cada cinta son cuatro trazos. */
+	const enCinta = (de: number, paso: number, cuantas: number, dibujo: (x: number) => string) =>
+		serie(cuantas).map((i) => dibujo(de + i * paso)).join('');
+	/** El costado de una lata de `r` de radio, desde `baja` hasta `sube` por encima de `y`. Con eso salen la lata y su etiqueta. */
+	const costado = (x: number, y: number, r: number, baja: number, sube: number) => {
+		const arco = `A${r} ${(r * 0.23).toFixed(1)} 0 0`;
+		return `M${x - r} ${y - sube}${arco} 0 ${x + r} ${y - sube}V${y - baja}${arco} 1 ${x - r} ${y - baja}Z`;
+	};
+	const tapa = (x: number, y: number, r: number) => {
+		const arco = `${r} ${(r * 0.23).toFixed(1)} 0 0 1`;
+		return `M${x - r} ${y}A${arco} ${x + r} ${y}A${arco} ${x - r} ${y}Z`;
+	};
+	const pez = (x: number, y: number, largo: number) => {
+		const [a, b] = [largo / 2, largo / 5];
+		return `M${x - a} ${y}Q${x - a * 0.3} ${y - b * 1.7} ${x + a * 0.5} ${y - b * 0.2}L${x + a} ${y - b}V${y + b}L${x + a * 0.5} ${y + b * 0.2}Q${x - a * 0.3} ${y + b * 1.7} ${x - a} ${y}Z`;
+	};
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -610,7 +626,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10, 11, 15].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -690,6 +706,24 @@
 			<pattern id="{id}-ondas" width="18" height="108" patternUnits="userSpaceOnUse" y="118">
 				<path class="onda" d="M4.500 0V108" /><path class="onda clara" d="M13 0V108" /><path class="onda" d="M0 1H18" />
 			</pattern>
+		{:else if parada === 15}
+			<radialGradient id="{id}-nave" gradientUnits="userSpaceOnUse" cx="600" cy="170" r="680">
+				<stop class="nave-cerca" offset=".08" /><stop class="nave-media" offset=".55" /><stop class="nave-lejos" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-verdor">
+				<stop class="verdor" offset="0" /><stop class="verdor medio-verdor" offset=".4" /><stop class="verdor fin-verdor" offset="1" />
+			</radialGradient>
+			<linearGradient id="{id}-caida" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="450">
+				<stop class="verdor" offset="0" /><stop class="verdor fin-verdor" offset="1" />
+			</linearGradient>
+			<radialGradient id="{id}-rincones" gradientUnits="userSpaceOnUse" cx="600" cy="270" r="700">
+				<stop class="esquina fin-esquina" offset=".5" /><stop class="esquina" offset="1" />
+			</radialGradient>
+			<pattern id="{id}-alicatado" width="26" height="26" patternUnits="userSpaceOnUse" y="312">
+				<path class="juntas-de-alicatado" d="M0 0H26M0 0V26" />
+			</pattern>
+			<clipPath id="{id}-sin-vestir"><path d="M200 240H344V340H200Z" /></clipPath>
+			<clipPath id="{id}-vestidas"><path d="M344 240H872V340H344Z" /></clipPath>
 		{/if}
 	</defs>
 	<rect width="1200" height="520" fill="url(#{id}-cielo)" />
@@ -2110,6 +2144,163 @@
 		<path class="remojo" d="M400 108H452L444 118H412Z" />
 		<path class="gota" d="M424 117C429 127 431 130 431 134A7 7 0 0 1 417 134C417 130 419 127 424 117Z" />
 		<ellipse class="onda-de-agua" cx="424" cy="457.500" rx="11" ry="2" />
+		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
+	{:else if parada === 15}
+		<!-- La nave: el tejado en dientes de sierra, como el de las fábricas, la pared alicatada hasta media altura y los ventanales. -->
+		<path class="estrellas" d="M96 14h0M178 8h0M352 18h0M428 6h0M568 16h0M664 10h0M802 14h0M906 8h0M1050 18h0M1146 8h0" />
+		<path fill="url(#{id}-nave)" d="M0 440V-6L240 36V-6L480 36V-6L720 36V-6L960 36V-6L1200 36V440Z" />
+		<path class="hastial" d={serie(5).map((i) => `M${i * 240 + 14} 36V4L${i * 240 + 190} 36Z`).join('')} />
+		<path class="techumbre" d={serie(5).map((i) => `M${i * 240 - 5} 38V-16L${i * 240 + 242} 30V42L${i * 240 + 5} 0V38Z`).join('') + 'M0 34H1200V43H0Z'} />
+		<path class="alicatado" d="M0 312H1200V440H0Z" />
+		<path fill="url(#{id}-alicatado)" d="M0 312H1200V440H0Z" />
+		<path class="cenefa" d="M0 300H1200V312H0Z" />
+		{#each [330, 600, 870] as x (x)}<path class={{ parpadea: x === 870 }} fill="url(#{id}-caida)" d="M{x - 88} 124H{x + 88}L{x + 190} 450H{x - 190}Z" />{/each}
+		{#each [410, 600, 790] as x (x)}
+			<path fill="url(#{id}-cielo)" d="M{x - 70} 290V150Q{x} 118 {x + 70} 150V290Z" />
+			<path class="claro-de-nave" d="M{x - 70} 290V150Q{x} 118 {x + 70} 150V290Z" />
+			<path class="mastiles" d="M{x - 44} 290V206M{x - 58} 236H{x - 30}M{x - 44} 206 {x - 64} 290M{x + 22} 290V188M{x + 4} 222H{x + 40}M{x + 22} 188 {x + 52} 290" />
+			<path class="estrellas" d="M{x - 52} 172h0M{x - 6} 160h0M{x + 48} 196h0M{x - 16} 214h0" />
+			<path class="emplomado de-nave" d="M{x - 35} 290V140M{x} 290V134M{x + 35} 290V140M{x - 70} 185H{x + 70}M{x - 70} 220H{x + 70}M{x - 70} 255H{x + 70}" />
+			<path class="marco-de-nave" d="M{x - 70} 290V150Q{x} 118 {x + 70} 150V290Z" />
+		{/each}
+		<path class="viga-de-nave" d="M308 43H322V440H308ZM498 43H512V440H498ZM688 43H702V440H688ZM878 43H892V440H878Z" />
+		<!-- El portón, abierto al muelle: el agua, una barca y su palo. -->
+		<path fill="url(#{id}-cielo)" d="M906 206H1070V440H906Z" />
+		<path class="claro-de-nave" d="M906 206H1070V352H906Z" />
+		<path class="estrellas" d="M924 226h0M950 254h0M1012 220h0M926 296h0M1056 300h0M1034 268h0" />
+		<path class="luna-de-fuera" d="M1046 222A13 13 0 1 0 1058 243 15 15 0 0 1 1046 222Z" />
+		<path class="bahia" d="M906 344H1070V426H906Z" />
+		<path class="ola" d="M912 356H944M1012 354H1040M918 372H930M1046 370H1064" />
+		<path class="reflejo" d="M1030 362H1062M1036 380H1058" />
+		{@render farola(1000, 270, 62)}
+		<path class="jarcia" d="M1000 236 946 378M1000 236 1066 372" />
+		<path class="palo" d="M1000 212V378M976 262H1024" />
+		<path class="toldo" d="M1000 212H1022L1016 219 1022 226H1000Z" />
+		<circle class="bombilla" cx="1000" cy="270" r="6" />
+		<path class="marfil" d="M1014 344H1046V380H1014Z" />
+		<path class="hueco" d="M1020 351H1031V364H1020ZM1035 351H1042V364H1035Z" />
+		<path class="minio" d="M930 376H1068V424H944Z" />
+		<path class="marfil" d="M929 374H1068V383H932Z" />
+		<path class="muelle-de-tablas" d="M906 420H1070V440H906Z" />
+		<path class="solapas" d="M932 420 928 440M960 420 957 440M988 420V440M1016 420 1019 440M1044 420 1048 440" />
+		<path class="viga-de-nave" d="M892 194H906V440H892ZM1070 194H1084V440H1070ZM892 194H1200V206H892Z" />
+		<path class="esmaltada" d="M934 173H1042V201H934Z" />
+		<path class="filete" d="M938 177H1038V197H938Z" />
+		<text class="destino" x="988" y="192.500">Muelle</text>
+		<!-- La hoja del portón, corrida, con el pez de la casa. -->
+		<path class="hoja-de-porton" d="M1084 214H1208V440H1084Z" />
+		<path class="solapas" d={serie(6).map((i) => `M${1104 + i * 20} 214V440`).join('')} />
+		<path class="hierro" d="M1098 200H1108V222H1098ZM1180 200H1190V222H1180Z" />
+		<path class="esfera" d={pez(1144, 244, 84)} />
+		<circle class="hueco" cx="1116" cy="241" r="3" />
+		<!-- El suelo de cemento, siempre mojado, con su sumidero. -->
+		<path class="suelo-de-nave" d="M0 440H1200V520H0Z" />
+		<path class="juntas-de-nave" d="M0 466H1200M0 498H1200M210 440 170 520M480 440 464 520M720 440 736 520M990 440 1030 520" />
+		{#each [330, 600, 870] as x (x)}<ellipse class="mojado-de-luz" cx={x} cy="480" rx="190" ry="34" fill="url(#{id}-verdor)" />{/each}
+		<path class="sol" d="M906 440H1070L900 520H640Z" />
+		<!-- La caldera: el fuego abajo, el manómetro arriba y una válvula que nunca ha cerrado del todo. De ella sale el vapor de toda la casa. -->
+		<path class="tuberia" d="M78 150V-10M140 372H880M142 236H168" />
+		<path class="brillo-de-tuberia" d="M74 146V-10M140 369H880M142 233H166" />
+		<path class="brida" d="M66 96H90V106H66ZM250 361H258V383H250ZM470 361H478V383H470ZM660 361H668V383H660ZM160 226H178V248H160Z" />
+		<path class="caldera" d="M6 200C6 164 38 148 78 148S150 164 150 200V430H6Z" />
+		<path class="caldera clara" d="M20 196C22 176 36 164 52 160V430H20Z" />
+		<path class="cinchos" d="M6 208H150M6 300H150M6 424H150" />
+		<path class="remaches" d="M15 218H148M15 290H148M15 310H148M15 414H148" />
+		<path class="inox oscuro" d="M0 430H156V446H0Z" />
+		<circle class="oro" cx="94" cy="252" r="24" />
+		<circle class="esfera" cx="94" cy="252" r="19" />
+		<circle class="horas" cx="94" cy="252" r="15" pathLength="176" />
+		<path class="tirante manecillas" d="M94 252 105 241" />
+		{@render farola(80, 362, 92)}
+		<path class="hierro" d="M40 328H120V398H40Z" />
+		<path class="fogon" d="M48 336H112V390H48Z" />
+		<path class="tirante" d="M60.800 336V390M73.600 336V390M86.400 336V390M99.200 336V390" />
+		<path class="tirante fino" d="M169 226V214" />
+		<circle class="volante" cx="169" cy="206" r="9" />
+		<!-- La cinta de arriba trae las latas vacías; de ella cuelgan los fluorescentes. -->
+		<path class="tirante fino" d={serie(8).map((i) => `M${258 + i * 132} 42V88`).join('')} />
+		<g class="indexa del-techo">
+			<path class="hojalata" d={enCinta(268, 56, 18, (x) => costado(x, 85, 15, 0, 28))} />
+			<path class="tapa-de-lata" d={enCinta(268, 56, 18, (x) => tapa(x, 57, 15))} />
+		</g>
+		<path class="inox clara" d="M212 84H1210V90H212Z" />
+		<path class="inox" d="M212 90H1210V101H212Z" />
+		<path class="rodillos" d="M240 95.500H1210" />
+		{#each [330, 600, 870] as x (x)}
+			<path class="tirante fino" d="M{x - 66} 101V112M{x + 66} 101V112" />
+			<path class="reflector" d="M{x - 84} 111H{x + 84}L{x + 96} 122H{x - 96}Z" />
+			<path class="tubo-de-luz" d="M{x - 88} 124H{x + 88}" />
+			<g class={{ parpadea: x === 870 }}>
+				<path class="tubo-de-luz encendido" d="M{x - 88} 124H{x + 88}" />
+				<ellipse cx={x} cy="126" rx="220" ry="120" fill="url(#{id}-verdor)" />
+			</g>
+		{/each}
+		<!-- La cinta transportadora. Las latas caen por la bajante, la máquina les pone la etiqueta y, al final, un cajón las recoge. -->
+		<path class="tirante grueso" d="M262 338V446M430 338V446M590 338V446M750 338V446M262 420H430M590 420H750" />
+		<path class="goma" d="M212 308H872A16 16 0 0 1 872 340H212A16 16 0 0 1 212 308Z" />
+		<path class="goma clara" d="M206 309H878L872 318H212Z" />
+		<g clip-path="url(#{id}-sin-vestir)">
+			<g class="indexa">
+				<path class="hojalata" d={enCinta(212, 66, 3, (x) => costado(x, 313, 22, 0, 42))} />
+				<path class="tapa-de-lata" d={enCinta(212, 66, 3, (x) => tapa(x, 271, 22))} />
+				<path class="cantos-de-lata" d={enCinta(212, 66, 3, (x) => `M${x - 22} 283q22 10 44 0M${x - 22} 303q22 10 44 0`)} />
+			</g>
+		</g>
+		<g clip-path="url(#{id}-vestidas)">
+			<g class="indexa por-colores">
+				<path class="hojalata" d={enCinta(146, 66, 12, (x) => costado(x, 313, 22, 0, 42))} />
+				<path class="tapa-de-lata" d={enCinta(146, 66, 12, (x) => tapa(x, 271, 22))} />
+				{#each ['atun', 'sardina', 'bonito'] as de, i (de)}
+					<path class={['etiqueta', de]} d={enCinta(146 + i * 66, 198, 4, (x) => costado(x, 313, 22, 6, 34))} />
+				{/each}
+				<path class="esfera" d={enCinta(146, 66, 12, (x) => pez(x, 298, 27))} />
+			</g>
+		</g>
+		<path class="inox" d="M212 322H872V333H212Z" />
+		<path class="rodillos" d="M226 327.500H866" />
+		<!-- La bajante, que baja del techo, con su mirilla. -->
+		<path class="inox" d="M190 40H234V104L230 112V256H194V112L190 104Z" />
+		<path class="inox clara" d="M190 40H198V104L200 112V256H194V112L190 104Z" />
+		<path class="hueco" d="M206 134H222V226H206Z" />
+		<path class="hojalata" d={enCinta(0, 1, 3, (i) => costado(214, 164 + i * 30, 8, 0, 20))} />
+		<path class="inox oscuro" d="M186 112H238V120H186ZM188 250H236V260H188Z" />
+		<path class="inox" d="M184 260H240V318H184Z" />
+		<path class="goma" d="M232 266H240V318H232Z" />
+		<!-- La etiquetadora: el rollo de etiquetas, la boca de goma y el piloto. -->
+		<circle class="esfera" cx="344" cy="212" r="30" />
+		<circle class="vueltas-de-papel" cx="344" cy="212" r="21" />
+		<circle class="oro" cx="344" cy="212" r="8" />
+		<path class="esfera" d="M368 208H374V254H362Z" />
+		<path class="inox oscuro" d="M338 212H350V250H338Z" />
+		<path class="inox" d="M306 250C306 243 311 240 318 240H370C377 240 382 243 382 250V322H306Z" />
+		<path class="inox clara" d="M306 250C306 243 311 240 318 240H370C377 240 382 243 382 250V256H306Z" />
+		<path class="goma" d="M306 262H314V318H306ZM374 262H382V318H374Z" />
+		<path class="esmaltada" d="M320 266H368V298H320Z" />
+		<path class="esfera" d={pez(344, 282, 34)} />
+		<circle class="piloto" cx="328" cy="310" r="4.500" />
+		<circle class="piloto rojo" cx="342" cy="310" r="4.500" />
+		<!-- El final de la cinta y el cajón que recoge. -->
+		<path class="inox" d="M848 250H896V346H848Z" />
+		<path class="inox clara" d="M848 250H896V258H848Z" />
+		<path class="goma" d="M848 264H856V318H848Z" />
+		<path class="inox oscuro" d="M860 346H896L934 392H884Z" />
+		<g transform="translate(864 474)">{@render cajon(104, 70, true)}</g>
+		<!-- Las pilas de cajas, listas para embarcar. -->
+		<g transform="translate(1088 478)">{@render cajon(124, 78, true)}</g>
+		<g transform="translate(1100 400)">{@render cajon(108, 66, false)}</g>
+		<g transform="translate(1112 334)">{@render cajon(84, 56, true)}</g>
+		<g transform="translate(-34 496)">{@render cajon(112, 62, false)}</g>
+		<!-- El vapor de la válvula. -->
+		<g class="escape">
+			<path d="M172 204C164 190 176 176 188 180 192 166 214 166 216 182 230 184 230 202 216 204 208 214 182 216 172 204Z" />
+			<path d="M190 168C180 152 194 134 210 140 216 122 244 124 244 142 262 144 262 166 244 168 232 180 202 182 190 168Z" />
+			<path d="M212 122C202 104 218 86 236 92 244 72 276 76 276 96 296 98 296 122 276 124 262 136 226 138 212 122Z" />
+		</g>
+		<!-- Un gato, que lleva toda la noche mirando pasar latas. -->
+		<g transform="translate(676 474)">
+			<path class="gato" d="M-16 0C-24-16-18-34-8-44-14-52-14-62-10-68L-10-80-2-73H8L16-80 16-66C20-58 16-50 10-46 18-32 20-16 18 0ZM-14-4C-30-2-40-10-38-22-37-28-30-28-30-22-30-14-22-12-14-12Z" />
+			<path class="ojos-de-gato" d="M-3-63h0M9-63h0" />
+		</g>
 		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
@@ -3594,6 +3785,314 @@
 		}
 		63% {
 			opacity: 0.86;
+		}
+	}
+	/*
+	 * La Conservera: una fábrica alicatada, de acero y hojalata. De noche la alumbran tres fluorescentes que lo ponen todo verdoso, y
+	 * es la sala más clara de la ciudad; de día están apagados y la luz entra por el portón y los ventanales, abiertos al muelle.
+	 */
+	.nave-cerca {
+		stop-color: light-dark(#f6f1e2, #7f9f80);
+	}
+	.nave-media {
+		stop-color: light-dark(#e6e6d9, #3f6457);
+	}
+	.nave-lejos {
+		stop-color: light-dark(#c3cfca, #14302d);
+	}
+	.hastial {
+		fill: light-dark(#d9f0f6, #0f2b33);
+	}
+	.techumbre {
+		fill: light-dark(#7f979a, #0d2426);
+	}
+	.alicatado {
+		fill: light-dark(rgb(255 255 255 / 0.62), rgb(212 255 208 / 0.2));
+	}
+	.juntas-de-alicatado {
+		fill: none;
+		stroke: light-dark(rgb(86 132 134 / 0.26), rgb(8 34 30 / 0.36));
+		stroke-width: 2.5;
+	}
+	.cenefa {
+		fill: light-dark(#5a9ba3, #27665f);
+	}
+	.claro-de-nave {
+		fill: light-dark(#d3eef7, rgb(28 66 92 / 0.45));
+	}
+	.mastiles {
+		fill: none;
+		stroke: light-dark(#93b4bd, #0c2229);
+		stroke-width: 3;
+	}
+	.emplomado.de-nave {
+		stroke: light-dark(#7f979a, #1a3f3b);
+		stroke-width: 4;
+	}
+	.marco-de-nave {
+		fill: none;
+		stroke: light-dark(#f4f2e6, #9dbd9c);
+		stroke-width: 8;
+	}
+	.viga-de-nave {
+		fill: light-dark(#9db0b0, #24504a);
+	}
+	.bahia {
+		fill: light-dark(#5fa9bb, #14424f);
+	}
+	.jarcia {
+		fill: none;
+		stroke: light-dark(#5d7077, #0a1c21);
+		stroke-width: 2;
+	}
+	.palo {
+		fill: none;
+		stroke: light-dark(#8a5c3c, #7a5637);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+	/* El rojo de la pintura de barco, que en el muelle sirve para todo. */
+	.minio,
+	.caldera {
+		fill: light-dark(#bd5638, #8f3d2a);
+	}
+	.caldera.clara {
+		fill: light-dark(#d47a58, #b0543a);
+	}
+	.cinchos {
+		fill: none;
+		stroke: light-dark(#8e3d28, #5c261b);
+		stroke-width: 9;
+	}
+	.remaches {
+		fill: none;
+		stroke: light-dark(#e09a7c, #d08262);
+		stroke-width: 4.5;
+		stroke-linecap: round;
+		stroke-dasharray: 0 14.800;
+	}
+	.fogon {
+		fill: light-dark(#5b2f22, #ff9a3c);
+	}
+	.muelle-de-tablas {
+		fill: light-dark(#a88f78, #4b4133);
+	}
+	.hoja-de-porton {
+		fill: light-dark(#4f93a0, #2a6470);
+	}
+	.suelo-de-nave {
+		fill: light-dark(#b3bfb9, #1b3b36);
+	}
+	.juntas-de-nave {
+		fill: none;
+		stroke: light-dark(rgb(60 88 86 / 0.26), rgb(5 20 18 / 0.46));
+		stroke-width: 2.5;
+	}
+	.tuberia {
+		fill: none;
+		stroke: light-dark(#8d9fa1, #55786d);
+		stroke-width: 14;
+	}
+	.brillo-de-tuberia {
+		fill: none;
+		stroke: light-dark(#dde6e5, #a5c9b1);
+		stroke-width: 3;
+	}
+	.brida {
+		fill: light-dark(#66797c, #2c4a44);
+	}
+	.volante {
+		fill: none;
+		stroke: light-dark(#a6414b, #c24b52);
+		stroke-width: 6;
+	}
+	.inox {
+		fill: light-dark(#a3b4b6, #5f8478);
+	}
+	.inox.clara {
+		fill: light-dark(#e3ebea, #b4d6bb);
+	}
+	.inox.oscuro {
+		fill: light-dark(#66797c, #2c4a44);
+	}
+	.rodillos {
+		fill: none;
+		stroke: light-dark(#5b6e71, #23403a);
+		stroke-width: 7;
+		stroke-linecap: round;
+		stroke-dasharray: 0 22;
+	}
+	.goma {
+		fill: light-dark(#3c4b4e, #0e1f1d);
+	}
+	.goma.clara {
+		fill: light-dark(#6a7c7f, #2d4a45);
+	}
+	.hojalata {
+		fill: light-dark(#bccacc, #9dbaa9);
+	}
+	.tapa-de-lata {
+		fill: light-dark(#f3f7f6, #dcf3d9);
+		stroke: light-dark(#8a9c9f, #56786b);
+		stroke-width: 2;
+	}
+	.cantos-de-lata {
+		fill: none;
+		stroke: light-dark(#8a9c9f, #6b9080);
+		stroke-width: 2.5;
+	}
+	.etiqueta.atun {
+		fill: light-dark(#b8404f, #b73d49);
+	}
+	.etiqueta.sardina {
+		fill: light-dark(#dea62c, #dba632);
+	}
+	.etiqueta.bonito {
+		fill: light-dark(#3b6ea5, #34689e);
+	}
+	.vueltas-de-papel {
+		fill: none;
+		stroke: light-dark(#cdbf97, #c4ae78);
+		stroke-width: 2;
+	}
+	.reflector {
+		fill: light-dark(#dfe7e4, #6c9484);
+	}
+	.tubo-de-luz {
+		fill: none;
+		stroke: light-dark(#f8faf3, #a5c6a6);
+		stroke-width: 7;
+		stroke-linecap: round;
+	}
+	.tubo-de-luz.encendido {
+		stroke: light-dark(transparent, #f3ffe6);
+	}
+	.mojado-de-luz {
+		opacity: 0.55;
+	}
+	.verdor {
+		stop-color: light-dark(rgb(214 255 190 / 0), rgb(206 255 178 / 0.5));
+	}
+	.medio-verdor {
+		stop-color: light-dark(rgb(214 255 190 / 0), rgb(196 255 176 / 0.17));
+	}
+	.fin-verdor {
+		stop-color: light-dark(rgb(214 255 190 / 0), rgb(196 255 176 / 0));
+	}
+	.esquina {
+		stop-color: light-dark(rgb(40 74 78 / 0.2), rgb(3 16 16 / 0.62));
+	}
+	.fin-esquina {
+		stop-color: light-dark(rgb(40 74 78 / 0), rgb(3 16 16 / 0));
+	}
+	.escape {
+		fill: light-dark(rgb(255 255 255 / 0.8), rgb(230 255 224 / 0.36));
+	}
+	.gato {
+		fill: light-dark(#38474a, #0b1a19);
+	}
+	.ojos-de-gato {
+		fill: none;
+		stroke: light-dark(#e3b23f, #f1d467);
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+	/*
+	 * Las cintas avanzan una lata cada tres segundos, en cuatro tirones, y se paran, que es como trabajan las de verdad. La de las
+	 * etiquetas cuenta además tres turnos, uno por color, y así la vuelta no se nota. La válvula suelta un poco de vapor cuando ya no
+	 * puede más, y a un fluorescente, muy de vez en cuando, le falla el cebador: un solo bajón, sin destellos. Todo a golpes sueltos:
+	 * la página no se repinta sin parar. Como el fuego de la fragua, solo con las animaciones completas.
+	 */
+	.indexa {
+		--salto: 66px;
+	}
+	.indexa.del-techo {
+		--salto: -56px;
+	}
+	:global(:root[data-movimiento='completo']) .indexa {
+		animation: indexar 3s step-end infinite;
+	}
+	:global(:root[data-movimiento='completo']) .por-colores {
+		animation:
+			indexar 3s step-end infinite,
+			contar 9s steps(3) infinite;
+	}
+	:global(:root[data-movimiento='completo']) .parpadea {
+		animation: flaquear 26s step-end infinite;
+	}
+	.escape path {
+		transform-box: fill-box;
+		transform-origin: 0 100%;
+	}
+	:global(:root[data-movimiento='completo']) .escape path {
+		animation: bufar 13s step-end infinite;
+	}
+	:global(:root[data-movimiento='completo']) .escape path:nth-child(2) {
+		animation-delay: 0.4s;
+	}
+	:global(:root[data-movimiento='completo']) .escape path:nth-child(3) {
+		animation-delay: 0.8s;
+	}
+	@keyframes indexar {
+		0% {
+			transform: none;
+		}
+		84% {
+			transform: translateX(calc(var(--salto) * 0.22));
+		}
+		88% {
+			transform: translateX(calc(var(--salto) * 0.52));
+		}
+		92% {
+			transform: translateX(calc(var(--salto) * 0.84));
+		}
+		96% {
+			transform: translateX(var(--salto));
+		}
+	}
+	@keyframes contar {
+		to {
+			translate: 198px;
+		}
+	}
+	@keyframes flaquear {
+		0%,
+		63% {
+			opacity: 1;
+		}
+		62% {
+			opacity: 0.6;
+		}
+	}
+	@keyframes bufar {
+		0%,
+		44% {
+			transform: scale(0.6);
+			opacity: 0.6;
+		}
+		3%,
+		47% {
+			transform: scale(0.85);
+			opacity: 1;
+		}
+		7%,
+		52% {
+			transform: none;
+			opacity: 1;
+		}
+		13%,
+		59% {
+			transform: translate(6px, -6px) scale(1.06);
+			opacity: 0.7;
+		}
+		19%,
+		66% {
+			transform: translate(12px, -12px) scale(1.12);
+			opacity: 0.35;
+		}
+		25%,
+		73% {
+			opacity: 0;
 		}
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */

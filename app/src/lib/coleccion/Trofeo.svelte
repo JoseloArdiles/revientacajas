@@ -415,6 +415,37 @@
 				<path d={marca} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 			</g>
 		{/each}
+	{:else if cual === 'trofeo_lata_de_la_conservera'}
+		<!-- Una lata de sardinas sin sardinas: la tapa, a medio enrollar en su llave, deja ver un plano; en la etiqueta, una barca sale del muelle. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M14.500 104.500H105.500L106.500 107H13.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M22 95H36L41 105H17ZM76 95H90L95 105H71Z" fill="url(#{id}-laton)" />
+		<rect class="canto" x="12" y="13" width="94" height="87" rx="20" fill="var(--hierro-claro)" />
+		<rect class="canto" x="7" y="10" width="94" height="87" rx="20" fill="var(--hojalata)" />
+		<rect x="7" y="10" width="94" height="87" rx="20" fill="url(#{id}-luz)" />
+		<path class="canto" d="M13 50V31A15 15 0 0 1 28 16H80A15 15 0 0 1 95 31V50Z" fill="var(--hueco)" />
+		<!-- El plano: tres manzanas, y la ruta, que las rodea y acaba en una equis. -->
+		<path class="canto" d="M22 50 19 26 86 20 90 50Z" fill="var(--telegrafo)" />
+		<path d="M28 31 41 30 42 40 29 41ZM49 29 60 28 61 39 50 40ZM69 25 80 24V29L69 30Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.600" />
+		<path d="M26 46C37 42 45 47 45 38 45 30 44 25 55 24 65 23 64 30 65 36 66 41 70 40 75 38" fill="none" stroke="var(--metal-claro)" stroke-width="2.600" stroke-linecap="round" stroke-dasharray="4 3.900" />
+		<path d="M78 33 84 39M84 33 78 39" stroke="#ff8a6b" stroke-width="3" stroke-linecap="round" />
+		<!-- Lo que queda de tapa, con su etiqueta. -->
+		<path class="canto" d="M13 52H95V76A15 15 0 0 1 80 91H28A15 15 0 0 1 13 76Z" fill="var(--marfil-esfera)" />
+		<path d="M60 71A12 12 0 0 1 84 71Z" fill="var(--metal-claro)" />
+		<path d="M13.500 71H94.500V79H13.500Z" fill="var(--telegrafo)" />
+		<path d="M13.500 67H36V70H33V79H30V70H22V79H19V70H13.500Z" fill="var(--tabla-sombra)" />
+		<path d="M40 76H45M82 74H90M76 77H80" stroke="#fff" stroke-opacity=".7" stroke-width="1.500" stroke-linecap="round" />
+		<path d="M59.500 57V68H49ZM62 59 70 68H62Z" fill="var(--cardenillo)" />
+		<path d="M45 69H76L71 76H50Z" fill="var(--lacre)" />
+		<path d="M13.500 79H94.500C93 86 87 90.500 80 90.500H28C21 90.500 15 86 13.500 79Z" fill="var(--lacre)" />
+		<text class="ruta" x="54" y="87">La Ruta de Escape</text>
+		<!-- La tapa enrollada y la llave que la lleva. -->
+		<path d="M13.500 55H94.500V60H13.500Z" fill="#000" fill-opacity=".22" />
+		<path class="hilo borde" d="M98 49H106" /><ellipse class="hilo borde" cx="110.500" cy="49" rx="5.500" ry="9" />
+		<path class="hilo" d="M98 49H106" /><ellipse class="hilo" cx="110.500" cy="49" rx="5.500" ry="9" />
+		<rect class="canto" x="8" y="42.500" width="92" height="13" rx="6.500" fill="var(--hojalata)" />
+		<path d="M14 52.500H94" stroke="#000" stroke-opacity=".28" stroke-width="3.400" stroke-linecap="round" />
+		<path d="M14 45.700H94" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -434,6 +465,7 @@
 		--tabla: color-mix(in oklab, var(--madera), var(--placa) 42%);
 		--tabla-sombra: color-mix(in oklab, var(--madera), var(--placa) 18%);
 		--carton: color-mix(in oklab, var(--marfil-esfera), var(--tabla) 45%);
+		--hojalata: color-mix(in oklab, var(--hierro-luz), white 38%);
 		display: block;
 		width: 100%;
 		height: auto;
@@ -478,6 +510,10 @@
 	}
 	.oficio {
 		font-size: 14px;
+	}
+	.ruta {
+		fill: var(--marfil-esfera);
+		font-size: 7.300px;
 	}
 	.ocho {
 		font-size: 50px;

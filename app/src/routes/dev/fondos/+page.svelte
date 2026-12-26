@@ -9,7 +9,7 @@
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import Busto from '#lib/personajes/Busto.svelte';
 
-	/** Las que tienen el suyo, y una de las que enseñan la ciudad. */
+	/** Las que tienen el suyo, y la que enseña la ciudad. */
 	const DECORADOS: [Parada, string, sala?: string][] = [
 		[0, 'Estación del Norte'],
 		[1, 'Barrio de los Casilleros'],
@@ -27,7 +27,8 @@
 		[12, 'Barrio de los Gremios'],
 		[13, 'La Torre del Reloj'],
 		[14, 'La Maqueta'],
-		[15, 'Las que aún no tienen el suyo']
+		[15, 'La Conservera del Muelle'],
+		['banco', 'La que aún no tiene el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));
