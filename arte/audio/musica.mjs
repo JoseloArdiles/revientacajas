@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): quince piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): dieciséis piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -44,6 +44,7 @@ import {
 	trompeta,
 	tuba,
 	vibrafono,
+	vibrafonoConArco,
 	viola,
 	violin,
 	violines,
@@ -220,6 +221,9 @@ const deSalon = (dibujo, acordes) =>
 	juntos(...acordes.split(' ').map((acorde, i) => TOQUES[dibujo[i]].replaceAll('A', acorde)));
 /** Las cuatro notas del motivo, desde el bajo de cada acorde: el estante lleno, que va de un sitio a otro. */
 const ESTANTE = 're2 la2 mi2 fa2 | sol2 re3 la2 si2 | do2 sol2 re2 mi2 | fa2 do3 sol2 la2 | sib1 fa2 do2 re2';
+
+/** Lo que no para en La Maqueta: diez corcheas por compás, de cinco en cinco, que suben y bajan por las tres notas de cada acorde. */
+const quintillos = (acordes) => juntos(...acordes.map((a) => arpegio(a, '0121201212', 1)));
 
 /**
  * Una palabra en morse, escrita como ritmo: un punto dura una semicorchea y lo demás sale de ahí. Da para esos compases, y
@@ -1266,6 +1270,64 @@ export const PIEZAS = {
 			},
 			{ instrumento: ticDeTorre, lado: 0.5, nivel: -26.5, eco: 0.7, torpe: 0.002, que: veces(16, 'x:6 x:6*0.92') },
 			{ instrumento: tacDeTorre, lado: 0.5, nivel: -27.5, eco: 0.7, torpe: 0.002, que: veces(16, '-:3 x:6 x:3*0.92') }
+		]
+	},
+
+	/**
+	 * La Maqueta: un vibráfono que ensaya. Las cuatro notas del motivo van en compases de diez, dos, tres, dos y tres, y al principio
+	 * no salen: primero, una; vuelta a empezar, y dos; luego, tres, y a la cuarta, enteras. En la segunda parte otro vibráfono las
+	 * repite medio compás después. En la tercera se pasan tres ensayos a la vez, cada uno a su paso: una nota cada cuatro corcheas,
+	 * cada cinco y cada diez, y ninguno espera a otro. En la última salen despacio, y el final se queda en la pregunta. Debajo, las
+	 * mismas diez corcheas de principio a fin, y al acabar cada parte alguien borra la pizarra.
+	 */
+	p14: {
+		nombre: 'p14_musica',
+		subtitulo: 'música: un vibráfono que ensaya las mismas cuatro notas',
+		ritmo: { ppm: 150, pulsos: 10, compases: 16 },
+		sala: { cola: 2.6, brillo: 1700 },
+		voces: [
+			{
+				instrumento: vibrafono, lado: 0.62, abre: 0.05, nivel: -21.5, eco: 1.4, torpe: 0.007,
+				que: `
+					re5:5 -:5 | re5:2 la5:5*0.9 -:3 | re5:2 la5:3*0.9 mi5:4*0.95 -:1 | re5:2 la5:3*0.9 mi5:2*0.95 fa5:3 |
+					re5:2 la5:3*0.9 mi5:2*0.95 fa5:3 | -:10 | do5:2*0.9 sol5:3*0.85 re5:2*0.85 mi5:3*0.9 | -:10 |
+					fa5:4*0.8 re5:4*0.75 la5:2*0.75 | -:2 mi5:4*0.8 fa5:4*0.8 | re5:4*0.8 la5:4*0.75 mi5:2*0.75 | -:2 fa5:4*0.8 re5:4*0.7 |
+					re5:4 la5:6*0.9 | mi5:4*0.95 fa5:6 | re5:4*0.9 sol5:6*0.8 | mi5:5*0.85 do#5:5*0.75`
+			},
+			{
+				// El otro vibráfono: contesta, y luego se pone a lo suyo.
+				instrumento: vibrafono, lado: 0.4, abre: 0.05, nivel: -24, eco: 1.4, torpe: 0.008,
+				que: `
+					${veces(4, '-:10')} |
+					-:5 re4:2 la4:3*0.9 | mi4:2*0.95 fa4:3 -:5 | -:5 do4:2 sol4:3*0.9 | re4:2*0.95 mi4:3 -:5 |
+					la4:5*0.9 mi4:5*0.9 | fa4:5*0.9 re4:5*0.85 | la4:5*0.9 mi4:5*0.9 | fa4:5*0.9 re4:5*0.85 |
+					${veces(4, '-:10')}`
+			},
+			{
+				// El tercero, con el arco: el motivo entero le dura toda la tercera parte.
+				instrumento: vibrafonoConArco, lado: 0.54, nivel: -26, eco: 1.6, ligado: 0.96, torpe: 0.015,
+				que: `
+					${veces(4, '-:10')} |
+					do5:10*0.7 | do5:10*0.6 | sol4:10*0.7 | sol4:10*0.6 |
+					re4:10 | la4:10*0.9 | mi4:10*0.95 | fa4:10 |
+					la4:10*0.8 | sib4:10*0.8 | la4:10*0.75 | sol4:10*0.7`
+			},
+			{
+				instrumento: vibrafono, lado: 0.36, abre: 0.06, nivel: -26.5, eco: 1, torpe: 0.006,
+				que: quintillos([
+					'la3 re4 fa4', 'la3 re4 sol4', 'sib3 re4 fa4', 'sib3 re4 la4', 'la3 do4 fa4', 'la3 do4 sol4', 'sol3 do4 re4', 'la3 do4 sol4',
+					'sib3 re4 sol4', 'la3 do4 sol4', 'sol3 do4 re4', 'sib3 re4 la4', 'la3 re4 fa4', 'sol3 sib3 re4', 'la3 re4 sol4', 'la3 do#4 sol4'
+				])
+			},
+			{
+				instrumento: contrabajo, nivel: -23, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:5 la2:5*0.7 | re2:5 la1:5*0.75 | sib1:5 fa2:5*0.7 | sib1:5 re2:5*0.7 |
+					fa2:5 do2:5*0.75 | fa2:5 la1:5*0.75 | do2:5 sol2:5*0.7 | la1:5 mi2:5*0.7 |
+					sol1:5 re2:5*0.7 | fa2:5 do2:5*0.75 | do2:5 mi2:5*0.7 | sib1:5 fa2:5*0.7 |
+					re2:5 la1:5*0.75 | sol1:5 sib1:5*0.75 | la1:5 mi2:5*0.7 | la1:5 do#2:5*0.75`
+			},
+			{ instrumento: barrido, lado: 0.7, nivel: -34, eco: 0.9, torpe: 0.012, que: veces(4, '-:10 | -:10 | -:10 | -:7 x:1.5 x:1.5*0.8') }
 		]
 	}
 };

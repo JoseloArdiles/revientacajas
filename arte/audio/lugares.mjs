@@ -4,8 +4,8 @@
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
 // vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
-// el salón; en Correos, un telégrafo y un tubo neumático; en los Gremios, un yunque, y en la Torre, unas palomas y una campana,
-// pero tan flojos que hay que buscarlos.
+// el salón; en Correos, un telégrafo y un tubo neumático; en los Gremios, un yunque; en la Torre, unas palomas y una campana,
+// y en La Maqueta, una tiza y una tabla que se queja, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -779,6 +779,41 @@ function campanada(azar, donde, cuando, volumen, lado) {
 	donde.poner(conForma(toca, (t) => Math.min(1, t / 0.05)), cuando, volumen, lado);
 }
 
+/**
+ * Una gota gorda en el cubo de una gotera. Lo que se oye es el agua, que ya cubre el fondo; el cinc contesta detrás, bajo y corto, y
+ * enseguida cae la salpicadura, que es otra gota más pequeña.
+ */
+function enElCubo(azar, nota) {
+	const suena = new Lienzo(0.75);
+	suena.poner(enAgua(azar, nota, azar.entre(0.08, 0.11)), 0, 0.75);
+	suena.poner(golpear(azar, [[286, 0.7, 0.3], [447, 1, 0.34], [742, 0.45, 0.2], [1130, 0.16, 0.1]], { blando: 1.3, varia: 0.012 }), 0.004, 0.3);
+	suena.poner(enAgua(azar, nota * azar.entre(1.3, 1.5), 0.05), azar.entre(0.13, 0.19), azar.entre(0.1, 0.24));
+	return suena.datos;
+}
+
+/**
+ * Una tiza que raya el cemento: cada trazo empieza al apoyarla, roza a tirones muy seguidos y acaba en cuanto se levanta. Es sorda,
+ * porque la tiza es blanda y el suelo, basto: nada del chirrido de una pizarra. `trazos` dice lo que dura cada uno.
+ */
+function rayar(azar, donde, cuando, trazos, volumen, lado) {
+	for (const dura of trazos) {
+		donde.poner(golpear(azar, [[340, 1, 0.012], [820, 0.6, 0.008], [1650, 0.25, 0.004]], { blando: 0.9, roce: 0.12, tono: 1500, varia: 0.08 }), cuando, volumen * 0.8, lado);
+		const granos = tirones(azar, dura, (t) => 210 + 130 * Math.sin((Math.PI * t) / dura), 0.55);
+		const raya = resonar(granos, [[690, 0.5, 0.007], [1240, 1, 0.005], [2050, 0.55, 0.003]]);
+		const polvo = entreFrecuencias(ruido(azar, dura), 900, 2600);
+		const forma = porPuntos([[0, 0.3], [dura * 0.3, 1], [dura * 0.85, 0.8], [dura, 0]]);
+		donde.poner(raya.map((m, i) => (m * 0.16 + polvo[i] * 0.3) * forma(i / RITMO)), cuando + 0.012, volumen, lado);
+		cuando += dura + azar.entre(0.24, 0.42);
+	}
+}
+
+/** Una tabla que cede al enfriarse la noche: unos pocos tirones, cada vez más separados, en madera gruesa. */
+function crujido(azar, donde, cuando, segundos, volumen, lado) {
+	const cede = tirones(azar, segundos, (t) => 40 - (30 * t) / segundos, 0.4);
+	const viga = resonar(cede, [[121, 1, 0.09], [213, 0.9, 0.07], [366, 0.5, 0.045], [640, 0.2, 0.02]]);
+	donde.poner(conForma(viga, porPuntos([[0, 0], [segundos * 0.2, 0.8], [segundos * 0.5, 1], [segundos, 0]])), cuando, volumen, lado);
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1428,6 +1463,45 @@ export const LUGARES = {
 			// El viento, que se cuela por la escalera, y la plaza.
 			s.sumar(cortina(azar, T, 160, 900, 0.4), 0.036);
 			s.sumar(cortina(azar, T, 60, 200, 0.5), 0.05);
+			return s.canales;
+		}
+	},
+	/**
+	 * La Maqueta: un almacén vacío. Ha dejado de llover, pero el tejado no se ha enterado: gotea en un cubo, y más lejos en el cemento
+	 * y en una chapa. Ninguna gota lleva compás, y entre una y otra pasa de uno a tres segundos: no es un reloj. El almacén es tan
+	 * grande que cada una se oye dos veces, la gota y lo que contestan las paredes. De vez en cuando alguien marca algo en el suelo con
+	 * tiza, y una vez por vuelta se queja una viga.
+	 */
+	p14: {
+		nombre: 'p14_ambiente',
+		subtitulo: 'un almacén vacío; goteras en un cubo y una tiza en el suelo',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// El cubo. Siempre la misma agua, pero cada gota es de su padre y de su madre.
+			const cubo = varias(7, () => enElCubo(azar, azar.cerca(590, 0.1)));
+			for (let t = 0.8, i = 0; t < T - 0.7; t += azar.entre(0.95, 2.9), i++) s.poner(cubo[i % 7], t, 0.16 * azar.entre(0.55, 1), 0.36);
+			// Las otras dos: una da en el suelo mojado, y otra, muy de tarde en tarde, en una chapa.
+			const suelo = varias(6, () => enAgua(azar, azar.cerca(980, 0.14), azar.entre(0.03, 0.05)));
+			for (let t = 1.7, i = 0; t < T - 0.7; t += azar.entre(1.3, 3.9), i++) s.poner(suelo[i % 6], t, 0.07 * azar.entre(0.4, 1), 0.78);
+			for (const [t, volumen] of [[6.3, 0.05], [14.9, 0.04], [19.7, 0.05], [33.1, 0.045]]) s.poner(enChapa(azar, azar.cerca(740, 0.03), 0.12), t, volumen, 0.88);
+			// La tiza: una equis, una flecha y, casi al final, un tachón.
+			const tiza = new Sitio(T);
+			rayar(azar, tiza, 9.3, [0.42, 0.38], 0.5, 0.62);
+			rayar(azar, tiza, 21.4, [0.95, 0.26, 0.24], 0.45, 0.68);
+			rayar(azar, tiza, 30.4, [0.36], 0.4, 0.58);
+			s.sumar(tiza.canales.map((c) => filtrar(filtrar(c, 'graves', 2300, EN_BUCLE), 'graves', 3400, EN_BUCLE)), 0.12);
+			const madera = new Sitio(T);
+			crujido(azar, madera, 16.6, 1.3, 0.01, 0.2);
+			crujido(azar, madera, 26.3, 0.8, 0.007, 0.24);
+			s.sumar(madera.canales.map((c) => filtrar(c, 'graves', 900, EN_BUCLE)), 0.6);
+			// Una nave vacía: mucha cola, y oscura, que las paredes son de chapa pero hay cajones por todas partes.
+			conEco(s, { cola: 2.9, brillo: 1500 }, 0.55);
+			// El aire, que entra por las rendijas y no para, y la calle, que está lejos.
+			s.sumar(cortina(azar, T, 170, 1000, 0.35), 0.085);
+			s.sumar(cortina(azar, T, 60, 210, 0.4), 0.17);
 			return s.canales;
 		}
 	}

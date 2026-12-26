@@ -26,7 +26,8 @@
 		[11, 'Correos y Telégrafos'],
 		[12, 'Barrio de los Gremios'],
 		[13, 'La Torre del Reloj'],
-		[14, 'Las que aún no tienen el suyo']
+		[14, 'La Maqueta'],
+		[15, 'Las que aún no tienen el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));

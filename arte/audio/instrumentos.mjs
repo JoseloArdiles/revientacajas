@@ -664,5 +664,21 @@ const ancora = (base) => (azar, _, __, fuerza) => {
 export const ticDeTorre = ancora(165);
 export const tacDeTorre = ancora(131);
 
+// --- El de la maqueta -----------------------------------------------------------------------------------------------
+
+/**
+ * Una lámina de vibráfono frotada con un arco de contrabajo, por el canto. No tiene golpe: la nota sale de la nada, tarda en
+ * llenarse, y es casi solo ella, con un poco de la de dos octavas más arriba, que es la que asoma cuando el arco aprieta.
+ */
+export function vibrafonoConArco(azar, nota, dura, fuerza) {
+	const [abre, cierra] = [Math.min(1.1, dura * 0.4), 1.4];
+	const suelta = soltar(dura, cierra);
+	const fase = azar.entre(0, 6);
+	const forma = (t) => Math.min(1, t / abre) ** 1.5 * suelta(t) * (0.92 + 0.08 * Math.cos(2 * Math.PI * 3.1 * t + fase));
+	const canta = soplar(dura + cierra, nota, 4, () => 1, (n, t) => [0, 1, 0.03, 0.012, 0.05 * fuerza][n] * forma(t));
+	const crin = entreFrecuencias(ruido(azar, dura + cierra), nota * 1.5, nota * 3.5);
+	return canta.map((m, i) => fuerza * (m + crin[i] * 0.012 * forma(i / RITMO)));
+}
+
 /** Las que no tocan notas. */
 export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle, ticDeTorre, tacDeTorre];

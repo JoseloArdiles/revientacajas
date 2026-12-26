@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F13), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F14), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -579,6 +579,25 @@
 	<circle class="oro" r={dientes * 0.16 + 1.5} />
 {/snippet}
 
+<!-- Un guardia de plomo, de los de caja de soldaditos, con la peana en y = 0. -->
+{#snippet guardia()}
+	<path class="plomo-fundido" d="M-8-3H8V0H-8Z" />
+	<path class="capote" d="M-4.500-3-6-20C-6-23-3-24 0-24S6-23 6-20L4.500-3Z" />
+	<path class="correaje" d="M-5-20 5-10M-5.500-10H5.500" />
+	<circle class="cara" cy="-27.500" r="3.800" />
+	<path class="capote" d="M-4.500-28.500-4-34H4L4.500-28.500 7-27.500H-4.500Z" />
+	<path class="correaje" d="M8.500-3V-22" />
+{/snippet}
+
+<!-- Un cajón de embalaje de tablas, con la esquina de abajo a la izquierda en (0, 0). -->
+{#snippet cajon(ancho: number, alto: number, aspa: boolean)}
+	<path class="tabla" d="M0 0V-{alto}H{ancho}V0Z" />
+	<path class="rendija" d={serie(3).map((i) => `M0 ${(-(alto * (i + 1)) / 4).toFixed(1)}H${ancho}`).join('')} />
+	{#if aspa}<path class="tabla clara" d="M9 0 0-9 {ancho - 9}-{alto} {ancho}-{alto - 9}Z" />{/if}
+	<path class="tabla clara" fill-rule="evenodd" d="M0 0V-{alto}H{ancho}V0ZM10-10H{ancho - 10}V-{alto - 10}H10Z" />
+	<path class="clavos" d="M5-5h0M{ancho - 5}-5h0M5-{alto - 5}h0M{ancho - 5}-{alto - 5}h0" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -648,6 +667,28 @@
 			</radialGradient>
 			<pattern id="{id}-sillares" width="104" height="60" patternUnits="userSpaceOnUse" y="20">
 				<path class="juntas-de-torre" d="M0 0H104M0 30H104M26 0V30M78 30V60" />
+			</pattern>
+		{:else if parada === 14}
+			<radialGradient id="{id}-ceniza" gradientUnits="userSpaceOnUse" cx="560" cy="280" r="640">
+				<stop class="ceniza-cerca" offset=".1" /><stop class="ceniza-media" offset=".5" /><stop class="ceniza-lejos" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-foco">
+				<stop class="foco" offset="0" /><stop class="foco medio-foco" offset=".45" /><stop class="foco fin-foco" offset="1" />
+			</radialGradient>
+			<linearGradient id="{id}-cono" gradientUnits="userSpaceOnUse" x1="770" y1="168" x2="430" y2="400">
+				<stop class="cono" offset="0" /><stop class="cono fin-cono" offset="1" />
+			</linearGradient>
+			<linearGradient id="{id}-claraboya" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="0" y2="500">
+				<stop class="cenital" offset="0" /><stop class="cenital fin-cenital" offset="1" />
+			</linearGradient>
+			<radialGradient id="{id}-rincones" gradientUnits="userSpaceOnUse" cx="600" cy="290" r="700">
+				<stop class="rincon fin-rincon" offset=".42" /><stop class="rincon" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-charco">
+				<stop class="claridad" offset="0" /><stop class="claridad fin-claridad" offset="1" />
+			</radialGradient>
+			<pattern id="{id}-ondas" width="18" height="108" patternUnits="userSpaceOnUse" y="118">
+				<path class="onda" d="M4.500 0V108" /><path class="onda clara" d="M13 0V108" /><path class="onda" d="M0 1H18" />
 			</pattern>
 		{/if}
 	</defs>
@@ -1931,6 +1972,145 @@
 			</g>
 		{/each}
 		<rect width="1200" height="520" fill="url(#{id}-penumbra)" />
+	{:else if parada === 14}
+		<!-- El almacén: el techo de tablas, con sus vigas, y la claraboya. Por ella entran la luz de fuera y las goteras. -->
+		<path class="cubierta" d="M0 0H1200V118H0Z" />
+		<path class="rendija" d={serie(27).map((i) => (i - 13) * 88).map((x) => `M${600 + x} 0L${(600 + x * 0.546).toFixed(0)} 118`).join('')} />
+		<path class="viga" d="M0 30H1200V42H0ZM0 74H1200V83H0ZM0 108H1200V118H0Z" />
+		<path class="viga" d="M300 0H322L428 118H416ZM878 0H900L784 118H772Z" />
+		<path fill="url(#{id}-cielo)" d="M424 12H776L715 98H485Z" />
+		<path class="claro-de-luna" d="M424 12H776L715 98H485Z" />
+		<path class="estrellas" d="M470 30h0M508 62h0M530 24h0M556 84h0M590 38h0M622 70h0M650 22h0M694 80h0M736 26h0" />
+		<path class="luna-de-fuera" d="M676 32A15 15 0 1 0 690 56 17 17 0 0 1 676 32Z" />
+		<path class="emplomado" d="M512 12 543 98M600 12V98M688 12 657 98M451 50H749" />
+		<path class="marco-de-claraboya" d="M424 12H776L715 98H485Z" />
+		<!-- La pared, de chapa ondulada, con sus chorretones de óxido. -->
+		<path fill="url(#{id}-ceniza)" d="M0 118H1200V440H0Z" />
+		<path fill="url(#{id}-ondas)" d="M0 118H1200V440H0Z" />
+		<path class="oxido" d="M868 226H902V262C898 286 893 280 890 258 886 300 878 292 876 262 873 270 870 262 868 250ZM1078 118H1112V146C1106 170 1100 160 1096 142 1090 186 1080 170 1078 140ZM18 334H40V380C35 396 30 388 28 366 24 372 20 366 18 356Z" />
+		<path class="viga" d="M316 118H334V440H316ZM866 118H884V440H866Z" />
+		<!-- A la izquierda, el portón corredero, con el rótulo colgando de un solo clavo. -->
+		<path class="hierro" d="M20 150H312V158H20Z" />
+		<path class="tabla" d="M44 176H284V440H44Z" />
+		<path class="rendija" d={serie(9).map((i) => `M${68 + i * 24} 176V440`).join('')} />
+		<path class="tabla clara" d="M44 176H284V194H44ZM44 300H284V318H44ZM44 422H284V440H44ZM44 194H58V422H44ZM270 194H284V422H270ZM58 408 256 318H270V332L72 422H58Z" />
+		<path class="hierro" d="M76 144H88V184H76ZM240 144H252V184H240ZM262 344H274V384H262Z" />
+		<circle class="hierro" cx="82" cy="154" r="9" />
+		<circle class="hierro" cx="246" cy="154" r="9" />
+		<g transform="translate(102 214) rotate(11)">
+			<path class="rotulo-viejo" d="M-12-12H148V26H-12Z" />
+			<path class="clavos" d="M0-4h0M136-4h0M0 18h0M136 18h0" />
+			<text class="almacen" x="68" y="15">Almacén</text>
+		</g>
+		<!-- A la derecha, la ventana, cegada con tablones. -->
+		<path fill="url(#{id}-cielo)" d="M986 166H1130V300H986Z" />
+		<path class="claro-de-luna" d="M986 166H1130V300H986Z" />
+		<path class="estrellas" d="M1004 178h0M1118 214h0M1012 246h0M1098 288h0" />
+		<path class="emplomado" d="M1034 166V300M1082 166V300M986 233H1130" />
+		<path class="marco-de-ventana" d="M986 166H1130V300H986Z" />
+		<path class="tabla" d="M970 196 1142 176 1144 200 972 220ZM972 232 1146 240 1145 263 971 255ZM974 284 1140 262 1143 285 977 307Z" />
+		<path class="clavos" d="M980 209h0M1135 189h0M982 244h0M1136 252h0M984 295h0M1133 274h0" />
+		<!-- De día, lo que entra por la claraboya. -->
+		<path fill="url(#{id}-claraboya)" d="M485 98H715L850 500H350Z" />
+		<!-- El suelo de cemento, con sus grietas. -->
+		<path class="cemento" d="M0 440H1200V520H0Z" />
+		<path class="grietas" d="M96 440 118 456 108 468 142 488 136 520M300 480 338 474 360 486 402 482M932 440 920 452 948 466 940 480M1064 508 1100 496 1128 502 1200 486" />
+		<ellipse cx="600" cy="478" rx="360" ry="40" fill="url(#{id}-charco)" />
+		<!-- Las marcas de tiza: la planta del Banco, por dónde se entra y dónde se pone cada cual. -->
+		<path class="tiza" d="M886 458H1078L1112 508H876ZM946 458 942 482M942 492 940 508M942 482H1014M1014 458 1022 508M1022 482H1044M1074 482H1094" />
+		<path class="tiza" d="M744 498C790 508 820 506 858 492M846 486 860 491 852 503" />
+		<path class="tiza gorda" d="M970 464 988 476M988 464 968 476M700 486 722 500M724 486 698 500" />
+		<path class="tiza" d="M322 462C322 456 350 456 350 462S322 468 322 462M306 494 330 484 354 494M330 484V508M300 508H312M348 508H360" />
+		<!-- Los cajones de los rincones, el maniquí de ensayar a quitar carteras (si suena un cascabel, mal) y una polea con su saco. -->
+		<g transform="translate(1040 462)">{@render cajon(128, 74, true)}</g>
+		<g transform="translate(1062 388)">{@render cajon(92, 62, false)}</g>
+		<g transform="translate(-26 470)">{@render cajon(104, 78, true)}</g>
+		<g transform="translate(-14 392)">{@render cajon(70, 52, false)}</g>
+		<path class="maroma" d="M352 60V232" />
+		<path class="hierro" d="M345 38H359V58H345Z" />
+		<circle class="hierro" cx="352" cy="62" r="13" />
+		<circle class="oro" cx="352" cy="62" r="4" />
+		<path class="arpillera" d="M346 230H358C357 238 362 242 370 248 384 258 388 300 378 316 372 324 332 324 326 316 316 300 320 258 334 248 342 242 347 238 346 230Z" />
+		<path class="solapas" d="M344 236H360M338 254C332 270 332 290 336 306M366 254C372 268 373 286 370 302" />
+		<g transform="translate(944 462)">
+			<path class="hierro" d="M-3-140H3V-14L34-2V4L0-7-34 4V-2L-3-14Z" />
+			<path class="arpillera" d="M-10-250H10V-236C26-232 42-226 42-208 42-186 28-180 27-164 26-148 36-138 34-116H-34C-36-138-26-148-27-164-28-180-42-186-42-208-42-226-26-232-10-236Z" />
+			<path class="solapas" d="M0-236V-116M-27-164C-12-158 12-158 27-164" />
+			<path class="tiza gorda" d="M12-206 24-194M24-206 12-194" />
+			<path class="gorra" d="M-15-250C-15-268 15-268 15-250ZM-19-250H17L15-244H-24Z" />
+			<circle class="oro" cy="-257" r="3.500" />
+			<path class="cascabeles" d="M-24-206C-22-190-20-180-18-172M-22-138C-8-132 8-132 22-138" />
+		</g>
+		<!-- La luz del flexo y, en la pared, la sombra que da: del tamaño del Banco de verdad. -->
+		<g class="del-flexo">
+			<ellipse cx="560" cy="282" rx="480" ry="300" fill="url(#{id}-foco)" />
+			<path class="sombra-del-banco" d="M4 120V114H11V108H18V58H12V48L58.800 30C61 20 69 13.500 79 13V3H92L89 7 92 10H81V13C91 13.500 99 20 101.200 30L148 48V58H142V108H149V114H156V120Z" transform="translate(276 136) scale(2.500)" />
+			<path fill="url(#{id}-cono)" d="M737 146 296 178V440H440V372H742L783 206Z" />
+		</g>
+		<!-- La mesa: una puerta vieja sobre dos caballetes. Del borde cuelga el plano, cogido con cinta. -->
+		<ellipse class="sombra-de-mesa" cx="640" cy="464" rx="250" ry="14" />
+		<path class="tabla honda" d="M506 384H518L540 456H528ZM770 384H758L736 456H748ZM474 384H486L472 462H460ZM802 384H814L828 462H816Z" />
+		<path class="tabla honda" d="M470 418H528V426H469ZM748 418H820L821 426H746Z" />
+		<path class="tabla clara" d="M432 372H864V386H432Z" />
+		<path class="tabla honda" d="M432 384H864V388H432Z" />
+		<g transform="translate(560 374) rotate(-1.500)">
+			<path class="cianotipo" d="M0 0H150V66C120 60 40 74 0 66Z" />
+			<path class="blanco-de-plano" d="M14 48H64V18H14ZM30 18V48M30 34H64M84 16H136M84 26H128M84 36H136M84 46H112M22 56H56" />
+			<path class="cinta" d="M-7-3H14L11 7H-10ZM138-3H158L155 7H135Z" />
+		</g>
+		<!-- La maqueta: el Banco Central, en cartón, madera y paciencia. Es la misma silueta que en el plano de la ciudad. -->
+		<path class="tabla" d="M440 360H780V372H440Z" />
+		<path class="cinta" d="M464 361.500H506V370.500H464Z" />
+		<text class="escala" x="485" y="369.500">1:50</text>
+		<g transform="translate(450 120) scale(2)">
+			<path class="carton-claro" d="M4 120V114H156V120ZM11 114V108H149V114Z" />
+			<path class="junta-de-carton" d="M4 114H156M11 108H149" />
+			<path class="carton" d="M18 108V58H142V108Z" />
+			<path class="junta-de-carton" d="M18 74H142M18 91H142M40 58V108M120 58V108M66 58V64M94 58V64" />
+			<path class="recortado" d={[35, 118].flatMap((x) => [68, 88].map((y) => `M${x} ${y}h7v13h-7z`)).join('')} />
+			<path class="cobre" d="M58 33A22 20 0 0 1 102 33Z" />
+			<path class="gajos" d="M80 13V33M69 15.500C65 20 63 26 62.500 33M91 15.500C95 20 97 26 97.500 33" />
+			<path class="carton-claro" d="M12 48L80 22L148 48Z" />
+			<path class="carton-claro" d={[22, 46, 105, 129].map((x) => `M${x} 60h9v48h-9z`).join('')} />
+			<path class="canto-de-carton" d={[22, 46, 105, 129].map((x) => `M${x} 64h3v41h-3zM${x} 60h9v4h-9zM${x} 105h9v3h-9z`).join('')} />
+			<path class="cobre" d="M12 58V48H148V58Z" />
+			<path class="sombra-de-cornisa" d="M18 58H142V61.500H18Z" />
+			<circle class="cobre" cx="80" cy="86" r="23" />
+			<circle class="acero-de-maqueta" cx="80" cy="86" r="18" />
+			<path class="radios" d="M80 71V101M67 78.500L93 93.500M93 78.500L67 93.500" />
+			<circle class="cobre" cx="80" cy="86" r="6" />
+			<path class="purpurina" d="M12 48L80 22L148 48ZM57 86A23 23 0 0 1 103 86A23 23 0 0 1 57 86M80 13V3M80 4H92L89 7L92 10H80M16 53H144" />
+			<path class="estrella-de-maqueta" d="M80 30L82.600 35.600L88.600 36.200L84 40.200L85.400 46L80 43L74.600 46L76 40.200L71.400 36.200L77.400 35.600Z" />
+			<path class="tabla clara" d="M-2.400-6H-.3V8H-2.400ZM.3-6H2.400V8H.3Z" transform="translate(39 35) rotate(-14)" />
+		</g>
+		<!-- Dos lucecitas de probar, los guardias (a uno ya lo han tumbado), unos árboles de esponja y la regla. -->
+		<g transform="translate(476 360)">{@render guardia()}</g>
+		<g transform="translate(744 360)">{@render guardia()}</g>
+		<g transform="translate(790 370) rotate(-90)">{@render guardia()}</g>
+		<path class="baquelita" d="M437 353H461V372H437Z" />
+		<circle class="piloto" cx="443.500" cy="350" r="4.500" />
+		<circle class="piloto rojo" cx="454.500" cy="350" r="4.500" />
+		<!-- El flexo, sujeto a la mesa: es la única luz de noche. -->
+		<path class="peana-de-flexo" d="M800 372C800 360 814 356 828 356S856 360 856 372Z" />
+		<path class="brazo" d="M828 356 858 262 802 148" />
+		<path class="muelle" d="M836 330 855 272M852 250 822 188" />
+		<circle class="oro" cx="858" cy="262" r="7" />
+		<g transform="translate(800 146) rotate(143)">
+			<ellipse class="bombilla-de-flexo" cx="49" rx="13" ry="21" />
+			<path class="esmaltada" d="M-20-10C-22-6-22 6-20 10H-4C14 13 32 28 46 40 50 26 50-26 46-40 32-28 14-13-4-10Z" />
+			<path class="brillo rojizo" d="M4 13C18 18 30 27 38 34" />
+		</g>
+		<!-- La gotera y su cubo. -->
+		<ellipse class="mojado" cx="424" cy="497" rx="46" ry="8" />
+		<path class="cinc" d="M400 456H448L441 496H407Z" />
+		<path class="aros-de-cubo" d="M402.500 468H445.500M406 488H442" />
+		<ellipse class="boca-de-cubo" cx="424" cy="456" rx="24" ry="5.500" />
+		<ellipse class="agua" cx="424" cy="457.500" rx="19" ry="3.500" />
+		<path class="asa" d="M401 456C392 474 412 482 424 482S456 474 447 456" />
+		<path class="remojo" d="M400 108H452L444 118H412Z" />
+		<path class="gota" d="M424 117C429 127 431 130 431 134A7 7 0 0 1 417 134C417 130 419 127 424 117Z" />
+		<ellipse class="onda-de-agua" cx="424" cy="457.500" rx="11" ry="2" />
+		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -2891,9 +3071,6 @@
 	.fin-penumbra {
 		stop-color: light-dark(rgb(38 62 56 / 0), rgb(4 12 14 / 0));
 	}
-	.haz-de-esfera {
-		fill: light-dark(rgb(255 255 255 / 0.16), rgb(255 214 130 / 0.06));
-	}
 	.aro-de-esfera {
 		fill: none;
 		stroke: light-dark(#8f6c1f, #b5862f);
@@ -2972,508 +3149,451 @@
 		stroke-width: 2.5;
 	}
 	.peldano {
-		fill: light-dark(#40605a, #1c3a35);
+		fill: light-dark(#40605a, #4d6a58);
 	}
 	.peldano.lejano {
-		fill: light-dark(#6d8b82, #12282a);
+		fill: light-dark(#7b968d, #2b443c);
 	}
-	.varal,
-	.pasamano {
+	.poste {
+		fill: light-dark(#35524b, #223a34);
+	}
+	.baranda {
 		fill: none;
-		stroke: light-dark(#40605a, #1c3a35);
+		stroke: light-dark(#40605a, #4d6a58);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.baranda.lejana {
+		stroke: light-dark(#7b968d, #2b443c);
+	}
+	.paloma {
+		fill: light-dark(#6c7f88, #56646b);
+	}
+	.ala {
+		fill: light-dark(#54666f, #3c484f);
+	}
+	.pata {
+		fill: none;
+		stroke: light-dark(#a6414b, #a6414b);
 		stroke-width: 2;
 	}
-	.varal.lejano {
-		stroke: light-dark(#6d8b82, #12282a);
+	/*
+	 * El reloj da un golpe cada dos segundos, como en el sonido de este sitio (`arte/audio/lugares.mjs`). Las ruedas solo se mueven
+	 * entonces: medio diente cada una, y siempre engranadas. El péndulo va a saltos, cuatro por segundo: así la página no se repinta
+	 * sin parar. Como el fuego de la fragua, solo con las animaciones completas.
+	 */
+	:global(:root[data-movimiento='completo']) .engrana {
+		animation: avanzar calc(var(--saltos) * 2s) steps(var(--saltos)) infinite;
 	}
-	.pasamano {
-		stroke: light-dark(#94732a, #b5862f);
-		stroke-width: 3.5;
+	:global(:root[data-movimiento='completo']) .engrana.atras {
+		animation-direction: reverse;
+	}
+	@keyframes avanzar {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+	.pendulo {
+		transform-origin: 66px -60px;
+	}
+	:global(:root[data-movimiento='completo']) .pendulo {
+		animation: oscilar 4s step-end infinite;
+	}
+	@keyframes oscilar {
+		0%,
+		50% {
+			transform: rotate(0deg);
+		}
+		6.25%,
+		43.75% {
+			transform: rotate(1.7deg);
+		}
+		12.5%,
+		37.5% {
+			transform: rotate(3.2deg);
+		}
+		18.75%,
+		31.25% {
+			transform: rotate(4.2deg);
+		}
+		25% {
+			transform: rotate(4.5deg);
+		}
+		56.25%,
+		93.75% {
+			transform: rotate(-1.7deg);
+		}
+		62.5%,
+		87.5% {
+			transform: rotate(-3.2deg);
+		}
+		68.75%,
+		81.25% {
+			transform: rotate(-4.2deg);
+		}
+		75% {
+			transform: rotate(-4.5deg);
+		}
+	}
+	/*
+	 * La Maqueta: un almacén de chapa que no usa nadie, gris malva, y en medio lo único que alguien cuida, el Banco en cartón. De
+	 * noche manda el flexo, y la sombra que da en la pared es del tamaño del Banco de verdad; de día está apagado, y la luz baja
+	 * por la claraboya.
+	 */
+	.ceniza-cerca {
+		stop-color: light-dark(#ded8df, #66535a);
+	}
+	.ceniza-media {
+		stop-color: light-dark(#c6bfcb, #322b38);
+	}
+	.ceniza-lejos {
+		stop-color: light-dark(#a8a1b1, #15121c);
+	}
+	.onda {
+		fill: none;
+		stroke: light-dark(rgb(74 62 88 / 0.17), rgb(8 5 14 / 0.3));
+		stroke-width: 3;
+	}
+	.onda.clara {
+		stroke: light-dark(rgb(255 255 255 / 0.3), rgb(255 226 210 / 0.05));
+	}
+	.oxido {
+		fill: light-dark(rgb(166 92 58 / 0.4), rgb(150 74 42 / 0.4));
+	}
+	.cubierta {
+		fill: light-dark(#8f8697, #1d1823);
+	}
+	.viga {
+		fill: light-dark(#6f6577, #17121c);
+	}
+	.claro-de-luna {
+		fill: light-dark(#fffdf4, rgb(96 130 176 / 0.28));
+	}
+	.luna-de-fuera {
+		fill: light-dark(transparent, #f2ecd4);
+	}
+	.emplomado {
+		fill: none;
+		stroke: light-dark(#8f8697, #17121c);
+		stroke-width: 4;
+	}
+	.marco-de-claraboya,
+	.marco-de-ventana {
+		fill: none;
+		stroke: light-dark(#5e5566, #332a3a);
+		stroke-width: 8;
+	}
+	.cenital {
+		stop-color: light-dark(rgb(255 252 236 / 0.92), rgb(150 180 220 / 0.13));
+	}
+	.fin-cenital {
+		stop-color: light-dark(rgb(255 252 236 / 0.12), rgb(150 180 220 / 0));
+	}
+	.tabla {
+		fill: light-dark(#a88f78, #54402f);
+	}
+	.tabla.clara {
+		fill: light-dark(#c2a98e, #705640);
+	}
+	.tabla.honda {
+		fill: light-dark(#7e6854, #33261d);
+	}
+	.rendija {
+		fill: none;
+		stroke: light-dark(rgb(60 44 40 / 0.3), rgb(8 5 8 / 0.42));
+		stroke-width: 2.5;
+	}
+	.clavos {
+		fill: none;
+		stroke: light-dark(#5e5566, #17121c);
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+	.rotulo-viejo {
+		fill: light-dark(#e4dcc8, #a39677);
+	}
+	.almacen {
+		fill: light-dark(#8a4a4a, #4c2228);
+		font-size: 29px;
+	}
+	.cemento {
+		fill: light-dark(#8b8392, #221d28);
+	}
+	.grietas {
+		fill: none;
+		stroke: light-dark(rgb(50 40 62 / 0.34), rgb(6 4 10 / 0.55));
+		stroke-width: 2.5;
 		stroke-linejoin: round;
 	}
-	.paloma {
-		fill: light-dark(#6c7f88, #56646b);
-	}
-	.ala {
-		fill: light-dark(#54666f, #3c484f);
-	}
-	.pata {
+	.tiza {
 		fill: none;
-		stroke: light-dark(#a6414b, #a6414b);
-		stroke-width: 2;
+		stroke: light-dark(#fffdf6, #d9d3dd);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-opacity: 0.8;
 	}
-	/*
-	 * El reloj da un golpe cada dos segundos, como en el sonido de este sitio (`arte/audio/lugares.mjs`). Las ruedas solo se mueven
-	 * entonces: medio diente cada una, y siempre engranadas. El péndulo va a saltos, cuatro por segundo: así la página no se repinta
-	 * sin parar. Como el fuego de la fragua, solo con las animaciones completas.
-	 */
-	:global(:root[data-movimiento='completo']) .engrana {
-		animation: avanzar calc(var(--saltos) * 2s) steps(var(--saltos)) infinite;
-	}
-	:global(:root[data-movimiento='completo']) .engrana.atras {
-		animation-direction: reverse;
-	}
-	@keyframes avanzar {
-		to {
-			transform: rotate(1turn);
-		}
-	}
-	.pendulo {
-		transform-origin: 66px -60px;
-	}
-	:global(:root[data-movimiento='completo']) .pendulo {
-		animation: oscilar 4s step-end infinite;
-	}
-	@keyframes oscilar {
-		0%,
-		50% {
-			transform: rotate(0deg);
-		}
-		6.25%,
-		43.75% {
-			transform: rotate(1.7deg);
-		}
-		12.5%,
-		37.5% {
-			transform: rotate(3.2deg);
-		}
-		18.75%,
-		31.25% {
-			transform: rotate(4.2deg);
-		}
-		25% {
-			transform: rotate(4.5deg);
-		}
-		56.25%,
-		93.75% {
-			transform: rotate(-1.7deg);
-		}
-		62.5%,
-		87.5% {
-			transform: rotate(-3.2deg);
-		}
-		68.75%,
-		81.25% {
-			transform: rotate(-4.2deg);
-		}
-		75% {
-			transform: rotate(-4.5deg);
-		}
-	}
-	/*
-	 * La Torre del Reloj: piedra, hierro y latón, y una sola luz, la de la esfera. De noche está encendida; de día es la calle la
-	 * que alumbra, y todo lo de dentro queda a contraluz.
-	 */
-	.piedra-cerca {
-		stop-color: light-dark(#dde5dc, #6f5a38);
-	}
-	.piedra-media {
-		stop-color: light-dark(#b7c7be, #33372e);
-	}
-	.piedra-lejos {
-		stop-color: light-dark(#93a9a0, #101c1c);
-	}
-	.juntas-de-torre {
-		fill: none;
-		stroke: light-dark(rgb(60 88 80 / 0.24), rgb(5 12 12 / 0.36));
-		stroke-width: 2.5;
-	}
-	.derrame {
-		fill: none;
-		stroke: light-dark(#e7ede4, #4a4a3a);
-		stroke-width: 14;
-	}
-	.opal {
-		stop-color: light-dark(#ffffff, #fff4cf);
-	}
-	.fin-opal {
-		stop-color: light-dark(#e6efec, #f2c25f);
-	}
-	.claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0.55), rgb(255 206 112 / 0.42));
-	}
-	.media-claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0.18), rgb(255 200 104 / 0.14));
-	}
-	.fin-claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0), rgb(255 200 104 / 0));
-	}
-	.penumbra {
-		stop-color: light-dark(rgb(38 62 56 / 0.3), rgb(4 12 14 / 0.62));
-	}
-	.fin-penumbra {
-		stop-color: light-dark(rgb(38 62 56 / 0), rgb(4 12 14 / 0));
-	}
-	.aro-de-esfera {
-		fill: none;
-		stroke: light-dark(#8f6c1f, #b5862f);
+	.tiza.gorda {
 		stroke-width: 5;
 	}
-	/* Lo que está pintado o gira por fuera se ve a través del cristal: es sombra, no tinta. */
-	.cifra {
-		fill: light-dark(rgb(47 77 70 / 0.82), rgb(74 44 14 / 0.84));
-		font-size: 32px;
+	.arpillera {
+		fill: light-dark(#cdb48c, #8a7150);
 	}
-	.minutos {
+	.cascabeles {
 		fill: none;
-		stroke: light-dark(rgb(47 77 70 / 0.7), rgb(74 44 14 / 0.7));
-		stroke-width: 8;
-		stroke-dasharray: 1 3;
-		stroke-dashoffset: 0.5;
-	}
-	.sombra-de-aguja {
-		fill: light-dark(rgb(38 62 56 / 0.86), rgb(58 32 10 / 0.88));
-	}
-	.plomo {
-		fill: none;
-		stroke: light-dark(#5d7a72, #2a2418);
-		stroke-width: 3;
-	}
-	.laton-hondo {
-		fill: light-dark(#7c6329, #8d6828);
-	}
-	.laton-claro {
-		fill: light-dark(#94732a, #c4933a);
-	}
-	.llanta {
-		fill: none;
-		stroke: light-dark(rgb(255 240 200 / 0.4), rgb(255 222 150 / 0.4));
-		stroke-width: 2.5;
-	}
-	.tornillos {
-		fill: none;
-		stroke: light-dark(#40605a, #0c211d);
+		stroke: light-dark(#a47c1e, #d9a93f);
 		stroke-width: 7;
 		stroke-linecap: round;
+		stroke-dasharray: 0 11.300;
 	}
-	.maroma {
+	.foco {
+		stop-color: light-dark(rgb(255 226 170 / 0), rgb(255 222 164 / 0.55));
+	}
+	.medio-foco {
+		stop-color: light-dark(rgb(255 226 170 / 0), rgb(255 206 144 / 0.2));
+	}
+	.fin-foco {
+		stop-color: light-dark(rgb(255 226 170 / 0), rgb(255 206 144 / 0));
+	}
+	.cono {
+		stop-color: light-dark(rgb(255 238 200 / 0), rgb(255 238 200 / 0.62));
+	}
+	.fin-cono {
+		stop-color: light-dark(rgb(255 238 200 / 0), rgb(255 238 200 / 0));
+	}
+	.sombra-del-banco {
+		fill: light-dark(transparent, rgb(18 11 20 / 0.5));
+	}
+	.sombra-de-mesa {
+		fill: light-dark(rgb(40 30 52 / 0.26), rgb(6 4 10 / 0.5));
+	}
+	.cianotipo {
+		fill: light-dark(#3b6ea5, #2f5f93);
+	}
+	.blanco-de-plano {
 		fill: none;
-		stroke: light-dark(#8d7a48, #8f7d4e);
-		stroke-width: 5;
-	}
-	.pesa {
-		fill: light-dark(#5a676c, #2c3336);
-	}
-	.aros-de-pesa {
-		fill: none;
-		stroke: light-dark(#94732a, #b5862f);
-		stroke-width: 6;
-	}
-	.varilla {
-		fill: none;
-		stroke: light-dark(#5d4a1e, #a27a30);
-		stroke-width: 6;
-	}
-	.lenteja {
-		fill: light-dark(#a47c1e, #d9a93f);
-	}
-	.brillo-de-lenteja {
-		fill: none;
-		stroke: light-dark(#f1dba0, #fff0c4);
-		stroke-width: 5;
-		stroke-linecap: round;
-	}
-	.tablas {
-		fill: light-dark(#8f7a64, #2f2117);
-	}
-	.juntas-de-tabla {
-		fill: none;
-		stroke: light-dark(rgb(60 40 28 / 0.3), rgb(8 5 3 / 0.5));
-		stroke-width: 2.5;
-	}
-	.peldano {
-		fill: light-dark(#40605a, #4d6a58);
-	}
-	.peldano.lejano {
-		fill: light-dark(#7b968d, #2b443c);
-	}
-	.poste {
-		fill: light-dark(#35524b, #223a34);
-	}
-	.baranda {
-		fill: none;
-		stroke: light-dark(#40605a, #4d6a58);
-		stroke-width: 2.5;
-		stroke-linecap: round;
-	}
-	.baranda.lejana {
-		stroke: light-dark(#7b968d, #2b443c);
-	}
-	.paloma {
-		fill: light-dark(#6c7f88, #56646b);
-	}
-	.ala {
-		fill: light-dark(#54666f, #3c484f);
-	}
-	.pata {
-		fill: none;
-		stroke: light-dark(#a6414b, #a6414b);
+		stroke: light-dark(#dfeaf2, #a9c4dc);
 		stroke-width: 2;
 	}
-	/*
-	 * El reloj da un golpe cada dos segundos, como en el sonido de este sitio (`arte/audio/lugares.mjs`). Las ruedas solo se mueven
-	 * entonces: medio diente cada una, y siempre engranadas. El péndulo va a saltos, cuatro por segundo: así la página no se repinta
-	 * sin parar. Como el fuego de la fragua, solo con las animaciones completas.
-	 */
-	:global(:root[data-movimiento='completo']) .engrana {
-		animation: avanzar calc(var(--saltos) * 2s) steps(var(--saltos)) infinite;
+	.escala {
+		fill: light-dark(#5e4a35, #3b2c1e);
+		font-size: 9.500px;
 	}
-	:global(:root[data-movimiento='completo']) .engrana.atras {
-		animation-direction: reverse;
+	/* El cartón: de noche le da la luz de lleno. */
+	.carton {
+		fill: light-dark(#d8bf97, #d9b984);
 	}
-	@keyframes avanzar {
-		to {
-			transform: rotate(1turn);
-		}
+	.carton-claro {
+		fill: light-dark(#f7efdd, #ffedc6);
 	}
-	.pendulo {
-		transform-origin: 66px -60px;
+	.canto-de-carton {
+		fill: light-dark(#ddd0b4, #d8bb88);
 	}
-	:global(:root[data-movimiento='completo']) .pendulo {
-		animation: oscilar 4s step-end infinite;
-	}
-	@keyframes oscilar {
-		0%,
-		50% {
-			transform: rotate(0deg);
-		}
-		6.25%,
-		43.75% {
-			transform: rotate(1.7deg);
-		}
-		12.5%,
-		37.5% {
-			transform: rotate(3.2deg);
-		}
-		18.75%,
-		31.25% {
-			transform: rotate(4.2deg);
-		}
-		25% {
-			transform: rotate(4.5deg);
-		}
-		56.25%,
-		93.75% {
-			transform: rotate(-1.7deg);
-		}
-		62.5%,
-		87.5% {
-			transform: rotate(-3.2deg);
-		}
-		68.75%,
-		81.25% {
-			transform: rotate(-4.2deg);
-		}
-		75% {
-			transform: rotate(-4.5deg);
-		}
-	}
-	/*
-	 * La Torre del Reloj: piedra, hierro y latón, y una sola luz, la de la esfera. De noche está encendida; de día es la calle la
-	 * que alumbra, y todo lo de dentro queda a contraluz.
-	 */
-	.piedra-cerca {
-		stop-color: light-dark(#dde5dc, #6f5a38);
-	}
-	.piedra-media {
-		stop-color: light-dark(#b7c7be, #33372e);
-	}
-	.piedra-lejos {
-		stop-color: light-dark(#93a9a0, #101c1c);
-	}
-	.juntas-de-torre {
+	.junta-de-carton {
 		fill: none;
-		stroke: light-dark(rgb(60 88 80 / 0.24), rgb(5 12 12 / 0.36));
-		stroke-width: 2.5;
+		stroke: light-dark(rgb(96 70 40 / 0.3), rgb(92 58 26 / 0.36));
+		stroke-width: 0.8;
 	}
-	.derrame {
+	.sombra-de-cornisa {
+		fill: rgb(64 40 20 / 0.32);
+	}
+	.recortado {
+		fill: light-dark(#5e4a4a, #4a2f2c);
+	}
+	.cobre {
+		fill: light-dark(#4f8f7a, #3f8a74);
+	}
+	.gajos {
 		fill: none;
-		stroke: light-dark(#e7ede4, #4a4a3a);
-		stroke-width: 14;
+		stroke: light-dark(#3b7361, #2c6856);
+		stroke-width: 1.200;
 	}
-	.opal {
-		stop-color: light-dark(#ffffff, #fff4cf);
+	.acero-de-maqueta {
+		fill: light-dark(#d5dcdd, #d9dccb);
 	}
-	.fin-opal {
-		stop-color: light-dark(#e6efec, #f2c25f);
-	}
-	.claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0.55), rgb(255 206 112 / 0.42));
-	}
-	.media-claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0.18), rgb(255 200 104 / 0.14));
-	}
-	.fin-claridad {
-		stop-color: light-dark(rgb(255 255 255 / 0), rgb(255 200 104 / 0));
-	}
-	.penumbra {
-		stop-color: light-dark(rgb(38 62 56 / 0.3), rgb(4 12 14 / 0.62));
-	}
-	.fin-penumbra {
-		stop-color: light-dark(rgb(38 62 56 / 0), rgb(4 12 14 / 0));
-	}
-	.aro-de-esfera {
+	.radios {
 		fill: none;
-		stroke: light-dark(#8f6c1f, #b5862f);
-		stroke-width: 5;
+		stroke: light-dark(#7d8a8f, #7c7a68);
+		stroke-width: 2.400;
+		stroke-linecap: round;
 	}
-	/* Lo que está pintado o gira por fuera se ve a través del cristal: es sombra, no tinta. */
-	.cifra {
-		fill: light-dark(rgb(47 77 70 / 0.82), rgb(74 44 14 / 0.84));
-		font-size: 32px;
-	}
-	.minutos {
+	.purpurina {
 		fill: none;
-		stroke: light-dark(rgb(47 77 70 / 0.7), rgb(74 44 14 / 0.7));
-		stroke-width: 8;
-		stroke-dasharray: 1 3;
-		stroke-dashoffset: 0.5;
+		stroke: light-dark(#a47c1e, #c98f26);
+		stroke-width: 1.500;
+		stroke-linejoin: round;
 	}
-	.sombra-de-aguja {
-		fill: light-dark(rgb(38 62 56 / 0.86), rgb(58 32 10 / 0.88));
+	.estrella-de-maqueta {
+		fill: light-dark(#a47c1e, #c98f26);
 	}
-	.plomo {
+	.plomo-fundido {
+		fill: light-dark(#6f7b80, #9a9c94);
+	}
+	.capote {
+		fill: light-dark(#2f4d74, #27486f);
+	}
+	.correaje {
 		fill: none;
-		stroke: light-dark(#5d7a72, #2a2418);
+		stroke: light-dark(#f7efdd, #ffedc6);
+		stroke-width: 1.800;
+		stroke-linecap: round;
+	}
+	.cara {
+		fill: light-dark(#d9a583, #e0a67c);
+	}
+	.piloto {
+		fill: light-dark(#1d7a54, #35b27c);
+	}
+	.piloto.rojo {
+		fill: light-dark(#a6414b, #d0505a);
+	}
+	.peana-de-flexo {
+		fill: light-dark(#8c3f48, #8f2f3c);
+	}
+	.muelle {
+		fill: none;
+		stroke: light-dark(#8a979c, #b4a99a);
+		stroke-width: 3;
+		stroke-dasharray: 2 2;
+	}
+	.bombilla-de-flexo {
+		fill: light-dark(#f3ecd8, #fff6da);
+	}
+	.mojado {
+		fill: light-dark(rgb(60 54 84 / 0.4), rgb(120 150 190 / 0.2));
+	}
+	.remojo {
+		fill: light-dark(rgb(44 32 58 / 0.45), rgb(5 3 9 / 0.7));
+	}
+	.cinc {
+		fill: light-dark(#aab4bb, #5d6672);
+	}
+	.aros-de-cubo {
+		fill: none;
+		stroke: light-dark(#7c8892, #3d4550);
 		stroke-width: 3;
 	}
-	.laton-hondo {
-		fill: light-dark(#7c6329, #8d6828);
+	.boca-de-cubo {
+		fill: light-dark(#5b6670, #262b35);
+		stroke: light-dark(#d3dadd, #8a95a2);
+		stroke-width: 2.500;
 	}
-	.laton-claro {
-		fill: light-dark(#94732a, #c4933a);
+	.agua {
+		fill: light-dark(#7fa6bd, #42607c);
 	}
-	.llanta {
+	.asa {
 		fill: none;
-		stroke: light-dark(rgb(255 240 200 / 0.4), rgb(255 222 150 / 0.4));
-		stroke-width: 2.5;
+		stroke: light-dark(#6d7982, #7c8794);
+		stroke-width: 3;
 	}
-	.tornillos {
+	.gota {
+		fill: light-dark(#7fa6bd, #a8c6e0);
+	}
+	.onda-de-agua {
 		fill: none;
-		stroke: light-dark(#40605a, #0c211d);
-		stroke-width: 7;
-		stroke-linecap: round;
+		stroke: light-dark(#f2f8fb, #c9dff0);
+		stroke-width: 1.800;
+		opacity: 0;
 	}
-	.maroma {
-		fill: none;
-		stroke: light-dark(#8d7a48, #8f7d4e);
-		stroke-width: 5;
+	.rincon {
+		stop-color: light-dark(rgb(44 32 58 / 0.24), rgb(7 4 12 / 0.66));
 	}
-	.pesa {
-		fill: light-dark(#5a676c, #2c3336);
-	}
-	.aros-de-pesa {
-		fill: none;
-		stroke: light-dark(#94732a, #b5862f);
-		stroke-width: 6;
-	}
-	.varilla {
-		fill: none;
-		stroke: light-dark(#5d4a1e, #a27a30);
-		stroke-width: 6;
-	}
-	.lenteja {
-		fill: light-dark(#a47c1e, #d9a93f);
-	}
-	.brillo-de-lenteja {
-		fill: none;
-		stroke: light-dark(#f1dba0, #fff0c4);
-		stroke-width: 5;
-		stroke-linecap: round;
-	}
-	.tablas {
-		fill: light-dark(#8f7a64, #2f2117);
-	}
-	.juntas-de-tabla {
-		fill: none;
-		stroke: light-dark(rgb(60 40 28 / 0.3), rgb(8 5 3 / 0.5));
-		stroke-width: 2.5;
-	}
-	.peldano {
-		fill: light-dark(#40605a, #4d6a58);
-	}
-	.peldano.lejano {
-		fill: light-dark(#7b968d, #2b443c);
-	}
-	.poste {
-		fill: light-dark(#35524b, #223a34);
-	}
-	.baranda {
-		fill: none;
-		stroke: light-dark(#40605a, #4d6a58);
-		stroke-width: 2.5;
-		stroke-linecap: round;
-	}
-	.baranda.lejana {
-		stroke: light-dark(#7b968d, #2b443c);
-	}
-	.paloma {
-		fill: light-dark(#6c7f88, #56646b);
-	}
-	.ala {
-		fill: light-dark(#54666f, #3c484f);
-	}
-	.pata {
-		fill: none;
-		stroke: light-dark(#a6414b, #a6414b);
-		stroke-width: 2;
+	.fin-rincon {
+		stop-color: light-dark(rgb(44 32 58 / 0), rgb(7 4 12 / 0));
 	}
 	/*
-	 * El reloj da un golpe cada dos segundos, como en el sonido de este sitio (`arte/audio/lugares.mjs`). Las ruedas solo se mueven
-	 * entonces: medio diente cada una, y siempre engranadas. El péndulo va a saltos, cuatro por segundo: así la página no se repinta
-	 * sin parar. Como el fuego de la fragua, solo con las animaciones completas.
+	 * Cada pocos segundos, y sin compás, se descuelga una gota: engorda en la viga, cae en tres saltos y riza el agua del cubo. A
+	 * la bombilla del flexo, muy de vez en cuando, le falla el contacto. Todo a golpes sueltos: la página no se repinta sin parar.
+	 * Como el fuego de la fragua, solo con las animaciones completas; sin ellas, la gota se queda colgando.
 	 */
-	:global(:root[data-movimiento='completo']) .engrana {
-		animation: avanzar calc(var(--saltos) * 2s) steps(var(--saltos)) infinite;
+	.gota,
+	.onda-de-agua {
+		transform-box: fill-box;
+		transform-origin: 50% 0;
 	}
-	:global(:root[data-movimiento='completo']) .engrana.atras {
-		animation-direction: reverse;
+	.onda-de-agua {
+		transform-origin: 50% 50%;
 	}
-	@keyframes avanzar {
-		to {
-			transform: rotate(1turn);
-		}
+	:global(:root[data-movimiento='completo']) .gota {
+		animation: gotear 11s step-end infinite;
 	}
-	.pendulo {
-		transform-origin: 66px -60px;
+	:global(:root[data-movimiento='completo']) .onda-de-agua {
+		animation: rizar 11s step-end infinite;
 	}
-	:global(:root[data-movimiento='completo']) .pendulo {
-		animation: oscilar 4s step-end infinite;
+	:global(:root[data-movimiento='completo']) .del-flexo {
+		animation: fallar 17s step-end infinite;
 	}
-	@keyframes oscilar {
+	@keyframes gotear {
 		0%,
-		50% {
-			transform: rotate(0deg);
+		34%,
+		70% {
+			transform: scale(0.35);
+			opacity: 1;
 		}
-		6.25%,
-		43.75% {
-			transform: rotate(1.7deg);
+		8%,
+		40%,
+		82% {
+			transform: scale(0.7);
 		}
-		12.5%,
-		37.5% {
-			transform: rotate(3.2deg);
+		16%,
+		46%,
+		92% {
+			transform: none;
 		}
-		18.75%,
-		31.25% {
-			transform: rotate(4.2deg);
+		20%,
+		48%,
+		96% {
+			transform: translateY(40px);
 		}
-		25% {
-			transform: rotate(4.5deg);
+		21%,
+		49%,
+		97% {
+			transform: translateY(140px);
 		}
-		56.25%,
-		93.75% {
-			transform: rotate(-1.7deg);
+		22%,
+		50%,
+		98% {
+			transform: translateY(285px);
 		}
-		62.5%,
-		87.5% {
-			transform: rotate(-3.2deg);
+		23%,
+		51%,
+		99% {
+			opacity: 0;
 		}
-		68.75%,
-		81.25% {
-			transform: rotate(-4.2deg);
+	}
+	@keyframes rizar {
+		0% {
+			transform: scale(1.6);
+			opacity: 0.7;
 		}
-		75% {
-			transform: rotate(-4.5deg);
+		2%,
+		27%,
+		55% {
+			opacity: 0;
+		}
+		23%,
+		51%,
+		99% {
+			transform: none;
+			opacity: 1;
+		}
+		25%,
+		53% {
+			transform: scale(1.6);
+			opacity: 0.7;
+		}
+	}
+	@keyframes fallar {
+		0%,
+		61.6%,
+		63.6% {
+			opacity: 1;
+		}
+		61% {
+			opacity: 0.75;
+		}
+		63% {
+			opacity: 0.86;
 		}
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */

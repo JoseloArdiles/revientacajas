@@ -383,6 +383,38 @@
 		<path class="canto" d="M53 47H61V55H53Z" fill="var(--baquelita)" />
 		<path class="hilo borde" d="M57 24.500C76 23.500 92 32 103.500 44 112 53 104 63 101 72 98 82 108 88 107 97 106 105 92 107 90 100 88.500 94 97 93 99 98" />
 		<path class="hilo" d="M57 24.500C76 23.500 92 32 103.500 44 112 53 104 63 101 72 98 82 108 88 107 97 106 105 92 107 90 100 88.500 94 97 93 99 98" />
+	{:else if cual === 'trofeo_maqueta_del_banco'}
+		<!-- La maqueta del Banco, en cartón y sobre su tablero, con las dos luces de los ensayos: la verde, con su ✓, y la roja, con su ✕. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M14.500 104.500H105.500L106.500 107H13.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M4 96.500H116V104.500H4Z" fill="var(--tabla)" />
+		<path d="M4.500 97H115.500V99H4.500Z" fill="#fff" fill-opacity=".22" />
+		<g transform="translate(4.600 14.900) scale(.68)">
+			<path class="canto" d="M80 20V2H94L90 6.500 94 11H80" fill="var(--lacre)" />
+			<path class="canto" d="M58 33A22 20 0 0 1 102 33Z" fill="var(--cardenillo)" />
+			<path d="M80 13V30M69 16C66 20 64 25 63 31M91 16C94 20 96 25 97 31" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.600" />
+			<!-- El grueso, que se le ve por la derecha. -->
+			<path class="canto" d="M142 58 150 53V103L142 108ZM80 22 88 17 156 43V53L148 58V48Z" fill="var(--marfil-sombra)" />
+			<path class="canto" d="M18 58H142V108H18Z" fill="var(--carton)" />
+			<path d="M36 68H42V81H36ZM36 88H42V101H36ZM118 68H124V81H118ZM118 88H124V101H118Z" fill="var(--tabla-sombra)" />
+			<path class="canto" d="M22 58H31V108H22ZM46 58H55V108H46ZM105 58H114V108H105ZM129 58H138V108H129ZM11 108H149V114H11ZM4 114H156V120H4ZM12 48 80 22 148 48Z" fill="var(--marfil-esfera)" />
+			<path class="canto" d="M12 48H148V58H12Z" fill="var(--cardenillo)" />
+			<path d="M18 58.700H142V63H18Z" fill="#000" fill-opacity=".24" />
+			<circle class="canto" cx="80" cy="86" r="22" fill="url(#{id}-laton)" />
+			<circle class="canto" cx="80" cy="86" r="16.500" fill="var(--hierro-luz)" />
+			<path d="M80 73V99M68.700 79.500 91.300 92.500M91.300 79.500 68.700 92.500" fill="none" stroke="var(--hierro)" stroke-width="3" stroke-linecap="round" />
+			<circle class="canto" cx="80" cy="86" r="5.500" fill="url(#{id}-laton)" />
+			<path d="M80 28 83 34.500 90 35.300 84.800 40 86.200 47 80 43.500 73.800 47 75.200 40 70 35.300 77 34.500Z" fill="var(--metal-medio)" />
+		</g>
+		{#each [[19, '#1f8a55', 'M-4.800.6-1.300 4.300 5-3.800'], [101, 'var(--lacre)', 'M-3.900-3.900 3.900 3.900M3.900-3.900-3.900 3.900']] as const as [x, fill, marca] (x)}
+			<g transform="translate({x} 87)">
+				<circle r="17" {fill} fill-opacity=".34" />
+				<path class="canto" d="M-6 9H6L8 17.500H-8Z" fill="var(--baquelita)" />
+				<circle class="canto" r="12" fill="url(#{id}-laton)" />
+				<circle r="9.500" {fill} />
+				<path d={marca} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+			</g>
+		{/each}
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -401,6 +433,7 @@
 		/* Más clara que la del estante: si no, el banco se perdería. */
 		--tabla: color-mix(in oklab, var(--madera), var(--placa) 42%);
 		--tabla-sombra: color-mix(in oklab, var(--madera), var(--placa) 18%);
+		--carton: color-mix(in oklab, var(--marfil-esfera), var(--tabla) 45%);
 		display: block;
 		width: 100%;
 		height: auto;

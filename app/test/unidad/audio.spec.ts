@@ -535,7 +535,7 @@ test.describe('los archivos de sonido', () => {
 
 	test('cada parada que ya se juega tiene su ambiente y su música, de una pista', () => {
 		const { lugares } = MANIFIESTO;
-		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'plano']);
+		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'plano']);
 		const pistas = Object.entries(lugares).map(([id, { ambiente, musica }]) => {
 			expect(ambiente, id).toBeDefined();
 			expect(musica?.capas, id).toBeUndefined();
@@ -543,7 +543,7 @@ test.describe('los archivos de sonido', () => {
 			return musica?.pista?.webm;
 		});
 		// Ninguna repetida.
-		expect(new Set(pistas).size).toBe(15);
+		expect(new Set(pistas).size).toBe(16);
 	});
 
 	test('las músicas duran de 60 a 90 segundos, en compases de muestras justas y con su repaso delante', () => {

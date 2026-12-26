@@ -350,6 +350,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p13_musica.0789f412.webm', m4a: '/audio/p13_musica.6ec95215.m4a' },
 				subtitulo: 'música: una celesta sobre el tictac de la torre'
 			}
+		},
+		p14: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p14_ambiente.39370b2d.webm',
+					m4a: '/audio/p14_ambiente.1c7049a7.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'un almacén vacío; goteras en un cubo y una tiza en el suelo'
+			},
+			musica: {
+				ritmo: { ppm: 150, pulsos: 10, compases: 16 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p14_musica.eeeb2181.webm', m4a: '/audio/p14_musica.beee6fe9.m4a' },
+				subtitulo: 'música: un vibráfono que ensaya las mismas cuatro notas'
+			}
 		}
 	}
 };

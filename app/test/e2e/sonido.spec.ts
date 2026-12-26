@@ -724,7 +724,8 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		[10, 'Gran Hotel Continental', [36, 64]],
 		[11, 'Correos y Telégrafos', [36, 64]],
 		[12, 'Barrio de los Gremios', [36, 64]],
-		[13, 'La Torre del Reloj', [36, 64]]
+		[13, 'La Torre del Reloj', [36, 64]],
+		[14, 'La Maqueta', [36, 64]]
 	] as const) {
 		await page.goto('/plano');
 		await page.getByRole('heading', { level: 1 }).click();
