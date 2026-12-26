@@ -4,8 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 14, más los que citan
-# sus retos. Los demás se apuntan al redactar su distrito.
+# Ya están los 148 conceptos del temario, los de las paradas 0 a 15.
 
 # 00-estacion-del-norte
 
@@ -1251,3 +1250,93 @@ distrito = "14-la-maqueta"
 libro = "11.1"
 llave = "Fichas que se comparan"
 prerrequisitos = ["C15.2", "C08.5"]
+
+# 15-la-conservera
+
+[[concepto]]
+id = "C16.1"
+nombre = "*Closures*: `|x| x * 2`, y cómo usan las variables de su alrededor"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "La navaja con bolsillo"
+prerrequisitos = ["C03.2", "C03.3", "C01.7"]
+guion = "G16-la-comision"
+
+[[concepto]]
+id = "C16.2"
+nombre = "Una *closure* que cambia algo necesita `mut`; `Fn`, `FnMut` y `FnOnce`"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Un pase de obra dentro"
+prerrequisitos = ["C16.1", "C06.2"]
+guion = "G16-el-disparador"
+
+[[concepto]]
+id = "C16.3"
+nombre = "`move`: la *closure* se lleva las variables que usa"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Se la lleva puesta"
+prerrequisitos = ["C16.1", "C05.4", "C05.6"]
+guion = "G16-el-bolsillo"
+
+[[concepto]]
+id = "C16.4"
+nombre = "`iter()`, `iter_mut()` e `into_iter()`, y el `for` de cada uno"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Tres maneras de empezar"
+prerrequisitos = ["C11.3", "C05.4"]
+guion = "G16-tres-maneras"
+
+[[concepto]]
+id = "C16.5"
+nombre = "Adaptadores: `map`, `filter`, `enumerate`, `zip`, `rev` y `take`"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Las estaciones de la cinta"
+prerrequisitos = ["C16.1", "C16.4", "C06.5"]
+guion = "G16-el-guardia-y-la-estacion"
+
+[[concepto]]
+id = "C16.6"
+nombre = "Consumidores: `sum`, `count`, `max`, `any`, `all`, `find` y `collect`"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Quien recoge al final"
+prerrequisitos = ["C16.4", "C09.6"]
+guion = "G16-el-guardia-y-la-estacion"
+
+[[concepto]]
+id = "C16.7"
+nombre = "Pereza: sin nadie que recoja no pasa nada, y se va elemento a elemento"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Lata a lata"
+prerrequisitos = ["C16.5", "C16.6"]
+guion = "G16-dos-estaciones"
+
+[[concepto]]
+id = "C16.8"
+nombre = "`collect` necesita saber qué tipo tiene que llenar"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "El cartel del carro"
+prerrequisitos = ["C16.6", "C02.2"]
+guion = "G16-las-cifras"
+
+[[concepto]]
+id = "C16.9"
+nombre = "Ordenar con `sort_by` y `sort_by_key`, y una *closure*"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Quién va delante"
+prerrequisitos = ["C16.1", "C11.1"]
+
+[[concepto]]
+id = "C16.10"
+nombre = "El mismo trabajo con un `for` y con una cadena de iteradores"
+distrito = "15-la-conservera"
+libro = "13.4"
+llave = "Bucle o cinta"
+prerrequisitos = ["C16.5", "C16.6", "C04.7"]

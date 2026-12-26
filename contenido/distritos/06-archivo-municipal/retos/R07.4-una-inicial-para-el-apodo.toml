@@ -18,7 +18,7 @@ libro = "8.2"
 explicacion = """
 Compila: el Escribano comprueba los tipos, y no qué letras hay en el texto. Pero en [[utf-8|UTF-8]] la `Ñ` ocupa dos bytes, y
 `[0..1]` pide solo el primero. Al ejecutar, el corte cae en medio de la letra, y el programa entra en [[panico|pánico]]. Con
-`&apodo[0..2]` sale la `Ñ`. Para pedir la primera letra sin saber cuánto ocupa está `apodo.chars().next()`, que se ve más adelante.
+`&apodo[0..2]` sale la `Ñ`. La primera letra, ocupe lo que ocupe, la da `apodo.chars().next()`.
 """
 guion = "G07-una-inicial-para-el-apodo"
 pistas = [

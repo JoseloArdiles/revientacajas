@@ -210,6 +210,30 @@ es = "https://book.rustlang-es.org/ch11-03-test-organization.html"
 en = "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
 
 [[seccion]]
+id = "13.1"
+titulo = "Closures: funciones sin nombre que usan su entorno"
+es = "https://book.rustlang-es.org/ch13-01-closures.html"
+en = "https://doc.rust-lang.org/book/ch13-01-closures.html"
+
+[[seccion]]
+id = "13.2"
+titulo = "Procesar una serie de elementos con iteradores"
+es = "https://book.rustlang-es.org/ch13-02-iterators.html"
+en = "https://doc.rust-lang.org/book/ch13-02-iterators.html"
+
+[[seccion]]
+id = "13.3"
+titulo = "Mejorar nuestro proyecto de E/S"
+es = "https://book.rustlang-es.org/ch13-03-improving-our-io-project.html"
+en = "https://doc.rust-lang.org/book/ch13-03-improving-our-io-project.html"
+
+[[seccion]]
+id = "13.4"
+titulo = "Rendimiento: bucles frente a iteradores"
+es = "https://book.rustlang-es.org/ch13-04-performance.html"
+en = "https://doc.rust-lang.org/book/ch13-04-performance.html"
+
+[[seccion]]
 id = "18.2"
 titulo = "Objetos trait: usar tipos distintos por lo que saben hacer"
 es = "https://book.rustlang-es.org/ch18-02-trait-objects.html"

@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J16m. `banda` y la navaja del `map` van puestas: moviéndolas solo se harían más fichas, y no más preguntas. En `main` los nombres son
+# otros (`reparto`, y no `banda`) porque, al ordenar, el juego avisa de los que se usan antes de su `let`, y confundiría la variable con el parámetro.
+#
+# La trampa de `sort_by` compila. No lleva `resultado` porque lo que imprime enseñaría casi entera la respuesta de R16.49.
+id = "R16.48"
+tipo = "ordenar"
+titulo = "Una lista con sus puestos"
+nivel = "N2"
+conceptos = ["C16.10", "C16.9", "C16.5"]
+estado = "borrador"
+enunciado = "Queda el tercer bucle. Con la banda ya ordenada de más a menos botín, era `for p in &banda { n += 1; lista.push(…); }`. Monta la cadena de estaciones que hace lo mismo. Sobran dos líneas:"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| {
+            format!("{}. {apodo} ({botin})", i + 1)
+        })
+        .collect()
+}
+
+fn main() {
+    let trabajos = [
+        (String::from("Quiosco"), true),
+        (String::from("Conservera"), false),
+        (String::from("Casino"), true),
+    ];
+    println!("Abiertas: {}", abiertas(&trabajos));
+    println!("Botín: {}", botin_total(&[90, 120]));
+    let reparto = vec![
+        (String::from("Palanca"), 90),
+        (String::from("Ferro"), 120),
+    ];
+    for puesto in ranking(reparto) {
+        println!("{puesto}");
+    }
+}
+'''
+libro = "13.3"
+explicacion = """
+Ordenar va antes: [[sort-by|`sort_by`]] trabaja en el estante, y no en la cinta. Después, el `n += 1` es `enumerate`, que empieza en 0, y de ahí el `i + 1`. El
+`push` lo hace [[collect|`collect`]], con todas las líneas en un carro. Su cartel está en la firma: lo que sale es un `Vec<String>`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién hace ahora el `n += 1`? ¿Y quién hace el `push`?" },
+    { herramienta = "rayos_x", texto = "La navaja del `map` abre `(i, (apodo, botin))`. Alguien le ha puesto antes esa `i` a cada pareja." },
+    { herramienta = "chuleta", texto = "Con `[\"sal\", \"pan\"]`, `.iter().enumerate()` pone en la cinta `(0, \"sal\")` y `(1, \"pan\")`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abiertas: 2
+Botín: 210
+1. Ferro (120)
+2. Palanca (90)
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 6, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+
+[[ordenar.trampas]]
+texto = "banda.sort_by(|a, b| a.1.cmp(&b.1));"
+sustituye = 10
+malentendido = "sort-by-ordena-siempre-igual"
+feedback = "Con `a` delante, a la cinta entraría primero quien menos tiene, y la lista saldría del revés. De más a menos, `b` va delante."
+
+[[ordenar.trampas]]
+texto = ".count()"
+sustituye = 17
+malentendido = "count-guarda-lo-que-llega"
+feedback = "La cinta haría todas las líneas, y al final solo quedaría un número: cuántas eran. El `n += 1` de antes es `enumerate`. Quien se las lleva todas es `collect`."

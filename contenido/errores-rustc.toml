@@ -240,6 +240,10 @@ patron = 'expected one of (?P<o>`[^`]+`(?:, `[^`]+`)*,? or `[^`]+`)'
 texto = "Aquí se esperaba otra cosa. Lo que vale, separado por comas: {o}."
 
 [[error.etiquetas]]
+patron = 'expected one of (?P<o>`[^`]+`(?:, `[^`]+`)*,?) or an operator'
+texto = "Aquí se esperaba otra cosa: {o} o un operador."
+
+[[error.etiquetas]]
 patron = 'expected one of \d+ possible tokens'
 texto = "Aquí se esperaba otra cosa."
 
@@ -524,6 +528,23 @@ patron = 'consider adding the following bound: `(?P<c>[^`]+)`'
 texto = "Con `{c}`, la firma promete que una cinta cabe en la otra. Casi siempre basta con un solo hilo para los dos."
 valoracion = "a_veces"
 
+[[error.mensajes]]
+patron = 'unexpected `,` in pattern'
+texto = "Aquí cabe un solo nombre, y hay una coma."
+
+[[error.ayudas]]
+patron = 'try adding parentheses to match on a tuple'
+texto = "Sugerencia: si llega una pareja, ábrala con paréntesis: `(i, lata)`."
+valoracion = "util"
+
+[[error.etiquetas]]
+patron = 'return type of closure is (?P<t>.+)'
+texto = "Lo que da la navaja es un `{t}`."
+
+[[error.etiquetas]]
+patron = 'has type `(?P<t>[^`]+)`'
+texto = "Esto es un `{t}`."
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->`, lee lo que pone junto a `^^^` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -720,6 +741,62 @@ valoracion = "a_veces"
 
 [[error.arreglos]]
 texto = "Si ya sabes la respuesta, escríbela: `true` o `false`, sin comillas."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0057: una *closure* con más o menos argumentos de los que lleva entre las barras
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0057"
+titulo = "Usas una *closure* con más o menos argumentos de los que pide"
+articulo = "Artículo E0057: los argumentos no cuadran con lo que hay entre las barras."
+libro = "13.1"
+
+[[error.mensajes]]
+patron = 'this function takes (?P<p>\d+) arguments? but (?P<l>\d+) arguments? (?:was|were) supplied'
+texto = "Argumentos que pide: {p}. Argumentos que recibe: {l}."
+
+[[error.etiquetas]]
+patron = 'unexpected argument #(?P<n>\d+) of type `\{integer\}`'
+texto = "El argumento {n}, un número entero, sobra."
+
+[[error.etiquetas]]
+patron = 'unexpected argument #(?P<n>\d+) of type `(?P<t>[^`]+)`'
+texto = "El argumento {n}, de tipo `{t}`, sobra."
+
+[[error.etiquetas]]
+patron = 'unexpected argument of type `\{integer\}`'
+texto = "Este número sobra: entre las barras no hay ningún parámetro para él."
+
+[[error.etiquetas]]
+patron = 'argument #(?P<n>\d+) of type `(?P<t>[^`]+)` is missing'
+texto = "Falta el argumento {n}, de tipo `{t}`."
+
+[[error.etiquetas]]
+patron = 'argument #(?P<n>\d+) is missing'
+texto = "Falta el argumento {n}."
+
+[[error.ayudas]]
+patron = 'closure defined here'
+texto = "La navaja se hace aquí. Lo que pide va entre las barras."
+
+[[error.ayudas]]
+patron = 'provide the arguments?'
+texto = "Sugerencia: entregue lo que falta. Lo que va entre `/*` y `*/` es su tipo: ponga ahí un valor."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'remove the extra arguments?'
+texto = "Sugerencia: quite lo que sobra."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Da un argumento por cada parámetro que haya entre las barras, en el mismo orden."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Lo que la *closure* usa de fuera no se le pasa: ya lo lleva en el bolsillo."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -967,6 +1044,10 @@ patron = 'add missing generic arguments?'
 texto = "Sugerencia: escriba entre `<>` el tipo que falta."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = 'expected at least 1 generic argument'
+texto = "Falta el tipo de lo que lleva dentro."
+
 [[error.arreglos]]
 texto = "Pon entre `<>` un tipo por cada hueco del molde: los que lleva entre `<>` donde se define."
 coste = "Ninguno."
@@ -1038,6 +1119,14 @@ codigo = "E0277"
 titulo = "Pides algo que ese tipo no sabe hacer"
 articulo = "Artículo E0277: eso no consta entre lo que sabe hacer ese molde."
 libro = "3.2"
+
+[[error.mensajes]]
+patron = "`(?:std::\\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` doesn't implement `(?:std::fmt::Display|Debug)`"
+texto = "Esto es una cinta transportadora, y una cinta no se puede imprimir."
+
+[[error.mensajes]]
+patron = "`\\{closure@[^`]+\\}` doesn't implement `(?:std::fmt::Display|Debug)`"
+texto = "Esto es una navaja, y una navaja no se puede imprimir."
 
 [[error.mensajes]]
 patron = 'cannot add (?:a float to an integer|an integer to a float|`[^`]+` to `[^`]+`)'
@@ -1122,6 +1211,18 @@ texto = "El `?` no sabe convertir este error en un `{t}`."
 [[error.mensajes]]
 patron = 'the `\?` operator can only be applied to values that implement `Try`'
 texto = "Un `?` solo puede ir detrás de un `Result` o de un `Option`."
+
+[[error.etiquetas]]
+patron = '`(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` cannot be formatted with the default formatter'
+texto = "Aquí llega la cinta, y no lo que saldría de ella: falta quien recoja."
+
+[[error.etiquetas]]
+patron = '`Sum(?:<&[^`]+>)?`'
+texto = "Es una de las dos sumas que sí valen."
+
+[[error.etiquetas]]
+patron = '`\{closure@[^`]+\}` cannot be formatted with the default formatter'
+texto = "Aquí llega la navaja, y no lo que da al usarla."
 
 [[error.etiquetas]]
 patron = 'no implementation for `\{(?:integer|float)\} (?P<o>[^ `]+) \{(?:integer|float)\}`'
@@ -1226,6 +1327,26 @@ texto = "No consta cómo se convierte un `{a}` en un `{b}`."
 [[error.etiquetas]]
 patron = 'the `\?` operator cannot be applied to type `(?P<t>[^`]+)`'
 texto = "Esto es un `{t}`: un `?` no tiene aquí nada que abrir."
+
+[[error.ayudas]]
+patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Lo mismo, con nombres de oficio: una cinta no sabe convertirse en texto."
+
+[[error.ayudas]]
+patron = 'the trait `(?:std::fmt::)?Display` is not implemented for closure `[^`]+`'
+texto = "Lo mismo, con nombres de oficio: una navaja no sabe convertirse en texto."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<[^`]+>` is not implemented for `(?P<t>[iu](?:8|16|32|64|128|size))`'
+texto = "Lo mismo, con nombres de oficio: un `{t}` es un solo número, y no un carro que se pueda llenar."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<[^`]+>` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: un `{t}` no se llena con eso."
+
+[[error.ayudas]]
+patron = 'the trait `Sum<[^`]+>` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: de esa suma no sale un `{t}`."
 
 [[error.ayudas]]
 patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is not implemented for `[^`]+`'
@@ -1445,6 +1566,132 @@ texto = "`get` también pide la posición con un `usize`."
 patron = 'the trait `(?P<i>[^`<]+)` is not implemented for `(?P<t>[^`]+)`'
 texto = "`{t}` no ha pasado el examen de `{i}`: falta su `impl`."
 
+[[error.mensajes]]
+patron = 'a value of type `(?P<t>[^`]+)` cannot be built from an iterator over elements of type `\{integer\}`'
+texto = "De esta cinta transportadora salen números enteros, y con eso no se llena un `{t}`."
+
+[[error.mensajes]]
+patron = 'a value of type `(?P<t>[^`]+)` cannot be built from an iterator over elements of type `&\{integer\}`'
+texto = "De esta cinta transportadora salen pases a números, y con eso no se llena un `{t}`."
+
+[[error.mensajes]]
+patron = 'a value of type `(?P<t>[^`]+)` cannot be built from an iterator over elements of type `(?P<e>[^`]+)`'
+texto = "De esta cinta transportadora sale `{e}`, y con eso no se llena un `{t}`."
+
+[[error.mensajes]]
+patron = 'a value of type `(?P<t>[^`]+)` cannot be made by summing an iterator over elements of type `(?P<e>[^`]+)`'
+texto = "De esta cinta transportadora sale `{e}`, y sumando eso no se llega a un `{t}`."
+
+[[error.etiquetas]]
+patron = 'value of type `(?P<t>[^`]+)` cannot be built from `std::iter::Iterator<Item=[^`]+>`'
+texto = "Quien recoge aquí trae un carro `{t}`, y lo que llega no cabe en él."
+
+[[error.etiquetas]]
+patron = 'value of type `(?P<t>[^`]+)` cannot be made by summing a `std::iter::Iterator<Item=[^`]+>`'
+texto = "Quien suma aquí tiene que dar un `{t}`, y lo que llega no se suma así."
+
+[[error.etiquetas]]
+patron = 'this expression has type `Vec<\{integer\}>`'
+texto = "Esto es un `Vec` de números enteros."
+
+[[error.etiquetas]]
+patron = 'this expression has type `(?P<t>[^`]+)`'
+texto = "Esto es de tipo `{t}`."
+
+[[error.etiquetas]]
+patron = '`Iterator::Item` (?:is|changed to|remains) `\{integer\}`(?: here)?'
+texto = "Desde aquí salen números enteros."
+
+[[error.etiquetas]]
+patron = '`Iterator::Item` (?:is|changed to|remains) `&\{integer\}`(?: here)?'
+texto = "Desde aquí salen pases a números."
+
+[[error.etiquetas]]
+patron = '`Iterator::Item` changed to `(?P<t>[^`]+)` here'
+texto = "Aquí cambia: desde esta estación sale `{t}`."
+
+[[error.etiquetas]]
+patron = '`Iterator::Item` remains `(?P<t>[^`]+)` here'
+texto = "Aquí no cambia: sigue saliendo `{t}`."
+
+[[error.etiquetas]]
+patron = '`Iterator::Item` is `(?P<t>[^`]+)` here'
+texto = "Desde aquí sale `{t}`."
+
+[[error.etiquetas]]
+patron = 'consider calling this closure'
+texto = "Es esta. Quizá quería usarla, con sus paréntesis."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<&_>` is not implemented for `(?P<t>[^`]+)`\s+but trait `FromIterator<_>` is implemented for it'
+texto = "Un `{t}` se llena con los valores, y no con pases a ellos."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<\{integer\}>` is not implemented for `(?P<t>[^`]+)`\s+but trait `FromIterator<(?P<b>[^`]+)>` is implemented for it'
+texto = "Un `{t}` se llena con `{b}`, y no con números sueltos."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<&\{integer\}>` is not implemented for `(?P<t>[^`]+)`\s+but trait `FromIterator<(?P<b>[^`]+)>` is implemented for it'
+texto = "Un `{t}` se llena con `{b}`, y no con pases a números."
+
+[[error.ayudas]]
+patron = 'the trait `FromIterator<(?P<a>[^`]+)>` is not implemented for `(?P<t>[^`]+)`\s+but trait `FromIterator<(?P<b>[^`]+)>` is implemented for it'
+texto = "Un `{t}` se llena con `{b}`, y no con `{a}`."
+
+[[error.ayudas]]
+patron = 'for that trait implementation, expected `(?P<e>[^`]+)`, found `\{integer\}`'
+texto = "Hace falta `{e}`, y llega un número entero."
+
+[[error.ayudas]]
+patron = 'for that trait implementation, expected `(?P<e>[^`]+)`, found `&\{integer\}`'
+texto = "Hace falta `{e}`, y llega un pase a un número."
+
+[[error.ayudas]]
+patron = 'for that trait implementation, expected `(?P<e>[^`]+)`, found `(?P<h>[^`]+)`'
+texto = "Hace falta `{e}`, y llega `{h}`."
+
+[[error.ayudas]]
+patron = 'the method call chain might not have had the expected associated types'
+texto = "Siga la cinta desde el principio: a cada lado pone qué sale de ahí."
+
+[[error.ayudas]]
+patron = '`(?P<t>[^`]+)` implements trait `FromIterator<T>`:.*'
+texto = "Lista de lo que sí puede llenar un `{t}`."
+
+[[error.ayudas]]
+patron = '`(?P<t>[^`]+)` implements trait `Sum<A>`'
+texto = "Un `{t}` sí sale de sumar números de su mismo tipo, o pases a ellos."
+
+[[error.ayudas]]
+patron = 'in this macro invocation'
+texto = "Las dos están escritas en la biblioteca de Rust."
+
+[[error.ayudas]]
+patron = 'this error originates in the macro `integer_sum_product`.*'
+texto = "Esa parte no es suya: es de la biblioteca de Rust."
+
+[[error.ayudas]]
+patron = 'required by a bound in `std::iter::Iterator::(?P<f>\w+)`'
+texto = "La insignia se pide en la firma de `{f}`."
+
+[[error.ayudas]]
+patron = 'required by a bound in `slice::<impl \[T\]>::(?P<f>\w+)`'
+texto = "La insignia se pide en la firma de `{f}`."
+
+[[error.ayudas]]
+patron = 'required for `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` to implement `(?:Into)?Iterator`'
+texto = "Lo pide la cinta transportadora, que necesita que le lleguen cosas de una en una."
+
+[[error.ayudas]]
+patron = 'consider dereferencing here'
+texto = "Sugerencia: ponga `*` delante. Así se compara el valor, y no el pase."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'use parentheses to call this closure: `(?P<f>\w+)\(.*\)`'
+texto = "Sugerencia: para usarla, ponga detrás unos paréntesis con lo que pide: `{f}(...)`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio`. Una posición, un `usize`: `v[n as usize]`. Un trozo de texto, un tramo: `&clave[0..1]`."
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
@@ -1492,12 +1739,95 @@ patron = 'consider giving `(?P<v>[^`]+)` an explicit type(?:, where the .+ is sp
 texto = "Sugerencia: escriba el tipo de `{v}`, con lo que guarda entre `<` y `>`: `Vec<i32>`, por ejemplo."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = 'cannot infer type of the type parameter `[^`]+` declared on the method `(?P<m>[^`]+)`'
+texto = "`{m}` vale para muchos tipos, y aquí nadie dice cuál."
+
+[[error.ayudas]]
+patron = 'consider specifying the generic argument'
+texto = "Sugerencia: diga el tipo en la propia llamada, entre `::<` y `>`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider giving this closure parameter an explicit type'
+texto = "Sugerencia: escriba el tipo del parámetro entre las barras, detrás de dos puntos."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Guarda algo: con el primer `push`, o el primer `insert`, ya se sabe de qué tipo es."
 coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "O escribe el tipo de la variable: `let v: Vec<i32> = Vec::new();`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "En una *closure*, dilo entre las barras: `|lata: &str| lata.len()`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0283: valen varios tipos, y nadie ha dicho cuál (`collect` y `sum`)
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0283"
+titulo = "Falta decir en qué se guarda: valen varios tipos, y Rust no elige"
+articulo = "Artículo E0283: valen varios tipos, y falta decir cuál."
+libro = "13.2"
+
+[[error.mensajes]]
+patron = 'type annotations needed'
+texto = "¿En qué lo guardo, si me permite? Falta el tipo."
+
+[[error.etiquetas]]
+patron = 'type must be known at this point'
+texto = "Aquí ya hay que saberlo."
+
+[[error.etiquetas]]
+patron = 'cannot infer type of the type parameter `[^`]+` declared on the method `(?P<m>[^`]+)`'
+texto = "`{m}` vale para muchos tipos, y aquí nadie dice cuál."
+
+[[error.ayudas]]
+patron = 'the type must implement `FromIterator<(?P<t>[^`]+)>`'
+texto = "Tiene que ser un carro que se llene con lo que sale de la cinta transportadora: `{t}`."
+
+[[error.ayudas]]
+patron = 'the type must implement `Sum<(?P<t>[^`]+)>`'
+texto = "Tiene que ser un tipo que se consiga sumando lo que sale de la cinta transportadora: `{t}`."
+
+[[error.ayudas]]
+patron = 'the following types implement trait `Sum<A>`:.*'
+texto = "Lista de los tipos que valen. Es larga, y casi nunca hace falta leerla."
+
+[[error.ayudas]]
+patron = 'required by a bound in `collect`'
+texto = "Lo pide `collect`, que sabe llenar carros de muchos tipos."
+
+[[error.ayudas]]
+patron = 'required by a bound in `std::iter::Iterator::(?P<m>\w+)`'
+texto = "Lo pide `{m}`, que sabe dar el resultado en muchos tipos."
+
+[[error.ayudas]]
+patron = 'consider giving `(?P<v>[^`]+)` an explicit type'
+texto = "Sugerencia: escriba el tipo de `{v}`, detrás de dos puntos. Donde ponga `_`, lo deduzco yo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider specifying the generic argument'
+texto = "Sugerencia: diga el tipo en la propia llamada, entre `::<` y `>`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider specifying a concrete type for the type parameter `[^`]+`'
+texto = "Sugerencia: diga el tipo en la propia llamada, entre `::<` y `>`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe el tipo de la variable: `let v: Vec<u32> = ...`, o `let total: u32 = ...`. Con `Vec<_>`, lo de dentro se deduce."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "O dilo en la propia llamada: `collect::<Vec<u32>>()` o `sum::<u32>()`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1568,6 +1898,22 @@ texto = "Los brazos de este `match` no entregan el mismo tipo."
 [[error.mensajes]]
 patron = '`else` clause of `let...else` does not diverge'
 texto = "El bloque de este `else` no sale de ningún sitio, y tiene que salir."
+
+[[error.etiquetas]]
+patron = 'expected `&mut \{integer\}`, found integer'
+texto = "Se esperaba un pase de obra a un número, y esto es el número suelto."
+
+[[error.etiquetas]]
+patron = 'expected `&\{integer\}`, found integer'
+texto = "Se esperaba un pase a un número, y esto es el número suelto."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found `(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Se esperaba `{e}`, y esto es una cinta transportadora: nadie ha recogido todavía."
+
+[[error.etiquetas]]
+patron = 'expected `Ordering`, found `bool`'
+texto = "Se esperaba un `Ordering`, que es lo que da `cmp`, y esto es un sí o un no."
 
 [[error.etiquetas]]
 patron = 'expected `!`, found (?:`\(\)`|integer)'
@@ -1680,6 +2026,18 @@ texto = "`{v}` es una variante, y no un nombre nuevo."
 [[error.etiquetas]]
 patron = 'unit variant defined here'
 texto = "Esa variante se define aquí."
+
+[[error.ayudas]]
+patron = '\s*expected struct `(?P<e>[^`]+)`\s+found struct `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Se pide un `{e}`, el carro ya lleno, y lo que hay es la cinta."
+
+[[error.ayudas]]
+patron = '\s*expected struct `Vec<_>`\s+found struct `Vec<&_>`'
+texto = "Los dos son un `Vec`, pero en uno hay valores, y en el otro, pases a esos valores."
+
+[[error.ayudas]]
+patron = '\s*expected struct `Vec<[^`]+>`\s+found type `usize`'
+texto = "Se pide un `Vec`, el carro ya lleno, y lo que llega es un número suelto."
 
 [[error.ayudas]]
 patron = 'remove this semicolon to return this value'
@@ -1929,6 +2287,86 @@ valoracion = "util"
 patron = 'for more on the distinction between the stack and the heap, read .+'
 texto = "La diferencia entre el mostrador y la consigna está en el capítulo 15 del Libro."
 
+[[error.etiquetas]]
+patron = 'expected because this argument is of type `\{integer\}`'
+texto = "Aquí recibió un número entero, y desde entonces no admite otra cosa."
+
+[[error.etiquetas]]
+patron = 'expected because this argument is of type `(?P<t>[^`]+)`'
+texto = "Aquí recibió un `{t}`, y desde entonces no admite otra cosa."
+
+[[error.etiquetas]]
+patron = 'in this closure call'
+texto = "Es esta llamada."
+
+[[error.etiquetas]]
+patron = 'expected due to the type of this binding'
+texto = "El molde lo pide esta variable."
+
+[[error.etiquetas]]
+patron = 'refers to `std::cmp::Ord::cmp`'
+texto = "Es el `cmp` que compara dos valores."
+
+[[error.ayudas]]
+patron = 'expected because the closure was earlier called with an argument of type `[^`]+`'
+texto = "Nadie escribió el tipo de su parámetro: lo deduje de la primera llamada, y ya no cambia."
+
+[[error.ayudas]]
+patron = 'closure parameter defined here'
+texto = "Este es el parámetro."
+
+[[error.ayudas]]
+patron = 'consider dereferencing the borrow'
+texto = "Sugerencia: ponga un `*` delante. Así sigue el pase hasta el valor."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider dereferencing here to assign to the mutably borrowed value'
+texto = "Sugerencia: ponga un `*` delante. Así cambia el valor, y no el pase."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider using `\.collect\(\)` to convert the `Iterator` into a `(?P<t>[^`]+)`'
+texto = "Sugerencia: ponga al final `.collect()`, que recoge y llena el `{t}`."
+valoracion = "util"
+
+[[error.etiquetas]]
+patron = 'this call modifies `(?P<v>[^`]+)` in-place'
+texto = "Aquí ya queda ordenado `{v}`."
+
+[[error.ayudas]]
+patron = 'method `(?P<m>[^`]+)` modifies its receiver in-place'
+texto = "`{m}` cambia lo que tiene delante, en su sitio, y no da nada a cambio."
+
+[[error.ayudas]]
+patron = '\s*expected struct `(?P<e>[^`]+)`\s+found unit type `\(\)`'
+texto = "Se pide un `{e}`, y lo que llega es la caja vacía, `()`."
+
+[[error.ayudas]]
+patron = 'the `cmp` call is resolved to the method in `std::cmp::Ord`, shadowing the method of the same name on trait `std::iter::Iterator`'
+texto = "En Rust hay dos `cmp`. Este es el que compara dos valores, y es el que hace falta."
+
+[[error.ayudas]]
+patron = 'you might have meant to call the other method; you can use the fully-qualified path to call it explicitly'
+texto = "Sugerencia: usar el otro `cmp`, que compara cintas enteras. No es lo que se busca."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = '\s*expected (?:type|reference) `(?P<e>[^`]+)`\s+found tuple `[^`]+`'
+texto = "De la cinta sale `{e}`, una sola cosa, y aquí se quiere abrir como si fueran varias."
+
+[[error.etiquetas]]
+patron = 'this argument influences the type of `(?P<v>[^`]+)`'
+texto = "Lo que hay aquí dentro decide el tipo de este `{v}`."
+
+[[error.ayudas]]
+patron = 'the type constructed contains `(?P<t>[^`]+)` due to the type of the argument passed'
+texto = "Lo que se mete dentro es de tipo `{t}`, y de ahí sale el tipo de todo."
+
+[[error.ayudas]]
+patron = 'tuple variant defined here'
+texto = "La variante está definida aquí."
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
 coste = "Ninguno."
@@ -2024,6 +2462,14 @@ libro = "6.1"
 guion = "G09-el-apartado-cerrado"
 
 # Dentro de un molde ajustable, el tipo es una letra sola: `T`, o `&T` si llega prestado.
+[[error.mensajes]]
+patron = 'cannot \w+ `[^`]+` (?:to|from|by) `\{closure@[^`]+\}`'
+texto = "Esto es una navaja, y no lo que da: falta usarla, con sus paréntesis."
+
+[[error.mensajes]]
+patron = 'cannot add `[^`]+` to `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Esto es una cinta transportadora: hasta que alguien recoja, no hay con qué hacer la cuenta."
+
 [[error.mensajes]]
 patron = 'binary operation `(?P<o>[^`]+)` cannot be applied to type `&?(?P<t>[A-Z])`'
 texto = "Aquí se compara con `{o}`, y a `{t}` no se le ha pedido ninguna insignia de comparar."
@@ -2155,6 +2601,40 @@ valoracion = "util"
 patron = '(?P<t>[A-Z]\w+)'
 texto = "Esto es de tipo `{t}`."
 
+[[error.etiquetas]]
+patron = '\{closure@.+\}'
+texto = "Esta es la navaja."
+
+[[error.etiquetas]]
+patron = '(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>'
+texto = "Esta es la cinta, sin recoger."
+
+[[error.etiquetas]]
+patron = '`(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` is defined in another crate'
+texto = "Las cintas vienen hechas con Rust."
+
+[[error.ayudas]]
+patron = '`(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` does not implement `[^`]+`'
+texto = "Lo mismo, con nombres de oficio: una cinta no sabe hacer esa cuenta."
+
+[[error.ayudas]]
+patron = 'use parentheses to call this closure'
+texto = "Sugerencia: ponga detrás unos paréntesis, con lo que pide."
+valoracion = "util"
+
+[[error.mensajes]]
+patron = 'cannot calculate the remainder of `&&[^`]+` divided by `[^`]+`'
+texto = "Esto es un pase a otro pase: así no se puede sacar el resto."
+
+[[error.etiquetas]]
+patron = '&&\w+'
+texto = "Un pase que lleva a otro pase, y ese, al número."
+
+[[error.ayudas]]
+patron = '`(?P<o>[^`]+)` can be used on `[^`]+` if you dereference the left-hand side'
+texto = "Sugerencia: ponga un `*` delante. Con un pase menos, `{o}` ya vale."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Con un `Option`, mira antes si hay algo: `if let Some(n) = pista { ... }`. Dentro, `n` ya es el número."
 coste = "Ninguno. Con `pista.unwrap() + 1`, hay pánico si está vacío."
@@ -2166,6 +2646,49 @@ coste = "Ninguno. El molde ya solo admite a quien la lleva."
 [[error.arreglos]]
 texto = "Para pegar dos textos, `format!(\"{uno}{otro}\")`. Con `+`, el de la izquierda tiene que ser un `String`."
 coste = "Un texto nuevo."
+
+# ---------------------------------------------------------------------------------------------
+# E0373: una *closure* que sale fuera con un pase a algo que se queda dentro
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0373"
+titulo = "Una *closure* sale fuera, y se lleva un pase a algo que se queda dentro"
+articulo = "Artículo E0373: la navaja dura más que lo que mira su pase."
+libro = "13.1"
+
+[[error.mensajes]]
+patron = 'closure may outlive the current (?:function|block), but it borrows `(?P<v>[^`]+)`, which is owned by the current (?:function|block)'
+texto = "La navaja sale de aquí con un pase a `{v}`, y `{v}` no sale."
+
+[[error.etiquetas]]
+patron = 'may outlive borrowed value `(?P<v>[^`]+)`'
+texto = "Esta navaja puede durar más que `{v}`."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is borrowed here'
+texto = "Aquí usa `{v}`: en el bolsillo lleva solo un pase."
+
+[[error.etiquetas]]
+patron = "let's call the lifetime of this reference `(?P<l>[^`]+)`"
+texto = "A la cinta de tiempo de este pase la llamo `{l}`."
+
+[[error.ayudas]]
+patron = 'closure is returned here'
+texto = "Aquí sale fuera."
+
+[[error.ayudas]]
+patron = '(?:function|block) requires argument type to outlive `[^`]+`'
+texto = "Lo que sale de aquí tiene que seguir valiendo después."
+
+[[error.ayudas]]
+patron = 'to force the closure to take ownership of `(?P<v>[^`]+)` \(and any other referenced variables\), use the `move` keyword'
+texto = "Sugerencia: ponga `move` delante de las barras, y se llevará `{v}`, en vez de un pase."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Pon `move` delante de las barras: la *closure* se lleva lo que usa."
+coste = "Fuera ya no se puede usar. Un número se copia, y se queda en los dos sitios."
 
 # ---------------------------------------------------------------------------------------------
 # E0381: leer lo que aún no tiene valor
@@ -2226,6 +2749,10 @@ patron = 'borrow of partially moved value: `(?P<v>[^`]+)`'
 texto = "Se pide todo lo de `{v}`, pero uno de sus campos ya se entregó."
 
 [[error.etiquetas]]
+patron = 'move occurs because `(?P<v>[^`]+)` has type `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`, which does not implement the `Copy` trait'
+texto = "`{v}` es una cinta transportadora, y no se fotocopia (no es `Copy`)."
+
+[[error.etiquetas]]
 patron = 'value moved here'
 texto = "Aquí entregó la llave."
 
@@ -2264,6 +2791,14 @@ texto = "La llave se entrega porque el tipo `{t}` no se fotocopia (no es `Copy`)
 [[error.etiquetas]]
 patron = 'this parameter takes ownership of the value'
 texto = "Este parámetro se queda con la llave."
+
+[[error.ayudas]]
+patron = '`std::iter::IntoIterator::into_iter` takes ownership of the receiver `self`, which moves `(?P<v>[^`]+)`'
+texto = "`into_iter` pide `self`, sin `&`: se queda con `{v}`, con todo lo que tenga."
+
+[[error.ayudas]]
+patron = '`std::iter::Iterator::(?P<m>\w+)` takes ownership of the receiver `self`, which moves `(?P<v>[^`]+)`'
+texto = "`{m}` pide `self`, sin `&`: se queda con la cinta, y `{v}` ya no se puede usar más."
 
 [[error.ayudas]]
 patron = 'consider cloning the value if the performance cost is acceptable'
@@ -2316,6 +2851,40 @@ texto = "Un `for` que recorre `{v}` a secas se lo queda entero."
 patron = "consider iterating over a slice of the `[^`]+`'s content to avoid moving into the `for` loop"
 texto = "Sugerencia: ponga un `&` delante. Así el `for` solo mira, y no se queda con nada."
 valoracion = "util"
+
+[[error.etiquetas]]
+patron = 'value moved into closure here'
+texto = "Aquí la navaja se guarda la llave en el bolsillo."
+
+[[error.etiquetas]]
+patron = 'variable moved due to use in closure'
+texto = "Se la lleva porque aquí la usa."
+
+[[error.etiquetas]]
+patron = 'use occurs due to use in closure'
+texto = "También hacía falta aquí."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to this call'
+texto = "Con esta llamada, `{v}` se gasta."
+
+[[error.ayudas]]
+patron = 'closure cannot be invoked more than once because it moves the variable `(?P<v>[^`]+)` out of its environment'
+texto = "Es una navaja de un solo uso: al usarla, entrega `{v}`, que llevaba en el bolsillo."
+
+[[error.ayudas]]
+patron = 'this value implements `FnOnce`, which causes it to be moved when called'
+texto = "Su insignia es `FnOnce`: vale para una sola llamada."
+
+[[error.ayudas]]
+patron = 'you can `clone` the value and consume it, but this might not be your desired behavior'
+texto = "Sugerencia: con un `.clone()` delante se gasta la copia. Compila, pero para mirar basta con `iter()`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'consider cloning the value before moving it into the closure'
+texto = "Sugerencia: haga antes una copia, con `.clone()`, y que la navaja se lleve esa."
+valoracion = "a_veces"
 
 [[error.arreglos]]
 texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`. En un `for`, `for x in &lista`."
@@ -2896,6 +3465,33 @@ texto = "Si es un módulo tuyo, dalo de alta con `mod`. Si es un *crate* de fuer
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0434: una `fn` que quiere usar una variable de alrededor
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0434"
+titulo = "Una `fn` usa una variable de fuera, y eso solo lo hace una *closure*"
+articulo = "Artículo E0434: una `fn` no tiene bolsillo. Solo usa lo que se le entrega."
+libro = "13.1"
+
+[[error.mensajes]]
+patron = "can't capture dynamic environment(?: \\(local variable\\))? in a fn item"
+texto = "Una `fn` no puede usar las variables de alrededor."
+
+[[error.ayudas]]
+patron = 'use the `\|\| \{ \.\.\. \}` closure form instead'
+texto = "Sugerencia: hágala con barras, `|| { ... }`. Es una navaja, y tiene bolsillo."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Conviértela en una *closure*: `let neto = |botin: u32| ...;`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "O déjala como `fn`, y que reciba ese valor en otro parámetro."
+coste = "Hay que entregárselo en cada llamada."
+
+# ---------------------------------------------------------------------------------------------
 # E0451: rellenar desde fuera un campo que es privado
 # ---------------------------------------------------------------------------------------------
 
@@ -2957,6 +3553,14 @@ patron = 'consider using an index-based loop instead, or collecting modification
 texto = "Sugerencia: apunte los cambios en otro `Vec` y hágalos después del bucle."
 valoracion = "a_veces"
 
+[[error.etiquetas]]
+patron = 'first borrow occurs due to use of `(?P<v>[^`]+)` in closure'
+texto = "La navaja lleva ese pase porque aquí usa `{v}`."
+
+[[error.etiquetas]]
+patron = 'second borrow occurs due to use of `(?P<v>[^`]+)` in closure'
+texto = "Y esta navaja, porque aquí también usa `{v}`."
+
 [[error.arreglos]]
 texto = "Acaba con el primer pase antes de pedir el segundo: a menudo basta con cambiar una línea de sitio."
 coste = "Ninguno."
@@ -3013,6 +3617,14 @@ patron = 'consider using an index-based loop instead, or collecting modification
 texto = "Sugerencia: apunte los cambios en otro `Vec` y hágalos después del bucle."
 valoracion = "a_veces"
 
+[[error.etiquetas]]
+patron = 'first borrow occurs due to use of `(?P<v>[^`]+)` in closure'
+texto = "La navaja lleva ese pase porque aquí usa `{v}`."
+
+[[error.etiquetas]]
+patron = 'second borrow occurs due to use of `(?P<v>[^`]+)` in closure'
+texto = "Y esta navaja, porque aquí también usa `{v}`."
+
 [[error.arreglos]]
 texto = "Acaba con un pase antes de pedir el otro: a menudo basta con cambiar una línea de sitio."
 coste = "Ninguno."
@@ -3020,6 +3632,40 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si necesitas guardar cómo estaba antes, pide una taquilla gemela: `.clone()`."
 coste = "Una taquilla nueva con una copia de las letras."
+
+# ---------------------------------------------------------------------------------------------
+# E0503: leer un valor mientras hay una obra en marcha
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0503"
+titulo = "Lees algo mientras hay una obra en marcha"
+articulo = "Artículo E0503: se usa un valor que tiene prestado un `&mut`."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'cannot use `(?P<v>[^`]+)` because it was mutably borrowed'
+texto = "No se puede leer `{v}`: todavía hay una obra en marcha."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is borrowed here'
+texto = "Aquí se pide el pase de obra."
+
+[[error.etiquetas]]
+patron = 'use of borrowed `(?P<v>[^`]+)`'
+texto = "Aquí se quiere leer `{v}`."
+
+[[error.etiquetas]]
+patron = 'borrow occurs due to use of `(?P<v>[^`]+)` in closure'
+texto = "La navaja lleva ese pase porque aquí usa `{v}`."
+
+[[error.etiquetas]]
+patron = 'borrow later used here'
+texto = "Aquí se vuelve a usar el pase de obra: sigue en marcha."
+
+[[error.arreglos]]
+texto = "Lee el valor después del último uso del `&mut`, o de la *closure* que lo lleva."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0505: entregar un valor que todavía está prestado
@@ -3069,6 +3715,10 @@ patron = 'if `(?P<t>[^`]+)` implemented `Clone`, you could clone the value'
 texto = "Con `#[derive(Clone)]` encima de `{t}`, se podría encargar otra igual."
 valoracion = "a_veces"
 
+[[error.etiquetas]]
+patron = 'borrow occurs due to use in closure'
+texto = "La navaja lleva ese pase porque aquí lo usa."
+
 [[error.arreglos]]
 texto = "Usa el pase por última vez antes de entregar la llave: a menudo basta con cambiar una línea de sitio."
 coste = "Ninguno."
@@ -3110,6 +3760,10 @@ texto = "Un pase a un `String` vale como pase a un `{t}`: por eso también cuent
 [[error.ayudas]]
 patron = 'deref defined here'
 texto = "Esa conversión viene ya hecha con Rust, y se define aquí."
+
+[[error.etiquetas]]
+patron = 'borrow occurs due to use in closure'
+texto = "La navaja lleva ese pase porque aquí lo usa."
 
 [[error.arreglos]]
 texto = "Usa el pase por última vez antes del cambio."
@@ -3175,6 +3829,26 @@ valoracion = "util"
 patron = 'consider cloning the value if the performance cost is acceptable'
 texto = "Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable."
 valoracion = "a_veces"
+
+[[error.mensajes]]
+patron = 'cannot move out of `(?P<v>[^`]+)`, a captured variable in an `Fn(?:Mut)?` closure'
+texto = "No se puede entregar `{v}`: esta navaja se usa muchas veces, y la llave es una sola."
+
+[[error.etiquetas]]
+patron = 'captured outer variable'
+texto = "Es de fuera de la navaja."
+
+[[error.etiquetas]]
+patron = 'captured by this `Fn(?:Mut)?` closure'
+texto = "Quien recibe esta navaja la puede usar muchas veces."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is moved here'
+texto = "Aquí se quiere entregar `{v}`."
+
+[[error.ayudas]]
+patron = '`Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once'
+texto = "Solo una navaja con la insignia `FnOnce` puede entregar lo que lleva, porque se usa una sola vez."
 
 [[error.arreglos]]
 texto = "Si el método solo mira, que pida `&self` en su firma: así le basta con el pase."
@@ -3422,6 +4096,53 @@ texto = "Si es un *crate* de fuera, quita el `mod` y apúntalo en `Cargo.toml` c
 coste = "Cargo lo descarga y lo compila con tu programa."
 
 # ---------------------------------------------------------------------------------------------
+# E0593: una *closure* con más o menos parámetros de los que da quien la usa
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0593"
+titulo = "Tu *closure* pide más o menos cosas de las que le van a dar"
+articulo = "Artículo E0593: entre las barras no hay lo que manda quien usa la navaja."
+libro = "13.1"
+
+[[error.mensajes]]
+patron = 'closure is expected to take a single (?P<n>\d+)-tuple as argument, but it takes (?P<h>\d+) distinct arguments'
+texto = "La navaja va a recibir una sola tupla, y pide {h} cosas sueltas."
+
+[[error.mensajes]]
+patron = 'closure is expected to take (?P<e>\d+) arguments?, but it takes (?P<h>\d+) arguments?'
+texto = "Cosas que va a recibir la navaja: {e}. Cosas que pide: {h}."
+
+[[error.etiquetas]]
+patron = 'expected closure that takes a single \d+-tuple as argument'
+texto = "Quien la usa entrega una tupla."
+
+[[error.etiquetas]]
+patron = 'expected closure that takes (?P<e>\d+) arguments?'
+texto = "Quien la usa entrega esto cada vez: {e}."
+
+[[error.etiquetas]]
+patron = 'takes (?P<h>\d+) distinct arguments'
+texto = "Entre las barras hay {h} nombres sueltos."
+
+[[error.etiquetas]]
+patron = 'takes (?P<h>\d+) arguments?'
+texto = "Entre las barras pide {h}."
+
+[[error.ayudas]]
+patron = 'change the closure to accept a tuple instead of individual arguments'
+texto = "Sugerencia: ponga unos paréntesis dentro de las barras: así se abre la tupla."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Con `enumerate` y `zip` llega una pareja: ábrela con paréntesis, `|(i, lata)|`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "`map`, `filter` y `sort_by_key` entregan una cosa cada vez. `sort_by`, dos: `|a, b|`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0594: escribir donde no hay permiso
 # ---------------------------------------------------------------------------------------------
 
@@ -3495,6 +4216,15 @@ patron = 'to modify a `[^`]+`, use `\.get_mut\(\)`, `\.insert\(\)` or the entry 
 texto = "Sugerencia: para cambiarlo están `insert`, `entry` y `get_mut`."
 valoracion = "util"
 
+[[error.mensajes]]
+patron = 'cannot assign to `(?P<v>[^`]+)`, as it is not declared as mutable'
+texto = "No se le puede dar otro valor a `{v}`: no es `mut`."
+
+[[error.ayudas]]
+patron = 'use mutable method'
+texto = "Sugerencia: recorra con `iter_mut()`, y cada vuelta dará un pase de obra."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Si la ficha tiene que cambiar, declárala con `let mut`. Un campo suelto no puede llevar `mut`."
 coste = "Ninguno."
@@ -3544,8 +4274,29 @@ patron = 'consider changing this to be a mutable reference'
 texto = "Sugerencia: pida aquí un pase de obra, `&mut`. Si es un parámetro, la llamada también cambia."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = 'this iterator yields `&` references'
+texto = "Esta cinta da pases de visita."
+
+[[error.ayudas]]
+patron = 'use mutable method'
+texto = "Sugerencia: recorra con `iter_mut()`, y cada vuelta dará un pase de obra."
+valoracion = "util"
+
+[[error.etiquetas]]
+patron = 'not mutable'
+texto = "Aquí falta un `mut`."
+
+[[error.etiquetas]]
+patron = 'calling `(?P<f>[^`]+)` requires mutable binding due to mutable borrow of `(?P<v>[^`]+)`'
+texto = "La navaja lleva un pase de obra a `{v}`. Para usar `{f}`, tiene que ser `mut`."
+
+[[error.etiquetas]]
+patron = 'calling `(?P<f>[^`]+)` requires mutable binding due to possible mutation of `(?P<v>[^`]+)`'
+texto = "La navaja cambia `{v}`, que lleva dentro. Para usar `{f}`, tiene que ser `mut`."
+
 [[error.arreglos]]
-texto = "Si la variable tiene que cambiar, declárala con `let mut`."
+texto = "Si la variable tiene que cambiar, declárala con `let mut`. También una *closure* que cambia algo de fuera."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -3622,6 +4373,14 @@ articulo = "Artículo E0599: en ese tipo no consta nada con ese nombre."
 libro = "5.3"
 
 [[error.mensajes]]
+patron = 'no method named `(?P<m>map|filter|enumerate|zip|rev|take|sum|count|max|min|any|all|find|collect)` found for struct `Vec<[^`]+>` in the current scope'
+texto = "`{m}` es de las cintas transportadoras, y un `Vec` es un estante."
+
+[[error.mensajes]]
+patron = 'no method named `(?P<m>[^`]+)` found for struct `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter)<[^`]*>` in the current scope'
+texto = "Una cinta transportadora no tiene ningún método `{m}`."
+
+[[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for (?:type parameter|reference) `&?(?P<t>[A-Z])` in the current scope'
 texto = "A `{t}` no se le ha pedido ninguna insignia que traiga `{m}`."
 
@@ -3636,6 +4395,10 @@ texto = "Un array no tiene ningún método `{m}`."
 [[error.mensajes]]
 patron = 'no variant(?:, associated function, or constant)? named `(?P<v>[^`]+)` found for enum `(?P<t>[^`]+)` in the current scope'
 texto = "En la lista de `{t}` no hay ninguna posición que se llame `{v}`."
+
+[[error.etiquetas]]
+patron = 'method not found in `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Aquí se pide, y aquí ya no hay un estante: hay una cinta."
 
 [[error.etiquetas]]
 patron = 'variant(?:, associated function, or constant)? not found in `(?P<t>[^`]+)`'
@@ -3660,6 +4423,16 @@ texto = "Esta función no lleva `self`: no se la puede llamar con un punto."
 [[error.etiquetas]]
 patron = 'method `(?P<m>[^`]+)` not found for this struct'
 texto = "Entre los métodos de este `struct` no hay ningún `{m}`."
+
+[[error.ayudas]]
+patron = 'there is a method `is_sorted(?:_by|_by_key)?` with a similar name'
+texto = "Sugerencia: un método que solo pregunta si ya está en orden. No ordena nada."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'there is a method `le` with a similar name, but with different arguments'
+texto = "Sugerencia: `le` es «menor o igual», y compara. No mide nada."
+valoracion = "trampa"
 
 [[error.ayudas]]
 patron = 'found the following associated functions; to be used as methods, functions must have a `self` parameter'
@@ -3708,6 +4481,72 @@ valoracion = "util"
 [[error.ayudas]]
 patron = 'you might have meant to use `(?P<m>[^`]+)`'
 texto = "Sugerencia: quizá buscaba `{m}`."
+valoracion = "util"
+
+[[error.mensajes]]
+patron = "`&(?:'static )?str` is not an iterator"
+texto = "Esto es un texto, y no una cinta transportadora."
+
+[[error.mensajes]]
+patron = '`\[[^`]+; \d+\]` is not an iterator'
+texto = "Esto es un array, y no una cinta transportadora."
+
+[[error.mensajes]]
+patron = '`(?P<t>[^`]+)` is not an iterator'
+texto = "Esto es un `{t}`, y no una cinta transportadora."
+
+[[error.mensajes]]
+patron = 'the method `(?P<m>[^`]+)` exists for reference `&\{float\}`, but its trait bounds were not satisfied'
+texto = "`{m}` no vale para números con decimales."
+
+[[error.etiquetas]]
+patron = '`Vec<[^`]+>` is not an iterator'
+texto = "Aquí se pide. Falta poner el estante en la cinta."
+
+[[error.etiquetas]]
+patron = "`&(?:'static )?str` is not an iterator"
+texto = "Aquí se pide. A un texto lo pone en la cinta `chars()`."
+
+[[error.etiquetas]]
+patron = '`\[[^`]+; \d+\]` is not an iterator'
+texto = "Aquí se pide. Un array lo pone en la cinta `iter()`."
+
+[[error.etiquetas]]
+patron = '`(?P<t>[^`]+)` is not an iterator'
+texto = "Aquí se pide, y un `{t}` no se puede recorrer."
+
+[[error.mensajes]]
+patron = 'the method `(?P<m>[^`]+)` exists for struct `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`, but its trait bounds were not satisfied'
+texto = "`{m}` no vale para esta cinta transportadora."
+
+[[error.etiquetas]]
+patron = 'method `(?P<m>[^`]+)` is available on `[^`]+`'
+texto = "`{m}` es de lo que hay aquí, antes de ponerlo en la cinta."
+
+[[error.etiquetas]]
+patron = 'method cannot be called on `&\{float\}` due to unsatisfied trait bounds'
+texto = "Aquí se pide. Un número con decimales no lleva la insignia `Ord`."
+
+[[error.ayudas]]
+patron = 'call `\.into_iter\(\)` first'
+texto = "Sugerencia: ponga delante `.into_iter()`, que se queda con el estante. Para mirar basta con `.iter()`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'the following trait bounds were not satisfied:.*`\{float\}: Ord`.*'
+texto = "Lo mismo, con nombres de oficio: `Ord` es la insignia de ordenar, y a los decimales les falta."
+
+[[error.ayudas]]
+patron = 'the following trait bounds were not satisfied:.*: ExactSizeIterator`.*'
+texto = "Solo tiene largo una cinta que sepa cuántas cosas trae antes de moverse, y esta no lo sabe."
+
+[[error.ayudas]]
+patron = 'the following trait bounds were not satisfied:.*: Iterator`.*'
+texto = "Lo mismo, con nombres de oficio: le falta la insignia `Iterator`, la de las cintas."
+
+[[error.ayudas]]
+patron = 'because of the in-memory representation of `&str`, to obtain an `Iterator` over each of its codepoint use method `chars`'
+texto = "Sugerencia: para ir letra a letra, `chars()`."
 valoracion = "util"
 
 [[error.arreglos]]
@@ -3894,6 +4733,10 @@ titulo = "Pones corchetes detrás de algo que no es una fila"
 articulo = "Artículo E0608: ese valor no se abre con corchetes."
 libro = "3.2"
 guion = "G02-el-estuche"
+
+[[error.mensajes]]
+patron = 'cannot index into a value of type `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
+texto = "Esto es una cinta transportadora: sus latas no se piden por posición."
 
 [[error.mensajes]]
 patron = 'cannot index into a value of type `(?P<t>.+)`'
@@ -4379,6 +5222,118 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si sobra, quita su línea."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unused_must_use"
+titulo = "Preparas algo, y nadie recoge lo que da"
+articulo = "Norma `unused_must_use`: esta línea da algo, y se pierde."
+libro = "13.2"
+
+[[error.mensajes]]
+patron = 'unused return value of `(?P<f>[^`]+)` that must be used'
+texto = "Nadie recoge lo que da `{f}`."
+
+[[error.mensajes]]
+patron = 'unused closure that must be used'
+texto = "Aquí hay una navaja, y nadie la usa."
+
+[[error.mensajes]]
+patron = 'unused `(?:std::\w+::)*(?P<t>\w+)` that must be used'
+texto = "Aquí se prepara un `{t}`, y nadie lo usa."
+
+[[error.ayudas]]
+patron = 'iterators are lazy and do nothing unless consumed'
+texto = "Las cintas transportadoras son perezosas: si nadie recoge al final, no hacen nada."
+
+[[error.ayudas]]
+patron = 'closures are lazy and do nothing unless called'
+texto = "Las navajas son perezosas: no hacen nada hasta que alguien las usa, con unos paréntesis."
+
+[[error.ayudas]]
+patron = 'if you really need to exhaust the iterator, consider `\.for_each\(drop\)` instead'
+texto = "Si solo quería que la cinta se moviera, no hace falta llenar ningún carro."
+
+[[error.ayudas]]
+patron = 'use `let _ = \.\.\.` to ignore the resulting value'
+texto = "Sugerencia: con `let _ =` se calla el aviso. Lo que da la línea se pierde igual."
+valoracion = "trampa"
+
+[[error.arreglos]]
+texto = "Pon al final a quien recoja: `sum`, `count`, `collect` o un `for`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si la línea sobra, quítala."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unused_assignments"
+titulo = "Guardas un valor, y nadie lo lee después"
+articulo = "Norma `unused_assignments`: guardar algo que no va a leer nadie."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'value captured by `(?P<v>[^`]+)` is never read'
+texto = "La navaja lleva su propio `{v}`, y nadie lo lee."
+
+[[error.mensajes]]
+patron = 'value assigned to `(?P<v>[^`]+)` is never read'
+texto = "Aquí se guarda un valor en `{v}`, y nadie lo lee después."
+
+[[error.ayudas]]
+patron = 'did you mean to capture by reference instead\?'
+texto = "Si quería cambiar el de fuera, el `move` sobra: con él, la navaja cambia su copia."
+
+[[error.ayudas]]
+patron = 'maybe it is overwritten before being read\?'
+texto = "Quizá se cambia por otro antes de que nadie lo lea."
+
+[[error.arreglos]]
+texto = "Si ese valor no hace falta, quita la línea que lo guarda."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si hacía falta, úsalo antes de guardar otro encima."
+coste = "Ninguno."
+
+[[error]]
+codigo = "map_unit_fn"
+titulo = "Un `map` que no transforma nada"
+articulo = "Norma `map_unit_fn`: `map` es para dar algo a cambio, y esto no da nada."
+libro = "13.2"
+
+[[error.mensajes]]
+patron = "`Iterator::map` call that discard the iterator's values"
+texto = "Esta estación `map` no da nada a cambio de lo que recibe."
+
+[[error.etiquetas]]
+patron = 'after this call to map, the resulting iterator is `[^`]+`, which means the only information carried by the iterator is the number of items'
+texto = "De aquí solo salen cajas vacías, `()`."
+
+[[error.etiquetas]]
+patron = 'called `Iterator::map` with callable that returns `\(\)`'
+texto = "Aquí se le da la navaja."
+
+[[error.etiquetas]]
+patron = 'this function returns `\(\)`, which is likely not what you wanted'
+texto = "Y la navaja no entrega ningún valor."
+
+[[error.ayudas]]
+patron = "`Iterator::map`, like many of the methods on `Iterator`, gets executed lazily, meaning that its effects won't be visible until it is iterated"
+texto = "Además, `map` es perezoso: no hace nada hasta que alguien recoge al final."
+
+[[error.ayudas]]
+patron = 'you might have meant to use `Iterator::for_each`'
+texto = "Sugerencia: `for_each` usa la navaja con cada cosa, sin esperar nada a cambio. Un `for` hace lo mismo."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si solo quieres hacer algo con cada elemento, usa un `for`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías transformarlos, que la *closure* acabe en un valor, sin `;`."
 coste = "Ninguno."
 
 [[error]]

@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.39"
+tipo = "hueco"
+titulo = "El montacargas de la nave"
+nivel = "N3"
+conceptos = ["C16.5"]
+estado = "borrador"
+enunciado = "El montacargas baja desde la azotea, la planta 2, hasta el sótano, que es la 0. La primera línea que salga tiene que ser `2: azotea`. ¿Qué va en el hueco?"
+codigo = '''
+fn main() {
+    let plantas = ["sótano", "nave", "azotea"];
+    for (n, planta) in plantas.iter().@@cadena@@ {
+        println!("{n}: {planta}");
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+Con `enumerate` delante, cada planta recibe su número y después se les da la vuelta, ya numeradas. Con `rev` delante, la primera que llega a `enumerate` es la azotea, y le
+toca el 0. Las mismas dos estaciones, en otro orden, dan otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos trabajos: poner número y dar la vuelta. ¿Cuál va antes para que la azotea sea la 2?" },
+    { herramienta = "rayos_x", texto = "`enumerate` empieza en 0 con lo primero que le llega. ¿Qué planta tiene que ser?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`v.iter().rev().take(1)` da la última. `v.iter().take(1).rev()`, la primera." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2: azotea
+1: nave
+0: sótano
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["rev().enumerate()", "enumerate()", "enumerate().rev()"]
+
+[[hueco.huecos]]
+id = "cadena"
+ancho = 17
+aceptadas = [{ texto = "enumerate().rev()" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "rev().enumerate()"
+malentendido = "el-orden-de-las-estaciones-da-igual"
+feedback = "Baja desde la azotea, pero la numera la primera: le pone un 0, y al sótano, un 2."
+resultado = "compila"
+salida = '''
+0: azotea
+1: nave
+2: sótano
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "enumerate()"
+malentendido = "enumerate-da-el-sitio-del-estante"
+feedback = "Los números están bien puestos. Pero el montacargas sube, y tenía que bajar."
+resultado = "compila"
+salida = '''
+0: sótano
+1: nave
+2: azotea
+'''

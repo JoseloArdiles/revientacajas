@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J16: sus tres funciones, con un `main` que las usa. Cada bucle se vuelve cinta en un solo paso: los dos cortos, en el primero, y el
+# largo, en el segundo. Lo que imprime no lo dice ningún comentario de los dos, y por eso se pregunta al final.
+id = "J16m"
+tipo = "montaje"
+titulo = "La cinta"
+nivel = "J"
+conceptos = ["C16.10", "C16.5", "C16.9"]
+estado = "borrador"
+enunciado = "El capataz hacía tres cuentas a mano, con un `for` en cada una. Pásalas a la cinta transportadora y di qué sale al final:"
+libro = "13.3"
+explicacion = """
+En los bucles había que seguir una variable, vuelta a vuelta, para saber qué hacían. En la cinta se lee quién hace cada cosa, y en qué orden. El `for` de `main` no
+sobra: escribe la lista ya acabada, y ahí es él quien recoge.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué hacía cada trozo del bucle, y quién lo hace en la cinta?" },
+    { herramienta = "rayos_x", texto = "En estas tres líneas se recoge: una cuenta, otra suma y la última llena una lista.", lineas = [2, 6, 17] },
+    { herramienta = "chuleta", texto = "`for n in &v { if *n > 5 { t += n; } }` es lo mismo que `v.iter().filter(|n| **n > 5).sum()`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abiertas: 2
+Botín: 210
+1. Ferro (120)
+2. Palanca (90)
+'''
+
+[montaje]
+de = "J16"
+programa = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| {
+            format!("{}. {apodo} ({botin})", i + 1)
+        })
+        .collect()
+}
+
+fn main() {
+    let trabajos = [
+        (String::from("Quiosco"), true),
+        (String::from("Conservera"), false),
+        (String::from("Casino"), true),
+    ];
+    println!("Abiertas: {}", abiertas(&trabajos));
+    println!("Botín: {}", botin_total(&[90, 120]));
+    let reparto = vec![
+        (String::from("Palanca"), 90),
+        (String::from("Ferro"), 120),
+    ];
+    for puesto in ranking(reparto) {
+        println!("{puesto}");
+    }
+}
+'''
+pasos = ["R16.47", "R16.48", "R16.49"]
+invitacion = "Mete en `reparto` otro apodo con 90 y di en qué puesto sale. Y en la versión de escritorio, escribe las tres funciones sin ningún bucle: el taller las prueba con listas que no has visto."

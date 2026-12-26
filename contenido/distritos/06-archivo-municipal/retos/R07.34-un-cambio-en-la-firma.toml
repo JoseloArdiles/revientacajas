@@ -24,9 +24,9 @@ fn main() {
 '''
 libro = "4.3"
 explicacion = """
-`medir` solo lee, y con `&str` tiene bastante. La llamada no cambia, porque Rust convierte `&nota` solo, y además se podría escribir
-`medir("clave")` o `medir(&nota[..2])`. En `firmar`, `push_str` añade letras a la taquilla. Un `&str` ni tiene taquilla ni deja cambiar
-nada, así que ahí hace falta `&mut String`. Se pide `&str` para mirar un texto; para alargarlo, no.
+`medir` solo lee, y con `&str` tiene bastante. La llamada no cambia, porque Rust convierte `&nota` solo, y además se podría
+escribir `medir("clave")` o `medir(&nota[..2])`. En `firmar`, `push_str` añade letras a la taquilla. Un `&str` ni tiene taquilla
+ni deja cambiar nada, así que ahí hace falta `&mut String`.
 """
 guion = "G07-un-cambio-en-la-firma"
 pistas = [

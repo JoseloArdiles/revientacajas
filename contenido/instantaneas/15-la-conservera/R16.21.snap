@@ -1,0 +1,67 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.21-sacos-de-sal-para-la-barca.toml
+---
+{
+  "reto": "R16.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "La barca lleva 3 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta final=max()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:24\n  |\n3 |     let kilos: usize = sacos.iter().max();\n  |                -----   ^^^^^^^^^^^^^^^^^^ expected `usize`, found `Option<&{integer}>`\n  |                |\n  |                expected due to this\n  |\n  = note: expected type `usize`\n             found enum `Option<&{integer}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `usize`, found `Option<&{integer}>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `usize`\n   found enum `Option<&{integer}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta final=sum()",
+      "compila": true,
+      "salida": "La barca lleva 47 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta final=len()",
+      "compila": true,
+      "salida": "La barca lleva 3 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

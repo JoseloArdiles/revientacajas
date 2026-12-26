@@ -1335,3 +1335,120 @@ metafora = "ordenar sin cambiar nada"
 definicion = "Mejorar cómo está escrito un código sin cambiar lo que hace. Las pruebas avisan si algo se ha roto."
 libro = "11.1"
 distrito = "14-la-maqueta"
+
+[[termino]]
+id = "closure"
+termino = "closure"
+original = "closure"
+metafora = "una navaja con bolsillo"
+definicion = "Una función sin nombre que se guarda en una variable, como `|x| x * 2`. Puede usar las variables de su alrededor."
+libro = "13.1"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "captura"
+termino = "captura"
+original = "capture"
+metafora = "lo que va en el bolsillo"
+definicion = "Lo que hace una *closure* al usar una variable de su alrededor: la mira, la cambia o se la queda."
+libro = "13.1"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "move"
+termino = "`move`"
+original = "move"
+metafora = "se lo lleva puesto"
+definicion = "Delante de una *closure*, hace que se quede con lo que usa, en vez de mirarlo con un pase. Lo que es `Copy` se copia."
+libro = "13.1"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "fn-mut"
+termino = "`Fn`, `FnMut` y `FnOnce`"
+original = "Fn, FnMut, FnOnce"
+metafora = "las tres insignias de la navaja"
+definicion = "Lo que hace una *closure* con lo que lleva: `Fn` solo lo mira, `FnMut` lo cambia y `FnOnce` lo entrega, una sola vez."
+libro = "13.1"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "iterador"
+termino = "iterador"
+original = "iterator"
+metafora = "una cinta transportadora"
+definicion = "Algo que da valores de uno en uno, hasta que no quedan. Lo dan `iter()` o `chars()`, y es lo que recorre un `for`."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "into-iter"
+termino = "`into_iter()`"
+original = "into_iter"
+metafora = "las latas, con sus llaves"
+definicion = "Recorre una colección y se queda con ella, como `for x in v`. `iter()` solo la presta, e `iter_mut()` deja cambiarla."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "adaptador"
+termino = "adaptador"
+original = "iterator adapter"
+metafora = "una estación de la cinta"
+definicion = "Un método que recibe un iterador y da otro, como `map` o `filter`. Por sí solo no hace nada."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "consumidor"
+termino = "consumidor"
+original = "consuming adapter"
+metafora = "quien recoge al final"
+definicion = "Un método que va pidiendo los valores, como `sum`, `count` o `collect`. Es el que pone en marcha el iterador."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "pereza"
+termino = "pereza"
+original = "laziness"
+metafora = "la cinta parada"
+definicion = "Lo que tiene un iterador: no hace nada hasta que alguien le pide un valor."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "map"
+termino = "`map`"
+original = "map"
+metafora = "la estación que transforma"
+definicion = "Da un iterador con lo que devuelve su *closure* para cada valor. Salen tantos como entran."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "filter"
+termino = "`filter`"
+original = "filter"
+metafora = "la operaria que deja pasar o retira"
+definicion = "Da un iterador solo con los valores para los que su *closure* da `true`. Los mira con un pase, y no los cambia."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "collect"
+termino = "`collect`"
+original = "collect"
+metafora = "el carro con su cartel"
+definicion = "Guarda en una colección todo lo que da un iterador: un `Vec`, un `String`, un `HashMap`... Hay que decirle cuál."
+libro = "13.2"
+distrito = "15-la-conservera"
+
+[[termino]]
+id = "sort-by"
+termino = "`sort_by`"
+original = "sort_by"
+metafora = "quién va delante"
+definicion = "Ordena un `Vec` en su sitio. Su *closure* recibe dos valores y dice cuál va antes. `sort_by_key` compara un solo dato."
+libro = "13.1"
+distrito = "15-la-conservera"

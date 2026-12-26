@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.3"
+tipo = "compila"
+titulo = "Las cifras del 4092"
+nivel = "N2"
+conceptos = ["C16.8", "C16.6"]
+estado = "borrador"
+enunciado = "La banda quiere las cifras del código por separado, para probarlas de una en una. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let codigo = "4092";
+    let digitos = codigo
+        .chars()
+        .map(|cifra| cifra.to_digit(10).unwrap())
+        .collect();
+    println!("{digitos:?}");
+}
+'''
+guion = "G16-las-cifras"
+libro = "13.2"
+explicacion = """
+[[collect|`collect`]] llena carros de muchos tipos: un `Vec`, un `String`, un `HashMap`… Hay que decirle cuál, y aquí no lo dice nadie: artículo E0283. El `println!`
+no ayuda, porque `{:?}` vale para casi todos. Con `let digitos: Vec<u32> =` compila, y sale `[4, 0, 9, 2]`. También vale `Vec<_>`: lo que va dentro sí se deduce.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué es `digitos`: una lista, un texto, un `HashMap`…? ¿Dónde lo pone?" },
+    { herramienta = "rayos_x", texto = "Busca quién recoge al final, y en qué variable acaba todo.", lineas = [3, 6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "`let t: String = ['s', 'í'].into_iter().collect();` da un texto. Con `let v: Vec<char>`, el mismo `collect` da una lista." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0283", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "No está dicho en qué tiene que guardar `collect` las cifras"
+correcto = true
+
+[[compila.motivos]]
+texto = "`digitos` tiene que ser `mut` para ir guardando las cifras"
+malentendido = "mut-para-el-primer-valor"
+feedback = "`collect` lo llena todo de una vez, y entonces `digitos` recibe su primer valor. Para eso no hace falta `mut`."
+
+[[compila.motivos]]
+texto = "Falta un `iter()`: `chars()` todavía no es una cinta"
+malentendido = "solo-iter-da-una-cinta"
+feedback = "`chars()` ya pone las letras en la cinta transportadora, una a una. `iter()` hace eso mismo con un estante."
+
+[[compila.salidas]]
+salida = '''
+[4, 0, 9, 2]
+'''
+malentendido = "collect-adivina-el-tipo"
+feedback = "Es lo que saldría con un `Vec`. Pero también valdría otra colección, y el Escribano no elige: pregunta."
+
+[[compila.salidas]]
+salida = '''
+"4092"
+'''
+malentendido = "collect-da-lo-que-habia-al-principio"
+feedback = "`collect` no sabe que esto empezó en un texto. Solo ve llegar números, y con números no se llena un `String`."

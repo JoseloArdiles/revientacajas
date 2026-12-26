@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.27"
+tipo = "hueco"
+titulo = "La clave, de atrás adelante"
+nivel = "N2"
+conceptos = ["C16.8", "C16.5"]
+estado = "borrador"
+enunciado = "La clave de la nave está escrita al revés, y tiene que salir `marea`. ¿Qué cartel lleva el carro de `collect`?"
+codigo = '''
+fn main() {
+    let clave: @@cartel@@ = "aeram".chars().rev().collect();
+    println!("Clave: {clave}");
+}
+'''
+libro = "13.2"
+explicacion = """
+Por la cinta transportadora van caracteres, y [[collect|`collect`]] los guarda en lo que diga el cartel. En un `String` quedan pegados, y es un texto que se puede
+imprimir con `{}`. En un `Vec<char>` caben también, pero sería un estante de letras sueltas: solo se imprime con `{:?}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se quiere al final: un texto o letras sueltas?" },
+    { herramienta = "rayos_x", texto = "Mira cómo se imprime `clave`. ¿Qué tipos se pueden imprimir con `{}`?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let v: Vec<u32> = (1..4).collect();` guarda tres números. El cartel es lo que va entre `:` y `=`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Clave: marea
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Vec<char>", "char", "String"]
+
+[[hueco.huecos]]
+id = "cartel"
+ancho = 9
+aceptadas = [{ texto = "String" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Vec<char>"
+malentendido = "un-vec-de-letras-es-un-texto"
+feedback = "`collect` lo llena sin problema. Pero un estante de letras no es un texto, y `{}` no sabe imprimirlo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "char"
+malentendido = "varias-letras-en-un-char"
+feedback = "Eso es lo que va por la cinta, de uno en uno. En un `char` solo cabe una letra, y aquí llegan cinco."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 2 }]

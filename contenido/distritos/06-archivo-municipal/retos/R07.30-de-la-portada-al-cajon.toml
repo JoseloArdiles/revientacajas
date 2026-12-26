@@ -17,9 +17,9 @@ fn main() {
 '''
 libro = "4.3"
 explicacion = """
-`recorte` es un `&str`: mira cuatro letras de la taquilla de `portada` y no tiene ninguna llave. `String::from` encarga otra taquilla y
-copia ahí esas letras: `copia` sí es dueña, y por eso en la línea 5 puede entregar su llave a `cajon`. Dicen lo mismo, `humo`; lo que
-cambia es quién tiene las letras. En la `}`, `recorte` desaparece sin vaciar nada, porque nada era suyo.
+`recorte` es un `&str`: mira cuatro letras de la taquilla de `portada` y no tiene ninguna llave. `String::from` encarga otra
+taquilla y copia ahí esas letras: `copia` sí es dueña, y por eso en la línea 5 puede entregar su llave a `cajon`. Dicen lo mismo,
+`humo`; lo que cambia es quién tiene las letras.
 """
 guion = "G07-de-la-portada-al-cajon"
 pistas = [

@@ -19,9 +19,9 @@ fn main() {
 '''
 libro = "4.2"
 explicacion = """
-Aquí hay dos pases de obra de la misma lista, y caben porque uno acaba antes de pedir el otro. El de `reme` dura hasta su último uso,
-el `println!` de la línea 5. Con `let jefe` una línea más arriba, coincidirían: artículo E0499. Y como cada uno añade al final, primero
-tiene que apuntar `reme` y después, `jefe`. Con un `&` a secas, el Jefe solo podría mirar.
+Aquí hay dos pases de obra de la misma lista, y caben porque uno acaba antes de pedir el otro. El de `reme` dura hasta su último
+uso, el `println!` de la línea 5. Con `let jefe` una línea más arriba, coincidirían: artículo E0499. Y como cada uno añade al
+final, primero tiene que apuntar `reme` y después, `jefe`.
 """
 guion = "G06-dos-manos-para-una-lista"
 pistas = [

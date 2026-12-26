@@ -19,8 +19,8 @@ fn main() {
 libro = "4.2"
 explicacion = """
 `rollo` dura hasta la `}` de la línea 6: ahí se va y su taquilla se vacía. `plano` se usa en la 7, y con `&rollo` llevaría a una
-taquilla vacía: artículo E0597. Tener un pase no hace que lo prestado dure más. Con `plano = rollo` no se presta nada: la llave pasa
-a `plano`, que nació fuera del bloque y dura hasta el final de `main`. Con `.clone()` también sale, con una taquilla de más.
+taquilla vacía: artículo E0597. Tener un pase no hace que lo prestado dure más. Con `plano = rollo` no se presta nada: la llave
+pasa a `plano`, que nació fuera del bloque y dura hasta el final de `main`.
 """
 guion = "G06-un-plano-fuera-de-su-rollo"
 pistas = [

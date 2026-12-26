@@ -1,0 +1,131 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.19-bonito-sal-y-tomate.toml
+---
+{
+  "reto": "R16.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:16\n   |\n12 |         cargar(caja);\n   |         ------ ^^^^ expected `String`, found `&String`\n   |         |\n   |         arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn cargar(caja: String) {\n   |    ^^^^^^ ------------\nhelp: try using a conversion method\n   |\n12 |         cargar(caja.to_string());\n   |                    ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo cinta=cajas.into_iter()",
+      "compila": true,
+      "salida": "A la barca: bonito\nA la barca: sal\nA la barca: tomate\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo cinta=cajas",
+      "compila": true,
+      "salida": "A la barca: bonito\nA la barca: sal\nA la barca: tomate\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto cinta=&cajas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:16\n   |\n12 |         cargar(caja);\n   |         ------ ^^^^ expected `String`, found `&String`\n   |         |\n   |         arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn cargar(caja: String) {\n   |    ^^^^^^ ------------\nhelp: try using a conversion method\n   |\n12 |         cargar(caja.to_string());\n   |                    ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cinta=cajas.iter_mut()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:16\n   |\n12 |         cargar(caja);\n   |         ------ ^^^^ expected `String`, found `&mut String`\n   |         |\n   |         arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn cargar(caja: String) {\n   |    ^^^^^^ ------------\nhelp: try using a conversion method\n   |\n12 |         cargar(caja.to_string());\n   |                    ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

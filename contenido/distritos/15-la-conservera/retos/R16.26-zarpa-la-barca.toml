@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.26"
+tipo = "arreglar"
+titulo = "Zarpa la barca"
+nivel = "N2"
+conceptos = ["C16.7", "C16.6"]
+estado = "borrador"
+enunciado = "El programa dice que la barca zarpa, y se ha ido vacía. ¿Qué hay que poner al final de la cadena para que antes suban la sal y el bonito?"
+codigo = '''
+fn main() {
+    let cajas = ["sal", "bonito"];
+    let _subidas = cajas
+        .iter()
+        .map(|caja| println!("Sube a bordo: {caja}"))
+        .@@final:enumerate()@@;
+    println!("Zarpa la barca");
+}
+'''
+libro = "13.2"
+explicacion = """
+`enumerate`, `take` y `rev` son estaciones: reciben una cinta transportadora y dan otra, igual de parada. Solo la mueve alguien que recoja, como `count`, `sum` o `collect`.
+Para hacer algo con cada caja sin guardar nada, casi siempre se lee mejor un `for`, que también recoge.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De los tres, ¿cuáles dan otra cinta y cuál da un resultado?" },
+    { herramienta = "rayos_x", texto = "En la línea 6 solo hay otra estación. ¿Quién pide las cajas?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "`v.iter().map(…).rev()` sigue siendo una cinta. `v.iter().map(…).max()` ya es una respuesta." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Zarpa la barca
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Sube a bordo: sal
+Sube a bordo: bonito
+Zarpa la barca
+'''
+
+[[arreglar.propuestas]]
+zonas = { final = "count()" }
+correcta = true
+feedback = "Para contar las cajas hay que pedirlas todas, y al pasar por `map` suben."
+
+[[arreglar.propuestas]]
+zonas = { final = "take(2)" }
+malentendido = "cualquier-estacion-recoge"
+feedback = "Parece que las coge, pero solo dice cuántas dejará pasar cuando alguien las pida. Y no las pide nadie."
+
+[[arreglar.propuestas]]
+zonas = { final = "rev()" }
+malentendido = "cualquier-estacion-recoge"
+feedback = "Es otra estación: prepara la cinta para ir al revés, y la deja parada."

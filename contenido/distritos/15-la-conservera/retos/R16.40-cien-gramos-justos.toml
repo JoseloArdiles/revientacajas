@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.40"
+tipo = "opcion_multiple"
+titulo = "Cien gramos justos"
+nivel = "N3"
+conceptos = ["C16.10", "C16.5", "C16.6"]
+estado = "borrador"
+enunciado = "El bucle cuenta las latas que valen. ¿Qué cadena de estaciones da el mismo número?"
+codigo = '''
+fn main() {
+    let pesos = vec![120, 80, 100, 95];
+    let mut buenas = 0;
+    for p in &pesos {
+        if *p >= 100 {
+            buenas += 1;
+        }
+    }
+    println!("{buenas}");
+}
+'''
+libro = "13.4"
+explicacion = """
+El `if` elige, y eso es un [[filter|`filter`]] con la misma pregunta. El `+= 1` cuenta las que pasan, y eso es `count`. Salen 2: 120 y 100. Se escribe `**p` porque
+`iter()` ya trae pases y `filter` los mira con otro. Las dos maneras van igual de rápido: la cadena dice antes qué se busca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas cuenta el bucle? Haz después la cuenta de cada cadena." },
+    { herramienta = "rayos_x", texto = "En el estante hay una de 100 justos. ¿Entra o no entra?", lineas = [2, 5, 6] },
+    { herramienta = "chuleta", texto = "Un `if` que elige es un `filter`; un `suma += p`, un `sum`; un `n += 1`, un `count`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`pesos.iter().map(|p| *p >= 100).count()`"
+malentendido = "map-tambien-elige"
+feedback = "`map` no retira ninguna: pone un sí o un no por cada lata, y `count` cuenta los cuatro."
+
+[[opcion_multiple.opciones]]
+texto = "`pesos.iter().filter(|p| **p >= 100).count()`"
+correcta = true
+al_acertar = "Elige con la misma pregunta y cuenta las que pasan."
+
+[[opcion_multiple.opciones]]
+texto = "`pesos.iter().filter(|p| **p > 100).count()`"
+malentendido = "condicion-incluye-el-limite"
+feedback = "Casi. La de 100 justos vale en el bucle, y aquí se queda fuera: sale 1."
+
+[[opcion_multiple.opciones]]
+texto = "`pesos.iter().filter(|p| **p >= 100).sum()`"
+malentendido = "count-da-el-total"
+feedback = "Elige las mismas, pero suma lo que pesan: 220."
+
+[porque]
+razones = [
+    { texto = "Hace la misma pregunta con cada lata, y cuenta las que pasan", correcta = true },
+    { texto = "Un `map` con una pregunta deja fuera las que dicen que no", malentendido = "map-tambien-elige" },
+    { texto = "En el límite da igual poner `>` que `>=`", malentendido = "condicion-incluye-el-limite" },
+]

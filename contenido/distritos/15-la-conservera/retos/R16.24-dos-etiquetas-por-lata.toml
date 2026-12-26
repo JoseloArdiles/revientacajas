@@ -1,0 +1,39 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.24"
+tipo = "ordenar"
+titulo = "Dos etiquetas por lata"
+nivel = "N2"
+conceptos = ["C16.5", "C16.6"]
+estado = "borrador"
+enunciado = "Las cajas de 10 latas o menos no salen esta noche. Las demás llevan dos etiquetas por lata. Ordena la cadena de estaciones para que imprima `84 etiquetas`:"
+codigo = '''
+fn main() {
+    let cajas = [8, 12, 30];
+    let etiquetas: i32 = cajas
+        .iter()
+        .filter(|latas| **latas > 10)
+        .map(|latas| latas * 2)
+        .sum();
+    println!("{etiquetas} etiquetas");
+}
+'''
+libro = "13.2"
+explicacion = """
+Primero, `iter` pone las cajas en la cinta transportadora; después, [[filter|`filter`]] retira la de 8; [[map|`map`]] cuenta las etiquetas de las otras dos, 24 y 60; y al
+final recoge `sum`: 84. Los dos `*` del `filter` son la pista: ahí la cinta trae pases, y él los mira con otro. Detrás del `map` ya van números.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea sube las cajas a la cinta, y cuál recoge? Una va la primera, y la otra, la última." },
+    { herramienta = "rayos_x", texto = "`**latas` sigue dos pases. ¿Cuándo hay dos: antes o después de multiplicar?" },
+    { herramienta = "chuleta", texto = "`v.iter().filter(|n| **n > 3).map(|n| n + 1).max()`: poner, retirar, cambiar y recoger." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+84 etiquetas
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 8, 9]
+exhaustivo = true

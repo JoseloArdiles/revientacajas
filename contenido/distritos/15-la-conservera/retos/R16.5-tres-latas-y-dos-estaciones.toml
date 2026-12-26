@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.5"
+tipo = "predecir_salida"
+titulo = "Tres latas y dos estaciones"
+nivel = "N3"
+conceptos = ["C16.7", "C16.5"]
+estado = "borrador"
+enunciado = "En la cinta transportadora hay tres latas, y cada estación escribe algo cuando le llega una. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let total: u32 = [1, 2, 3]
+        .iter()
+        .map(|x| {
+            println!("map {x}");
+            x * 10
+        })
+        .filter(|x| {
+            println!("filter {x}");
+            *x > 10
+        })
+        .sum();
+    println!("total {total}");
+}
+'''
+guion = "G16-dos-estaciones"
+libro = "13.4"
+explicacion = """
+Cada lata recorre **toda** la cinta antes de que entre la siguiente. El 1 sale de `map` como 10, y `filter` lo retira. Solo entonces entra el 2. Al final llegan 20 y
+30: 50. Así no hay que guardar nada a medias, y por eso una cadena de estaciones va tan rápida como un `for`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuándo entra la segunda lata en la cinta: al acabar la primera con todas las estaciones, o al acabar la primera estación con todas las latas?" },
+    { herramienta = "rayos_x", texto = "Sigue solo al 1 desde que entra. ¿Qué se escribe antes de que alguien pida otra lata?", lineas = [5, 9, 12], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si una estación lava y la siguiente etiqueta, con atún y sardina sale: lavar atún, etiquetar atún, lavar sardina, etiquetar sardina." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+map 1
+filter 10
+map 2
+filter 20
+map 3
+filter 30
+total 50
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+map 1
+map 2
+map 3
+filter 10
+filter 20
+filter 30
+total 50
+'''
+malentendido = "la-cinta-va-por-tandas"
+feedback = "Así lo haría alguien a mano: primero un paso con todas, y luego el otro. Pero `sum` pide las latas de una en una, y cada una hace el camino entero."
+
+[[predecir_salida.conocidas]]
+salida = '''
+map 1
+filter 10
+map 2
+filter 20
+map 3
+filter 30
+total 60
+'''
+malentendido = "filter-no-retira-nada"
+feedback = "El orden es ese. Pero 10 no es mayor que 10: `filter` retira esa lata, y a `sum` solo le llegan 20 y 30."
+
+[[predecir_salida.conocidas]]
+salida = '''
+total 50
+'''
+malentendido = "dentro-de-la-cinta-no-se-imprime"
+feedback = "El total es ese. Pero para llegar a él, las dos *closures* se han usado con cada lata, y cada vez han escrito su línea."

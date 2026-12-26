@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.10"
+tipo = "predecir_salida"
+titulo = "El ranking del hampa"
+nivel = "N2"
+conceptos = ["C16.9", "C16.5"]
+estado = "borrador"
+enunciado = "En el bar hay una pizarra con lo que ha sacado cada cual. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut ranking =
+        vec![("Gato", 240), ("Sombra", 610), ("Zurdo", 90)];
+    ranking.sort_by(|a, b| b.1.cmp(&a.1));
+    for (i, (apodo, botin)) in ranking.iter().enumerate() {
+        println!("{}. {apodo} ({botin})", i + 1);
+    }
+}
+'''
+libro = "13.1"
+explicacion = """
+[[sort-by|`sort_by`]] le da dos tuplas a su navaja, y ella dice cuál va delante. Aquí compara `b` con `a`, al revés que siempre, y por eso queda arriba el botín mayor.
+El `.1` es el botín: el apodo no cuenta. `enumerate` numera desde el 0, y de ahí el `i + 1`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada tupla, ¿qué dato se compara? ¿Y cuál de las dos se pone delante del `cmp`?" },
+    { herramienta = "rayos_x", texto = "Fíjate en el orden de `b` y `a`: entre las barras es uno, y en la cuenta, otro.", lineas = [4] },
+    { herramienta = "chuleta", texto = "Con `v.sort_by(|a, b| a.cmp(b))`, `[5, 9, 2]` acaba en `[2, 5, 9]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1. Sombra (610)
+2. Gato (240)
+3. Zurdo (90)
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+1. Zurdo (90)
+2. Gato (240)
+3. Sombra (610)
+'''
+malentendido = "sort-by-ordena-siempre-igual"
+feedback = "Así quedaría con `a.1.cmp(&b.1)`. Aquí va `b` delante, y eso le da la vuelta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1. Gato (240)
+2. Sombra (610)
+3. Zurdo (90)
+'''
+malentendido = "sort-by-mira-lo-primero"
+feedback = "Así están al principio, y también por orden alfabético. Pero la navaja no mira el apodo, `.0`, sino el botín, `.1`."

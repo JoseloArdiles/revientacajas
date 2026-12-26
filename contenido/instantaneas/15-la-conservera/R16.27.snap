@@ -1,0 +1,183 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.27-la-clave-de-atras-adelante.toml
+---
+{
+  "reto": "R16.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Clave: marea\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cartel=Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Vec<char>` doesn't implement `std::fmt::Display`",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0277]: `Vec<char>` doesn't implement `std::fmt::Display`\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Clave: {clave}\");\n  |                      ^^^^^^^ `Vec<char>` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `Vec<char>`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Vec<char>` cannot be formatted with the default formatter",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Vec<char>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cartel=char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "a value of type `char` cannot be built from an iterator over elements of type `char`",
+          "linea": 2,
+          "columna": 45,
+          "texto": "error[E0277]: a value of type `char` cannot be built from an iterator over elements of type `char`\n --> src/main.rs:2:45\n  |\n2 |     let clave: char = \"aeram\".chars().rev().collect();\n  |                                             ^^^^^^^ value of type `char` cannot be built from `std::iter::Iterator<Item=char>`\n  |\n  = help: the trait `FromIterator<char>` is not implemented for `char`\nnote: the method call chain might not have had the expected associated types\n --> src/main.rs:2:31\n  |\n2 |     let clave: char = \"aeram\".chars().rev().collect();\n  |                       ------- ^^^^^^^ ----- `Iterator::Item` remains `char` here\n  |                       |       |\n  |                       |       `Iterator::Item` is `char` here\n  |                       this expression has type `&str`\nnote: required by a bound in `collect`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/iterator.rs:2087:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value of type `char` cannot be built from `std::iter::Iterator<Item=char>`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `FromIterator<char>` is not implemented for `char`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the method call chain might not have had the expected associated types"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` is `char` here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` remains `char` here",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `collect`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cartel=Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Vec<char>` doesn't implement `std::fmt::Display`",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0277]: `Vec<char>` doesn't implement `std::fmt::Display`\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Clave: {clave}\");\n  |                      ^^^^^^^ `Vec<char>` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `Vec<char>`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Vec<char>` cannot be formatted with the default formatter",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Vec<char>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cartel=char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "a value of type `char` cannot be built from an iterator over elements of type `char`",
+          "linea": 2,
+          "columna": 45,
+          "texto": "error[E0277]: a value of type `char` cannot be built from an iterator over elements of type `char`\n --> src/main.rs:2:45\n  |\n2 |     let clave: char = \"aeram\".chars().rev().collect();\n  |                                             ^^^^^^^ value of type `char` cannot be built from `std::iter::Iterator<Item=char>`\n  |\n  = help: the trait `FromIterator<char>` is not implemented for `char`\nnote: the method call chain might not have had the expected associated types\n --> src/main.rs:2:31\n  |\n2 |     let clave: char = \"aeram\".chars().rev().collect();\n  |                       ------- ^^^^^^^ ----- `Iterator::Item` remains `char` here\n  |                       |       |\n  |                       |       `Iterator::Item` is `char` here\n  |                       this expression has type `&str`\nnote: required by a bound in `collect`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/iterator.rs:2087:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value of type `char` cannot be built from `std::iter::Iterator<Item=char>`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `FromIterator<char>` is not implemented for `char`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the method call chain might not have had the expected associated types"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` is `char` here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` remains `char` here",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `collect`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cartel=String",
+      "compila": true,
+      "salida": "Clave: marea\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

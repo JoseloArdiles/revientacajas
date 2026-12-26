@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.30"
+tipo = "opcion_multiple"
+titulo = "Dos de cuatro en la báscula"
+nivel = "N3"
+conceptos = ["C16.7", "C16.5"]
+estado = "borrador"
+enunciado = "Hay cuatro latas, y solo hacen falta dos. ¿Qué cambia si `take(2)` se pone delante del `map`, entre las líneas 4 y 5?"
+codigo = '''
+fn main() {
+    let latas = [40, 90, 60, 75];
+    let total: i32 = latas
+        .iter()
+        .map(|g| {
+            println!("Peso {g}");
+            g * 2
+        })
+        .take(2)
+        .sum();
+    println!("Total: {total}");
+}
+'''
+libro = "13.4"
+explicacion = """
+Tal como está, `sum` pide una lata, y entra una; pide otra, y entra otra. A la tercera, `take` dice que ya no hay más. Se pesan dos: 40 y 90. Con `take` delante pasa
+lo mismo, y el total es 260 en los dos casos. Con un `filter` sí importaría el orden: no es igual retirar algunas y tomar dos que tomar dos y retirar algunas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Antes de cambiar nada: ¿cuántas veces se escribe `Peso`?" },
+    { herramienta = "rayos_x", texto = "`take` está detrás del `map`, pero las latas entran de una en una.", lineas = [6, 9, 10] },
+    { herramienta = "chuleta", texto = "`v.iter().map(…).find(…)` no pasa por todas: para cuando ya no hacen falta más." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Peso 40
+Peso 90
+Total: 260
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Se pesan dos latas, en vez de cuatro"
+malentendido = "la-cinta-va-por-tandas"
+feedback = "Así sería si `map` pesara primero todas. Pero la tercera no llega a entrar: ya se pesan solo dos."
+
+[[opcion_multiple.opciones]]
+texto = "Nada: salen las mismas líneas"
+correcta = true
+al_acertar = "Ya se pesaban solo dos."
+
+[[opcion_multiple.opciones]]
+texto = "El total: se suman 40 y 90, sin multiplicar"
+malentendido = "map-no-cambia-lo-que-llega"
+feedback = "`map` sigue en la cadena, y las dos latas pasan por él: 80 y 180."
+
+[porque]
+razones = [
+    { texto = "`map` pesa las cuatro antes de que `take` elija", malentendido = "la-cinta-va-por-tandas" },
+    { texto = "Una lata entra cuando alguien la pide", correcta = true },
+    { texto = "Lo que va detrás de `take` ya no se hace", malentendido = "take-apaga-la-cinta" },
+]

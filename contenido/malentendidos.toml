@@ -753,6 +753,12 @@ descripcion = "Cree que una función puede usar las variables de quien la llama.
 cuaderno = "Una función solo ve sus parámetros y lo que crea ella. Lo demás está en otra bandeja."
 
 [[malentendido]]
+id = "lo-que-no-se-ve-vale-cero"
+concepto = "C03.2"
+descripcion = "Cree que un nombre que la función no conoce vale 0."
+cuaderno = "Si una función nombra algo que no conoce, el programa no compila. Rust no pone un 0 por su cuenta."
+
+[[malentendido]]
 id = "los-argumentos-van-por-nombre"
 concepto = "C03.2"
 descripcion = "Cree que cada argumento va al parámetro que se llama igual."
@@ -991,6 +997,12 @@ id = "continue-sale-del-bucle"
 concepto = "C04.8"
 descripcion = "Cree que `continue` sale del bucle, como `break`."
 cuaderno = "`continue` se salta el resto de una vuelta y empieza la siguiente. Quien sale es `break`."
+
+[[malentendido]]
+id = "break-solo-salta-una-vuelta"
+concepto = "C04.8"
+descripcion = "Cree que `break` se salta solo esa vuelta, como `continue`."
+cuaderno = "`break` acaba el bucle: las vueltas que quedan no se dan. Para saltarse una está `continue`."
 
 [[malentendido]]
 id = "continue-sigue-hacia-abajo"
@@ -3656,3 +3668,285 @@ id = "se-ordena-en-rojo"
 concepto = "C15.8"
 descripcion = "Cree que se puede ordenar el código mientras hay una prueba en rojo."
 cuaderno = "Primero, el cambio justo para llegar al verde. Se ordena después, cuando las pruebas ya pueden avisar de lo que se rompa."
+
+[[malentendido]]
+id = "una-closure-no-ve-lo-de-fuera"
+concepto = "C16.1"
+descripcion = "Cree que una *closure* solo puede usar sus parámetros, como una `fn`."
+cuaderno = "Una *closure* sí usa las variables de su alrededor: las lleva en el bolsillo. La que no puede es una `fn`."
+
+[[malentendido]]
+id = "la-closure-se-calcula-una-vez"
+concepto = "C16.1"
+descripcion = "Cree que una *closure* hace su cuenta una vez y da siempre el mismo valor."
+cuaderno = "Una *closure* guarda lo que hay que hacer, no el resultado. En cada llamada lo hace otra vez, con lo que se le entregue."
+
+[[malentendido]]
+id = "move-es-de-un-solo-uso"
+concepto = "C16.3"
+descripcion = "Cree que una *closure* con `move` solo se puede usar una vez."
+cuaderno = "`move` dice cómo se guardan las cosas en el bolsillo. Si la *closure* solo las mira, se puede usar las veces que quieras."
+
+[[malentendido]]
+id = "iter-e-into-iter-son-lo-mismo"
+concepto = "C16.4"
+descripcion = "Cree que `iter()` e `into_iter()` hacen lo mismo con la lista."
+cuaderno = "Los dos la recorren entera, pero `iter()` la presta, e `into_iter()` la entrega: después ya no se puede usar."
+
+[[malentendido]]
+id = "into-iter-deja-cambiar"
+concepto = "C16.4"
+descripcion = "Cree que `into_iter()` sirve para cambiar la lista en su sitio."
+cuaderno = "Para cambiar lo que hay en la lista está `iter_mut()`, que da pases de obra. `into_iter()` se la lleva."
+
+[[malentendido]]
+id = "iter-da-los-valores"
+concepto = "C16.4"
+descripcion = "Cree que `iter()` entrega los valores, y no referencias."
+cuaderno = "`iter()` da un pase de visita a cada valor, `&u32`. Los valores siguen en la lista."
+
+[[malentendido]]
+id = "map-tambien-elige"
+concepto = "C16.5"
+descripcion = "Cree que `map` se queda solo con lo que cumple la condición."
+cuaderno = "`map` no quita nada: da un resultado por cada cosa que entra. Quien deja pasar o retira es `filter`."
+
+[[malentendido]]
+id = "take-elige-con-una-condicion"
+concepto = "C16.5"
+descripcion = "Cree que `take` se queda con lo que cumple una condición."
+cuaderno = "`take` quiere un número: deja pasar las primeras, sin mirar cuáles son. Con una condición, `filter`."
+
+[[malentendido]]
+id = "count-da-el-total"
+concepto = "C16.6"
+descripcion = "Cree que `count` suma los valores."
+cuaderno = "`count` dice cuántas cosas han llegado, valgan lo que valgan. Para sumarlas está `sum`."
+
+[[malentendido]]
+id = "max-da-el-total"
+concepto = "C16.6"
+descripcion = "Cree que `max` da el total, y no el valor más grande."
+cuaderno = "`max` busca el valor más grande de todos, y lo da en un `Option`, porque puede no haber ninguno."
+
+[[malentendido]]
+id = "map-trabaja-al-escribirse"
+concepto = "C16.7"
+descripcion = "Cree que `map` hace su trabajo en cuanto se escribe."
+cuaderno = "`map` solo prepara la estación. Hasta que alguien recoja al final (`sum`, `collect`, un `for`...), no pasa nada."
+
+[[malentendido]]
+id = "la-cinta-va-por-tandas"
+concepto = "C16.7"
+descripcion = "Cree que cada estación termina con toda la lista antes de que empiece la siguiente."
+cuaderno = "Cada valor recorre todas las estaciones antes de que entre el siguiente."
+
+[[malentendido]]
+id = "la-cinta-espera-al-println"
+concepto = "C16.7"
+descripcion = "Cree que una cadena no hace nada hasta que se imprime o se usa su resultado."
+cuaderno = "`sum` recoge en su propia línea, y ahí se hace todo el trabajo. Cuándo se use después el total da igual."
+
+[[malentendido]]
+id = "collect-adivina-el-tipo"
+concepto = "C16.8"
+descripcion = "Cree que `collect` sabe siempre qué tipo de colección tiene que llenar."
+cuaderno = "`collect` puede llenar un `Vec`, un `String`, un `HashMap`... Hay que decirle cuál: `let v: Vec<u32> = ...`."
+
+[[malentendido]]
+id = "la-closure-cambia-sin-mut"
+concepto = "C16.2"
+descripcion = "Cree que una *closure* puede cambiar algo de fuera aunque ella no sea `mut`."
+cuaderno = "Si una *closure* cambia algo, lleva un pase de obra. Para usarla, ella también tiene que ser `mut`."
+
+[[malentendido]]
+id = "la-closure-cambia-una-copia"
+concepto = "C16.2"
+descripcion = "Cree que una *closure* sin `move` trabaja con una copia de lo que hay fuera."
+cuaderno = "Sin `move`, una *closure* usa lo de fuera, y no una copia: si lo cambia, se nota fuera."
+
+[[malentendido]]
+id = "solo-iter-da-una-cinta"
+concepto = "C16.4"
+descripcion = "Cree que un iterador siempre empieza por `iter()`."
+cuaderno = "`iter()` es para los `Vec` y los arrays. `chars()` y un rango como `0..5` ya dan los valores de uno en uno."
+
+[[malentendido]]
+id = "filter-no-retira-nada"
+concepto = "C16.5"
+descripcion = "Cree que lo que no pasa un `filter` sigue contando después."
+cuaderno = "Lo que `filter` retira no llega a las estaciones siguientes, ni a quien recoge al final."
+
+[[malentendido]]
+id = "map-no-cambia-lo-que-llega"
+concepto = "C16.5"
+descripcion = "Cree que al final llegan los valores de antes del `map`."
+cuaderno = "Detrás de un `map` va lo que da su *closure*, y no lo que entró en ella."
+
+[[malentendido]]
+id = "zip-solo-deja-ver-la-pareja"
+concepto = "C16.5"
+descripcion = "Cree que dentro de un `zip` solo se puede mirar la pareja, y no el resto de la lista."
+cuaderno = "`zip` va pareja a pareja, pero su *closure* puede usar también la lista entera, si está a su alrededor."
+
+[[malentendido]]
+id = "la-pareja-se-abre-al-reves"
+concepto = "C16.5"
+descripcion = "Cree que en `a.zip(b)` el primer dato de la pareja viene de `b`."
+cuaderno = "En `a.zip(b)`, cada pareja lleva primero lo de `a` y después lo de `b`."
+
+[[malentendido]]
+id = "una-cinta-tiene-largo"
+concepto = "C16.6"
+descripcion = "Cree que a un iterador se le puede pedir su `len`, como a un `Vec`."
+cuaderno = "Un `filter` no sabe cuántos va a dejar pasar hasta que los recorre. Para saberlo está `count`."
+
+[[malentendido]]
+id = "la-cinta-se-mueve-al-final"
+concepto = "C16.7"
+descripcion = "Cree que un iterador que nadie recoge hace su trabajo al acabar el programa."
+cuaderno = "Si nadie recoge, el trabajo no se hace nunca, ni al acabar `main`."
+
+[[malentendido]]
+id = "dentro-de-la-cinta-no-se-imprime"
+concepto = "C16.7"
+descripcion = "Cree que no se ve lo que escriben las *closures* de una cadena de iteradores."
+cuaderno = "Las *closures* de una cadena se usan de verdad, una vez por cada valor, y su `println!` escribe cada vez."
+
+[[malentendido]]
+id = "collect-da-lo-que-habia-al-principio"
+concepto = "C16.8"
+descripcion = "Cree que `collect` devuelve el mismo tipo de cosa con el que empezó el iterador."
+cuaderno = "`collect` no sabe de dónde vienen los valores. Llena el tipo que se le diga, si admite esos valores."
+
+[[malentendido]]
+id = "sort-by-ordena-siempre-igual"
+concepto = "C16.9"
+descripcion = "Cree que `sort_by` ordena siempre de menor a mayor, diga lo que diga su *closure*."
+cuaderno = "`a.cmp(b)` ordena de menor a mayor, y `b.cmp(a)`, de mayor a menor."
+
+[[malentendido]]
+id = "sort-by-mira-lo-primero"
+concepto = "C16.9"
+descripcion = "Cree que `sort_by` compara siempre el primer dato de una tupla."
+cuaderno = "`sort_by` compara lo que diga su *closure*. Si pone `a.1`, mira el segundo dato."
+
+[[malentendido]]
+id = "una-closure-lleva-parentesis"
+concepto = "C16.1"
+descripcion = "Cree que los parámetros de una *closure* van entre paréntesis, como en una `fn`."
+cuaderno = "Los parámetros de una *closure* van entre barras: `|x| x * 2`. Los paréntesis, en la llamada."
+
+[[malentendido]]
+id = "las-barras-son-un-adorno"
+concepto = "C16.1"
+descripcion = "Cree que entre las barras de una *closure* no hace falta nombrar lo que recibe."
+cuaderno = "Entre las barras se pone nombre a lo que recibe la *closure*. `||`, sin nada dentro, es una que no recibe nada."
+
+[[malentendido]]
+id = "la-closure-busca-por-el-nombre"
+concepto = "C16.1"
+descripcion = "Cree que una *closure* busca sus variables por el nombre cada vez que se usa."
+cuaderno = "Una *closure* se queda con la variable que había al crearla. Otra con el mismo nombre, más abajo, no le afecta."
+
+[[malentendido]]
+id = "una-fn-no-va-dentro-de-otra"
+concepto = "C16.1"
+descripcion = "Cree que una `fn` no se puede escribir dentro de otra."
+cuaderno = "Una `fn` puede ir dentro de otra. Solo se ve desde ahí, y no ve las variables de fuera."
+
+[[malentendido]]
+id = "any-pide-que-sean-todas"
+concepto = "C16.6"
+descripcion = "Cree que `any` solo da `true` si todos los valores cumplen la condición."
+cuaderno = "`any` da `true` en cuanto uno cumple la condición. Para exigirla a todos está `all`."
+
+[[malentendido]]
+id = "any-da-lo-que-encuentra"
+concepto = "C16.6"
+descripcion = "Cree que `any` devuelve el valor que cumple la condición, o cuántos la cumplen."
+cuaderno = "`any` contesta `true` o `false`. El valor lo da `find`, y cuántos hay, `filter` con `count`."
+
+[[malentendido]]
+id = "find-da-todas-las-que-cumplen"
+concepto = "C16.6"
+descripcion = "Cree que `find` devuelve todos los valores que cumplen la condición."
+cuaderno = "`find` para en el primero que cumple. Para quedarse con todos está `filter`."
+
+[[malentendido]]
+id = "find-da-la-mayor"
+concepto = "C16.6"
+descripcion = "Cree que `find` busca el mayor de los valores."
+cuaderno = "`find` da el primero que cumple su condición. El mayor lo da `max`."
+
+[[malentendido]]
+id = "cualquier-estacion-recoge"
+concepto = "C16.7"
+descripcion = "Cree que cualquier método puesto al final de la cadena la pone en marcha."
+cuaderno = "`take`, `rev` y `enumerate` dan otro iterador, igual de quieto. Hace falta quien recoja: `count`, `sum`, `collect` o un `for`."
+
+[[malentendido]]
+id = "un-vec-de-letras-es-un-texto"
+concepto = "C16.8"
+descripcion = "Cree que un `Vec<char>` y un `String` son lo mismo."
+cuaderno = "Un `Vec<char>` es una lista de letras sueltas. Un `String` es un texto, y se puede imprimir con `{}`."
+
+[[malentendido]]
+id = "collect-solo-hace-vec"
+concepto = "C16.8"
+descripcion = "Cree que `collect` siempre da un `Vec`."
+cuaderno = "`collect` llena el tipo que se le pida: un `Vec`, un `String`, un `HashMap`..."
+
+[[malentendido]]
+id = "take-apaga-la-cinta"
+concepto = "C16.7"
+descripcion = "Cree que lo que va detrás de `take` ya no se hace."
+cuaderno = "`take(2)` deja pasar dos valores, y esos dos siguen por el resto de la cadena."
+
+[[malentendido]]
+id = "count-guarda-lo-que-llega"
+concepto = "C16.6"
+descripcion = "Cree que `count` da las cosas que han llegado al final, y no cuántas son."
+cuaderno = "`count` solo da un número. Para quedarse con lo que llega por la cinta está `collect`."
+
+[[malentendido]]
+id = "move-se-lleva-la-de-verdad"
+concepto = "C16.3"
+descripcion = "Cree que `move` se lleva también los números, y que los de fuera cambian a la vez."
+cuaderno = "Con `move`, lo que es `Copy` se copia: la *closure* cambia su copia, y la de fuera se queda como estaba."
+
+[[malentendido]]
+id = "el-bolsillo-se-vacia-en-cada-llamada"
+concepto = "C16.3"
+descripcion = "Cree que lo que lleva una *closure* vuelve a su valor del principio en cada llamada."
+cuaderno = "Una *closure* conserva lo que lleva de una llamada a la siguiente, con sus cambios."
+
+[[malentendido]]
+id = "move-se-lleva-una-sola"
+concepto = "C16.3"
+descripcion = "Cree que `move` solo vale para una variable."
+cuaderno = "`move` se lleva todo lo que usa la *closure*, sean una o varias variables."
+
+[[malentendido]]
+id = "el-nombre-decide-el-orden"
+concepto = "C16.9"
+descripcion = "Cree que el orden de `sort_by` depende de cómo se llamen los dos parámetros."
+cuaderno = "Lo que cuenta es la posición: el primer parámetro comparado con el segundo da el orden de menor a mayor."
+
+[[malentendido]]
+id = "enumerate-da-el-sitio-del-estante"
+concepto = "C16.5"
+descripcion = "Cree que `enumerate` da la posición en la colección, aunque antes se hayan retirado elementos."
+cuaderno = "`enumerate` cuenta lo que le llega, desde el 0. Si va detrás de un `filter`, no cuenta lo que se ha retirado."
+
+[[malentendido]]
+id = "el-orden-de-las-estaciones-da-igual"
+concepto = "C16.5"
+descripcion = "Cree que cambiar de sitio dos adaptadores no cambia el resultado."
+cuaderno = "Cada adaptador trabaja con lo que le da el de antes: `rev().enumerate()` y `enumerate().rev()` numeran distinto."
+
+[[malentendido]]
+id = "filter-para-la-cinta"
+concepto = "C16.5"
+descripcion = "Cree que `filter` deja de mirar en cuanto un valor no cumple."
+cuaderno = "`filter` retira el que no cumple y sigue con los demás."

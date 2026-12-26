@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.28"
+tipo = "opcion_multiple"
+titulo = "El número de serie"
+nivel = "N2"
+conceptos = ["C16.8", "C02.2"]
+estado = "borrador"
+enunciado = "Es el número de serie de una caja fuerte. ¿Qué pasa si en la línea 3 se cambia `Vec<char>` por `String`, y nada más?"
+codigo = '''
+fn main() {
+    let serie = "B207";
+    let partes: Vec<char> = serie.chars().collect();
+    println!("{partes:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+[[collect|`collect`]] mira el cartel del carro y lo llena de una manera o de otra. Con `Vec<char>` salen cuatro letras sueltas: `['B', '2', '0', '7']`. Con `String` salen
+juntas, `"B207"`. El resto de la línea no cambia, porque a ninguno de los dos carros le extraña recibir caracteres.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién decide lo que hace `collect`: lo que hay delante o lo que se le pide?" },
+    { herramienta = "rayos_x", texto = "Por la cinta van caracteres. ¿Se puede hacer un `String` con ellos?", lineas = [3] },
+    { herramienta = "chuleta", texto = "`let t: String = ['s', 'a', 'l'].iter().collect();` da `\"sal\"`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+['B', '2', '0', '7']
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "No compila: `collect` siempre hace un `Vec`"
+malentendido = "collect-solo-hace-vec"
+feedback = "Es lo que más se ve, pero llena muchos otros: un `String`, un `HashMap`… Por eso necesita el cartel."
+
+[[opcion_multiple.opciones]]
+texto = "Sale lo mismo: solo cambia el nombre del tipo"
+malentendido = "el-tipo-es-una-etiqueta"
+feedback = "El cartel no es un adorno: `collect` hace una cosa u otra según lo que ponga."
+
+[[opcion_multiple.opciones]]
+texto = "No compila: en `partes` solo cabría la primera letra"
+malentendido = "varias-letras-en-un-char"
+feedback = "Eso le pasaría a un `char`. En un `String` caben todas, una detrás de otra."
+
+[[opcion_multiple.opciones]]
+texto = "Sale `\"B207\"`, en un solo texto"
+correcta = true
+al_acertar = "El mismo `collect` llena otro carro."
+
+[porque]
+razones = [
+    { texto = "`collect` da siempre lo mismo, y después se convierte", malentendido = "collect-solo-hace-vec" },
+    { texto = "`collect` llena el tipo que se le pide", correcta = true },
+    { texto = "`collect` devuelve lo que había al principio: un texto", malentendido = "collect-da-lo-que-habia-al-principio" },
+]

@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.11"
+tipo = "predecir_salida"
+titulo = "Doce latas en cada caja"
+nivel = "N1"
+conceptos = ["C16.1"]
+estado = "borrador"
+enunciado = "En cada caja de madera caben doce latas, y `cajas` es una *closure*. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let cajas = |latas| latas / 12;
+    println!("{} y {}", cajas(36), cajas(60));
+}
+'''
+libro = "13.1"
+explicacion = """
+Entre las barras va el parámetro, `latas`, y detrás, lo que hay que hacer con él. En la línea 2 aún no se divide nada: la [[closure|*closure*]] se guarda, como
+una navaja. En la 3 se usa dos veces, cada una con su número: 36 entre 12 son 3, y 60 entre 12, 5.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué vale una llamada: lo que le das o lo que hace con ello?" },
+    { herramienta = "rayos_x", texto = "Pon en el sitio de `latas` el número de la primera llamada. Después, el de la segunda.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let mitad = |n| n / 2;`, `mitad(8)` vale 4, y `mitad(20)`, 10." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 y 5
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+36 y 60
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Eso es lo que entra. Lo que sale es lo que hay detrás de las barras: `latas / 12`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+3 y 3
+'''
+malentendido = "la-closure-se-calcula-una-vez"
+feedback = "La primera cuenta está bien, pero no se queda guardada. Con 60, la navaja la hace otra vez."
+
+[porque]
+razones = [
+    { texto = "Una llamada vale el número que se le da", malentendido = "la-llamada-vale-su-argumento" },
+    { texto = "La cuenta de detrás de las barras se hace en cada llamada", correcta = true },
+    { texto = "La cuenta se hace una vez, y el resultado se guarda", malentendido = "la-closure-se-calcula-una-vez" },
+]

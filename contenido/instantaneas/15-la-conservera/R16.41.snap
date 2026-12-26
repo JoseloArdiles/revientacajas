@@ -1,0 +1,932 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.41. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.41-de-la-cinta-al-bucle.toml
+---
+{
+  "reto": "R16.41",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "84\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "104\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:13\n  |\n3 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:13\n  |\n3 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:4:21\n  |\n4 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:21\n  |\n3 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:21\n  |\n3 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:4:13\n  |\n4 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:4:13\n  |\n4 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:3:13\n  |\n3 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:3:13\n  |\n3 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:4:21\n  |\n4 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:4:13\n  |\n4 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:3:13\n  |\n3 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:21\n  |\n3 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:13\n  |\n2 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:3:13\n  |\n3 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:21\n  |\n3 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:4:13\n  |\n4 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:13\n  |\n3 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^\n  |\nhelp: the binding `suma` is available in a different scope in the same function\n --> src/main.rs:4:13\n  |\n4 |     let mut suma = 0;\n  |             ^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `suma` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:2:13\n  |\n2 |             suma += p * 2;\n  |             ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:2:21\n  |\n2 |             suma += p * 2;\n  |                     ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `p` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `p` in this scope\n --> src/main.rs:3:13\n  |\n3 |         if *p > 10 {\n  |             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `suma` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `suma` in this scope\n --> src/main.rs:8:5\n  |\n8 |     suma\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

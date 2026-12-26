@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.38"
+tipo = "predecir_salida"
+titulo = "Un hueco en el estante"
+nivel = "N3"
+conceptos = ["C16.5", "C16.7"]
+estado = "borrador"
+enunciado = "En el estante hay un sitio sin lata: su texto está vacío. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let estante = ["atún", "", "sal", "mero"];
+    let llenos = estante
+        .iter()
+        .filter(|nombre| !nombre.is_empty())
+        .enumerate();
+    for (n, lata) in llenos {
+        println!("{n} {lata}");
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+`enumerate` numera lo que le llega, y desde el 0. El sitio vacío lo ha retirado antes [[filter|`filter`]], así que `sal` es la segunda en llegar y le toca el 1. Con
+`enumerate` delante del `filter`, cada lata llevaría el número de su sitio en el estante: 0, 2 y 3.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué numera `enumerate`: los sitios del estante o las latas que le llegan?" },
+    { herramienta = "rayos_x", texto = "Mira quién está antes en la cadena. ¿En qué número empieza a contar?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "`['a', 'b'].iter().enumerate()` da `(0, 'a')` y `(1, 'b')`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+0 atún
+1 sal
+2 mero
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+0 atún
+2 sal
+3 mero
+'''
+malentendido = "enumerate-da-el-sitio-del-estante"
+feedback = "Esos son los sitios en el estante. Pero `enumerate` está detrás del `filter`: no sabe que faltaba una."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1 atún
+2 sal
+3 mero
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "Has visto que numera solo las que llegan. Lo que falta es el principio: empieza en el 0, como las posiciones."

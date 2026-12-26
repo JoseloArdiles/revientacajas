@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.18"
+tipo = "predecir_salida"
+titulo = "El precio nuevo de la caballa"
+nivel = "N2"
+conceptos = ["C16.1", "C01.6"]
+estado = "borrador"
+enunciado = "A media noche cambia el precio de la lata. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let precio = 2;
+    let cobrar = |latas| latas * precio;
+    let precio = 5;
+    println!("{} y {}", cobrar(10), 10 * precio);
+}
+'''
+libro = "13.1"
+explicacion = """
+La navaja se llevó en el bolsillo un pase a la `precio` que había al crearla, la de la línea 2. La de la 4 es otra variable con el mismo nombre: la tapa para lo que
+venga después, pero no la cambia. Por eso `cobrar(10)` sigue dando 20, y la cuenta de al lado, 50.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas variables se llaman `precio`? ¿Cuál lleva la navaja en el bolsillo?" },
+    { herramienta = "rayos_x", texto = "Cuando se crea `cobrar`, la línea 4 todavía no ha pasado.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let n = 1; let ver = || n; let n = 9;`, `ver()` da 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+20 y 50
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+50 y 50
+'''
+malentendido = "la-closure-busca-por-el-nombre"
+feedback = "La segunda cuenta está bien. Pero la navaja no busca una `precio` cada vez que se usa: ya lleva la suya, la de la línea 2."
+
+[[predecir_salida.conocidas]]
+salida = '''
+20 y 20
+'''
+malentendido = "manda-el-primero"
+feedback = "Lo de la navaja es así. Pero en la línea 5, fuera de ella, `precio` ya es la nueva: vale 5."

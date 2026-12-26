@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.45"
+tipo = "hueco"
+titulo = "La etiqueta pequeña"
+nivel = "N1"
+conceptos = ["C16.5"]
+estado = "borrador"
+enunciado = "En la etiqueta pequeña caben cinco letras. ¿Qué estación va en el hueco para que solo salgan los nombres que no caben, `bonito` y `sardina`?"
+codigo = '''
+fn main() {
+    let latas = ["bonito", "mero", "sardina"];
+    for lata in latas.iter().@@estacion@@ {
+        println!("{lata}");
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+[[filter|`filter`]] le hace la pregunta a cada lata: si la respuesta es `true`, pasa, y si no, se retira. La de `mero` no llega al final. [[map|`map`]] no retira
+ninguna: pone en la cinta lo que contesta la navaja, y de tres latas saldrían `true`, `false` y `true`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Aquí las latas no cambian. ¿Quién decide si una pasa o no?" },
+    { herramienta = "rayos_x", texto = "¿Qué contesta una navaja con `l.len() > 5` a cada nombre? ¿Y quién usa esa respuesta para decidir?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con 4 y 9 en la cinta, `map` con `n + 1` da 5 y 10, y `filter` con `*n > 5` solo da el 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+bonito
+sardina
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["map(|l| l.len() > 5)", "take(5)", "filter(|l| l.len() > 5)"]
+
+[[hueco.huecos]]
+id = "estacion"
+ancho = 23
+aceptadas = [{ texto = "filter(|l| l.len() > 5)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "map(|l| l.len() > 5)"
+malentendido = "map-tambien-elige"
+feedback = "`map` no retira ninguna: entran tres y salen tres. Y lo que sale ya no es el nombre, sino la respuesta de la navaja."
+resultado = "compila"
+salida = '''
+true
+false
+true
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "take(5)"
+malentendido = "take-elige-con-una-condicion"
+feedback = "`take` no mide nada: deja pasar las cinco primeras latas. Y como solo hay tres, pasan todas."
+resultado = "compila"
+salida = '''
+bonito
+mero
+sardina
+'''

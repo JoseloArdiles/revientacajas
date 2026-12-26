@@ -1,0 +1,52 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.16"
+tipo = "senalar"
+titulo = "Dos pesos y tres bucles"
+nivel = "N1"
+conceptos = ["C16.4", "C05.4"]
+estado = "borrador"
+enunciado = "A cada lata se le quita lo que pesa el envase, se lee el resultado y se guarda en la caja:"
+codigo = '''
+fn main() {
+    let mut pesos = vec![130, 95];
+    for p in &mut pesos {
+        *p -= 15;
+    }
+    for p in &pesos {
+        println!("Neto: {p} gramos");
+    }
+    for p in pesos {
+        println!("A la caja, la de {p}");
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+`&mut pesos` da pases de obra, como `iter_mut()`, y `&pesos`, de visita, como `iter()`: el estante sigue en su sitio. En la línea 9 no hay nada delante, y es
+[[into-iter|`into_iter()`]]: el bucle se queda con él. Si ese `for` fuera el primero, los otros dos no compilarían.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Prestar un estante no es entregarlo. ¿Cómo se ve la diferencia?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay justo delante de `pesos` en cada bucle.", lineas = [3, 6, 9] },
+    { herramienta = "chuleta", texto = "Después de `for x in &v`, `v` se puede usar. Después de `for x in v`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Neto: 115 gramos
+Neto: 80 gramos
+A la caja, la de 115
+A la caja, la de 80
+'''
+
+[senalar]
+pregunta = "Toca el `for` que se queda con el estante."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "Los tres se lo quedan: recorrer es llevárselo", malentendido = "iter-e-into-iter-son-lo-mismo" },
+    { texto = "Se lo queda quien lo cambia, y para eso está `&mut`", malentendido = "mut-para-mover" },
+    { texto = "Sin `&` delante, el estante se entrega", correcta = true },
+]

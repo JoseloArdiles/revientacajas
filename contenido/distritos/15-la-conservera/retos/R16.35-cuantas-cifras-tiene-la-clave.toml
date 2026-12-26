@@ -1,0 +1,52 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.35"
+tipo = "arreglar"
+titulo = "Cuántas cifras tiene la clave"
+nivel = "N2"
+conceptos = ["C16.3", "C05.4"]
+estado = "borrador"
+enunciado = "La clave hace falta dentro de la navaja y también después. Así no compila. ¿Qué hay que poner en la línea 3?"
+codigo = '''
+fn main() {
+    let clave = String::from("4092");
+    let contar = @@navaja:move || clave.len()@@;
+    println!("{} cifras", contar());
+    println!("La clave es {clave}");
+}
+'''
+libro = "13.1"
+explicacion = """
+[[move|`move`]] se lleva todo lo que nombra la navaja, haga lo que haga con ello: ni un `&` ni un `clone()` escritos dentro lo evitan, porque la clave ya ha entrado en el
+bolsillo. Sin `move`, el Escribano mira qué hace falta: `len` solo lee, y basta con un pase de visita.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para contar las cifras, ¿hace falta quedarse con la clave?" },
+    { herramienta = "rayos_x", texto = "La línea 5 necesita que `clave` siga ahí. ¿Quién se la ha llevado?", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "`|| nombre.len()` mira `nombre`. `move || nombre.len()` se lo queda, y hace la misma cuenta." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+4 cifras
+La clave es 4092
+'''
+
+[[arreglar.propuestas]]
+zonas = { navaja = "move || clave.clone().len()" }
+malentendido = "clonar-por-si-acaso"
+feedback = "La copia se hace dentro, cuando la clave ya está en el bolsillo. Fuera sigue sin haber ninguna."
+
+[[arreglar.propuestas]]
+zonas = { navaja = "move || (&clave).len()" }
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "Ese `&` mira la clave que ya está dentro. `move` se la ha llevado igual."
+
+[[arreglar.propuestas]]
+zonas = { navaja = "|| clave.len()" }
+correcta = true
+feedback = "Sin `move`, la navaja lleva un pase de visita, y la clave se queda en su sitio."

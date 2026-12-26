@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.8"
+tipo = "hueco"
+titulo = "Las almohadillas del intento"
+nivel = "N2"
+conceptos = ["C16.5", "C16.6"]
+estado = "borrador"
+enunciado = "Cada `#` de las pistas es una cifra en su sitio, y `aciertos` tiene que decir cuántas hay. ¿Qué va en cada hueco?"
+codigo = '''
+fn aciertos(pistas: &str) -> usize {
+    pistas.chars().@@estacion@@(|c| *c == '#').@@final@@()
+}
+
+fn main() {
+    println!("{}", aciertos("#~.#"));
+}
+'''
+libro = "13.2"
+explicacion = """
+[[filter|`filter`]] deja pasar solo las `#`, y `count` cuenta las que llegan: 2. Con `map` no se quedaría ninguna fuera, y además recibe la letra, y no un pase: ahí
+el `*` sobra. Una cinta transportadora tampoco tiene largo, como un `Vec`: hay que recorrerla para saber cuántas cosas trae.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos trabajos: primero quedarse con algunas letras, y después decir cuántas son." },
+    { herramienta = "rayos_x", texto = "El `*` de `*c` sigue un pase. ¿Qué estación mira cada letra con un pase, sin quedársela?", lineas = [2] },
+    { herramienta = "chuleta", texto = "`vec![7, 2, 9].into_iter().filter(|n| *n > 5)` deja pasar el 7 y el 9, y con `.max()` detrás da `Some(9)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["map", "count", "filter", "len"]
+
+[[hueco.huecos]]
+id = "estacion"
+ancho = 6
+aceptadas = [{ texto = "filter" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "map"
+malentendido = "map-tambien-elige"
+feedback = "`map` no retira nada: pondría un sí o un no por cada letra, y al contar saldrían cuatro. Y no recibe un pase, sino la letra: el `*` no tiene nada que seguir."
+
+[[hueco.huecos]]
+id = "final"
+ancho = 6
+aceptadas = [{ texto = "count" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "len"
+malentendido = "una-cinta-tiene-largo"
+feedback = "`len` es de un estante o de un texto, que saben lo que miden. Aquí hay una cinta, y hasta que no se recorre no se sabe cuántas llegan."

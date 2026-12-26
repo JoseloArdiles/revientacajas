@@ -1,0 +1,167 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.15-dos-monedas-mas-por-caja.toml
+---
+{
+  "reto": "R16.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[8, 13]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta manera=iter()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut precios = vec![6, 11];\n  |         ----^^^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `*precio`, which is behind a `&` reference",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `*precio`, which is behind a `&` reference\n --> src/main.rs:4:9\n  |\n3 |     for precio in precios.iter() {\n  |                   -------------- this iterator yields `&` references\n4 |         *precio += 2;\n  |         ^^^^^^^^^^^^ `precio` is a `&` reference, so it cannot be written to\n  |\nhelp: use mutable method\n  |\n3 |     for precio in precios.iter_mut() {\n  |                               ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`precio` is a `&` reference, so it cannot be written to",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this iterator yields `&` references",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use mutable method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta manera=into_iter()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:4:9\n  |\n4 |         *precio += 2;\n  |         ^^^^^^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas manera=into_iter()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:4:9\n  |\n4 |         *precio += 2;\n  |         ^^^^^^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas manera=iter()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut precios = vec![6, 11];\n  |         ----^^^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `*precio`, which is behind a `&` reference",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `*precio`, which is behind a `&` reference\n --> src/main.rs:4:9\n  |\n3 |     for precio in precios.iter() {\n  |                   -------------- this iterator yields `&` references\n4 |         *precio += 2;\n  |         ^^^^^^^^^^^^ `precio` is a `&` reference, so it cannot be written to\n  |\nhelp: use mutable method\n  |\n3 |     for precio in precios.iter_mut() {\n  |                               ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`precio` is a `&` reference, so it cannot be written to",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this iterator yields `&` references",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use mutable method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas manera=iter_mut()",
+      "compila": true,
+      "salida": "[8, 13]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}
