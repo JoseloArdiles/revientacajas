@@ -1408,6 +1408,8 @@ comillas invertidas de apertura:
 | `rust salida`, seguido de un bloque `text` | Compila, se ejecuta y la salida es exactamente la del bloque `text` |
 | `rust no-compila E0382@5` | No compila y los errores son exactamente esos (varios: `E0382@5 E0505@4`) |
 | `rust panico` | Compila y entra en pánico al ejecutar |
+| `rust pruebas`, seguido de un bloque `text` | Pasa sus `#[test]`, y `cargo test` dice exactamente lo del bloque `text` (6.15, punto 122) |
+| `rust pruebas-no-compila E0425@9` | Como `no-compila`, con sus pruebas |
 | `rust fragmento` | Trozo sin `fn main`: la CI lo envuelve en `fn main() { ... }` y comprueba que compila |
 
 Un bloque sin etiqueta es un error de validación.
@@ -1450,6 +1452,8 @@ compilando y ejecutando el programa.
 | `panico` | Si `panico` | `{ linea, mensaje }` del pánico |
 | `entrada`, `argumentos` | No | Lo que recibe el programa |
 | `determinista` | No (sí) | La CI lo ejecuta 3 veces y exige la misma salida |
+| `pruebas` | No | `lista` o `detalle`: el programa no se ejecuta, se prueba, y `salida` es lo que dice `cargo test` (6.15, punto 122) |
+| `se_ve` | No | Con `pruebas`, enseña esa `salida` con la pregunta |
 
 **`[[pistas]]`: la escalera del Tuerto** (canon d.5). Tres peldaños escritos a mano para cada reto,
 siempre en orden:
@@ -6563,7 +6567,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 116,5, con las láminas de las paradas 1 a 13; 6.15, puntos 105 y 115). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 117,0, con las láminas de las paradas 1 a 14; 6.15, puntos 105, 115 y 123). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6601,7 +6605,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 116,5 de 120 KB (6.15, puntos 49, 82 y 105).
+  Lo que más se acerca a su límite es el WASM de las láminas: 117,0 de 120 KB (6.15, puntos 49, 82 y 105).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -7152,3 +7156,27 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     `lines()` y `contains` no salen en ningún plan, y los explica la propia plantilla.
 120. **Dos cosas para quien escriba láminas.** `xtask contenido` avisa si una línea del código de un guion pasa de 60 columnas. Y si un parámetro se
     llama igual que una variable de fuera, cada cinta se busca por su casillero, y no por el nombre.
+121. **La Maqueta (parada 14)** tiene su plan de 8 pantallas, siete láminas, tres cajas, `J15` y cinco escenas, una de ellas secreta, con decorado,
+    ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 33,6 KB de 40. Cambian los títulos de
+    los seis retos del temario. En R15.3 las pruebas se llaman `aviso_en_plural` y `aviso_en_singular`, porque con los nombres del temario se veía la
+    respuesta. Y R15.4 da por buena también la línea 4: que un hueco se compare consigo mismo se arregla en cualquiera de las dos.
+122. **Los retos se prueban con `cargo test`.** `[verificacion]` tiene un campo más, `pruebas`: con `lista`, la salida es la lista de pruebas (`... ok` o
+    `... FAILED`, por orden alfabético); con `detalle`, también lo que dice cada una que falla. Valen los mismos tipos de reto de siempre: la lista hace
+    de salida del programa. Sin `fn main`, el código sale como `src/lib.rs`; con `ruta = "tests/robo.rs"` y la biblioteca en un `[[archivo]]`, es una
+    prueba de las de fuera. Con `se_ve = true`, la salida se enseña con la pregunta. En el plan, el bloque se llama `rust pruebas`. Lo ejecuta el arnés
+    del taller, no `libtest`, y no se escriben ni tiempos ni recuentos, que cambian de un equipo a otro.
+123. **La lámina de los ensayos (L18)** es una operación nueva, `Ensayo`: la maqueta con un letrero y una luz por prueba. Se encienden en el orden en que
+    acaban, que no es el de la lista. Una roja abre el parte de la inspectora, con `left` y `right` letra a letra; una con `should_panic` enseña el
+    trozo esperado subrayado dentro del mensaje, o que falta. El motor pesa 117,0 KB de 120.
+124. **Escenas secretas.** Una escena con `cuando = { secreta = "bastidores" }` no sale sola: después de abrir esa caja, su título aparece en la ficha del
+    distrito, sin anunciarse, y se ve si alguien lo pulsa. Y una escena puede llevar una pregunta dentro, que no gasta fichas ni baja llaves. Así está
+    la de `el_palanca_ensaya`. Las insignias que dé salen en un telegrama, como las de leer.
+125. **Un error dentro de una macro se dice en la línea que la usa.** Un `assert_eq!` con tipos sin `PartialEq` señalaba una línea de la biblioteca
+    estándar. Ahora el taller busca la del código de quien juega, y mejoran diez instantáneas antiguas. Además, cada `#[test]` se cambia por un atributo que
+    no hace nada y mide lo mismo (`#[cold]`) en vez de por espacios: así el `use` que propone `rustc` va en el sitio en que iría con `cargo test`.
+126. **`J15` no empieza vacía.** En el escritorio, la plantilla trae la primera prueba con `todo!()`: la primera vez que se compila sale una luz roja que se
+    puede leer. La tercera chapuza no comprueba el cero, y también para, porque divide entre cero: un `#[should_panic]` a secas no la descubre. En la web,
+    y sin el taller, se abre con `J15m`, un montaje como los demás, en vez de la lista de seis aserciones de 2.7.15: se completa una prueba, se dice
+    qué luces se encienden y se arregla la última. Cada explicación dice qué chapuza se escaparía sin esa prueba.
+127. **Decorado, ambiente y música de la 14.** F14 es el almacén con la maqueta bajo el flexo; de día, la luz entra por la claraboya. El ambiente (almacén
+    vacío, goteras y tiza) y la música se sintetizan como los demás, en vez de grabarse. Falta que alguien los escuche.
