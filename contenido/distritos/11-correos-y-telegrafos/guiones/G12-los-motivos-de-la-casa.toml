@@ -23,11 +23,11 @@ fn main() {
     match parte {
         Ok(kilos) => println!("Sale con {kilos} kg"),
         Err(Fallo::SinSello) => println!("Falta el sello"),
-        Err(Fallo::Pesa(kilos)) => println!("{kilos} kg: demasiado"),
+        Err(Fallo::Pesa(n)) => println!("Pesa {n} kilos"),
     }
 }
 '''
-resultado = { tipo = "compila", salida = "25 kg: demasiado\n" }
+resultado = { tipo = "compila", salida = "Pesa 25 kilos\n" }
 lineas_sin_paso = [
     { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
     { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
@@ -85,7 +85,7 @@ narracion = "Vuelve un telegrama de error con el motivo y el dato: `Pesa(25)`. N
 [[paso]]
 linea = 18
 ops = [
-    { op = "rampas", sobre = "parte", selector = "Result<u32, Fallo>", puertas = ["Ok(kilos)", "Err(Fallo::SinSello)", "Err(Fallo::Pesa(kilos))"] },
+    { op = "rampas", sobre = "parte", selector = "Result<u32, Fallo>", puertas = ["Ok(kilos)", "Err(Fallo::SinSello)", "Err(Fallo::Pesa(n))"] },
 ]
 narracion = "`match` pone una rampa para el `Ok` y una para cada motivo. Si se olvidara alguno, el Escribano lo diría."
 
@@ -93,6 +93,6 @@ narracion = "`match` pone una rampa para el `Ok` y una para cada motivo. Si se o
 linea = 21
 ops = [
     { op = "soltar_ficha", valor = "Err(Fallo::Pesa(25))" },
-    { op = "imprimir", texto = "25 kg: demasiado" },
+    { op = "imprimir", texto = "Pesa 25 kilos" },
 ]
 narracion = "Cada motivo tiene su frase, y la frase la escribe `main`, que es quien habla con la gente."

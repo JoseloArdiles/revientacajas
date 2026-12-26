@@ -5,9 +5,9 @@ escena = "memoria"
 codigo = '''
 use std::num::ParseIntError;
 
-fn pesar(caja: &str, lazo: &str) -> Result<u32, ParseIntError> {
-    let carton: u32 = caja.parse()?;
-    let cinta: u32 = lazo.parse()?;
+fn pesar(a: &str, b: &str) -> Result<u32, ParseIntError> {
+    let carton: u32 = a.parse()?;
+    let cinta: u32 = b.parse()?;
     Ok(carton + cinta)
 }
 
@@ -31,8 +31,8 @@ narracion = "Empieza `main`."
 linea = 10
 ops = [
     { op = "entrar", funcion = "pesar", firma = 3, argumentos = [
-        { parametro = "caja", tipo = "&str", valor = { literal = "300" } },
-        { parametro = "lazo", tipo = "&str", valor = { literal = "poco" } },
+        { parametro = "a", tipo = "&str", valor = { literal = "300" } },
+        { parametro = "b", tipo = "&str", valor = { literal = "poco" } },
     ] },
 ]
 narracion = "`main` encarga el peso a `pesar`, y se queda esperando su telegrama."
@@ -40,7 +40,7 @@ narracion = "`main` encarga el peso a `pesar`, y se queda esperando su telegrama
 [[paso]]
 linea = 4
 ops = [
-    { op = "usar", variable = "caja" },
+    { op = "usar", variable = "a" },
     { op = "declarar", variable = "carton", tipo = "u32", valor = { entero = 300 } },
 ]
 narracion = "El primer `parse` contesta `Ok(300)`. `?` abre el telegrama, saca el 300 y la función sigue."
@@ -48,7 +48,7 @@ narracion = "El primer `parse` contesta `Ok(300)`. `?` abre el telegrama, saca e
 [[paso]]
 linea = 5
 ops = [
-    { op = "usar", variable = "lazo" },
+    { op = "usar", variable = "b" },
 ]
 narracion = "El segundo contesta con un `Err`: de «poco» no sale un número."
 

@@ -16,6 +16,7 @@ use memoria::{Ejecucion, ErrorCompilador, Fin, Guion, Minijuego, Realidad, Vered
 use taller::FinPrograma;
 
 use super::Problemas;
+use super::codigo::COLUMNAS_AVISO;
 use super::ejecucion::{
     Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, ejecutar_optimizado, formatear,
 };
@@ -122,6 +123,15 @@ fn validar_guion(leido: &LaminaLeida<Guion>, problemas: &mut Problemas) {
         if texto.split('`').step_by(2).any(|t| t.contains('*')) {
             let mensaje = "las láminas no tienen negritas ni cursivas: `*` saldría tal cual";
             problemas.error(ruta, campo, mensaje);
+        }
+    }
+    for (linea, n) in leido.lamina.codigo.lines().zip(1..) {
+        let columnas = linea.chars().count();
+        if columnas > COLUMNAS_AVISO {
+            let mensaje = format!(
+                "línea {n}: {columnas} columnas; a partir de {COLUMNAS_AVISO}, junto al dibujo no se lee entera"
+            );
+            problemas.aviso(ruta, "codigo", mensaje);
         }
     }
     let mal_escrito = memoria::validar(&leido.lamina);
