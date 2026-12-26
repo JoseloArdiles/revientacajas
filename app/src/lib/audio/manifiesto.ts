@@ -367,6 +367,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p14_musica.eeeb2181.webm', m4a: '/audio/p14_musica.beee6fe9.m4a' },
 				subtitulo: 'música: un vibráfono que ensaya las mismas cuatro notas'
 			}
+		},
+		p15: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p15_ambiente.f4f50795.webm',
+					m4a: '/audio/p15_ambiente.7ac7e709.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'cintas transportadoras; un escape de vapor y latas que chocan'
+			},
+			musica: {
+				ritmo: { ppm: 90, pulsos: 6, compases: 16 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p15_musica.c0264f09.webm', m4a: '/audio/p15_musica.9dfa3939.m4a' },
+				subtitulo: 'música: una marimba que no para y latas afinadas'
+			}
 		}
 	}
 };

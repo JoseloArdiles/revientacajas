@@ -680,5 +680,46 @@ export function vibrafonoConArco(azar, nota, dura, fuerza) {
 	return canta.map((m, i) => fuerza * (m + crin[i] * 0.012 * forma(i / RITMO)));
 }
 
+// --- Los de la conservera -------------------------------------------------------------------------------------------
+
+/**
+ * Una lata afinada. La tapa se hunde al darle y vuelve: por eso la nota empieza un poco baja y sube a su sitio en unas
+ * centésimas, que es lo que la separa de una campana. La hojalata es fina, así que se apaga enseguida, y la lata está vacía: debajo
+ * de la nota se oye el hueco. Se toca con la goma de un lápiz.
+ */
+export function lata(azar, nota, dura, fuerza) {
+	const cierra = 0.3;
+	const cola = 0.95 * (440 / nota) ** 0.5;
+	const forma = soltar(dura, cierra);
+	const canta = soplar(
+		dura + cierra,
+		nota,
+		4,
+		(t) => 1 - 0.013 * Math.exp(-t / 0.035),
+		(n, t) => [0, 0.8, 0.3 * (0.5 + 0.7 * fuerza), 0.14 * fuerza, 0.05 * fuerza][n] * Math.exp((-6.9 * t * n ** 0.9) / cola)
+	);
+	const salida = conForma(canta, (t) => fuerza * Math.min(1, t / 0.004) * forma(t));
+	const hueco = golpear(azar, [[262, 1, 0.045], [571, 0.7, 0.03], [1180, 0.3, 0.02], [2050, 0.1, 0.012]], { blando: 1.3, varia: 0.05 });
+	hueco.forEach((m, i) => i < salida.length && (salida[i] += m * 0.2 * fuerza));
+	return salida;
+}
+
+/** Un rodillo de la cinta al pasarle por encima la grapa de la goma: un toque sordo de tubo y, enseguida, el eje que se asienta. */
+export function rodillo(azar, _, __, fuerza) {
+	const tubo = [[196, 1, 0.07], [392, 0.7, 0.05], [815, 0.35, 0.028], [1490, 0.12, 0.014]];
+	const [salida, tarde] = [vacio(0.16), Math.round(0.052 * RITMO)];
+	for (const [desde, cuanto] of [[0, 1], [tarde, 0.35]]) {
+		golpear(azar, tubo, { blando: 1.5, roce: 0.05, tono: 1300, varia: 0.03 }).forEach((m, i) => i + desde < salida.length && (salida[i + desde] += m * cuanto * fuerza));
+	}
+	return salida;
+}
+
+/** Un bufido de vapor, corto y de lejos: sale con ganas, pero sin golpe, y baja de tono al quedarse sin presión. No tiene nota. */
+export function bufido(azar, _, dura, fuerza) {
+	const sale = porPuntos([[0, 0], [dura * 0.18, 1], [dura * 0.5, 0.5], [dura, 0]]);
+	const aire = filtrar(barrer(ruido(azar, dura), (t) => 1500 - (700 * t) / dura, 0.9), 'graves', 2300);
+	return conForma(aire, (t) => Math.max(0, sale(t)) * fuerza);
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle, ticDeTorre, tacDeTorre];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle, ticDeTorre, tacDeTorre, rodillo, bufido];

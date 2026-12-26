@@ -5,7 +5,8 @@
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
 // vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
 // el salón; en Correos, un telégrafo y un tubo neumático; en los Gremios, un yunque; en la Torre, unas palomas y una campana,
-// y en La Maqueta, una tiza y una tabla que se queja, pero tan flojos que hay que buscarlos.
+// en La Maqueta, una tiza y una tabla que se queja, y en la Conservera, un escape de vapor y unas latas que se dan, pero tan
+// flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -814,6 +815,53 @@ function crujido(azar, donde, cuando, segundos, volumen, lado) {
 	donde.poner(conForma(viga, porPuntos([[0, 0], [segundos * 0.2, 0.8], [segundos * 0.5, 1], [segundos, 0]])), cuando, volumen, lado);
 }
 
+/**
+ * Una cinta transportadora en marcha. Debajo de la goma hay una fila de rodillos, cada uno con su holgura, y cada uno da un toque
+ * sordo por vuelta. Ninguno tiene la misma prisa que el de al lado: juntos no llevan compás, y por eso traquetean y no hacen tictac.
+ * De fondo, la goma que pasa. `vueltas` es lo que da de media un rodillo en todo el bucle; siempre enteras, para que no haya costura.
+ */
+function rodar(azar, sitio, { rodillos, vueltas, nota, volumen, de, a }) {
+	const { segundos } = sitio;
+	for (let i = 0; i < rodillos; i++) {
+		const suya = azar.cerca(nota, 0.13);
+		const toques = varias(4, () =>
+			golpear(azar, [[suya, 1, 0.06], [suya * 1.93, 0.75, 0.04], [suya * 3.7, 0.42, 0.022], [suya * 6.4, 0.14, 0.011]], { blando: 1.7, roce: 0.04, tono: 1300, varia: 0.03 }));
+		const suyas = Math.round(vueltas * azar.entre(0.82, 1.18));
+		const [empieza, gasto, lado] = [azar.entre(0, segundos), azar.entre(0.35, 1), de + ((a - de) * i) / (rodillos - 1)];
+		for (let v = 0; v < suyas; v++) {
+			const cuando = empieza + ((v + azar.entre(-0.04, 0.04)) * segundos) / suyas;
+			sitio.poner(toques[v % 4], cuando, volumen * gasto * azar.entre(0.55, 1), lado);
+		}
+	}
+	// La goma, que arrastra y tiembla un poco al paso de cada grapa.
+	const goma = entreFrecuencias(ruido(azar, segundos), nota * 0.55, nota * 2.6, EN_BUCLE);
+	const grapa = (2 * Math.PI * Math.round(vueltas * 1.6)) / segundos;
+	sitio.poner(conForma(filtrar(goma, 'graves', nota * 1.8, EN_BUCLE), (t) => 1 + 0.18 * Math.sin(grapa * t)), 0, volumen * 0.5, (de + a) / 2);
+}
+
+/**
+ * Un escape de vapor. La válvula se levanta, sopla y vuelve a su asiento. No asusta porque no empieza de golpe: tarda dos décimas en
+ * coger fuerza, baja de tono según pierde presión y se va apagando sola.
+ */
+function vapor(azar, donde, cuando, { sopla, volumen, lado }) {
+	const valvula = (cuanto) => golpear(azar, [[338, 1, 0.04], [702, 0.7, 0.03], [1390, 0.3, 0.018]], { blando: 1.4, varia: 0.05 }).map((m) => m * cuanto);
+	donde.poner(valvula(0.5), cuando, volumen, lado);
+	const aire = barrer(ruido(azar, sopla), (t) => 640 + 1150 * Math.exp((-2.2 * t) / sopla), 0.8);
+	donde.poner(conForma(aire, porPuntos([[0, 0], [0.22, 1], [sopla * 0.4, 0.62], [sopla * 0.75, 0.2], [sopla, 0]])), cuando + 0.03, volumen, lado);
+	donde.poner(valvula(0.8), cuando + sopla * 0.93, volumen, lado);
+}
+
+/** Unas latas vacías que se alcanzan en la cinta y se dan unas con otras: cada una, su nota, corta y hueca, y la fila se aprieta. */
+function latas(azar, donde, cuando, cuantas, { volumen, de, a }) {
+	for (let i = 0, t = cuando; i < cuantas; i++, t += azar.entre(0.13, 0.34)) {
+		const nota = azar.entre(470, 690);
+		const chapa = golpear(azar, [[nota * 0.58, 0.55, 0.05], [nota, 1, 0.11], [nota * 1.62, 0.6, 0.07], [nota * 2.7, 0.3, 0.035]], { blando: 0.8, roce: 0.08, tono: 1900, varia: 0.02 });
+		const suena = volumen * azar.entre(0.5, 1) * (1 - 0.4 * (i / cuantas));
+		donde.poner(chapa, t, suena, de + ((a - de) * i) / Math.max(1, cuantas - 1));
+		if (azar.uno() < 0.5) donde.poner(chapa, t + azar.entre(0.045, 0.07), suena * 0.35, de);
+	}
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1502,6 +1550,42 @@ export const LUGARES = {
 			// El aire, que entra por las rendijas y no para, y la calle, que está lejos.
 			s.sumar(cortina(azar, T, 170, 1000, 0.35), 0.085);
 			s.sumar(cortina(azar, T, 60, 210, 0.4), 0.17);
+			return s.canales;
+		}
+	},
+	/**
+	 * La Conservera: dos cintas en marcha, la de las latas, que pasa por delante, y la que baja del techo, al fondo. Es un traqueteo
+	 * suave que no para ni lleva compás: a los dos minutos ya no se oye, y se echa de menos si se corta. Encima, sin que se repita la
+	 * distancia, la caldera suelta vapor tres veces y las latas se dan unas con otras. El motor gira en re, que es la nota de la música.
+	 */
+	p15: {
+		nombre: 'p15_ambiente',
+		subtitulo: 'cintas transportadoras; un escape de vapor y latas que chocan',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			const nave = new Sitio(T);
+			rodar(azar, nave, { rodillos: 15, vueltas: 58, nota: 205, volumen: 0.095, de: 0.24, a: 0.76 });
+			rodar(azar, nave, { rodillos: 9, vueltas: 74, nota: 290, volumen: 0.04, de: 0.95, a: 0.6 });
+			for (const [cuando, cuantas, volumen, de, a] of [[3.4, 3, 0.15, 0.6, 0.72], [9.1, 2, 0.11, 0.34, 0.3], [13.7, 4, 0.14, 0.68, 0.78], [20.2, 2, 0.1, 0.44, 0.5], [24.9, 3, 0.15, 0.74, 0.64], [33.6, 2, 0.11, 0.3, 0.36]]) {
+				latas(azar, nave, cuando, cuantas, { volumen, de, a });
+			}
+			vapor(azar, nave, 6.2, { sopla: 2.1, volumen: 0.16, lado: 0.14 });
+			vapor(azar, nave, 17.5, { sopla: 1.5, volumen: 0.12, lado: 0.18 });
+			vapor(azar, nave, 28.3, { sopla: 2.5, volumen: 0.145, lado: 0.12 });
+			s.sumar(nave.canales.map((c) => filtrar(filtrar(c, 'graves', 1700, EN_BUCLE), 'graves', 2500, EN_BUCLE)), 0.62);
+			// Azulejo, cemento mojado y un techo de chapa muy alto, pero con el portón abierto.
+			conEco(s, { cola: 1.6, brillo: 1600 }, 0.34);
+			// El motor de las cintas, en re, con vueltas enteras.
+			const giro = (2 * Math.PI * Math.round(hercios('re2') * T)) / (T * RITMO);
+			const empuja = racha(azar, T, 0.3);
+			const motor = vacio(T).map((_, i) => empuja(i / RITMO) * (Math.sin(giro * i) + 0.7 * Math.sin(2 * giro * i) + 0.22 * Math.sin(3 * giro * i) + 0.12 * Math.sin(4 * giro * i)));
+			s.poner(motor, 0, 0.0055, 0.5);
+			// El aire de la nave y, por el portón, el muelle.
+			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.022);
+			s.sumar(cortina(azar, T, 60, 220, 0.5), 0.06);
 			return s.canales;
 		}
 	}

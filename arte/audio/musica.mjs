@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): dieciséis piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): diecisiete piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -11,6 +11,7 @@ import {
 	bandoneon,
 	barrido,
 	bombo,
+	bufido,
 	caja,
 	carillon,
 	casco,
@@ -25,6 +26,7 @@ import {
 	hembra,
 	hercios,
 	junta,
+	lata,
 	lima,
 	macho,
 	manipulador,
@@ -35,6 +37,7 @@ import {
 	organillo,
 	PERCUSION,
 	piano,
+	rodillo,
 	tac,
 	tacDeTorre,
 	tic,
@@ -224,6 +227,27 @@ const ESTANTE = 're2 la2 mi2 fa2 | sol2 re3 la2 si2 | do2 sol2 re2 mi2 | fa2 do3
 
 /** Lo que no para en La Maqueta: diez corcheas por compás, de cinco en cinco, que suben y bajan por las tres notas de cada acorde. */
 const quintillos = (acordes) => juntos(...acordes.map((a) => arpegio(a, '0121201212', 1)));
+
+/**
+ * La cinta de La Conservera: doce corcheas por compás que no paran, y el paso de la máquina, tres, tres, dos, dos y dos, que solo se
+ * nota en cuáles pesan más. `dibujo` dice qué nota del acorde va en cada una; donde pone `-`, alguien ha retirado la lata.
+ */
+const enMarcha = (acordes, dibujo = '012012021202') =>
+	juntos(...acordes.map((acorde) => {
+		const notas = acorde.split(' ');
+		return [...dibujo].map((d, i) => (d === '-' ? '-:.5' : `${notas[d]}:.5${[0, 3, 6, 8, 10].includes(i) ? '' : '*0.6'}`)).join(' ');
+	}));
+/**
+ * Lata a lata: cada nota del motivo ocupa tres corcheas, una por estación. La primera la pone en la cinta, la segunda la transforma
+ * y la tercera la recoge, y hasta que no ha pasado por las tres no entra la siguiente. `estacion` es 0, 1 o 2.
+ */
+const porEstaciones = (estacion, ...compases) =>
+	juntos(...compases.map((notas) => notas.split(' ').map((n) => `${estacion ? `-:${estacion / 2} ` : ''}${n}:${1.5 - estacion / 2}`).join(' ')));
+/** Y ese mismo paso en el bajo, con dos notas. */
+const paso = (notas) => {
+	const [a, b] = notas.split(' ');
+	return `${a}:1.5 ${a}:1.5*0.7 ${b}:1*0.8 ${a}:1*0.8 ${b}:1*0.7`;
+};
 
 /**
  * Una palabra en morse, escrita como ritmo: un punto dura una semicorchea y lo demás sale de ahí. Da para esos compases, y
@@ -1328,6 +1352,82 @@ export const PIEZAS = {
 					re2:5 la1:5*0.75 | sol1:5 sib1:5*0.75 | la1:5 mi2:5*0.7 | la1:5 do#2:5*0.75`
 			},
 			{ instrumento: barrido, lado: 0.7, nivel: -34, eco: 0.9, torpe: 0.012, que: veces(4, '-:10 | -:10 | -:10 | -:7 x:1.5 x:1.5*0.8') }
+		]
+	},
+
+	/**
+	 * La Conservera: una máquina que hace siempre lo mismo. Al principio arranca la cinta, una marimba que no para, y otra pone encima
+	 * las cuatro notas del motivo; las latas contestan con las mismas, ya etiquetadas. En la segunda parte pasan de una en una: cada
+	 * nota del motivo recorre las tres estaciones antes de que entre la siguiente. En la tercera hay quien retira: la cinta sale con
+	 * huecos y del motivo solo llegan la mitad de las notas. En la última el trombón recoge, y las cuatro van juntas por fin; pero se
+	 * queda en la dominante, y la cinta vuelve a arrancar.
+	 */
+	p15: {
+		nombre: 'p15_musica',
+		subtitulo: 'música: una marimba que no para y latas afinadas',
+		ritmo: { ppm: 90, pulsos: 6, compases: 16 },
+		sala: { cola: 1.6, brillo: 1700 },
+		voces: [
+			{
+				// La cinta. En la segunda parte calla: ahí la marcha la llevan las estaciones.
+				instrumento: marimba, lado: 0.46, abre: 0.05, nivel: -25, eco: 0.8, ligado: 1, torpe: 0.004,
+				que: `
+					${enMarcha(['re3 la3 re4', 'fa3 sib3 re4', 'fa3 la3 do4', 'mi3 sol3 do4'])} |
+					${veces(4, '-:6')} |
+					${enMarcha(['fa3 sib3 re4', 'fa3 la3 do4', 'fa3 sib3 re4', 'mi3 sol3 do#4'], '0--0-20-1-0-')} |
+					${enMarcha(['re3 la3 re4', 'fa3 sib3 re4', 're3 sol3 re4', 'mi3 sol3 do#4'])}`
+			},
+			{
+				// Quien pone las latas, a la izquierda. Es la primera estación.
+				instrumento: marimba, lado: 0.32, abre: 0.05, nivel: -21.5, eco: 1.1, ligado: 1.05, torpe: 0.005,
+				que: `
+					re4:1.5 la4:1.5*0.9 mi4:1*0.95 fa4:2 | -:6 | fa4:1.5*0.95 do5:1.5*0.85 sol4:1*0.9 la4:2*0.95 | -:6 |
+					${porEstaciones(0, 're4 la4 mi4 fa4', 'sol3 re4 la3 sib3', 'do4 sol4 re4 mi4', 'fa3 do4 sol3 la3')} |
+					-:1.5 la4:1.5*0.85 -:1 fa4:2*0.9 | -:1.5 do5:1.5*0.8 -:1 la4:2*0.85 | sol4:1.5*0.85 -:1.5 la4:1*0.8 -:2 | -:4 mi4:1*0.75 do#4:1*0.7 |
+					${veces(3, '-:6')} | -:3 mi4:1.5*0.7 la4:1.5*0.65`
+			},
+			{
+				// La segunda, en medio: a cada una le cambia la nota, siempre igual, una tercera más arriba.
+				instrumento: marimba, lado: 0.52, abre: 0.05, nivel: -24.5, eco: 1, ligado: 1, torpe: 0.005,
+				que: `
+					${veces(4, '-:6')} |
+					${porEstaciones(1, 'fa4 do5 sol4 la4', 'sib3 fa4 do4 re4', 'mi4 sib4 fa4 sol4', 'la3 mi4 sib3 do4')} |
+					${veces(8, '-:6')}`
+			},
+			{
+				// Y las latas, a la derecha, que son las que llegan al final.
+				instrumento: lata, lado: 0.7, abre: 0.05, nivel: -24, eco: 1.3, ligado: 1.1, torpe: 0.005,
+				que: `
+					-:6 | sib4:1.5*0.9 fa5:1.5*0.8 do5:1*0.85 re5:2*0.9 | -:6 | do5:1.5*0.9 sol5:1.5*0.75 re5:1*0.85 mi5:2*0.85 |
+					${porEstaciones(2, 're5 la5 mi5 fa5', 'sol4 re5 la4 sib4', 'do5 sol5 re5 mi5', 'fa4 do5 sol4 la4')} |
+					-:4.5 re5:.5*0.6 fa5:1*0.6 | -:6 | -:4.5 sib4:.5*0.6 re5:1*0.6 | -:6 |
+					re5:1.5*0.85 la5:1.5*0.7 mi5:1*0.8 fa5:2*0.85 | -:6 | sol4:1.5*0.85 re5:1.5*0.75 la4:1*0.8 sib4:2*0.85 | -:6`
+			},
+			{
+				// Quien recoge. Primero solo se le oye esperar.
+				instrumento: trombon, lado: 0.42, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				que: `
+					${veces(8, '-:6')} |
+					re3:4*0.65 fa3:2*0.6 | do3:6*0.6 | sib2:4*0.65 re3:2*0.6 | do#3:4*0.65 -:2 |
+					re3:1.5 la3:1.5*0.95 mi3:1*0.95 fa3:2 | re4:3*0.9 do4:1.5*0.8 sib3:1.5*0.8 |
+					sol3:1.5*0.9 re4:1.5*0.9 la3:1*0.85 sib3:2*0.9 | la3:3*0.85 sol3:1.5*0.75 mi3:1.5*0.65`
+			},
+			{
+				instrumento: contrabajo, nivel: -22.5, eco: 0.3, ligado: 0.95, torpe: 0.006,
+				que: `
+					${juntos(...['re2 la1', 'sib1 fa2', 'fa2 do2', 'mi2 sol2'].map(paso))} |
+					re2:3 la2:3*0.7 | sol1:3 re2:3*0.75 | do2:3 sol2:3*0.7 | fa2:3 la1:3*0.75 |
+					sib1:3 fa2:3*0.7 | la1:3 fa2:3*0.7 | sol1:3 re2:3*0.75 | la1:3 mi2:3*0.7 |
+					${juntos(...['re2 la1', 'sib1 fa2', 'sol1 sib1', 'la1 mi2'].map(paso))}`
+			},
+			{
+				instrumento: rodillo, lado: 0.38, nivel: -32, eco: 0.7, torpe: 0.003,
+				que: `
+					${veces(4, 'x:1.5 x:1.5*0.7 x:1*0.8 x:1*0.6 x:1*0.65')} | ${veces(4, 'x:1.5 x:1.5*0.75 x:1.5*0.8 x:1.5*0.75')} |
+					${veces(4, 'x:1.5 x:1.5*0.7 x:1*0.8 x:1*0.6 x:1*0.65')} | ${veces(4, 'x:1.5 x:1.5*0.7 x:1*0.8 x:1*0.6 x:1*0.65')}`
+			},
+			{ instrumento: bombo, nivel: -30, eco: 0.5, torpe: 0.004, que: `${veces(4, '-:6')} | ${veces(4, 'x:3 x:3*0.65')} | ${veces(4, '-:6')} | ${veces(4, 'x:3 x:3*0.65')}` },
+			{ instrumento: bufido, lado: 0.74, nivel: -36, eco: 1.2, torpe: 0.01, que: veces(8, '-:6 | -:4.5 x:1.5') }
 		]
 	}
 };

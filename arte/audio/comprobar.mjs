@@ -2,6 +2,7 @@
 //
 //   node arte/audio/comprobar.mjs                   la tabla, y un error si algo se sale
 //   node arte/audio/comprobar.mjs --fotos carpeta   además, el espectrograma de cada archivo, para mirarlo
+//   node arte/audio/comprobar.mjs --solo p15        solo el ambiente y la música de un lugar: segundos, y no minutos
 //
 // No hace falta oírlos para saber que ninguno satura, llega tarde, se corta, chasquea al repetirse o es un pitido.
 // Que gusten, eso no lo dice.
@@ -42,7 +43,12 @@ const coserlo = (canales, trozo) =>
 	coser({ sampleRate: RITMO, numberOfChannels: canales.length, getChannelData: (i) => canales[i] }, trozo);
 const fila = (...celdas) => console.log(celdas.map((c, i) => (i ? String(c).padStart(8) : String(c).padEnd(24))).join(''));
 
-const fotos = process.argv[2] === '--fotos' ? process.argv[3] : undefined;
+/** Lo que va detrás de una opción: `--fotos carpeta`. */
+const opcion = (cual) => (process.argv.includes(cual) ? process.argv[process.argv.indexOf(cual) + 1] : undefined);
+const fotos = opcion('--fotos');
+const solo = opcion('--solo');
+const LUGARES = Object.entries(MANIFIESTO.lugares).filter(([lugar]) => !solo || lugar === solo);
+debe(LUGARES.length > 0, `no hay ningún lugar que se llame ${solo}`);
 if (fotos) mkdirSync(fotos, { recursive: true });
 
 /** El espectrograma: el tiempo a lo ancho, los hercios a lo alto y la fuerza en el color. */
@@ -55,7 +61,7 @@ function foto(nombre, canal, ancho) {
 	);
 }
 
-for (const formato of ['webm', 'm4a']) {
+for (const formato of solo ? [] : ['webm', 'm4a']) {
 	console.log(`\n--- Los efectos, en ${formato} ---`);
 	fila('', 'dura s', 'pico dB', 'LUFS', 'empieza', 'centro', 'pureza', 'costura');
 	for (const paquete of MANIFIESTO.paquetes) {
@@ -99,7 +105,7 @@ for (const formato of ['webm', 'm4a']) {
 
 console.log('\n--- Los ambientes ---');
 fila('', 'dura s', 'pico dB', 'LUFS', 'centro', 'costura', 'más-menos', 'grano');
-for (const [nombre, { ambiente }] of Object.entries(MANIFIESTO.lugares)) {
+for (const [nombre, { ambiente }] of LUGARES) {
 	if (!ambiente) continue;
 	for (const formato of ['webm', 'm4a']) {
 		const canales = descodificar(archivoDe(ambiente.archivos[formato]));
@@ -126,7 +132,7 @@ for (const [nombre, { ambiente }] of Object.entries(MANIFIESTO.lugares)) {
 
 console.log('\n--- La música ---');
 fila('', 'dura s', 'pico dB', 'LUFS', 'altavoz', 'centro', '> 3 kHz', 'costura', 'más-menos', 'continua');
-for (const [lugar, { ambiente, musica }] of Object.entries(MANIFIESTO.lugares)) {
+for (const [lugar, { ambiente, musica }] of LUGARES) {
 	if (!musica) continue;
 	const { ritmo, inicio = 0, pista } = musica;
 	const duracion = cuantoDura(ritmo);
