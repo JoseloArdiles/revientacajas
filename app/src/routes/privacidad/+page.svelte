@@ -9,7 +9,7 @@
 	import { CONTACTO_PRIVACIDAD, REPOSITORIO } from '#lib/enlaces.ts';
 	import Placa from '#lib/interfaz/Placa.svelte';
 
-	const FECHA = '23 de diciembre de 2026';
+	const FECHA = '25 de diciembre de 2026';
 	const CON_DATOS = !!import.meta.env.PUBLIC_DATOS_USO;
 
 	const SE_COMPARTE: [string, string][] = [
@@ -105,6 +105,11 @@
 		<p>
 			El proyecto no guarda tu IP. Cloudflare, que lleva la web hasta tu equipo, la usa para la conexión y para su
 			regla contra abusos; si una petición se bloquea, su panel la enseña al responsable durante 31 días.
+		</p>
+		<p>
+			«Leer en voz alta» usa las voces de tu sistema, y siempre que puede, una que esté en tu equipo. Si no hay ninguna en
+			español, tu navegador puede pedirla fuera: a quien la ofrece le llega el texto que se lee, que es del juego y no
+			tuyo.
 		</p>
 	</section>
 
