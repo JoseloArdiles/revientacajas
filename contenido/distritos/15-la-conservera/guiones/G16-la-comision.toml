@@ -1,0 +1,43 @@
+# Guion G16-la-comision: la lámina de R16.9, con su mismo código (C16.1). Una navaja con un pase de visita en el bolsillo.
+id = "G16-la-comision"
+titulo = "La comisión, en el bolsillo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let comision = 10;
+    let neto = |botin: u32| botin - botin * comision / 100;
+    println!("{} {}", neto(500), neto(90));
+}
+'''
+resultado = { tipo = "compila", salida = "450 81\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "comision", tipo = "u32", valor = { entero = 10 } }]
+narracion = "`comision` está fuera de la navaja, en `main`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "neto", valor = { navaja = [["comision", { pase = { de = "comision", tipo = "visita" } }]] } },
+]
+narracion = "`neto` es una navaja. Aún no calcula nada: solo se guarda, con un pase de visita a `comision` en el bolsillo."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "llamar", variable = "neto" },
+    { op = "llamar", variable = "neto" },
+    { op = "imprimir", texto = "450 81" },
+]
+narracion = "Se usa dos veces, y las dos mira `comision` con su pase: 500 menos 50, y 90 menos 9."
+
+[[paso]]
+linea = 5
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`."

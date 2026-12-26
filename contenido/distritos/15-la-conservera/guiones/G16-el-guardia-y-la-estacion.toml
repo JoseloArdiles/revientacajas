@@ -1,0 +1,78 @@
+# Guion G16-el-guardia-y-la-estacion: la lámina de R16.2, con su mismo código (C16.5, C16.6).
+id = "G16-el-guardia-y-la-estacion"
+titulo = "Una operaria y una estación"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let botines = vec![120, 40, 300, 15, 90];
+    let total: u32 = botines
+        .into_iter()
+        .filter(|b| *b >= 50)
+        .map(|b| b / 10)
+        .sum();
+    println!("{total}");
+}
+'''
+resultado = { tipo = "compila", salida = "51\n" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "Es parte de la cinta, que se monta entera en la línea 3." },
+    { linea = 5, motivo = "Es parte de la cinta, que se monta entera en la línea 3." },
+    { linea = 6, motivo = "Es parte de la cinta, que se monta entera en la línea 3." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botines", tipo = "Vec<u32>", valor = { lista = [120, 40, 300, 15, 90] } }]
+narracion = "Un estante con cinco botines."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cinta", de = "botines.into_iter()", estaciones = ["filter(b >= 50)", "map(b / 10)"] }]
+narracion = "`into_iter` sube a la cinta los botines con su llave: el estante de `botines` se queda sin nada. Primero hay una operaria, y después, una estación."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "arrancar", con = "sum()" },
+    { op = "pasar", pieza = "120", pasos = ["120", "12"] },
+]
+narracion = "`sum` recoge al final, y la cinta se mueve. El 120 pasa la operaria tal como está, y la estación lo deja en 12."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "pasar", pieza = "40", pasos = [] },
+    { op = "pasar", pieza = "300", pasos = ["300", "30"] },
+]
+narracion = "El 40 no llega a 50: la operaria lo retira, y a la estación ni se acerca. El 300 sí pasa."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "pasar", pieza = "15", pasos = [] },
+    { op = "pasar", pieza = "90", pasos = ["90", "9"] },
+]
+narracion = "El 15, fuera. El 90 llega como 9."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "recoger", resultado = "51" },
+    { op = "declarar", variable = "total", tipo = "u32", valor = { entero = 51 } },
+]
+narracion = "12, 30 y 9: `sum` se queda con 51."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "total" }, { op = "imprimir", texto = "51" }]
+narracion = "Se escribe el total."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`."

@@ -1,0 +1,44 @@
+# Guion G16-el-disparador: la lámina de R16.4, con su mismo código (C16.2). No compila, E0596.
+id = "G16-el-disparador"
+titulo = "Una navaja que cambia algo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut alarmas = 0;
+    let disparar = || alarmas += 1;
+    disparar();
+    disparar();
+    println!("{alarmas}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0596", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 6, motivo = "El programa no compila: el error ya ha salido." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "alarmas", tipo = "i32", mutable = true, valor = { entero = 0 } }]
+narracion = "`alarmas` se puede cambiar: lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "disparar", valor = { navaja = [["alarmas", { pase = { de = "alarmas", tipo = "obra" } }]] } },
+]
+narracion = "La navaja suma 1 a `alarmas`: en el bolsillo lleva un pase de obra."
+
+[[paso]]
+linea = 4
+ops = [{ op = "llamar", variable = "disparar" }]
+narracion = "Para usar ese pase, la navaja también tiene que poder cambiar, y `disparar` no lleva `mut`. Artículo E0596."
+
+[[paso]]
+linea = 5
+ops = [{ op = "llamar", variable = "disparar" }]
+narracion = "Aquí se pide otra vez. El arreglo es uno solo, y está en la línea 3: `let mut disparar`."

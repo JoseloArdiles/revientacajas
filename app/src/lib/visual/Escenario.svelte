@@ -156,6 +156,11 @@
 				return [p.titulo, ...cabos, ...sellos].join('. ');
 			}
 			case 'tarjeta': {
+				const titulo = p.titulo.join(' ');
+				if (p.tarjeta === 'lata') {
+					return `Lata ${titulo}${p.estado === 'mal' ? ', retirada' : p.estado === 'bien' ? ', llega al final' : ''}`;
+				}
+				if (p.tarjeta === 'extremo' || p.tarjeta === 'estacion') return [titulo, ...p.detalle].join(' · ');
 				if (p.tarjeta !== 'ensayo') return undefined;
 				const como = p.estado === 'bien' ? 'sale verde' : p.estado === 'mal' ? 'sale rojo' : 'en marcha';
 				return [`Ensayo ${p.titulo.join('')}, ${como}`, ...p.detalle].join('. ');

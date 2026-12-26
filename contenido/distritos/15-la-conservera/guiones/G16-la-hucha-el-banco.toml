@@ -1,0 +1,39 @@
+# Guion G16-la-hucha-el-banco: la lámina de R16.7, con su mismo código (C16.4). No compila, E0382.
+id = "G16-la-hucha-el-banco"
+titulo = "Lo que se lleva un `for`"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let golpes_de_hoy =
+        vec![String::from("Hucha"), String::from("Banco")];
+    for g in golpes_de_hoy {
+        println!("Golpe: {g}");
+    }
+    println!("Total: {}", golpes_de_hoy.len());
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 7 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "Es la misma instrucción que la línea 2." },
+    { linea = 5, motivo = "El programa no compila: el error está en la línea 7." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "golpes_de_hoy", valor = { estante = [{ texto = "Hucha" }, { texto = "Banco" }] } }]
+narracion = "Un estante con dos textos. Lo tiene `golpes_de_hoy`." # lint: permitir golpe-grupo
+
+[[paso]]
+linea = 4
+ops = [{ op = "recorrer", de = "golpes_de_hoy", a = "g", elemento = 0 }]
+narracion = "Sin `&`, el `for` llama a `into_iter` por dentro: se queda el estante entero, y de ahí saca cada texto con su llave."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "golpes_de_hoy" }]
+narracion = "`golpes_de_hoy` ya no tiene nada que contar: se lo llevó el bucle. Artículo E0382. Con `for g in &golpes_de_hoy`, solo lo habría mirado." # lint: permitir golpe-grupo

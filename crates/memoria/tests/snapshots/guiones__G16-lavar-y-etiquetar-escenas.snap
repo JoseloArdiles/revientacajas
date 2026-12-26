@@ -1,0 +1,31 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: Se monta una cinta que saldrá de `["atún", "sardina"].iter()`. Está parada: nadie recoge todavía al final.
+   bandeja b1 de main
+── Paso 3 · línea 12
+   Línea 12: `count()` recoge al final: ahora sí se mueve la cinta.
+   bandeja b1 de main
+── Paso 4 · línea 5
+   Línea 5: atún entra en la cinta: sale de la estación 1 como atún.
+   bandeja b1 de main
+── Paso 5 · línea 9
+   Línea 9: atún sigue adelante: llega al final como atún.
+   bandeja b1 de main
+── Paso 6 · línea 5
+   Línea 5: sardina entra en la cinta: sale de la estación 1 como sardina.
+   bandeja b1 de main
+── Paso 7 · línea 9
+   Línea 9: sardina sigue adelante: llega al final como sardina.
+   bandeja b1 de main
+── Paso 8 · línea 2
+   Línea 2: La cinta se para. Al final queda 2. `latas` (usize) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c14 latas: usize, vivo, valor 2
+── Paso 9 · línea 13
+   Línea 13: Se lee `latas`: vale 2. Termina `main`: su bandeja se retira del mostrador.

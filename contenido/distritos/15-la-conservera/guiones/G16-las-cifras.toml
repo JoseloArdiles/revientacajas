@@ -1,0 +1,44 @@
+# Guion G16-las-cifras: la lámina de R16.3, con su mismo código (C16.8). No compila, E0283.
+id = "G16-las-cifras"
+titulo = "Un carro sin cartel"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let codigo = "4092";
+    let digitos = codigo
+        .chars()
+        .map(|cifra| cifra.to_digit(10).unwrap())
+        .collect();
+    println!("{digitos:?}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0283", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 4, motivo = "Es parte de la cinta, que se monta en la línea 3." },
+    { linea = 5, motivo = "Es parte de la cinta, que se monta en la línea 3." },
+    { linea = 6, motivo = "Quien recoge: el Escribano lo pide en la línea 3." },
+    { linea = 7, motivo = "El programa no compila: el error está en la línea 3." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "codigo", valor = { literal = "4092" } }]
+narracion = "`codigo` mira un texto de cuatro cifras."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cinta", de = "codigo.chars()", estaciones = ["map(to_digit)"] }]
+narracion = "`chars` sube a la cinta las letras, una a una. La estación convierte cada una en un número."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "arrancar", con = "collect()", en = "?" },
+    { op = "rechazar", codigo = "E0283", relacionadas = [6], mensaje = "`collect` no sabe qué tipo de carro tiene que llenar." },
+]
+narracion = "`collect` viene con un carro sin cartel. Podría ser un `Vec`, un `String`… El Escribano pregunta: «¿En qué lo guardo, si me permite?». Artículo E0283."

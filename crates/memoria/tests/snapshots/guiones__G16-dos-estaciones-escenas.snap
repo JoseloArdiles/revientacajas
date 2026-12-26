@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: Se monta una cinta que saldrá de `[1, 2, 3].iter()`. Está parada: nadie recoge todavía al final.
+   bandeja b1 de main
+── Paso 3 · línea 12
+   Línea 12: `sum()` recoge al final: ahora sí se mueve la cinta.
+   bandeja b1 de main
+── Paso 4 · línea 5
+   Línea 5: 1 entra en la cinta: sale de la estación 1 como 10.
+   bandeja b1 de main
+── Paso 5 · línea 9
+   Línea 9: 1 sigue adelante: la retiran en la estación 2.
+   bandeja b1 de main
+── Paso 6 · línea 5
+   Línea 5: 2 entra en la cinta: sale de la estación 1 como 20.
+   bandeja b1 de main
+── Paso 7 · línea 9
+   Línea 9: 2 sigue adelante: llega al final como 20.
+   bandeja b1 de main
+── Paso 8 · línea 5
+   Línea 5: 3 entra en la cinta: sale de la estación 1 como 30.
+   bandeja b1 de main
+── Paso 9 · línea 9
+   Línea 9: 3 sigue adelante: llega al final como 30.
+   bandeja b1 de main
+── Paso 10 · línea 2
+   Línea 2: La cinta se para. Al final queda 50. `total` (u32) guarda 50 en la bandeja.
+   bandeja b1 de main
+     c17 total: u32, vivo, valor 50
+── Paso 11 · línea 13
+   Línea 13: Se lee `total`: vale 50.
+   bandeja b1 de main
+     c17 total: u32, vivo, valor 50
+── Paso 12 · línea 14
+   Línea 14: Termina `main`: su bandeja se retira del mostrador.

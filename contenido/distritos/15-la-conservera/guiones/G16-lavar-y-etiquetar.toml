@@ -1,0 +1,78 @@
+# Guion G16-lavar-y-etiquetar: cada lata hace el camino entero antes de que entre la siguiente (C16.7). Para el plan del Jefe.
+id = "G16-lavar-y-etiquetar"
+titulo = "Lavar y etiquetar"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let latas = ["atún", "sardina"]
+        .iter()
+        .map(|l| {
+            println!("lavar {l}");
+            l
+        })
+        .map(|l| {
+            println!("etiquetar {l}");
+            l
+        })
+        .count();
+    println!("latas: {latas}");
+}
+'''
+resultado = { tipo = "compila", salida = "lavar atún\netiquetar atún\nlavar sardina\netiquetar sardina\nlatas: 2\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 4, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 6, motivo = "Lo que sale de la estación: se ve en la línea 5." },
+    { linea = 8, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 10, motivo = "Lo que sale de la estación: se ve en la línea 9." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "cinta", de = '["atún", "sardina"].iter()', estaciones = ["map(lavar)", "map(etiquetar)"] },
+]
+narracion = "Dos estaciones, y nadie al final. La cinta está parada."
+
+[[paso]]
+linea = 12
+ops = [{ op = "arrancar", con = "count()" }]
+narracion = "Llega `count`, que cuenta latas. Ahora sí: pide la primera."
+
+[[paso]]
+linea = 5
+ops = [{ op = "pasar", pieza = "atún", pasos = ["atún"], sigue = true }, { op = "imprimir", texto = "lavar atún" }]
+narracion = "La de atún se lava."
+
+[[paso]]
+linea = 9
+ops = [{ op = "pasar", pieza = "atún", pasos = ["atún", "atún"] }, { op = "imprimir", texto = "etiquetar atún" }]
+narracion = "Y se etiqueta, sin esperar a que se lave la otra. Llega al final."
+
+[[paso]]
+linea = 5
+ops = [{ op = "pasar", pieza = "sardina", pasos = ["sardina"], sigue = true }, { op = "imprimir", texto = "lavar sardina" }]
+narracion = "Entra la segunda."
+
+[[paso]]
+linea = 9
+ops = [{ op = "pasar", pieza = "sardina", pasos = ["sardina", "sardina"] }, { op = "imprimir", texto = "etiquetar sardina" }]
+narracion = "Mismo camino, estación a estación."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "recoger", resultado = "2" },
+    { op = "declarar", variable = "latas", tipo = "usize", valor = { entero = 2 } },
+]
+narracion = "No quedan más. `count` ha contado dos."
+
+[[paso]]
+linea = 13
+ops = [{ op = "usar", variable = "latas" }, { op = "imprimir", texto = "latas: 2" }, { op = "cerrar_ambito" }]
+narracion = "Y con eso acaba el programa."

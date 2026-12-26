@@ -1554,15 +1554,7 @@ impl Mesa<'_> {
 
         let Some(n) = elemento else {
             // Ya no quedan: el bucle termina y suelta lo que guardaba.
-            let ambito = self
-                .e
-                .bandejas
-                .last_mut()
-                .and_then(|b| b.ambitos.last_mut());
-            if let Some(c) = ambito.and_then(|a| a.casilleros.pop()) {
-                self.vaciar(&c.contenido);
-                self.retirar(&[c]);
-            }
+            self.soltar(DEL_FOR);
             self.cambio(
                 "aviso",
                 format!("En `{de}` ya no queda nada: el bucle termina."),
@@ -1608,6 +1600,19 @@ impl Mesa<'_> {
             numero: n as u32 + 1,
         });
         Ok(())
+    }
+
+    /// Un bucle o una cinta terminan: se va lo que tenían cogido.
+    fn soltar(&mut self, nombre: &str) {
+        let bandeja = self.e.bandejas.last_mut();
+        let Some(ambito) = bandeja.and_then(|b| b.ambitos.last_mut()) else {
+            return;
+        };
+        if let Some(sitio) = ambito.casilleros.iter().rposition(|c| c.nombre == nombre) {
+            let c = ambito.casilleros.remove(sitio);
+            self.vaciar(&c.contenido);
+            self.retirar(&[c]);
+        }
     }
 
     /// Pedir la siguiente vuelta usa el pase que guarda el `for`.

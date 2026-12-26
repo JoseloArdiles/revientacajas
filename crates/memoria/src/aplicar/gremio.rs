@@ -314,10 +314,11 @@ impl Mesa<'_> {
 
     /// La última tarjeta del gremio, señalada: ahí se ha parado el Escribano. Vacío, si no hay gremio.
     pub(super) fn el_ultimo_del_gremio(&mut self) -> Id {
-        let Some(ultimo) = self.e.definiciones.gremio.last() else {
-            return Id::new();
+        // En la cinta, quien recoge; donde no hay ni lo uno ni lo otro, nada.
+        let id = match self.e.definiciones.gremio.last() {
+            Some(ultimo) => ultimo.tarjeta.clone(),
+            None => self.e.definiciones.recoge.clone(),
         };
-        let id = ultimo.tarjeta.clone();
         self.poner_estado(&id, EstadoTarjeta::Mal);
         id
     }

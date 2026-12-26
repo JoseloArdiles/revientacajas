@@ -671,9 +671,20 @@ pub enum Op {
     /// Monta la cinta transportadora: de dónde salen las piezas y las estaciones por las que pasan.
     Cinta { de: String, estaciones: Vec<String> },
     /// Alguien recoge al final (`sum`, `collect`, un `for`): solo entonces se mueve.
-    Arrancar { con: String },
-    /// Una pieza recorre la cinta. `pasos`: cómo sale de cada estación; si faltan, se cayó ahí.
-    Pasar { pieza: String, pasos: Vec<String> },
+    Arrancar {
+        con: String,
+        /// El carro de `collect`: `Vec<u32>`. Con `"?"` no tiene cartel, y la cinta no llega a moverse (E0283).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        en: Option<String>,
+    },
+    /// Una pieza recorre la cinta. `pasos`: cómo sale de cada estación; si faltan, la retiran ahí. Con `sigue`, se queda
+    /// a medias, y el `pasar` siguiente de la misma pieza, con sus pasos y alguno más, la lleva adelante.
+    Pasar {
+        pieza: String,
+        pasos: Vec<String>,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        sigue: bool,
+    },
     /// Lo que se lleva quien recoge.
     Recoger { resultado: String },
 
@@ -811,7 +822,7 @@ json::variantes! {
         DeclararFuncion { nombre; parametros, retorno },
         DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
         Rampas { sobre, selector, puertas; forma }, SoltarFicha { valor, puerta },
-        Cinta { de, estaciones }, Arrancar { con }, Pasar { pieza, pasos }, Recoger { resultado },
+        Cinta { de, estaciones }, Arrancar { con, en }, Pasar { pieza, pasos; sigue }, Recoger { resultado },
         Circuito { bucle, tipo; paradas }, Frenar { valor, a, etiqueta }, Saltar { etiqueta }, Acabar,
         Despacho { ruta, clase; publico }, Visitar { ruta; desde },
         TarjetaDeVisita { ruta, como; desde },

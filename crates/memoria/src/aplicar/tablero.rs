@@ -9,10 +9,13 @@ use super::{Hecho, Mesa};
 use crate::escena::{
     Aguja, ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
 };
-use crate::guion::{ClaseDespacho, Etapa, FormaRampas, Op};
+use crate::guion::{ClaseDespacho, Etapa, FormaRampas, Op, Prestamo, TipoPase, Valor};
 use crate::mal::mal;
 use crate::patrones::{Patron, Selectores, encaja, etiquetas, faltan, sobra};
 use crate::texto::Texto;
+
+/// El casillero de lo que la cinta tiene cogido mientras dura.
+const DE_LA_CINTA: &str = "cinta";
 
 impl Mesa<'_> {
     pub(super) fn en_el_tablero(&mut self, op: &Op) -> Hecho {
@@ -49,8 +52,12 @@ impl Mesa<'_> {
             } => self.rampas(sobre, selector, puertas, *forma),
             Op::SoltarFicha { valor, puerta } => self.soltar_ficha(valor, *puerta),
             Op::Cinta { de, estaciones } => self.cinta(de, estaciones),
-            Op::Arrancar { con } => self.arrancar(con),
-            Op::Pasar { pieza, pasos } => self.pasar(pieza, pasos),
+            Op::Arrancar { con, en } => self.arrancar(con, en.as_deref()),
+            Op::Pasar {
+                pieza,
+                pasos,
+                sigue,
+            } => self.pasar(pieza, pasos, *sigue),
             Op::Recoger { resultado } => self.recoger(resultado),
             Op::Despacho {
                 ruta,
@@ -565,7 +572,7 @@ impl Mesa<'_> {
 
     fn cinta(&mut self, de: &str, estaciones: &[String]) -> Hecho {
         self.tablero(ClaseTablero::Cinta, "cinta")?.tarjetas.clear();
-        let parada = |clase, titulo: &str, detalle: &str| Tarjeta {
+        let pieza = |clase, titulo: &str, detalle: &str| Tarjeta {
             id: Id::new(),
             clase,
             titulo: titulo.into(),
@@ -574,42 +581,112 @@ impl Mesa<'_> {
             fila: 0,
             sangria: 0,
         };
+        // Lo que pone en la cinta cada manera de recorrer. Si sale de una variable, la cinta se queda, mientras dure, un pase
+        // suyo o la colección entera.
+        let pase = |de: &str, tipo| {
+            Valor::Pase(Prestamo {
+                de: de.into(),
+                tipo,
+                elemento: None,
+                tramo: None,
+            })
+        };
+        let (salen, lleva) = if let Some(v) = de.strip_suffix(".iter()") {
+            ("pases de visita", Some((v, pase(v, TipoPase::Visita))))
+        } else if let Some(v) = de.strip_suffix(".iter_mut()") {
+            ("pases de obra", Some((v, pase(v, TipoPase::Obra))))
+        } else if let Some(v) = de.strip_suffix(".into_iter()") {
+            ("con su llave", Some((v, Valor::Mover(v.into()))))
+        } else {
+            ("de aquí salen", None)
+        };
+        if let Some((variable, valor)) = lleva
+            && self.e.buscar(variable).is_some()
+        {
+            self.recibir(&valor, DE_LA_CINTA, false)?;
+        }
         let frase = format!(
             "Se monta una cinta que saldrá de `{de}`. Está parada: nadie recoge todavía al final."
         );
-        self.tarjeta(parada(ClaseTarjeta::Extremo, de, "de aquí salen"), frase);
+        self.tarjeta(pieza(ClaseTarjeta::Extremo, de, salen), frase);
         let mut ids = Vec::new();
         for estacion in estaciones {
+            let quien = if estacion.starts_with("filter") {
+                "operaria"
+            } else {
+                "estación"
+            };
             ids.push(self.tarjeta(
-                parada(ClaseTarjeta::Estacion, estacion, "estación"),
+                pieza(ClaseTarjeta::Estacion, estacion, quien),
                 String::new(),
             ));
         }
+        // El sitio de quien recoge, vacío hasta que llegue.
+        let vacio = Tarjeta {
+            estado: EstadoTarjeta::Falta,
+            ..pieza(ClaseTarjeta::Extremo, "¿quién recoge?", "nadie")
+        };
+        self.e.definiciones.recoge = self.tarjeta(vacio, String::new());
         self.e.definiciones.estaciones = ids;
         self.e.definiciones.en_marcha = false;
         Ok(())
     }
 
-    fn arrancar(&mut self, con: &str) -> Hecho {
+    fn arrancar(&mut self, con: &str, en: Option<&str>) -> Hecho {
         self.tablero(ClaseTablero::Cinta, "arrancar")?;
-        self.e.definiciones.en_marcha = true;
-        self.tarjeta(
-            Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Extremo,
-                titulo: con.into(),
-                detalle: "aquí se recogen".into(),
-                estado: EstadoTarjeta::Activa,
-                fila: 0,
-                sangria: 0,
-            },
-            format!("`{con}` recoge al final: ahora sí se mueve la cinta."),
-        );
+        // Un carro sin cartel: `collect` no sabe qué llenar.
+        let sin_cartel = en == Some("?");
+        self.e.definiciones.en_marcha = !sin_cartel;
+        let recoge = self.e.definiciones.recoge.clone();
+        let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
+        for t in tarjetas {
+            if t.id == recoge {
+                t.titulo = con.into();
+                (t.detalle, t.estado) = match en {
+                    Some("?") => ("¿en qué lo meto?".into(), EstadoTarjeta::Falta),
+                    Some(carro) => (format!("en: {carro}"), EstadoTarjeta::Activa),
+                    None => ("recoge".into(), EstadoTarjeta::Activa),
+                };
+            } else if t.clase == ClaseTarjeta::Estacion && !sin_cartel {
+                // En marcha.
+                t.estado = EstadoTarjeta::Bien;
+            }
+        }
+        let frase = if sin_cartel {
+            format!("`{con}` viene a recoger con un carro sin cartel: no se sabe de qué tipo es.")
+        } else {
+            format!("`{con}` recoge al final: ahora sí se mueve la cinta.")
+        };
+        self.cambio(&recoge, frase);
         Ok(())
     }
 
-    fn pasar(&mut self, pieza: &str, pasos: &[String]) -> Hecho {
-        self.tablero(ClaseTablero::Cinta, "pasar")?;
+    fn pasar(&mut self, pieza: &str, pasos: &[String], sigue: bool) -> Hecho {
+        let tarjetas = &self.tablero(ClaseTablero::Cinta, "pasar")?.tarjetas;
+        // Una lata que se quedó a medias está activa: esta tiene que ser la misma, un poco más adelante.
+        let a_medias = tarjetas
+            .last()
+            .filter(|t| t.clase == ClaseTarjeta::Lata && t.estado == EstadoTarjeta::Activa);
+        let a_medias = a_medias.map(|t| t.fila);
+        let recorrido = [pieza].into_iter().chain(pasos.iter().map(String::as_str));
+        let mut puestas = 0;
+        if a_medias.is_some() {
+            let mut pasadas = tarjetas.iter().filter(|t| Some(t.fila) == a_medias);
+            for texto in recorrido.clone() {
+                match pasadas.next() {
+                    Some(t) if t.titulo == texto => puestas += 1,
+                    Some(_) => {
+                        return Err(mal!(
+                            "`pasar`: `{pieza}` no sigue el camino de la lata que está a medias"
+                        ));
+                    }
+                    None => break,
+                }
+            }
+            if pasadas.next().is_some() {
+                return Err(mal!("`pasar`: `{pieza}` ya iba más adelante"));
+            }
+        }
         if !self.e.definiciones.en_marcha {
             return Err(mal!(
                 "`pasar` con la cinta parada: hasta que alguien recoge (`arrancar`) no se mueve nada"
@@ -623,32 +700,43 @@ impl Mesa<'_> {
             ));
         }
         self.calmar();
-        let se_cae = pasos.len() < estaciones;
+        let ultimo = pasos.last().map_or(pieza, String::as_str);
+        let se_cae = !sigue && pasos.len() < estaciones;
         let fin = if se_cae {
-            format!("se queda en la estación {}", pasos.len() + 1)
+            format!("la retiran en la estación {}", pasos.len() + 1)
+        } else if sigue && pasos.is_empty() {
+            "todavía no ha pasado por ninguna estación".into()
+        } else if sigue {
+            format!("sale de la estación {} como {ultimo}", pasos.len())
         } else {
-            format!("llega al final como {}", pasos.last().map_or(pieza, |p| p))
+            format!("llega al final como {ultimo}")
         };
-        let fila = self.fila_nueva();
-        let mut frase = format!("{pieza} entra en la cinta y {fin}.");
+        let mut frase = if a_medias.is_some() {
+            format!("{pieza} sigue adelante: {fin}.")
+        } else {
+            format!("{pieza} entra en la cinta: {fin}.")
+        };
+        let fila = a_medias.unwrap_or_else(|| self.fila_nueva());
         let total = pasos.len() + 1;
-        for (n, texto) in [pieza]
-            .into_iter()
-            .chain(pasos.iter().map(String::as_str))
-            .enumerate()
-        {
-            let ultima = n + 1 == total;
+        // La que retiran se ve en la estación que la retira, con lo que llevaba al entrar en ella.
+        let retirada = se_cae.then_some(ultimo);
+        for (n, texto) in recorrido.chain(retirada).enumerate().skip(puestas) {
+            let estado = if n == total {
+                EstadoTarjeta::Mal
+            } else if n + 1 < total || se_cae {
+                EstadoTarjeta::Quieta
+            } else if sigue {
+                EstadoTarjeta::Activa
+            } else {
+                EstadoTarjeta::Bien
+            };
             self.tarjeta(
                 Tarjeta {
                     id: Id::new(),
                     clase: ClaseTarjeta::Lata,
                     titulo: texto.into(),
-                    detalle: String::new(),
-                    estado: match (ultima, se_cae) {
-                        (true, true) => EstadoTarjeta::Mal,
-                        (true, false) => EstadoTarjeta::Bien,
-                        _ => EstadoTarjeta::Quieta,
-                    },
+                    detalle: if n == total { "fuera" } else { "" }.into(),
+                    estado,
                     fila,
                     sangria: 0,
                 },
@@ -666,6 +754,7 @@ impl Mesa<'_> {
             ));
         }
         self.calmar();
+        self.soltar(DE_LA_CINTA);
         let fila = self.fila_nueva();
         self.tarjeta(
             Tarjeta {

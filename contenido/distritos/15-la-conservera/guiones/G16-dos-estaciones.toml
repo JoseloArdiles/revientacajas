@@ -1,0 +1,91 @@
+# Guion G16-dos-estaciones: la lámina de R16.5, con su mismo código (C16.7). Lata a lata.
+id = "G16-dos-estaciones"
+titulo = "Tres latas y dos estaciones"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let total: u32 = [1, 2, 3]
+        .iter()
+        .map(|x| {
+            println!("map {x}");
+            x * 10
+        })
+        .filter(|x| {
+            println!("filter {x}");
+            *x > 10
+        })
+        .sum();
+    println!("total {total}");
+}
+'''
+resultado = { tipo = "compila", salida = "map 1\nfilter 10\nmap 2\nfilter 20\nmap 3\nfilter 30\ntotal 50\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 4, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 6, motivo = "Lo que sale de la estación: se ve en la línea 5." },
+    { linea = 8, motivo = "Es parte de la cinta, que se monta entera en la línea 2." },
+    { linea = 10, motivo = "Lo que decide la operaria: se ve en la línea 9." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "cinta", de = "[1, 2, 3].iter()", estaciones = ["map(x * 10)", "filter(x > 10)"] }]
+narracion = "Una cinta con dos puestos. Cada uno escribe algo cuando le llega una lata. Todavía no hay ninguna encima."
+
+[[paso]]
+linea = 12
+ops = [{ op = "arrancar", con = "sum()" }]
+narracion = "`sum` recoge al final. Pide la primera."
+
+[[paso]]
+linea = 5
+ops = [{ op = "pasar", pieza = "1", pasos = ["10"], sigue = true }, { op = "imprimir", texto = "map 1" }]
+narracion = "Entra el 1 y sale de la estación como 10. El 2 todavía espera."
+
+[[paso]]
+linea = 9
+ops = [{ op = "pasar", pieza = "1", pasos = ["10"] }, { op = "imprimir", texto = "filter 10" }]
+narracion = "La misma lata sigue hasta la operaria, que la retira: 10 no es mayor que 10."
+
+[[paso]]
+linea = 5
+ops = [{ op = "pasar", pieza = "2", pasos = ["20"], sigue = true }, { op = "imprimir", texto = "map 2" }]
+narracion = "Solo ahora entra el 2."
+
+[[paso]]
+linea = 9
+ops = [{ op = "pasar", pieza = "2", pasos = ["20", "20"] }, { op = "imprimir", texto = "filter 20" }]
+narracion = "Y hace el camino entero: 20 pasa, y llega a `sum`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "pasar", pieza = "3", pasos = ["30"], sigue = true }, { op = "imprimir", texto = "map 3" }]
+narracion = "Entra el 3."
+
+[[paso]]
+linea = 9
+ops = [{ op = "pasar", pieza = "3", pasos = ["30", "30"] }, { op = "imprimir", texto = "filter 30" }]
+narracion = "También llega al final."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "recoger", resultado = "50" },
+    { op = "declarar", variable = "total", tipo = "u32", valor = { entero = 50 } },
+]
+narracion = "No quedan latas. `sum` ha recogido 20 y 30."
+
+[[paso]]
+linea = 13
+ops = [{ op = "usar", variable = "total" }, { op = "imprimir", texto = "total 50" }]
+narracion = "Se escribe el total, después de todo lo demás."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`."

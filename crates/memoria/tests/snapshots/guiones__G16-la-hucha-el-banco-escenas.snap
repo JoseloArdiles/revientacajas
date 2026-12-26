@@ -1,0 +1,35 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `golpes_de_hoy` (Vec<String>) es dueño de la taquilla 08: un estante con ["Hucha", "Banco"], 2 de 2 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c9 golpes_de_hoy: Vec<String>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: ["Hucha", "Banco"], 2 de Some(2), ocupada
+   taquilla t5 n.º 09: «Hucha», 5 de Some(5), ocupada
+   taquilla t7 n.º 10: «Banco», 5 de Some(5), ocupada
+── Paso 3 · línea 4
+   Línea 4: La llave de la taquilla 08 pasa de `golpes_de_hoy` a `for`. `golpes_de_hoy` ya no se puede usar. Vuelta 1 del `for`: `g` recibe lo que había en el hueco 0.
+   bandeja b1 de main
+     c9 golpes_de_hoy: Vec<String>, movido en la línea 4, gancho vacío
+     c10 for: Vec<String>, vivo, llave l4 de t3
+     bloque a11 (línea 4)
+     c12 g: String, vivo, llave l6 de t5
+   taquilla t3 n.º 08: [—, "Banco"], 2 de Some(2), ocupada
+   taquilla t5 n.º 09: «Hucha», 5 de Some(5), ocupada
+   taquilla t7 n.º 10: «Banco», 5 de Some(5), ocupada
+── Paso 4 · línea 7
+   Línea 7: `golpes_de_hoy` quiere mirar, pero no puede. Artículo E0382: `golpes_de_hoy` se usa en la línea 7, pero entregó su llave en la línea 4.
+   bandeja b1 de main
+     c9 golpes_de_hoy: Vec<String>, movido en la línea 4, gancho vacío
+     c10 for: Vec<String>, vivo, llave l4 de t3
+     bloque a11 (línea 4)
+     c12 g: String, vivo, llave l6 de t5
+   taquilla t3 n.º 08: [—, "Banco"], 2 de Some(2), ocupada
+   taquilla t5 n.º 09: «Hucha», 5 de Some(5), ocupada
+   taquilla t7 n.º 10: «Banco», 5 de Some(5), ocupada
+   ✕ E0382 en la línea 7, relacionadas [2, 4], culpable Some("c9"), piezas ["c10", "c12"]

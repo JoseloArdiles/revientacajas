@@ -38,6 +38,13 @@
 		| 'suelta'
 		| 'sello'
 		| 'sello-no'
+		| 'navaja'
+		| 'estacion'
+		| 'operaria'
+		| 'nadie'
+		| 'recoge'
+		| 'llega'
+		| 'retirada'
 		| 'en-marcha'
 		| 'verde'
 		| 'roja'
@@ -82,6 +89,14 @@
 				salen.add(pieza.estado === 'falta' ? 'sin-salida' : 'tubo');
 			} else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'ensayo') {
 				salen.add(pieza.estado === 'bien' ? 'verde' : pieza.estado === 'mal' ? 'roja' : 'en-marcha');
+			} else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'estacion') {
+				salen.add(pieza.detalle.includes('operaria') ? 'operaria' : 'estacion');
+			} else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'extremo') {
+				if (pieza.detalle.includes('nadie')) salen.add('nadie');
+				else if (/^(recoge|en:|¿en)/.test(pieza.detalle[0] ?? '')) salen.add('recoge');
+			} else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'lata') {
+				if (pieza.estado === 'bien') salen.add('llega');
+				if (pieza.estado === 'mal') salen.add('retirada');
 			} else if (pieza.clase === 'selector') {
 				salen.add(pieza.titulo.startsWith('Result<') ? 'telegrama' : pieza.apartado ? 'apartado' : 'selector');
 			}
@@ -117,6 +132,7 @@
 				if (pieza.portero) salen.add('portero');
 				if (pieza.resto) salen.add('cajon');
 			} else if (pieza.clase === 'casillero') {
+				if (pieza.compuesto === 'navaja') salen.add('navaja');
 				if (pieza.estado.estado === 'vivo') salen.add('dueno');
 				if (pieza.estado.estado === 'movido') salen.add('movido');
 			}
@@ -302,6 +318,25 @@
 			'El círculo vacío: con esta firma, esa regla no tiene nada que hacer.'
 		],
 		[
+			'navaja',
+			'Navaja, *closure*',
+			'Una navaja abierta: una función sin nombre. Debajo, lo que lleva en el bolsillo: pases o llaves de lo que tiene alrededor.'
+		],
+		[
+			'estacion',
+			'Estación, `map`',
+			'Una máquina sobre los rodillos: la lata que entra sale cambiada. Con flechas, la cinta está en marcha.'
+		],
+		['operaria', 'Operaria, `filter`', 'Mira cada lata y decide: la deja pasar como está, o la retira.'],
+		['nadie', 'Nadie recoge', 'El final de la cinta, a trazos: mientras no haya quien recoja, no se mueve nada.'],
+		[
+			'recoge',
+			'Quien recoge al final',
+			'`sum`, `count`, `collect` o un `for`: con su llegada se mueve la cinta. `collect` trae un carro, y dice de qué tipo es.'
+		],
+		['llega', 'Lata que llega', 'Con una ✓: ha pasado por todas las estaciones.'],
+		['retirada', 'Lata retirada', 'Rayada, con una ✕ y «fuera»: la operaria no la ha dejado pasar.'],
+		[
 			'en-marcha',
 			'Ensayo en marcha',
 			'Tres puntos en la luz: la prueba ha empezado y todavía no ha acabado. Van varias a la vez.'
@@ -466,6 +501,23 @@
 				{:else if forma === 'sello' || forma === 'sello-no'}
 					<circle class={{ relleno: forma === 'sello' }} cx="32" cy="22" r="11" />
 					<path class="cifra" d="M29 18l4 -2v12" />
+				{:else if forma === 'navaja'}
+					<path class="hoja" d="M31 23L49 8q3 8 -7 16z" />
+					<rect class="mango" x="12" y="21" width="27" height="10" rx="5" />
+				{:else if forma === 'estacion'}
+					<path d="M20 26V13h24v13zM14 32h36M18 10h28" />
+				{:else if forma === 'operaria'}
+					<circle cx="32" cy="14" r="4.5" />
+					<path d="M23 28q0 -8 9 -8t9 8M14 32h36" />
+				{:else if forma === 'nadie'}
+					<path class="trazos" d="M26 12h22v15H26z" />
+					<path d="M14 32h36" />
+				{:else if forma === 'recoge'}
+					<path d="M15 13h5l4 14h20l4 -10H22" />
+					<path d="M27 33h.1M41 33h.1" />
+				{:else if forma === 'llega' || forma === 'retirada'}
+					<path d="M17 13h30v18H17zM17 17h30M17 27h30" />
+					<path class={forma === 'llega' ? 'visto' : 'mal'} d={forma === 'llega' ? 'M42 12l4 5l7 -10' : 'M43 9l9 9m0 -9l-9 9'} />
 				{:else if forma === 'en-marcha'}
 					<circle cx="32" cy="22" r="11" />
 					<path d="M27 22h.1M32 22h.1M37 22h.1" />
@@ -525,12 +577,14 @@
 	}
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon),
 	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha, .suelta, .sello, .sello-no),
+	:is(.navaja, .estacion, .operaria, .nadie, .recoge, .llega, .retirada),
 	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) {
 		--color: var(--texto-tenue);
 	}
 	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso, .hilo) .caja,
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon) .caja,
 	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha, .suelta, .sello, .sello-no) .caja,
+	:is(.navaja, .estacion, .operaria, .nadie, .recoge, .llega, .retirada) .caja,
 	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
@@ -572,6 +626,15 @@
 	.mal {
 		stroke: var(--error);
 		stroke-width: 3;
+	}
+	.hoja {
+		fill: var(--texto-tenue);
+		stroke: none;
+	}
+	.mango {
+		fill: var(--granate);
+		stroke: var(--laton);
+		stroke-width: 1.5;
 	}
 	.lacre {
 		fill: var(--error);

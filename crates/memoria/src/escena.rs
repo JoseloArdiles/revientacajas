@@ -141,8 +141,9 @@ pub(crate) struct Definiciones {
     pub sobre: String,
     /// El último valor de un `enum`: es la posición en la que se para la aguja de su selector.
     pub aguja: Option<Aguja>,
-    /// Las estaciones de la cinta, y si ya hay alguien que recoge.
+    /// Las estaciones de la cinta, el sitio de quien recoge y si ya se mueve.
     pub estaciones: Vec<Id>,
+    pub recoge: Id,
     pub en_marcha: bool,
     /// Los despachos del organigrama, con las tarjetas de visita.
     pub despachos: Vec<Despacho>,

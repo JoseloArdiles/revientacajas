@@ -17,8 +17,10 @@
 	//   la caja vacía `()`, una caja abierta;
 	// - un telegrama (`Result`): un papel, con una franja y un triángulo si trae un error; el tubo de `?`, con sus dos bridas, y
 	//   a trazos y con una ✕ si no lleva a ninguna parte;
+	// - una navaja (*closure*): abierta, y debajo lo que lleva en el bolsillo; la cinta de la Conservera, en `Cinta.svelte`;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Cinta from './Cinta.svelte';
 	import Ensayo from './Ensayo.svelte';
 	import Firma from './Firma.svelte';
 	import Gremio from './Gremio.svelte';
@@ -35,6 +37,8 @@
 	const DE_LAS_VIAS = new Set(['via', 'tranvia', 'circuito', 'parada', 'aguja', 'anden']);
 	/** Las de la mesa del casino (L12), también. */
 	const DE_LAS_RAMPAS = new Set(['selector', 'boca', 'rampa', 'salida', 'ficha']);
+	/** Y las de la cinta de la Conservera (L19). */
+	const DE_LA_CINTA = new Set(['extremo', 'estacion', 'lata']);
 	const UNIDADES = { bytes: ['byte', 'bytes'], huecos: ['hueco', 'huecos'], perchas: ['percha', 'perchas'] } as const;
 	/** «2 de 4 huecos». Sin la capacidad comprobada, «2 huecos · capacidad: suficiente», si cabe en ese ancho. */
 	function cuenta(t: { ocupado: number; capacidad: number | null; unidad: keyof typeof UNIDADES }, ancho: number) {
@@ -92,7 +96,7 @@
 			<!-- Una ficha suelta: un solo carácter. -->
 			<rect class="ficha" x={w - 54} y="7" width="42" height="34" rx="5" />
 			<text class="valor" x={w - 33} y="30" text-anchor="middle">{p.valor}</text>
-		{:else if p.valor != null}
+		{:else if p.valor != null && p.compuesto !== 'navaja'}
 			<text class="valor" x={tope - 12} y={alturaDelValor(tipo, p.valor, p.posicion ? w - 44 : w)} text-anchor="end">{p.valor}</text>
 		{/if}
 		{#if p.posicion}
@@ -114,6 +118,14 @@
 					<circle class="buzon" r="13" />
 					<path class="punta" d="M0 -10l4 8h-8z" transform="rotate({de < 2 ? 0 : -115 + (230 * cual) / (de - 1)})" />
 				{/if}
+			</g>
+		{/if}
+		{#if p.compuesto === 'navaja' && !movido}
+			<!-- Una *closure*: la navaja, abierta, con su bolsillo debajo. -->
+			<g class="navaja" transform="translate({w - 46} 14)">
+				<path class="hoja" d="M16 9L31 -4q3 6 -5 13z" />
+				<rect class="mango" y="6" width="22" height="9" rx="4.5" />
+				<path class="remache" d="M4.5 10.5h.1M17.5 10.5h.1" />
 			</g>
 		{/if}
 		{#if p.compuesto}
@@ -321,6 +333,8 @@
 	<Vias {nodo} />
 {:else if p.clase === 'tarjeta' && p.tarjeta === 'ensayo'}
 	<Ensayo {nodo} />
+{:else if p.clase === 'tarjeta' && DE_LA_CINTA.has(p.tarjeta)}
+	<Cinta {nodo} {prefijo} />
 {:else if p.clase === 'tarjeta' && p.tarjeta === 'tubo'}
 	<!-- El tubo neumático: baja al mostrador de quien llamó o, si la firma no promete nada, se queda sin salida. -->
 	<g class="tubo {p.estado}">
@@ -440,6 +454,19 @@
 	}
 	.punta {
 		fill: var(--laton);
+	}
+	.navaja .hoja {
+		fill: var(--texto-tenue);
+	}
+	.navaja .mango {
+		fill: var(--granate);
+		stroke: var(--laton);
+		stroke-width: 1.2;
+	}
+	.navaja .remache {
+		stroke: var(--laton);
+		stroke-width: 2.5;
+		stroke-linecap: round;
 	}
 	.letras {
 		fill: none;

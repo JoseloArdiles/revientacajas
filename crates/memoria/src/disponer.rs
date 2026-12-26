@@ -38,6 +38,7 @@ use crate::escena::{
     Habilidad, Id, Pase, Sello, Tablero,
 };
 use crate::guion::{ClaseDespacho, TipoPase};
+use crate::texto::Texto;
 use crate::tipos::{self, Molde};
 
 mod gremio;
@@ -98,6 +99,8 @@ const LETRA: i32 = 8;
 /// En las cocheras: el tranvía, la vía principal, y una parada con su letrero debajo de la vía.
 const TRANVIA: (i32, i32) = (44, 24);
 const ALTO_VIA: i32 = 32;
+/// Los rodillos de la cinta, debajo de cada estación.
+const ALTO_CINTA: i32 = 22;
 const ANCHO_PARADA: i32 = 52;
 const ALTO_PARADA: i32 = 62;
 /// El sitio del dibujo, a la derecha del texto: el desvío de una aguja y la vuelta de un circuito.
@@ -671,7 +674,20 @@ impl Plano<'_> {
     ) -> i32 {
         // Un ensayo lleva su luz a la izquierda, y lo que dice conserva sus líneas.
         let luz = if clase == ClaseTarjeta::Ensayo { 24 } else { 0 };
-        let titulo = envolver(titulo, (caja.ancho - 16 - luz) / LETRA);
+        // Las letras de la cinta se juntan un poco: sus columnas son estrechas. Y lo que no cabe entero se parte como en el
+        // código: `botines` y, debajo, `.into_iter()`; `filter` y, debajo, `(b >= 50)`.
+        let (por, caben) = match clase {
+            ClaseTarjeta::Extremo => (".", (caja.ancho - 8) / 7),
+            ClaseTarjeta::Estacion => ("(", (caja.ancho - 8) / 7),
+            _ => ("", (caja.ancho - 16 - luz) / LETRA),
+        };
+        let largo = !por.is_empty() && titulo.chars().count() as i32 > caben;
+        let partido = match largo.then(|| titulo.partido_al_final(por)).flatten() {
+            Some((de, resto)) => format!("{de}\n{por}{resto}"),
+            None => titulo.into(),
+        };
+        let titulo = partido.lines().flat_map(|l| envolver(l, caben));
+        let titulo: Vec<String> = titulo.collect();
         let detalle = detalle.lines();
         let detalle = detalle.flat_map(|l| envolver(l, (caja.ancho - 16 - luz) / 7));
         let detalle: Vec<String> = detalle.collect();
@@ -687,6 +703,14 @@ impl Plano<'_> {
             },
         ));
         alto
+    }
+
+    /// Pone los rodillos debajo de las estaciones de un renglón, a la misma altura en todas. Devuelve su alto.
+    fn rodillos(&mut self, primera: usize, alto: i32) -> i32 {
+        for n in &mut self.nodos[primera..] {
+            n.alto = alto + ALTO_CINTA;
+        }
+        alto + ALTO_CINTA
     }
 
     /// Las tarjetas, fila a fila. Todas las de una columna quedan alineadas: así, en la cinta, cada
@@ -716,22 +740,33 @@ impl Plano<'_> {
             .max(1) as i32;
         let dentro = zona.ancho - 2 * RELLENO_BANDEJA;
         // Con muchas columnas, las que no caben siguen en el renglón de abajo.
-        let caben = ((dentro + HUECO) / (90 + HUECO)).max(1);
+        let es_cinta = tablero.clase == ClaseTablero::Cinta;
+        let minimo = if es_cinta { 70 } else { 90 };
+        let caben = ((dentro + HUECO) / (minimo + HUECO)).max(1);
         let columnas = columnas.min(caben);
         let ancho = (dentro - (columnas - 1) * HUECO) / columnas;
         let mut y = zona.y + TITULO_ZONA;
         for fila in 0..filas {
             let cuantas = en_fila(fila).count() as i32;
             let mut alto_renglon = 0;
+            let mut primera = self.nodos.len();
             for (n, t) in en_fila(fila).enumerate() {
-                let columna = n as i32 % columnas;
+                let mut columna = n as i32 % columnas;
                 if n > 0 && columna == 0 {
+                    if es_cinta && fila == 0 {
+                        alto_renglon = self.rodillos(primera, alto_renglon);
+                        primera = self.nodos.len();
+                    }
                     y += alto_renglon + HUECO;
                     alto_renglon = 0;
                 }
+                // Quien recoge, al final de la cinta, y lo que ha recogido, debajo.
+                if es_cinta && n as i32 + i32::from(fila) > 0 && t.clase == ClaseTarjeta::Extremo {
+                    columna = columnas - 1;
+                }
                 let sangria = i32::from(t.sangria) * 2 * SANGRIA_AMBITO;
                 // Una tarjeta sola ocupa la fila entera; la última de una fila de rampas, no.
-                let ancho = if cuantas == 1 && columnas <= 2 {
+                let ancho = if cuantas == 1 && columnas <= 2 && !es_cinta {
                     dentro
                 } else {
                     ancho
@@ -739,11 +774,14 @@ impl Plano<'_> {
                 let caja = Caja {
                     x: zona.x + RELLENO_BANDEJA + columna * (ancho + HUECO) + sangria,
                     y,
-                    ancho: (ancho - sangria).max(90),
+                    ancho: (ancho - sangria).max(minimo),
                     alto: 0,
                 };
                 let alto = self.tarjeta(&t.id, caja, t.clase, t.estado, &t.titulo, &t.detalle);
                 alto_renglon = alto_renglon.max(alto);
+            }
+            if es_cinta && fila == 0 {
+                alto_renglon = self.rodillos(primera, alto_renglon);
             }
             y += alto_renglon + HUECO;
         }

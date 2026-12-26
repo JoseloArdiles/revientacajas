@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-tres-cajas a 320 de ancho, 448 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×136
+   zona-mostrador zona «Mostrador (pila)»                    (8, 152) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 348) 304×76
+   b1             bandeja de main                            (8, 180) 304×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×136
+   zona-mostrador zona «Mostrador (pila)»                    (8, 152) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 348) 304×92
+   b1             bandeja de main                            (8, 180) 304×88
+   c5             casillero cajas Vivo                       (18, 206) 284×48 halo
+   t3             taquilla 08 «123» (3 casillas)             (8, 376) 132×64 halo
+   l4             llave de la 08                             (266, 216) 28×28 halo
+   k-l4           Llave: (280, 244) → (116, 376)
+── Paso 3 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×136
+   j8             tarjeta Extremo «cajas .iter()»            (18, 36) 89×100 halo
+   j9             tarjeta Estacion «map(abrir)»              (115, 36) 89×100 halo
+   j10            tarjeta Extremo «¿quién recoge?»           (212, 36) 89×100 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 152) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 348) 304×92
+   b1             bandeja de main                            (8, 180) 304×144
+   c5             casillero cajas Vivo                       (18, 206) 284×48
+   c7             casillero cinta Vivo                       (18, 262) 284×48 halo
+   t3             taquilla 08 «123» (3 casillas)             (8, 376) 132×64
+   l4             llave de la 08                             (266, 216) 28×28
+   p6             pase Visita                                (266, 272) 28×28 halo
+   k-l4           Llave: (280, 244) → (116, 376)
+   k-p6           Visita: (294, 286) → (302, 230)
+── Paso 4 · línea 7
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×136
+   j8             tarjeta Extremo «cajas .iter()»            (18, 36) 89×100
+   j9             tarjeta Estacion «map(abrir)»              (115, 36) 89×100
+   j10            tarjeta Extremo «¿quién recoge?»           (212, 36) 89×100
+   zona-mostrador zona «Mostrador (pila)»                    (8, 152) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 348) 304×92
+   b1             bandeja de main                            (8, 180) 304×144
+   c5             casillero cajas Vivo                       (18, 206) 284×48
+   c7             casillero cinta Vivo                       (18, 262) 284×48
+   t3             taquilla 08 «123» (3 casillas)             (8, 376) 132×64
+   l4             llave de la 08                             (266, 216) 28×28
+   p6             pase Visita caducado                       (266, 272) 28×28
+   k-l4           Llave: (280, 244) → (116, 376)
+── Paso 5 · línea 8
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×136
+   j8             tarjeta Extremo «cajas .iter()»            (18, 36) 89×100
+   j9             tarjeta Estacion «map(abrir)»              (115, 36) 89×100
+   j10            tarjeta Extremo «¿quién recoge?»           (212, 36) 89×100
+   zona-mostrador zona «Mostrador (pila)»                    (8, 152) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 348) 304×92
+   t3             taquilla 08 «» (3 casillas)                (8, 376) 132×64 halo

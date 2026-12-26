@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `pesos` (Vec<i32>) es dueño de la taquilla 08: un estante con [100, 250], 2 de 2 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [100, 250], 2 de Some(2), ocupada
+── Paso 3 · línea 3
+   Línea 3: `cinta` recibe un pase de obra sobre `pesos`. Su cinta de tiempo empieza aquí. Se monta una cinta que saldrá de `pesos.iter_mut()`. Está parada: nadie recoge todavía al final. `for` recoge al final: ahora sí se mueve la cinta.
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, vivo, llave l4 de t3
+     c7 cinta: &mut Vec<i32>, vivo, pase p6
+   taquilla t3 n.º 08: [100, 250], 2 de Some(2), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+── Paso 4 · línea 3
+   Línea 3: 100 entra en la cinta: llega al final como 100. 250 entra en la cinta: llega al final como 250. La cinta se para. Al final queda +5 cada una. Cambia la taquilla 08 a través de su dueño, `pesos`: ahora un estante con [105, 255], 2 huecos (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [105, 255], 2 de None, ocupada
+── Paso 5 · línea 6
+   Línea 6: `cinta` recibe un pase de visita sobre `pesos`. Su cinta de tiempo empieza aquí. Se monta una cinta que saldrá de `pesos.iter()`. Está parada: nadie recoge todavía al final. `sum()` recoge al final: ahora sí se mueve la cinta. 105 entra en la cinta: llega al final como 105. 255 entra en la cinta: llega al final como 255. La cinta se para. Al final queda 360. `total` (i32) guarda 360 en la bandeja.
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, vivo, llave l4 de t3
+     c20 total: i32, vivo, valor 360
+   taquilla t3 n.º 08: [105, 255], 2 de None, ocupada
+── Paso 6 · línea 7
+   Línea 7: La llave de la taquilla 08 pasa de `pesos` a `cinta`. `pesos` ya no se puede usar. Se monta una cinta que saldrá de `pesos.into_iter()`. Está parada: nadie recoge todavía al final. `for` recoge al final: ahora sí se mueve la cinta.
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, movido en la línea 7, gancho vacío
+     c20 total: i32, vivo, valor 360
+     c21 cinta: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [105, 255], 2 de None, ocupada
+── Paso 7 · línea 8
+   Línea 8: 105 entra en la cinta: llega al final como 105. 255 entra en la cinta: llega al final como 255.
+   bandeja b1 de main
+     c5 mut pesos: Vec<i32>, movido en la línea 7, gancho vacío
+     c20 total: i32, vivo, valor 360
+     c21 cinta: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [105, 255], 2 de None, ocupada
+── Paso 8 · línea 10
+   Línea 10: La taquilla 08 se vacía. La cinta se para. Al final queda nada. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: [105, 255], 2 de None, vaciada en la línea 10
+cinta p6 (Some("cinta"), Obra): líneas 3 a 3
+cinta p13 (Some("cinta"), Visita): líneas 6 a 6
