@@ -45,6 +45,15 @@ export function conZonas(
 	return texto + juntar(fichas.slice(desde));
 }
 
+/**
+ * El programa como se ve, para medir sus líneas: cada hueco, con lo que ocupa, y no con su marca. Un hueco crece con
+ * lo que se escribe en él, pero nunca baja de cuatro letras (ver `CodigoLeible`).
+ */
+export const comoSeVe = (marcado: string, anchos: Record<string, number>): string =>
+	marcado.replace(/@@(h\d+)(?::([^@]*))?@@/g, (_, id: string, texto?: string) =>
+		texto ?? '_'.repeat(Math.max(4, anchos[id] ?? 0))
+	);
+
 const juntar = (fichas: readonly Ficha[]) => fichas.map((f) => f.texto).join('');
 
 /** La línea, desde 1, en la que empieza la ficha número `cual`. */

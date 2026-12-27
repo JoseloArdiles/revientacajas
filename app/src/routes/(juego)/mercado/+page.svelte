@@ -468,7 +468,7 @@
 			--columnas: 7.5rem minmax(0, 1fr);
 			--hueco-del-marco: 4px;
 			margin-inline: calc(-1 * var(--esp-3));
-			padding: var(--esp-3);
+			padding: var(--esp-3) var(--esp-3) max(var(--esp-3), var(--banda-sonido, 0px));
 			border-radius: var(--radio-puerta) var(--radio-puerta) 0 0;
 		}
 		.mostrador {

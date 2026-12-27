@@ -20,3 +20,18 @@ export function trozosDeEnsayo(texto: string): { texto: string; como?: 'ok' | 'F
 		.split(/(?<=^test .+ \.\.\. )(ok|FAILED)$/m)
 		.map((trozo) => (trozo === 'ok' || trozo === 'FAILED' ? { texto: trozo, como: trozo } : { texto: trozo }));
 }
+
+/** Una línea comparada con otra, ya partida en lo igual y lo distinto: se aparta también cómo acaba la prueba. */
+export function compararEnsayo<T extends { texto: string }>(partes: readonly T[]): (T & { como?: 'ok' | 'FAILED' })[] {
+	const linea = partes.map((p) => p.texto).join('');
+	const como = trozosDeEnsayo(linea).find((t) => t.como)?.como;
+	if (!como) return [...partes];
+	// Va siempre al final. Puede caer en mitad de una parte, o en más de una.
+	let quedan = linea.length - como.length;
+	return partes.flatMap((parte) => {
+		const corte = Math.min(quedan, parte.texto.length);
+		quedan -= corte;
+		const antes = { ...parte, texto: parte.texto.slice(0, corte) };
+		return [antes, { ...parte, texto: parte.texto.slice(corte), como }].filter((t) => t.texto);
+	});
+}

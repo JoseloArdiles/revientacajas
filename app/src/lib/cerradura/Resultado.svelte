@@ -220,8 +220,8 @@
 	{:else if dictamen?.tipo === 'NoTermina'}
 		<p>El programa compila, pero no termina nunca.</p>
 	{/if}
-	{#each explicacion.avisos as aviso, i (i)}
-		<NotaAlMargen avisos={[aviso]} ficha={motor.ficha_de_error(aviso.codigo)} />
+	{#each porArticulo(explicacion.avisos) as avisos, i (i)}
+		<NotaAlMargen {avisos} ficha={motor.ficha_de_error(avisos[0].codigo)} />
 	{/each}
 
 	{#if refuerzo?.tipo === 'RefuerzoOfrecido'}

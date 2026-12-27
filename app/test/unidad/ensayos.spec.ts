@@ -1,6 +1,6 @@
 // Los retos y las láminas que se prueban con `cargo test` (La Maqueta).
 import { expect, test } from '@playwright/test';
-import { trozosDeEnsayo } from '../../src/lib/cerradura/ensayo.ts';
+import { compararEnsayo, trozosDeEnsayo } from '../../src/lib/cerradura/ensayo.ts';
 import { renglonesDeEnsayo } from '../../src/lib/visual/piel/herrumbre/ensayo.ts';
 
 /** Lo subrayado, entre corchetes. */
@@ -39,4 +39,28 @@ test('en la lista, solo cambia de color cómo acaba cada prueba', () => {
 	const lista = 'test tests::ok ... ok\ntest tests::sin_red - should panic ... FAILED\n';
 	expect(trozosDeEnsayo(lista).map((t) => t.texto).join('')).toBe(lista);
 	expect(trozosDeEnsayo(lista).flatMap((t) => t.como ?? [])).toEqual(['ok', 'FAILED']);
+});
+
+test('al comparar línea a línea, cómo acaba cada prueba tiene su color, esté igual o no', () => {
+	const linea = (...partes: [string, boolean][]) =>
+		compararEnsayo(partes.map(([texto, distinto]) => ({ texto, distinto }))).map((t) => [t.texto, t.distinto, t.como]);
+	expect(linea(['test tests::abre ... ok', false])).toEqual([
+		['test tests::abre ... ', false, undefined],
+		['ok', false, 'ok']
+	]);
+	expect(linea(['test tests::abre ... ', false], ['FAILED', true])).toEqual([
+		['test tests::abre ... ', false, undefined],
+		['FAILED', true, 'FAILED']
+	]);
+	// Lo distinto puede empezar antes, o en mitad de la palabra.
+	expect(linea(['test tests::', false], ['cierra ... o', true], ['k', false])).toEqual([
+		['test tests::', false, undefined],
+		['cierra ... ', true, undefined],
+		['o', true, 'ok'],
+		['k', false, 'ok']
+	]);
+	expect(linea(['test result: ', false], ['ok', true])).toEqual([
+		['test result: ', false, undefined],
+		['ok', true, undefined]
+	]);
 });

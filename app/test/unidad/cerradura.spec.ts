@@ -16,6 +16,7 @@ import {
 import {
 	alEmpezar,
 	arreglosEnPalabras,
+	comoSeVe,
 	conHuecos,
 	conZonas,
 	enOrden,
@@ -222,6 +223,11 @@ test('los huecos van delante de su ficha, también al final', () => {
 	const huecos = [0, codigo.length].map((antes_de) => ({ antes_de, ancho: 4 }));
 	expect(conHuecos(codigo, huecos)).toBe('@@h0@@let x;@@h1@@');
 	expect(enOrden(huecos, { h1: 'dos' })).toEqual(['', 'dos']);
+});
+
+test('una línea mide lo que ocupan sus huecos, y no sus marcas', () => {
+	expect(comoSeVe('fn abre<@@h0@@>(@@h1@@) {', { h0: 12, h1: 2 })).toBe('fn abre<____________>(____) {');
+	expect(comoSeVe('a\n@@h0:let x@@;', {})).toBe('a\nlet x;');
 });
 
 test('las zonas que se cambian traen ya lo que hay escrito', () => {

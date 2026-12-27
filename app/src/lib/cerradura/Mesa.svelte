@@ -21,7 +21,7 @@
 	import { cuantos } from '#lib/textos.ts';
 	import { esTexto, lineasDe, vanPlegados } from './archivos.ts';
 	import Dial from './Dial.svelte';
-	import { alEmpezar, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
+	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
@@ -102,7 +102,12 @@
 	const plegados = $derived(vanPlegados(reto.archivos));
 	const alto = $derived(!!codigo && (plegados ? lineasDe(codigo) : renglones.length) > LINEAS_QUE_CABEN);
 	/** Lo que mide su línea más larga, para darle ese sitio. */
-	const columnas = $derived(Math.max(...renglones.map((linea) => linea.length)));
+	const columnas = $derived.by(() => {
+		const anchos = conZona
+			? Object.fromEntries(conZona.zonas.map((z, i) => [idDeHueco(i), z.texto.length + 1]))
+			: huecos.anchos;
+		return Math.max(...comoSeVe(renglones.join('\n'), anchos).split('\n').map((linea) => linea.length));
+	});
 
 	const seleccion = $derived(
 		borrador.pideLineas && !resuelto
@@ -140,11 +145,20 @@
 			todas.push({ linea: dictamen.linea, clase: 'panico', texto: 'aquí se detuvo el programa' });
 		}
 		if (reto.cuerpo.tipo === 'Senalar' || reto.cuerpo.tipo === 'EncontrarBug') {
-			const texto = reto.cuerpo.tipo === 'Senalar' ? 'la respuesta' : 'la línea que falla';
 			const buenas = soluciones.flatMap(({ respuesta: r }) =>
 				r.tipo === 'Lineas' ? r.lineas : r.tipo === 'Bug' ? [r.linea] : []
 			);
-			for (const linea of buenas) todas.unshift({ linea, clase: 'buena', texto });
+			// Un fallo puede arreglarse en varias líneas. La que falla es una: la que acertó quien juega o, si no, la de «La
+			// respuesta». Las demás salen en «Otros arreglos que valen», y aquí, solo si se señalaron.
+			const bug = reto.cuerpo.tipo === 'EncontrarBug';
+			const acertada = abre(explicacion) ? lineas[0] : undefined;
+			const suyas = bug ? [acertada ?? buenas[0]].filter((l) => l !== undefined) : buenas;
+			for (const linea of suyas) {
+				todas.unshift({ linea, clase: 'buena', texto: bug ? 'la línea que falla' : 'la respuesta' });
+			}
+			for (const linea of lineas.filter((l) => buenas.includes(l) && !suyas.includes(l))) {
+				todas.unshift({ linea, clase: 'buena', texto: 'tu respuesta: aquí también se puede arreglar' });
+			}
 			for (const linea of lineas.filter((l) => !buenas.includes(l))) {
 				todas.unshift({ linea, clase: 'mala', texto: 'tu respuesta, que no era' });
 			}
@@ -154,9 +168,13 @@
 		return todas.filter((m, i) => todas.findIndex((otra) => otra.linea === m.linea) === i);
 	}
 
+	function abre({ veredicto }: Resuelto['explicacion']): boolean {
+		return veredicto.startsWith('Abierta');
+	}
+
 	const resultadoDelDial = $derived.by(() => {
 		if (!resuelto?.respuesta) return undefined;
-		return resuelto.explicacion.veredicto.startsWith('Abierta') ? 'bien' : 'mal';
+		return abre(resuelto.explicacion) ? 'bien' : 'mal';
 	});
 
 	// --- La lámina ------------------------------------------------------------------------------------

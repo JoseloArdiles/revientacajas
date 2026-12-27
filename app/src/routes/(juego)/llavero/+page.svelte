@@ -378,7 +378,7 @@
 		.repasar {
 			position: fixed;
 			z-index: 5;
-			inset: auto var(--esp-3) var(--esp-3);
+			inset: auto var(--esp-3) max(var(--esp-3), var(--banda-sonido, 0px));
 		}
 		.mandos {
 			margin-bottom: var(--esp-4);

@@ -85,6 +85,16 @@ for (const [reto, tipo] of [
 	});
 }
 
+test('un fallo que se arregla en dos líneas marca solo la de la respuesta', async ({ page }) => {
+	await abrirReto(page, 'R15.4');
+	await new Jugador(page, 14).contestar(false);
+	await seExplica(page);
+	const falla = page.getByRole('listitem').filter({ hasText: '(la línea que falla)' });
+	await expect(falla).toHaveCount(1);
+	await expect(falla).toHaveAttribute('data-linea', '3');
+	await expect(page.locator('section.resultado')).toContainText('Línea 3:');
+});
+
 test('un programa que se prueba se llama src/lib.rs, y lo que dice es de cargo test', async ({ page }) => {
 	await abrirReto(page, 'R15.16');
 	await expect(page.getByText('src/lib.rs', { exact: true }).first()).toBeVisible();

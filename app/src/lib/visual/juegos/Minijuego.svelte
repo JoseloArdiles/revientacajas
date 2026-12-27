@@ -126,7 +126,7 @@
 	 */
 	.estado {
 		position: sticky;
-		bottom: var(--esp-2);
+		bottom: max(var(--esp-2), var(--banda-sonido, 0px));
 		z-index: 1;
 		display: grid;
 		gap: var(--esp-2);

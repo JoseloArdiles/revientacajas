@@ -617,7 +617,8 @@
 			z-index: 10;
 			bottom: 0;
 			margin-inline: calc(var(--esp-3) * -1);
-			padding: var(--esp-3) var(--esp-3) calc(var(--esp-3) + env(safe-area-inset-bottom));
+			padding: var(--esp-3) var(--esp-3)
+				calc(max(var(--esp-3), var(--banda-sonido, 0px)) + env(safe-area-inset-bottom));
 			background: var(--esmalte);
 			box-shadow: 0 -8px 16px -8px var(--sombra-caida);
 		}

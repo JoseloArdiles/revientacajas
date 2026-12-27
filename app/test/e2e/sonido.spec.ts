@@ -655,6 +655,21 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 	await expect.poll(suenan).toBe(2);
 	const subtitulo = page.getByTestId('subtitulos-de-sonido');
 	await expect(subtitulo).toContainText('[música: piano, contrabajo y trompeta con sordina]');
+	// En un móvil van en una franja fina, abajo del todo: lo que se pega al borde la deja libre. Si dos no caben en una
+	// fila, como el de la música con otro, el segundo sube: es mejor que esconderlo.
+	const franja = () =>
+		page.evaluate(() => {
+			const alto = getComputedStyle(document.documentElement).getPropertyValue('--banda-sonido');
+			const lista = document.querySelector('.subtitulos-de-sonido')!;
+			return { alto, sube: innerHeight - (lista.firstElementChild ?? lista).getBoundingClientRect().top };
+		});
+	expect((await franja()).alto).toBe('');
+	const antes = page.viewportSize()!;
+	await page.setViewportSize({ width: 390, height: 844 });
+	const { alto, sube } = await franja();
+	expect(alto).toBe('1.75rem');
+	expect(sube).toBeLessThanOrEqual(28);
+	await page.setViewportSize(antes);
 
 	await page.keyboard.press('m');
 	await expect.poll(callado).toBe(true);

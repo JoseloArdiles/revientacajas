@@ -2,7 +2,7 @@
 	// Lo que imprime el programa y lo que se escribió, lado a lado y línea a línea (T02). Lo distinto va
 	// subrayado, y no solo de otro color. La lista de `cargo test`, que es más ancha, va una debajo de otra.
 	import type { LineaComparada } from '#lib/nucleo/motor.ts';
-	import { conEnsayo } from './ensayo.ts';
+	import { compararEnsayo, conEnsayo } from './ensayo.ts';
 
 	interface Props {
 		diferencias: LineaComparada[];
@@ -25,6 +25,10 @@
 			falta: 'te falta esta línea'
 		}
 	] as const);
+
+	type Trozo = NonNullable<LineaComparada['real']>[number] & { como?: 'ok' | 'FAILED' };
+	/** Los trozos de una línea. En los de `cargo test`, además, cómo acaba cada prueba, con su color. */
+	const conColor = (trozos: Trozo[]): Trozo[] => (esEnsayo() ? compararEnsayo(trozos) : trozos);
 </script>
 
 <div class={['lados', { apilados: esEnsayo() }]}>
@@ -36,8 +40,9 @@
 					{@const trozos = linea[lado]}
 					<li>
 						{#if trozos}
-							{#each trozos as { texto, distinto }, j (j)}{#if distinto}<mark>{texto}</mark
-									>{:else}{texto}{/if}{/each}
+							{#each conColor(trozos) as { texto, distinto, como }, j (j)}{#if distinto}<mark class={como}
+										>{texto}</mark
+									>{:else if como}<strong class={como}>{texto}</strong>{:else}{texto}{/if}{/each}
 						{:else}<em>({falta})</em>{/if}
 					</li>
 				{/each}
@@ -83,6 +88,15 @@
 		color: inherit;
 		text-decoration: underline wavy var(--error);
 		text-underline-offset: 4px;
+	}
+	.ok {
+		color: var(--exito);
+	}
+	.FAILED {
+		color: var(--error);
+	}
+	mark:is(.ok, .FAILED) {
+		font-weight: 700;
 	}
 	em {
 		color: var(--texto-tenue);
