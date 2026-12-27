@@ -56,6 +56,8 @@ class SonidoDelJuego {
 
 	#ruta: string | null = null;
 	#lugar: string | null = null;
+	/** Dónde pasa la escena que se está viendo, si suena distinto que la parada. */
+	#sala?: string;
 	#tema?: string;
 
 	/** Cuándo ha sonado lo último, y la última muesca de un regulador. */
@@ -74,6 +76,17 @@ class SonidoDelJuego {
 	/** Repite un efecto hasta que se llame a la función que devuelve. */
 	bucle(id: IdEfecto): () => void {
 		return this.#motor?.bucle(id) ?? (() => {});
+	}
+
+	/** Una escena que pasa en otro sitio, con su música. Al llamar a la función que devuelve se vuelve a la parada. */
+	enLaSala(nombre: string): () => void {
+		this.#sala = nombre;
+		untrack(() => this.#motor?.lugar(nombre));
+		return () => {
+			if (this.#sala !== nombre) return;
+			this.#sala = undefined;
+			untrack(() => this.#motor?.lugar(this.#lugar));
+		};
 	}
 
 	alternarSilencio(): void {
@@ -212,7 +225,7 @@ class SonidoDelJuego {
 		const antes = this.#ruta;
 		this.#ruta = ruta;
 		this.#lugar = lugarDe(ruta, parametros) ?? this.#lugar;
-		this.#motor?.lugar(this.#lugar);
+		this.#motor?.lugar(this.#sala ?? this.#lugar);
 		untrack(() => {
 			if (esUnViaje(antes, ruta)) this.tocar('tranvia');
 			this.#leyendoDelante = hayAlgoQueLeer();

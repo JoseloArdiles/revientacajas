@@ -2,7 +2,7 @@
 	// El diario (P19): qué se hizo cada día. Solo salen los días jugados; un calendario marcaría los huecos.
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Marco from '#lib/expediente/Marco.svelte';
-	import { loDelDia, tiempo } from '#lib/expediente/medidas.ts';
+	import { loDelDia, tiempo, type ParadaDeUnaCaja } from '#lib/expediente/medidas.ts';
 	import { fechaDelDia } from '#lib/nucleo/reloj.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import * as textos from '#lib/textos.ts';
@@ -29,13 +29,14 @@
 		);
 	});
 
-	function paradaDe(caja: string): string {
+	function paradaDe(caja: string): ParadaDeUnaCaja {
 		const parada = vista?.cajas.find((c) => c.id === caja)?.parada;
-		return juego.indice?.distritos.find((d) => d.parada === parada)?.nombre ?? 'Otra parada';
+		const nombre = juego.indice?.distritos.find((d) => d.parada === parada)?.nombre ?? 'Otra parada';
+		return { parada, nombre };
 	}
 	const nombreDe = (caja: string) => {
 		const suya = vista?.cajas.find((c) => c.id === caja);
-		return suya ? `${paradaDe(caja)}, ${textos.minuscula(textos.nombreDeCaja(suya))}` : 'Una caja que ya no está';
+		return suya ? `${paradaDe(caja).nombre}, ${textos.minuscula(textos.nombreDeCaja(suya))}` : 'Una caja que ya no está';
 	};
 </script>
 

@@ -5,7 +5,7 @@
 // el director va poniendo al día lo de alrededor (`visto`) a la vez que lo cuenta.
 import { anunciador } from '#lib/director/anunciador.ts';
 import { Director } from '#lib/director/director.ts';
-import { momentoDe, puesta, type Paso } from '#lib/director/puesta.ts';
+import { hayQueLeerLaPuerta, momentoDe, puesta, type Paso } from '#lib/director/puesta.ts';
 import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 import { juego } from '#lib/estado/juego.svelte.ts';
 import { sonido } from '#lib/estado/sonido.svelte.ts';
@@ -72,6 +72,8 @@ export class ControlDeCerradura {
 	ofrecePista = $state(false);
 	/** Las ruedas que han encajado desde que se entró: en la mesa de trabajo no hay un total. */
 	encajadas = $state(0);
+	/** La caja ya está abierta, pero en la puerta hay algo que leer: se sigue cuando se pida. */
+	esperaALeerla = $state(false);
 
 	/** Lo que valía la rueda sin pistas: el núcleo solo dice lo que vale ahora. */
 	valia: number | undefined;
@@ -84,6 +86,8 @@ export class ControlDeCerradura {
 	/** Los fallos en cada puesto, para saber cuándo ofrecer una pista. */
 	private fallos = new Map<number, number>();
 	private reloj: ReturnType<typeof setTimeout> | undefined;
+	/** Ya se ha pedido seguir, aunque la puerta no hubiera acabado de abrirse. */
+	private leida = false;
 	/** Cuándo empezó a verse la pregunta y cuánto ha estado en pausa, en milisegundos. */
 	private desde = 0;
 	private pausada: number | undefined;
@@ -233,7 +237,9 @@ export class ControlDeCerradura {
 	}
 
 	saltarLaApertura(): void {
-		this.director.terminar();
+		this.leida = true;
+		if (this.esperaALeerla) this.alAbrirse();
+		else this.director.terminar();
 	}
 
 	/** El tiempo de pensar no corre con la pausa abierta. */
@@ -323,7 +329,14 @@ export class ControlDeCerradura {
 	}
 
 	private acabar() {
-		if (this.fase === 'abriendo') this.alAbrirse();
+		if (this.fase !== 'abriendo') return;
+		const hayQueLeer = hayQueLeerLaPuerta({
+			eventos: this.golpe?.eventos ?? [],
+			movimiento: ajustes.resuelto?.movimiento ?? 'completo',
+			ajusteApertura: ajustes.valores.apertura
+		});
+		if (hayQueLeer && !this.leida) this.esperaALeerla = true;
+		else this.alAbrirse();
 	}
 
 	private contarElFallo({ veredicto }: Explicacion) {

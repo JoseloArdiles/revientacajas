@@ -1,12 +1,15 @@
 <script lang="ts">
 	// Una escena de diálogo (P04, plan 4.4.4): frases cortas, se avanza a mano y siempre se puede saltar. Va por
-	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta.
+	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta. La del
+	// final de la historia es la única que pregunta antes de saltarse.
 	import { onMount } from 'svelte';
 	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { sonido } from '#lib/estado/sonido.svelte.ts';
 	import type { Escena, Parada } from '#lib/nucleo/motor.ts';
 	import Busto from '#lib/personajes/Busto.svelte';
 	import { gestoDe } from '#lib/personajes/gestos.ts';
@@ -33,6 +36,7 @@
 	let falta = $state(false);
 	/** Los pasos en los que se ha mirado de cerca. */
 	let mirado = $state(false);
+	let preguntaAlSaltar = $state(false);
 
 	const pasos = $derived(pasosDe(escena, tono));
 	const paso = $derived(pasos[cual]);
@@ -47,7 +51,11 @@
 	});
 	const habla = $derived(paso?.bloque.tipo === 'Dialogo');
 
-	onMount(() => dialogo.showModal());
+	onMount(() => {
+		dialogo.showModal();
+		// La de la cámara tiene su propia música.
+		if (escena.cuando.tipo === 'Giro') return sonido.enLaSala('banco-camara');
+	});
 
 	function siguiente() {
 		if (paso?.bloque.tipo === 'Eleccion' && !tono) {
@@ -58,6 +66,11 @@
 		mirado = false;
 		if (ultimo) alTerminar();
 		else cual += 1;
+	}
+
+	function saltar() {
+		if (escena.cuando.tipo === 'Giro') preguntaAlSaltar = true;
+		else alTerminar();
 	}
 
 	function mirar(pista: number) {
@@ -74,7 +87,7 @@
 	aria-labelledby={id}
 	oncancel={(e) => {
 		e.preventDefault();
-		alTerminar();
+		saltar();
 	}}
 >
 	<div class="escena">
@@ -134,7 +147,7 @@
 					{@const { pista } = paso.detalle}
 					<button class="boton boton--secundario" onclick={() => mirar(pista)}>Mirar de cerca</button>
 				{/if}
-				<button class="boton boton--texto" onclick={alTerminar}>Saltar la escena</button>
+				<button class="boton boton--texto" onclick={saltar}>Saltar la escena</button>
 				<span class="cuenta">{cual + 1} de {pasos.length}</span>
 			</div>
 
@@ -161,6 +174,17 @@
 		</div>
 	</div>
 </dialog>
+
+<Dialogo bind:abierto={preguntaAlSaltar} titulo="Saltar la escena">
+	<p>Es el final de la historia. ¿Saltarla igualmente?</p>
+	{#snippet botones()}
+		<button class="boton boton--secundario" onclick={alTerminar}>Saltarla</button>
+		<!-- svelte-ignore a11y_autofocus -->
+		<button autofocus class="boton boton--principal" onclick={() => (preguntaAlSaltar = false)}>
+			Seguir con la escena
+		</button>
+	{/snippet}
+</Dialogo>
 
 <style>
 	dialog {

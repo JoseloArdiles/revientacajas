@@ -79,6 +79,10 @@ test('un reto dice cuál es la primera que falla, y conforme si no falla ninguna
 	expect(resumenDelReto(reto({ superado: true }))).toBe('Conforme. Doy fe.');
 	const pruebas = [prueba('Con 900'), prueba('Con 0', 'Falla'), prueba('Con 1', 'Falla')];
 	expect(resumenDelReto(reto({ pruebas }))).toBe('1 de 3 pruebas pasan. Falla «Con 0».');
+	// El gran golpe no tiene pruebas: tiene un atraco.
+	const alarma = { turno: 13, entrada: '482 4482', tuya: '##~', del_jefe: 'ERROR sobran cifras' };
+	const atraco = { respuestas: [], alarma, fin: { tipo: 'termina' as const }, errores: '' };
+	expect(resumenDelReto(reto({ atraco }))).toBe('Salta la alarma en el intento 13.');
 });
 
 test('el «aborting due to…» del final solo cuenta si no hay otro error', () => {

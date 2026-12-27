@@ -5,10 +5,9 @@ import { SONIDO_POR_DEFECTO } from '../../src/lib/audio/ajustes-sonido.ts';
 import {
 	COMPASES,
 	type Compas,
-	ENTRE_PESTILLOS,
 	NOMBRES_DE_CAJA,
 	PARTITURAS,
-	PESTILLOS_DE_LA_PUERTA,
+	partituraDe,
 	saltaCon,
 	seguirPartitura,
 	tipoDeCaja
@@ -30,12 +29,13 @@ function pasoDeAbrir(clase: ClaseCaja, evento: Evento) {
 }
 
 test.describe('la partitura y el sonido', () => {
-	for (const [version, clase, evento] of [
-		['completa', 'Distrito', { tipo: 'CajaDistritoAbierta', parada: 5 }],
-		['corta', 'CajaFuerte', { tipo: 'CajaAbierta', caja: '05-el-puerto/muelle' }]
+	for (const [nombre, tipo, version, clase, evento] of [
+		['la del distrito', 'distrito', 'completa', 'Distrito', { tipo: 'CajaDistritoAbierta', parada: 5 }],
+		['la corta', 'caja-fuerte', 'corta', 'CajaFuerte', { tipo: 'CajaAbierta', caja: '05-el-puerto/muelle' }],
+		['la de la cámara', 'camara', 'completa', 'Sala', { tipo: 'CamaraAbierta' }]
 	] as const) {
-		test(`en la ${version}, cada cosa se mueve cuando suena`, () => {
-			const { entra, dura, fotogramas, fps } = PARTITURAS[version];
+		test(`en ${nombre}, cada cosa se mueve cuando suena`, () => {
+			const { entra, dura, fotogramas, fps, cuantosPestillos, entrePestillos } = partituraDe(tipo, version);
 			const paso = pasoDeAbrir(clase, evento);
 			const suena = (id: string) => paso.sonidos.filter((s) => s.id === id).map((s) => s.en);
 			expect(paso.duracion).toBe(dura);
@@ -45,23 +45,33 @@ test.describe('la partitura y el sonido', () => {
 			expect(entra.puerta! + ((fotogramas - 1) * 1000) / fps).toBeLessThanOrEqual(dura);
 			if (version === 'corta') return;
 			const pestillos = Array.from(
-				{ length: PESTILLOS_DE_LA_PUERTA },
-				(_, i) => entra.pestillos! + i * ENTRE_PESTILLOS
+				{ length: cuantosPestillos },
+				(_, i) => entra.pestillos! + i * entrePestillos
 			);
+			// Todos se han retirado cuando la puerta empieza a girar.
+			expect(pestillos.at(-1)).toBeLessThan(entra.puerta!);
 			expect(suena('pestillo')).toEqual(pestillos);
 			expect(suena('luz_dentro')).toEqual([entra.puerta]);
-			expect(suena('sello_conforme')).toEqual([entra.sello]);
+			expect(suena('sello_conforme')).toEqual(entra.sello === undefined ? [] : [entra.sello]);
 			expect(suena('monedas')).toEqual([entra.botin]);
 		});
 	}
 
 	test('los compases van en su orden', () => {
-		for (const { entra, dura } of Object.values(PARTITURAS)) {
+		const deLaCamara = [partituraDe('camara', 'completa'), partituraDe('camara', 'corta')];
+		for (const { entra, dura } of [...Object.values(PARTITURAS), ...deLaCamara]) {
 			const cuando = COMPASES.flatMap((c) => entra[c] ?? []);
 			expect(cuando).toEqual([...cuando].sort((a, b) => a - b));
 			expect(cuando.at(-1)).toBeLessThan(dura);
 		}
 	});
+});
+
+test('la puerta de la cámara tiene un pestillo por distrito, y tarda lo mismo que las demás', () => {
+	const { cuantosPestillos, dura } = partituraDe('camara', 'completa');
+	expect(cuantosPestillos).toBe(15);
+	expect(dura).toBe(PARTITURAS.completa.dura);
+	expect(NOMBRES_DE_CAJA.camara).toBe('La cámara del Banco Central');
 });
 
 test.describe('seguir la partitura', () => {

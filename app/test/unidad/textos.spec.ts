@@ -46,6 +46,18 @@ test('en el Archivo, cada sala cuenta sus cajas', () => {
 	);
 });
 
+test('el Banco Central no tiene cajas ni número: tiene las fases del golpe del siglo', () => {
+	const contador = { numero: 2, total: 6 };
+	expect(textos.cualCaja({ parada: 'banco', clase: 'Sala', contador })).toBe('Fase 2 de 6');
+	expect(textos.cualCaja({ parada: 'banco', clase: 'Distrito', contador: null })).toBe('Fase');
+	expect(textos.cualCaja({ parada: 5, clase: 'CajaFuerte', contador })).toBe('Caja fuerte 2 de 6');
+	expect([textos.cuantasCajas('banco', 6), textos.cuantasCajas('banco', 1)]).toEqual(['6 fases', '1 fase']);
+	expect([textos.cuantasCajas(5, 4), textos.cuantasCajas(undefined, 1)]).toEqual(['4 cajas', '1 caja']);
+	expect(([0, 5, 'banco'] as const).map(textos.detalleDeParada)).toEqual(['Prólogo', 'Parada 5', 'El golpe del siglo']);
+	expect(textos.comoSeAbreElBanco(3)).toBe('Se abre cuando la puerta no tenga ningún pestillo: te quedan 3');
+	expect(textos.comoSeAbreElBanco(1)).toBe('Se abre cuando la puerta no tenga ningún pestillo: te queda 1');
+});
+
 test('las frases se juntan con su punto, sin repetir y sin las que faltan', () => {
 	expect(textos.frases('Caja abierta', null, 'Botín: 68 monedas')).toBe(
 		'Caja abierta. Botín: 68 monedas.'
@@ -98,4 +110,9 @@ test('los 12 rangos, con el trato de cada persona', () => {
 	expect(de('masculino')[11]).toBe('Maestro cerrajero de Herrumbre');
 	expect(textos.rangoClasico(1, 'masculino')).toBe('Ratero de barrio');
 	expect(textos.rangoClasico(4)).toBe('Leyenda del hampa');
+	expect(textos.rangoCompleto({ rango: 11, estrellas: 0 })).toBe('Leyenda del hampa');
+	expect(textos.rangoCompleto({ rango: 12, estrellas: 1 })).toBe('Llave maestra de Herrumbre, con 1 estrella de oficio');
+	expect(textos.rangoCompleto({ rango: 12, estrellas: 3 }, 'masculino')).toBe(
+		'Maestro cerrajero de Herrumbre, con 3 estrellas de oficio'
+	);
 });

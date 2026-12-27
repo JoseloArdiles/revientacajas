@@ -18,11 +18,13 @@
 		oncompilar: () => void;
 		/** Qué hace Ctrl + Intro. */
 		alCompilar?: string;
+		/** Los archivos que ya vienen hechos: se pueden mirar, pero no hay que escribirlos. */
+		hechos?: readonly string[];
 		/** Los botones de la pantalla: van delante de los de siempre. */
 		botones: Snippet;
 	}
 
-	let { trabajo, que, oncompilar, alCompilar = 'compila', botones }: Props = $props();
+	let { trabajo, que, oncompilar, alCompilar = 'compila', hechos = [], botones }: Props = $props();
 
 	let restaurando = $state(false);
 
@@ -53,7 +55,9 @@
 					aria-pressed={i === trabajo.cual}
 					onclick={() => (trabajo.cual = i)}
 				>
-					<Icono nombre="archivo" />{ruta}
+					<Icono nombre={hechos.includes(ruta) ? 'exito' : 'archivo'} />{ruta}{#if hechos.includes(ruta)}
+						<span class="hecho">(ya hecho)</span>
+					{/if}
 				</button>
 			{/each}
 		</div>

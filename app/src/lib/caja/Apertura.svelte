@@ -20,6 +20,12 @@
 		/** Los nombres de las insignias nuevas. */
 		insignias?: string[];
 	}
+
+	/** Un pestillo de la cámara: lo que lleva grabado y el distrito que lo retiró. */
+	export interface Grabado {
+		texto: string;
+		distrito: string;
+	}
 </script>
 
 <script lang="ts">
@@ -35,6 +41,9 @@
 	// De la hucha y de la caja del distrito no hay render: en su lugar va `CajaDibujada`, que trae la puerta con
 	// su dial. Debajo de la caja está la cartela: las ruedas con su cerca, lo que abrió cada pestillo y el botín.
 	//
+	// La cámara del Banco Central es la puerta redonda de la portada. En su cartela están los quince pestillos con lo
+	// que llevan grabado, y cada placa se vuelve de latón cuando se retira el suyo.
+	//
 	// Al montarse (al entrar en la caja) prepara los fotogramas del modo que se ve. «Girar la manivela» sigue la
 	// partitura de `apertura.ts`; un clic, Espacio, Intro, Escape o cualquier tecla saltan al final (K59). Con
 	// movimiento «Reducidas», fundido de 200 ms al estado abierto; con «Mínimas», el estado abierto sin más
@@ -45,16 +54,15 @@
 	import { esmalteDe, puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Sello from '#lib/interfaz/Sello.svelte';
+	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
 	import * as textos from '#lib/textos.ts';
 	import {
 		cargarManifiesto,
 		COMPASES,
 		elegirEscala,
-		ENTRE_PESTILLOS,
 		liberar,
 		NOMBRES_DE_CAJA,
-		PARTITURAS,
-		PESTILLOS_DE_LA_PUERTA,
+		partituraDe,
 		pintar,
 		preparar,
 		reproducir,
@@ -82,6 +90,8 @@
 		ruedas?: number;
 		/** Lo que ha abierto cada pestillo de la puerta. Caben tres. */
 		conceptos?: string[];
+		/** Lo que llevan grabado los pestillos de la cámara, por orden. */
+		grabados?: Grabado[];
 		botin?: Botin;
 		escala?: Escala | 'auto';
 		formato?: Formato | 'auto';
@@ -104,6 +114,7 @@
 		tipo = 'caja-fuerte',
 		ruedas = 5,
 		conceptos = [],
+		grabados = [],
 		botin,
 		escala = 'auto',
 		formato = 'auto',
@@ -144,7 +155,7 @@
 	const vista = $derived<TipoDeCaja>(mandada && carga === 'error' ? 'distrito' : tipo);
 	const conRender = $derived(vista === 'caja-fuerte');
 	const estado = $derived(marcha !== 'quieta' ? marcha : conRender ? carga : 'lista');
-	const partitura = $derived(PARTITURAS[version]);
+	const partitura = $derived(partituraDe(vista, version));
 	/** ¿Ha entrado ya este compás? En la versión corta no están todos. */
 	const ha = (compas: Compas) =>
 		partitura.entra[compas] !== undefined && vaPor >= COMPASES.indexOf(compas);
@@ -153,6 +164,7 @@
 	const frontal = $derived(manifiesto?.recursos[FRONTAL]);
 	const apertura = $derived(manifiesto?.recursos[APERTURA]);
 	const tam = $derived.by<readonly [number, number]>(() => {
+		if (vista === 'camara') return [600, 600];
 		if (vista !== 'caja-fuerte') return [MEDIDAS[vista].ancho, MEDIDAS[vista].alto];
 		return apertura?.[escalaUsada === '2x' ? 'tam_2x' : 'tam_1x'] ?? [480, 600];
 	});
@@ -175,6 +187,8 @@
 	const junta = $derived.by(() => {
 		// En el render, medido sobre los fotogramas: a la altura de los tres agujeros del canto.
 		if (vista === 'caja-fuerte') return { x: 85, ancho: 4, alto: 4.2, alturas: [25.6, 45, 64] };
+		// Los de la cámara van en su puerta.
+		if (vista === 'camara') return undefined;
 		const { ancho, alto, hueco, puerta } = MEDIDAS[vista];
 		const [x, y, w, h] = hueco;
 		return {
@@ -405,7 +419,7 @@
 {/snippet}
 
 <div
-	class={['apertura', `modo-${modo}`, version, { 'de-golpe': deGolpe, crece: marcha !== 'quieta' }]}
+	class={['apertura', `modo-${modo}`, version, vista, { 'de-golpe': deGolpe, crece: marcha !== 'quieta' }]}
 	style:--dura-el-dial="{partitura.entra.cerca}ms"
 >
 	{#if version === 'completa'}
@@ -415,12 +429,27 @@
 	<div
 		class="caja"
 		role="img"
-		aria-label="{NOMBRES_DE_CAJA[vista]} de Ferrán y Cía., {estado === 'abierta' ? 'abierta' : 'cerrada'}"
+		aria-label="{NOMBRES_DE_CAJA[vista]}{vista === 'camara' ? '' : ' de Ferrán y Cía.'}, {estado === 'abierta' ? 'abierta' : 'cerrada'}"
 		data-estado={estado}
 		style:--proporcion={tam[0] / tam[1]}
 		style:--rendija="{vista === 'hucha' ? '68% 53%' : '76% 45%'}"
 	>
-		{#if vista !== 'caja-fuerte'}
+		{#if vista === 'camara'}
+			<div class={{ fundida: fundiendo && ha('puerta') }}>
+				<PuertaCamara
+					todos={ha('pestillos') ? 'retirado' : 'echado'}
+					abierta={ha('puerta')}
+					alCero={ha('dial')}
+					tarda={deGolpe || marcha === 'quieta'
+						? undefined
+						: {
+								dial: partitura.entra.cerca ?? 0,
+								entrePestillos: partitura.entrePestillos,
+								puerta: version === 'corta' ? 400 : 800
+							}}
+				/>
+			</div>
+		{:else if vista !== 'caja-fuerte'}
 			<CajaDibujada
 				tipo={vista}
 				grados={ha('puerta') ? GRADOS[version] : 0}
@@ -468,7 +497,7 @@
 			></canvas>
 		{/if}
 
-		{#if !lienzoVisible}
+		{#if !lienzoVisible && junta}
 			<div class="junta" class:retirados={ha('pestillos') || (version === 'corta' && ha('cerca'))} aria-hidden="true">
 				{#each junta.alturas as altura, i (i)}
 					<span
@@ -478,7 +507,7 @@
 						style:top="{altura}%"
 						style:width="{junta.ancho}%"
 						style:height="{junta.alto}%"
-						style:--espera="{version === 'corta' ? 0 : i * ENTRE_PESTILLOS}ms"
+						style:--espera="{i * partitura.entrePestillos}ms"
 					>
 						<i class="lengua"></i>
 					</span>
@@ -490,14 +519,24 @@
 	</div>
 
 	<div class="cartela" aria-hidden="true">
-		<div class="mecanismo" class:fuera={ha('botin') && botin}>
-			<div class="cristal-de-ruedas">
-				<Mecanismo ruedas={Array(ruedas).fill('Alineada')} cae={ha('cerca')} />
-			</div>
-			{#if version === 'completa' && conceptos.length > 0}
+		<div class="mecanismo" class:fuera={ha('botin') && botin && vista !== 'camara'}>
+			{#if vista !== 'camara'}
+				<div class="cristal-de-ruedas">
+					<Mecanismo ruedas={Array(ruedas).fill('Alineada')} cae={ha('cerca')} />
+				</div>
+			{/if}
+			{#if version === 'completa' && vista === 'camara'}
+				<ol>
+					{#each grabados as { texto, distrito }, i (i)}
+						<li class:retirado={ha('pestillos')} style:--espera="{i * partitura.entrePestillos}ms">
+							<b>{i + 1}</b><span>{texto}</span><small>{distrito}</small>
+						</li>
+					{/each}
+				</ol>
+			{:else if version === 'completa' && conceptos.length > 0}
 				<ul>
-					{#each conceptos.slice(0, PESTILLOS_DE_LA_PUERTA) as concepto, i (i)}
-						<li class:retirado={ha('pestillos')} style:--espera="{i * ENTRE_PESTILLOS}ms">
+					{#each conceptos.slice(0, partitura.cuantosPestillos) as concepto, i (i)}
+						<li class:retirado={ha('pestillos')} style:--espera="{i * partitura.entrePestillos}ms">
 							<span>{textos.sinMarcas(concepto)}</span>
 						</li>
 					{/each}
@@ -874,7 +913,7 @@
 		opacity: 0;
 		transition: opacity var(--dur-rapida) linear var(--espera);
 	}
-	li span {
+	li > * {
 		position: relative;
 	}
 	li.retirado {
@@ -882,6 +921,67 @@
 	}
 	li.retirado::before {
 		opacity: 1;
+	}
+	/* --- La cámara --------------------------------------------------------------------------------------- */
+	/* Los quince no se van al salir el botín: son todo lo que se ha hecho para llegar aquí. */
+	.fundida {
+		animation: entrar var(--dur-base) var(--curva-salida) both;
+	}
+	.camara .cartela {
+		gap: var(--esp-4);
+	}
+	.camara .cartela > * {
+		grid-area: auto;
+	}
+	ol {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+		gap: 4px 6px;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	ol li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5em;
+		padding: 3px 8px;
+		font-size: 0.8125rem;
+		text-align: left;
+	}
+	ol b {
+		flex: none;
+		min-width: 1.3em;
+	}
+	ol small {
+		display: none;
+		margin-left: auto;
+		font: 500 0.875rem / 1.35 var(--fuente-texto);
+	}
+	/* Con sitio, la puerta a un lado y al otro los quince, uno debajo de otro. Lo que cuenta es el hueco que deja quien la
+	   pone, que se llama `apertura`. */
+	@container apertura (min-width: 60rem) {
+		.camara.completa {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			align-items: center;
+			gap: var(--esp-6);
+			width: min(100%, 72rem);
+			margin-inline: auto;
+		}
+		.camara.completa .cartela {
+			max-width: 34rem;
+		}
+		.camara.completa ol {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.camara.completa ol li {
+			padding: 2px 12px;
+			font-size: 1.0625rem;
+		}
+		.camara.completa ol small {
+			display: block;
+		}
 	}
 	.botin {
 		display: flex;

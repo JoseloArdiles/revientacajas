@@ -291,6 +291,7 @@
 		<AlAbrirla
 			abriendo={control.fase === 'abriendo'}
 			eventos={golpe?.eventos}
+			espera={control.esperaALeerla}
 			alSaltar={() => control.saltarLaApertura()}
 		/>
 	{/if}

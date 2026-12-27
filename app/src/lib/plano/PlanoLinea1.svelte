@@ -39,19 +39,28 @@
 	const cajasDe = (parada: VistaParada) => vista.cajas.filter((c) => c.parada === parada.parada);
 	const abiertasDe = (parada: VistaParada) => cajasDe(parada).filter((c) => c.acceso === 'Abierta').length;
 
+	const empezada = (parada: VistaParada) =>
+		cajasDe(parada).some((c) => c.acceso === 'Abierta' || c.acceso === 'AMedias');
+
 	/** Cómo va una parada, en palabras. El dibujo del disco solo lo repite. */
 	function comoVa(parada: VistaParada): string {
 		const cajas = cajasDe(parada).length;
 		const abiertas = abiertasDe(parada);
 		switch (parada.estado) {
 			case 'terminada':
-				return `Terminada: ${abiertas} de ${textos.cuantos(cajas, 'caja', 'cajas')}`;
+				return `Terminada: ${abiertas} de ${textos.cuantasCajas(parada.parada, cajas)}`;
 			case 'convalidada':
 				return 'Convalidada: falta su caja del distrito';
 			case 'abierta':
+				// El proyecto final se puede dejar a medias y retomarlo otra noche.
+				if (parada.parada === 'banco' && empezada(parada)) {
+					return `En curso: ${abiertas} de ${textos.cuantasCajas('banco', cajas)}`;
+				}
 				return abiertas === 0 && parada.parada !== aqui
 					? 'Disponible'
-					: `${abiertas} de ${textos.cuantos(cajas, 'caja abierta', 'cajas abiertas')}`;
+					: parada.parada === 'banco'
+						? `${abiertas} de ${textos.cuantasCajas('banco', cajas)}`
+						: `${abiertas} de ${textos.cuantos(cajas, 'caja abierta', 'cajas abiertas')}`;
 			case 'bloqueada': {
 				if (parada.parada === 'banco') return 'Se abre con los 15 pestillos retirados';
 				const antes = vista.paradas[vista.paradas.indexOf(parada) - 1];

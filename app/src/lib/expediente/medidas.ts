@@ -1,7 +1,7 @@
 // Los números del expediente en palabras (P19, plan 4.9.4). Con menos de 10 casos no se dan porcentajes: «3 de 7»
 // dice lo mismo sin prometer más de lo que se sabe.
-import type { Cuenta, VistaDia, Zona } from '#lib/nucleo/motor.ts';
-import { cuantos } from '#lib/textos.ts';
+import type { Cuenta, Parada, VistaDia, Zona } from '#lib/nucleo/motor.ts';
+import { cuantasCajas, cuantos } from '#lib/textos.ts';
 
 const BASTANTES = 10;
 const PORCENTAJE = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 });
@@ -28,11 +28,20 @@ export const ZONAS: Record<Zona, string> = {
 	mas_exigentes: 'más exigentes'
 };
 
-/** Lo que se hizo un día, en frases sin el punto. `nombre`: cómo se llama la parada de una caja. */
-export function loDelDia(dia: VistaDia, nombre: (caja: string) => string): string[] {
-	const porParada = new Map<string, number>();
-	for (const caja of dia.cajas) porParada.set(nombre(caja), (porParada.get(nombre(caja)) ?? 0) + 1);
-	const frases = [...porParada].map(([parada, n]) => `${parada}: ${cuantos(n, 'caja', 'cajas')}`);
+/** La parada de una caja y cómo se llama. Una caja que ya no está no tiene parada. */
+export interface ParadaDeUnaCaja {
+	parada?: Parada;
+	nombre: string;
+}
+
+/** Lo que se hizo un día, en frases sin el punto. `paradaDe`: en qué parada está cada caja. */
+export function loDelDia(dia: VistaDia, paradaDe: (caja: string) => ParadaDeUnaCaja): string[] {
+	const porParada = new Map<string, { parada?: Parada; cuantas: number }>();
+	for (const caja of dia.cajas) {
+		const { parada, nombre } = paradaDe(caja);
+		porParada.set(nombre, { parada, cuantas: (porParada.get(nombre)?.cuantas ?? 0) + 1 });
+	}
+	const frases = [...porParada].map(([nombre, { parada, cuantas }]) => `${nombre}: ${cuantasCajas(parada, cuantas)}`);
 	if (dia.repasos > 0) {
 		const limpias = dia.llaves_desoxidadas;
 		frases.push(

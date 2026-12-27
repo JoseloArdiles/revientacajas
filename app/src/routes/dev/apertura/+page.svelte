@@ -1,18 +1,18 @@
 <script lang="ts">
-	// Banco de pruebas de la apertura: las tres cajas que se ven abrirse y sus dos versiones. Solo existe en
+	// Banco de pruebas de la apertura: las cajas que se ven abrirse y sus dos versiones. Solo existe en
 	// desarrollo (ver `+page.ts`).
 	//
 	// Sirve para que el usuario apruebe el aspecto en su pantalla, de noche y de día
 	// (docs/plan/spikes/s6-revision.md), y para las pruebas de Playwright
 	// (app/test/e2e/apertura.spec.ts). Parámetros de la dirección (todos opcionales):
-	// - `?caja=hucha`, `caja-fuerte` o `distrito`;
+	// - `?caja=hucha`, `caja-fuerte`, `distrito` o `camara`;
 	// - `?movimiento=completo`, `reducido` o `ninguno` (por defecto, el del ajuste, que sigue al sistema);
 	// - `?version=corta` (fotogramas 1 a 5) o `completa`;
 	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`.
 	import { page } from '$app/state';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
-	import Apertura, { type MedidaPreparar } from '#lib/caja/Apertura.svelte';
+	import Apertura, { type Grabado, type MedidaPreparar } from '#lib/caja/Apertura.svelte';
 	import {
 		cargarManifiesto,
 		NOMBRES_DE_CAJA,
@@ -20,11 +20,18 @@
 		type Reproduccion,
 		type TipoDeCaja
 	} from '#lib/caja/apertura.ts';
+	import { leerIndice } from '#lib/nucleo/indice.ts';
 
 	type Movimiento = 'sistema' | 'completo' | 'reducido' | 'ninguno';
 	const parametro = (nombre: string) => page.url.searchParams.get(nombre) ?? '';
 	const uno = <T extends string>(v: string, permitidos: readonly T[], defecto: T): T =>
 		(permitidos as readonly string[]).includes(v) ? (v as T) : defecto;
+
+	/** Los del juego. */
+	let grabados = $state.raw<Grabado[]>([]);
+	void leerIndice().then(({ distritos }) => {
+		grabados = distritos.flatMap(({ pestillo, nombre }) => (pestillo ? { texto: pestillo, distrito: nombre } : []));
+	}, console.error);
 
 	const CAJAS = Object.keys(NOMBRES_DE_CAJA) as TipoDeCaja[];
 	let caja = $state<TipoDeCaja>(uno(parametro('caja'), CAJAS, 'caja-fuerte'));
@@ -113,28 +120,31 @@
 		</label>
 	</form>
 
-	<div class="escena">
-		<Apertura
-			{modo}
-			movimiento={movimientoUsado}
-			version={version as 'completa' | 'corta'}
-			tipo={caja}
-			ruedas={caja === 'hucha' ? 3 : caja === 'distrito' ? 7 : 5}
-			conceptos={['Entregar la llave', 'La fotocopia', 'Se mira y no se toca']}
-			botin={{
-				monedas: 480,
-				pestillo: caja === 'distrito' ? { parada: 5, dorado: false } : undefined,
-				insignias: caja === 'distrito' ? ['Manos de seda'] : []
-			}}
-			escala={escala as 'auto' | '1x' | '2x'}
-			formato={formato as 'auto' | 'avif' | 'webp'}
-			{compararDial}
-			alPreparar={(m) => {
-				preparada = m;
-				reproduccion = null;
-			}}
-			alReproducir={(r) => (reproduccion = r)}
-		/>
+	<div class={['escena', { camara: caja === 'camara' }]}>
+		<div class="hueco">
+			<Apertura
+				{modo}
+				movimiento={movimientoUsado}
+				version={version as 'completa' | 'corta'}
+				tipo={caja}
+				ruedas={caja === 'hucha' ? 3 : caja === 'distrito' ? 7 : 5}
+				{grabados}
+				conceptos={['Entregar la llave', 'La fotocopia', 'Se mira y no se toca']}
+				botin={{
+					monedas: 480,
+					pestillo: caja === 'distrito' ? { parada: 5, dorado: false } : undefined,
+					insignias: caja === 'distrito' ? ['Manos de seda'] : []
+				}}
+				escala={escala as 'auto' | '1x' | '2x'}
+				formato={formato as 'auto' | 'avif' | 'webp'}
+				{compararDial}
+				alPreparar={(m) => {
+					preparada = m;
+					reproduccion = null;
+				}}
+				alReproducir={(r) => (reproduccion = r)}
+			/>
+		</div>
 
 		<section class="medidas" aria-labelledby="t-medidas">
 			<h2 id="t-medidas">Medidas en este navegador</h2>
@@ -254,6 +264,14 @@
 		grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
 		gap: var(--esp-6);
 		align-items: start;
+	}
+	.hueco {
+		container: apertura / inline-size;
+	}
+	/* La cámara lleva sus quince pestillos al lado: las medidas, debajo. */
+	.escena.camara {
+		grid-template-columns: minmax(0, 1fr);
+		--ancho-de-la-caja: 36rem;
 	}
 	@media (max-width: 900px) {
 		.escena {

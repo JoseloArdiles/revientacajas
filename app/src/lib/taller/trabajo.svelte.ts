@@ -57,7 +57,7 @@ export class Trabajo {
 	/** Lo que se dejó escrito la última vez, si hay algo. */
 	async abrir(): Promise<void> {
 		try {
-			const guardados = await leerTrabajo(this.id);
+			const guardados = await this.guardados();
 			if (guardados) this.poner(guardados);
 		} catch (e) {
 			this.problema = mensaje(e);
@@ -98,6 +98,14 @@ export class Trabajo {
 		}
 	}
 
+	/** Cambia unos archivos por otros con la misma ruta: las piezas de las fases de antes. */
+	async cambiarPiezas(piezas: readonly Archivo[], aviso: string): Promise<void> {
+		this.poner(this.archivos.map((a) => piezas.find((p) => p.ruta === a.ruta) ?? a));
+		this.aviso = aviso;
+		await this.guardar();
+		void this.comprobar();
+	}
+
 	/** «Abrir en mi editor». */
 	async abrirFuera(): Promise<void> {
 		this.problema = '';
@@ -118,7 +126,7 @@ export class Trabajo {
 		// Lo que se acaba de teclear aquí es más nuevo que lo que hay en el disco.
 		if (!this.fuera || this.paraGuardar) return;
 		try {
-			const guardados = await leerTrabajo(this.id);
+			const guardados = await this.guardados();
 			if (!guardados || iguales(guardados, this.archivos)) return;
 			this.poner(guardados);
 			this.aviso = 'Aquí está lo que has cambiado en tu editor.';
@@ -146,6 +154,19 @@ export class Trabajo {
 	soltar(): void {
 		clearTimeout(this.paraComprobar);
 		if (this.paraGuardar) void this.guardar();
+	}
+
+	/**
+	 * Lo que hay en la carpeta, en el orden de siempre: el disco lo da por orden alfabético. Los que ha añadido quien juega,
+	 * al final.
+	 */
+	private async guardados(): Promise<Archivo[] | null> {
+		const puesto = ({ ruta }: Archivo) => {
+			const suyo = this.original.findIndex((a) => a.ruta === ruta);
+			return suyo < 0 ? this.original.length : suyo;
+		};
+		const guardados = await leerTrabajo(this.id);
+		return guardados && guardados.toSorted((a, b) => puesto(a) - puesto(b));
 	}
 
 	private poner(archivos: readonly Archivo[]) {
@@ -178,4 +199,5 @@ export class Trabajo {
 }
 
 const iguales = (unos: readonly Archivo[], otros: readonly Archivo[]): boolean =>
-	unos.length === otros.length && unos.every((a, i) => a.codigo === otros[i]?.codigo);
+	unos.length === otros.length &&
+	unos.every((a, i) => a.ruta === otros[i]?.ruta && a.codigo === otros[i]?.codigo);

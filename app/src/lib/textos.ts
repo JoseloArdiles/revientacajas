@@ -8,10 +8,12 @@
 import type {
 	Asunto,
 	ClaseCaja,
+	Parada,
 	Perfil,
 	Talla,
 	Veredicto,
 	VistaCaja,
+	VistaPartida,
 	VistaPregunta
 } from '#lib/nucleo/motor.ts';
 
@@ -67,6 +69,19 @@ export const ruedas = (n: number): string => cuantos(n, 'rueda', 'ruedas');
 export const intentos = (n: number): string => cuantos(n, 'intento', 'intentos');
 export const insignias = (n: number): string => cuantos(n, 'insignia', 'insignias');
 export const llaves = (n: number): string => cuantos(n, 'llave', 'llaves');
+
+// --- La portada -------------------------------------------------------------------------------------
+
+/** «3 llaves piden repaso. Unos 4 minutos.» */
+export const loDelRepaso = (hoy: Pick<VistaPartida['hoy'], 'llaves_por_repasar' | 'minutos_del_repaso'>): string =>
+	`${llaves(hoy.llaves_por_repasar)} ${hoy.llaves_por_repasar === 1 ? 'pide' : 'piden'} repaso. Unos ${cuantos(
+		hoy.minutos_del_repaso,
+		'minuto',
+		'minutos'
+	)}.`;
+export const PUESTA_AL_DIA = 'Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.';
+export const GOLPE_DEL_DIA = '5 ruedas mezcladas, unos 8 minutos.';
+export const TALLER = 'Para escribir y compilar código de verdad.';
 
 // --- La caja ----------------------------------------------------------------------------------------
 
@@ -183,6 +198,12 @@ export function rango(cual: number, trato: Trato = 'neutro'): string {
 	return typeof nombre === 'string' ? nombre : nombre[trato];
 }
 
+/** El rango con sus estrellas de oficio, que solo se consiguen después del último. */
+export function rangoCompleto({ rango: cual, estrellas }: Pick<VistaPartida['oficio'], 'rango' | 'estrellas'>, trato?: Trato): string {
+	const nombre = rango(cual, trato);
+	return estrellas > 0 ? `${nombre}, con ${cuantos(estrellas, 'estrella', 'estrellas')} de oficio` : nombre;
+}
+
 /** Los 4 rangos de la máquina del Tuerto son los del juego de terminal, que también están entre los 12. */
 export const rangoClasico = (cual: number, trato: Trato = 'neutro'): string =>
 	rango([3, 4, 8, 11][cual - 1] ?? 0, trato);
@@ -198,12 +219,30 @@ const CLASES: Record<ClaseCaja, string> = {
 	Distrito: 'Caja del distrito'
 };
 
-/** «Caja fuerte 2 de 4»: la clase de caja, con cuál es de las de su parada. */
-export const cualCaja = ({ clase, contador }: Pick<VistaCaja, 'clase' | 'contador'>): string =>
-	contador ? `${CLASES[clase]} ${contador.numero} de ${contador.total}` : CLASES[clase];
+/** «Caja fuerte 2 de 4»: la clase de caja, con cuál es de las de su parada. En el Banco Central, «Fase 2 de 6». */
+export function cualCaja({ parada, clase, contador }: Pick<VistaCaja, 'parada' | 'clase' | 'contador'>): string {
+	const nombre = parada === 'banco' ? 'Fase' : CLASES[clase];
+	return contador ? `${nombre} ${contador.numero} de ${contador.total}` : nombre;
+}
 
-/** «Caja fuerte 2 de 4: La aduana del muelle» (canon K92). */
+/** «Caja fuerte 2 de 4: La aduana del muelle» (canon K92), «Fase 2 de 6: Las pistas». */
 export const nombreDeCaja = (caja: VistaCaja): string => `${cualCaja(caja)}: ${caja.nombre}`;
+
+/** «4 cajas». En el Banco Central no hay cajas, sino las fases del proyecto final: «6 fases». */
+export const cuantasCajas = (parada: Parada | undefined, n: number): string =>
+	parada === 'banco' ? cuantos(n, 'fase', 'fases') : cuantos(n, 'caja', 'cajas');
+
+/** Lo que va al lado del nombre de un distrito: «Prólogo», «Parada 5». El Banco Central no tiene número. */
+export const detalleDeParada = (parada: Parada): string =>
+	parada === 0 ? 'Prólogo' : parada === 'banco' ? 'El golpe del siglo' : `Parada ${parada}`;
+
+/** Los distritos que aún tienen echado su pestillo. Una parada convalidada no lo retira. */
+export const sinRetirar = ({ paradas }: Pick<VistaPartida, 'paradas'>) =>
+	paradas.filter((p) => p.pestillo === 'echado');
+
+/** «Se abre cuando la puerta no tenga ningún pestillo: te quedan 3». */
+export const comoSeAbreElBanco = (quedan: number): string =>
+	`Se abre cuando la puerta no tenga ningún pestillo: ${PLURALES.select(quedan) === 'one' ? 'te queda' : 'te quedan'} ${quedan}`;
 
 /** Las dos salas del Archivo Municipal, el único distrito que tiene (canon K21). */
 const SALAS: Record<string, string> = { p06a: 'Ventanillas de consulta', p06b: 'Sala de recortes' };

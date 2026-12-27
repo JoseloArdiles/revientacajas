@@ -10,7 +10,7 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
 	import PlanoLinea1 from '#lib/plano/PlanoLinea1.svelte';
-	import { dondeSeguir } from '#lib/rutas.ts';
+	import { dondeSeguir, finalSuperado } from '#lib/rutas.ts';
 
 	const vista = $derived(juego.vista);
 	/** Solo se descarga si esta compilación trae los datos de uso (`PUBLIC_DATOS_USO`). */
@@ -51,7 +51,9 @@
 				</p>
 			{:else if vista.cajas.some((c) => c.acceso === 'Abierta')}
 				<p>
-					Aquí termina la primera noche. Puedes repetir cualquier caja abierta mientras llega el tranvía.
+					{finalSuperado(vista)
+						? 'Noches libres. El golpe del siglo está hecho: puedes repetir cualquier caja.'
+						: 'Aquí termina la primera noche. Puedes repetir cualquier caja abierta mientras llega el tranvía.'}
 				</p>
 			{/if}
 		</div>

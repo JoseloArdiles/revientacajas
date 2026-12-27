@@ -35,7 +35,7 @@
 
 {#if ganado && oficio}
 	<p>
-		Oficio: +{textos.numero(ganado)}. {textos.rango(oficio.rango, trato)}{#if oficio.hasta !== null}: faltan {textos.numero(oficio.hasta - oficio.puntos)} para
+		Oficio: +{textos.numero(ganado)}. {textos.rangoCompleto(oficio, trato)}{#if oficio.hasta !== null}: faltan {textos.numero(oficio.hasta - oficio.puntos)} para
 			{textos.rango(oficio.rango + 1, trato)}{/if}.
 	</p>
 {/if}

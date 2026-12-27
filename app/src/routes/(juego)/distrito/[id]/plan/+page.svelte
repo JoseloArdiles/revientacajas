@@ -166,7 +166,8 @@
 			<span>Página {cual} de {total}</span>
 			{#if ultima}
 				<a class="boton boton--principal" href={adonde}>
-					{caja && caja.acceso === 'AMedias' ? 'Seguir en la caja' : 'Empezar la primera caja'}
+					{caja?.acceso === 'AMedias' ? 'Seguir en' : 'Empezar'}
+					{data.parada === 'banco' ? 'la primera fase' : caja?.acceso === 'AMedias' ? 'la caja' : 'la primera caja'}
 				</a>
 			{:else}
 				<button class="boton boton--principal" onclick={() => void ir(cual + 1)}>

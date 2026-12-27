@@ -220,12 +220,16 @@ export function reproducir(
 // ----------------------------------------------------------------------------------------------------
 
 /**
- * Las tres que se ven abrirse. De la caja fuerte hay render; la hucha y la caja del distrito se dibujan
- * (`CajaDibujada.svelte`) hasta que lo haya.
+ * Las que se ven abrirse. De la caja fuerte hay render; la hucha y la caja del distrito se dibujan
+ * (`CajaDibujada.svelte`) hasta que lo haya. La cámara del Banco Central es la puerta redonda de la portada
+ * (`PuertaCamara.svelte`).
  */
-export type TipoDeCaja = 'hucha' | 'caja-fuerte' | 'distrito';
+export type TipoDeCaja = 'hucha' | 'caja-fuerte' | 'distrito' | 'camara';
 
-/** La que toca a cada clase de caja del juego. En el golpe del día no hay ninguna: se abre una caja fuerte. */
+/**
+ * La que toca a cada clase de caja del juego. En el golpe del día no hay ninguna: se abre una caja fuerte. La cámara no
+ * es de ninguna clase: se abre con la última de las fases que le hacen falta, y lo dice el evento.
+ */
 export function tipoDeCaja(clase: ClaseCaja | undefined): TipoDeCaja {
 	if (clase === 'Taquilla' || clase === 'Hucha') return 'hucha';
 	return clase === 'Distrito' ? 'distrito' : 'caja-fuerte';
@@ -234,7 +238,8 @@ export function tipoDeCaja(clase: ClaseCaja | undefined): TipoDeCaja {
 export const NOMBRES_DE_CAJA: Record<TipoDeCaja, string> = {
 	hucha: 'La hucha',
 	'caja-fuerte': 'La caja fuerte',
-	distrito: 'La caja del distrito'
+	distrito: 'La caja del distrito',
+	camara: 'La cámara del Banco Central'
 };
 
 // ----------------------------------------------------------------------------------------------------
@@ -259,6 +264,9 @@ export interface Partitura {
 	/** Los fotogramas de la puerta de la caja fuerte, y a cuántos por segundo se pintan. */
 	fotogramas: number;
 	fps: number;
+	/** Los pestillos de la puerta y lo que tarda en retirarse uno detrás de otro, en milisegundos. */
+	cuantosPestillos: number;
+	entrePestillos: number;
 }
 
 export const PARTITURAS: Record<Version, Partitura> = {
@@ -266,16 +274,47 @@ export const PARTITURAS: Record<Version, Partitura> = {
 		entra: { dial: 0, cerca: 400, pestillos: 700, puerta: 1300, sello: 1900, botin: 2100 },
 		dura: 2600,
 		fotogramas: 24,
-		fps: 30
+		fps: 30,
+		cuantosPestillos: 3,
+		entrePestillos: 120
 	},
 	// Hasta que tenga su propia secuencia, usa los fotogramas 1 a 5 de la completa, que apenas entreabren la
 	// puerta. Van más despacio que en ella para que ese poco se vea: ocupan los 400 ms que quedan.
-	corta: { entra: { dial: 0, cerca: 250, puerta: 400 }, dura: 800, fotogramas: 5, fps: 12 }
+	corta: {
+		entra: { dial: 0, cerca: 250, puerta: 400 },
+		dura: 800,
+		fotogramas: 5,
+		fps: 12,
+		cuantosPestillos: 3,
+		entrePestillos: 0
+	}
 };
 
-/** Los pestillos de la puerta y lo que tarda en retirarse uno detrás de otro, en milisegundos. */
-export const PESTILLOS_DE_LA_PUERTA = 3;
-export const ENTRE_PESTILLOS = 120;
+/**
+ * La cámara tiene quince pestillos, uno por cada parada de la línea, y en ellos está todo lo que se ha hecho: se llevan
+ * casi un segundo. Dura lo mismo que las demás, así que el dial va más deprisa y no hay sello.
+ */
+const DE_LA_CAMARA: Record<Version, Partitura> = {
+	completa: {
+		entra: { dial: 0, cerca: 300, pestillos: 400, puerta: 1400, botin: 2100 },
+		dura: 2600,
+		fotogramas: 0,
+		fps: 30,
+		cuantosPestillos: 15,
+		entrePestillos: 60
+	},
+	corta: {
+		entra: { dial: 0, cerca: 250, pestillos: 250, puerta: 400 },
+		dura: 800,
+		fotogramas: 0,
+		fps: 30,
+		cuantosPestillos: 15,
+		entrePestillos: 5
+	}
+};
+
+export const partituraDe = (tipo: TipoDeCaja, version: Version): Partitura =>
+	(tipo === 'camara' ? DE_LA_CAMARA : PARTITURAS)[version];
 
 /**
  * Sigue una partitura: avisa al entrar cada compás y, al acabar, cumple `terminada` (`true` si se ha saltado).

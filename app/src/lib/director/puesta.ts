@@ -239,9 +239,12 @@ const TOMAS: { [T in Evento['tipo']]: (evento: De<T>, golpe: Golpe) => Toma | nu
 	AjusteCerraduras: () => null,
 
 	// --- Abrir una caja ------------------------------------------------------------------------------
-	CajaAbierta: (evento, g) => (evento === g.apertura ? abrir(evento, g, 'Caja abierta') : {}),
+	CajaAbierta: (evento, g) =>
+		evento === g.apertura ? abrir(evento, g, enElBanco(g) ? 'Fase terminada' : 'Caja abierta') : {},
 	CajaDistritoAbierta: (evento, g) =>
-		evento === g.apertura ? abrir(evento, g, 'Caja del distrito abierta') : {},
+		evento === g.apertura
+			? abrir(evento, g, evento.parada === 'banco' ? 'Última fase terminada' : 'Caja del distrito abierta')
+			: {},
 	CamaraAbierta: (evento, g) =>
 		evento === g.apertura ? abrir(evento, g, 'Cámara del Banco Central abierta') : {},
 	// Se retira dentro de la apertura completa.
@@ -376,6 +379,20 @@ const SECUENCIA_COMPLETA: SonidoDelPaso[] = [
 	{ id: 'sello_conforme', en: 1900 },
 	{ id: 'monedas', en: 2100 }
 ];
+/**
+ * La de la cámara del Banco Central: quince pestillos en vez de tres, uno cada 60 ms, y la puerta redonda. El dial va más
+ * deprisa y no hay sello, para que dure lo mismo.
+ */
+const SECUENCIA_DE_LA_CAMARA: SonidoDelPaso[] = [
+	{ id: 'dial_trinquete', en: 0 },
+	{ id: 'dial_trinquete', en: 100 },
+	{ id: 'dial_trinquete', en: 200 },
+	{ id: 'cerca_cae', en: 300, siempre: true },
+	...Array.from({ length: 15 }, (_, i) => ({ id: 'pestillo' as const, en: 400 + i * 60 })),
+	{ id: 'puerta_abre', en: 1400 },
+	{ id: 'luz_dentro', en: 1400 },
+	{ id: 'monedas', en: 2100 }
+];
 /** La corta: el dial al cero, el «clac» y la puerta entreabierta. */
 const SECUENCIA_CORTA: SonidoDelPaso[] = [
 	{ id: 'cerca_cae', en: 250, siempre: true },
@@ -392,10 +409,25 @@ function queApertura({ tipo }: Evento, { ajusteApertura }: Golpe) {
 	return grande && ajusteApertura !== 'corta' ? 'aperturaCompleta' : 'aperturaCorta';
 }
 
+/**
+ * La cámara del Banco Central, sin animación, es una puerta ya abierta con quince nombres: hay que leerlos, así que se
+ * queda en la pantalla hasta que se pide seguir.
+ */
+export const hayQueLeerLaPuerta = (de: {
+	eventos: readonly Evento[];
+	movimiento: LoQueHaPasado['movimiento'];
+	ajusteApertura?: LoQueHaPasado['ajusteApertura'];
+}): boolean =>
+	de.movimiento !== 'completo' &&
+	(de.ajusteApertura ?? 'completa') === 'completa' &&
+	de.eventos.some((e) => e.tipo === 'CamaraAbierta');
+
 function abrir(evento: Evento, g: Golpe, anuncio: string): Toma {
 	const cual = queApertura(evento, g);
-	const clase = g.despues.en_juego?.caja?.clase;
-	const secuencia = cual === 'aperturaCompleta' ? SECUENCIA_COMPLETA : SECUENCIA_CORTA;
+	// La fase con la que se abre la cámara se puede haber escrito en el taller: entonces no hay ninguna caja delante.
+	const clase = evento.tipo === 'CamaraAbierta' ? 'Sala' : g.despues.en_juego?.caja?.clase;
+	const entera = evento.tipo === 'CamaraAbierta' ? SECUENCIA_DE_LA_CAMARA : SECUENCIA_COMPLETA;
+	const secuencia = cual === 'aperturaCompleta' ? entera : SECUENCIA_CORTA;
 	const conPuerta = secuencia.map((s) =>
 		s.id === 'puerta_abre' && clase ? { ...s, cual: PUERTAS.indexOf(clase) } : s
 	);
@@ -407,6 +439,9 @@ function abrir(evento: Evento, g: Golpe, anuncio: string): Toma {
 		anuncio
 	};
 }
+
+/** En el Banco Central no hay cajas: son las fases del proyecto final. */
+const enElBanco = ({ despues }: Golpe) => despues.en_juego?.caja?.parada === 'banco';
 
 const laRonda = ({ antes, despues }: LoQueHaPasado) =>
 	despues.en_juego?.ronda ?? antes.en_juego?.ronda;

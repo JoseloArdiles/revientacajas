@@ -395,6 +395,24 @@ test.describe('lo que se deduce', () => {
 		]);
 		expect(anuncios(pasos)[1]).toBe('Cámara del Banco Central abierta. Botín: 625 monedas.');
 		expect(duraciones(pasos).filter((d) => d === 2600)).toHaveLength(1);
+		const abre = pasos.find((p) => p.espera)!;
+		expect(abre.sonidos.filter((s) => s.id === 'pestillo')).toHaveLength(15);
+		expect(abre.sonidos.every((s) => s.en < abre.duracion)).toBe(true);
+	});
+
+	test('en el Banco no se abren cajas: se terminan fases', () => {
+		const enElBanco = (clase: ClaseCaja) => {
+			const v = vista({ clase });
+			v.en_juego!.caja!.parada = 'banco';
+			return { despues: v };
+		};
+		const fase = poner([RUEDA, { tipo: 'CajaAbierta', caja: 'x' }], enElBanco('Sala'));
+		expect(anuncios(fase).at(-1)).toBe('Fase terminada.');
+		const ultima = poner(
+			[RUEDA, { tipo: 'CajaDistritoAbierta', parada: 'banco' }, { tipo: 'FinalSuperado' }],
+			enElBanco('Distrito')
+		);
+		expect(anuncios(ultima).at(-1)).toBe('Última fase terminada. Reto final superado.');
 	});
 
 	test('las rondas: solo el golpe del día acaba abriendo una caja', () => {

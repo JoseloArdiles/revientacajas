@@ -79,7 +79,9 @@ test('el diario cuenta el día en frases', () => {
 		botin_gastado: 0,
 		oficio: 5
 	};
-	expect(loDelDia(dia, (caja) => (caja === 'c' ? 'El Puerto' : 'Cocheras'))).toEqual([
+	const donde = (caja: string) =>
+		caja === 'c' ? { parada: 5, nombre: 'El Puerto' } : { parada: 4, nombre: 'Cocheras' };
+	expect(loDelDia(dia, donde)).toEqual([
 		'Cocheras: 2 cajas',
 		'El Puerto: 1 caja',
 		'Repaso: 2 llaves desoxidadas',
@@ -87,7 +89,9 @@ test('el diario cuenta el día en frases', () => {
 		'Llaves talladas: 3'
 	]);
 	const suelto = { ...dia, cajas: [], repasos: 0, golpe_del_dia: false, llaves_talladas: 0 };
-	expect(loDelDia(suelto, String)).toEqual(['6 ruedas, sin terminar ninguna caja']);
+	expect(loDelDia(suelto, donde)).toEqual(['6 ruedas, sin terminar ninguna caja']);
+	const banco = () => ({ parada: 'banco' as const, nombre: 'Banco Central' });
+	expect(loDelDia({ ...suelto, cajas: ['a', 'b'] }, banco)).toEqual(['Banco Central: 2 fases']);
 });
 
 test('una insignia secreta no dice nada de sí misma', () => {

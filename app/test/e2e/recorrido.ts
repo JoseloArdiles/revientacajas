@@ -68,7 +68,7 @@ export async function leerElPlan(jugador: Jugador, como: Como, paginas: number, 
 		if (pagina < paginas) await page.getByRole('button', { name: 'Siguiente' }).click();
 	}
 	expect(preguntas).toBe(conPreguntas);
-	await page.getByRole('link', { name: 'Empezar la primera caja' }).click();
+	await page.getByRole('link', { name: /^Empezar la primera (caja|fase)$/ }).click();
 }
 
 /** Juega una caja de ruedas hasta su resumen: fallando cada reto una vez, son hasta 4 turnos por rueda. Devuelve los que han salido. */

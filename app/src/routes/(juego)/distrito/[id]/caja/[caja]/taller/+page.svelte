@@ -1,9 +1,11 @@
 <script lang="ts">
 	// La caja del distrito, escrita de verdad (T13, plan 4.6.4): se escribe el código, el taller lo compila con el
 	// Rust del equipo y lo pone a prueba. Ni los errores ni las pruebas que fallan encienden alarmas.
-	import { untrack } from 'svelte';
+	//
+	// En el Banco Central es una fase del proyecto final: usa los archivos que quien juega escribió en las de antes, la
+	// última es un atraco entero contra la cerradura del Jefe y, al superarla, el proyecto se puede medir.
+	import { tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import SalidaTerminal from '#lib/cerradura/SalidaTerminal.svelte';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
@@ -11,7 +13,7 @@
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
-	import type { Parada } from '#lib/nucleo/motor.ts';
+	import type { Evento, Parada, Rubrica as UnaRubrica, VistaPartida } from '#lib/nucleo/motor.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
 	import {
 		cajaDeLaRuta,
@@ -21,20 +23,30 @@
 		rutaDeRueda
 	} from '#lib/rutas.ts';
 	import {
+		leerTrabajo,
+		medirProyecto,
 		probarReto,
 		retoDelTaller,
+		type Archivo,
 		type Avance,
+		type Diagnostico,
+		type InformeProyecto,
 		type InformeReto,
 		type VistaRetoTaller
 	} from '#lib/taller.ts';
+	import AbrirCamara from '#lib/taller/AbrirCamara.svelte';
+	import Atraco from '#lib/taller/Atraco.svelte';
 	import Banco from '#lib/taller/Banco.svelte';
+	import Casos from '#lib/taller/Casos.svelte';
 	import { encargoDe, type Encargo } from '#lib/taller/encargo.ts';
 	import Errores from '#lib/taller/Errores.svelte';
 	import { mensaje, taller } from '#lib/taller/estado.svelte.ts';
 	import Indicador from '#lib/taller/Indicador.svelte';
 	import Marcha from '#lib/taller/Marcha.svelte';
+	import { conPiezas, estanPuestas, fasesEscritas, piezasPropias } from '#lib/taller/piezas.ts';
 	import Pruebas from '#lib/taller/Pruebas.svelte';
-	import { resumenDelReto } from '#lib/taller/textos.ts';
+	import Rubrica from '#lib/taller/Rubrica.svelte';
+	import { resumenDelReto, resumenDeMedir } from '#lib/taller/textos.ts';
 	import { Trabajo } from '#lib/taller/trabajo.svelte.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -57,15 +69,53 @@
 	let reto = $state.raw<VistaRetoTaller>();
 	let trabajo = $state.raw<Trabajo>();
 	let informe = $state.raw<InformeReto>();
+	/** Por dónde va lo que se está haciendo, y en qué ha quedado lo último: probar el código o medir el proyecto. */
 	let avance = $state<string>();
+	let resumen = $state<{ frase: string; bien: boolean }>();
+	/** Los errores de lo último que se ha compilado. */
+	let diagnosticos = $state.raw<readonly Diagnostico[]>([]);
+	let medido = $state.raw<{ rubrica: UnaRubrica; informe: InformeProyecto }>();
+	/** La cámara, mientras se abre. */
+	let camara = $state.raw<{ eventos: readonly Evento[]; vista: VistaPartida }>();
+	/** Los archivos que quien juega escribió en las fases de antes, para esta. */
+	let propias = $state.raw<readonly Archivo[]>([]);
 	let error = $state('');
 	/** Cuántas pistas se han pedido. */
 	let pistas = $state(0);
+	let premio = $state<HTMLElement>();
 
 	const total = $derived((reto?.visibles.length ?? 0) + (reto?.ocultas ?? 0));
+	const esFase = $derived(data.parada === 'banco');
+	/** Los mismos archivos que `propias`, como los hizo el Jefe. */
+	const delJefe = $derived(reto?.archivos.filter((a) => propias.some((p) => p.ruta === a.ruta)) ?? []);
+	const estanLasPropias = $derived(estanPuestas(trabajo?.archivos ?? [], propias));
+	const estanLasDelJefe = $derived(estanPuestas(trabajo?.archivos ?? [], delJefe));
+	/** Se puede medir desde que se supera la última fase, también otro día. */
+	const seMide = $derived(
+		reto?.forma === 'cerradura' && (informe?.superado || (vista && fasesEscritas(juego.motor.exportar()).includes(reto.id)))
+	);
+
+	/** Las piezas de las fases de antes que se han escrito y superado en el taller. */
+	async function traerPiezas(para: VistaRetoTaller): Promise<Archivo[]> {
+		const fases = vista?.cajas.filter((c) => c.parada === 'banco').map((c) => c.id) ?? [];
+		if (!caja || !esFase) return [];
+		const escritas = fasesEscritas(juego.motor.exportar());
+		const antes = fases.slice(0, fases.indexOf(caja.id)).filter((id) => escritas.includes(id));
+		// Si una no se puede leer, esta fase se puede hacer igual: usa la del Jefe.
+		const suyas = antes.map(async (id) => ({
+			reto: await retoDelTaller(id),
+			trabajo: await leerTrabajo(id).catch(() => null)
+		}));
+		return piezasPropias(para, await Promise.all(suyas));
+	}
 
 	async function entrar() {
 		error = '';
+		informe = undefined;
+		resumen = undefined;
+		medido = undefined;
+		diagnosticos = [];
+		pistas = 0;
 		if (!caja || caja.acceso === 'Bloqueada') {
 			await goto(`${rutaDeParada(data.parada)}?aviso=bloqueada`, { replace: true });
 			return;
@@ -78,11 +128,18 @@
 		}
 		try {
 			encargo = encargoDe(cual);
-			reto = await retoDelTaller(cual);
-			const nuevo = new Trabajo(cual, reto.archivos, cual);
+			const nuevo = await retoDelTaller(cual);
+			propias = await traerPiezas(nuevo);
+			const suyo = new Trabajo(cual, conPiezas(nuevo.archivos, propias), cual);
 			await taller.preparado();
-			await nuevo.abrir();
-			trabajo = nuevo;
+			await suyo.abrir();
+			// Se empieza por lo que hay que escribir, no por lo que ya viene hecho.
+			suyo.cual = Math.max(
+				0,
+				suyo.archivos.findIndex((a) => !nuevo.hechos.includes(a.ruta))
+			);
+			reto = nuevo;
+			trabajo = suyo;
 		} catch (e) {
 			error = mensaje(e);
 		}
@@ -95,12 +152,15 @@
 	function contar(a: Avance) {
 		if (a.tipo === 'Compilando') avance = undefined;
 		else if (a.tipo === 'Probando') avance = `Prueba ${a.numero} de ${a.total}…`;
+		else if (a.tipo === 'Chapuza') avance = `Tus pruebas, con la chapuza ${a.numero} de ${a.total}…`;
 	}
 
 	async function probar() {
 		if (!trabajo || !reto || !caja || !taller.listo || taller.trabajando) return;
 		const { id } = reto;
 		informe = undefined;
+		resumen = undefined;
+		diagnosticos = [];
 		avance = undefined;
 		const nuevo = await trabajo.probar(
 			(archivos) => probarReto(id, archivos, contar),
@@ -108,11 +168,38 @@
 		);
 		informe = nuevo;
 		if (!nuevo) return;
+		diagnosticos = nuevo.diagnosticos;
+		resumen = { frase: resumenDelReto(nuevo), bien: nuevo.superado };
 		const eventos = await taller.registrar(nuevo.apunte);
 		if (!nuevo.superado) return;
 		sonido.tocar('sello_conforme');
 		const cobrado = eventos.find((e) => e.tipo === 'BotinCobrado');
 		taller.escrita = { caja: caja.id, monedas: cobrado?.monedas ?? 0 };
+		if (vista && eventos.some((e) => e.tipo === 'CamaraAbierta')) camara = { eventos, vista };
+	}
+
+	async function trasLaCamara() {
+		camara = undefined;
+		await tick();
+		premio?.focus();
+	}
+
+	async function medir() {
+		if (!trabajo || !reto || !taller.listo || taller.trabajando) return;
+		const { id } = reto;
+		resumen = undefined;
+		diagnosticos = [];
+		avance = 'El Escribano está midiendo tu proyecto…';
+		const nuevo = await trabajo.probar(
+			(archivos) => medirProyecto(id, archivos, (a) => a.tipo !== 'Compilando' && contar(a)),
+			(i) => i.diagnosticos
+		);
+		if (!nuevo) return;
+		const eventos = await taller.registrar(nuevo.apunte);
+		const rubrica = eventos.find((e) => e.tipo === 'RubricaLista')?.rubrica;
+		if (rubrica) medido = { rubrica, informe: nuevo };
+		diagnosticos = nuevo.diagnosticos;
+		resumen = { frase: resumenDeMedir(nuevo, rubrica), bien: rubrica?.orfebre ?? false };
 	}
 </script>
 
@@ -120,14 +207,14 @@
 	<title>{encargo ? `${textos.sinMarcas(encargo.titulo)}. ` : ''}{parada?.nombre ?? ''}. Revientacajas</title>
 </svelte:head>
 
-<Barra titulo={parada?.nombre ?? ''} detalle="Caja del distrito, escrita en el taller" monedas={vista?.monedas}>
+<Barra titulo={parada?.nombre ?? ''} detalle={caja ? `${textos.cualCaja(caja)}, escrita en el taller` : 'Escrita en el taller'} monedas={vista?.monedas}>
 	<Indicador />
 	<a class="boton boton--secundario" href={rutaDeParada(data.parada)}><Icono nombre="atras" />Salir</a>
 </Barra>
 
 <main id="contenido">
 	{#if error}
-		<Problema titulo="No se ha podido abrir esta caja en el taller">
+		<Problema titulo="No se ha podido abrir esta {esFase ? 'fase' : 'caja'} en el taller">
 			<p>{error}</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={() => void entrar()}>Volver a intentarlo</button>
@@ -148,22 +235,39 @@
 					{#if reto.ocultas > 0}
 						<p class="tenue">Las pruebas tienen más casos que estos: son {total} en total.</p>
 					{/if}
-					<ul>
-						{#each reto.visibles as { nombre, codigo, programa }, i (i)}
-							<li>
-								<Texto texto={nombre} />
-								{#if codigo}<code class="llamada" translate="no">{codigo.trim()}</code>{/if}
-								{#if programa?.entrada}
-									<span class="tenue">Se teclea:</span>
-									<SalidaTerminal salida={{ texto: programa.entrada, panico: false }} />
-								{/if}
-								{#if programa?.salida}
-									<span class="tenue">Tiene que salir:</span>
-									<SalidaTerminal salida={{ texto: programa.salida, panico: false }} />
-								{/if}
-							</li>
-						{/each}
-					</ul>
+					<Casos casos={reto.visibles} />
+				{/if}
+
+				{#if propias.length > 0}
+					<h3>Lo que ya tienes hecho</h3>
+					<p>
+						{#if estanLasPropias}
+							Se usa lo que escribiste en las fases de antes:
+						{:else if estanLasDelJefe}
+							Se usa lo que hizo el Jefe:
+						{:else}
+							Has cambiado algo de esto desde que lo escribiste:
+						{/if}
+						<Texto texto={textos.lista(propias.map((p) => `\`${p.ruta}\``))} />.
+					</p>
+					<div class="piezas">
+						{#if !estanLasDelJefe}
+							<button
+								class="boton boton--secundario"
+								onclick={() => void trabajo?.cambiarPiezas(delJefe, 'Ahora se usan los archivos del Jefe.')}
+							>
+								Usar los del Jefe
+							</button>
+						{/if}
+						{#if !estanLasPropias}
+							<button
+								class="boton boton--secundario"
+								onclick={() => void trabajo?.cambiarPiezas(propias, 'Ahora se usan los archivos que escribiste.')}
+							>
+								Usar los míos
+							</button>
+						{/if}
+					</div>
 				{/if}
 
 				{#if pistas > 0}
@@ -183,7 +287,13 @@
 			</section>
 
 			<div class="mesa">
-				<Banco {trabajo} que="el código del principio" oncompilar={() => void probar()} alCompilar="compila y prueba">
+				<Banco
+					{trabajo}
+					que="el código del principio"
+					hechos={reto.hechos}
+					oncompilar={() => void probar()}
+					alCompilar="compila y prueba"
+				>
 					{#snippet botones()}
 						{#if taller.listo}
 							<button
@@ -201,21 +311,27 @@
 				</Banco>
 
 				<section aria-label="Resultado">
-					<Marcha {avance} resumen={informe && resumenDelReto(informe)} bien={informe?.superado} />
+					<Marcha {avance} resumen={resumen?.frase} bien={resumen?.bien} />
+					<Errores {diagnosticos} />
+					{#if informe?.nota}<p><Texto texto={informe.nota} /></p>{/if}
+					{#if informe?.superado}
+						<a class="boton boton--principal" bind:this={premio} href={rutaDelResumen(caja)}>Ver lo que te llevas</a>
+					{/if}
+					{#if seMide}
+						<Rubrica {medido} ocupado={taller.trabajando || !taller.listo} alMedir={() => void medir()} />
+					{/if}
 					{#if informe}
-						{#if informe.nota}<p><Texto texto={informe.nota} /></p>{/if}
-						{#if informe.superado}
-							<a class="boton boton--principal" href={rutaDelResumen(caja)}>Ver lo que te llevas</a>
-						{/if}
+						{#if informe.atraco}<Atraco atraco={informe.atraco} />{/if}
 						{#if informe.pruebas.length + informe.propias.length > 0}
 							<Pruebas pruebas={informe.pruebas} propias={informe.propias} />
 						{/if}
-						<Errores diagnosticos={informe.diagnosticos} />
 						{#if informe.solucion.length > 0}
+							{@const suya = informe.solucion.filter((a) => !reto?.hechos.includes(a.ruta))}
 							<div class="jefe">
 								<h2>Cómo lo hizo el Jefe</h2>
-								{#each informe.solucion as { ruta, codigo } (ruta)}
-									<CodigoLeible {codigo} etiqueta="El código del Jefe" />
+								{#each suya as { ruta, codigo } (ruta)}
+									{#if reto.archivos.length > 1}<h3><code translate="no">{ruta}</code></h3>{/if}
+									<CodigoLeible {codigo} etiqueta="El código del Jefe{suya.length > 1 ? `: ${ruta}` : ''}" />
 								{/each}
 								<p><Texto texto={encargo.explicacion} /></p>
 							</div>
@@ -226,6 +342,9 @@
 		</div>
 	{:else}
 		<p role="status">Preparando la mesa…</p>
+	{/if}
+	{#if camara}
+		<AbrirCamara eventos={camara.eventos} vista={camara.vista} alAcabar={() => void trasLaCamara()} />
 	{/if}
 </main>
 
@@ -276,17 +395,20 @@
 	p {
 		margin: 0 0 var(--esp-3);
 	}
-	ul,
+	.piezas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--esp-3);
+		margin-bottom: var(--esp-4);
+	}
+	.jefe h3 {
+		margin: 0;
+	}
 	ol {
 		display: grid;
 		gap: var(--esp-3);
 		margin: 0 0 var(--esp-4);
 		padding-left: 1.5rem;
-	}
-	.llamada {
-		display: block;
-		margin-top: var(--esp-1);
-		overflow-wrap: anywhere;
 	}
 	.tenue {
 		color: var(--texto-tenue);

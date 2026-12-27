@@ -1,6 +1,14 @@
 // Lo que se dice al terminar cada cosa del taller, en una frase: es lo único que se anuncia al lector de
 // pantalla, y no línea por línea (plan 4.10.5).
-import type { FinPrograma, InformeEjecucion, InformeReto, PropiaHecha, Rustc } from '#lib/taller.ts';
+import type { Rubrica } from '#lib/nucleo/motor.ts';
+import type {
+	FinPrograma,
+	InformeEjecucion,
+	InformeProyecto,
+	InformeReto,
+	PropiaHecha,
+	Rustc
+} from '#lib/taller.ts';
 import { cuantos } from '#lib/textos.ts';
 import { errores } from './diagnosticos.ts';
 
@@ -9,6 +17,10 @@ export const nombreDeRust = ({ version }: Rustc): string => version.split(' ').s
 
 /** «1.79» */
 export const versionDeRust = ({ version }: Rustc): string => /\d+\.\d+/.exec(version)?.[0] ?? version;
+
+/** Como se escribirían detrás del nombre del programa: `alarma radio.txt`. Con espacios, entre comillas. */
+export const comoSeTeclean = (argumentos: readonly string[]): string =>
+	argumentos.map((a) => (a === '' || /\s/.test(a) ? `"${a}"` : a)).join(' ');
 
 const SIN_TIEMPO =
 	'Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado. Suele pasar con un `loop` que nunca llega a `break`.';
@@ -77,11 +89,19 @@ function cuantasPasan(pruebas: readonly { resultado: { tipo: string } }[]): stri
 	return `${bien} de ${cuantos(pruebas.length, 'prueba pasa', 'pruebas pasan')}.`;
 }
 
+/** El de «Medir el proyecto». */
+export const resumenDeMedir = (informe: InformeProyecto, rubrica?: Rubrica): string =>
+	sinCompilar(informe, 'Tu proyecto') ??
+	(rubrica?.orfebre
+		? 'Medido: pan de oro en los cinco criterios.'
+		: 'Medido. Debajo está cada criterio, con lo que pide el metal siguiente.');
+
 /** El de «Compilar y probar» un reto. */
 export function resumenDelReto(informe: InformeReto): string {
 	const corte = sinCompilar(informe, 'Tu código');
 	if (corte) return corte;
 	if (informe.superado) return 'Conforme. Doy fe.';
+	if (informe.atraco?.alarma) return `Salta la alarma en el intento ${informe.atraco.alarma.turno}.`;
 	const falla = informe.pruebas.find((p) => !pasa(p));
 	return `${cuantasPasan([...informe.pruebas, ...informe.propias])}${falla ? ` Falla «${falla.nombre}».` : ''}`;
 }

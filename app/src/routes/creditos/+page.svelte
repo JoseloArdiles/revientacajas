@@ -35,8 +35,10 @@
 	let secciones = $state.raw<{ id: string; nombre: string; obras: Obra[] }[]>([]);
 	let distritos = $state.raw<DistritoDelIndice[]>([]);
 
-	/** Las paradas de la línea que trae esta versión. El prólogo se cuenta aparte. */
-	const paradas = $derived(distritos.filter((d) => d.publicado && d.parada !== 0));
+	/** Las paradas de la línea que trae esta versión. El prólogo y el Banco Central se cuentan aparte. */
+	const paradas = $derived(distritos.filter((d) => d.publicado && typeof d.parada === 'number' && d.parada > 0));
+	const conBanco = $derived(distritos.some((d) => d.publicado && d.parada === 'banco'));
+	const faltanParadas = $derived(distritos.some((d) => !d.publicado && d.parada !== 'banco'));
 
 	onMount(async () => {
 		const [obras, indice] = await Promise.all([
@@ -87,10 +89,15 @@
 			<h2 id="t-version">Esta versión</h2>
 			<p>
 				<strong>Versión {VERSION_TEMPRANA}{VERSION_TEMPRANA === '0.1' ? ', «La primera noche»' : ''}.</strong> Es una versión temprana: tiene el prólogo en la Estación
-				del Norte{#if paradas.length}
-					y {paradas.length === 1 ? 'la parada' : 'las paradas'}
-					{textos.lista(paradas.map((d) => `${d.parada}, ${d.nombre}`))}{/if}. Las demás paradas de la Línea 1 y el
-				Banco Central llegarán en próximas versiones.
+				del Norte{#if paradas.length}{' '}y
+					{paradas.length === 1 ? 'la parada' : 'las paradas'}
+					{textos.lista(paradas.map((d) => `${d.parada}, ${d.nombre}`))}{/if}.
+				{#if conBanco}También trae el Banco Central, con el proyecto final.{/if}
+				{#if faltanParadas}
+					Las demás paradas de la Línea 1{conBanco ? '' : ' y el Banco Central'} llegarán en próximas versiones.
+				{:else if !conBanco}
+					El Banco Central llegará en una próxima versión.
+				{/if}
 			</p>
 			<p>
 				Tu partida se guarda solo en este equipo y sigue contigo cuando el juego se actualice. Si quieres una copia,
@@ -171,6 +178,7 @@
 			<pre aria-hidden="true">{DIBUJO}</pre>
 		</div>
 	{/if}
+	<p><a class="boton boton--principal" href="/">Volver a la portada</a></p>
 </main>
 
 <style>

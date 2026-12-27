@@ -2,10 +2,10 @@
 	// La caja que se abre al girar la manivela (P13). Se pone en cuanto la caja está lista, sin que se vea: así
 	// los fotogramas se descargan mientras se lee el resultado, y se abre al momento.
 	//
-	// La de la caja del distrito y la cámara del Banco Central es la apertura completa, a pantalla entera. Las
-	// demás tienen la corta, en el sitio de la mesa. Aquí se decide cuál toca y qué enseña, con lo que ha dicho
-	// el núcleo; cuánto dura y qué suena lo lleva el director.
-	import Apertura, { type Botin } from '#lib/caja/Apertura.svelte';
+	// La de la caja del distrito y la de la cámara del Banco Central es la apertura completa, a pantalla entera; en la
+	// cámara, con su puerta redonda y sus quince pestillos. Las demás tienen la corta, en el sitio de la mesa. Aquí se
+	// decide cuál toca y qué enseña, con lo que ha dicho el núcleo; cuánto dura y qué suena lo lleva el director.
+	import Apertura, { type Botin, type Grabado } from '#lib/caja/Apertura.svelte';
 	import { saltaCon, tipoDeCaja } from '#lib/caja/apertura.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
@@ -15,14 +15,24 @@
 		abriendo: boolean;
 		/** Los del golpe con el que se ha terminado la caja. */
 		eventos?: readonly Evento[];
+		/** Ya está abierta y no se mueve nada: se queda para leer lo que pone, y se sigue solo con el botón. */
+		espera?: boolean;
 		alSaltar: () => void;
 	}
 
-	let { abriendo, eventos = [], alSaltar }: Props = $props();
+	let { abriendo, eventos = [], espera: quieta = false, alSaltar }: Props = $props();
 
+	const camara = $derived(eventos.some(({ tipo }) => tipo === 'CamaraAbierta'));
 	const entera = $derived(
 		ajustes.valores.apertura === 'completa' &&
-			eventos.some(({ tipo }) => tipo === 'CajaDistritoAbierta' || tipo === 'CamaraAbierta')
+			(camara || eventos.some(({ tipo }) => tipo === 'CajaDistritoAbierta'))
+	);
+	const grabados = $derived<Grabado[]>(
+		camara
+			? (juego.indice?.distritos.flatMap(({ pestillo, nombre }) =>
+					pestillo ? { texto: pestillo, distrito: nombre } : []
+				) ?? [])
+			: []
 	);
 	const enJuego = $derived(juego.vista?.en_juego);
 	const cerradura = $derived(enJuego?.cerradura);
@@ -53,7 +63,7 @@
 	// Se salta con cualquier tecla o tocando en cualquier sitio (K59). Se empieza a escuchar un momento después:
 	// si no, la propia pulsación de «Girar la manivela» llegaría aquí y se la saltaría.
 	$effect(() => {
-		if (!abriendo) return;
+		if (!abriendo || quieta) return;
 		const oyentes = new AbortController();
 		const { signal } = oyentes;
 		const espera = setTimeout(() => {
@@ -77,21 +87,24 @@
 	});
 </script>
 
-<div class={['escena', { entera }]} hidden={!abriendo}>
+<div class={['escena', { entera, camara }]} hidden={!abriendo}>
 	<Apertura
 		modo={ajustes.resuelto?.tema ?? 'noche'}
 		movimiento={ajustes.resuelto?.movimiento ?? 'completo'}
 		version={entera ? 'completa' : 'corta'}
-		tipo={tipoDeCaja(enJuego?.caja?.clase)}
+		tipo={camara ? 'camara' : tipoDeCaja(enJuego?.caja?.clase)}
 		{ruedas}
 		{conceptos}
+		{grabados}
 		{botin}
 		{abriendo}
 	/>
 	{#if abriendo}
 		<p>
 			<!-- svelte-ignore a11y_autofocus -->
-			<button autofocus class="boton boton--secundario">Saltar la animación</button>
+			<button autofocus class="boton boton--secundario" onclick={quieta ? alSaltar : undefined}>
+				{quieta ? 'Seguir' : 'Saltar la animación'}
+			</button>
 		</p>
 	{/if}
 </div>
@@ -120,6 +133,18 @@
 		--ancho-de-la-caja: 35rem;
 		--alto-de-la-caja: calc(100dvh - 17.5rem);
 		animation: entrar var(--dur-base) var(--curva-salida) both;
+	}
+	/* La puerta de la cámara y sus quince pestillos: en estrecho, los nombres necesitan más sitio que el botín. */
+	.entera.camara {
+		container: apertura / inline-size;
+		overflow: auto;
+		--alto-de-la-caja: max(8rem, 100dvh - 36rem);
+	}
+	@media (min-width: 62rem) {
+		.entera.camara {
+			--alto-de-la-caja: calc(100dvh - 8rem);
+			--ancho-de-la-caja: 38rem;
+		}
 	}
 	@keyframes entrar {
 		from {

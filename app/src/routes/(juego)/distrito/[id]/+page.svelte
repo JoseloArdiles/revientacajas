@@ -2,6 +2,8 @@
 	// La ficha de un distrito (P06, plan 4.5.2): qué cajas tiene, por dónde se va y por dónde se sigue.
 	//
 	// Al llegar por primera vez sale su escena y, al terminarla, el plan del Jefe: la ficha se ve al volver.
+	//
+	// En el Banco Central es la pantalla del golpe del siglo (P30, plan 4.8.4), y sus cajas son las fases del proyecto final.
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -28,11 +30,18 @@
 
 	const parada = $derived(juego.vista?.paradas.find((p) => p.parada === data.parada));
 	const nombre = $derived(parada?.nombre ?? '');
+	const enElBanco = $derived(data.parada === 'banco');
 	const cajas = $derived(juego.vista?.cajas.filter((c) => c.parada === data.parada) ?? []);
 	const siguiente = $derived(cajas.find((c) => ['AMedias', 'Disponible'].includes(c.acceso)));
 	const abiertas = $derived(cajas.filter((c) => c.acceso === 'Abierta').length);
 	const nueva = $derived(abiertas === 0 && !cajas.some((c) => c.acceso === 'AMedias'));
 	const llaves = $derived(juego.indice?.conceptos.filter((c) => c.parada === data.parada) ?? []);
+	const conPlan = $derived.by(() => {
+		const distrito = juego.indice?.distritos.find((d) => d.parada === data.parada);
+		return !!distrito && !!juego.motor.plan_del_jefe(distrito.id);
+	});
+	/** Se empieza por el plan. Si una parada no lo tiene, por su primera caja. */
+	const empezar = $derived(conPlan || !siguiente ? rutaDelPlan(data.parada) : rutaDeRueda(siguiente));
 	/** La caja que se puede escribir entera en el taller, si ya se ha llegado a ella. */
 	const deEscribir = $derived(
 		esEscritorio() ? cajas.findLast((c) => c.reto_de_escribir && c.acceso !== 'Bloqueada') : undefined
@@ -41,13 +50,15 @@
 	const salas = $derived([...new Set(cajas.map((c) => c.sala))]);
 	const piden = $derived(parada?.llaves_por_repasar ?? 0);
 	const seJuega = $derived(parada && !['sin_servicio', 'bloqueada'].includes(parada.estado));
+	/** Los distritos a los que aún les falta retirar su pestillo: hasta entonces, el Banco Central no se abre. */
+	const faltan = $derived(enElBanco && juego.vista ? textos.sinRetirar(juego.vista) : []);
 
-	const ESTADOS: Record<VistaCaja['acceso'], string> = {
-		Abierta: 'abierta',
+	const estados = $derived<Record<VistaCaja['acceso'], string>>({
+		Abierta: enElBanco ? 'terminada' : 'abierta',
 		AMedias: 'a medias',
 		Disponible: 'te espera',
 		Bloqueada: 'se abre después'
-	};
+	});
 
 	// Se acaba de llegar y se ha visto la escena: lo que toca es el plan.
 	const pendiente = $derived(juego.escenaPendiente(data.parada));
@@ -56,7 +67,7 @@
 		if (pendiente) veniaDeEscena = true;
 		else if (veniaDeEscena) {
 			veniaDeEscena = false;
-			if (untrack(() => nueva)) void goto(rutaDelPlan(data.parada), { replace: true });
+			if (untrack(() => nueva && conPlan)) void goto(rutaDelPlan(data.parada), { replace: true });
 		}
 	});
 </script>
@@ -65,7 +76,7 @@
 
 <Barra
 	titulo={nombre}
-	detalle={data.parada === 0 ? 'Prólogo' : `Parada ${data.parada}`}
+	detalle={textos.detalleDeParada(data.parada)}
 	monedas={juego.vista?.monedas}
 >
 	<a class="boton boton--secundario" href="/plano"><Icono nombre="plano" />Volver al plano</a>
@@ -74,9 +85,10 @@
 <main id="contenido">
 	<div class="vista"><Fondo parada={data.parada} sala={salaQueToca(cajas)} franja /></div>
 
-	{#if page.url.searchParams.get('aviso') === 'bloqueada'}
+	{#if page.url.searchParams.get('aviso') === 'bloqueada' && (seJuega || !enElBanco)}
 		<p class="aviso" role="status">
-			<Icono nombre="candado" />Esa caja se abre después: van en orden, y cada una abre la siguiente.
+			<Icono nombre="candado" />Esa {enElBanco ? 'fase' : 'caja'} se abre después: van en orden, y cada una abre la
+			siguiente.
 		</p>
 	{/if}
 
@@ -85,6 +97,19 @@
 			Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.
 			{#if llaves.length > 0}Mientras tanto, puedes leer qué se aprende en esta parada.{/if}
 		</p>
+	{:else if parada?.estado === 'bloqueada' && enElBanco}
+		<div class="aviso">
+			<Icono nombre="candado" />
+			<div>
+				<p><strong>{textos.comoSeAbreElBanco(faltan.length)}.</strong></p>
+				<p>
+					{faltan.length === 1 ? 'Falta el' : 'Faltan los'} de {textos.lista(faltan.map((p) => p.nombre))}.
+					{#if faltan.some((p) => p.estado === 'convalidada')}
+						Convalidar una parada no retira su pestillo: hay que terminarla.
+					{/if}
+				</p>
+			</div>
+		</div>
 	{:else if parada?.estado === 'bloqueada'}
 		<p>Esta parada se abre al terminar la anterior.</p>
 	{/if}
@@ -92,7 +117,7 @@
 	<div class="columnas">
 		{#if seJuega}
 			<section aria-labelledby="titulo-cajas">
-				<h2 id="titulo-cajas">Tu avance: {abiertas} de {textos.cuantos(cajas.length, 'caja', 'cajas')}</h2>
+				<h2 id="titulo-cajas">Tu avance: {abiertas} de {textos.cuantasCajas(data.parada, cajas.length)}</h2>
 				{#each salas as sala (sala)}
 					{#if sala}<h3>{textos.avanceDeSala(sala, cajas)}</h3>{/if}
 					<ol>
@@ -103,7 +128,7 @@
 								/>
 								<span>
 									<strong>{textos.nombreDeCaja(caja)}</strong>
-									<span class="estado">{ESTADOS[caja.acceso]}</span>
+									<span class="estado">{estados[caja.acceso]}</span>
 								</span>
 							</li>
 						{/each}
@@ -111,12 +136,18 @@
 				{/each}
 				<div class="botones">
 					{#if nueva}
-						<a class="boton boton--principal" href={rutaDelPlan(data.parada)}>Empezar {nombre}</a>
+						<a class="boton boton--principal" href={empezar}>
+							Empezar {enElBanco ? 'el golpe del siglo' : nombre}
+						</a>
 					{:else}
 						{#if siguiente}
-							<a class="boton boton--principal" href={rutaDeRueda(siguiente)}>Seguir en {nombre}</a>
+							<a class="boton boton--principal" href={rutaDeRueda(siguiente)}>
+								Seguir {enElBanco ? `con la ${textos.minuscula(textos.cualCaja(siguiente))}` : `en ${nombre}`}
+							</a>
 						{/if}
-						<a class="boton boton--secundario" href={rutaDelPlan(data.parada)}>Leer el plan del Jefe</a>
+						{#if conPlan}
+							<a class="boton boton--secundario" href={rutaDelPlan(data.parada)}>Leer el plan del Jefe</a>
+						{/if}
 					{/if}
 					{#if piden > 0}
 						<a class="boton boton--secundario" href="/repaso?parada={data.parada}">Repasar aquí</a>
@@ -134,7 +165,7 @@
 				{#if deEscribir}
 					<div class="oferta">
 						<p>
-							«{deEscribir.nombre}» se puede escribir entera: el taller la compila con tu Rust y la pone a
+							{enElBanco ? 'Esta fase, ' : ''}«{deEscribir.nombre}»{enElBanco ? ',' : ''} se puede escribir entera: el taller la compila con tu Rust y la pone a
 							prueba. También se puede montar por piezas, y abre lo mismo.
 						</p>
 						<div class="dos">
@@ -184,7 +215,7 @@
 	</div>
 </main>
 
-<Escenas parada={data.parada} />
+<Escenas parada={data.parada} alVer={({ cuando }) => cuando.tipo === 'Epilogo' && void goto('/creditos')} />
 
 <style>
 	main {
@@ -279,6 +310,12 @@
 	}
 	.oferta .boton {
 		background: var(--esmalte);
+	}
+	.aviso p {
+		margin: 0;
+	}
+	.aviso > :global(svg) {
+		flex: none;
 	}
 	.aviso {
 		display: flex;

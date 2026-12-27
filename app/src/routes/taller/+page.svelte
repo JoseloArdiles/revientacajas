@@ -5,6 +5,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import type { VistaCaja } from '#lib/nucleo/motor.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
 	import { rutaParaEscribir } from '#lib/rutas.ts';
 	import {
@@ -21,6 +22,7 @@
 	import SoloEscritorio from '#lib/taller/SoloEscritorio.svelte';
 	import { Trabajo } from '#lib/taller/trabajo.svelte.ts';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { cualCaja, minuscula } from '#lib/textos.ts';
 
 	const PRIMERO = 'fn main() {\n    let ciudad = "Herrumbre";\n    println!("Hola, {ciudad}");\n}\n';
 
@@ -30,12 +32,14 @@
 	let abierto = $state(false);
 	let etapas = $state.raw<readonly Etapa[]>([]);
 
-	/** Las cajas del distrito que se pueden escribir enteras, abiertas o no. */
+	/** Las cajas del distrito y las fases del Banco Central que se pueden escribir enteras, abiertas o no. */
 	const cajas = $derived(
 		juego.vista?.cajas.filter((c) => c.reto_de_escribir && c.acceso !== 'Bloqueada') ?? []
 	);
-	const parada = (cual: number | 'banco') =>
-		juego.vista?.paradas.find((p) => p.parada === cual)?.nombre ?? '';
+	function donde(caja: VistaCaja): string {
+		const parada = juego.vista?.paradas.find((p) => p.parada === caja.parada)?.nombre ?? '';
+		return caja.parada === 'banco' ? `${parada}, ${minuscula(cualCaja(caja))}` : parada;
+	}
 
 	onMount(async () => {
 		if (!escritorio) return;
@@ -96,7 +100,7 @@
 					{#each cajas as caja (caja.id)}
 						<li>
 							<a href={rutaParaEscribir(caja)}>
-								<Icono nombre="lapiz" /><span><strong>{caja.nombre}</strong>{parada(caja.parada)}</span>
+								<Icono nombre="lapiz" /><span><strong>{caja.nombre}</strong>{donde(caja)}</span>
 							</a>
 						</li>
 					{/each}

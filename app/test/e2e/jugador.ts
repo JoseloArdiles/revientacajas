@@ -43,7 +43,7 @@ export class Jugador {
 	private retos = new Map<string, string>();
 
 	/** Conoce los retos de esas paradas: las rondas mezclan los de varias. */
-	constructor(page: Page, ...paradas: number[]) {
+	constructor(page: Page, ...paradas: DistritoDelIndice['parada'][]) {
 		this.page = page;
 		initSync({ module: readFileSync(wasm) });
 		const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
@@ -248,7 +248,7 @@ export class Jugador {
 	async verEscena(titulo: string) {
 		const escena = this.page.getByRole('dialog', { name: titulo });
 		await expect(escena).toBeVisible();
-		for (let i = 0; i < 20 && (await escena.isVisible()); i++) {
+		for (let i = 0; i < 40 && (await escena.isVisible()); i++) {
 			const opcion = escena.getByRole('radio').first();
 			if (await opcion.isVisible()) await opcion.check();
 			await escena.getByRole('button', { name: /^(Siguiente|Contestar|Terminar)$/ }).click();
@@ -268,12 +268,12 @@ export class Jugador {
 export function partidaEnLaParada(
 	parada: number,
 	alias: string,
-	{ haceDias, sinLaUltima = false }: { haceDias?: number; sinLaUltima?: boolean } = {}
+	{ haceDias, sinLaUltima = false, fases = 0 }: { haceDias?: number; sinLaUltima?: boolean; fases?: number } = {}
 ): string {
 	initSync({ module: readFileSync(wasm) });
 	const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
 	const { distritos } = JSON.parse(indice) as { distritos: DistritoDelIndice[] };
-	const anteriores = distritos.filter((d) => typeof d.parada === 'number' && d.parada < parada);
+	const anteriores = distritos.filter((d) => (d.parada === 'banco' ? fases > 0 : d.parada < parada));
 	const textos = anteriores
 		.flatMap((d) => d.archivos ?? [])
 		.map(({ ruta }) => readFileSync(new URL(ruta, contenido), 'utf8'));
@@ -300,7 +300,10 @@ export function partidaEnLaParada(
 		return hacer({ tipo: 'Responder', reto, respuesta, tiempo_ms: 20_000 });
 	};
 
-	const suyas = vista.cajas.filter((c) => anteriores.some((d) => d.parada === c.parada));
+	const enElBanco = vista.cajas.filter((c) => c.parada === 'banco').slice(0, fases);
+	const suyas = vista.cajas
+		.filter((c) => c.parada !== 'banco' && anteriores.some((d) => d.parada === c.parada))
+		.concat(enElBanco);
 	for (const { id: caja, parada: suya } of sinLaUltima ? suyas.slice(0, -1) : suyas) {
 		vista = hacer({ tipo: 'EmpezarCaja', parada: suya, caja });
 		let posibles = todasLasCombinaciones();
@@ -367,7 +370,7 @@ function algo(reto: VistaReto | undefined): Respuesta {
 }
 
 /** Una respuesta que no es la buena. */
-function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
+function otra({ cuerpo, id, fichas }: VistaReto, buena: Respuesta): Respuesta {
 	switch (buena.tipo) {
 		case 'Opcion':
 			return { tipo: 'Opcion', indice: buena.indice === 0 ? 1 : 0 };
@@ -393,8 +396,11 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 			return { tipo: 'Orden', lineas: [...buena.lineas].reverse() };
 		case 'Preguntas':
 			return { tipo: 'Preguntas', por_pregunta: buena.por_pregunta.map((i) => (i === 0 ? 1 : 0)) };
-		case 'Lineas':
-			return { tipo: 'Lineas', lineas: [buena.lineas[0] === 1 ? 2 : 1] };
+		case 'Lineas': {
+			// La primera que no sea la buena. Las líneas en blanco no se pueden tocar.
+			const lineas = fichas.map((f) => f.texto).join('').split('\n');
+			return { tipo: 'Lineas', lineas: [lineas.findIndex((l, i) => l.trim() && i + 1 !== buena.lineas[0]) + 1] };
+		}
 		case 'Zonas':
 			return { tipo: 'Zonas', valores: buena.valores.map(() => ')') };
 		case 'Bug': {

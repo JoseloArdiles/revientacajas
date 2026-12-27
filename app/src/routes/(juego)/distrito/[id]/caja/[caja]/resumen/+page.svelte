@@ -1,6 +1,9 @@
 <script lang="ts">
 	// El resumen de la caja (P14, plan 4.8.1): qué se ha ganado y qué se ha aprendido. Es un sitio para parar
 	// con calma: seguir y dejarlo pesan lo mismo, y no hay ninguna cuenta atrás.
+	//
+	// En el Banco Central, las cajas son las fases del proyecto final. Al terminar la última se acaba el juego: de aquí
+	// se va a su escena, y de ella, a los créditos.
 	import { goto } from '$app/navigation';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
@@ -44,6 +47,10 @@
 		)
 	);
 	const terminada = $derived(parada?.estado === 'terminada' && !siguiente);
+	const enElBanco = $derived(data.parada === 'banco');
+	const titulo = $derived(enElBanco ? 'Fase terminada' : 'Caja abierta');
+	const esta = $derived(enElBanco ? 'Esta fase' : 'Esta caja');
+	const cuantas = $derived(vista?.cajas.filter((c) => c.parada === data.parada).length ?? 0);
 	/** Terminado el distrito, la parada que se acaba de abrir. */
 	const otraParada = $derived.by(() => {
 		if (!terminada || !vista) return undefined;
@@ -60,12 +67,12 @@
 </script>
 
 <svelte:head>
-	<title>Caja abierta. {textos.frases(parada?.nombre, caja && textos.cualCaja(caja))} Revientacajas</title>
+	<title>{titulo}. {textos.frases(parada?.nombre, caja && textos.cualCaja(caja))} Revientacajas</title>
 </svelte:head>
 
 {#if caja && (reciente || caja.acceso === 'Abierta')}
 	<header>
-		<Placa titulo="Caja abierta" detalle="{parada?.nombre}. {textos.nombreDeCaja(caja)}" />
+		<Placa {titulo} detalle="{parada?.nombre}. {textos.nombreDeCaja(caja)}" />
 	</header>
 
 	<main id="contenido">
@@ -74,7 +81,7 @@
 				<h2 id="titulo-botin">Lo que te llevas</h2>
 				{#if resumen && ruedas}
 					<p class="cifra">
-						<Icono nombre="moneda" />Botín de la caja: {textos.monedas(
+						<Icono nombre="moneda" />Botín de la {enElBanco ? 'fase' : 'caja'}: {textos.monedas(
 							resumen.cobro.bolsa + resumen.cobro.prima
 						)}
 					</p>
@@ -100,11 +107,11 @@
 					</p>
 				{:else if escrita}
 					<p class="cifra">
-						<Icono nombre="moneda" />Botín de la caja: {textos.monedas(escrita.monedas)}
+						<Icono nombre="moneda" />Botín de la {enElBanco ? 'fase' : 'caja'}: {textos.monedas(escrita.monedas)}
 					</p>
 					<p>La has escrito entera, y el taller la ha compilado y ha pasado todas sus pruebas.</p>
 				{:else}
-					<p>Esta caja ya la habías abierto. Puedes repetirla cuando quieras.</p>
+					<p>{esta} ya la habías {enElBanco ? 'terminado' : 'abierto'}. Puedes repetirla cuando quieras.</p>
 				{/if}
 				<LoGanado oficio={resumen?.oficio} />
 			</section>
@@ -114,12 +121,23 @@
 
 		{#if caja.reto_de_escribir && !escrita && esEscritorio()}
 			<p class="terminada">
-				Esta caja también se puede escribir entera, sin piezas.
+				{esta} también se puede escribir entera, sin piezas.
 				<a href={rutaParaEscribir(caja)}>Escribirla en el taller</a>
 			</p>
 		{/if}
 
-		{#if terminada}
+		{#if terminada && enElBanco}
+			<p class="terminada">
+				<strong>El golpe del siglo está hecho.</strong> Has terminado las {cuantas} fases, y con la última llega
+				el rango más alto: <strong>{vista && textos.rangoCompleto(vista.oficio, vista.perfil.trato)}</strong>.
+			</p>
+			{#if !esEscritorio()}
+				<p>
+					En la versión de escritorio, esta fase se escribe entera, y el taller la compila con tu Rust.
+					<a href="/escritorio">Ver la versión de escritorio</a>
+				</p>
+			{/if}
+		{:else if terminada}
 			<p class="terminada">
 				<strong>{parada?.nombre}: parada terminada.</strong>
 				{#if otraParada}
@@ -129,12 +147,22 @@
 					una próxima versión.
 				{/if}
 			</p>
+		{:else if enElBanco && siguiente}
+			<p class="terminada">Ahora viene la {textos.minuscula(textos.nombreDeCaja(siguiente))}.</p>
 		{/if}
 
 		<div class="botones">
 			{#if siguiente}
 				<button class="boton boton--principal" onclick={() => (adonde = rutaDeRueda(siguiente))}>
-					{siguiente.clase === 'Distrito' ? 'Ir a la caja del distrito' : 'Siguiente caja'}
+					{#if enElBanco}
+						Seguir con la fase {siguiente.contador?.numero}
+					{:else}
+						{siguiente.clase === 'Distrito' ? 'Ir a la caja del distrito' : 'Siguiente caja'}
+					{/if}
+				</button>
+			{:else if terminada && enElBanco}
+				<button class="boton boton--principal" onclick={() => (adonde = escena ? '/creditos' : '/')}>
+					{escena ? 'Ver cómo acaba' : 'Volver a la portada'}
 				</button>
 			{:else if otraParada}
 				<button class="boton boton--principal" onclick={() => (adonde = rutaDeParada(otraParada.parada))}>
@@ -142,7 +170,10 @@
 				</button>
 			{/if}
 			<button
-				class={['boton', siguiente || otraParada ? 'boton--secundario' : 'boton--principal']}
+				class={[
+					'boton',
+					siguiente || otraParada || (terminada && enElBanco) ? 'boton--secundario' : 'boton--principal'
+				]}
 				onclick={() => (adonde = '/plano')}
 			>
 				Volver al plano
@@ -151,7 +182,14 @@
 	</main>
 {/if}
 
-{#if adonde}<Escenas parada={data.parada} />{/if}
+{#if adonde}
+	<Escenas
+		parada={data.parada}
+		alVer={({ cuando }) => {
+			if (cuando.tipo === 'Epilogo') adonde = '/creditos';
+		}}
+	/>
+{/if}
 
 <style>
 	header {

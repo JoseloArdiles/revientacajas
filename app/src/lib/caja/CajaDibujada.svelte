@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { TipoDeCaja } from './apertura.ts';
 
-	export type TipoDibujado = Exclude<TipoDeCaja, 'caja-fuerte'>;
+	export type TipoDibujado = Exclude<TipoDeCaja, 'caja-fuerte' | 'camara'>;
 
 	/** El dibujo entero, el hueco de la puerta y la propia puerta, en las mismas unidades. */
 	export const MEDIDAS = {

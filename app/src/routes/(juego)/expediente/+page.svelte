@@ -81,7 +81,7 @@
 			<p>
 				<strong>{vista?.perfil.alias || 'Sin alias'}.</strong>
 				{#if titulo}«{titulo}».{/if}
-				{#if oficio}Rango: {textos.rango(oficio.rango, trato)}.{/if}
+				{#if oficio}Rango: {textos.rangoCompleto(oficio, trato)}.{/if}
 			</p>
 			{#if oficio}
 				{@const total = (oficio.hasta ?? oficio.puntos) - oficio.desde}
