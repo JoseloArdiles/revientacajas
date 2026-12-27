@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.82"
+tipo = "encargo"
+titulo = "El mapa que falta"
+nivel = "N2"
+conceptos = ["C11.7"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "`Vec` se puede usar sin pedirlo, pero `HashMap` no. ¿Qué línea del principio hay que borrar para que el Escribano no sepa de qué le hablas y salga el artículo E0425?"
+libro = "8.3"
+explicacion = """
+Rust trae de serie unos pocos nombres, como `Vec`, `String` u `Option`. El resto de su biblioteca también está, pero hay que
+pedirlo con `use` y su camino completo. Con un solo `use` de menos se quejan todas las líneas que nombraban el mapa: si salen
+muchos errores a la vez, empieza siempre por el primero. Vuelve a ponerlo antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las líneas `use` van arriba del todo. Una de ellas trae los mapas." },
+    { herramienta = "rayos_x", texto = "Borra solo esa: las demás se siguen usando." },
+    { herramienta = "chuleta", texto = "Fuera `use std::collections::HashMap;`." },
+]
+
+[encargo]
+etapa = "etapa14_hashmap"
+validacion = "sabotaje"
+errores_minimos = ["E0425"]

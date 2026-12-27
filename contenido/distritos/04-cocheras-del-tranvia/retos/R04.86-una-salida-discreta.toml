@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.86"
+tipo = "encargo"
+titulo = "Una salida discreta"
+nivel = "N3"
+conceptos = ["C04.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "A veces lo sensato es marcharse. Haz que escribir `salir` termine la partida antes de que nadie revise la combinación, con este aviso:"
+libro = "3.5"
+explicacion = """
+`break` rompe el `loop` y el programa sigue detrás de él, que aquí es el final. Lo importante es **dónde** se mira: antes de
+`leer_combinacion`, que se quejaría de que la «s» no es un dígito. Al comparar textos con `==` se comparan las letras, aunque
+uno sea un `String` y el otro esté escrito en el código.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién ve primero lo que has escrito? Tu comprobación tiene que llegar antes." },
+    { herramienta = "rayos_x", texto = "Justo después de `leer_linea`, un `if` que compare el texto con `\"salir\"`, avise y rompa el bucle." },
+    { herramienta = "chuleta", texto = "`if texto == \"salir\" { println!(\"Te vas sin hacer ruido.\"); break; }`" },
+]
+
+[encargo]
+etapa = "etapa06_entrada_segura"
+validacion = "salida_contiene"
+texto = "Te vas sin hacer ruido."
+entrada = "salir\n"

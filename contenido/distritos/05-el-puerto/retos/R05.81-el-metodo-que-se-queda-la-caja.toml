@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.81"
+tipo = "encargo"
+titulo = "El método que se queda la caja"
+nivel = "N3"
+conceptos = ["C05.5"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "`mostrar` solo mira la caja, y por eso pide `&self`. ¿Qué signo hay que quitarle a su firma para que se la quede y salga el artículo E0382?"
+libro = "4.1"
+explicacion = """
+Con `self` a secas, llamar a `mostrar` le **entrega** la caja: cuando el método termina, la caja ya no existe, y el bucle
+quiere seguir usándola. Un solo `&` separa mirar de quedarse. Vuelve a ponerlo antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un método puede recibir `&self`, `&mut self` o `self`. ¿Cuál se queda con el valor?" },
+    { herramienta = "rayos_x", texto = "Cambia solo la firma de `mostrar`, dentro de `impl Caja`." },
+    { herramienta = "chuleta", texto = "`fn mostrar(self) {`" },
+]
+
+[encargo]
+etapa = "etapa07_struct_caja"
+validacion = "sabotaje"
+errores_minimos = ["E0382"]

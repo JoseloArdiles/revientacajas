@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.82"
+tipo = "encargo"
+titulo = "Lo que la caja no enseña"
+nivel = "N2"
+conceptos = ["C10.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La caja guarda su código en un campo sin `pub`. ¿Qué campo tienes que leer desde `asaltar` para que el Escribano te pare con el artículo E0616?"
+libro = "7.3"
+explicacion = """
+`pub struct` enseña el tipo, pero cada campo decide por su cuenta, y `codigo` no lleva `pub`. Así, nadie de fuera puede
+leerlo ni cambiarlo sin pasar por un método de la caja, como `codigo_texto`: las reglas están donde están los datos. Borra
+esa línea antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`asaltar` está fuera del módulo `caja`. ¿Qué no se ve desde ahí?" },
+    { herramienta = "rayos_x", texto = "Después de crear la caja, escribe una línea que lea su campo `codigo`." },
+    { herramienta = "chuleta", texto = "`println!(\"{:?}\", caja.codigo);`" },
+]
+
+[encargo]
+etapa = "etapa09_modulos"
+validacion = "sabotaje"
+errores_minimos = ["E0616"]

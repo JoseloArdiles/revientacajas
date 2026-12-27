@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.83"
+tipo = "encargo"
+titulo = "Un módulo propio"
+nivel = "N3"
+conceptos = ["C10.2", "C10.5"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Una pieza nueva merece su propio sitio. Crea el módulo `pantalla` con una función `titulo`, y llámala desde `main` para que imprima:"
+libro = "7.2"
+explicacion = """
+`mod pantalla { … }` abre un espacio con nombre, y `pantalla::titulo()` es el camino para llegar dentro. Sin `pub` delante de
+`fn`, la función existe pero no se ve desde `main`: sería un E0603. Cuando un módulo crece, se muda a `pantalla.rs` sin que
+cambie nada en quien lo usa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Mira cómo está hecho `ajustes`: `mod`, un nombre y unas llaves." },
+    { herramienta = "rayos_x", texto = "La función necesita `pub` para que `main` la vea, y se llama con el nombre del módulo delante." },
+    { herramienta = "chuleta", texto = "`mod pantalla { pub fn titulo() { println!(\"…\"); } }` y, en `main`, `pantalla::titulo();`." },
+]
+
+[encargo]
+etapa = "etapa09_modulos"
+validacion = "salida_contiene"
+texto = "*** La noche de Herrumbre ***"

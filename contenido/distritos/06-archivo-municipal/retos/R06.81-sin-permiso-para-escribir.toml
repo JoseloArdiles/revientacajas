@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.81"
+tipo = "encargo"
+titulo = "Sin permiso para escribir"
+nivel = "N2"
+conceptos = ["C06.2"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Probar una combinación gasta un intento, así que cambia la caja. ¿Qué palabra hay que quitar de `main` para que salga el artículo E0596?"
+libro = "4.2"
+explicacion = """
+`probar` pide `&mut self`: un préstamo de escritura. Para prestar algo así, quien lo tiene debe poder cambiarlo, y sin `mut`
+no puede. Fíjate en que el aviso sale en la **llamada**, no donde falta la palabra. Vuelve a poner el `mut` antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca en `main` la línea donde nace `caja`." },
+    { herramienta = "rayos_x", texto = "Un método con `&mut self` solo se puede llamar sobre una variable `mut`. Haz que esta no lo sea." },
+    { herramienta = "chuleta", texto = "`let caja = Caja::nueva(4, 7);`" },
+]
+
+[encargo]
+etapa = "etapa07_struct_caja"
+validacion = "sabotaje"
+errores_minimos = ["E0596"]

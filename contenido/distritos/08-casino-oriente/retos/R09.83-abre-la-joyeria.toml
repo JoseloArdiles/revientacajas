@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.83"
+tipo = "encargo"
+titulo = "Abre la joyería"
+nivel = "N2"
+conceptos = ["C09.10", "C09.3"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La joyería tiene 4 dígitos, aguanta 5 intentos y guarda entre 700 y 900 monedas. Completa cada `match` y ponla al final de la noche; huyendo de las tres primeras cajas, saldrá:"
+libro = "6.1"
+explicacion = """
+Un `match` al que le falta una respuesta no compila: por eso, cuando por fin compila, sabes que no has olvidado ningún sitio.
+Y en `main` solo ha cambiado la lista de la noche, porque todo lo que distingue una caja de otra está en los métodos de
+`TipoCaja`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Déjate guiar: con `Joyeria` en el `enum`, cada E0004 es un `match` que todavía no sabe qué responder." },
+    { herramienta = "rayos_x", texto = "Son cuatro métodos: `nombre`, `digitos`, `intentos` y `botin`. Y en `main`, la lista de cajas de la noche." },
+    { herramienta = "chuleta", texto = "En `digitos`, `TipoCaja::Joyeria => 4,`. En la lista, `TipoCaja::Joyeria` detrás de `TipoCaja::Banco`." },
+]
+
+[encargo]
+etapa = "etapa08_enums"
+validacion = "salida_contiene"
+texto = "Una joyería de 4 dígitos y 5 intentos."
+entrada = "h\nh\nh\n"

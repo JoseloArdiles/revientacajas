@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.82"
+tipo = "encargo"
+titulo = "Un texto no es un número"
+nivel = "N2"
+conceptos = ["C02.9"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Lo que se teclea llega siempre como texto, aunque parezca un número. ¿Qué hay que quitar de la línea de `numero` para que salga el artículo E0308?"
+libro = "3.2"
+explicacion = """
+`numero` promete ser un `u32` y recibe un texto: son tipos distintos, y el Escribano no convierte nada por su cuenta. `parse`
+es quien lee las cifras, y `expect` decide qué pasa si no las hay. Vuelve a poner los dos antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca la línea que empieza por `let numero: u32`." },
+    { herramienta = "rayos_x", texto = "Quita todo lo que va detrás de `texto`, menos el punto y coma." },
+    { herramienta = "chuleta", texto = "La línea queda como `let numero: u32 = texto;`." },
+]
+
+[encargo]
+etapa = "etapa02_primera_caja"
+validacion = "sabotaje"
+errores_minimos = ["E0308"]

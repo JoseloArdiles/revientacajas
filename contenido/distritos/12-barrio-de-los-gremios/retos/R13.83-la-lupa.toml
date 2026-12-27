@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.83"
+tipo = "encargo"
+titulo = "La lupa"
+nivel = "N3"
+conceptos = ["C13.8", "C13.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La lupa cuenta cuántos dígitos del código son pares, y cuesta 15 monedas. Créala con la tecla `l`, ponla en el catálogo y, al usarla en la primera caja, saldrá:"
+libro = "18.2"
+explicacion = """
+El catálogo es un `Vec<Box<dyn Herramienta>>`: admite cualquier tipo que cumpla el `trait`, aunque se invente hoy. Por eso la
+tienda, la mochila y el asalto funcionan con la lupa sin haber cambiado ni una línea. Añadir algo es escribir lo nuevo, no
+tocar lo viejo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Elige la herramienta que más se le parezca, copia su `struct` y su `impl`, y cámbialos." },
+    { herramienta = "rayos_x", texto = "En `usar`, recorre `caja.codigo` y cuenta los que dan 0 con `% 2`. Después, añade la lupa a `catalogo`." },
+    { herramienta = "chuleta", texto = "Para contar, `if digito % 2 == 0 { pares += 1; }`. En el catálogo, `Box::new(Lupa)`." },
+]
+
+[encargo]
+etapa = "etapa10_traits"
+validacion = "salida_contiene"
+texto = "Dígitos pares: 1"
+entrada = "l\n\nl\n"

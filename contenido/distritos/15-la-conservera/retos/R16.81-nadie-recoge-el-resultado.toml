@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.81"
+tipo = "encargo"
+titulo = "Nadie recoge el resultado"
+nivel = "N2"
+conceptos = ["C16.7"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Un iterador no trabaja hasta que alguien le pide el resultado. ¿Qué llamada hay que borrar de `calcular_pistas` para que salga el artículo E0308?"
+libro = "13.2"
+explicacion = """
+`map` no devuelve una lista: devuelve la **promesa** de hacerla. `collect` es quien la recorre y llena el `Vec<Pista>` que
+dice la firma. Sin él, la función devuelve la promesa, que es otro tipo con un nombre larguísimo. Vuelve a ponerlo antes de
+seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función es una sola cadena de llamadas. Mira cómo termina." },
+    { herramienta = "rayos_x", texto = "Es la última: la que convierte el iterador en un `Vec`." },
+    { herramienta = "chuleta", texto = "Borra `.collect()`." },
+]
+
+[encargo]
+etapa = "etapa12_iteradores"
+validacion = "sabotaje"
+errores_minimos = ["E0308"]

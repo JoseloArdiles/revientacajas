@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.53"
+tipo = "encargo"
+titulo = "Cuenta las herramientas"
+nivel = "N1"
+conceptos = ["C01.1", "C01.2"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "En la mochila hay tres herramientas y el programa todavía no lo dice. Crea la variable `herramientas` y úsala para imprimir:"
+libro = "3.1"
+explicacion = """
+Son dos pasos que vas a repetir siempre: `let herramientas = 3;` pide el casillero y `{herramientas}`, dentro del mensaje,
+lee lo que guarda. El orden importa: si el `println!` va antes que el `let`, el Escribano todavía no conoce ese nombre.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Mira cómo lo hace `edad`: una línea la crea y otra la imprime." },
+    { herramienta = "rayos_x", texto = "Hace falta un `let` con el número 3 y, más abajo, un `println!` con el nombre entre llaves." },
+    { herramienta = "chuleta", texto = "`let herramientas = 3;` y, después, `println!(\"Herramientas: {herramientas}\");`." },
+]
+
+[encargo]
+etapa = "etapa01_hola"
+validacion = "salida_contiene"
+texto = "Herramientas: 3"

@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.81"
+tipo = "encargo"
+titulo = "Otros signos para las pistas"
+nivel = "N1"
+conceptos = ["C03.1"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Hay quien lee mejor unas letras que unos signos. Cambia los tres de `calcular_pistas` por `O`, `?` y `X`, y al probar 312 saldrá:"
+libro = "3.3"
+explicacion = """
+Las pistas se hacen en un solo sitio, la función `calcular_pistas`, y se usan en cada intento. Por eso bastan tres cambios
+dentro de ella y ninguno en el bucle. Si hay que cambiar lo mismo en varios sitios, casi siempre falta una función. Queda la
+explicación del principio: cámbiala también, o dirá lo que ya no es.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las pistas no se escriben en `main`. ¿Qué función devuelve ese texto?" },
+    { herramienta = "rayos_x", texto = "En `calcular_pistas` hay tres `push_str`: el del acierto, el de «en otro sitio» y el de «no está», en ese orden." },
+    { herramienta = "chuleta", texto = "El primero queda como `pistas.push_str(\"O \");`, con su espacio detrás." },
+]
+
+[encargo]
+etapa = "etapa04_pistas"
+validacion = "salida_contiene"
+texto = "312  ->  O ? X"
+entrada = "312\n"

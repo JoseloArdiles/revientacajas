@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.82"
+tipo = "encargo"
+titulo = "El primer dígito, gratis"
+nivel = "N2"
+conceptos = ["C08.6"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "El Tuerto regala el primer dígito a quien empieza. Escribe el método `pista_gratis` de `Caja`, que lo devuelve, y llámalo al empezar para que salga:"
+libro = "5.3"
+explicacion = """
+`&self` es un préstamo de lectura: el método mira la caja sin cambiarla ni quedársela. No hace falta enseñar el código
+entero, porque la caja decide qué cuenta de sí misma. Y `self.codigo[0]` es el primero porque se cuenta desde cero.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Va dentro de `impl Caja`, con los demás métodos. ¿Necesita cambiar la caja o solo mirarla?" },
+    { herramienta = "rayos_x", texto = "Recibe `&self`, devuelve un `u32` y se llama desde `main`, justo después de crear la caja." },
+    { herramienta = "chuleta", texto = "`fn pista_gratis(&self) -> u32 { self.codigo[0] }` y, en el mensaje, `caja.pista_gratis()`." },
+]
+
+[encargo]
+etapa = "etapa07_struct_caja"
+validacion = "salida_contiene"
+texto = "El primer dígito es un 5."

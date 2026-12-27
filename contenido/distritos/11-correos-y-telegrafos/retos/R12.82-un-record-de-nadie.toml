@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.82"
+tipo = "encargo"
+titulo = "Un récord de nadie"
+nivel = "N3"
+conceptos = ["C12.2", "C12.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Hoy `;640` se lee como un récord sin nombre, y el programa no se queja. ¿Escribes una prueba que pida un error, y después cambias `interpretar_record` para que pase?"
+libro = "9.2"
+explicacion = """
+`is_err()` pregunta si un `Result` es un `Err` sin sacar lo que lleva dentro: justo lo que hace falta para probar que algo
+falla **bien**. Las pruebas de los caminos torcidos valen tanto como las de los buenos, porque son los que nadie recorre a
+mano.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las pruebas de la etapa ya miran otros textos mal escritos. Empieza copiando una." },
+    { herramienta = "rayos_x", texto = "La prueba pide que `interpretar_record(\";640\")` sea un error. En la función, mira si el nombre está vacío." },
+    { herramienta = "chuleta", texto = "`assert!(interpretar_record(\";640\").is_err());` y `if nombre.is_empty() { return Err(\"falta el nombre\".to_string()); }`." },
+]
+
+[encargo]
+etapa = "etapa13_archivos"
+validacion = "pruebas"
+pruebas_nuevas = 1

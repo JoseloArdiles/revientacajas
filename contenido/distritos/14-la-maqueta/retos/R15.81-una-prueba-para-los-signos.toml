@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.81"
+tipo = "encargo"
+titulo = "Una prueba para los signos"
+nivel = "N2"
+conceptos = ["C15.2"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Nadie ha comprobado que cada pista se dibuje como toca. ¿Escribes la prueba `simbolos_correctos`, que mire los tres casos del método `simbolo`?"
+libro = "11.1"
+explicacion = """
+Una prueba es una función con `#[test]` encima: si llega al final sin entrar en pánico, pasa. `assert_eq!` compara lo que
+sale con lo que debería salir, y si no coinciden enseña los dos. Tres líneas de hoy ahorran buscar, dentro de un mes, quién
+cambió un signo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las pruebas están al final de la etapa. Copia la forma de una de las que ya hay." },
+    { herramienta = "rayos_x", texto = "Una función con `#[test]` encima y un `assert_eq!` para cada variante de `Pista`." },
+    { herramienta = "chuleta", texto = "`assert_eq!(Pista::Exacta.simbolo(), '#');`, y lo mismo con `Presente` y con `Ausente`." },
+]
+
+[encargo]
+etapa = "etapa11_pruebas"
+validacion = "pruebas"
+pruebas_nuevas = 1

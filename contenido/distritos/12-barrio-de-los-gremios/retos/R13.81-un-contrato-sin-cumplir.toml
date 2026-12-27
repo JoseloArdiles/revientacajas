@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.81"
+tipo = "encargo"
+titulo = "Un contrato sin cumplir"
+nivel = "N2"
+conceptos = ["C13.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Firmar un `trait` es prometer todos sus métodos. ¿Consigues el artículo E0046 borrando el método `precio` de `RayosX`?"
+libro = "10.2"
+explicacion = """
+`trait Herramienta` es la lista de lo que hay que saber hacer, e `impl Herramienta for RayosX` es la firma. Si falta un
+método, el Escribano dice cuál. `ficha` no hay que escribirlo, porque viene hecho en el `trait`: de eso va el encargo
+siguiente. Vuelve a poner `precio` antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada herramienta tiene su bloque `impl Herramienta for …`. Busca el de `RayosX`." },
+    { herramienta = "rayos_x", texto = "Borra el método entero, desde `fn precio` hasta la `}` que lo cierra." },
+    { herramienta = "chuleta", texto = "Fuera estas tres líneas: `fn precio(&self) -> u32 {`, `25` y `}`." },
+]
+
+[encargo]
+etapa = "etapa10_traits"
+validacion = "sabotaje"
+errores_minimos = ["E0046"]
