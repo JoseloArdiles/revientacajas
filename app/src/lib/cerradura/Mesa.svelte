@@ -18,6 +18,8 @@
 	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { cuantos } from '#lib/textos.ts';
+	import { esTexto, lineasDe, vanPlegados } from './archivos.ts';
 	import Dial from './Dial.svelte';
 	import { alEmpezar, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
@@ -95,10 +97,10 @@
 		nombre: conZona ? 'Zona' : reto.cuerpo.tipo === 'CompletarMatch' ? 'Brazo' : undefined,
 		alEntrar: (id: string) => (huecoActivo = id)
 	});
-	const hayCodigo = $derived(!!codigo || reto.archivos.length > 0);
 	/** Todo lo que hay en la ventanilla de código, con los demás archivos del programa si tiene varios. */
 	const renglones = $derived([codigo, ...reto.archivos.map((a) => a.codigo)].join('\n').split('\n'));
-	const alto = $derived(renglones.length > LINEAS_QUE_CABEN);
+	const plegados = $derived(vanPlegados(reto.archivos));
+	const alto = $derived(!!codigo && (plegados ? lineasDe(codigo) : renglones.length) > LINEAS_QUE_CABEN);
 	/** Lo que mide su línea más larga, para darle ese sitio. */
 	const columnas = $derived(Math.max(...renglones.map((linea) => linea.length)));
 
@@ -250,28 +252,44 @@
 	}}
 />
 
+{#snippet losDemas()}
+	{#each reto.archivos as archivo (archivo.ruta)}
+		{@const { ruta, codigo: suyo } = archivo}
+		{#if esTexto(archivo)}
+			<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
+			<SalidaTerminal salida={{ texto: suyo }} />
+		{:else if plegados}
+			<details>
+				<summary class="ruta">
+					<Icono nombre="archivo" />{ruta}
+					<span class="lineas">{cuantos(lineasDe(suyo), 'línea', 'líneas')}</span>
+				</summary>
+				<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
+			</details>
+		{:else}
+			<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
+			<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
+		{/if}
+	{/each}
+	{#if reto.ensayo?.dice}
+		<p class="ruta">Lo que dice cargo test</p>
+		<SalidaTerminal salida={{ texto: reto.ensayo.dice }} />
+	{/if}
+{/snippet}
+
 <div class="marco">
 	<div
 		bind:this={zona}
-		class={['mesa-de-trabajo', { alto, 'sin-codigo': !hayCodigo, 'con-resultado': !!resultado }]}
+		class={['mesa-de-trabajo', { alto, 'sin-codigo': !codigo, 'con-resultado': !!resultado }]}
 		style:--columnas={columnas || undefined}
 	>
-		{#if hayCodigo}
+		{#if codigo}
 			<div class="codigo">
-				{#if codigo}
-					{#if reto.archivos.length > 0 || reto.ensayo}
-						<p class="ruta"><Icono nombre="archivo" />{reto.ensayo?.ruta ?? 'src/main.rs'}</p>
-					{/if}
-					<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+				{#if reto.archivos.length > 0 || reto.ensayo}
+					<p class="ruta"><Icono nombre="archivo" />{reto.ensayo?.ruta ?? 'src/main.rs'}</p>
 				{/if}
-				{#each reto.archivos as { ruta, codigo: suyo } (ruta)}
-					<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
-					<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
-				{/each}
-				{#if reto.ensayo?.dice}
-					<p class="ruta">Lo que dice cargo test</p>
-					<SalidaTerminal salida={{ texto: reto.ensayo.dice }} />
-				{/if}
+				<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+				{@render losDemas()}
 			</div>
 		{/if}
 
@@ -300,6 +318,13 @@
 				<p class="instruccion">{borrador.falta}. Después pulsa «Probar combinación».</p>
 			{/if}
 			{@render acciones?.()}
+			<!-- Al ordenar líneas, el programa se monta en la respuesta: lo que ya está hecho va debajo. -->
+			{#if !codigo && reto.archivos.length > 0}
+				<div class="ya-hecho">
+					<p>{reto.archivos.every(esTexto) ? 'Lo que lee el programa:' : 'El resto del programa, ya hecho:'}</p>
+					{@render losDemas()}
+				</div>
+			{/if}
 		</section>
 
 		<div class="lado">
@@ -368,6 +393,39 @@
 		&:not(:first-child) {
 			margin-top: var(--esp-4);
 		}
+	}
+	details {
+		margin-top: var(--esp-2);
+		border: 1px solid var(--borde);
+		border-radius: var(--radio-campo);
+		background: var(--esmalte-alto);
+		&[open] {
+			padding-bottom: var(--esp-2);
+		}
+	}
+	summary.ruta {
+		min-height: var(--zona-pulsable);
+		margin: 0;
+		padding-inline: var(--esp-3);
+		cursor: pointer;
+		&::-webkit-details-marker {
+			display: none;
+		}
+		&::after {
+			content: '▸';
+			color: var(--laton);
+		}
+		details[open] > &::after {
+			content: '▾';
+		}
+	}
+	.ya-hecho {
+		margin-top: var(--esp-5);
+	}
+	.lineas {
+		margin-left: auto;
+		color: var(--texto-tenue);
+		font-family: var(--fuente-texto);
 	}
 	.la-lamina {
 		display: grid;

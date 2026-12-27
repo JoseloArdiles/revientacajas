@@ -1,6 +1,7 @@
 // Las cuentas de la cerradura, las escenas y las rutas, sin navegador. Jugarlas de verdad está en
 // `e2e/prologo.spec.ts`.
 import { expect, test } from '@playwright/test';
+import { esTexto, lineasDe, vanPlegados } from '../../src/lib/cerradura/archivos.ts';
 import { dondeSale, porArticulo } from '../../src/lib/cerradura/articulos.ts';
 import {
 	anguloDe,
@@ -20,7 +21,7 @@ import {
 	enOrden,
 	lineaDeFicha
 } from '../../src/lib/cerradura/huecos.ts';
-import { montar, mover, textoDe } from '../../src/lib/cerradura/orden.ts';
+import { montar, mover, plegables, siguiente, textoDe } from '../../src/lib/cerradura/orden.ts';
 import { otrasOpciones } from '../../src/lib/cerradura/otras.ts';
 import { enPalabras, pasesDe } from '../../src/lib/cerradura/pases.ts';
 import { programaDe } from '../../src/lib/cerradura/playground.ts';
@@ -124,6 +125,56 @@ test.describe('ordenar líneas', () => {
 		expect(nota([])).toBe(0);
 		expect(nota([1])).toBe(1);
 		expect(nota([1, 0, 2])).toBe(1);
+	});
+
+	test('también sangran los paréntesis abiertos y las llamadas que siguen debajo', () => {
+		const programa = [
+			'fn buscar(',
+			'que: &str,',
+			') -> Vec<String> {',
+			'radio',
+			'.lines()',
+			'.map(|l| {',
+			'limpiar(l)',
+			'})',
+			'.collect()',
+			'}',
+			'probar(&[1, 2], Caja { cifras: 0..3 });'
+		].map(fichas);
+		const orden = programa.map((_, i) => i);
+		expect(montar([], programa, orden).map((r) => r.sangria)).toEqual([0, 1, 0, 1, 2, 2, 3, 2, 2, 0, 0]);
+		// Con llaves de más no se sale por la izquierda.
+		expect(montar([], programa, [9, 9, 0, 1]).map((r) => r.sangria)).toEqual([0, 0, 0, 1]);
+	});
+
+	test.describe('un programa largo', () => {
+		const funcion = (nombre: string) => [`fn ${nombre}() {`, 'let a = [1,', '2];', '}'];
+		const fijas = [
+			...['use std::fs;', ...funcion('uno'), ...funcion('dos'), '#[derive(Debug)]', 'struct Tres {'].map(
+				(linea) => ({ van_antes: 0, fichas: fichas(linea) })
+			),
+			{ van_antes: 2, fichas: fichas('}') },
+			...[...funcion('cuatro'), ...funcion('cinco')].map((linea) => ({ van_antes: 2, fichas: fichas(linea) }))
+		];
+
+		test('se pliegan las funciones en las que no hay nada que colocar', () => {
+			expect(plegables(fijas)).toEqual({ delante: 9, detras: 8 });
+			// Si son pocas líneas, no merece la pena.
+			expect(plegables(fijas.slice(5))).toEqual({ delante: 0, detras: 8 });
+			expect(plegables([])).toEqual({ delante: 0, detras: 0 });
+			// Todo delante y nada que colocar en medio: una sola función a medias no se pliega.
+			expect(plegables([{ van_antes: 0, fichas: fichas('fn main() {') }])).toEqual({ delante: 0, detras: 0 });
+		});
+
+		test('se dice dónde cae la siguiente, hasta que no quedan huecos', () => {
+			expect(siguiente(fijas, 0)).toBe(11);
+			expect(siguiente(fijas, 1)).toBe(12);
+			expect(siguiente(fijas, 2)).toBeUndefined();
+			expect(siguiente([], 0)).toBeUndefined();
+			const puestas = ['a: u32,', 'b: u32,'].map(fichas);
+			expect(montar(fijas, puestas, [0])[11]?.cual).toBe(0);
+			expect(montar(fijas, puestas, [0, 1])[12]?.cual).toBe(1);
+		});
 	});
 
 	test('mover una línea no pierde ninguna', () => {
@@ -376,11 +427,11 @@ test.describe('las rutas', () => {
 			caja('cantina', 'Disponible'),
 			caja('revisor', 'Bloqueada')
 		];
-		expect(dondeSeguir(vista(taquilla, cantina, bloqueada)).ruta).toBe(rutaDeRueda(cantina));
-		expect(dondeSeguir(vista(cantina, bloqueada)).ruta).toBe('/distrito/0');
+		expect(dondeSeguir(vista(taquilla, cantina, bloqueada))?.ruta).toBe(rutaDeRueda(cantina));
+		expect(dondeSeguir(vista(cantina, bloqueada))?.ruta).toBe('/distrito/0');
 		const aMedias = caja('revisor', 'AMedias');
-		expect(dondeSeguir(vista(cantina, aMedias)).ruta).toBe(rutaDeRueda(aMedias));
-		expect(dondeSeguir(vista(taquilla)).ruta).toBe('/plano');
+		expect(dondeSeguir(vista(cantina, aMedias))?.ruta).toBe(rutaDeRueda(aMedias));
+		expect(dondeSeguir(vista(taquilla))?.ruta).toBe('/plano');
 	});
 });
 
@@ -500,4 +551,18 @@ test('los errores del mismo artículo van en una sola ficha, por orden de llegad
 	expect(dondeSale([e('E0609', 9), e('E0609', 9)])).toBe('Son 2 errores, en la línea 9.');
 	expect(dondeSale([e('E0382', 4)])).toBeUndefined();
 	expect(porArticulo([])).toEqual([]);
+});
+
+test('los archivos que acompañan al código se pliegan solo si son varios y largos', () => {
+	const de = (ruta: string, lineas: number) => ({ ruta, codigo: 'let a = 1;\n'.repeat(lineas) });
+	expect(vanPlegados([])).toBe(false);
+	// Uno solo se ve entero, aunque sea largo.
+	expect(vanPlegados([de('src/pista.rs', 23)])).toBe(false);
+	expect(vanPlegados([de('src/farolas.rs', 3), de('src/vados.rs', 5)])).toBe(false);
+	expect(vanPlegados([de('src/pista.rs', 23), de('src/entrada.rs', 52)])).toBe(true);
+	// Lo que lee el programa es un texto: ni se pliega ni cuenta.
+	expect(vanPlegados([de('src/main.rs', 23), de('radio.txt', 40)])).toBe(false);
+	expect(esTexto({ ruta: 'radio.txt' })).toBe(true);
+	expect(esTexto({ ruta: 'Cargo.toml' })).toBe(false);
+	expect(lineasDe('una\ndos\n')).toBe(2);
 });

@@ -7,7 +7,7 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
 	import Fichas from './Fichas.svelte';
-	import { montar, mover, textoDe } from './orden.ts';
+	import { montar, mover, plegables, siguiente, textoDe, type Renglon } from './orden.ts';
 	import { enPalabras, pasesDe } from './pases.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
@@ -19,12 +19,17 @@
 	const programa = $derived(montar(cuerpo.fijas, cuerpo.lineas, puestas));
 	/** Las cintas de los pases, en el margen: cambian al mover una línea. Si chocan o no, se dice al probar. */
 	const pases = $derived(pasesDe(programa));
+	/** Las funciones que ya están hechas, arriba y abajo: en un programa largo empiezan plegadas. */
+	const plegadas = $derived(plegables(cuerpo.fijas));
+	let abiertas = $state({ delante: false, detras: false });
+	const hueco = $derived(resuelto ? undefined : siguiente(cuerpo.fijas, puestas.length));
 	const sueltas = $derived(cuerpo.lineas.map((_, i) => i).filter((i) => !puestas.includes(i)));
 	/** Las que se han puesto y estaban bien, en su puesto. */
 	const partes = $derived(resuelto?.respuesta ? resuelto.explicacion.partes : undefined);
 	const buena = $derived.by(() => {
 		const respuesta = resuelto?.explicacion.soluciones[0]?.respuesta;
-		return respuesta?.tipo === 'Orden'
+		// Si es la que se acaba de montar, enseñarla otra vez no dice nada nuevo.
+		return respuesta?.tipo === 'Orden' && respuesta.lineas.join() !== puestas.join()
 			? montar(cuerpo.fijas, cuerpo.lineas, respuesta.lineas)
 			: undefined;
 	});
@@ -37,6 +42,24 @@
 			empezada: puestas.length > 0
 		});
 	});
+
+	type Trozo = 'delante' | 'detras';
+	/** Las líneas que se ven del programa, con su número. En lugar de las plegadas va un trozo. */
+	function aLaVista(todas: Renglon[]) {
+		const finDeDelante = plegadas.delante;
+		// Una línea de más, puesta al final, cae detrás de las fijas: se cuenta desde la última fija.
+		const ultimaFija = todas.findLastIndex((r) => r.cual === undefined);
+		const inicioDeDetras = plegadas.detras ? ultimaFija - plegadas.detras + 1 : todas.length;
+		return todas.flatMap((renglon, i): ({ i: number } & Partial<Renglon> & { trozo?: Trozo; hasta?: number })[] => {
+			const trozo: Trozo | undefined =
+				i < finDeDelante ? 'delante' : i >= inicioDeDetras && i <= ultimaFija ? 'detras' : undefined;
+			if (!trozo) return [{ i, ...renglon }];
+			const primera = trozo === 'delante' ? 0 : inicioDeDetras;
+			const boton =
+				i === primera ? [{ i, trozo, hasta: trozo === 'delante' ? finDeDelante : ultimaFija + 1 }] : [];
+			return abiertas[trozo] ? [...boton, { i, ...renglon }] : boton;
+		});
+	}
 
 	const nombre = (cual: number) => `«${textoDe(cuerpo.lineas[cual] ?? [])}»`;
 
@@ -81,47 +104,64 @@
 	}
 </script>
 
+{#snippet plegado(cual: Trozo, desde: number, hasta: number)}
+	<li class="plegado">
+		<button aria-expanded={abiertas[cual]} onclick={() => (abiertas[cual] = !abiertas[cual])}>
+			<span aria-hidden="true">{abiertas[cual] ? '▾' : '▸'}</span>
+			Líneas {desde} a {hasta}: ya están hechas
+		</button>
+	</li>
+{/snippet}
+
 <div class="mesa" bind:this={lista}>
 	<section>
 		<h3>Tu programa</h3>
 		<ol class={['programa', pases.length > 0 && 'con-cintas']} style:--cintas={pases.length || undefined}>
-			{#each programa as { fichas, sangria, puesto, cual }, i (cual ?? `fija-${i}-${textoDe(fichas)}`)}
-				{@const estado = puesto === undefined ? undefined : partes?.[puesto]?.estado}
-				<!-- Las teclas llegan desde sus botones, que son los que reciben el foco. -->
-				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-				<li
-					data-cual={cual}
-					class={{ fija: cual === undefined, bien: estado?.startsWith('Bien'), mal: estado === 'Mal' }}
-					onkeydown={cual === undefined || resuelto ? undefined : (e) => tecla(e, cual)}
-				>
-					{#each pases as { clase, desde, hasta }, n (n)}
-						{#if i + 1 >= desde && i + 1 <= hasta}
-							<span
-								class={['cinta', clase, { empieza: i + 1 === desde, acaba: i + 1 === hasta }]}
-								style:--i={n}
-							></span>
+			{#each aLaVista(programa) as { i, fichas = [], sangria = 0, puesto, cual, trozo, hasta = 0 } (cual ?? trozo ?? `fija-${i}-${textoDe(fichas)}`)}
+				{#if i === hueco && trozo !== 'delante'}
+					<li class="hueco">Aquí va la siguiente</li>
+				{/if}
+				{#if trozo}
+					{@render plegado(trozo, i + 1, hasta)}
+				{:else}
+					{@const estado = puesto === undefined ? undefined : partes?.[puesto]?.estado}
+					<!-- Las teclas llegan desde sus botones, que son los que reciben el foco. -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<li
+						data-cual={cual}
+						data-n={i + 1}
+						class={{ fija: cual === undefined, bien: estado?.startsWith('Bien'), mal: estado === 'Mal' }}
+						onkeydown={cual === undefined || resuelto ? undefined : (e) => tecla(e, cual)}
+					>
+						{#each pases as { clase, desde, hasta }, n (n)}
+							{#if i + 1 >= desde && i + 1 <= hasta}
+								<span
+									class={['cinta', clase, { empieza: i + 1 === desde, acaba: i + 1 === hasta }]}
+									style:--i={n}
+								></span>
+							{/if}
+						{/each}
+						<span class="renglon" style:padding-left="{sangria * 2}ch"><Fichas {fichas} /></span>
+						{#if estado}
+							<span class="estado">
+								<Icono nombre={estado === 'Mal' ? 'error' : 'exito'} tam={20} />
+								<span class="solo-lector">{estado === 'Mal' ? 'Mal puesta' : 'Bien puesta'}</span>
+							</span>
+						{:else if cual !== undefined && !resuelto}
+							<span class="mandos">
+								<button data-boton="subir" onclick={() => llevar(cual, -1)}>
+									<Icono nombre="subir" /><span class="solo-lector">Subir {nombre(cual)}</span>
+								</button>
+								<button data-boton="bajar" onclick={() => llevar(cual, 1)}>
+									<Icono nombre="bajar" /><span class="solo-lector">Bajar {nombre(cual)}</span>
+								</button>
+								<button data-boton="quitar" onclick={() => quitar(cual)}>
+									<Icono nombre="quitar" /><span class="solo-lector">Quitar {nombre(cual)}</span>
+								</button>
+							</span>
 						{/if}
-					{/each}
-					<span class="renglon" style:padding-left="{sangria * 2}ch"><Fichas {fichas} /></span>
-					{#if estado}
-						<span class="estado">
-							<Icono nombre={estado === 'Mal' ? 'error' : 'exito'} tam={20} />
-							<span class="solo-lector">{estado === 'Mal' ? 'Mal puesta' : 'Bien puesta'}</span>
-						</span>
-					{:else if cual !== undefined && !resuelto}
-						<span class="mandos">
-							<button data-boton="subir" onclick={() => llevar(cual, -1)}>
-								<Icono nombre="subir" /><span class="solo-lector">Subir {nombre(cual)}</span>
-							</button>
-							<button data-boton="bajar" onclick={() => llevar(cual, 1)}>
-								<Icono nombre="bajar" /><span class="solo-lector">Bajar {nombre(cual)}</span>
-							</button>
-							<button data-boton="quitar" onclick={() => quitar(cual)}>
-								<Icono nombre="quitar" /><span class="solo-lector">Quitar {nombre(cual)}</span>
-							</button>
-						</span>
-					{/if}
-				</li>
+					</li>
+				{/if}
 			{/each}
 			{#if programa.length === 0}<li class="vacio">Toca una línea suelta para añadirla.</li>{/if}
 		</ol>
@@ -141,14 +181,20 @@
 			<section>
 				<h3>El programa que vale</h3>
 				<ol class="programa">
-					{#each buena as { fichas, sangria }, i (i)}
-						<li><span class="renglon" style:padding-left="{sangria * 2}ch"><Fichas {fichas} /></span></li>
+					{#each aLaVista(buena) as { i, fichas = [], sangria = 0, trozo, hasta = 0 } (trozo ?? i)}
+						{#if trozo}
+							{@render plegado(trozo, i + 1, hasta)}
+						{:else}
+							<li data-n={i + 1}>
+								<span class="renglon" style:padding-left="{sangria * 2}ch"><Fichas {fichas} /></span>
+							</li>
+						{/if}
 					{/each}
 				</ol>
 			</section>
 		{/if}
 	{:else}
-		<section>
+		<section class="sueltas">
 			<h3>Líneas sueltas</h3>
 			<ul class="bandeja">
 				{#each sueltas as cual (cual)}
@@ -174,6 +220,11 @@
 		gap: var(--esp-5);
 		align-items: start;
 	}
+	/* Con el programa a la izquierda y más alto que la ventana, las líneas sueltas van con quien baja. */
+	.sueltas {
+		position: sticky;
+		top: var(--esp-3);
+	}
 	h3 {
 		margin: 0 0 var(--esp-2);
 		font-size: 1.125rem;
@@ -192,20 +243,21 @@
 		border-radius: var(--radio-ventanilla);
 		background: var(--pizarra);
 		box-shadow: var(--grabado);
-		counter-reset: linea;
 	}
 	.programa li {
 		display: flex;
 		align-items: center;
 		gap: var(--esp-2);
-		min-height: 48px;
+		min-height: 1.75rem;
 		padding: 0 var(--esp-2) 0 0;
 	}
-	.programa li:not(.vacio) {
-		counter-increment: linea;
+	/* Solo las que se mueven llevan botones, y esos necesitan sitio para el dedo. */
+	.programa li:has(.mandos),
+	.programa .vacio {
+		min-height: 48px;
 	}
-	.programa li:not(.vacio)::before {
-		content: counter(linea) / '';
+	.programa li[data-n]::before {
+		content: attr(data-n) / '';
 		flex: none;
 		width: 3ch;
 		margin-right: 1ch;
@@ -265,6 +317,30 @@
 	.vacio {
 		padding: var(--esp-3) var(--esp-4);
 		color: var(--texto-tenue);
+	}
+	/* Dónde cae la próxima: en un programa con líneas ya puestas no siempre es al final. */
+	.programa .hueco {
+		margin: 2px var(--esp-2) 2px 4ch;
+		padding: 0 var(--esp-2);
+		border: 1px dashed var(--laton);
+		border-radius: var(--radio-ficha);
+		color: var(--texto-tenue);
+	}
+	.plegado button {
+		width: 100%;
+		min-height: var(--zona-pulsable);
+		padding: 0 var(--esp-3);
+		border: 0;
+		background: none;
+		color: var(--texto-tenue);
+		text-align: left;
+		cursor: pointer;
+	}
+	.plegado button:hover {
+		background: var(--esmalte-alto);
+	}
+	.plegado span {
+		color: var(--laton);
 	}
 	.mandos {
 		display: flex;
