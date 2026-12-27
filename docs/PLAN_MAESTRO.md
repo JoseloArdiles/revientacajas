@@ -23109,7 +23109,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     es la puerta redonda de la portada, con lo que lleva grabado cada pestillo. Dura 2,6 segundos, como las demás. Con las animaciones quitadas se queda abierta hasta
     que se pide seguir, porque hay quince nombres que leer. Su escena es la única que pregunta antes de saltarse. Tras el epílogo salen los
     créditos y, desde entonces, el menú de la portada es el de las noches libres. Tres cosas no son como se planeó: la puerta es un SVG de unos pocos KB y no una
-    secuencia de 36 fotogramas (`ART-S04`), la ruta es `/distrito/banco`, como en las demás paradas, y las estrellas de oficio se dicen con el rango (en el resumen y en el expediente), pero el carné dibujado de 4.8.4 está sin hacer.
+    secuencia de 36 fotogramas (`ART-S04`), la ruta es `/distrito/banco`, como en las demás paradas, y las estrellas de oficio van en el carné de la banda, en el resumen de la última fase y en el expediente (punto 143).
 138. **Decorado, ambiente y música del final.** Fbanco tiene dos vistas en un solo fondo, el vestíbulo y la cámara, y Fepi es la ciudad al amanecer. Con
     ellos están los 19. El Banco lleva dos músicas: la del vestíbulo, «El golpe del siglo» con toda la orquesta, y la de la cámara, un piano solo a menos de la mitad de
     velocidad. Suena mientras dura esa escena, y después vuelve la otra. Falta que alguien las escuche. El presupuesto de audio cuenta el Banco como una parada más.
@@ -23128,6 +23128,13 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     que falla: un `todo!()`, un `assert!` o un `assert_eq!` se explican en español (`panico_en_claro`); si varias pruebas fallan por lo mismo, el motivo se dice
     una vez, y los avisos iguales van en una sola nota con sus líneas; si se cuela una chapuza, se dice cuál; y en `J15`, un aviso ya no señala una línea que
     quien juega no tiene. `contenido --verificar` comprueba además que los avisos con los que se empieza un reto tengan ficha y traducción.
+143. **El carné de la banda y otros arreglos de pantalla.** El carné (CMP-06) lleva la silueta y el pañuelo de quien juega, su título, el rango con su sello, la barra
+    de oficio y, después del último rango, las estrellas. Sale en el expediente, en el resumen cuando llega un rango nuevo y al terminar el Banco;
+    en la portada, no. En el rango 11 no dice cuánto falta, porque el último no se gana con puntos. Con el juego terminado, `umbrales` da lo que falta para la
+    estrella siguiente: la primera llega a los 21 000. Los subtítulos de sonido van en fila, y en una ventana estrecha tienen su propia franja abajo
+    (`--banda-sonido`), que lo que se queda pegado al borde deja libre. Al encontrar un fallo que se arregla en varias líneas, se marca en verde
+    solo la de «La respuesta» o la que acertó quien juega. `ok` y `FAILED` llevan su color también al comparar línea a línea.
+    Y un fallo de antes: pasar de rueda volvía a pedir `EmpezarCaja` y borraba el rango recién ganado, que solo se contaba si llegaba con la última.
 
 ---
 
