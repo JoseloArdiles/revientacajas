@@ -4,7 +4,8 @@
 //! De un reto de escribir se comprueba que:
 //!
 //! - la **plantilla** compila, y que no está resuelto ya;
-//! - la **solución** del Jefe pasa todas las pruebas, y si es un programa, hace lo mismo en la terminal;
+//! - la **solución** del Jefe pasa todas las pruebas; si es un programa, hace lo mismo en la terminal, y si es la
+//!   cerradura entera, saca pan de oro en toda la rúbrica: nadie va a pulir más que el modelo;
 //! - cada **impostor** cae en alguna prueba oculta. Si no cae, las pruebas dan por bueno código malo.
 //!
 //! Y de un encargo, que la etapa tal como viene no lo cumple y que los errores que pide existen.
@@ -14,6 +15,7 @@ use std::process::Command;
 use serde::Serialize;
 use taller::correr::UltimoPrograma;
 use taller::etapas::{self, EncargoTaller};
+use taller::proyecto;
 use taller::retos::{self, Chapuza, Forma, InformeReto, Mesa, QuePrueba, RetoTaller};
 use taller::{Archivo, ResultadoPrueba};
 
@@ -182,7 +184,23 @@ fn solucion(mesa: &Mesa, reto: &RetoTaller) -> Vec<Fallo> {
         let nota = informe.nota.unwrap_or_default();
         fallos.push((campo.into(), format!("no supera el reto. {nota}")));
     }
+    if fallos.is_empty() && reto.forma == Forma::Cerradura {
+        fallos.extend(sin_pulir(mesa, reto).map(|que| (campo.into(), que)));
+    }
     fallos
+}
+
+/// Lo que le falta a la solución para el pan de oro, y dónde.
+fn sin_pulir(mesa: &Mesa, reto: &RetoTaller) -> impl Iterator<Item = String> {
+    let informe = proyecto::medir(mesa, reto, &reto.solucion());
+    let falta = match &informe.medidas {
+        Some(medidas) => medidas.por_pulir(),
+        None => vec!["No se ha podido medir.".into()],
+    };
+    let donde = informe.detalles.join(". ");
+    falta
+        .into_iter()
+        .map(move |que| format!("no saca pan de oro en la rúbrica: {que} {donde}"))
 }
 
 /// La solución, con lo que ve en cada prueba: también sus archivos y sus variables de entorno.

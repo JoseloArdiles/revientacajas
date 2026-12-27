@@ -184,6 +184,7 @@ pub(crate) fn contar(atraco: &Atraco) -> Vec<PruebaHecha> {
             visible: true,
             resultado,
             explicacion,
+            distinto: None,
         }]
     };
     // Un corte (un pánico, un bucle sin fin) explica mejor lo que pasa que la línea que falta.

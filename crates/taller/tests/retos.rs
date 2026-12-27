@@ -504,6 +504,7 @@ fn un_programa_se_juzga_por_lo_que_hace() {
     let informe = probar(&mesa, &chivato(), &uno(&por_donde_no_es), 1);
     assert_eq!(pasan(&informe), [true, true, false]);
     assert!(informe.pruebas[2].explicacion.contains("no escribe lo que"));
+    assert_eq!(informe.pruebas[2].distinto, Some(Distinto::Salida));
     let sin_codigo = CHIVATO.replace("ExitCode::FAILURE", "ExitCode::SUCCESS");
     let informe = probar(&mesa, &chivato(), &uno(&sin_codigo), 1);
     assert!(
@@ -511,6 +512,8 @@ fn un_programa_se_juzga_por_lo_que_hace() {
             .explicacion
             .contains("código de salida 0 y se esperaba 1")
     );
+    let distintos = informe.pruebas.iter().map(|p| p.distinto);
+    assert!(distintos.eq([None, None, Some(Distinto::Codigo)]));
 }
 
 // ---------------------------------------------------------------------------------------------

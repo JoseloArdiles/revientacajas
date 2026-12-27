@@ -464,6 +464,20 @@ pub struct PruebaHecha {
     pub resultado: ResultadoPrueba,
     /// En Markdown en línea.
     pub explicacion: String,
+    /// De un programa, qué no coincide. Lo esperado y lo que ha salido van en `resultado`.
+    pub distinto: Option<Distinto>,
+}
+
+/// En qué se fija la prueba de un programa.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub enum Distinto {
+    /// Lo que escribe por la salida normal.
+    Salida,
+    /// Lo que avisa por la de error.
+    Errores,
+    /// El código con el que termina.
+    Codigo,
 }
 
 /// Una prueba `#[test]` de quien juega, contada.
@@ -695,6 +709,7 @@ fn juzgar(
                         visible: prueba.visible,
                         explicacion: resultado.explicacion(&prueba.nombre),
                         resultado,
+                        distinto: None,
                     }
                 }
                 QuePrueba::Programa(como) => {
@@ -704,12 +719,14 @@ fn juzgar(
                         &como.argumentos,
                         &como.capacidades,
                     );
-                    let (resultado, explicacion) = juzgar_programa(como, ejecucion, &prueba.nombre);
+                    let (resultado, explicacion, distinto) =
+                        juzgar_programa(como, ejecucion, &prueba.nombre);
                     PruebaHecha {
                         nombre: prueba.nombre.clone(),
                         visible: prueba.visible,
                         resultado,
                         explicacion,
+                        distinto,
                     }
                 }
             };
@@ -748,28 +765,30 @@ fn sin_lineas_ajenas(resultado: ResultadoPrueba, lineas: usize) -> ResultadoPrue
     }
 }
 
-/// ¿Hizo el programa lo que pedía la prueba? Devuelve también cómo contarlo.
+/// ¿Hizo el programa lo que pedía la prueba? Devuelve también cómo contarlo y, si no, qué es lo distinto.
 fn juzgar_programa(
     como: &PruebaPrograma,
     ejecucion: Ejecucion,
     nombre: &str,
-) -> (ResultadoPrueba, String) {
+) -> (ResultadoPrueba, String, Option<Distinto>) {
     let codigo = match &ejecucion.fin {
         FinPrograma::Termina => 0,
         FinPrograma::Codigo { codigo } => *codigo,
         _ => {
             let resultado = de_un_corte(ejecucion);
             let explicacion = resultado.explicacion(nombre);
-            return (resultado, explicacion);
+            return (resultado, explicacion, None);
         }
     };
-    let falla = |obtenido: String, esperado: String, explicacion: String| {
-        (ResultadoPrueba::Falla { obtenido, esperado }, explicacion)
+    let falla = |distinto, obtenido: String, esperado: String, explicacion: String| {
+        let resultado = ResultadoPrueba::Falla { obtenido, esperado };
+        (resultado, explicacion, Some(distinto))
     };
     if let Some(salida) = &como.salida
         && !nucleo::evaluar::misma_salida(salida, &ejecucion.salida)
     {
         return falla(
+            Distinto::Salida,
             ejecucion.salida,
             salida.clone(),
             "Tu programa no escribe lo que se esperaba.".into(),
@@ -781,6 +800,7 @@ fn juzgar_programa(
         .find(|trozo| !ejecucion.errores.contains(trozo.as_str()))
     {
         return falla(
+            Distinto::Errores,
             ejecucion.errores,
             falta.clone(),
             format!("La salida de error tenía que decir «{falta}». Se escribe con `eprintln!`."),
@@ -788,6 +808,7 @@ fn juzgar_programa(
     }
     if codigo != como.codigo_de_salida {
         return falla(
+            Distinto::Codigo,
             codigo.to_string(),
             como.codigo_de_salida.to_string(),
             format!(
@@ -797,7 +818,7 @@ fn juzgar_programa(
         );
     }
     let ms = ejecucion.ms;
-    (ResultadoPrueba::Pasa { ms }, "Pasa.".into())
+    (ResultadoPrueba::Pasa { ms }, "Pasa.".into(), None)
 }
 
 /// Un programa que no llegó a terminar por sí mismo, contado como una prueba.

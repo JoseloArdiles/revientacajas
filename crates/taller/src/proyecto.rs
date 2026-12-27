@@ -6,8 +6,9 @@
 //! Casi todo se mide de verdad: se compila, se ejecuta y se mira. Hay dos cosas que solo se pueden
 //! aproximar, y conviene saber cómo:
 //!
-//! - **Mensajes claros:** cada error lleva al menos tres palabras, no es un texto en inglés de la
-//!   biblioteca estándar ni un valor pintado con `{:?}`, y no se dice lo mismo para todo.
+//! - **Mensajes claros:** cada error lleva al menos tres palabras, o dos si enseña entre comillas lo que
+//!   sobra («sobra 'a'»), no es un texto en inglés de la biblioteca estándar ni un valor pintado con
+//!   `{:?}`, y no se dice lo mismo para todo.
 //! - **Nombres claros:** ninguna función, tipo ni campo se llama con una o dos letras (`id` sí vale).
 
 use std::collections::BTreeSet;
@@ -29,6 +30,8 @@ use crate::retos::{self, Avance, ChapuzaProbada, Mesa, PropiaHecha, RetoTaller};
 const LINEAS_DE_MAS: usize = 30;
 /// Palabras que tiene, como poco, un error que se explica.
 const PALABRAS_DE_UN_ERROR: usize = 3;
+/// Con ellas se enseña el carácter o el texto que ha fallado: entonces, con una palabra menos se entiende igual.
+const COMILLAS: [char; 4] = ['\'', '"', '«', '`'];
 /// Trozos de los errores de la biblioteca estándar y de un `{:?}`.
 const NO_SE_EXPLICAN: [&str; 9] = [
     "invalid digit",
@@ -250,8 +253,10 @@ fn errores_claros(respuestas: &[String]) -> Result<(), String> {
         .map(str::trim)
         .collect();
     let explica = |motivo: &&&str| {
+        let ensena = usize::from(motivo.contains(COMILLAS));
         let palabras = motivo.split_whitespace().count();
-        palabras >= PALABRAS_DE_UN_ERROR && !NO_SE_EXPLICAN.iter().any(|t| motivo.contains(t))
+        palabras + ensena >= PALABRAS_DE_UN_ERROR
+            && !NO_SE_EXPLICAN.iter().any(|t| motivo.contains(t))
     };
     if motivos.is_empty() {
         return Err("La cerradura no contesta con ningún `ERROR`".into());
@@ -613,7 +618,10 @@ mod pruebas {
             errores_claros(&respuestas)
         };
         assert!(claros(&["faltan 2 cifras", "«a» no es una cifra"]).is_ok());
+        assert!(claros(&["son 3 y hay 0", "sobra 'a'", "se repite 4"]).is_ok());
         assert!(claros(&["faltan 2 cifras"]).is_err());
+        assert!(claros(&["faltan 2 cifras", "algo falla"]).is_err());
+        assert!(claros(&["faltan 2 cifras", "'a'"]).is_err());
         assert!(claros(&["faltan 2 cifras", "mal"]).is_err());
         assert!(claros(&["faltan 2 cifras", "invalid digit found in string"]).is_err());
         assert!(claros(&["faltan 2 cifras", "NoEsCifra { letra: 'a' }"]).is_err());

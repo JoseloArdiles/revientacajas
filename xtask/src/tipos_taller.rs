@@ -42,6 +42,7 @@ fn tipos() -> String {
         retos::PruebaVisible,
         retos::VistaRetoTaller,
         retos::PruebaHecha,
+        retos::Distinto,
         retos::PropiaHecha,
         retos::ChapuzaProbada,
         retos::Avance,

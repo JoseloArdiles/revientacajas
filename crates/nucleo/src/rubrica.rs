@@ -88,6 +88,18 @@ pub(crate) struct Fases {
     pub chivato: bool,
 }
 
+impl MedidasProyecto {
+    /// Lo que le falta para el pan de oro en todo, si las seis fases están escritas. Vacío: es un trabajo de orfebre.
+    pub fn por_pulir(&self) -> Vec<String> {
+        let fases = Fases {
+            cerradura: true,
+            chivato: true,
+        };
+        let notas = calcular(self, fases).notas.into_iter();
+        notas.filter_map(|n| n.falta).collect()
+    }
+}
+
 /// Las líneas a partir de las que una función es larga.
 const FUNCION_LARGA: u16 = 30;
 
@@ -219,6 +231,7 @@ mod pruebas {
     #[test]
     fn el_pan_de_oro_pide_todo_lo_anterior() {
         assert!(calcular(&perfecto(), TODAS).orfebre);
+        assert!(perfecto().por_pulir().is_empty());
         // Con biblioteca pero en un solo archivo, el diseño se queda en latón: los metales no se saltan.
         let medidas = MedidasProyecto {
             modulos_aparte: 0,
@@ -229,6 +242,7 @@ mod pruebas {
         let diseno = rubrica.notas.last().unwrap();
         assert_eq!(diseno.metal, Some(Metal::Laton));
         assert!(diseno.falta.as_ref().unwrap().contains("archivo"));
+        assert_eq!(medidas.por_pulir().len(), 1);
     }
 
     #[test]
