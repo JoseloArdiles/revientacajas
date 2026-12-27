@@ -85,6 +85,7 @@ const insignia = (id: string, nombre: string, metal: VistaInsignia['metal']): Vi
 	solo_escritorio: false,
 	texto: { nombre, descripcion: '', ambiente: null, titulo: null },
 	conseguida: 1,
+	lugar: null,
 	progreso: null
 });
 const ESTUCHE = [
@@ -111,6 +112,7 @@ function explicacion(veredicto: Explicacion['veredicto'], porque?: boolean): Eve
 	};
 }
 
+const AVISO = { codigo: 'unused_variables', linea: 2, texto: 'warning: unused variable: `caja`' };
 const RUEDA: Evento = { tipo: 'RuedaAlineada', rueda: 3, alineadas: 3, total: 5 };
 const A_LA_BOLSA: Evento = { tipo: 'BotinALaBolsa', monedas: 15 };
 const LLAVE: Evento = {
@@ -200,6 +202,14 @@ test.describe('los anuncios de la tabla del plan (4.15.4)', () => {
 			{ id: 'escribano_rechaza', cual: undefined, en: 0 },
 			{ id: 'linterna', en: 450 }
 		]);
+	});
+
+	test('un aviso del compilador suena al final, con el lápiz de su nota al margen', () => {
+		const primero = explicacion('AbiertaConNota');
+		if (primero.tipo !== 'ExplicacionLista') throw new Error('No es una explicación');
+		primero.explicacion.avisos = [AVISO, AVISO];
+		const [paso] = poner([primero]);
+		expect(paso!.sonidos).toEqual([{ id: 'nota_margen', en: 1100 }]);
 	});
 
 	test('la alarma general late y se dice una sola vez', () => {

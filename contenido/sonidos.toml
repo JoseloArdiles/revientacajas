@@ -163,3 +163,10 @@ id = "modo_luz"
 bus = "interfaz"
 variaciones = 2
 subtitulo = "interruptor de la luz"
+
+# Una llave que estaba oxidada y vuelve a brillar (3.7.3).
+[[sonido]]
+id = "lija"
+bus = "efectos"
+variaciones = 1
+subtitulo = "lija: la llave brilla"

@@ -105,6 +105,26 @@ export class Grafo {
 		fuente.start(0, trozo.inicio, trozo.duracion);
 	}
 
+	/** Toca un trozo una vez, con su volumen y desde un lado: de -1, la izquierda, a 1, la derecha. */
+	desdeUnLado(
+		sonido: AudioBuffer,
+		bus: Bus,
+		{ trozo, tono, volumen, lado }: { trozo: Trozo; tono: number; volumen: number; lado: number }
+	): Pista {
+		const { contexto } = this;
+		const propio = contexto.createGain();
+		propio.gain.value = volumen;
+		if (contexto.createStereoPanner) {
+			const reparto = contexto.createStereoPanner();
+			reparto.pan.value = lado;
+			propio.connect(reparto).connect(this.buses[bus]);
+		} else propio.connect(this.buses[bus]);
+		const fuente = this.fuente(sonido, propio);
+		fuente.playbackRate.value = tono;
+		fuente.start(0, trozo.inicio, trozo.duracion);
+		return this.enPista(fuente, propio);
+	}
+
 	/**
 	 * Hace sonar una pista desde el instante `cuando` (0 es ya): entera y una vez o, con `bucle`, repitiendo
 	 * ese trozo hasta que se pare.
@@ -125,6 +145,11 @@ export class Grafo {
 			fuente.loopEnd = bucle.inicio + bucle.duracion;
 		}
 		fuente.start(cuando, bucle?.inicio ?? 0);
+		return this.enPista(fuente, propio);
+	}
+
+	private enPista(fuente: AudioBufferSourceNode, propio: GainNode): Pista {
+		const { contexto } = this;
 		return {
 			volumen: propio.gain,
 			parar(rampa = RAMPA_AL_PARAR) {
@@ -135,7 +160,7 @@ export class Grafo {
 		};
 	}
 
-	/** Una fuente que, al acabar, suelta el sonido: las capas de un lugar ocupan unos 31 MB. */
+	/** Una fuente que, al acabar, suelta el sonido: todo lo de un lugar ocupa más de 30 MB. */
 	private fuente(sonido: AudioBuffer, destino: AudioNode): AudioBufferSourceNode {
 		const fuente = this.contexto.createBufferSource();
 		fuente.buffer = sonido;

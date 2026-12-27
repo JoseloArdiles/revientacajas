@@ -131,6 +131,7 @@ async function puerto(): Promise<Lugar> {
 			pista: await melodia([98, 392, 131, 494, 98, 587, 131, 784], 0.9, 'sine'),
 			subtitulo: 'música: bandoneón lento',
 			entradas: {
+				base: 'música: un bandoneón solo',
 				armonia: 'entra el piano',
 				melodia: 'entra la trompeta',
 				remate: 'música: toda la orquesta'
@@ -177,6 +178,14 @@ export async function manifiesto(): Promise<Manifiesto> {
 					ritmo: RITMO,
 					pista: await melodia([262, 330, 392, 523], 1.8, 'sine'),
 					subtitulo: 'música: piano solo'
+				}
+			},
+			patio: {
+				ambiente: { archivos: await zumbido(131), duracion: 4, subtitulo: 'un patio' },
+				sueltos: {
+					archivos: await archivo(0.5, (contexto) => nota(contexto, 880, 0, 0.5)),
+					subtitulo: 'una gota de vez en cuando',
+					sonidos: [{ id: 'gota', trozos: [{ inicio: 0, duracion: 0.5 }] }]
 				}
 			},
 			perdido: {

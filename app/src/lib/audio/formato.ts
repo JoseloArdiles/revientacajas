@@ -33,6 +33,33 @@ export async function elegirFormato(contexto: BaseAudioContext): Promise<Formato
 }
 
 /**
+ * Las muestras por segundo con las que se queda en la memoria lo de un lugar. En la música casi nada pasa de 3 kHz, y los
+ * sonidos sueltos se oyen lejos: con las 48 000 de siempre, todos pasarían de los 40 MB que pone el plan (5.14.3) [medido].
+ * Tres capas ocupan el doble que una pista, y entonces también el ambiente va con menos.
+ */
+export const RITMOS = { pista: 32000, capas: 24000, sueltos: 24000, ambienteConCapas: 32000 };
+
+/**
+ * Descodifica un sonido. Entero ocupa 4 bytes por muestra, así que, si no tiene agudos, con menos muestras por segundo
+ * (`ritmo`) ocupa menos y suena igual.
+ */
+async function descodificar(
+	contexto: BaseAudioContext,
+	datos: ArrayBuffer,
+	ritmo = contexto.sampleRate
+): Promise<AudioBuffer> {
+	if (ritmo < contexto.sampleRate) {
+		try {
+			// Se descodifica al ritmo del contexto que lo pide. Y se queda con los datos: de ahí la copia.
+			return await new OfflineAudioContext(1, 1, ritmo).decodeAudioData(datos.slice(0));
+		} catch {
+			// Este navegador no sabe a ese ritmo: al de siempre.
+		}
+	}
+	return contexto.decodeAudioData(datos);
+}
+
+/**
  * Descarga y descodifica un sonido. Si no se puede (no existe, no hay red, no se entiende o ya no hace
  * falta), nada: el juego sigue sin él. Con `prioridad` baja, el navegador lo deja para después de lo demás.
  */
@@ -40,12 +67,16 @@ export async function cargar(
 	contexto: BaseAudioContext,
 	archivos: Archivos,
 	formato: Formato,
-	{ senal, prioridad }: { senal?: AbortSignal; prioridad?: RequestPriority } = {}
+	{
+		senal,
+		prioridad,
+		ritmo
+	}: { senal?: AbortSignal; prioridad?: RequestPriority; ritmo?: number } = {}
 ): Promise<AudioBuffer | undefined> {
 	try {
 		const respuesta = await fetch(archivos[formato], { signal: senal, priority: prioridad });
 		if (!respuesta.ok) return undefined;
-		const sonido = await contexto.decodeAudioData(await respuesta.arrayBuffer());
+		const sonido = await descodificar(contexto, await respuesta.arrayBuffer(), ritmo);
 		return senal?.aborted ? undefined : sonido;
 	} catch {
 		return undefined;

@@ -27,5 +27,6 @@ export const SONIDOS: TablaDeSonidos = {
 	ficha_papel: { bus: 'efectos', variaciones: 3 },
 	tranvia: { bus: 'efectos', variaciones: 1, subtitulo: 'tranvía' },
 	llave_oxidada: { bus: 'efectos', variaciones: 1, subtitulo: 'llave oxidada' },
-	modo_luz: { bus: 'interfaz', variaciones: 2, subtitulo: 'interruptor de la luz' }
+	modo_luz: { bus: 'interfaz', variaciones: 2, subtitulo: 'interruptor de la luz' },
+	lija: { bus: 'efectos', variaciones: 1, subtitulo: 'lija: la llave brilla' }
 };

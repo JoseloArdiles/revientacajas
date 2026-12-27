@@ -137,13 +137,14 @@ export const saturar = (sonido, fuerza) =>
 /**
  * Acerca lo fuerte y lo flojo, muy despacio: mira lo que suena en los tres segundos de alrededor, así que no toca cómo
  * empieza una nota ni cómo se apaga. Con `cuanto` a 0 lo deja igual y a 1 lo aplana del todo. Da la vuelta, como un bucle.
+ * Lo que mira son los canales que `mandan`: así las partes de una mezcla cambian igual que ella.
  */
-export function acercar(canales, cuanto) {
+export function acercar(canales, cuanto, mandan = canales) {
 	const [bloque, lados] = [muestras(0.05), 30];
 	const cuantos = Math.ceil(canales[0].length / bloque);
 	const enVuelta = (lista, i) => lista[((i % cuantos) + cuantos) % cuantos];
 	const energia = new Float64Array(cuantos);
-	for (const c of canales) c.forEach((m, i) => (energia[Math.floor(i / bloque)] += m * m));
+	for (const c of mandan) c.forEach((m, i) => (energia[Math.floor(i / bloque)] += m * m));
 	// Los de más cerca pesan más: una campana.
 	const campana = Array.from({ length: 2 * lados + 1 }, (_, k) => 1 + Math.cos((Math.PI * (k - lados)) / lados));
 	const suave = energia.map((_, i) => campana.reduce((s, peso, k) => s + peso * enVuelta(energia, i + k - lados), 0));
@@ -160,16 +161,16 @@ export function acercar(canales, cuanto) {
 
 /**
  * Que ningún pico pase de `tope`, bajando el volumen un momento en vez de recortar la onda: así no se ensucia. Mira
- * 80 ms por delante y por detrás, para que el cambio no se note, y da la vuelta: vale para un bucle.
+ * 80 ms por delante y por detrás, para que el cambio no se note, y da la vuelta: vale para un bucle. `mandan`, como en `acercar`.
  */
-export function limitar(canales, tope) {
+export function limitar(canales, tope, mandan = canales) {
 	const [bloque, lados] = [muestras(0.005), 16];
 	const cuantos = Math.ceil(canales[0].length / bloque);
 	const enVuelta = (lista, i) => lista[((i % cuantos) + cuantos) % cuantos];
 	const cerca = (i, lista, n) => Array.from({ length: 2 * n + 1 }, (_, k) => enVuelta(lista, i + k - n));
 	const permitido = Array.from({ length: cuantos }, (_, b) => {
 		let mayor = 1e-9;
-		for (const c of canales) {
+		for (const c of mandan) {
 			for (let i = b * bloque; i < Math.min((b + 1) * bloque, c.length); i++) mayor = Math.max(mayor, Math.abs(c[i]));
 		}
 		return Math.min(1, tope / mayor);

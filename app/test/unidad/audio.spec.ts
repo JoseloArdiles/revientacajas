@@ -2,6 +2,7 @@
 // subtítulos. Funciones puras: ni abren navegador ni hacen falta altavoces. Lo que toca Web Audio se prueba
 // en `e2e/sonido.spec.ts`.
 
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import {
 	SONIDO_POR_DEFECTO,
@@ -39,7 +40,8 @@ import {
 	type Linea
 } from '../../src/lib/audio/subtitulos.ts';
 import { SONIDOS } from '../../src/lib/audio/sonidos.ts';
-import { EFECTOS, type TablaDeSonidos, type Trozo } from '../../src/lib/audio/tipos.ts';
+import { deVezEnCuando, Sorteo } from '../../src/lib/audio/sueltos.ts';
+import { EFECTOS, type Suelto, type TablaDeSonidos, type Trozo } from '../../src/lib/audio/tipos.ts';
 import { cambioDeTono, elegirVariacion, Variador } from '../../src/lib/audio/variaciones.ts';
 import { esUnViaje, lugarDe, seLee, seMueveElDial } from '../../src/lib/estado/sonido-interfaz.ts';
 
@@ -209,8 +211,9 @@ test.describe('la mezcla', () => {
 	});
 });
 
-test('la tabla del juego tiene los 24 efectos, en el orden del plan', () => {
-	expect(EFECTOS).toHaveLength(24);
+test('la tabla del juego tiene los 24 efectos del plan, en su orden, y la lija', () => {
+	expect(EFECTOS).toHaveLength(25);
+	expect(EFECTOS.at(-1)).toBe('lija');
 	expect(Object.keys(SONIDOS)).toEqual([...EFECTOS]);
 	// Baja con la música y no sale en los subtítulos.
 	expect(SONIDOS.luz_dentro).toEqual({ bus: 'musica', variaciones: 1, afinado: true });
@@ -501,7 +504,7 @@ test.describe('los archivos de sonido', () => {
 	const SOLO_MUSICA = 'banco-camara';
 	const trozos = Object.assign({}, ...MANIFIESTO.paquetes.map((p) => p.efectos)) as Record<string, Trozo[]>;
 
-	test('están los 24 efectos, cada uno en un paquete y con todas sus grabaciones', () => {
+	test('están todos los efectos, cada uno en un paquete y con todas sus grabaciones', () => {
 		const ids = MANIFIESTO.paquetes.flatMap((p) => Object.keys(p.efectos));
 		expect(ids.toSorted()).toEqual(EFECTOS.toSorted());
 		for (const id of EFECTOS) expect(trozos[id], id).toHaveLength(SONIDOS[id].variaciones);
@@ -513,8 +516,31 @@ test.describe('los archivos de sonido', () => {
 		for (const id of EFECTOS) if (SONIDOS[id].bus === 'interfaz') expect(ids).toContain(id);
 	});
 
+	test('hay un sonido del dial por cada uno del Mercado, con las mismas grabaciones que el de serie', () => {
+		const vendidos = [...readFileSync(new URL('../../../contenido/cosmeticos.toml', import.meta.url), 'utf8').matchAll(/^id = "(sonido_\w+)"/gm)].map((m) => m[1]!);
+		const { sonidos } = MANIFIESTO.dial!;
+		// El de serie es el efecto de siempre: no va en este paquete.
+		expect(['sonido_trinquete', ...Object.keys(sonidos)].toSorted()).toEqual(vendidos.toSorted());
+		const duran = (lista: Trozo[]) => lista.map((t) => t.duracion);
+		for (const [id, suyos] of Object.entries(sonidos)) expect(duran(suyos), id).toEqual(duran(trozos.dial_trinquete!));
+	});
+
+	test('cada lugar con ambiente tiene lo que se oye de vez en cuando', () => {
+		for (const [id, { ambiente, sueltos }] of Object.entries(MANIFIESTO.lugares)) {
+			expect(!!sueltos, id).toBe(!!ambiente);
+			if (!sueltos) continue;
+			expect(sueltos.subtitulo, id).toBeTruthy();
+			// Con uno solo, sus grabaciones se oirían siempre las mismas.
+			const cuantas = sueltos.sonidos.reduce((suma, s) => suma + s.trozos.length, 0);
+			expect(cuantas, id).toBeGreaterThanOrEqual(3);
+		}
+	});
+
 	test('dentro de un paquete, ninguno pisa al siguiente', () => {
-		for (const { efectos } of MANIFIESTO.paquetes) {
+		const deVezEnCuando = Object.values(MANIFIESTO.lugares).map((l) =>
+			Object.fromEntries((l.sueltos?.sonidos ?? []).map((s) => [s.id, s.trozos]))
+		);
+		for (const efectos of [...MANIFIESTO.paquetes.map((p) => p.efectos), MANIFIESTO.dial!.sonidos, ...deVezEnCuando]) {
 			// Dos cajas parecidas comparten la grabación de la puerta: cuenta una vez.
 			const distintos = new Map(Object.values(efectos).flatMap((e) => e.map((t) => [t.inicio, t])));
 			const enOrden = [...distintos.values()].toSorted((a, b) => a.inicio - b.inicio);
@@ -536,18 +562,41 @@ test.describe('los archivos de sonido', () => {
 		}
 	});
 
-	test('cada parada que ya se juega tiene su ambiente y su música, de una pista', () => {
+	test('cada parada que ya se juega tiene su ambiente y su música, entera y por capas', () => {
 		const { lugares } = MANIFIESTO;
 		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'plano', 'banco', SOLO_MUSICA].toSorted());
-		const pistas = Object.entries(lugares).map(([id, { ambiente, musica }]) => {
+		const archivos: (string | undefined)[] = [];
+		for (const [id, { ambiente, musica }] of Object.entries(lugares)) {
 			if (id === SOLO_MUSICA) expect(ambiente, id).toBeUndefined();
 			else expect(ambiente, id).toBeDefined();
-			expect(musica?.capas, id).toBeUndefined();
 			expect(musica?.subtitulo, id).toMatch(/^música: \w/);
-			return musica?.pista?.webm;
-		});
-		// Ninguna repetida.
-		expect(new Set(pistas).size).toBe(19);
+			const { base, armonia, melodia } = musica?.capas ?? {};
+			archivos.push(...[musica?.pista, base, armonia, melodia].filter(Boolean).map((a) => a!.webm));
+			// Cada capa dice qué entra con ella, para quien no la oye, y ninguna dice lo de una que no hay.
+			const { entradas } = musica!;
+			expect([!!entradas?.base, !!entradas?.armonia, !!entradas?.melodia], id).toEqual([!!base, !!armonia, !!melodia]);
+		}
+		// Ninguno repetido.
+		expect(new Set(archivos).size).toBe(archivos.length);
+	});
+
+	test('la música crece en cada parada; la de la portada, que es el tema, y la de la cámara suenan enteras', () => {
+		const enteras = Object.entries(MANIFIESTO.lugares).filter(([, { musica }]) => !musica?.capas?.base);
+		expect(enteras.map(([id]) => id).toSorted()).toEqual([SOLO_MUSICA, 'plano']);
+		// Una base sola no crecería nunca.
+		for (const [id, { musica }] of Object.entries(MANIFIESTO.lugares)) {
+			if (musica?.capas?.base) expect(musica.capas.melodia, id).toBeDefined();
+		}
+	});
+
+	test('el remate de la apertura es el mismo en toda la ciudad, y en la escena de la cámara no hay', () => {
+		const remates = Object.entries(MANIFIESTO.lugares).map(([id, { musica }]) => [id, musica?.capas?.remate?.webm, musica?.entradas?.remate]);
+		const [, archivo, texto] = remates.find(([id]) => id === 'p00')!;
+		expect(archivo).toContain('comun_musica-remate');
+		expect(texto).toBeTruthy();
+		for (const [id, suyo, suTexto] of remates) {
+			expect([suyo, suTexto], id).toEqual(id === SOLO_MUSICA ? [undefined, undefined] : [archivo, texto]);
+		}
 	});
 
 	test('las músicas duran de 60 a 90 segundos, en compases de muestras justas y con su repaso delante', () => {
@@ -560,6 +609,69 @@ test.describe('los archivos de sonido', () => {
 		}
 		expect(MANIFIESTO.lugares.p02?.musica?.ritmo.pulsos).toBe(3);
 		expect(MANIFIESTO.lugares.p07?.musica?.ritmo.pulsos).toBe(5);
+	});
+});
+
+test.describe('lo que se oye de vez en cuando', () => {
+	const trozo = (inicio: number, duracion = 1): Trozo => ({ inicio, duracion });
+	const PALOMAS: Suelto = { id: 'palomas', trozos: [trozo(0), trozo(2), trozo(4)], veces: 3 };
+	const CAMPANA: Suelto = { id: 'campana', trozos: [trozo(6, 5)], afinado: true };
+
+	test('en cada vuelta sale lo que toca de cada uno, y dos veces seguidas solo si no queda otra cosa', () => {
+		const sorteo = new Sorteo([PALOMAS, CAMPANA], Math.random);
+		for (let vuelta = 0; vuelta < 20; vuelta++) {
+			const salen = Array.from({ length: 4 }, () => sorteo.siguiente().id);
+			expect(salen.filter((id) => id === 'palomas')).toHaveLength(3);
+		}
+		const iguales = new Sorteo([{ ...PALOMAS, veces: 1 }, CAMPANA], Math.random);
+		const orden = Array.from({ length: 40 }, () => iguales.siguiente().id);
+		orden.slice(1).forEach((id, i) => expect(id).not.toBe(orden[i]));
+	});
+
+	test('cambia de grabación, de fuerza y de lado, y a lo que tiene notas no se le toca el tono', () => {
+		const sorteo = new Sorteo([PALOMAS, CAMPANA], Math.random);
+		let anterior: Trozo | undefined;
+		for (let i = 0; i < 200; i++) {
+			const { id, trozo, tono, volumen, lado } = sorteo.siguiente();
+			expect(volumen).toBeGreaterThanOrEqual(0.55);
+			expect(volumen).toBeLessThanOrEqual(1);
+			expect(Math.abs(lado)).toBeLessThanOrEqual(0.8);
+			if (id === 'campana') expect(tono).toBe(1);
+			else {
+				expect(Math.abs(tono - 1)).toBeLessThanOrEqual(0.03);
+				expect(trozo).not.toBe(anterior);
+				anterior = trozo;
+			}
+		}
+	});
+
+	test('pasan de 8 a 25 segundos, y siempre queda un rato en silencio detrás de uno largo', () => {
+		const espera = (azar: number, duracion?: number) => new Sorteo([PALOMAS], () => azar).espera(duracion);
+		expect(espera(0)).toBe(8);
+		expect(espera(0.999)).toBeCloseTo(25, 1);
+		expect(espera(0, 10.5)).toBe(14.5);
+	});
+
+	test('suenan uno tras otro hasta que se sale del lugar', () => {
+		const relojes: { hacer: () => void; ms: number }[] = [];
+		const { setTimeout: deVerdad, clearTimeout: quitar } = globalThis;
+		globalThis.setTimeout = ((hacer: () => void, ms: number) => relojes.push({ hacer, ms })) as never;
+		let quitados = 0;
+		globalThis.clearTimeout = (() => quitados++) as never;
+		try {
+			const oidos: string[] = [];
+			const salir = deVezEnCuando([CAMPANA], (toque) => oidos.push(toque.id), () => 0);
+			expect(relojes.map((r) => r.ms)).toEqual([8000]);
+			relojes[0]!.hacer();
+			expect(oidos).toEqual(['campana']);
+			// La campana dura 5 segundos, y luego vienen los 4 de descanso.
+			expect(relojes.map((r) => r.ms)).toEqual([8000, 9000]);
+			salir();
+			expect(quitados).toBe(1);
+		} finally {
+			globalThis.setTimeout = deVerdad;
+			globalThis.clearTimeout = quitar;
+		}
 	});
 });
 

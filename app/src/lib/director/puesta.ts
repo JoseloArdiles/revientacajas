@@ -139,6 +139,8 @@ function busca<T extends Evento['tipo']>(g: Golpe, tipo: T): De<T> | undefined {
 
 /** Lo que tarda en oírse la linterna, en milisegundos: después del timbre del Escribano, si lo hay. */
 const LLEGA_MONTERO = 450;
+/** El lápiz de la nota al margen, por un aviso del compilador: cuando ya ha sonado lo demás. */
+const LLEGA_LA_NOTA = 1100;
 
 const suena = (id: IdEfecto | null, cual?: number): SonidoDelPaso[] =>
 	id ? [{ id, cual, en: 0 }] : [];
@@ -162,7 +164,8 @@ const TOMAS: { [T in Evento['tipo']]: (evento: De<T>, golpe: Golpe) => Toma | nu
 			sonidos: [
 				...(fallo && !pilotos ? suena('escribano_rechaza') : []),
 				// La inspectora llega un momento después, con su parte.
-				...(explicacion.dictamen?.tipo === 'Panico' ? [{ id: 'linterna' as const, en: LLEGA_MONTERO }] : [])
+				...(explicacion.dictamen?.tipo === 'Panico' ? [{ id: 'linterna' as const, en: LLEGA_MONTERO }] : []),
+				...(explicacion.avisos.length > 0 ? [{ id: 'nota_margen' as const, en: LLEGA_LA_NOTA }] : [])
 			],
 			musica: { fallo, leyendo: true },
 			anuncio: queHaPasado(explicacion, g)

@@ -1,23 +1,25 @@
 // Los sonidos del juego, calculados: no hay ni una grabación ni nada de otros. Desde la raíz del repositorio:
 //
 //   node arte/audio/generar.mjs            todo
-//   node arte/audio/generar.mjs efectos    solo los efectos, los «ambientes» o la «musica»
-//   node arte/audio/generar.mjs musica p02 y de un solo lugar
+//   node arte/audio/generar.mjs efectos    solo los efectos, los «ambientes», los «sueltos» o la «musica»
+//   node arte/audio/generar.mjs musica p02 y de un solo lugar, o el «remate»
 //   node arte/audio/comprobar.mjs          los mide, ya hechos
 //
 // Escribe en `app/static/audio/` cada sonido en Opus y en AAC, y en `app/src/lib/audio/manifiesto.ts` dónde está
 // cada cosa, que es lo que lee el motor. El azar tiene semilla: con el mismo `ffmpeg` salen siempre los mismos
 // archivos, byte a byte. Por eso no se guardan los maestros: se vuelven a calcular en unos segundos.
 //
-// Cómo suena cada efecto está en `efectos.mjs`, cada sitio, en `lugares.mjs`, y lo que se toca en él, en `musica.mjs`.
+// Cómo suena cada efecto está en `efectos.mjs`; cada sitio, en `lugares.mjs`, lo que se oye en él de vez en cuando, en
+// `sueltos.mjs`, y lo que se toca, en `musica.mjs`.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { porLosDos, publicar } from './codificar.mjs';
-import { EFECTOS, grabar } from './efectos.mjs';
+import { DIALES, EFECTOS, grabar } from './efectos.mjs';
 import { LUGARES } from './lugares.mjs';
 import { picoEnDb, sonoridad } from './medidas.mjs';
-import { componer, cuantoDura, PIEZAS } from './musica.mjs';
-import { Azar, db, limitar, muestras, RITMO } from './sintesis.mjs';
+import { componer, cuantoDura, PIEZAS, REMATE } from './musica.mjs';
+import { Azar, cerrar, db, limitar, muestras, RITMO } from './sintesis.mjs';
+import { grabarSuelto, SUELTOS } from './sueltos.mjs';
 
 const MANIFIESTO = new URL('../../app/src/lib/audio/manifiesto.ts', import.meta.url);
 
@@ -27,15 +29,15 @@ const HUECO = 0.1;
 const ANTES_Y_DESPUES = 0.04;
 
 /**
- * Los dos paquetes. El de la interfaz se descarga con el primer gesto; el de la caja, al entrar en la primera. Entre
- * los dos no pasan de 60 KB en Opus.
+ * Los dos paquetes. El de la interfaz se descarga con el primer gesto; el de la caja, al entrar en la primera. Ninguno pasa de
+ * 60 KB en Opus.
  */
 const PAQUETES = [
 	{
 		nombre: 'comun_efectos-interfaz',
 		cuando: 'inicio',
 		opus: '20k',
-		efectos: ['ui_tecla', 'ui_interruptor', 'ui_regulador', 'modo_luz', 'ficha_papel', 'tranvia', 'llave_oxidada', 'ferro_pasos']
+		efectos: ['ui_tecla', 'ui_interruptor', 'ui_regulador', 'modo_luz', 'ficha_papel', 'tranvia', 'llave_oxidada', 'lija', 'ferro_pasos']
 	},
 	{
 		nombre: 'comun_efectos-caja',
@@ -61,15 +63,32 @@ function variaciones() {
 /** Un número sin decimales de sobra. */
 const corto = (n) => Number(n.toFixed(5));
 
-function paquete({ nombre, cuando, opus, efectos }, cuantas) {
-	const trozos = [];
-	const donde = {};
-	let ahora = 0;
-	const poner = (sonido) => {
-		trozos.push([sonido, ahora]);
+/** Unos sonidos cortos en un solo archivo, uno detrás de otro y con un silencio en medio. */
+class Fila {
+	#trozos = [];
+	#ahora = 0;
+
+	/** Lo pone el último y dice dónde ha quedado. */
+	poner(sonido) {
+		const inicio = this.#ahora;
+		this.#trozos.push([sonido, inicio]);
 		// En centésimas justas: en el manifiesto se lee mejor.
-		ahora = Math.ceil((ahora + sonido.length / RITMO + HUECO) * 100 - 1e-6) / 100;
-	};
+		this.#ahora = Math.ceil((inicio + sonido.length / RITMO + HUECO) * 100 - 1e-6) / 100;
+		return { inicio: corto(inicio), duracion: corto(sonido.length / RITMO) };
+	}
+
+	publicar(nombre, codigo) {
+		const todo = new Float64Array(muestras(this.#ahora));
+		for (const [sonido, desde] of this.#trozos) todo.set(sonido, muestras(desde));
+		const { direcciones, pesos } = publicar(nombre, [todo], codigo);
+		contar(nombre, pesos, this.#ahora);
+		return direcciones;
+	}
+}
+
+function paquete({ nombre, cuando, opus, efectos }, cuantas) {
+	const fila = new Fila();
+	const donde = {};
 	for (const id of efectos) {
 		const receta = EFECTOS[id];
 		// La puerta dice qué grabación toca a cada tipo de caja: varias comparten la misma.
@@ -77,23 +96,44 @@ function paquete({ nombre, cuando, opus, efectos }, cuantas) {
 		if (reparto.length !== cuantas[id]) throw new Error(`«${id}» tiene ${reparto.length} grabaciones, y no ${cuantas[id]}`);
 		const hechas = Array.from({ length: Math.max(...reparto) + 1 }, (_, cual) => {
 			const sonido = grabar(new Azar(`${id} ${cual}`), receta, cual);
-			const trozo = { inicio: corto(ahora), duracion: corto(sonido.length / RITMO) };
-			if (receta.bucle) {
-				const n = muestras(ANTES_Y_DESPUES);
-				const largo = Float64Array.from({ length: sonido.length + 2 * n }, (_, i) =>
-					sonido[(i - n + sonido.length) % sonido.length]);
-				trozo.inicio = corto(ahora + ANTES_Y_DESPUES);
-				poner(largo);
-			} else poner(sonido);
-			return trozo;
+			if (!receta.bucle) return fila.poner(sonido);
+			const n = muestras(ANTES_Y_DESPUES);
+			const largo = Float64Array.from({ length: sonido.length + 2 * n }, (_, i) =>
+				sonido[(i - n + sonido.length) % sonido.length]);
+			const { inicio } = fila.poner(largo);
+			return { inicio: corto(inicio + ANTES_Y_DESPUES), duracion: corto(sonido.length / RITMO) };
 		});
 		donde[id] = reparto.map((cual) => hechas[cual]);
 	}
-	const todo = new Float64Array(muestras(ahora));
-	for (const [sonido, desde] of trozos) todo.set(sonido, muestras(desde));
-	const { direcciones, pesos } = publicar(nombre, [todo], { opus, aac: '64k' });
-	contar(nombre, pesos, ahora);
-	return { archivos: direcciones, cuando, efectos: donde };
+	return { archivos: fila.publicar(nombre, { opus, aac: '64k' }), cuando, efectos: donde };
+}
+
+/**
+ * Los sonidos del dial que se compran (3.11.2). Van aparte porque casi nadie los tiene todos: se descargan si hay uno puesto o
+ * si se escuchan en la tienda. Duran lo mismo y suenan igual de fuerte que el de serie, y con las mismas grabaciones.
+ */
+function diales(cuantas) {
+	const fila = new Fila();
+	const { dura, pico } = EFECTOS.dial_trinquete;
+	const sonidos = Object.fromEntries(
+		Object.entries(DIALES).map(([id, hacer]) => [
+			id,
+			Array.from({ length: cuantas.dial_trinquete }, (_, cual) => fila.poner(grabar(new Azar(`${id} ${cual}`), { dura, pico, hacer }, cual)))
+		])
+	);
+	return { archivos: fila.publicar('comun_efectos-dial', { opus: '24k', aac: '64k' }), sonidos };
+}
+
+/** Lo que se oye de vez en cuando en un sitio: todas las grabaciones en un archivo, de un solo canal. */
+function sueltos({ nombre, subtitulo, sonidos, opus = '24k' }) {
+	const fila = new Fila();
+	const lista = Object.entries(sonidos).map(([id, receta]) => ({
+		id,
+		veces: receta.veces,
+		afinado: receta.afinado,
+		trozos: Array.from({ length: receta.cuantas }, (_, cual) => fila.poner(grabarSuelto(new Azar(`${nombre} ${id} ${cual}`), receta, cual)))
+	}));
+	return { archivos: fila.publicar(nombre, { opus, aac: '48k' }), subtitulo, sonidos: lista };
 }
 
 /** Un bucle con un poco de su final delante y de su principio detrás (`bucle.ts` dice para qué). */
@@ -140,14 +180,59 @@ const MEDIA_MUSICA = -20;
 const TOPE_MUSICA = -4;
 /** Con esto, la pieza más larga pesa unos 300 KB: el plan pone 320 por lugar. */
 const CODIGO_MUSICA = { opus: '36k', aac: '64k' };
+/** Las capas: la armonía es la que abre el sitio, y va en los dos canales. Las tres juntas caben en lo que queda de la parada. */
+const CODIGO_CAPAS = {
+	base: { opus: '22k', aac: '48k', canales: 1 },
+	armonia: { opus: '34k', aac: '64k', canales: 2 },
+	melodia: { opus: '22k', aac: '48k', canales: 1 }
+};
+
+/** La pieza y sus capas, a su volumen. Manda la pieza: a cada capa se le hace lo mismo, y juntas suenan como ella. */
+function mezclada(pieza) {
+	const { pista, capas } = componer(new Azar(pieza.nombre), pieza);
+	let todo = [pista, ...Object.values(capas)];
+	// El limitador quita un poco de volumen: con dos pasadas vuelve a su sitio.
+	for (let i = 0; i < 2; i++) {
+		const volumen = db(MEDIA_MUSICA - sonoridad(porLosDos(todo[0])));
+		todo = todo.map((canales) => canales.map((c) => c.map((m) => m * volumen)));
+		const [manda] = todo;
+		todo = todo.map((canales) => limitar(canales, db(TOPE_MUSICA), manda));
+	}
+	return { pista: todo[0], capas: Object.fromEntries(Object.keys(capas).map((capa, i) => [capa, todo[i + 1]])) };
+}
 
 function musica(pieza) {
-	const { nombre, ritmo, subtitulo } = pieza;
-	// El limitador quita un poco de volumen: con dos pasadas vuelve a su sitio.
-	let canales = componer(new Azar(nombre), pieza);
-	for (let i = 0; i < 2; i++) canales = limitar(aVolumen(canales, MEDIA_MUSICA), db(TOPE_MUSICA));
-	if (canales[0].length !== muestras(cuantoDura(ritmo))) throw new Error(`«${nombre}» no dura sus compases justos`);
-	return { ritmo, inicio: HUECO, pista: publicarBucle(nombre, canales, CODIGO_MUSICA), subtitulo };
+	const { nombre, ritmo, subtitulo, entradas } = pieza;
+	const { pista, capas } = mezclada(pieza);
+	if (pista[0].length !== muestras(cuantoDura(ritmo))) throw new Error(`«${nombre}» no dura sus compases justos`);
+	const archivos = {};
+	for (const [capa, suya] of entradas ? Object.entries(capas) : []) {
+		const { canales, ...codigo } = CODIGO_CAPAS[capa];
+		const junto = canales === 1 ? [suya[0].map((m, i) => (m + suya[1][i]) / 2)] : suya;
+		archivos[capa] = publicarBucle(`${nombre}-${capa}`, junto, codigo);
+	}
+	return {
+		ritmo,
+		inicio: HUECO,
+		capas: entradas && archivos,
+		pista: publicarBucle(nombre, pista, CODIGO_MUSICA),
+		subtitulo,
+		entradas
+	};
+}
+
+/** Lo que se adelanta el primer músico, como mucho: sin este poco, su nota empezaría cortada. */
+const ANTES_DEL_REMATE = 0.012;
+
+/** El remate no se repite: empieza con el «clac» y se va apagando. */
+function remate() {
+	const { pista } = mezclada(REMATE);
+	const [n, antes] = [muestras(REMATE.dura), muestras(ANTES_DEL_REMATE)];
+	const canales = pista.map((c) => cerrar(Float64Array.from({ length: n }, (_, i) => c[(i - antes + c.length) % c.length]), 0.8));
+	const { direcciones, pesos } = publicar(REMATE.nombre, canales, { opus: '46k', aac: '96k' });
+	contar(REMATE.nombre, pesos, REMATE.dura);
+	console.log(`    ${sonoridad(canales).toFixed(1)} LUFS, pico ${picoEnDb(canales).toFixed(1)} dBFS`);
+	return direcciones;
 }
 
 function contar(nombre, { webm, m4a }, segundos) {
@@ -184,18 +269,30 @@ function escrito(valor, margen = '') {
 const [que, soloEn] = process.argv.slice(2);
 const toca = (parte) => que === undefined || que === parte;
 const manifiesto = await elDeAntes();
+const remateDeAntes = manifiesto.lugares.plano?.musica?.capas?.remate;
 if (toca('efectos')) {
 	const cuantas = variaciones();
 	const sobran = Object.keys(EFECTOS).filter((id) => !PAQUETES.some((p) => p.efectos.includes(id)));
 	if (sobran.length > 0) throw new Error(`no están en ningún paquete: ${sobran.join(', ')}`);
 	manifiesto.paquetes = PAQUETES.map((p) => paquete(p, cuantas));
+	manifiesto.dial = diales(cuantas);
 }
-for (const [parte, recetas, hacer] of [['ambientes', LUGARES, ambiente], ['musica', PIEZAS, musica]]) {
+for (const [parte, clave, recetas, hacer] of [
+	['ambientes', 'ambiente', LUGARES, ambiente],
+	['sueltos', 'sueltos', SUELTOS, sueltos],
+	['musica', 'musica', PIEZAS, musica]
+]) {
 	for (const lugar of Object.keys(recetas)) {
 		if (!toca(parte) || (soloEn && soloEn !== lugar)) continue;
-		const clave = parte === 'musica' ? 'musica' : 'ambiente';
 		manifiesto.lugares[lugar] = { ...manifiesto.lugares[lugar], [clave]: hacer(recetas[lugar]) };
 	}
+}
+// El remate es el mismo para todos los lugares donde se abre una caja. En la cámara solo hay una escena.
+const suena = (toca('musica') && (!soloEn || soloEn === 'remate') ? remate() : undefined) ?? remateDeAntes;
+for (const [lugar, { musica }] of Object.entries(manifiesto.lugares)) {
+	if (lugar === 'banco-camara' || !musica || !suena) continue;
+	musica.capas = { ...musica.capas, remate: suena };
+	musica.entradas = { ...musica.entradas, remate: REMATE.subtitulo };
 }
 writeFileSync(
 	fileURLToPath(MANIFIESTO),

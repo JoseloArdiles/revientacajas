@@ -12,7 +12,7 @@ import type { MotorDeSonido } from '#lib/audio/motor.ts';
 import type { MomentoDelJuego } from '#lib/audio/musica.ts';
 import type { Linea } from '#lib/audio/subtitulos.ts';
 import type { IdEfecto } from '#lib/audio/tipos.ts';
-import { esAtajo } from '#lib/cerradura/teclas.ts';
+import { atajoDe } from '#lib/cerradura/teclas.ts';
 import type { Sonido } from '#lib/director/director.ts';
 import { ajustes } from './ajustes.svelte.ts';
 import {
@@ -43,7 +43,7 @@ class SonidoDelJuego {
 	silenciado = $state(false);
 
 	#motor = $state.raw<MotorDeSonido>();
-	#cargando = false;
+	#cargando?: Promise<void>;
 	/** Cierra lo que abre `iniciar`. */
 	#fin?: AbortController;
 
@@ -71,6 +71,13 @@ class SonidoDelJuego {
 	tocar(id: IdEfecto, cual?: number): void {
 		this.#ultimo = performance.now();
 		this.#motor?.tocar(id, cual);
+	}
+
+	/** Unos tics del dial con el sonido de ese cosmético, para probarlo. Lo llama `escucharDial`, de `dial-sonidos.ts`. */
+	async escucharDial(id: string): Promise<void> {
+		this.#ultimo = performance.now();
+		await this.#cargar();
+		await this.#motor?.escucharDial(id);
 	}
 
 	/** Repite un efecto hasta que se llame a la función que devuelve. */
@@ -154,15 +161,20 @@ class SonidoDelJuego {
 	}
 
 	/** Descarga el motor y la lista de sonidos con el primer gesto. Si falla, se vuelve a intentar con el siguiente. */
-	async #cargar(): Promise<void> {
+	#cargar(): Promise<void> {
 		const fin = this.#fin;
-		if (this.#motor || this.#cargando || !fin || page.route.id === BANCO) return;
-		this.#cargando = true;
+		if (this.#motor || !fin || page.route.id === BANCO) return Promise.resolve();
+		this.#cargando ??= this.#traerElMotor(fin).finally(() => (this.#cargando = undefined));
+		return this.#cargando;
+	}
+
+	async #traerElMotor(fin: AbortController): Promise<void> {
 		try {
-			const [{ MotorDeSonido }, { MANIFIESTO }, { SONIDOS }] = await Promise.all([
+			const [{ MotorDeSonido }, { MANIFIESTO }, { SONIDOS }, { seguirLaPartida }] = await Promise.all([
 				import('#lib/audio/motor.ts'),
 				import('#lib/audio/manifiesto.ts'),
-				import('#lib/audio/sonidos.ts')
+				import('#lib/audio/sonidos.ts'),
+				import('./sonido-partida.svelte.ts')
 			]);
 			if (fin.signal.aborted) return;
 			const motor = new MotorDeSonido({
@@ -177,15 +189,14 @@ class SonidoDelJuego {
 			motor.arrancar();
 			this.#motor = motor;
 			this.#leyendoDelante = hayAlgoQueLeer();
+			fin.signal.addEventListener('abort', seguirLaPartida(motor, (id) => this.tocar(id)));
 		} catch {
 			// Sin red, por ejemplo: en silencio, que no es un error del juego.
-		} finally {
-			this.#cargando = false;
 		}
 	}
 
 	#tecla = (e: KeyboardEvent) => {
-		if (e.key.toLowerCase() !== 'm' || e.repeat || !esAtajo(e)) return;
+		if (e.repeat || atajoDe(e) !== 'sonido') return;
 		e.preventDefault();
 		this.alternarSilencio();
 	};

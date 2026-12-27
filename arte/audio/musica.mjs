@@ -1,4 +1,5 @@
-// La música (plan 5.13.4): diecinueve piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): diecinueve piezas, escritas aquí nota a nota, y el remate que suena al abrir una caja. Las de las paradas
+// van enteras y, además, separadas en tres capas.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -162,21 +163,39 @@ export function choques(pieza) {
 	);
 }
 
-/** La pieza entera, con sus notas del final sonando todavía al principio: así el bucle no tiene costura. */
+/** Las tres partes en las que se separa una pieza, en el orden en que entran (5.13.4). */
+export const CAPAS = ['base', 'armonia', 'melodia'];
+
+/**
+ * La pieza entera, con sus notas del final sonando todavía al principio: así el bucle no tiene costura. Y, aparte, cada una de sus
+ * capas, con el eco que le toca: sumadas dan la misma pieza.
+ */
 export function componer(azar, pieza) {
 	const segundos = cuantoDura(pieza.ritmo);
-	const mezcla = new Sitio(segundos);
-	const alEco = new Lienzo(segundos, EN_BUCLE);
+	const parte = () => ({ mezcla: new Sitio(segundos), alEco: new Lienzo(segundos, EN_BUCLE) });
+	const todo = parte();
+	const capas = Object.fromEntries(CAPAS.filter((c) => pieza.voces.some((v) => (v.capa ?? 'base') === c)).map((c) => [c, parte()]));
 	for (const voz of pieza.voces) {
 		const canales = tocar(azar, voz, pieza, segundos);
-		mezcla.sumar(canales, 1);
-		for (const c of canales) alEco.poner(c, 0, (voz.eco ?? 1) / 2);
+		for (const { mezcla, alEco } of [todo, capas[voz.capa ?? 'base']]) {
+			mezcla.sumar(canales, 1);
+			for (const c of canales) alEco.poner(c, 0, (voz.eco ?? 1) / 2);
+		}
 	}
 	// Al eco no le llegan los graves, que lo embarran todo.
-	const sala = eco(filtrar(alEco.datos, 'agudos', 170, EN_BUCLE), { ...pieza.sala, ...EN_BUCLE });
-	mezcla.sumar(sala, db(ECO + sonoridad(mezcla.canales) - sonoridad(sala)));
+	const salaDe = ({ alEco }) => eco(filtrar(alEco.datos, 'agudos', 170, EN_BUCLE), { ...pieza.sala, ...EN_BUCLE });
+	const sala = salaDe(todo);
+	const cuanta = db(ECO + sonoridad(todo.mezcla.canales) - sonoridad(sala));
+	todo.mezcla.sumar(sala, cuanta);
+	for (const capa of Object.values(capas)) capa.mezcla.sumar(salaDe(capa), cuanta);
 	// Por debajo de 38 hercios no hay música, solo trabajo para el altavoz.
-	return acercar(mezcla.canales.map((c) => filtrar(c, 'agudos', 38, EN_BUCLE)), CONTENIDA);
+	const limpios = ({ mezcla }) => mezcla.canales.map((c) => filtrar(c, 'agudos', 38, EN_BUCLE));
+	const pista = limpios(todo);
+	const { contenida = CONTENIDA } = pieza;
+	return {
+		pista: acercar(pista, contenida),
+		capas: Object.fromEntries(Object.entries(capas).map(([capa, suya]) => [capa, acercar(limpios(suya), contenida, pista)]))
+	};
 }
 
 // --- Las piezas ---------------------------------------------------------------------------------------------------
@@ -307,6 +326,11 @@ const aCuatro = (texto) =>
  * está, de 0 a 1, y `abre`, cuánto se separan las notas graves de las agudas, como en un teclado. `eco` es la parte que
  * va a la sala (1 si no se dice); `ligado`, qué parte de su tiempo dura cada nota; `torpe`, los segundos que se
  * adelanta o se atrasa como mucho, y con `pedal` las notas suenan hasta el final del compás.
+ *
+ * `capa` dice cuándo entra: la `armonia`, al empezar una caja; la `melodia`, con la mitad de las ruedas, y si no se dice, está en la
+ * base, que suena siempre. En la base va también quien acompaña: el contrabajo y las escobillas solos, en un altavoz pequeño, casi no
+ * se oyen. Una pieza sin `entradas`, que son los subtítulos de cada capa, va siempre entera: la de la portada, que es el tema, y la de
+ * la cámara.
  */
 export const PIEZAS = {
 	/**
@@ -377,11 +401,12 @@ export const PIEZAS = {
 	p00: {
 		nombre: 'p00_musica',
 		subtitulo: 'música: piano solo',
+		entradas: { base: 'música: un piano, solo con la mano izquierda', melodia: 'entra la mano derecha' },
 		ritmo: { ppm: 64, pulsos: 4, compases: 18 },
 		sala: { cola: 1.9, brillo: 2100 },
 		voces: [
 			{
-				instrumento: piano, lado: 0.57, abre: 0.05, nivel: -19, ligado: 1.02,
+				capa: 'melodia', instrumento: piano, lado: 0.57, abre: 0.05, nivel: -19, ligado: 1.02,
 				que: `
 					fa4:.5 do5:.5 sol4:.5 la4:2.5 | -:2 do5:.5*0.8 la4:.5*0.8 sol4:1*0.8 |
 					re4:.5 la4:.5 mi4:.5 fa4:2.5 | -:2 la4:.5*0.8 fa4:.5*0.8 mi4:1*0.8 |
@@ -417,6 +442,7 @@ export const PIEZAS = {
 	p01: {
 		nombre: 'p01_musica',
 		subtitulo: 'música: contrabajo y escobillas',
+		entradas: { base: 'música: contrabajo y escobillas', melodia: 'entra el vibráfono' },
 		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
 		balanceo: 0.63,
 		sala: { cola: 1.1, brillo: 1800 },
@@ -435,7 +461,7 @@ export const PIEZAS = {
 					sib1:1 fa2:1 re2:1 sib1:1 | la1:1 do#2:1 mi2:1 la1:1 | re2:.5 la2:.5 mi2:1 fa2:2 | mi2:1 la1:2 la1:1*0.8`
 			},
 			{
-				instrumento: vibrafono, lado: 0.62, abre: 0.1, nivel: -22, eco: 2,
+				capa: 'melodia', instrumento: vibrafono, lado: 0.62, abre: 0.1, nivel: -22, eco: 2,
 				que: `
 					-:4 | -:4 | -:2.5 fa3+do4+mi4:1.5*0.8 | -:4 | -:4 | -:1.5 sib3+re4:2.5*0.8 |
 					-:4 | -:1.5 fa3+la3+mi4:2.5*0.8 | lab3+re4:4*0.8 | sol3+do#4:4*0.8 | -:4 | -:4 |
@@ -461,11 +487,12 @@ export const PIEZAS = {
 	p02: {
 		nombre: 'p02_musica',
 		subtitulo: 'música: un organillo',
+		entradas: { base: 'música: un organillo que lleva el compás', melodia: 'entra la melodía del organillo' },
 		ritmo: { ppm: 96, pulsos: 3, compases: 36 },
 		sala: { cola: 1.7, brillo: 1700 },
 		voces: [
 			{
-				instrumento: organillo, lado: 0.55, abre: 0.06, nivel: -21, eco: 1.3, ligado: 0.97, torpe: 0.012,
+				capa: 'melodia', instrumento: organillo, lado: 0.55, abre: 0.06, nivel: -21, eco: 1.3, ligado: 0.97, torpe: 0.012,
 				que: `
 					re4:1 la4:1 mi4:1 | fa4:3 | sol4:1 re5:1 la4:1 | sib4:3 | do5:2 sib4:1 | sol4:2 mi4:1 | fa4:2 la4:1 | sol4:1 mi4:1 do#4:1 |
 					re4:1 la4:1 mi4:1 | fa4:3 | sib4:1 re5:1 do5:1 | sib4:2 la4:1 | sol4:2 sib4:1 | la4:1 sol4:1 mi4:1 | re4:2.5 -:.5 | -:3 |
@@ -504,11 +531,12 @@ export const PIEZAS = {
 	p03: {
 		nombre: 'p03_musica',
 		subtitulo: 'música: marimba y percusión de taller',
+		entradas: { base: 'música: contrabajo, marimba y percusión de taller', armonia: 'entran otra marimba y un martillo', melodia: 'entra la marimba de la melodía' },
 		ritmo: { ppm: 100, pulsos: 4, compases: 28 },
 		sala: { cola: 1.2, brillo: 1700 },
 		voces: [
 			{
-				instrumento: marimba, lado: 0.66, abre: 0.05, nivel: -20.5, eco: 1.2, ligado: 1.05,
+				capa: 'melodia', instrumento: marimba, lado: 0.66, abre: 0.05, nivel: -20.5, eco: 1.2, ligado: 1.05,
 				que: `
 					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:4 | sib4:.5*0.9 fa5:.5*0.8 do5:.5*0.8 re5:1.5*0.9 -:1 | -:1.5 do#5:.5*0.8 la4:1*0.8 sol4:1*0.8 |
 					re4:.5 la4:.5 mi4:.5 fa4:.5 la4:1 re5:1*0.9 | do5:1.5*0.9 la4:.5*0.8 -:2 | sol4:.5 re5:.5 la4:.5 sib4:1.5 -:1 | -:1 la4:.5*0.9 sol4:.5*0.8 mi4:1*0.9 do#4:1*0.8 |
@@ -520,7 +548,7 @@ export const PIEZAS = {
 			},
 			{
 				// El otro oficial, a la izquierda: contesta cuando el primero calla.
-				instrumento: marimba, lado: 0.3, abre: 0.05, nivel: -23, ligado: 1.05,
+				capa: 'armonia', instrumento: marimba, lado: 0.3, abre: 0.05, nivel: -23, ligado: 1.05,
 				que: `
 					-:4 | re3:.5 la3:.5 mi3:.5 fa3:1.5 -:1 | -:4 | -:4 |
 					-:4 | -:2 fa3:.5 do4:.5 la3:1 | -:4 | -:4 |
@@ -564,14 +592,14 @@ export const PIEZAS = {
 			{ instrumento: tic, lado: 0.56, nivel: -34, eco: 0.6, torpe: 0.002, que: `${veces(24, 'x:2 x:2*0.9')} | ${veces(4, 'x:2*0.9 x:2*0.8')}` },
 			{ instrumento: tac, lado: 0.56, nivel: -35, eco: 0.6, torpe: 0.002, que: `${veces(24, '-:1 x:2 x:1*0.9')} | ${veces(4, '-:1 x:2*0.9 x:1*0.8')}` },
 			{
-				instrumento: martillo, lado: 0.36, nivel: -29.5, eco: 0.8,
+				capa: 'armonia', instrumento: martillo, lado: 0.36, nivel: -29.5, eco: 0.8,
 				que: `
 					${veces(4, '-:4 | -:3 x:.5 x:.5*0.6')} |
 					${veces(2, '-:1 x:1*0.8 -:1 x:1 | -:1 x:1*0.8 -:1 x:.5 x:.5*0.6 | -:1 x:1*0.8 -:1 x:1 | -:1 x:1*0.8 -:2')} |
 					${veces(4, '-:4 | -:3 x:.5 x:.5*0.6')} | -:4 | -:4 | -:4 | -:4`
 			},
 			{
-				instrumento: lima, lado: 0.74, nivel: -35, eco: 0.6, torpe: 0.012,
+				capa: 'armonia', instrumento: lima, lado: 0.74, nivel: -35, eco: 0.6, torpe: 0.012,
 				que: `${veces(4, '-:4')} | ${veces(4, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(8, 'x:1 x:.5*0.6 -:.5 x:1 x:.5*0.6 -:.5')} | ${veces(7, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(5, '-:4')}`
 			}
 		]
@@ -586,12 +614,13 @@ export const PIEZAS = {
 	p04: {
 		nombre: 'p04_musica',
 		subtitulo: 'música: clarinete, vibráfono y guitarra de swing',
+		entradas: { base: 'música: guitarra de swing, contrabajo y escobillas', armonia: 'entra el vibráfono', melodia: 'entra el clarinete' },
 		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
 		balanceo: 0.62,
 		sala: { cola: 1.4, brillo: 1800 },
 		voces: [
 			{
-				instrumento: clarinete, lado: 0.4, nivel: -21, eco: 1.4, ligado: 0.97,
+				capa: 'melodia', instrumento: clarinete, lado: 0.4, nivel: -21, eco: 1.4, ligado: 0.97,
 				que: `
 					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:2 re4:.5*0.8 fa4:.5*0.8 re4:1*0.8 |
 					do4:.5 sol4:.5 re4:.5 mi4:1.5 -:1 | -:2 do4:.5*0.8 mi4:.5*0.8 do4:1*0.8 |
@@ -607,7 +636,7 @@ export const PIEZAS = {
 					sib3:1 fa4:1 do4:1 re4:1 | re4:1.5*0.8 -:2.5 | la3:1*0.9 mi4:1*0.9 sib3:1*0.8 do#4:1*0.8 | la3:2*0.7 -:2`
 			},
 			{
-				instrumento: vibrafono, lado: 0.66, abre: 0.08, nivel: -23.5, eco: 1.6, ligado: 0.9,
+				capa: 'armonia', instrumento: vibrafono, lado: 0.66, abre: 0.08, nivel: -23.5, eco: 1.6, ligado: 0.9,
 				que: `
 					-:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:1.5 re4:.5*0.7 fa4:.5*0.7 la4:1.5*0.7 |
 					-:3 fa4:1*0.7 | -:4 | -:4 | -:1.5 la4:.5*0.8 do5:.5*0.8 mi5:1.5*0.7 |
@@ -664,11 +693,12 @@ export const PIEZAS = {
 	p05: {
 		nombre: 'p05_musica',
 		subtitulo: 'música: bandoneón lento y metales graves',
+		entradas: { base: 'música: bandoneón lento', armonia: 'entran los trombones', melodia: 'entra la melodía del bandoneón' },
 		ritmo: { ppm: 60, pulsos: 4, compases: 16 },
 		sala: { cola: 2.1, brillo: 1600 },
 		voces: [
 			{
-				instrumento: bandoneon, lado: 0.42, nivel: -20.5, eco: 1.3, ligado: 0.98, torpe: 0.014,
+				capa: 'melodia', instrumento: bandoneon, lado: 0.42, nivel: -20.5, eco: 1.3, ligado: 0.98, torpe: 0.014,
 				que: `
 					re4:.5 la4:.5 mi4:.5 fa4:2.5 | -:1 fa4:.5*0.8 sol4:.5*0.8 sib4:1*0.9 la4:1*0.8 |
 					sol4:1.5*0.9 mi4:.5*0.8 do#4:1*0.8 mi4:1*0.8 | re4:3*0.9 -:1 |
@@ -684,10 +714,10 @@ export const PIEZAS = {
 				que: `
 					${juntos(...['fa3+la3', 'sol3+sib3', 'mi3+sol3', 'fa3+la3', 'sol3+sib3', 'mi3+sib3', 'la3+do4', 'sol3+do#4'].map(pasoLento))} |
 					${juntos(...['la3+re4', 'fa3+re4', 'sib3+mib4', 'sol3+do#4'].map(pasoLento))} |
-					re4+sol4:4*0.6 | la3+re4:4*0.6 | fa3+sib3:4*0.6 | sol3+do#4:2.5*0.6 -:1.5`
+					re4+sol4:4*0.9 | la3+re4:4*0.9 | fa3+sib3:4*0.9 | sol3+do#4:3.5*0.9 -:.5`
 			},
 			{
-				instrumento: trombon, lado: 0.34, nivel: -22.5, eco: 1.8, ligado: 0.97, torpe: 0.016,
+				capa: 'armonia', instrumento: trombon, lado: 0.34, nivel: -22.5, eco: 1.8, ligado: 0.97, torpe: 0.016,
 				que: `
 					-:4 | -:4 | -:4 | -:1 la2:3*0.7 |
 					-:4 | -:4 | -:4 | -:4 |
@@ -697,7 +727,7 @@ export const PIEZAS = {
 			},
 			{
 				// Los otros metales: acordes de compás entero, abiertos, para que abajo no se amontone todo.
-				instrumento: trombon, lado: 0.66, abre: 0.06, nivel: -25.5, eco: 1.5, ligado: 0.96, torpe: 0.02,
+				capa: 'armonia', instrumento: trombon, lado: 0.66, abre: 0.06, nivel: -25.5, eco: 1.5, ligado: 0.96, torpe: 0.02,
 				que: `
 					-:4 | -:4 | -:4 | -:4 |
 					re3+sol3:4*0.7 | mi3+sol3:4*0.8 | do3+fa3:4*0.9 | do#3+sol3:3*0.8 -:1 |
@@ -734,11 +764,12 @@ export const PIEZAS = {
 	p06: {
 		nombre: 'p06_musica',
 		subtitulo: 'música: cuarteto de cuerda en pizzicato',
+		entradas: { base: 'música: viola y violonchelo en pizzicato', armonia: 'entra un violín', melodia: 'entra el primer violín' },
 		ritmo: { ppm: 80, pulsos: 4, compases: 22 },
 		sala: { cola: 1.9, brillo: 2000 },
 		voces: [
 			{
-				instrumento: violin, lado: 0.26, nivel: -21.5, eco: 1.3, ligado: 1.3,
+				capa: 'melodia', instrumento: violin, lado: 0.26, nivel: -21.5, eco: 1.3, ligado: 1.3,
 				que: `
 					-:4 | -:4 | fa4:.5 do5:.5 sol4:.5 la4:1.5 -:1 | -:2 re5:.5*0.8 si4:.5*0.8 sol4:1*0.8 |
 					sib4:.5 fa5:.5 do5:.5 re5:1.5 -:1 | -:2 la4:.5*0.8 re5:.5*0.8 fa5:1*0.8 |
@@ -750,7 +781,7 @@ export const PIEZAS = {
 					sib4:1 fa5:1*0.9 do5:1 re5:1 | do#5:1*0.8 la4:1*0.7 -:2`
 			},
 			{
-				instrumento: violin, lado: 0.42, nivel: -23, eco: 1.2, ligado: 1.3,
+				capa: 'armonia', instrumento: violin, lado: 0.42, nivel: -23, eco: 1.2, ligado: 1.3,
 				que: `
 					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:2 mi4:.5*0.7 sol4:.5*0.7 la4:1*0.7 | -:1 fa4:1*0.6 -:1 fa4:1*0.6 | sol4:.5 re5:.5 la4:.5 si4:1.5 -:1 |
 					-:1 fa4:1*0.6 -:1 fa4:1*0.6 | re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:1 sol4:1*0.6 -:1 sol4:1*0.6 | do#4:1*0.8 -:1 mi4:1*0.7 do#4:1*0.7 |
@@ -794,6 +825,7 @@ export const PIEZAS = {
 	p07: {
 		nombre: 'p07_musica',
 		subtitulo: 'música: contrabajo y caja con escobilla',
+		entradas: { base: 'música: contrabajo y caja con escobilla', armonia: 'entra el piano', melodia: 'entra el clarinete' },
 		ritmo: { ppm: 96, pulsos: 5, compases: 20 },
 		sala: { cola: 1.2, brillo: 1700 },
 		voces: [
@@ -825,7 +857,7 @@ export const PIEZAS = {
 				que: veces(20, 'x:2*0.8 x:1.5 x:1.5*0.8')
 			},
 			{
-				instrumento: clarinete, lado: 0.62, nivel: -23, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				capa: 'melodia', instrumento: clarinete, lado: 0.62, nivel: -23, eco: 1.4, ligado: 0.97, torpe: 0.012,
 				que: `
 					-:5 | -:5 | -:5 | -:5 |
 					-:1.5 re3:.5 la3:.5 mi3:1 fa3:1.5 | fa3:1*0.8 -:1.5 re4:.5*0.8 do4:.5*0.8 la3:1.5*0.8 |
@@ -835,7 +867,7 @@ export const PIEZAS = {
 					re3:1 la3:1*0.9 mi3:1.5 fa3:1.5 | sib2:1 fa3:1*0.9 do3:1.5 re3:1.5 | sol3:1 re4:1*0.9 la3:1.5 sib3:1.5 | la3:2*0.7 -:3`
 			},
 			{
-				instrumento: piano, lado: 0.34, abre: 0.05, nivel: -23, eco: 1.1,
+				capa: 'armonia', instrumento: piano, lado: 0.34, abre: 0.05, nivel: -23, eco: 1.1,
 				que: juntos(
 					veces(8, '-:5'),
 					'-:1.5 fa4:.5 do5:.5 sol4:1 la4:1.5', 'sib4:1.5*0.8 sol4:1*0.8 mi4:2*0.8 -:.5',
@@ -848,7 +880,7 @@ export const PIEZAS = {
 			},
 			{
 				// Los acordes, cortos y a contratiempo: alguien que sella lo que le van pasando.
-				instrumento: piano, lado: 0.42, abre: 0.05, nivel: -28, eco: 1, ligado: 0.8,
+				capa: 'armonia', instrumento: piano, lado: 0.42, abre: 0.05, nivel: -28, eco: 1, ligado: 0.8,
 				que: `
 					-:5 | -:3.5 la3+re4:1*0.6 -:.5 | -:5 | -:3.5 sol3+do#4:1*0.7 -:.5 |
 					-:3.5 la3+re4:1*0.8 -:.5 | -:3.5 fa3+re4:1*0.8 -:.5 | -:3.5 re4+fa4:1*0.8 -:.5 | -:3.5 sol3+do#4:1*0.8 -:.5 |
@@ -868,11 +900,12 @@ export const PIEZAS = {
 	p08: {
 		nombre: 'p08_musica',
 		subtitulo: 'música: bolero de trompeta con sordina y guitarra española',
+		entradas: { base: 'música: guitarra española, contrabajo y maracas', armonia: 'entra otra guitarra', melodia: 'entra la trompeta con sordina' },
 		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
 		sala: { cola: 1.6, brillo: 1800 },
 		voces: [
 			{
-				instrumento: trompeta, lado: 0.42, nivel: -20.5, eco: 1.8, ligado: 0.97, torpe: 0.014,
+				capa: 'melodia', instrumento: trompeta, lado: 0.42, nivel: -20.5, eco: 1.8, ligado: 0.97, torpe: 0.014,
 				que: `
 					-:.5 re4:1 la4:.5 mi4:2*0.9 | fa4:3 -:1 | -:.5 la4:1 mi4:.5 fa4:2*0.9 | re4:3 -:1 |
 					-:.5 mi4:1 fa4:.5 re4:2*0.9 | la4:3 -:1 | -:.5 fa4:1 re4:.5 la4:2*0.9 | mi4:2.5*0.9 -:1.5 |
@@ -893,7 +926,7 @@ export const PIEZAS = {
 			},
 			{
 				// La segunda: contesta a la trompeta, canta en terceras y, al final, es la rueda.
-				instrumento: espanola, lado: 0.28, abre: 0.06, nivel: -23.5, eco: 1.2, ligado: 0.94, torpe: 0.009,
+				capa: 'armonia', instrumento: espanola, lado: 0.28, abre: 0.06, nivel: -23.5, eco: 1.2, ligado: 0.94, torpe: 0.009,
 				que: `
 					-:4 | -:2 la4:.5*0.7 do5:.5*0.8 la4:1*0.7 | -:4 | -:2 sol4:.5*0.7 sib4:.5*0.8 sol4:1*0.7 |
 					-:4 | -:2 do5:.5*0.7 fa5:.5*0.8 do5:1*0.7 | -:4 | -:2 sol4:.5*0.7 la4:.5*0.8 do#5:1*0.7 |
@@ -942,6 +975,7 @@ export const PIEZAS = {
 	p09: {
 		nombre: 'p09_musica',
 		subtitulo: 'música: marcha de tuba y flauta',
+		entradas: { base: 'música: marcha de tuba y tambor', armonia: 'entran los clarinetes y los trombones', melodia: 'entra la flauta' },
 		ritmo: { ppm: 96, pulsos: 4, compases: 26 },
 		sala: { cola: 2.2, brillo: 1900 },
 		voces: [
@@ -961,7 +995,7 @@ export const PIEZAS = {
 					sol2:1 -:1 do2:1*0.9 -:1 | fa2:1*0.9 -:1 la1:1*0.9 -:1`
 			},
 			{
-				instrumento: flauta, lado: 0.64, nivel: -24, eco: 1.4, ligado: 0.9, torpe: 0.01,
+				capa: 'melodia', instrumento: flauta, lado: 0.64, nivel: -24, eco: 1.4, ligado: 0.9, torpe: 0.01,
 				que: `
 					${discurso(4)} | fa4:2.5*0.9 -:1.5 |
 					${veces(4, '-:4')} |
@@ -972,7 +1006,7 @@ export const PIEZAS = {
 			},
 			{
 				// Los clarinetes ponen el «chin». Donde la banda calla, callan.
-				instrumento: clarinete, lado: 0.3, abre: 0.08, nivel: -26.5, eco: 1, ligado: 0.7, torpe: 0.009,
+				capa: 'armonia', instrumento: clarinete, lado: 0.3, abre: 0.08, nivel: -26.5, eco: 1, ligado: 0.7, torpe: 0.009,
 				que: juntos(
 					chines([...DE_ACOMPANNAR, 'fa3+la3+do4 mi3+sol3+do4', '- -', '- -', 'la3+do4 sol3+do4', 'la3+re4 la3+do4', 're4+fa4 mi4+sol4', 'la3+do4 la3+re4',
 						'fa3+sib3+re4 mi3+sib3+do4', 'fa3+la3+do4 -', '- -', '- mi3+sol3+do#4']),
@@ -980,7 +1014,7 @@ export const PIEZAS = {
 				)
 			},
 			{
-				instrumento: trombon, lado: 0.4, nivel: -24, eco: 1.3, ligado: 0.94, torpe: 0.012,
+				capa: 'armonia', instrumento: trombon, lado: 0.4, nivel: -24, eco: 1.3, ligado: 0.94, torpe: 0.012,
 				que: `
 					${veces(10, '-:4')} |
 					fa3:1*0.85 do4:1*0.8 sol3:1*0.85 la3:1*0.8 | la3:1.5*0.85 sol3:.5*0.7 fa3:1*0.8 -:1 |
@@ -989,7 +1023,7 @@ export const PIEZAS = {
 					la3:3*0.75 -:1 | sib3:2*0.75 do4:2*0.75 | re4:2*0.8 do4:2*0.75 | la3:2*0.7 -:2`
 			},
 			{
-				instrumento: trompeta, lado: 0.56, nivel: -24, eco: 1.5, ligado: 0.88, torpe: 0.012,
+				capa: 'melodia', instrumento: trompeta, lado: 0.56, nivel: -24, eco: 1.5, ligado: 0.88, torpe: 0.012,
 				que: `${veces(18, '-:4')} | ${discurso(4)} | fa4:2*0.9 -:2`
 			},
 			{
@@ -1023,12 +1057,13 @@ export const PIEZAS = {
 	p10: {
 		nombre: 'p10_musica',
 		subtitulo: 'música: trío de piano, contrabajo y escobillas',
+		entradas: { base: 'música: contrabajo, escobillas y un piano que acompaña', melodia: 'entra la melodía del piano' },
 		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
 		balanceo: 0.64,
 		sala: { cola: 1.3, brillo: 1900 },
 		voces: [
 			{
-				instrumento: piano, lado: 0.6, abre: 0.05, nivel: -20.5, ligado: 0.98, torpe: 0.012,
+				capa: 'melodia', instrumento: piano, lado: 0.6, abre: 0.05, nivel: -20.5, ligado: 0.98, torpe: 0.012,
 				que: `
 					re4:2 -:2 | re4:.5 la4:2 -:1.5 | re4:.5 la4:.5*0.9 mi4:2 -:1 | re4:.5 la4:.5*0.9 mi4:.5 fa4:2 -:.5 |
 					re4:.5*0.9 la4:.5*0.8 mi4:.5*0.9 fa4:1.5*0.9 -:1 | sol4:.5 re5:.5*0.9 la4:.5 sib4:1.5 -:1 |
@@ -1094,11 +1129,12 @@ export const PIEZAS = {
 	p11: {
 		nombre: 'p11_musica',
 		subtitulo: 'música: cuerdas y percusión con ritmo de morse',
+		entradas: { base: 'música: percusión con ritmo de morse, viola y contrabajo', armonia: 'entran los violonchelos', melodia: 'entran los violines' },
 		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
 		sala: { cola: 1.7, brillo: 1900 },
 		voces: [
 			{
-				instrumento: violines, lado: 0.32, nivel: -21.5, eco: 1.4, ligado: 1, torpe: 0.012,
+				capa: 'melodia', instrumento: violines, lado: 0.32, nivel: -21.5, eco: 1.4, ligado: 1, torpe: 0.012,
 				que: `
 					re4:2 la4:2 | mi4:1 fa4:3*0.9 | -:4 | -:4 | sol4:1 re5:1.5 la4:.5*0.9 sib4:1 | la4:2*0.9 sol4:1*0.8 mi4:1*0.7 |
 					-:4 | -:4 | sib4:3 la4:1*0.8 | re5:2 sol4:2*0.9 | fa4:2*0.9 la4:2 | sol4:2.5*0.8 -:1.5 |
@@ -1106,7 +1142,7 @@ export const PIEZAS = {
 					re4:2 la4:2 | mi4:2 fa4:2 | sol4:2 re5:2 | la4:2 sib4:2 | fa4:2*0.9 re4:2*0.8 | mi4:2.5*0.7 -:1.5`
 			},
 			{
-				instrumento: violonchelos, lado: 0.68, nivel: -21.5, eco: 1.2, ligado: 1, torpe: 0.012,
+				capa: 'armonia', instrumento: violonchelos, lado: 0.68, nivel: -21.5, eco: 1.2, ligado: 1, torpe: 0.012,
 				que: `
 					-:4 | -:4 | fa3:3 mi3:1*0.8 | la3:2 re3:2*0.9 | re3:4*0.6 | do#3:2.5*0.7 -:1.5 |
 					re3:2 la3:2 | mi3:1 fa3:3*0.9 | mi3:4*0.6 | re3:4*0.6 | la2:4*0.6 | mi3:2*0.8 do#3:2*0.7 |
@@ -1157,12 +1193,13 @@ export const PIEZAS = {
 	p12: {
 		nombre: 'p12_musica',
 		subtitulo: 'música: yunques afinados, fuelle y maza de fragua',
+		entradas: { base: 'música: fuelle, maza de fragua y contrabajo', armonia: 'entran los yunques', melodia: 'entra el yunque del maestro' },
 		ritmo: { ppm: 75, pulsos: 4, compases: 20 },
 		sala: { cola: 1.5, brillo: 1700 },
 		voces: [
 			{
 				// El maestro, a la derecha.
-				instrumento: yunque, lado: 0.64, nivel: -21, eco: 1, torpe: 0.006,
+				capa: 'melodia', instrumento: yunque, lado: 0.64, nivel: -21, eco: 1, torpe: 0.006,
 				que: `
 					${molde('re4 la4 mi4 fa4')} | -:2 ${rebote('la4')} | ${molde('sib4 fa5 do5 re5', 0.85)} | -:2 ${rebote('mi4')} |
 					-:4 | -:2 ${rebote('sib4', 0.8)} | -:4 | -:2 ${rebote('fa4', 0.8)} |
@@ -1172,7 +1209,7 @@ export const PIEZAS = {
 			},
 			{
 				// Un oficial, a la izquierda.
-				instrumento: yunque, lado: 0.3, nivel: -23.5, eco: 1, torpe: 0.007,
+				capa: 'armonia', instrumento: yunque, lado: 0.3, nivel: -23.5, eco: 1, torpe: 0.007,
 				que: `
 					-:4 | re4:1*0.8 -:.5 re4:.5*0.5 -:2 | -:4 | la3:1*0.8 -:.5 la3:.5*0.5 -:2 |
 					re4:1*0.8 -:.5 re4:.5*0.5 -:2 | -:1 mi4:.5*0.7 mi4:.5*0.5 -:2 | do4:1*0.8 -:.5 do4:.5*0.5 -:2 | -:1 re4:.5*0.7 re4:.5*0.5 -:2 |
@@ -1182,14 +1219,14 @@ export const PIEZAS = {
 			},
 			{
 				// Y el tercero, en medio, que solo entra cuando el hierro es de los tres.
-				instrumento: yunque, lado: 0.47, nivel: -23.5, eco: 1, torpe: 0.007,
+				capa: 'armonia', instrumento: yunque, lado: 0.47, nivel: -23.5, eco: 1, torpe: 0.007,
 				que: `
 					${veces(12, '-:4')} |
 					${A_TRES[0][2]} | ${A_TRES[1][2]} | ${A_TRES[2][2]} | -:1 do#4:1.5*0.75 -:1.5 |
 					-:3 fa4:1*0.9 | -:4 | -:3 sib3:1*0.9 | -:4`
 			},
 			{
-				instrumento: trombon, lado: 0.4, nivel: -21.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				capa: 'armonia', instrumento: trombon, lado: 0.4, nivel: -21.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
 				que: `
 					${veces(4, '-:4')} |
 					${molde('sol3 re4 la3 sib3')} | sib3:1.5*0.8 sol3:.5*0.7 mi3:2*0.8 | ${molde('fa3 do4 sol3 la3')} | sib3:2*0.8 la3:1*0.7 sol3:1*0.7 |
@@ -1198,7 +1235,7 @@ export const PIEZAS = {
 					-:1 la3:1 -:2 | fa3:3*0.7 re3:1*0.6 | -:1 re4:1*0.9 -:2 | sol3:2*0.7 mi3:1*0.7 -:1`
 			},
 			{
-				instrumento: clarinete, lado: 0.7, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				capa: 'melodia', instrumento: clarinete, lado: 0.7, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
 				que: `
 					${veces(8, '-:4')} |
 					${molde('fa4 do5 sol4 la4')} | ${molde('do4 sol4 re4 mi4', 0.95)} | la4:2*0.9 fa4:1*0.8 re4:1*0.8 | sol4:1.5*0.85 fa4:.5*0.7 re4:2*0.8 |
@@ -1248,11 +1285,12 @@ export const PIEZAS = {
 	p13: {
 		nombre: 'p13_musica',
 		subtitulo: 'música: una celesta sobre el tictac de la torre',
+		entradas: { base: 'música: el tictac de la torre, con violonchelos', armonia: 'entran los violines', melodia: 'entra la celesta' },
 		ritmo: { ppm: 180, pulsos: 12, compases: 16 },
 		sala: { cola: 2.3, brillo: 1900 },
 		voces: [
 			{
-				instrumento: celesta, lado: 0.6, abre: 0.05, nivel: -20.5, eco: 1.3, ligado: 1.1, torpe: 0.007,
+				capa: 'melodia', instrumento: celesta, lado: 0.6, abre: 0.05, nivel: -20.5, eco: 1.3, ligado: 1.1, torpe: 0.007,
 				que: `
 					-:3 re5:1 la5:1*0.9 mi5:1*0.95 fa5:3 -:3 | -:5 la5:1*0.7 sol5:1*0.7 re5:2*0.75 -:3 |
 					-:3 sol5:1 re6:1*0.85 la5:1*0.9 sib5:3*0.95 -:3 | -:5 sol5:1*0.7 mi5:1*0.7 do#5:2*0.75 -:3 |
@@ -1264,7 +1302,7 @@ export const PIEZAS = {
 			},
 			{
 				// La rueda pequeña: tres dientes por cada golpe, y encaja en todos.
-				instrumento: celesta, lado: 0.42, abre: 0.06, nivel: -28.5, eco: 1.1, ligado: 1, torpe: 0.006,
+				capa: 'armonia', instrumento: celesta, lado: 0.42, abre: 0.06, nivel: -28.5, eco: 1.1, ligado: 1, torpe: 0.006,
 				que: `
 					${veces(8, '-:12')} |
 					${juntos(...['sib3 re4 fa4', 'la3 do4 fa4', 'sol3 sib3 re4', 'la3 do#4 sol4'].map((a) => arpegio(a, '012012012012', 1)))} |
@@ -1281,7 +1319,7 @@ export const PIEZAS = {
 			},
 			{
 				// La otra, la que se acaba antes. Y luego, el la que no se acaba.
-				instrumento: violines, lado: 0.7, abre: 0.04, nivel: -27, eco: 1.3, ligado: 1, torpe: 0.012,
+				capa: 'armonia', instrumento: violines, lado: 0.7, abre: 0.04, nivel: -27, eco: 1.3, ligado: 1, torpe: 0.012,
 				que: `
 					${veces(4, '-:12')} |
 					la4:8 -:4 | sol4:8 -:4 | fa4:8 -:4 | sol4:8 -:4 |
@@ -1297,7 +1335,7 @@ export const PIEZAS = {
 					re2:6 la1:6*0.8 | fa2:6 sib1:6*0.9 | sol1:6 la1:6*0.9 | la1:6 mi2:3*0.8 do#2:3*0.7`
 			},
 			{
-				instrumento: carillon, lado: 0.52, nivel: -21.5, eco: 1.5, ligado: 1.15, torpe: 0.008,
+				capa: 'melodia', instrumento: carillon, lado: 0.52, nivel: -21.5, eco: 1.5, ligado: 1.15, torpe: 0.008,
 				que: `
 					${veces(12, '-:12')} |
 					re4:3 la4:3*0.9 mi4:3*0.9 fa4:3*0.95 | mi4:3 fa4:3*0.9 re4:3*0.9 la4:3*0.95 | fa4:3 re4:3*0.9 la4:3*0.9 mi4:3*0.95 | la3:6*0.9 -:6`
@@ -1317,11 +1355,12 @@ export const PIEZAS = {
 	p14: {
 		nombre: 'p14_musica',
 		subtitulo: 'música: un vibráfono que ensaya las mismas cuatro notas',
+		entradas: { base: 'música: un vibráfono que no para', armonia: 'entran otros dos vibráfonos', melodia: 'entra el vibráfono de la melodía' },
 		ritmo: { ppm: 150, pulsos: 10, compases: 16 },
 		sala: { cola: 2.6, brillo: 1700 },
 		voces: [
 			{
-				instrumento: vibrafono, lado: 0.62, abre: 0.05, nivel: -21.5, eco: 1.4, torpe: 0.007,
+				capa: 'melodia', instrumento: vibrafono, lado: 0.62, abre: 0.05, nivel: -21.5, eco: 1.4, torpe: 0.007,
 				que: `
 					re5:5 -:5 | re5:2 la5:5*0.9 -:3 | re5:2 la5:3*0.9 mi5:4*0.95 -:1 | re5:2 la5:3*0.9 mi5:2*0.95 fa5:3 |
 					re5:2 la5:3*0.9 mi5:2*0.95 fa5:3 | -:10 | do5:2*0.9 sol5:3*0.85 re5:2*0.85 mi5:3*0.9 | -:10 |
@@ -1330,7 +1369,7 @@ export const PIEZAS = {
 			},
 			{
 				// El otro vibráfono: contesta, y luego se pone a lo suyo.
-				instrumento: vibrafono, lado: 0.4, abre: 0.05, nivel: -24, eco: 1.4, torpe: 0.008,
+				capa: 'armonia', instrumento: vibrafono, lado: 0.4, abre: 0.05, nivel: -24, eco: 1.4, torpe: 0.008,
 				que: `
 					${veces(4, '-:10')} |
 					-:5 re4:2 la4:3*0.9 | mi4:2*0.95 fa4:3 -:5 | -:5 do4:2 sol4:3*0.9 | re4:2*0.95 mi4:3 -:5 |
@@ -1339,7 +1378,7 @@ export const PIEZAS = {
 			},
 			{
 				// El tercero, con el arco: el motivo entero le dura toda la tercera parte.
-				instrumento: vibrafonoConArco, lado: 0.54, nivel: -26, eco: 1.6, ligado: 0.96, torpe: 0.015,
+				capa: 'armonia', instrumento: vibrafonoConArco, lado: 0.54, nivel: -26, eco: 1.6, ligado: 0.96, torpe: 0.015,
 				que: `
 					${veces(4, '-:10')} |
 					do5:10*0.7 | do5:10*0.6 | sol4:10*0.7 | sol4:10*0.6 |
@@ -1375,6 +1414,7 @@ export const PIEZAS = {
 	p15: {
 		nombre: 'p15_musica',
 		subtitulo: 'música: una marimba que no para y latas afinadas',
+		entradas: { base: 'música: una marimba que no para', armonia: 'entran las latas', melodia: 'entra la marimba de la melodía' },
 		ritmo: { ppm: 90, pulsos: 6, compases: 16 },
 		sala: { cola: 1.6, brillo: 1700 },
 		voces: [
@@ -1389,7 +1429,7 @@ export const PIEZAS = {
 			},
 			{
 				// Quien pone las latas, a la izquierda. Es la primera estación.
-				instrumento: marimba, lado: 0.32, abre: 0.05, nivel: -21.5, eco: 1.1, ligado: 1.05, torpe: 0.005,
+				capa: 'melodia', instrumento: marimba, lado: 0.32, abre: 0.05, nivel: -21.5, eco: 1.1, ligado: 1.05, torpe: 0.005,
 				que: `
 					re4:1.5 la4:1.5*0.9 mi4:1*0.95 fa4:2 | -:6 | fa4:1.5*0.95 do5:1.5*0.85 sol4:1*0.9 la4:2*0.95 | -:6 |
 					${porEstaciones(0, 're4 la4 mi4 fa4', 'sol3 re4 la3 sib3', 'do4 sol4 re4 mi4', 'fa3 do4 sol3 la3')} |
@@ -1398,7 +1438,7 @@ export const PIEZAS = {
 			},
 			{
 				// La segunda, en medio: a cada una le cambia la nota, siempre igual, una tercera más arriba.
-				instrumento: marimba, lado: 0.52, abre: 0.05, nivel: -24.5, eco: 1, ligado: 1, torpe: 0.005,
+				capa: 'armonia', instrumento: marimba, lado: 0.52, abre: 0.05, nivel: -24.5, eco: 1, ligado: 1, torpe: 0.005,
 				que: `
 					${veces(4, '-:6')} |
 					${porEstaciones(1, 'fa4 do5 sol4 la4', 'sib3 fa4 do4 re4', 'mi4 sib4 fa4 sol4', 'la3 mi4 sib3 do4')} |
@@ -1406,7 +1446,7 @@ export const PIEZAS = {
 			},
 			{
 				// Y las latas, a la derecha, que son las que llegan al final.
-				instrumento: lata, lado: 0.7, abre: 0.05, nivel: -24, eco: 1.3, ligado: 1.1, torpe: 0.005,
+				capa: 'armonia', instrumento: lata, lado: 0.7, abre: 0.05, nivel: -24, eco: 1.3, ligado: 1.1, torpe: 0.005,
 				que: `
 					-:6 | sib4:1.5*0.9 fa5:1.5*0.8 do5:1*0.85 re5:2*0.9 | -:6 | do5:1.5*0.9 sol5:1.5*0.75 re5:1*0.85 mi5:2*0.85 |
 					${porEstaciones(2, 're5 la5 mi5 fa5', 'sol4 re5 la4 sib4', 'do5 sol5 re5 mi5', 'fa4 do5 sol4 la4')} |
@@ -1415,7 +1455,7 @@ export const PIEZAS = {
 			},
 			{
 				// Quien recoge. Primero solo se le oye esperar.
-				instrumento: trombon, lado: 0.42, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				capa: 'melodia', instrumento: trombon, lado: 0.42, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
 				que: `
 					${veces(8, '-:6')} |
 					re3:4*0.65 fa3:2*0.6 | do3:6*0.6 | sib2:4*0.65 re3:2*0.6 | do#3:4*0.65 -:2 |
@@ -1450,12 +1490,13 @@ export const PIEZAS = {
 	banco: {
 		nombre: 'banco_musica',
 		subtitulo: 'música: big band, con saxos, trompetas y trombones',
+		entradas: { base: 'música: piano, guitarra, contrabajo y escobillas', armonia: 'entran los trombones', melodia: 'entran los saxos y las trompetas' },
 		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
 		balanceo: 0.63,
 		sala: { cola: 1.6, brillo: 1900 },
 		voces: [
 			{
-				instrumento: saxo, lado: 0.34, abre: 0.05, nivel: -21, eco: 1.2, ligado: 0.96, torpe: 0.01,
+				capa: 'melodia', instrumento: saxo, lado: 0.34, abre: 0.05, nivel: -21, eco: 1.2, ligado: 0.96, torpe: 0.01,
 				que: `
 					${enOctavas(`
 					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1.5 la4:.5*0.8 sol4:1*0.9 mi4:1*0.8 | -:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1 sol4:.5*0.9 fa4:.5*0.8 mi4:1*0.9 do#4:1*0.8 |
@@ -1468,7 +1509,7 @@ export const PIEZAS = {
 					la3+do4+fa4:.5 fa4+la4+do5:1 sib3+mi4+sol4:.5*0.9 do4+fa4+la4:2 | re4+sol4+sib4:1.5*0.9 sib3+mi4+sol4:.5*0.7 sol3+do#4+mi4:1*0.8 mi3+sib3+do#4:1*0.7 | -:4 | -:4`
 			},
 			{
-				instrumento: trompeta, lado: 0.64, abre: 0.05, nivel: -23, eco: 1.5, ligado: 0.95, torpe: 0.01,
+				capa: 'melodia', instrumento: trompeta, lado: 0.64, abre: 0.05, nivel: -23, eco: 1.5, ligado: 0.95, torpe: 0.01,
 				que: `
 					${veces(8, '-:4')} |
 					re4:.5 la4:1 mi4:.5*0.9 fa4:2 | -:4 | re4:.5 la4:1 mi4:.5*0.9 fa4:1 sol4:.5*0.8 la4:.5*0.7 | sol4:1.5*0.9 mi4:.5*0.7 do#4:1*0.8 -:1 |
@@ -1480,7 +1521,7 @@ export const PIEZAS = {
 			},
 			{
 				// Primero solo puntúan. Debajo de las trompetas se quedan, y al final repiten lo que dicen los demás.
-				instrumento: trombon, lado: 0.5, abre: 0.05, nivel: -23, eco: 1.3, ligado: 0.95, torpe: 0.012,
+				capa: 'armonia', instrumento: trombon, lado: 0.5, abre: 0.05, nivel: -23, eco: 1.3, ligado: 0.95, torpe: 0.012,
 				que: `
 					-:3 fa3+la3+do4:.5*0.7 -:.5 | mi3+sol3+do4:1.5*0.7 -:2.5 | -:3 fa3+sib3+re4:.5*0.7 -:.5 | sol3+sib3+do#4:1.5*0.7 -:2.5 |
 					-:3 re3+sol3+sib3:.5*0.7 -:.5 | mi3+sib3+re4:1.5*0.7 -:2.5 | -:3 fa3+la3+do4:.5*0.7 -:.5 | sol3+sib3+re4:1.5*0.7 -:.5 sol3+sib3+do#4:1*0.7 -:1 |
@@ -1571,4 +1612,43 @@ export const PIEZAS = {
 			}
 		]
 	}
+};
+
+/**
+ * El remate: lo que contesta la orquesta cuando cae la cerca (5.13.5). Es uno para todas las cajas, porque todas las piezas están en
+ * el mismo tono. Los metales dicen el motivo como en el Banco, dan dos pasos y se quedan en fa mayor, que es también el acorde de la
+ * luz de la caja (`efectos.mjs`), y al final el piano lo repite bajito. El último compás es para que se apague la sala: no se guarda.
+ */
+export const REMATE = {
+	nombre: 'comun_musica-remate',
+	subtitulo: 'música: toda la orquesta',
+	ritmo: { ppm: 120, pulsos: 4, compases: 5 },
+	dura: 8,
+	balanceo: 0.63,
+	contenida: 0,
+	sala: { cola: 1.8, brillo: 1900 },
+	voces: [
+		{
+			instrumento: trompeta, lado: 0.62, abre: 0.05, nivel: -21, eco: 1.4, ligado: 0.95, torpe: 0.006,
+			que: `re4:.5 la4:1 mi4:.5*0.9 fa4:2 | -:.5 fa4+sib4+re5:1*0.85 -:1 mi4+sib4+do5:.5*0.8 mi4+sol4+do5:1*0.9 | la4+do5+fa5:4 | -:4 | -:4`
+		},
+		{
+			instrumento: saxo, lado: 0.34, abre: 0.05, nivel: -21, eco: 1.2, ligado: 0.96, torpe: 0.006,
+			que: `${enOctavas('re4:.5 la4:1 mi4:.5*0.9 fa4:2')} | re4+fa4:2*0.8 mi4+sol4:2*0.8 | fa3+la3+re4:4*0.9 | -:4 | -:4`
+		},
+		{
+			instrumento: trombon, lado: 0.5, abre: 0.05, nivel: -23, eco: 1.3, ligado: 0.95, torpe: 0.008,
+			que: `re3+la3:1.5*0.8 -:.5 re3+la3:2*0.8 | sol3+sib3:2*0.75 sol3+sib3:2*0.75 | fa3+do4:4*0.9 | -:4 | -:4`
+		},
+		{
+			instrumento: piano, lado: 0.58, abre: 0.05, nivel: -26, eco: 1.2, torpe: 0.01,
+			que: `-:4 | -:4 | -:4 | re5:.5*0.7 la5:.5*0.6 mi5:.5*0.6 fa5:2.5*0.6 | -:4`
+		},
+		{
+			instrumento: contrabajo, nivel: -21.5, eco: 0.3, ligado: 0.95, torpe: 0.006,
+			que: `re2:2 la1:1*0.8 re2:1*0.8 | sol2:1 sol1:1*0.8 do2:1 mi2:1*0.8 | fa2:4 | fa1:3*0.7 -:1 | -:4`
+		},
+		{ instrumento: bombo, nivel: -28, eco: 0.5, torpe: 0.004, que: 'x:2 x:2 | -:4 | x:4 | -:4 | -:4' },
+		{ instrumento: caja, lado: 0.58, nivel: -32, eco: 0.6, torpe: 0.004, que: 'x:.5 x:1 x:.5*0.7 x:2 | -:.5 x:1 -:1 x:.5*0.6 x:1 | x:4 | -:4 | -:4' }
+	]
 };

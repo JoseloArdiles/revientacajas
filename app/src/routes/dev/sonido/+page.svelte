@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Banco de pruebas del sonido (plan 5.13). Solo existe en desarrollo (ver `+page.ts`).
 	//
-	// Los sonidos son de mentira (`generar.ts`), menos el tic del dial y los lugares del juego, que están para oírlos
-	// sin tener que llegar a ellos. Nada suena hasta el primer clic.
+	// Los sonidos son de mentira (`generar.ts`), menos el tic del dial, los lugares del juego y los de `DelJuego.svelte`, que
+	// están para oírlos sin tener que llegar a ellos. Nada suena hasta el primer clic.
 	// Las pruebas de extremo a extremo usan el motor desde `window.sonido`.
 	import { onMount } from 'svelte';
 	import { SONIDO_POR_DEFECTO, type Volumenes } from '#lib/audio/ajustes-sonido.ts';
@@ -11,6 +11,7 @@
 	import { comoSeLee, type Linea } from '#lib/audio/subtitulos.ts';
 	import { SONIDOS } from '#lib/audio/sonidos.ts';
 	import { EFECTOS } from '#lib/audio/tipos.ts';
+	import DelJuego from './DelJuego.svelte';
 	import { manifiesto } from './generar.ts';
 
 	const VOLUMENES: [keyof Volumenes, string][] = [
@@ -34,10 +35,11 @@
 		['Caja, 2 de 4', { tipo: 'caja', alineadas: 2, total: 4 }],
 		['Apertura', { tipo: 'apertura' }]
 	];
-	const LUGARES = [
+	const LUGARES: [string, string][] = [
 		['', 'Ninguno'],
 		['puerto', 'El Puerto (por capas)'],
 		['estacion', 'La Estación (una pista)'],
+		['patio', 'Un patio (solo ambiente, y una gota de vez en cuando)'],
 		['perdido', 'Uno sin archivos'],
 		['plano', 'Del juego: la portada y el despacho'],
 		['p00', 'Del juego: la Estación del Norte'],
@@ -95,7 +97,7 @@
 			if (fuera) return;
 			const nuevo = new MotorDeSonido({
 				tabla: SONIDOS,
-				manifiesto: { ...datos, lugares: { ...MANIFIESTO.lugares, ...datos.lugares } },
+				manifiesto: { ...datos, dial: MANIFIESTO.dial, lugares: { ...MANIFIESTO.lugares, ...datos.lugares } },
 				ajustes: { ...ajustes },
 				alEscribir: (nuevas) => (lineas = nuevas),
 				memoria: Number(new URLSearchParams(location.search).get('memoria')) || undefined
@@ -163,6 +165,8 @@
 		<label><input type="checkbox" bind:checked={silenciado} /> Silenciado (tecla M)</label>
 	</section>
 
+	<DelJuego lugares={Object.fromEntries(LUGARES.map(([id, nombre]) => [id, nombre.replace('Del juego: ', '')]))} />
+
 	<!-- Quien usa lector de pantalla recibe cada evento con su propio texto (plan 5.13.7). -->
 	<ul class="subtitulos" aria-hidden="true" data-testid="subtitulos">
 		{#each lineas as linea (linea.texto)}
@@ -180,6 +184,10 @@
 	}
 	label {
 		display: block;
+	}
+	/* Los nombres largos no ensanchan la página en una pantalla estrecha. */
+	select {
+		max-width: 100%;
 	}
 	.subtitulos {
 		position: fixed;

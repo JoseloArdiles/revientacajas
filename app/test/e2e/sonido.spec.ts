@@ -7,14 +7,16 @@
 // Solo en Chromium: el WebKit de Playwright para Windows no tiene audio y Firefox necesita una salida de
 // sonido, que en la CI no hay [S7].
 
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { Grafo } from '../../src/lib/audio/grafo.ts';
 import type { Musica } from '../../src/lib/audio/lugar.ts';
 import type { mezclar } from '../../src/lib/audio/mezcla.ts';
 import type { MotorDeSonido } from '../../src/lib/audio/motor.ts';
 import type { capasDe } from '../../src/lib/audio/musica.ts';
-import { partidaEnLaParada } from './jugador.ts';
-import { entrarCon } from './recorrido.ts';
+import { MANIFIESTO } from '../../src/lib/audio/manifiesto.ts';
+import { Jugador, partidaEnLaParada } from './jugador.ts';
+import { entrarCon, seExplica } from './recorrido.ts';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'el audio solo se mide en Chromium');
 
@@ -409,7 +411,7 @@ test.describe('el motor', () => {
 		await page.getByLabel('Lugar').selectOption('puerto');
 		await expect(subtitulos(page)).toHaveText([
 			'[olas; sirena de niebla a lo lejos]',
-			'[música: bandoneón lento]'
+			'[música: un bandoneón solo]'
 		]);
 		await boton(page, 'Caja, 2 de 4').click();
 		await expect(subtitulos(page).filter({ hasText: 'entra la trompeta' })).toBeVisible();
@@ -427,14 +429,20 @@ test.describe('el motor', () => {
 		expect((await rampas())[1]!.valor).toBe(1);
 	});
 
-	test('el remate suena con el «clac» de la apertura', async ({ page }) => {
+	test('el remate suena con el «clac» de la apertura, y no se descarga hasta que hay una caja', async ({ page }) => {
 		await page.addInitScript(espiar);
 		await abrir(page);
 		await arrancar(page);
+		await page.evaluate(() => (window.espia.sonidos = []));
+		const llegan = () => page.evaluate(() => window.espia.sonidos.length);
 		await page.getByLabel('Lugar').selectOption('puerto');
 		await expect(subtitulos(page).filter({ hasText: 'bandoneón' })).toBeVisible();
 		const remate = subtitulos(page).filter({ hasText: 'toda la orquesta' });
+		// El ambiente y las tres capas.
+		expect(await llegan()).toBe(4);
 		await boton(page, 'Caja, 2 de 4').click();
+		// El remate y los efectos de la caja.
+		await expect.poll(llegan).toBe(6);
 		await boton(page, 'cerca_cae').click(); // fuera de la apertura, solo es un clac
 		await boton(page, 'Apertura').click();
 		await expect(remate).toHaveCount(0);
@@ -449,11 +457,11 @@ test.describe('el motor', () => {
 		await page.evaluate(() => (window.espia.sonidos = []));
 		await page.getByLabel('Lugar').selectOption('puerto');
 		await expect(subtitulos(page)).toHaveCount(2);
-		// El ambiente y las cuatro capas.
+		// El ambiente y las tres capas.
 		const vivos = () =>
-			page.evaluate(() => window.espia.sonidos.slice(0, 5).filter((s) => s.deref()).length);
-		expect(await page.evaluate(() => window.espia.sonidos.length)).toBe(5);
-		expect(await vivos()).toBe(5);
+			page.evaluate(() => window.espia.sonidos.slice(0, 4).filter((s) => s.deref()).length);
+		expect(await page.evaluate(() => window.espia.sonidos.length)).toBe(4);
+		expect(await vivos()).toBe(4);
 
 		await page.getByLabel('Lugar').selectOption('estacion');
 		await expect(subtitulos(page).filter({ hasText: 'piano solo' })).toBeVisible();
@@ -521,9 +529,13 @@ test.describe('el motor', () => {
 		await arrancar(page);
 		await page.evaluate(() => (window.espia.sonidos = []));
 		await page.getByLabel('Lugar').selectOption('puerto');
-		await expect(subtitulos(page)).toHaveCount(2);
-		// Solo el ambiente y el remate.
-		expect(await page.evaluate(() => window.espia.sonidos.length)).toBe(2);
+		// Es la pieza entera, y así se presenta.
+		await expect(subtitulos(page)).toHaveText([
+			'[olas; sirena de niebla a lo lejos]',
+			'[música: bandoneón lento]'
+		]);
+		// Solo el ambiente.
+		expect(await page.evaluate(() => window.espia.sonidos.length)).toBe(1);
 		const segundo = () => page.evaluate(() => window.espia.transmitida!.currentTime);
 		await expect.poll(segundo).toBeGreaterThan(0.2);
 		await page.getByLabel('Lugar').selectOption('');
@@ -532,6 +544,87 @@ test.describe('el motor', () => {
 			.toBeNull();
 		expect(problemas).toEqual([]);
 	});
+
+	test('de vez en cuando se oye algo por encima del ambiente, y en el Modo calma no', async ({ page }) => {
+		// Entre uno y otro pasan de 8 a 25 segundos: se adelanta el reloj de la página.
+		await page.clock.install();
+		await page.addInitScript(espiar);
+		await abrir(page);
+		await arrancar(page);
+		await page.evaluate(() => (window.espia.sonidos = []));
+		const sueltos = () => page.evaluate(() => window.espia.fuentes.filter(({ nodo }) => !nodo.loop).length);
+		await page.getByLabel('Lugar').selectOption('patio');
+		await expect(subtitulos(page)).toHaveText(['[un patio]']);
+		await expect.poll(() => page.evaluate(() => window.espia.sonidos.length)).toBe(2);
+		// Se dice al poco de llegar, cuando ya se ha leído lo demás.
+		await page.clock.fastForward(5000);
+		await expect(subtitulos(page)).toHaveText(['[una gota de vez en cuando]']);
+		expect(await sueltos()).toBe(0);
+		await page.clock.fastForward(21_000);
+		await expect.poll(sueltos).toBe(1);
+		await page.clock.fastForward(26_000);
+		await expect.poll(sueltos).toBe(2);
+
+		await page.getByLabel('Modo calma').check();
+		await page.clock.fastForward(26_000);
+		await page.clock.fastForward(26_000);
+		expect(await sueltos()).toBe(2);
+		await page.getByLabel('Lugar').selectOption('');
+		await page.getByLabel('Lugar').selectOption('patio');
+		await expect(subtitulos(page)).toHaveText(['[un patio]']);
+		await page.clock.fastForward(5000);
+		await expect(subtitulos(page)).toHaveCount(0);
+	});
+
+	test('el dial suena con lo que se lleve puesto, menos en el Modo calma', async ({ page }) => {
+		await page.addInitScript(espiar);
+		const pedidos: string[] = [];
+		page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
+		const delDial = () => pedidos.filter((p) => p.includes('efectos-dial')).length;
+		await abrir(page);
+		await arrancar(page);
+		const largo = await page.evaluate(() => window.espia.sonidos.length);
+		/** Lo que dura el archivo del que sale el último sonido: el de serie es uno de prueba, muy corto. */
+		const archivo = () => page.evaluate(() => window.espia.fuentes.at(-1)!.nodo.buffer!.duration);
+
+		await page.evaluate(() => window.sonido.motor.dial('sonido_trinquete'));
+		await boton(page, 'dial_trinquete').click();
+		expect(await archivo()).toBeLessThan(0.2);
+		expect(delDial()).toBe(0);
+
+		await page.evaluate(() => window.sonido.motor.dial('sonido_candado'));
+		await expect.poll(() => page.evaluate(() => window.espia.sonidos.length)).toBe(largo + 1);
+		expect(delDial()).toBe(1);
+		await boton(page, 'dial_trinquete').click();
+		expect(await archivo()).toBeGreaterThan(1);
+
+		await page.getByLabel('Modo calma').check();
+		await boton(page, 'dial_trinquete').click();
+		expect(await archivo()).toBeLessThan(0.2);
+
+		// En la tienda se oye el que se prueba, varias veces seguidas, aunque haya otro puesto.
+		const antes = await page.evaluate(() => window.espia.fuentes.length);
+		await page.evaluate(() => window.sonido.motor.escucharDial('sonido_abaco'));
+		expect(await page.evaluate(() => window.espia.fuentes.length)).toBe(antes + 4);
+		expect(await archivo()).toBeGreaterThan(1);
+		expect(delDial()).toBe(1);
+	});
+});
+
+test('en el banco de pruebas, los sonidos del juego se oyen uno a uno', async ({ page }) => {
+	const problemas = errores(page);
+	await page.addInitScript(espiar);
+	await abrir(page);
+	const suenan = () => page.evaluate(() => window.espia.fuentes.length);
+	for (const [i, nombre] of ['lija', 'sonido_abaco', 'El remate de la apertura', 'gaviotas'].entries()) {
+		await page.getByRole('button', { name: `Oír ${nombre}, grabación 1` }).click();
+		await expect.poll(suenan).toBe(i + 1);
+	}
+	await page.setViewportSize({ width: 320, height: 700 });
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+	const { violations } = await new AxeBuilder({ page }).include('section').analyze();
+	expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+	expect(problemas).toEqual([]);
 });
 
 test.describe('cuando no se puede', () => {
@@ -648,9 +741,9 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 
 	await page.getByRole('heading', { level: 1 }).click();
 	await expect.poll(() => estado(page)).toBe('running');
-	// Los de la caja esperan a la primera caja. La música, que es lo que más pesa, va la última.
+	// Los de la caja esperan a la primera caja, y los del dial, a que se compre uno. Lo último, lo que tarda en oírse.
 	await expect.poll(audios).toMatch(
-		/^\/audio\/comun_efectos-interfaz\.\w+\.webm \/audio\/comun_ambiente-plano\.\w+\.webm \/audio\/comun_musica-portada\.\w+\.webm$/
+		/^\/audio\/comun_efectos-interfaz\.\w+\.webm \/audio\/comun_ambiente-plano\.\w+\.webm \/audio\/comun_musica-portada\.\w+\.webm \/audio\/comun_ambiente-plano-sueltos\.\w+\.webm$/
 	);
 	await expect.poll(suenan).toBe(2);
 	const subtitulo = page.getByTestId('subtitulos-de-sonido');
@@ -702,8 +795,18 @@ const buclesDe = (page: Page) =>
 			.map(({ nodo }) => Number((nodo.loopEnd - nodo.loopStart).toFixed(3)))
 	);
 
+/** Lo que tiene que sonar en un lugar: el ambiente y, a la vez, sus capas. */
+const suenanEn = (lugar: string, [ambiente, musica]: readonly [number, number]) => {
+	const { base, armonia, melodia } = MANIFIESTO.lugares[lugar]!.musica!.capas!;
+	const capas = [base, armonia, melodia].filter((a) => a !== undefined);
+	return {
+		bucles: [ambiente, ...capas.map(() => musica)],
+		archivos: [`/audio/${lugar}_ambiente`, ...capas.map((a) => a.webm.split('.')[0]!), `/audio/${lugar}_sueltos`]
+	};
+};
+
 test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ page }) => {
-	test.setTimeout(90_000);
+	test.setTimeout(150_000);
 	const problemas = errores(page);
 	await entrarCon(page, partidaEnLaParada(2, 'Rosa'));
 	await page.addInitScript(espiar);
@@ -718,7 +821,7 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
 	await page.getByRole('heading', { level: 1 }).click();
-	await expect.poll(bucles).toEqual([20, 66.667]);
+	await expect.poll(bucles).toEqual([32, 66.667]);
 
 	// Un diálogo es para leer: la música baja 8 dB, y lo demás se queda igual. Al cerrarlo, vuelve.
 	await olvidar();
@@ -730,7 +833,7 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 
 	// En los ajustes sigue la que había, sin volver a empezar, y al volver también.
 	const empezados = () => page.evaluate(() => window.espia.fuentes.filter(({ nodo }) => nodo.loop).length);
-	await page.getByRole('link', { name: 'Ajustes' }).click();
+	await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
 	await expect(page.getByRole('heading', { name: 'Ajustes', level: 1 })).toBeVisible();
 	await page.goBack();
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
@@ -739,8 +842,10 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 	// En el despacho, la misma.
 	await page.goto('/plano');
 	await page.getByRole('heading', { level: 1 }).click();
-	await expect.poll(bucles).toEqual([20, 66.667]);
+	await expect.poll(bucles).toEqual([32, 66.667]);
 
+	// Con sitio, una parada cerrada enseña su ficha al lado del plano, y no se sale de él.
+	await page.setViewportSize({ width: 1100, height: 800 });
 	// En cada parada, la suya: la del despacho se apaga y se suelta. El Archivo tiene la misma en sus dos salas.
 	for (const [parada, nombre, duraciones] of [
 		[2, 'Mercado de Pesos y Medidas', [34, 67.5]],
@@ -762,18 +867,16 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		await page.getByRole('heading', { level: 1 }).click();
 		pedidos.length = 0;
 		await page.getByRole('link', { name: `Parada ${parada}: ${nombre}` }).click();
-		await expect.poll(bucles, { timeout: 15_000 }).toEqual(duraciones);
-		const suyo = `/audio/p${String(parada).padStart(2, '0')}`;
-		expect(pedidos.filter((p) => p.startsWith('/audio/p')).map((p) => p.split('.')[0])).toEqual([
-			`${suyo}_ambiente`,
-			`${suyo}_musica`
-		]);
+		const suyo = suenanEn(`p${String(parada).padStart(2, '0')}`, duraciones);
+		await expect.poll(bucles, { timeout: 15_000 }).toEqual(suyo.bucles);
+		const deLaParada = () => pedidos.filter((p) => p.startsWith('/audio/p')).map((p) => p.split('.')[0]);
+		await expect.poll(deLaParada).toEqual(suyo.archivos);
 	}
 	expect(problemas).toEqual([]);
 });
 
 test('el Banco Central tiene su música, y la cámara, otra', async ({ page }) => {
-	test.setTimeout(90_000);
+	test.setTimeout(120_000);
 	const problemas = errores(page);
 	await entrarCon(page, partidaEnLaParada(16, 'Rosa', { fases: 5 }));
 	await page.addInitScript(espiar);
@@ -788,6 +891,34 @@ test('el Banco Central tiene su música, y la cámara, otra', async ({ page }) =
 	await saltar.click();
 	await page.getByRole('button', { name: 'Saltarla' }).click();
 	// Al acabar, lo de la parada.
-	await expect.poll(async () => (await buclesDe(page)).slice(-2), { timeout: 15_000 }).toEqual([36, 64]);
+	const { bucles } = suenanEn('banco', [36, 64]);
+	await expect.poll(async () => (await buclesDe(page)).slice(-bucles.length), { timeout: 15_000 }).toEqual(bucles);
 	expect(problemas).toEqual([]);
+});
+
+test('al llegar al plano con llaves oxidadas suena una, y solo la primera vez', async ({ page }) => {
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 9 }));
+	const subtitulo = page.getByTestId('subtitulos-de-sonido').getByText('[llave oxidada]');
+	await page.getByRole('heading', { level: 1 }).click();
+	await expect(subtitulo).toBeVisible();
+	await expect(subtitulo).toHaveCount(0);
+	await page.getByRole('link', { name: 'Parada 2: Mercado de Pesos y Medidas' }).click();
+	await expect(page).toHaveURL(/\/distrito\/2$/);
+	await page.goBack();
+	await expect(page).toHaveURL(/\/plano$/);
+	await page.waitForTimeout(2000);
+	await expect(subtitulo).toHaveCount(0);
+});
+
+test('al quitarle el óxido a una llave se oye la lija, y si se falla, no', async ({ page }) => {
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 9 }), '/repaso');
+	const lija = page.getByTestId('subtitulos-de-sonido').getByText('[lija: la llave brilla]');
+	const jugador = new Jugador(page, 0, 1);
+	await jugador.contestar(false);
+	await seExplica(page);
+	await page.waitForTimeout(600);
+	await expect(lija).toHaveCount(0);
+	await jugador.boton(/^(Siguiente rueda|Volver a intentarlo)$/).click();
+	await jugador.contestar(true);
+	await expect(lija).toBeVisible();
 });

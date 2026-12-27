@@ -563,6 +563,27 @@ export const EFECTOS = {
 			return enUnaMesa(l.datos);
 		}
 	},
+	// Una pasada de lija en una llave con óxido: el grano muerde, el chirrido de la llave oxidada sale al revés, hacia
+	// arriba, y al final se oye el latón limpio.
+	lija: {
+		dura: 0.42,
+		pico: -13,
+		hacer(azar) {
+			const l = new Lienzo(0.42);
+			const pasa = 0.3;
+			const muerde = porPuntos([[0, 0], [0.008, 0.45], [0.03, 0.75], [pasa * 0.6, 1], [pasa * 0.85, 0.8], [pasa, 0]]);
+			// El grano de la lija: ruido que se atraganta muchas veces por segundo, y sube con la mano, que va más deprisa.
+			const grano = filtrar(ruido(azar, pasa), 'graves', 240);
+			const roza = barrer(ruido(azar, pasa), (t) => 1700 + (1900 * t) / pasa, 0.9);
+			l.poner(conForma(roza, muerde).map((m, i) => m * Math.min(1.7, 0.3 + 12 * Math.abs(grano[i]))), 0.001, 0.75);
+			const hierro = [[930, 1, 0.012], [1620, 0.8, 0.009], [2600, 0.45, 0.006]];
+			const chirrido = resonar(tirones(azar, 0.24, (t) => 85 + 420 * t, 0.35), hierro);
+			l.poner(conForma(chirrido, porPuntos([[0, 0], [0.05, 0.7], [0.19, 1], [0.24, 0]])), 0.05, 0.3);
+			const laton = latiendo(modosDe(azar.cerca(1480, 0.02), BARRA.slice(0, 3), 1, 0.11, { baja: 0.8, apaga: 0.7 }), 0.004);
+			l.poner(golpear(azar, laton, { blando: 0.35, roce: 0.1, tono: 2600, varia: 0.01 }), 0.292, 0.5);
+			return cerrar(enUnaMesa(filtrar(l.datos, 'graves', 6500), 0.12), 0.05);
+		}
+	},
 	// Un interruptor de pared, de porcelana: seco, con la pared detrás.
 	modo_luz: {
 		dura: 0.13,
@@ -576,6 +597,58 @@ export const EFECTOS = {
 			l.poner(golpear(azar, [[232, 1, 0.055], [402, 0.7, 0.04]], { blando: 0.8 }), 0.024, 0.75);
 			return enUnaMesa(l.datos, 0.2);
 		}
+	}
+};
+
+/** Una pieza suelta que da un golpe: sus notas, movidas todas a la vez un poco cada vez. */
+const pieza = (azar, notas, opciones) => {
+	const base = azar.cerca(1, 0.05);
+	return golpear(azar, notas.map(([f, v, c]) => [f * base, v, c]), opciones);
+};
+
+/**
+ * Los sonidos del dial que se venden en el Mercado (plan 3.11.2), por su `id` en `contenido/cosmeticos.toml`. Duran lo mismo
+ * que el de serie, `dial_trinquete`, y no suenan más fuerte: se pagan por cómo son, no por cuánto se oyen.
+ */
+export const DIALES = {
+	// Dar cuerda a un reloj de bolsillo: la uña salta dos dientes muy finos, uno detrás de otro, y el muelle los aguanta.
+	sonido_cuerda_de_reloj(azar) {
+		const l = new Lienzo(0.04);
+		const diente = [[1720, 0.5, 0.012], [3150, 1, 0.009], [4600, 0.5, 0.006], [6100, 0.2, 0.004]];
+		const muelle = [[540, 1, 0.026], [1090, 0.5, 0.016]];
+		for (const [cuando, cuanto] of [[0.001, 0.5], [azar.entre(0.0085, 0.0105), 1], [azar.entre(0.019, 0.021), 0.34]]) {
+			l.poner(pieza(azar, diente, { blando: 0.1, roce: 0.45, tono: 3600 }), cuando, cuanto);
+		}
+		l.poner(pieza(azar, muelle, { blando: 0.6 }), 0.01, 0.5);
+		return l.datos;
+	},
+	// La ruedecilla de un candado: cinc, más grueso y más apagado, y detrás el arco, que baila un poco en su agujero.
+	sonido_candado(azar) {
+		const l = new Lienzo(0.04);
+		const rueda = [[410, 0.8, 0.03], [870, 1, 0.022], [1510, 0.6, 0.014], [2480, 0.25, 0.008]];
+		const arco = [[1240, 1, 0.012], [2900, 0.6, 0.007]];
+		l.poner(pieza(azar, rueda, { blando: 0.45, roce: 0.5, tono: 1700 }), 0.001);
+		l.poner(pieza(azar, arco, { blando: 0.2, roce: 0.3, tono: 2600 }), azar.entre(0.014, 0.018), 0.3);
+		return l.datos;
+	},
+	// Un ábaco: la cuenta corre por la varilla y da en la de al lado. Boj contra boj, sin nada de metal.
+	sonido_abaco(azar) {
+		const l = new Lienzo(0.04);
+		const cuenta = [[690, 0.5, 0.02], [1180, 1, 0.017], [2240, 0.4, 0.009], [3300, 0.12, 0.005]];
+		l.poner(pieza(azar, cuenta, { blando: 0.5, roce: 0.12, tono: 1900 }), 0.001);
+		// La siguiente, que recibe el empujón.
+		l.poner(pieza(azar, cuenta.map(([f, v, c]) => [f * 1.14, v, c]), { blando: 0.6, roce: 0.08, tono: 1900 }), azar.entre(0.009, 0.012), 0.45);
+		return l.datos;
+	},
+	// La tecla de un telégrafo: la palanca cierra el contacto, y al soltarla da en el tope de arriba. La base es de madera.
+	sonido_telegrafo(azar) {
+		const l = new Lienzo(0.04);
+		const contacto = [[760, 0.6, 0.02], [1640, 1, 0.014], [2750, 0.5, 0.009], [4200, 0.2, 0.005]];
+		const base = [[215, 1, 0.03], [390, 0.6, 0.022]];
+		l.poner(pieza(azar, contacto, { blando: 0.18, roce: 0.6, tono: 2300 }), 0.001);
+		l.poner(pieza(azar, base, { blando: 1.2 }), 0.001, 0.75);
+		l.poner(pieza(azar, contacto.map(([f, v, c]) => [f * 1.2, v, c * 0.8]), { blando: 0.2, roce: 0.35, tono: 2600 }), azar.entre(0.02, 0.022), 0.5);
+		return l.datos;
 	}
 };
 
