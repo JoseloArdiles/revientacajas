@@ -384,6 +384,20 @@ fn las_pruebas_propias_tienen_que_descubrir_todas_las_chapuzas() {
     assert_eq!(se_cuela.chapuzas[0].por.as_deref(), Some("tests::sobra"));
     assert!(se_cuela.nota.unwrap().contains("colado una chapuza"));
 
+    // El taller pone la función buena aunque alguien la cambie. Se juzgan las pruebas, y lo que va detrás de lo
+    // escrito no se señala: ni un aviso ni la línea de un pánico.
+    let mut cambiada = con_pruebas("    #[test]\n    fn nada() { panic!(\"hola\"); }\n");
+    let entera = probar(&mesa, &j15(), &cambiada, 1);
+    let sin_usar = |informe: &InformeReto| {
+        let avisos = informe.diagnosticos.iter();
+        let suyos = avisos.filter(|d| d.codigo.as_deref() == Some("dead_code"));
+        suyos.map(|d| d.linea).collect::<Vec<_>>()
+    };
+    assert_eq!(sin_usar(&entera), [Some(2)]);
+    cambiada[0].codigo = cambiada[0].codigo.replace("Some(botin / personas)", "None");
+    let cambiada = probar(&mesa, &j15(), &cambiada, 1);
+    assert!(cambiada.compila && sin_usar(&cambiada).is_empty());
+
     let todas = probar(&mesa, &j15(), &con_pruebas(&format!("{SOBRA}{NADIE}")), 2);
     assert!(todas.superado, "{todas:#?}");
     assert!(matches!(

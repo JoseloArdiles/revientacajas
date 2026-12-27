@@ -122,7 +122,11 @@ impl ResultadoPrueba {
                     (Some(linea), Some(archivo)) => format!("{archivo}, línea {linea}: "),
                     (None, _) => String::new(),
                 };
-                format!("{sitio}tu programa entró en pánico. `{mensaje}`")
+                match (panico_en_claro(mensaje), sitio.is_empty()) {
+                    (Some(claro), false) => format!("{sitio}{claro}"),
+                    (Some(claro), true) => con_mayuscula(&claro),
+                    (None, _) => format!("{sitio}tu programa entró en pánico. `{mensaje}`"),
+                }
             }
             ResultadoPrueba::SinTiempo { ms } => format!(
                 "**Tu programa lleva {} en la prueba «{prueba}» y lo hemos parado.** Suele pasar con \
@@ -144,6 +148,47 @@ impl ResultadoPrueba {
             ResultadoPrueba::Otro { detalle } => format!("{detalle}."),
         }
     }
+}
+
+/// Los pánicos que salen a cada paso, contados en español: un `todo!()` sin escribir y las comparaciones de
+/// las pruebas. Los demás llevan el mensaje que haya puesto alguien, y se enseñan tal cual.
+///
+/// Empieza en minúscula: delante va la línea.
+pub(crate) fn panico_en_claro(mensaje: &str) -> Option<String> {
+    let suyo = |tras: &str| match tras.strip_prefix(": ") {
+        Some(suyo) => format!(" Tu mensaje: «{suyo}»."),
+        None => String::new(),
+    };
+    if mensaje == "not yet implemented" || mensaje.starts_with("not yet implemented: ") {
+        return Some("todavía hay un `todo!()`. Falta escribir esa parte.".into());
+    }
+    if let Some(condicion) = mensaje.strip_prefix("assertion failed: ") {
+        return Some(format!(
+            "`assert!` pide que se cumpla `{condicion}`, y no se cumple."
+        ));
+    }
+    // «assertion `left == right` failed: lo que sea\n  left: 3\n right: 4»
+    let (cabecera, valores) = mensaje.split_once("\n  left: ")?;
+    let (izquierda, derecha) = valores.split_once("\n right: ")?;
+    if let Some(tras) = cabecera.strip_prefix("assertion `left == right` failed") {
+        return Some(format!(
+            "`assert_eq!` compara dos valores, y no son iguales. El de la izquierda es \
+             `{izquierda}` y el de la derecha, `{derecha}`.{}",
+            suyo(tras)
+        ));
+    }
+    let tras = cabecera.strip_prefix("assertion `left != right` failed")?;
+    Some(format!(
+        "`assert_ne!` pide dos valores distintos, y los dos son `{izquierda}`.{}",
+        suyo(tras)
+    ))
+}
+
+fn con_mayuscula(texto: &str) -> String {
+    let mut letras = texto.chars();
+    letras
+        .next()
+        .map_or_else(String::new, |l| l.to_uppercase().chain(letras).collect())
 }
 
 /// 1 812 ms → «2 segundos»: nadie cuenta décimas mirando un piloto.
@@ -196,5 +241,58 @@ impl InformeTaller {
                 .pruebas
                 .iter()
                 .all(|(_, r)| matches!(r, ResultadoPrueba::Pasa { .. }))
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    fn dice(mensaje: &str, linea: Option<u32>) -> String {
+        let panico = ResultadoPrueba::Panico {
+            mensaje: mensaje.into(),
+            linea,
+            archivo: linea.map(|_| "src/main.rs".into()),
+        };
+        panico.explicacion("la que sea")
+    }
+
+    #[test]
+    fn los_panicos_de_cada_dia_se_cuentan_en_espanol() {
+        let falta = "odavía hay un `todo!()`. Falta escribir esa parte.";
+        assert_eq!(
+            dice("not yet implemented", Some(7)),
+            format!("Línea 7: t{falta}")
+        );
+        assert_eq!(
+            dice("not yet implemented: la hucha", None),
+            format!("T{falta}")
+        );
+        assert_eq!(
+            dice(
+                "assertion `left == right` failed\n  left: (3, 1)\n right: (3, 2)",
+                Some(14)
+            ),
+            "Línea 14: `assert_eq!` compara dos valores, y no son iguales. El de la izquierda es \
+             `(3, 1)` y el de la derecha, `(3, 2)`."
+        );
+        let con_mensaje = "assertion `left == right` failed: ¿y el resto?\n  left: 0\n right: 1";
+        assert!(dice(con_mensaje, Some(3)).ends_with("Tu mensaje: «¿y el resto?»."));
+        assert_eq!(
+            dice(
+                "assertion `left != right` failed\n  left: 4\n right: 4",
+                Some(2)
+            ),
+            "Línea 2: `assert_ne!` pide dos valores distintos, y los dos son `4`."
+        );
+        assert_eq!(
+            dice("assertion failed: x > 3", Some(2)),
+            "Línea 2: `assert!` pide que se cumpla `x > 3`, y no se cumple."
+        );
+        // Lo que ha escrito alguien se enseña como está.
+        assert_eq!(
+            dice("La caja está vacía", Some(5)),
+            "Línea 5: tu programa entró en pánico. `La caja está vacía`"
+        );
     }
 }

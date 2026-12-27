@@ -861,15 +861,19 @@ fn juzgar_propias(
 ) -> Result<(), Fallo> {
     let opciones = mesa.opciones(reto);
     // En `J15` el código bueno es el del Jefe, aunque alguien lo haya tocado: se juzgan las pruebas.
+    let del_jefe = reto.solucion();
+    let suyo = principal(archivos);
     let buenos = match reto.forma {
-        Forma::Pruebas => match con_chapuza(archivos, principal(&reto.solucion())) {
-            Ok(buenos) => buenos,
-            // No se puede leer: que lo cuente `rustc`.
-            Err(_) => archivos.to_vec(),
-        },
+        Forma::Pruebas if !mezcla::trae_lo_mismo(suyo, principal(&del_jefe)) => {
+            // Si no se puede leer, que lo cuente `rustc`.
+            con_chapuza(archivos, principal(&del_jefe)).unwrap_or_else(|_| archivos.to_vec())
+        }
         _ => archivos.to_vec(),
     };
-    let propias = propias::pasar(mesa.rustc, &buenos, &opciones);
+    let mut propias = propias::pasar(mesa.rustc, &buenos, &opciones);
+    if reto.forma == Forma::Pruebas {
+        sin_lo_del_jefe(&mut propias, suyo.lines().count());
+    }
     if propias.parado {
         return Err(Fallo::Parado);
     }
@@ -932,6 +936,22 @@ fn juzgar_propias(
         });
     }
     Ok(())
+}
+
+/// El código bueno que pone el taller va detrás del de quien juega: sus avisos y sus líneas no se enseñan.
+fn sin_lo_del_jefe(informe: &mut InformePropias, lineas: usize) {
+    let detras = |linea: Option<u32>| linea.is_some_and(|l| l as usize > lineas);
+    informe
+        .diagnosticos
+        .retain(|d| d.nivel != "warning" || !detras(d.linea));
+    for (_, resultado) in &mut informe.pruebas {
+        if let ResultadoPropia::Panico { linea, .. }
+        | ResultadoPropia::PanicoConOtroMensaje { linea, .. } = resultado
+            && detras(*linea)
+        {
+            *linea = None;
+        }
+    }
 }
 
 pub(crate) fn contar_propias(informe: &InformePropias) -> Vec<PropiaHecha> {

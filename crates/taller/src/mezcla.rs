@@ -49,6 +49,19 @@ pub fn comparte_elementos(codigo: &str, chapuza: &str) -> bool {
     comparten
 }
 
+/// ¿Están en `codigo`, tal cual, todos los elementos de `otro`? Sin contar las pruebas ni los `use`.
+pub fn trae_lo_mismo(codigo: &str, otro: &str) -> bool {
+    let elementos = syn::parse_str::<Elementos>(otro).map(|e| e.0);
+    let igual = elementos.is_ok_and(|elementos| {
+        elementos
+            .iter()
+            .filter(|e| !es_prueba(&e.item) && !matches!(e.item, Item::Use(_)))
+            .all(|e| codigo.contains(otro[e.sitio.clone()].trim()))
+    });
+    proc_macro2::extra::invalidate_current_thread_spans();
+    igual
+}
+
 fn mezclar(codigo: &str, chapuza: &str) -> syn::Result<String> {
     let mut nuevos = syn::parse_str::<Elementos>(chapuza)?.0;
     // Las pruebas son de quien juega: aunque la solución traiga las suyas, no se tocan.

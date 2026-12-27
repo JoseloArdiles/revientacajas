@@ -32,7 +32,7 @@ use syn::{Attribute, Item, Meta};
 use crate::compilar::{Archivo, Fallo, Opciones, compilar_archivos};
 use crate::ejecutar::Ejecutor;
 use crate::estado::Rustc;
-use crate::informe::{Diagnostico, ResultadoPrueba};
+use crate::informe::{Diagnostico, ResultadoPrueba, panico_en_claro};
 use crate::prefiltro;
 
 /// Qué pánico espera una prueba.
@@ -130,12 +130,16 @@ impl ResultadoPropia {
             ResultadoPropia::Ignorada => {
                 format!("La prueba «{nombre}» lleva `#[ignore]` y no se ha ejecutado.")
             }
-            ResultadoPropia::Panico { mensaje, linea } => format!(
-                "La prueba «{nombre}» ha entrado en pánico{}: {mensaje}",
-                linea
-                    .map(|l| format!(" en la línea {l}"))
-                    .unwrap_or_default()
-            ),
+            ResultadoPropia::Panico { mensaje, linea } => {
+                let linea = linea.map(|l| format!(" en la línea {l}"));
+                let linea = linea.unwrap_or_default();
+                match panico_en_claro(mensaje) {
+                    Some(claro) => format!("La prueba «{nombre}» se para{linea}: {claro}"),
+                    None => {
+                        format!("La prueba «{nombre}» ha entrado en pánico{linea}: `{mensaje}`")
+                    }
+                }
+            }
             ResultadoPropia::PanicoConOtroMensaje {
                 mensaje, esperado, ..
             } => format!(
