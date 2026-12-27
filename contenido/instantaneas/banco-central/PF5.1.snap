@@ -1,0 +1,133 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF5.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF5.1-lo-que-se-escribe-detras-del-nombre.toml
+---
+{
+  "reto": "PF5.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Torre: falsa alarma\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta que=0",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta que=2",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta donde=0",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "incorrecta donde=1",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=0, que=0",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=1, que=0",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=2, que=0",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas donde=0, que=1",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=1, que=1",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=2, que=1",
+      "compila": true,
+      "salida": "Torre: falsa alarma\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas donde=0, que=2",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=1, que=2",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "codigo",
+        "codigo": 1
+      }
+    },
+    {
+      "nombre": "fichas donde=2, que=2",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

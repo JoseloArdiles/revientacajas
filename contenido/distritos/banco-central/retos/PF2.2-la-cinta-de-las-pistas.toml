@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF2m.
+id = "PF2.2"
+tipo = "ordenar"
+titulo = "La cinta de las pistas"
+nivel = "N2"
+conceptos = ["C16.5", "C16.8"]
+estado = "borrador"
+enunciado = "Lo que hace la navaja con cada pareja ya está puesto. Monta la cinta que le trae las parejas y recoge las pistas. Sobran dos líneas:"
+codigo = '''
+mod pista;
+
+use crate::pista::Pista;
+
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+fn main() {
+    let secreto = [4, 0, 9];
+    for intento in [[4, 9, 1], [9, 4, 0], [4, 0, 9]] {
+        for pista in evaluar(&secreto, &intento) {
+            print!("{pista}");
+        }
+        println!();
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+La cinta sale del intento, y [[iterador|`zip`]] le engancha la del secreto: cada cifra viaja con la que tendría que ser. La navaja del [[map|`map`]] convierte cada pareja en una pista, y
+[[collect|`collect`]] las guarda en el `Vec<Pista>` que promete la firma. Si las filas no miden lo mismo, `zip` para en la más corta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De dónde sale la cinta? ¿Y qué tiene que llevar cada elemento cuando llega a la navaja?" },
+    { herramienta = "rayos_x", texto = "La navaja abre `(cifra, buena)`: alguien ha juntado antes la del intento con la del secreto.", lineas = [5, 10] },
+    { herramienta = "chuleta", texto = "`nombres.iter().zip(edades)` da parejas `(nombre, edad)`. Sin `iter()` no hay cinta a la que engancharse." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+~~~
+###
+'''
+
+[ordenar]
+fijas = [1, 3, 5, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+
+[[ordenar.trampas]]
+texto = ".enumerate()"
+sustituye = 8
+malentendido = "enumerate-da-la-pareja"
+feedback = "Eso le pone a cada cifra su número de orden, y no la del secreto. `buena` tiene que ser otra cifra."
+
+[[ordenar.trampas]]
+texto = ".count()"
+sustituye = 18
+malentendido = "count-guarda-lo-que-llega"
+feedback = "La cinta haría todas las pistas, y al final solo quedaría un número: cuántas eran. La firma promete la fila entera."

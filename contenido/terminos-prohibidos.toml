@@ -94,8 +94,8 @@ canon = "b.10, K19, K93"
 id = "golpe-grupo"
 patron = '\bgolpes?\b'
 sustituto = "Caja; «Preparar el taller» (en vez de «golpe 0»)"
-excepciones = ['golpe del siglo', 'golpes? del d[ií]a', 'seguir el golpe', 'empezar el golpe', 'diario de golpes', 'de golpe\b']
-contexto = "El golpe del siglo, Golpe del día, «Seguir el golpe», «Empezar el golpe» y el diario de golpes. «De golpe» (locución) no es el término"
+excepciones = ['golpe del siglo', 'golpes? del d[ií]a', 'seguir el golpe', 'empezar el golpe', 'diario de golpes', 'de golpe\b', 'el gran golpe']
+contexto = "El golpe del siglo, El gran golpe (la fase 6 del Banco Central, plan 2.8), Golpe del día, «Seguir el golpe», «Empezar el golpe» y el diario de golpes. «De golpe» (locución) no es el término"
 ambito = "visible"
 canon = "b.10, K20"
 

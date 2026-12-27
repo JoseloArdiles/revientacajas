@@ -1,0 +1,360 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio. Los otros tres archivos son los de las fases anteriores: los de quien juega, si los ha escrito, o los del Jefe.
+id = "PF4"
+tipo = "escribir"
+titulo = "La caja"
+nivel = "J"
+conceptos = ["C08.6", "C12.6", "C12.4"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La cuarta pieza, `src/caja.rs`. `probar` lee el texto, gasta un intento, apunta las cifras en `historial` y da las pistas. Un texto mal escrito no gasta ni se apunta; y sin intentos, `SinIntentos`, sin leer nada. Escribe también `nueva` y el `Display`:"
+libro = "5.3"
+explicacion = """
+Ninguna línea compara cifras ni lee letras: eso ya lo hacen las otras piezas, y aquí solo se decide el orden. Primero lo que puede salir mal, con su `return` o su [[interrogacion|`?`]]; después lo que cambia la caja. Así
+un error no deja nunca una caja a medias.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué no puede haber cambiado en la caja si la respuesta es un `Err`?" },
+    { herramienta = "rayos_x", texto = "Si falla la prueba de un texto mal escrito, mira en qué línea se resta el intento, y si se llega a ella." },
+    { herramienta = "chuleta", texto = "En palabras: si no quedan intentos, fuera. Se lee; si no vale, fuera, con ese motivo dentro del de la caja. Ahora sí: uno menos, se compara, se apunta y se contesta." },
+]
+
+[[archivo]]
+ruta = "src/caja.rs"
+contenido = '''
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+/// Por qué la caja no contesta con pistas.
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    /// Ya no quedan intentos.
+    SinIntentos,
+    /// La combinación está mal escrita.
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+/// Una caja con su secreto, que no se ve desde fuera.
+pub struct Caja {
+    secreto: Vec<u8>,
+    /// Los intentos que quedan.
+    pub intentos: u32,
+    /// Lo que se ha probado, en orden.
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    /// Una caja cerrada, sin nada probado.
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    /// Prueba una combinación. Mal escrita, no gasta.
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+'''
+plantilla = '''
+use std::fmt;
+
+use crate::entrada::ErrorCombinacion;
+use crate::pista::Pista;
+
+/// Por qué la caja no contesta con pistas.
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    /// Ya no quedan intentos.
+    SinIntentos,
+    /// La combinación está mal escrita.
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        todo!()
+    }
+}
+
+/// Una caja con su secreto, que no se ve desde fuera.
+pub struct Caja {
+    secreto: Vec<u8>,
+    /// Los intentos que quedan.
+    pub intentos: u32,
+    /// Lo que se ha probado, en orden.
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    /// Una caja cerrada, sin nada probado.
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        todo!()
+    }
+
+    /// Prueba una combinación. Mal escrita, no gasta.
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        todo!()
+    }
+}
+'''
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self",
+    "pub fn probar(&mut self, texto: &str) -> Result<Vec<Pista>, ErrorCaja>",
+]
+plantilla = '''
+mod caja;
+mod comparador;
+mod entrada;
+mod pista;
+
+use caja::{Caja, ErrorCaja};
+use entrada::ErrorCombinacion;
+use pista::Pista;
+'''
+solucion = '''
+mod caja;
+mod comparador;
+mod entrada;
+mod pista;
+
+use caja::{Caja, ErrorCaja};
+use entrada::ErrorCombinacion;
+use pista::Pista;
+'''
+montaje = "PF4m"
+
+[[escribir.pruebas]]
+nombre = "Da las pistas y gasta un intento"
+visible = true
+codigo = '''
+let mut caja = Caja::nueva(vec![4, 0, 9], 5);
+let pistas = vec![Pista::Exacto, Pista::Desplazado, Pista::Ausente];
+comparar(caja.probar("491"), Ok(pistas));
+comparar(caja.intentos, 4);
+'''
+
+[[escribir.pruebas]]
+nombre = "Un texto mal escrito no gasta"
+visible = true
+codigo = '''
+let mut caja = Caja::nueva(vec![4, 0, 9], 5);
+let motivo = ErrorCombinacion::NoEsDigito('x');
+comparar(caja.probar("4x9"), Err(ErrorCaja::Combinacion(motivo)));
+comparar(caja.intentos, 5);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una caja nueva no ha probado nada"
+visible = false
+codigo = '''
+let caja = Caja::nueva(vec![1, 2], 3);
+comparar(caja.intentos, 3);
+comparar(caja.historial.len(), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "El historial guarda lo probado, en orden"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva(vec![4, 0, 9], 5);
+let _ = caja.probar(" 123 ");
+let _ = caja.probar("12");
+let _ = caja.probar("409");
+comparar(caja.historial, vec![vec![1, 2, 3], vec![4, 0, 9]]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Sin intentos no se lee ni la buena"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva(vec![7], 1);
+let _ = caja.probar("3");
+comparar(caja.probar("7"), Err(ErrorCaja::SinIntentos));
+comparar(caja.probar("x"), Err(ErrorCaja::SinIntentos));
+comparar(caja.historial.len(), 1);
+'''
+
+[[escribir.pruebas]]
+nombre = "La longitud es la del secreto"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva(vec![1, 2, 3, 4, 5], 2);
+comparar(caja.probar("12345"), Ok(vec![Pista::Exacto; 5]));
+comparar(caja.probar("123").is_err(), true);
+comparar(caja.intentos, 1);
+'''
+
+[[escribir.pruebas]]
+nombre = "El motivo de la lectura se cuenta igual"
+visible = false
+codigo = '''
+let motivo = ErrorCombinacion::Repetido(4);
+let frase = motivo.to_string();
+comparar(ErrorCaja::Combinacion(motivo).to_string(), frase);
+let frase = ErrorCaja::SinIntentos.to_string();
+comparar(frase.is_empty(), false);
+comparar(frase.contains("SinIntentos"), false);
+'''
+
+[[escribir.impostores]]
+nombre = "Gasta también con un texto mal escrito, pero lo devuelve si no es una cifra"
+codigo = '''
+impl Caja {
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        self.intentos -= 1;
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(|motivo| {
+                if let ErrorCombinacion::NoEsDigito(_) = motivo {
+                    self.intentos += 1;
+                }
+                ErrorCaja::Combinacion(motivo)
+            })?;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Espera siempre tres cifras"
+codigo = '''
+impl Caja {
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = 3;
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No apunta nada en el historial"
+codigo = '''
+impl Caja {
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        Ok(pistas)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Apunta cada intento delante de los otros"
+codigo = '''
+impl Caja {
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.insert(0, intento);
+        Ok(pistas)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Lee el texto antes de mirar si quedan intentos"
+codigo = '''
+impl Caja {
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+'''

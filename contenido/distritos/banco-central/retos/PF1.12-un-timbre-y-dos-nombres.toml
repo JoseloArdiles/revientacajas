@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+# La pregunta el plan del Jefe, en «Lo que se le dice al llamarlo».
+id = "PF1.12"
+tipo = "predecir_salida"
+titulo = "Un timbre y dos nombres"
+nivel = "N1"
+conceptos = ["C11.2", "C16.8"]
+estado = "borrador"
+enunciado = "Este programa se llama `timbre`, y se lanza así: `timbre reme ferro`. ¿Qué imprime?"
+codigo = '''
+use std::env;
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    println!("Llamo a {}", args[1]);
+}
+'''
+libro = "12.1"
+explicacion = """
+En `args` hay tres textos: `timbre`, `reme` y `ferro`. El hueco 0 es para el propio programa, y los [[argumentos-de-la-orden|argumentos]] que has escrito
+empiezan en el 1. Por eso `args[1]` es `reme`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos textos hay en `args`? Uno de ellos no lo has escrito detrás del nombre." },
+    { herramienta = "rayos_x", texto = "`collect` los guarda en orden, y los huecos se cuentan desde el 0. ¿Quién va en el 0?", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con `sumar 8 5`, `args[0]` es `sumar`, y `args.len()` da 3." },
+]
+
+[verificacion]
+resultado = "compila"
+argumentos = ["reme", "ferro"]
+salida = '''
+Llamo a reme
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Llamo a ferro
+'''
+malentendido = "el-primer-argumento-es-el-0"
+feedback = "Sería así si en el hueco 0 estuviera `reme`. Pero ahí está `timbre`, el propio programa."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Llamo a timbre
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "`timbre` está en `args`, y va el primero. Pero el primer hueco es el 0, y aquí se pide el 1."
+
+[porque]
+razones = [
+    { texto = "En el hueco 0 va el programa, y detrás, lo que has escrito", correcta = true },
+    { texto = "Los huecos de un `Vec` se cuentan desde el 1", malentendido = "posiciones-desde-uno" },
+    { texto = "En `args` solo está lo que va detrás del nombre", malentendido = "el-primer-argumento-es-el-0" },
+]

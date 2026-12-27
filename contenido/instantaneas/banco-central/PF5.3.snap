@@ -1,0 +1,302 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF5.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF5.3-la-radio-de-arriba-abajo.toml
+---
+{
+  "reto": "PF5.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Torre: falsa alarma\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let radio = fs::read_to_string(&encargo.archivo);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 41,
+          "columna": 49,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:41:49\n   |\n41 |         buscar_sin_mayusculas(&encargo.palabra, &radio)\n   |         ---------------------                   ^^^^^^ expected `&str`, found `&Result<String, Error>`\n   |         |\n   |         arguments to this function are incorrect\n   |\n   = note: expected reference `&str`\n              found reference `&Result<String, std::io::Error>`\nnote: function defined here\n  --> src/main.rs:27:4\n   |\n27 | fn buscar_sin_mayusculas<'a>(\n   |    ^^^^^^^^^^^^^^^^^^^^^\n28 |     que: &str,\n29 |     radio: &'a str,\n   |     --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `&Result<String, Error>`",
+              "linea": 41
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 41
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&str`\n   found reference `&Result<String, std::io::Error>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 43,
+          "columna": 34,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:43:34\n   |\n43 |         buscar(&encargo.palabra, &radio)\n   |         ------                   ^^^^^^ expected `&str`, found `&Result<String, Error>`\n   |         |\n   |         arguments to this function are incorrect\n   |\n   = note: expected reference `&str`\n              found reference `&Result<String, std::io::Error>`\nnote: function defined here\n  --> src/main.rs:23:4\n   |\n23 | fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {\n   |    ^^^^^^                --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `&Result<String, Error>`",
+              "linea": 43
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 43
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&str`\n   found reference `&Result<String, std::io::Error>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa eprintln!(\"{linea}\");",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 39←40,40←39",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `radio` in this scope",
+          "linea": 43,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `radio` in this scope\n  --> src/main.rs:43:35\n   |\n43 |         buscar(&encargo.palabra, &radio)\n   |                                   ^^^^^\n   |\nhelp: the binding `radio` is available in a different scope in the same function\n  --> src/main.rs:40:9\n   |\n40 |     let radio = fs::read_to_string(&encargo.archivo)?;\n   |         ^^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `radio` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 40←45,45←40",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "`for...else` loops are not supported",
+          "linea": 42,
+          "columna": 7,
+          "texto": "error: `for...else` loops are not supported\n  --> src/main.rs:42:7\n   |\n40 |       for linea in lineas {\n   |       --- `else` is attached to this loop\n41 |           buscar_sin_mayusculas(&encargo.palabra, &radio)\n42 |       } else {\n   |  _______^\n43 | |         buscar(&encargo.palabra, &radio)\n44 | |     };\n   | |_____^\n   |\n   = note: consider moving this `else` clause to a separate `if` statement and use a `bool` variable to control if it should run",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "`else` is attached to this loop",
+              "linea": 40
+            },
+            {
+              "clase": "Nota",
+              "original": "consider moving this `else` clause to a separate `if` statement and use a `bool` variable to control if it should run"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `Ok`",
+          "linea": 47,
+          "columna": 6,
+          "texto": "error: expected `;`, found `Ok`\n  --> src/main.rs:47:6\n   |\n47 |     }\n   |      ^ help: add `;` here\n48 |     Ok(())\n   |     -- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 48
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lineas` in this scope",
+          "linea": 40,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `lineas` in this scope\n  --> src/main.rs:40:18\n   |\n40 |     for linea in lineas {\n   |                  ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 40
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `linea` in this scope",
+          "linea": 46,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `linea` in this scope\n  --> src/main.rs:46:20\n   |\n46 |         println!(\"{linea}\");\n   |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 46
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 41,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:41:9\n   |\n41 |         buscar_sin_mayusculas(&encargo.palabra, &radio)\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^- help: consider using a semicolon here: `;`\n   |         |\n   |         expected `()`, found `Vec<&str>`\n   |\n   = note: expected unit type `()`\n                 found struct `Vec<&str>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `Vec<&str>`",
+              "linea": 41
+            },
+            {
+              "clase": "Nota",
+              "original": "expected unit type `()`\n      found struct `Vec<&str>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using a semicolon here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 45←46,46←45",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `linea` in this scope",
+          "linea": 45,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `linea` in this scope\n  --> src/main.rs:45:20\n   |\n45 |         println!(\"{linea}\");\n   |                    ^^^^^ not found in this scope\n   |\nhelp: a local variable with a similar name exists\n   |\n45 |         println!(\"{lineas}\");\n   |                         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 45
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 46←48,48←46",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `linea` in this scope",
+          "linea": 48,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `linea` in this scope\n  --> src/main.rs:48:20\n   |\n48 |         println!(\"{linea}\");\n   |                    ^^^^^ not found in this scope\n   |\nhelp: a local variable with a similar name exists\n   |\n48 |         println!(\"{lineas}\");\n   |                         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 48
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 46,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:46:5\n   |\n46 |     Ok(())\n   |     ^^^^^^ expected `()`, found `Result<(), _>`\n   |\n   = note: expected unit type `()`\n                   found enum `Result<(), _>`\nhelp: you might have meant to return this value\n   |\n46 |     return Ok(())\n   |     ++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `Result<(), _>`",
+              "linea": 46
+            },
+            {
+              "clase": "Nota",
+              "original": "expected unit type `()`\n        found enum `Result<(), _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to return this value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 38,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:38:35\n   |\n38 | fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {\n   |    --------                       ^^^^^^^^^^^^^^^^^^^^^ expected `Result<(), Error>`, found `()`\n   |    |\n   |    implicitly returns `()` as its body has no tail or `return` expression\n   |\n   = note:   expected enum `Result<(), std::io::Error>`\n           found unit type `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<(), Error>`, found `()`",
+              "linea": 38
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 38
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<(), std::io::Error>`\nfound unit type `()`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

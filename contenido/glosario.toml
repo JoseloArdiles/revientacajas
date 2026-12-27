@@ -1452,3 +1452,39 @@ metafora = "quién va delante"
 definicion = "Ordena un `Vec` en su sitio. Su *closure* recibe dos valores y dice cuál va antes. `sort_by_key` compara un solo dato."
 libro = "13.1"
 distrito = "15-la-conservera"
+
+[[termino]]
+id = "argumentos-de-la-orden"
+termino = "argumentos de un programa"
+original = "command line arguments"
+metafora = "lo que se le dice al llamarlo"
+definicion = "Lo que se escribe detrás de su nombre al lanzarlo. `env::args()` los da como textos, y el primero es el propio programa."
+libro = "12.1"
+distrito = "banco-central"
+
+[[termino]]
+id = "variable-de-entorno"
+termino = "variable de entorno"
+original = "environment variable"
+metafora = "un papel en la puerta"
+definicion = "Un dato con nombre que se pone fuera del programa, antes de lanzarlo. `env::var` lo lee, y da un `Err` si no está."
+libro = "12.5"
+distrito = "banco-central"
+
+[[termino]]
+id = "salida-de-error"
+termino = "salida de error"
+original = "standard error (stderr)"
+metafora = "la otra puerta"
+definicion = "Por donde sale lo de `eprintln!`. Se ve en la pantalla, y `>` no se la lleva: solo guarda lo de `println!`."
+libro = "12.6"
+distrito = "banco-central"
+
+[[termino]]
+id = "codigo-de-salida"
+termino = "código de salida"
+original = "exit code"
+metafora = "cómo ha ido, en un número"
+definicion = "El número que deja un programa al acabar: 0 si ha ido bien, y otro si no. `process::exit(1)` lo acaba y deja un 1."
+libro = "12.3"
+distrito = "banco-central"

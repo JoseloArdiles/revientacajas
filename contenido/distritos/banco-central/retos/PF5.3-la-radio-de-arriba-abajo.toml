@@ -1,0 +1,117 @@
+#:schema ../../../esquema/reto.schema.json
+# Tercer paso de PF5m. La trampa de `eprintln!` compila y no escribe nada en la salida normal.
+id = "PF5.3"
+tipo = "ordenar"
+titulo = "La radio, de arriba abajo"
+nivel = "N2"
+conceptos = ["C12.4", "C12.7"]
+estado = "borrador"
+# lint: permitir codex-archivo
+enunciado = "`ejecutar` lee el archivo entero, busca y escribe lo que ha encontrado. Si el archivo no se puede leer, se lo dice a `main`. Coloca las líneas. Sobran dos:"
+codigo = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+libro = "12.3"
+# lint: permitir codex-archivo
+explicacion = """
+`fs::read_to_string` da un `Result`, porque el archivo puede no estar. El [[interrogacion|`?`]] saca el texto o le devuelve el motivo a `main`, que decide qué hacer: aquí no se avisa ni se para nada. El
+`Ok(())` del final dice que todo ha ido bien, y que no hay nada más que contar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace falta tener antes de buscar? ¿Y qué promete la firma cuando todo sale bien?" },
+    { herramienta = "rayos_x", texto = "Las dos búsquedas piden `&radio`. Y la firma dice cómo acaba la función.", lineas = [38, 43] },
+    { herramienta = "chuleta", texto = "Una función con `-> Result<(), Fallo>` que no tiene nada que contar acaba en `Ok(())`." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "compila"
+argumentos = ["alarma", "radio.txt"]
+salida = '''
+Torre: falsa alarma
+'''
+
+[ordenar]
+fijas = [1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 41, 42, 43, 44, 47, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+
+[[ordenar.trampas]]
+texto = "let radio = fs::read_to_string(&encargo.archivo);"
+sustituye = 39
+malentendido = "un-result-es-su-valor"
+feedback = "Eso guarda la respuesta sin abrir, con su `Ok` o su `Err`. Para buscar en el texto hay que sacarlo."
+
+[[ordenar.trampas]]
+texto = "eprintln!(\"{linea}\");"
+sustituye = 46
+malentendido = "hay-una-sola-salida"
+feedback = "Compila, y en la pantalla parece lo mismo. Pero lo que se ha encontrado va por la salida normal: por la de errores van las quejas."

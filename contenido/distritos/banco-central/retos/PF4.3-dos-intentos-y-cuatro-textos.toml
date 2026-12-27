@@ -1,0 +1,144 @@
+#:schema ../../../esquema/reto.schema.json
+# Tercer paso de PF4m: el programa entero.
+id = "PF4.3"
+tipo = "predecir_salida"
+titulo = "Dos intentos y cuatro textos"
+nivel = "N2"
+conceptos = ["C12.4", "C08.6"]
+estado = "borrador"
+enunciado = "La caja tiene el secreto 4, 0, 9 y dos intentos, y llegan cuatro textos. ¿Qué imprime este programa?"
+codigo = '''
+mod comparador;
+mod entrada;
+mod pista;
+
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    SinIntentos,
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+pub struct Caja {
+    secreto: Vec<u8>,
+    pub intentos: u32,
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(vec![4, 0, 9], 2);
+    for texto in ["491", "4x9", "904", "409"] {
+        match caja.probar(texto) {
+            Ok(pistas) => {
+                for pista in &pistas {
+                    print!("{pista}");
+                }
+                println!(" quedan {}", caja.intentos);
+            }
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "5.3"
+explicacion = """
+`491` gasta el primero. `4x9` no se puede leer: el `?` sale de `probar` antes de la resta, y sigue quedando uno. `904` gasta el último: el 0 está en su sitio, y las otras dos, cambiadas. Con
+`409` ya es tarde, aunque sea la buena: sin intentos, la caja ni lo lee.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué líneas de `probar` se ejecutan cuando el texto no se puede leer?" },
+    { herramienta = "rayos_x", texto = "Sigue `self.intentos` por las cuatro vueltas. Solo cambia aquí, y a esta línea no siempre se llega.", lineas = [45, 50, 51] },
+    { herramienta = "chuleta", texto = "Con un solo intento y los textos `4x9` y `409`, saldría `ERROR sobra 'x'` y después `### quedan 0`." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+ERROR sin intentos
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+ERROR sin intentos
+ERROR sin intentos
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "Las dos primeras están bien. Pero `4x9` no gasta: el `?` sale de la función antes de llegar a la resta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+### quedan 0
+'''
+malentendido = "la-buena-siempre-abre"
+feedback = "Las tres primeras están bien. Con `409`, la caja mira antes si quedan intentos, y ya no queda ninguno."
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+'''
+malentendido = "un-err-para-el-programa"
+feedback = "Eso está bien, pero faltan dos. Un `Err` es una respuesta: el `for` sigue con el texto siguiente."

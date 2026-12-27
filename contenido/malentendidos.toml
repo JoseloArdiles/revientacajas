@@ -3950,3 +3950,189 @@ id = "filter-para-la-cinta"
 concepto = "C16.5"
 descripcion = "Cree que `filter` deja de mirar en cuanto un valor no cumple."
 cuaderno = "`filter` retira el que no cumple y sigue con los demás."
+
+[[malentendido]]
+id = "el-primer-argumento-es-el-0"
+concepto = "C11.2"
+descripcion = "Cree que en `env::args()` solo está lo que se escribe detrás del nombre del programa."
+cuaderno = "En `env::args()`, el hueco 0 es para el propio programa. Lo que has escrito detrás empieza en el 1."
+
+[[malentendido]]
+id = "el-escribano-abre-los-papeles"
+concepto = "C12.2"
+descripcion = "Cree que el Escribano mira, al compilar, si existe lo que el programa va a leer."
+cuaderno = "El Escribano solo lee el código. Lo que abre el programa se busca al ejecutar, y puede no estar."
+
+[[malentendido]]
+id = "leer-pide-mut"
+concepto = "C12.2"
+descripcion = "Cree que una variable tiene que ser `mut` para recibir lo que se lee del disco."
+cuaderno = "`let texto = ...` recibe su valor una vez, venga de donde venga. El `mut` es para cambiarlo después."
+
+[[malentendido]]
+id = "un-result-sin-abrir-esta-vacio"
+concepto = "C12.2"
+descripcion = "Cree que un `Result` que no se ha abierto cuenta como un texto vacío o como un 0."
+cuaderno = "Un `Result` sin abrir no es un texto vacío: es otro tipo. Hasta que no se abre, no se puede usar lo que lleva."
+
+[[malentendido]]
+id = "una-variable-a-cero-es-que-no"
+concepto = "C12.2"
+descripcion = "Cree que poner una variable de entorno a `0` es como no ponerla, si se mira con `is_ok()`."
+cuaderno = "`env::var(...).is_ok()` solo mira si la variable está. Con un `0` escrito, está."
+
+[[malentendido]]
+id = "is-ok-da-lo-de-dentro"
+concepto = "C12.2"
+descripcion = "Cree que `is_ok()` saca el valor que hay dentro del `Ok`."
+cuaderno = "`is_ok()` contesta `true` o `false`. Lo de dentro se saca con un `match` o con `?`."
+
+[[malentendido]]
+id = "hay-una-sola-salida"
+concepto = "C12.2"
+descripcion = "Cree que `println!` y `eprintln!` escriben en el mismo sitio, porque se ven juntos en la pantalla."
+cuaderno = "`println!` va por la salida normal, y `eprintln!`, por la de error. Se ven juntas, pero se pueden separar."
+
+[[malentendido]]
+id = "la-flecha-guarda-los-errores"
+concepto = "C12.2"
+descripcion = "Cree que `>` guarda lo que ha fallado, para leerlo después."
+cuaderno = "`>` guarda la salida normal. La de error se queda en la pantalla, donde alguien la puede ver."
+
+[[malentendido]]
+id = "separar-es-ir-mas-deprisa"
+concepto = "C15.1"
+descripcion = "Cree que un programa repartido en funciones va más rápido."
+cuaderno = "Las funciones se separan para leerlas y probarlas mejor. El programa tarda lo mismo."
+
+[[malentendido]]
+id = "separar-quita-los-errores"
+concepto = "C12.2"
+descripcion = "Cree que si una función se ocupa de algo que puede fallar, quien la llama ya no tiene que mirar nada."
+cuaderno = "La función avisa con un `Err`. Quien la llama decide qué se hace con él."
+
+[[malentendido]]
+id = "en-otro-sitio-es-que-no-esta"
+concepto = "C09.1"
+descripcion = "Cree que una cifra que está en otro sitio es una cifra que no está."
+cuaderno = "`Desplazado` dice que la cifra está en el secreto, pero en otra posición. `Ausente`, que no está en ninguna."
+
+[[malentendido]]
+id = "el-cartel-es-la-insignia"
+concepto = "C13.7"
+descripcion = "Cree que `Formatter` es un *trait*, y que se demuestra con un `impl`."
+cuaderno = "`Formatter` es el cartel en el que escribe `fmt`. Las insignias son `Display` y `Debug`."
+
+[[malentendido]]
+id = "copy-va-sola"
+concepto = "C13.7"
+descripcion = "Cree que se puede derivar `Copy` sin derivar también `Clone`."
+cuaderno = "`Copy` pide `Clone` antes: se derivan las dos, `#[derive(Clone, Copy)]`."
+
+[[malentendido]]
+id = "contains-dice-el-sitio"
+concepto = "C16.5"
+descripcion = "Cree que `contains` dice también en qué posición está lo que se busca."
+cuaderno = "`contains` solo contesta si está. Para saber si está en su sitio se comparan las dos cifras de la misma posición."
+
+[[malentendido]]
+id = "enumerate-da-la-pareja"
+concepto = "C16.5"
+descripcion = "Cree que `enumerate` junta cada elemento con el de otra lista."
+cuaderno = "`enumerate` le pone a cada uno su número de orden. Quien junta dos listas es `zip`."
+
+[[malentendido]]
+id = "print-salta-de-linea"
+concepto = "C00.5"
+descripcion = "Cree que `print!` salta de línea al acabar, como `println!`."
+cuaderno = "`print!` escribe y se queda en la misma línea. El salto lo pone `println!`, aunque vaya vacío."
+
+[[malentendido]]
+id = "la-pareja-ya-existe"
+concepto = "C16.5"
+descripcion = "Cree que en una cadena se puede usar un nombre que nace en una *closure* de más adelante."
+cuaderno = "Los parámetros de una *closure* solo existen dentro de ella."
+
+[[malentendido]]
+id = "format-escribe-en-f"
+concepto = "C13.7"
+descripcion = "Cree que `format!` escribe en el `f` de un `fmt`."
+cuaderno = "`format!` hace un `String` nuevo. En `f` escribe `write!`, que además devuelve el `fmt::Result`."
+
+[[malentendido]]
+id = "el-caracter-ya-es-su-cifra"
+concepto = "C02.6"
+descripcion = "Cree que el carácter `'4'` y el número 4 son lo mismo."
+cuaderno = "`'4'` es un `char`. Su número lo saca `to_digit(10)`, si es que es una cifra."
+
+[[malentendido]]
+id = "el-espacio-cuenta-como-cifra"
+concepto = "C07.2"
+descripcion = "Cree que `trim` no quita el espacio de delante, o que quita también los de en medio."
+cuaderno = "`trim` da el texto sin los espacios de los dos lados, y también sin el salto de línea. Los de en medio se quedan."
+
+[[malentendido]]
+id = "la-longitud-no-se-mira"
+concepto = "C12.8"
+descripcion = "Cree que un texto con cifras de menos se da por bueno."
+cuaderno = "La longitud se comprueba al final, cuando ya se han leído todas las cifras."
+
+[[malentendido]]
+id = "un-texto-se-recorre-solo"
+concepto = "C07.5"
+descripcion = "Cree que un `for` puede recorrer un `&str` sin decir si van sus letras o sus bytes."
+cuaderno = "Un texto se recorre con `chars()` o con `bytes()`: hay que elegir."
+
+[[malentendido]]
+id = "la-buena-siempre-abre"
+concepto = "C08.6"
+descripcion = "Cree que un método mira primero el dato que le llega, y no el estado de su ficha."
+cuaderno = "Un método hace sus líneas en orden: si lo primero que mira es un campo, el dato puede no llegar a leerse."
+
+[[malentendido]]
+id = "self-es-el-del-motivo"
+concepto = "C08.7"
+descripcion = "Cree que `Self` es el tipo que se devuelve, y no el del bloque `impl`."
+cuaderno = "`Self` es el tipo del `impl` en el que se escribe. En `impl Caja`, es `Caja`."
+
+[[malentendido]]
+id = "los-argumentos-van-al-reves"
+concepto = "C11.2"
+descripcion = "Cree que los argumentos no llegan en el orden en que se escriben."
+cuaderno = "Los argumentos llegan en el orden de la línea de órdenes, detrás del nombre del programa."
+
+[[malentendido]]
+id = "el-hilo-va-en-lo-que-se-busca"
+concepto = "C14.3"
+descripcion = "Cree que el `'a` va en cualquiera de los pases que entran, aunque lo que sale no se recorte de él."
+cuaderno = "El `'a` ata lo que sale con el pase del que sale. Los demás no lo llevan."
+
+[[malentendido]]
+id = "main-devuelve-lo-que-sea"
+concepto = "C12.7"
+descripcion = "Cree que desde `main` se puede devolver un `Err` aunque su firma no lo diga."
+cuaderno = "`main` solo devuelve un `Result` si lo promete: `fn main() -> Result<(), E>`."
+
+[[malentendido]]
+id = "to-lowercase-cambia-el-original"
+concepto = "C07.2"
+descripcion = "Cree que `to_lowercase` cambia el texto del que sale."
+cuaderno = "`to_lowercase` da un `String` nuevo. El texto de antes se queda como estaba."
+
+[[malentendido]]
+id = "una-caja-nueva-regala-un-intento"
+concepto = "C08.7"
+descripcion = "Cree que un valor recién hecho trae lo que necesita, aunque se le haya dado un 0."
+cuaderno = "Una función asociada como `nueva` guarda lo que se le da: con 0 intentos, la caja nace sin ninguno."
+
+[[malentendido]]
+id = "to-string-no-hace-falta"
+concepto = "C16.8"
+descripcion = "Cree que una lista de cosas que se enseñan con `{}` ya es un texto."
+cuaderno = "Para tener un `String` hay que sacar el texto de cada una y juntarlos: `.map(|p| p.to_string()).collect()`."
+
+[[malentendido]]
+id = "la-caja-recuerda-la-de-antes"
+concepto = "C08.1"
+descripcion = "Cree que un valor nuevo conserva algo del anterior del mismo tipo."
+cuaderno = "Cada `struct` que se crea tiene sus propios campos, y no sabe nada de los demás."

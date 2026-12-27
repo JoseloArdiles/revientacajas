@@ -1,0 +1,101 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF3.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF3.4-el-dedo-en-la-barra-espaciadora.toml
+---
+{
+  "reto": "PF3.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "ERROR sobra ' '\nERROR sobra 'a'\nERROR se repite 4\nERROR son 3 y hay 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo letras=texto.trim().chars()",
+      "compila": true,
+      "salida": "[4, 0, 9]\nERROR sobra 'a'\nERROR se repite 4\nERROR son 3 y hay 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo letras=texto.trim_start().chars()",
+      "compila": true,
+      "salida": "[4, 0, 9]\nERROR sobra 'a'\nERROR se repite 4\nERROR son 3 y hay 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto letras=texto.trim()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`&str` is not an iterator",
+          "linea": 27,
+          "columna": 14,
+          "texto": "error[E0277]: `&str` is not an iterator\n  --> src/main.rs:27:14\n   |\n27 |     for c in texto.trim() {\n   |              ^^^^^^^^^^^^ `&str` is not an iterator; try calling `.chars()` or `.bytes()`\n   |\n   = help: the trait `Iterator` is not implemented for `&str`\n   = note: required for `&str` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`&str` is not an iterator; try calling `.chars()` or `.bytes()`",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `&str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&str` to implement `IntoIterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto letras=texto.chars().trim()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `trim` found for struct `Chars<'a>` in the current scope",
+          "linea": 27,
+          "columna": 28,
+          "texto": "error[E0599]: no method named `trim` found for struct `Chars<'a>` in the current scope\n  --> src/main.rs:27:28\n   |\n27 |     for c in texto.chars().trim() {\n   |              -----         ^^^^ method not found in `Chars<'_>`\n   |              |\n   |              method `trim` is available on `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Chars<'_>`",
+              "linea": 27
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `trim` is available on `&str`",
+              "linea": 27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto letras=texto.trim_end().chars()",
+      "compila": true,
+      "salida": "ERROR sobra ' '\nERROR sobra 'a'\nERROR se repite 4\nERROR son 3 y hay 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

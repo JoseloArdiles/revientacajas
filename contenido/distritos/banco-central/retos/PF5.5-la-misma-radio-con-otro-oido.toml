@@ -1,0 +1,120 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF5m: el programa entero, con la variable puesta.
+id = "PF5.5"
+tipo = "predecir_salida"
+titulo = "La misma radio, con otro oído"
+nivel = "N2"
+conceptos = ["C16.5", "C07.3"]
+estado = "borrador"
+enunciado = "Ahora se ejecuta `chivato alarma radio.txt` con la variable `IGNORAR_MAYUSCULAS=1` puesta. ¿Qué imprime?"
+codigo = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+libro = "12.5"
+explicacion = """
+La variable no se lee por lo que vale, sino por si está: `is_ok()`. Con ella puesta, se comparan las dos en minúsculas, la palabra y cada línea. Pero `to_lowercase` da un texto nuevo, que solo se usa para
+comparar. Lo que pasa el filtro es la línea de siempre, tal como se oyó.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea se quedaba fuera antes y entra ahora? ¿Y cómo se escribe?" },
+    { herramienta = "rayos_x", texto = "El filtro compara una copia en minúsculas, pero lo que sigue por la cinta es `l`.", lineas = [31, 34, 46] },
+    { herramienta = "chuleta", texto = "Si se busca `sal` sin mirar mayúsculas en `SAL gorda`, sale `SAL gorda`, y no `sal gorda`." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "compila"
+entorno = { IGNORAR_MAYUSCULAS = "1" }
+argumentos = ["alarma", "radio.txt"]
+salida = '''
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Torre: falsa alarma
+'''
+malentendido = "las-mayusculas-dan-igual"
+feedback = "Eso sale sin la variable. Con ella puesta se usa la otra búsqueda, y `ALARMA` también vale."
+
+[[predecir_salida.conocidas]]
+salida = '''
+casino: alarma
+torre: falsa alarma
+'''
+malentendido = "to-lowercase-cambia-el-original"
+feedback = "Las líneas son esas. Pero `to_lowercase` hace un texto nuevo, solo para comparar: la línea de la radio se queda como estaba."

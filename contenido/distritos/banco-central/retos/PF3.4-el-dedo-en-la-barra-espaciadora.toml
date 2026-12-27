@@ -1,0 +1,117 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF3m: dice lo que tiene que salir.
+id = "PF3.4"
+tipo = "arreglar"
+titulo = "El dedo en la barra espaciadora"
+nivel = "N2"
+conceptos = ["C07.2", "C12.8"]
+estado = "borrador"
+enunciado = "En la copia del Palanca, ` 409`, con un espacio delante, se rechaza: `ERROR sobra ' '`. Los espacios de los lados no deberían contar. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in @@letras:texto.chars()@@ {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+`trim` da el mismo texto sin los espacios de los lados, y tampoco el salto de línea que deja la tecla Intro. No cambia el original: entrega un recorte. Va antes que `chars`, porque es de
+los textos: una vez que las letras van por la cinta, ya no hay lados que recortar. Los espacios de en medio siguen siendo un error.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hay que arreglar cada carácter, o el texto antes de empezar?" },
+    { herramienta = "rayos_x", texto = "El motivo sale de aquí: el primer carácter que se mira es el espacio.", lineas = [27, 28] },
+    { herramienta = "chuleta", texto = "`\"  sal \".trim()` da `\"sal\"`. Es un método de los textos, y lo que da es otro texto." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+ERROR sobra ' '
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[[arreglar.arreglos]]
+zonas = { letras = "texto.trim().chars()" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { letras = "texto.trim_start().chars()" }
+nota = "Vale para estos cuatro, porque solo quita los de delante. El Intro que se teclea al final seguiría sobrando."
+
+[[arreglar.incorrectos]]
+zonas = { letras = "texto.trim()" }
+malentendido = "un-texto-se-recorre-solo"
+feedback = "El recorte está bien, pero un texto no se recorre tal cual: hay que decir si van sus letras o sus bytes."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 27 }]
+
+[[arreglar.incorrectos]]
+zonas = { letras = "texto.chars().trim()" }
+malentendido = "el-orden-de-las-estaciones-da-igual"
+feedback = "Al revés: `trim` es de los textos. Con las letras ya en la cinta, no hay lados que recortar."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 27 }]
+
+[[arreglar.incorrectos]]
+zonas = { letras = "texto.trim_end().chars()" }
+malentendido = "el-espacio-cuenta-como-cifra"
+feedback = "Ese quita los del final. El que molesta aquí va delante."

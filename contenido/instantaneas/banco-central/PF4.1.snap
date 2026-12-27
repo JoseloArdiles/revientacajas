@@ -1,0 +1,337 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF4.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF4.1-quien-puede-tocar-la-caja.toml
+---
+{
+  "reto": "PF4.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~. quedan 1\nERROR sobra 'x'\n~#~ quedan 0\nERROR sin intentos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pase=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 51,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:51:9\n   |\n51 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n42 |         &mut self,\n   |          +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 51
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `self.historial` as mutable, as it is behind a `&` reference",
+          "linea": 53,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `self.historial` as mutable, as it is behind a `&` reference\n  --> src/main.rs:53:9\n   |\n53 |         self.historial.push(intento);\n   |         ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable\n   |\nhelp: consider changing this to be a mutable reference\n   |\n42 |         &mut self,\n   |          +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 53
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 59,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:59:9\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pase=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 51,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:51:9\n   |\n51 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n42 |         mut self,\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 51
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `self.historial` as mutable, as `self` is not declared as mutable",
+          "linea": 53,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `self.historial` as mutable, as `self` is not declared as mutable\n  --> src/main.rs:53:9\n   |\n53 |         self.historial.push(intento);\n   |         ^^^^^^^^^^^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n42 |         mut self,\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 53
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 59,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:59:9\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 66,
+          "columna": 40,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:66:40\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n60 |     for texto in [\"491\", \"4x9\", \"904\", \"409\"] {\n   |     ----------------------------------------- inside of this loop\n61 |         match caja.probar(texto) {\n   |                    ------------- `caja` moved due to this method call\n...\n66 |                 println!(\" quedan {}\", caja.intentos);\n   |                                        ^^^^^^^^^^^^^ value borrowed here after move",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 66
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 59
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 60
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pase=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 51,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:51:9\n   |\n51 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n42 |         &mut self,\n   |          +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 51
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `self.historial` as mutable, as it is behind a `&` reference",
+          "linea": 53,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `self.historial` as mutable, as it is behind a `&` reference\n  --> src/main.rs:53:9\n   |\n53 |         self.historial.push(intento);\n   |         ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable\n   |\nhelp: consider changing this to be a mutable reference\n   |\n42 |         &mut self,\n   |          +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 53
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 59,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:59:9\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pase=&mut self",
+      "compila": true,
+      "salida": "#~. quedan 1\nERROR sobra 'x'\n~#~ quedan 0\nERROR sin intentos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pase=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 51,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:51:9\n   |\n51 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n42 |         mut self,\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 51
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `self.historial` as mutable, as `self` is not declared as mutable",
+          "linea": 53,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `self.historial` as mutable, as `self` is not declared as mutable\n  --> src/main.rs:53:9\n   |\n53 |         self.historial.push(intento);\n   |         ^^^^^^^^^^^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n42 |         mut self,\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 53
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 59,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:59:9\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 66,
+          "columna": 40,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:66:40\n   |\n59 |     let mut caja = Caja::nueva(vec![4, 0, 9], 2);\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n60 |     for texto in [\"491\", \"4x9\", \"904\", \"409\"] {\n   |     ----------------------------------------- inside of this loop\n61 |         match caja.probar(texto) {\n   |                    ------------- `caja` moved due to this method call\n...\n66 |                 println!(\" quedan {}\", caja.intentos);\n   |                                        ^^^^^^^^^^^^^ value borrowed here after move",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 66
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 59
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 60
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 61
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

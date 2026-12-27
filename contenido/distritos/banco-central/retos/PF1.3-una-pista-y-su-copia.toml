@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+# Tercer paso de PF1m: el programa entero, sin nada tapado.
+id = "PF1.3"
+tipo = "predecir_salida"
+titulo = "Una pista y su copia"
+nivel = "N2"
+conceptos = ["C13.7", "C09.1"]
+estado = "borrador"
+enunciado = "La pieza ya está entera, y `main` la prueba: copia una pista, las enseña y compara. ¿Qué imprime este programa?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+
+fn main() {
+    let primera = Pista::Exacto;
+    let copia = primera;
+    let otra = Pista::Desplazado;
+    println!("{copia}{otra}{}", Pista::Ausente);
+    println!("{primera:?}: {}", primera == Pista::Ausente);
+}
+'''
+libro = "10.2"
+explicacion = """
+La primera línea va con llaves vacías, y sale lo que dice `fmt`: un signo por pista, sin nada en medio. La segunda va con `{:?}`, que escribe el nombre de la variante, y detrás el
+resultado de comparar `Exacto` con `Ausente`. `primera` sigue ahí después de copiarla porque `Pista` es [[copy|`Copy`]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos maneras de enseñar una pista en `main`. ¿Qué escribe cada una?" },
+    { herramienta = "rayos_x", texto = "En la primera línea hay tres pistas seguidas. En la segunda, una con `:?` y una comparación.", lineas = [13, 25, 26] },
+    { herramienta = "chuleta", texto = "Si el `fmt` de `Luz::Roja` escribe una `r`, `{}` da `r`, y `{:?}` da `Roja`. `Luz::Roja == Luz::Verde` es `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+Exacto: false
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+ExactoDesplazadoAusente
+Exacto: false
+'''
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "La segunda línea está bien. En la primera, las llaves van vacías, y ahí manda el `fmt` de la pieza: un signo por pista."
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~.
+#: false
+'''
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "La primera línea está bien. En la segunda va `{:?}`, que no pasa por tu `fmt`: escribe el nombre de la variante."
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~.
+Exacto: true
+'''
+malentendido = "un-mismo-enum-es-igual"
+feedback = "Las dos son pistas, pero no la misma: una es `Exacto` y la otra, `Ausente`. `==` mira la variante."

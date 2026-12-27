@@ -1,0 +1,368 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF4.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF4.2-un-intento-de-principio-a-fin.toml
+---
+{
+  "reto": "PF4.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~. quedan 1\nERROR sobra 'x'\n~#~ quedan 0\nERROR sin intentos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let pistas = evaluar(&self.secreto, texto);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 52,
+          "columna": 45,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:52:45\n   |\n52 |         let pistas = evaluar(&self.secreto, texto);\n   |                      -------                ^^^^^ expected `&[u8]`, found `&str`\n   |                      |\n   |                      arguments to this function are incorrect\n   |\n   = note: expected reference `&[u8]`\n              found reference `&str`\nnote: function defined here\n  --> src/comparador.rs:4:8\n   |\n 4 | pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {\n   |        ^^^^^^^                 --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&[u8]`, found `&str`",
+              "linea": 52
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 52
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&[u8]`\n   found reference `&str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa self.historial.push(texto);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 53,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:53:29\n   |\n53 |         self.historial.push(texto);\n   |                        ---- ^^^^^ expected `Vec<u8>`, found `&str`\n   |                        |\n   |                        arguments to this method are incorrect\n   |\n   = note: expected struct `Vec<u8>`\n           found reference `&str`\nnote: method defined here\n  --> <biblioteca estándar de Rust>/alloc/src/vec/mod.rs:962:11\nhelp: call `Into::into` on this expression to convert `&str` into `Vec<u8>`\n   |\n53 |         self.historial.push(texto.into());\n   |                                  +++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<u8>`, found `&str`",
+              "linea": 53
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 53
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<u8>`\nfound reference `&str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "call `Into::into` on this expression to convert `&str` into `Vec<u8>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 48←49,49←48",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 48,
+          "columna": 53,
+          "texto": "error: expected `;`, found keyword `let`\n  --> src/main.rs:48:53\n   |\n48 |         let intento = leer_combinacion(texto, largo)\n   |                                                     ^ help: add `;` here\n49 |         let largo = self.secreto.len();\n   |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 49
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 50,
+          "columna": 13,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:50:13\n   |\n50 |             .map_err(ErrorCaja::Combinacion)?;\n   |             ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 50
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `largo` in this scope",
+          "linea": 48,
+          "columna": 47,
+          "texto": "error[E0425]: cannot find value `largo` in this scope\n  --> src/main.rs:48:47\n   |\n48 |         let intento = leer_combinacion(texto, largo)\n   |                                               ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 48
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `crate::comparador::evaluar`",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: unused import: `crate::comparador::evaluar`\n --> src/main.rs:7:5\n  |\n7 | use crate::comparador::evaluar;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the whole `use` item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 49←50,50←49",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 49,
+          "columna": 13,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:49:13\n   |\n49 |             .map_err(ErrorCaja::Combinacion)?;\n   |             ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 49
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `crate::comparador::evaluar`",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: unused import: `crate::comparador::evaluar`\n --> src/main.rs:7:5\n  |\n7 | use crate::comparador::evaluar;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the whole `use` item"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `leer_combinacion`",
+          "linea": 8,
+          "columna": 40,
+          "texto": "warning: unused import: `leer_combinacion`\n --> src/main.rs:8:40\n  |\n8 | use crate::entrada::{ErrorCombinacion, leer_combinacion};\n  |                                        ^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "remove the unused import"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 50←52,52←50",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 49,
+          "columna": 53,
+          "texto": "error: expected `;`, found keyword `let`\n  --> src/main.rs:49:53\n   |\n49 |         let intento = leer_combinacion(texto, largo)\n   |                                                     ^ help: add `;` here\n50 |         let pistas = evaluar(&self.secreto, &intento);\n   |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 50
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 52,
+          "columna": 13,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:52:13\n   |\n52 |             .map_err(ErrorCaja::Combinacion)?;\n   |             ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 52
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 50,
+          "columna": 45,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:50:45\n   |\n50 |         let pistas = evaluar(&self.secreto, &intento);\n   |                      -------                ^^^^^^^^ expected `&[u8]`, found `&Result<Vec<u8>, ErrorCombinacion>`\n   |                      |\n   |                      arguments to this function are incorrect\n   |\n   = note: expected reference `&[u8]`\n              found reference `&Result<Vec<u8>, ErrorCombinacion>`\nnote: function defined here\n  --> src/comparador.rs:4:8\n   |\n 4 | pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {\n   |        ^^^^^^^                 --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&[u8]`, found `&Result<Vec<u8>, ErrorCombinacion>`",
+              "linea": 50
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 50
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&[u8]`\n   found reference `&Result<Vec<u8>, ErrorCombinacion>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 52←53,53←52",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `intento`",
+          "linea": 53,
+          "columna": 45,
+          "texto": "error[E0382]: borrow of moved value: `intento`\n  --> src/main.rs:53:45\n   |\n49 |         let intento = leer_combinacion(texto, largo)\n   |             ------- move occurs because `intento` has type `Vec<u8>`, which does not implement the `Copy` trait\n...\n52 |         self.historial.push(intento);\n   |                             ------- value moved here\n53 |         let pistas = evaluar(&self.secreto, &intento);\n   |                                             ^^^^^^^^ value borrowed here after move\n   |\n   = note: borrow occurs due to deref coercion to `[u8]`\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n52 |         self.historial.push(intento.clone());\n   |                                    ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 53
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `intento` has type `Vec<u8>`, which does not implement the `Copy` trait",
+              "linea": 49
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 52
+            },
+            {
+              "clase": "Nota",
+              "original": "borrow occurs due to deref coercion to `[u8]`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 53←54,54←53",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `self`",
+          "linea": 53,
+          "columna": 19,
+          "texto": "error: expected `;`, found keyword `self`\n  --> src/main.rs:53:19\n   |\n53 |         Ok(pistas)\n   |                   ^ help: add `;` here\n54 |         self.historial.push(intento);\n   |         ---- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 54
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 44,
+          "columna": 10,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:44:10\n   |\n41 |     pub fn probar(\n   |            ------ implicitly returns `()` as its body has no tail or `return` expression\n...\n44 |     ) -> Result<Vec<Pista>, ErrorCaja> {\n   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Vec<Pista>, ErrorCaja>`, found `()`\n   |\n   = note:   expected enum `Result<Vec<Pista>, ErrorCaja>`\n           found unit type `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<Vec<Pista>, ErrorCaja>`, found `()`",
+              "linea": 44
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 41
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<Vec<Pista>, ErrorCaja>`\nfound unit type `()`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

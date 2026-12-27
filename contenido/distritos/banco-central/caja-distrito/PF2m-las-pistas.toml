@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF2: su `src/comparador.rs`, con un `main` que hace tres intentos. `src/pista.rs` es el de la fase 1, y va al lado.
+id = "PF2m"
+tipo = "montaje"
+titulo = "Las pistas"
+nivel = "J"
+conceptos = ["C16.5", "C16.8", "C07.6"]
+estado = "borrador"
+enunciado = "La segunda pieza compara: entra el secreto y un intento, y sale una pista por cifra. Pon sus dos preguntas, monta la cinta, di qué fila sale de cada intento y arregla la copia del Palanca:"
+libro = "13.2"
+explicacion = """
+`evaluar` no sabe nada de puertas ni de pantallas: recibe dos filas de cifras y devuelve otra de pistas. Por eso se puede probar sin abrir nada, y por eso en el escritorio lleva sus propias
+pruebas al lado. Quien enseña es `main`, y quien decide el signo es la pieza de antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para dar una pista hacen falta dos preguntas, y en orden. ¿Cuáles?" },
+    { herramienta = "rayos_x", texto = "La cinta empieza en el intento, se empareja con el secreto y acaba en un carro.", lineas = [8, 10, 18] },
+    { herramienta = "chuleta", texto = "Con `[1, 2]` y `[1, 5]`, `.iter().zip(..)` pone en la cinta `(1, 1)` y `(2, 5)`: cada pareja, con la misma posición." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+~~~
+###
+'''
+
+[montaje]
+de = "PF2"
+programa = '''
+mod pista;
+
+use crate::pista::Pista;
+
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+fn main() {
+    let secreto = [4, 0, 9];
+    for intento in [[4, 9, 1], [9, 4, 0], [4, 0, 9]] {
+        for pista in evaluar(&secreto, &intento) {
+            print!("{pista}");
+        }
+        println!();
+    }
+}
+'''
+pasos = ["PF2.1", "PF2.2", "PF2.3", "PF2.4"]
+invitacion = "Añade a la lista un intento con las tres cifras malas. En la versión de escritorio escribes `evaluar` y, debajo, cuatro pruebas tuyas: el taller las cuenta."

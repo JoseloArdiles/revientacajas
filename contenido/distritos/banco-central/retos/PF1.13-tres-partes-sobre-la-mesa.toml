@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+# La pregunta el plan del Jefe, en «Leer un archivo».
+id = "PF1.13"
+tipo = "compila"
+titulo = "Tres partes sobre la mesa"
+nivel = "N1"
+conceptos = ["C12.2"]
+estado = "borrador"
+enunciado = "En la carpeta hay un `partes.txt` de tres líneas. ¿Compila este programa?"
+codigo = '''
+use std::fs;
+
+fn main() {
+    let partes = fs::read_to_string("partes.txt");
+    println!("{} partes", partes.lines().count());
+}
+'''
+libro = "12.2"
+# lint: permitir codex-archivo
+explicacion = """
+`read_to_string` no da un texto, sino un [[result|`Result`]]: puede haber leído el archivo o no. `partes` todavía está cerrado, y un `Result` no tiene
+`lines`: artículo E0599. Aunque `partes.txt` esté en su sitio, el Escribano no lo mira. Primero hay que abrirlo, con un `match` o con `?`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Leer puede salir mal. ¿Con qué contesta una función a la que le pasa eso?" },
+    { herramienta = "rayos_x", texto = "¿Qué guarda `partes`: el texto o la respuesta de quien ha ido a leerlo?", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con `let n = \"7\".parse::<u32>();`, `n` es un `Ok(7)`, y `n + 1` no compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 5 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`partes` es un `Result`, y no tiene `lines`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Al compilar no se sabe dónde está `partes.txt`"
+malentendido = "el-escribano-abre-los-papeles"
+# lint: permitir codex-archivo
+feedback = "No se sabe, y no le hace falta. El Escribano lee el código. El archivo se busca después, al ejecutar."
+
+[[compila.motivos]]
+texto = "`partes` cambia al leer, y le falta un `mut`"
+malentendido = "leer-pide-mut"
+feedback = "`partes` recibe su valor una vez y no cambia más. Leer no pide `mut`."
+
+[[compila.salidas]]
+salida = '''
+3 partes
+'''
+malentendido = "un-result-es-su-valor"
+feedback = "Eso saldría con el texto en la mano. Pero lo que hay es un `Result` sin abrir."
+
+[[compila.salidas]]
+salida = '''
+0 partes
+'''
+malentendido = "un-result-sin-abrir-esta-vacio"
+feedback = "Un `Result` sin abrir no se cuenta como un texto vacío. No es un texto, y no compila."

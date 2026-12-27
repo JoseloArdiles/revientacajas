@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF1: su `src/pista.rs`, con un `main` que lo prueba. El arreglo va el último, porque dice lo que tiene que salir.
+id = "PF1m"
+tipo = "montaje"
+titulo = "La cerradura"
+nivel = "J"
+conceptos = ["C13.7", "C09.3", "C09.1"]
+estado = "borrador"
+enunciado = "La primera pieza es lo que contesta la cerradura: `src/pista.rs`. Pon cada variante en su rampa, di qué insignia hace falta para enseñarla, lee lo que sale y completa la lista de lo que sabe hacer:"
+libro = "10.2"
+explicacion = """
+Una pista es una cosa de tres, y por eso es un `enum`. Se copia, porque pesa lo que un número; se compara, para saber si has acertado; y se enseña de dos
+maneras: `{:?}` para quien programa, y `{}` para quien está delante de la puerta. Todo lo que viene ahora habla en `#`, `~` y `.`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puede decir una cerradura de una sola cifra? ¿Y cómo lo dice?" },
+    { herramienta = "rayos_x", texto = "Tres sitios: las variantes, lo que saben hacer y el signo que enseña cada una.", lineas = [3, 10, 12] },
+    { herramienta = "chuleta", texto = "Con `enum Luz { Verde, Roja }`, un `impl fmt::Display for Luz` y su `match`, `println!(\"{}\", Luz::Verde)` escribe lo que tú digas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+Exacto: false
+'''
+
+[montaje]
+de = "PF1"
+programa = '''
+use std::fmt;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+
+fn main() {
+    let primera = Pista::Exacto;
+    let copia = primera;
+    let otra = Pista::Desplazado;
+    println!("{copia}{otra}{}", Pista::Ausente);
+    println!("{primera:?}: {}", primera == Pista::Ausente);
+}
+'''
+pasos = ["PF1.1", "PF1.2", "PF1.3", "PF1.4"]
+invitacion = "Cambia el signo de `Ausente` por un espacio y mira qué fila sale. En la versión de escritorio esta pieza la escribes tú, y vuelve a salir en las cinco siguientes."

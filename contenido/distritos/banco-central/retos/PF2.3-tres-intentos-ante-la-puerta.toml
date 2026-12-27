@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+# Tercer paso de PF2m.
+id = "PF2.3"
+tipo = "predecir_salida"
+titulo = "Tres intentos ante la puerta"
+nivel = "N2"
+conceptos = ["C16.5", "C13.7"]
+estado = "borrador"
+enunciado = "El secreto es 4, 0, 9. `main` hace tres intentos y enseña la fila de pistas de cada uno. ¿Qué imprime este programa?"
+codigo = '''
+mod pista;
+
+use crate::pista::Pista;
+
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+fn main() {
+    let secreto = [4, 0, 9];
+    for intento in [[4, 9, 1], [9, 4, 0], [4, 0, 9]] {
+        for pista in evaluar(&secreto, &intento) {
+            print!("{pista}");
+        }
+        println!();
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+En `4 9 1`, el 4 está en su sitio; el 9 está en el secreto, pero es el último; y el 1 no está. En `9 4 0` están las tres, y ninguna donde debe. En `4 0 9`, las tres en su sitio: `###` es la
+fila que abre. `print!` escribe sin saltar de línea, y el `println!()` vacío salta al acabar cada fila.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Ve cifra a cifra. ¿Es la de esa posición? Si no, ¿está en alguna otra?" },
+    { herramienta = "rayos_x", texto = "Empareja el secreto con cada intento, y pasa cada pareja por las dos preguntas.", lineas = [10, 12, 22, 23] },
+    { herramienta = "chuleta", texto = "Con el secreto `7 2` y el intento `2 5` sale `~.`: el 2 está, pero era el segundo; y el 5 no está." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+~~~
+###
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+#..
+...
+###
+'''
+malentendido = "en-otro-sitio-es-que-no-esta"
+feedback = "La última fila está bien. Pero las cifras que están en otro sitio tienen su propio signo, `~`: el punto es para las que no están en ninguna parte."
+
+[[predecir_salida.conocidas]]
+salida = '''
+#~.~~~###
+'''
+malentendido = "print-salta-de-linea"
+feedback = "Los signos son esos. Mira lo que hay detrás del `for` de dentro: un `println!()` vacío, que salta de línea al acabar cada fila."

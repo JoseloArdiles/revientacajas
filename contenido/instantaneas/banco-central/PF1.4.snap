@@ -1,0 +1,123 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF1.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF1.4-lo-que-le-falta-a-la-pieza.toml
+---
+{
+  "reto": "PF1.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `Pista`",
+          "linea": 26,
+          "columna": 41,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `Pista`\n  --> src/main.rs:26:41\n   |\n26 |     println!(\"{primera:?}: {}\", primera == Pista::Ausente);\n   |                                 ------- ^^ -------------- Pista\n   |                                 |\n   |                                 Pista\n   |\nnote: an implementation of `PartialEq` might be missing for `Pista`\n  --> src/main.rs:4:1\n   |\n 4 | pub enum Pista {\n   | ^^^^^^^^^^^^^^ must implement `PartialEq`\nhelp: consider annotating `Pista` with `#[derive(PartialEq)]`\n   |\n 4 + #[derive(PartialEq)]\n 5 | pub enum Pista {\n   |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "Pista",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "Pista",
+              "linea": 26
+            },
+            {
+              "clase": "Nota",
+              "original": "an implementation of `PartialEq` might be missing for `Pista`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "must implement `PartialEq`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Pista` with `#[derive(PartialEq)]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta sabe=Debug, Clone, PartialEq",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `primera`",
+          "linea": 26,
+          "columna": 33,
+          "texto": "error[E0382]: borrow of moved value: `primera`\n  --> src/main.rs:26:33\n   |\n22 |     let primera = Pista::Exacto;\n   |         ------- move occurs because `primera` has type `Pista`, which does not implement the `Copy` trait\n23 |     let copia = primera;\n   |                 ------- value moved here\n...\n26 |     println!(\"{primera:?}: {}\", primera == Pista::Ausente);\n   |                                 ^^^^^^^ value borrowed here after move\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n23 |     let copia = primera.clone();\n   |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `primera` has type `Pista`, which does not implement the `Copy` trait",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 23
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta sabe=Debug, Clone, Copy, PartialEq",
+      "compila": true,
+      "salida": "#~.\nExacto: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta sabe=Debug, Copy, PartialEq",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the trait bound `Pista: Clone` is not satisfied",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0277]: the trait bound `Pista: Clone` is not satisfied\n --> src/main.rs:4:10\n  |\n3 | #[derive(Debug, Copy, PartialEq)]\n  |                 ---- in this derive macro expansion\n4 | pub enum Pista {\n  |          ^^^^^ the trait `Clone` is not implemented for `Pista`\n  |\nnote: required by a bound in `Copy`\n --> <biblioteca estándar de Rust>/core/src/marker.rs:454:0\nhelp: consider annotating `Pista` with `#[derive(Clone)]`\n  |\n4 + #[derive(Clone)]\n5 | pub enum Pista {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Clone` is not implemented for `Pista`",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `Copy`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Pista` with `#[derive(Clone)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

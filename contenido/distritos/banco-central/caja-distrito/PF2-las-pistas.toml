@@ -1,0 +1,276 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio. `src/pista.rs` es el de PF1. Las cuatro pruebas propias se cuentan, y tienen que pasar: la que viene hecha es una de ellas.
+id = "PF2"
+tipo = "escribir"
+titulo = "Las pistas"
+nivel = "J"
+conceptos = ["C16.5", "C15.6", "C16.8"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La segunda pieza, `src/comparador.rs`. `evaluar` da una pista por cifra del intento, en su orden. Ninguna fila repite cifras, y las dos miden lo mismo. Debajo hay una prueba: escribe otras tres tuyas, para tener cuatro:"
+libro = "13.2"
+explicacion = """
+La cifra y la que tendría que ser viajan juntas con `zip`, y cada pareja pasa por dos preguntas: primero si son la misma, y después si la cifra está en alguna parte. Tus pruebas valen tanto como la función: cuando cambies algo
+en la sexta pieza, serán ellas las que digan si has roto las pistas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos preguntas se le hacen a cada cifra? ¿Y cuál va primero?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla enseña la fila que esperaba y la que ha llegado. Busca la primera pista distinta: su posición es la de la cifra." },
+    { herramienta = "chuleta", texto = "En palabras: por cada cifra, con la buena de su sitio al lado: si son la misma, una pista; si está en el secreto, otra; si no, la tercera. Y se guardan todas." },
+]
+
+[[archivo]]
+ruta = "src/comparador.rs"
+contenido = '''
+use crate::pista::Pista;
+
+/// Las pistas de un intento, una por cifra.
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn la_buena_es_todo_exacto() {
+        let pistas = evaluar(&[4, 0, 9], &[4, 0, 9]);
+        assert_eq!(pistas, [Pista::Exacto; 3]);
+    }
+
+    #[test]
+    fn todas_estan_pero_en_otro_sitio() {
+        let pistas = evaluar(&[4, 0, 9], &[9, 4, 0]);
+        assert_eq!(pistas, [Pista::Desplazado; 3]);
+    }
+
+    #[test]
+    fn ninguna_esta() {
+        let pistas = evaluar(&[4, 0, 9, 1], &[2, 3, 5, 6]);
+        assert_eq!(pistas, [Pista::Ausente; 4]);
+    }
+
+    #[test]
+    fn una_de_cada() {
+        let pistas = evaluar(&[4, 0, 9], &[4, 9, 1]);
+        let fila: Vec<String> =
+            pistas.iter().map(|p| p.to_string()).collect();
+        assert_eq!(fila.concat(), "#~.");
+    }
+}
+'''
+plantilla = '''
+use crate::pista::Pista;
+
+/// Las pistas de un intento, una por cifra.
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    todo!()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn la_buena_es_todo_exacto() {
+        let pistas = evaluar(&[4, 0, 9], &[4, 0, 9]);
+        assert_eq!(pistas, [Pista::Exacto; 3]);
+    }
+}
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista>",
+]
+pruebas_propias = 4
+plantilla = '''
+mod comparador;
+mod pista;
+
+use comparador::evaluar;
+use pista::Pista;
+'''
+solucion = '''
+mod comparador;
+mod pista;
+
+use comparador::evaluar;
+use pista::Pista;
+'''
+montaje = "PF2m"
+
+[[escribir.pruebas]]
+nombre = "Una de cada"
+visible = true
+codigo = '''
+let pistas = evaluar(&[4, 0, 9], &[4, 9, 1]);
+comparar(
+    pistas,
+    vec![Pista::Exacto, Pista::Desplazado, Pista::Ausente],
+);
+'''
+
+[[escribir.pruebas]]
+nombre = "La buena abre"
+visible = true
+codigo = '''
+let pistas = evaluar(&[4, 0, 9], &[4, 0, 9]);
+comparar(pistas, vec![Pista::Exacto; 3]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Están todas, y ninguna en su sitio"
+visible = false
+codigo = '''
+let pistas = evaluar(&[4, 0, 9], &[9, 4, 0]);
+comparar(pistas, vec![Pista::Desplazado; 3]);
+'''
+
+[[escribir.pruebas]]
+nombre = "No hay ninguna"
+visible = false
+codigo = '''
+let pistas = evaluar(&[4, 0, 9], &[1, 2, 3]);
+comparar(pistas, vec![Pista::Ausente; 3]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una caja de cinco cifras"
+visible = false
+codigo = '''
+let pistas = evaluar(&[5, 0, 9, 1, 3], &[3, 0, 8, 9, 1]);
+let fila: String = pistas.iter().map(|p| p.to_string()).collect();
+comparar(fila, "~#.~~".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "Una caja de una cifra"
+visible = false
+codigo = '''
+comparar(evaluar(&[7], &[7]), vec![Pista::Exacto]);
+comparar(evaluar(&[7], &[0]), vec![Pista::Ausente]);
+'''
+
+[[escribir.impostores]]
+nombre = "Solo mira si la cifra está en el sitio de al lado"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .enumerate()
+        .map(|(i, cifra)| {
+            if secreto[i] == *cifra {
+                Pista::Exacto
+            } else if secreto.get(i + 1) == Some(cifra) || i > 0 && secreto[i - 1] == *cifra {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo contesta a las tres primeras cifras"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .take(3)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Mira antes si está que si está en su sitio"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if secreto.contains(cifra) {
+                Pista::Exacto
+            } else if cifra == buena {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La que está en otro sitio, como si no estuviera"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Ausente
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da las pistas al revés"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .rev()
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''

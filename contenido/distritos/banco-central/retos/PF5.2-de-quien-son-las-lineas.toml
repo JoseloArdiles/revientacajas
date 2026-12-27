@@ -1,0 +1,119 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF5m. La función de abajo ya lleva su firma buena: sirve de ejemplo.
+id = "PF5.2"
+tipo = "arreglar"
+titulo = "De quién son las líneas"
+nivel = "N2"
+conceptos = ["C14.3", "C14.4"]
+estado = "borrador"
+enunciado = "`buscar` recibe dos pases y devuelve una lista de otros, que miran las líneas que ha encontrado. El Escribano no sabe de cuál de los dos salen. ¿Qué firma se lo dice?"
+codigo = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar@@firma:(que: &str, radio: &str) -> Vec<&str>@@ {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+libro = "12.4"
+explicacion = """
+Las líneas son trozos de la radio, y no de la palabra. El [[lifetime|hilo]] `'a` va del texto que entra a los trozos que salen, y se anuncia entre `<` y `>`. Así el Escribano vigila lo que importa: que la radio
+siga ahí mientras alguien tenga una de sus líneas. La palabra se puede tirar en cuanto acaba la búsqueda.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De dónde se recorta cada línea que sale en la lista?" },
+    { herramienta = "rayos_x", texto = "`lines()` corta trozos de `radio`. `que` solo sirve para comparar. Mira la firma de la función de abajo.", lineas = [24, 27] },
+    { herramienta = "chuleta", texto = "En `fn primera<'a>(lista: &'a str, marca: &str) -> &'a str`, lo que sale mira la lista. La marca no lleva hilo." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 23 }]
+argumentos = ["alarma", "radio.txt"]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Torre: falsa alarma
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "<'a>(que: &'a str, radio: &str) -> Vec<&'a str>" }
+malentendido = "el-hilo-va-en-lo-que-se-busca"
+feedback = "Así las líneas serían trozos de la palabra que se busca. Lo que sale en la lista se ha cortado de la radio."
+
+[[arreglar.propuestas]]
+zonas = { firma = "(que: &str, radio: &'a str) -> Vec<&'a str>" }
+malentendido = "el-hilo-se-entiende-solo"
+feedback = "Los hilos están donde deben, pero nadie ha anunciado `'a`. Va entre `<` y `>`, detrás del nombre."
+
+[[arreglar.propuestas]]
+zonas = { firma = "<'a>(que: &str, radio: &'a str) -> Vec<&'a str>" }
+correcta = true
+feedback = "Lo que sale mira la radio, y la palabra queda libre."

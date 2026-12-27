@@ -210,6 +210,43 @@ es = "https://book.rustlang-es.org/ch11-03-test-organization.html"
 en = "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
 
 [[seccion]]
+id = "12.1"
+titulo = "Aceptar argumentos de la línea de órdenes"
+es = "https://book.rustlang-es.org/ch12-01-accepting-command-line-arguments.html"
+en = "https://doc.rust-lang.org/book/ch12-01-accepting-command-line-arguments.html"
+
+[[seccion]]
+id = "12.2"
+# lint: permitir codex-archivo (el del disco)
+titulo = "Leer un archivo"
+es = "https://book.rustlang-es.org/ch12-02-reading-a-file.html"
+en = "https://doc.rust-lang.org/book/ch12-02-reading-a-file.html"
+
+[[seccion]]
+id = "12.3"
+titulo = "Mejorar los módulos y el manejo de errores"
+es = "https://book.rustlang-es.org/ch12-03-improving-error-handling-and-modularity.html"
+en = "https://doc.rust-lang.org/book/ch12-03-improving-error-handling-and-modularity.html"
+
+[[seccion]]
+id = "12.4"
+titulo = "Añadir funciones con desarrollo guiado por pruebas"
+es = "https://book.rustlang-es.org/ch12-04-testing-the-librarys-functionality.html"
+en = "https://doc.rust-lang.org/book/ch12-04-testing-the-librarys-functionality.html"
+
+[[seccion]]
+id = "12.5"
+titulo = "Trabajar con variables de entorno"
+es = "https://book.rustlang-es.org/ch12-05-working-with-environment-variables.html"
+en = "https://doc.rust-lang.org/book/ch12-05-working-with-environment-variables.html"
+
+[[seccion]]
+id = "12.6"
+titulo = "Escribir los errores en la salida de error"
+es = "https://book.rustlang-es.org/ch12-06-writing-to-stderr-instead-of-stdout.html"
+en = "https://doc.rust-lang.org/book/ch12-06-writing-to-stderr-instead-of-stdout.html"
+
+[[seccion]]
 id = "13.1"
 titulo = "Closures: funciones sin nombre que usan su entorno"
 es = "https://book.rustlang-es.org/ch13-01-closures.html"

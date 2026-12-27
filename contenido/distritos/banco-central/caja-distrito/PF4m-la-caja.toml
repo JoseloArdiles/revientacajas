@@ -1,0 +1,118 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF4: su `src/caja.rs`, con un `main` que hace cuatro intentos. Las otras tres piezas van al lado.
+id = "PF4m"
+tipo = "montaje"
+titulo = "La caja"
+nivel = "J"
+conceptos = ["C08.6", "C12.6", "C12.4"]
+estado = "borrador"
+enunciado = "La cuarta pieza junta las otras tres: una caja que guarda su secreto, cuenta los intentos y se acuerda de lo probado. Decide quién la toca, monta un intento, di qué contesta y arregla la copia del Palanca:"
+libro = "5.3"
+explicacion = """
+Casi todo lo hacen las piezas de antes: `leer_combinacion` lee y `evaluar` compara. Lo que pone la caja son las reglas: sin intentos no se juega, un texto mal escrito no gasta, y lo que se prueba
+se apunta. El `secreto` no lleva `pub`: desde fuera de `src/caja.rs` no hay manera de leerlo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que recordar una caja entre un intento y el siguiente?" },
+    { herramienta = "rayos_x", texto = "Primero se mira si quedan intentos, después se lee el texto, y solo entonces se gasta uno.", lineas = [45, 49, 51] },
+    { herramienta = "chuleta", texto = "Una máquina de billetes: si no quedan, lo dice; si la moneda es falsa, la devuelve y no gasta billete; y si es buena, sale uno." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+ERROR sin intentos
+'''
+
+[montaje]
+de = "PF4"
+programa = '''
+mod comparador;
+mod entrada;
+mod pista;
+
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    SinIntentos,
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+pub struct Caja {
+    secreto: Vec<u8>,
+    pub intentos: u32,
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(vec![4, 0, 9], 2);
+    for texto in ["491", "4x9", "904", "409"] {
+        match caja.probar(texto) {
+            Ok(pistas) => {
+                for pista in &pistas {
+                    print!("{pista}");
+                }
+                println!(" quedan {}", caja.intentos);
+            }
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+pasos = ["PF4.1", "PF4.2", "PF4.3", "PF4.4"]
+invitacion = "Haz que `main` escriba al final cuántos intentos hay en el historial. En la versión de escritorio escribes la caja entera, y el taller la prueba con otros secretos."

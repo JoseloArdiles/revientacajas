@@ -1,0 +1,112 @@
+#:schema ../../../esquema/reto.schema.json
+# Tercer paso de PF3m: el programa entero.
+id = "PF3.3"
+tipo = "predecir_salida"
+titulo = "Cuatro textos en la ventanilla"
+nivel = "N2"
+conceptos = ["C12.8", "C12.4", "C13.7"]
+estado = "borrador"
+enunciado = "Hacen falta tres cifras distintas, y llegan cuatro textos. ¿Qué imprime este programa?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+` 409` trae un espacio delante, y `trim` lo quita. En `4a9`, la `a` no es una cifra, y ahí se acaba la lectura: nadie llega a contar cuántas hay. En `449` se repite el 4. Y `40` se lee sin
+problemas, pero al contar faltan. Un `Err` acaba con su texto, no con el bucle de `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada texto se lee entero o hasta el primer fallo. ¿Qué pasa después con los demás?" },
+    { herramienta = "rayos_x", texto = "La frase de cada motivo está arriba. Delante, `main` escribe `ERROR`.", lineas = [14, 16, 17, 48] },
+    { herramienta = "chuleta", texto = "Con `leer_combinacion(\"7\", 1)` sale `[7]`. Con `leer_combinacion(\"x\", 1)`, `ERROR sobra 'x'`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+'''
+malentendido = "un-err-para-el-programa"
+feedback = "Lo que hay está bien, pero faltan dos. Un `Err` es una respuesta, no una parada: el `for` de `main` sigue con el siguiente texto."
+
+[[predecir_salida.conocidas]]
+salida = '''
+ERROR sobra ' '
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+malentendido = "el-espacio-cuenta-como-cifra"
+feedback = "Las tres últimas están bien. En la primera, el espacio de delante lo quita `trim` antes de que nadie lo mire."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+[4, 0]
+'''
+malentendido = "la-longitud-no-se-mira"
+feedback = "Las tres primeras están bien. Al salir del bucle se cuentan las cifras, y en `40` hay dos: también es un error."

@@ -1,0 +1,97 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF6m.
+id = "PF6.2"
+tipo = "ordenar"
+titulo = "Del texto a las pistas"
+nivel = "N2"
+conceptos = ["C12.4", "C12.6", "C16.8"]
+estado = "borrador"
+enunciado = "Llega `409 491` y tiene que salir `#~.`. Se parte la línea, se lee el secreto, se prueba el intento en una caja recién hecha y se juntan los signos. Monta `responder`. Sobran dos líneas:"
+codigo = '''
+use std::io;
+
+use cerradura::caja::{Caja, ErrorCaja};
+use cerradura::entrada::leer_combinacion;
+
+fn responder(linea: &str) -> Result<String, ErrorCaja> {
+    let (secreto, intento) =
+        linea.split_once(' ').unwrap_or((linea, ""));
+    let secreto = leer_combinacion(secreto, secreto.len())
+        .map_err(ErrorCaja::Combinacion)?;
+    let pistas = Caja::nueva(secreto, 1).probar(intento)?;
+    Ok(pistas.iter().map(|p| p.to_string()).collect())
+}
+
+fn main() {
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        match responder(&linea) {
+            Ok(pistas) => println!("{pistas}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+`split_once` parte la línea por el primer espacio, y si no hay ninguno, el intento se queda vacío y lo dirá la caja. La caja es nueva y tiene un solo intento: el juego trae el secreto en cada línea, y no hay nada que
+recordar. Al final, [[collect|`collect`]] junta los signos en un texto, porque la firma pide un `String`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que tener para hacer una caja? ¿Y qué hay que tener para probarla?" },
+    { herramienta = "rayos_x", texto = "La firma dice en qué acaba todo, y con qué motivo se puede fallar.", lineas = [6] },
+    { herramienta = "chuleta", texto = "`\"sal 12\".split_once(' ')` da `Some((\"sal\", \"12\"))`. Con `unwrap_or` se dice qué usar cuando no hay espacio." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "cerradura"
+contenido = '''
+pub mod caja;
+pub mod comparador;
+pub mod entrada;
+pub mod pista;
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/caja.rs"
+de = "PF4"
+
+[verificacion]
+resultado = "compila"
+entrada = '''
+409 491
+409 4a9
+409 409
+'''
+salida = '''
+#~.
+ERROR sobra 'a'
+###
+'''
+
+[ordenar]
+fijas = [1, 3, 4, 6, 13, 15, 16, 17, 18, 19, 20, 21, 22]
+
+[[ordenar.trampas]]
+texto = "let pistas = Caja::nueva(secreto, 0).probar(intento)?;"
+sustituye = 11
+malentendido = "una-caja-nueva-regala-un-intento"
+feedback = "Compila, pero es una caja sin intentos: contestaría lo mismo a todas las líneas, que ya no quedan."
+
+[[ordenar.trampas]]
+texto = "Ok(pistas)"
+sustituye = 12
+malentendido = "to-string-no-hace-falta"
+feedback = "Son las pistas buenas, pero la firma promete un texto. Hay que sacar el signo de cada una y juntarlos."

@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF1m. La primera rampa va puesta, y las fichas son tres: lo que dice `rustc` de cada combinación viaja a la web.
+id = "PF1.1"
+tipo = "completar_match"
+titulo = "Un signo para cada cifra"
+nivel = "N2"
+conceptos = ["C09.3", "C13.7"]
+estado = "borrador"
+enunciado = "La cerradura del Jefe pone `#` si la cifra está en su sitio, `~` si está en el secreto pero en otro sitio, y `.` si no está. ¿Qué va en las dos rampas que faltan?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            @@otro_sitio@@ => '~',
+            @@no_esta@@ => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+
+fn main() {
+    let primera = Pista::Exacto;
+    let copia = primera;
+    let otra = Pista::Desplazado;
+    println!("{copia}{otra}{}", Pista::Ausente);
+    println!("{primera:?}: {}", primera == Pista::Ausente);
+}
+'''
+libro = "6.2"
+explicacion = """
+Cada brazo del [[match|`match`]] lleva la variante con el nombre de su [[enum|`enum`]] delante. `Ausente` a secas no es la variante: es un nombre nuevo, que recogería
+cualquier pista. El Escribano no lo deja pasar, porque sabe lo que querías decir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee los tres signos y pregúntate dónde está la cifra en cada caso." },
+    { herramienta = "rayos_x", texto = "Las tres variantes están arriba. La primera ya tiene su rampa: las otras dos se escriben igual.", lineas = [6, 7, 13] },
+    { herramienta = "chuleta", texto = "Con `enum Luz { Verde, Roja }`, los brazos son `Luz::Verde => 'v'` y `Luz::Roja => 'r'`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+Exacto: false
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Pista::Ausente", "Pista::Desplazado", "Ausente"]
+brazos = [
+    { id = "otro_sitio", aceptadas = ["Pista::Desplazado"] },
+    { id = "no_esta", aceptadas = ["Pista::Ausente"] },
+]
+
+[[completar_match.fichas]]
+texto = "Pista::Desplazado"
+malentendido = "en-otro-sitio-es-que-no-esta"
+feedback = "`Desplazado` es para la cifra que sí está en el secreto, pero no ahí. El punto dice que no está en ninguna parte."
+
+[[completar_match.fichas]]
+texto = "Pista::Ausente"
+malentendido = "en-otro-sitio-es-que-no-esta"
+feedback = "`Ausente` es que no está en todo el secreto. La `~` es una buena noticia: está, y solo hay que moverla."
+
+[[completar_match.fichas]]
+texto = "Ausente"
+malentendido = "la-variante-va-sin-su-tipo"
+feedback = "Sin `Pista::` delante, `Ausente` es un nombre nuevo, y por esa rampa caería cualquier pista."

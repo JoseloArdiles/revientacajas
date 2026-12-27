@@ -1,0 +1,162 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, y es lo último que se escribe en el juego. Los impostores son para las pruebas propias: el criterio «Pruebas propias» de la rúbrica (plan 2.8) mira si los descubren.
+id = "PF6"
+tipo = "escribir"
+titulo = "El gran golpe"
+nivel = "J"
+conceptos = ["C10.1", "C12.4", "C16.8"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La sexta pieza, `src/main.rs`. El juego manda una línea por intento, `409 491`: el secreto, un espacio y lo tecleado. Contesta a cada una con sus signos, `#~.`, o con `ERROR` y el motivo. Con tus piezas, que ya están en la biblioteca `cerradura`:"
+libro = "12.3"
+explicacion = """
+El juego compila tu cerradura, le manda un atraco entero y compara cada respuesta con la de la cerradura del Jefe. Si alguna es distinta, salta la alarma y te enseña cuál. Que cada línea traiga el
+secreto no es un descuido: así el programa no tiene que recordar nada, y se puede probar escribiéndole a mano.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué parte de este trabajo no has hecho todavía? Es menos de lo que parece." },
+    { herramienta = "rayos_x", texto = "Si salta la alarma, el caso dice qué línea entró, qué contestaste y qué contesta el Jefe. Esa línea se puede convertir en una prueba." },
+    { herramienta = "chuleta", texto = "En palabras: por cada línea, se parte en dos por el primer espacio. Con la primera parte se hace una caja; con la segunda se prueba. Lo que diga la caja, en una línea." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "cerradura"
+contenido = '''
+//! La cerradura de la nueva cámara de Herrumbre.
+
+/// La caja: secreto, intentos y lo que se ha probado.
+pub mod caja;
+/// Las pistas de un intento.
+pub mod comparador;
+/// Lo que se teclea, convertido en cifras.
+pub mod entrada;
+/// Lo que dice la cerradura de cada cifra.
+pub mod pista;
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/caja.rs"
+de = "PF4"
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "cerradura"
+archivos_libres = true
+plantilla = '''
+//! Contesta al juego: una línea por cada línea que llega.
+
+use std::io;
+
+fn main() {
+    // De momento, repite lo que le llega.
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        println!("{linea}");
+    }
+}
+'''
+solucion = '''
+//! Contesta al juego: una línea por cada línea que llega.
+
+use std::io;
+
+use cerradura::caja::{Caja, ErrorCaja};
+use cerradura::entrada::leer_combinacion;
+
+/// De `409 491` a `#~.`, o al motivo por el que no vale.
+fn responder(linea: &str) -> Result<String, ErrorCaja> {
+    let (secreto, intento) =
+        linea.split_once(' ').unwrap_or((linea, ""));
+    let secreto = leer_combinacion(secreto, secreto.len())
+        .map_err(ErrorCaja::Combinacion)?;
+    let pistas = Caja::nueva(secreto, 1).probar(intento)?;
+    Ok(pistas.iter().map(|p| p.to_string()).collect())
+}
+
+fn main() {
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        match responder(&linea) {
+            Ok(pistas) => println!("{pistas}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+montaje = "PF6m"
+
+[[escribir.impostores]]
+nombre = "Mira antes si la cifra está que si está en su sitio"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if secreto.contains(cifra) {
+                Pista::Exacto
+            } else if cifra == buena {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La cifra que está en otro sitio, como si no estuviera"
+codigo = '''
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Ausente
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No mira si se repiten"
+codigo = '''
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''

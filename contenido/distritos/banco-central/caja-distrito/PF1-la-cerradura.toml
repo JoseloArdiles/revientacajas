@@ -1,0 +1,188 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web se monta en PF1m. `src/main.rs` ya viene hecho: lo que se escribe es `src/pista.rs`, y ese archivo pasa a las fases siguientes.
+id = "PF1"
+tipo = "escribir"
+titulo = "La cerradura"
+nivel = "J"
+conceptos = ["C13.7", "C09.3", "C09.1"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La primera pieza, `src/pista.rs`. El `enum` ya está. Escribe el `fmt` de su `Display`: `Exacto` se enseña como `#`, `Desplazado` como `~` y `Ausente` como `.`. Un solo signo, sin espacios ni saltos de línea:"
+libro = "10.2"
+explicacion = """
+Un [[match|`match`]] con tres brazos, uno por variante, y [[write|`write!`]] al final. Como el `match` tiene un valor, el signo se guarda primero y se escribe una sola vez. Las otras cuatro insignias salen del
+[[derivar|`derive`]]: hacen falta para copiar una pista, compararla y verla cuando falla una prueba.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay tres variantes y tres signos. ¿Qué parte de Rust va de una cosa a otra sin dejarse ninguna?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué texto esperaba y cuál ha llegado. Un signo de más también es otro texto." },
+    { herramienta = "chuleta", texto = "En palabras: según qué pista sea, un signo; y ese signo, escrito en `f`. Lo que da `write!` es justo lo que hay que devolver." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+contenido = '''
+use std::fmt;
+
+/// Lo que dice la cerradura de una cifra.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    /// Está en su sitio: `#`.
+    Exacto,
+    /// Está en el secreto, pero en otro sitio: `~`.
+    Desplazado,
+    /// No está en el secreto: `.`.
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+'''
+plantilla = '''
+use std::fmt;
+
+/// Lo que dice la cerradura de una cifra.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    /// Está en su sitio: `#`.
+    Exacto,
+    /// Está en el secreto, pero en otro sitio: `~`.
+    Desplazado,
+    /// No está en el secreto: `.`.
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        todo!()
+    }
+}
+'''
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result",
+]
+plantilla = '''
+mod pista;
+
+use pista::Pista;
+'''
+solucion = '''
+mod pista;
+
+use pista::Pista;
+'''
+montaje = "PF1m"
+
+[[escribir.pruebas]]
+nombre = "La que está en su sitio es una almohadilla"
+visible = true
+codigo = '''
+comparar(Pista::Exacto.to_string(), "#".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "La que está en otro sitio es una virgulilla"
+visible = true
+codigo = '''
+comparar(Pista::Desplazado.to_string(), "~".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "La que no está es un punto"
+visible = false
+codigo = '''
+comparar(Pista::Ausente.to_string(), ".".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "En una fila van seguidas, sin nada en medio"
+visible = false
+codigo = '''
+let fila = [Pista::Exacto, Pista::Ausente, Pista::Desplazado];
+let fila: String = fila.iter().map(|p| p.to_string()).collect();
+comparar(fila, "#.~".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "Se copia y se compara"
+visible = false
+codigo = '''
+let pista = Pista::Ausente;
+let copia = pista;
+comparar(pista, copia);
+comparar(pista == Pista::Exacto, false);
+'''
+
+[[escribir.impostores]]
+nombre = "La que no está sale como un espacio"
+codigo = '''
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => ' ',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La que no está sale como una equis"
+codigo = '''
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => 'x',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cambia la almohadilla por la virgulilla"
+codigo = '''
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '~',
+            Pista::Desplazado => '#',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Salta de línea detrás de cada signo"
+codigo = '''
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        writeln!(f, "{simbolo}")
+    }
+}
+'''

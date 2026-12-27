@@ -1,0 +1,341 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio. La función es la de J12, y quien la tenga escrita puede traérsela; lo nuevo es el `Display`. Las pruebas no piden una frase exacta: solo que lleve sus datos y que no sea la de `Debug`.
+id = "PF3"
+tipo = "escribir"
+titulo = "La entrada"
+nivel = "J"
+conceptos = ["C12.8", "C12.6", "C13.7"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "La tercera pieza, `src/entrada.rs`. Escribe `leer_combinacion`: sin los espacios de los lados, contesta con el primer fallo de izquierda a derecha, y al final mira la longitud. Y el `Display` de los motivos: con tus palabras, y con sus datos:"
+libro = "9.2"
+explicacion = """
+La lectura es la del interrogatorio de Correos. Lo nuevo son las frases: el [[display|`Display`]] del motivo hace que cualquiera pueda enseñarlo con `{}`, sin preguntar cuál es. Una frase buena dice qué ha
+pasado y con qué dato: con «sobra una a» se arregla; con «error», no.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué necesita saber quien ha tecleado mal para teclear bien?" },
+    { herramienta = "rayos_x", texto = "Las pruebas de las frases miran que esté el dato: el carácter, la cifra o las dos cantidades. El resto de la frase es cosa tuya." },
+    { herramienta = "chuleta", texto = "En palabras: carácter a carácter; si no es una cifra, un motivo; si ya estaba, otro; si no, se guarda. Al acabar se cuentan. Y cada motivo escribe en `f` lo que lleva dentro." },
+]
+
+[[archivo]]
+ruta = "src/entrada.rs"
+contenido = '''
+use std::fmt;
+
+/// Por qué no vale una combinación.
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    /// No tiene las cifras que hacen falta.
+    Longitud {
+        /// Las que se esperan.
+        esperada: usize,
+        /// Las que han llegado.
+        recibida: usize,
+    },
+    /// Un carácter que no es una cifra.
+    NoEsDigito(char),
+    /// Una cifra que sale dos veces.
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+/// Lee una combinación de `longitud` cifras distintas.
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sin_los_espacios_de_los_lados() {
+        let digitos = leer_combinacion(" 409\n", 3);
+        assert_eq!(digitos, Ok(vec![4, 0, 9]));
+    }
+
+    #[test]
+    fn vacia() {
+        let motivo = leer_combinacion("", 3).unwrap_err();
+        assert_eq!(motivo.to_string(), "son 3 y hay 0");
+    }
+
+    #[test]
+    fn con_una_tilde() {
+        let motivo = ErrorCombinacion::NoEsDigito('á');
+        assert_eq!(leer_combinacion("4á9", 3), Err(motivo));
+    }
+
+    #[test]
+    fn repetida() {
+        let motivo = ErrorCombinacion::Repetido(4);
+        assert_eq!(leer_combinacion("449", 3), Err(motivo));
+    }
+}
+'''
+plantilla = '''
+use std::fmt;
+
+/// Por qué no vale una combinación.
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    /// No tiene las cifras que hacen falta.
+    Longitud {
+        /// Las que se esperan.
+        esperada: usize,
+        /// Las que han llegado.
+        recibida: usize,
+    },
+    /// Un carácter que no es una cifra.
+    NoEsDigito(char),
+    /// Una cifra que sale dos veces.
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        todo!()
+    }
+}
+
+/// Lee una combinación de `longitud` cifras distintas.
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    todo!()
+}
+'''
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "pub fn leer_combinacion(texto: &str, longitud: usize) -> Result<Vec<u8>, ErrorCombinacion>",
+]
+plantilla = '''
+mod entrada;
+
+use entrada::{ErrorCombinacion, leer_combinacion};
+'''
+solucion = '''
+mod entrada;
+
+use entrada::{ErrorCombinacion, leer_combinacion};
+'''
+montaje = "PF3m"
+
+[[escribir.pruebas]]
+nombre = "Tres cifras, con un espacio y un Intro de más"
+visible = true
+codigo = '''
+comparar(leer_combinacion(" 409\n", 3), Ok(vec![4, 0, 9]));
+'''
+
+[[escribir.pruebas]]
+nombre = "Una letra en medio"
+visible = true
+codigo = '''
+let motivo = ErrorCombinacion::NoEsDigito('a');
+comparar(leer_combinacion("4a9", 3), Err(motivo));
+'''
+
+[[escribir.pruebas]]
+nombre = "Una cifra repetida"
+visible = true
+codigo = '''
+let motivo = ErrorCombinacion::Repetido(4);
+comparar(leer_combinacion("449", 3), Err(motivo));
+'''
+
+[[escribir.pruebas]]
+nombre = "Faltan cifras, o no hay ninguna"
+visible = false
+codigo = '''
+let corta = ErrorCombinacion::Longitud {
+    esperada: 3,
+    recibida: 2,
+};
+comparar(leer_combinacion("40", 3), Err(corta));
+let vacia = ErrorCombinacion::Longitud {
+    esperada: 3,
+    recibida: 0,
+};
+comparar(leer_combinacion("  ", 3), Err(vacia));
+'''
+
+[[escribir.pruebas]]
+nombre = "Con dos fallos, gana el que está más a la izquierda"
+visible = false
+codigo = '''
+let motivo = ErrorCombinacion::NoEsDigito('ñ');
+comparar(leer_combinacion("4ñ44", 3), Err(motivo));
+let motivo = ErrorCombinacion::Repetido(4);
+comparar(leer_combinacion("4094x", 3), Err(motivo));
+'''
+
+[[escribir.pruebas]]
+nombre = "La frase de una letra dice qué letra"
+visible = false
+codigo = '''
+let frase = ErrorCombinacion::NoEsDigito('ñ').to_string();
+comparar(frase.contains('ñ'), true);
+comparar(frase.contains("NoEsDigito"), false);
+'''
+
+[[escribir.pruebas]]
+nombre = "La frase de una repetida dice cuál"
+visible = false
+codigo = '''
+let frase = ErrorCombinacion::Repetido(7).to_string();
+comparar(frase.contains('7'), true);
+comparar(frase.contains("Repetido"), false);
+'''
+
+[[escribir.pruebas]]
+nombre = "La frase de la longitud dice las dos cantidades"
+visible = false
+codigo = '''
+let motivo = ErrorCombinacion::Longitud {
+    esperada: 3,
+    recibida: 5,
+};
+let frase = motivo.to_string();
+comparar(frase.contains('3') && frase.contains('5'), true);
+comparar(frase.contains("Longitud"), false);
+'''
+
+[[escribir.impostores]]
+nombre = "Mira la longitud antes que las cifras"
+codigo = '''
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let recibida = texto.trim().chars().count();
+    if recibida != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida,
+        });
+    }
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Las frases son las de `{:?}`"
+codigo = '''
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "En la longitud solo dice las que hacen falta"
+codigo = '''
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, .. } => {
+                write!(f, "hacen falta {esperada}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No mira si se repiten"
+codigo = '''
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No quita los espacios de los lados"
+codigo = '''
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''

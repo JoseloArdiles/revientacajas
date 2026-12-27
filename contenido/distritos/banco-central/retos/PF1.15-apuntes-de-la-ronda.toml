@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+# Una de las dos preguntas del final del plan.
+id = "PF1.15"
+tipo = "predecir_salida"
+titulo = "Apuntes de la ronda"
+nivel = "N1"
+conceptos = ["C12.2"]
+estado = "borrador"
+enunciado = "Se lanza así: `ronda > apuntes.txt`. ¿Qué queda escrito en `apuntes.txt`?"
+codigo = '''
+fn main() {
+    println!("Planta 1, en calma");
+    eprintln!("Planta 2, no contesta");
+    println!("Planta 3, en calma");
+}
+'''
+libro = "12.6"
+explicacion = """
+`>` guarda solo lo que sale por la salida normal, la de `println!`. Lo de `eprintln!` va por la [[salida-de-error|salida de error]]: se ve en la pantalla,
+y no se mezcla con los apuntes. La planta 2 no se pierde. Sale donde alguien la va a leer.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Salen las tres líneas por la misma puerta?" },
+    { herramienta = "rayos_x", texto = "Mira cómo empieza cada una. Una letra lo cambia todo.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `sumar > total.txt`, un `println!(\"13\")` va a `total.txt`, y un `eprintln!(\"Uf\")`, a la pantalla." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Planta 1, en calma
+Planta 3, en calma
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Planta 1, en calma
+Planta 2, no contesta
+Planta 3, en calma
+'''
+malentendido = "hay-una-sola-salida"
+feedback = "En la pantalla se verían las tres, y por eso confunde. Pero `>` solo se lleva la salida normal."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Planta 2, no contesta
+'''
+malentendido = "la-flecha-guarda-los-errores"
+feedback = "Es al revés: `>` se lleva lo de `println!`, y el error se queda a la vista."
+
+[porque]
+razones = [
+    { texto = "`>` guarda todo lo que se vería en la pantalla", malentendido = "hay-una-sola-salida" },
+    { texto = "`>` guarda la salida normal, y `eprintln!` va por otra", correcta = true },
+    { texto = "`>` guarda lo que ha fallado, para leerlo después", malentendido = "la-flecha-guarda-los-errores" },
+]

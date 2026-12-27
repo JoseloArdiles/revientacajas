@@ -1,0 +1,144 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF4.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF4.4-la-caja-que-no-sabe-decir-que-no.toml
+---
+{
+  "reto": "PF4.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 46,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:46:20\n   |\n44 |     ) -> Result<Vec<Pista>, ErrorCaja> {\n   |          ----------------------------- expected `Result<Vec<Pista>, ErrorCaja>` because of return type\n45 |         if self.intentos == 0 {\n46 |             return ErrorCaja::SinIntentos;\n   |                    ^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Vec<Pista>, ErrorCaja>`, found `ErrorCaja`\n   |\n   = note: expected enum `Result<Vec<Pista>, ErrorCaja>`\n              found enum `ErrorCaja`\nhelp: try wrapping the expression in `Err`\n   |\n46 |             return Err(ErrorCaja::SinIntentos);\n   |                    ++++                      +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<Vec<Pista>, ErrorCaja>`, found `ErrorCaja`",
+              "linea": 46
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<Vec<Pista>, ErrorCaja>` because of return type",
+              "linea": 44
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<Vec<Pista>, ErrorCaja>`\n   found enum `ErrorCaja`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Err`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo no=Err(ErrorCaja::SinIntentos)",
+      "compila": true,
+      "salida": "#~. quedan 1\nERROR sobra 'x'\n~#~ quedan 0\nERROR sin intentos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto no=Err(SinIntentos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `SinIntentos` in this scope",
+          "linea": 46,
+          "columna": 24,
+          "texto": "error[E0425]: cannot find value `SinIntentos` in this scope\n  --> src/main.rs:46:24\n   |\n46 |             return Err(SinIntentos);\n   |                        ^^^^^^^^^^^ not found in this scope\n   |\nhelp: consider importing this unit variant\n   |\n 5 + use crate::ErrorCaja::SinIntentos;\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 46
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this unit variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto no=Err(Self::SinIntentos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no associated function or constant named `SinIntentos` found for struct `Caja` in the current scope",
+          "linea": 46,
+          "columna": 30,
+          "texto": "error[E0599]: no associated function or constant named `SinIntentos` found for struct `Caja` in the current scope\n  --> src/main.rs:46:30\n   |\n26 | pub struct Caja {\n   | --------------- associated function or constant `SinIntentos` not found for this struct\n...\n46 |             return Err(Self::SinIntentos);\n   |                              ^^^^^^^^^^^ associated function or constant not found in `Caja`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "associated function or constant not found in `Caja`",
+              "linea": 46
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "associated function or constant `SinIntentos` not found for this struct",
+              "linea": 26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto no=Err(\"sin intentos\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 46,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:46:24\n   |\n46 |             return Err(\"sin intentos\");\n   |                    --- ^^^^^^^^^^^^^^ expected `ErrorCaja`, found `&str`\n   |                    |\n   |                    arguments to this enum variant are incorrect\n   |\nhelp: the type constructed contains `&'static str` due to the type of the argument passed\n  --> src/main.rs:46:20\n   |\n46 |             return Err(\"sin intentos\");\n   |                    ^^^^--------------^\n   |                        |\n   |                        this argument influences the type of `Err`\nnote: tuple variant defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:567:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `ErrorCaja`, found `&str`",
+              "linea": 46
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 46
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `&'static str` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Err`",
+              "linea": 46
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

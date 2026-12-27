@@ -1,0 +1,107 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF5: un programa aparte, con su `radio.txt` al lado. Se ejecuta con `chivato alarma radio.txt`.
+id = "PF5m"
+tipo = "montaje"
+titulo = "El chivato"
+nivel = "J"
+conceptos = ["C12.7", "C14.3", "C16.5"]
+estado = "borrador"
+enunciado = "El chivato escucha la radio por ti: `chivato alarma radio.txt` escribe las líneas que llevan esa palabra. Dile qué ha llegado, de quién es lo que encuentra, cómo se lee, por dónde se queja y qué oye con la variable puesta:"
+libro = "12.3"
+explicacion = """
+Un programa que se usa desde la línea de órdenes recibe tres cosas de fuera: los argumentos, los archivos y las variables de entorno. Y da otras tres: lo que se busca, por la salida normal; lo que falla, por la de
+errores; y un código, 0 si todo ha ido bien. Con eso, otro programa puede llamar al tuyo y entenderse con él.
+"""
+pistas = [
+    # lint: permitir codex-archivo
+    { herramienta = "estetoscopio", texto = "¿Qué sabe el programa antes de abrir el archivo? ¿Y qué puede salir mal después?" },
+    { herramienta = "rayos_x", texto = "`main` solo reparte: pide el encargo, lo ejecuta y cuenta lo que falla. El trabajo está en las funciones.", lineas = [53, 60, 23] },
+    { herramienta = "chuleta", texto = "Un recado se da en tres partes: qué buscas, dónde lo buscas y qué se hace si no está el sitio." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "compila"
+argumentos = ["alarma", "radio.txt"]
+salida = '''
+Torre: falsa alarma
+'''
+
+[montaje]
+de = "PF5"
+programa = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+pasos = ["PF5.1", "PF5.2", "PF5.3", "PF5.4", "PF5.5"]
+# lint: permitir codex-archivo
+invitacion = "Haz que diga también en qué número de línea sale la palabra: `enumerate` va antes de `filter`. En la versión de escritorio lo escribes entero, y puedes darle un archivo tuyo."

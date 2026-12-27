@@ -1057,6 +1057,31 @@ texto = "Quita la anotación: casi siempre, los tipos se deducen de lo que hay d
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0119: la misma insignia, dos veces
+# ---------------------------------------------------------------------------------------------
+[[error]]
+codigo = "E0119"
+titulo = "Un tipo se examina dos veces de la misma insignia"
+articulo = "Artículo E0119: cada insignia se demuestra una sola vez."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = 'conflicting implementations of trait `(?P<i>[^`]+)` for type `(?P<t>[^`]+)`'
+texto = "`{t}` trae dos exámenes de la insignia `{i}`, y no sé cuál vale."
+
+[[error.etiquetas]]
+patron = 'conflicting implementation for `(?P<t>[^`]+)`'
+texto = "Uno de los dos es este."
+
+[[error.etiquetas]]
+patron = 'first implementation here'
+texto = "Y el otro, este."
+
+[[error.arreglos]]
+texto = "Quédate con uno: el que hace `derive`, o el que escribes tú con `impl`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0170: un nombre suelto que se llama igual que una variante
 # ---------------------------------------------------------------------------------------------
 
@@ -1582,6 +1607,14 @@ texto = "De esta cinta transportadora sale `{e}`, y con eso no se llena un `{t}`
 patron = 'a value of type `(?P<t>[^`]+)` cannot be made by summing an iterator over elements of type `(?P<e>[^`]+)`'
 texto = "De esta cinta transportadora sale `{e}`, y sumando eso no se llega a un `{t}`."
 
+[[error.mensajes]]
+patron = '`&&\[[^`]+\]` is not an iterator'
+texto = "Un pase a otro pase no se puede recorrer: sobra un `&`."
+
+[[error.mensajes]]
+patron = '`&str` is not an iterator'
+texto = "Un `&str` no se recorre sin más: antes hay que decir qué se quiere sacar de él."
+
 [[error.etiquetas]]
 patron = 'value of type `(?P<t>[^`]+)` cannot be built from `std::iter::Iterator<Item=[^`]+>`'
 texto = "Quien recoge aquí trae un carro `{t}`, y lo que llega no cabe en él."
@@ -1621,6 +1654,14 @@ texto = "Desde aquí sale `{t}`."
 [[error.etiquetas]]
 patron = 'consider calling this closure'
 texto = "Es esta. Quizá quería usarla, con sus paréntesis."
+
+[[error.etiquetas]]
+patron = '`&&\[[^`]+\]` is not an iterator'
+texto = "Con un `&` de más, esto es un pase a otro pase."
+
+[[error.etiquetas]]
+patron = '`&str` is not an iterator; try calling `\.chars\(\)` or `\.bytes\(\)`'
+texto = "Esto es un texto entero. `chars()` da sus letras, de una en una."
 
 [[error.ayudas]]
 patron = 'the trait `FromIterator<&_>` is not implemented for `(?P<t>[^`]+)`\s+but trait `FromIterator<_>` is implemented for it'
@@ -1691,6 +1732,10 @@ valoracion = "util"
 patron = 'use parentheses to call this closure: `(?P<f>\w+)\(.*\)`'
 texto = "Sugerencia: para usarla, ponga detrás unos paréntesis con lo que pide: `{f}(...)`."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'required for `(?:&&\[[^`]+\]|&str)` to implement `IntoIterator`'
+texto = "Lo pide quien lo quiere recorrer, que necesita cosas de una en una."
 
 [[error.arreglos]]
 texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio`. Una posición, un `usize`: `v[n as usize]`. Un trozo de texto, un tramo: `&clave[0..1]`."
@@ -2367,6 +2412,23 @@ texto = "Lo que se mete dentro es de tipo `{t}`, y de ahí sale el tipo de todo.
 patron = 'tuple variant defined here'
 texto = "La variante está definida aquí."
 
+[[error.ayudas]]
+patron = 'call `Into::into` on this expression to convert `&str` into `Vec<u8>`'
+texto = "Sugerencia: compila, pero saca los bytes del texto, y no sus cifras. El de `4` es el 52."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'expected enum `(?P<e>Result<[^`]+>)`\s+found enum `(?P<h>[^`<]+)`'
+texto = "Se pide un `{e}`: un telegrama. Lo que hay es un `{h}` suelto, sin meter en un `Err`."
+
+[[error.ayudas]]
+patron = '\s*expected unit type `\(\)`\s+found enum `(?P<h>Result<[^`]+>)`'
+texto = "Aquí no se espera nada, `()`, y lo que llega es un telegrama, `{h}`."
+
+[[error.ayudas]]
+patron = '\s*expected struct `(?P<e>[^`]+)`\s+found struct `(?P<h>[^`]+)`'
+texto = "Se pide un `{e}`, y lo que hay es un `{h}`."
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
 coste = "Ninguno."
@@ -3016,6 +3078,31 @@ texto = "Ponle otra letra al segundo, y úsala en su campo: `struct Par<T, U>`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0404: entre `impl` y `for` no va una insignia
+# ---------------------------------------------------------------------------------------------
+[[error]]
+codigo = "E0404"
+titulo = "Lo que pones delante de `for` no es una insignia"
+articulo = "Artículo E0404: entre `impl` y `for` va el nombre de una insignia."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = 'expected trait, found (?:struct|enum|type alias|builtin type) `(?P<t>[^`]+)`'
+texto = "Ahí se espera una insignia, y `{t}` es un tipo."
+
+[[error.etiquetas]]
+patron = 'not a trait'
+texto = "Esto no es una insignia."
+
+[[error.arreglos]]
+texto = "Escribe entre `impl` y `for` el nombre del `trait`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si solo quieres darle métodos propios al tipo, escribe `impl` y su nombre, sin `for`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0407: en el examen hay algo que la insignia no pide
 # ---------------------------------------------------------------------------------------------
 
@@ -3329,6 +3416,10 @@ texto = "En este módulo no hay ningún `{m}`."
 [[error.etiquetas]]
 patron = 'no `(?P<n>[^`]+)` in the root'
 texto = "En la entrada del programa no hay ningún `{n}`."
+
+[[error.etiquetas]]
+patron = 'could not find `(?P<m>[^`]+)` in the crate root'
+texto = "En la entrada de este programa no hay ningún `{m}`."
 
 # Va antes que la general: `src/lib.rs` no es un módulo, sino otro *crate*.
 [[error.ayudas]]
@@ -4256,6 +4347,14 @@ texto = "No se puede cambiar lo que guarda `{v}`: no es `mut`."
 patron = 'cannot borrow `\*(?P<v>[^`]+)` as mutable, as it is behind a `&` reference'
 texto = "No se puede cambiar lo que hay detrás de `{v}`: es un pase de visita."
 
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`]+)` as mutable, as `(?P<s>[^`]+)` is not declared as mutable'
+texto = "No se puede cambiar `{v}`: `{s}` no es `mut`."
+
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`*]+)` as mutable, as it is behind a `&` reference'
+texto = "No se puede cambiar `{v}`: se ha llegado hasta ahí con un pase de visita."
+
 [[error.etiquetas]]
 patron = 'cannot borrow as mutable'
 texto = "Aquí se quiere cambiar."
@@ -4443,6 +4542,15 @@ patron = 'the candidate is defined in an impl for the type `(?P<t>[^`]+)`'
 texto = "Está aquí, en el `impl` de `{t}`."
 
 [[error.ayudas]]
+patron = 'consider using `Result::expect` to unwrap the `(?P<t>[^`]+)` value, panicking if the value is a `Result::Err`'
+texto = "Sugerencia: `expect` saca el `{t}` que hay dentro. Compila, pero si lo que ha llegado es un `Err`, el programa entra en pánico."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'the method `(?P<m>[^`]+)` exists on the type `(?P<t>[^`]+)`'
+texto = "`{m}` sí lo tiene `{t}`, que es lo que hay dentro."
+
+[[error.ayudas]]
 patron = 'use associated function syntax instead'
 texto = "Sugerencia: pídala al tipo, con `::`."
 valoracion = "util"
@@ -4519,6 +4627,10 @@ texto = "Aquí se pide, y un `{t}` no se puede recorrer."
 patron = 'the method `(?P<m>[^`]+)` exists for struct `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`, but its trait bounds were not satisfied'
 texto = "`{m}` no vale para esta cinta transportadora."
 
+[[error.mensajes]]
+patron = 'no associated function or constant named `(?P<m>[^`]+)` found for struct `(?P<t>[^`]+)` in the current scope'
+texto = "En `{t}` no hay nada que se llame `{m}`."
+
 [[error.etiquetas]]
 patron = 'method `(?P<m>[^`]+)` is available on `[^`]+`'
 texto = "`{m}` es de lo que hay aquí, antes de ponerlo en la cinta."
@@ -4526,6 +4638,14 @@ texto = "`{m}` es de lo que hay aquí, antes de ponerlo en la cinta."
 [[error.etiquetas]]
 patron = 'method cannot be called on `&\{float\}` due to unsatisfied trait bounds'
 texto = "Aquí se pide. Un número con decimales no lleva la insignia `Ord`."
+
+[[error.etiquetas]]
+patron = 'associated function or constant `(?P<m>[^`]+)` not found for this struct'
+texto = "En esta ficha no consta ningún `{m}`."
+
+[[error.etiquetas]]
+patron = 'associated function or constant not found in `(?P<t>[^`]+)`'
+texto = "Se busca en `{t}`, y ahí no está."
 
 [[error.ayudas]]
 patron = 'call `\.into_iter\(\)` first'

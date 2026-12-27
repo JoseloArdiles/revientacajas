@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF3m. Las tres fichas llevan la misma frase: lo que cambia es dónde acaba.
+id = "PF3.1"
+tipo = "hueco"
+titulo = "La frase de cada motivo"
+nivel = "N2"
+conceptos = ["C13.7", "C12.8"]
+estado = "borrador"
+enunciado = "Cada motivo cuenta lo suyo en su `fmt`. Falta la frase de `NoEsDigito`, que lleva dentro el carácter que sobra. ¿Qué va en el hueco?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => @@frase@@,
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "10.2"
+explicacion = """
+Un `fmt` no imprime: escribe en el cartel que le pasan, `f`, y quien lo ha pedido decide dónde acaba. Eso hace [[write|`write!`]], que además devuelve el `fmt::Result` que pide la firma. Con
+`println!`, la frase saldría en la pantalla antes de tiempo, y el `match` se quedaría sin nada que devolver.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde tiene que acabar la frase: en la pantalla, en un texto nuevo o en `f`?" },
+    { herramienta = "rayos_x", texto = "Mira qué recibe la función, qué promete devolver y qué hace el brazo de al lado.", lineas = [11, 17] },
+    { herramienta = "chuleta", texto = "En el `fmt` de `Luz`, `write!(f, \"luz {}\", self.color)` escribe en el cartel y da el `Result` de una vez." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["format!(\"sobra '{c}'\")", "write!(f, \"sobra '{c}'\")", "println!(\"sobra '{c}'\")"]
+
+[[hueco.huecos]]
+id = "frase"
+aceptadas = [{ texto = "write!(f, \"sobra '{c}'\")" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "format!(\"sobra '{c}'\")"
+malentendido = "format-escribe-en-f"
+feedback = "`format!` hace un `String` nuevo y te lo da. La firma promete un `fmt::Result`, y en `f` no se habría escrito nada."
+
+[[hueco.huecos.incorrectas]]
+texto = "println!(\"sobra '{c}'\")"
+malentendido = "println-escribe-en-el-cartel"
+feedback = "Saldría en la pantalla, y no en `f`. Además, `println!` no devuelve nada, y aquí hace falta un `fmt::Result`."

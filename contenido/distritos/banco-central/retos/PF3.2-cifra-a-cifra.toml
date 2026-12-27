@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF3m. Las dos trampas no compilan.
+id = "PF3.2"
+tipo = "ordenar"
+titulo = "Cifra a cifra"
+nivel = "N2"
+conceptos = ["C12.6", "C12.4", "C11.1"]
+estado = "borrador"
+enunciado = "Cada carácter pasa por el mismo control, y al salir del bucle se cuentan las cifras. Coloca las líneas que faltan. Sobran dos:"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+Se prepara el motivo por si hace falta, se saca la cifra, se mira si ya había salido y solo entonces se guarda: si se guardara antes, todas estarían repetidas. La longitud va fuera del
+bucle, cuando ya se sabe cuántas hay. [[ok-or|`ok_or`]] pone el motivo, y [[interrogacion|`?`]] lo devuelve.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuándo se sabe si una cifra se repite: antes o después de guardarla?" },
+    { herramienta = "rayos_x", texto = "Cada `return` y cada llave están en su sitio. Lee qué motivo lleva cada `return`, y busca su pregunta.", lineas = [31, 36] },
+    { herramienta = "chuleta", texto = "En un guardarropa: mirar si el número ya está dado, y después apuntarlo. Al revés, el número siempre estaría dado." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[ordenar]
+fijas = [1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 31, 32, 34, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 51]
+
+[[ordenar.trampas]]
+texto = "let d = c.to_digit(10)? as u8;"
+sustituye = 29
+malentendido = "un-none-trae-su-motivo"
+feedback = "`to_digit` da un `Option`: si no hay cifra, no dice por qué. Y la firma promete un `Result` con su motivo."
+
+[[ordenar.trampas]]
+texto = "digitos.push(c);"
+sustituye = 33
+malentendido = "el-caracter-ya-es-su-cifra"
+feedback = "`c` es el carácter tal como se ha tecleado. En el estante van las cifras, que son `u8`: la que se ha sacado es `d`."
