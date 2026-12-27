@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { hayQueLeerLaPuerta } from '../../src/lib/director/puesta.ts';
 import type { Criterio, MedidasProyecto } from '../../src/lib/nucleo/motor.ts';
 import type { Archivo, InformeProyecto } from '../../src/lib/taller.ts';
-import { conPiezas, estanPuestas, fasesEscritas, piezasPropias } from '../../src/lib/taller/piezas.ts';
+import { conPiezas, estanPuestas, piezasPropias } from '../../src/lib/taller/piezas.ts';
 import { CRITERIOS, ESCALONES, loMedido } from '../../src/lib/taller/rubrica.ts';
 import { comoSeTeclean, resumenDeMedir } from '../../src/lib/taller/textos.ts';
 
@@ -38,8 +38,6 @@ test('cada archivo ya hecho se cambia por el que se escribió en su fase, y no p
 test('sin fases escritas, o si se ha borrado lo escrito, se usa lo del Jefe', () => {
 	expect(piezasPropias(CUARTA, [])).toEqual([]);
 	expect(piezasPropias(CUARTA, [{ reto: PRIMERA, trabajo: null }])).toEqual([]);
-	expect(fasesEscritas('{}')).toEqual([]);
-	expect(fasesEscritas('{"historia":{"paradas":{"banco":{"escritas":["PF1","PF3"]}}}}')).toEqual(['PF1', 'PF3']);
 });
 
 test('los argumentos se enseñan como se teclean', () => {

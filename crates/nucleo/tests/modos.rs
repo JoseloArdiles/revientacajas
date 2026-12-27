@@ -718,10 +718,16 @@ fn escribir_la_caja_del_distrito_la_abre_con_su_botin_entero() {
         ciudad.abrir(caja);
     }
     let antes = ciudad.vista();
+    let esta_escrita = |ciudad: &Ciudad| {
+        let vista = ciudad.vista();
+        vista.cajas.iter().any(|c| c.parada == UNO && c.escrita)
+    };
     assert!(ciudad.hacer(escrita(false)).is_empty());
+    assert!(!esta_escrita(&ciudad));
     let eventos = ciudad.hacer(escrita(true));
     assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: UNO }));
     assert!(eventos.contains(&Evento::ParadaAbierta { parada: DOS }));
+    assert!(esta_escrita(&ciudad));
     // 150 y 10 por cada prueba propia, hasta 5.
     assert_eq!(ciudad.vista().monedas - antes.monedas, 200);
     // El taller da 30 y 10 por las pruebas; la caja, 60; el pestillo, 100.

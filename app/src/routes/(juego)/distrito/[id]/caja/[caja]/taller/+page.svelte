@@ -44,7 +44,7 @@
 	import { mensaje, taller } from '#lib/taller/estado.svelte.ts';
 	import Indicador from '#lib/taller/Indicador.svelte';
 	import Marcha from '#lib/taller/Marcha.svelte';
-	import { conPiezas, estanPuestas, fasesEscritas, piezasPropias } from '#lib/taller/piezas.ts';
+	import { conPiezas, estanPuestas, piezasPropias } from '#lib/taller/piezas.ts';
 	import Pruebas from '#lib/taller/Pruebas.svelte';
 	import Rubrica from '#lib/taller/Rubrica.svelte';
 	import { resumenDelReto, resumenDeMedir } from '#lib/taller/textos.ts';
@@ -93,17 +93,16 @@
 	const estanLasDelJefe = $derived(estanPuestas(trabajo?.archivos ?? [], delJefe));
 	/** Se puede medir desde que se supera la última fase, también otro día. */
 	const seMide = $derived(
-		reto?.forma === 'cerradura' && (informe?.superado || (vista && fasesEscritas(juego.motor.exportar()).includes(reto.id)))
+		reto?.forma === 'cerradura' && (informe?.superado || caja?.escrita)
 	);
 
 	/** Las piezas de las fases de antes que se han escrito y superado en el taller. */
 	async function traerPiezas(para: VistaRetoTaller): Promise<Archivo[]> {
-		const fases = vista?.cajas.filter((c) => c.parada === 'banco').map((c) => c.id) ?? [];
+		const fases = vista?.cajas.filter((c) => c.parada === 'banco') ?? [];
 		if (!caja || !esFase) return [];
-		const escritas = fasesEscritas(juego.motor.exportar());
-		const antes = fases.slice(0, fases.indexOf(caja.id)).filter((id) => escritas.includes(id));
+		const antes = fases.slice(0, fases.findIndex((c) => c.id === caja.id)).filter((c) => c.escrita);
 		// Si una no se puede leer, esta fase se puede hacer igual: usa la del Jefe.
-		const suyas = antes.map(async (id) => ({
+		const suyas = antes.map(async ({ id }) => ({
 			reto: await retoDelTaller(id),
 			trabajo: await leerTrabajo(id).catch(() => null)
 		}));

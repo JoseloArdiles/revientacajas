@@ -120,7 +120,7 @@
 			<LlavesTrabajadas llaves={resumen?.llaves ?? []} />
 		</div>
 
-		{#if caja.reto_de_escribir && !escrita && esEscritorio()}
+		{#if caja.reto_de_escribir && !caja.escrita && esEscritorio()}
 			<p class="terminada">
 				{esta} también se puede escribir entera, sin piezas.
 				<a href={rutaParaEscribir(caja)}>Escribirla en el taller</a>

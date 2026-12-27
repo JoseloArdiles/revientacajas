@@ -338,7 +338,7 @@ impl Partida {
                 cuentas.sumar(Medida::CajasDelDistritoLimpias);
             }
         }
-        if escrita && !self.progreso(caja.parada).escritas.contains(&caja.id) {
+        if escrita && !self.escrita_alguna_vez(caja) {
             self.cuentas.sumar(Medida::CajasDelDistritoEscritas);
             self.progreso(caja.parada).escritas.insert(caja.id.clone());
         }
@@ -606,6 +606,13 @@ impl Partida {
             .paradas
             .get(&caja.parada)
             .is_some_and(|p| p.cajas_abiertas.contains(&caja.id))
+    }
+
+    pub(super) fn escrita_alguna_vez(&self, caja: &Caja) -> bool {
+        self.historia
+            .paradas
+            .get(&caja.parada)
+            .is_some_and(|p| p.escritas.contains(&caja.id))
     }
 
     /// Una parada se abre al terminar las que tiene delante, o al convalidarlas (canon c.4).

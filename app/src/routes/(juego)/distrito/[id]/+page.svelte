@@ -128,7 +128,7 @@
 								/>
 								<span>
 									<strong>{textos.nombreDeCaja(caja)}</strong>
-									<span class="estado">{estados[caja.acceso]}</span>
+									<span class="estado">{estados[caja.acceso]}{caja.escrita ? ' y escrita en el taller' : ''}</span>
 								</span>
 							</li>
 						{/each}
@@ -166,10 +166,14 @@
 					<div class="oferta">
 						<p>
 							{enElBanco ? 'Esta fase, ' : ''}«{deEscribir.nombre}»{enElBanco ? ',' : ''} se puede escribir entera: el taller la compila con tu Rust y la pone a
-							prueba. También se puede montar por piezas, y abre lo mismo.
+							prueba. {deEscribir.escrita
+								? 'Ya la escribiste: puedes volver a tu código cuando quieras.'
+								: 'También se puede montar por piezas, y abre lo mismo.'}
 						</p>
 						<div class="dos">
-							<a class="boton boton--secundario" href={rutaParaEscribir(deEscribir)}>Escribirla en el taller</a>
+							<a class="boton boton--secundario" href={rutaParaEscribir(deEscribir)}
+								>{deEscribir.escrita ? 'Volver a tu código' : 'Escribirla en el taller'}</a
+							>
 							{#if deEscribir.acceso === 'Disponible'}
 								<a class="boton boton--secundario" href={rutaDelMontaje(deEscribir)}>Montarla por piezas</a>
 							{/if}

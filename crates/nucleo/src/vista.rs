@@ -167,6 +167,8 @@ pub struct VistaCaja {
     pub acceso: AccesoCaja,
     /// El reto de escribirla entera, para quien tenga el taller preparado.
     pub reto_de_escribir: Option<RetoId>,
+    /// Ese reto se ha superado alguna vez en el taller.
+    pub escrita: bool,
 }
 
 /// «Caja `numero` de `total`» de su parada; en el Archivo Municipal, de su sala. La taquilla es la 1

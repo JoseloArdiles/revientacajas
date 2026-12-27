@@ -8,14 +8,6 @@ export interface FaseEscrita {
 	trabajo: readonly Archivo[] | null;
 }
 
-/** Las fases del Banco Central que se han escrito y superado en el taller. `partida`: la que da `motor.exportar()`. */
-export function fasesEscritas(partida: string): readonly string[] {
-	const { historia } = JSON.parse(partida) as {
-		historia?: { paradas?: { banco?: { escritas?: string[] } } };
-	};
-	return historia?.paradas?.banco?.escritas ?? [];
-}
-
 /**
  * De los archivos que ya vienen hechos, los que quien juega escribió en su fase. Cada uno sale de la fase que lo pedía:
  * en las demás también está, pero ya hecho. `src/main.rs` no se cambia nunca: cada fase tiene el suyo.

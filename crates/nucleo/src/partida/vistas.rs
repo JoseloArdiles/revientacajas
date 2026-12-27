@@ -168,6 +168,7 @@ impl Partida {
             contador: contador(catalogo, caja),
             acceso,
             reto_de_escribir: caja.reto.clone(),
+            escrita: self.escrita_alguna_vez(caja),
         }
     }
 

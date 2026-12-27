@@ -100,7 +100,8 @@
 					{#each cajas as caja (caja.id)}
 						<li>
 							<a href={rutaParaEscribir(caja)}>
-								<Icono nombre="lapiz" /><span><strong>{caja.nombre}</strong>{donde(caja)}</span>
+								<Icono nombre={caja.escrita ? 'exito' : 'lapiz'} />
+								<span><strong>{caja.nombre}</strong>{donde(caja)}{caja.escrita ? '. Ya la escribiste' : ''}</span>
 							</a>
 						</li>
 					{/each}
