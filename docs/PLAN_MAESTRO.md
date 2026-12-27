@@ -6295,6 +6295,10 @@ varios archivos y dos invocaciones para la biblioteca. No usa `cargo clippy`, qu
 quien quiera puede pasarlo por su cuenta. Pan de oro en todos los criterios da la insignia «Trabajo
 de orfebre». La rúbrica la calcula el núcleo; nunca bloquea nada ni compara con otras personas.
 
+Un mensaje es claro si lleva al menos tres palabras, o dos cuando enseña entre comillas lo que ha
+fallado («sobra 'a'»), y si no es un texto en inglés ni un valor pintado con `{:?}`. La cerradura que
+trae el juego como solución saca pan de oro en los cinco criterios: lo comprueba `contenido --verificar`.
+
 [Detalle: temario, «proyecto final: el golpe del siglo»](plan/secciones/pedagogia-temario.md#75-proyecto-final-el-golpe-del-siglo-banco-central)
 
 ---
@@ -23115,6 +23119,11 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 140. **Ordenar un programa largo.** En T05, los programas con líneas puestas dicen dónde cae la siguiente. Las funciones de arriba y de abajo en las que no hay
     nada que colocar empiezan plegadas si suman 8 líneas o más, y las líneas sueltas acompañan al bajar por la página. La sangría cuenta también
     paréntesis, corchetes y las llamadas que siguen debajo (`.collect()`). Los demás archivos de una fase se pliegan si entre todos pasan de 20 líneas.
+141. **El golpe del siglo, escrito en la app de escritorio.** `app/test/escritorio/banco.spec.ts` juega las seis fases con el `rustc` del equipo, cada una primero mal y
+    luego bien, cierra el juego a mitad y sigue, mide la rúbrica y llega a los créditos. Tarda menos de un minuto. Cambió tres cosas: de un programa que falla se
+    ve lo que ha escrito al lado de lo que tenía que escribir (`PruebaHecha::distinto`); el atraco, que es la única prueba de `PF6`, se cuenta solo en su
+    cuadro; y un error de dos palabras vale si enseña lo que sobra, porque `sobra 'a'` (punto 135) dejaba en latón al propio Jefe.
+    Las cajas escritas `J08` a `J16` todavía no se han jugado en la app: su código sí lo comprueba `contenido --verificar`.
 
 ---
 
