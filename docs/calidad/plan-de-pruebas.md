@@ -128,18 +128,18 @@ El plan maestro pide 24 recorridos de principio a fin, `E2E-01` a `E2E-24` (apar
 | 10 Movimiento reducido | En parte | `lamina.spec.ts`, `apertura.spec.ts` y `tema.spec.ts`. No se mira pantalla por pantalla |
 | 11 Lámina paso a paso | Sí | `lamina.spec.ts` |
 | 12 La apertura se salta | Sí | `apertura.spec.ts`, «se salta con cualquier tecla» |
-| 13 Sin conexión | Sí | `app/test/despliegue/despliegue.spec.ts` |
-| 14 Enlaces profundos | Sí | `app/test/despliegue/despliegue.spec.ts` |
-| 15 Consola limpia | Sí | `app/test/despliegue/despliegue.spec.ts`, «sin errores de CSP». En las demás, un error de la página hace fallar la prueba |
-| 16 Repaso | Sí, repartido | Jugarlo: `rondas.spec.ts`. Los días: las pruebas de `crates/nucleo/src/dominio.rs` |
+| 13 Sin conexión | Sí | `app/test/despliegue/sin-conexion.spec.ts`: con una sola visita y sin red, se empieza el golpe y se juega una rueda. Con el service worker encendido, que hoy solo lleva la vista previa |
+| 14 Enlaces profundos | Sí | `recorridos-rutas.spec.ts`: una rueda, una insignia, una llave, lo que todavía no se abre y lo que no existe. Con el servidor de verdad, `despliegue.spec.ts` |
+| 15 Consola limpia | Sí | `recorridos-rutas.spec.ts`: todas las pantallas, una a una, sin errores ni peticiones a otros sitios. Una pantalla nueva sin su ejemplo hace fallar la prueba |
+| 16 Repaso | Sí | `recorridos-repaso.spec.ts`, con el reloj adelantado: una llave vuelve al día siguiente, a los 3 días y a los 7, y no jugar no quita nada |
 | 17 Minijuegos con teclado | Sí | `minijuegos.spec.ts`, los cuatro |
 | 18 Escritorio | Sí | `app/test/escritorio/humo.spec.ts`, `cajas.spec.ts` y `banco.spec.ts` |
-| 19 Atajos | Sí | `atajos.spec.ts`, `ajustes.spec.ts` y `prologo.spec.ts` |
-| 20 Verbos de los botones | **No** | La palabra está en `contenido/terminos-prohibidos.toml` como regla de la interfaz, pero nadie la mira |
+| 19 Atajos | Sí | `atajos.spec.ts` y el final de `recorridos-rutas.spec.ts` |
+| 20 Verbos de los botones | Sí | `accesibilidad.spec.ts` aplica la regla `verbos-boton` de `contenido/terminos-prohibidos.toml` en todas las pantallas |
 | 21 Partidas | Sí | `partidas.spec.ts`, «no caben más de seis» y «una borrada espera 30 días»; `ajustes.spec.ts` |
 | 22 Modos | Sí, repartido | Jugarlos: `rondas.spec.ts`. La misma fecha da lo mismo: `crates/nucleo/tests/modos.rs` |
 | 23 Datos de uso | Sí | `app/test/datos-uso/`, y `partidas.spec.ts` para la web sin ellos |
-| 24 Humo de producción | **Todavía no** | Hace falta que esté publicada. Se hará con `npm run e2e:despliegue` y `REVIENTACAJAS_URL_BASE` puesta en la dirección de verdad |
+| 24 Humo de producción | Escrito, sin estrenar | Hace falta que esté publicada. Desde `app/`: `HUMO_URL=https://… npx playwright test -c test/despliegue/humo.config.ts`. Se ha ensayado en local |
 
 ## Cuando algo falla
 
@@ -160,7 +160,6 @@ una idea.
 
 | Qué | Por qué importa |
 |---|---|
-| El recorrido 20: ningún botón con un verbo vacío, como «Aceptar» o «Enviar» | Es una regla escrita que nadie comprueba |
 | Un distrito entero solo con el teclado (09) | Hoy se prueba por trozos, y entre dos trozos se puede perder el foco |
 | La pantalla de partida dañada (07) | Es el peor momento para que algo no funcione |
 | Capturas de más pantallas | Hoy solo se comparan la portada, un ajuste, las letras y una lámina |

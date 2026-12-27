@@ -22745,8 +22745,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 **Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
 
 30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
-31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, los términos en inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
-    reasignar atajos y las teclas de Rust. Cada uno llega con lo que cambia.
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson (hay que descargarla) y el recordatorio. Los demás que faltaban aquí llegaron con los puntos 152 y 156.
 32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
     (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
     quepan. Los 60 KB de 5.13 son «en total» en un sitio y «por archivo» en `xtask`: manda `xtask` hasta que lo decidas.
@@ -23174,6 +23173,26 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 155. **Más pruebas del motor.** Las propiedades de `memoria` pasan con 10 000 guiones y 10 000 programas al azar, y las del dibujo con otros 10 000, a varios anchos. Encontraron que las líneas hacia un rótulo cambiaban de nombre entre pasos y
     parpadeaban; ya no. `despachar` tarda 0,3 ms de los 5 que se permiten, y una lámina, 0,13 de 20, en un equipo de mesa: falta medirlo en un móvil. Una duda del plan: 7.6.2 dice que las pistas nunca dejan la rueda a cero, y en
     una de menos de 7 monedas el redondeo puede hacerlo.
+156. **Los ajustes de lectura y de movimiento.** El texto de los diálogos puede salir letra a letra y avanzar solo (los dos apagados de serie; el lector de pantalla recibe la frase entera de una vez). Las escenas ya vistas se
+    vuelven a ver desde el Cuaderno. Los términos llevan su nombre en inglés si se pide. El mensaje original de `rustc` sale plegado, desplegado o al lado de la traducción, con «Notas en español», y se
+    puede ocultar el código de error. También están el paralaje (solo con ratón y animaciones completas), los pilotos y, en escritorio, el zoom con Ctrl, del 80 al 200 %. Son dos claves nuevas: `juego.notas_rustc` y
+    `acceso.nivel_zoom`.
+157. **Los colores para daltonismo se comprueban.** Hay una paleta propia para azul y amarillo, y `cargo xtask tokens` mide 190 distancias con CIEDE2000. Entre dueño, préstamo compartido y préstamo mutable, la menor es de 19,3 y no de 30, como pide
+    5.3.5: el mínimo que se exige es 19. En las dos variantes, las láminas ya no usan los colores de «bien» y «mal» (K88). **Por decidir:** en la de rojo y verde, la tabla de 5.3 da al error el mismo color que al préstamo mutable,
+    y K88 lo prohíbe.
+158. **La ronda del sereno (P08.17)** está hecha y apagada, porque U18 sigue abierta: solo sale si se enciende en Ajustes. Son diez ruedas de llaves pulidas, con un farol cuya vela se gasta. Con el farol apagado se responde igual, y esa rueda
+    no cuenta. Se para, y tapa el código, al ocultar la pestaña. Si la decisión es no, `farol.ts` dice cómo se quita.
+159. **La marca.** Los iconos de escritorio salen de un solo guion (`arte/svg/icono/generar.py`), con un dibujo más sencillo hasta 32 píxeles. Hay logotipo apilado y a una tinta, e imagen para redes de 1200 × 630. Las letras de la caja fuerte van en
+    Besley, y su marfil se acerca al de la interfaz. La apertura corta es un render propio (ART-S01b): 12 fotogramas en 367 ms y 230 KB. Su tope, 260 KB, es una propuesta.
+160. **La portada, el Cuaderno y el expediente.** La aguja del dial sigue al foco y al puntero, y los pestillos abren la ficha de su parada. El Cuaderno tiene 165 términos con un ejemplo comprobado con `rustc`, casi todos con lo que la
+    metáfora no dice, y 92 artículos del Escribano con las veces que han salido. Va todo en `cuaderno.*.json`, aparte. El expediente cuenta los errores arreglados sin pistas y las ideas con sus veces. No cuenta las líneas escritas,
+    porque el núcleo no las guarda.
+161. **Practicar una parada.** `/distrito/N/practica` da vueltas de hasta diez ruedas con todas las llaves talladas de esa parada, y `/practica` deja elegir cuál. «Dejar la mesa» enseña el resumen. La lámina de una llave tallada se vuelve a ver
+    desde el llavero y desde el Cuaderno.
+162. **El código explica el Rust que usa (DO05).** 125 archivos empiezan diciendo qué Rust se ve en ellos y en qué parada se aprende, y los ejemplos de la documentación se ejecutan. Quedan fuera `taller` y `datos-uso`, por ser sensibles. Las
+    operaciones del tablero se tratan una a una: una nueva no compila hasta decir qué hace.
+163. **Pruebas de componentes y de perfiles.** `componentes.spec.ts` prueba cada pieza sola. Cinco proyectos más de Playwright recorren el juego en dos móviles, con colores forzados, de día y con el texto al 200 %. En la CI
+    todavía no se ejecutan: les falta un paso con `PERFILES=1`. La ficha del Escribano no es una región `aria-live`, como dice 7.6.3: la anuncia `director/anunciador.ts` y el foco va al titular.
 
 ---
 
