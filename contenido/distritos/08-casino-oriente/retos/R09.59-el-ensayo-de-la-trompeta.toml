@@ -1,0 +1,85 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.59"
+tipo = "compila"
+titulo = "El ensayo de la trompeta"
+nivel = "N3"
+conceptos = ["C09.8", "C01.6"]
+estado = "borrador"
+enunciado = "Los ensayos duran una hora, y algunos días todavía no se sabe cuándo empiezan. ¿Compila este programa?"
+codigo = '''
+fn ensayo(hora: Option<u32>) {
+    let Some(hora) = hora else {
+        println!("Sin hora: {hora:?}");
+        return;
+    };
+    println!("Acaba a las {}", hora + 1);
+}
+
+fn main() {
+    ensayo(Some(9));
+    ensayo(None);
+    ensayo(Some(5));
+}
+'''
+libro = "6.3"
+explicacion = """
+El `hora` de la línea 2 es una variable nueva que tapa a la de la firma: ya no es un `Option`, sino el número de dentro, y se le puede sumar 1. En el
+`else` todavía no existe, y por eso ahí `hora` es la de antes y sale `None`. El `return` deja `ensayo`, no el programa: la tercera llamada
+se hace igual. Repetir el nombre así es muy corriente en Rust.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos cosas que se llaman `hora`. ¿De qué tipo es cada una?" },
+    { herramienta = "rayos_x", texto = "En cada una de estas líneas se lee `hora`. ¿Ha salido ya el número del apartado?", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "Tras `let caja = Some('x');` y `let Some(caja) = caja else { return; };`, `caja` es una letra: `'x'`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Acaba a las 10
+Sin hora: None
+Acaba a las 6
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la firma ya hay un `hora`, y el nombre no se puede repetir"
+malentendido = "el-nombre-no-se-repite"
+feedback = "Se puede: el segundo tapa al primero, como con cualquier `let`. Lo viste en el Barrio de los Casilleros."
+
+[[compila.motivos]]
+texto = "En la línea 6, `hora` es un `Option`, y no se le suma 1"
+malentendido = "manda-el-primero"
+feedback = "Lo sería si mandara el de la firma. Pero manda el último: el que ha salido del apartado, que es un número."
+
+[[compila.motivos]]
+texto = "El número solo se puede usar dentro de unas llaves"
+malentendido = "let-else-encierra-el-nombre"
+feedback = "Eso pasa con `if let`. Lo que saca un `let ... else` queda para el resto de la función."
+
+[[compila.salidas]]
+salida = '''
+Acaba a las 10
+Sin hora: None
+'''
+malentendido = "el-else-acaba-el-programa"
+feedback = "El `return` sale de `ensayo`, y no de `main`. Quien llamó sigue con su línea siguiente, y queda un ensayo."
+
+[[compila.salidas]]
+salida = '''
+Acaba a las 10
+Sin hora: None
+Acaba a las 6
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Acaba a las Some(10)
+Sin hora: None
+Acaba a las Some(6)
+'''
+malentendido = "la-cuenta-entra-en-el-apartado"
+feedback = "Con el apartado cerrado no se puede sumar. Aquí el número ya ha salido de él, y se imprime a secas."

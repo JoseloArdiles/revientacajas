@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.46"
+tipo = "compila"
+titulo = "Un apunte con prisa"
+nivel = "N3"
+conceptos = ["C01.5", "C01.3"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "Alguien ha apuntado un gasto a última hora. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut saldo = 20;
+    println!("Antes: {saldo}");
+    saldo =- 5;
+    println!("Después: {saldo}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Compila, y hace otra cosa. `=-` no es un símbolo: son dos, un `=` que guarda y un `-` que pertenece al número. Se lee
+`saldo = -5;`, y los 20 que había se pierden. Con `=+` el Escribano sí protesta, porque ningún número se escribe con
+un `+` delante; con `=-` no dice nada. En la forma corta, el signo de la cuenta va antes: `-=`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Los espacios no cuentan para el Escribano. ¿A qué puede ir pegado cada símbolo de la línea 4?" },
+    { herramienta = "rayos_x", texto = "Compara el orden de los dos símbolos de la línea 4 con el de las restas cortas que ya conoces.", lineas = [4] },
+    { herramienta = "chuleta", texto = "`let frio = -3;` guarda un número por debajo de cero. Los espacios de alrededor dan igual." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: 20
+Después: -5
+'''
+rustfmt = false
+motivo_formato = "El reto trata de dos símbolos mal colocados: rustfmt los separa y descubre el truco."
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`=-` no existe: el signo va delante del `=`"
+malentendido = "el-compuesto-al-reves"
+feedback = "Para restar, el signo va delante, sí. Pero esto también se puede leer: un `=` y, detrás, el número -5. Al Escribano le vale."
+
+[[compila.motivos]]
+texto = "Una variable no puede bajar de cero"
+malentendido = "las-variables-no-bajan-de-cero"
+feedback = "Con el tipo `u32` sería verdad. Aquí no hay ningún tipo escrito, y Rust elige uno en el que caben números negativos."
+
+[[compila.motivos]]
+texto = "Si `saldo` es 20, no puede ser después otra cosa"
+malentendido = "el-igual-es-una-ecuacion"
+feedback = "En matemáticas sería así. Aquí el `=` guarda un valor, y `saldo` lleva `mut`: su casillero tiene tapa y admite otro."
+
+[[compila.salidas]]
+salida = '''
+Antes: 20
+Después: 15
+'''
+malentendido = "el-compuesto-al-reves"
+feedback = "Es lo que quería quien lo escribió, y con `-=` saldría eso. Con el signo detrás ya no hay resta: se guarda un -5 y se pierden los 20."
+
+[[compila.salidas]]
+salida = '''
+Antes: 20
+Después: -5
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Antes: 20
+Después: 5
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "Has visto que los 20 se pierden, y eso es lo difícil. Falta el signo: aunque haya un espacio en medio, el `-` es del 5."

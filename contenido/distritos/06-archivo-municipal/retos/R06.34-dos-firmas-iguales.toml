@@ -50,7 +50,7 @@ feedback = "Justo por ser suyo se va con ella: en la `}` de la línea 8 se vací
 [[opcion_multiple.opciones]]
 texto = "Solo `mostrar`, porque devuelve el pase que recibe"
 correcta = true
-al_acertar = "Eso es: el dueño de ese texto es `plano`, que está en `main` y no se va cuando acaba `mostrar`."
+al_acertar = "El dueño de ese texto es `plano`, que está en `main` y no se va cuando acaba `mostrar`."
 
 [[opcion_multiple.opciones]]
 texto = "Las dos: mientras alguien tenga un pase, el texto sigue en su taquilla"

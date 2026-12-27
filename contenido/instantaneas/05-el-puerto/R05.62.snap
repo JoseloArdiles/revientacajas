@@ -1,0 +1,91 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.62. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.62-el-cofre-que-no-se-declara.toml
+---
+{
+  "reto": "R05.62",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Aduana: 12 cajas y un cofre\nBanda: 12 cajas y un cofre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: let aduana = limpia.clone();",
+      "compila": true,
+      "salida": "Aduana: 12 cajas\nBanda: 12 cajas y un cofre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: let aduana = limpia;",
+      "compila": true,
+      "salida": "Aduana: 12 cajas\nBanda: 12 cajas y un cofre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: let aduana = limpia.to_string();",
+      "compila": true,
+      "salida": "Aduana: 12 cajas\nBanda: 12 cajas y un cofre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: let aduana = String::from(\"12 cajas\");",
+      "compila": true,
+      "salida": "Aduana: 12 cajas\nBanda: 12 cajas y un cofre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: let aduana = real;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `real`",
+          "linea": 7,
+          "columna": 23,
+          "texto": "error[E0382]: borrow of moved value: `real`\n --> src/main.rs:7:23\n  |\n3 |     let mut real = limpia.clone();\n  |         -------- move occurs because `real` has type `String`, which does not implement the `Copy` trait\n4 |     real.push_str(\" y un cofre\");\n5 |     let aduana = real;\n  |                  ---- value moved here\n6 |     println!(\"Aduana: {aduana}\");\n7 |     println!(\"Banda: {real}\");\n  |                       ^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n5 |     let aduana = real.clone();\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `real` has type `String`, which does not implement the `Copy` trait",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.38"
+tipo = "predecir_salida"
+titulo = "Los kilos, delante o detrás"
+nivel = "N2"
+conceptos = ["C02.7"]
+estado = "borrador"
+enunciado = "Un puesto apunta primero los kilos y después el precio. El otro lo hace al revés. ¿Qué imprime el programa, tal como está?"
+codigo = '''
+fn main() {
+    let peras = (4, 3); // 4 kilos, a 3 monedas
+    let higos = (2, 10); // a 2 monedas, 10 kilos
+    let total = peras.1 + higos.1;
+    println!("Hay {total} kilos");
+}
+'''
+libro = "3.2"
+explicacion = """
+`peras.1` y `higos.1` son la segunda pieza de cada [[tupla]]: un 3 y un 10, que suman 13. Pero ese 3 es un precio, no unos
+kilos. La tupla no sabe qué significa cada número: solo guarda en qué sitio va, y los sitios se cuentan desde el 0. Para
+sumar los kilos haría falta `peras.0 + higos.1`, que son 14.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué número lleva la primera pieza de una tupla? ¿Y sabe el programa si esa pieza son kilos o monedas?" },
+    { herramienta = "rayos_x", texto = "La línea 4 pide a las dos tuplas la misma pieza. Búscala en la línea 2 y después en la 3.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let hora = (9, 30);`, `hora.0` es 9 y `hora.1` es 30, signifiquen lo que signifiquen." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hay 13 kilos
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hay 14 kilos
+'''
+malentendido = "las-piezas-de-una-tupla-se-cambian"
+feedback = "Esos son los kilos que hay de verdad, y los que quería sumar quien lo escribió. Pero el programa pide la pieza `.1` de las dos, y en `peras` la `.1` es el precio."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hay 6 kilos
+'''
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Has sumado la primera pieza de cada una. Sería así si se contara desde el 1, pero la primera es la `.0`: la `.1` es la segunda."

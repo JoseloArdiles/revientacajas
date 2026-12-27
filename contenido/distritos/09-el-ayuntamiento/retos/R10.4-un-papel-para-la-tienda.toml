@@ -57,7 +57,7 @@ feedback = "Ese nombre se ve en proyectos antiguos, pero no hay ninguno que valg
 [[opcion_multiple.opciones]]
 texto = "Poner `mod tienda;` en `src/main.rs`"
 correcta = true
-al_acertar = "Eso es. Y el `use` se queda: sirve para decir `precio()` a secas."
+al_acertar = "Y el `use` se queda: sirve para decir `precio()` a secas."
 
 [porque]
 razones = [

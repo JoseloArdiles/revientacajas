@@ -38,8 +38,9 @@ struct Turno {
 
 fn main() {
     let turno = Turno { horas: 8 };
-    let horas = turno.horas; // un número suelto: se copia
-    println!("{} {horas}", turno.horas);
+    // Un número suelto: se copia.
+    let hoy = turno.horas;
+    println!("{} {hoy}", turno.horas);
 }
 ''', salida = '''
 8 8

@@ -1,0 +1,271 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.59. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.59-los-apuntes-de-la-noche.toml
+---
+{
+  "reto": "R12.59",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(4)\nErr(\"borroso: 3?\")\nErr(\"noche tranquila\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta promesa=Option<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`",
+          "linea": 2,
+          "columna": 52,
+          "texto": "error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`\n --> src/main.rs:2:52\n  |\n1 | fn ultima(hoja: &[&str]) -> Option<u32> {\n  | --------------------------------------- this function returns an `Option`\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n  |                                                    ^ use `.ok()?` if you want to discard the `Result<!, &str>` error information",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok()?` if you want to discard the `Result<!, &str>` error information",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns an `Option`",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn ultima(hoja: &[&str]) -> Option<u32> {\n  |                             ----------- expected `Option<u32>` because of return type\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<u32>`, found `Result<_, String>`\n  |\n  = note: expected enum `Option<u32>`\n             found enum `Result<_, String>`\nhelp: consider using `Result::expect` to unwrap the `Result<_, String>` value, panicking if the value is a `Result::Err`\n  |\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\")).expect(\"REASON\")\n  |                                                         +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Result<_, String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Result<_, String>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Result::expect` to unwrap the `Result<_, String>` value, panicking if the value is a `Result::Err`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta promesa=Result<String, u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`?` couldn't convert the error to `u32`",
+          "linea": 2,
+          "columna": 52,
+          "texto": "error[E0277]: `?` couldn't convert the error to `u32`\n --> src/main.rs:2:52\n  |\n1 | fn ultima(hoja: &[&str]) -> Result<String, u32> {\n  |                             ------------------- expected `u32` because of this\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n  |                            ------------------------^ the trait `From<&str>` is not implemented for `u32`\n  |                            |\n  |                            this can't be annotated with `?` because it has type `Result<_, &str>`\n  |\n  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait\n  = help: `u32` implements trait `From<T>`:\n            From<Ipv4Addr>\n            From<bool>\n            From<char>\n            From<std::ascii::Char>\n            From<u16>\n            From<u8>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `From<&str>` is not implemented for `u32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of this",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this can't be annotated with `?` because it has type `Result<_, &str>`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`u32` implements trait `From<T>`:\n  From<Ipv4Addr>\n  From<bool>\n  From<char>\n  From<std::ascii::Char>\n  From<u16>\n  From<u8>"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn ultima(hoja: &[&str]) -> Result<String, u32> {\n  |                             ------------------- expected `Result<String, u32>` because of return type\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<String, u32>`, found `Result<_, String>`\n  |\n  = note: expected enum `Result<String, u32>`\n             found enum `Result<_, String>`\nhelp: use the `?` operator to extract the `Result<_, String>` value, propagating a `Result::Err` value to the caller\n  |\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))?\n  |                                                         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<String, u32>`, found `Result<_, String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<String, u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<String, u32>`\n   found enum `Result<_, String>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the `?` operator to extract the `Result<_, String>` value, propagating a `Result::Err` value to the caller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas promesa=Result<u32, String>",
+      "compila": true,
+      "salida": "Ok(4)\nErr(\"borroso: 3?\")\nErr(\"noche tranquila\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas promesa=Option<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`",
+          "linea": 2,
+          "columna": 52,
+          "texto": "error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`\n --> src/main.rs:2:52\n  |\n1 | fn ultima(hoja: &[&str]) -> Option<u32> {\n  | --------------------------------------- this function returns an `Option`\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n  |                                                    ^ use `.ok()?` if you want to discard the `Result<!, &str>` error information",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok()?` if you want to discard the `Result<!, &str>` error information",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns an `Option`",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn ultima(hoja: &[&str]) -> Option<u32> {\n  |                             ----------- expected `Option<u32>` because of return type\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<u32>`, found `Result<_, String>`\n  |\n  = note: expected enum `Option<u32>`\n             found enum `Result<_, String>`\nhelp: consider using `Result::expect` to unwrap the `Result<_, String>` value, panicking if the value is a `Result::Err`\n  |\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\")).expect(\"REASON\")\n  |                                                         +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Result<_, String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Result<_, String>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Result::expect` to unwrap the `Result<_, String>` value, panicking if the value is a `Result::Err`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas promesa=Result<String, u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`?` couldn't convert the error to `u32`",
+          "linea": 2,
+          "columna": 52,
+          "texto": "error[E0277]: `?` couldn't convert the error to `u32`\n --> src/main.rs:2:52\n  |\n1 | fn ultima(hoja: &[&str]) -> Result<String, u32> {\n  |                             ------------------- expected `u32` because of this\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n  |                            ------------------------^ the trait `From<&str>` is not implemented for `u32`\n  |                            |\n  |                            this can't be annotated with `?` because it has type `Result<_, &str>`\n  |\n  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait\n  = help: `u32` implements trait `From<T>`:\n            From<Ipv4Addr>\n            From<bool>\n            From<char>\n            From<std::ascii::Char>\n            From<u16>\n            From<u8>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `From<&str>` is not implemented for `u32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of this",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this can't be annotated with `?` because it has type `Result<_, &str>`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`u32` implements trait `From<T>`:\n  From<Ipv4Addr>\n  From<bool>\n  From<char>\n  From<std::ascii::Char>\n  From<u16>\n  From<u8>"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn ultima(hoja: &[&str]) -> Result<String, u32> {\n  |                             ------------------- expected `Result<String, u32>` because of return type\n2 |     let hora = hoja.last().ok_or(\"noche tranquila\")?;\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<String, u32>`, found `Result<_, String>`\n  |\n  = note: expected enum `Result<String, u32>`\n             found enum `Result<_, String>`\nhelp: use the `?` operator to extract the `Result<_, String>` value, propagating a `Result::Err` value to the caller\n  |\n3 |     hora.parse().map_err(|_| format!(\"borroso: {hora}\"))?\n  |                                                         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<String, u32>`, found `Result<_, String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<String, u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<String, u32>`\n   found enum `Result<_, String>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the `?` operator to extract the `Result<_, String>` value, propagating a `Result::Err` value to the caller"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

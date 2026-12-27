@@ -57,7 +57,7 @@ feedback = "La función es esa. Pero un `String` pide más todavía: se quedarí
 [[opcion_multiple.opciones]]
 texto = "`es_corta`: que pida un `&String`, y llamarla con `&nota`"
 correcta = true
-al_acertar = "Eso es: medir es solo mirar. Y la firma y la llamada cambian juntas."
+al_acertar = "Medir es solo mirar. Y la firma y la llamada cambian juntas."
 
 [[opcion_multiple.opciones]]
 texto = "Nada: con un `&mut String` se puede escribir y también leer"

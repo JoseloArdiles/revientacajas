@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.53"
+tipo = "senalar"
+titulo = "Tres termómetros"
+nivel = "N2"
+conceptos = ["C12.9", "C02.1"]
+estado = "borrador"
+enunciado = "Llegan por telégrafo tres temperaturas, y las tres son números bien escritos. Aun así, el programa imprime `invalid digit found in string`: hay un carácter que no vale como cifra. ¿Dónde?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn leer_parte() -> Result<String, ParseIntError> {
+    let playa: u8 = "+12".parse()?;
+    let sierra: i8 = "-9".parse()?;
+    let valle: u8 = "-4".parse()?;
+    Ok(format!("{playa}, {sierra} y {valle} grados"))
+}
+
+fn main() {
+    match leer_parte() {
+        Ok(parte) => println!("{parte}"),
+        Err(motivo) => println!("{motivo}"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+Un `u8` no guarda números negativos, y cuando [[parse|`parse`]] busca uno, el `-` es para él un carácter como otro cualquiera: no lo reconoce. Con un
+`i8`, sí. El `+` se admite en los dos. Por eso el motivo no dice que el -4 sea demasiado pequeño, que sería `number too small to fit in target type`: ni
+siquiera ha llegado a leer un número.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Que un texto valga no depende solo del texto. ¿De qué más depende?" },
+    { herramienta = "rayos_x", texto = "En cada línea, mira juntos el texto y el tipo que va detrás de los dos puntos.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "`\"2.5\".parse::<f64>()` da `Ok(2.5)`. `\"2.5\".parse::<u32>()` da `invalid digit found in string`: para un entero, el punto no es una cifra." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+invalid digit found in string
+'''
+
+[senalar]
+pregunta = "Toca la línea de la que sale ese motivo."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Es un número demasiado pequeño, y no cabe en el tipo", malentendido = "todos-los-motivos-dicen-lo-mismo" },
+    { texto = "Se queda con la cifra, y protesta por el signo que sobra", malentendido = "parse-hace-lo-que-puede" },
+    { texto = "Ese tipo no tiene signo, y para él un `-` no vale", correcta = true },
+]

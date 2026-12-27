@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.56"
+tipo = "compila"
+titulo = "Otro rótulo en la puerta"
+nivel = "N3"
+conceptos = ["C08.2", "C05.4"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "A la puerta de los testigos se le cambia el rótulo y se le pone otro cerrojo. ¿Compila este programa?"
+codigo = '''
+#[derive(Debug)]
+struct Puerta {
+    rotulo: String,
+    cerrojos: u32,
+}
+
+fn main() {
+    let mut puerta = Puerta {
+        rotulo: String::from("Testigos"),
+        cerrojos: 1,
+    };
+    let viejo = puerta.rotulo;
+    puerta.rotulo = String::from("Multas");
+    puerta.cerrojos += 1;
+    println!("Se quita: {viejo}");
+    println!("{puerta:?}");
+}
+'''
+libro = "5.1"
+explicacion = """
+En la línea 12, el rótulo sale de la ficha con su llave, y ese renglón queda con el sello Movido. Con `{puerta:?}` justo detrás, saldría el
+artículo E0382. Pero la 13 escribe otro texto en ese mismo renglón, y la ficha vuelve a estar entera. El Escribano lleva la cuenta campo a
+campo, y le basta con que no falte ninguno cuando se pide todo. Eso sí: sin `mut` en `puerta`, la 13 no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué le falta a la ficha después de la línea 12? ¿Y le sigue faltando cuando se imprime entera?" },
+    { herramienta = "rayos_x", texto = "Dibuja los dos renglones y apunta qué hay en cada uno después de estas líneas.", lineas = [12, 13, 14, 16] },
+    { herramienta = "chuleta", texto = "Con una variable suelta: tras `let mut a = String::from(\"uno\");` y `let b = a;`, se puede escribir `a = String::from(\"dos\");` y volver a leer `a`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se quita: Testigos
+Puerta { rotulo: "Multas", cerrojos: 2 }
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`rotulo` entregó su texto, y ya no puede recibir otro"
+malentendido = "quien-entrega-no-recibe"
+feedback = "Lo que no vuelve es el rótulo de antes. En el renglón que ha quedado libre se puede escribir otro, porque la ficha lleva `mut`."
+
+[[compila.motivos]]
+texto = "Un `String` no sale de su ficha si no es con `.clone()`"
+malentendido = "clonar-por-si-acaso"
+feedback = "Sale con su llave, y a `viejo` le vale. La gemela haría falta si se quisiera seguir leyendo el mismo rótulo en la ficha."
+
+[[compila.motivos]]
+texto = "El `mut` tendría que ir en `rotulo`, que es lo que cambia"
+malentendido = "mut-en-un-solo-campo"
+feedback = "Ningún campo tiene su propio `mut`. El de `puerta` abre la ficha entera, y por eso se puede escribir en los dos."
+
+[[compila.salidas]]
+salida = '''
+Se quita: Multas
+Puerta { rotulo: "Multas", cerrojos: 2 }
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "Compila, y la puerta queda así. Pero `viejo` se llevó el rótulo de antes, y no se entera de lo que se escribe después en la ficha."
+
+[[compila.salidas]]
+salida = '''
+Se quita: Testigos
+Puerta { rotulo: "Multas", cerrojos: 1 }
+'''
+malentendido = "cambiar-un-campo-borra-los-demas"
+feedback = "Compila, y los rótulos están bien. Pero cambiar uno no pone a cero los cerrojos: había 1 y se suma otro."
+
+[[compila.salidas]]
+salida = '''
+Se quita: Testigos
+Puerta { rotulo: "Multas", cerrojos: 2 }
+'''
+correcta = true

@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.59"
+tipo = "arreglar"
+titulo = "Una verja entre dos"
+nivel = "N3"
+conceptos = ["C13.6", "C13.3"]
+estado = "borrador"
+enunciado = "Un herrero y una pintora han hecho una verja, y cobran juntos. El programa no compila. ¿Cómo tiene que quedar la firma para que imprima `27 monedas`?"
+codigo = '''
+trait Cobrar {
+    fn monedas(&self) -> u32 {
+        12
+    }
+}
+
+struct Herrero;
+struct Pintora;
+
+impl Cobrar for Pintora {}
+
+impl Cobrar for Herrero {
+    fn monedas(&self) -> u32 {
+        15
+    }
+}
+
+fn juntos@@huecos:<T: Cobrar>@@(uno: &T, otra: @@otra:&T@@) {
+    println!("{} monedas", uno.monedas() + otra.monedas());
+}
+
+fn main() {
+    juntos(&Herrero, &Pintora);
+}
+'''
+libro = "10.2"
+explicacion = """
+Con `T` en los dos parámetros, los dos tienen que ser del mismo tipo: artículo E0308. Hace falta un segundo hueco, y [[impl-trait|`&impl Cobrar`]] es uno: pide la
+insignia sin ponerle nombre. Las dos formas se pueden mezclar en una firma. También valdría `<T: Cobrar, U: Cobrar>`, con `otra: &U`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos tipos distintos llegan a `juntos`? ¿Y cuántos huecos hay en su firma?" },
+    { herramienta = "rayos_x", texto = "Dentro se llama a `monedas` con los dos. ¿Qué hay que pedirle a cada uno?", lineas = [18, 19, 23] },
+    { herramienta = "chuleta", texto = "`fn pesar<A: Peso, B: Peso>(a: &A, b: &B)` admite una pesa y un saco. Si a `B` no se le pide nada, dentro no se puede usar `b.kilos()`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 23 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+27 monedas
+'''
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T, U: Cobrar>", otra = "&U" }
+malentendido = "con-t-se-puede-todo"
+feedback = "Ya hay dos huecos. Pero la insignia se le pide solo a `U`, y dentro también se llama a `uno.monedas()`."
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T, Cobrar>", otra = "&Cobrar" }
+malentendido = "el-hueco-se-llama-como-la-insignia"
+feedback = "Eso son dos huecos: uno se llama `T`, y el otro, `Cobrar`. Pero no se le pide la insignia a ninguno de los dos."
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T: Cobrar>", otra = "&impl Cobrar" }
+correcta = true
+feedback = "`T` es el hueco del herrero, y `impl Cobrar`, el de la pintora: cada uno se ajusta a lo suyo."

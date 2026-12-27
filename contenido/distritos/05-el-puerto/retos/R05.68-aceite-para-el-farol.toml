@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.68"
+tipo = "senalar"
+titulo = "Aceite para el farol"
+nivel = "N3"
+conceptos = ["C05.4", "C04.6"]
+estado = "borrador"
+enunciado = "En cada turno se llena el farol. Cada variable parece usarse como toca, pero el programa no compila, y la culpa es de una sola línea:"
+codigo = '''
+fn main() {
+    let turnos = 3;
+    let aceite = String::from("aceite");
+    for turno in 1..=turnos {
+        let farol = aceite;
+        println!("Turno {turno}: {farol} en el farol");
+    }
+    println!("Han pasado {turnos} turnos");
+}
+'''
+libro = "4.1"
+explicacion = """
+La línea 5 está escrita una vez, pero se hace en cada vuelta. En la primera, `aceite` entrega su llave a `farol`, que se va en la `}` y
+vacía la taquilla. En la segunda, la misma línea vuelve a pedirla, y ya no hay: artículo E0382. El Escribano lo ve sin dar ninguna
+vuelta. `turnos` también sale dos veces, y no pasa nada: es un número.
+"""
+guion = "G05-aceite-para-el-farol"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dentro de un bucle, una línea escrita una vez se hace varias. ¿Alguna entrega algo que solo se puede dar una vez?" },
+    { herramienta = "rayos_x", texto = "Haz la primera vuelta entera, hasta la `}`, y apunta quién tiene la llave. Con eso empieza la segunda.", lineas = [4, 7], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Sin bucle se ve mejor: tras `let a = String::from(\"té\");` y `let b = a;`, un `let c = a;` ya no tiene qué dar." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[senalar]
+pregunta = "Toca la línea en la que se pide una llave que ya se ha entregado."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "`farol` nace en cada vuelta, y un nombre no se puede repetir", malentendido = "el-nombre-no-se-repite" },
+    { texto = "`aceite` solo tiene una llave, y se le pide en cada vuelta", correcta = true },
+    { texto = "`aceite` nació fuera del `for`, y dentro no se puede usar", malentendido = "el-bloque-no-ve-fuera" },
+]

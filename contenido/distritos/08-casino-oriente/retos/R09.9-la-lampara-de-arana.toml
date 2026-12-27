@@ -55,7 +55,7 @@ feedback = "Así funciona un `struct`, que guarda todos sus campos. La aguja de 
 [[opcion_multiple.opciones]]
 texto = "Una de esas tres posiciones, y nada más"
 correcta = true
-al_acertar = "Eso es: una cada vez, y siempre de la lista."
+al_acertar = "Una cada vez, y siempre de la lista."
 
 [[opcion_multiple.opciones]]
 texto = "Cualquier texto: `\"Suave\"`, `\"Rota\"` o el que haga falta"

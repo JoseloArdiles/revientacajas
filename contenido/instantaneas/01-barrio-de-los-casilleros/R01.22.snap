@@ -26,6 +26,15 @@ input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.22-la-prop
           ]
         }
       ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Hago la cuenta\nSobran 15\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

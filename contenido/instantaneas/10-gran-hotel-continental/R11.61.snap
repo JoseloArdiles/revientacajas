@@ -1,0 +1,87 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.61. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.61-los-vecinos-del-segundo-piso.toml
+---
+{
+  "reto": "R11.61",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Piso 2: [\"Vela\", \"Salas\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta percha=or_insert(vec![quien])",
+      "compila": true,
+      "salida": "Piso 2: [\"Vela\", \"Vela\", \"Salas\"]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta percha=or_insert(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `push` found for mutable reference `&mut {integer}` in the current scope",
+          "linea": 7,
+          "columna": 37,
+          "texto": "error[E0599]: no method named `push` found for mutable reference `&mut {integer}` in the current scope\n --> src/main.rs:7:37\n  |\n7 |         pisos.entry(n).or_insert(0).push(quien);\n  |                                     ^^^^ method not found in `&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&mut {integer}`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas percha=or_insert(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `push` found for mutable reference `&mut {integer}` in the current scope",
+          "linea": 7,
+          "columna": 37,
+          "texto": "error[E0599]: no method named `push` found for mutable reference `&mut {integer}` in the current scope\n --> src/main.rs:7:37\n  |\n7 |         pisos.entry(n).or_insert(0).push(quien);\n  |                                     ^^^^ method not found in `&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&mut {integer}`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas percha=or_insert(vec![quien])",
+      "compila": true,
+      "salida": "Piso 2: [\"Vela\", \"Vela\", \"Salas\"]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas percha=or_insert(Vec::new())",
+      "compila": true,
+      "salida": "Piso 2: [\"Vela\", \"Salas\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -21,7 +21,7 @@ estaba en la pantalla se queda, y llega la inspectora Montero con el mensaje.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El fallo está en cómo está escrito el programa o pasa cuando ya está funcionando?" },
     { herramienta = "rayos_x", texto = "Baja línea a línea. ¿Qué ha hecho ya el programa cuando llega a la 3?", lineas = [2, 3] },
-    { herramienta = "chuleta", texto = "Si se va la luz a mitad de una canción, lo que ya ha sonado ha sonado." },
+    { herramienta = "chuleta", texto = "Con `println!(\"Uno\");`, `panic!(\"fuera\");` y `println!(\"Dos\");`, sale `Uno` y ahí se detiene: a `Dos` no llega. Si se va la luz a mitad de una canción, lo que ha sonado ha sonado." },
 ]
 
 [verificacion]

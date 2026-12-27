@@ -1,0 +1,211 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.51-tres-docenas-para-la-guardia.toml
+---
+{
+  "reto": "R08.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "36 huevos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta ficha=Docenas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n4 | fn contar(cesta: Docenas) -> Huevos {\n  |                              ------ expected `Huevos` because of return type\n5 |     Docenas(cesta.0 * 12)\n  |     ^^^^^^^^^^^^^^^^^^^^^ expected `Huevos`, found `Docenas`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Huevos`, found `Docenas`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Huevos` because of return type",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ficha=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find function `u32` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0423]: cannot find function `u32` in this scope\n --> src/main.rs:5:5\n  |\n5 |     u32(cesta.0 * 12)\n  |     ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta numero=cesta",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "cannot multiply `Docenas` by `{integer}`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0369]: cannot multiply `Docenas` by `{integer}`\n --> src/main.rs:5:18\n  |\n5 |     Huevos(cesta * 12)\n  |            ----- ^ -- {integer}\n  |            |\n  |            Docenas\n  |\nnote: an implementation of `Mul<{integer}>` might be missing for `Docenas`\n --> src/main.rs:1:1\n  |\n1 | struct Docenas(u32);\n  | ^^^^^^^^^^^^^^ must implement `Mul<{integer}>`\nnote: the trait `Mul` must be implemented\n --> <biblioteca estándar de Rust>/core/src/ops/arith.rs:322:0",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "Docenas",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "{integer}",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "an implementation of `Mul<{integer}>` might be missing for `Docenas`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "must implement `Mul<{integer}>`",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "the trait `Mul` must be implemented"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta numero=cesta.1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `Docenas`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0609]: no field `1` on type `Docenas`\n --> src/main.rs:5:18\n  |\n5 |     Huevos(cesta.1 * 12)\n  |                  ^ unknown field\n  |\n  = note: available field is: `0`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "available field is: `0`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta numero=cesta.u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `u32` on type `Docenas`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0609]: no field `u32` on type `Docenas`\n --> src/main.rs:5:18\n  |\n5 |     Huevos(cesta.u32 * 12)\n  |                  ^^^ unknown field\n  |\n  = note: available field is: `0`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "available field is: `0`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta numero=3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `cesta`",
+          "linea": 4,
+          "columna": 11,
+          "texto": "warning: unused variable: `cesta`\n --> src/main.rs:4:11\n  |\n4 | fn contar(cesta: Docenas) -> Huevos {\n  |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_cesta`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "field `0` is never read",
+          "linea": 1,
+          "columna": 16,
+          "texto": "warning: field `0` is never read\n --> src/main.rs:1:16\n  |\n1 | struct Docenas(u32);\n  |        ------- ^^^\n  |        |\n  |        field in this struct\n  |\n  = help: consider removing this field\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "field in this struct",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing this field"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "36 huevos\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

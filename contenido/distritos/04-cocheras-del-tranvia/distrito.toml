@@ -1,10 +1,10 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 4 de la Línea 1 (canon c.1): `if` y los bucles. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y la caja
-# del distrito.
+# Parada 4 de la Línea 1 (canon c.1): `if` y los bucles. Una hucha de cuatro ruedas, dos cajas fuertes de cinco, una blindada
+# opcional de seis y la caja del distrito.
 #
-# Catorce ranuras de tres variantes para diez llaves. C04.3, C04.4, C04.5, C04.8, C04.9 y C04.10 salen una vez; las demás
-# tienen dos ranuras, la segunda de más nivel. Salir de dos bucles a la vez cierra la primera caja fuerte en N3, y
-# la segunda termina recorriendo una lista y con el juego de adivinar, por piezas.
+# En las obligatorias, catorce ranuras de tres variantes para diez llaves. C04.3, C04.4, C04.5, C04.8, C04.9 y C04.10 salen
+# una vez; las demás tienen dos ranuras, la segunda de más nivel. Salir de dos bucles a la vez cierra la primera caja
+# fuerte en N3, y la segunda termina recorriendo una lista y con el juego de adivinar, por piezas.
 #
 # Se escribe un programa con red en dos variantes de `circular` (R04.37 y R04.39), antes de la caja del distrito.
 #
@@ -19,6 +19,7 @@ conceptos = [
     "C04.1", "C04.2", "C04.3", "C04.4", "C04.5", "C04.6", "C04.7", "C04.8", "C04.9", "C04.10",
 ]
 plan = "plan.md"
+etapa_relacionada = "etapa03_alarma"
 desbloqueo = { tras = ["03-calle-de-los-oficios"] }
 pestillo = "La palanca de freno"
 insignia = "la_palanca_de_freno"
@@ -59,6 +60,22 @@ ranuras = [
     { concepto = "C04.2", nivel = "N2", variantes = ["R04.32", "R04.33", "R04.34"] },
     { concepto = "C04.7", nivel = "N3", variantes = ["R04.52", "R04.37", "R04.38"] },
     { concepto = "C04.10", nivel = "N3", variantes = ["R04.39", "R04.40", "R04.41"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Buscar en una fila, el orden de las ramas, y qué entregan y dónde acaban un `if`, un `loop`, un
+# `while` y un `continue` cuando van juntos.
+[[cajas]]
+id = "recaudacion"
+nombre = "La caja de la recaudación"
+aspecto = "caja_blindada"
+clase = "blindada"
+ranuras = [
+    { concepto = "C04.7", nivel = "N2", variantes = ["R04.53", "R04.54"] },
+    { concepto = "C04.1", nivel = "N2", variantes = ["R04.55", "R04.56"] },
+    { concepto = "C04.3", nivel = "N3", variantes = ["R04.57", "R04.58"] },
+    { concepto = "C04.4", nivel = "N3", variantes = ["R04.59", "R04.60"] },
+    { concepto = "C04.5", nivel = "N3", variantes = ["R04.61", "R04.62"] },
+    { concepto = "C04.8", nivel = "N3", variantes = ["R04.63", "R04.64"] },
 ]
 
 [caja_del_distrito]

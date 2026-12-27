@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.52"
+tipo = "predecir_salida"
+titulo = "El nombre más largo"
+nivel = "N2"
+conceptos = ["C06.1", "C04.7"]
+estado = "borrador"
+enunciado = "Hay tres planos y se busca el nombre más largo. `largo` empieza mirando `faro`, y puede acabar mirando otro. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let faro = String::from("faro");
+    let molino = String::from("molino");
+    let muelle = String::from("muelle");
+    let mut largo = &faro;
+    for nombre in [&molino, &muelle] {
+        if nombre.len() > largo.len() {
+            largo = nombre;
+        }
+    }
+    println!("{largo} y {faro}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`largo` no guarda letras, sino un pase, y `largo = nombre` lo cambia por otro. En la primera vuelta, `molino` mide 6 y `faro`, 4: la
+flecha pasa a `molino`. En la segunda, `muelle` también mide 6, y `6 > 6` es `false`: con un empate, no cambia nada. En `faro` no
+ha escrito nadie, y sigue como estaba.
+"""
+guion = "G06-el-nombre-mas-largo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "`largo` guarda un pase. Cuando se le da otro, ¿qué cambia: la flecha o las letras que miraba?" },
+    { herramienta = "rayos_x", texto = "Cuenta las letras de cada nombre y haz la comparación de la línea 7 en cada vuelta. Fíjate bien en el signo.", lineas = [5, 6, 7, 8], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Con números: tras `let mut r = &a;` y `r = &b;`, con `r` se lee lo que vale `b`, y `a` vale lo mismo que antes." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+molino y faro
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+molino y molino
+'''
+malentendido = "cambiar-el-pase-cambia-lo-prestado"
+feedback = "Has dado con el más largo. Pero `largo = nombre` mueve la flecha y no escribe nada en `faro`. Para cambiar sus letras haría falta un `&mut`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+muelle y faro
+'''
+malentendido = "menor-que-incluye-el-igual"
+feedback = "`muelle` y `molino` miden 6 los dos, y `6 > 6` es `false`: con un empate se queda el que ya estaba. Con `>=` sí saldría `muelle`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+faro y faro
+'''
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "El `for` no tiene un `largo` propio: usa el de la línea 5, que lleva `mut`. En la primera vuelta ya deja de mirar `faro`."

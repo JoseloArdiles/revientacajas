@@ -30,7 +30,22 @@ Con 3 horas no se entra en el primer `if`. `base` vale 60, que es más de 50, as
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada llamada se usa una sola salida. Hay que seguir las líneas hasta dar con la primera que se cumple." },
     { herramienta = "rayos_x", texto = "Pon un 3 donde ponga `horas` y calcula `base`. ¿Es más de 50?", lineas = [2, 5, 6] },
-    { herramienta = "chuleta", texto = "Con 1 hora, `base` sería 20: no es 0 ni pasa de 50, y la función acabaría en la línea 9 con 25." },
+    { herramienta = "chuleta", texto = "Un caso parecido, que sale por otro sitio:", codigo = '''
+fn propina(cuenta: u32) -> u32 {
+    let parte = cuenta / 10;
+    if parte > 5 {
+        return 5;
+    }
+    // Con 30, `parte` es 3: sale aquí.
+    parte
+}
+
+fn main() {
+    println!("Son {}", propina(30));
+}
+''', salida = '''
+Son 3
+''' },
 ]
 
 [verificacion]

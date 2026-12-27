@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.57"
+tipo = "senalar"
+titulo = "Sala, pasillo y título"
+nivel = "N3"
+conceptos = ["C06.5", "C05.6"]
+estado = "borrador"
+enunciado = "`copiar` recibe tres pases y a cada uno le pone un `*` delante. El Escribano no deja pasar una de estas líneas:"
+codigo = '''
+fn copiar(sala: &u32, letra: &char, nombre: &String) {
+    let numero = *sala;
+    let pasillo = *letra;
+    let titulo = *nombre;
+    println!("{numero}{pasillo}: {titulo}");
+}
+
+fn main() {
+    let sala = 4;
+    let letra = 'B';
+    let nombre = String::from("foso");
+    copiar(&sala, &letra, &nombre);
+    println!("Queda: {nombre}");
+}
+'''
+libro = "4.2"
+explicacion = """
+El `*` sigue la flecha, y `let` se queda con lo que hay al final. Un `u32` y un `char` se fotocopian solos, así que las líneas 2 y 3
+valen. Un `String`, no: habría que llevarse su llave, y con un pase de visita la llave no se toca. Artículo E0507. Para tener otro
+texto igual hay que pedirlo: `nombre.clone()`. Y para imprimirlo bastaba con `nombre`.
+"""
+guion = "G06-sala-pasillo-y-titulo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `*` lleva hasta lo que hay al final del pase. ¿Cuál de esas tres cosas no se puede guardar sin quitársela a alguien?" },
+    { herramienta = "rayos_x", texto = "Mira en la firma de qué tipo es lo que hay detrás de cada `&`, y recuerda qué tipos se copian solos.", lineas = [1, 2, 3, 4], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `p` es un `&bool`, `let x = *p;` compila. Si es un `&Vec<u32>`, no: una lista tampoco se copia sola." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0507", linea = 4 }]
+
+[senalar]
+pregunta = "Toca la línea que no compila."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Se copia solo lo que ocupa poco, y un texto puede ser muy largo", malentendido = "se-copia-lo-pequeno" },
+    { texto = "Un `String` no se copia solo, y la llave es de otro", correcta = true },
+    { texto = "El `*` va en la llamada, delante del nombre del dueño", malentendido = "el-asterisco-va-en-el-dueno" },
+]

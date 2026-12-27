@@ -17,6 +17,15 @@ input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.27-el-paquete-
       "ejecuciones_nativas_iguales": 3
     },
     {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Taza en la mesa\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
       "nombre": "orden libre 4←5,5←4",
       "compila": true,
       "salida": "Cobrado: 30 monedas\nSale hacia la zona 8\nfalse\ntrue\n",

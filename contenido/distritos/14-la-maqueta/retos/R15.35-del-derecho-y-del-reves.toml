@@ -31,7 +31,7 @@ aciertan las dos versiones. Sin la línea 13, la prueba seguiría verde con la c
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué clave contestarían cosas distintas la función buena y la chapuza?" },
     { herramienta = "rayos_x", texto = "Haz de chapuza: en cada una, tapa las cifras de en medio y contesta.", lineas = [12, 13, 14] },
-    { herramienta = "chuleta", texto = "Una versión que solo mire la primera letra confunde «mesa» con «mapa», y no «mesa» con «silla»." },
+    { herramienta = "chuleta", texto = "Una chapuza que solo compare `a[0] == b[0]` confunde `[4, 1]` con `[4, 7]`: dice que son iguales. Con `[4, 1]` y `[9, 1]`, acierta." },
 ]
 
 [verificacion]

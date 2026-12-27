@@ -56,7 +56,7 @@ feedback = "Es verdad que no crecen, porque falta `mut`. Pero un `String` guarda
 [[opcion_multiple.opciones]]
 texto = "Dos: la de `faro` y la de `clave`"
 correcta = true
-al_acertar = "Eso es: una por cada `String`, y las dos llaves en la bandeja."
+al_acertar = "Una por cada `String`, y las dos llaves en la bandeja."
 
 [porque]
 razones = [

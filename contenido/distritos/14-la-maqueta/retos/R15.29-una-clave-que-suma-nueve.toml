@@ -27,7 +27,7 @@ Desde la calle solo se llama a `abre`, que lleva [[pub|`pub`]]. Que ella use por
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué funciones de la biblioteca nombra la prueba? ¿Y cuáles usa la biblioteca por su cuenta?" },
     { herramienta = "rayos_x", texto = "Haz la cuenta de cada clave: la primera cifra más la segunda. Y mira si hay un `!` delante.", lineas = [5, 10] },
-    { herramienta = "chuleta", texto = "En la ventanilla atienden a cualquiera. Lo que se haga en la trastienda para atenderte no necesita letrero." },
+    { herramienta = "chuleta", texto = "En la ventanilla atienden a cualquiera: `pub fn pedir() { cocinar() }`. `fn cocinar()` está en la trastienda, y para atenderte no necesita letrero." },
 ]
 
 [verificacion]

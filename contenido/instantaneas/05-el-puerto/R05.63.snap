@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.63. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.63-nudos-en-la-maroma.toml
+---
+{
+  "reto": "R05.63",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "1: o-o\n2: o-o-o\n3: o-o-o-o\nSuelto: o\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

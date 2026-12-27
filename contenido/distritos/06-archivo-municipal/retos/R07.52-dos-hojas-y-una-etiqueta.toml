@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.52"
+tipo = "opcion_multiple"
+titulo = "Dos hojas y una etiqueta"
+nivel = "N3"
+conceptos = ["C07.2", "C04.3"]
+estado = "borrador"
+enunciado = "`rotular` da una etiqueta para cada hoja, y el programa imprime las dos. ¿De dónde salen las letras de cada una?"
+codigo = '''
+fn rotular(hoja: &str) -> &str {
+    if hoja.len() < 4 {
+        "sin datos"
+    } else {
+        &hoja[..4]
+    }
+}
+
+fn main() {
+    let a = String::from("Fuga en el faro");
+    let b = String::from("ya");
+    println!("{}", rotular(&a));
+    println!("{}", rotular(&b));
+}
+'''
+libro = "4.3"
+explicacion = """
+Un `&str` solo dice que hay unas letras en algún sitio, y las dos ramas entregan uno. En la primera llamada son las cuatro primeras de
+la taquilla de `a`: `Fuga`. `b` mide 2, así que la función entrega `"sin datos"`, que está pintado en la pared del programa. Nadie ha
+copiado nada, y a quien recibe la etiqueta le da igual de dónde venga.
+"""
+guion = "G07-dos-hojas-y-una-etiqueta"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `&str` mira unas letras que ya están en algún sitio. ¿En qué dos sitios puede haber letras?" },
+    { herramienta = "rayos_x", texto = "Mide `a` y `b`, y mira por qué rama va cada una. Después, fíjate en lo que entrega esa rama.", lineas = [2, 3, 5, 10, 11], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Con `let r = if frio { \"nieve\" } else { &nota[..3] };`, si `frio` es `true`, a `nota` ni se la mira." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Fuga
+sin datos
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Las dos, de la pared: son de tipo `&str`"
+malentendido = "todo-str-es-un-rotulo"
+feedback = "Un literal es un `&str`, pero un recorte también. `Fuga` no está escrito en ningún rótulo: son letras de la taquilla de `a`."
+
+[[opcion_multiple.opciones]]
+texto = "Las dos, de una taquilla nueva que llena `rotular`"
+malentendido = "el-recorte-copia"
+feedback = "Para llenar una taquilla haría falta un `String::from` o un `.clone()`, y en `rotular` no hay ninguno. Solo entrega pases."
+
+[[opcion_multiple.opciones]]
+texto = "La primera, de la taquilla de `a`; la segunda, de la pared"
+correcta = true
+al_acertar = "La hoja larga se recorta. La corta, no: en su lugar sale un literal, que está en la pared."
+
+[[opcion_multiple.opciones]]
+texto = "De ninguna parte: las dos ramas no son del mismo tipo"
+malentendido = "un-recorte-es-otro-tipo"
+feedback = "Si no lo fueran, no compilaría. Pero un literal y un recorte son los dos `&str`: el mismo tipo, y el que promete la firma."
+
+[porque]
+razones = [
+    { texto = "Un `&str` lleva dentro sus letras, y por eso sale de la función", malentendido = "el-recorte-copia" },
+    { texto = "Un `&str` mira letras de otro sitio, y no dice de cuál", correcta = true },
+    { texto = "Un `&str` siempre mira letras escritas en el programa", malentendido = "todo-str-es-un-rotulo" },
+]

@@ -48,7 +48,7 @@ feedback = "Ahora es `precio` el que se queda sin tipo. Da igual cuál lo diga p
 [[opcion_multiple.opciones]]
 texto = "`fn coste(metros: u32, precio: u32) -> u32 {`"
 correcta = true
-al_acertar = "Eso es: cada ventanilla, con su nombre y su tipo."
+al_acertar = "Cada ventanilla, con su nombre y su tipo."
 
 [[opcion_multiple.opciones]]
 texto = "`fn coste(metros, precio) -> u32 {`"

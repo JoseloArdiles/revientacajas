@@ -50,7 +50,7 @@ feedback = "Uno es de visita y el otro, de obra: si coincidieran, chocarían. Pe
 [[opcion_multiple.opciones]]
 texto = "El de `jefe` y el de `palanca`"
 correcta = true
-al_acertar = "Eso es: al Jefe le queda una mirada, y la obra se pide antes."
+al_acertar = "Al Jefe le queda una mirada, y la obra se pide antes."
 
 [porque]
 razones = [

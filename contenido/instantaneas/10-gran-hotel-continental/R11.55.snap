@@ -1,0 +1,397 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.55-un-plato-que-no-esta-en-la-carta.toml
+---
+{
+  "reto": "R11.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Mesa 0: té\nMesa 1: no hay 3\nMesa 2: sopa\nMesa 3: aún nada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta carta=if *n <= platos.len(), nadie=if *n <= platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `if`",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error: expected identifier, found keyword `if`\n  --> src/main.rs:10:13\n   |\n10 |             if *n <= platos.len() => {\n   |             ^^ expected identifier, found keyword",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n <= platos.len(), nadie=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 10,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:10:13\n   |\n 9 |             Some(n) => println!(\"Mesa {mesa}: no hay {n}\"),\n   |             ------- matches all the relevant values\n10 |             Some(0) => {\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 5,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:5:15\n   |\n 5 |         match pedidos.get(mesa) {\n   |               ^^^^^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<&usize>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<&usize>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n12 ~             },\n13 +             None => todo!()\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<&usize>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<&usize>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n <= platos.len(), nadie=if *n < platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `if`",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error: expected identifier, found keyword `if`\n  --> src/main.rs:10:13\n   |\n10 |             if *n < platos.len() => {\n   |             ^^ expected identifier, found keyword",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n <= platos.len(), nadie=None",
+      "compila": true,
+      "salida": "Mesa 0: té\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 3 but the index is 3",
+        "linea": 7,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "paleta carta=Some(0), nadie=if *n <= platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `Some`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `Some`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) Some(0) => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=Some(0), nadie=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `Some`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `Some`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) Some(0) => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=Some(0), nadie=if *n < platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `Some`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `Some`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) Some(0) => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=Some(0), nadie=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `Some`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `Some`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) Some(0) => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n < platos.len(), nadie=if *n <= platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `if`",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error: expected identifier, found keyword `if`\n  --> src/main.rs:10:13\n   |\n10 |             if *n <= platos.len() => {\n   |             ^^ expected identifier, found keyword",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n < platos.len(), nadie=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 10,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:10:13\n   |\n 9 |             Some(n) => println!(\"Mesa {mesa}: no hay {n}\"),\n   |             ------- matches all the relevant values\n10 |             Some(0) => {\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 5,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:5:15\n   |\n 5 |         match pedidos.get(mesa) {\n   |               ^^^^^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<&usize>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<&usize>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n12 ~             },\n13 +             None => todo!()\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<&usize>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<&usize>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=if *n < platos.len(), nadie=if *n < platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `if`",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error: expected identifier, found keyword `if`\n  --> src/main.rs:10:13\n   |\n10 |             if *n < platos.len() => {\n   |             ^^ expected identifier, found keyword",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=None, nadie=if *n <= platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `None`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `None`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) None => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=None, nadie=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `None`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `None`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) None => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=None, nadie=if *n < platos.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `None`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `None`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) None => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta carta=None, nadie=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `=>`, `if`, or `|`, found `None`",
+          "linea": 6,
+          "columna": 21,
+          "texto": "error: expected one of `=>`, `if`, or `|`, found `None`\n --> src/main.rs:6:21\n  |\n6 |             Some(n) None => {\n  |                     ^^^^ expected one of `=>`, `if`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `=>`, `if`, or `|`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

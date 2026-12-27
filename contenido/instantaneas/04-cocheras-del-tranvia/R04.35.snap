@@ -15,6 +15,15 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.35-un-tranvia-
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "1-1\nPiso 1 mirado\n2-1\nPiso 2 mirado\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

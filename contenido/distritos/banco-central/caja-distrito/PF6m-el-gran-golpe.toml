@@ -15,7 +15,7 @@ el secreto y el intento, así que no hay nada que recordar entre una y otra.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué llega en cada línea, y qué tiene que salir? Todo lo de en medio ya está escrito." },
     { herramienta = "rayos_x", texto = "`main` lee y escribe. `responder` convierte una línea en una fila de pistas, o en un motivo.", lineas = [6, 17] },
-    { herramienta = "chuleta", texto = "Un intérprete: oye una frase, la traduce y la dice. No se inventa nada y no se guarda nada." },
+    { herramienta = "chuleta", texto = "Un intérprete: oye `hola`, llama a `traducir(\"hola\")` y dice lo que le devuelve, `Ok` o `Err`. No guarda nada." },
 ]
 
 [[archivo]]

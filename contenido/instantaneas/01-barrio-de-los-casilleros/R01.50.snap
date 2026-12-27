@@ -1,0 +1,275 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.50-se-cuenta-dentro-se-lee-fuera.toml
+---
+{
+  "reto": "R01.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Total: 36\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta crear=let total = 0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `total`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `total`\n --> src/main.rs:5:9\n  |\n2 |     let total = 0;\n  |         ----- first assignment to `total`\n...\n5 |         total = parte * 3;\n  |         ^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut total = 0;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `total`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `total` is never read",
+          "linea": 2,
+          "columna": 17,
+          "texto": "warning: value assigned to `total` is never read\n --> src/main.rs:2:17\n  |\n2 |     let total = 0;\n  |                 ^ this value is reassigned later and never used\n...\n5 |         total = parte * 3;\n  |         ----------------- `total` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`total` is overwritten here before the previous value is read",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta crear=total",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:2:5\n  |\n2 |     total;\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:5:9\n  |\n5 |         total = parte * 3;\n  |         ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |         let total = parte * 3;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 7,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:7:23\n  |\n7 |     println!(\"Total: {total}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta crear=var total",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:2:5\n  |\n2 |     var total;\n  |     ^^^\n  |\nhelp: write `let` instead of `var` to introduce a new variable\n  |\n2 -     var total;\n2 +     let total;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "write `let` instead of `var` to introduce a new variable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas crear=let total = 0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `total`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `total`\n --> src/main.rs:5:9\n  |\n2 |     let total = 0;\n  |         ----- first assignment to `total`\n...\n5 |         total = parte * 3;\n  |         ^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut total = 0;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `total`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `total` is never read",
+          "linea": 2,
+          "columna": 17,
+          "texto": "warning: value assigned to `total` is never read\n --> src/main.rs:2:17\n  |\n2 |     let total = 0;\n  |                 ^ this value is reassigned later and never used\n...\n5 |         total = parte * 3;\n  |         ----------------- `total` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`total` is overwritten here before the previous value is read",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas crear=total",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:2:5\n  |\n2 |     total;\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:5:9\n  |\n5 |         total = parte * 3;\n  |         ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |         let total = parte * 3;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `total` in this scope",
+          "linea": 7,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:7:23\n  |\n7 |     println!(\"Total: {total}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas crear=var total",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:2:5\n  |\n2 |     var total;\n  |     ^^^\n  |\nhelp: write `let` instead of `var` to introduce a new variable\n  |\n2 -     var total;\n2 +     let total;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "write `let` instead of `var` to introduce a new variable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas crear=let total",
+      "compila": true,
+      "salida": "Total: 36\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

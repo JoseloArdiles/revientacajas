@@ -1,0 +1,156 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R07.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.50-una-funcion-que-no-se-toca.toml
+---
+{
+  "reto": "R07.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     apuntar(\"torre\");\n  |     ------- ^^^^^^^ expected `&String`, found `&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected reference `&String`\n             found reference `&'static str`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn apuntar(lugar: &String) {\n  |    ^^^^^^^ --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta llamada=&\"torre\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     apuntar(&\"torre\");\n  |     ------- ^^^^^^^^ expected `&String`, found `&&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected reference `&String`\n             found reference `&&'static str`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn apuntar(lugar: &String) {\n  |    ^^^^^^^ --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta llamada=String::from(\"torre\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     apuntar(String::from(\"torre\"));\n  |     ------- ^^^^^^^^^^^^^^^^^^^^^ expected `&String`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn apuntar(lugar: &String) {\n  |    ^^^^^^^ --------------\nhelp: consider borrowing here\n  |\n8 |     apuntar(&String::from(\"torre\"));\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta llamada=&String::from(\"torre\")",
+      "compila": true,
+      "salida": "Apuntado: mapas\nApuntado: torre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta llamada=\"torre\".clone()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     apuntar(\"torre\".clone());\n  |     ------- ^^^^^^^^^^^^^^^ expected `&String`, found `&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected reference `&String`\n             found reference `&str`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn apuntar(lugar: &String) {\n  |    ^^^^^^^ --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

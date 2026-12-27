@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.45"
+tipo = "predecir_salida"
+titulo = "La bolsa roja y la verde"
+nivel = "N3"
+conceptos = ["C01.5", "C01.3"]
+estado = "borrador"
+enunciado = "Las dos bolsas empiezan igual, y a las dos se les aplican los mismos números. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut roja = 20;
+    let mut verde = 20;
+    roja -= 4 + 1;
+    verde = verde - 4 + 1;
+    println!("{roja} {verde}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Con `-=`, primero se hace **toda** la cuenta de la derecha, 4 + 1, y ese 5 se resta de una vez: 20 - 5 son 15. En la línea
+5 no hay ningún `-=`: la cuenta va de izquierda a derecha, 20 - 4 son 16, y 16 + 1 son 17. Para que dijera lo mismo
+haría falta un paréntesis: `verde - (4 + 1)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las dos líneas calcula algo antes de tocar la bolsa. ¿Cuál?" },
+    { herramienta = "rayos_x", texto = "En la línea 4, mira todo lo que queda a la derecha del `-=`. En la 5, ve de izquierda a derecha.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Si `velas` vale 10, `velas -= 3 * 2;` deja `velas` en 4: primero se multiplica y después se resta el 6." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+15 17
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+17 17
+'''
+malentendido = "el-compuesto-sin-parentesis"
+feedback = "La verde está bien. En la roja has puesto `roja - 4 + 1`, pero `-=` espera a que la derecha esté terminada: resta el 5 entero."
+
+[[predecir_salida.conocidas]]
+salida = '''
+15 15
+'''
+malentendido = "el-compuesto-sin-parentesis"
+feedback = "La roja está bien. En la verde, el `-` solo quita el 4. Después viene un `+ 1`, y ese suma."
+
+[[predecir_salida.conocidas]]
+salida = '''
+5 17
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "La cuenta de la derecha da 5, y la verde está bien. Pero `-=` no guarda ese 5: se lo quita a los 20 que había."

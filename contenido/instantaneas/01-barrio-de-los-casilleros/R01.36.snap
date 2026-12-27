@@ -15,6 +15,15 @@ input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.36-hasta-d
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Luz: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

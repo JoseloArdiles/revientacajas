@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.59"
+tipo = "opcion_multiple"
+titulo = "Tinta roja para los sellos"
+nivel = "N3"
+conceptos = ["C08.5", "C08.4"]
+estado = "borrador"
+enunciado = "Hay un sello de tinta roja en la mesa 3. El programa no compila, y hay que tocar lo menos posible. ¿Encima de cuáles de los tres `struct` hace falta escribir `#[derive(Debug)]`?"
+codigo = '''
+struct Mesa {
+    numero: u32,
+}
+
+struct Tinta(char);
+
+struct Sello {
+    tinta: Tinta,
+    usos: u32,
+}
+
+fn main() {
+    let mesa = Mesa { numero: 3 };
+    let sello = Sello {
+        tinta: Tinta('R'),
+        usos: 40,
+    };
+    println!("En la mesa {:?}", mesa.numero);
+    println!("{sello:?}");
+}
+'''
+libro = "5.2"
+explicacion = """
+El Escribano solo nombra `Sello`, artículo E0277, porque es lo que se le pide en la línea 19. Pero al arreglarlo saldría otra vez, ahora
+por `Tinta`: para enseñar un sello hay que enseñar todo lo que lleva. De la mesa se pide un campo, y un `u32` ya sabe enseñarse, también
+con `{:?}`. No cuenta cuántas fichas hay, sino qué tiene que escribir cada `println!`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se le pide a cada `println!`: una ficha entera o un campo? Y si es una ficha, ¿qué lleva dentro?" },
+    { herramienta = "rayos_x", texto = "Empieza por lo que se imprime y ve hacia arriba, hasta el tipo de cada cosa que tiene que salir.", lineas = [8, 9, 18, 19] },
+    { herramienta = "chuleta", texto = "Si `Maleta` lleva un `Candado` y se imprime `{maleta:?}`, hacen falta dos `#[derive(Debug)]`. Si solo se imprime `maleta.kilos`, que es un `u32`, ninguno." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 19 }]
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "Encima de `Mesa`"
+malentendido = "un-campo-pide-derive"
+feedback = "Con ella no se imprime ninguna mesa: solo su número. Y los números, los textos y los `bool` ya saben enseñarse con `{:?}`."
+
+[[opcion_multiple.opciones]]
+texto = "Encima de `Tinta`"
+correcta = true
+al_acertar = "Va dentro del sello, y también hay que escribirla."
+
+[[opcion_multiple.opciones]]
+texto = "Encima de `Sello`"
+correcta = true
+al_acertar = "Es la ficha que se pide entera."
+
+[porque]
+razones = [
+    { texto = "Lo necesita todo `struct` del que se imprima algo", malentendido = "un-campo-pide-derive" },
+    { texto = "Lo necesita lo que se pide entero, y cada ficha que lleve", correcta = true },
+    { texto = "Basta con el de fuera: lo de dentro sale con él", malentendido = "derivar-llega-adentro" },
+]

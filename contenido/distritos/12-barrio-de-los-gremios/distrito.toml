@@ -6,6 +6,8 @@
 # en cada caja fuerte. La hucha va de los moldes y de lo que se les puede pedir; las insignias, de definir un *trait*, demostrarlo
 # y aprovechar lo que ya viene hecho; los maestros, de las dos cosas a la vez: quién puede entrar por cada puerta.
 #
+# Y una blindada opcional, con seis ruedas propias y dos mezcladas: los huecos y las insignias, donde más engañan.
+#
 # `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "12-barrio-de-los-gremios"
 parada = 12
@@ -57,6 +59,23 @@ ranuras = [
     { concepto = "C13.7", nivel = "N2", variantes = ["R13.4", "R13.29", "R13.30"] },
     { concepto = "C13.3", nivel = "N3", variantes = ["R13.31", "R13.32", "R13.33"] },
     { concepto = "C13.8", nivel = "N3", variantes = ["R13.34", "R13.35", "R13.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de contar huecos (cuántos hay, a qué tipo se ajusta cada uno y cuántas copias salen) y de saber
+# qué insignia hace cada cosa: dos métodos con el mismo nombre, dos `impl` en una firma y lo que falta en un `derive`.
+[[cajas]]
+id = "arca"
+nombre = "El arca de las tres llaves"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C13.1", nivel = "N2", variantes = ["R13.50", "R13.51"] },
+    { concepto = "C13.9", nivel = "N2", variantes = ["R13.52", "R13.53"] },
+    { concepto = "C13.2", nivel = "N3", variantes = ["R13.54", "R13.55"] },
+    { concepto = "C13.5", nivel = "N3", variantes = ["R13.56", "R13.57"] },
+    { concepto = "C13.6", nivel = "N3", variantes = ["R13.58", "R13.59"] },
+    { concepto = "C13.7", nivel = "N3", variantes = ["R13.60", "R13.61"] },
 ]
 
 [caja_del_distrito]

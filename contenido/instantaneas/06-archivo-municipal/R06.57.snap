@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.57. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.57-sala-pasillo-y-titulo.toml
+---
+{
+  "reto": "R06.57",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0507",
+          "mensaje": "cannot move out of `*nombre` which is behind a shared reference",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0507]: cannot move out of `*nombre` which is behind a shared reference\n --> src/main.rs:4:18\n  |\n4 |     let titulo = *nombre;\n  |                  ^^^^^^^ move occurs because `*nombre` has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider removing the dereference here\n  |\n4 -     let titulo = *nombre;\n4 +     let titulo = nombre;\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 -     let titulo = *nombre;\n4 +     let titulo = nombre.clone();\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move occurs because `*nombre` has type `String`, which does not implement the `Copy` trait",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the dereference here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

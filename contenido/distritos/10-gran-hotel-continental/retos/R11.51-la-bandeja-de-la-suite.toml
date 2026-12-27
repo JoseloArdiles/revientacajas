@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.51"
+tipo = "encontrar_bug"
+titulo = "La bandeja de la suite"
+nivel = "N2"
+conceptos = ["C11.1", "C04.7"]
+estado = "borrador"
+enunciado = "A la suite tienen que subir un té, una sopa y un flan, en ese orden, y en la bandeja solo llega el flan. Toca la línea culpable y elige el arreglo:"
+codigo = '''
+fn main() {
+    let mut bandeja = vec!["té"];
+    for plato in ["sopa", "flan"] {
+        bandeja[0] = plato;
+    }
+    println!("{bandeja:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+`bandeja[0] = plato` no añade nada: cambia lo que hay en el hueco 0. La sopa quita el té, y el flan quita la sopa. Para que quepa algo más
+hace falta otro hueco, y ese lo pone [[push|`push`]], siempre al final. Por eso salen en el orden en que llegan.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La bandeja empieza con una cosa y acaba con una cosa. ¿Quién tendría que darle más huecos?" },
+    { herramienta = "rayos_x", texto = "Mira cómo está la bandeja al acabar cada vuelta. ¿Qué ha sido del té?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Si `pisos` es `[3]`, `pisos[0] = 8;` deja `[8]`. Con dos huecos, `pisos[1] = 8;` cambiaría el segundo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+["flan"]
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+["té", "sopa", "flan"]
+'''
+lineas_culpables = [4]
+modo_arreglo = "elegir"
+arreglos = [{ linea = 4, texto = "        bandeja.push(plato);" }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "        bandeja[1] = plato;"
+malentendido = "asignar-hace-de-push"
+feedback = "El té se salvaría, pero todavía no hay ningún hueco 1. Los corchetes no lo crean: llega la inspectora."
+resultado = "panico"
+panico = { linea = 4, mensaje = "index out of bounds: the len is 1 but the index is 1" }
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "        bandeja.insert(0, plato);"
+malentendido = "en-un-vec-se-guarda-con-insert"
+feedback = "El `insert` de un `Vec` pide el hueco, y aparta a los demás para dejar sitio. Llegan los tres, pero al revés."
+resultado = "compila"
+salida = '''
+["flan", "sopa", "té"]
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "un-vec-lleno-no-crece"
+feedback = "Nace con un solo hueco, sí. Pero un `Vec` puede crecer: lo que falta es que alguien se lo pida."

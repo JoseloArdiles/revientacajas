@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.61. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.61-un-anillo-con-sello.toml
+---
+{
+  "reto": "R13.61",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of partially moved value: `uno`",
+          "linea": 16,
+          "columna": 20,
+          "texto": "error[E0382]: borrow of partially moved value: `uno`\n  --> src/main.rs:16:20\n   |\n14 |     let visto = uno.sello;\n   |                 --------- value partially moved here\n15 |     println!(\"Sello: {}\", visto.0);\n16 |     println!(\"{}\", uno == otro);\n   |                    ^^^ value borrowed here after partial move\n   |\n   = note: partial move occurs because `uno.sello` has type `Sello`, which does not implement the `Copy` trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after partial move",
+              "linea": 16
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value partially moved here",
+              "linea": 14
+            },
+            {
+              "clase": "Nota",
+              "original": "partial move occurs because `uno.sello` has type `Sello`, which does not implement the `Copy` trait"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

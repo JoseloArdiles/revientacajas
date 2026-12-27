@@ -4,7 +4,8 @@
 #
 # Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
 # en cada caja fuerte. La hucha va de llenar, buscar y recorrer; Recepción, de medir y pegar texto, y de leer un estante sin
-# llevarse un susto; Dirección, de contar con un guardarropa y de quién se queda lo que se guarda.
+# llevarse un susto; Dirección, de contar con un guardarropa y de quién se queda lo que se guarda. Y al final, si se quiere, una
+# blindada de seis ruedas.
 #
 # `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "10-gran-hotel-continental"
@@ -57,6 +58,23 @@ ranuras = [
     { concepto = "C11.7", nivel = "N2", variantes = ["R11.7", "R11.30", "R11.31"] },
     { concepto = "C11.5", nivel = "N3", variantes = ["R11.5", "R11.32", "R11.33"] },
     { concepto = "C11.10", nivel = "N3", variantes = ["R11.34", "R11.35", "R11.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de los límites: el hueco que hay detrás del último, la percha que ya estaba y con qué se
+# empieza una cuenta.
+[[cajas]]
+id = "suite"
+nombre = "La caja de la Suite Real"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C11.1", nivel = "N2", variantes = ["R11.50", "R11.51"] },
+    { concepto = "C11.9", nivel = "N2", variantes = ["R11.52", "R11.53"] },
+    { concepto = "C11.2", nivel = "N3", variantes = ["R11.54", "R11.55"] },
+    { concepto = "C11.3", nivel = "N3", variantes = ["R11.56", "R11.57"] },
+    { concepto = "C11.7", nivel = "N3", variantes = ["R11.58", "R11.59"] },
+    { concepto = "C11.8", nivel = "N3", variantes = ["R11.60", "R11.61"] },
 ]
 
 [caja_del_distrito]

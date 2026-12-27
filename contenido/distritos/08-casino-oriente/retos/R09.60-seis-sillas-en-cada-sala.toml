@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.60"
+tipo = "predecir_salida"
+titulo = "Seis sillas en cada sala"
+nivel = "N3"
+conceptos = ["C09.10", "C09.6", "C09.7"]
+estado = "borrador"
+enunciado = "Las salas pequeñas del casino tienen 6 sillas, y algunas noches no se abren todas. ¿Qué imprime este programa?"
+codigo = '''
+enum Sala {
+    Cerrada,
+    Con(u32),
+}
+
+impl Sala {
+    fn libres(self) -> Option<u32> {
+        match self {
+            Self::Cerrada => None,
+            Self::Con(gente) => Some(6 - gente),
+        }
+    }
+}
+
+fn main() {
+    let salas = [Sala::Con(6), Sala::Cerrada, Sala::Con(2)];
+    for sala in salas {
+        if let Some(sillas) = sala.libres() {
+            println!("Libres: {sillas}");
+        }
+    }
+}
+'''
+libro = "6.3"
+explicacion = """
+El método contesta según la posición de cada sala. La llena entrega `Some(0)`: hay un número dentro, y es un 0. La cerrada entrega `None`:
+no hay ningún número. A `if let Some(sillas)` le da igual cuánto sea; solo mira si hay algo. Por eso el 0 se imprime, y de la sala cerrada no
+se dice nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una sala llena y una sala cerrada, ¿entregan lo mismo?" },
+    { herramienta = "rayos_x", texto = "Apunta lo que entrega `libres` con cada sala del array, entero. Después, pásalo por el `if let`.", lineas = [9, 10, 16, 18] },
+    { herramienta = "chuleta", texto = "`if let Some(n) = Some(0) { println!(\"Hay {n}\"); }` escribe `Hay 0`. Con un `None` no escribe nada." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Libres: 0
+Libres: 4
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Libres: 4
+'''
+malentendido = "none-es-cero"
+feedback = "Falta la sala llena. Entrega `Some(0)`, y eso no es un apartado vacío: dentro hay un número, el 0."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Libres: 0
+Libres: 0
+Libres: 4
+'''
+malentendido = "none-es-cero"
+feedback = "La sala cerrada no tiene 0 sillas libres: entrega `None`, y con un `None` no se entra en las llaves."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Libres: 0
+Libres: 6
+Libres: 4
+'''
+malentendido = "el-metodo-no-mira-la-aguja"
+feedback = "La cuenta de `6 - gente` solo se hace con las salas abiertas. En la posición `Cerrada`, el método entrega otra cosa."

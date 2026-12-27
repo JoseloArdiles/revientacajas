@@ -31,7 +31,8 @@ pistas = [
 fn main() {
     let mut caja = vec![1, 2];
     let primero = &mut caja;
-    primero.push(3); // el primero acaba aquí
+    // El primero acaba aquí.
+    primero.push(3);
     let segundo = &mut caja;
     segundo.push(4);
     println!("{caja:?}");

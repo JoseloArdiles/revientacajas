@@ -3,7 +3,8 @@
 #
 # Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
 # en cada caja fuerte. La hucha va de leer y corregir una ficha; el armario, de lo que se mueve al pasarla de mano y de cómo
-# enseñarla; el depósito, de quién la consulta, quién la corrige y quién se la lleva.
+# enseñarla; el depósito, de quién la consulta, quién la corrige y quién se la lleva. La blindada, opcional, lleva seis ruedas propias
+# y dos mezcladas, y no enseña nada nuevo.
 #
 # `publicado = false` hasta que se juegue.
 id = "07-la-jefatura"
@@ -58,6 +59,22 @@ ranuras = [
     { concepto = "C08.6", nivel = "N2", variantes = ["R08.4", "R08.8", "R08.30"] },
     { concepto = "C08.7", nivel = "N3", variantes = ["R08.31", "R08.32", "R08.33"] },
     { concepto = "C08.6", nivel = "N3", variantes = ["R08.34", "R08.35", "R08.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de fichas a medio rellenar, fichas dentro de otras y métodos que cambian más de lo que parece.
+[[cajas]]
+id = "comisario"
+nombre = "La caja del comisario"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.4", nivel = "N2", variantes = ["R08.50", "R08.51"] },
+    { concepto = "C08.8", nivel = "N2", variantes = ["R08.52", "R08.53"] },
+    { concepto = "C08.1", nivel = "N3", variantes = ["R08.54", "R08.55"] },
+    { concepto = "C08.2", nivel = "N3", variantes = ["R08.56", "R08.57"] },
+    { concepto = "C08.5", nivel = "N3", variantes = ["R08.58", "R08.59"] },
+    { concepto = "C08.6", nivel = "N3", variantes = ["R08.60", "R08.61"] },
 ]
 
 [caja_del_distrito]

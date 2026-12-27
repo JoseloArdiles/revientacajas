@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.55"
+tipo = "opcion_multiple"
+titulo = "Las invitaciones de la gala"
+nivel = "N3"
+conceptos = ["C09.3", "C04.6", "C02.1"]
+estado = "borrador"
+enunciado = "Las invitaciones de la gala van numeradas con un `u8`, y cada número lleva a un sitio. ¿Cuál se queda sin rampa?"
+codigo = '''
+fn sentar(invitacion: u8) {
+    match invitacion {
+        0..50 => println!("Palcos"),
+        50..150 => println!("Salón"),
+        150..255 => println!("Terraza"),
+    }
+}
+
+fn main() {
+    sentar(50);
+    sentar(200);
+}
+'''
+libro = "6.2"
+explicacion = """
+Sin el `=`, un rango se queda en el número anterior: `0..50` acaba en el 49, y el 50 lo recoge la rampa siguiente. Con la última no hay siguiente.
+`150..255` llega al 254, y en un `u8` cabe también el 255: artículo E0004, aunque en `main` nadie lo use. Se arregla con
+`150..=255`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué número acaba un rango que no lleva `=`? ¿Y cuál es el último que cabe en un `u8`?" },
+    { herramienta = "rayos_x", texto = "Apunta el último número que recoge cada rampa. Después, mira si lo que falta lo recoge otra.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `match n { 0..3 => 'a', 3..6 => 'b', _ => 'c' }`, el 3 entrega `b`, y el 6, `c`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0004", linea = 2 }]
+avisos = ["non_contiguous_range_endpoints"]
+
+[opcion_multiple]
+varias = false
+orden_fijo = true
+
+[[opcion_multiple.opciones]]
+texto = "El 150"
+malentendido = "el-rango-se-salta-el-primero"
+feedback = "En `50..150` no entra, es verdad. Pero la rampa de debajo empieza justo en él, y ahí sí cabe."
+
+[[opcion_multiple.opciones]]
+texto = "El 255"
+correcta = true
+al_acertar = "El último rango se queda en el 254, y debajo no hay otra rampa."
+
+[[opcion_multiple.opciones]]
+texto = "El 256"
+malentendido = "el-tope-es-256"
+feedback = "Ese número no llega nunca: un `u8` empieza en el 0 y acaba en el 255. El Escribano solo mira los que pueden venir."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguno: están todos"
+malentendido = "el-rango-incluye-el-final"
+feedback = "Casi: del 0 al 254 están todos. Para que entrara también el último, el rango tendría que llevar `..=`."
+
+[porque]
+razones = [
+    { texto = "En un `u8` hay 256 números, y el último es el 256", malentendido = "el-tope-es-256" },
+    { texto = "Un rango sin `=` no recoge el número en el que acaba", correcta = true },
+    { texto = "Solo se miran los números que se usan en `main`", malentendido = "el-match-se-mira-al-ejecutar" },
+]

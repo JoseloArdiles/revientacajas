@@ -35,7 +35,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Se compila y, si todo está en regla, se ejecuta"
 correcta = true
-al_acertar = "Eso es: primero se revisa y se traduce; después se pone en marcha."
+al_acertar = "Primero se revisa y se traduce; después se pone en marcha."
 
 [[opcion_multiple.opciones]]
 texto = "Se ejecuta el texto tal como lo has escrito"

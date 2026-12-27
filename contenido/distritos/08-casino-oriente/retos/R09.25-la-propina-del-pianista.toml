@@ -5,6 +5,7 @@ titulo = "La propina del pianista"
 nivel = "N2"
 conceptos = ["C09.6", "C09.3"]
 estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
 enunciado = "El pianista cobra 50 por noche y, si hay propina, se le suma. Tiene que salir `58` y, debajo, `50`, pero no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 fn cobrar(propina: Option<u32>) -> u32 {

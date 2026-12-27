@@ -20,7 +20,18 @@ no sabe por dónde empieza el programa: artículo E0601.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe el ordenador por dónde tiene que empezar?" },
     { herramienta = "rayos_x", texto = "Compara la línea 1 con la primera línea de los demás programas que has visto.", lineas = [1] },
-    { herramienta = "chuleta", texto = "Un edificio puede tener muchas salas con el nombre que quieras, pero en el plano la entrada se marca siempre igual." },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn radio() {
+    println!("Buenas noches");
+}
+
+fn main() {
+    // El ordenador entra por aquí.
+    radio();
+}
+''', salida = '''
+Buenas noches
+''' },
 ]
 
 [verificacion]

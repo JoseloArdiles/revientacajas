@@ -21,7 +21,7 @@ error al [[compilar]]; el otro, un error al [[ejecutar]].
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de los dos necesita que el programa ya esté funcionando?" },
     { herramienta = "rayos_x", texto = "En cada opción, pregúntate si ha llegado a verse algo en la pantalla." },
-    { herramienta = "chuleta", texto = "Que falte una comilla se ve leyendo. Que la caja esté vacía solo se sabe al abrirla." },
+    { herramienta = "chuleta", texto = "A `println!(\"Hola);` le falta una comilla, y eso se ve leyendo. Que la caja esté vacía solo se sabe al abrirla." },
 ]
 
 [verificacion]
@@ -37,7 +37,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "El programa imprime dos frases y se detiene de golpe"
 correcta = true
-al_acertar = "Eso es: ya estaba en marcha. Ella llega después."
+al_acertar = "Ya estaba en marcha. Ella llega después."
 
 [[opcion_multiple.opciones]]
 texto = "Falta un `;` entre dos instrucciones"

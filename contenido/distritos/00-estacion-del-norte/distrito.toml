@@ -3,7 +3,7 @@
 # cuatro ruedas y la caja del distrito.
 #
 # Ocho ranuras para nueve llaves: C00.2 no tiene la suya porque es secundaria de C00.3 (plan maestro 2.6). Se
-# pregunta en el plan, con R00.20, y es la secundaria de tres retos de la segunda ranura de la cantina.
+# pregunta en el plan, con R00.20, y es la secundaria de todos los retos de la segunda ranura de la cantina.
 # R00.2 va en la segunda hucha, cuando ya se sabe leer una ficha.
 id = "00-estacion-del-norte"
 parada = 0

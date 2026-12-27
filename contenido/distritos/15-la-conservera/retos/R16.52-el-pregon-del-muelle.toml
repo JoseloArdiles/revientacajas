@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.52"
+tipo = "completar_match"
+titulo = "El pregón del muelle"
+nivel = "N2"
+conceptos = ["C16.6", "C09.6"]
+estado = "borrador"
+enunciado = "En el muelle se canta la cesta que más pesa, y hay noches en las que no llega ninguna. ¿Qué va en cada rampa?"
+codigo = '''
+fn pregonar(cestas: &[u32]) {
+    match cestas.iter().max() {
+        @@hay@@ => println!("La mayor: {kilos} kilos"),
+        @@no_hay@@ => println!("Esta noche no hay cestas"),
+    }
+}
+
+fn main() {
+    pregonar(&[12, 48, 30]);
+    pregonar(&[]);
+}
+'''
+libro = "13.2"
+explicacion = """
+`max` mira todo lo que llega por la cinta transportadora y se queda con lo mayor. Pero puede no llegar nada, y por eso contesta con un [[option|`Option`]]. Si hay cestas,
+`Some(kilos)`. Si no hay, `None`, y no un 0: un 0 sería una cesta que no pesa nada. `find` y `min` contestan igual. `sum` no: sin cestas, da 0.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si no llega ninguna cesta, ¿qué puede contestar `max`? ¿Hay alguna que sea la mayor?" },
+    { herramienta = "rayos_x", texto = "Esta frase usa un nombre, y alguien tiene que ponérselo a lo que llega.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con `v` vacío, `match v.iter().min() { Some(n) => println!(\"{n}\"), None => println!(\"Nada\") }` escribe `Nada`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+La mayor: 48 kilos
+Esta noche no hay cestas
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Some(0)", "None", "Some(kilos)"]
+brazos = [
+    { id = "hay", aceptadas = ["Some(kilos)"] },
+    { id = "no_hay", aceptadas = ["None"] },
+]
+
+[[completar_match.fichas]]
+texto = "Some(0)"
+malentendido = "none-es-cero"
+feedback = "Sería una cesta que pesa 0 kilos. Cuando no llega ninguna, `max` no da un 0: da el apartado vacío."

@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.57"
+tipo = "predecir_salida"
+titulo = "Tu carta es el tres"
+nivel = "N3"
+conceptos = ["C09.4", "C01.8", "C01.6"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "El crupier saca dos cartas. En la boca de una rampa, el nombre de una constante admite solo su valor: la primera es la del 7. ¿Qué imprime este programa?"
+codigo = '''
+const PREMIO: u32 = 7;
+
+fn main() {
+    let carta = 3;
+    for sale in [9, 7] {
+        match sale {
+            PREMIO => println!("¡Premio!"),
+            carta => println!("Sale un {carta}"),
+        }
+    }
+    println!("La tuya es un {carta}");
+}
+'''
+libro = "19.3"
+explicacion = """
+Dos nombres, y dos maneras de entrar. `PREMIO` es una constante, y esa rampa solo admite el 7. `carta` es una variable, y ahí Rust no mira cuánto
+vale: crea otra que se llama igual y recoge el 9. La nueva solo existe en su rampa, así que fuera sigue el 3. Por eso las constantes van en
+mayúsculas: para distinguirlas al leer.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las dos rampas pide un número exacto. ¿Qué hace la otra con lo que le llega?" },
+    { herramienta = "rayos_x", texto = "Lleva el 9 y el 7 por estas rampas. Y pregúntate cuál de los dos `carta` se lee en cada línea.", lineas = [4, 7, 8, 11] },
+    { herramienta = "chuleta", texto = "Con `let n = 1;`, un `match 5 { n => println!(\"{n}\") }` escribe un 5. Si después se imprime `n`, sale un 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sale un 9
+¡Premio!
+La tuya es un 3
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+¡Premio!
+La tuya es un 3
+'''
+malentendido = "el-patron-compara-con-lo-de-fuera"
+feedback = "El 9 no se compara con tu 3. `carta`, en la boca de la rampa, es un nombre nuevo, y admite cualquier número."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sale un 9
+¡Premio!
+La tuya es un 9
+'''
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Las dos primeras líneas están bien. Pero el `carta` de la rampa es otro, y desaparece con ella: al tuyo no lo ha tocado nadie."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sale un 3
+¡Premio!
+La tuya es un 3
+'''
+malentendido = "manda-el-primero"
+feedback = "Has visto que por esa rampa baja el 9. Pero dentro de ella `carta` es el nuevo, y vale lo que ha llegado."

@@ -47,7 +47,7 @@ feedback = "`&nota` es un `&String`, y la firma dice `&str`. Parece que no encaj
 [[opcion_multiple.opciones]]
 texto = "`medir(nota)`"
 correcta = true
-al_acertar = "Eso es: sin el `&`, se entrega la llave y no un pase."
+al_acertar = "Sin el `&`, se entrega la llave y no un pase."
 
 [[opcion_multiple.opciones]]
 texto = "`medir(&nota[..2])`"

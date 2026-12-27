@@ -44,7 +44,7 @@ feedback = "Suena sensato: redondear y no bajar de cero. Pero `as` no es sensato
 [[opcion_multiple.opciones]]
 texto = "`2 255`"
 correcta = true
-al_acertar = "Eso es: corta el 2.9 y le da la vuelta al -1."
+al_acertar = "Corta el 2.9 y le da la vuelta al -1."
 
 [[opcion_multiple.opciones]]
 texto = "`3 255`"

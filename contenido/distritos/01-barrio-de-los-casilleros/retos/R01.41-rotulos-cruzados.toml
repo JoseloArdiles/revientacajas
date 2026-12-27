@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.41"
+tipo = "predecir_salida"
+titulo = "Rótulos cruzados"
+nivel = "N2"
+conceptos = ["C01.2", "C01.1"]
+estado = "borrador"
+enunciado = "Hay nombres con llaves, nombres sin llaves y dos huecos pegados. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let llave = 7;
+    let caja = 3;
+    println!("llave {caja}, caja {llave}");
+    println!("{caja}{llave} y caja");
+}
+'''
+libro = "3.1"
+explicacion = """
+Rust no lee la frase: solo cambia cada `{nombre}` por su valor, en el sitio exacto donde está. Por eso el primer cartel
+dice que la llave es 3, aunque la variable `llave` valga 7. Con dos huecos pegados, los valores salen pegados: ni se suman
+ni aparece un espacio. Y sin las llaves, `caja` es una palabra más.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cambia Rust dentro de un texto, y qué deja tal como está?" },
+    { herramienta = "rayos_x", texto = "Ve símbolo a símbolo. Solo lo que está entre `{` y `}` se cambia por un número.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Si `piso` vale 2, `\"piso {piso}{piso}\"` imprime `piso 22`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+llave 3, caja 7
+37 y caja
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+llave 7, caja 3
+37 y caja
+'''
+malentendido = "imprime-en-otro-orden"
+feedback = "Es lo que dirían los carteles si estuvieran bien puestos. Pero Rust no empareja palabras con variables: detrás de `llave` pone lo que vale `caja`, porque eso pide el hueco."
+
+[[predecir_salida.conocidas]]
+salida = '''
+llave 3, caja 7
+10 y caja
+'''
+malentendido = "los-huecos-pegados-se-suman"
+feedback = "El primer cartel está perfecto. En el segundo no hay ningún `+`: los dos valores se escriben uno detrás de otro, el 3 y luego el 7."
+
+[[predecir_salida.conocidas]]
+salida = '''
+llave 3, caja 7
+3 7 y caja
+'''
+malentendido = "println-anade-espacios"
+feedback = "Los valores y su orden son esos. Lo que no hay es un espacio entre `{caja}` y `{llave}`, y `println!` solo imprime los que tú escribes."
+
+[[predecir_salida.conocidas]]
+salida = '''
+llave 3, caja 7
+37 y 3
+'''
+malentendido = "el-nombre-solo-ya-vale"
+feedback = "Casi todo está bien. La última palabra, `caja`, no lleva llaves: es texto y se imprime tal cual."

@@ -25,7 +25,7 @@ roja. A `assert!` se le da una sola cosa, un `bool`: con él habría que escribi
 pistas = [
     { herramienta = "estetoscopio", texto = "¿La prueba quiere que las dos casillas sean la misma o que no lo sean?" },
     { herramienta = "rayos_x", texto = "El nombre de la prueba lo dice. Y mira cuántos valores hay entre los paréntesis.", lineas = [6, 7] },
-    { herramienta = "chuleta", texto = "La *n* de `assert_ne!` es la de *not*: «no iguales»." },
+    { herramienta = "chuleta", texto = "Para comprobar que dos llaves son la misma: `assert_eq!(llave(1), llave(7));`. Delante, lo que se pide; entre los paréntesis, los dos valores." },
 ]
 
 [verificacion]

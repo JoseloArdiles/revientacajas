@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.59. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.59-tinta-roja-para-los-sellos.toml
+---
+{
+  "reto": "R08.59",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Sello` doesn't implement `Debug`",
+          "linea": 19,
+          "columna": 15,
+          "texto": "error[E0277]: `Sello` doesn't implement `Debug`\n  --> src/main.rs:19:15\n   |\n19 |     println!(\"{sello:?}\");\n   |               ^^^^^^^^^ `Sello` cannot be formatted using `{:?}` because it doesn't implement `Debug`\n   |\nhelp: the trait `Debug` is not implemented for `Sello`\n  --> src/main.rs:7:1\n   |\n 7 | struct Sello {\n   | ^^^^^^^^^^^^\n   = note: add `#[derive(Debug)]` to `Sello` or manually `impl Debug for Sello`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Sello` cannot be formatted using `{:?}` because it doesn't implement `Debug`",
+              "linea": 19
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Debug` is not implemented for `Sello`"
+            },
+            {
+              "clase": "Nota",
+              "original": "add `#[derive(Debug)]` to `Sello` or manually `impl Debug for Sello`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

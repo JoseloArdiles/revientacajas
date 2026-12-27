@@ -38,7 +38,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Una vez, al cerrar la `}` de la línea 5"
 correcta = true
-al_acertar = "Eso es: una llave, un dueño, una sola liberación."
+al_acertar = "Una llave, un dueño, una sola liberación."
 
 [[opcion_multiple.opciones]]
 texto = "Dos veces: una por `botin` y otra por `maleta`"

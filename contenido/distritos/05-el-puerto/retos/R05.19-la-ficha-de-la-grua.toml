@@ -16,7 +16,7 @@ antes de entregar.
 pistas = [
     { herramienta = "estetoscopio", texto = "Separa dos momentos: cuándo se entrega la llave y cuándo se echa de menos." },
     { herramienta = "rayos_x", texto = "El número de cada línea está a la izquierda de su código. La marca va justo debajo, y su frase, al lado." },
-    { herramienta = "chuleta", texto = "«Moved» es «se ha movido», «borrowed» es «se presta», y «after move», «después de haberlo movido»." },
+    { herramienta = "chuleta", texto = "Si bajo `7 | let b = a;` pone `value moved here`, se ha movido en la 7. «Borrowed» es «se presta», y «after move», «después de haberlo movido»." },
 ]
 
 [leer_ficha]

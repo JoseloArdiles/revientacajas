@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.51"
+tipo = "compila"
+titulo = "Tres letreros y un marco"
+nivel = "N2"
+conceptos = ["C07.3", "C07.1"]
+estado = "borrador"
+enunciado = "`cartel` escribe tres letreros con ayuda de `marco`. ¿Compila este programa?"
+codigo = '''
+fn marco(texto: &str) {
+    println!("| {texto} |");
+}
+
+fn cartel(titulo: &str, nota: &String) {
+    marco(titulo);
+    marco(nota);
+    marco(&nota[..5]);
+}
+
+fn main() {
+    let aviso = String::from("cinco salas");
+    cartel("Visitas", &aviso);
+}
+'''
+libro = "4.3"
+explicacion = """
+`marco` pide un `&str`, y le valen los tres. `titulo` ya lo es: se da tal cual, sin otro `&` delante. `nota` es un `&String`, y Rust lo
+convierte solo. Y el recorte de un texto es justo un `&str`. El único `&` que hace falta es el del recorte, porque ahí se pide un pase
+nuevo, a un trozo.
+"""
+guion = "G07-tres-letreros-y-un-marco"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada llamada, la misma pregunta: ¿de qué tipo es lo que se entrega? ¿Se puede mirar como un `&str`?" },
+    { herramienta = "rayos_x", texto = "En la línea 5 está escrito de qué tipo son `titulo` y `nota`. Los dos llegan ya prestados.", lineas = [1, 5, 6, 7, 8], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con listas pasa igual: si `v` es un `&Vec<u32>` y `sumar` pide un `&[u32]`, valen `sumar(v)` y `sumar(&v[1..])`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+| Visitas |
+| cinco salas |
+| cinco |
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En `marco(titulo)` falta un `&` delante de `titulo`"
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "`titulo` ya es un pase: lo dice la firma de `cartel`. Se da tal cual, y `marco` recibe el `&str` que pide."
+
+[[compila.motivos]]
+texto = "`nota` es un `&String`, y `marco` pide un `&str`"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "Son dos tipos distintos, es verdad. Pero esa conversión la hace Rust solo: un `String` entero se puede mirar como un `&str`."
+
+[[compila.motivos]]
+texto = "Un trozo de `nota` ya no se puede dar a `marco`"
+malentendido = "un-recorte-es-otro-tipo"
+feedback = "Un trozo de un texto es un `&str`, que es lo que pide `marco`. Es la llamada que menos conversión necesita."
+
+[[compila.salidas]]
+salida = '''
+| Visitas |
+| cinco salas |
+| cinco |
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+| Visitas |
+| cinco salas |
+|  salas |
+'''
+malentendido = "el-lado-del-recorte"
+feedback = "Ese sería `&nota[5..]`. Con `[..5]` se empieza por el principio y se para antes de la posición 5."
+
+[[compila.salidas]]
+salida = '''
+| Visitas |
+| cinco salas |
+| cinco  |
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Casi: el espacio está en la posición 5, y el segundo número de un rango no entra. Se queda en `cinco`."

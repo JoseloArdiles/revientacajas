@@ -1,0 +1,94 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.54"
+tipo = "encontrar_bug"
+titulo = "La caja más llena"
+nivel = "N2"
+conceptos = ["C04.7", "C04.2"]
+estado = "borrador"
+personaje = "palanca"
+etiquetas = ["desastre-palanca"]
+enunciado = "El plan del Palanca: mirar tres cajas y llevarse la que tenga más monedas. Ha vuelto con la última, la de 500. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let cajas = [300, 900, 500];
+    let mut mejor = 0;
+    for monedas in cajas {
+        if monedas > 0 {
+            mejor = monedas;
+        }
+    }
+    println!("Me llevo la de {mejor}");
+}
+'''
+libro = "3.5"
+explicacion = """
+`monedas > 0` solo pregunta si la caja tiene algo. Las tres lo cumplen, y cada una le quita el sitio a la anterior. Para quedarse con la
+más llena, cada caja se compara con la mejor vista hasta ese momento, que es justo lo que guarda `mejor`. Como empieza en 0, la primera
+siempre entra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas de las tres cajas cumplen la condición? ¿Y qué le pasa a `mejor` cada vez?" },
+    { herramienta = "rayos_x", texto = "Da las tres vueltas y apunta `mejor` al acabar cada una. ¿Qué habría que preguntar para no perder el 900?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Al buscar el precio más bajo: `if precio < barato { barato = precio; }`. Solo cambia cuando llega uno menor." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Me llevo la de 500
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Me llevo la de 900
+'''
+lineas_culpables = [5]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 5, texto = "        if monedas > mejor {" },
+    { linea = 5, texto = "        if mejor < monedas {", nota = "Es la misma pregunta, leída desde el otro lado." },
+    { linea = 5, texto = "        if monedas >= mejor {", nota = "Funciona. Con dos cajas iguales cambiaría una por otra, y no se gana nada: basta con `>`." },
+    { linea = 5, texto = "        if mejor <= monedas {", nota = "Funciona. Con dos cajas iguales cambiaría una por otra, y no se gana nada: basta con `<`." },
+    { linea = 5, texto = "        if monedas > 500 {", nota = "Con estas tres cajas sale bien, porque solo una pasa de 500. Con otras habría que cambiar el número: comparar con `mejor` vale siempre." },
+    { linea = 5, texto = "        if monedas == 900 {", nota = "Sale bien porque ya se sabe cuál es. Con otras tres cajas no serviría: comparar con `mejor` vale siempre." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "        if mejor > monedas {"
+malentendido = "el-orden-de-la-comparacion"
+feedback = "Comparar con `mejor` es la idea. Pero así se pregunta si la guardada tiene más que la nueva: empieza en 0, no gana a ninguna y nada cambia."
+resultado = "compila"
+salida = '''
+Me llevo la de 0
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "        if monedas < mejor {"
+malentendido = "el-orden-de-la-comparacion"
+feedback = "Comparar con `mejor` es la idea. Pero ese signo busca la que tenga menos, y ninguna caja tiene menos de 0: no se guarda nada."
+resultado = "compila"
+salida = '''
+Me llevo la de 0
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 6
+texto = "            mejor += monedas;"
+malentendido = "el-compuesto-sustituye"
+feedback = "Con `+=` se suma a lo que había: saldría el total de las tres cajas. Guardar ya se guardaba bien; lo que falla es cuándo se llega aquí."
+resultado = "compila"
+salida = '''
+Me llevo la de 1700
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 6
+malentendido = "queda-guardado-el-mayor"
+feedback = "Esta línea guarda la caja nueva en el sitio de la vieja, y así tiene que ser. Lo que falla es cuándo se llega a ella."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 9
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "El mensaje enseña lo que hay en `mejor`, y lo hace bien. Hay que mirar cómo ha llegado ahí el 500."

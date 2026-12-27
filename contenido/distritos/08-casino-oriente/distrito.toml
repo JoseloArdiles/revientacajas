@@ -1,10 +1,10 @@
 #:schema ../../esquema/distrito.schema.json
 # Parada 8 de la Línea 1 (canon c.1): los selectores (`enum`), las rampas (`match`) y el apartado de correos (`Option`).
 #
-# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
-# en cada caja fuerte. La tragaperras va de posiciones, de rampas y de lo que llevan dentro; la ruleta, del apartado que
-# puede estar vacío y de no dejarse ninguna rampa ni ponerlas en mal orden; la banca, de mirar un apartado sin `match`, de los métodos
-# de un selector y de las rampas con portero.
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una, y una blindada opcional con seis. Aparte van las mezcladas de
+# paradas anteriores: una en la hucha y dos en cada una de las demás. La tragaperras va de posiciones, de rampas y de lo que llevan
+# dentro; la ruleta, del apartado que puede estar vacío y de no dejarse ninguna rampa ni ponerlas en mal orden; la banca, de mirar un
+# apartado sin `match`, de los métodos de un selector y de las rampas con portero.
 #
 # `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "08-casino-oriente"
@@ -59,6 +59,23 @@ ranuras = [
     { concepto = "C09.10", nivel = "N2", variantes = ["R09.28", "R09.29", "R09.30"] },
     { concepto = "C09.8", nivel = "N2", variantes = ["R09.7", "R09.31", "R09.32"] },
     { concepto = "C09.9", nivel = "N3", variantes = ["R09.8", "R09.35", "R09.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de casos que parecen el mismo y no lo son: dos posiciones con el mismo nombre, un 0 y
+# un apartado vacío, un nombre nuevo que tapa a otro.
+[[cajas]]
+id = "gerente"
+nombre = "La caja del gerente"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C09.1", nivel = "N2", variantes = ["R09.50", "R09.51"] },
+    { concepto = "C09.7", nivel = "N2", variantes = ["R09.52", "R09.53"] },
+    { concepto = "C09.3", nivel = "N3", variantes = ["R09.54", "R09.55"] },
+    { concepto = "C09.4", nivel = "N3", variantes = ["R09.56", "R09.57"] },
+    { concepto = "C09.8", nivel = "N3", variantes = ["R09.58", "R09.59"] },
+    { concepto = "C09.10", nivel = "N3", variantes = ["R09.60", "R09.61"] },
 ]
 
 [caja_del_distrito]

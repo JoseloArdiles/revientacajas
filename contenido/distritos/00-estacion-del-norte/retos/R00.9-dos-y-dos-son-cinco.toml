@@ -12,6 +12,7 @@ fn main() {
 }
 '''
 libro = "1.2"
+etiquetas = ["rareza"]
 explicacion = """
 Compila. El Escribano revisa que el programa esté **bien escrito**: que tenga su puerta `main`, sus llaves,
 sus comillas y su `;`. Lo que dice un texto entre comillas no lo juzga: es cosa tuya. Un programa puede
@@ -20,7 +21,7 @@ compilar y aun así decir algo que no es verdad.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué revisa el Escribano: cómo está escrito el programa o si lo que cuenta es verdad?" },
     { herramienta = "rayos_x", texto = "Repasa la forma de la línea 2: el `!`, las comillas, los paréntesis y el `;`.", lineas = [2] },
-    { herramienta = "chuleta", texto = "Un programa que imprime «Hoy es domingo» compila cualquier día de la semana." },
+    { herramienta = "chuleta", texto = "`println!(\"Hoy es domingo\");` compila cualquier día de la semana." },
 ]
 
 [verificacion]

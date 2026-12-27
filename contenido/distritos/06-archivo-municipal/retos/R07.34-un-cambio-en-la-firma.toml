@@ -53,7 +53,7 @@ feedback = "Es verdad que reciben un pase, pero no el mismo. Un `&str` es un pas
 [[opcion_multiple.opciones]]
 texto = "En la de `medir`, y en la de `firmar`, no"
 correcta = true
-al_acertar = "Eso es: `medir` mira y `firmar` escribe."
+al_acertar = "`medir` mira y `firmar` escribe."
 
 [[opcion_multiple.opciones]]
 texto = "En ninguna, porque lo que hay en `main` es un `String`"

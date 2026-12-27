@@ -59,7 +59,7 @@ feedback = "Cada una tiene su momento. La del hierro ni siquiera coincide con la
 [[opcion_multiple.opciones]]
 texto = "Hierro, sal y seda"
 correcta = true
-al_acertar = "Eso es: primero la que se fue al bloque, y después las de `main`, del revés."
+al_acertar = "Primero la que se fue al bloque, y después las de `main`, del revés."
 
 [porque]
 razones = [

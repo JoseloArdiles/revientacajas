@@ -16,7 +16,7 @@ pistas = [
     # lint: permitir codex-archivo
     { herramienta = "estetoscopio", texto = "¿Qué sabe el programa antes de abrir el archivo? ¿Y qué puede salir mal después?" },
     { herramienta = "rayos_x", texto = "`main` solo reparte: pide el encargo, lo ejecuta y cuenta lo que falla. El trabajo está en las funciones.", lineas = [53, 60, 23] },
-    { herramienta = "chuleta", texto = "Un recado se da en tres partes: qué buscas, dónde lo buscas y qué se hace si no está el sitio." },
+    { herramienta = "chuleta", texto = "Con `contar ovejas.txt`, `args[1]` es `ovejas.txt`. Si está, sale la cuenta y acaba con un 0; si no, el motivo, y un 1." },
 ]
 
 [[archivo]]

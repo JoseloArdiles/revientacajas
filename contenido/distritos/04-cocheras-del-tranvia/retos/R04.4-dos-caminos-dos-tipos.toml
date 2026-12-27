@@ -29,7 +29,12 @@ pistas = [
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
     let monedas = 40;
-    let precio = if monedas > 30 { 25 } else { 10 };
+    let precio = if monedas > 30 {
+        25
+    } else {
+        // También es un número.
+        10
+    };
     println!("Pagas {precio}");
 }
 ''', salida = '''

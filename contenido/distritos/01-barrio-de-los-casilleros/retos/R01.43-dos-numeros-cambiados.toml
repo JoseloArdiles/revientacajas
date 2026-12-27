@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.43"
+tipo = "ordenar"
+titulo = "Dos números cambiados"
+nivel = "N3"
+conceptos = ["C01.3", "C01.4"]
+estado = "borrador"
+enunciado = "`norte` nace con un 8 y `sur`, con 5 menos. Coloca las líneas para que se cambien los valores e imprima `Norte: 3. Sur: 8.` Sobra una:"
+codigo = '''
+fn main() {
+    let mut norte = 8;
+    let mut sur = norte - 5;
+    let aparte = sur;
+    sur = norte;
+    norte = aparte;
+    println!("Norte: {norte}. Sur: {sur}.");
+}
+'''
+libro = "3.1"
+explicacion = """
+Cada `=` guarda el valor que hay **en ese momento** y borra el anterior. Por eso, antes de escribir en `sur`, su 3 se
+fotocopia en `aparte`. Después `sur` recibe el 8, y `norte` recupera el 3 de la fotocopia. Con `norte = sur;` ya no
+quedaría ningún 3 que copiar: `sur` acaba de cambiar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando guardas un valor en un casillero, ¿qué pasa con el que había? ¿Cuál hay que poner a salvo?" },
+    { herramienta = "rayos_x", texto = "Ninguna línea puede leer un nombre antes de su `let`. Mira qué nombres hay a la derecha de cada `=`." },
+    { herramienta = "chuleta", texto = "Para cambiar el té y el café de taza hace falta una tercera taza: se vacía una en ella, y ya hay sitio." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Norte: 3. Sur: 8.
+'''
+
+[ordenar]
+fijas = [1, 2, 8]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "norte = sur;"
+sustituye = 6
+malentendido = "los-valores-se-intercambian"
+feedback = "Parece la pareja de `sur = norte;`, y suena bien. Pero al llegar aquí `sur` ya guarda un 8: `norte` recibe otro 8, y el 3 solo queda en `aparte`."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+Norte: 8. Sur: 8.
+'''

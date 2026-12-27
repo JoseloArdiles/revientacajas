@@ -34,7 +34,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Solo el programa ya compilado"
 correcta = true
-al_acertar = "Eso es: la traducción ya está hecha y no hay que repetirla."
+al_acertar = "La traducción ya está hecha y no hay que repetirla."
 
 [[opcion_multiple.opciones]]
 texto = "Solo el código, para que lo ejecute"

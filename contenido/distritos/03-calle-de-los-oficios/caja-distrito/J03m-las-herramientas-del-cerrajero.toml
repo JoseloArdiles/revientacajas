@@ -18,7 +18,7 @@ montado, sabes qué devuelven y has escrito una entera. Eso es abrir un taller.
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué entra en cada función y qué sale?" },
     { herramienta = "rayos_x", texto = "Las tres cuentas están en las líneas 2, 6 y 10. Fíjate en cómo acaban.", lineas = [2, 6, 10] },
-    { herramienta = "chuleta", texto = "Si dudas de una función, ponle números pequeños: con 7 monedas y 2 ladrones, ¿qué tiene que entregar?" },
+    { herramienta = "chuleta", texto = "Con números pequeños se ve enseguida: `fn mitad(n: u32) -> u32 { n / 2 }` entrega 3 si le das un 7. El 1 que falta es `7 % 2`." },
 ]
 
 [verificacion]

@@ -15,7 +15,7 @@ moviendo una de las otras tres.
 pistas = [
     { herramienta = "estetoscopio", texto = "Son las dos puntas de la cinta del dueño y el final de la del pase. ¿En qué orden pasan?" },
     { herramienta = "rayos_x", texto = "El número de cada línea está a la izquierda de su código. La marca va justo debajo, y su frase, al lado." },
-    { herramienta = "chuleta", texto = "«Declared» es «se crea»; «dropped», «se va»; «while still borrowed», «cuando aún está prestado», y «later used», «se usa después»." },
+    { herramienta = "chuleta", texto = "Si bajo la `}` de la línea 12 pone `dropped here while still borrowed`, en la 12 se va algo que aún está prestado. «Declared» es «se crea», y «later used», «se usa después»." },
 ]
 
 [leer_ficha]

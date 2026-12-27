@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.48"
+tipo = "opcion_multiple"
+titulo = "La placa del carro"
+nivel = "N3"
+conceptos = ["C02.6", "C02.9"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "En la placa de un carro del mercado hay un `'7'`, y alguien lo convierte en número con `as`. ¿Qué pasa?"
+codigo = '''
+fn main() {
+    let cifra = '7';
+    let numero = cifra as u8;
+    println!("{cifra} {numero}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`'7'` no es un siete: es el [[caracter|carácter]] que se dibuja como un siete. Cada carácter lleva por dentro un código, y eso
+es lo que saca `as u8`. El de `'0'` es 48 y los de las cifras van seguidos, así que el de `'7'` es 55. `cifra` no cambia, y se
+sigue imprimiendo 7. Para hacer cuentas con un 7, escríbelo sin comillas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué número esperarías de `'G' as u8`? Con una cifra entre comillas pasa lo mismo que con una letra." },
+    { herramienta = "rayos_x", texto = "Fíjate en las comillas de la línea 2. ¿Qué guarda `cifra`? ¿Y sigue guardando lo mismo después de la 3?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`'0' as u8` es 48 y `'1' as u8`, 49. Los códigos de las diez cifras van seguidos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+7 55
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `7 55`"
+correcta = true
+al_acertar = "El `'7'` sigue siendo un carácter, y 55 es el código que lleva por dentro."
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `7 7`"
+malentendido = "la-cifra-es-un-numero"
+feedback = "En la pantalla se lee un 7, así que parece lo lógico. Pero `'7'` es un carácter, y `as` no lee la cifra: saca el código que lleva por dentro."
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `55 55`"
+malentendido = "as-cambia-la-variable"
+feedback = "El 55 está bien, pero solo va a `numero`. `as` da un valor nuevo: `cifra` sigue guardando su carácter."
+
+[[opcion_multiple.opciones]]
+texto = "No compila: un `char` no es un número"
+malentendido = "as-solo-entre-numeros"
+feedback = "Con un `char` no se hacen cuentas, es cierto. Pero `as` sabe sacarle un número, porque cada carácter lleva su código."
+
+[porque]
+razones = [
+    { texto = "`'7'` es el número 7, aunque vaya entre comillas", malentendido = "la-cifra-es-un-numero" },
+    { texto = "`as` saca el código del carácter, no la cifra que se lee", correcta = true },
+    { texto = "`as` cambia también la variable de la que sale el valor", malentendido = "as-cambia-la-variable" },
+]

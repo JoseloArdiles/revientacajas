@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.49"
+tipo = "compila"
+titulo = "Una clave delante de otra"
+nivel = "N3"
+conceptos = ["C01.9", "C01.7", "C01.6"]
+estado = "borrador"
+enunciado = "Una etiqueta, dos casilleros y dos carteles. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let clave = 4;
+    {
+        let clave: u32;
+        println!("Dentro: {clave}");
+    }
+    println!("Fuera: {clave}");
+}
+'''
+libro = "3.1"
+explicacion = """
+No compila: la línea 5 lee un casillero vacío, artículo E0381. La 4 ha puesto otro `clave` delante del primero, y desde ahí
+ese nombre es el suyo, **aunque no tenga nada dentro**. Rust no mira detrás a ver si el otro tiene un valor, ni pone un 0
+en su lugar. La línea 7, en cambio, está bien: el de dentro ya no existe y el de fuera guarda su 4.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando dos casilleros llevan la misma etiqueta, ¿cuál se lee? ¿Qué hay dentro de ese?" },
+    { herramienta = "rayos_x", texto = "Entre la línea 3 y la 6, sigue solo el `clave` que nace ahí. ¿En qué línea recibe un valor?", lineas = [3, 4, 5, 6] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let hora = 9;
+    let hora: u32 = hora + 1;
+    println!("{hora}");
+}
+''', salida = '''
+10
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0381", linea = 5 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "No puede haber dos variables llamadas `clave`"
+malentendido = "el-nombre-no-se-repite"
+feedback = "Se puede: la nueva se pone delante de la anterior. El problema es lo que tiene dentro la de delante."
+
+[[compila.motivos]]
+texto = "Un `let` sin `=` ya es un error"
+malentendido = "let-siempre-con-valor"
+feedback = "Ese `let` vale: el casillero puede llenarse más tarde. Lo que no se puede es leerlo antes de que alguien lo llene."
+
+[[compila.motivos]]
+texto = "Se lee el `clave` de dentro, y aún está vacío"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Dentro: 4
+Fuera: 4
+'''
+malentendido = "manda-el-primero"
+feedback = "Tendría lógica usar el que sí tiene un valor. Pero manda el último que se creó, y Rust no mira detrás de él aunque esté vacío."
+
+[[compila.salidas]]
+salida = '''
+Dentro: 0
+Fuera: 4
+'''
+malentendido = "sin-valor-es-cero"
+feedback = "Has visto que el de dentro no guarda el 4, y que fuera se vuelve a ver. Lo que Rust no hace es inventar un 0: si no hay valor, no deja leer."

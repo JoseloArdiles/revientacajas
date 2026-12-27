@@ -28,8 +28,10 @@ pistas = [
 fn main() {
     let mut lista = vec![3, 6, 9];
     let dos = &lista[..2];
-    println!("Dos: {dos:?}"); // último uso
-    lista.clear(); // ya no mira nadie
+    // Último uso.
+    println!("Dos: {dos:?}");
+    // Ya no mira nadie.
+    lista.clear();
     println!("Quedan {}", lista.len());
 }
 ''', salida = '''

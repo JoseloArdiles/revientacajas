@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.50-el-telefono-del-vestibulo.toml
+---
+{
+  "reto": "R09.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 16,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:16:12\n   |\n14 |     let mut mesa = Mesa::Ocupada;\n   |                    ------------- expected due to this value\n15 |     println!(\"{mesa:?}\");\n16 |     mesa = Telefono::Libre;\n   |            ^^^^^^^^^^^^^^^ expected `Mesa`, found `Telefono`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Mesa`, found `Telefono`",
+              "linea": 16
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this value",
+              "linea": 14
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

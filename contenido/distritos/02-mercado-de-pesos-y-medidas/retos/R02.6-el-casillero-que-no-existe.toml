@@ -26,7 +26,8 @@ pistas = [
     { herramienta = "chuleta", texto = "Un caso parecido que termina bien:", codigo = '''
 fn main() {
     let pisos = [1, 2, 3, 4];
-    // Posiciones 0, 1, 2 y 3: la última es len() - 1.
+    // Las posiciones son 0, 1, 2 y 3:
+    // la última es len() - 1.
     let ultimo = pisos.len() - 1;
     println!("{}", pisos[ultimo]);
 }

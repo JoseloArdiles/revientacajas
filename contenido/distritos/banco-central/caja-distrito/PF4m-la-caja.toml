@@ -15,7 +15,7 @@ se apunta. El `secreto` no lleva `pub`: desde fuera de `src/caja.rs` no hay mane
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que recordar una caja entre un intento y el siguiente?" },
     { herramienta = "rayos_x", texto = "Primero se mira si quedan intentos, después se lee el texto, y solo entonces se gasta uno.", lineas = [45, 49, 51] },
-    { herramienta = "chuleta", texto = "Una máquina de billetes: si no quedan, lo dice; si la moneda es falsa, la devuelve y no gasta billete; y si es buena, sale uno." },
+    { herramienta = "chuleta", texto = "Una máquina de billetes: `if quedan == 0` devuelve su `Err`; `leer(moneda)?`, el de una moneda falsa; y solo después, `quedan -= 1;`." },
 ]
 
 [[archivo]]

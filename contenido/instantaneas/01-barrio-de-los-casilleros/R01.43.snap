@@ -1,0 +1,4598 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.43. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.43-dos-numeros-cambiados.toml
+---
+{
+  "reto": "R01.43",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Norte: 3. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa norte = sur;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `aparte`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unused variable: `aparte`\n --> src/main.rs:4:9\n  |\n4 |     let aparte = sur;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_aparte`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "salida": "Norte: 3. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:7:5\n  |\n7 |     sur = norte;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 3. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:7:5\n  |\n7 |     sur = norte;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 3,
+          "columna": 19,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:3:19\n  |\n3 |     let mut sur = norte - 5;\n  |                   ^^^^^^^^^ this value is reassigned later and never used\n4 |     sur = norte;\n  |     ----------- `sur` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sur` is overwritten here before the previous value is read",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4,6←7,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 3,
+          "columna": 19,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:3:19\n  |\n3 |     let mut sur = norte - 5;\n  |                   ^^^^^^^^^ this value is reassigned later and never used\n4 |     sur = norte;\n  |     ----------- `sur` is overwritten here before the previous value is read",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sur` is overwritten here before the previous value is read",
+              "linea": 4
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,6←4,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 3,
+          "columna": 19,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:3:19\n  |\n3 |     let mut sur = norte - 5;\n  |                   ^^^^^^^^^ this value is reassigned later and never used\n4 |     sur = norte;\n  |     ----------- `sur` is overwritten here before the previous value is read",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`sur` is overwritten here before the previous value is read",
+              "linea": 4
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 8.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,6←5,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,7←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `sur` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `sur` is never read\n --> src/main.rs:7:5\n  |\n7 |     sur = norte;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←7,6←4,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `norte` is never read",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: value assigned to `norte` is never read\n --> src/main.rs:7:5\n  |\n7 |     norte = aparte;\n  |     ^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Norte: 8. Sur: 3.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:18\n  |\n3 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:37\n  |\n6 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:37\n  |\n5 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:3:13\n  |\n3 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:37\n  |\n4 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:6:13\n  |\n6 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:5:13\n  |\n5 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:18\n  |\n5 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:5\n  |\n6 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n6 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:3:37\n  |\n3 |     println!(\"Norte: {norte}. Sur: {sur}.\");\n  |                                     ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `aparte` in this scope",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `aparte` in this scope\n --> src/main.rs:4:13\n  |\n4 |     norte = aparte;\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sur = norte;\n  |     ^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n5 |     let sur = norte;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `sur` in this scope",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find value `sur` in this scope\n --> src/main.rs:6:18\n  |\n6 |     let aparte = sur;\n  |                  ^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

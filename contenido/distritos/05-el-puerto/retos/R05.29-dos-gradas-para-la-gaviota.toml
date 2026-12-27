@@ -44,7 +44,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Solo el `barco.clone()` de la línea 8"
 correcta = true
-al_acertar = "Eso es: tiene llave y se vuelve a pedir una línea después."
+al_acertar = "Tiene llave y se vuelve a pedir una línea después."
 
 [[opcion_multiple.opciones]]
 texto = "Los tres: lo que entra en una función se entrega"

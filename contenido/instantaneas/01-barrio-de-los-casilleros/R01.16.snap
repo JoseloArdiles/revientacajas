@@ -15,6 +15,15 @@ input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.16-el-camb
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "4 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

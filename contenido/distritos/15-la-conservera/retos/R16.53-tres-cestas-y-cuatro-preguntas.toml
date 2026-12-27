@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.53"
+tipo = "predecir_salida"
+titulo = "Tres cestas y cuatro preguntas"
+nivel = "N2"
+conceptos = ["C16.6", "C09.6"]
+estado = "borrador"
+enunciado = "Cada número son los kilos de una cesta de mejillones. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let cestas = [60, 80, 95];
+    let alguna = cestas.iter().any(|k| *k > 90);
+    let todas = cestas.iter().all(|k| *k > 90);
+    println!("{alguna} y {todas}");
+    let buena = cestas.iter().find(|k| **k > 70);
+    let enorme = cestas.iter().find(|k| **k > 100);
+    println!("{buena:?} y {enorme:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+`any` y `all` contestan que sí o que no: de 90 kilos pasa una, la de 95, pero no las tres. `find` trae la primera que cumple, y la primera que pasa de 70 es la de 80. De
+100 no pasa ninguna, y lo dice con un `None`. Son cuatro [[consumidor|consumidores]]: piden cestas solo hasta que saben qué contestar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos de las preguntas se contestan con un sí o un no. ¿Con qué se contestan las otras dos?" },
+    { herramienta = "rayos_x", texto = "Ve de cesta en cesta, y para en cuanto sepas la respuesta.", lineas = [3, 4, 6, 7] },
+    { herramienta = "chuleta", texto = "Con `[2, 5, 9]`: `any(|n| *n > 4)` da `true`; `all(|n| *n > 4)`, `false`, y `find(|n| **n > 4)`, `Some(5)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true y false
+Some(80) y None
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+true y false
+Some(95) y None
+'''
+malentendido = "find-da-la-mayor"
+feedback = "La de 95 es la que más pesa, y de eso se ocupa `max`. `find` para en la primera que pasa de 70: la de 80."
+
+[[predecir_salida.conocidas]]
+salida = '''
+false y false
+Some(80) y None
+'''
+malentendido = "any-pide-que-sean-todas"
+feedback = "Lo demás está bien. A `any` le basta con una, y la de 95 pasa de 90. Quien las pide todas es `all`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+true y false
+Some([80, 95]) y None
+'''
+malentendido = "find-da-todas-las-que-cumplen"
+feedback = "Pasan de 70 las dos, es verdad. Pero `find` trae una sola, la primera. Dejar pasar varias es cosa de `filter`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+95 y false
+Some(80) y None
+'''
+malentendido = "any-da-lo-que-encuentra"
+feedback = "Es la de 95 la que cumple, sí. Pero `any` solo contesta que la hay: `true`. Quien la trae es `find`."

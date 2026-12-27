@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.53"
+tipo = "elegir_tipo"
+titulo = "Cinco listas y un molde"
+nivel = "N2"
+conceptos = ["C13.9", "C13.2"]
+estado = "borrador"
+enunciado = "`Vec<T>` es un molde, y en el taller se usa para cinco listas. ¿Qué copia, de las que talla el cerrajero, usa cada una?"
+libro = "10.1"
+explicacion = """
+`Vec` está escrito una sola vez, con un hueco. Al compilar, el cerrajero talla una copia por cada tipo con el que se usa. Aquí hay cinco listas y cuatro
+copias, porque la de las limas y la de las horas guardan enteros, y comparten la suya. No importa cuántas listas haya, ni lo que guarde cada una: es la [[monomorfizacion|monomorfización]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `Vec<T>` tiene un solo hueco. ¿Con qué tipo se rellena en cada fila?" },
+    { herramienta = "rayos_x", texto = "Mira cómo está escrito lo que va entre los corchetes: con punto, con comillas simples, con comillas dobles o sin nada." },
+    { herramienta = "chuleta", texto = "`vec![true, false]` y `vec![2 > 1]` usan la misma copia: `Vec<bool>`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["Vec<i32>", "Vec<f64>", "Vec<char>", "Vec<&str>"]
+
+[[elegir_tipo.filas]]
+dato = "Lo que mide cada lima"
+variable = "limas"
+valor = "vec![20, 25, 30]"
+mejor = "Vec<i32>"
+feedback_general = "Son tres enteros, y un solo hueco: guarde tres números o trescientos, la copia es la de `i32`."
+
+[[elegir_tipo.filas]]
+dato = "Lo que pesa cada martillo"
+variable = "martillos"
+valor = "vec![1.5, 2.0]"
+mejor = "Vec<f64>"
+feedback_general = "Los dos llevan punto, y son `f64`. Que uno sea 2.0 no lo hace entero."
+
+[[elegir_tipo.filas]]
+dato = "La marca de cada pieza"
+variable = "marcas"
+valor = "vec!['R', '7', 'B']"
+mejor = "Vec<char>"
+feedback_general = "Van entre comillas simples, también el 7. Son caracteres sueltos, y la copia es la de `char`."
+
+[[elegir_tipo.filas]]
+dato = "Los encargos de mañana"
+variable = "encargos"
+valor = 'vec!["una verja", "15"]'
+mejor = "Vec<&str>"
+feedback_general = "Las comillas dobles hacen de los dos un texto, aunque uno lleve solo cifras."
+
+[[elegir_tipo.filas]]
+dato = "Las horas de cada turno"
+variable = "horas"
+valor = "vec![8, 6, 8, 7]"
+mejor = "Vec<i32>"
+feedback_general = "Son enteros, como lo que mide cada lima: usa la misma copia. El cerrajero no talla otra por ser otra lista."
+
+[porque]
+razones = [
+    { texto = "Hay una copia por cada lista, y aquí hay cinco", malentendido = "una-copia-por-llamada" },
+    { texto = "Hay una copia por cada valor que se guarda", malentendido = "un-tipo-por-cada-valor" },
+    { texto = "Hay una copia por cada tipo que se guarda", correcta = true },
+]

@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.54"
+tipo = "predecir_salida"
+titulo = "Un parte a dos preguntas"
+nivel = "N3"
+conceptos = ["C08.1", "C03.3"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "Para rellenar un parte hacen falta dos datos, y cada uno se pregunta con una función. ¿Qué imprime este programa?"
+codigo = '''
+struct Parte {
+    hora: u32,
+    sala: u32,
+}
+
+fn preguntar(dato: &str, respuesta: u32) -> u32 {
+    println!("Pregunto la {dato}");
+    respuesta
+}
+
+fn main() {
+    let parte = Parte {
+        sala: preguntar("sala", 4),
+        hora: preguntar("hora", 9),
+    };
+    println!("A las {}, sala {}", parte.hora, parte.sala);
+}
+'''
+libro = "5.1"
+explicacion = """
+Cada valor va a su campo por el nombre, así que la última línea sale bien con cualquier orden. Pero las dos funciones hay que llamarlas, y
+eso sí se hace en un orden: el que se ha escrito al rellenar la ficha, de arriba abajo. El [[struct]] pone antes la hora, y no cuenta: es
+el formulario en blanco. Casi nunca se nota, porque casi nunca hay nada que imprimir por el camino.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Los campos están en dos sitios, y en distinto orden. ¿En cuál de los dos se llama a las funciones?" },
+    { herramienta = "rayos_x", texto = "Sigue el programa desde `main`, línea a línea, y apunta lo que imprime cada llamada.", lineas = [7, 13, 14, 16] },
+    { herramienta = "chuleta", texto = "En `let par = (tirar(\"a\"), tirar(\"b\"));` se tira primero `a`: se hace según se lee." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pregunto la sala
+Pregunto la hora
+A las 9, sala 4
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Pregunto la hora
+Pregunto la sala
+A las 9, sala 4
+'''
+malentendido = "el-formulario-da-el-orden"
+feedback = "Los datos están bien. Pero las preguntas se hacen en el orden de `main`, que empieza por la sala. El del `struct` no cuenta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Pregunto la sala
+Pregunto la hora
+A las 4, sala 9
+'''
+malentendido = "los-campos-van-por-orden"
+feedback = "Las preguntas van así. Pero lo que contesta cada una va a su campo por el nombre: el 4 es la sala, aunque llegue antes."
+
+[[predecir_salida.conocidas]]
+salida = '''
+A las 9, sala 4
+'''
+malentendido = "imprimir-es-devolver"
+feedback = "Eso es lo que queda en la ficha. Pero para rellenarla se ha llamado dos veces a `preguntar`, y su `println!` se hace en cada llamada."

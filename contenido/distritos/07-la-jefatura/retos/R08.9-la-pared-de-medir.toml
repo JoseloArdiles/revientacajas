@@ -49,7 +49,7 @@ feedback = "El formulario sí es el mismo para los dos. Pero se rellena dos vece
 [[opcion_multiple.opciones]]
 texto = "Dos: la de `gato` y la de `zurdo`"
 correcta = true
-al_acertar = "Eso es: un formulario en blanco y dos fichas rellenas."
+al_acertar = "Un formulario en blanco y dos fichas rellenas."
 
 [[opcion_multiple.opciones]]
 texto = "Tres: el `struct` de arriba también es una"

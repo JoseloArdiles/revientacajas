@@ -17,6 +17,7 @@ fn main() {
 }
 '''
 libro = "1.2"
+etiquetas = ["rareza"]
 explicacion = """
 El ordenador no empieza por la primera línea del código: empieza por `main`, esté donde esté. Dentro, lo
 primero es la línea 6: «Todo tranquilo». Después, `avisar();` lo manda a la función de arriba, y entonces
@@ -25,7 +26,7 @@ sale «Viene el revisor».
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por dónde entra el ordenador: por la primera línea o por una función con un nombre especial?" },
     { herramienta = "rayos_x", texto = "Una de estas dos líneas es la puerta del programa. ¿Cuál?", lineas = [1, 5] },
-    { herramienta = "chuleta", texto = "Aunque la cocina salga antes en el plano de una casa, quien llega entra siempre por la puerta de la calle." },
+    { herramienta = "chuleta", texto = "Aunque la cocina salga antes en el plano, se entra por la puerta: con `fn postre()` y `fn sopa()` arriba, y `fn main() { sopa(); postre(); }` debajo, primero sale lo que imprime `sopa`." },
 ]
 
 [verificacion]

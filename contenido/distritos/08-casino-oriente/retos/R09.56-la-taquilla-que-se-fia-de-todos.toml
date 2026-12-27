@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.56"
+tipo = "encontrar_bug"
+titulo = "La taquilla que se fía de cualquiera"
+nivel = "N3"
+conceptos = ["C09.4", "C09.9", "C01.6"]
+estado = "borrador"
+enunciado = "Esta taquilla solo se tendría que abrir con el 14. Tiene que salir `90: nada` y, debajo, `14: se abre`, pero se abre con los dos. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let clave = 14;
+    for intento in [Some(90), Some(14), None] {
+        match intento {
+            Some(clave) => println!("{clave}: se abre"),
+            Some(otra) => println!("{otra}: nada"),
+            None => println!("Nadie prueba"),
+        }
+    }
+    println!("Clave: {clave}");
+}
+'''
+libro = "19.3"
+explicacion = """
+Un nombre en la boca de una rampa no se compara con nada: es una variable nueva, que recoge lo que venga. Este `clave` tapa al de fuera, y por ahí
+entra cualquier número. Para comparar hace falta un portero, una [[guarda]], y que el nombre nuevo sea otro: `Some(n) if n == clave`. El
+Escribano lo avisaba al margen: a la línea 6 no llegaba nadie.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un nombre suelto en un [[patron|patrón]], ¿mira si el valor es igual a algo, o lo recoge sin preguntar?" },
+    { herramienta = "rayos_x", texto = "Suelta el 90 por las rampas, desde arriba. ¿En cuál se queda? ¿Con qué se compara ahí?", lineas = [3, 5, 6] },
+    { herramienta = "chuleta", texto = "Para que solo baje la sala que se busca: `match sala { s if s == buscada => \"Es esta\", _ => \"Otra\" }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+90: se abre
+14: se abre
+Nadie prueba
+Clave: 14
+'''
+avisos = ["unreachable_patterns"]
+
+[encontrar_bug]
+salida_esperada = '''
+90: nada
+14: se abre
+Nadie prueba
+Clave: 14
+'''
+lineas_culpables = [5]
+modo_arreglo = "elegir"
+arreglos = [{ linea = 5, texto = "            Some(n) if n == clave => println!(\"{n}: se abre\")," }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "            Some(clave) if clave == clave => println!(\"{clave}: se abre\"),"
+malentendido = "el-patron-compara-con-lo-de-fuera"
+feedback = "Hay portero, pero los dos `clave` son el nuevo: compara el número consigo mismo y siempre dice que sí."
+resultado = "compila"
+salida = '''
+90: se abre
+14: se abre
+Nadie prueba
+Clave: 14
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "            clave => println!(\"{clave}: se abre\"),"
+malentendido = "un-nombre-suelto-es-el-dato"
+feedback = "Así entra todavía más: el apartado entero, lleve algo o no. Y un `Option` no se imprime con `{}`: artículo E0277."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 5 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 6
+malentendido = "una-variante-un-brazo"
+feedback = "Puede haber dos rampas para `Some`: se prueban por orden. Esta está bien, pero no le llega nadie. ¿Quién se los queda antes?"
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "el-patron-compara-con-lo-de-fuera"
+feedback = "La clave es la que tiene que ser. Lo que falla es que, a la hora de abrir, nadie la mira."

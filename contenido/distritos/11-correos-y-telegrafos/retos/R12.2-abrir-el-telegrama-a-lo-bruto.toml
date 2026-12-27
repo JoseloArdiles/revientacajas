@@ -26,12 +26,12 @@ pistas = [
     { herramienta = "chuleta", texto = "Este mira antes de abrir:", codigo = '''
 fn main() {
     match "9b".parse::<u32>() {
-        Ok(n) => println!("Número {n}"),
-        Err(e) => println!("No es un número: {e}"),
+        Ok(n) => println!("{n}"),
+        Err(e) => println!("{e}"),
     }
 }
 ''', salida = '''
-No es un número: invalid digit found in string
+invalid digit found in string
 ''' },
 ]
 

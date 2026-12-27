@@ -44,7 +44,7 @@ En `sin_nadie` hay un pánico, y es el que se esperaba: verde, como las otras do
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de las tres pruebas acaba en pánico. ¿Lo estaba esperando alguien?" },
     { herramienta = "rayos_x", texto = "Sigue la llamada de `sin_nadie`, y compara el mensaje que encuentra con lo que lleva encima.", lineas = [2, 3, 23, 25] },
-    { herramienta = "chuleta", texto = "`#[should_panic]` le da la vuelta a la luz: si la función no entra en pánico, esa prueba sale roja." },
+    { herramienta = "chuleta", texto = "Otro caso: una prueba que solo llama a `doble(4)`, y la función acaba bien. Con `#[should_panic]` encima, sale `FAILED`: se esperaba un pánico y no ha llegado. Sin él, `ok`." },
 ]
 
 [verificacion]

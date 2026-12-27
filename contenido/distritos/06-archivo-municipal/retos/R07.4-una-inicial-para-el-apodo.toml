@@ -26,9 +26,11 @@ pistas = [
     { herramienta = "rayos_x", texto = "¿Cuántos bytes pide el rango? ¿Cuántos ocupa la primera letra?", lineas = [2, 3], paso_guion = 2 },
     { herramienta = "chuleta", texto = "Un caso parecido que termina bien:", codigo = '''
 fn main() {
-    let caja = "cartón"; // seis letras
+    // Seis letras.
+    let caja = "cartón";
     println!("{} bytes", caja.len());
-    println!("{}", &caja[4..6]); // la ó, entera
+    // La ó, entera.
+    println!("{}", &caja[4..6]);
 }
 ''', salida = '''
 7 bytes

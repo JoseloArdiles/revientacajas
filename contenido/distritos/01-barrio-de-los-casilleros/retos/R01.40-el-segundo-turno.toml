@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.40"
+tipo = "arreglar"
+titulo = "El segundo turno"
+nivel = "N2"
+conceptos = ["C01.1"]
+estado = "borrador"
+enunciado = "El segundo turno necesita una etiqueta que Rust admita. ¿Qué cambio hace que imprima `Se abren 14 cajas`?"
+codigo = '''
+fn main() {
+    let turno = 8;
+    @@crear:let 2turno = 6@@;
+    let total = turno + @@usar:2turno@@;
+    println!("Se abren {total} cajas");
+}
+'''
+libro = "3.1"
+explicacion = """
+Un nombre puede llevar cifras, pero no empezar por una: ahí el Escribano espera un número. `turno_2` cumple todo: empieza
+por una letra, es una sola palabra y sus partes van unidas con `_`. La variable se crea con `let`, y después se la llama
+con el mismo nombre, letra a letra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos preguntas: con qué palabra se crea una variable y qué símbolos caben en su nombre." },
+    { herramienta = "rayos_x", texto = "En cada propuesta, busca dónde acabaría el nombre si el Escribano lo leyera símbolo a símbolo.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Para la segunda llave de la puerta vale `let llave_puerta2 = 5;`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+rustfmt = false
+motivo_formato = "Un nombre empieza por una cifra: rustfmt no puede leerlo."
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Se abren 14 cajas
+'''
+
+[[arreglar.propuestas]]
+zonas = { crear = "let turno-2 = 6", usar = "turno-2" }
+malentendido = "el-guion-une-palabras"
+feedback = "En una lista escrita a mano se entendería. Para Rust, ese guion es una resta: `turno` menos 2. Donde esperaba un nombre encuentra una cuenta."
+
+[[arreglar.propuestas]]
+zonas = { crear = "var turno2 = 6", usar = "turno2" }
+malentendido = "var-crea-variables"
+feedback = "La etiqueta es buena: `turno2` empieza por una letra. Lo que falla es `var`, que en otros lenguajes crea variables. En Rust se crean con `let`."
+
+[[arreglar.propuestas]]
+zonas = { crear = "let turno_2 = 6", usar = "turno_2" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { crear = "let turno 2 = 6", usar = "turno 2" }
+malentendido = "nombres-con-espacios"
+feedback = "Así se diría en voz alta. Pero el espacio acaba la palabra: el Escribano lee `turno`, y detrás se encuentra un 2 que no espera."

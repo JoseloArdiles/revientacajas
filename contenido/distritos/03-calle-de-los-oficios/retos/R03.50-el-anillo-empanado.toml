@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.50"
+tipo = "predecir_salida"
+titulo = "El anillo empañado"
+nivel = "N2"
+conceptos = ["C03.1"]
+estado = "borrador"
+enunciado = "El joyero saca brillo a un anillo. El programa compila, con una nota al margen del Escribano. ¿Qué sale en la pantalla, línea a línea?"
+codigo = '''
+fn frotar() {
+    println!("Frota que frota");
+}
+
+fn main() {
+    frotar;
+    println!("Todavía está empañado");
+    frotar();
+}
+'''
+libro = "3.3"
+explicacion = """
+En la línea 6, `frotar;` nombra la función, pero no la [[llamar|llama]]: le faltan los paréntesis. Rust lo deja pasar, y
+avisa en una nota al margen de que esa línea no hace nada. La única llamada es la de la línea 8. Por eso la frase de la
+función sale una sola vez, y al final.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace falta para que una función trabaje, además de escribir su nombre?" },
+    { herramienta = "rayos_x", texto = "Las líneas 6 y 8 se parecen mucho. Compáralas signo a signo.", lineas = [6, 8] },
+    { herramienta = "chuleta", texto = "Con `fn pesar() { println!(\"Dos gramos\"); }`, cada `pesar();` imprime `Dos gramos` una vez." },
+]
+
+[verificacion]
+resultado = "compila"
+avisos = ["path_statements"]
+salida = '''
+Todavía está empañado
+Frota que frota
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Frota que frota
+Todavía está empañado
+Frota que frota
+'''
+malentendido = "llamar-sin-parentesis"
+feedback = "El nombre de la función sale dos veces en `main`, pero solo una es una llamada: a la línea 6 le faltan los paréntesis. De eso avisa la nota al margen."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Frota que frota
+Todavía está empañado
+'''
+malentendido = "una-llamada-por-funcion"
+feedback = "La función trabaja una sola vez, sí. Pero la llamada es la que lleva paréntesis, la de la línea 8, y va después de la otra frase."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Todavía está empañado
+'''
+malentendido = "solo-se-ejecuta-main"
+feedback = "Bien visto que la línea 6 no hace nada. La 8 sí lleva paréntesis: llama a `frotar`, y lo que imprime una función también se ve."

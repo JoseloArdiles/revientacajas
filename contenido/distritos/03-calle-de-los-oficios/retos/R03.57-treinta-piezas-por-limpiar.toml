@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.57"
+tipo = "opcion_multiple"
+titulo = "Treinta piezas por limpiar"
+nivel = "N3"
+conceptos = ["C03.5", "C03.6"]
+estado = "borrador"
+enunciado = "La última línea de las tres funciones acaba en `;`. ¿Cuál de ellas rechaza el Escribano?"
+codigo = '''
+fn limpiar(piezas: u32) -> u32 {
+    return piezas * 5;
+}
+
+fn escaparate(filas: u32) -> u32 {
+    limpiar(filas * 10);
+}
+
+fn main() {
+    println!("Limpieza: {}", escaparate(3));
+}
+'''
+libro = "3.3"
+explicacion = """
+En `limpiar`, el `;` llega tarde: `return` ya ha entregado el número. `main` no promete nada, y le basta con la caja vacía,
+`()`. `escaparate` sí promete un `u32`: recibe un 150 de `limpiar`, y el `;` lo tira en el último momento. Es el artículo
+E0308. Sin ese `;`, el programa imprime `Limpieza: 150`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `;` al final no siempre molesta. ¿Qué promete cada firma, y qué línea lo entrega?" },
+    { herramienta = "rayos_x", texto = "Dos de las tres firmas llevan flecha. Compara la última línea de esas dos funciones.", lineas = [2, 6] },
+    { herramienta = "chuleta", texto = "`fn uno() -> u32 { 7 }` y `fn otro() -> u32 { return 7; }` entregan un 7. `fn nadie() { println!(\"7\"); }` solo lo imprime." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`limpiar`"
+malentendido = "el-punto-y-coma-anula-el-return"
+feedback = "Ahí el `;` no estropea nada: `return` ya ha entregado el número y la función ha acabado. Con él o sin él, sale lo mismo."
+
+[[opcion_multiple.opciones]]
+texto = "`escaparate`"
+correcta = true
+al_acertar = "Su `;` va detrás de una llamada que vale 150, y tira ese número justo cuando había que entregarlo."
+
+[[opcion_multiple.opciones]]
+texto = "`main`"
+malentendido = "la-caja-vacia-no-es-un-valor"
+feedback = "`main` no lleva flecha: no promete ningún número, y entregar la caja vacía, `()`, es justo lo que le toca."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna de las tres"
+malentendido = "punto-y-coma-devuelve"
+feedback = "Si el `;` final diera igual, compilarían las tres. Pero convierte una cuenta en una sentencia, y hay una firma que se queda sin su número."
+
+[porque]
+razones = [
+    { texto = "Le falta un `return`: sin él, una función no entrega nada", malentendido = "return-es-obligatorio" },
+    { texto = "No guarda con `let` el número que le da la llamada", malentendido = "lo-que-se-devuelve-hay-que-guardarlo" },
+    { texto = "Su firma promete un número, y el `;` tira el que tenía", correcta = true },
+]

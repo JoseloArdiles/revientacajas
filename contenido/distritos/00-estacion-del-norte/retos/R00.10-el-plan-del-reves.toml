@@ -22,7 +22,16 @@ tuyo.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide el orden: el sentido común o el sitio que ocupa cada línea?" },
     { herramienta = "rayos_x", texto = "Pon el dedo en la línea 2 y baja de una en una, sin saltarte ninguna.", lineas = [2, 3, 4] },
-    { herramienta = "chuleta", texto = "Si un programa imprime «Postre» y después «Sopa», en la pantalla sale primero el postre." },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto:", codigo = '''
+fn main() {
+    // Lo que está arriba sale antes.
+    println!("Postre");
+    println!("Sopa");
+}
+''', salida = '''
+Postre
+Sopa
+''' },
 ]
 
 [verificacion]

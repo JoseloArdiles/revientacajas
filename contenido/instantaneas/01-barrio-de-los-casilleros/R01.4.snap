@@ -32,6 +32,15 @@ input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.4-mut-no-c
           ]
         }
       ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "noche\n3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

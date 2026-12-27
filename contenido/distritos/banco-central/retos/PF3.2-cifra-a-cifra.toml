@@ -68,7 +68,7 @@ bucle, cuando ya se sabe cuántas hay. [[ok-or|`ok_or`]] pone el motivo, y [[int
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo se sabe si una cifra se repite: antes o después de guardarla?" },
     { herramienta = "rayos_x", texto = "Cada `return` y cada llave están en su sitio. Lee qué motivo lleva cada `return`, y busca su pregunta.", lineas = [31, 36] },
-    { herramienta = "chuleta", texto = "En un guardarropa: mirar si el número ya está dado, y después apuntarlo. Al revés, el número siempre estaría dado." },
+    { herramienta = "chuleta", texto = "En un guardarropa, `dados.contains(&17)` se pregunta antes de `dados.push(17);`. Al revés, el 17 siempre estaría dado." },
 ]
 
 [verificacion]

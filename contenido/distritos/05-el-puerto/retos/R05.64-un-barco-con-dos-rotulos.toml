@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.64"
+tipo = "compila"
+titulo = "Un barco con dos rótulos"
+nivel = "N3"
+conceptos = ["C05.2", "C05.5"]
+estado = "borrador"
+enunciado = "Hay que pintar el nombre del barco en la proa y en la popa. ¿Compila este programa?"
+codigo = '''
+fn pintar(mut rotulo: String) {
+    rotulo.push_str(" II");
+    println!("En la proa: {rotulo}");
+}
+
+fn main() {
+    let barco = "Marina";
+    let carga = String::from("canela");
+    let popa = barco;
+    pintar(String::from(barco));
+    let bodega = carga;
+    println!("En la popa: {popa}");
+    println!("Carga: {bodega}, barco: {barco}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`barco` se pide tres veces, y ninguna lo gasta. Es un `&str`, que solo mira unas letras del programa: `popa` se queda mirando las
+mismas, y `String::from` las copia en una taquilla para `pintar`. Ahí se añade el «II», y `barco` sigue igual. `carga` sí tiene
+llave, y la entrega en la línea 11, pero después solo se pide `bodega`. Compila.
+"""
+guion = "G05-un-barco-con-dos-rotulos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Mira cómo nace cada texto. ¿Cuál tiene una llave que entregar y cuál no?" },
+    { herramienta = "rayos_x", texto = "Las líneas 9 y 11 se escriben igual. En cada una, ¿se entrega algo? ¿Se vuelve a pedir después?", lineas = [9, 10, 11], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Tras `let a = \"sal\";` y `let b = a;`, se pueden usar las dos. Con `let a = String::from(\"sal\");`, solo `b`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+En la proa: Marina II
+En la popa: Marina
+Carga: canela, barco: Marina
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`barco` entregó su llave a `popa`"
+malentendido = "string-y-str-iguales"
+feedback = "Con un `String` pasaría justo eso. Pero `barco` es un texto entre comillas, un `&str`: mira unas letras del programa y no tiene llave. Ahora `popa` mira las mismas."
+
+[[compila.motivos]]
+texto = "`String::from` se quedó con las letras de `barco`"
+malentendido = "el-literal-tiene-llave"
+feedback = "Se queda con una copia. Las letras de `barco` vienen escritas en el programa y no se van a ningún sitio: por eso la última línea todavía las lee."
+
+[[compila.motivos]]
+texto = "`carga` entregó su llave y se pide otra vez"
+malentendido = "el-dueno-es-quien-lo-creo"
+feedback = "La entregó, sí: a `bodega`. Pero después nadie pide `carga`. La última línea lee `bodega`, que es quien tiene la llave ahora."
+
+[[compila.salidas]]
+salida = '''
+En la proa: Marina II
+En la popa: Marina II
+Carga: canela, barco: Marina II
+'''
+malentendido = "clonar-comparte"
+feedback = "La de la proa está bien. Pero el «II» se escribe en la taquilla que encargó `String::from`, con una copia de las letras. `popa` y `barco` miran el rótulo, que no cambia."
+
+[[compila.salidas]]
+salida = '''
+En la proa: Marina II
+En la popa: Marina
+Carga: canela, barco: Marina
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+En la proa: Marina II
+En la popa: Marina
+Carga: canela, barco: 
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Las dos primeras están bien. `barco` no se queda sin nada: no ha entregado ninguna llave. Y si la hubiera entregado, tampoco saldría un hueco: no compilaría."

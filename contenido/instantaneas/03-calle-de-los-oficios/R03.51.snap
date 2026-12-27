@@ -1,0 +1,261 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.51-un-collar-de-dos-piedras.toml
+---
+{
+  "reto": "R03.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nPaño y agua tibia\nPiedra 2 en su sitio\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa limpiar;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "path_statements",
+          "mensaje": "path statement with no effect",
+          "linea": 11,
+          "columna": 5,
+          "texto": "warning: path statement with no effect\n  --> src/main.rs:11:5\n   |\n11 |     limpiar;\n   |     ^^^^^^^^\n   |\n   = note: `#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Piedra 1 en su sitio\nPiedra 2 en su sitio\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "trampa fn engarzar(2);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `...`, `..=`, `..`, `:`, or `|`, found `)`",
+          "linea": 12,
+          "columna": 18,
+          "texto": "error: expected one of `...`, `..=`, `..`, `:`, or `|`, found `)`\n  --> src/main.rs:12:18\n   |\n12 |     fn engarzar(2);\n   |                  ^ expected one of `...`, `..=`, `..`, `:`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `...`, `..=`, `..`, `:`, or `|`",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error: free function without a body\n  --> src/main.rs:12:5\n   |\n12 |     fn engarzar(2);\n   |     ^^^^^^^^^^^^^^-\n   |                   |\n   |                   help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 12←13,13←12",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nPaño y agua tibia\nCollar terminado\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 11←12,12←11",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nPiedra 2 en su sitio\nPaño y agua tibia\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 11←12,12←13,13←11",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nPiedra 2 en su sitio\nCollar terminado\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 11←13,12←11,13←12",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nCollar terminado\nPaño y agua tibia\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 11←13,13←11",
+      "compila": true,
+      "salida": "Piedra 1 en su sitio\nCollar terminado\nPiedra 2 en su sitio\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10",
+      "compila": true,
+      "salida": "Paño y agua tibia\nPiedra 1 en su sitio\nPiedra 2 en su sitio\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10,12←13,13←12",
+      "compila": true,
+      "salida": "Paño y agua tibia\nPiedra 1 en su sitio\nCollar terminado\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←12,12←10",
+      "compila": true,
+      "salida": "Paño y agua tibia\nPiedra 2 en su sitio\nPiedra 1 en su sitio\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←12,12←13,13←10",
+      "compila": true,
+      "salida": "Paño y agua tibia\nPiedra 2 en su sitio\nCollar terminado\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←13,12←10,13←12",
+      "compila": true,
+      "salida": "Paño y agua tibia\nCollar terminado\nPiedra 1 en su sitio\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←13,13←10",
+      "compila": true,
+      "salida": "Paño y agua tibia\nCollar terminado\nPiedra 2 en su sitio\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←10,12←11",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nPiedra 1 en su sitio\nPaño y agua tibia\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←10,12←13,13←11",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nPiedra 1 en su sitio\nCollar terminado\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,12←10",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nPaño y agua tibia\nPiedra 1 en su sitio\nCollar terminado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,12←13,13←10",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nPaño y agua tibia\nCollar terminado\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←13,12←10,13←11",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nCollar terminado\nPiedra 1 en su sitio\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←13,12←11,13←10",
+      "compila": true,
+      "salida": "Piedra 2 en su sitio\nCollar terminado\nPaño y agua tibia\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←10,12←11,13←12",
+      "compila": true,
+      "salida": "Collar terminado\nPiedra 1 en su sitio\nPaño y agua tibia\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←10,13←11",
+      "compila": true,
+      "salida": "Collar terminado\nPiedra 1 en su sitio\nPiedra 2 en su sitio\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,12←10,13←12",
+      "compila": true,
+      "salida": "Collar terminado\nPaño y agua tibia\nPiedra 1 en su sitio\nPiedra 2 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,13←10",
+      "compila": true,
+      "salida": "Collar terminado\nPaño y agua tibia\nPiedra 2 en su sitio\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←12,12←10,13←11",
+      "compila": true,
+      "salida": "Collar terminado\nPiedra 2 en su sitio\nPiedra 1 en su sitio\nPaño y agua tibia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←12,12←11,13←10",
+      "compila": true,
+      "salida": "Collar terminado\nPiedra 2 en su sitio\nPaño y agua tibia\nPiedra 1 en su sitio\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

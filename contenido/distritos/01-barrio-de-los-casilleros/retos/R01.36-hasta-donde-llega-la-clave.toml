@@ -24,7 +24,18 @@ línea 6, `clave` ya no existe. `pasos` se creó fuera, así que dura hasta la `
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dentro de qué llaves nace esta variable?" },
     { herramienta = "rayos_x", texto = "El programa tiene dos `{` y dos `}`. Busca la pareja de la línea 3.", lineas = [3] },
-    { herramienta = "chuleta", texto = "Lo que se escribe en la pizarra de una sala se queda en esa sala: al salir, ya no lo tienes delante." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con un bloque dentro de otro:", codigo = '''
+fn main() {
+    {
+        let luz = 3; // Nace aquí...
+        {
+            println!("Luz: {luz}");
+        }
+    } // ...y se va aquí, no antes.
+}
+''', salida = '''
+Luz: 3
+''' },
 ]
 
 [verificacion]

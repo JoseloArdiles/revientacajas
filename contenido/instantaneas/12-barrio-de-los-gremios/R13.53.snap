@@ -1,0 +1,362 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.53. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.53-cinco-listas-y-un-molde.toml
+---
+{
+  "reto": "R13.53",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "fila limas tipo Vec<i32>",
+      "compila": true
+    },
+    {
+      "nombre": "fila limas tipo Vec<f64>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:32\n  |\n2 |     let limas: Vec<f64> = vec![20, 25, 30];\n  |                                ^^ expected `f64`, found integer\n  |\nhelp: use a float literal\n  |\n2 |     let limas: Vec<f64> = vec![20.0, 25, 30];\n  |                                  ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila limas tipo Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let limas: Vec<char> = vec![20, 25, 30];\n  |                                 ^^ expected `char`, found `u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `u8`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila limas tipo Vec<&str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let limas: Vec<&str> = vec![20, 25, 30];\n  |                                 ^^ expected `&str`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila martillos tipo Vec<i32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 36,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:36\n  |\n2 |     let martillos: Vec<i32> = vec![1.5, 2.0];\n  |                                    ^^^ expected `i32`, found floating-point number",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found floating-point number",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila martillos tipo Vec<f64>",
+      "compila": true
+    },
+    {
+      "nombre": "fila martillos tipo Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 37,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:37\n  |\n2 |     let martillos: Vec<char> = vec![1.5, 2.0];\n  |                                     ^^^ expected `char`, found floating-point number",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found floating-point number",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila martillos tipo Vec<&str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 37,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:37\n  |\n2 |     let martillos: Vec<&str> = vec![1.5, 2.0];\n  |                                     ^^^ expected `&str`, found floating-point number",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found floating-point number",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila marcas tipo Vec<i32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let marcas: Vec<i32> = vec!['R', '7', 'B'];\n  |                                 ^^^ expected `i32`, found `char`\n  |\nhelp: you can cast a `char` to an `i32`, since a `char` always occupies 4 bytes\n  |\n2 |     let marcas: Vec<i32> = vec!['R' as i32, '7', 'B'];\n  |                                     ++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found `char`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can cast a `char` to an `i32`, since a `char` always occupies 4 bytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila marcas tipo Vec<f64>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let marcas: Vec<f64> = vec!['R', '7', 'B'];\n  |                                 ^^^ expected `f64`, found `char`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found `char`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila marcas tipo Vec<char>",
+      "compila": true
+    },
+    {
+      "nombre": "fila marcas tipo Vec<&str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 34,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:34\n  |\n2 |     let marcas: Vec<&str> = vec!['R', '7', 'B'];\n  |                                  ^^^ expected `&str`, found `char`\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n2 -     let marcas: Vec<&str> = vec!['R', '7', 'B'];\n2 +     let marcas: Vec<&str> = vec![\"R\", '7', 'B'];\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `char`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a string literal, use double quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila encargos tipo Vec<i32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:35\n  |\n2 |     let encargos: Vec<i32> = vec![\"una verja\", \"15\"];\n  |                                   ^^^^^^^^^^^ expected `i32`, found `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found `&str`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila encargos tipo Vec<f64>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:35\n  |\n2 |     let encargos: Vec<f64> = vec![\"una verja\", \"15\"];\n  |                                   ^^^^^^^^^^^ expected `f64`, found `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found `&str`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila encargos tipo Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 36,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:36\n  |\n2 |     let encargos: Vec<char> = vec![\"una verja\", \"15\"];\n  |                                    ^^^^^^^^^^^ expected `char`, found `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila encargos tipo Vec<&str>",
+      "compila": true
+    },
+    {
+      "nombre": "fila horas tipo Vec<i32>",
+      "compila": true
+    },
+    {
+      "nombre": "fila horas tipo Vec<f64>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:32\n  |\n2 |     let horas: Vec<f64> = vec![8, 6, 8, 7];\n  |                                ^ expected `f64`, found integer\n  |\nhelp: use a float literal\n  |\n2 |     let horas: Vec<f64> = vec![8.0, 6, 8, 7];\n  |                                 ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila horas tipo Vec<char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let horas: Vec<char> = vec![8, 6, 8, 7];\n  |                                 ^ expected `char`, found `u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `u8`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila horas tipo Vec<&str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let horas: Vec<&str> = vec![8, 6, 8, 7];\n  |                                 ^ expected `&str`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

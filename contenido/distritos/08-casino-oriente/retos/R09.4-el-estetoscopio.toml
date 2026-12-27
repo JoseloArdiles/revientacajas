@@ -5,6 +5,7 @@ titulo = "El estetoscopio"
 nivel = "N2"
 conceptos = ["C09.6", "C09.4"]
 estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
 enunciado = "Con el estetoscopio se oye el primer dígito de la caja. Sin él, el apartado llega vacío. Pon la boca de cada rampa:"
 codigo = '''
 fn digito_revelado(estetoscopio: Option<u32>) -> String {

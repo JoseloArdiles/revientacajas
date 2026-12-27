@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.50"
+tipo = "arreglar"
+titulo = "Una función que no se toca"
+nivel = "N2"
+conceptos = ["C07.3", "C06.1"]
+estado = "borrador"
+enunciado = "`apuntar` es muy antigua: pide un `&String`, y su firma no se puede cambiar. El Escribano no deja pasar la línea 8. ¿Qué hay que darle para que apunte también `torre`?"
+codigo = '''
+fn apuntar(lugar: &String) {
+    println!("Apuntado: {lugar}");
+}
+
+fn main() {
+    let sala = String::from("mapas");
+    apuntar(&sala);
+    apuntar(@@llamada:"torre"@@);
+}
+'''
+libro = "4.3"
+explicacion = """
+Un literal es un `&str`, y de un `&str` no sale un `&String`: artículo E0308. Para dar un pase a un `String` tiene que haber un
+`String`. Se puede encargar en la misma llamada y prestarlo, aunque no tenga nombre: su taquilla se vacía al acabar la línea. Funciona,
+pero llena una taquilla solo para que alguien la mire. Con `lugar: &str` en la firma, bastaría con `"torre"`.
+"""
+guion = "G07-una-funcion-que-no-se-toca"
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función pide un pase, y no uno cualquiera. ¿Qué tiene que haber al final de la flecha?" },
+    { herramienta = "rayos_x", texto = "La línea 7 sí vale. Compara lo que entrega con lo que entrega la 8: ¿qué hay detrás de cada una?", lineas = [1, 6, 7, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con listas: si se pide un `&Vec<u32>`, se le puede dar `&vec![1, 2]`. La lista nace en la llamada, se presta y se va." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Apuntado: mapas
+Apuntado: torre
+'''
+
+[[arreglar.propuestas]]
+zonas = { llamada = "&\"torre\"" }
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "El literal ya era un pase, y así es un pase a un pase. Al final sigue sin haber ningún `String`: vuelve a salir el E0308."
+
+[[arreglar.propuestas]]
+zonas = { llamada = "String::from(\"torre\")" }
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Ahora sí hay un `String`, pero se entrega con su llave, y `apuntar` solo pide mirarlo. Otra vez el E0308, por el motivo contrario."
+
+[[arreglar.propuestas]]
+zonas = { llamada = "&String::from(\"torre\")" }
+correcta = true
+feedback = "Se encarga una taquilla y se presta sin ponerle nombre. Dura lo justo para que `apuntar` la lea."
+
+[[arreglar.propuestas]]
+zonas = { llamada = "\"torre\".clone()" }
+malentendido = "string-y-str-iguales"
+feedback = "El clon de un `&str` es otro `&str`: dos pases a las mismas letras de la pared. Sigue sin haber ningún `String`."

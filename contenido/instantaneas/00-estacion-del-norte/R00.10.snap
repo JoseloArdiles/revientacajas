@@ -15,6 +15,15 @@ input_file: contenido/distritos/00-estacion-del-norte/retos/R00.10-el-plan-del-r
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Postre\nSopa\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

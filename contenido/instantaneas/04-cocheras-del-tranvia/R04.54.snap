@@ -1,0 +1,98 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.54. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.54-la-caja-mas-llena.toml
+---
+{
+  "reto": "R04.54",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Me llevo la de 500\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if monedas > mejor {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if mejor < monedas {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if monedas >= mejor {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if mejor <= monedas {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if monedas > 500 {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: if monedas == 900 {",
+      "compila": true,
+      "salida": "Me llevo la de 900\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: if mejor > monedas {",
+      "compila": true,
+      "salida": "Me llevo la de 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: if monedas < mejor {",
+      "compila": true,
+      "salida": "Me llevo la de 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 6: mejor += monedas;",
+      "compila": true,
+      "salida": "Me llevo la de 1700\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

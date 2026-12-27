@@ -43,7 +43,7 @@ feedback = "Con `let pase = multa;` sería así, y la multa no bajaría. Con `&m
 [[opcion_multiple.opciones]]
 texto = "Una flecha que lleva hasta `multa`"
 correcta = true
-al_acertar = "Eso es: y con el `*` se sigue la flecha hasta el número."
+al_acertar = "Y con el `*` se sigue la flecha hasta el número."
 
 [[opcion_multiple.opciones]]
 texto = "El 30: es otro nombre de `multa`"

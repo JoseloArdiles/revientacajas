@@ -5,6 +5,7 @@ titulo = "Un dado que rueda demasiado"
 nivel = "N1"
 conceptos = ["C09.6", "C09.3"]
 estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
 enunciado = "Si un dado se cae de la mesa, la tirada no vale: no hay número. ¿Qué se pone en el hueco?"
 codigo = '''
 fn cantar(dado: Option<u32>) {

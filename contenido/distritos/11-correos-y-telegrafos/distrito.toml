@@ -2,9 +2,10 @@
 # Parada 11 de la Línea 1 (canon c.1): un `Result` es un telegrama, que trae un valor o el motivo del fallo. Se lee con `match`, se
 # abre a lo bruto con `unwrap` o se devuelve con `?`, por el tubo, a quien llamó. `panic!` es llamar a la inspectora.
 #
-# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
-# en cada caja fuerte. La hucha va de leer un telegrama y de lo que pasa al abrirlo a lo bruto; Reparto, de entender los motivos,
-# de cuándo conviene parar y de por dónde vuelve un error; Telégrafos, de dónde se puede poner un `?` y de cambiar el motivo.
+# Una hucha, dos cajas fuertes y una blindada, que es opcional. Las obligatorias llevan cuatro ruedas propias cada una y las mezcladas
+# de paradas anteriores: una en la hucha y dos en cada caja fuerte. La hucha va de leer un telegrama y de lo que pasa al abrirlo a lo
+# bruto; Reparto, de entender los motivos, de cuándo conviene parar y de por dónde vuelve un error; Telégrafos, de dónde se puede poner
+# un `?` y de cambiar el motivo. La blindada lleva seis propias y dos mezcladas.
 #
 # `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "11-correos-y-telegrafos"
@@ -15,7 +16,7 @@ capitulos_libro = ["9.1", "9.2", "9.3"]
 capitulos_temario = [12]
 conceptos = ["C12.1", "C12.2", "C12.3", "C12.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9"]
 plan = "plan.md"
-etapa_relacionada = "etapa06_entrada_segura"
+etapa_relacionada = "etapa13_archivos"
 desbloqueo = { tras = ["10-gran-hotel-continental"] }
 pestillo = "El horario de la cámara"
 insignia = "telegrama_devuelto"
@@ -57,6 +58,23 @@ ranuras = [
     { concepto = "C12.6", nivel = "N2", variantes = ["R12.5", "R12.30", "R12.31"] },
     { concepto = "C12.6", nivel = "N3", variantes = ["R12.7", "R12.32", "R12.33"] },
     { concepto = "C12.8", nivel = "N3", variantes = ["R12.34", "R12.35", "R12.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de adónde llega un fallo: qué para un pánico, qué dice un motivo, cuándo se puede volver a
+# leer un telegrama, quién lo abre a lo bruto, qué firma deja pasar un `?` y qué enseña un `main` que acaba con un `Err`.
+[[cajas]]
+id = "valores"
+nombre = "La caja de los valores declarados"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C12.1", nivel = "N2", variantes = ["R12.50", "R12.51"] },
+    { concepto = "C12.9", nivel = "N2", variantes = ["R12.52", "R12.53"] },
+    { concepto = "C12.2", nivel = "N3", variantes = ["R12.54", "R12.55"] },
+    { concepto = "C12.3", nivel = "N3", variantes = ["R12.56", "R12.57"] },
+    { concepto = "C12.5", nivel = "N3", variantes = ["R12.58", "R12.59"] },
+    { concepto = "C12.7", nivel = "N3", variantes = ["R12.60", "R12.61"] },
 ]
 
 [caja_del_distrito]

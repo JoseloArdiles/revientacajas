@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.60. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.60-las-perlas-del-collar.toml
+---
+{
+  "reto": "R03.60",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `perla` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find function `perla` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Perla: {}\", perla(1));\n  |                           ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

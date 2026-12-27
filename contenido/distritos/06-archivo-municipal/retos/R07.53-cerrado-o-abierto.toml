@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+# `uno` compila aunque la variable `rotulo` ya no exista: sus letras son del programa. El único error es el de `otro`.
+id = "R07.53"
+tipo = "compila"
+titulo = "Cerrado o abierto"
+nivel = "N3"
+conceptos = ["C07.2", "C06.6"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "Dos variables reciben su texto dentro de un bloque y se imprimen fuera. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let uno;
+    let otro;
+    {
+        let rotulo = "Cerrado";
+        let hoja = String::from("abierto ya");
+        uno = rotulo;
+        otro = &hoja[..7];
+    }
+    println!("{uno} o {otro}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`uno` y `otro` son del mismo tipo, `&str`. La diferencia está en dónde tienen las letras. Al cerrar el bloque se va la variable
+`rotulo`, pero `Cerrado` sigue pintado en la pared, y con `uno` se podría leer. Con `hoja` se va la dueña de una taquilla, y la taquilla se
+vacía: `otro`, que se usa en la línea 10, miraría unas letras que ya no están. Artículo E0597.
+"""
+guion = "G07-cerrado-o-abierto"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al cerrar el bloque se van sus variables. ¿Se van también las letras que miraban? ¿Dónde está cada texto?" },
+    { herramienta = "rayos_x", texto = "Mira cómo nace cada texto: uno, solo con comillas, y el otro, con `String::from`. ¿Quién tiene una llave?", lineas = [5, 6, 7, 8], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Una función que no recibe nada puede entregar un número suyo, porque sale una copia. Un pase a algo suyo, no: se vacía al salir." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 8 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`uno` mira un literal que se va al cerrar el bloque"
+malentendido = "un-literal-se-va-con-su-variable"
+feedback = "Se va la variable `rotulo`, pero no sus letras, que están pintadas en la pared del programa. `uno` las puede seguir mirando."
+
+[[compila.motivos]]
+texto = "`otro` mira una taquilla que se vacía al cerrar el bloque"
+correcto = true
+
+[[compila.motivos]]
+texto = "`uno` y `otro` necesitan `mut` para recibir su texto después"
+malentendido = "mut-para-el-primer-valor"
+feedback = "Cada una recibe un solo valor, el primero, y para eso no hace falta `mut`, aunque llegue unas líneas más abajo."
+
+[[compila.motivos]]
+texto = "Dentro del bloque no se puede guardar nada en `uno` ni en `otro`"
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Desde dentro de un bloque sí se usa lo de fuera. Lo que no se puede es lo contrario: usar fuera lo que era de dentro."
+
+[[compila.salidas]]
+salida = '''
+Cerrado o abierto
+'''
+malentendido = "un-pase-alarga-la-vida"
+feedback = "La mitad saldría bien. Pero un pase no hace que dure más lo que mira: `hoja` se va en la línea 9, y `otro` se usa en la 10."
+
+[[compila.salidas]]
+salida = '''
+Cerrado o 
+'''
+malentendido = "lo-liberado-se-lee-vacio"
+feedback = "Lo que ya se vació no se lee, ni siquiera como un texto vacío. Rust no deja que un pase llegue hasta ahí: no compila."

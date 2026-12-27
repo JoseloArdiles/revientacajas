@@ -32,7 +32,8 @@ pistas = [
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn escribir_rotulo() -> String {
     let rotulo = String::from("Sala 4");
-    rotulo // sale el valor, con su llave
+    // Sale el valor, con su llave.
+    rotulo
 }
 
 fn main() {

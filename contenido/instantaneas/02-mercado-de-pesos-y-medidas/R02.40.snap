@@ -1,0 +1,333 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.40. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.40-al-borde-del-molde.toml
+---
+{
+  "reto": "R02.40",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Saldo -128, cajón 256\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta uno=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:21\n  |\n2 |     let saldo: u8 = -128;\n  |                     ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta uno=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u32`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u32`\n --> src/main.rs:2:22\n  |\n2 |     let saldo: u32 = -128;\n  |                      ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta dos=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `u8`",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error: literal out of range for `u8`\n --> src/main.rs:3:21\n  |\n3 |     let cajon: u8 = 256;\n  |                     ^^^\n  |\n  = note: the literal `256` does not fit into the type `u8` whose range is `0..=255`\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `256` does not fit into the type `u8` whose range is `0..=255`"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta dos=i8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `i8`",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error: literal out of range for `i8`\n --> src/main.rs:3:21\n  |\n3 |     let cajon: i8 = 256;\n  |                     ^^^\n  |\n  = note: the literal `256` does not fit into the type `i8` whose range is `-128..=127`\n  = help: consider using the type `i16` instead\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `256` does not fit into the type `i8` whose range is `-128..=127`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the type `i16` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=u8, uno=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:21\n  |\n2 |     let saldo: u8 = -128;\n  |                     ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=i8, uno=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:21\n  |\n2 |     let saldo: u8 = -128;\n  |                     ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=u32, uno=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:21\n  |\n2 |     let saldo: u8 = -128;\n  |                     ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=u8, uno=i8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `u8`",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error: literal out of range for `u8`\n --> src/main.rs:3:21\n  |\n3 |     let cajon: u8 = 256;\n  |                     ^^^\n  |\n  = note: the literal `256` does not fit into the type `u8` whose range is `0..=255`\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `256` does not fit into the type `u8` whose range is `0..=255`"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=i8, uno=i8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `i8`",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error: literal out of range for `i8`\n --> src/main.rs:3:21\n  |\n3 |     let cajon: i8 = 256;\n  |                     ^^^\n  |\n  = note: the literal `256` does not fit into the type `i8` whose range is `-128..=127`\n  = help: consider using the type `i16` instead\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `256` does not fit into the type `i8` whose range is `-128..=127`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the type `i16` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=u32, uno=i8",
+      "compila": true,
+      "salida": "Saldo -128, cajón 256\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas dos=u8, uno=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u32`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u32`\n --> src/main.rs:2:22\n  |\n2 |     let saldo: u32 = -128;\n  |                      ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=i8, uno=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u32`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u32`\n --> src/main.rs:2:22\n  |\n2 |     let saldo: u32 = -128;\n  |                      ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dos=u32, uno=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u32`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u32`\n --> src/main.rs:2:22\n  |\n2 |     let saldo: u32 = -128;\n  |                      ^^^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

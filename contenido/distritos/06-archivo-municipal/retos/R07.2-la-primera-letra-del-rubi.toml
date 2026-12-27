@@ -26,7 +26,8 @@ pistas = [
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
     let ciudad = "Ávila";
-    println!("{}", &ciudad[0..2]); // la Á ocupa dos
+    // La `Á` ocupa dos.
+    println!("{}", &ciudad[0..2]);
     println!("{}", &ciudad[2..]);
 }
 ''', salida = '''

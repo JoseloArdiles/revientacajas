@@ -34,7 +34,7 @@ la deja mirar la segunda. Para decir «todas» hay que llegar al final. Lo que s
 pistas = [
     { herramienta = "estetoscopio", texto = "En `[true, false]`, ¿cuántas puertas llega a mirar la función?" },
     { herramienta = "rayos_x", texto = "¿Cuándo se puede contestar sin mirar las demás: con una cerrada o con una abierta?", lineas = [3, 4, 7] },
-    { herramienta = "chuleta", texto = "Para saber si todos duermen: con el primero que esté despierto, «no». Si se acaba la ronda, «sí»." },
+    { herramienta = "chuleta", texto = "Para saber si caben todos: dentro del bucle, `if *kilos > 50 { return false; }`, y al acabar la ronda, `true`. Con el primero que no quepa ya se sabe." },
 ]
 
 [verificacion]

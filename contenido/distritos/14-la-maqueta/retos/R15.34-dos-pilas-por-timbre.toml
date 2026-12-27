@@ -30,7 +30,7 @@ una buena prueba, y `assert_eq!(pilas(2), 4)` deja pasar el fallo. Al elegir un 
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pide `assert_ne!`? ¿Y qué tienen que dar las dos funciones para que se cumpla?" },
     { herramienta = "rayos_x", texto = "Haz las dos cuentas con cada número, y mira si coinciden.", lineas = [2, 6] },
-    { herramienta = "chuleta", texto = "Si una versión suma 10 y otra multiplica por 11, con un 1 dan lo mismo. Con un 2, ya no." },
+    { herramienta = "chuleta", texto = "Con `n + 4` y `n * 5`, el 1 no descubre nada: las dos dan 5. Con el 6, una da 10 y la otra 30, y `assert_ne!` se cumple." },
 ]
 
 [verificacion]

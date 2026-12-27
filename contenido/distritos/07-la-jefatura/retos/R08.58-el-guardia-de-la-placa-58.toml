@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.58"
+tipo = "compila"
+titulo = "El guardia de la placa 58"
+nivel = "N3"
+conceptos = ["C08.5", "C08.4"]
+estado = "borrador"
+enunciado = "En la ficha de cada guardia hay un renglón para su placa, que es otra ficha. ¿Compila este programa?"
+codigo = '''
+struct Placa(u32);
+
+#[derive(Debug)]
+struct Guardia {
+    placa: Placa,
+    de_noche: bool,
+}
+
+fn main() {
+    let guardia = Guardia {
+        placa: Placa(58),
+        de_noche: true,
+    };
+    println!("{guardia:?}");
+}
+'''
+libro = "5.2"
+explicacion = """
+Para escribir un `Guardia`, Rust escribe sus campos uno a uno. El `bool` ya sabe enseñarse. La `Placa`, no: es un tipo tuyo, y encima de
+la línea 1 nadie lo ha pedido. Es el artículo E0277, y el Escribano marca el campo, la línea 5. `#[derive(Debug)]` vale solo para el
+[[struct]] que tiene debajo. Si lleva otros dentro, hace falta uno en cada uno.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para enseñar una ficha hay que enseñar todo lo que lleva. ¿Sabe Rust enseñar cada uno de los campos?" },
+    { herramienta = "rayos_x", texto = "Hay dos `struct`. Compara lo que tiene cada uno encima.", lineas = [1, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `#[derive(Debug)]` encima de `struct Hora(u32);` y también encima de `struct Cita { hora: Hora }`, `{cita:?}` escribe `Cita { hora: Hora(9) }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 5 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`{:?}` escribe un campo suelto, no una ficha con varios"
+malentendido = "la-ficha-entera-nunca-sale"
+feedback = "Una ficha entera sí sale, y con todos sus campos, si cada uno se sabe enseñar. Aquí hay uno que no."
+
+[[compila.motivos]]
+texto = "En la línea 1 falta el nombre del campo"
+malentendido = "todo-campo-lleva-rotulo"
+feedback = "Con paréntesis, los campos van sin nombre. Esa línea está bien, y la 11 rellena la placa como toca."
+
+[[compila.motivos]]
+texto = "`Placa` no tiene su propio `#[derive(Debug)]`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Guardia { placa: Placa(58), de_noche: true }
+'''
+malentendido = "derivar-llega-adentro"
+feedback = "Saldría eso con otro `#[derive(Debug)]` encima de `Placa`. El de la línea 3 solo prepara el `Guardia`."
+
+[[compila.salidas]]
+salida = '''
+Guardia { placa: 58, de_noche: true }
+'''
+malentendido = "la-ficha-es-su-numero"
+feedback = "En ese renglón no hay un 58 suelto, sino una `Placa` que lo lleva dentro. Y esa ficha todavía no sabe enseñarse."

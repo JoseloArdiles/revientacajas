@@ -51,7 +51,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "`bajar_dos`: que pida `&mut self`, como `bajar`"
 correcta = true
-al_acertar = "Eso es: baja llamando a `bajar`, y eso ya es corregir la ficha."
+al_acertar = "Baja llamando a `bajar`, y eso ya es corregir la ficha."
 
 [[opcion_multiple.opciones]]
 texto = "`bajar`: que pida `&self`, como `bajar_dos`"

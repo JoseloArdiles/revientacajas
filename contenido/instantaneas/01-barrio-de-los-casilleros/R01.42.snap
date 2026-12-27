@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.42. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.42-el-reparto-en-el-cartel.toml
+---
+{
+  "reto": "R01.42",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid format string: expected `}`, found `/`",
+          "linea": 4,
+          "columna": 30,
+          "texto": "error: invalid format string: expected `}`, found `/`\n --> src/main.rs:4:30\n  |\n4 |     println!(\"Tocan a {botin / partes}\");\n  |                       -      ^ expected `}` in format string\n  |                       |\n  |                       because of this opening brace\n  |\n  = note: if you intended to print `{`, you can escape it using `{{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `}` in format string",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "because of this opening brace",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "if you intended to print `{`, you can escape it using `{{`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Hay 13\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

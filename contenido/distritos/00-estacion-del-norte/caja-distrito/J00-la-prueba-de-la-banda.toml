@@ -14,7 +14,7 @@ líneas clave. Eso es saber leer un plan.
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿por dónde entra el ordenador?" },
     { herramienta = "rayos_x", texto = "Las líneas 2 y 5 son notas para personas.", lineas = [2, 5] },
-    { herramienta = "chuleta", texto = "Lee antes de escribir: busca la puerta y baja de una en una." },
+    { herramienta = "chuleta", texto = "En `fn main() { println!(\"Uno\"); println!(\"Dos\"); }` se entra por la puerta y se baja de una en una: sale `Uno` y, debajo, `Dos`." },
 ]
 
 [verificacion]

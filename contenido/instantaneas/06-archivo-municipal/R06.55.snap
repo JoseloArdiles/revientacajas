@@ -1,0 +1,139 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.55-la-lupa-del-pedido.toml
+---
+{
+  "reto": "R06.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "mapa, lacre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 7: anadir(pedido, \"lupa\");",
+      "compila": true,
+      "salida": "mapa, lupa, lacre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 7: anadir(&mut *pedido, \"lupa\");",
+      "compila": true,
+      "salida": "mapa, lupa, lacre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 7: anadir(&mut pedido, \"lupa\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `pedido` as mutable, as it is not declared as mutable",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0596]: cannot borrow `pedido` as mutable, as it is not declared as mutable\n --> src/main.rs:7:12\n  |\n7 |     anadir(&mut pedido, \"lupa\");\n  |            ^^^^^^^^^^^ cannot borrow as mutable\n  |\nnote: the binding is already a mutable borrow\n --> src/main.rs:6:21\n  |\n6 | fn preparar(pedido: &mut String) {\n  |                     ^^^^^^^^^^^\nhelp: consider making the binding mutable if you need to reborrow multiple times\n  |\n6 | fn preparar(mut pedido: &mut String) {\n  |             +++\nhelp: if there is only one mutable reborrow, remove the `&mut`\n  |\n7 -     anadir(&mut pedido, \"lupa\");\n7 +     anadir(pedido, \"lupa\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "the binding is already a mutable borrow"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making the binding mutable if you need to reborrow multiple times"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if there is only one mutable reborrow, remove the `&mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo incorrecto linea 7: anadir(&pedido, \"lupa\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:12\n  |\n7 |     anadir(&pedido, \"lupa\");\n  |     ------ ^^^^^^^ types differ in mutability\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected mutable reference `&mut String`\n                     found reference `&&mut String`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn anadir(hoja: &mut String, cosa: &str) {\n  |    ^^^^^^ -----------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&&mut String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo incorrecto linea 7: anadir(pedido.clone(), \"lupa\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:12\n  |\n7 |     anadir(pedido.clone(), \"lupa\");\n  |     ------ ^^^^^^^^^^^^^^ expected `&mut String`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn anadir(hoja: &mut String, cosa: &str) {\n  |    ^^^^^^ -----------------\nhelp: consider mutably borrowing here\n  |\n7 |     anadir(&mut pedido.clone(), \"lupa\");\n  |            ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut String`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider mutably borrowing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

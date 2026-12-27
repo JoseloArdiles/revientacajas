@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.52. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.52-mil-doscientas-palabras.toml
+---
+{
+  "reto": "R12.52",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta leer=texto.parse::<i8>()",
+      "compila": true,
+      "salida": "number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta leer=texto.parse::<u16>()",
+      "compila": true,
+      "salida": "Van 1200 palabras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta leer=texto.trim().parse::<u8>()",
+      "compila": true,
+      "salida": "number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -38,7 +38,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Solo `caja`"
 correcta = true
-al_acertar = "Eso es: es la única que recibe un valor nuevo sin crear otra variable."
+al_acertar = "Es la única que recibe un valor nuevo sin crear otra variable."
 
 [[opcion_multiple.opciones]]
 texto = "Solo `turno`"

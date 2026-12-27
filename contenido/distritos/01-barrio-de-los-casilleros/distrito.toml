@@ -1,10 +1,10 @@
 #:schema ../../esquema/distrito.schema.json
 # Parada 1 de la Línea 1 (canon c.1): variables y mutabilidad. Una hucha de cuatro ruedas, dos cajas fuertes
-# de cinco y la caja del distrito.
+# de cinco, la caja del distrito y una blindada, que es opcional.
 #
-# Catorce ranuras para nueve llaves, con dos o tres variantes cada una. C01.1, C01.2, C01.7 y C01.9 salen una vez
-# como principales, con tres variantes, y vuelven como secundarias; las demás tienen dos ranuras, la segunda de más
-# nivel.
+# En las obligatorias, catorce ranuras para nueve llaves, con dos o tres variantes cada una. C01.1, C01.2, C01.7 y
+# C01.9 salen una vez como principales, con tres variantes, y vuelven como secundarias; las demás tienen dos ranuras,
+# la segunda de más nivel.
 #
 # Dos ranuras de `trastienda` piden escribir un programa entero en dos de sus tres variantes: es donde más se
 # practica escribir antes de la caja del distrito.
@@ -18,6 +18,7 @@ conceptos = [
     "C01.1", "C01.2", "C01.3", "C01.4", "C01.5", "C01.6", "C01.7", "C01.8", "C01.9",
 ]
 plan = "plan.md"
+etapa_relacionada = "etapa01_hola"
 desbloqueo = { tras = ["00-estacion-del-norte"] }
 pestillo = "Lacre y bisagra"
 insignia = "lacre_y_bisagra"
@@ -58,6 +59,22 @@ ranuras = [
     { concepto = "C01.5", nivel = "N2", variantes = ["R01.23", "R01.24", "R01.37"] },
     { concepto = "C01.6", nivel = "N3", variantes = ["R01.25", "R01.26"] },
     { concepto = "C01.8", nivel = "N3", variantes = ["R01.27", "R01.28", "R01.38"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Nombres que casi coinciden, cuentas que no son lo que parecen y casilleros
+# que se quedan vacíos o se van con su llave.
+[[cajas]]
+id = "sin-numero"
+nombre = "La caja del apartado sin número"
+aspecto = "caja_blindada"
+clase = "blindada"
+ranuras = [
+    { concepto = "C01.1", nivel = "N2", variantes = ["R01.39", "R01.40"] },
+    { concepto = "C01.2", nivel = "N2", variantes = ["R01.41", "R01.42"] },
+    { concepto = "C01.3", nivel = "N3", variantes = ["R01.43", "R01.44"] },
+    { concepto = "C01.5", nivel = "N3", variantes = ["R01.45", "R01.46"] },
+    { concepto = "C01.7", nivel = "N3", variantes = ["R01.47", "R01.48"] },
+    { concepto = "C01.9", nivel = "N3", variantes = ["R01.49", "R01.50"] },
 ]
 
 [caja_del_distrito]

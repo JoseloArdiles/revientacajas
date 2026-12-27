@@ -25,7 +25,8 @@ pistas = [
     { herramienta = "rayos_x", texto = "La línea 3 guarda algo en `intentos`. Vuelve a la 2 y mira cómo nació.", lineas = [2, 3] },
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
-    // Con `mut`, el casillero tiene tapa: se puede cambiar.
+    // Con `mut`, el casillero tiene
+    // tapa: se puede cambiar.
     let mut alarmas = 0;
     alarmas = alarmas + 1;
     println!("Alarmas: {alarmas}");

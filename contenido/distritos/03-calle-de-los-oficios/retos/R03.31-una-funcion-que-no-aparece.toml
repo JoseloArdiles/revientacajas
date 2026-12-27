@@ -42,7 +42,7 @@ feedback = "Seguiría sin encontrarla. El orden de las funciones no importa, por
 [[opcion_multiple.opciones]]
 texto = "Escribir `dientes(5)` en la línea 2"
 correcta = true
-al_acertar = "Eso es: la llamada y la función, con el mismo nombre, letra por letra."
+al_acertar = "La llamada y la función, con el mismo nombre, letra por letra."
 
 [[opcion_multiple.opciones]]
 texto = "Escribir `fn diente(5)` en la línea 2"

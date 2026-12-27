@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.54"
+tipo = "completar_match"
+titulo = "Los cajones de la herrería"
+nivel = "N3"
+conceptos = ["C13.2", "C09.4", "C09.6"]
+estado = "borrador"
+enunciado = "El aprendiz revisa los cajones y apunta lo que hay. Uno no se deja abrir, y otro se abre, pero no guarda nada. ¿Qué va en cada rampa?"
+codigo = '''
+enum Cajon<T> {
+    Cerrado,
+    Abierto(T),
+}
+
+fn apuntar(n: u32, cajon: Cajon<Option<&str>>) {
+    let nota = match cajon {
+        Cajon::Abierto(Some(cosa)) => cosa,
+        @@vacio@@ => "no hay nada",
+        @@cerrado@@ => "no se sabe",
+    };
+    println!("Cajón {n}: {nota}");
+}
+
+fn main() {
+    apuntar(1, Cajon::Abierto(Some("una lima")));
+    apuntar(2, Cajon::Cerrado);
+    apuntar(3, Cajon::Abierto(None));
+}
+'''
+libro = "10.1"
+explicacion = """
+El hueco de un molde lo puede ocupar otro molde: aquí, `T` es un `Option<&str>`. Así hay tres respuestas: abierto con algo, abierto sin nada y cerrado. Con
+un `Option` a secas, «no hay nada» y «no se sabe» serían el mismo [[none|`None`]]. El patrón se escribe igual, uno dentro del otro.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`T` es aquí un `Option<&str>`. ¿Qué puede haber dentro de un cajón abierto?" },
+    { herramienta = "rayos_x", texto = "Sigue estos dos cajones por el `match`. ¿Qué tiene que salir de cada uno?", lineas = [17, 18] },
+    { herramienta = "chuleta", texto = "Un `Result<Option<u32>, String>` tiene tres bocas: `Ok(Some(n))`, `Ok(None)` y `Err(motivo)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cajón 1: una lima
+Cajón 2: no se sabe
+Cajón 3: no hay nada
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["None", "Cajon::Cerrado", "Cajon::Abierto(None)"]
+brazos = [
+    { id = "vacio", aceptadas = ["Cajon::Abierto(None)"] },
+    { id = "cerrado", aceptadas = ["Cajon::Cerrado"] },
+]
+
+[[completar_match.fichas]]
+texto = "None"
+malentendido = "por-la-rampa-cae-solo-el-dato"
+feedback = "Por la rampa cae un `Cajon`, y no un `Option`. El `None` está dentro: primero va la variante que lo lleva."
+
+[[completar_match.fichas]]
+texto = "Cajon::Cerrado"
+malentendido = "no-se-sabe-es-no-hay"
+feedback = "Si no se ha podido abrir, no se sabe qué guarda. Decir que no hay nada es otra cosa."
+
+[[completar_match.fichas]]
+texto = "Cajon::Abierto(None)"
+malentendido = "no-se-sabe-es-no-hay"
+feedback = "Este se ha abierto, y no guardaba nada. Eso ya es saberlo."

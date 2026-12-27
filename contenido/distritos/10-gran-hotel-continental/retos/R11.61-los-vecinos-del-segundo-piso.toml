@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.61"
+tipo = "hueco"
+titulo = "Los vecinos del segundo piso"
+nivel = "N3"
+conceptos = ["C11.8", "C11.1"]
+estado = "borrador"
+enunciado = "Hay que juntar a quienes duermen en el mismo piso. ¿Qué se pone en el hueco para que imprima `Piso 2: [\"Vela\", \"Salas\"]`?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let llegan = [(2, "Vela"), (1, "Ríos"), (2, "Salas")];
+    let mut pisos = HashMap::new();
+    for (n, quien) in llegan {
+        pisos.entry(n).@@percha@@.push(quien);
+    }
+    println!("Piso 2: {:?}", pisos[&2]);
+}
+'''
+libro = "8.3"
+explicacion = """
+De una percha puede colgar un estante entero. La primera vez que sale un piso, [[entry|`or_insert(Vec::new())`]] cuelga uno vacío. Las demás, no lo toca. En
+los dos casos da un pase de obra a ese estante, y detrás [[push|`push`]] guarda el nombre: así entran también el primero y el último.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Detrás del hueco hay un `push`, y se hace en todas las vueltas. ¿Sobre qué se puede hacer un `push`?" },
+    { herramienta = "rayos_x", texto = "Haz las tres vueltas con cada ficha. En el piso 2, ¿cuántas veces queda guardado el primer nombre?", lineas = [4, 7] },
+    { herramienta = "chuleta", texto = "`notas.entry('A').or_insert(String::new()).push('x');` cuelga una cinta vacía la primera vez, y le pega una `x` todas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Piso 2: ["Vela", "Salas"]
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["or_insert(0)", "or_insert(vec![quien])", "or_insert(Vec::new())"]
+
+[[hueco.huecos]]
+id = "percha"
+ancho = 23
+aceptadas = [{ texto = "or_insert(Vec::new())" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "or_insert(vec![quien])"
+malentendido = "or-insert-ya-apunta-el-primero"
+feedback = "Así el estante nace con Vela dentro, y en la misma línea el `push` la guarda otra vez: sale dos veces."
+resultado = "compila"
+salida = '''
+Piso 2: ["Vela", "Vela", "Salas"]
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "or_insert(0)"
+malentendido = "or-insert-siempre-con-un-cero"
+feedback = "El 0 sirve para contar cuántos hay. Aquí se guardan nombres, y a un número no se le puede hacer un `push`."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 7 }]

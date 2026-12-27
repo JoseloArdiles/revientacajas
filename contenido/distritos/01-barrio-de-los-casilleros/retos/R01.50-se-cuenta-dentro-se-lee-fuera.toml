@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.50"
+tipo = "hueco"
+titulo = "Se cuenta dentro, se lee fuera"
+nivel = "N3"
+conceptos = ["C01.9", "C01.7", "C01.4"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "¿Qué falta en la línea 2 para que el programa compile e imprima `Total: 36`?"
+codigo = '''
+fn main() {
+    @@crear@@;
+    {
+        let parte = 12;
+        total = parte * 3;
+    }
+    println!("Total: {total}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`let total;` pone un casillero vacío, sin decir siquiera su tipo. El bloque le da su **primer** valor, y eso no es cambiarlo: por
+eso no hace falta `mut`. Como nació fuera, sigue ahí después de la `}`. Lo curioso es el tipo: el Escribano lo deduce de la
+línea 5, que viene más abajo, porque lee el programa entero antes de decidir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La línea 5 no lleva `let`. ¿Está dando a `total` su primer valor o el segundo?" },
+    { herramienta = "rayos_x", texto = "Para cada ficha, mira dos cosas: si crea el casillero y si la línea 5 puede escribir en él.", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "`let hora: u32;` y, más abajo, `hora = 3;`: el valor llega después y no hace falta `mut`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 36
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["let total = 0", "total", "var total", "let total"]
+
+[[hueco.huecos]]
+id = "crear"
+ancho = 13
+aceptadas = [{ texto = "let total" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "let total = 0"
+malentendido = "let-siempre-con-valor"
+feedback = "Empezar por 0 parece lo prudente. Pero entonces el 0 ya es el primer valor, y la línea 5 quiere cambiar un casillero lacrado."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 5 }]
+avisos = ["unused_assignments"]
+
+[[hueco.huecos.incorrectas]]
+texto = "total"
+malentendido = "las-variables-se-crean-solas"
+feedback = "Escribir un nombre no crea nada: el Escribano busca un `total` que ya exista y no lo encuentra. Hace falta la palabra que pide un casillero."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }, { codigo = "E0425", linea = 5 }, { codigo = "E0425", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "var total"
+malentendido = "var-crea-variables"
+feedback = "La idea es la buena, y en otros lenguajes se escribe así. En Rust, la palabra que crea una variable es otra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]

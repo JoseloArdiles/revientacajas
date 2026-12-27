@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.64"
+tipo = "arreglar"
+titulo = "Los bancos de tres vagones"
+nivel = "N3"
+conceptos = ["C04.8", "C04.3"]
+estado = "borrador"
+enunciado = "Cada vagón lleva un banco más que viajeros. El vacío no tiene que salir en la lista, pero sale con un 0. ¿Qué tiene que ir en el `else`?"
+codigo = '''
+fn main() {
+    for gente in [3, 0, 5] {
+        let bancos = if gente > 0 { gente + 1 } else { @@vacio:0@@ };
+        println!("Bancos: {bancos}");
+    }
+    println!("Fin de la lista");
+}
+'''
+libro = "3.5"
+explicacion = """
+Un 0 es un número como otro cualquiera: se guarda y se imprime. Para que esa vuelta no imprima nada hay que dejarla a medias, y eso es
+`continue`. La [[rama]] se va sin entregar ningún valor, y el Escribano no se lo pide. Con `break` no se miraría el último vagón, y con
+`return` se saldría de `main` sin llegar a la última línea.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con el vagón vacío no se tiene que imprimir nada, y después hay que mirar otro. ¿Qué se deja a medias: la vuelta o el bucle?" },
+    { herramienta = "rayos_x", texto = "Prueba cada cambio en la segunda vuelta. ¿Se llega a la línea 4? ¿Hay una tercera vuelta? ¿Y se llega a la línea 6?", lineas = [3, 4, 6] },
+    { herramienta = "chuleta", texto = "Una rama puede no entregar nada si se va antes: en una función, `let n = if a { 1 } else { return };` compila." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Bancos: 4
+Bancos: 0
+Bancos: 6
+Fin de la lista
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Bancos: 4
+Bancos: 6
+Fin de la lista
+'''
+
+[[arreglar.propuestas]]
+zonas = { vacio = "break" }
+malentendido = "break-solo-salta-una-vuelta"
+feedback = "El vagón vacío ya no sale, pero el siguiente tampoco: `break` no se salta una vuelta, acaba el bucle entero."
+
+[[arreglar.propuestas]]
+zonas = { vacio = "()" }
+malentendido = "la-rama-que-se-va-entrega"
+feedback = "`()` quiere decir «nada», pero es un valor y tiene su tipo. La otra rama entrega un número, y no coinciden. Aquí hace falta irse, no entregar."
+
+[[arreglar.propuestas]]
+zonas = { vacio = "return" }
+malentendido = "return-sale-del-bucle"
+feedback = "Compila, y el vagón vacío no sale. Pero `return` sale de la función entera, que aquí es `main`: ni tercer vagón ni última línea."
+
+[[arreglar.propuestas]]
+zonas = { vacio = "continue" }
+correcta = true

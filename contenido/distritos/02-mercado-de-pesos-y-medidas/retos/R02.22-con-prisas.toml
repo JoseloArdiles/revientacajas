@@ -39,7 +39,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Imprime `Puestos: 3`"
 correcta = true
-al_acertar = "Eso es: da la vuelta, y no se entera nadie."
+al_acertar = "Da la vuelta, y no se entera nadie."
 
 [[opcion_multiple.opciones]]
 texto = "Imprime `Puestos: 255`"

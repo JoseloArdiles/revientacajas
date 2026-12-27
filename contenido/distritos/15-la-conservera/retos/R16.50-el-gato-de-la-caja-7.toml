@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.50"
+tipo = "compila"
+titulo = "El gato de la caja 7"
+nivel = "N2"
+conceptos = ["C16.4", "C06.5"]
+estado = "borrador"
+enunciado = "Cada número es el de una caja, y en la 7 se ha dormido el gato de la fábrica. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let cajas = vec![4, 7, 12];
+    for n in cajas.iter() {
+        if n == 7 {
+            println!("El gato duerme en la {n}");
+        }
+    }
+    println!("{} cajas miradas", cajas.len());
+}
+'''
+libro = "13.2"
+explicacion = """
+`iter()` no pone números en la cinta transportadora, sino pases de visita: `n` es un `&i32`. Y el Escribano no compara un pase con un número: artículo E0277. Se arregla
+siguiendo el pase, con `*n == 7`. En el `println!` no hace falta el `*`, porque `{n}` ya enseña lo que hay al final.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pone `iter()` en la cinta transportadora: los números, o algo para mirarlos?" },
+    { herramienta = "rayos_x", texto = "Di de qué tipo es lo que hay a cada lado del `==`.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let p = &5;`, `*p == 5` da `true`. El `*` sigue el pase hasta el número." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "El bucle se queda con `cajas`, y al final se cuentan"
+malentendido = "iter-e-into-iter-son-lo-mismo"
+feedback = "Eso pasaría con `into_iter()`, o con `for n in cajas`. `iter()` solo presta, y al acabar se pueden contar."
+
+[[compila.motivos]]
+texto = "`n` es un pase, y se compara con un número"
+correcto = true
+
+[[compila.motivos]]
+texto = "Para recorrer `cajas` hay que crearla con `mut`"
+malentendido = "mut-para-mover"
+feedback = "Recorrer no es cambiar: aquí no hace falta ningún `mut`. Lo que falla es qué llega a `n`."
+
+[[compila.salidas]]
+salida = '''
+El gato duerme en la 7
+3 cajas miradas
+'''
+malentendido = "iter-da-los-valores"
+feedback = "Saldría eso si por la cinta fueran números. `iter()` manda un pase a cada uno, y un pase no es un 7."
+
+[[compila.salidas]]
+salida = '''
+3 cajas miradas
+'''
+malentendido = "el-for-da-la-posicion"
+feedback = "Con las posiciones, 0, 1 y 2, no habría ningún 7. Pero `n` lleva a lo que hay en cada sitio: el 4, el 7 y el 12."

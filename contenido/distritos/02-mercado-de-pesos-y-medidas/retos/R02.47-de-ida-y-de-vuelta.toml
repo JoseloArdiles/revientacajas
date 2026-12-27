@@ -1,0 +1,43 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.47"
+tipo = "senalar"
+titulo = "De ida y de vuelta"
+nivel = "N3"
+conceptos = ["C02.5", "C02.9"]
+estado = "borrador"
+enunciado = "Este programa pasa de `bool` a número y vuelve. En uno de los pasos no compila:"
+codigo = '''
+fn main() {
+    let cerrada = true;
+    let numero = cerrada as u8;
+    let doble = numero + numero;
+    let otra_vez = numero as bool;
+    println!("{cerrada} {doble} {otra_vez}");
+}
+'''
+libro = "3.2"
+explicacion = """
+De ida no hay dudas: `true as u8` es 1 y `false as u8`, 0. De vuelta, sí: ¿qué sería un 2, o un 200? Rust no elige por ti, y no
+convierte ningún número en `bool`, ni siquiera el 1: artículo E0054. Aunque salga de un `true`, `numero` ya es un `u8` como
+cualquier otro.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `bool` tiene dos valores y un `u8`, 256. ¿En qué sentido está siempre claro qué valor toca?" },
+    { herramienta = "rayos_x", texto = "Hay dos `as`, uno en cada sentido. Prueba cada uno con los demás valores que podría recibir.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "`let nada = false as u8;` compila, y `nada` es 0." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0054", linea = 5 }]
+
+[senalar]
+pregunta = "Toca la línea que señala el Escribano."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "`numero` ya es lo mismo que `true`, y ese `as` está de más", malentendido = "true-es-un-uno" },
+    { texto = "Con el primer `as`, `cerrada` ha dejado de ser un `bool`", malentendido = "as-cambia-la-variable" },
+    { texto = "Ningún número se convierte en un `bool`, ni siquiera el 1", correcta = true },
+]

@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.61"
+tipo = "predecir_salida"
+titulo = "El precio del quilate"
+nivel = "N3"
+conceptos = ["C03.8", "C01.6"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "Hay dos funciones que se llaman `quilate`: una está fuera, y la otra, al final de `main`. ¿Qué imprime el programa?"
+codigo = '''
+fn quilate() -> u32 {
+    90
+}
+
+fn cartel() {
+    println!("Cartel: {}", quilate());
+}
+
+fn main() {
+    cartel();
+    println!("Factura: {}", quilate());
+    fn quilate() -> u32 {
+        60
+    }
+}
+'''
+libro = "3.3"
+explicacion = """
+Una función escrita dentro de un bloque vale en todo el bloque, también en las líneas de antes, y tapa a la de fuera. Por eso
+`main` usa la suya, que da 60. `cartel` no ve lo que hay entre las llaves de `main`: para ella solo existe la de fuera, que
+da 90.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una llamada busca su función empezando por las llaves en las que está. ¿Cuáles son en cada caso?" },
+    { herramienta = "rayos_x", texto = "Compara dónde está escrita cada función con ese nombre y dónde está cada llamada.", lineas = [1, 6, 11, 12] },
+    { herramienta = "chuleta", texto = "Si hay un `let precio` fuera de un bloque y otro dentro, el de dentro tapa al otro hasta que se cierra la llave." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cartel: 90
+Factura: 60
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cartel: 90
+Factura: 90
+'''
+malentendido = "definir-antes-de-usar"
+feedback = "Parece que la de dentro llega tarde, porque está debajo. Pero el orden de las funciones no cuenta: en `main`, la suya vale desde la primera línea."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cartel: 60
+Factura: 60
+'''
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "La de dentro tapa a la de fuera, pero solo entre las llaves de `main`. `cartel` está fuera de ellas, y sigue usando la de 90."

@@ -24,13 +24,13 @@ pistas = [
     { herramienta = "rayos_x", texto = "Compara las comillas de las líneas 2 y 3 con el tipo que pide la 3.", lineas = [2, 3] },
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
-    // Comillas simples: un solo carácter.
-    let estante: char = 'B';
+    // Comillas simples: un carácter.
+    let balda: char = 'B';
     let calle = "Mayor";
-    println!("Calle {calle}, estante {estante}");
+    println!("{calle}, balda {balda}");
 }
 ''', salida = '''
-Calle Mayor, estante B
+Mayor, balda B
 ''' },
 ]
 

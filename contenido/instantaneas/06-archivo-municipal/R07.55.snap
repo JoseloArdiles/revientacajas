@@ -1,0 +1,23 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R07.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.55-un-nombre-en-vertical.toml
+---
+{
+  "reto": "R07.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "L\ne\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 3 is not a char boundary; it is inside 'ó' (bytes 2..4 of string)",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

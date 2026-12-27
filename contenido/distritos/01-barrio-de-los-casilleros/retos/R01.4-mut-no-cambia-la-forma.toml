@@ -22,7 +22,18 @@ espacios.len();` crea un casillero nuevo, y uno nuevo puede ser de otro tipo.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clase de cosa se guarda en la línea 2? ¿Y qué clase de cosa da la cuenta de la 3?" },
     { herramienta = "rayos_x", texto = "Una línea lleva comillas y la otra cuenta letras. Compara lo que hay a la derecha de cada `=`.", lineas = [2, 3] },
-    { herramienta = "chuleta", texto = "Un casillero para llaves, aunque tenga tapa, no sirve para guardar un paraguas." },
+    { herramienta = "chuleta", texto = "Un casillero para llaves, aunque tenga tapa, no sirve para guardar un paraguas. Con otro casillero, sí:", codigo = '''
+fn main() {
+    let turno = "noche";
+    println!("{turno}");
+    // Otro `let`: otro casillero.
+    let turno = 3;
+    println!("{turno}");
+}
+''', salida = '''
+noche
+3
+''' },
 ]
 
 [verificacion]

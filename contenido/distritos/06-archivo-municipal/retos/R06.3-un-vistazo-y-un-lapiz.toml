@@ -32,8 +32,10 @@ pistas = [
 fn main() {
     let mut luces = 3;
     let ojo = &luces;
-    println!("Encendidas: {ojo}"); // último uso
-    luces += 1; // ya no mira nadie
+    // Último uso.
+    println!("Encendidas: {ojo}");
+    // Ya no mira nadie.
+    luces += 1;
     println!("Ahora: {luces}");
 }
 ''', salida = '''

@@ -26,7 +26,7 @@ gancho vacío y no vacía nada.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién es el último dueño? ¿Dónde acaba su bloque?" },
     { herramienta = "rayos_x", texto = "La función pide un `String` y no devuelve nada. ¿Qué pasa con lo que se queda dentro?", lineas = [1, 7] },
-    { herramienta = "chuleta", texto = "Una variable que nadie mueve se va en la `}` de su función, y su taquilla se vacía en ese punto." },
+    { herramienta = "chuleta", texto = "En `fn main() { let boya = String::from(\"roja\"); println!(\"{boya}\"); }` nadie entrega la llave: la tiene `boya` hasta el final, y la taquilla se vacía en la `}` de `main`." },
 ]
 
 [verificacion]
@@ -57,7 +57,7 @@ feedback = "Sería así si `farol` tuviera todavía la llave. La entregó en la 
 [[opcion_multiple.opciones]]
 texto = "En la 3, cuando acaba `encender`"
 correcta = true
-al_acertar = "Eso es: se va el dueño, y la taquilla se vacía."
+al_acertar = "Se va el dueño, y la taquilla se vacía."
 
 [porque]
 razones = [

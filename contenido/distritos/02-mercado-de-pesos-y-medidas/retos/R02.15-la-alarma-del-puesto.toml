@@ -53,4 +53,4 @@ feedback = "Compila, pero imprime `¿Alarma? 1`. Un 1 no quiere decir «sí» ha
 [[arreglar.propuestas]]
 zonas = { molde = "bool", valor = "1 as bool" }
 malentendido = "true-es-un-uno"
-feedback = "`as` cambia un número por otro, y un `bool` no es un número. Ni a la fuerza: el Escribano no deja convertirlo."
+feedback = "Un número no se convierte en un `bool` con `as`: el Escribano no lo deja. Al revés sí se puede, pero aquí no hace falta."

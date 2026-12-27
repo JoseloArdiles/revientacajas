@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.55"
+tipo = "completar_match"
+titulo = "Un plato que no está en la carta"
+nivel = "N3"
+conceptos = ["C11.2", "C09.9"]
+estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "Cada mesa pide un plato por su número en la carta. A veces ese número no está, y a veces la mesa aún no ha pedido. ¿Qué se pone en las dos rampas?"
+codigo = '''
+fn main() {
+    let platos = vec!["sopa", "flan", "té"];
+    let pedidos = vec![2, 3, 0];
+    for mesa in 0..4 {
+        match pedidos.get(mesa) {
+            Some(n) @@carta@@ => {
+                println!("Mesa {mesa}: {}", platos[*n]);
+            }
+            Some(n) => println!("Mesa {mesa}: no hay {n}"),
+            @@nadie@@ => {
+                println!("Mesa {mesa}: aún nada");
+            }
+        }
+    }
+}
+'''
+libro = "8.1"
+explicacion = """
+Aquí hay dos límites. La mesa 3 no ha pedido: ese hueco no existe, y [[get|`get`]] lo dice con un [[none|`None`]]. Y el plato 3 tampoco está: la carta tiene tres,
+en los huecos 0, 1 y 2. Por eso el portero lleva `<`. Con `<=` dejaría pasar el 3, y `platos[3]` entraría en pánico.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`platos[*n]` se fía de su número. ¿Qué tiene que comprobar antes el portero?" },
+    { herramienta = "rayos_x", texto = "Una mesa ha pedido el 3. ¿Cuántos platos hay, y en qué hueco está el último?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con cinco llaves en un `Vec`, la última está en el hueco 4. `llaves.get(4)` da un `Some`, y `llaves.get(5)`, ya no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Mesa 0: té
+Mesa 1: no hay 3
+Mesa 2: sopa
+Mesa 3: aún nada
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["if *n <= platos.len()", "Some(0)", "if *n < platos.len()", "None"]
+brazos = [
+    { id = "carta", aceptadas = ["if *n < platos.len()"] },
+    { id = "nadie", aceptadas = ["None"] },
+]
+
+[[completar_match.fichas]]
+texto = "if *n <= platos.len()"
+malentendido = "len-es-el-ultimo-hueco"
+feedback = "`len()` da 3, y el último hueco es el 2. Con `<=`, el plato 3 pasa, y `platos[3]` entra en pánico."
+
+[[completar_match.fichas]]
+texto = "Some(0)"
+malentendido = "none-es-cero"
+feedback = "Un 0 es un pedido: la sopa, que está en el hueco 0. Si la mesa no ha pedido, no hay ningún número."

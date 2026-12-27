@@ -17,6 +17,15 @@ input_file: contenido/distritos/00-estacion-del-norte/retos/R00.18-monta-tu-fich
       "ejecuciones_nativas_iguales": 3
     },
     {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "CANTINA\nHoy hay flan\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
       "nombre": "trampa fn banda() {",
       "compila": false,
       "diagnosticos": [

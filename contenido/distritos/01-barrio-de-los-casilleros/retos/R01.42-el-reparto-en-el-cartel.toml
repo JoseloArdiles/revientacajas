@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.42"
+tipo = "compila"
+titulo = "El reparto en el cartel"
+nivel = "N2"
+conceptos = ["C01.2", "C01.1"]
+estado = "borrador"
+enunciado = "Cuarenta monedas, cuatro partes y un solo cartel. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let botin = 40;
+    let partes = 4;
+    println!("Tocan a {botin / partes}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Entre las llaves va **el nombre** de una variable, y ahí no cabe una cuenta. El Escribano lee `botin`, espera la `}` y
+encuentra una `/`. La cuenta se hace antes, en su propia línea: con `let parte = botin / partes;`, el
+cartel ya puede llevar `{parte}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En los carteles que has visto hasta ahora, ¿qué había siempre entre las llaves?" },
+    { herramienta = "rayos_x", texto = "Lee la línea 4 desde la `{`. ¿Qué viene justo detrás de la primera palabra?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Para sumar dos bolsas y enseñar el resultado:", codigo = '''
+fn main() {
+    let roja = 5;
+    let verde = 8;
+    let suma = roja + verde;
+    println!("Hay {suma}");
+}
+''', salida = '''
+Hay 13
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Entre las llaves tendría que ir ya el resultado, un 10"
+malentendido = "entre-llaves-va-el-valor"
+feedback = "El 10 es lo que tiene que salir, pero no lo que se escribe. Entre las llaves va un nombre, y el valor lo pone Rust: `{10}` tampoco compila."
+
+[[compila.motivos]]
+texto = "Entre las llaves hay una cuenta, y solo cabe un nombre"
+correcto = true
+
+[[compila.motivos]]
+texto = "Sobran las comillas: basta con `println!(botin / partes)`"
+malentendido = "println-sin-texto"
+feedback = "Has visto que el texto y la cuenta no se llevan bien. Pero `println!` pide siempre un texto entre comillas: lo que sale de ahí es la cuenta."
+
+[[compila.salidas]]
+salida = '''
+Tocan a 10
+'''
+malentendido = "entre-llaves-caben-cuentas"
+feedback = "La división está bien hecha, y en otros lenguajes saldría eso. En Rust, entre las llaves solo cabe un nombre: la cuenta va antes, en otra línea."
+
+[[compila.salidas]]
+salida = '''
+Tocan a {botin / partes}
+'''
+malentendido = "las-llaves-se-imprimen"
+feedback = "Has visto que eso no es un nombre. Rust no lo deja pasar como texto: una `{` suelta abre un hueco, y si no entiende lo que hay dentro, no compila."

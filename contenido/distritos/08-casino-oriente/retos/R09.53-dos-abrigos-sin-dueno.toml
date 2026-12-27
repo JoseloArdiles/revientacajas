@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.53"
+tipo = "ordenar"
+titulo = "Dos abrigos sin dueño"
+nivel = "N2"
+conceptos = ["C09.7", "C09.6"]
+estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "En el guardarropa quedan dos abrigos, y en uno hay una tarjeta. Ordena las líneas para que imprima `De la mesa 6`, `A su percha`, `Sin tarjeta` y `A su percha`. Sobra una:"
+codigo = '''
+fn mirar(abrigo: Option<u32>) {
+    if let Some(mesa) = abrigo {
+        println!("De la mesa {mesa}");
+    } else {
+        println!("Sin tarjeta");
+    }
+    println!("A su percha");
+}
+
+fn main() {
+    mirar(Some(6));
+    mirar(None);
+}
+'''
+libro = "6.3"
+explicacion = """
+[[if-let|`if let`]] pregunta si `abrigo` encaja en `Some(mesa)`. El primero encaja, y `mesa` es 6. El segundo es un `None` y va al `else`, sin
+abrir nada a lo bruto. Lo que se hace con los dos abrigos va detrás de las llaves. Y el patrón va delante del `=`: es lo que estrena el
+nombre `mesa`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea sale con los dos abrigos? ¿Y cuáles, solo con uno?" },
+    { herramienta = "rayos_x", texto = "`abrigo` ya existe: llega con la firma. `mesa`, no. ¿A qué lado de un `=` va el nombre que se estrena?", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con una nota: `if let Some(texto) = nota { println!(\"{texto}\"); } else { println!(\"No hay\"); }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+De la mesa 6
+A su percha
+Sin tarjeta
+A su percha
+'''
+
+[ordenar]
+fijas = [1, 6, 8, 10, 11, 12, 13]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "if let abrigo = Some(mesa) {"
+sustituye = 2
+malentendido = "el-patron-va-detras-del-igual"
+feedback = "Está al revés: así, `mesa` tendría que existir ya, y nadie la ha creado. Delante del `=` va la forma que se busca."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }, { codigo = "E0425", linea = 3 }]

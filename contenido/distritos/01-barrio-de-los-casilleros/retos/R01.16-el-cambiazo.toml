@@ -25,7 +25,17 @@ La línea 5 guarda un 2 en `oro`, y el 1 que había **se pierde**. Cuando llega 
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pasa con el valor que había en un casillero cuando guardas otro encima?" },
     { herramienta = "rayos_x", texto = "Antes de leer la línea 6, apunta lo que vale `oro` después de la 5.", lineas = [5, 6] },
-    { herramienta = "chuleta", texto = "Para cambiar de vaso el agua y el vino hacen falta tres vasos." },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto:", codigo = '''
+fn main() {
+    let mut turno = 4;
+    let primero = turno;
+    turno = 9; // El 4 ya no está aquí.
+    let segundo = turno;
+    println!("{primero} {segundo}");
+}
+''', salida = '''
+4 9
+''' },
 ]
 
 [verificacion]

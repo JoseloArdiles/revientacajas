@@ -47,7 +47,7 @@ feedback = "Esperan las que tienen dueño. Pero en la línea 4 `cartel` recibe o
 [[opcion_multiple.opciones]]
 texto = "Solo la de «bajamar»"
 correcta = true
-al_acertar = "Eso es: es la única que se queda sin dueño antes de tiempo."
+al_acertar = "Es la única que se queda sin dueño antes de tiempo."
 
 [[opcion_multiple.opciones]]
 texto = "La de «bajamar» y la de «pleamar»"

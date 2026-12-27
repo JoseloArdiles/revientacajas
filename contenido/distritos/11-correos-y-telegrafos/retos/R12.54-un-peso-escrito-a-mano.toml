@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.54"
+tipo = "compila"
+titulo = "Un peso escrito a mano"
+nivel = "N3"
+conceptos = ["C12.2", "C05.4"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "En la etiqueta de un paquete, alguien ha escrito «poca cosa» donde iba el peso. ¿Compila este programa?"
+codigo = '''
+fn pesar(texto: &str) -> Result<u32, String> {
+    texto.parse().map_err(|_| format!("no leo «{texto}»"))
+}
+
+fn main() {
+    let peso = pesar("poca cosa");
+    match peso {
+        Ok(gramos) => println!("Sello de {gramos}"),
+        Err(_) => println!("A la báscula"),
+    }
+    println!("{peso:?}");
+}
+'''
+libro = "9.2"
+explicacion = """
+Un `match` no se queda con lo que mira: se queda con lo que recoge el nombre de una rampa. `gramos` recoge un número, que se copia. Y `_` no recoge
+nada, así que el motivo, que es un `String`, sigue en `peso`. Con `Err(motivo)` en la línea 9 se lo habría llevado, y la 11 ya no compilaría: artículo
+E0382.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`peso` se usa en dos sitios. Después del primero, ¿le falta algo de lo que llevaba dentro?" },
+    { herramienta = "rayos_x", texto = "En cada rampa, mira qué nombre hay entre los paréntesis y qué se lleva.", lineas = [8, 9, 11] },
+    { herramienta = "chuleta", texto = "Con `let nota = Some(String::from(\"ven\"));`, un `match` con la rampa `Some(texto)` se lleva el texto, y `nota` ya no se puede imprimir." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+A la báscula
+Err("no leo «poca cosa»")
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El `match` se lleva `peso`, y después ya no se puede usar"
+malentendido = "el-match-se-lleva-lo-que-mira"
+feedback = "Tiene sentido: dentro va un `String`. Pero se lo llevaría un nombre, como `Err(motivo)`. Con `_`, el motivo no se toca."
+
+[[compila.motivos]]
+texto = "El motivo de `parse` no es el `String` que se promete"
+malentendido = "el-motivo-nuevo-es-del-tipo-de-antes"
+feedback = "El de `parse`, no. Pero `map_err` lo cambia por lo que da `format!`, y eso sí es un `String`."
+
+[[compila.motivos]]
+texto = "No se dice qué tipo tiene que sacar `parse` del texto"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Lo dice la firma: la función entrega un `Result<u32, String>`, y de ahí sale que se busca un `u32`."
+
+[[compila.salidas]]
+salida = '''
+A la báscula
+Err("invalid digit found in string")
+'''
+malentendido = "el-motivo-nuevo-es-del-tipo-de-antes"
+feedback = "Ese es el motivo de `parse`. `map_err` lo ha cambiado antes de que salga de `pesar`."
+
+[[compila.salidas]]
+salida = '''
+A la báscula
+Err("no leo «poca cosa»")
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+A la báscula
+Err("")
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Nadie se ha llevado el texto. Y si alguien se lo llevara, `peso` no quedaría vacío: no se podría usar."

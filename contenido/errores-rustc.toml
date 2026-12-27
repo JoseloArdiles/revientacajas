@@ -38,6 +38,9 @@ codigo = "sintaxis"
 titulo = "Un error sin número: casi siempre, de escritura"
 articulo = "Este error no lleva número de artículo."
 libro = "1.2"
+ejemplo = '''
+let botin = 40
+println!("{botin}");'''
 
 [[error.mensajes]]
 patron = 'expected `;`, found `(?P<h>[^`]+)`'
@@ -545,6 +548,39 @@ texto = "Lo que da la navaja es un `{t}`."
 patron = 'has type `(?P<t>[^`]+)`'
 texto = "Esto es un `{t}`."
 
+[[error.mensajes]]
+patron = 'invalid format string: expected `\}`, found `(?P<h>[^`]+)`'
+texto = "El hueco del texto tenía que cerrarse con `}` y aparece `{h}`."
+
+[[error.etiquetas]]
+patron = 'expected `\}` in format string'
+texto = "Aquí iba la `}` que cierra el hueco."
+
+[[error.etiquetas]]
+patron = 'because of this opening brace'
+texto = "Por esta llave, que abre un hueco."
+
+[[error.ayudas]]
+patron = 'if you intended to print `\{`, you can escape it using `\{\{`'
+texto = "Sugerencia: si lo que quería era imprimir una llave, escriba dos seguidas: `{{`."
+valoracion = "trampa"
+
+[[error.mensajes]]
+patron = 'expected a pattern, found an expression'
+texto = "Se esperaba un nombre y aparece una cuenta."
+
+[[error.etiquetas]]
+patron = 'not a pattern'
+texto = "Esto no es un nombre."
+
+[[error.ayudas]]
+patron = 'arbitrary expressions are not allowed in patterns: <(?P<u>[^>]+)>'
+texto = "Detrás de `let` va un nombre, y no una cuenta."
+
+[[error.ayudas]]
+patron = 'identifiers cannot start with a number'
+texto = "Un nombre no puede empezar por una cifra."
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->`, lee lo que pone junto a `^^^` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -562,6 +598,11 @@ codigo = "E0004"
 titulo = "A un `match` le falta algún caso"
 articulo = "Artículo E0004: todas las posiciones tienen su rampa, o la mesa no se abre."
 libro = "6.2"
+ejemplo = '''
+let puerta: Option<u32> = Some(3);
+match puerta {
+    Some(numero) => println!("{numero}"),
+}'''
 
 [[error.mensajes]]
 patron = 'non-exhaustive patterns: `(?P<v>[^`]+)` not covered'
@@ -617,6 +658,10 @@ codigo = "E0046"
 titulo = "Al examen de una insignia le falta algún método"
 articulo = "Artículo E0046: sin el examen completo no se entrega la insignia."
 libro = "10.2"
+ejemplo = '''
+trait Oficio { fn nombre(&self) -> String; }
+struct Vigia;
+impl Oficio for Vigia {}'''
 
 [[error.mensajes]]
 patron = 'not all trait items implemented, missing: `(?P<m>[^`]+)`'
@@ -656,6 +701,12 @@ codigo = "E0050"
 titulo = "El método no recibe lo mismo que pide la insignia"
 articulo = "Artículo E0050: los parámetros no son los que pide la insignia."
 libro = "10.2"
+ejemplo = '''
+trait Oficio { fn paga(&self, horas: u32) -> u32; }
+struct Vigia;
+impl Oficio for Vigia {
+    fn paga(&self) -> u32 { 10 }
+}'''
 
 [[error.mensajes]]
 patron = '(?:method|associated function) `(?P<m>[^`]+)` has (?P<h>\d+) parameters? but the declaration in trait `[^`]+` has (?P<p>\d+)'
@@ -686,6 +737,12 @@ codigo = "E0053"
 titulo = "La firma del método no es la que pide la insignia"
 articulo = "Artículo E0053: los moldes de la firma no son los que pide la insignia."
 libro = "10.2"
+ejemplo = '''
+trait Oficio { fn paga(&self, horas: u32) -> u32; }
+struct Vigia;
+impl Oficio for Vigia {
+    fn paga(&self, horas: i64) -> u32 { 10 }
+}'''
 
 [[error.mensajes]]
 patron = '(?:method|associated function) `(?P<m>[^`]+)` has an incompatible type for trait'
@@ -729,6 +786,9 @@ codigo = "E0054"
 titulo = "Quieres convertir un número en un `bool`"
 articulo = "Artículo E0054: un número no se convierte en un `bool`."
 libro = "3.2"
+ejemplo = '''
+let guardias = 2;
+let vigilado = guardias as bool;'''
 
 [[error.mensajes]]
 patron = 'cannot cast `(?P<t>[^`]+)` as `bool`'
@@ -752,6 +812,9 @@ codigo = "E0057"
 titulo = "Usas una *closure* con más o menos argumentos de los que pide"
 articulo = "Artículo E0057: los argumentos no cuadran con lo que hay entre las barras."
 libro = "13.1"
+ejemplo = '''
+let doble = |n: u32| n * 2;
+println!("{}", doble(4, 5));'''
 
 [[error.mensajes]]
 patron = 'this function takes (?P<p>\d+) arguments? but (?P<l>\d+) arguments? (?:was|were) supplied'
@@ -808,6 +871,11 @@ codigo = "E0061"
 titulo = "Llamas a una función con más o menos argumentos de los que pide"
 articulo = "Artículo E0061: los argumentos no cuadran con los parámetros."
 libro = "3.3"
+ejemplo = '''
+fn repartir(botin: u32, socios: u32) -> u32 {
+    botin / socios
+}
+println!("{}", repartir(90));'''
 
 [[error.mensajes]]
 patron = 'this (?:function|method) takes (?P<p>\d+) arguments? but (?P<l>\d+) arguments? (?:was|were) supplied'
@@ -860,7 +928,9 @@ codigo = "E0063"
 titulo = "Rellenas una ficha y te dejas un campo"
 articulo = "Artículo E0063: la ficha está incompleta."
 libro = "5.1"
-guion = "G08-el-formulario-y-la-ficha"
+ejemplo = '''
+struct Caja { botin: u32, cerrada: bool }
+let caja = Caja { botin: 90 };'''
 
 [[error.mensajes]]
 patron = 'missing field `(?P<c>[^`]+)` in initializer of `(?P<t>[^`]+)`'
@@ -903,6 +973,9 @@ codigo = "E0067"
 titulo = "Quieres sumar en algo que no es un casillero"
 articulo = "Artículo E0067: a la izquierda de `+=` no hay dónde guardar."
 libro = "4.2"
+ejemplo = '''
+let botin = 40;
+botin + 1 += 5;'''
 
 [[error.mensajes]]
 patron = 'invalid left-hand side of assignment'
@@ -925,6 +998,9 @@ codigo = "E0070"
 titulo = "Quieres guardar un valor en algo que no es un casillero"
 articulo = "Artículo E0070: a la izquierda del `=` no hay dónde guardar."
 libro = "3.1"
+ejemplo = '''
+let botin = 40;
+botin + 1 = 45;'''
 
 [[error.mensajes]]
 patron = 'invalid left-hand side of assignment'
@@ -951,7 +1027,10 @@ codigo = "E0106"
 titulo = "Prometes un pase y no se sabe hasta dónde lleva"
 articulo = "Artículo E0106: se pide o se devuelve algo prestado, y no consta de dónde sale."
 libro = "4.2"
-guion = "G06-pase-a-ninguna-parte"
+ejemplo = '''
+fn larga(a: &str, b: &str) -> &str {
+    if a.len() > b.len() { a } else { b }
+}'''
 
 [[error.mensajes]]
 patron = 'missing lifetime specifier'
@@ -1029,6 +1108,9 @@ codigo = "E0107"
 titulo = "Un molde con más o menos tipos que huecos"
 articulo = "Artículo E0107: a cada hueco del molde le corresponde un tipo, y solo uno."
 libro = "10.1"
+ejemplo = '''
+struct Par<T> { a: T, b: T }
+let pesos: Par<u32, u32> = Par { a: 3, b: 5 };'''
 
 [[error.mensajes]]
 patron = '(?:struct|enum) takes (?P<p>\d+) generic arguments? but (?P<h>\d+) generic arguments? (?:was|were) supplied'
@@ -1080,6 +1162,12 @@ codigo = "E0119"
 titulo = "Un tipo se examina dos veces de la misma insignia"
 articulo = "Artículo E0119: cada insignia se demuestra una sola vez."
 libro = "10.2"
+ejemplo = '''
+#[derive(Clone)]
+struct Placa(u32);
+impl Clone for Placa {
+    fn clone(&self) -> Self { Placa(self.0) }
+}'''
 
 [[error.mensajes]]
 patron = 'conflicting implementations of trait `(?P<i>[^`]+)` for type `(?P<t>[^`]+)`'
@@ -1106,6 +1194,11 @@ codigo = "E0170"
 titulo = "Un brazo con la variante sin su tipo"
 articulo = "Artículo E0170: un nombre suelto lo recoge todo, aunque se llame como una variante."
 libro = "6.2"
+ejemplo = '''
+enum Luz { Apagada, Fuerte }
+match Luz::Fuerte {
+    Apagada => println!("No se ve nada."),
+}'''
 
 [[error.mensajes]]
 patron = 'pattern binding `(?P<v>[^`]+)` is named the same as one of the variants of the type `(?P<t>[^`]+)`'
@@ -1129,6 +1222,10 @@ codigo = "E0261"
 titulo = "Usas un hilo que nadie ha anunciado"
 articulo = "Artículo E0261: un hilo se anuncia entre `<` y `>` antes de atar nada con él."
 libro = "10.3"
+ejemplo = '''
+fn igual(texto: &'a str) -> &'a str {
+    texto
+}'''
 
 [[error.mensajes]]
 patron = 'use of undeclared lifetime name `(?P<l>[^`]+)`'
@@ -1160,6 +1257,9 @@ codigo = "E0277"
 titulo = "Pides algo que ese tipo no sabe hacer"
 articulo = "Artículo E0277: eso no consta entre lo que sabe hacer ese molde."
 libro = "3.2"
+ejemplo = '''
+let peso = 2.5 + 1;
+println!("{peso}");'''
 
 [[error.mensajes]]
 patron = "`(?:std::\\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>` doesn't implement `(?:std::fmt::Display|Debug)`"
@@ -1430,6 +1530,12 @@ valoracion = "a_veces"
 [[error.ayudas]]
 patron = 'required for `[^`]+` to implement `Index<[^`]+>`'
 texto = "Lo pide la forma de abrir un casillero por su posición."
+
+# Sale en vez de «consider annotating» cuando a alguno de sus campos también le falta.
+[[error.ayudas]]
+patron = 'add `#\[derive\(Debug\)\]` to `(?P<t>[^`]+)` or manually `impl Debug for [^`]+`'
+texto = "Sugerencia: ponga `#[derive(Debug)]` encima de `{t}`. Y mire también lo que lleva dentro."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'the trait `Sized` is not implemented for `(?P<t>[^`]+)`'
@@ -1753,6 +1859,10 @@ valoracion = "util"
 patron = 'required for `(?:&&\[[^`]+\]|&str)` to implement `IntoIterator`'
 texto = "Lo pide quien lo quiere recorrer, que necesita cosas de una en una."
 
+[[error.ayudas]]
+patron = 'required for `[^`]+` to implement `Termination`'
+texto = "Lo pide `main`: si acaba con un `Err`, tiene que poder enseñar el motivo."
+
 [[error.arreglos]]
 texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio`. Una posición, un `usize`: `v[n as usize]`. Un trozo de texto, un tramo: `&clave[0..1]`."
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
@@ -1774,6 +1884,8 @@ codigo = "E0282"
 titulo = "Falta decir qué guarda: el Escribano no puede deducirlo"
 articulo = "Artículo E0282: falta un tipo y no hay de dónde sacarlo."
 libro = "8.1"
+ejemplo = '''
+let cajas = Vec::new();'''
 
 [[error.mensajes]]
 patron = 'type annotations needed for `Vec<_>`'
@@ -1835,6 +1947,9 @@ codigo = "E0283"
 titulo = "Falta decir en qué se guarda: valen varios tipos, y Rust no elige"
 articulo = "Artículo E0283: valen varios tipos, y falta decir cuál."
 libro = "13.2"
+ejemplo = '''
+let total = [7, 4].iter().sum();
+println!("{total}");'''
 
 [[error.mensajes]]
 patron = 'type annotations needed'
@@ -1900,6 +2015,9 @@ codigo = "E0284"
 titulo = "Falta escribir el tipo: el Escribano no puede deducirlo"
 articulo = "Artículo E0284: falta un tipo y no hay de dónde sacarlo."
 libro = "3.2"
+ejemplo = '''
+let clave: u32 = 7;
+let suma = clave + "3".parse().unwrap();'''
 
 [[error.mensajes]]
 patron = 'type annotations needed'
@@ -1943,6 +2061,8 @@ codigo = "E0308"
 titulo = "Pones un valor de un tipo donde se esperaba otro"
 articulo = "Artículo E0308: el molde del valor no es el que se pide."
 libro = "3.2"
+ejemplo = '''
+let botin: u32 = "cuarenta";'''
 
 [[error.mensajes]]
 patron = 'mismatched types'
@@ -2264,6 +2384,15 @@ patron = 'expected reference `(?P<e>[^`]+)`\s+found reference `[^`]+`'
 texto = "Se pide `{e}`, y este pase lleva hasta un valor de otro tipo."
 
 [[error.ayudas]]
+patron = 'expected reference `[^`]+`\s+found type `[^`]+`'
+texto = "Se pide un pase, y lo que hay es el valor suelto."
+
+[[error.ayudas]]
+patron = 'consider removing deref here'
+texto = "Sugerencia: quite el `*`. Lo que hay detrás ya es un pase."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'expected struct `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
 texto = "Se pide el valor entero, `{e}`, y lo que llega es un pase, `{h}`."
 
@@ -2330,6 +2459,10 @@ texto = "Se pide un `Option`, un apartado, y esto es un `Result`, un telegrama."
 [[error.ayudas]]
 patron = 'expected enum `Result<[^`]+>`\s+found enum `Option<[^`]+>`'
 texto = "Se pide un `Result`, un telegrama, y esto es un `Option`, un apartado."
+
+[[error.ayudas]]
+patron = '\s*expected enum `(?P<e>[^`]+)`\s+found enum `(?P<h>[A-Z]\w*)`'
+texto = "Se esperaba `{e}`, y ha llegado `{h}`: son dos selectores distintos."
 
 [[error.ayudas]]
 patron = 'expected enum `Option<(?P<e>[^`]+)>`\s+found struct `(?P<h>[^`]+)`'
@@ -2445,6 +2578,15 @@ texto = "Aquí no se espera nada, `()`, y lo que llega es un telegrama, `{h}`."
 patron = '\s*expected struct `(?P<e>[^`]+)`\s+found struct `(?P<h>[^`]+)`'
 texto = "Se pide un `{e}`, y lo que hay es un `{h}`."
 
+[[error.ayudas]]
+patron = 'expected enum `(?P<e>Result<[^`]+>)`\s+found enum `(?P<h>Result<[^`]+>)`'
+texto = "Se pide un `{e}` y esto es un `{h}`: dos telegramas, pero no llevan dentro lo mismo."
+
+[[error.ayudas]]
+patron = 'use the `\?` operator to extract the `Result<[^`]+>` value, propagating a `Result::Err` value to the caller'
+texto = "Sugerencia: con un `?` saldría el valor, y el error volvería a quien llamó. Antes, mire si la firma promete ese valor y ese motivo."
+valoracion = "a_veces"
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
 coste = "Ninguno."
@@ -2457,6 +2599,38 @@ coste = "Ninguno."
 texto = "Convierte el valor: `.to_string()`, `.parse()`..."
 coste = "Según la conversión: puede reservar memoria o fallar."
 
+[[error.ayudas]]
+patron = '\s*expected enum `(?P<e>[^`]+)`\s+found enum `Option<_>`'
+texto = "Se pide un `{e}` entero, y esto es solo un `Option`."
+
+[[error.ayudas]]
+patron = '\s*expected struct `Vec<(?P<e>[^`]+)>`\s+found type `\{float\}`'
+texto = "Se pide un `Vec<{e}>`, una lista, y lo que hay es un número con decimales suelto."
+
+[[error.ayudas]]
+patron = 'the return type of this call is `(?P<t>[^`]+)` due to the type of the argument passed'
+texto = "Con lo que se le da, esta llamada entregaría un `{t}`."
+
+[[error.etiquetas]]
+patron = 'expected some other arguments to be an integer type to match the type of this parameter'
+texto = "Esto es un número entero, y no todo lo que se entrega aquí lo es."
+
+[[error.etiquetas]]
+patron = 'this argument influences the return type of `(?P<f>[^`]+)`'
+texto = "De lo que llegue aquí depende lo que entrega `{f}`."
+
+[[error.etiquetas]]
+patron = '`(?P<a>[^`]+)` needs to match the integer type of this parameter'
+texto = "`{a}` tiene que ser del mismo tipo que este parámetro."
+
+[[error.etiquetas]]
+patron = 'this parameter needs to match the integer type of `(?P<a>[^`]+)`'
+texto = "Este parámetro tiene que ser del mismo tipo que `{a}`."
+
+[[error.etiquetas]]
+patron = '`(?P<a>[^`]+)` and `(?P<b>[^`]+)` both reference this parameter `(?P<t>[^`]+)`'
+texto = "`{a}` y `{b}` usan el mismo hueco, `{t}`."
+
 # ---------------------------------------------------------------------------------------------
 # E0317: un `if` que entrega un valor y no tiene `else`
 # ---------------------------------------------------------------------------------------------
@@ -2466,6 +2640,9 @@ codigo = "E0317"
 titulo = "A un `if` que entrega un valor le falta su `else`"
 articulo = "Artículo E0317: sin `else`, puede que no llegue ningún valor."
 libro = "3.5"
+ejemplo = '''
+let hora = 23;
+let turno: u32 = if hora > 21 { 3 };'''
 
 [[error.mensajes]]
 patron = '`if` may be missing an `else` clause'
@@ -2509,7 +2686,10 @@ codigo = "E0368"
 titulo = "Haces la cuenta con el pase, y no con el número"
 articulo = "Artículo E0368: `+=` y los de su familia no valen para este tipo."
 libro = "4.2"
-guion = "G06-seguir-la-flecha"
+ejemplo = '''
+let mut botin = 40;
+let pase = &mut botin;
+pase += 1;'''
 
 [[error.mensajes]]
 patron = 'binary assignment operation `(?P<o>[^`]+)` cannot be applied to type `&[^`]+`'
@@ -2537,7 +2717,9 @@ codigo = "E0369"
 titulo = "Haces una cuenta o una comparación con algo que no la admite"
 articulo = "Artículo E0369: esa operación no consta para estos moldes."
 libro = "6.1"
-guion = "G09-el-apartado-cerrado"
+ejemplo = '''
+struct Placa(u32);
+println!("{}", Placa(7) == Placa(7));'''
 
 # Dentro de un molde ajustable, el tipo es una letra sola: `T`, o `&T` si llega prestado.
 [[error.mensajes]]
@@ -2607,6 +2789,14 @@ texto = "Un `Option<{t}>` no se puede multiplicar: es un apartado, no un número
 [[error.mensajes]]
 patron = 'cannot divide `Option<(?P<t>[^`]+)>` by `(?P<b>[^`]+)`'
 texto = "Un `Option<{t}>` no se puede dividir: es un apartado, no un número."
+
+[[error.mensajes]]
+patron = 'cannot multiply `(?P<t>[A-Z]\w+)` by `[^`]+`'
+texto = "Un `{t}` no se puede multiplicar: es una ficha, no un número."
+
+[[error.ayudas]]
+patron = 'the trait `(?P<i>Add|Sub|Mul|Div|Rem)` must be implemented'
+texto = "Es la insignia de esa operación, y nadie se la ha dado."
 
 [[error.etiquetas]]
 patron = '\{integer\}'
@@ -2734,6 +2924,11 @@ codigo = "E0373"
 titulo = "Una *closure* sale fuera, y se lleva un pase a algo que se queda dentro"
 articulo = "Artículo E0373: la navaja dura más que lo que mira su pase."
 libro = "13.1"
+ejemplo = '''
+fn contador() -> impl Fn() -> u32 {
+    let clave = 41;
+    || clave
+}'''
 
 [[error.mensajes]]
 patron = 'closure may outlive the current (?:function|block), but it borrows `(?P<v>[^`]+)`, which is owned by the current (?:function|block)'
@@ -2777,6 +2972,9 @@ codigo = "E0381"
 titulo = "Lees una variable que todavía no tiene valor"
 articulo = "Artículo E0381: se usa una variable antes de darle valor."
 libro = "3.1"
+ejemplo = '''
+let llave: u32;
+println!("{llave}");'''
 
 [[error.mensajes]]
 patron = 'used binding `(?P<v>[^`]+)` isn.t initialized(?: on any path leading to this point)?'
@@ -2812,7 +3010,10 @@ codigo = "E0382"
 titulo = "Usas un valor después de haber entregado su llave"
 articulo = "Artículo E0382: se usa un valor que ya se entregó."
 libro = "4.1"
-guion = "G05-mover-string"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let guardado = mapa;
+println!("{mapa}");'''
 
 [[error.mensajes]]
 patron = 'borrow of moved value: `(?P<v>[^`]+)`'
@@ -2824,7 +3025,11 @@ texto = "Se usa `{v}`, pero su llave ya se entregó."
 
 [[error.mensajes]]
 patron = 'borrow of partially moved value: `(?P<v>[^`]+)`'
-texto = "Se pide todo lo de `{v}`, pero uno de sus campos ya se entregó."
+texto = "Se pide todo lo de `{v}`, pero una parte ya se entregó."
+
+[[error.etiquetas]]
+patron = 'value moved here, in previous iteration of loop'
+texto = "Aquí entregó la llave, en la vuelta de antes."
 
 [[error.etiquetas]]
 patron = 'move occurs because `(?P<v>[^`]+)` has type `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`, which does not implement the `Copy` trait'
@@ -2836,11 +3041,11 @@ texto = "Aquí entregó la llave."
 
 [[error.etiquetas]]
 patron = 'value partially moved here'
-texto = "Aquí entregó uno de sus campos."
+texto = "Aquí entregó una parte de lo que lleva dentro."
 
 [[error.etiquetas]]
 patron = 'value borrowed here after partial move'
-texto = "Y aquí se pide la ficha entera, con un campo de menos."
+texto = "Y aquí lo pide todo, con esa parte de menos."
 
 [[error.etiquetas]]
 patron = '`(?P<v>[^`]+)` moved due to this method call'
@@ -2964,6 +3169,15 @@ patron = 'consider cloning the value before moving it into the closure'
 texto = "Sugerencia: haga antes una copia, con `.clone()`, y que la navaja se lleve esa."
 valoracion = "a_veces"
 
+[[error.ayudas]]
+patron = 'partial move occurs because value has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
+texto = "Lo que se lleva esa rampa es un `{t}`, y no se fotocopia: pasa entero a su nombre nuevo."
+
+[[error.ayudas]]
+patron = 'borrow this binding in the pattern to avoid moving the value'
+texto = "Sugerencia: con `ref` delante de ese nombre, solo lo mira. Suele leerse mejor un `&` delante de lo que mira el `match`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`. En un `for`, `for x in &lista`."
 coste = "Ninguno."
@@ -2985,7 +3199,10 @@ codigo = "E0384"
 titulo = "Cambias una variable que no es `mut`"
 articulo = "Artículo E0384: se asigna dos veces a una variable inmutable."
 libro = "3.1"
-guion = "G01-el-casillero-lacrado"
+ejemplo = '''
+let botin = 40;
+println!("{botin}");
+botin = 65;'''
 
 [[error.mensajes]]
 patron = 'cannot assign twice to immutable variable `(?P<v>[^`]+)`'
@@ -3033,6 +3250,10 @@ codigo = "E0392"
 titulo = "Anuncias algo entre `<` y `>`, y ningún campo lo usa"
 articulo = "Artículo E0392: lo que se anuncia entre `<` y `>` lo usa algún campo, o sobra."
 libro = "10.3"
+ejemplo = '''
+struct Aviso<'a> {
+    texto: String,
+}'''
 
 [[error.mensajes]]
 patron = 'lifetime parameter `(?P<l>[^`]+)` is never used'
@@ -3076,6 +3297,8 @@ codigo = "E0403"
 titulo = "Dos huecos con el mismo nombre"
 articulo = "Artículo E0403: cada hueco del molde lleva un nombre distinto."
 libro = "10.1"
+ejemplo = '''
+fn mostrar<T, T>(a: T, b: T) {}'''
 
 [[error.mensajes]]
 patron = "the name `(?P<t>[^`]+)` is already used for a generic parameter in this item's generic parameters"
@@ -3101,6 +3324,10 @@ codigo = "E0404"
 titulo = "Lo que pones delante de `for` no es una insignia"
 articulo = "Artículo E0404: entre `impl` y `for` va el nombre de una insignia."
 libro = "10.2"
+ejemplo = '''
+struct Oficio;
+struct Vigia;
+impl Oficio for Vigia {}'''
 
 [[error.mensajes]]
 patron = 'expected trait, found (?:struct|enum|type alias|builtin type) `(?P<t>[^`]+)`'
@@ -3127,6 +3354,13 @@ codigo = "E0407"
 titulo = "Demuestras algo que esa insignia no pide"
 articulo = "Artículo E0407: ese método no está en la lista de la insignia."
 libro = "10.2"
+ejemplo = '''
+trait Oficio { fn paga(&self) -> u32; }
+struct Vigia;
+impl Oficio for Vigia {
+    fn paga(&self) -> u32 { 10 }
+    fn turno(&self) -> u32 { 3 }
+}'''
 
 [[error.mensajes]]
 patron = 'method `(?P<m>[^`]+)` is not a member of trait `(?P<i>[^`]+)`'
@@ -3158,6 +3392,9 @@ codigo = "E0423"
 titulo = "Usas como función o como valor algo que no lo es"
 articulo = "Artículo E0423: lo que se llama aquí no es una función."
 libro = "1.2"
+ejemplo = '''
+struct Caja { botin: u32 }
+let caja = Caja(90);'''
 
 [[error.mensajes]]
 patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
@@ -3182,6 +3419,19 @@ texto = "Existe una macro con ese nombre: `{m}!`, con su exclamación."
 [[error.ayudas]]
 patron = 'a struct named `(?P<t>[^`]+)` exists in another namespace'
 texto = "`{t}` es el nombre de un tipo, no una ficha rellena."
+
+[[error.ayudas]]
+patron = 'an enum named `(?P<t>[^`]+)` exists in another namespace'
+texto = "`{t}` es el nombre de un selector entero, no una de sus posiciones."
+
+[[error.ayudas]]
+patron = 'the enum is defined here'
+texto = "El selector está aquí, con sus posiciones."
+
+[[error.ayudas]]
+patron = 'you might have meant to use one of the following enum variants'
+texto = "Sugerencia: diga también la posición, detrás de `::`."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'a module named `(?P<m>[^`]+)` exists in another namespace'
@@ -3214,6 +3464,9 @@ codigo = "E0425"
 titulo = "Usas un nombre que no existe en ese sitio"
 articulo = "Artículo E0425: no consta nadie con ese nombre."
 libro = "3.1"
+ejemplo = '''
+let botin = 40;
+println!("{}", botim + 1);'''
 
 [[error.mensajes]]
 patron = 'cannot find value `(?P<v>[^`]+)` in this scope'
@@ -3357,6 +3610,11 @@ texto = "Sugerencia: hay un método con ese nombre. Póngale `self.` delante."
 valoracion = "util"
 
 [[error.ayudas]]
+patron = 'use the `\.` operator to call the method `(?P<m>[^`]+)` on `[^`]+`'
+texto = "Sugerencia: `{m}` es un método. Ponga la ficha delante, con un punto."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'consider importing this struct'
 texto = "Sugerencia: traiga ese tipo con un `use`, en la primera línea."
 valoracion = "util"
@@ -3366,9 +3624,8 @@ texto = "Compara el nombre letra a letra con el de la línea de su `let` o de su
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Si se creó dentro de un bloque `{ }`, úsala dentro o créala antes de abrirlo."
+texto = "Si se creó dentro de un bloque `{ }`, úsala dentro o créala antes de abrirlo. Si es de otra función, recíbela como parámetro."
 coste = "Ninguno."
-
 [[error.arreglos]]
 texto = "Si está en otro módulo, tráelo con `use`. Dentro de `mod tests`, con `use super::*;`, que trae todo lo de fuera."
 coste = "Ninguno."
@@ -3382,6 +3639,10 @@ codigo = "E0426"
 titulo = "Ningún bucle de los que hay alrededor lleva esa etiqueta"
 articulo = "Artículo E0426: no consta ningún bucle con ese nombre."
 libro = "3.5"
+ejemplo = '''
+for puerta in 1..=4 {
+    if puerta == 2 { break 'vias; }
+}'''
 
 [[error.mensajes]]
 patron = "use of undeclared label `(?P<e>[^`]+)`"
@@ -3408,6 +3669,8 @@ codigo = "E0432"
 titulo = "El `use` nombra algo que no se encuentra"
 articulo = "Artículo E0432: una tarjeta de visita tiene que llevar a un sitio que conste."
 libro = "7.4"
+ejemplo = '''
+use std::collections::Mapa;'''
 
 [[error.mensajes]]
 patron = 'unresolved import `(?P<r>[^`]+)`'
@@ -3498,6 +3761,8 @@ codigo = "E0433"
 titulo = "Delante de `::` hay un nombre que no se encuentra"
 articulo = "Artículo E0433: no consta nada que se llame así delante de `::`."
 libro = "5.3"
+ejemplo = '''
+let precios = tienda::Lista::nueva();'''
 
 [[error.mensajes]]
 patron = 'cannot find module or crate `(?P<m>[^`]+)` in this scope'
@@ -3580,6 +3845,11 @@ codigo = "E0434"
 titulo = "Una `fn` usa una variable de fuera, y eso solo lo hace una *closure*"
 articulo = "Artículo E0434: una `fn` no tiene bolsillo. Solo usa lo que se le entrega."
 libro = "13.1"
+ejemplo = '''
+let clave = 41;
+fn mirar() -> u32 {
+    clave
+}'''
 
 [[error.mensajes]]
 patron = "can't capture dynamic environment(?: \\(local variable\\))? in a fn item"
@@ -3607,6 +3877,9 @@ codigo = "E0451"
 titulo = "Quieres rellenar a mano un campo que es privado"
 articulo = "Artículo E0451: un sobre lacrado solo se rellena en su departamento."
 libro = "7.3"
+ejemplo = '''
+mod hucha { pub struct Hucha { total: u32 } }
+let mia = hucha::Hucha { total: 40 };'''
 
 [[error.mensajes]]
 patron = 'field `(?P<c>[^`]+)` of struct `(?P<t>[^`]+)` is private'
@@ -3633,7 +3906,11 @@ codigo = "E0499"
 titulo = "Pides un pase de obra antes de acabar con otro"
 articulo = "Artículo E0499: se piden dos `&mut` del mismo valor a la vez."
 libro = "4.2"
-guion = "G06-dos-pases-de-obra"
+ejemplo = '''
+let mut aviso = String::from("Muelle");
+let uno = &mut aviso;
+let otro = &mut aviso;
+uno.push('3');'''
 
 [[error.mensajes]]
 patron = 'cannot borrow `(?P<v>[^`]+)` as mutable more than once at a time'
@@ -3685,7 +3962,11 @@ codigo = "E0502"
 titulo = "Miras y cambias lo mismo a la vez"
 articulo = "Artículo E0502: coinciden un `&` y un `&mut` del mismo valor."
 libro = "4.2"
-guion = "G06-mirar-mientras-otro-escribe"
+ejemplo = '''
+let mut cajas = vec![7, 4];
+let primera = &cajas[0];
+cajas.push(9);
+println!("{primera}");'''
 
 [[error.mensajes]]
 patron = 'cannot borrow `(?P<v>[^`]+)` as mutable because it is also borrowed as immutable'
@@ -3749,6 +4030,11 @@ codigo = "E0503"
 titulo = "Lees algo mientras hay una obra en marcha"
 articulo = "Artículo E0503: se usa un valor que tiene prestado un `&mut`."
 libro = "4.2"
+ejemplo = '''
+let mut botin = 40;
+let pase = &mut botin;
+let doble = botin * 2;
+*pase += 1;'''
 
 [[error.mensajes]]
 patron = 'cannot use `(?P<v>[^`]+)` because it was mutably borrowed'
@@ -3783,6 +4069,11 @@ codigo = "E0505"
 titulo = "Entregas la llave mientras alguien sigue mirando"
 articulo = "Artículo E0505: se entrega un valor que todavía está prestado."
 libro = "4.2"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let pase = &mapa;
+drop(mapa);
+println!("{pase}");'''
 
 [[error.mensajes]]
 patron = 'cannot move out of `(?P<v>[^`]+)` because it is borrowed'
@@ -3843,6 +4134,11 @@ codigo = "E0506"
 titulo = "Cambias algo mientras alguien lo mira"
 articulo = "Artículo E0506: se cambia un valor que todavía está prestado."
 libro = "4.2"
+ejemplo = '''
+let mut botin = 40;
+let pase = &botin;
+botin = 65;
+println!("{pase}");'''
 
 [[error.mensajes]]
 patron = 'cannot assign to `(?P<v>[^`]+)` because it is borrowed'
@@ -3889,6 +4185,10 @@ codigo = "E0507"
 titulo = "Entregas algo que solo tienes prestado"
 articulo = "Artículo E0507: con un pase no se entrega lo que es de otro."
 libro = "4.2"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let pase = &mapa;
+let mio = *pase;'''
 
 [[error.mensajes]]
 patron = 'cannot move out of `(?P<v>[^`]+)` which is behind a (?:mutable|shared) reference'
@@ -3909,6 +4209,11 @@ texto = "Encima de este iría `#[derive(Clone)]`."
 [[error.etiquetas]]
 patron = 'you could clone this value'
 texto = "Y aquí iría el `.clone()`."
+
+[[error.ayudas]]
+patron = 'consider removing the dereference here'
+texto = "Sugerencia: quite el `*` y quédese con el pase."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = '`(?P<m>[^`]+)` takes ownership of the receiver `self`, which moves `(?P<v>[^`]+)`'
@@ -3978,7 +4283,11 @@ codigo = "E0515"
 titulo = "Devuelves un pase a algo que se va con la función"
 articulo = "Artículo E0515: el pase que se devuelve lleva a un valor de la propia función."
 libro = "4.2"
-guion = "G06-dos-firmas-iguales"
+ejemplo = '''
+fn titulo() -> &'static str {
+    let texto = String::from("Sala 3");
+    &texto
+}'''
 
 [[error.mensajes]]
 patron = 'cannot return reference to local variable `(?P<v>[^`]+)`'
@@ -4025,6 +4334,12 @@ codigo = "E0530"
 titulo = "A una variante con datos le faltan los paréntesis"
 articulo = "Artículo E0530: ese nombre ya es de una variante, y lleva algo dentro."
 libro = "6.2"
+ejemplo = '''
+let carta = Some(302);
+match carta {
+    Some => println!("Hay carta"),
+    None => println!("Vacío"),
+}'''
 
 [[error.mensajes]]
 patron = 'match bindings cannot shadow tuple variants'
@@ -4060,6 +4375,12 @@ codigo = "E0532"
 titulo = "Al patrón le falta el compartimento de la variante"
 articulo = "Artículo E0532: esa variante lleva algo, y la rampa no dice qué hacer con ello."
 libro = "6.2"
+ejemplo = '''
+enum Aviso { Silencio, Turno(u32) }
+match Aviso::Turno(3) {
+    Aviso::Turno => println!("Suena"),
+    Aviso::Silencio => println!("Nada"),
+}'''
 
 [[error.mensajes]]
 patron = 'expected unit struct, unit variant or constant, found tuple variant `(?P<v>[^`]+)`'
@@ -4091,6 +4412,9 @@ codigo = "E0533"
 titulo = "A la variante le faltan sus campos"
 articulo = "Artículo E0533: una variante con rótulos se rellena entre llaves."
 libro = "6.1"
+ejemplo = '''
+enum Aviso { Silencio, Turno { hora: u32 } }
+let aviso = Aviso::Turno;'''
 
 [[error.mensajes]]
 patron = 'expected value, found struct variant `(?P<v>[^`]+)`'
@@ -4118,6 +4442,10 @@ codigo = "E0571"
 titulo = "Un `for` o un `while` no puede entregar un valor"
 articulo = "Artículo E0571: solo `loop` entrega algo al frenar."
 libro = "3.5"
+ejemplo = '''
+let puerta = for numero in 1..=9 {
+    if numero == 7 { break numero; }
+};'''
 
 [[error.mensajes]]
 patron = '`break` with value from a `(?P<b>[^`]+)` loop'
@@ -4153,14 +4481,26 @@ codigo = "E0573"
 titulo = "Pones otra cosa donde va el nombre de un tipo"
 articulo = "Artículo E0573: ahí tiene que ir un tipo."
 libro = "5.3"
+ejemplo = '''
+enum Luz { Apagada, Fuerte }
+fn encender(luz: Luz::Fuerte) {}'''
 
 [[error.mensajes]]
 patron = 'expected type, found module `(?P<v>[^`]+)`'
 texto = "Aquí va un tipo, y `{v}` no lo es."
 
+[[error.mensajes]]
+patron = 'expected type, found variant `(?P<v>[^`]+)`'
+texto = "Aquí va un tipo, y `{v}` es solo una posición de un selector."
+
 [[error.etiquetas]]
 patron = 'not a type'
 texto = "Esto no es un tipo."
+
+[[error.ayudas]]
+patron = "try using the variant's enum"
+texto = "Sugerencia: escriba el `enum`, sin la posición."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'a self type with a similar name exists(?: \(notice the capitalization\))?'
@@ -4180,6 +4520,11 @@ codigo = "E0583"
 titulo = "Das de alta un módulo que no tiene su `.rs`"
 articulo = "Artículo E0583: se da de alta un departamento, y su papel no aparece."
 libro = "7.5"
+ejemplo = '''
+mod tienda;
+fn main() {
+    println!("{}", tienda::precio());
+}'''
 
 [[error.mensajes]]
 patron = 'file not found for module `(?P<m>[^`]+)`'
@@ -4211,6 +4556,9 @@ codigo = "E0593"
 titulo = "Tu *closure* pide más o menos cosas de las que le van a dar"
 articulo = "Artículo E0593: entre las barras no hay lo que manda quien usa la navaja."
 libro = "13.1"
+ejemplo = '''
+let cajas = [7, 4];
+let dobles = cajas.iter().map(|a, b| a * b);'''
 
 [[error.mensajes]]
 patron = 'closure is expected to take a single (?P<n>\d+)-tuple as argument, but it takes (?P<h>\d+) distinct arguments'
@@ -4258,7 +4606,10 @@ codigo = "E0594"
 titulo = "Escribes en algo que no tienes permiso para cambiar"
 articulo = "Artículo E0594: no se escribe en una ficha lacrada ni con un pase de visita."
 libro = "5.1"
-guion = "G08-la-ficha-lacrada"
+ejemplo = '''
+let botin = 40;
+let mirar = &botin;
+*mirar = 65;'''
 
 [[error.mensajes]]
 patron = 'cannot assign to `(?P<c>[^`]+)`, as `(?P<v>[^`]+)` is not declared as mutable'
@@ -4353,7 +4704,9 @@ codigo = "E0596"
 titulo = "Cambias algo sin tener permiso para cambiarlo"
 articulo = "Artículo E0596: se quiere cambiar algo sin permiso. Falta un `mut`."
 libro = "4.2"
-guion = "G06-pase-de-obra"
+ejemplo = '''
+let aviso = String::from("Muelle");
+aviso.push_str(" 3");'''
 
 [[error.mensajes]]
 patron = 'cannot borrow `(?P<v>[^`]+)` as mutable, as it is not declared as mutable'
@@ -4378,6 +4731,20 @@ texto = "Aquí se quiere cambiar."
 [[error.etiquetas]]
 patron = '`(?P<v>[^`]+)` is a `&` reference, so it cannot be borrowed as mutable'
 texto = "Aquí se quiere cambiar, y `{v}` es un `&`: solo deja mirar."
+
+[[error.ayudas]]
+patron = 'the binding is already a mutable borrow'
+texto = "Lo que guarda ya es un pase de obra."
+
+[[error.ayudas]]
+patron = 'consider making the binding mutable if you need to reborrow multiple times'
+texto = "Sugerencia: con `mut` en la variable se podría pedir un pase a este pase. Casi nunca hace falta."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'if there is only one mutable reborrow, remove the `&mut`'
+texto = "Sugerencia: quite ese `&mut`. El pase que ya tiene sirve tal cual."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'consider changing this to be mutable'
@@ -4431,7 +4798,13 @@ codigo = "E0597"
 titulo = "Usas un pase cuando su dueño ya se ha ido"
 articulo = "Artículo E0597: lo prestado se va antes de que acabe el préstamo."
 libro = "4.2"
-guion = "G06-un-plano-fuera-de-su-rollo"
+ejemplo = '''
+let pase;
+{
+    let clave = 41;
+    pase = &clave;
+}
+println!("{pase}");'''
 
 [[error.mensajes]]
 patron = '`(?P<v>[^`]+)` does not live long enough'
@@ -4486,6 +4859,9 @@ codigo = "E0599"
 titulo = "Pides algo que ese tipo no tiene"
 articulo = "Artículo E0599: en ese tipo no consta nada con ese nombre."
 libro = "5.3"
+ejemplo = '''
+let botin = 40;
+botin.vaciar();'''
 
 [[error.mensajes]]
 patron = 'no method named `(?P<m>map|filter|enumerate|zip|rev|take|sum|count|max|min|any|all|find|collect)` found for struct `Vec<[^`]+>` in the current scope'
@@ -4506,6 +4882,10 @@ texto = "El tipo `{t}` no tiene ningún método `{m}`."
 [[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for array `[^`]+` in the current scope'
 texto = "Un array no tiene ningún método `{m}`."
+
+[[error.mensajes]]
+patron = 'no method named `(?P<m>[^`]+)` found for mutable reference `[^`]+` in the current scope'
+texto = "Este pase de obra lleva a algo que no tiene ningún método `{m}`."
 
 [[error.mensajes]]
 patron = 'no variant(?:, associated function, or constant)? named `(?P<v>[^`]+)` found for enum `(?P<t>[^`]+)` in the current scope'
@@ -4706,6 +5086,9 @@ codigo = "E0600"
 titulo = "Pones delante un signo que ese tipo no admite"
 articulo = "Artículo E0600: ese molde no admite el signo que lleva delante."
 libro = "3.2"
+ejemplo = '''
+let aviso = "Cerrado";
+let otro = !aviso;'''
 
 [[error.mensajes]]
 patron = 'cannot apply unary operator `-` to type `(?P<t>[^`]+)`'
@@ -4732,6 +5115,10 @@ codigo = "E0601"
 titulo = "Al programa le falta su función `main`"
 articulo = "Artículo E0601: no hay función `main` por la que entrar."
 libro = "1.2"
+ejemplo = '''
+fn principal() {
+    println!("Nadie me llama.");
+}'''
 
 [[error.mensajes]]
 patron = '`main` function not found in crate `(?P<c>[^`]+)`'
@@ -4758,6 +5145,11 @@ codigo = "E0603"
 titulo = "Quieres usar algo que es privado"
 articulo = "Artículo E0603: en un despacho privado no se entra desde fuera de su departamento."
 libro = "7.3"
+ejemplo = '''
+mod tienda {
+    fn precio() -> u32 { 25 }
+}
+println!("{}", tienda::precio());'''
 
 [[error.mensajes]]
 patron = '(?:function|constant|module|struct|enum) `(?P<n>[^`]+)` is private'
@@ -4792,6 +5184,9 @@ codigo = "E0604"
 titulo = "Quieres convertir en `char` un número que no es un `u8`"
 articulo = "Artículo E0604: `as` solo convierte en `char` los `u8`."
 libro = "3.2"
+ejemplo = '''
+let numero: u32 = 65;
+println!("{}", numero as char);'''
 
 [[error.mensajes]]
 patron = 'only `u8` can be cast as `char`, not `(?P<t>[^`]+)`'
@@ -4819,6 +5214,9 @@ codigo = "E0605"
 titulo = "`as` no abre lo que hay dentro"
 articulo = "Artículo E0605: `as` cambia un número por otro, y esto no es un número."
 libro = "3.2"
+ejemplo = '''
+let texto = String::from("40");
+let botin = texto as u32;'''
 
 [[error.mensajes]]
 patron = 'non-primitive cast: `(?P<a>.+)` as `(?P<b>[^`]+)`'
@@ -4845,6 +5243,9 @@ codigo = "E0606"
 titulo = "`as` no sabe convertir ese valor"
 articulo = "Artículo E0606: entre esos dos moldes no hay conversión con `as`."
 libro = "3.2"
+ejemplo = '''
+let clave: u8 = 7;
+let botin = &clave as u32;'''
 
 [[error.mensajes]]
 patron = 'casting `(?P<a>[^`]+)` as `(?P<b>[^`]+)` is invalid'
@@ -4868,7 +5269,9 @@ codigo = "E0608"
 titulo = "Pones corchetes detrás de algo que no es una fila"
 articulo = "Artículo E0608: ese valor no se abre con corchetes."
 libro = "3.2"
-guion = "G02-el-estuche"
+ejemplo = '''
+let botin = 40;
+println!("{}", botin[0]);'''
 
 [[error.mensajes]]
 patron = 'cannot index into a value of type `(?:std::\w+::)*(?:Map|Filter|Zip|Rev|Enumerate|Take|Iter|IterMut|IntoIter|Chars)<[^`]*>`'
@@ -4900,7 +5303,10 @@ codigo = "E0609"
 titulo = "Pides una pieza que ese valor no tiene"
 articulo = "Artículo E0609: ese valor no tiene ninguna pieza con ese nombre."
 libro = "3.2"
-guion = "G02-el-estuche"
+ejemplo = '''
+struct Caja { botin: u32 }
+let caja = Caja { botin: 90 };
+println!("{}", caja.peso);'''
 
 [[error.mensajes]]
 patron = 'no field `(?P<c>[^`]+)` on type `(?P<t>.+)`'
@@ -4940,6 +5346,9 @@ codigo = "E0610"
 titulo = "Pides una pieza a un valor que no tiene ninguna"
 articulo = "Artículo E0610: ese valor es de una sola pieza."
 libro = "3.2"
+ejemplo = '''
+let botin = 40;
+println!("{}", botin.total);'''
 
 [[error.mensajes]]
 patron = "`(?P<t>[^`]+)` is a primitive type and therefore doesn't have fields"
@@ -4962,6 +5371,9 @@ codigo = "E0614"
 titulo = "Pones un `*` delante de algo que no es un pase"
 articulo = "Artículo E0614: el `*` sigue una flecha, y aquí no hay ninguna."
 libro = "4.2"
+ejemplo = '''
+let botin = 40;
+println!("{}", *botin);'''
 
 [[error.mensajes]]
 patron = 'type `\{integer\}` cannot be dereferenced'
@@ -4988,6 +5400,12 @@ codigo = "E0616"
 titulo = "Quieres tocar un campo que es privado"
 articulo = "Artículo E0616: un sobre lacrado solo se abre en su departamento."
 libro = "7.3"
+ejemplo = '''
+mod hucha {
+    pub struct Hucha { total: u32 }
+    pub fn nueva() -> Hucha { Hucha { total: 0 } }
+}
+println!("{}", hucha::nueva().total);'''
 
 [[error.mensajes]]
 patron = 'field `(?P<c>[^`]+)` of struct `(?P<t>[^`]+)` is private'
@@ -5019,6 +5437,9 @@ codigo = "E0618"
 titulo = "Pones paréntesis detrás de algo que no los lleva"
 articulo = "Artículo E0618: entre paréntesis solo se entregan datos a quien los pide."
 libro = "6.1"
+ejemplo = '''
+let botin = 40;
+println!("{}", botin());'''
 
 [[error.mensajes]]
 patron = 'expected function, found `(?P<t>[^`]+)`'
@@ -5049,6 +5470,10 @@ codigo = "E0621"
 titulo = "A un pase le falta el hilo que promete la firma"
 articulo = "Artículo E0621: la firma pide algo atado a un hilo, y ese pase va suelto."
 libro = "10.3"
+ejemplo = '''
+fn elegir<'a>(a: &'a str, b: &str) -> &'a str {
+    if a.len() > 3 { a } else { b }
+}'''
 
 [[error.mensajes]]
 patron = 'explicit lifetime required in the type of `(?P<v>[^`]+)`'
@@ -5084,6 +5509,12 @@ codigo = "E0624"
 titulo = "Quieres llamar a un método que es privado"
 articulo = "Artículo E0624: una ventanilla sin letrero no atiende a los de fuera."
 libro = "7.3"
+ejemplo = '''
+mod hucha {
+    pub struct Hucha;
+    impl Hucha { fn romper(&self) {} }
+}
+hucha::Hucha.romper();'''
 
 [[error.mensajes]]
 patron = '(?:method|associated function) `(?P<m>[^`]+)` is private'
@@ -5114,6 +5545,8 @@ codigo = "E0689"
 titulo = "Le pides un método a un número suelto"
 articulo = "Artículo E0689: ese número no sabe hacer lo que se le pide."
 libro = "3.5"
+ejemplo = '''
+let lado = 2.0.powi(2);'''
 
 [[error.mensajes]]
 patron = "can't call method `(?P<m>[^`]+)` on type `(?P<t>[^`]+)`"
@@ -5141,6 +5574,9 @@ codigo = "E0716"
 titulo = "Prestas algo que no ha guardado nadie"
 articulo = "Artículo E0716: se presta un valor sin dueño, que se va al acabar la línea."
 libro = "4.2"
+ejemplo = '''
+let nombre = String::from(" Reme ").trim();
+println!("{nombre}");'''
 
 [[error.mensajes]]
 patron = 'temporary value dropped while borrowed'
@@ -5184,6 +5620,12 @@ codigo = "E0726"
 titulo = "Al `impl` le falta el hilo de su ficha"
 articulo = "Artículo E0726: esa ficha guarda un pase, y aquí no consta su hilo."
 libro = "10.3"
+ejemplo = '''
+struct Aviso<'a> { texto: &'a str }
+trait Oficio { fn nombre(&self) -> String; }
+impl Oficio for Aviso {
+    fn nombre(&self) -> String { self.texto.into() }
+}'''
 
 [[error.mensajes]]
 patron = 'implicit elided lifetime not allowed here'
@@ -5211,6 +5653,8 @@ codigo = "E0765"
 titulo = "Un texto se ha quedado sin su comilla de cierre"
 articulo = "Artículo E0765: falta la comilla que cierra un texto."
 libro = "1.2"
+ejemplo = '''
+println!("Cerrado);'''
 
 [[error.mensajes]]
 patron = 'unterminated double quote string'
@@ -5229,6 +5673,11 @@ codigo = "E0782"
 titulo = "Pones una insignia donde va un tipo"
 articulo = "Artículo E0782: una insignia no es un tipo."
 libro = "18.2"
+ejemplo = '''
+trait Oficio { fn paga(&self) -> u32; }
+fn contratar(quien: &Oficio) -> u32 {
+    quien.paga()
+}'''
 
 [[error.mensajes]]
 patron = 'expected a type, found a trait'
@@ -5256,7 +5705,9 @@ codigo = "arithmetic_overflow"
 titulo = "Una cuenta que no cabe en su tipo, y se sabe antes de ejecutar"
 articulo = "Norma `arithmetic_overflow`: esa cuenta se pasa siempre."
 libro = "3.2"
-guion = "G02-la-bascula-se-bloquea"
+ejemplo = '''
+let peso: u8 = 250;
+println!("{}", peso + 10);'''
 
 [[error.mensajes]]
 patron = 'this arithmetic operation will overflow'
@@ -5279,7 +5730,8 @@ codigo = "overflowing_literals"
 titulo = "Escribes un número que no cabe en su tipo"
 articulo = "Norma `overflowing_literals`: el número no cabe en el molde."
 libro = "3.2"
-guion = "G02-moldes-de-numeros"
+ejemplo = '''
+let peso: u8 = 300;'''
 
 [[error.mensajes]]
 patron = 'literal out of range for `(?P<t>[^`]+)`'
@@ -5307,7 +5759,9 @@ codigo = "unconditional_panic"
 titulo = "Una operación que se detendría siempre, y se sabe antes de ejecutar"
 articulo = "Norma `unconditional_panic`: esa operación acaba siempre en pánico."
 libro = "3.2"
-guion = "G02-el-casillero-que-no-existe"
+ejemplo = '''
+let codigo = [4, 7, 1];
+println!("{}", codigo[3]);'''
 
 [[error.mensajes]]
 patron = 'this operation will panic at runtime'
@@ -5342,6 +5796,9 @@ codigo = "unused_variables"
 titulo = "Una variable que no se usa"
 articulo = "Norma `unused_variables`: guardar algo y no leerlo nunca."
 libro = "3.1"
+ejemplo = '''
+let botin = 40;
+println!("Nadie pregunta por el botín.");'''
 
 [[error.mensajes]]
 patron = 'unused variable: `(?P<v>[^`]+)`'
@@ -5365,6 +5822,9 @@ codigo = "unused_imports"
 titulo = "Un `use` que no hace falta"
 articulo = "Norma `unused_imports`: traer algo y no usarlo nunca."
 libro = "7.4"
+ejemplo = '''
+use std::collections::HashMap;
+println!("No hay ningún mapa.");'''
 
 [[error.mensajes]]
 patron = 'unused import: `(?P<v>[^`]+)`'
@@ -5391,6 +5851,9 @@ codigo = "unused_must_use"
 titulo = "Preparas algo, y nadie recoge lo que da"
 articulo = "Norma `unused_must_use`: esta línea da algo, y se pierde."
 libro = "13.2"
+ejemplo = '''
+let cajas = [7, 4];
+cajas.iter().map(|n| n * 2);'''
 
 [[error.mensajes]]
 patron = 'unused return value of `(?P<f>[^`]+)` that must be used'
@@ -5434,6 +5897,10 @@ codigo = "unused_assignments"
 titulo = "Guardas un valor, y nadie lo lee después"
 articulo = "Norma `unused_assignments`: guardar algo que no va a leer nadie."
 libro = "3.1"
+ejemplo = '''
+let mut botin = 40;
+println!("{botin}");
+botin = 65;'''
 
 [[error.mensajes]]
 patron = 'value captured by `(?P<v>[^`]+)` is never read'
@@ -5464,6 +5931,10 @@ codigo = "map_unit_fn"
 titulo = "Un `map` que no transforma nada"
 articulo = "Norma `map_unit_fn`: `map` es para dar algo a cambio, y esto no da nada."
 libro = "13.2"
+ejemplo = '''
+# #![allow(unused_must_use)]
+let mut cajas = vec![vec![7, 4], vec![9]];
+cajas.iter_mut().map(|fila| fila.sort());'''
 
 [[error.mensajes]]
 patron = "`Iterator::map` call that discard the iterator's values"
@@ -5503,6 +5974,9 @@ codigo = "unused_mut"
 titulo = "Un `mut` que no hace falta"
 articulo = "Norma `unused_mut`: pedir permiso para cambiar algo y no cambiarlo nunca."
 libro = "3.1"
+ejemplo = '''
+let mut botin = 40;
+println!("{botin}");'''
 
 [[error.mensajes]]
 patron = 'variable does not need to be mutable'
@@ -5522,11 +5996,117 @@ texto = "Si no tiene que cambiar, quita el `mut`."
 coste = "Ninguno."
 
 [[error]]
+codigo = "unused_parens"
+titulo = "Unos paréntesis que sobran"
+articulo = "Norma `unused_parens`: unos paréntesis que no cambian nada."
+libro = "3.5"
+ejemplo = '''
+let botin = 40;
+if (botin > 30) { println!("Basta."); }'''
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around `(?P<p>if|while)` condition'
+texto = "La condición de este `{p}` no necesita paréntesis."
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around `(?P<p>for|match|let)` .+'
+texto = "En este `{p}` hay unos paréntesis de más."
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around `return` value'
+texto = "Lo que devuelve este `return` no necesita paréntesis."
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around assigned value'
+texto = "Lo que se guarda aquí lleva unos paréntesis que no cambian nada."
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around (?:function|method) argument'
+texto = "Con los paréntesis de la llamada basta: los de dentro sobran."
+
+[[error.mensajes]]
+patron = 'unnecessary parentheses around .+'
+texto = "Aquí hay unos paréntesis que no cambian nada."
+
+[[error.ayudas]]
+patron = 'remove these parentheses'
+texto = "Sugerencia: quite estos paréntesis."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Quítalos: detrás de `if`, `while` o `for` no hacen falta."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías juntar dos valores, falta la coma que los separa: `(\"Oro\", 4)`."
+coste = "Ninguno."
+
+[[error]]
+codigo = "path_statements"
+titulo = "Un nombre suelto que no hace nada"
+articulo = "Norma `path_statements`: una línea con un nombre y nada más."
+libro = "3.3"
+ejemplo = '''
+let botin = 40;
+botin;'''
+
+[[error.mensajes]]
+patron = 'path statement with no effect'
+texto = "En esta línea solo hay un nombre, y no pasa nada con él."
+
+[[error.mensajes]]
+patron = 'path statement drops value'
+texto = "En esta línea solo hay un nombre. Nadie recoge su valor, y su taquilla se vacía aquí."
+
+[[error.ayudas]]
+patron = 'use `drop` to clarify the intent'
+texto = "Sugerencia: si quería vaciar la taquilla, `drop` lo deja claro."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si es una función, llámala: su nombre y unos paréntesis, `barrer();`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es lo que la función tiene que devolver, quítale el `;`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si sobra, quita la línea."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unused_labels"
+titulo = "Un bucle con nombre, y nadie lo llama"
+articulo = "Norma `unused_labels`: ponerle una etiqueta a un bucle y no usarla nunca."
+libro = "3.5"
+ejemplo = '''
+'vias: for via in 1..=3 {
+    println!("{via}");
+}'''
+
+[[error.mensajes]]
+patron = 'unused label'
+texto = "Este bucle tiene una etiqueta, y nadie la usa."
+
+[[error.arreglos]]
+texto = "Si querías frenar ese bucle desde otro de dentro, di su nombre: `break 'pisos`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no hace falta, quita la etiqueta y sus dos puntos."
+coste = "Ninguno."
+
+[[error]]
 codigo = "unreachable_patterns"
 titulo = "Un brazo al que no llega nada"
 articulo = "Norma `unreachable_patterns`: una rampa por la que no puede bajar ninguna ficha."
 libro = "6.2"
-guion = "G09-el-cajon-de-restos"
+ejemplo = '''
+match 7 {
+    _ => println!("Cualquiera"),
+    7 => println!("El siete"),
+}'''
 
 [[error.mensajes]]
 patron = 'unreachable pattern'
@@ -5544,6 +6124,18 @@ texto = "Este de aquí ya recoge todos los que podían llegar."
 patron = 'no value can reach this'
 texto = "Aquí no puede llegar nada."
 
+[[error.etiquetas]]
+patron = 'matches some of the same values'
+texto = "Este recoge una parte."
+
+[[error.etiquetas]]
+patron = 'collectively making this unreachable'
+texto = "Entre todos no dejan nada para este."
+
+[[error.ayudas]]
+patron = 'multiple earlier patterns match some of the same values'
+texto = "Los brazos de arriba, entre todos, ya recogen lo que podía llegar aquí."
+
 [[error.arreglos]]
 texto = "Pon `_` en el último brazo, debajo de los demás."
 coste = "Ninguno."
@@ -5553,10 +6145,44 @@ texto = "Si el brazo está repetido, quítalo."
 coste = "Ninguno."
 
 [[error]]
+codigo = "non_contiguous_range_endpoints"
+titulo = "Un rango se queda a un número del final"
+articulo = "Norma `non_contiguous_range_endpoints`: entre dos rampas no se escapa un solo número."
+libro = "6.2"
+ejemplo = '''
+let nota: u8 = 200;
+match nota {
+    0..100 => println!("Baja"),
+    101..=255 => println!("Alta"),
+    _ => println!("¿Y el 100?"),
+}'''
+
+[[error.mensajes]]
+patron = 'exclusive range missing `(?P<v>[^`]+)`'
+texto = "A este rango le falta `{v}`, el último número que cabe."
+
+[[error.etiquetas]]
+patron = "this range doesn't match `(?P<v>[^`]+)` because `\\.\\.` is an exclusive range"
+texto = "Sin el `=`, este rango no llega a `{v}`."
+
+[[error.ayudas]]
+patron = 'use an inclusive range instead'
+texto = "Sugerencia: con `..=`, el último número también entra."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe `..=` en vez de `..`, y el último número también entra."
+coste = "Ninguno."
+
+[[error]]
 codigo = "dead_code"
 titulo = "Algo que está escrito y no se usa"
 articulo = "Norma `dead_code`: lo que nadie usa, sobra o se ha olvidado."
 libro = "6.1"
+ejemplo = '''
+fn plan_b() {
+    println!("Nadie me llama.");
+}'''
 
 [[error.mensajes]]
 patron = 'variant `(?P<v>[^`]+)` is never constructed'
@@ -5651,6 +6277,12 @@ codigo = "mismatched_lifetime_syntaxes"
 titulo = "Un mismo hilo, escrito de dos maneras"
 articulo = "Norma `mismatched_lifetime_syntaxes`: que se vea que es el mismo hilo."
 libro = "10.3"
+ejemplo = '''
+pub struct Aviso<'a>(pub &'a str);
+pub fn hacer(texto: &str) -> Aviso {
+    Aviso(texto)
+}
+fn main() {}'''
 
 [[error.mensajes]]
 patron = "hiding a lifetime that's (?:elided|named) elsewhere is confusing"

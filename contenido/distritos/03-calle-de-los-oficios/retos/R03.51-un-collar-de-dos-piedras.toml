@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.51"
+tipo = "ordenar"
+titulo = "Un collar de dos piedras"
+nivel = "N2"
+conceptos = ["C03.1", "C03.2"]
+estado = "borrador"
+enunciado = "El collar lleva dos piedras, y se limpia entre una y otra. Monta `main` para que lo último que se lea sea `Collar terminado`. Sobran dos líneas:"
+codigo = '''
+fn engarzar(piedra: u32) {
+    println!("Piedra {piedra} en su sitio");
+}
+
+fn limpiar() {
+    println!("Paño y agua tibia");
+}
+
+fn main() {
+    engarzar(1);
+    limpiar();
+    engarzar(2);
+    println!("Collar terminado");
+}
+'''
+libro = "3.3"
+explicacion = """
+Una función se puede [[llamar]] las veces que haga falta, y cada vez con otro dato: `engarzar` recibe primero un 1 y después
+un 2. `limpiar` no recibe nada, y aun así lleva sus paréntesis. Sin ellos no trabaja nadie; y con un `fn` delante, Rust
+entiende que se quiere definir otra función.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tres cosas tienen que haber pasado ya cuando sale la última frase?" },
+    { herramienta = "rayos_x", texto = "Dos líneas empiezan por `limpiar`, y otras dos acaban igual. De cada pareja vale una." },
+    { herramienta = "chuleta", texto = "A `fn abrir()` se la llama con `abrir();`, y a `fn pesar(gramos: u32)`, con `pesar(5);`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Piedra 1 en su sitio
+Paño y agua tibia
+Piedra 2 en su sitio
+Collar terminado
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 6, 7, 9, 14]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "limpiar;"
+sustituye = 11
+malentendido = "llamar-sin-parentesis"
+feedback = "Nombra la función, pero no la llama. Compila, con una nota al margen, y `Paño y agua tibia` no sale nunca."
+resultado = "compila"
+avisos = ["path_statements"]
+salida = '''
+Piedra 1 en su sitio
+Piedra 2 en su sitio
+Collar terminado
+'''
+
+[[ordenar.trampas]]
+texto = "fn engarzar(2);"
+sustituye = 12
+malentendido = "fn-para-llamar"
+feedback = "`fn` sirve para definir una función, y `engarzar` ya está definida arriba. Para llamarla sobra esa palabra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 12 }]

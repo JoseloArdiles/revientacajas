@@ -30,7 +30,7 @@ pide las dos antes de empezar, porque el Escribano no sabe si la prueba va a sal
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `assert_eq!` cuando los dos valores coinciden? ¿Y cuando no?" },
     { herramienta = "rayos_x", texto = "El número de dentro ya sabe compararse y enseñarse. La ficha, todavía no.", lineas = [1, 2, 13] },
-    { herramienta = "chuleta", texto = "`{:?}` necesita una insignia, y `==`, otra. `assert_eq!` usa las dos cosas." },
+    { herramienta = "chuleta", texto = "Con una ficha `Llave`: para escribirla con `{:?}` lleva `#[derive(Debug)]`, y para `if una == otra`, `#[derive(PartialEq)]`. Mira qué hace `assert_eq!` con las suyas." },
 ]
 
 [verificacion]

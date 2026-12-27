@@ -1,0 +1,92 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.56. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.56-la-taquilla-que-se-fia-de-todos.toml
+---
+{
+  "reto": "R09.56",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 6,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:6:13\n  |\n5 |             Some(clave) => println!(\"{clave}: se abre\"),\n  |             ----------- matches all the relevant values\n6 |             Some(otra) => println!(\"{otra}: nada\"),\n  |             ^^^^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "90: se abre\n14: se abre\nNadie prueba\nClave: 14\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 5: Some(n) if n == clave => println!(\"{n}: se abre\"),",
+      "compila": true,
+      "salida": "90: nada\n14: se abre\nNadie prueba\nClave: 14\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: Some(clave) if clave == clave => println!(\"{clave}: se abre\"),",
+      "compila": true,
+      "salida": "90: se abre\n14: se abre\nNadie prueba\nClave: 14\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: clave => println!(\"{clave}: se abre\"),",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Option<{integer}>` doesn't implement `std::fmt::Display`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0277]: `Option<{integer}>` doesn't implement `std::fmt::Display`\n --> src/main.rs:5:32\n  |\n5 |             clave => println!(\"{clave}: se abre\"),\n  |                                ^^^^^^^ `Option<{integer}>` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `Option<{integer}>`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Option<{integer}>` cannot be formatted with the default formatter",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Option<{integer}>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

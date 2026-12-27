@@ -14,7 +14,7 @@ oleadas, lo has seguido línea a línea y has escrito lo que lo mueve. Eso es do
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué cambia y qué se tapa?" },
     { herramienta = "rayos_x", texto = "Solo la línea 6 cambia un casillero. La 7 crea otro.", lineas = [6, 7] },
-    { herramienta = "chuleta", texto = "Cuando salgan varios errores, arregla uno, vuelve a entregar y lee qué queda." },
+    { herramienta = "chuleta", texto = "Con `let mut n = 7;`, `n += 2;` cambia lo que hay en ese casillero, y `let n = n + 2;` pone otro delante. En los dos casos, `{n}` da 9." },
 ]
 
 [verificacion]

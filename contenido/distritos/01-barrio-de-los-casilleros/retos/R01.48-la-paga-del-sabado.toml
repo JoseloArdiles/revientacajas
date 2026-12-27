@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.48"
+tipo = "arreglar"
+titulo = "La paga del sábado"
+nivel = "N3"
+conceptos = ["C01.7", "C01.4", "C01.6"]
+estado = "borrador"
+enunciado = "Los sábados se cobra un extra, que se calcula aparte. Tiene que imprimir `Total: 10`. ¿Qué cambio lo consigue?"
+codigo = '''
+fn main() {
+    @@crear:let paga = 8@@;
+    {
+        let extra = paga / 4;
+        @@sumar:let total = paga + extra@@;
+    }
+    println!("Total: {@@cartel:total@@}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Lo que nace dentro de un bloque se va con su `}`: `total` ya no existe al llegar al cartel, artículo E0425. Para que la
+cuenta dure, tiene que guardarse en un casillero **de fuera**. `paga` está fuera, y con `mut` se deja cambiar: `paga +=
+extra;` lo deja en 10. Con un `let` en esa línea nacería otra `paga`, que tampoco saldría del bloque.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué casillero sigue existiendo cuando se cierra el bloque? ¿Y qué hace falta para poder cambiarlo?" },
+    { herramienta = "rayos_x", texto = "En cada propuesta, mira si la línea 5 crea un casillero o cambia uno que ya estaba.", lineas = [2, 5, 7] },
+    { herramienta = "chuleta", texto = "Una cuenta hecha en el bloque, que se ve al salir:", codigo = '''
+fn main() {
+    let mut luces = 9;
+    {
+        luces -= 6;
+    }
+    println!("Quedan {luces}");
+}
+''', salida = '''
+Quedan 3
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 7 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Total: 10
+'''
+
+[[arreglar.propuestas]]
+zonas = { crear = "let paga = 8", sumar = "let mut total = paga + extra", cartel = "total" }
+malentendido = "el-bloque-no-se-cierra"
+feedback = "`mut` deja cambiar un valor, pero no alarga lo que dura. `total` sigue naciendo dentro, y la `}` de la línea 6 se lo lleva igual."
+
+[[arreglar.propuestas]]
+zonas = { crear = "let mut paga = 8", sumar = "paga += extra", cartel = "paga" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { crear = "let paga = 8", sumar = "let paga = paga + extra", cartel = "paga" }
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Compila, pero imprime `Total: 8`. Ese `let` crea otra `paga` delante de la primera, y se va con el bloque. La de fuera no ha cambiado."
+
+[[arreglar.propuestas]]
+zonas = { crear = "let paga = 8", sumar = "paga += extra", cartel = "paga" }
+malentendido = "cambiar-sin-mut"
+feedback = "Has elegido bien el casillero: el de fuera. Pero nació lacrado, y la línea 5 quiere cambiarlo. Le falta la tapa."

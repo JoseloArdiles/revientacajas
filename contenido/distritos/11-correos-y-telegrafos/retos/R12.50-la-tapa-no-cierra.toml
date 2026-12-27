@@ -1,0 +1,94 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.50"
+tipo = "predecir_salida"
+titulo = "La tapa no cierra"
+nivel = "N2"
+conceptos = ["C12.1", "C04.4"]
+estado = "borrador"
+enunciado = "Por el tubo neumático viajan cápsulas. Un 0 quiere decir que la tanda se ha acabado. Más de 500 gramos no puede ser nunca: la tapa no cierra. ¿Qué imprime este programa?"
+codigo = '''
+fn lanzar(tanda: [u32; 4]) {
+    for gramos in tanda {
+        if gramos == 0 {
+            break;
+        }
+        if gramos > 500 {
+            panic!("la tapa no cierra: {gramos}");
+        }
+        println!("Cápsula de {gramos}");
+    }
+    println!("Tubo libre");
+}
+
+fn main() {
+    lanzar([120, 0, 90, 40]);
+    lanzar([300, 750, 60, 0]);
+    println!("Hasta mañana");
+}
+'''
+libro = "9.1"
+explicacion = """
+`break` sale del bucle, y la función sigue: por eso la primera tanda acaba con `Tubo libre`, aunque quedaran dos números. [[panic|`panic!`]] no sale
+de ningún sitio: para el programa entero. Con 750 ya no se libera el tubo, no se vuelve a `main`, y nadie se despide. Lo que se había impreso antes,
+impreso está.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Aquí hay dos maneras de no seguir con la tanda. ¿Hasta dónde llega cada una?" },
+    { herramienta = "rayos_x", texto = "Sigue las dos llamadas, número a número. ¿En qué `if` se entra en cada una?", lineas = [3, 4, 6, 7, 15, 16] },
+    { herramienta = "chuleta", texto = "En un bucle, `if n == 0 { break; }` deja que se ejecute lo de debajo del bucle. `if n > 9 { panic!(\"mal\"); }`, no." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Cápsula de 120
+Tubo libre
+Cápsula de 300
+'''
+panico = { linea = 7, mensaje = "la tapa no cierra: 750" }
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cápsula de 120
+Tubo libre
+Cápsula de 300
+Tubo libre
+Hasta mañana
+'''
+malentendido = "panic-solo-sale-del-bucle"
+feedback = "Así acabaría con un `break` en las dos. `panic!` no sale solo del bucle: el programa se para ahí."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cápsula de 120
+Tubo libre
+Cápsula de 300
+Hasta mañana
+'''
+malentendido = "panic-es-un-return"
+feedback = "El tubo no se libera, es verdad. Pero tampoco se vuelve a `main`: eso lo haría un `return`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cápsula de 120
+Cápsula de 90
+Cápsula de 40
+Tubo libre
+Cápsula de 300
+'''
+panico = true
+malentendido = "break-solo-salta-una-vuelta"
+feedback = "La segunda tanda está bien. En la primera, `break` no se salta solo el 0: sale del bucle, y ya no hay más cápsulas."
+
+[[predecir_salida.mensajes]]
+texto = "la tapa no cierra: {gramos}"
+malentendido = "las-llaves-se-imprimen"
+feedback = "`panic!` rellena las llaves igual que `println!`: ahí sale lo que vale `gramos` en esa vuelta."
+
+[[predecir_salida.mensajes]]
+texto = "la tapa no cierra: 1"
+malentendido = "el-for-da-la-posicion"
+feedback = "El 1 es la posición de esa cápsula. Un `for` sobre un array trae la pieza: `gramos` vale 750."

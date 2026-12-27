@@ -1,0 +1,44 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.55"
+tipo = "ordenar"
+titulo = "El parte del capataz"
+nivel = "N3"
+conceptos = ["C16.2", "C06.4"]
+estado = "borrador"
+enunciado = "Dos navajas escriben en el mismo parte. Ordena las líneas para que compile e imprima `Sin novedad, Reme.` con su punto al final. Sobra una:"
+codigo = '''
+fn main() {
+    let mut parte = String::from("Sin novedad");
+    let mut firmar = |quien| parte.push_str(quien);
+    firmar(", Reme");
+    let mut sellar = || parte.push('.');
+    sellar();
+    println!("{parte}");
+}
+'''
+libro = "13.1"
+explicacion = """
+Las dos cambian `parte`, y cada una lleva un pase de obra desde que se crea hasta que se usa por última vez. Si se crean las dos y luego se usan, los pases coinciden:
+artículo E0499. Por eso cada navaja se usa antes de crear la otra. Y el orden de las parejas también cuenta: al revés, saldría `Sin novedad., Reme`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos cambian `parte`. ¿Pueden estar preparadas a la vez, esperando su turno?" },
+    { herramienta = "rayos_x", texto = "El pase de una navaja acaba cuando se usa por última vez. ¿Qué tiene que pasar antes de crear la otra?" },
+    { herramienta = "chuleta", texto = "`let a = &mut n; let b = &mut n; *a += 1; *b += 1;` no compila. Con `*a += 1;` delante del segundo `let`, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sin novedad, Reme.
+'''
+
+[ordenar]
+fijas = [1, 2, 7, 8]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let sellar = || parte.push('.');"
+sustituye = 5
+malentendido = "la-closure-cambia-sin-mut"
+feedback = "Escribe en `parte`, así que lleva dentro un pase de obra. Para poder usarla, `sellar` también tiene que ser `mut`."

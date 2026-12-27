@@ -42,7 +42,7 @@ feedback = "Ese es el tope de un `i8`, que guarda la mitad del sitio para los ne
 [[opcion_multiple.opciones]]
 texto = "`255`"
 correcta = true
-al_acertar = "Eso es: 256 números distintos, y el primero es el 0."
+al_acertar = "256 números distintos, y el primero es el 0."
 
 [[opcion_multiple.opciones]]
 texto = "`256`"

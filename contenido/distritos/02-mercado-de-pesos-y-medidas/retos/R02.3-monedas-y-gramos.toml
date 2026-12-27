@@ -25,7 +25,7 @@ pistas = [
     { herramienta = "rayos_x", texto = "Mira cómo están escritos los números de las líneas 2 y 3. Uno lleva algo que el otro no.", lineas = [2, 3, 4] },
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
-    // Los dos con punto: son del mismo tipo.
+    // Con punto los dos: el mismo tipo.
     let caja = 4.0;
     let lazo = 0.5;
     println!("{}", caja + lazo);

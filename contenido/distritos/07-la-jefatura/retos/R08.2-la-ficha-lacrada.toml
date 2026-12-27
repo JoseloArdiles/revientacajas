@@ -33,7 +33,8 @@ struct Turno {
 }
 
 fn main() {
-    let mut turno = Turno { horas: 8 }; // se podrá corregir
+    // Con `mut`, se podrá corregir.
+    let mut turno = Turno { horas: 8 };
     turno.horas += 2;
     println!("{}", turno.horas);
 }

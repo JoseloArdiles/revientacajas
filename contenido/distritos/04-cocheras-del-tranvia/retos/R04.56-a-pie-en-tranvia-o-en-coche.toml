@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.56"
+tipo = "arreglar"
+titulo = "A pie, en tranvía o en coche"
+nivel = "N2"
+conceptos = ["C04.1", "C04.2"]
+estado = "borrador"
+personaje = "palanca"
+etiquetas = ["desastre-palanca"]
+enunciado = "El plan del Palanca para volver: sin monedas, a pie; con 5 como mucho, en tranvía; con más, en coche. Anoche llevaba 8 y volvió en un tranvía lleno de guardias. ¿Con qué condición en la línea 3 salen bien el 0, el 5 y el 8?"
+codigo = '''
+fn main() {
+    for monedas in [0, 5, 8] {
+        if @@cuando:monedas > 0@@ {
+            println!("{monedas}: en tranvía");
+        } else if monedas > 5 {
+            println!("{monedas}: en coche");
+        } else {
+            println!("{monedas}: a pie");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Con 8 monedas se cumplían las dos condiciones, y gana la que está escrita primero: el coche no salía nunca. Hay que decirle a la primera
+dónde acaba, y el 5 todavía es suyo. También se podía cambiar el orden y preguntar antes por `monedas > 5`: así, al tranvía solo llegarían
+los que tienen 5 o menos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con 8 monedas se cumplen las dos condiciones. ¿Cuál gana?" },
+    { herramienta = "rayos_x", texto = "Prueba cada condición con los tres números de la línea 2. Tiene que dar `true` solo con uno.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Para dejar pasar del 10 al 20, con los dos incluidos: `n >= 10 && n <= 20`. Hacen falta los dos bordes." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+0: a pie
+5: en tranvía
+8: en tranvía
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+0: a pie
+5: en tranvía
+8: en coche
+'''
+
+[[arreglar.propuestas]]
+zonas = { cuando = "monedas > 0 && monedas < 5" }
+malentendido = "menor-que-incluye-el-igual"
+feedback = "El 8 ya va en coche. Pero 5 no es menor que 5, y tampoco mayor: con 5 monedas justas se quedaría a pie."
+
+[[arreglar.propuestas]]
+zonas = { cuando = "monedas > 0 || monedas <= 5" }
+malentendido = "la-o-pide-las-dos"
+feedback = "Con `||` basta con cumplir una, y siempre se cumple alguna: el 8 es mayor que 0, y el 0 no pasa de 5. Irían todos en tranvía."
+
+[[arreglar.propuestas]]
+zonas = { cuando = "monedas > 0 && monedas <= 5" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { cuando = "monedas <= 5" }
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Arregla lo de anoche: el 8 va en coche. Pero el 0 tampoco pasa de 5, y ahora subiría al tranvía sin monedas."

@@ -40,7 +40,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "`&String`: solo mira"
 correcta = true
-al_acertar = "Eso es: con un pase de visita, la llave no sale de `main`."
+al_acertar = "Con un pase de visita, la llave no sale de `main`."
 
 [[opcion_multiple.opciones]]
 texto = "`&mut String`: valdrá también si un día cambia algo"

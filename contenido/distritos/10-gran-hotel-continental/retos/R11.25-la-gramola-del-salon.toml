@@ -5,6 +5,7 @@ titulo = "La gramola del salón"
 nivel = "N2"
 conceptos = ["C11.2", "C09.6"]
 estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
 enunciado = "Alguien le pide a la gramola la 2 y la 3. Corrige la línea 4 para que imprima `Suena Bolero` y, debajo, `La 3 no está`:"
 codigo = '''
 fn main() {

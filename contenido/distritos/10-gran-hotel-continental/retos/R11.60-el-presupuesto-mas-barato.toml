@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.60"
+tipo = "encontrar_bug"
+titulo = "El presupuesto más barato"
+nivel = "N3"
+conceptos = ["C11.8", "C04.2"]
+estado = "borrador"
+enunciado = "De cada arreglo se piden precios, y hay que quedarse con el más barato: 70 por el piano y 40 por la luz. Pero salen dos ceros. Toca la línea culpable y elige el arreglo:"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let lista = [("piano", 90), ("luz", 40), ("piano", 70)];
+    let mut menores = HashMap::new();
+    for (cosa, precio) in lista {
+        let menor = menores.entry(cosa).or_insert(0);
+        if precio < *menor {
+            *menor = precio;
+        }
+    }
+    println!("Piano: {}", menores["piano"]);
+    println!("Luz: {}", menores["luz"]);
+}
+'''
+libro = "8.3"
+explicacion = """
+La primera vez, [[entry|`or_insert(0)`]] cuelga un 0, y ningún precio es más barato que eso: el `if` no se cumple nunca. Para sumar o contar se empieza en 0.
+Para buscar el menor, se empieza con el primero que llega: `or_insert(precio)`. Las demás veces la percha ya está, y solo la cambia el
+`if`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Contra qué se compara el primer precio de cada cosa? ¿Quién ha puesto ese número?" },
+    { herramienta = "rayos_x", texto = "La luz solo tiene un precio. Haz su vuelta a mano: ¿se llega a la línea de dentro del `if`?", lineas = [8, 9] },
+    { herramienta = "chuleta", texto = "Para buscar el piso más bajo de `[5, 3, 8]` se empieza con el 5 en la mano, y se cambia por el 3. Con un 0 en la mano no se cambiaría nunca." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Piano: 0
+Luz: 0
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Piano: 70
+Luz: 40
+'''
+lineas_culpables = [7]
+modo_arreglo = "elegir"
+arreglos = [{ linea = 7, texto = "        let menor = menores.entry(cosa).or_insert(precio);" }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 7
+texto = "        let menor = menores.entry(cosa).or_insert(50);"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Con la luz funciona, porque 40 es menos que 50. Pero el piano se queda en 50, y nadie ha pedido 50 por él."
+resultado = "compila"
+salida = '''
+Piano: 50
+Luz: 40
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 7
+texto = "        let menor = menores.get(cosa).or_insert(precio);"
+malentendido = "or-insert-detras-de-get"
+feedback = "El `precio` está bien puesto. Pero `get` da un `Option`, y ahí no hay percha en la que colgar nada: eso lo hace `entry`."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 7 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 8
+malentendido = "or-insert-siempre-con-un-cero"
+feedback = "La pregunta está bien hecha: ¿es más barato que el de antes? Pero contra un 0 no gana nadie. Mira de dónde sale ese 0."

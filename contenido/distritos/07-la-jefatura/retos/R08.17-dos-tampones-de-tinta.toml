@@ -64,7 +64,7 @@ feedback = "Ya está dicho, y por eso van vacíos: `self` es lo que hay delante 
 [[opcion_multiple.opciones]]
 texto = "El azul: es el que va delante del punto"
 correcta = true
-al_acertar = "Eso es: la ficha de delante del punto es `self`."
+al_acertar = "La ficha de delante del punto es `self`."
 
 [porque]
 razones = [

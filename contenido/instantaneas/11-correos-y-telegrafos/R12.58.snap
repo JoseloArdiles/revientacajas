@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.58. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.58-el-tren-de-la-una-y-cuarto.toml
+---
+{
+  "reto": "R12.58",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 8,
+          "columna": 33,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n --> src/main.rs:8:33\n  |\n6 | fn salida(trenes: &[u32], t: &str) -> Result<u32, String> {\n  | --------------------------------------------------------- this function returns a `Result`\n7 |     let min: u32 = t.parse().map_err(|_| \"sin minutos\")?;\n8 |     let hora = buscar(trenes, 2)?;\n  |                                 ^ use `.ok_or(...)?` to provide an error compatible with `Result<u32, String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<u32, String>`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

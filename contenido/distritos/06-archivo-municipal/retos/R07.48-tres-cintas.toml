@@ -36,7 +36,25 @@ guion = "G07-tres-cintas"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da el bucle con cada texto? Hay uno con el que no da ninguna." },
     { herramienta = "rayos_x", texto = "El primer texto sale por la línea 6. Los otros dos no tienen espacios: mira en qué línea acaban.", lineas = [6, 10], paso_guion = 5 },
-    { herramienta = "chuleta", texto = "Con la misma función, `el faro` da `faro`, y `faro`, que no tiene espacios, también." },
+    { herramienta = "chuleta", texto = "Un caso parecido, que busca una coma:", codigo = '''
+fn tras(t: &str) -> &str {
+    for i in 0..t.len() {
+        if t.as_bytes()[i] == b',' {
+            return &t[i + 1..];
+        }
+    }
+    // Sin coma, sale el texto entero.
+    t
+}
+
+fn main() {
+    println!("[{}]", tras("sur,mar"));
+    println!("[{}]", tras("faro"));
+}
+''', salida = '''
+[mar]
+[faro]
+''' },
 ]
 
 [verificacion]

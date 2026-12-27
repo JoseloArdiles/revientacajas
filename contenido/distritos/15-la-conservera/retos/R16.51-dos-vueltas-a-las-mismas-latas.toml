@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.51"
+tipo = "opcion_multiple"
+titulo = "Dos vueltas a las mismas latas"
+nivel = "N2"
+conceptos = ["C16.4", "C05.4"]
+estado = "borrador"
+enunciado = "Los dos bucles recorren las mismas latas. ¿De qué tipo es `lata` en cada uno?"
+codigo = '''
+fn main() {
+    let latas = [String::from("sal"), String::from("mero")];
+    for lata in latas.iter() {
+        println!("Reviso {lata}");
+    }
+    for lata in latas {
+        println!("Cargo {lata}");
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+`iter()` pone en la cinta transportadora un pase por cada lata: `&String`. Un `for` a secas llama por dentro a [[into-iter|`into_iter()`]] y entrega las llaves: `String`.
+En la pantalla no se nota, porque `println!` escribe lo mismo con los dos. Se nota en el orden: con el segundo bucle delante, el otro no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada bucle, ¿las latas se prestan o se entregan?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay entre `in` y la `{`. En uno hay algo más que el nombre.", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "Con un `Vec<u32>`: en `for n in v.iter()`, `n` es un `&u32`; en `for n in v.into_iter()`, un `u32`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reviso sal
+Reviso mero
+Cargo sal
+Cargo mero
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "En los dos, `String`"
+malentendido = "iter-da-los-valores"
+feedback = "En el segundo, sí. Pero si `iter()` diera los `String`, el segundo bucle ya no tendría qué cargar."
+
+[[opcion_multiple.opciones]]
+texto = "En los dos, `&String`"
+malentendido = "el-for-solo-mira"
+feedback = "En el primero, sí. El segundo no lleva `&` ni `iter()`: se queda con las latas, y le llegan enteras."
+
+[[opcion_multiple.opciones]]
+texto = "Arriba, `&String`; abajo, `String`"
+correcta = true
+al_acertar = "Primero se prestan, y al final se entregan."
+
+[[opcion_multiple.opciones]]
+texto = "Arriba, `String`; abajo, `&String`"
+malentendido = "el-for-solo-mira"
+feedback = "Has visto que no son iguales, pero van al revés: quien presta es `iter()`, y el `for` a secas se lo queda."
+
+[porque]
+razones = [
+    { texto = "Por una cinta van siempre los valores, y nunca pases", malentendido = "iter-da-los-valores" },
+    { texto = "Un `for` solo mira, se escriba como se escriba", malentendido = "el-for-solo-mira" },
+    { texto = "`iter()` presta, y un `for` a secas se lo queda", correcta = true },
+]

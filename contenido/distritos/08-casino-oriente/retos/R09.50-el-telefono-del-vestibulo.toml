@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.50"
+tipo = "compila"
+titulo = "El teléfono del vestíbulo"
+nivel = "N2"
+conceptos = ["C09.1"]
+estado = "borrador"
+enunciado = "En el casino hay un letrero luminoso encima del teléfono y otro encima de cada mesa. ¿Compila este programa?"
+codigo = '''
+#[derive(Debug)]
+enum Telefono {
+    Libre,
+    Ocupado,
+}
+
+#[derive(Debug)]
+enum Mesa {
+    Libre,
+    Ocupada,
+}
+
+fn main() {
+    let mut mesa = Mesa::Ocupada;
+    println!("{mesa:?}");
+    mesa = Telefono::Libre;
+    println!("{mesa:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+Cada [[enum]] es un selector aparte, y lo que va delante de `::` dice de cuál es la posición. `Telefono::Libre` y `Mesa::Libre` se llaman igual,
+y eso está permitido, pero no son lo mismo: en `mesa` solo cabe una `Mesa`. Por eso no compila, artículo E0308. Se arregla con
+`mesa = Mesa::Libre;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué clase de valor cabe en `mesa`? ¿Quién lo decide, y cuándo?" },
+    { herramienta = "rayos_x", texto = "Lee enteros los nombres de estas dos líneas, también lo que va delante de `::`.", lineas = [14, 16] },
+    { herramienta = "chuleta", texto = "Si `let mut copa = Vino::Tinto;`, después vale `copa = Vino::Rosado;`. En cambio, `copa = Pintura::Rosado;` no compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 16 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Dos selectores no pueden tener una posición con el mismo nombre"
+malentendido = "los-nombres-de-variante-no-se-repiten"
+feedback = "Sí pueden. Para no confundirlas, cada una se escribe con su `enum` delante. Mira qué se ha escrito aquí."
+
+[[compila.motivos]]
+texto = "A `Libre` le faltan las comillas"
+malentendido = "la-variante-es-un-texto"
+feedback = "En la pantalla se leería igual, pero en `mesa` no va un texto: va una posición de un selector."
+
+[[compila.motivos]]
+texto = "La posición que se guarda es de otro selector"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Ocupada
+Libre
+'''
+malentendido = "mismo-nombre-misma-posicion"
+feedback = "Las dos se llaman `Libre`, es verdad. Pero una es de `Telefono` y en `mesa` solo cabe una de `Mesa`."
+
+[[compila.salidas]]
+salida = '''
+Ocupada
+'''
+panico = true
+malentendido = "primero-se-ejecuta"
+feedback = "Has visto que la línea 16 no puede ser. Pero no hace falta llegar hasta ella: el Escribano compara los tipos antes de ejecutar nada."

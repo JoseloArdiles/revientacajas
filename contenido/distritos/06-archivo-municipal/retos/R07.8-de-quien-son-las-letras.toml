@@ -49,7 +49,7 @@ feedback = "Los literales son `&str`, es verdad. Pero no todos los `&str` son li
 [[opcion_multiple.opciones]]
 texto = "De la taquilla de `aviso`, sin copiarlas"
 correcta = true
-al_acertar = "Eso es: una sola taquilla y una ventanilla encima."
+al_acertar = "Una sola taquilla y una ventanilla encima."
 
 [[opcion_multiple.opciones]]
 texto = "De `aviso`, que se queda sin ellas"

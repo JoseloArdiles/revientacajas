@@ -38,8 +38,10 @@ struct Sala {
 
 fn main() {
     let sala = Sala { puertas: 2 };
-    println!("{}", sala.puertas); // un campo
-    println!("{sala:?}"); // la ficha entera
+    // Un campo.
+    println!("{}", sala.puertas);
+    // La ficha entera.
+    println!("{sala:?}");
 }
 ''', salida = '''
 2

@@ -37,7 +37,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Un pase al trozo de `ventas` donde están el 20 y el 50"
 correcta = true
-al_acertar = "Eso es: la misma fila, mirada por una ventanilla."
+al_acertar = "La misma fila, mirada por una ventanilla."
 
 [[opcion_multiple.opciones]]
 texto = "Otra fila, con una copia del 20 y otra del 50"

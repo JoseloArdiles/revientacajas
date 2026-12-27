@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.61"
+tipo = "arreglar"
+titulo = "El rollo de los números"
+nivel = "N3"
+conceptos = ["C08.6", "C04.1"]
+estado = "borrador"
+enunciado = "En la Jefatura se atiende por número, y `arrancar` saca uno del rollo. El último fue el 40, y hoy se llega hasta el 50. Tendrían que salir `Pase el 41` y `Detrás, el 42`, pero salen el 42 y el 43. ¿Qué cambio lo arregla?"
+codigo = '''
+struct Rollo {
+    ultimo: u32,
+}
+
+impl Rollo {
+    fn arrancar(@@firma:&mut self@@) -> u32 {
+        self.ultimo += 1;
+        self.ultimo
+    }
+}
+
+fn main() {
+    let mut rollo = Rollo { ultimo: 40 };
+    if rollo.arrancar() <= 50 {
+        println!("Pase el {}", @@numero:rollo.arrancar()@@);
+    }
+    println!("Detrás, el {}", rollo.arrancar());
+}
+'''
+libro = "5.3"
+explicacion = """
+`arrancar` hace dos cosas: gasta un número y dice cuál es. En la línea 14 parece que solo se pregunta, pero ahí ya ha salido el 41. La 15
+arranca otro, el 42, y el 41 no lo ve nadie. Un método que cambia la ficha la cambia en cada llamada, también dentro de una condición
+o de un `println!`. Para volver a ver lo que dejó se lee el campo, y eso no gasta nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos números se arrancan en total? ¿Y cuántos tendrían que salir del rollo?" },
+    { herramienta = "rayos_x", texto = "Las tres llamadas son iguales, y las tres hacen lo que dice el método. Apunta qué número da cada una.", lineas = [7, 14, 15, 17] },
+    { herramienta = "chuleta", texto = "Tras `reloj.dar_cuerda();`, que suma una vuelta, `reloj.vueltas` dice cuántas lleva. Otro `reloj.dar_cuerda()` le daría una más." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pase el 42
+Detrás, el 43
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Pase el 41
+Detrás, el 42
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "&self", numero = "rollo.arrancar()" }
+malentendido = "todo-metodo-puede-cambiar"
+feedback = "Así no gastaría números de más, pero tampoco los de verdad. `arrancar` escribe en la línea 7, y con un pase de visita no puede: artículo E0594."
+
+[[arreglar.propuestas]]
+zonas = { firma = "&mut self", numero = "rollo.arrancar() - 1" }
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Sale el 41, y parece arreglado. Pero el 42 se ha arrancado igual, y la última línea sigue dando el 43."
+
+[[arreglar.propuestas]]
+zonas = { firma = "&mut self", numero = "ultimo" }
+malentendido = "un-campo-va-solo"
+feedback = "Es el dato que hace falta. Pero un campo se pide a su ficha: en `main` no hay ninguna variable que se llame `ultimo`, y es el artículo E0425."
+
+[[arreglar.propuestas]]
+zonas = { firma = "&mut self", numero = "rollo.ultimo" }
+correcta = true
+feedback = "El número que se arrancó en la línea 14 sigue apuntado en la ficha, y leerlo no gasta otro."

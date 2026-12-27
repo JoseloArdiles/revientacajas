@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.54"
+tipo = "compila"
+titulo = "Iniciales en la tapa"
+nivel = "N3"
+conceptos = ["C03.2", "C01.8"]
+estado = "borrador"
+enunciado = "Grabar una letra cuesta 5, y el estuche, 8. ¿Compila este programa?"
+codigo = '''
+const LETRA: u32 = 5;
+
+fn grabar(letras: u32) -> u32 {
+    letras * LETRA + estuche
+}
+
+fn main() {
+    let estuche = 8;
+    println!("Grabado: {}", grabar(4));
+    println!("Estuche: {estuche}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Una función ve sus parámetros, lo que crea ella y las constantes escritas fuera de toda función, como `LETRA`. `estuche` es
+una variable de `main`, y está en otra bandeja: artículo E0425. Para usarla dentro tiene que entrar por una ventanilla, con
+su propio [[parametro|parámetro]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función no ve todo lo que hay en el programa. ¿De dónde puede sacar sus datos?" },
+    { herramienta = "rayos_x", texto = "La línea 4 usa tres nombres. Busca en qué línea se crea cada uno.", lineas = [4] },
+    { herramienta = "chuleta", texto = "`const TOPE: u32 = 9;`, escrita arriba del todo, vale en cualquier función. Un `let` vale donde se ha creado." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 4 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`LETRA` está fuera de las funciones, y ahí no vale"
+malentendido = "las-constantes-van-dentro"
+feedback = "Parece que está suelta, pero es un buen sitio: una constante escrita fuera la ven todas las funciones. Con una variable no pasa."
+
+[[compila.motivos]]
+texto = "`estuche` es de `main`, y `grabar` no lo ve"
+correcto = true
+
+[[compila.motivos]]
+texto = "A la cuenta de la línea 4 le falta el `;` del final"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Así está bien: es la última línea de la función, y sin `;` entrega su número. Repasa los nombres que usa."
+
+[[compila.motivos]]
+texto = "`estuche` se crea sin decir de qué tipo es"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "En un `let` se puede callar: Rust ve un 8 y sabe que es un entero. El problema es desde dónde se usa."
+
+[[compila.salidas]]
+salida = '''
+Grabado: 28
+Estuche: 8
+'''
+malentendido = "la-funcion-ve-lo-de-fuera"
+feedback = "Sería así si `grabar` viera el 8. Pero `estuche` es de `main`, y a la función solo le llega lo que se le entrega: un 4."
+
+[[compila.salidas]]
+salida = '''
+Grabado: 20
+Estuche: 8
+'''
+malentendido = "lo-que-no-se-ve-vale-cero"
+feedback = "Bien visto que la función no conoce `estuche`. Pero Rust no pone un 0 en su lugar: si no encuentra un nombre, no compila."

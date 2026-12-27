@@ -21,7 +21,7 @@ de **sintaxis**, de escritura: por eso no lleva número de artículo.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe el Escribano dónde acaba una instrucción y empieza la siguiente?" },
     { herramienta = "rayos_x", texto = "Compara el final de la línea 2 con el final de la 3.", lineas = [2, 3] },
-    { herramienta = "chuleta", texto = "Es como el punto de un telegrama: «Llego tarde. Esperad» no dice lo mismo que «Llego tarde esperad»." },
+    { herramienta = "chuleta", texto = "Es como el punto de un telegrama: en `println!(\"Uno\"); panic!(\"Dos\");`, el primer `;` dice que ahí acaba una orden y empieza otra." },
 ]
 
 [verificacion]

@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.54"
+tipo = "compila"
+titulo = "La orquesta toca más bajo"
+nivel = "N3"
+conceptos = ["C09.3", "C02.1", "C09.5"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "El volumen de la orquesta es un `u8`. ¿Compila este programa?"
+codigo = '''
+fn tocar(volumen: u8) {
+    match volumen {
+        0 => println!("Descanso"),
+        1..=99 => println!("Música suave"),
+        100..=255 => println!("Baile"),
+    }
+}
+
+fn main() {
+    tocar(99);
+    tocar(100);
+}
+'''
+libro = "6.2"
+explicacion = """
+En un `u8` caben los números del 0 al 255, y ninguno más. El Escribano los reparte entre las tres rampas, ve que no sobra ninguno y da su
+Conforme sin pedir un `_`. Con `volumen: u32` no compilaría: a partir del 256 no habría rampa. Un [[match]] no pide un cajón de restos;
+pide que no quede nada fuera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué números caben en un `u8`? ¿Cuál es el más pequeño, y cuál el más grande?" },
+    { herramienta = "rayos_x", texto = "Mira dónde acaba cada rampa y dónde empieza la siguiente. ¿Se escapa algún número?", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Un `bool` tiene dos valores: `match luz { true => 'S', false => 'N' }` los recoge todos, y no le hace falta nada más." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Música suave
+Baile
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Con números, la última rampa tiene que ser `_`"
+malentendido = "todo-match-acaba-en-comodin"
+feedback = "Con un `u32` haría falta, porque quedarían números fuera. Cuenta los que caben en un `u8`: aquí tienen todos su rampa."
+
+[[compila.motivos]]
+texto = "Al volumen 256 no le toca ninguna rampa"
+malentendido = "el-tope-es-256"
+feedback = "Un `u8` puede valer 256 cosas distintas, pero empieza en el 0: la última es el 255, y ese sí tiene rampa."
+
+[[compila.motivos]]
+texto = "El 1 y el 100 se quedan fuera de sus rangos"
+malentendido = "el-rango-se-salta-el-primero"
+feedback = "Un rango empieza en el número que lleva escrito, con él incluido: `1..=99` recoge el 1, y `100..=255`, el 100."
+
+[[compila.salidas]]
+salida = '''
+Música suave
+Baile
+Baile
+'''
+malentendido = "los-brazos-caen-al-siguiente"
+feedback = "El 99 baja por su rampa y ahí se acaba: no sigue por la de debajo. Hay dos llamadas, y salen dos líneas."
+
+[[compila.salidas]]
+salida = '''
+Música suave
+'''
+malentendido = "un-match-puede-dejar-huecos"
+feedback = "Si el 100 no tuviera rampa, no compilaría. Pero la tiene: `100..=255` empieza justo en él."
+
+[[compila.salidas]]
+salida = '''
+Música suave
+Baile
+'''
+correcta = true

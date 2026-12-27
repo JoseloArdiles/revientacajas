@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.58. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.58-el-guardia-de-la-placa-58.toml
+---
+{
+  "reto": "R08.58",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Placa` doesn't implement `Debug`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0277]: `Placa` doesn't implement `Debug`\n --> src/main.rs:5:5\n  |\n3 | #[derive(Debug)]\n  |          ----- in this derive macro expansion\n4 | struct Guardia {\n5 |     placa: Placa,\n  |     ^^^^^^^^^^^^ the trait `Debug` is not implemented for `Placa`\n  |\nhelp: consider annotating `Placa` with `#[derive(Debug)]`\n  |\n1 + #[derive(Debug)]\n2 | struct Placa(u32);\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Placa`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Placa` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

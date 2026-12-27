@@ -43,7 +43,7 @@ feedback = "Fue el primero, pero ser dueño no es para siempre: es tener la llav
 [[opcion_multiple.opciones]]
 texto = "Los tres, uno detrás de otro"
 correcta = true
-al_acertar = "Eso es: tres dueños, y nunca dos a la vez."
+al_acertar = "Tres dueños, y nunca dos a la vez."
 
 [[opcion_multiple.opciones]]
 texto = "Los tres a la vez, con una llave cada uno"

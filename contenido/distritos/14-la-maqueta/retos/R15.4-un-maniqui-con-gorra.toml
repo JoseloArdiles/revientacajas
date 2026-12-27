@@ -48,7 +48,7 @@ pistas = [
 fn parejas(n: usize) -> usize {
     let mut total = 0;
     for i in 0..n {
-        // Nadie se empareja consigo mismo.
+        // Nadie va consigo mismo.
         for _j in (i + 1)..n {
             total += 1;
         }

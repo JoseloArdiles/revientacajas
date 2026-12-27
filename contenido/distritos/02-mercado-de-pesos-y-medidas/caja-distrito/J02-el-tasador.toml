@@ -15,7 +15,7 @@ reventar.
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿de qué tipo es cada valor, y hasta dónde va a llegar?" },
     { herramienta = "rayos_x", texto = "La línea 3 multiplica las dos piezas de `oro` y la 6 suma dos elementos de `cajas`.", lineas = [3, 6] },
-    { herramienta = "chuleta", texto = "Si el Escribano da su Conforme y aun así algo falla, mira qué línea señala la inspectora." },
+    { herramienta = "chuleta", texto = "`2.5 * 4.0` compila; `2 * 4.0`, no. Y en un `u8` no cabe un 300: si una suma llega ahí, la inspectora para el programa. En un `u16` sí cabe." },
 ]
 
 [verificacion]

@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+# Rareza: una *closure* es `Copy` si lo es todo lo que lleva dentro, y entonces la copia se lleva también la cuenta que hubiera hasta ese momento.
+id = "R16.56"
+tipo = "predecir_salida"
+titulo = "La cuenta del turno doble"
+nivel = "N3"
+conceptos = ["C16.3", "C05.6"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "`contar` lleva la cuenta de las latas, y a media noche se guarda también con otro nombre. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut latas = 0;
+    let mut contar = move || {
+        latas += 1;
+        latas
+    };
+    contar();
+    let mut otra = contar;
+    contar();
+    println!("{} y {}", contar(), otra());
+}
+'''
+libro = "13.1"
+explicacion = """
+Con [[move|`move`]], la cuenta va dentro del bolsillo. Y como ahí solo hay un número, la navaja entera es [[copy|`Copy`]]: la línea 8 saca otra igual, con un 1 dentro.
+Desde ese momento cada una cuenta por su lado: `contar` llega a 3, y `otra`, a 2. Con un `String` en el bolsillo no se copiaría: se entregaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas cuentas hay al final: una o dos? ¿Y cuántas latas se habían contado al llegar a la línea 8?" },
+    { herramienta = "rayos_x", texto = "¿Qué lleva `contar` en el bolsillo? Piensa qué hace un `=` con algo así.", lineas = [2, 3, 8] },
+    { herramienta = "chuleta", texto = "Con `let mut a = 5; let mut b = a; a += 1; b += 10;`, `a` acaba en 6, y `b`, en 15." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 y 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+3 y 4
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "El 3 está bien. Pero `otra` no es un segundo nombre para la misma navaja: es una copia, con su bolsillo, y dentro había un 1."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1 y 1
+'''
+malentendido = "el-bolsillo-se-vacia-en-cada-llamada"
+feedback = "Has visto que cada una cuenta por su lado. Pero lo que hay en el bolsillo se queda ahí de una llamada a otra, y sigue subiendo."

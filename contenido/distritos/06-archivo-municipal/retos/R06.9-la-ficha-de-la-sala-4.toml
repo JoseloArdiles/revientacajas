@@ -54,7 +54,7 @@ feedback = "No hay nada que devolver, porque la llave no ha salido de su sitio. 
 [[opcion_multiple.opciones]]
 texto = "`ficha`, que la tiene desde el principio"
 correcta = true
-al_acertar = "Eso es: `ojo` solo tiene un pase de visita."
+al_acertar = "`ojo` solo tiene un pase de visita."
 
 [porque]
 razones = [

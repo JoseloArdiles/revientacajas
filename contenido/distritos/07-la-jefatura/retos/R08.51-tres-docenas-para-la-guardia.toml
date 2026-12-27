@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.51"
+tipo = "hueco"
+titulo = "Tres docenas para la guardia"
+nivel = "N2"
+conceptos = ["C08.4", "C03.3"]
+estado = "borrador"
+enunciado = "La cesta trae 3 docenas para la guardia de noche. `contar` recibe docenas y entrega huevos. ¿Qué falta en la línea 5 para que imprima `36 huevos`?"
+codigo = '''
+struct Docenas(u32);
+struct Huevos(u32);
+
+fn contar(cesta: Docenas) -> Huevos {
+    @@ficha@@(@@numero@@ * 12)
+}
+
+fn main() {
+    let cena = contar(Docenas(3));
+    println!("{} huevos", cena.0);
+}
+'''
+libro = "5.1"
+explicacion = """
+`cesta` no es un número: es una ficha que lleva uno dentro. Para multiplicar hay que sacarlo, con `cesta.0`. El resultado, 36, vuelve a ser
+un número suelto, y la firma promete `Huevos`: se mete en una ficha nueva, `Huevos(36)`. Hay que sacar y volver a meter, y a cambio nadie
+puede cobrar tres docenas como si fueran tres huevos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué se puede multiplicar: con una ficha o con lo que lleva dentro? ¿Y qué tiene que salir de la función?" },
+    { herramienta = "rayos_x", texto = "La firma dice qué entra y qué sale. En `main` tienes un ejemplo de cada cosa: cómo se rellena una ficha de estas y cómo se le pide el número.", lineas = [4, 9, 10] },
+    { herramienta = "chuleta", texto = "Con `struct Horas(u32);` y `struct Minutos(u32);`, si `turno` es de `Horas`, sus minutos son `Minutos(turno.0 * 60)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+36 huevos
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "ficha"
+ancho = 9
+aceptadas = [{ texto = "Huevos" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Docenas"
+malentendido = "la-ficha-es-su-numero"
+feedback = "Las dos llevan un número, pero no son el mismo tipo. La firma promete otra cosa: mira lo que va detrás de `->`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "la-ficha-es-su-numero"
+feedback = "El número ya está hecho. Lo que falta es la ficha en la que se entrega, y la firma dice cuál es."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 5 }]
+
+[[hueco.huecos]]
+id = "numero"
+ancho = 9
+aceptadas = [{ texto = "cesta.0" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "cesta"
+malentendido = "la-ficha-es-su-numero"
+feedback = "`cesta` es la ficha entera, y Rust no sabe multiplicar fichas. Hay que pedirle el número que lleva dentro."
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "cesta.1"
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Se pide por su posición, sí. Pero se cuenta desde el 0, y aquí solo hay un campo."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "cesta.u32"
+malentendido = "el-tipo-nombra-el-campo"
+feedback = "`u32` dice de qué tipo es el campo, no cómo se llama. Sin nombre, se pide por su posición."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "3"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Hoy salen 36, y mañana, con otra cesta, también. El número tiene que salir de lo que recibe la función."
+resultado = "compila"
+avisos = ["unused_variables", "dead_code"]
+salida = '''
+36 huevos
+'''

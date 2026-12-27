@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.42"
+tipo = "compila"
+titulo = "El último arroz"
+nivel = "N3"
+conceptos = ["C02.2", "C02.3"]
+estado = "borrador"
+enunciado = "Quedan 30 kilos de arroz y alguien pide 40. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let hay: u8 = 30;
+    let piden = 40;
+    let quedan = hay - piden;
+    println!("Quedan {quedan} kilos");
+}
+'''
+libro = "3.2"
+explicacion = """
+Nadie ha escrito el tipo de `piden`, pero se le resta a un `u8`, así que el Escribano [[deducir|deduce]] que es otro `u8`. Y
+`quedan`, también. Como conoce los dos números, hace la cuenta sin ejecutar nada: 30 menos 40 baja de cero, y en un `u8` no
+cabe. Es la norma `arithmetic_overflow`. Con `let hay: i32 = 30;` compilaría, y quedarían -10.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`piden` no lleva tipo. ¿De qué tipo tiene que ser para poder restárselo a `hay`?" },
+    { herramienta = "rayos_x", texto = "Con los tipos claros, haz la resta de la línea 4. ¿Puede guardar `quedan` ese resultado?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let a: u8 = 10;` y `let b = 4;`, `a - b` compila y da 6: `b` también es un `u8`, y el 6 cabe." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "arithmetic_overflow", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`hay` es un `u8` y `piden`, un `i32`: no se pueden restar"
+malentendido = "sin-tipo-siempre-es-i32"
+feedback = "Sería un `i32` si nadie dijera otra cosa. Pero se le resta a un `u8`, y con eso el Escribano ya sabe de qué tipo es."
+
+[[compila.motivos]]
+texto = "`piden` también es un `u8`, y la resta baja de cero"
+correcto = true
+
+[[compila.motivos]]
+texto = "A `piden` y a `quedan` les falta escribir su tipo"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "No hace falta: el Escribano lo deduce de la resta. Y lo que deduce es justo lo que trae el problema."
+
+[[compila.salidas]]
+salida = '''
+Quedan -10 kilos
+'''
+malentendido = "la-u-admite-negativos"
+feedback = "La cuenta está bien hecha. Pero `hay` es un `u8`, y todo lo que sale de restarle algo también lo es: ahí no hay negativos."
+
+[[compila.salidas]]
+salida = ""
+panico = true
+malentendido = "pasarse-siempre-es-panico"
+feedback = "Se detendría si hubiera un `mut` de por medio. Aquí el Escribano conoce los dos números, hace la cuenta y no espera a que se ejecute."

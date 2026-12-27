@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.41"
+tipo = "arreglar"
+titulo = "Hielo para el pescado"
+nivel = "N2"
+conceptos = ["C02.1", "C02.3"]
+estado = "borrador"
+enunciado = "Ni el -5 ni el 128 caben en su tipo, pero la ficha solo enseña un error. ¿Qué cambio hace que imprima `128 cubas a -5 grados`?"
+codigo = '''
+fn main() {
+    let grados: @@frio:u8@@ = -5;
+    let cubas: @@hielo:i8@@ = 128;
+    println!("{cubas} cubas a {grados} grados");
+}
+'''
+libro = "3.2"
+explicacion = """
+El -5 necesita un tipo con signo, y la `u` dice que no lo tiene: artículo E0600. Con eso arreglado saldría la segunda ficha,
+porque un `i8` acaba en el 127 y al 128 le falta uno. Un `u8` llega al 255. Los dos ocupan lo mismo y guardan 256 valores
+distintos: lo que cambia es dónde empiezan.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con 8 bits hay 256 valores. Si la mitad son negativos, ¿hasta dónde se llega por arriba?" },
+    { herramienta = "rayos_x", texto = "La ficha habla de la línea 2. La 3 no la ha mirado todavía, así que comprueba tú si el 128 cabe.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let a: i8 = 127;` y `let b: u8 = 200;` compilan. `let c: i8 = 200;`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0600", linea = 2 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+128 cubas a -5 grados
+'''
+
+[[arreglar.propuestas]]
+zonas = { frio = "i8", hielo = "i8" }
+malentendido = "cualquier-tipo-sirve"
+feedback = "Con el -5 ya no hay problema. Pero un `i8` reparte sus valores a los dos lados del cero, y por arriba acaba en el 127: el 128 se queda fuera por uno."
+
+[[arreglar.propuestas]]
+zonas = { frio = "i8", hielo = "u8" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { frio = "u32", hielo = "u32" }
+malentendido = "la-u-admite-negativos"
+feedback = "Al 128 le sobra sitio. Pero un `u32` solo es más grande hacia arriba: con la `u` no hay negativos, y el -5 sigue sin caber."

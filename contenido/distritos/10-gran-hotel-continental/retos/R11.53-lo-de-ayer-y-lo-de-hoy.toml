@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.53"
+tipo = "compila"
+titulo = "Lo de ayer y lo de hoy"
+nivel = "N2"
+conceptos = ["C11.9", "C11.7"]
+estado = "borrador"
+enunciado = "En la cocina comparan lo que se ha pedido ayer y hoy. ¿Compila este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut ayer = HashMap::new();
+    ayer.insert("té", 3);
+    ayer.insert("café", 5);
+    let mut hoy = HashMap::new();
+    hoy.insert("café", 5);
+    hoy.insert("té", 3);
+    println!("{}", ayer == hoy);
+    println!("{}", vec![3, 5] == vec![5, 3]);
+}
+'''
+libro = "8.3"
+explicacion = """
+Dos [[hashmap|`HashMap`]] son iguales si tienen las mismas claves con los mismos valores. El orden no cuenta, porque no lo tienen: da igual que hoy
+el café se guardara antes. En un [[vec|`Vec`]] cada cosa tiene su hueco, y se compara hueco con hueco: el 3 con el 5 ya no coincide.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de los dos recuerda en qué orden se han guardado las cosas: el guardarropa o el estante?" },
+    { herramienta = "rayos_x", texto = "Busca cada clave de `ayer` en `hoy`. ¿Está? ¿Y con el mismo número?", lineas = [5, 6, 8, 9] },
+    { herramienta = "chuleta", texto = "`vec!['a', 'b'] == vec!['a', 'b']` da `true`: en cada hueco hay lo mismo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true
+false
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`==` no compara dos guardarropas enteros"
+malentendido = "el-igual-no-compara-colecciones"
+feedback = "También compara colecciones, si se puede comparar lo que guardan. Aquí son textos y números, y se puede."
+
+[[compila.motivos]]
+texto = "En `ayer`, las claves no van por orden alfabético"
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Se guardan como se quiera: en un guardarropa las claves no tienen orden, ni el alfabético ni el de llegada."
+
+[[compila.motivos]]
+texto = "Para comparar sin quedárselos faltan dos `&`"
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "`==` ya solo mira. Después de comparar, `ayer` y `hoy` siguen teniendo su guardarropa."
+
+[[compila.salidas]]
+salida = '''
+false
+false
+'''
+malentendido = "el-mapa-guarda-el-orden"
+feedback = "Con dos `Vec` pasa eso, porque el orden cuenta. Un `HashMap` no recuerda qué se guardó antes: solo importan las parejas."
+
+[[compila.salidas]]
+salida = '''
+true
+false
+'''
+correcta = true

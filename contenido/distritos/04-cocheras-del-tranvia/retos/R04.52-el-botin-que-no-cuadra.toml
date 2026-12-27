@@ -25,7 +25,20 @@ falta `0..3`, o mejor `0..botines.len()`, que sigue valiendo si mañana hay cuat
 pistas = [
     { herramienta = "estetoscopio", texto = "Faltan exactamente 100. ¿Qué botín no se está sumando?" },
     { herramienta = "rayos_x", texto = "Apunta qué valores toma `i` en cada vuelta del bucle.", lineas = [4] },
-    { herramienta = "chuleta", texto = "En un array de tres, las posiciones son 0, 1 y 2." },
+    { herramienta = "chuleta", texto = "Un error parecido, ya resuelto:", codigo = '''
+fn main() {
+    let llaves = [7, 4, 9, 2];
+    // `0..3` dejaba fuera la última.
+    for i in 0..4 {
+        println!("{i}: {}", llaves[i]);
+    }
+}
+''', salida = '''
+0: 7
+1: 4
+2: 9
+3: 2
+''' },
 ]
 
 [verificacion]

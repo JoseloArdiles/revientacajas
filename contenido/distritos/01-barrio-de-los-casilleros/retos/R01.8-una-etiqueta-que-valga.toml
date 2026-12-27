@@ -37,7 +37,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "`botin_total`"
 correcta = true
-al_acertar = "Eso es: minúsculas, sin tildes y con `_` entre palabra y palabra."
+al_acertar = "Minúsculas, sin tildes y con `_` entre palabra y palabra."
 
 [[opcion_multiple.opciones]]
 texto = "`botin total`"

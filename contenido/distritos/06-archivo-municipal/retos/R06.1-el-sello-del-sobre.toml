@@ -35,7 +35,8 @@ fn alargar(lista: &mut Vec<i32>) {
 
 fn main() {
     let mut turnos = vec![7, 8];
-    alargar(&mut turnos); // pase de obra
+    // Pase de obra.
+    alargar(&mut turnos);
     println!("{turnos:?}");
 }
 ''', salida = '''

@@ -423,6 +423,48 @@ descripcion = "Cree que `let botin;` ya es un error, aunque el valor llegue desp
 cuaderno = "Se puede crear una variable sin valor, si recibe uno antes de que alguien la lea."
 
 [[malentendido]]
+id = "los-huecos-pegados-se-suman"
+concepto = "C01.2"
+descripcion = "Cree que dos huecos seguidos, `{a}{b}`, imprimen la suma de sus valores."
+cuaderno = "Cada hueco escribe su valor, uno detrás de otro. Si `a` es 3 y `b` es 7, `{a}{b}` imprime 37."
+
+[[malentendido]]
+id = "println-anade-espacios"
+concepto = "C01.2"
+descripcion = "Cree que `println!` separa los valores con un espacio por su cuenta."
+cuaderno = "`println!` solo imprime los espacios que tú escribes entre las comillas."
+
+[[malentendido]]
+id = "entre-llaves-caben-cuentas"
+concepto = "C01.2"
+descripcion = "Cree que entre las llaves de un texto se puede hacer una cuenta, como `{botin / 4}`."
+cuaderno = "Entre las llaves solo cabe un nombre. La cuenta se hace antes y se guarda en una variable."
+
+[[malentendido]]
+id = "el-compuesto-sin-parentesis"
+concepto = "C01.5"
+descripcion = "Cree que `botin -= 4 + 1` y `botin = botin - 4 + 1` hacen lo mismo."
+cuaderno = "`-=` termina antes la cuenta de la derecha: `botin -= 4 + 1` le quita 5."
+
+[[malentendido]]
+id = "las-variables-no-bajan-de-cero"
+concepto = "C01.5"
+descripcion = "Cree que una variable no puede guardar un número negativo."
+cuaderno = "Un número puede bajar de cero si su tipo lo admite. `u32` no lo admite; el que Rust elige cuando no escribes ninguno, sí."
+
+[[malentendido]]
+id = "el-bloque-deshace-los-cambios"
+concepto = "C01.7"
+descripcion = "Cree que al cerrar un bloque se deshacen los cambios hechos a una variable de fuera."
+cuaderno = "La `}` se lleva lo que nació dentro. Lo que cambió fuera se queda cambiado."
+
+[[malentendido]]
+id = "el-bloque-se-lleva-lo-de-fuera"
+concepto = "C01.7"
+descripcion = "Cree que al cerrar un bloque desaparecen también las variables de fuera que se usaron dentro."
+cuaderno = "Una variable se va con la `}` del bloque en el que nació, y no con la de otro."
+
+[[malentendido]]
 id = "cualquier-tipo-sirve"
 concepto = "C02.1"
 descripcion = "Cree que un número es un número, y que cualquier tipo sirve para cualquier dato."
@@ -681,6 +723,30 @@ descripcion = "Cree que `parse` sabe qué tipo se quiere mirando el texto."
 cuaderno = "`parse` sabe hacer muchos tipos: tienes que escribir cuál quieres."
 
 [[malentendido]]
+id = "sin-tipo-siempre-es-i32"
+concepto = "C02.2"
+descripcion = "Cree que un entero sin tipo escrito es siempre un `i32`, se use como se use después."
+cuaderno = "Un entero sin tipo es `i32` si nada dice otra cosa. Si se usa con un `u8`, el Escribano deduce que también es un `u8`."
+
+[[malentendido]]
+id = "el-resto-nunca-es-negativo"
+concepto = "C02.4"
+descripcion = "Cree que lo que da `%` nunca baja de cero, aunque se reparta un número negativo."
+cuaderno = "El resto lleva el signo del número que se reparte: `-7 % 2` es -1, porque dos partes de -3 son -6."
+
+[[malentendido]]
+id = "da-igual-el-orden-de-la-cuenta"
+concepto = "C02.4"
+descripcion = "Cree que en una cuenta con varios signos da igual qué parte se hace antes."
+cuaderno = "`*`, `/` y `%` se hacen antes que `+` y `-`. Si algo tiene que ir primero, va entre paréntesis."
+
+[[malentendido]]
+id = "as-solo-entre-numeros"
+concepto = "C02.9"
+descripcion = "Cree que `as` solo cambia un número por otro, y que con un `bool` o un `char` no compila."
+cuaderno = "`as` también saca un número de un `bool`, que da 1 o 0, y de un `char`, que da su código. El camino de vuelta no siempre existe."
+
+[[malentendido]]
 id = "la-funcion-trabaja-sola"
 concepto = "C03.1"
 descripcion = "Cree que una función hace su trabajo donde está escrita, sin que nadie la llame."
@@ -837,6 +903,12 @@ descripcion = "Cree que da igual poner o no el `;` en la última línea de una f
 cuaderno = "Con `;`, la última línea no entrega nada: queda la caja vacía, `()`."
 
 [[malentendido]]
+id = "la-caja-vacia-no-es-un-valor"
+concepto = "C03.5"
+descripcion = "Cree que `()` no es un valor de verdad: que no se puede guardar ni comparar, o que entregarlo es un fallo."
+cuaderno = "La caja vacía, `()`, es un valor como otro. La entrega toda función sin flecha, y se puede guardar y comparar."
+
+[[malentendido]]
 id = "return-es-obligatorio"
 concepto = "C03.6"
 descripcion = "Cree que una función necesita `return` para devolver algo."
@@ -859,6 +931,12 @@ id = "el-valor-del-if-sale"
 concepto = "C03.6"
 descripcion = "Cree que lo último de un `if`, sin `;`, ya es lo que entrega la función."
 cuaderno = "Lo último de la función es lo que se entrega. Para salir desde dentro de un `if` hace falta `return`."
+
+[[malentendido]]
+id = "el-punto-y-coma-anula-el-return"
+concepto = "C03.6"
+descripcion = "Cree que un `;` detrás de un `return` tira el valor, como en una última línea sin `return`."
+cuaderno = "`return total;` entrega el total aunque lleve `;`: la función ya ha acabado cuando se llega a él."
 
 [[malentendido]]
 id = "la-funcion-cambia-el-original"
@@ -1179,6 +1257,36 @@ descripcion = "Cree que la etiqueta se escribe igual al ponerla y al usarla."
 cuaderno = "Los dos puntos van donde se pone el nombre, `'vias: for ...`. Detrás del `break`, no: `break 'vias`."
 
 [[malentendido]]
+id = "queda-guardado-el-mayor"
+concepto = "C04.7"
+descripcion = "Cree que al buscar con un `for` queda guardado el mayor, y no el último que entra."
+cuaderno = "Queda lo último que se guardó. Para quedarse con el mayor, cada pieza se compara con la que ya está guardada."
+
+[[malentendido]]
+id = "la-etiqueta-o-el-valor"
+concepto = "C04.9"
+descripcion = "Cree que detrás de `break` va una etiqueta o un valor, pero no las dos cosas."
+cuaderno = "Caben las dos: primero la etiqueta, que dice qué bucle se acaba, y después lo que entrega: `break 'vias 8`."
+
+[[malentendido]]
+id = "la-condicion-se-cumple-siempre"
+concepto = "C04.5"
+descripcion = "Cree que lo que pide la condición de un `while` se cumple durante toda la vuelta, y también al salir."
+cuaderno = "La condición solo dice cómo empieza la vuelta. Dentro puede dejar de cumplirse, y al salir del bucle ya no se cumple."
+
+[[malentendido]]
+id = "el-while-para-a-media-vuelta"
+concepto = "C04.5"
+descripcion = "Cree que un `while` mira la condición todo el rato y se para en mitad de una vuelta."
+cuaderno = "La condición se mira antes de cada vuelta. La que ya ha empezado se acaba entera."
+
+[[malentendido]]
+id = "la-rama-que-se-va-entrega"
+concepto = "C04.3"
+descripcion = "Cree que una rama que acaba en `continue`, `break` o `return` tiene que entregar un valor, como las demás."
+cuaderno = "Una rama que se va no llega a entregar nada, y no hace falta que dé el mismo tipo que las otras."
+
+[[malentendido]]
 id = "el-for-necesita-un-rango"
 concepto = "C04.7"
 descripcion = "Cree que un `for` solo puede recorrer un rango de posiciones."
@@ -1411,6 +1519,18 @@ id = "string-inmutable"
 concepto = "C05.2"
 descripcion = "Cree que un `String` no se puede cambiar después de crearlo."
 cuaderno = "Un `String` puede cambiar y crecer si su dueño lleva `mut`."
+
+[[malentendido]]
+id = "la-bandeja-de-antes-se-retira"
+concepto = "C05.1"
+descripcion = "Cree que al llamar a una función se retira la bandeja de quien la llama."
+cuaderno = "Quien llama espera con su bandeja puesta, debajo de la nueva. Se retira cuando su función termina."
+
+[[malentendido]]
+id = "lo-que-no-se-hace-no-cuenta"
+concepto = "C05.4"
+descripcion = "Cree que una llave entregada dentro de un `if` que no se va a cumplir no cuenta como entregada."
+cuaderno = "El Escribano no ejecuta: mira todos los caminos. Si en alguno se entrega la llave, después ya no se puede pedir."
 
 [[malentendido]]
 id = "prestar-copia"
@@ -1901,8 +2021,8 @@ cuaderno = "`&self` y `&mut self` son pases: la ficha sigue siendo de otro. Solo
 [[malentendido]]
 id = "en-el-if-solo-se-pregunta"
 concepto = "C08.6"
-descripcion = "Cree que un método llamado en la condición de un `if` solo contesta, y no cambia nada."
-cuaderno = "La condición de un `if` se ejecuta entera. Si el método cambia la ficha, al entrar ya está cambiada."
+descripcion = "Cree que un método llamado en la condición de un `if` o de un `while` solo contesta, y no cambia nada."
+cuaderno = "La condición de un `if` o de un `while` se ejecuta entera. Si el método cambia la ficha, al entrar ya está cambiada."
 
 [[malentendido]]
 id = "lo-demas-pisa-lo-escrito"
@@ -1957,6 +2077,24 @@ id = "self-es-el-tipo"
 concepto = "C08.7"
 descripcion = "Cree que `Self` y `self` son lo mismo."
 cuaderno = "`Self` es el tipo del `impl`. `self`, con minúscula, es la ficha que va delante del punto."
+
+[[malentendido]]
+id = "el-formulario-da-el-orden"
+concepto = "C08.1"
+descripcion = "Cree que los valores de una ficha se calculan en el orden de los campos del `struct`."
+cuaderno = "Una ficha se rellena en el orden en que se escribe, de arriba abajo. El del `struct` no cuenta."
+
+[[malentendido]]
+id = "derivar-llega-adentro"
+concepto = "C08.5"
+descripcion = "Cree que `#[derive(Debug)]` vale también para las fichas que van dentro de otra."
+cuaderno = "Cada `struct` lleva su propio `#[derive(Debug)]`. Para enseñar una ficha tienen que saber enseñarse todos sus campos."
+
+[[malentendido]]
+id = "un-campo-pide-derive"
+concepto = "C08.5"
+descripcion = "Cree que para imprimir un campo suelto su `struct` necesita `#[derive(Debug)]`."
+cuaderno = "`#[derive(Debug)]` hace falta para imprimir la ficha entera. Un número o un texto suyos salen sin él."
 
 [[malentendido]]
 id = "la-variante-es-un-texto"
@@ -2740,6 +2878,24 @@ descripcion = "Cree que en `or_insert` va la primera cantidad, aunque en la mism
 cuaderno = "Si en la misma línea se suma, en `or_insert` va un 0: la primera cantidad ya la pone el `+=`."
 
 [[malentendido]]
+id = "or-insert-siempre-con-un-cero"
+concepto = "C11.8"
+descripcion = "Cree que en `or_insert` va siempre un 0, se busque lo que se busque."
+cuaderno = "En `or_insert` va con qué se empieza: un 0 para contar, un estante vacío para juntar, y el primer valor para buscar el menor."
+
+[[malentendido]]
+id = "un-tramo-vacio-no-vale"
+concepto = "C11.2"
+descripcion = "Cree que un tramo que empieza justo donde acaba un `Vec` entra en pánico, como un hueco que no existe."
+cuaderno = "Un tramo puede empezar donde acaba el estante: está vacío, y vale. El pánico llega un paso más allá."
+
+[[malentendido]]
+id = "el-igual-no-compara-colecciones"
+concepto = "C11.9"
+descripcion = "Cree que `==` solo compara un número o un texto, y no un `Vec` o un `HashMap` enteros."
+cuaderno = "`==` también compara colecciones: un `Vec`, hueco con hueco, y un `HashMap`, clave por clave, sin mirar el orden."
+
+[[malentendido]]
 id = "un-result-es-su-valor"
 concepto = "C12.2"
 descripcion = "Cree que un `Result<u32, _>` se puede usar como un `u32`, sobre todo si se ve que el texto es un número."
@@ -2878,6 +3034,30 @@ descripcion = "Cree que en un patrón, entre los paréntesis, va el tipo del dat
 cuaderno = "En el `enum` va el tipo: `Numero(u32)`. En el patrón va un nombre, el que tú quieras: `Carta::Numero(n)`."
 
 [[malentendido]]
+id = "mismo-nombre-misma-posicion"
+concepto = "C09.1"
+descripcion = "Cree que dos variantes que se llaman igual valen lo mismo, aunque sean de `enum` distintos."
+cuaderno = "Dos selectores pueden tener una posición `Libre` cada uno, pero no son la misma: `Mesa::Libre` y `Telefono::Libre` son de tipos distintos."
+
+[[malentendido]]
+id = "los-nombres-de-variante-no-se-repiten"
+concepto = "C09.1"
+descripcion = "Cree que dos `enum` no pueden tener variantes con el mismo nombre."
+cuaderno = "Cada `enum` pone a sus posiciones los nombres que quiere. Para no confundirlas, delante va el tipo: `Mesa::Libre`."
+
+[[malentendido]]
+id = "el-patron-compara-con-lo-de-fuera"
+concepto = "C09.4"
+descripcion = "Cree que un nombre en un patrón se compara con la variable de fuera que se llama igual."
+cuaderno = "Un nombre en la boca de una rampa es una variable nueva, y admite cualquier valor. Para comparar, un portero: `Some(n) if n == clave`."
+
+[[malentendido]]
+id = "el-match-mira-a-quien-llama"
+concepto = "C09.10"
+descripcion = "Cree que `match taxi.plazas()` mira el taxi, y no lo que entrega el método."
+cuaderno = "En `match taxi.plazas()`, por las rampas cae lo que entrega `plazas`. El taxi se queda en el método."
+
+[[malentendido]]
 id = "un-none-trae-su-motivo"
 concepto = "C12.6"
 descripcion = "Cree que `?` puede devolver un `None` en una función que promete un `Result`."
@@ -2936,6 +3116,36 @@ id = "el-motivo-lleva-lo-que-entro"
 concepto = "C12.8"
 descripcion = "Cree que el dato que lleva un motivo es siempre el que ha recibido la función."
 cuaderno = "Un motivo lleva lo que le ponga quien lo crea: `Err(Fallo::Sobran(n - 10))` lleva lo que sobra, y no `n`."
+
+[[malentendido]]
+id = "el-match-se-lleva-lo-que-mira"
+concepto = "C09.4"
+descripcion = "Cree que un `match` se queda siempre con el valor que mira, saque algo de él o no."
+cuaderno = "Un `match` solo se lleva lo que recoge un nombre de la rampa. Con `_` no se lleva nada, y con `match &valor` solo mira."
+
+[[malentendido]]
+id = "el-parte-dice-donde-nacio-el-error"
+concepto = "C12.3"
+descripcion = "Cree que el parte de un pánico señala la línea en la que falló algo, y no la del `unwrap` que abrió el `Err`."
+cuaderno = "El parte dice dónde se abrió el `Err` a lo bruto. El fallo puede venir de otra función, y haber llegado hasta ahí con `?`."
+
+[[malentendido]]
+id = "el-motivo-va-el-primero"
+concepto = "C12.2"
+descripcion = "Cree que en `Result<T, E>` va delante el tipo del motivo, o que el orden da igual."
+cuaderno = "En `Result<u32, String>`, primero va el tipo del valor, y detrás, el del motivo."
+
+[[malentendido]]
+id = "main-ensena-cualquier-motivo"
+concepto = "C12.7"
+descripcion = "Cree que `main` puede prometer un motivo de cualquier tipo, aunque no se pueda imprimir con `{:?}`."
+cuaderno = "Si `main` acaba con un `Err`, se enseña el motivo como con `{:?}`: un tipo tuyo necesita `#[derive(Debug)]`."
+
+[[malentendido]]
+id = "el-motivo-es-siempre-un-texto"
+concepto = "C12.8"
+descripcion = "Cree que el motivo de un `Err` tiene que ser un texto."
+cuaderno = "El motivo puede ser de cualquier tipo. Con un `enum` tuyo, quien lo recibe sabe qué ha pasado sin leer ninguna frase."
 
 [[malentendido]]
 id = "el-molde-lleva-los-tipos-de-hoy"
@@ -3194,6 +3404,30 @@ id = "la-insignia-ya-es-un-tipo"
 concepto = "C13.8"
 descripcion = "Cree que el nombre de un *trait* se puede poner a secas donde va un tipo: `Box<Oficio>`."
 cuaderno = "Un *trait* no es un tipo. `dyn Oficio` sí: vale por cualquiera que lleve esa insignia."
+
+[[malentendido]]
+id = "sin-insignia-no-se-hace-nada"
+concepto = "C13.1"
+descripcion = "Cree que un genérico que no pide ninguna insignia no puede hacer nada con su `T`."
+cuaderno = "Sin pedir nada, una `T` se puede recibir, guardar en un `Vec` y devolver: eso vale para cualquier tipo."
+
+[[malentendido]]
+id = "mismo-nombre-misma-insignia"
+concepto = "C13.5"
+descripcion = "Cree que un método del `impl` propio sustituye al del *trait* si se llama igual."
+cuaderno = "Aunque se llamen igual, el método de `impl Fragua` y el de la insignia son dos. Para cambiar el de la insignia se escribe en su examen."
+
+[[malentendido]]
+id = "dos-impl-un-solo-hueco"
+concepto = "C13.6"
+descripcion = "Cree que dos `impl Trait` de una misma firma tienen que ser el mismo tipo."
+cuaderno = "Cada `impl Oficio` de una firma es un hueco aparte. Para que sean iguales se repite una letra: `<T: Oficio>(a: &T, b: &T)`."
+
+[[malentendido]]
+id = "no-se-sabe-es-no-hay"
+concepto = "C09.6"
+descripcion = "Cree que «no hay nada» y «no se sabe» son la misma respuesta, y que un `None` vale para las dos."
+cuaderno = "`None` dice que no hay nada. Para decir que no se ha podido mirar hace falta otra variante."
 
 [[malentendido]]
 id = "la-cinta-del-pase-es-la-del-dueno"
@@ -3952,6 +4186,30 @@ descripcion = "Cree que `filter` deja de mirar en cuanto un valor no cumple."
 cuaderno = "`filter` retira el que no cumple y sigue con los demás."
 
 [[malentendido]]
+id = "un-apartado-por-cada-cosa"
+concepto = "C16.8"
+descripcion = "Cree que `Option<Vec<u32>>` y `Vec<Option<u32>>` son lo mismo."
+cuaderno = "`Option<Vec<_>>` es una lista que puede no estar. `Vec<Option<_>>`, una lista en la que pueden faltar cosas."
+
+[[malentendido]]
+id = "collect-se-salta-los-none"
+concepto = "C16.8"
+descripcion = "Cree que `collect` aparta los `None` y guarda lo demás."
+cuaderno = "`collect` no aparta nada. En un `Option<Vec<_>>`, con un solo `None` ya no hay lista."
+
+[[malentendido]]
+id = "sort-by-desempata-con-lo-demas"
+concepto = "C16.9"
+descripcion = "Cree que en un empate `sort_by` mira los demás datos, como el nombre."
+cuaderno = "`sort_by` solo compara lo que dice su *closure*. Quienes empatan se quedan en el orden que traían."
+
+[[malentendido]]
+id = "ordenar-otra-vez-borra-lo-de-antes"
+concepto = "C16.9"
+descripcion = "Cree que al ordenar por segunda vez no queda nada del primer orden."
+cuaderno = "Al ordenar otra vez, el orden de antes se conserva en los empates."
+
+[[malentendido]]
 id = "el-primer-argumento-es-el-0"
 concepto = "C11.2"
 descripcion = "Cree que en `env::args()` solo está lo que se escribe detrás del nombre del programa."
@@ -4136,3 +4394,9 @@ id = "la-caja-recuerda-la-de-antes"
 concepto = "C08.1"
 descripcion = "Cree que un valor nuevo conserva algo del anterior del mismo tipo."
 cuaderno = "Cada `struct` que se crea tiene sus propios campos, y no sabe nada de los demás."
+
+[[malentendido]]
+id = "la-obra-se-fotocopia"
+concepto = "C06.2"
+descripcion = "Cree que un `&mut` se copia al guardarlo en otra variable, como un número o como un `&`."
+cuaderno = "De un pase de obra solo hay uno. Si se guarda en otra variable, cambia de manos, y la de antes ya no sirve."

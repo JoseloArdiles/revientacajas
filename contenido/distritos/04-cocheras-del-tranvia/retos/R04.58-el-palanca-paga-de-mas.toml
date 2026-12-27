@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.58"
+tipo = "encontrar_bug"
+titulo = "El Palanca paga de más"
+nivel = "N3"
+conceptos = ["C04.3", "C03.4"]
+estado = "borrador"
+personaje = "palanca"
+etiquetas = ["desastre-palanca"]
+enunciado = "Hasta las 22, el billete vale 5; después, 6 más 2 de recargo. El Palanca se apuntó así las tarifas y pagó 7 a mediodía. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    for hora in [12, 23] {
+        let billete = if hora < 22 { 5 } else { 6 } + 2;
+        println!("A las {hora}: {billete}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+El `+ 2` va detrás de la última llave: ya no es del `else`, y se suma a lo que entregue el `if`, sea de día o de noche. Para que el recargo
+sea solo de noche tiene que estar dentro de las llaves de esa [[rama]], como parte de lo que entrega.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De noche sale bien y de día sobran 2. ¿De quién es ese 2: de una rama o de las dos?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay dentro de cada par de llaves y qué se ha quedado fuera.", lineas = [3] },
+    { herramienta = "chuleta", texto = "`if a { 1 } else { 2 } * 10` entrega 10 o 20. `if a { 1 } else { 2 * 10 }` entrega 1 o 20." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+A las 12: 7
+A las 23: 8
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+A las 12: 5
+A las 23: 8
+'''
+lineas_culpables = [3]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 3, texto = "        let billete = if hora < 22 { 5 } else { 6 + 2 };" },
+    { linea = 3, texto = "        let billete = if hora < 22 { 5 } else { 2 + 6 };" },
+    { linea = 3, texto = "        let billete = if hora < 22 { 5 } else { 8 };", nota = "Funciona, y es más corto. Con `6 + 2` se ve cuánto es el recargo." },
+    { linea = 3, texto = "        let billete = if hora < 22 { 3 } else { 6 } + 2;", nota = "Las cuentas salen, pero la línea dice que de día se paga 3 y un recargo. Quien la lea entenderá otra cosa." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "        let billete = (if hora < 22 { 5 } else { 6 }) + 2;"
+malentendido = "lo-de-detras-es-el-else"
+feedback = "Los paréntesis no cambian nada: ya se hacía primero el `if` y después la suma, con las dos ramas. De día se sigue pagando 7."
+resultado = "compila"
+salida = '''
+A las 12: 7
+A las 23: 8
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "        let billete = if hora < 22 { 5 } else { 6 };"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "A mediodía ya sale bien. Pero a las 23 se pagarían 6, sin el recargo: hay que moverlo de sitio, no quitarlo."
+resultado = "compila"
+salida = '''
+A las 12: 5
+A las 23: 6
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "        let billete = if hora < 22 { 5 } else { 6 + 2; };"
+malentendido = "punto-y-coma-devuelve"
+feedback = "El recargo está en su sitio. Pero el `;` de dentro tira la cuenta, y esa rama se queda sin nada que entregar."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 4
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "El mensaje enseña lo que vale `billete`, y lo hace bien. El 7 ya venía de antes."

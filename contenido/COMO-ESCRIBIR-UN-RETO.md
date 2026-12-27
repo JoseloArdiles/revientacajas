@@ -6,19 +6,19 @@ aquí está lo justo para empezar.
 
 ## Tu reto ya tiene sitio
 
-- **Identificador reservado:** `R05.60`. Nadie más lo usa.
+- **Identificador reservado:** `R05.90`. Nadie más lo usa.
 - **Distrito:** El Puerto, parada 5. Los conceptos de este capítulo van de `C05.1` a `C05.9`:
   pila y montículo, `String` frente a `"..."`, las tres reglas de la propiedad, mover al asignar,
   mover al pasar a una función, tipos `Copy`, `.clone()`, liberación al final del ámbito y
   devolver la propiedad (la lista completa está en `docs/plan/secciones/pedagogia-temario.md`).
-- **Archivo:** `contenido/distritos/05-el-puerto/retos/R05.60-un-nombre-sin-tildes.toml`. El nombre
+- **Archivo:** `contenido/distritos/05-el-puerto/retos/R05.90-un-nombre-sin-tildes.toml`. El nombre
   empieza por el identificador, sigue un guion y un nombre corto en minúsculas, sin tildes ni eñes.
 
 Si prefieres no partir de cero, hay una orden que crea el archivo con todos los campos puestos y el
 siguiente identificador libre; solo quedan por rellenar los `...`:
 
 ```powershell
-cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto --concepto C05.4 --id R05.60
+cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto --concepto C05.4 --id R05.90
 ```
 
 Y otra que dice qué hace falta escribir: los conceptos con pocos retos, los malentendidos que ninguna
@@ -61,7 +61,7 @@ Copia esta forma y rellena cada campo. La primera línea se queda tal cual; los 
 
 ```toml
 #:schema ../../../esquema/reto.schema.json
-id = "R05.60"
+id = "R05.90"
 tipo = "compila"                 # o "predecir_salida" para «¿Qué imprime?»
 titulo = "..."                   # de 3 a 48 caracteres, sin punto final
 nivel = "N2"                     # N1 reconocer, N2 aplicar, N3 analizar
@@ -225,7 +225,9 @@ razones = [
 ```
 
 En modo `escribir` no hay candidatas ni `[porque]`; puedes añadir `[[predecir_salida.conocidas]]`
-con salidas equivocadas típicas y su `feedback`.
+con salidas equivocadas típicas y su `feedback`. Si el programa entra en pánico, quien juega elige también
+con qué mensaje: añade 2 o 3 equivocados en `[[predecir_salida.mensajes]]`, con `texto`, `malentendido` y
+`feedback`. El bueno sale de `verificacion.panico`.
 
 Para «rellenar el hueco» (`tipo = "hueco"`), las respuestas se comparan por fichas y no letra a
 letra: `n*3` y `n * 3` son la misma, y basta con listar una. En modo `fichas`, `--verificar` prueba
@@ -258,13 +260,13 @@ cargo xtask contenido --verificar
 Para mirar solo tu reto, que es mucho más rápido:
 
 ```powershell
-cargo xtask reto probar R05.60
+cargo xtask reto probar R05.90
 ```
 
 Esta orden no guarda nada: enseña qué hace el programa y qué no cuadra. `--verificar`, en cambio,
 compila tu programa con el `rustc` 1.100.0 del proyecto, lo ejecuta en el taller y tres veces en
 tu terminal, y comprueba cada cosa que afirma el reto. Al final guarda lo que dijo `rustc` en
-`contenido/instantaneas/05-el-puerto/R05.60.snap`. La primera vez es nueva, así que la orden
+`contenido/instantaneas/05-el-puerto/R05.90.snap`. La primera vez es nueva, así que la orden
 termina pidiéndote que la revises:
 
 ```powershell
@@ -281,7 +283,7 @@ reto.
 Cada línea dice **qué tan grave es**, **el archivo**, **el campo** y **qué hacer**:
 
 ```text
-error: contenido/distritos/05-el-puerto/retos/R05.60-...toml: [verificacion]: rustc da E0382 en la línea 4, pero declaras la línea 5 (la línea es la de la marca ^^^ principal)
+error: contenido/distritos/05-el-puerto/retos/R05.90-...toml: [verificacion]: rustc da E0382 en la línea 4, pero declaras la línea 5 (la línea es la de la marca ^^^ principal)
 ```
 
 - **`error`** impide seguir; **`aviso`** es una nota que conviene mirar, pero no bloquea.
@@ -306,7 +308,7 @@ cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-insta
 1. `cargo xtask contenido --verificar` termina con «0 errores». Los retos que no han cambiado no se
    vuelven a compilar: la orden recuerda el resultado en `target/contenido-cache`.
 2. Juégalo tú mismo en voz alta: ¿se entiende la pregunta? ¿Tienta cada opción equivocada? Se puede
-   hacer en la terminal, sin abrir el juego, con `cargo xtask reto jugar R05.60`.
+   hacer en la terminal, sin abrir el juego, con `cargo xtask reto jugar R05.90`.
 3. Deja `estado = "borrador"` hasta que lo haya jugado otra persona; entonces, `revisado`.
 
 ## Escribir una escena

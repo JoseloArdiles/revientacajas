@@ -22,7 +22,7 @@ input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.2-abrir-el-tel
     {
       "nombre": "chuleta",
       "compila": true,
-      "salida": "No es un número: invalid digit found in string\n",
+      "salida": "invalid digit found in string\n",
       "fin": {
         "tipo": "termina"
       },

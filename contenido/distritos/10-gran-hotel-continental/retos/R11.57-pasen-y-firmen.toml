@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.57"
+tipo = "ordenar"
+titulo = "Pasen y firmen"
+nivel = "N3"
+conceptos = ["C11.3", "C11.10"]
+estado = "borrador"
+enunciado = "Primero se hace pasar a quien espera en la cola, y después su nombre va al libro. Ordena las líneas para que imprima `Pase, Vela`, `Pase, Ríos` y `[\"Vela\", \"Ríos\"]`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut cola = Vec::new();
+    cola.push(String::from("Vela"));
+    cola.push(String::from("Ríos"));
+    let mut libro = Vec::new();
+    for nombre in &cola {
+        println!("Pase, {nombre}");
+    }
+    for nombre in cola {
+        libro.push(nombre);
+    }
+    println!("{libro:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+`&cola` solo presta el estante: el primer `for` mira los nombres, y siguen todos en su hueco. `cola`, a secas, lo entrega: cada vuelta recibe
+un `String` con su llave, y `push` se la pasa al libro. Por eso va el último. Al revés, en el segundo `for` ya no quedaría estante que
+mirar: artículo E0382.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Uno de los dos bucles presta el estante y el otro lo entrega. ¿Cuál puede ir delante?" },
+    { herramienta = "rayos_x", texto = "El libro se imprime al final. ¿Quién tiene que ser el dueño de los nombres en ese momento?", lineas = [12] },
+    { herramienta = "chuleta", texto = "`for t in &telas { … }` y después `for t in telas { … }` compila: el primero mira, y el segundo se las lleva." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pase, Vela
+Pase, Ríos
+["Vela", "Ríos"]
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 5, 8, 11, 12, 13]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "libro.push(&nombre);"
+sustituye = 10
+malentendido = "un-pase-alarga-la-vida"
+feedback = "El libro guardaría un pase a `nombre`, y `nombre` desaparece al acabar la vuelta. El pase no lo sujeta: artículo E0597."
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 10 }]

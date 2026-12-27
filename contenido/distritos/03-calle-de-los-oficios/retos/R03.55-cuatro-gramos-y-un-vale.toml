@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.55"
+tipo = "arreglar"
+titulo = "Cuatro gramos y un vale"
+nivel = "N3"
+conceptos = ["C03.2", "C03.1"]
+estado = "borrador"
+enunciado = "El gramo de oro cuesta 30, y con un vale se paga menos. ¿Qué cambio hace que imprima `100, con un vale de 20`?"
+codigo = '''
+fn cobrar(@@firma:oro: u32@@) -> u32 {
+    oro * 30 - vale
+}
+
+fn main() {
+    let oro = 4;
+    let vale = 20;
+    let precio = cobrar(@@llamada:oro@@);
+    println!("{precio}, con un vale de {vale}");
+}
+'''
+libro = "3.3"
+explicacion = """
+`vale` es una variable de `main`, y la función no la ve. Tiene que entrar igual que el oro: con su
+[[parametro|parámetro]] y su tipo en la firma, y con su [[argumento]] en la llamada. Se reparten por orden. Al revés también
+compila, porque los dos son `u32`, pero la cuenta sale disparatada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por dónde entra un dato en una función? Hay que tocar dos sitios." },
+    { herramienta = "rayos_x", texto = "La línea 2 usa dos nombres, y en la firma solo hay uno. Mira también en qué orden se entregan los datos en la 8.", lineas = [1, 2, 8] },
+    { herramienta = "chuleta", texto = "Una función con dos datos: `fn pesar(joya: u32, caja: u32) -> u32`. En `pesar(3, 8)`, la joya es el 3." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+100, con un vale de 20
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "oro, vale: u32", llamada = "oro, vale" }
+malentendido = "un-tipo-para-todos"
+feedback = "El vale ya tiene por dónde entrar. Pero cada parámetro lleva su propio tipo: el `u32` del segundo no sirve para el primero."
+
+[[arreglar.propuestas]]
+zonas = { firma = "oro: u32, vale: u32", llamada = "vale, oro" }
+malentendido = "los-argumentos-van-por-nombre"
+feedback = "Compila, pero imprime 596: el 20 entra por la primera ventanilla, que es la del oro. Cuenta el orden, y no el nombre."
+
+[[arreglar.propuestas]]
+zonas = { firma = "oro: u32, vale: u32", llamada = "oro, vale" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { firma = "oro: u32, vale: u32", llamada = "oro" }
+malentendido = "la-funcion-ve-lo-de-fuera"
+feedback = "La firma está bien. Pero la función no va a `main` a buscar el 20, aunque el nombre sea el mismo: hay que entregárselo en la llamada."

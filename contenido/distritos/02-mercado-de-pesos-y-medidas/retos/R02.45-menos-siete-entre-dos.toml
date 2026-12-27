@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.45"
+tipo = "opcion_multiple"
+titulo = "Menos siete entre dos"
+nivel = "N3"
+conceptos = ["C02.4", "C02.1"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "Dos socios se reparten un saldo de -7: `/` da la parte de cada uno y `%`, lo que sobra. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let saldo = -7;
+    let parte = saldo / 2;
+    let resto = saldo % 2;
+    println!("{parte} y {resto}");
+}
+'''
+libro = "3.2"
+explicacion = """
+La división entre enteros corta lo que hay detrás del punto: de -3.5 se queda el -3. El [[resto]] es lo que falta para volver al
+principio: dos partes de -3 son -6, y hasta el -7 falta un -1. En Rust, el resto lleva el signo del número que se reparte. No es
+así en todas partes: hay lenguajes en los que esta misma cuenta da -4 y 1.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `/` con los decimales: los redondea o los corta? ¿Cambia algo si el número es negativo?" },
+    { herramienta = "rayos_x", texto = "Comprueba el reparto: `parte` por 2, más `resto`, tiene que dar otra vez el saldo de la línea 2.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "`7 / 2` es 3 y `7 % 2` es 1, porque 3 por 2 son 6, y 1 más son 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+-3 y -1
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`-4 y 1`"
+malentendido = "la-division-redondea"
+feedback = "El reparto cuadra: dos partes de -4 y un 1 son -7, y hay lenguajes que lo hacen así. Pero `/` no va al entero de abajo: corta, y de -3.5 deja el -3."
+
+[[opcion_multiple.opciones]]
+texto = "`-3 y 1`"
+malentendido = "el-resto-nunca-es-negativo"
+feedback = "La parte es esa. Pero haz el camino de vuelta: dos partes de -3 son -6, y con un 1 más quedan en -5. Para llegar al -7, lo que sobra tiene que ser negativo."
+
+[[opcion_multiple.opciones]]
+texto = "`-3 y -1`"
+correcta = true
+al_acertar = "Dos partes de -3 son -6, y con el -1 que sobra vuelven a ser -7."
+
+[[opcion_multiple.opciones]]
+texto = "`-3.5 y -1`"
+malentendido = "la-division-da-decimales"
+feedback = "Con `-7.0 / 2.0` saldría ese -3.5. Entre enteros, `/` da otro entero, también por debajo de cero."
+
+[porque]
+razones = [
+    { texto = "La división corta los decimales, y el resto completa la cuenta", correcta = true },
+    { texto = "La división va al entero de abajo, y el resto es lo que ha bajado de más", malentendido = "la-division-redondea" },
+    { texto = "Lo que sobra es una cantidad, y una cantidad no baja de cero", malentendido = "el-resto-nunca-es-negativo" },
+]

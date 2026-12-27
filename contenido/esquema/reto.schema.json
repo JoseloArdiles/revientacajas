@@ -1612,6 +1612,29 @@
       ],
       "type": "object"
     },
+    "MensajeEquivocado": {
+      "additionalProperties": false,
+      "description": "Un mensaje de pánico que tienta, y no es el del programa.",
+      "properties": {
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "texto": {
+          "description": "Tal como saldría en la terminal, sin el «panicked at».",
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
     "ModoArreglar": {
       "enum": [
         "editar",
@@ -1966,6 +1989,13 @@
           "description": "Salidas escritas típicas, con su propio `feedback`.",
           "items": {
             "$ref": "#/definitions/SalidaConocida"
+          },
+          "type": "array"
+        },
+        "mensajes": {
+          "description": "En `escribir`, si el programa entra en pánico: 2 o 3 mensajes equivocados. Quien marca que se detiene\nelige con cuál, entre estos y el de `verificacion.panico`.",
+          "items": {
+            "$ref": "#/definitions/MensajeEquivocado"
           },
           "type": "array"
         },

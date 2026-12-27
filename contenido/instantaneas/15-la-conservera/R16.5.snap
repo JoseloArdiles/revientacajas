@@ -15,6 +15,15 @@ input_file: contenido/distritos/15-la-conservera/retos/R16.5-tres-latas-y-dos-es
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "lavar atún\netiquetar atún\nlavar sardina\netiquetar sardina\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

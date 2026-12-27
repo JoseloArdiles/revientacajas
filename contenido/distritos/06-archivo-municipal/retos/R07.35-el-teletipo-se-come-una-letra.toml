@@ -65,3 +65,13 @@ Beb
 panico = true
 malentendido = "media-letra-sale-rara"
 feedback = "Se detiene ahí, pero sin imprimir nada de `Bebé`: el fallo está en el recorte, y a `println!` no le llega ningún texto."
+
+[[predecir_salida.mensajes]]
+texto = "end byte index 3 is not a char boundary; it is inside 'ñ' (bytes 2..4 of string)"
+malentendido = "los-textos-no-se-recortan"
+feedback = "En `Peñas`, el corte cae en el 5, justo delante de la `s`, y la `ñ` sale entera. La letra que se parte es la `é` de `Bebé`."
+
+[[predecir_salida.mensajes]]
+texto = "index out of bounds: the len is 4 but the index is 4"
+malentendido = "los-indices-cuentan-letras"
+feedback = "Ese sale al pedir un puesto que no existe. `Bebé` tiene 4 letras, pero mide 5 bytes: el corte del 4 no se sale, cae en medio de la `é`."

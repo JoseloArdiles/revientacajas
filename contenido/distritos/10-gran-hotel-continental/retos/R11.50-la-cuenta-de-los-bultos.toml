@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.50"
+tipo = "predecir_salida"
+titulo = "La cuenta de los bultos"
+nivel = "N2"
+conceptos = ["C11.1", "C02.8"]
+estado = "borrador"
+enunciado = "El mozo apunta lo que pesa cada bulto. En el hueco 0 pone otra cosa: cuántos huecos tiene ya la lista. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut pesos = vec![0, 12, 9];
+    pesos.push(20);
+    pesos[0] = pesos.len();
+    println!("{pesos:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+[[push|`push(20)`]] guarda el 20 en un hueco nuevo, al final. Ya hay cuatro huecos ocupados, y eso es lo que cuenta `len()`: también el 0.
+`pesos[0] =` no añade ninguno: quita el 0 que había allí y pone un 4. El último hueco es el 3, uno menos que `len()`, porque se numeran
+desde el 0.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de estas líneas añade un hueco y otra cambia lo que hay en uno. ¿Cuál es cuál?" },
+    { herramienta = "rayos_x", texto = "Dibuja la lista después de cada línea. ¿Cuántos huecos hay cuando se llega a la segunda?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Si `v` es `['a', 'b']`, después de `v.push('c');` y de `v[1] = 'z';` es `['a', 'z', 'c']`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 12, 9, 20]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+[3, 12, 9, 20]
+'''
+malentendido = "len-es-el-ultimo-hueco"
+feedback = "El 3 es el número del último hueco. `len()` dice cuántos hay: el 0, el 1, el 2 y el 3 son cuatro."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 12, 9, 20]
+'''
+malentendido = "asignar-hace-de-push"
+feedback = "Has guardado el 4 en un hueco nuevo. Con `pesos[0] =` se cambia lo que hay en el hueco 0: el 0 desaparece."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 12, 9]
+'''
+malentendido = "push-guarda-delante"
+feedback = "Así quedaría si `push` pusiera el 20 delante de todo. Lo pone detrás, y en el hueco 0 sigue estando el 0."

@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.59"
+tipo = "compila"
+titulo = "Vía y puesto, siete"
+nivel = "N3"
+conceptos = ["C04.4", "C04.9"]
+estado = "borrador"
+etiquetas = ["rareza"]
+enunciado = "La clave del patio son dos cifras: una vía y un puesto que suman 7. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut via = 0;
+    let clave = 'patio: loop {
+        via += 1;
+        for puesto in 1..=4 {
+            if via + puesto == 7 {
+                break 'patio via * 10 + puesto;
+            }
+        }
+    };
+    println!("Clave: {clave}");
+}
+'''
+libro = "3.5"
+explicacion = """
+La etiqueta dice qué [[bucle]] se acaba, y lo de detrás, qué entrega. `break 'patio` frena el `loop`, y un `loop` sí puede entregar un
+valor. Con las vías 1 y 2 ningún puesto llega a sumar 7; con la 3, el puesto 4 sí, y sale 3 * 10 + 4. Sin la etiqueta se frenaría el
+`for`, que no entrega nada, y no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos bucles y un solo `break`. ¿A cuál de los dos frena?" },
+    { herramienta = "rayos_x", texto = "Compara el nombre de la línea 7 con el de la línea 3. ¿Qué bucle lo lleva: el `loop` o el `for`?", lineas = [3, 5, 7] },
+    { herramienta = "chuleta", texto = "Por separado: `break 'vias;` acaba el bucle que se llama `'vias`, y `break 8;` acaba un `loop` y le hace entregar un 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Clave: 34
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El `break` está dentro de un `for`, y un `for` no entrega nada"
+malentendido = "la-etiqueta-no-cambia-el-break"
+feedback = "Un `for` no entrega nada, es verdad. Pero este `break` no frena el `for`: lleva el nombre del `loop`, y es el `loop` quien entrega la clave."
+
+[[compila.motivos]]
+texto = "Detrás de `break` va una etiqueta o un valor, pero no las dos cosas"
+malentendido = "la-etiqueta-o-el-valor"
+feedback = "Hasta ahora iban por separado, y es natural pensarlo. Pero dicen cosas distintas, y caben juntas: primero la etiqueta y después el valor."
+
+[[compila.motivos]]
+texto = "A `'patio` le falta la comilla de cerrar"
+malentendido = "la-comilla-de-la-etiqueta"
+feedback = "Con un `char` sería así: `'p'`. Una etiqueta lleva una sola comilla, delante, y por eso no se confunden."
+
+[[compila.salidas]]
+salida = '''
+Clave: 43
+'''
+malentendido = "break-espera-otra-vuelta"
+feedback = "La vía 4 con el puesto 3 también suma 7. Pero antes llega la 3 con el 4, y ahí mismo acaban los dos bucles: a la vía 4 no se pasa."
+
+[[compila.salidas]]
+salida = '''
+Clave: 34
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Clave: 3
+'''
+malentendido = "break-entrega-las-vueltas"
+feedback = "En la tercera vuelta se frena, sí. Pero el `loop` no entrega cuántas lleva, sino lo que hay detrás del `break`, ya calculado."

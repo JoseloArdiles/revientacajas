@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.63"
+tipo = "compila"
+titulo = "Diez por vagón y una por viajero"
+nivel = "N3"
+conceptos = ["C04.8", "C04.3"]
+estado = "borrador"
+enunciado = "Un vagón con gente paga 10 monedas, y una más por viajero. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut total = 0;
+    for viajeros in [4, 0, 6] {
+        let monedas = if viajeros == 0 {
+            println!("Vagón vacío");
+            continue;
+        } else {
+            10 + viajeros
+        };
+        total += monedas;
+    }
+    println!("Total: {total}");
+}
+'''
+libro = "3.5"
+explicacion = """
+`continue` se va a la [[vuelta]] siguiente: esa [[rama]] no llega a entregar nada, y el Escribano no le pide un número. Con 4 y con 6
+viajeros entrega la otra, 14 y 16. El vagón vacío solo deja su aviso, porque en esa vuelta no se llega a la suma. Con una rama que acabe en
+`break` o en `return` pasa lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por dónde sigue el programa después de `continue`? ¿Qué líneas de esa vuelta no se hacen?" },
+    { herramienta = "rayos_x", texto = "Sigue la vuelta del vagón vacío: línea 4, línea 5, línea 6. ¿Llega a guardarse algo en `monedas`?", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "En `for n in [1, 2] { if n == 1 { continue; } println!(\"{n}\"); }` solo se imprime el 2: la vuelta del 1 se queda a medias." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vagón vacío
+Total: 30
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Una rama entrega un número y la otra, nada: son tipos distintos"
+malentendido = "la-rama-que-se-va-entrega"
+feedback = "Las ramas que entregan algo tienen que dar el mismo tipo. Esta se va antes, con `continue`: no es que dé otro tipo, es que no llega a dar nada."
+
+[[compila.motivos]]
+texto = "Con el vagón vacío, `monedas` se queda sin valor y no se puede sumar"
+malentendido = "continue-sigue-hacia-abajo"
+feedback = "Se queda sin valor, pero nadie lo echa en falta: `continue` pasa al vagón siguiente, y en esa vuelta no se llega a la suma."
+
+[[compila.motivos]]
+texto = "Un `if` con varias líneas en una rama no se puede guardar con `let`"
+malentendido = "un-if-no-se-guarda"
+feedback = "Cada rama es un bloque, y puede llevar las líneas que haga falta. Lo que cuenta es qué entrega al final, si es que llega."
+
+[[compila.salidas]]
+salida = '''
+Vagón vacío
+Total: 30
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Vagón vacío
+Total: 14
+'''
+malentendido = "continue-sale-del-bucle"
+feedback = "Eso saldría con `break`, que acaba el bucle en el vagón vacío. `continue` solo acaba esa vuelta: el vagón de 6 viajeros también paga."
+
+[[compila.salidas]]
+salida = '''
+Vagón vacío
+Total: 40
+'''
+malentendido = "se-toman-todas-las-ramas"
+feedback = "Ahí el vagón vacío paga sus 10. Pero de un `if` se toma una sola rama, y con 0 viajeros es la primera: la del `10 +` no se hace."

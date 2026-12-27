@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.53"
+tipo = "encontrar_bug"
+titulo = "Un sobre dentro de otro"
+nivel = "N2"
+conceptos = ["C08.8", "C08.6"]
+estado = "borrador"
+enunciado = "El sobre pequeño tiene que ir dentro del grande, y se comprueba antes de cerrar. Tendría que salir `Cabe: true`, pero sale `Cabe: false`. Toca la línea culpable y arréglala:"
+codigo = '''
+struct Sobre {
+    ancho: u32,
+}
+
+impl Sobre {
+    fn nuevo(ancho: u32) -> Self {
+        Self { ancho }
+    }
+
+    fn cabe_en(&self, otro: &Sobre) -> bool {
+        self.ancho < otro.ancho
+    }
+}
+
+fn main() {
+    let pequeno = Sobre::nuevo(11);
+    let grande = Sobre::nuevo(23);
+    println!("Cabe: {}", grande.cabe_en(&pequeno));
+}
+'''
+libro = "5.3"
+explicacion = """
+La llamada pregunta si el grande cabe en el pequeño, y la respuesta es buena: no cabe. Lo que va delante del punto es [[self|self]], el
+sobre que se quiere meter. Entre los paréntesis va el otro, el que lo recibe. Como los dos son del mismo tipo, darles la vuelta compila y
+no avisa nadie. Ayuda leerlo de corrido: `pequeno.cabe_en(&grande)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se ha preguntado exactamente? Lee la llamada en voz alta, como si fuera una frase." },
+    { herramienta = "rayos_x", texto = "En la comparación hay un `self` y un `otro`. Busca qué sobre es cada uno.", lineas = [10, 11, 18] },
+    { herramienta = "chuleta", texto = "Con `fn pesa_mas(&self, otra: &Saca) -> bool`, para saber si la roja pesa más que la azul se escribe `roja.pesa_mas(&azul)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cabe: false
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Cabe: true
+'''
+lineas_culpables = [18]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 18, texto = "    println!(\"Cabe: {}\", pequeno.cabe_en(&grande));" },
+    { linea = 18, texto = "    println!(\"Cabe: {}\", Sobre::cabe_en(&pequeno, &grande));", nota = "También vale: a un método se le puede llamar con el tipo y `::`, y entonces su ficha va la primera, entre los paréntesis." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 18
+texto = "    println!(\"Cabe: {}\", pequeno::cabe_en(&grande));"
+malentendido = "la-ficha-lleva-dos-puntos"
+feedback = "Los dos sobres ya están en su sitio. Pero `pequeno` es una ficha, y a una ficha se le habla con un punto. Los `::` son para el tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 18 }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 18
+texto = "    println!(\"Cabe: {}\", cabe_en(&pequeno, &grande));"
+malentendido = "un-metodo-va-solo"
+feedback = "El orden es el bueno. Pero `cabe_en` está dentro del `impl`: a secas, Rust busca una función suelta que se llame así, y no la hay."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 18 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 11
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Con `>` saldría `true`, pero `cabe_en` diría que lo grande cabe en lo pequeño. El método está bien: mira a quién se le pregunta."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 6
+malentendido = "toda-funcion-lleva-self"
+feedback = "Le falta `self`, sí, y así tiene que ser: es la ventanilla que da de alta los sobres. Los dos salen bien de ahí."

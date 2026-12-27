@@ -1,0 +1,137 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.55-tres-pesas-en-su-estuche.toml
+---
+{
+  "reto": "R13.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[0.5, 1.0, 2.5]\nTara: 0.2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipos=Vec<f64>, f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:21\n  |\n8 |         pesas: vec![0.5, 1.0, 2.5],\n  |                     ^^^ expected `Vec<f64>`, found floating-point number\n  |\n  = note: expected struct `Vec<f64>`\n               found type `{float}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<f64>`, found floating-point number",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<f64>`\n     found type `{float}`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipos=f64, f64, f64, f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0107",
+          "mensaje": "struct takes 2 generic arguments but 4 generic arguments were supplied",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0107]: struct takes 2 generic arguments but 4 generic arguments were supplied\n --> src/main.rs:7:16\n  |\n7 |     let laton: Estuche<f64, f64, f64, f64> = Estuche {\n  |                ^^^^^^^         ---------- help: remove the unnecessary generic arguments\n  |                |\n  |                expected 2 generic arguments\n  |\nnote: struct defined here, with 2 generic parameters: `T`, `U`\n --> src/main.rs:1:8\n  |\n1 | struct Estuche<T, U> {\n  |        ^^^^^^^ -  -",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected 2 generic arguments",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "struct defined here, with 2 generic parameters: `T`, `U`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary generic arguments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipos=f64, f64",
+      "compila": true,
+      "salida": "[0.5, 1.0, 2.5]\nTara: 0.2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas tipos=Vec<f64>, f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:21\n  |\n8 |         pesas: vec![0.5, 1.0, 2.5],\n  |                     ^^^ expected `Vec<f64>`, found floating-point number\n  |\n  = note: expected struct `Vec<f64>`\n               found type `{float}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<f64>`, found floating-point number",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<f64>`\n     found type `{float}`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipos=f64, f64, f64, f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0107",
+          "mensaje": "struct takes 2 generic arguments but 4 generic arguments were supplied",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0107]: struct takes 2 generic arguments but 4 generic arguments were supplied\n --> src/main.rs:7:16\n  |\n7 |     let laton: Estuche<f64, f64, f64, f64> = Estuche {\n  |                ^^^^^^^         ---------- help: remove the unnecessary generic arguments\n  |                |\n  |                expected 2 generic arguments\n  |\nnote: struct defined here, with 2 generic parameters: `T`, `U`\n --> src/main.rs:1:8\n  |\n1 | struct Estuche<T, U> {\n  |        ^^^^^^^ -  -",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected 2 generic arguments",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "struct defined here, with 2 generic parameters: `T`, `U`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary generic arguments"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

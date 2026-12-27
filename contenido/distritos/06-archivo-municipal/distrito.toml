@@ -22,6 +22,7 @@ conceptos = [
     "C07.1", "C07.2", "C07.3", "C07.4", "C07.5", "C07.6", "C07.7",
 ]
 plan = "plan.md"
+etapa_relacionada = "etapa07_struct_caja"
 desbloqueo = { tras = ["05-el-puerto"] }
 pestillo = "Muchas visitas o una obra"
 insignia = "pase_de_visita"
@@ -108,6 +109,24 @@ ranuras = [
     { concepto = "C07.2", nivel = "N2", variantes = ["R07.30", "R07.31", "R07.32"] },
     { concepto = "C07.3", nivel = "N3", variantes = ["R07.5", "R07.33", "R07.34"] },
     { concepto = "C07.4", nivel = "N3", variantes = ["R07.4", "R07.35", "R07.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Es de las dos salas: pases que cambian de manos, y textos que están en la pared, en una
+# taquilla o partidos por la mitad.
+[[cajas]]
+id = "cronista"
+nombre = "La caja del cronista"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+sala = "p06b"
+ranuras = [
+    { concepto = "C06.1", nivel = "N2", variantes = ["R06.52", "R06.53"] },
+    { concepto = "C07.3", nivel = "N2", variantes = ["R07.50", "R07.51"] },
+    { concepto = "C06.2", nivel = "N3", variantes = ["R06.54", "R06.55"] },
+    { concepto = "C06.5", nivel = "N3", variantes = ["R06.56", "R06.57"] },
+    { concepto = "C07.2", nivel = "N3", variantes = ["R07.52", "R07.53"] },
+    { concepto = "C07.5", nivel = "N3", variantes = ["R07.54", "R07.55"] },
 ]
 
 # La primera sala: no retira el pestillo.

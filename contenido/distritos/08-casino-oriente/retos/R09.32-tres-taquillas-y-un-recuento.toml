@@ -5,6 +5,7 @@ titulo = "Tres taquillas y un recuento"
 nivel = "N2"
 conceptos = ["C09.8", "C04.8"]
 estado = "borrador"
+etiquetas = ["none-sin-unwrap"]
 enunciado = "El Palanca cuenta bolsas de taquilla en taquilla. Si una está vacía, sigue con la siguiente. ¿Qué se pone en el hueco?"
 codigo = '''
 fn main() {
@@ -26,7 +27,7 @@ siguiente; `break;` deja el bucle, y `return;`, la función. Si la taquilla llev
 pistas = [
     { herramienta = "estetoscopio", texto = "Con la taquilla vacía, ¿qué hay que dejar: esta vuelta, el bucle o el programa?" },
     { herramienta = "rayos_x", texto = "Detrás de la vacía queda otra. ¿A qué línea hay que volver para mirarla?", lineas = [2, 3] },
-    { herramienta = "chuleta", texto = "Leyendo cartas en un `for`, con `break;` no se lee ninguna más. Para dejar solo una hay otra palabra." },
+    { herramienta = "chuleta", texto = "Si sin carta ya no hay nada que hacer, `let Some(c) = carta else { return; };` deja la función entera. Lo que se escribe en el `else` depende de qué hay que dejar." },
 ]
 
 [verificacion]

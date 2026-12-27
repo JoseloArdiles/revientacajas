@@ -28,7 +28,24 @@ llamó.
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada llamada necesita que su función exista. ¿Importa en qué parte del programa?" },
     { herramienta = "rayos_x", texto = "La línea 10 no lleva `;`. ¿Qué llega entonces a la 6?", lineas = [6, 10] },
-    { herramienta = "chuleta", texto = "En casi todos los programas de esta calle, `main` va la última. No es una regla: es una costumbre." },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn mangas(camisas: u32) -> u32 {
+    camisas * 2
+}
+
+// Está en medio, y conoce a las dos.
+fn main() {
+    println!("Mangas: {}", mangas(5));
+    avisar();
+}
+
+fn avisar() {
+    println!("Faltan botones");
+}
+''', salida = '''
+Mangas: 10
+Faltan botones
+''' },
 ]
 
 [verificacion]

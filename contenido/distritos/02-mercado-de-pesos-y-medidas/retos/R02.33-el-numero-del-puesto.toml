@@ -1,5 +1,5 @@
 #:schema ../../../esquema/reto.schema.json
-# Este reto no está en ninguna caja: es el programa cuya ficha se lee en R02.20.
+# Es también el programa cuya ficha se lee en R02.20.
 id = "R02.33"
 tipo = "compila"
 titulo = "El número del puesto"

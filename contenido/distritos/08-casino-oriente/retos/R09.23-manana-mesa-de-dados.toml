@@ -58,7 +58,7 @@ feedback = "Rust no se inventa la hora que falta. Prefiere preguntártela, y has
 [[opcion_multiple.opciones]]
 texto = "No compila hasta que `Dados` tenga su rampa en `cierre`"
 correcta = true
-al_acertar = "Eso es: el Escribano te lleva al `match` que hay que completar."
+al_acertar = "El Escribano te lleva al `match` que hay que completar."
 
 [porque]
 razones = [

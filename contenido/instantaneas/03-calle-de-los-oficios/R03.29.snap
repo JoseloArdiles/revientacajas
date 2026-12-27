@@ -15,6 +15,15 @@ input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.29-copias-para
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Mangas: 10\nFaltan botones\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

@@ -1,0 +1,350 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.54. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.54-los-cajones-de-la-herreria.toml
+---
+{
+  "reto": "R13.54",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Cajón 1: una lima\nCajón 2: no se sabe\nCajón 3: no hay nada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta cerrado=None, vacio=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:9\n  |\n7 |     let nota = match cajon {\n  |                      ----- this expression has type `Cajon<Option<&str>>`\n8 |         Cajon::Abierto(Some(cosa)) => cosa,\n9 |         None => \"no hay nada\",\n  |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n  |\n  = note: expected enum `Cajon<Option<&str>>`\n             found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n  |\n9 |         Cajon::Abierto(None) => \"no hay nada\",\n  |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:9\n   |\n 7 |     let nota = match cajon {\n   |                      ----- this expression has type `Cajon<Option<&str>>`\n...\n10 |         None => \"no se sabe\",\n   |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n   |\n   = note: expected enum `Cajon<Option<&str>>`\n              found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n   |\n10 |         Cajon::Abierto(None) => \"no se sabe\",\n   |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=Cajon::Cerrado, vacio=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:9\n  |\n7 |     let nota = match cajon {\n  |                      ----- this expression has type `Cajon<Option<&str>>`\n8 |         Cajon::Abierto(Some(cosa)) => cosa,\n9 |         None => \"no hay nada\",\n  |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n  |\n  = note: expected enum `Cajon<Option<&str>>`\n             found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n  |\n9 |         Cajon::Abierto(None) => \"no hay nada\",\n  |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=Cajon::Abierto(None), vacio=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:9\n  |\n7 |     let nota = match cajon {\n  |                      ----- this expression has type `Cajon<Option<&str>>`\n8 |         Cajon::Abierto(Some(cosa)) => cosa,\n9 |         None => \"no hay nada\",\n  |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n  |\n  = note: expected enum `Cajon<Option<&str>>`\n             found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n  |\n9 |         Cajon::Abierto(None) => \"no hay nada\",\n  |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=None, vacio=Cajon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:9\n   |\n 7 |     let nota = match cajon {\n   |                      ----- this expression has type `Cajon<Option<&str>>`\n...\n10 |         None => \"no se sabe\",\n   |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n   |\n   = note: expected enum `Cajon<Option<&str>>`\n              found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n   |\n10 |         Cajon::Abierto(None) => \"no se sabe\",\n   |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=Cajon::Cerrado, vacio=Cajon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 10,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:10:9\n   |\n 9 |         Cajon::Cerrado => \"no hay nada\",\n   |         -------------- matches all the relevant values\n10 |         Cajon::Cerrado => \"no se sabe\",\n   |         ^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Cajon::Abierto(None)` not covered",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0004]: non-exhaustive patterns: `Cajon::Abierto(None)` not covered\n  --> src/main.rs:7:22\n   |\n 7 |     let nota = match cajon {\n   |                      ^^^^^ pattern `Cajon::Abierto(None)` not covered\n   |\nnote: `Cajon<Option<&str>>` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Cajon<T> {\n   |      ^^^^^\n 2 |     Cerrado,\n 3 |     Abierto(T),\n   |     ------- not covered\n   = note: the matched value is of type `Cajon<Option<&str>>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n10 ~         Cajon::Cerrado => \"no se sabe\",\n11 ~         Cajon::Abierto(None) => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Cajon::Abierto(None)` not covered",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "`Cajon<Option<&str>>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Cajon<Option<&str>>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=Cajon::Abierto(None), vacio=Cajon::Cerrado",
+      "compila": true,
+      "salida": "Cajón 1: una lima\nCajón 2: no hay nada\nCajón 3: no se sabe\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta cerrado=None, vacio=Cajon::Abierto(None)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:9\n   |\n 7 |     let nota = match cajon {\n   |                      ----- this expression has type `Cajon<Option<&str>>`\n...\n10 |         None => \"no se sabe\",\n   |         ^^^^ expected `Cajon<Option<&str>>`, found `Option<_>`\n   |\n   = note: expected enum `Cajon<Option<&str>>`\n              found enum `Option<_>`\nhelp: try wrapping the pattern in `Cajon::Abierto`\n   |\n10 |         Cajon::Abierto(None) => \"no se sabe\",\n   |         +++++++++++++++    +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon<Option<&str>>`, found `Option<_>`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Cajon<Option<&str>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Cajon<Option<&str>>`\n   found enum `Option<_>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Cajon::Abierto`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta cerrado=Cajon::Abierto(None), vacio=Cajon::Abierto(None)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 10,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:10:9\n   |\n 9 |         Cajon::Abierto(None) => \"no hay nada\",\n   |         -------------------- matches all the relevant values\n10 |         Cajon::Abierto(None) => \"no se sabe\",\n   |         ^^^^^^^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Cajon::Cerrado` not covered",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0004]: non-exhaustive patterns: `Cajon::Cerrado` not covered\n  --> src/main.rs:7:22\n   |\n 7 |     let nota = match cajon {\n   |                      ^^^^^ pattern `Cajon::Cerrado` not covered\n   |\nnote: `Cajon<Option<&str>>` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Cajon<T> {\n   |      ^^^^^\n 2 |     Cerrado,\n   |     ------- not covered\n   = note: the matched value is of type `Cajon<Option<&str>>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n10 ~         Cajon::Abierto(None) => \"no se sabe\",\n11 ~         Cajon::Cerrado => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Cajon::Cerrado` not covered",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "`Cajon<Option<&str>>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Cajon<Option<&str>>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

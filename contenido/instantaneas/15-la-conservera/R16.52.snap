@@ -1,0 +1,272 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.52. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.52-el-pregon-del-muelle.toml
+---
+{
+  "reto": "R16.52",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "La mayor: 48 kilos\nEsta noche no hay cestas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta hay=Some(0), no_hay=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:41\n  |\n3 |         Some(0) => println!(\"La mayor: {kilos} kilos\"),\n  |                                         ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=Some(0), no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:41\n  |\n3 |         Some(0) => println!(\"La mayor: {kilos} kilos\"),\n  |                                         ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=Some(0), no_hay=Some(kilos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:41\n  |\n3 |         Some(0) => println!(\"La mayor: {kilos} kilos\"),\n  |                                         ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=None, no_hay=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:38\n  |\n3 |         None => println!(\"La mayor: {kilos} kilos\"),\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=None, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:38\n  |\n3 |         None => println!(\"La mayor: {kilos} kilos\"),\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=None, no_hay=Some(kilos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:38\n  |\n3 |         None => println!(\"La mayor: {kilos} kilos\"),\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=Some(kilos), no_hay=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         Some(kilos) => println!(\"La mayor: {kilos} kilos\"),\n  |         ----------- matches all the relevant values\n4 |         Some(0) => println!(\"Esta noche no hay cestas\"),\n  |         ^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n --> src/main.rs:2:11\n  |\n2 |     match cestas.iter().max() {\n  |           ^^^^^^^^^^^^^^^^^^^ pattern `None` not covered\n  |\nnote: `Option<&u32>` defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<&u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n4 ~         Some(0) => println!(\"Esta noche no hay cestas\"),\n5 ~         None => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<&u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<&u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta hay=Some(kilos), no_hay=Some(kilos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         Some(kilos) => println!(\"La mayor: {kilos} kilos\"),\n  |         ----------- matches all the relevant values\n4 |         Some(kilos) => println!(\"Esta noche no hay cestas\"),\n  |         ^^^^^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n --> src/main.rs:2:11\n  |\n2 |     match cestas.iter().max() {\n  |           ^^^^^^^^^^^^^^^^^^^ pattern `None` not covered\n  |\nnote: `Option<&u32>` defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<&u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n4 ~         Some(kilos) => println!(\"Esta noche no hay cestas\"),\n5 ~         None => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<&u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<&u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,15 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.52-el-botin-qu
       "ejecuciones_nativas_iguales": 3
     },
     {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "0: 7\n1: 4\n2: 9\n3: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
       "nombre": "arreglo linea 4: for i in 0..3 {",
       "compila": true,
       "salida": "Total: 750\n",

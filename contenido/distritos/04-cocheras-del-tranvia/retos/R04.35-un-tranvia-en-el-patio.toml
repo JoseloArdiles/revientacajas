@@ -28,7 +28,25 @@ debajo de los dos: la línea 11. La 9 es del bucle de fuera, que ya ha acabado: 
 pistas = [
     { herramienta = "estetoscopio", texto = "Después de un `break`, se sigue por debajo del bucle que se acaba. ¿Cuál es aquí?" },
     { herramienta = "rayos_x", texto = "Busca la llave que cierra cada bucle: una está en la línea 8 y la otra, en la 10. ¿Cuál es la del que se llama `'patio`?", lineas = [2, 8, 10] },
-    { herramienta = "chuleta", texto = "Con un `break` a secas, solo se saldría del bucle de dentro y la vía 2 seguiría su vuelta." },
+    { herramienta = "chuleta", texto = "Un caso parecido, sin etiqueta:", codigo = '''
+fn main() {
+    for piso in 1..=2 {
+        for sala in 1..=3 {
+            if sala == 2 {
+                break;
+            }
+            println!("{piso}-{sala}");
+        }
+        // Tras `break`, se sigue aquí.
+        println!("Piso {piso} mirado");
+    }
+}
+''', salida = '''
+1-1
+Piso 1 mirado
+2-1
+Piso 2 mirado
+''' },
 ]
 
 [verificacion]

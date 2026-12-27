@@ -25,7 +25,19 @@ una variable existe es su [[ambito|ámbito]].
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hasta dónde vive una variable que se crea entre `{` y `}`?" },
     { herramienta = "rayos_x", texto = "Mira en qué línea nace cada variable que nombra la 7, y qué llaves la rodean.", lineas = [2, 4, 6, 7] },
-    { herramienta = "chuleta", texto = "Para usar un valor después del bloque, se crea antes de abrirlo." },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    // Nace antes de abrir el bloque.
+    let sobra = 20 - 5;
+    {
+        println!("Hago la cuenta");
+    }
+    println!("Sobran {sobra}");
+}
+''', salida = '''
+Hago la cuenta
+Sobran 15
+''' },
 ]
 
 [verificacion]

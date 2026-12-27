@@ -23,7 +23,16 @@ tienen que salir en la pantalla. Las notas no cambian nada: podrían estar en cu
 pistas = [
     { herramienta = "estetoscopio", texto = "Un programa se lee de arriba abajo: el orden de las líneas es el orden de la pantalla." },
     { herramienta = "rayos_x", texto = "De las que sobran, a una le faltan las comillas y la otra no es la puerta del programa." },
-    { herramienta = "chuleta", texto = "Un cartel de dos frases lleva cuatro líneas: la puerta, las dos frases y la llave que cierra." },
+    { herramienta = "chuleta", texto = "Otro cartel, ya montado:", codigo = '''
+fn main() {
+    // El título, arriba del todo.
+    println!("CANTINA");
+    println!("Hoy hay flan");
+}
+''', salida = '''
+CANTINA
+Hoy hay flan
+''' },
 ]
 
 [verificacion]

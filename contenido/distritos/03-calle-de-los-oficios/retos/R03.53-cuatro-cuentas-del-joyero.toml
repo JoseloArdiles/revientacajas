@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.53"
+tipo = "elegir_tipo"
+titulo = "Cuatro cuentas del joyero"
+nivel = "N2"
+conceptos = ["C03.4", "C02.9"]
+estado = "borrador"
+enunciado = "El joyero hace cada cuenta en su propio bloque. ¿De qué tipo es lo que vale cada uno?"
+libro = "3.3"
+explicacion = """
+Un bloque vale su última línea sin `;`, y su tipo es el de esa línea. Lo que guarde el `let` de dentro no decide: con un 60 se
+puede contestar `true`, y de un 7.8 puede salir un 7. Todo lo demás desaparece al cerrar las llaves.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué parte de un bloque sale de él, y qué parte se queda dentro?" },
+    { herramienta = "rayos_x", texto = "En cada fila, tapa con el dedo todo lo que hay hasta el `;`. Lo que queda es lo que cuenta." },
+    { herramienta = "chuleta", texto = "`{ let n = 4; n == 4 }` vale `true`: `n` es un número, y lo que sale es un `bool`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["u32", "f64", "bool", "char"]
+
+[[elegir_tipo.filas]]
+dato = "Los gramos de oro, sin los decimales"
+variable = "gramos"
+valor = "{ let oro = 7.8; oro as u32 }"
+mejor = "u32"
+feedback_general = "El `let` guarda un 7.8, pero el bloque vale lo de su última línea: `oro as u32` quita los decimales y deja un 7, que es un entero."
+
+[[elegir_tipo.filas]]
+dato = "Si la pulsera pasa de 50 monedas"
+variable = "cara"
+valor = "{ let precio = 60; precio > 50 }"
+mejor = "bool"
+feedback_general = "`precio` es un número, y se queda dentro. Lo que sale es la respuesta a `precio > 50`, un `true`: eso es un `bool`."
+
+[[elegir_tipo.filas]]
+dato = "El peso medio de dos pendientes"
+variable = "media"
+valor = "{ let suma = 15; suma as f64 / 2.0 }"
+mejor = "f64"
+feedback_general = "La suma es un entero, pero la última línea la convierte antes de dividir. Sale un 7.5, y en un `u32` no hay sitio para el .5."
+
+[[elegir_tipo.filas]]
+dato = "La segunda letra que se graba"
+variable = "letra"
+valor = "{ let par = ['A', 'R']; par[1] }"
+mejor = "char"
+feedback_general = "En `par` hay dos letras en fila, y el bloque entrega solo la de la posición 1, `'R'`. Una letra entre comillas simples es un `char`."
+
+[porque]
+razones = [
+    { texto = "El bloque vale lo que se ha guardado en su `let`", malentendido = "el-bloque-vale-su-ultimo-let" },
+    { texto = "La última línea sin `;` da el valor, y con él, el tipo", correcta = true },
+    { texto = "El bloque guarda todo lo que hay dentro, cada cosa con su tipo", malentendido = "el-bloque-guarda-todo" },
+]

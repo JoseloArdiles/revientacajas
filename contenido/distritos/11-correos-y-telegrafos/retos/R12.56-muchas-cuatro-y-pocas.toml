@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.56"
+tipo = "predecir_salida"
+titulo = "Muchas, cuatro y pocas"
+nivel = "N3"
+conceptos = ["C12.3", "C12.4"]
+estado = "borrador"
+enunciado = "En la ventanilla de postales, cada cual escribe cuántas quiere, y no siempre con cifras. ¿Qué imprime este programa?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn contar(texto: &str) -> Result<u32, ParseIntError> {
+    let postales: u32 = texto.parse()?;
+    println!("Postales: {postales}");
+    Ok(postales)
+}
+
+fn cobrar(texto: &str) -> u32 {
+    let postales = contar(texto).expect("falta cuántas");
+    postales * 3
+}
+
+fn main() {
+    println!("{}", contar("muchas").is_err());
+    println!("Cobrado: {}", cobrar("4"));
+    println!("Cobrado: {}", cobrar("pocas"));
+    println!("Cierra la ventanilla");
+}
+'''
+libro = "9.2"
+explicacion = """
+«muchas» y «pocas» fallan igual, y [[interrogacion|`?`]] devuelve los dos errores. Lo que cambia es quién los recibe. `main` pregunta con `is_err()`, y
+sigue. `cobrar` lo abre a lo bruto con [[expect|`expect`]], y ahí acaba todo. La nota, `falta cuántas`, sale en el parte de la inspectora, y no entre lo
+que imprime el programa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un error que vuelve con `?` no para nada por sí solo. ¿Qué hace con él quien lo recibe?" },
+    { herramienta = "rayos_x", texto = "`contar` trabaja tres veces. Mira quién la llama en cada una.", lineas = [10, 15, 16, 17] },
+    { herramienta = "chuleta", texto = "Si `leer(\"x\")` da un `Err`, `let r = leer(\"x\");` no para nada. `let n = leer(\"x\").unwrap();`, sí." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+true
+Postales: 4
+Cobrado: 12
+'''
+panico = { linea = 10, mensaje = "falta cuántas: ParseIntError { kind: InvalidDigit }" }
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+true
+Postales: 4
+Cobrado: 12
+falta cuántas
+Cierra la ventanilla
+'''
+malentendido = "expect-es-para-quien-juega"
+feedback = "`expect` no avisa y sigue. Con un `Err` para el programa, y su nota va al parte, para quien programa."
+
+[[predecir_salida.conocidas]]
+salida = '''
+true
+Postales: 4
+Cobrado: 12
+Cobrado: 0
+Cierra la ventanilla
+'''
+malentendido = "sin-numero-sale-un-cero"
+feedback = "De «pocas» no sale un 0, sino un `Err`, y `expect` no se inventa un valor: para el programa."
+
+[[predecir_salida.conocidas]]
+salida = '''
+true
+Postales: 4
+Cobrado: 12
+Cierra la ventanilla
+'''
+malentendido = "panic-es-un-return"
+feedback = "Un pánico no se salta una línea: con «pocas», el programa acaba dentro de `cobrar`, y a la última no se llega."
+
+[[predecir_salida.mensajes]]
+texto = "falta cuántas"
+malentendido = "expect-es-para-quien-juega"
+feedback = "La nota es para quien programa, y por eso no va sola: detrás sale el motivo que traía el `Err`."
+
+[[predecir_salida.mensajes]]
+texto = "falta cuántas: ParseIntError { kind: Empty }"
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`Empty` es el motivo de un texto vacío. En «pocas» hay letras, y ninguna vale como cifra: `InvalidDigit`."
+
+[[predecir_salida.mensajes]]
+texto = "falta cuántas: invalid digit found in string"
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Es el mismo motivo, pero como lo escribe `{}`. En el parte sale como lo haría `{:?}`."

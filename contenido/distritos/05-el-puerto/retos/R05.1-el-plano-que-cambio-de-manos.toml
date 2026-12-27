@@ -26,8 +26,10 @@ pistas = [
     { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
 fn main() {
     let lista = vec![3, 1, 4];
-    let maleta = lista; // la llave pasa a `maleta`
-    println!("{maleta:?}"); // se usa al dueño nuevo
+    // La llave pasa a `maleta`.
+    let maleta = lista;
+    // Se usa al dueño nuevo.
+    println!("{maleta:?}");
 }
 ''', salida = '''
 [3, 1, 4]

@@ -43,7 +43,7 @@ feedback = "Es un número alto, pero ocupa 4 bytes, los mismos que un 7. Lo que 
 [[opcion_multiple.opciones]]
 texto = "`carga`, y solo ella"
 correcta = true
-al_acertar = "Eso es: las letras, en la consigna; la llave, en la bandeja."
+al_acertar = "Las letras, en la consigna; la llave, en la bandeja."
 
 [[opcion_multiple.opciones]]
 texto = "Los tres: ahí se guardan las variables"

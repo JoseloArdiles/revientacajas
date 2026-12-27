@@ -1,0 +1,107 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.40. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.40-el-segundo-turno.toml
+---
+{
+  "reto": "R01.40",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found `2turno`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected identifier, found `2turno`\n --> src/main.rs:3:9\n  |\n3 |     let 2turno = 6;\n  |         ^^^^^^ expected identifier\n  |\nhelp: identifiers cannot start with a number\n --> src/main.rs:3:9\n  |\n3 |     let 2turno = 6;\n  |         ^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "identifiers cannot start with a number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=let turno-2 = 6, usar=turno-2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected a pattern, found an expression",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected a pattern, found an expression\n --> src/main.rs:3:9\n  |\n3 |     let turno-2 = 6;\n  |         ^^^^^^^ not a pattern\n  |\n  = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a pattern",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=var turno2 = 6, usar=turno2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:3:5\n  |\n3 |     var turno2 = 6;\n  |     ^^^\n  |\nhelp: write `let` instead of `var` to introduce a new variable\n  |\n3 -     var turno2 = 6;\n3 +     let turno2 = 6;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "write `let` instead of `var` to introduce a new variable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=let turno_2 = 6, usar=turno_2",
+      "compila": true,
+      "salida": "Se abren 14 cajas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta crear=let turno 2 = 6, usar=turno 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `;`, `=`, `@`, or `|`, found `2`",
+          "linea": 3,
+          "columna": 15,
+          "texto": "error: expected one of `:`, `;`, `=`, `@`, or `|`, found `2`\n --> src/main.rs:3:15\n  |\n3 |     let turno 2 = 6;\n  |               ^ expected one of `:`, `;`, `=`, `@`, or `|`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `;`, `=`, `@`, or `|`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

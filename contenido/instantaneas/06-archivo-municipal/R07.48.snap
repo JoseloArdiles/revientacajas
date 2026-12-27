@@ -15,6 +15,15 @@ input_file: contenido/distritos/06-archivo-municipal/retos/R07.48-tres-cintas.to
         "tipo": "termina"
       },
       "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "[mar]\n[faro]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

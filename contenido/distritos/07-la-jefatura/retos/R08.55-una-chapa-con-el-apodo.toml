@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.55"
+tipo = "ordenar"
+titulo = "Una chapa con el apodo"
+nivel = "N3"
+conceptos = ["C08.1", "C08.3", "C05.4"]
+estado = "borrador"
+enunciado = "Se graba una chapa con un apodo, y hay que apuntar cuántas letras lleva. Ordena las líneas para que imprima `Palanca` y, debajo, `Letras: 7`. Sobra una:"
+codigo = '''
+struct Chapa {
+    apodo: String,
+    letras: usize,
+}
+
+fn main() {
+    let apodo = String::from("Palanca");
+    let chapa = Chapa {
+        letras: apodo.len(),
+        apodo,
+    };
+    println!("{}", chapa.apodo);
+    println!("Letras: {}", chapa.letras);
+}
+'''
+libro = "5.1"
+explicacion = """
+El orden de los campos da igual para saber qué va en cada uno. Pero la ficha se rellena de arriba abajo, según está escrita, y aquí se
+nota. `apodo,` entrega el `String` a la chapa: desde ahí la variable ya no lo tiene, y `apodo.len()` daría el artículo E0382. Primero se
+cuenta y después se entrega, aunque en el [[struct]] vayan al revés.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos líneas de dentro de la ficha usan la variable `apodo`. ¿Qué hace cada una con ella?" },
+    { herramienta = "rayos_x", texto = "`Chapa` pide un `String`, y no un pase. ¿Se puede contar algo que ya se ha entregado?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "En `(nombre.len(), nombre)` se mide y después se entrega, y compila. `(nombre, nombre.len())`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Palanca
+Letras: 7
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 6, 8, 11, 14]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "println!(\"{apodo}\");"
+sustituye = 12
+malentendido = "mover-copia"
+feedback = "El apodo es ese, pero la variable ya no lo tiene: su llave está en la chapa. Hay que pedírselo a ella, con `chapa.apodo`."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 12 }]

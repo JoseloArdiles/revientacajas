@@ -27,6 +27,15 @@ input_file: contenido/distritos/00-estacion-del-norte/retos/R00.4-la-puerta-de-e
           ]
         }
       ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Buenas noches\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
     }
   ]
 }

@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.59"
+tipo = "hueco"
+titulo = "La báscula que no contesta"
+nivel = "N3"
+conceptos = ["C16.8", "C09.6"]
+estado = "borrador"
+enunciado = "De tres básculas, una no ha contestado. Si falta un peso, no vale ninguno: tiene que salir `None`, a secas. ¿Qué cartel va en la firma?"
+codigo = '''
+fn juntar(pesos: [Option<u32>; 3]) -> @@cartel@@ {
+    let cinta = pesos.into_iter();
+    cinta.collect()
+}
+
+fn main() {
+    println!("{:?}", juntar([Some(120), None, Some(95)]));
+}
+'''
+libro = "13.2"
+explicacion = """
+[[collect|`collect`]] llena lo que promete la firma, y un tipo se lee de fuera adentro. `Vec<Option<u32>>` es una lista con un apartado por peso, y alguno puede ir
+vacío. `Option<Vec<u32>>` es un solo apartado: o lleva la lista entera, o no lleva nada. Con ese cartel, `collect` para en el primer `None`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puede faltar aquí: un peso suelto o la lista entera?" },
+    { herramienta = "rayos_x", texto = "Por la cinta transportadora va un `Option` por cada peso. Al final tiene que haber uno solo. ¿Dentro o fuera de la lista?", lineas = [1, 2, 3] },
+    { herramienta = "chuleta", texto = "`Option<String>` es un texto que puede faltar. `Vec<Option<String>>`, una lista en la que pueden faltar textos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+None
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Vec<Option<u32>>", "Option<Vec<u32>>", "Vec<u32>"]
+
+[[hueco.huecos]]
+id = "cartel"
+ancho = 16
+aceptadas = [{ texto = "Option<Vec<u32>>" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Vec<Option<u32>>"
+malentendido = "un-apartado-por-cada-cosa"
+feedback = "Compila, pero guarda un apartado por báscula. La lista sale con un hueco en medio, y tenía que no salir."
+resultado = "compila"
+salida = '''
+[Some(120), None, Some(95)]
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "Vec<u32>"
+malentendido = "collect-se-salta-los-none"
+feedback = "En este carro solo caben números, y por la cinta van `Option`. `collect` no los abre ni tira los vacíos."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]

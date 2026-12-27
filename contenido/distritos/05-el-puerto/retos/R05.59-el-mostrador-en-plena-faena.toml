@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.59"
+tipo = "opcion_multiple"
+titulo = "El mostrador en plena faena"
+nivel = "N2"
+conceptos = ["C05.1", "C05.5"]
+estado = "borrador"
+enunciado = "El programa está haciendo la cuenta de la línea 2. En ese momento, ¿cuántas bandejas hay en el mostrador y cuántas taquillas ocupadas en la consigna?"
+codigo = '''
+fn tasar(kilos: u32) -> u32 {
+    kilos / 10 + 5
+}
+
+fn despachar(carga: String) {
+    let tasa = tasar(240);
+    println!("{carga}: {tasa} monedas");
+}
+
+fn main() {
+    let carga = String::from("canela");
+    despachar(carga);
+}
+'''
+libro = "4.1"
+explicacion = """
+En el mostrador hay una bandeja por cada función que ha empezado y no ha terminado. `main` espera en la línea 12 y `despachar`, en la 6:
+con la de `tasar`, son tres. En la consigna solo están las letras de «canela», en una taquilla, y su llave cuelga en la bandeja de
+`despachar`. Los números no salen de la suya.
+"""
+guion = "G05-el-mostrador-en-plena-faena"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué funciones han empezado ya y todavía no han terminado?" },
+    { herramienta = "rayos_x", texto = "Sigue las llamadas desde `main`. ¿En qué línea está esperando cada función? ¿Quién tiene la llave de la canela?", lineas = [6, 12], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si `main` llama a una función que solo hace un `println!`, mientras se imprime hay dos bandejas: la de la función, encima, y la de `main`, debajo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+canela: 29 monedas
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Una bandeja y ninguna taquilla"
+malentendido = "la-bandeja-de-antes-se-retira"
+feedback = "Es todo lo que ve `tasar`: su bandeja, con un número. Pero `main` y `despachar` no han acabado. Sus bandejas siguen debajo, y la llave de la canela también."
+
+[[opcion_multiple.opciones]]
+texto = "Dos bandejas y una taquilla"
+malentendido = "main-no-espera"
+feedback = "A `main` no le quedan más líneas, pero no ha terminado: espera en la 12 a que vuelva `despachar`. La suya es la bandeja de abajo del todo."
+
+[[opcion_multiple.opciones]]
+texto = "Tres bandejas y una taquilla"
+correcta = true
+al_acertar = "Una bandeja por cada función sin terminar, y una sola taquilla para las letras."
+
+[[opcion_multiple.opciones]]
+texto = "Tres bandejas y dos taquillas"
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Las bandejas están bien contadas. Pero la canela no se copió al entrar en `despachar`: pasó la llave, y en el `carga` de `main` queda el gancho vacío."
+
+[porque]
+razones = [
+    { texto = "Al llamar a otra función, la bandeja de antes se retira", malentendido = "la-bandeja-de-antes-se-retira" },
+    { texto = "Una bandeja solo se retira cuando su función termina", correcta = true },
+    { texto = "Cada función guarda lo suyo en una taquilla de la consigna", malentendido = "todo-va-a-la-consigna" },
+]

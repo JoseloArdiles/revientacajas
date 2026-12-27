@@ -39,7 +39,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "La caja vacía, `()`"
 correcta = true
-al_acertar = "Eso es: la cuenta se hace y se tira."
+al_acertar = "La cuenta se hace y se tira."
 
 [[opcion_multiple.opciones]]
 texto = "El mismo 80 que antes"

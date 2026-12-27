@@ -31,8 +31,10 @@ pistas = [
 fn main() {
     let mut lista = vec![1, 2];
     let primero = &lista[0];
-    println!("Primero: {primero}"); // último uso
-    lista.push(3); // ya no mira nadie
+    // Este es su último uso.
+    println!("Primero: {primero}");
+    // Ya no mira nadie.
+    lista.push(3);
     println!("{lista:?}");
 }
 ''', salida = '''

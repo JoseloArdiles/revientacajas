@@ -34,7 +34,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "El programa que ha salido de la traducción"
 correcta = true
-al_acertar = "Eso es. Tu texto y el programa son dos cosas distintas."
+al_acertar = "Tu texto y el programa son dos cosas distintas."
 
 [[opcion_multiple.opciones]]
 texto = "El código, tal como está escrito"

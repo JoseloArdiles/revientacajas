@@ -1,0 +1,241 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.52. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.52-un-broche-de-tres-rubies.toml
+---
+{
+  "reto": "R03.52",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=rubies * 20 + plata",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=plata + 20 * rubies",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=20 * rubies + plata",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=plata + (rubies * 20)",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=(rubies * 20) + plata",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=plata + (20 * rubies)",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ultima=(20 * rubies) + plata",
+      "compila": true,
+      "salida": "Broche: 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta ultima=plata + rubies * 20;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 7,
+          "columna": 23,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:7:23\n  |\n7 |     println!(\"Broche: {broche}\");\n  |                       ^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ultima=let total = plata + rubies * 20;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 7,
+          "columna": 23,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:7:23\n  |\n7 |     println!(\"Broche: {broche}\");\n  |                       ^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ultima=return plata + rubies * 20;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:16\n  |\n1 | fn main() {\n  |          - expected `()` because of default return type\n...\n5 |         return plata + rubies * 20;\n  |                ^^^^^^^^^^^^^^^^^^^ expected `()`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found integer",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `()` because of default return type",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: unreachable statement\n --> src/main.rs:7:5\n  |\n5 |         return plata + rubies * 20;\n  |         -------------------------- any code following this expression is unreachable\n6 |     };\n7 |     println!(\"Broche: {broche}\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ultima=return plata + rubies * 20",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:16\n  |\n1 | fn main() {\n  |          - expected `()` because of default return type\n...\n5 |         return plata + rubies * 20\n  |                ^^^^^^^^^^^^^^^^^^^ expected `()`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found integer",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `()` because of default return type",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: unreachable statement\n --> src/main.rs:7:5\n  |\n5 |         return plata + rubies * 20\n  |         -------------------------- any code following this expression is unreachable\n6 |     };\n7 |     println!(\"Broche: {broche}\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

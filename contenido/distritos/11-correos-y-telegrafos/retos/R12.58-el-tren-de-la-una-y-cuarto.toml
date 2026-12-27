@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.58"
+tipo = "compila"
+titulo = "El tren de la una y cuarto"
+nivel = "N3"
+conceptos = ["C12.5", "C12.6"]
+estado = "borrador"
+enunciado = "Los trenes correo salen a las 6, a las 9 y a las 13, y con cada uno se apuntan los minutos. ¿Compila este programa?"
+codigo = '''
+fn buscar(trenes: &[u32], n: usize) -> Option<u32> {
+    let hora = trenes.get(n)?;
+    Some(*hora)
+}
+
+fn salida(trenes: &[u32], t: &str) -> Result<u32, String> {
+    let min: u32 = t.parse().map_err(|_| "sin minutos")?;
+    let hora = buscar(trenes, 2)?;
+    Ok(hora * 60 + min)
+}
+
+fn main() {
+    println!("{:?}", salida(&[6, 9, 13], "15"));
+}
+'''
+libro = "9.2"
+explicacion = """
+Hay tres [[interrogacion|`?`]], y cada uno se compara con la firma de su función. En `buscar`, un `Option` y otro `Option`: bien. En la línea 7, un
+`Result`, con un `&str` que se traduce a `String`: bien. En la 8, un `Option`, y la firma promete un motivo que un `None` no trae: artículo E0277. Se
+arregla poniéndoselo: `buscar(trenes, 2).ok_or("no hay tren")?`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada `?` hay dos cosas que mirar: qué tiene delante y qué promete la función en la que está." },
+    { herramienta = "rayos_x", texto = "Hay tres. Si cada uno fallara, ¿qué devolvería, y qué se espera de esa función?", lineas = [1, 2, 6, 7, 8] },
+    { herramienta = "chuleta", texto = "En una función que promete un `Result<u32, String>`, `llave?` no vale si `llave` es un `Option`. `llave.ok_or(\"perdida\")?`, sí." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 8 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`get` da un `Option`, y un `?` solo abre un `Result`"
+malentendido = "la-interrogacion-solo-abre-un-result"
+feedback = "También abre un `Option`, si la firma promete otro. En `buscar` lo promete: esa línea está bien."
+
+[[compila.motivos]]
+texto = "El motivo es un `&str`, y la firma promete un `String`"
+malentendido = "la-interrogacion-no-traduce"
+feedback = "Son dos tipos, es verdad. Pero ese cambio lo sabe hacer el traductor que lleva el `?`."
+
+[[compila.motivos]]
+texto = "`salida` promete un motivo, y un `None` no trae ninguno"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Ok(795)
+'''
+malentendido = "un-none-trae-su-motivo"
+feedback = "Hoy hay un tercer tren, y la cuenta daría eso. Pero si faltara, `salida` tendría que decir por qué, y un `None` no lo dice."
+
+[[compila.salidas]]
+salida = '''
+795
+'''
+malentendido = "un-result-es-su-valor"
+feedback = "`salida` entrega el telegrama entero, y saldría `Ok(795)`. Pero no llega a ejecutarse: a un `?` no le vale la firma."

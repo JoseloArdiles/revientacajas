@@ -71,3 +71,13 @@ Ok(11)
 panico = true
 malentendido = "un-err-para-el-programa"
 feedback = "Hay un pánico, sí, pero más tarde. Con la saca vacía vuelve un `Err`, `main` lo imprime, y el bucle sigue."
+
+[[predecir_salida.mensajes]]
+texto = "en una saca no caben {cartas}"
+malentendido = "las-llaves-se-imprimen"
+feedback = "`panic!` rellena las llaves como `println!`: en el sitio de `{cartas}` sale lo que vale en esa vuelta, que es 80."
+
+[[predecir_salida.mensajes]]
+texto = "called `Result::unwrap()` on an `Err` value: \"está vacía\""
+malentendido = "un-err-para-el-programa"
+feedback = "Ese sale al hacer `unwrap()` de un `Err`, y aquí nadie lo hace: `main` imprime el `Err` de la saca vacía y sigue con la del 80."

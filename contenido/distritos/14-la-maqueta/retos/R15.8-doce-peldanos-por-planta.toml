@@ -25,7 +25,7 @@ parte. Por eso no reciben nada entre los paréntesis: nadie sabría qué darles.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe `cargo test` cuáles son las pruebas y cuáles las demás funciones?" },
     { herramienta = "rayos_x", texto = "Se pone encima de la función, y habla solo de ella.", lineas = [5, 6] },
-    { herramienta = "chuleta", texto = "Encima de cada ensayo del plan había la misma línea, con una sola palabra entre corchetes." },
+    { herramienta = "chuleta", texto = "Una marca entre `#[` y `]` habla de lo que tiene justo debajo: `#[derive(Debug)]` le da una insignia al `struct`, y `#[cfg(windows)]` dice cuándo se compila." },
 ]
 
 [verificacion]

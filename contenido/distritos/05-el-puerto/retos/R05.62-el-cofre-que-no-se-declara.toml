@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.62"
+tipo = "encontrar_bug"
+titulo = "El cofre que no se declara"
+nivel = "N2"
+conceptos = ["C05.7", "C05.2"]
+estado = "borrador"
+enunciado = "En `real` se apunta un cofre, y `aduana` tiene que quedarse con la lista sin él. El programa compila, pero la aduana acaba viéndolo. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let limpia = String::from("12 cajas");
+    let mut real = limpia.clone();
+    real.push_str(" y un cofre");
+    let aduana = real.clone();
+    println!("Aduana: {aduana}");
+    println!("Banda: {real}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Una gemela sale con las letras que tiene el original en ese momento, y en la línea 5 `real` ya lleva el cofre. La lista buena sigue en
+`limpia`: el cofre se escribió en otra taquilla. Se puede clonar, o darle la llave con `let aduana = limpia;`. Como nadie vuelve a
+pedir `limpia`, así se encarga una taquilla menos.
+"""
+guion = "G05-el-cofre-que-no-se-declara"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dice cada lista justo antes de la línea 5? ¿Queda alguna sin el cofre?" },
+    { herramienta = "rayos_x", texto = "Hay dos `.clone()`. En cada uno, mira qué letras tiene ya la lista de la que sale.", lineas = [3, 4, 5], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Tras `let mut b = a.clone();` y `b.push_str(\"!\");`, un `b.clone()` sale con el `!` y un `a.clone()`, sin él." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Aduana: 12 cajas y un cofre
+Banda: 12 cajas y un cofre
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Aduana: 12 cajas
+Banda: 12 cajas y un cofre
+'''
+lineas_culpables = [5]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 5, texto = "    let aduana = limpia.clone();" },
+    { linea = 5, texto = "    let aduana = limpia;", nota = "También vale, y se encarga una taquilla menos: nadie vuelve a pedir `limpia`, así que puede entregar su llave." },
+    { linea = 5, texto = "    let aduana = limpia.to_string();", nota = "Funciona. `.clone()` dice mejor lo que haces: encargar una gemela." },
+    { linea = 5, texto = "    let aduana = String::from(\"12 cajas\");", nota = "Sale lo mismo, pero el texto queda escrito dos veces: si mañana son 13 cajas, habrá que acordarse de cambiar los dos." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "    let aduana = real;"
+malentendido = "asignar-copia-string"
+feedback = "Sin el `.clone()`, `real` entrega su llave, y la taquilla que abre `aduana` es la del cofre. Además, en la línea 7 `real` ya no puede leer: artículo E0382."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 7 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 3
+malentendido = "clonar-comparte"
+feedback = "Esta gemela está bien. `real` empieza igual que `limpia`, y a partir de ahí cada una va por su lado: el cofre no llega a `limpia`."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 4
+malentendido = "clonar-comparte"
+feedback = "Aquí se apunta el cofre, y en `real` hace falta. La línea está bien. Mira de qué lista sale después la de la aduana."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 6
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Aquí se ve el fallo, pero no nace aquí: esta línea imprime lo que guarda `aduana`. Hay que arreglar lo que se guardó en ella."

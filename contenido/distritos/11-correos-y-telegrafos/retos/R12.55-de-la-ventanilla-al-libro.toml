@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.55"
+tipo = "hueco"
+titulo = "De la ventanilla al libro"
+nivel = "N3"
+conceptos = ["C12.2", "C06.1"]
+estado = "borrador"
+enunciado = "Cada telegrama se atiende en la ventanilla y después se apunta entero en el libro. Hoy ha llegado uno bueno. ¿Qué va en el hueco para que valga también el día que llegue uno malo?"
+codigo = '''
+fn turno(texto: &str) -> Result<u32, String> {
+    texto.parse().map_err(|_| format!("no leo «{texto}»"))
+}
+
+fn main() {
+    let aviso = turno("8");
+    match @@que@@ {
+        Ok(hora) => println!("Entra a las {hora}"),
+        Err(motivo) => println!("Que repita: {motivo}"),
+    }
+    println!("Al libro: {aviso:?}");
+}
+'''
+libro = "9.2"
+explicacion = """
+`Err(motivo)` se lleva el `String` que va dentro, y al libro ya no llegaría el telegrama entero. Da igual que hoy sea un `Ok(8)`: el Escribano mira las
+dos rampas antes de ejecutar nada. Con `&aviso`, el `match` lee con un [[prestar|pase de visita]]: `hora` y `motivo` también son pases, y el telegrama
+sigue entero.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `match` tiene que ver el telegrama. ¿Tiene que quedárselo?" },
+    { herramienta = "rayos_x", texto = "Las dos rampas ponen nombre a lo de dentro. ¿Qué tipo de dato se llevaría cada una?", lineas = [8, 9, 11] },
+    { herramienta = "chuleta", texto = "`leer(&carta);` y, debajo, `guardar(carta);` compila: la primera función solo mira. Al revés, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Entra a las 8
+Al libro: Ok(8)
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["aviso", "aviso.is_ok()", "&aviso"]
+
+[[hueco.huecos]]
+id = "que"
+ancho = 13
+aceptadas = [{ texto = "&aviso" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "aviso"
+malentendido = "solo-cuenta-la-rama-usada"
+feedback = "Hoy bajaría el 8, y un número se copia. Pero la otra rampa se llevaría un `String`, y el Escribano cuenta con las dos."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 11 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "aviso.is_ok()"
+malentendido = "is-ok-da-lo-de-dentro"
+feedback = "`is_ok()` solo contesta `true` o `false`: ahí no hay ninguna hora ni ningún motivo que recoger."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }, { codigo = "E0308", linea = 9 }]

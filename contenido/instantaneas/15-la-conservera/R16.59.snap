@@ -1,0 +1,139 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.59. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.59-la-bascula-que-no-contesta.toml
+---
+{
+  "reto": "R16.59",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "None\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cartel=Vec<Option<u32>>",
+      "compila": true,
+      "salida": "[Some(120), None, Some(95)]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cartel=Vec<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "a value of type `Vec<u32>` cannot be built from an iterator over elements of type `Option<u32>`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error[E0277]: a value of type `Vec<u32>` cannot be built from an iterator over elements of type `Option<u32>`\n --> src/main.rs:3:11\n  |\n3 |     cinta.collect()\n  |           ^^^^^^^ value of type `Vec<u32>` cannot be built from `std::iter::Iterator<Item=Option<u32>>`\n  |\nhelp: the trait `FromIterator<Option<u32>>` is not implemented for `Vec<u32>`\n      but trait `FromIterator<u32>` is implemented for it\n --> <biblioteca estándar de Rust>/alloc/src/vec/mod.rs:3955:0\n  = help: for that trait implementation, expected `u32`, found `Option<u32>`\nnote: the method call chain might not have had the expected associated types\n --> src/main.rs:2:23\n  |\n2 |     let cinta = pesos.into_iter();\n  |                 ----- ^^^^^^^^^^^ `Iterator::Item` is `Option<u32>` here\n  |                 |\n  |                 this expression has type `[Option<u32>; 3]`\nnote: required by a bound in `collect`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/iterator.rs:2087:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value of type `Vec<u32>` cannot be built from `std::iter::Iterator<Item=Option<u32>>`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `FromIterator<Option<u32>>` is not implemented for `Vec<u32>`\nbut trait `FromIterator<u32>` is implemented for it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "for that trait implementation, expected `u32`, found `Option<u32>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the method call chain might not have had the expected associated types"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` is `Option<u32>` here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `[Option<u32>; 3]`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `collect`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cartel=Vec<Option<u32>>",
+      "compila": true,
+      "salida": "[Some(120), None, Some(95)]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cartel=Option<Vec<u32>>",
+      "compila": true,
+      "salida": "None\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas cartel=Vec<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "a value of type `Vec<u32>` cannot be built from an iterator over elements of type `Option<u32>`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error[E0277]: a value of type `Vec<u32>` cannot be built from an iterator over elements of type `Option<u32>`\n --> src/main.rs:3:11\n  |\n3 |     cinta.collect()\n  |           ^^^^^^^ value of type `Vec<u32>` cannot be built from `std::iter::Iterator<Item=Option<u32>>`\n  |\nhelp: the trait `FromIterator<Option<u32>>` is not implemented for `Vec<u32>`\n      but trait `FromIterator<u32>` is implemented for it\n --> <biblioteca estándar de Rust>/alloc/src/vec/mod.rs:3955:0\n  = help: for that trait implementation, expected `u32`, found `Option<u32>`\nnote: the method call chain might not have had the expected associated types\n --> src/main.rs:2:23\n  |\n2 |     let cinta = pesos.into_iter();\n  |                 ----- ^^^^^^^^^^^ `Iterator::Item` is `Option<u32>` here\n  |                 |\n  |                 this expression has type `[Option<u32>; 3]`\nnote: required by a bound in `collect`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/iterator.rs:2087:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value of type `Vec<u32>` cannot be built from `std::iter::Iterator<Item=Option<u32>>`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `FromIterator<Option<u32>>` is not implemented for `Vec<u32>`\nbut trait `FromIterator<u32>` is implemented for it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "for that trait implementation, expected `u32`, found `Option<u32>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the method call chain might not have had the expected associated types"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Iterator::Item` is `Option<u32>` here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `[Option<u32>; 3]`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `collect`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -24,9 +24,11 @@ pistas = [
     { herramienta = "estetoscopio", texto = "Primer hueco: ¿cómo anuncia una función lo que entrega? Segundo: va una expresión, ¿con `;` o sin él?" },
     { herramienta = "rayos_x", texto = "La línea 6 imprime lo que le den. Por la ventanilla entra un 14, y por el mostrador tiene que salir un `u32`.", lineas = [1, 6] },
     { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
-// La flecha anuncia lo que sale por el mostrador.
-fn parte(botin: u32, ladrones: u32) -> u32 {
-    botin / ladrones // sin punto y coma
+// La flecha anuncia lo que sale
+// por el mostrador.
+fn parte(oro: u32, gente: u32) -> u32 {
+    // Sin punto y coma.
+    oro / gente
 }
 
 fn main() {

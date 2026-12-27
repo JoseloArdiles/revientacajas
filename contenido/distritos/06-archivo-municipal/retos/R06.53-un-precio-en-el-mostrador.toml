@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# El pase a un valor suelto, `&50`, que compila porque ese 50 está escrito en el propio programa. Con `&String::from("...")` en la
+# línea 5 no valdría: ese texto se iría al acabar la línea (E0716).
+id = "R06.53"
+tipo = "compila"
+titulo = "Un precio en el mostrador"
+nivel = "N2"
+conceptos = ["C06.1", "C01.4"]
+estado = "borrador"
+enunciado = "Con `pase` se mira cuánto cuesta copiar un plano. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let precio = 30;
+    let mut pase = &precio;
+    println!("Antes: {pase}");
+    pase = &50;
+    println!("Ahora: {pase}");
+    println!("Precio: {precio}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`pase` lleva `mut`, y en la línea 5 guarda otra flecha, que va a un 50. Ese 50 no está en ninguna variable y se puede prestar igual:
+está escrito en el propio programa. En `precio` no ha escrito nadie. Para cambiar su número haría falta un pase
+de obra y seguir la flecha: `*pase = 50`.
+"""
+guion = "G06-un-precio-en-el-mostrador"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la línea 5 cambia una sola cosa. ¿Es el número que se miraba o la flecha que lo mira?" },
+    { herramienta = "rayos_x", texto = "Mira cuál de las dos variables lleva `mut`, y a cuál de las dos se le da algo nuevo.", lineas = [2, 3, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "A una función que pide un `&u32` se le puede dar `&7`: no hace falta guardar antes el 7 en una variable." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: 30
+Ahora: 50
+Precio: 30
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "El 50 no está en ninguna variable, y no se puede prestar"
+malentendido = "solo-se-prestan-variables"
+feedback = "Parece que falta un dueño, pero ese 50 está escrito en el propio programa y no se va a ningún sitio. `&50` es un pase como los demás."
+
+[[compila.motivos]]
+texto = "`precio` no lleva `mut`, y la línea 5 lo cambia"
+malentendido = "cambiar-el-pase-cambia-lo-prestado"
+feedback = "Lo que cambia en la línea 5 es `pase`, que sí lleva `mut`: guarda otra flecha. En `precio` no escribe nadie."
+
+[[compila.motivos]]
+texto = "En la línea 7, la llave de `precio` la tiene `pase`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Un `&` no se lleva ninguna llave. `precio` puede leer lo suyo aunque alguien lo esté mirando."
+
+[[compila.salidas]]
+salida = '''
+Antes: 30
+Ahora: 50
+Precio: 50
+'''
+malentendido = "cambiar-el-pase-cambia-lo-prestado"
+feedback = "Las dos primeras están bien. Pero la línea 5 mueve la flecha a otro número, y el de `precio` se queda como estaba."
+
+[[compila.salidas]]
+salida = '''
+Antes: 30
+Ahora: 50
+Precio: 30
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Antes: 30
+Ahora: 30
+Precio: 30
+'''
+malentendido = "el-pase-guarda-una-foto"
+feedback = "`pase` no se queda con lo primero que miró. Lleva `mut`, y en la línea 5 se le da otra flecha: la siguiente vez se lee el 50."

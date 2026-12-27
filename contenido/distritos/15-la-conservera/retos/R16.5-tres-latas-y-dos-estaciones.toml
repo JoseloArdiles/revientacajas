@@ -31,7 +31,24 @@ Cada lata recorre **toda** la cinta antes de que entre la siguiente. El 1 sale d
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo entra la segunda lata en la cinta: al acabar la primera con todas las estaciones, o al acabar la primera estación con todas las latas?" },
     { herramienta = "rayos_x", texto = "Sigue solo al 1 desde que entra. ¿Qué se escribe antes de que alguien pida otra lata?", lineas = [5, 9, 12], paso_guion = 3 },
-    { herramienta = "chuleta", texto = "Si una estación lava y la siguiente etiqueta, con atún y sardina sale: lavar atún, etiquetar atún, lavar sardina, etiquetar sardina." },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto:", codigo = '''
+fn main() {
+    let latas = ["atún", "sardina"];
+    let cinta = latas.iter().map(|lata| {
+        println!("lavar {lata}");
+        lata
+    });
+    // El `for` las pide de una en una.
+    for lata in cinta {
+        println!("etiquetar {lata}");
+    }
+}
+''', salida = '''
+lavar atún
+etiquetar atún
+lavar sardina
+etiquetar sardina
+''' },
 ]
 
 [verificacion]

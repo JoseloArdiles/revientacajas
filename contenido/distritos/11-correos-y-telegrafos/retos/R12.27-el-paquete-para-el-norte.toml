@@ -30,7 +30,24 @@ la zona, el error vuelve a `main`, y las 30 monedas no. Por eso las dos comproba
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando `?` devuelve un error, ¿qué pasa con lo que ya se había hecho?" },
     { herramienta = "rayos_x", texto = "En la segunda llamada el pago vale y la zona no. ¿Cuándo hay que enterarse?", lineas = [12, 13] },
-    { herramienta = "chuleta", texto = "En la ventanilla de los cafés: se mira si queda café, se mira si hay taza limpia y, si nada falla, se cobra y se sirve." },
+    { herramienta = "chuleta", texto = "En la ventanilla de los cafés, con el pedido mal escrito:", codigo = '''
+use std::num::ParseIntError;
+
+fn cafe(t: &str) -> Result<(), ParseIntError> {
+    println!("Taza en la mesa");
+    // Con «dos», de aquí no pasa.
+    let n: u32 = t.parse()?;
+    println!("Sirvo {n}");
+    Ok(())
+}
+
+fn main() {
+    println!("{}", cafe("dos").is_err());
+}
+''', salida = '''
+Taza en la mesa
+true
+''' },
 ]
 
 [verificacion]

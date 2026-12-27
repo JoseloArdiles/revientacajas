@@ -35,7 +35,7 @@ copió lo que daba la función sin contarlas. Una prueba verde también puede es
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuenta tú las que crujen en cada lista, sin mirar la función. ¿Coincide con lo que pide cada prueba?" },
     { herramienta = "rayos_x", texto = "¿Cuánto vale `total` antes de pisar la primera tabla? ¿Y cuántos números de la línea 13 pasan de 5?", lineas = [2, 13] },
-    { herramienta = "chuleta", texto = "Un contador empieza en 0: antes de mirar nada, no se ha contado nada." },
+    { herramienta = "chuleta", texto = "Con `pares(&[2, 5, 8, 3])`, primero se cuenta a mano: hay 2. Después se mira qué da la función y qué pide la prueba. Las dos tienen que decir 2." },
 ]
 
 [verificacion]
