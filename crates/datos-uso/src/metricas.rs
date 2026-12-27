@@ -340,8 +340,9 @@ fn una_sesion(
                 let fallo = ruedas
                     .get(&explicacion.rueda)
                     .is_some_and(|r| r.resultado == ResultadoRueda::Fallo);
-                if fallo {
-                    let leida = explicacion.ficha == Some(Ficha::Leida);
+                // La ficha solo sale si el programa no compila: sin ella no hay nada que leer ni que cerrar.
+                if let (true, Some(ficha)) = (fallo, &explicacion.ficha) {
+                    let leida = *ficha == Ficha::Leida;
                     informe.fichas_tras_fallo.sumar(leida);
                     let de_un_vistazo = explicacion.ficha_s.valor() == 0;
                     informe.fichas_de_un_vistazo.sumar(de_un_vistazo);
@@ -778,6 +779,37 @@ mod pruebas {
         assert_eq!(unica(vec![rueda("R05.1", Fallo); 3]).avisos, []);
         let nadie_la_conoce = unica(vec![rueda("R05.1", Desconocida); 2]);
         assert_eq!(nadie_la_conoce.avisos, [Aviso::RespuestaPorAnadir]);
+    }
+
+    /// Un fallo en un programa que sí compila no enseña la ficha del Escribano: no cuenta ni como sin leer ni
+    /// como vista de un vistazo.
+    #[test]
+    fn las_fichas_cuentan_solo_si_salieron() {
+        let explicada = |ficha: Option<Ficha>, segundos: u32| {
+            let explicacion = Explicacion {
+                rueda: 1,
+                ficha,
+                ficha_s: Redondeado::redondear(segundos),
+                guion: None,
+                pasos_vistos: Acotado::nuevo(0).unwrap(),
+                pasos_total: Acotado::nuevo(0).unwrap(),
+                mensaje_original: false,
+                inspectora: false,
+            };
+            sesion(vec![
+                Hecho::Rueda(rueda("R05.1", Fallo)),
+                Hecho::Explicacion(explicacion),
+            ])
+        };
+        let sesiones = [
+            explicada(Some(Ficha::Leida), 20),
+            explicada(Some(Ficha::CerradaAntes), 0),
+            explicada(None, 0),
+        ];
+        let informe = calcular(&sesiones, POCOS);
+        let cuenta = |c: &Cuenta| (c.cuantas, c.total);
+        assert_eq!(cuenta(&informe.fichas_tras_fallo), (1, 2));
+        assert_eq!(cuenta(&informe.fichas_de_un_vistazo), (1, 2));
     }
 
     /// La práctica no mide el reto, y otra revisión es otro reto.
