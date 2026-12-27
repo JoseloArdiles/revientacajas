@@ -31,7 +31,7 @@ test('curiosear también cuenta: el dial al cero y los créditos hasta el final'
 	await page.keyboard.press('Escape');
 
 	// Con el ratón, en el cero de la esfera.
-	const puerta = (await page.locator('.puerta svg').boundingBox())!;
+	const puerta = (await page.locator('.puerta svg').first().boundingBox())!;
 	const cero = { x: puerta.x + puerta.width / 2, y: puerta.y + (puerta.width * 242) / 600 };
 	for (let i = 0; i < 3; i++) await page.mouse.click(cero.x, cero.y);
 	await expect(secreto).toBeVisible();

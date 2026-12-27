@@ -32,11 +32,12 @@ async function montarFase(jugador: Jugador, fase: number, como: Como): Promise<n
 	return vistos.size;
 }
 
-/** La escena de llegar a una parada se salta sin más. */
-async function saltarLaDeLlegar(page: Page) {
+/** La escena que hay delante se salta sin más. Devuelve su título. */
+async function saltarUna(page: Page): Promise<string> {
 	const titulo = await page.getByRole('dialog').getByRole('heading', { level: 1 }).innerText();
 	await page.getByRole('button', { name: 'Saltar la escena' }).click();
 	await expect(page.getByRole('dialog', { name: titulo })).toBeHidden();
+	return titulo;
 }
 
 /** El resumen de una fase, que aquí no es una caja. */
@@ -99,9 +100,13 @@ for (const como of ['bien', 'fallando'] as const) {
 		await jugador.verEscena('El libro de la mesa');
 		await expect(jugador.boton('El libro de la mesa')).toBeHidden();
 		await page.goto('/distrito/7');
-		// La partida está hecha a mano: a La Jefatura se llega por primera vez, y su escena va delante.
-		await saltarLaDeLlegar(page);
-		await jugador.boton('Dos tazas').click();
+		// La partida está hecha a mano, sin ver ninguna escena: las de La Jefatura van delante, una detrás de otra.
+		const secreta = jugador.boton('Dos tazas');
+		await expect(async () => {
+			if (await page.getByRole('dialog').isVisible()) await saltarUna(page);
+			await expect(secreta).toBeVisible({ timeout: 700 });
+		}).toPass({ timeout: 30_000 });
+		await secreta.click();
 		await jugador.verEscena('Dos tazas');
 	});
 }
@@ -110,7 +115,7 @@ test('saltar la escena de la cámara se pregunta antes', async ({ page, browserN
 	test.skip(browserName !== 'chromium', 'La pregunta es la misma en todos');
 	test.setTimeout(120_000);
 	await entrarCon(page, partidaEnLaParada(16, 'Rosa', { fases: 5 }), '/distrito/banco');
-	await saltarLaDeLlegar(page);
+	expect(await saltarUna(page)).toBe('La puerta redonda');
 	const escena = page.getByRole('dialog', { name: 'La cámara' });
 	await expect(escena).toBeVisible();
 	await page.keyboard.press('Escape');

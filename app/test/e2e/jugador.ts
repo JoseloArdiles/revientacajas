@@ -277,21 +277,30 @@ export function partidaEnLaParada(
 	const textos = anteriores
 		.flatMap((d) => d.archivos ?? [])
 		.map(({ ruta }) => readFileSync(new URL(ruta, contenido), 'utf8'));
-	const nuevo = (guardada?: string) => {
+	/** En qué textos está cada reto. */
+	const donde = new Map<string, string[]>();
+	for (const texto of textos) {
+		const { retos } = JSON.parse(texto) as { retos: RetoDelArchivo[] };
+		for (const { id } of retos) donde.set(id, [...(donde.get(id) ?? []), texto]);
+	}
+	const nuevo = (suyos: string[], guardada?: string) => {
 		const motor = new Motor(indice, guardada, 7n);
-		for (const texto of textos) motor.cargar_distrito(texto);
+		for (const texto of suyos) motor.cargar_distrito(texto);
 		return motor;
 	};
 
-	const motor = nuevo();
+	const motor = nuevo(textos);
 	let minuto = haceDias === undefined ? 29_000_000 : minutosAhora() - haceDias * 24 * 60;
 	const hacer = (accion: Accion): VistaPartida => motor.despachar(accion, minuto++).vista;
 	let vista = hacer({ tipo: 'Entrar' });
 	vista = hacer({ tipo: 'CambiarPerfil', perfil: { ...vista.perfil, alias } });
 
-	/** Contesta bien la rueda que toca: la respuesta buena la dice una copia de la partida que se rinde. */
+	/**
+	 * Contesta bien la rueda que toca: la respuesta buena la dice una copia de la partida que se rinde. La copia solo
+	 * carga la parada del reto: con todas, llegar al final costaba 20 segundos.
+	 */
 	const contestar = (reto: string) => {
-		const copia = nuevo(motor.exportar());
+		const copia = nuevo(donde.get(reto) ?? [], motor.exportar());
 		const { eventos } = copia.despachar({ tipo: 'NoLoSe', reto }, minuto);
 		copia.free();
 		const dicho = eventos.find((e) => e.tipo === 'ExplicacionLista');

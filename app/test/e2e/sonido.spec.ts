@@ -666,6 +666,14 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 	expect(problemas).toEqual([]);
 });
 
+/** Los bucles que han empezado, por lo que dura cada uno. */
+const buclesDe = (page: Page) =>
+	page.evaluate(() =>
+		window.espia.fuentes
+			.filter(({ nodo }) => nodo.loop && nodo.buffer)
+			.map(({ nodo }) => Number((nodo.loopEnd - nodo.loopStart).toFixed(3)))
+	);
+
 test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ page }) => {
 	test.setTimeout(90_000);
 	const problemas = errores(page);
@@ -673,13 +681,7 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 	await page.addInitScript(espiar);
 	const pedidos: string[] = [];
 	page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
-	/** Los bucles que suenan, por lo que dura cada uno. */
-	const bucles = () =>
-		page.evaluate(() =>
-			window.espia.fuentes
-				.filter(({ nodo }) => nodo.loop && nodo.buffer)
-				.map(({ nodo }) => Number((nodo.loopEnd - nodo.loopStart).toFixed(3)))
-		);
+	const bucles = () => buclesDe(page);
 	/** Los volúmenes de la última mezcla, si la ha habido después de `olvidar`: general, música, ambiente… */
 	const mezcla = () => page.evaluate(() => window.espia.rampas.slice(-5).map((r) => Number(r.valor.toFixed(3))));
 	const olvidar = () => page.evaluate(() => void (window.espia.rampas = []));
@@ -739,5 +741,25 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 			`${suyo}_musica`
 		]);
 	}
+	expect(problemas).toEqual([]);
+});
+
+test('el Banco Central tiene su música, y la cámara, otra', async ({ page }) => {
+	test.setTimeout(90_000);
+	const problemas = errores(page);
+	await entrarCon(page, partidaEnLaParada(16, 'Rosa', { fases: 5 }));
+	await page.addInitScript(espiar);
+	await page.goto('/distrito/banco');
+	const saltar = page.getByRole('button', { name: 'Saltar la escena' });
+	await expect(page.getByRole('dialog', { name: 'La puerta redonda' })).toBeVisible();
+	await page.keyboard.press('Shift');
+	await saltar.click();
+	// Primero, la escena de la cámara: un piano solo, sin ambiente.
+	await expect(page.getByRole('dialog', { name: 'La cámara' })).toBeVisible();
+	await expect.poll(async () => (await buclesDe(page)).at(-1), { timeout: 15_000 }).toBe(70);
+	await saltar.click();
+	await page.getByRole('button', { name: 'Saltarla' }).click();
+	// Al acabar, lo de la parada.
+	await expect.poll(async () => (await buclesDe(page)).slice(-2), { timeout: 15_000 }).toEqual([36, 64]);
 	expect(problemas).toEqual([]);
 });
