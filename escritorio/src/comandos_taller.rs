@@ -18,7 +18,7 @@ use taller::etapas::{self, Etapa, InformeEtapa};
 use taller::proyecto::{self, InformeProyecto};
 use taller::retos::{self, Avance, InformeComprobacion, InformeReto, Mesa, VistaRetoTaller};
 use taller::turnos::Turnos;
-use taller::{Archivo, ContenidoTaller, EstadoTaller, InformeTaller, Prueba, Rustc};
+use taller::{Archivo, ContenidoTaller, EstadoTaller, Rustc};
 use tauri::State;
 use tauri::ipc::Channel;
 
@@ -426,31 +426,6 @@ impl Taller {
     pub fn propuestas_por_exportar(&self) -> Result<Option<String>, String> {
         self.propuestas.exportar()
     }
-}
-
-/// «Compilar y probar» el código del taller libre del *spike* S2 contra sus pruebas.
-#[tauri::command]
-pub async fn probar_codigo(codigo: String, taller: ElTaller<'_>) -> Result<InformeTaller, String> {
-    aparte(taller, move |t| {
-        t.trabajar(&callado, |mesa| {
-            taller::probar(mesa.rustc, &codigo, &pruebas_del_taller_libre())
-        })
-    })
-    .await
-}
-
-/// Las pruebas del reto de ejemplo: una función `saludo(nombre)` que devuelve un saludo.
-fn pruebas_del_taller_libre() -> Vec<Prueba> {
-    vec![
-        Prueba {
-            nombre: "Saluda a Reme".into(),
-            codigo: "comparar(saludo(\"Reme\"), String::from(\"¡Hola, Reme!\"));".into(),
-        },
-        Prueba {
-            nombre: "Saluda al Tuerto".into(),
-            codigo: "comparar(saludo(\"Tuerto\"), String::from(\"¡Hola, Tuerto!\"));".into(),
-        },
-    ]
 }
 
 /// Lo que ha hecho un diálogo de guardar.

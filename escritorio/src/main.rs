@@ -187,7 +187,6 @@ fn main() {
             parar_taller,
             reto_del_taller,
             comprobar_codigo,
-            probar_codigo,
             probar_reto,
             medir_proyecto,
             probar_programa,
