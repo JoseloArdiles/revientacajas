@@ -5,22 +5,24 @@ puntas, son más altas que las del centro. Con texto normal no se puede, así qu
 de la fuente del juego (`app/static/fuentes/besley.woff2`, OFL), se coloca y se comba. Los adornos están dibujados
 aquí mismo.
 
-Escribe `app/src/lib/interfaz/logo.ts`, que es lo que dibuja `Logo.svelte` con los colores de los tokens, y dos
-archivos para usar el logo fuera del juego: `logo.svg` y `logo-una-tinta.svg`.
+Escribe `app/src/lib/interfaz/logo.ts`, que es lo que dibuja `Logo.svelte` con los colores de los tokens, y los
+archivos para usar el logo fuera del juego: `logo.svg`, en una línea; `logo-apilado.svg`, en dos, para los sitios
+cuadrados; y los dos a una tinta.
 
-Uso, desde la raíz del repositorio y con el entorno de las fuentes (lo crea `herramientas/fuentes/generar.py`; hacen
-falta `fonttools` y `brotli`):
+Uso, desde la raíz del repositorio y con un Python que tenga `fonttools` (la fuente la abre `arte/scripts/besley.py`):
 
-    target/fuentes/venv/Scripts/python arte/svg/logo/generar.py
+    py -3.12 arte/svg/logo/generar.py
 """
 
+import sys
 from pathlib import Path
 
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-from fontTools.ttLib import TTFont
 
 RAIZ = Path(__file__).resolve().parents[3]
-FUENTE = RAIZ / "app" / "static" / "fuentes" / "besley.woff2"
+sys.path.insert(0, str(RAIZ / "arte" / "scripts"))
+import besley  # noqa: E402
+
 SALIDA = RAIZ / "app" / "src" / "lib" / "interfaz" / "logo.ts"
 
 PALABRA = "Revientacajas"
@@ -33,14 +35,22 @@ AIRE = 34
 """La línea base, en las puntas; lo que sube en el centro, y lo que crecen las letras de las puntas."""
 BASE, FLECHA, CRECE = 134, 36, 0.24
 
+"""El apilado: la palabra se parte por donde se partió al hacerla. Las dos líneas van de lado a lado, así que la de
+abajo sale con la letra más grande, y la curva de una sigue la de la otra."""
+APILADO = (640, 396)
+ARRIBA = {"base": 140, "flecha": 34, "crece": 0.22}
+ABAJO = {"base": 321, "flecha": 34, "crece": 0.1}
+"""Su filigrana: el tamaño, lo que se separa del centro y a qué altura empieza."""
+MENOR, HUECO, ALTURA = 0.6, 42, 359
 
-def letras():
+
+def letras(palabra):
     """Los contornos de la palabra, colocados: `[(orden, [(x, y), ...]), ...]`, en unidades de la fuente."""
-    fuente = TTFont(FUENTE)
+    fuente = besley.abrir()
     glifos = fuente.getGlyphSet(location={"wght": PESO})
     nombres = fuente.getBestCmap()
     trazos, x = [], 0
-    for letra in PALABRA:
+    for letra in palabra:
         glifo = glifos[nombres[ord(letra)]]
         pluma = DecomposingRecordingPen(glifos)
         glifo.draw(pluma)
@@ -62,15 +72,18 @@ def normal(trazos):
             yield {"moveTo": "M", "lineTo": "L", "closePath": "Z", "endPath": "Z"}[orden], list(puntos)
 
 
-def combar(trazos, mayuscula):
+def combar(palabra, ancho, base, flecha, crece):
+    """La palabra, de lado a lado y en arco, y lo que mide su mayúscula."""
+    trazos, mayuscula = letras(palabra)
+    trazos = list(normal(trazos))
     xs = [x for _, puntos in trazos for x, _ in puntos]
     izquierda, derecha = min(xs), max(xs)
-    escala = (ANCHO - 2 * MARGEN) / (derecha - izquierda)
+    escala = (ancho - 2 * MARGEN) / (derecha - izquierda)
 
     def punto(x, y):
         u = 2 * (x - izquierda) / (derecha - izquierda) - 1
-        base = BASE - FLECHA * (1 - u * u)
-        return MARGEN + (x - izquierda) * escala, base - y * escala * (1 + CRECE * u * u)
+        linea = base - flecha * (1 - u * u)
+        return MARGEN + (x - izquierda) * escala, linea - y * escala * (1 + crece * u * u)
 
     return [(orden, [punto(*p) for p in puntos]) for orden, puntos in trazos], escala * mayuscula
 
@@ -126,7 +139,7 @@ HOJAS = (
 )
 ROMBO = "M480 162L495 180L480 198L465 180ZM475 151A5 5 0 0 1 485 151A5 5 0 0 1 475 151Z"
 
-letra, mayuscula = combar(list(normal(letras()[0])), letras()[1])
+letra, mayuscula = combar(PALABRA, ANCHO, BASE, FLECHA, CRECE)
 D = camino(letra)
 
 SALIDA.write_text(
@@ -148,34 +161,76 @@ export const ROMBO = '{ROMBO}';
     newline="\n",
 )
 
-CABECERA = f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {ANCHO} {ALTO}">\n'
 ADORNO = f'<path id="m" d="{TALLO}" fill="none" stroke="{{0}}" stroke-width="3"/><path id="h" d="{HOJAS}" fill="{{0}}"/>'
-ESPEJO = f'<g transform="matrix(-1 0 0 1 {ANCHO} 0)"><use xlink:href="#m"/><use xlink:href="#h"/></g>'
-(Path(__file__).parent / "logo-una-tinta.svg").write_text(
-    CABECERA
-    + "<!-- Generado por generar.py: no se edita a mano. Toma el color del texto. -->\n<title>Revientacajas</title>\n"
-    + f'<path fill="currentColor" d="{D}{ROMBO}"/>'
-    + ADORNO.format("currentColor")
-    + ESPEJO
-    + "\n</svg>\n",
-    encoding="utf8",
-    newline="\n",
-)
-(Path(__file__).parent / "logo.svg").write_text(
-    CABECERA
-    + "<!-- Generado por generar.py: no se edita a mano. Colores de los tokens. -->\n<title>Revientacajas</title>\n"
-    + '<defs><linearGradient id="oro" gradientUnits="userSpaceOnUse" x2="0" y1="8" y2="150">'
-    + '<stop offset="0" stop-color="#F1D691"/><stop offset=".5" stop-color="#E2BC5E"/>'
-    + '<stop offset=".5" stop-color="#C99F45"/><stop offset="1" stop-color="#E2BC5E"/></linearGradient>'
-    + f'<path id="l" d="{D}" stroke-linejoin="round"/></defs>\n'
-    + "".join(f'<use xlink:href="#l" x="{n}" y="{n}" fill="#0B1A17" stroke="#0B1A17" stroke-width="11"/>' for n in (7, 4, 0))
-    + '<use xlink:href="#l" fill="none" stroke="#C9A23F" stroke-width="6.5"/>'
-    + '<use xlink:href="#l" fill="none" stroke="#0B1A17" stroke-width="3"/><use xlink:href="#l" fill="url(#oro)"/>\n'
-    + f'<path d="{ROMBO}" fill="#C9A23F"/>'
-    + ADORNO.format("#C9A23F")
-    + ESPEJO
-    + "\n</svg>\n",
-    encoding="utf8",
-    newline="\n",
-)
+MEDIA = '<use xlink:href="#m"/><use xlink:href="#h"/></g>'
+ADORNO += f'<g transform="matrix(-1 0 0 1 {ANCHO} 0)">{MEDIA}'
+OSCURO, ORO = "#0B1A17", "#C9A23F"
+
+
+def guardar(nombre, tamano, aviso, dibujo):
+    ancho, alto = tamano
+    texto = (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        f'viewBox="0 0 {ancho} {alto}">\n<!-- Generado por generar.py: no se edita a mano. {aviso} -->\n'
+        f"<title>Revientacajas</title>\n{dibujo}\n</svg>\n"
+    )
+    (Path(__file__).parent / nombre).write_text(texto, encoding="utf8", newline="\n")
+    print(f"{nombre}: {len(texto)} bytes")
+
+
+def a_una_tinta(nombre, tamano, trazo, adorno):
+    guardar(
+        f"{nombre}-una-tinta.svg",
+        tamano,
+        "Toma el color del texto.",
+        f'<path fill="currentColor" d="{trazo}"/>{adorno.format("currentColor")}',
+    )
+
+
+def en_color(nombre, tamano, lineas, rombo, adorno):
+    """`lineas` son los trazos de cada línea y las alturas entre las que va su brillo. La sombra y los filetes de
+    todas van antes que el oro de ninguna: si no, la de abajo taparía el rabo de las de arriba."""
+    ids = ["l" if i == 0 else f"l{i + 1}" for i in range(len(lineas))]
+    oros = ["oro" if i == 0 else f"oro{i + 1}" for i in range(len(lineas))]
+    degradados = "".join(
+        f'<linearGradient id="{oro}" gradientUnits="userSpaceOnUse" x2="0" y1="{y1}" y2="{y2}">'
+        '<stop offset="0" stop-color="#F1D691"/><stop offset=".5" stop-color="#E2BC5E"/>'
+        '<stop offset=".5" stop-color="#C99F45"/><stop offset="1" stop-color="#E2BC5E"/></linearGradient>'
+        for oro, (_, y1, y2) in zip(oros, lineas)
+    )
+    trazos = "".join(f'<path id="{l}" d="{d}" stroke-linejoin="round"/>' for l, (d, _, _) in zip(ids, lineas))
+
+    del_rombo = f'<path d="{rombo}" fill="{ORO}"/>' if rombo else ""
+
+    def todas(atributos):
+        return "".join(f'<use xlink:href="#{l}"{atributos}/>' for l in ids)
+
+    guardar(
+        f"{nombre}.svg",
+        tamano,
+        "Colores de los tokens.",
+        f"<defs>{degradados}{trazos}</defs>\n"
+        + "".join(todas(f' x="{n}" y="{n}" fill="{OSCURO}" stroke="{OSCURO}" stroke-width="11"') for n in (7, 4, 0))
+        + todas(f' fill="none" stroke="{ORO}" stroke-width="6.5"')
+        + todas(f' fill="none" stroke="{OSCURO}" stroke-width="3"')
+        + "".join(f'<use xlink:href="#{l}" fill="url(#{oro})"/>' for l, oro in zip(ids, oros))
+        + f"\n{del_rombo}"
+        + adorno.format(ORO),
+    )
+
+
 print(f"letras: {len(D)} bytes; mayúscula: {mayuscula:.0f} de {ALTO}")
+a_una_tinta("logo", (ANCHO, ALTO), D + ROMBO, ADORNO)
+en_color("logo", (ANCHO, ALTO), [(D, 8, 150)], ROMBO, ADORNO)
+
+REVIENTA, _ = combar("Revienta", APILADO[0], **ARRIBA)
+CAJAS, _ = combar("cajas", APILADO[0], **ABAJO)
+"""Las dos medias filigranas, más pequeñas y separadas: entre ellas baja el rabo de la «j», que hace de rombo."""
+DEL_APILADO = (
+    f'<g transform="translate({APILADO[0] / 2 + HUECO - 500 * MENOR:g} {ALTURA - 178 * MENOR:g}) scale({MENOR})">'
+    + ADORNO.split("<g transform")[0]
+    + f'</g><g transform="matrix(-{MENOR} 0 0 {MENOR} {APILADO[0] / 2 - HUECO + 500 * MENOR:g} {ALTURA - 178 * MENOR:g})">'
+    + MEDIA
+)
+a_una_tinta("logo-apilado", APILADO, camino(REVIENTA + CAJAS), DEL_APILADO)
+en_color("logo-apilado", APILADO, [(camino(REVIENTA), 14, 156), (camino(CAJAS), 141, 331)], "", DEL_APILADO)

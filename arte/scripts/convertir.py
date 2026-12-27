@@ -47,7 +47,13 @@ AJUSTES = {
     "secuencia": {"avif": {"quality": 55, "speed": 4}, "webp": {"quality": 82, "method": 4, "alpha_quality": 85}},
 }
 # Presupuestos de 6.12.1 por tipo de caja, a 2x y en un modo (KB = 1024 bytes).
-PRESUPUESTO_KB = {"comun_caja-fuerte-frontal": 25, "comun_caja-fuerte-apertura": 500}
+PRESUPUESTO_KB = {
+    "comun_caja-fuerte-frontal": 25,
+    "comun_caja-fuerte-apertura": 500,
+    "comun_caja-fuerte-apertura-corta": 260,
+}
+# El de cada fotograma de una apertura, que también mira `cargo xtask presupuesto`.
+FOTOGRAMA_KB = 30
 KB = 1024
 
 
@@ -97,6 +103,8 @@ def main():
     recursos = {}
     fallos = []
     for salida in receta["salida"]:
+        if not salida.get("publicar", True):
+            continue  # un maestro que usa otro guion
         nombre = salida["nombre"]
         seq = salida.get("secuencia")
         tipo = "secuencia" if seq else "fijo"
@@ -119,6 +127,7 @@ def main():
                 raise SystemExit(f"faltan maestros (¿se ha renderizado la receta?): {faltan[0]}")
             por_escala = {"2x": {"avif": [], "webp": []}, "1x": {"avif": [], "webp": []}}
             pesos = {"2x": {"avif": 0, "webp": 0}, "1x": {"avif": 0, "webp": 0}}
+            mayor = 0
             for i, maestro in enumerate(maestros_modo):
                 for escala, im in escalas(maestro).items():
                     sufijo = f"_{i + 1:02d}" if seq else ""
@@ -127,6 +136,8 @@ def main():
                         datos = codificar(im, formato, AJUSTES[tipo][formato])
                         por_escala[escala][formato].append(escribir(destino, base, datos, formato))
                         pesos[escala][formato] += len(datos)
+                        if seq and (escala, formato) == ("2x", "avif"):
+                            mayor = max(mayor, len(datos))
             rec["modos"][modo] = {
                 escala: {formato: {"archivos": por_escala[escala][formato], "bytes": pesos[escala][formato]}
                          for formato in ("avif", "webp")}
@@ -137,6 +148,8 @@ def main():
             peso_kb = pesos["2x"]["avif"] / KB
             if limite is not None and peso_kb > limite:
                 fallos.append(f"{nombre} {modo}: {peso_kb:.1f} KB a 2x en AVIF, presupuesto {limite} KB")
+            if mayor > FOTOGRAMA_KB * KB:
+                fallos.append(f"{nombre} {modo}: un fotograma pesa {mayor / KB:.1f} KB, y el tope es {FOTOGRAMA_KB} KB")
             # Zonas de control de color, sobre el maestro (el primer fotograma en las secuencias).
             for control in salida.get("control_color", []):
                 medido, de = medir(maestros_modo[0], control["zona"], control[modo])

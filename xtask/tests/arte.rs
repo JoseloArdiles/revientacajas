@@ -31,8 +31,9 @@ fn la_receta_de_la_caja_dice_que_maestros_deja() {
         panic!("{recetas:?}")
     };
     let maestros = caja.maestros();
-    // Dos fijos, 24 fotogramas en cada modo y los anclajes.
-    assert_eq!(maestros.len(), 2 + 2 * 24 + 1);
+    // Dos fijos; en cada modo, los 24 fotogramas de la apertura completa y los 12 de la corta; el fondo de la imagen
+    // para redes y los anclajes.
+    assert_eq!(maestros.len(), 2 + 2 * 24 + 2 * 12 + 1 + 1);
     for nombre in [
         "comun_caja-fuerte-frontal_noche_2x.png",
         "comun_caja-fuerte-apertura_dia_2x_24.png",

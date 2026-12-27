@@ -51,3 +51,36 @@ ocultar = []
 anclajes = ["dial"]
 exposicion = { noche = -0.2, dia = -0.45 }
 secuencia = { fotogramas = 24, fps = 30, accion = "apertura", curva = [0.5, 0.0, 0.1, 1.0] }
+# El marfil del dial, entre el pomo y los números, por donde le da la luz. Los objetivos son los de `--dial-esfera`
+# en `Apertura.svelte`: el fotograma 01 sustituye al dial en SVG, y no se tiene que notar (5.9.3).
+control_color = [
+  { zona = [487, 438, 494, 445], noche = "#EFE0BF", dia = "#F1E8CF", tolerancia_de = 6 },
+]
+
+# ART-S01b: la apertura corta, la de casi todas las cajas. La misma cámara, las mismas luces y el mismo final que la
+# completa, en los 400 ms que le deja la partitura (de 400 a 800 ms): 12 fotogramas a 30 fps son 367 ms. La curva
+# arranca antes que la mecánica: con la otra, la puerta seguiría casi cerrada en el fotograma 3.
+[[salida]]
+nombre = "comun_caja-fuerte-apertura-corta"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 1200]
+muestras = 48
+transparente = true
+ocultar = []
+anclajes = ["dial"]
+exposicion = { noche = -0.2, dia = -0.45 }
+secuencia = { fotogramas = 12, fps = 30, accion = "apertura", curva = [0.3, 0.0, 0.2, 1.0] }
+
+# ART-A03: el fondo de la imagen para redes. `convertir.py` no la publica: le pone el logo encima y la guarda en
+# JPEG `arte/scripts/imagen_redes.py`. Va al doble de tamaño, y al reducirla se afinan los bordes.
+[[salida]]
+nombre = "comun_caja-fuerte-redes"
+camara = "cam_redes"
+modos = ["noche"]
+resolucion_2x = [2400, 1260]
+muestras = 64
+transparente = false
+ocultar = []
+exposicion = { noche = -0.2 }
+publicar = false

@@ -1,9 +1,10 @@
-// La apertura de una caja (ART-S01): 24 fotogramas sueltos pintados en un <canvas> (plan 5.7.4).
+// La apertura de una caja (ART-S01 y S01b): fotogramas sueltos pintados en un <canvas> (plan 5.7.4). La completa tiene
+// 24, y la corta, los suyos: 12.
 //
 // Al entrar en la caja se descargan y se descodifican todos los fotogramas como `ImageBitmap`, para
 // que estén listos antes de 1300 ms tras pulsar «Girar la manivela» (6.12.3). Después se pintan
 // según un reloj: hoy el de la página; con sonido, el del `AudioContext`, para ir con la bisagra.
-// Al terminar se liberan (`ImageBitmap.close()`): 24 fotogramas a 2x ocupan unos 105 MiB.
+// Al terminar se liberan (`ImageBitmap.close()`): los 24 fotogramas a 2x ocupan unos 105 MiB.
 //
 // Los fotogramas son solo la puerta de la caja fuerte. Lo demás (el dial, la cerca, los pestillos, la luz, el
 // sello y las monedas) son dibujos, y lo que marca cuándo le toca a cada uno es la **partitura**.
@@ -261,7 +262,11 @@ export interface Partitura {
 	entra: Partial<Record<Compas, number>>;
 	/** Lo que dura en total: lo mismo que su paso en `director/puesta.ts`. */
 	dura: number;
-	/** Los fotogramas de la puerta de la caja fuerte, y a cuántos por segundo se pintan. */
+	/**
+	 * Los fotogramas de la puerta de la caja fuerte: cómo se llaman en el manifiesto, cuántos son y a cuántos por
+	 * segundo se pintan.
+	 */
+	secuencia: string;
 	fotogramas: number;
 	fps: number;
 	/** Los pestillos de la puerta y lo que tarda en retirarse uno detrás de otro, en milisegundos. */
@@ -273,18 +278,19 @@ export const PARTITURAS: Record<Version, Partitura> = {
 	completa: {
 		entra: { dial: 0, cerca: 400, pestillos: 700, puerta: 1300, sello: 1900, botin: 2100 },
 		dura: 2600,
+		secuencia: 'comun_caja-fuerte-apertura',
 		fotogramas: 24,
 		fps: 30,
 		cuantosPestillos: 3,
 		entrePestillos: 120
 	},
-	// Hasta que tenga su propia secuencia, usa los fotogramas 1 a 5 de la completa, que apenas entreabren la
-	// puerta. Van más despacio que en ella para que ese poco se vea: ocupan los 400 ms que quedan.
+	// Tiene su propia secuencia: la puerta se abre lo mismo que en la completa, pero en los 400 ms que quedan.
 	corta: {
 		entra: { dial: 0, cerca: 250, puerta: 400 },
 		dura: 800,
-		fotogramas: 5,
-		fps: 12,
+		secuencia: 'comun_caja-fuerte-apertura-corta',
+		fotogramas: 12,
+		fps: 30,
 		cuantosPestillos: 3,
 		entrePestillos: 0
 	}
@@ -298,6 +304,7 @@ const DE_LA_CAMARA: Record<Version, Partitura> = {
 	completa: {
 		entra: { dial: 0, cerca: 300, pestillos: 400, puerta: 1400, botin: 2100 },
 		dura: 2600,
+		secuencia: '',
 		fotogramas: 0,
 		fps: 30,
 		cuantosPestillos: 15,
@@ -306,6 +313,7 @@ const DE_LA_CAMARA: Record<Version, Partitura> = {
 	corta: {
 		entra: { dial: 0, cerca: 250, pestillos: 250, puerta: 400 },
 		dura: 800,
+		secuencia: '',
 		fotogramas: 0,
 		fps: 30,
 		cuantosPestillos: 15,

@@ -32,7 +32,7 @@
           "propia": true
         },
         {
-          "titulo": "Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios, de las Cocheras del Tranvía, del Puerto, del Archivo Municipal, de la Jefatura, del Casino Oriente, del Ayuntamiento, del Gran Hotel Continental, de Correos y Telégrafos, del Barrio de los Gremios, de la Torre del Reloj, de La Maqueta, de La Conservera del Muelle y del Banco Central",
+          "titulo": "Los ambientes, y lo que se oye en ellos de vez en cuando, del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios, de las Cocheras del Tranvía, del Puerto, del Archivo Municipal, de la Jefatura, del Casino Oriente, del Ayuntamiento, del Gran Hotel Continental, de Correos y Telégrafos, del Barrio de los Gremios, de la Torre del Reloj, de La Maqueta, de La Conservera del Muelle y del Banco Central",
           "autor": "Revientacajas (proyecto)",
           "licencia": "CC BY-SA 4.0",
           "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -54,7 +54,7 @@
           "propia": false
         },
         {
-          "titulo": "La caja fuerte de Ferrán y Cía. y su apertura",
+          "titulo": "La caja fuerte de Ferrán y Cía., su apertura y la imagen para redes",
           "autor": "Revientacajas (proyecto)",
           "licencia": "CC BY-SA 4.0",
           "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -81,13 +81,6 @@
       "nombre": "Tipografía",
       "obras": [
         {
-          "titulo": "Georgia Bold (fuente del sistema de Windows)",
-          "autor": "Matthew Carter (Microsoft)",
-          "licencia": "LicenseRef-Microsoft-fuente-del-sistema",
-          "cambios": "Rasterizada en los números del dial y en la placa de la caja fuerte.",
-          "propia": false
-        },
-        {
           "titulo": "Archivo",
           "autor": "The Archivo Project Authors (Omnibus-Type)",
           "licencia": "SIL OFL 1.1",
@@ -103,7 +96,7 @@
           "licencia": "SIL OFL 1.1",
           "enlace_licencia": "https://openfontlicense.org",
           "origen": "https://github.com/indestructible-type/Besley",
-          "cambios": "Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas.",
+          "cambios": "Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas. En la caja fuerte, sus letras y sus números están en relieve sobre la placa y el dial.",
           "atribucion": "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)",
           "propia": false
         },

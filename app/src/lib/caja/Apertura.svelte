@@ -52,6 +52,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import { Tween } from 'svelte/motion';
 	import { esmalteDe, puesto } from '#lib/coleccion/puesto.svelte.ts';
+	import Fileteado from '#lib/interfaz/Fileteado.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Sello from '#lib/interfaz/Sello.svelte';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
@@ -126,7 +127,6 @@
 	}: Props = $props();
 
 	const FRONTAL = 'comun_caja-fuerte-frontal';
-	const APERTURA = 'comun_caja-fuerte-apertura';
 	/** Los grados que se abre la puerta dibujada: 105, como en el render; en la corta queda entreabierta. */
 	const GRADOS: Record<Version, number> = { completa: 105, corta: 38 };
 
@@ -162,7 +162,7 @@
 
 	const escalaUsada = $derived<Escala>(escala === 'auto' ? elegirEscala() : escala);
 	const frontal = $derived(manifiesto?.recursos[FRONTAL]);
-	const apertura = $derived(manifiesto?.recursos[APERTURA]);
+	const apertura = $derived(manifiesto?.recursos[partitura.secuencia]);
 	const tam = $derived.by<readonly [number, number]>(() => {
 		if (vista === 'camara') return [600, 600];
 		if (vista !== 'caja-fuerte') return [MEDIDAS[vista].ancho, MEDIDAS[vista].alto];
@@ -249,7 +249,14 @@
 		if (tipo !== 'caja-fuerte') return;
 		carga = 'cargando';
 		const recurso = apertura;
-		if (!recurso) return;
+		if (!recurso) {
+			// Si el manifiesto ya está y no la trae, no va a llegar: se abre la dibujada.
+			if (manifiesto) {
+				error = `el manifiesto no tiene ${partitura.secuencia}`;
+				carga = 'error';
+			}
+			return;
+		}
 		try {
 			const cuantos = partitura.fotogramas;
 			const p = await preparar(base, recurso, modo, escalaUsada, formato, cuantos, control.signal);
@@ -425,6 +432,7 @@
 	{#if version === 'completa'}
 		<!-- Toda la interfaz se calienta un poco con la luz que sale. -->
 		<div class="resplandor" class:encendida={ha('puerta')} aria-hidden="true"></div>
+		<div class="marco"><Fileteado /></div>
 	{/if}
 	<div
 		class="caja"
@@ -779,8 +787,8 @@
 		/* De día, la luz de una ventana: más neutra. */
 		background: radial-gradient(ellipse 46% 40% at 55% 42%, rgb(255 248 228 / 0.3), transparent 70%);
 	}
-	/* En la corta, la luz solo asoma por la rendija que queda a la derecha de la puerta. */
-	.corta .luz {
+	/* En la corta, las dibujadas quedan entreabiertas: la luz solo asoma por la rendija que hay a la derecha de la puerta. */
+	.corta:not(.caja-fuerte) .luz {
 		background: radial-gradient(
 			ellipse 26% 42% at var(--rendija),
 			color-mix(in srgb, var(--luz-sodio) 72%, transparent),
@@ -790,7 +798,7 @@
 		);
 	}
 	/* De día no llega más allá de la caja: sobre el fondo claro, la luz se vería como una mancha. */
-	.corta.modo-dia .luz {
+	.corta.modo-dia:not(.caja-fuerte) .luz {
 		background: radial-gradient(
 			ellipse 15% 34% at var(--rendija),
 			color-mix(in srgb, var(--luz-sodio) 60%, transparent),
@@ -806,6 +814,14 @@
 			color-mix(in srgb, var(--luz-sodio) 9%, transparent) 60%,
 			transparent
 		);
+	}
+	/* El marco de la apertura (5.6.2), alrededor de la pantalla y por detrás de todo. */
+	.marco {
+		position: fixed;
+		inset: var(--esp-2);
+		z-index: -1;
+		pointer-events: none;
+		--lado-del-filete: clamp(3.5rem, 14vmin, 6rem);
 	}
 	.modo-dia .resplandor {
 		background: radial-gradient(
