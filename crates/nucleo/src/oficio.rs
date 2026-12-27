@@ -99,10 +99,21 @@ impl Oficio {
         UMBRALES.iter().filter(|u| self.puntos >= **u).count() as u8
     }
 
-    /// El oficio del rango que tiene y el del siguiente. No hay siguiente en los dos últimos: al 12 se
-    /// llega con el reto final.
+    /// El oficio del rango que tiene y el del siguiente. En el 11 no hay siguiente: al 12 se llega con el
+    /// reto final. Después, lo siguiente es una estrella.
     pub fn umbrales(&self, final_superado: bool) -> (u32, Option<u32>) {
-        let rango = usize::from(self.rango(final_superado)).min(UMBRALES.len());
+        if final_superado {
+            let estrellas = self.estrellas(true);
+            // Una partida importada puede traer cualquier número: aquí no se desborda.
+            let con = |cuantas: u32| {
+                PRIMERA_ESTRELLA.saturating_add(cuantas.saturating_mul(PUNTOS_POR_ESTRELLA))
+            };
+            return match estrellas {
+                0 => (0, Some(con(1))),
+                _ => (con(estrellas), Some(con(estrellas + 1))),
+            };
+        }
+        let rango = usize::from(self.rango(false));
         (UMBRALES[rango - 1], UMBRALES.get(rango).copied())
     }
 
@@ -134,6 +145,12 @@ mod pruebas {
         assert_eq!(con(24_000).estrellas(false), 0);
         assert_eq!(con(3_150).umbrales(false), (2_800, Some(4_000)));
         assert_eq!(con(13_000).umbrales(false), (12_500, None));
+        // Con el reto final, hacia la estrella siguiente.
+        let hacia = [9_000, 20_999, 21_000, 25_500].map(|p| con(p).umbrales(true));
+        let primera = (0, Some(21_000));
+        assert_eq!(hacia[..2], [primera, primera]);
+        assert_eq!(hacia[2..], [(21_000, Some(24_000)), (24_000, Some(27_000))]);
+        assert_eq!(con(u32::MAX).umbrales(true).1, Some(u32::MAX));
     }
 
     #[test]

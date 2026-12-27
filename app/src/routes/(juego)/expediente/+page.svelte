@@ -3,6 +3,7 @@
 	// escrita, sin compararse con nadie y sin rachas: aquí nada puede volver a cero.
 	import { onMount } from 'svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Carne from '#lib/expediente/Carne.svelte';
 	import Marco from '#lib/expediente/Marco.svelte';
 	import { hayBastantes, parte, proporcion, tiempo, ZONAS } from '#lib/expediente/medidas.ts';
 	import Rail from '#lib/expediente/Rail.svelte';
@@ -21,17 +22,9 @@
 		return juego.motor.expediente();
 	});
 	const seguir = $derived(vista && dondeSeguir(vista));
-	const oficio = $derived(vista?.oficio);
-	const trato = $derived(vista?.perfil.trato);
 	const retirados = $derived(
 		vista?.paradas.filter((p) => ['retirado', 'dorado'].includes(p.pestillo)).length ?? 0
 	);
-	const titulo = $derived.by(() => {
-		void juego.vista;
-		if (!juego.conColeccion) return undefined;
-		const puesto = juego.motor.trastienda().titulo;
-		return juego.motor.estuche().find((i) => i.id === puesto)?.texto?.titulo;
-	});
 	const zona = $derived(
 		vista?.paradas.findLast((p) => ['abierta', 'terminada', 'convalidada'].includes(p.estado))?.zona
 	);
@@ -77,26 +70,7 @@
 		<p>Tu expediente está en blanco. Se rellena solo mientras juegas.</p>
 		{#if seguir}<a class="boton boton--principal" href={seguir.ruta}>Seguir el golpe</a>{/if}
 	{:else}
-		<div class="quien">
-			<p>
-				<strong>{vista?.perfil.alias || 'Sin alias'}.</strong>
-				{#if titulo}«{titulo}».{/if}
-				{#if oficio}Rango: {textos.rangoCompleto(oficio, trato)}.{/if}
-			</p>
-			{#if oficio}
-				{@const total = (oficio.hasta ?? oficio.puntos) - oficio.desde}
-				{@const falta =
-					oficio.hasta === null
-						? 'el rango más alto'
-						: `faltan ${textos.numero(oficio.hasta - oficio.puntos)} para ${textos.rango(oficio.rango + 1, trato)}`}
-				<p>Oficio {textos.numero(oficio.puntos)}: {falta}</p>
-				<Rail
-					nombre="Oficio"
-					parte={total > 0 ? (oficio.puntos - oficio.desde) / total : 1}
-					texto="{textos.numero(oficio.puntos)}; {falta}"
-				/>
-			{/if}
-		</div>
+		<Carne />
 
 		<section aria-labelledby="t-golpe">
 			<h2 id="t-golpe">El golpe</h2>
@@ -196,12 +170,6 @@
 </Marco>
 
 <style>
-	.quien {
-		max-width: 40rem;
-	}
-	.quien p {
-		margin: 0 0 var(--esp-2);
-	}
 	section {
 		max-width: 60rem;
 		margin-top: var(--esp-6);

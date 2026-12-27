@@ -4,6 +4,7 @@
 	import { untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Carne from '#lib/expediente/Carne.svelte';
 	import Insignia from '#lib/expediente/Insignia.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -35,8 +36,9 @@
 
 {#if ganado && oficio}
 	<p>
-		Oficio: +{textos.numero(ganado)}. {textos.rangoCompleto(oficio, trato)}{#if oficio.hasta !== null}: faltan {textos.numero(oficio.hasta - oficio.puntos)} para
-			{textos.rango(oficio.rango + 1, trato)}{/if}.
+		Oficio: +{textos.numero(ganado)}.
+		<!-- Con un rango nuevo, lo demás lo dice el carné. -->
+		{#if juego.rangoNuevo === undefined}{textos.rangoCompleto(oficio, trato)}. {textos.loQueFalta(oficio, trato)}.{/if}
 	</p>
 {/if}
 {#if juego.rangoNuevo !== undefined}
@@ -45,6 +47,7 @@
 			><strong>Nuevo rango:</strong> {textos.rango(juego.rangoNuevo, trato)}</span
 		>
 	</p>
+	<div class="carne"><Carne /></div>
 {/if}
 {#if insignias.length > 0}
 	<div class={['insignias', { muchas: insignias.length > 3 }]}>
@@ -82,6 +85,9 @@
 	.nuevo :global(svg) {
 		flex: none;
 		color: var(--laton);
+	}
+	.carne {
+		margin-bottom: var(--esp-4);
 	}
 	.insignias {
 		display: grid;

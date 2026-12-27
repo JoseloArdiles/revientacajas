@@ -47,7 +47,8 @@ pub struct VistaOficio {
     pub puntos: u32,
     /// Del 1 al 12.
     pub rango: u8,
-    /// Los puntos del rango actual y los del siguiente, para la barra.
+    /// Los puntos del rango actual y los del siguiente, para la barra. En el 12, los de sus estrellas. En el
+    /// 11 no hay siguiente: al último se llega con el reto final.
     pub desde: u32,
     pub hasta: Option<u32>,
     pub estrellas: u32,

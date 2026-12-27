@@ -2,8 +2,8 @@
 // primeras paradas.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta } from './recorrido.ts';
+import { Jugador, partidaEnLaParada } from './jugador.ts';
+import { abrirCaja, entrarCon, quieta } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -13,6 +13,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 const partida = () => partidaEnLaParada(2, 'Rosa', { haceDias: 5 });
+/** La misma partida, con otro oficio. */
+const conOficio = (puntos: number) => partida().replace(/(?<="oficio":\{"puntos":)\d+/, String(puntos));
 const titulo = (page: Page, nombre: string) => page.getByRole('heading', { level: 1, name: nombre });
 
 test('curiosear también cuenta: el dial al cero y los créditos hasta el final', async ({ page }) => {
@@ -92,7 +94,7 @@ test('el estuche: las conseguidas con su fecha y las demás con lo que piden', a
 
 	// El título se lee en el expediente.
 	await page.getByRole('link', { name: 'Resumen' }).click();
-	await expect(page.getByText('«De la banda».')).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Carné de la banda' })).toContainText('«De la banda»');
 });
 
 test('el expediente y el diario cuentan lo que se ha hecho', async ({ page }) => {
@@ -105,6 +107,38 @@ test('el expediente y el diario cuentan lo que se ha hecho', async ({ page }) =>
 	await expect(dia).toBeVisible();
 	await dia.getByText('Ver el día').click();
 	await expect(dia.getByText(/^Ruedas jugadas: \d+$/)).toBeVisible();
+});
+
+test('el carné: con un rango nuevo sale en el resumen, y siempre está en el expediente', async ({ page }) => {
+	const carne = page.getByRole('region', { name: 'Carné de la banda' });
+	const oficio = carne.getByRole('progressbar', { name: 'Oficio' });
+
+	await entrarCon(page, conOficio(450), '/expediente');
+	await expect(carne).toContainText('Rosa');
+	await expect(carne).toContainText('Rango 2 de 12: Carné de la banda');
+	await expect(oficio).toHaveAttribute('aria-valuetext', 'Oficio 450. Faltan 50 para Mano ligera');
+
+	await page.goto('/distrito/2/caja/especias/rueda/1');
+	await page.getByRole('button', { name: 'Saltar la escena' }).click();
+	await abrirCaja(new Jugador(page, 0, 1, 2), 'especias', 'bien');
+	// El rango llega con la tercera rueda, y lo cuenta el resumen.
+	await expect(page.locator('main').getByText('Nuevo rango: Mano ligera')).toBeVisible();
+	await expect(carne).toContainText('Rango 3 de 12: Mano ligera');
+	await quieta(page);
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations).toEqual([]);
+});
+
+test('después del último rango, el carné lleva sus estrellas', async ({ page }) => {
+	const terminada = conOficio(25_500).replace('"final_superado":false', '"final_superado":true');
+	await entrarCon(page, terminada, '/expediente');
+	const carne = page.getByRole('region', { name: 'Carné de la banda' });
+	await expect(carne).toContainText('Rango 12 de 12: Llave maestra de Herrumbre');
+	await expect(carne).toContainText('2 estrellas de oficio');
+	await expect(carne.getByRole('progressbar', { name: 'Oficio' })).toHaveAttribute(
+		'aria-valuetext',
+		'Oficio 25.500. Faltan 1500 para la siguiente estrella'
+	);
 });
 
 test('el Cuaderno: apuntes, búsqueda en todo a la vez y sellos', async ({ page }) => {

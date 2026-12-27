@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Carne from '#lib/expediente/Carne.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
@@ -129,8 +130,9 @@
 		{#if terminada && enElBanco}
 			<p class="terminada">
 				<strong>El golpe del siglo está hecho.</strong> Has terminado las {cuantas} fases, y con la última llega
-				el rango más alto: <strong>{vista && textos.rangoCompleto(vista.oficio, vista.perfil.trato)}</strong>.
+				el rango más alto: <strong>{vista && textos.rango(vista.oficio.rango, vista.perfil.trato)}</strong>.
 			</p>
+			{#if juego.rangoNuevo === undefined}<Carne />{/if}
 			{#if !esEscritorio()}
 				<p>
 					En la versión de escritorio, esta fase se escribe entera, y el taller la compila con tu Rust.

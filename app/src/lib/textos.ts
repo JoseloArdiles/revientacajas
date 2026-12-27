@@ -204,6 +204,14 @@ export function rangoCompleto({ rango: cual, estrellas }: Pick<VistaPartida['ofi
 	return estrellas > 0 ? `${nombre}, con ${cuantos(estrellas, 'estrella', 'estrellas')} de oficio` : nombre;
 }
 
+/** Lo que falta para lo siguiente: el próximo rango o, después del último, la próxima estrella de oficio. */
+export function loQueFalta(oficio: VistaPartida['oficio'], trato?: Trato): string {
+	if (oficio.hasta === null) return 'El último rango se gana al abrir el Banco Central';
+	const falta = oficio.hasta - oficio.puntos;
+	const estrella = oficio.estrellas > 0 ? 'la siguiente estrella' : 'la primera estrella';
+	return `${falta === 1 ? 'Falta' : 'Faltan'} ${numero(falta)} para ${oficio.rango < RANGOS.length ? rango(oficio.rango + 1, trato) : estrella}`;
+}
+
 /** Los 4 rangos de la máquina del Tuerto son los del juego de terminal, que también están entre los 12. */
 export const rangoClasico = (cual: number, trato: Trato = 'neutro'): string =>
 	rango([3, 4, 8, 11][cual - 1] ?? 0, trato);

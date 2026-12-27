@@ -59,9 +59,11 @@
 			error = e instanceof Error ? e.message : String(e);
 		}
 	}
-	// Se entra una vez por caja: lo que pase después en la partida no la empieza otra vez.
+	// Se entra una vez por caja: ni lo que pase después en la partida ni pasar de rueda, que cambia la dirección, la
+	// empiezan otra vez.
+	const cual = $derived(`${data.parada}/${params.caja}`);
 	$effect(() => {
-		void [data.parada, params.caja];
+		void cual;
 		untrack(() => void entrar());
 	});
 

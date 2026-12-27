@@ -72,9 +72,12 @@ class Juego {
 
 	async jugar(accion: Accion): Promise<Resultado> {
 		if (!this.abierta) throw new Error('No hay ninguna partida abierta.');
+		const puesta = this.vista?.en_juego;
 		const resultado = await this.abierta.jugar(accion);
-		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él.
-		if (accion.tipo === 'EmpezarCaja' || accion.tipo === 'EmpezarRonda') this.rangoNuevo = undefined;
+		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él. Volver a una que está a
+		// medias no es empezarla.
+		const sigue = accion.tipo === 'EmpezarCaja' && puesta?.caja?.id === accion.caja && !puesta.abierta;
+		if (!sigue && (accion.tipo === 'EmpezarCaja' || accion.tipo === 'EmpezarRonda')) this.rangoNuevo = undefined;
 		// Empezar la primera caja de fuera de la estación sin haber contestado cuenta como «Ahora no» (4.11.8).
 		if (accion.tipo === 'EmpezarCaja' && accion.parada !== 0) {
 			const { datosDeUso } = this.abierta;

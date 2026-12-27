@@ -725,7 +725,8 @@ fn la_camara_y_el_reto_final_dan_el_ultimo_rango() {
     let eventos = ciudad.abrir("banco/J");
     assert!(eventos.contains(&Evento::FinalSuperado));
     assert_eq!(eventos.last(), Some(&Evento::RangoNuevo { rango: 12 }));
-    assert_eq!(ciudad.vista().oficio.hasta, None);
+    // Ya no hay otro rango: lo siguiente es la primera estrella de oficio.
+    assert_eq!(ciudad.vista().oficio.hasta, Some(21_000));
 }
 
 #[test]

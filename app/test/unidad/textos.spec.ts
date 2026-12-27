@@ -116,3 +116,13 @@ test('los 12 rangos, con el trato de cada persona', () => {
 		'Maestro cerrajero de Herrumbre, con 3 estrellas de oficio'
 	);
 });
+
+test('lo que falta para el siguiente rango y, después del último, para la siguiente estrella', () => {
+	const falta = (puntos: number, rango: number, hasta: number | null, estrellas = 0) =>
+		textos.loQueFalta({ puntos, rango, desde: 0, hasta, estrellas });
+	expect(falta(3150, 6, 4000)).toBe('Faltan 850 para Oído de estetoscopio');
+	expect(falta(149, 1, 150)).toBe('Falta 1 para Carné de la banda');
+	expect(falta(13_000, 11, null)).toBe('El último rango se gana al abrir el Banco Central');
+	expect(falta(20_000, 12, 21_000)).toBe('Faltan 1000 para la primera estrella');
+	expect(falta(24_000, 12, 27_000, 2)).toBe('Faltan 3000 para la siguiente estrella');
+});
