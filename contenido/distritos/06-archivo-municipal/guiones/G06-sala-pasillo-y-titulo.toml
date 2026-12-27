@@ -1,0 +1,72 @@
+# Guion G06-sala-pasillo-y-titulo: la lámina de R06.57, con su mismo código. No compila, E0507: con `*` se fotocopia un número o un
+# `char`, pero un `String` habría que llevárselo (C06.5, C05.6).
+id = "G06-sala-pasillo-y-titulo"
+titulo = "Sala, pasillo y título"
+escena = "memoria"
+codigo = '''
+fn copiar(sala: &u32, letra: &char, nombre: &String) {
+    let numero = *sala;
+    let pasillo = *letra;
+    let titulo = *nombre;
+    println!("{numero}{pasillo}: {titulo}");
+}
+
+fn main() {
+    let sala = 4;
+    let letra = 'B';
+    let nombre = String::from("foso");
+    copiar(&sala, &letra, &nombre);
+    println!("Queda: {nombre}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0507", linea = 4 }] }
+lineas_sin_paso = [
+    { linea = 5, motivo = "El Escribano para en la línea 4: hasta aquí no se llega." },
+    { linea = 13, motivo = "El programa no compila: hasta aquí no se llega." },
+]
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [{ op = "declarar", variable = "sala", tipo = "u32", valor = { entero = 4 } }]
+narracion = "Un número, entero en la bandeja."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "letra", tipo = "char", valor = { caracter = "B" } }]
+narracion = "Un carácter, también en la bandeja."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "nombre", tipo = "String", valor = { texto = "foso" } }]
+narracion = "Y un `String`: las letras, en la taquilla 08, y la llave, en `nombre`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "copiar", firma = 1, argumentos = [
+        { parametro = "sala", tipo = "&u32", valor = { pase = { de = "sala", tipo = "visita" } } },
+        { parametro = "letra", tipo = "&char", valor = { pase = { de = "letra", tipo = "visita" } } },
+        { parametro = "nombre", tipo = "&String", valor = { pase = { de = "nombre", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran tres pases de visita. Los tres llevan a cosas que son de `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "numero", tipo = "u32", valor = { copiar = "*sala" } }]
+narracion = "`*sala` sigue la flecha hasta el 4. Es un `u32`: se saca una fotocopia, y a `main` no le falta nada."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "pasillo", tipo = "char", valor = { copiar = "*letra" } }]
+narracion = "Un `char` también se fotocopia solo."
+
+[[paso]]
+linea = 4
+ops = [{ op = "mover", de = "*nombre", a = "titulo" }]
+narracion = "Al final de esta flecha hay una llave, y las llaves no se fotocopian. Habría que quitársela a `main`, y un pase no da para eso: artículo E0507."

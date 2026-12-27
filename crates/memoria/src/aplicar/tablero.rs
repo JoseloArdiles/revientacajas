@@ -851,7 +851,11 @@ impl Mesa<'_> {
         self.tablero(ClaseTablero::Organigrama, "tarjeta_de_visita")?;
         if let Some((entera, _)) = self.recorrer_ruta(ruta, desde, true)? {
             let nombre = como.unwrap_or(ruta.ultimo_nombre());
-            let frase = format!("En adelante, `{nombre}` es `{entera}`.");
+            let frase = if nombre == entera {
+                format!("Desde aquí ya se puede decir `{nombre}`, sin más.")
+            } else {
+                format!("En adelante, `{nombre}` es `{entera}`.")
+            };
             let suya = dentro_de(desde, nombre);
             self.nuevo_despacho(&suya, ClaseDespacho::Visita, false, Some(entera), frase);
         }

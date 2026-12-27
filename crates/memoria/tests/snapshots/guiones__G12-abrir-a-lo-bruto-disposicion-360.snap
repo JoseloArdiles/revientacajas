@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-abrir-a-lo-bruto a 360 de ancho, 424 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 76) 344×130
+   zona-mostrador zona «Mostrador (pila)»                    (8, 214) 158×124
+   zona-consigna  zona «Consigna (montículo)»                (194, 214) 158×124
+   b1             bandeja de main                            (8, 242) 158×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La mesa»                             (8, 76) 344×130
+   zona-mostrador zona «Mostrador (pila)»                    (8, 214) 158×124
+   zona-consigna  zona «Consigna (montículo)»                (194, 214) 158×124
+   b1             bandeja de main                            (8, 242) 158×88
+   c4             casillero texto Vivo                       (18, 268) 138×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 344×62
+   r3             rótulo «12a4»                              (18, 382) 48×26 halo
+   k-r3-c4        Rotulo: (148, 292) → (42, 382)
+── Paso 3 · línea 3
+   zona-tablero   zona «La mesa»                             (8, 76) 344×130
+   j5             selector Result<u32, ParseIntError>: Ok(u32) · Err(ParseIntError) (18, 104) 324×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 214) 158×124
+   zona-consigna  zona «Consigna (montículo)»                (194, 214) 158×124
+   b1             bandeja de main                            (8, 242) 158×88
+   c4             casillero texto Vivo                       (18, 268) 138×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 344×62
+   r3             rótulo «12a4»                              (18, 382) 48×26
+   k-r3-c4        Rotulo: (148, 292) → (42, 382)
+── Paso 4 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 344×60 halo
+   zona-tablero   zona «La mesa»                             (8, 76) 344×130
+   j5             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 104) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 214) 158×124
+   zona-consigna  zona «Consigna (montículo)»                (194, 214) 158×124
+   b1             bandeja de main                            (8, 242) 158×88
+   c4             casillero texto Vivo                       (18, 268) 138×48 linterna
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 344×62
+   r3             rótulo «12a4»                              (18, 382) 48×26
+   k-r3-c4        Rotulo: (148, 292) → (42, 382)

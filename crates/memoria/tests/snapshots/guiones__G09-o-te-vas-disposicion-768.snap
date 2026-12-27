@@ -1,0 +1,77 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-o-te-vas a 768 de ancho, 674 de alto
+── Paso 1 · línea 8
+   zona-tablero   zona «La mesa»                             (8, 8) 752×296
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b1             bandeja de main                            (8, 340) 345×56 halo
+── Paso 2 · línea 9
+   zona-tablero   zona «La mesa»                             (8, 8) 752×296
+   j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 732×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b6             bandeja de precio                          (8, 340) 345×120 halo
+   c8             casillero herramienta Vivo [posición 1 de 2] (18, 366) 325×80 halo
+   f3             campo 0 None                               (26, 414) 309×26
+   b1             bandeja de main                            (8, 468) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 604) 752×62
+   r4             rótulo «estetoscopio»                      (18, 632) 112×26 halo
+   k-r4-f3        Rotulo: (331, 427) → (74, 632)
+── Paso 3 · línea 2
+   zona-tablero   zona «La mesa (let … else)»                (8, 8) 752×296
+   j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 732×86
+   boca           boca «let … = herramienta else» Some("Some(\"estetoscopio\")") (18, 130) 732×46
+   j9             rampa Activa «Some(nombre)» sale nombre = "estetoscopio" (18, 180) 732×54 halo
+   j10            rampa Quieta «else»                        (18, 238) 732×54 halo
+   j11            ficha Some("estetoscopio")                 (715, 199) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b6             bandeja de precio                          (8, 340) 345×176
+   c8             casillero herramienta Vivo [posición 1 de 2] (18, 366) 325×80
+   f3             campo 0 None                               (26, 414) 309×26
+   c12            casillero nombre Vivo                      (18, 454) 325×48 halo
+   b1             bandeja de main                            (8, 524) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 604) 752×62
+   r4             rótulo «estetoscopio»                      (18, 632) 112×26
+   k-r4-f3        Rotulo: (331, 427) → (74, 632)
+   k-r4-c12       Rotulo: (335, 478) → (74, 632)
+── Paso 4 · línea 5
+   zona-tablero   zona «La mesa (let … else)»                (8, 8) 752×296
+   j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 732×86
+   boca           boca «let … = herramienta else» Some("Some(\"estetoscopio\")") (18, 130) 732×46
+   j9             rampa Activa «Some(nombre)» sale nombre = "estetoscopio" (18, 180) 732×54
+   j10            rampa Quieta «else»                        (18, 238) 732×54
+   j11            ficha Some("estetoscopio")                 (715, 199) 26×26
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b1             bandeja de main                            (8, 340) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 604) 752×62
+   r4             rótulo «estetoscopio»                      (18, 632) 112×26
+── Paso 5 · línea 10
+   zona-tablero   zona «La mesa (let … else)»                (8, 8) 752×296
+   j5             selector Option<&str>: Some(&str) · ▸None  (18, 36) 732×86
+   boca           boca «let … = herramienta else» None       (18, 130) 732×46
+   j9             rampa Quieta «Some(nombre)»                (18, 180) 732×54
+   j10            rampa Quieta «else»                        (18, 238) 732×54
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b13            bandeja de precio                          (8, 340) 345×88 halo
+   c15            casillero herramienta Vivo [posición 2 de 2] (18, 366) 325×48 halo
+   b1             bandeja de main                            (8, 436) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 604) 752×62
+   r4             rótulo «estetoscopio»                      (18, 632) 112×26
+── Paso 6 · línea 3
+   zona-tablero   zona «La mesa (let … else)»                (8, 8) 752×296
+   j5             selector Option<&str>: Some(&str) · ▸None  (18, 36) 732×86
+   boca           boca «let … = herramienta else» Some("None") (18, 130) 732×46
+   j9             rampa Mal «Some(nombre)» no encaja         (18, 180) 732×54
+   j10            rampa Activa «else» por aquí               (18, 238) 732×54
+   j16            ficha None                                 (715, 257) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 345×276
+   zona-consigna  zona «Consigna (montículo)»                (415, 312) 345×276
+   b1             bandeja de main                            (8, 340) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 604) 752×62
+   r4             rótulo «estetoscopio»                      (18, 632) 112×26

@@ -45,7 +45,7 @@ impl Plano<'_> {
         }
         let alto = caja.y - zona.y + HUECO;
         let edificio = Pieza::Zona {
-            titulo: "El Ayuntamiento (crate)".into(),
+            titulo: "El edificio (crate)".into(),
             vacia: tablero.tarjetas.is_empty(),
         };
         let zona = Caja { alto, ..zona };

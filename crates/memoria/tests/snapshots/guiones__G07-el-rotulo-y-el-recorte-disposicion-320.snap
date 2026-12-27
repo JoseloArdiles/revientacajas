@@ -14,7 +14,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    c4             casillero rotulo Vivo                      (18, 62) 284×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 368) 304×62
    r3             rótulo «Sala 4»                            (18, 396) 64×26 halo
-   k-r3-0         Rotulo: (294, 86) → (50, 396)
+   k-r3-c4        Rotulo: (294, 86) → (50, 396)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -25,7 +25,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 368) 304×62
    r3             rótulo «Sala 4»                            (18, 396) 64×26
    l6             llave de la 08                             (266, 128) 28×28 halo
-   k-r3-0         Rotulo: (294, 86) → (50, 396)
+   k-r3-c4        Rotulo: (294, 86) → (50, 396)
    k-l6           Llave: (280, 156) → (156, 288)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -40,7 +40,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    v0-p8          ventanilla Visita                          (12, 308) 116×26
    l6             llave de la 08                             (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 halo
-   k-r3-0         Rotulo: (294, 86) → (50, 396)
+   k-r3-c4        Rotulo: (294, 86) → (50, 396)
    k-l6           Llave: (280, 156) → (156, 288)
    k-p8           Visita: (294, 198) → (70, 334)
 ── Paso 5 · línea 5
@@ -56,7 +56,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    v0-p8          ventanilla Visita                          (12, 308) 116×26
    l6             llave de la 08                             (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
-   k-r3-0         Rotulo: (294, 86) → (50, 396)
+   k-r3-c4        Rotulo: (294, 86) → (50, 396)
    k-l6           Llave: (280, 156) → (156, 288)
    k-p8           Visita: (294, 198) → (70, 334)
 ── Paso 6 · línea 6

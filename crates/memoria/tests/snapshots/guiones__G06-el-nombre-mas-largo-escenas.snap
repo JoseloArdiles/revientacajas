@@ -1,0 +1,151 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `faro` (String) es dueño de la taquilla 08: «faro», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+── Paso 3 · línea 3
+   Línea 3: `molino` (String) es dueño de la taquilla 09: «molino», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+── Paso 4 · línea 4
+   Línea 4: `muelle` (String) es dueño de la taquilla 10: «muelle», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+── Paso 5 · línea 5
+   Línea 5: `largo` recibe un pase de visita sobre `faro`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p12
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p12 Visita sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 5-7
+── Paso 6 · línea 6
+   Línea 6: Se abre un bloque dentro de la bandeja. `nombre` recibe un pase de visita sobre `molino`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p12
+     bloque a14 (línea 6)
+     c16 nombre: &String, vivo, pase p15
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p12 Visita sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 5-7
+   pase p15 Visita sobre Casillero { casillero: "c8" }, titular Some("c16"), cinta 6-8
+── Paso 7 · línea 7
+   Línea 7: `nombre` usa su pase de visita. `largo` usa su pase de visita.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p12
+     bloque a14 (línea 6)
+     c16 nombre: &String, vivo, pase p15
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p12 Visita sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 5-7
+   pase p15 Visita sobre Casillero { casillero: "c8" }, titular Some("c16"), cinta 6-8
+── Paso 8 · línea 8
+   Línea 8: `largo` recibe una fotocopia de `nombre`: las dos valen.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+     bloque a14 (línea 6)
+     c16 nombre: &String, vivo, pase p15
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p15 Visita sobre Casillero { casillero: "c8" }, titular Some("c16"), cinta 6-8
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+── Paso 9 · línea 9
+   Línea 9: Se cierra el bloque.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+── Paso 10 · línea 6
+   Línea 6: Se abre un bloque dentro de la bandeja. `nombre` recibe un pase de visita sobre `muelle`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+     bloque a18 (línea 6)
+     c20 nombre: &String, vivo, pase p19
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+   pase p19 Visita sobre Casillero { casillero: "c11" }, titular Some("c20"), cinta 6-7
+── Paso 11 · línea 7
+   Línea 7: `nombre` usa su pase de visita. `largo` usa su pase de visita.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+     bloque a18 (línea 6)
+     c20 nombre: &String, vivo, pase p19
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+   pase p19 Visita sobre Casillero { casillero: "c11" }, titular Some("c20"), cinta 6-7
+── Paso 12 · línea 10
+   Línea 10: Se cierra el bloque.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+── Paso 13 · línea 11
+   Línea 11: `largo` usa su pase de visita. `faro` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 faro: String, vivo, llave l4 de t3
+     c8 molino: String, vivo, llave l7 de t6
+     c11 muelle: String, vivo, llave l10 de t9
+     c13 mut largo: &String, vivo, pase p17
+   taquilla t3 n.º 08: «faro», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «molino», 6 de Some(6), ocupada
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c8" }, titular Some("c13"), cinta 8-11
+── Paso 14 · línea 12
+   Línea 12: La taquilla 10 se vacía. La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «faro», 4 de Some(4), vaciada en la línea 12
+   taquilla t6 n.º 09: «molino», 6 de Some(6), vaciada en la línea 12
+   taquilla t9 n.º 10: «muelle», 6 de Some(6), vaciada en la línea 12
+cinta p12 (Some("largo"), Visita): líneas 5 a 7
+cinta p15 (Some("nombre"), Visita): líneas 6 a 8
+cinta p17 (Some("largo"), Visita): líneas 8 a 11
+cinta p19 (Some("nombre"), Visita): líneas 6 a 7

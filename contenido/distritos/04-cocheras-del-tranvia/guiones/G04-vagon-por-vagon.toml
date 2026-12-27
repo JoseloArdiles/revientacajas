@@ -1,0 +1,62 @@
+# Guion G04-vagon-por-vagon: un `for` sobre un array (C04.7). Compila.
+id = "G04-vagon-por-vagon"
+titulo = "Una vuelta por cada vagón"
+escena = "vias"
+codigo = '''
+fn main() {
+    let tren = [20, 8, 35];
+    for plazas in tren {
+        println!("Hay {plazas}");
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "Hay 20\nHay 8\nHay 35\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El tranvía sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "tren", valor = { fila = [{ entero = 20 }, { entero = 8 }, { entero = 35 }] } },
+]
+narracion = "`tren` es un array: tres vagones en fila. En cada uno está escrito cuántas plazas tiene."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "circuito", bucle = "for plazas in tren", paradas = ["20", "8", "35"] },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "Las paradas salen del array: una por vagón, en su orden. En la primera, `plazas` vale 20. Es lo que hay en el vagón, no su posición, que sería la 0."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "plazas" }, { op = "imprimir", texto = "Hay 20" }]
+narracion = "Dentro no hace falta `tren[0]` ni ningún corchete: el valor ya está en `plazas`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Segundo vagón. Nadie lleva la cuenta a mano: es el `for` el que avanza, y `plazas` pasa a valer 8."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "plazas" }, { op = "imprimir", texto = "Hay 8" }]
+narracion = "Las mismas líneas, con otro valor."
+
+[[paso]]
+linea = 3
+ops = [{ op = "vuelta", numero = 3 }]
+narracion = "Tercer vagón: 35. Es el último."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "plazas" },
+    { op = "imprimir", texto = "Hay 35" },
+    { op = "acabar" },
+]
+narracion = "Tres vagones, tres vueltas. Al no quedar más, el bucle acaba solo: pidiendo vagón por vagón no hay manera de salirse del tren."

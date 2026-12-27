@@ -1,0 +1,73 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `carga` (String) es dueño de la taquilla 08: «vainilla», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), ocupada
+── Paso 3 · línea 11
+   Línea 11: `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `copia`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 carga: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 4 · línea 12
+   Línea 12: Empieza `embarcar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `carga` a `carga`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b9 de embarcar
+     c11 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 5 · línea 6
+   Línea 6: `carga` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b9 de embarcar
+     c11 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 6 · línea 7
+   Línea 7: La taquilla 08 se vacía. Termina `embarcar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), vaciada en la línea 7
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 7 · línea 13
+   Línea 13: Empieza `tasar`: su bandeja se pone encima del mostrador. `kilos` (u32) guarda 150 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b12 de tasar
+     c14 kilos: u32, vivo, valor 150
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), vaciada en la línea 7
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 8 · línea 2
+   Línea 2: Termina `tasar`: su bandeja se retira del mostrador. `tasa` (u32) guarda 15 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+     c15 tasa: u32, vivo, valor 15
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), vaciada en la línea 7
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 9 · línea 14
+   Línea 14: `copia` mira su taquilla, la 09: tiene la llave. Se lee `tasa`: vale 15.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+     c8 copia: String, vivo, llave l7 de t6
+     c15 tasa: u32, vivo, valor 15
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), vaciada en la línea 7
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), ocupada
+── Paso 10 · línea 15
+   Línea 15: La taquilla 09 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «vainilla», 8 de Some(8), vaciada en la línea 7
+   taquilla t6 n.º 09: «vainilla», 8 de Some(8), vaciada en la línea 15

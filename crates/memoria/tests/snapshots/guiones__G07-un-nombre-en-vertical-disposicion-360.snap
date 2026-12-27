@@ -1,0 +1,98 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-un-nombre-en-vertical a 360 de ancho, 295 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×88
+   c5             casillero nombre Vivo                      (18, 130) 138×48 halo
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64 halo
+   l4             llave de la 08                             (120, 140) 28×28 halo
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48 halo
+   a6             bloque de la línea 3                       (18, 186) 138×83 halo
+   c7             casillero i Vivo                           (28, 208) 118×48 halo
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   a6             bloque de la línea 3                       (18, 186) 138×83
+   c7             casillero i Vivo                           (28, 208) 118×48
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   v0-p8          ventanilla Visita                          (198, 124) 20×26
+   l4             llave de la 08                             (120, 140) 28×28
+   p8             pase Visita                                (86, 140) 28×28 halo
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×88
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   a9             bloque de la línea 3                       (18, 186) 138×83 halo
+   c10            casillero i Vivo                           (28, 208) 118×48 halo
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 7 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   a9             bloque de la línea 3                       (18, 186) 138×83
+   c10            casillero i Vivo                           (28, 208) 118×48
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   v0-p11         ventanilla Visita                          (214, 124) 20×26
+   l4             llave de la 08                             (120, 140) 28×28
+   p11            pase Visita                                (86, 140) 28×28 halo
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 8 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×88
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   a12            bloque de la línea 3                       (18, 186) 138×83 halo
+   c13            casillero i Vivo                           (28, 208) 118×48 halo
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)
+── Paso 10 · línea 4
+   linterna       tarjeta Linterna «Pánico en la línea 4»    (8, 8) 344×60 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 158×211
+   zona-consigna  zona «Consigna (montículo)»                (194, 76) 158×211
+   b1             bandeja de main                            (8, 104) 158×175
+   c5             casillero nombre Vivo                      (18, 130) 138×48
+   a12            bloque de la línea 3                       (18, 186) 138×83
+   c13            casillero i Vivo                           (28, 208) 118×48
+   t3             taquilla 08 «León» (4 casillas)            (194, 104) 92×64 linterna
+   l4             llave de la 08                             (120, 140) 28×28
+   k-l4           Llave: (148, 154) → (194, 137)

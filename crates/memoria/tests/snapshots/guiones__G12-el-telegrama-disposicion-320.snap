@@ -18,7 +18,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    c5             casillero texto Vivo                       (28, 441) 264×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26 halo
-   k-r4-0         Rotulo: (284, 465) → (38, 770)
+   k-r4-c5        Rotulo: (284, 465) → (38, 770)
 ── Paso 3 · línea 3
    zona-tablero   zona «La mesa»                             (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 284×86 halo
@@ -30,7 +30,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    c8             casillero peso Vivo [posición 1 de 2]      (28, 497) 264×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
-   k-r4-0         Rotulo: (284, 465) → (38, 770)
+   k-r4-c5        Rotulo: (284, 465) → (38, 770)
 ── Paso 4 · línea 4
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 284×86
@@ -45,7 +45,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    c8             casillero peso Vivo [posición 1 de 2]      (28, 497) 264×48
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
-   k-r4-0         Rotulo: (284, 465) → (38, 770)
+   k-r4-c5        Rotulo: (284, 465) → (38, 770)
 ── Paso 5 · línea 5
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 284×86
@@ -61,7 +61,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    c8             casillero peso Vivo [posición 1 de 2]      (28, 497) 264×48
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
-   k-r4-0         Rotulo: (284, 465) → (38, 770)
+   k-r4-c5        Rotulo: (284, 465) → (38, 770)
 ── Paso 6 · línea 2
    aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 304×30 halo
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
@@ -78,7 +78,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
    r13            rótulo «mucho»                             (66, 770) 56×26 halo
-   k-r13-0        Rotulo: (284, 465) → (94, 770)
+   k-r13-c14      Rotulo: (284, 465) → (94, 770)
 ── Paso 7 · línea 3
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 284×86
@@ -96,7 +96,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
    r13            rótulo «mucho»                             (66, 770) 56×26
-   k-r13-0        Rotulo: (284, 465) → (94, 770)
+   k-r13-c14      Rotulo: (284, 465) → (94, 770)
 ── Paso 8 · línea 6
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 284×86
@@ -115,7 +115,7 @@ G12-el-telegrama a 320 de ancho, 812 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 742) 304×62
    r4             rótulo «250»                               (18, 770) 40×26
    r13            rótulo «mucho»                             (66, 770) 56×26
-   k-r13-0        Rotulo: (284, 465) → (94, 770)
+   k-r13-c14      Rotulo: (284, 465) → (94, 770)
 ── Paso 9 · línea 9
    zona-tablero   zona «La mesa (match)»                     (8, 46) 304×311
    j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 284×86

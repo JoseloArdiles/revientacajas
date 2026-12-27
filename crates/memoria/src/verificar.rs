@@ -9,6 +9,8 @@
 //! averigua es el taller, en las pruebas y en `cargo xtask contenido --verificar`. Así `memoria`
 //! sigue siendo Rust puro y entra en el WASM de la web.
 
+use std::collections::BTreeSet;
+
 use crate::codigo;
 use crate::escena::{Contenido, Escena, EstadoTaquilla, FormaTaquilla, Id, Taquilla};
 use crate::guion::{Guion, Op, ResultadoDeclarado};
@@ -206,25 +208,46 @@ fn triple_coherencia(
 
 /// Garantía 5: una línea sin paso no puede nombrar una variable que guarde un pase. Saltarla
 /// acortaría la vida del pase, y la lámina daría por bueno algo que `rustc` rechaza.
+///
+/// Dos funciones pueden llamar igual a cosas distintas: cuenta la variable de la función de esa línea.
 fn lineas_saltadas(guion: &Guion, resuelto: &Resuelto, problemas: &mut Vec<String>) {
-    let mut con_pase: Vec<&str> = resuelto
-        .pasos
-        .iter()
-        .flat_map(|p| p.escena.casilleros().map(move |c| (&p.escena, c)))
-        .filter(|(escena, c)| guarda_un_pase(escena, &c.contenido))
-        .map(|(_, c)| c.nombre.as_str())
+    let bandejas = resuelto.pasos.iter().flat_map(|p| {
+        let escena = &p.escena;
+        escena.bandejas.iter().map(move |b| (escena, b))
+    });
+    // La función, sin el tipo de delante si es un método, y la variable.
+    let con_pase: BTreeSet<(&str, &str)> = bandejas
+        .flat_map(|(escena, b)| {
+            let funcion = b.funcion.rsplit("::").next().unwrap_or_default();
+            let suyos = b.ambitos.iter().flat_map(|a| &a.casilleros);
+            suyos
+                .filter(move |c| guarda_un_pase(escena, &c.contenido))
+                .map(move |c| (funcion, c.nombre.as_str()))
+        })
         .collect();
-    con_pase.sort_unstable();
-    con_pase.dedup();
-    for nombre in codigo::nombres(&guion.codigo) {
-        let saltada = guion
-            .lineas_sin_paso
+    let nombres = codigo::nombres(&guion.codigo);
+    let detras_de_fn = nombres.windows(2).filter(|dos| dos[0].texto == "fn");
+    let funciones: BTreeSet<&str> = detras_de_fn.map(|dos| dos[1].texto.as_str()).collect();
+    let (mut funcion, mut anterior) = ("", "");
+    for nombre in &nombres {
+        let texto = nombre.texto.as_str();
+        if anterior == "fn" {
+            funcion = texto;
+        }
+        anterior = texto;
+        let sin_paso = &guion.lineas_sin_paso;
+        if !sin_paso.iter().any(|s| s.linea == nombre.linea) {
+            continue;
+        }
+        // Una closure no tiene nombre en el código: por si acaso, la suya vale en cualquier sitio.
+        let es_suyo = |f: &str| f == funcion || !funciones.contains(f);
+        if con_pase
             .iter()
-            .any(|s| s.linea == nombre.linea);
-        if saltada && con_pase.binary_search(&nombre.texto.as_str()).is_ok() {
+            .any(|&(f, suyo)| suyo == texto && es_suyo(f))
+        {
             problemas.push(format!(
-                "la línea {} está en lineas_sin_paso y nombra `{}`, que guarda un pase: saltarla acortaría su vida",
-                nombre.linea, nombre.texto
+                "la línea {} está en lineas_sin_paso y nombra `{texto}`, que guarda un pase: saltarla acortaría su vida",
+                nombre.linea
             ));
         }
     }

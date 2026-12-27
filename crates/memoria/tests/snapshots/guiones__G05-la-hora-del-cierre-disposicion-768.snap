@@ -1,0 +1,60 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-la-hora-del-cierre a 768 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero barril Vivo                      (18, 62) 325×48 halo
+   t3             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64 halo
+   l4             llave de la 08                             (307, 72) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×144
+   c5             casillero barril Vivo                      (18, 62) 325×48
+   c8             casillero saco Vivo                        (18, 118) 325×48 halo
+   t3             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   t6             taquilla 09 «sal» (3 casillas)             (499, 36) 76×64 halo
+   l4             llave de la 08                             (307, 72) 28×28
+   l7             llave de la 09                             (307, 128) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-l7           Llave: (335, 142) → (537, 100)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c5             casillero barril Movido { linea: 4 }       (18, 62) 325×48 halo
+   c8             casillero saco Vivo                        (18, 118) 325×48
+   c9             casillero furgon Vivo                      (18, 174) 325×48 halo
+   t3             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   t6             taquilla 09 «sal» (3 casillas)             (499, 36) 76×64
+   l7             llave de la 09                             (307, 128) 28×28
+   l4             llave de la 08                             (307, 184) 28×28 halo
+   k-l7           Llave: (335, 142) → (537, 100)
+   k-l4           Llave: (335, 198) → (415, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c5             casillero barril Movido { linea: 4 }       (18, 62) 325×48
+   c8             casillero saco Vivo                        (18, 118) 325×48 halo
+   c9             casillero furgon Vivo                      (18, 174) 325×48 halo
+   t3             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   t6             taquilla 09 «sal» (3 casillas)             (499, 36) 76×64
+   l7             llave de la 09                             (307, 128) 28×28
+   l4             llave de la 08                             (307, 184) 28×28
+   k-l7           Llave: (335, 142) → (537, 100)
+   k-l4           Llave: (335, 198) → (415, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   t3             taquilla 08 «» (3 casillas)                (415, 36) 76×64 halo
+   t6             taquilla 09 «» (3 casillas)                (499, 36) 76×64 halo

@@ -47,7 +47,7 @@ G12-del-apartado-al-telegrama a 320 de ancho, 742 de alto
    f10            campo 0 None                               (26, 510) 268×26
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 672) 304×62
    r11            rótulo «nada en el 5»                      (18, 700) 112×26 halo
-   k-r11-0        Rotulo: (290, 523) → (74, 700)
+   k-r11-f10      Rotulo: (290, 523) → (74, 700)
 ── Paso 6 · línea 6
    zona-tablero   zona «La mesa»                             (8, 8) 304×224
    j4             selector Option<u32>: Some(u32) · None     (18, 36) 284×86
@@ -62,4 +62,4 @@ G12-del-apartado-al-telegrama a 320 de ancho, 742 de alto
    f10            campo 0 None                               (26, 510) 268×26
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 672) 304×62
    r11            rótulo «nada en el 5»                      (18, 700) 112×26
-   k-r11-0        Rotulo: (290, 523) → (74, 700)
+   k-r11-f10      Rotulo: (290, 523) → (74, 700)

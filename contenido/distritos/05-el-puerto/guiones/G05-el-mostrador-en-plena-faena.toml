@@ -1,0 +1,73 @@
+# Guion G05-el-mostrador-en-plena-faena: la lámina de R05.59, con su mismo código: una llamada dentro de otra. Con cada una
+# se pone otra bandeja, y la consigna no cambia (C05.1). Compila.
+id = "G05-el-mostrador-en-plena-faena"
+titulo = "El mostrador en plena faena"
+escena = "memoria"
+codigo = '''
+fn tasar(kilos: u32) -> u32 {
+    kilos / 10 + 5
+}
+
+fn despachar(carga: String) {
+    let tasa = tasar(240);
+    println!("{carga}: {tasa} monedas");
+}
+
+fn main() {
+    let carga = String::from("canela");
+    despachar(carga);
+}
+'''
+resultado = { tipo = "compila", salida = "canela: 29 monedas\n" }
+
+[[paso]]
+linea = 10
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "canela" } }]
+narracion = "Las letras, en la taquilla 08. La llave, en la bandeja de `main`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "despachar", firma = 5, argumentos = [
+        { parametro = "carga", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "La llave pasa a la bandeja de `despachar`, que se pone encima. La de `main` no se retira: espera debajo, con el gancho vacío."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "entrar", funcion = "tasar", firma = 1, argumentos = [
+        { parametro = "kilos", tipo = "u32", valor = { entero = 240 } },
+    ] },
+]
+narracion = "Otra llamada, y otra bandeja encima. Ya son tres. `tasar` solo tiene un número, así que en la consigna sigue habiendo una taquilla."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { entero = 29 }, a = "tasa", tipo = "u32" }]
+narracion = "Hecha la cuenta, se retira la bandeja de `tasar`. Su resultado, el 29, pasa a la de `despachar`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "carga" },
+    { op = "usar", variable = "tasa" },
+    { op = "imprimir", texto = "canela: 29 monedas" },
+]
+narracion = "`despachar` lee lo suyo: la canela, con su llave, y el número."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la segunda bandeja. Tenía la llave de la canela, y su taquilla se vacía."
+
+[[paso]]
+linea = 13
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Queda la de `main`, la primera en llegar y la última en irse."

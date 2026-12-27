@@ -16,7 +16,7 @@ G12-abrir-a-lo-bruto a 480 de ancho, 424 de alto
    c4             casillero texto Vivo                       (18, 268) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 464×62
    r3             rótulo «12a4»                              (18, 382) 48×26 halo
-   k-r3-0         Rotulo: (203, 292) → (42, 382)
+   k-r3-c4        Rotulo: (203, 292) → (42, 382)
 ── Paso 3 · línea 3
    zona-tablero   zona «La mesa»                             (8, 76) 464×130
    j5             selector Result<u32, ParseIntError>: Ok(u32) · Err(ParseIntError) (18, 104) 444×86 halo
@@ -26,7 +26,7 @@ G12-abrir-a-lo-bruto a 480 de ancho, 424 de alto
    c4             casillero texto Vivo                       (18, 268) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 464×62
    r3             rótulo «12a4»                              (18, 382) 48×26
-   k-r3-0         Rotulo: (203, 292) → (42, 382)
+   k-r3-c4        Rotulo: (203, 292) → (42, 382)
 ── Paso 4 · línea 3
    linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 464×60 halo
    zona-tablero   zona «La mesa»                             (8, 76) 464×130
@@ -37,4 +37,4 @@ G12-abrir-a-lo-bruto a 480 de ancho, 424 de alto
    c4             casillero texto Vivo                       (18, 268) 193×48 linterna
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 354) 464×62
    r3             rótulo «12a4»                              (18, 382) 48×26
-   k-r3-0         Rotulo: (203, 292) → (42, 382)
+   k-r3-c4        Rotulo: (203, 292) → (42, 382)

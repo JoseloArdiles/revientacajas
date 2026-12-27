@@ -1,0 +1,92 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `salas` ([&str; 3]) guarda ["Álbumes", "Índices", "Óleos"] en la bandeja.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+── Paso 3 · línea 3
+   Línea 3: `clave` (String) es dueño de la taquilla 08: «», 0 de 0 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+   taquilla t10 n.º 08: «», 0 de Some(0), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se abre un bloque dentro de la bandeja. `sala` (&str) mira un rótulo pintado, "Álbumes": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a13 (línea 4)
+     c14 sala: &str, vivo, "Álbumes"
+   taquilla t10 n.º 08: «», 0 de Some(0), ocupada
+── Paso 5 · línea 5
+   Línea 5: `sala` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `clave`: ahora «Á», 2 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a13 (línea 4)
+     c14 sala: &str, vivo, "Álbumes"
+   taquilla t10 n.º 08: «Á», 2 de None, ocupada
+── Paso 6 · línea 6
+   Línea 6: Se cierra el bloque.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+   taquilla t10 n.º 08: «Á», 2 de None, ocupada
+── Paso 7 · línea 4
+   Línea 4: Se abre un bloque dentro de la bandeja. `sala` (&str) mira un rótulo pintado, "Índices": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a15 (línea 4)
+     c16 sala: &str, vivo, "Índices"
+   taquilla t10 n.º 08: «Á», 2 de None, ocupada
+── Paso 8 · línea 5
+   Línea 5: `sala` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `clave`: ahora «ÁÍ», 4 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a15 (línea 4)
+     c16 sala: &str, vivo, "Índices"
+   taquilla t10 n.º 08: «ÁÍ», 4 de None, ocupada
+── Paso 9 · línea 6
+   Línea 6: Se cierra el bloque.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+   taquilla t10 n.º 08: «ÁÍ», 4 de None, ocupada
+── Paso 10 · línea 4
+   Línea 4: Se abre un bloque dentro de la bandeja. `sala` (&str) mira un rótulo pintado, "Óleos": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a17 (línea 4)
+     c18 sala: &str, vivo, "Óleos"
+   taquilla t10 n.º 08: «ÁÍ», 4 de None, ocupada
+── Paso 11 · línea 5
+   Línea 5: `sala` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `clave`: ahora «ÁÍÓ», 6 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+     bloque a17 (línea 4)
+     c18 sala: &str, vivo, "Óleos"
+   taquilla t10 n.º 08: «ÁÍÓ», 6 de None, ocupada
+── Paso 12 · línea 6
+   Línea 6: Se cierra el bloque.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+   taquilla t10 n.º 08: «ÁÍÓ», 6 de None, ocupada
+── Paso 13 · línea 7
+   Línea 7: `clave` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c9 salas: [&str; 3], vivo, ["Álbumes", "Índices", "Óleos"]
+     c12 mut clave: String, vivo, llave l11 de t10
+   taquilla t10 n.º 08: «ÁÍÓ», 6 de None, ocupada
+── Paso 14 · línea 8
+   Línea 8: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t10 n.º 08: «ÁÍÓ», 6 de None, vaciada en la línea 8

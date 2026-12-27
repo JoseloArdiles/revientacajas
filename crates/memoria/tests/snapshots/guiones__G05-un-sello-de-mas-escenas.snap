@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `pase` (String) es dueño de la taquilla 08: «pase», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 pase: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase», 4 de Some(4), ocupada
+── Paso 3 · línea 8
+   Línea 8: Empieza `sellar`: su bandeja se pone encima del mostrador. `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `hoja`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 pase: String, vivo, llave l4 de t3
+   bandeja b8 de sellar
+     c10 mut hoja: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «pase», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «pase», 4 de Some(4), ocupada
+── Paso 4 · línea 2
+   Línea 2: Cambia la taquilla 09 a través de su dueño, `hoja`: ahora «pase [sellado]», 14 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 pase: String, vivo, llave l4 de t3
+   bandeja b8 de sellar
+     c10 mut hoja: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «pase», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, ocupada
+── Paso 5 · línea 3
+   Línea 3: La llave de la taquilla 09 pasa de `hoja` a `quien llamó`. `hoja` ya no se puede usar. Termina `sellar`: su bandeja se retira del mostrador. La taquilla 09 se vacía.
+   bandeja b1 de main
+     c5 pase: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3
+── Paso 6 · línea 9
+   Línea 9: Empieza `sellar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `pase` a `hoja`. `pase` ya no se puede usar.
+   bandeja b1 de main
+     c5 pase: String, movido en la línea 9, gancho vacío
+   bandeja b11 de sellar
+     c13 mut hoja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase», 4 de Some(4), ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3
+── Paso 7 · línea 2
+   Línea 2: Cambia la taquilla 08 a través de su dueño, `hoja`: ahora «pase [sellado]», 14 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 pase: String, movido en la línea 9, gancho vacío
+   bandeja b11 de sellar
+     c13 mut hoja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase [sellado]», 14 de None, ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3
+── Paso 8 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `hoja` a `pase`. `hoja` ya no se puede usar. Termina `sellar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 pase: String (tapado), movido en la línea 9, gancho vacío
+     c14 pase: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase [sellado]», 14 de None, ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3
+── Paso 9 · línea 10
+   Línea 10: `pase` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 pase: String (tapado), movido en la línea 9, gancho vacío
+     c14 pase: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «pase [sellado]», 14 de None, ocupada
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3
+── Paso 10 · línea 11
+   Línea 11: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «pase [sellado]», 14 de None, vaciada en la línea 11
+   taquilla t6 n.º 09: «pase [sellado]», 14 de None, vaciada en la línea 3

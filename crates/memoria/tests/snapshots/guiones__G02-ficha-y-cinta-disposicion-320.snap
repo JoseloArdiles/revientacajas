@@ -17,7 +17,7 @@ G02-ficha-y-cinta a 320 de ancho, 430 de alto
    c5             casillero texto Vivo [16 bytes]            (18, 166) 284×74 halo
    zona-rotulos   zona «Textos en cinta»                     (8, 360) 304×62
    r4             cinta «G» (1)                              (214, 388) 32×26 halo
-   k-r4-0         Rotulo: (230, 190) → (230, 388)
+   k-r4-c5        Rotulo: (230, 190) → (230, 388)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×336
    b1             bandeja de main                            (8, 36) 304×300
@@ -27,8 +27,8 @@ G02-ficha-y-cinta a 320 de ancho, 430 de alto
    zona-rotulos   zona «Textos en cinta»                     (8, 360) 304×62
    r4             cinta «G» (1)                              (214, 388) 32×26
    r6             cinta «Gata» (4)                           (126, 388) 80×26 halo
-   k-r4-0         Rotulo: (230, 190) → (230, 388)
-   k-r6-1         Rotulo: (166, 272) → (166, 388)
+   k-r4-c5        Rotulo: (230, 190) → (230, 388)
+   k-r6-c7        Rotulo: (166, 272) → (166, 388)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×336
    b1             bandeja de main                            (8, 36) 304×300
@@ -38,5 +38,5 @@ G02-ficha-y-cinta a 320 de ancho, 430 de alto
    zona-rotulos   zona «Textos en cinta»                     (8, 360) 304×62
    r4             cinta «G» (1)                              (214, 388) 32×26
    r6             cinta «Gata» (4)                           (126, 388) 80×26
-   k-r4-0         Rotulo: (230, 190) → (230, 388)
-   k-r6-1         Rotulo: (166, 272) → (166, 388)
+   k-r4-c5        Rotulo: (230, 190) → (230, 388)
+   k-r6-c7        Rotulo: (166, 272) → (166, 388)

@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `planos` (i32) guarda 4 en la bandeja.
+   bandeja b1 de main
+     c3 mut planos: i32, vivo, valor 4
+── Paso 3 · línea 3
+   Línea 3: `reme` recibe un pase de obra sobre `planos`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut planos: i32, vivo, valor 4
+     c5 reme: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-5
+── Paso 4 · línea 4
+   Línea 4: `reme` entrega lo que guarda a `jefe`. `reme` ya no se puede usar.
+   bandeja b1 de main
+     c3 mut planos: i32, vivo, valor 4
+     c5 reme: &mut i32, movido en la línea 4, gancho vacío
+     c6 jefe: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 3-5
+── Paso 5 · línea 5
+   Línea 5: 4 + 2 = 6: cabe en un `i32`. `*jefe` pasa a valer 6.
+   bandeja b1 de main
+     c3 mut planos: i32, vivo, valor 6
+     c5 reme: &mut i32, movido en la línea 4, gancho vacío
+     c6 jefe: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 3-5
+── Paso 6 · línea 6
+   Línea 6: Artículo E0382: `reme` se usa en la línea 6, pero entregó su llave en la línea 4.
+   bandeja b1 de main
+     c3 mut planos: i32, vivo, valor 6
+     c5 reme: &mut i32, movido en la línea 4, gancho vacío
+     c6 jefe: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 3-5, caducado
+   ✕ E0382 en la línea 6, relacionadas [3, 4], culpable Some("c5"), piezas ["c6"]
+cinta p4 (Some("reme"), Obra): líneas 3 a 5

@@ -1,0 +1,67 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-el-rotulo-y-el-recorte a 360 de ancho, 330 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×88
+   c4             casillero rotulo Vivo                      (18, 62) 138×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 260) 344×62
+   r3             rótulo «Sala 4»                            (18, 288) 64×26 halo
+   k-r3-c4        Rotulo: (148, 86) → (50, 288)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×144
+   c4             casillero rotulo Vivo                      (18, 62) 138×48
+   c7             casillero cinta Vivo                       (18, 118) 138×48 halo
+   t5             taquilla 08 «abierta ya» (10 casillas)     (194, 36) 156×86 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 260) 344×62
+   r3             rótulo «Sala 4»                            (18, 288) 64×26
+   l6             llave de la 08                             (120, 128) 28×28 halo
+   k-r3-c4        Rotulo: (148, 86) → (50, 288)
+   k-l6           Llave: (148, 142) → (194, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c4             casillero rotulo Vivo                      (18, 62) 138×48
+   c7             casillero cinta Vivo                       (18, 118) 138×48
+   c9             casillero recorte Vivo                     (18, 174) 138×48 halo
+   t5             taquilla 08 «abierta ya» (10 casillas)     (194, 36) 156×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 260) 344×62
+   r3             rótulo «Sala 4»                            (18, 288) 64×26
+   v0-p8          ventanilla Visita                          (198, 56) 116×26
+   l6             llave de la 08                             (120, 128) 28×28
+   p8             pase Visita                                (120, 184) 28×28 halo
+   k-r3-c4        Rotulo: (148, 86) → (50, 288)
+   k-l6           Llave: (148, 142) → (194, 69)
+   k-p8           Visita: (148, 198) → (256, 82)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c4             casillero rotulo Vivo                      (18, 62) 138×48 halo
+   c7             casillero cinta Vivo                       (18, 118) 138×48
+   c9             casillero recorte Vivo                     (18, 174) 138×48 halo
+   t5             taquilla 08 «abierta ya» (10 casillas)     (194, 36) 156×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 260) 344×62
+   r3             rótulo «Sala 4»                            (18, 288) 64×26
+   v0-p8          ventanilla Visita                          (198, 56) 116×26
+   l6             llave de la 08                             (120, 128) 28×28
+   p8             pase Visita                                (120, 184) 28×28
+   k-r3-c4        Rotulo: (148, 86) → (50, 288)
+   k-l6           Llave: (148, 142) → (194, 69)
+   k-p8           Visita: (148, 198) → (256, 82)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   t5             taquilla 08 «» (10 casillas)               (194, 36) 156×86 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 260) 344×62
+   r3             rótulo «Sala 4»                            (18, 288) 64×26

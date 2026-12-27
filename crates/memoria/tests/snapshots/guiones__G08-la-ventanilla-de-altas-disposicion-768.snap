@@ -1,0 +1,64 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G08-la-ventanilla-de-altas a 768 de ancho, 312 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+── Paso 2 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b2             bandeja de main                            (8, 36) 345×56 halo
+── Paso 3 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b4             bandeja de nueva                           (8, 36) 345×88 halo
+   c6             casillero botin Vivo                       (18, 62) 325×48 halo
+   b2             bandeja de main                            (8, 132) 345×56
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b2             bandeja de main                            (8, 36) 345×146
+   c9             casillero hucha Vivo                       (18, 62) 325×106 halo
+   f7             campo botin Some("50")                     (26, 110) 309×26
+   f8             campo intentos Some("3")                   (26, 136) 309×26
+── Paso 5 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b10            bandeja de nueva                           (8, 36) 345×88 halo
+   c12            casillero botin Vivo                       (18, 62) 325×48 halo
+   b2             bandeja de main                            (8, 132) 345×146
+   c9             casillero hucha Vivo                       (18, 158) 325×106
+   f7             campo botin Some("50")                     (26, 206) 309×26
+   f8             campo intentos Some("3")                   (26, 232) 309×26
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b2             bandeja de main                            (8, 36) 345×260
+   c9             casillero hucha Vivo                       (18, 62) 325×106
+   f7             campo botin Some("50")                     (26, 110) 309×26
+   f8             campo intentos Some("3")                   (26, 136) 309×26
+   c15            casillero fuerte Vivo                      (18, 176) 325×106 halo
+   f13            campo botin Some("400")                    (26, 224) 309×26
+   f14            campo intentos Some("3")                   (26, 250) 309×26
+── Paso 7 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b2             bandeja de main                            (8, 36) 345×260
+   c9             casillero hucha Vivo                       (18, 62) 325×106 halo
+   f7             campo botin Some("50")                     (26, 110) 309×26
+   f8             campo intentos Some("3")                   (26, 136) 309×26
+   c15            casillero fuerte Vivo                      (18, 176) 325×106 halo
+   f13            campo botin Some("400")                    (26, 224) 309×26
+   f14            campo intentos Some("3")                   (26, 250) 309×26
+── Paso 8 · línea 16
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×296
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×296
+   b2             bandeja de main                            (8, 36) 345×260
+   c9             casillero hucha Vivo                       (18, 62) 325×106
+   f7             campo botin Some("50")                     (26, 110) 309×26
+   f8             campo intentos Some("3")                   (26, 136) 309×26
+   c15            casillero fuerte Vivo                      (18, 176) 325×106 halo
+   f13            campo botin Some("400")                    (26, 224) 309×26
+   f14            campo intentos Some("3")                   (26, 250) 309×26

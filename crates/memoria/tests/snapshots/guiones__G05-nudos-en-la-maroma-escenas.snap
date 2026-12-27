@@ -1,0 +1,106 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `nudo` (&str) mira un rótulo pintado, "o": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+── Paso 3 · línea 3
+   Línea 3: `nudo` mira su rótulo. `maroma` (String) es dueño de la taquilla 08: «o», 1 de 1 byte. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «o», 1 de Some(1), ocupada
+── Paso 4 · línea 4
+   Línea 4: Vuelta 1 del bucle. Se abre un bloque dentro de la bandeja. `metro` (i32) guarda 1 en la bandeja.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a8 (línea 4)
+     c9 metro: i32, vivo, valor 1
+   taquilla t5 n.º 08: «o», 1 de Some(1), ocupada
+── Paso 5 · línea 5
+   Línea 5: Cambia la taquilla 08 a través de su dueño, `maroma`: ahora «o-», 2 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a8 (línea 4)
+     c9 metro: i32, vivo, valor 1
+   taquilla t5 n.º 08: «o-», 2 de None, ocupada
+── Paso 6 · línea 6
+   Línea 6: `nudo` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `maroma`: ahora «o-o», 3 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a8 (línea 4)
+     c9 metro: i32, vivo, valor 1
+   taquilla t5 n.º 08: «o-o», 3 de None, ocupada
+── Paso 7 · línea 7
+   Línea 7: Se lee `metro`: vale 1. `maroma` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a8 (línea 4)
+     c9 metro: i32, vivo, valor 1
+   taquilla t5 n.º 08: «o-o», 3 de None, ocupada
+── Paso 8 · línea 4
+   Línea 4: Se cierra el bloque. Vuelta 2 del bucle. Se abre un bloque dentro de la bandeja. `metro` (i32) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a10 (línea 4)
+     c11 metro: i32, vivo, valor 2
+   taquilla t5 n.º 08: «o-o», 3 de None, ocupada
+── Paso 9 · línea 6
+   Línea 6: `nudo` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `maroma`: ahora «o-o-o», 5 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a10 (línea 4)
+     c11 metro: i32, vivo, valor 2
+   taquilla t5 n.º 08: «o-o-o», 5 de None, ocupada
+── Paso 10 · línea 7
+   Línea 7: Se lee `metro`: vale 2. `maroma` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a10 (línea 4)
+     c11 metro: i32, vivo, valor 2
+   taquilla t5 n.º 08: «o-o-o», 5 de None, ocupada
+── Paso 11 · línea 4
+   Línea 4: Se cierra el bloque. Vuelta 3 del bucle. Se abre un bloque dentro de la bandeja. `metro` (i32) guarda 3 en la bandeja.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a12 (línea 4)
+     c13 metro: i32, vivo, valor 3
+   taquilla t5 n.º 08: «o-o-o», 5 de None, ocupada
+── Paso 12 · línea 6
+   Línea 6: `nudo` mira su rótulo. Cambia la taquilla 08 a través de su dueño, `maroma`: ahora «o-o-o-o», 7 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a12 (línea 4)
+     c13 metro: i32, vivo, valor 3
+   taquilla t5 n.º 08: «o-o-o-o», 7 de None, ocupada
+── Paso 13 · línea 7
+   Línea 7: Se lee `metro`: vale 3. `maroma` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+     bloque a12 (línea 4)
+     c13 metro: i32, vivo, valor 3
+   taquilla t5 n.º 08: «o-o-o-o», 7 de None, ocupada
+── Paso 14 · línea 9
+   Línea 9: Se cierra el bloque. `nudo` mira su rótulo.
+   bandeja b1 de main
+     c4 nudo: &str, vivo, "o"
+     c7 mut maroma: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «o-o-o-o», 7 de None, ocupada
+── Paso 15 · línea 10
+   Línea 10: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t5 n.º 08: «o-o-o-o», 7 de None, vaciada en la línea 10

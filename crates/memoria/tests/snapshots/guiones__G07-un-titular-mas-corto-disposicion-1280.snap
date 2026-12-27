@@ -1,0 +1,60 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-un-titular-mas-corto a 1280 de ancho, 292 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero nota Vivo                        (18, 62) 561×48 halo
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (691, 36) 236×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b7             bandeja de abreviar                        (8, 36) 581×88 halo
+   c9             casillero titular Vivo                     (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×88
+   c5             casillero nota Vivo                        (18, 158) 561×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (691, 36) 236×64
+   v0-p6          ventanilla Visita                          (695, 56) 228×26
+   p6             pase Visita                                (543, 72) 28×28 halo
+   l4             llave de la 08                             (543, 168) 28×28
+   k-p6           Visita: (571, 86) → (809, 82)
+   k-l4           Llave: (571, 182) → (691, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b7             bandeja de abreviar                        (8, 36) 581×144
+   c9             casillero titular Vivo                     (18, 62) 561×48
+   c11            casillero corto Vivo                       (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×88
+   c5             casillero nota Vivo                        (18, 214) 561×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (691, 36) 236×64
+   v0-p6          ventanilla Visita                          (695, 56) 228×26
+   v0-p10         ventanilla Visita                          (695, 56) 68×26
+   p6             pase Visita                                (543, 72) 28×28
+   p10            pase Visita                                (543, 128) 28×28 halo
+   l4             llave de la 08                             (543, 224) 28×28
+   k-p6           Visita: (571, 86) → (809, 82)
+   k-p10          Visita: (571, 142) → (729, 82)
+   k-l4           Llave: (571, 238) → (691, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b7             bandeja de abreviar                        (8, 36) 581×144
+   c9             casillero titular Vivo                     (18, 62) 561×48
+   c11            casillero corto Vivo                       (18, 118) 561×48 ✕
+   b1             bandeja de main                            (8, 188) 581×88
+   c5             casillero nota Vivo                        (18, 214) 561×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (691, 36) 236×64
+   p6             pase Visita caducado                       (543, 72) 28×28
+   p10            pase Visita caducado                       (543, 128) 28×28
+   l4             llave de la 08                             (543, 224) 28×28
+   k-l4           Llave: (571, 238) → (691, 69)

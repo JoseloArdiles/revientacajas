@@ -1,0 +1,61 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-vagon-por-vagon a 480 de ancho, 224 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60 halo
+   j8             tarjeta Parada «20»                        (18, 146) 52×62 halo
+   j9             tarjeta Parada «8»                         (70, 146) 52×62 halo
+   j10            tarjeta Parada «35»                        (122, 146) 52×62 halo
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 4 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60
+   j8             tarjeta Parada «20»                        (18, 146) 52×62
+   j9             tarjeta Parada «8»                         (70, 146) 52×62
+   j10            tarjeta Parada «35»                        (122, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 5 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60
+   j8             tarjeta Parada «20»                        (18, 146) 52×62
+   j9             tarjeta Parada «8»                         (70, 146) 52×62 halo
+   j10            tarjeta Parada «35»                        (122, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 6 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60
+   j8             tarjeta Parada «20»                        (18, 146) 52×62
+   j9             tarjeta Parada «8»                         (70, 146) 52×62
+   j10            tarjeta Parada «35»                        (122, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 7 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60
+   j8             tarjeta Parada «20»                        (18, 146) 52×62
+   j9             tarjeta Parada «8»                         (70, 146) 52×62
+   j10            tarjeta Parada «35»                        (122, 146) 52×62 halo
+   tranvia        tarjeta Tranvia «»                         (126, 146) 44×24
+── Paso 8 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 464×208
+   via            tarjeta Via «»                             (18, 36) 444×32
+   j7             tarjeta Circuito «for plazas in tren»      (18, 76) 444×60 halo
+   j8             tarjeta Parada «20»                        (18, 146) 52×62
+   j9             tarjeta Parada «8»                         (70, 146) 52×62
+   j10            tarjeta Parada «35»                        (122, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (412, 36) 44×24

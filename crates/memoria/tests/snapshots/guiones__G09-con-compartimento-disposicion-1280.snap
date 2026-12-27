@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-con-compartimento a 1280 de ancho, 390 de alto
+── Paso 1 · línea 2
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 1244×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+── Paso 2 · línea 8
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+   b2             bandeja de main                            (8, 174) 581×56 halo
+── Paso 3 · línea 9
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: ▸Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+   b2             bandeja de main                            (8, 174) 581×88
+   c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 561×48 halo
+── Paso 4 · línea 10
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: Silencio · ▸Probar(u32) · Sonando { segundos: u32 } (18, 36) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+   b2             bandeja de main                            (8, 174) 581×144
+   c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 561×48
+   c6             casillero dos Vivo [posición 2 de 3]       (18, 256) 561×48 halo
+── Paso 5 · línea 11
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: Silencio · Probar(u32) · ▸Sonando { segundos: u32 } (18, 36) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+   b2             bandeja de main                            (8, 174) 581×200
+   c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 561×48
+   c6             casillero dos Vivo [posición 2 de 3]       (18, 256) 561×48
+   c8             casillero tres Vivo [posición 3 de 3]      (18, 312) 561×48 halo
+── Paso 6 · línea 12
+   zona-tablero   zona «La mesa»                             (8, 8) 1264×130
+   j1             selector enum Mensaje: Silencio · Probar(u32) · ▸Sonando { segundos: u32 } (18, 36) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 146) 581×236
+   b2             bandeja de main                            (8, 174) 581×200
+   c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 561×48 halo
+   c6             casillero dos Vivo [posición 2 de 3]       (18, 256) 561×48 halo
+   c8             casillero tres Vivo [posición 3 de 3]      (18, 312) 561×48 halo

@@ -1,0 +1,109 @@
+# Guion G07-tres-letreros-y-un-marco: la lámina de R07.51, con su mismo código. Compila. Donde se pide un `&str` valen un `&str` que
+# ya se tenía, un `&String` y un recorte (C07.3).
+id = "G07-tres-letreros-y-un-marco"
+titulo = "Tres letreros y un marco"
+escena = "memoria"
+codigo = '''
+fn marco(texto: &str) {
+    println!("| {texto} |");
+}
+
+fn cartel(titulo: &str, nota: &String) {
+    marco(titulo);
+    marco(nota);
+    marco(&nota[..5]);
+}
+
+fn main() {
+    let aviso = String::from("cinco salas");
+    cartel("Visitas", &aviso);
+}
+'''
+resultado = { tipo = "compila", salida = "| Visitas |\n| cinco salas |\n| cinco |\n" }
+
+[[paso]]
+linea = 11
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 12
+ops = [{ op = "declarar", variable = "aviso", tipo = "String", valor = { texto = "cinco salas" } }]
+narracion = "`aviso` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "cartel", firma = 5, argumentos = [
+        { parametro = "titulo", tipo = "&str", valor = { literal = "Visitas" } },
+        { parametro = "nota", tipo = "&String", valor = { pase = { de = "aviso", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases. `titulo` mira la pared, y `nota`, el `String` de `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "entrar", funcion = "marco", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { copiar = "titulo" } },
+    ] },
+]
+narracion = "`titulo` ya es un `&str`. Se da una fotocopia del pase, sin otro `&`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "texto" }, { op = "imprimir", texto = "| Visitas |" }]
+narracion = "Se leen las letras de la pared."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Primer letrero."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "marco", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "*nota", tipo = "visita", tramo = [0, 11] } } },
+    ] },
+]
+narracion = "`nota` es un `&String`. Rust lo convierte solo: abre una ventanilla sobre el texto entero."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "texto" }, { op = "imprimir", texto = "| cinco salas |" }]
+narracion = "`marco` no sabe que detrás hay un `String`. Solo ve letras."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Segundo letrero."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "marco", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "*nota", tipo = "visita", tramo = [0, 5] } } },
+    ] },
+]
+narracion = "Un recorte lleva `&` porque es un pase nuevo, a un trozo: de la 0 a la 4. Ya es un `&str`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "texto" }, { op = "imprimir", texto = "| cinco |" }]
+narracion = "El espacio está en la posición 5 y se queda fuera."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Tercer letrero, con la misma función."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `cartel`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`aviso` ha tenido la llave de principio a fin. Se va, y se vacía la taquilla."

@@ -1,0 +1,50 @@
+# Guion G01-lo-que-dice-el-cartel: `{nombre}` dentro de `println!` (C01.2). Compila.
+id = "G01-lo-que-dice-el-cartel"
+titulo = "Lo que hay entre las llaves del cartel"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let pasillo = 2;
+    let apartado = 14;
+    println!("pasillo {pasillo}, apartado {apartado}");
+    println!("El {apartado} sigue cerrado");
+}
+'''
+resultado = { tipo = "compila", salida = "pasillo 2, apartado 14\nEl 14 sigue cerrado\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja llega vacía al mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "pasillo", valor = { entero = 2 } }]
+narracion = "Un casillero con la etiqueta `pasillo` y un 2 dentro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "apartado", valor = { entero = 14 } }]
+narracion = "Otro, `apartado`, con un 14. En la pantalla no ha salido nada: guardar no es enseñar."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "pasillo" },
+    { op = "usar", variable = "apartado" },
+    { op = "imprimir", texto = "pasillo 2, apartado 14" },
+]
+narracion = "Lo de fuera de las llaves sale tal cual, letra a letra. En el sitio de `{pasillo}` va lo que guarda su casillero, 2, y en el de `{apartado}`, 14."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "apartado" },
+    { op = "imprimir", texto = "El 14 sigue cerrado" },
+]
+narracion = "Otro cartel mira el mismo casillero. Enseñar un valor no lo gasta: el 14 sigue ahí para quien lo pida."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja. Lo que ya se ha impreso se queda en la pantalla."

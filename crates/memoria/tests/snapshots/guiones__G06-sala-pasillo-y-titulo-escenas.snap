@@ -1,0 +1,89 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 9
+   Línea 9: `sala` (u32) guarda 4 en la bandeja.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+── Paso 3 · línea 10
+   Línea 10: `letra` (char) guarda 'B' en la bandeja.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+── Paso 4 · línea 11
+   Línea 11: `nombre` (String) es dueño de la taquilla 08: «foso», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+     c7 nombre: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «foso», 4 de Some(4), ocupada
+── Paso 5 · línea 12
+   Línea 12: Empieza `copiar`: su bandeja se pone encima del mostrador. `sala` recibe un pase de visita sobre `sala`. Su cinta de tiempo empieza aquí. `letra` recibe un pase de visita sobre `letra`. Su cinta de tiempo empieza aquí. `nombre` recibe un pase de visita sobre `nombre`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+     c7 nombre: String, vivo, llave l6 de t5
+   bandeja b11 de copiar
+     c13 sala: &u32, vivo, pase p8
+     c14 letra: &char, vivo, pase p9
+     c15 nombre: &String, vivo, pase p10
+   taquilla t5 n.º 08: «foso», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c3" }, titular Some("c13"), cinta 12-12
+   pase p9 Visita sobre Casillero { casillero: "c4" }, titular Some("c14"), cinta 12-12
+   pase p10 Visita sobre Casillero { casillero: "c7" }, titular Some("c15"), cinta 12-12
+── Paso 6 · línea 2
+   Línea 2: `numero` recibe una fotocopia de `*sala`: las dos valen.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+     c7 nombre: String, vivo, llave l6 de t5
+   bandeja b11 de copiar
+     c13 sala: &u32, vivo, pase p8
+     c14 letra: &char, vivo, pase p9
+     c15 nombre: &String, vivo, pase p10
+     c16 numero: u32, vivo, valor 4
+   taquilla t5 n.º 08: «foso», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c3" }, titular Some("c13"), cinta 12-12
+   pase p9 Visita sobre Casillero { casillero: "c4" }, titular Some("c14"), cinta 12-12
+   pase p10 Visita sobre Casillero { casillero: "c7" }, titular Some("c15"), cinta 12-12
+── Paso 7 · línea 3
+   Línea 3: `pasillo` recibe una fotocopia de `*letra`: las dos valen.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+     c7 nombre: String, vivo, llave l6 de t5
+   bandeja b11 de copiar
+     c13 sala: &u32, vivo, pase p8
+     c14 letra: &char, vivo, pase p9
+     c15 nombre: &String, vivo, pase p10
+     c16 numero: u32, vivo, valor 4
+     c17 pasillo: char, vivo, valor 'B'
+   taquilla t5 n.º 08: «foso», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c3" }, titular Some("c13"), cinta 12-12, caducado
+   pase p9 Visita sobre Casillero { casillero: "c4" }, titular Some("c14"), cinta 12-12
+   pase p10 Visita sobre Casillero { casillero: "c7" }, titular Some("c15"), cinta 12-12
+── Paso 8 · línea 4
+   Línea 4: La llave de la taquilla 08 pasa de `*nombre` a `titulo`. `*nombre` ya no se puede usar. Artículo E0507: no se puede sacar `*nombre` de donde está: solo se tiene un pase, no la llave.
+   bandeja b1 de main
+     c3 sala: u32, vivo, valor 4
+     c4 letra: char, vivo, valor 'B'
+     c7 nombre: String, movido en la línea 4, gancho vacío
+   bandeja b11 de copiar
+     c13 sala: &u32, vivo, pase p8
+     c14 letra: &char, vivo, pase p9
+     c15 nombre: &String, vivo, pase p10
+     c16 numero: u32, vivo, valor 4
+     c17 pasillo: char, vivo, valor 'B'
+     c18 titulo: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «foso», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c3" }, titular Some("c13"), cinta 12-12, caducado
+   pase p9 Visita sobre Casillero { casillero: "c4" }, titular Some("c14"), cinta 12-12, caducado
+   pase p10 Visita sobre Casillero { casillero: "c7" }, titular Some("c15"), cinta 12-12
+   ✕ E0507 en la línea 4, relacionadas [], culpable Some("c15"), piezas ["p10"]
+cinta p8 (Some("sala"), Visita): líneas 12 a 12
+cinta p9 (Some("letra"), Visita): líneas 12 a 12
+cinta p10 (Some("nombre"), Visita): líneas 12 a 12

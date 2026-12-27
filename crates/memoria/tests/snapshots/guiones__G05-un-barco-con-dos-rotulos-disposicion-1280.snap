@@ -1,0 +1,170 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-barco-con-dos-rotulos a 1280 de ancho, 426 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×88
+   c4             casillero barco Vivo                       (18, 62) 561×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26 halo
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×144
+   c4             casillero barco Vivo                       (18, 62) 561×48
+   c7             casillero carga Vivo                       (18, 118) 561×48 halo
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 128) 28×28 halo
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-l6           Llave: (571, 142) → (691, 69)
+── Paso 4 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×200
+   c4             casillero barco Vivo                       (18, 62) 561×48
+   c7             casillero carga Vivo                       (18, 118) 561×48
+   c8             casillero popa Vivo                        (18, 174) 561×48 halo
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 128) 28×28
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-l6           Llave: (571, 142) → (691, 69)
+   k-r3-c8        Rotulo: (571, 198) → (50, 384)
+── Paso 5 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b11            bandeja de pintar                          (8, 36) 581×88 halo
+   c13            casillero rotulo Vivo                      (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×200
+   c4             casillero barco Vivo                       (18, 158) 561×48 halo
+   c7             casillero carga Vivo                       (18, 214) 561×48
+   c8             casillero popa Vivo                        (18, 270) 561×48
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «Marina» (6 casillas)          (807, 36) 108×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l10            llave de la 09                             (543, 72) 28×28 halo
+   l6             llave de la 08                             (543, 224) 28×28
+   k-l10          Llave: (571, 86) → (861, 100)
+   k-r3-c4        Rotulo: (571, 182) → (50, 384)
+   k-l6           Llave: (571, 238) → (691, 69)
+   k-r3-c8        Rotulo: (571, 294) → (50, 384)
+── Paso 6 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b11            bandeja de pintar                          (8, 36) 581×88
+   c13            casillero rotulo Vivo                      (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×200
+   c4             casillero barco Vivo                       (18, 158) 561×48
+   c7             casillero carga Vivo                       (18, 214) 561×48
+   c8             casillero popa Vivo                        (18, 270) 561×48
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «Marina II» (9 casillas)       (807, 36) 156×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l10            llave de la 09                             (543, 72) 28×28
+   l6             llave de la 08                             (543, 224) 28×28
+   k-l10          Llave: (571, 86) → (885, 100)
+   k-r3-c4        Rotulo: (571, 182) → (50, 384)
+   k-l6           Llave: (571, 238) → (691, 69)
+   k-r3-c8        Rotulo: (571, 294) → (50, 384)
+── Paso 7 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b11            bandeja de pintar                          (8, 36) 581×88
+   c13            casillero rotulo Vivo                      (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×200
+   c4             casillero barco Vivo                       (18, 158) 561×48
+   c7             casillero carga Vivo                       (18, 214) 561×48
+   c8             casillero popa Vivo                        (18, 270) 561×48
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «Marina II» (9 casillas)       (807, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l10            llave de la 09                             (543, 72) 28×28
+   l6             llave de la 08                             (543, 224) 28×28
+   k-l10          Llave: (571, 86) → (885, 100)
+   k-r3-c4        Rotulo: (571, 182) → (50, 384)
+   k-l6           Llave: (571, 238) → (691, 69)
+   k-r3-c8        Rotulo: (571, 294) → (50, 384)
+── Paso 8 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×200
+   c4             casillero barco Vivo                       (18, 62) 561×48
+   c7             casillero carga Vivo                       (18, 118) 561×48
+   c8             casillero popa Vivo                        (18, 174) 561×48
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «» (9 casillas)                (807, 36) 156×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 128) 28×28
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-l6           Llave: (571, 142) → (691, 69)
+   k-r3-c8        Rotulo: (571, 198) → (50, 384)
+── Paso 9 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×256
+   c4             casillero barco Vivo                       (18, 62) 561×48
+   c7             casillero carga Movido { linea: 11 }       (18, 118) 561×48 halo
+   c8             casillero popa Vivo                        (18, 174) 561×48
+   c14            casillero bodega Vivo                      (18, 230) 561×48 halo
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «» (9 casillas)                (807, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 240) 28×28 halo
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-r3-c8        Rotulo: (571, 198) → (50, 384)
+   k-l6           Llave: (571, 254) → (691, 69)
+── Paso 10 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×256
+   c4             casillero barco Vivo                       (18, 62) 561×48
+   c7             casillero carga Movido { linea: 11 }       (18, 118) 561×48
+   c8             casillero popa Vivo                        (18, 174) 561×48 halo
+   c14            casillero bodega Vivo                      (18, 230) 561×48
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «» (9 casillas)                (807, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 240) 28×28
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-r3-c8        Rotulo: (571, 198) → (50, 384)
+   k-l6           Llave: (571, 254) → (691, 69)
+── Paso 11 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×256
+   c4             casillero barco Vivo                       (18, 62) 561×48 halo
+   c7             casillero carga Movido { linea: 11 }       (18, 118) 561×48
+   c8             casillero popa Vivo                        (18, 174) 561×48
+   c14            casillero bodega Vivo                      (18, 230) 561×48 halo
+   t5             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   t9             taquilla 09 «» (9 casillas)                (807, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26
+   l6             llave de la 08                             (543, 240) 28×28
+   k-r3-c4        Rotulo: (571, 86) → (50, 384)
+   k-r3-c8        Rotulo: (571, 198) → (50, 384)
+   k-l6           Llave: (571, 254) → (691, 69)
+── Paso 12 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   t5             taquilla 08 «» (6 casillas)                (691, 36) 108×64 halo
+   t9             taquilla 09 «» (9 casillas)                (807, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 1264×62
+   r3             rótulo «Marina»                            (18, 384) 64×26

@@ -1,0 +1,20 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-rojo-verde-mejorar a 480 de ancho, 188 de alto
+── Paso 1 · línea 15
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×172
+   j1             tarjeta Ensayo «rojo»                      (18, 36) 444×30 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×172
+   j1             tarjeta Ensayo «rojo»                      (18, 36) 444×60 halo
+── Paso 3 · línea 6
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×172
+   j1             tarjeta Ensayo «rojo»                      (18, 36) 444×60
+   j2             tarjeta Ensayo «verde»                     (18, 104) 444×30 halo
+── Paso 4 · línea 10
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×172
+   j1             tarjeta Ensayo «rojo»                      (18, 36) 444×60
+   j2             tarjeta Ensayo «verde»                     (18, 104) 444×30
+   j3             tarjeta Ensayo «mejorar»                   (18, 142) 444×30 halo

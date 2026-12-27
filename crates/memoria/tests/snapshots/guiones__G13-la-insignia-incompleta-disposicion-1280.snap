@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-la-insignia-incompleta a 1280 de ancho, 236 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 1264×220
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] [precio Pide] (18, 36) 1244×80 halo
+── Paso 2 · línea 8
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 1264×220
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] [precio Pide] (18, 36) 1244×80
+   j2             Gremial Ganzua (sin la insignia Herramienta) Mal [nombre Hecha] [precio Falta] (18, 124) 618×96 halo ✕

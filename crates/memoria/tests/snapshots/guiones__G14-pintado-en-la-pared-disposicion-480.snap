@@ -20,7 +20,7 @@ G14-pintado-en-la-pared a 480 de ancho, 282 de alto
    c7             casillero rotulo Vivo                      (18, 62) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 212) 464×62
    r6             rótulo «noche»                             (18, 240) 56×26 halo
-   k-r6-0         Rotulo: (203, 86) → (46, 240)
+   k-r6-c7        Rotulo: (203, 86) → (46, 240)
 ── Paso 4 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×188
@@ -28,7 +28,7 @@ G14-pintado-en-la-pared a 480 de ancho, 282 de alto
    c7             casillero rotulo Vivo                      (18, 62) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 212) 464×62
    r6             rótulo «noche»                             (18, 240) 56×26
-   k-r6-0         Rotulo: (203, 86) → (46, 240)
+   k-r6-c7        Rotulo: (203, 86) → (46, 240)
 ── Paso 5 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×188

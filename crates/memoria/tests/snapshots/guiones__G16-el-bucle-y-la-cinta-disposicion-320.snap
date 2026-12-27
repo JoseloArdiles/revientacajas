@@ -1,0 +1,136 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-el-bucle-y-la-cinta a 320 de ancho, 779 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×76
+   b1             bandeja de main                            (8, 455) 304×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×76
+   b1             bandeja de main                            (8, 455) 304×88
+   c6             casillero cajas Vivo                       (18, 481) 284×48 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   b1             bandeja de main                            (8, 455) 304×144
+   c6             casillero cajas Vivo                       (18, 481) 284×48
+   c9             casillero a_mano Vivo                      (18, 537) 284×48 halo
+   t7             taquilla 08 «» (0 casillas)                (8, 707) 76×64 halo
+   l8             llave de la 08                             (266, 547) 28×28 halo
+   k-l8           Llave: (280, 575) → (60, 707)
+── Paso 4 · línea 4
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   j10            tarjeta Extremo «&cajas»                   (18, 36) 89×85 halo
+   j11            tarjeta Estacion «if kilos > 10»           (115, 36) 89×85 halo
+   j12            tarjeta Estacion «kilos - 2»               (212, 36) 89×85 halo
+   j13            tarjeta Extremo «push()»                   (212, 129) 89×67 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   b1             bandeja de main                            (8, 455) 304×144
+   c6             casillero cajas Vivo                       (18, 481) 284×48
+   c9             casillero a_mano Vivo                      (18, 537) 284×48
+   t7             taquilla 08 «» (0 casillas)                (8, 707) 76×64
+   l8             llave de la 08                             (266, 547) 28×28
+   k-l8           Llave: (280, 575) → (60, 707)
+── Paso 5 · línea 6
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   j10            tarjeta Extremo «&cajas»                   (18, 36) 89×85
+   j11            tarjeta Estacion «if kilos > 10»           (115, 36) 89×85
+   j12            tarjeta Estacion «kilos - 2»               (212, 36) 89×85
+   j13            tarjeta Extremo «push()»                   (212, 129) 89×67
+   j14            tarjeta Lata «9»                           (18, 204) 89×30 halo
+   j15            tarjeta Lata «9»                           (115, 204) 89×45 halo
+   j16            tarjeta Lata «25»                          (18, 257) 89×30 halo
+   j17            tarjeta Lata «25»                          (115, 257) 89×30 halo
+   j18            tarjeta Lata «23»                          (212, 257) 89×30 halo
+   j19            tarjeta Lata «14»                          (18, 295) 89×30 halo
+   j20            tarjeta Lata «14»                          (115, 295) 89×30 halo
+   j21            tarjeta Lata «12»                          (212, 295) 89×30 halo
+   j22            tarjeta Extremo «a_mano»                   (212, 333) 89×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   b1             bandeja de main                            (8, 455) 304×144
+   c6             casillero cajas Vivo                       (18, 481) 284×48
+   c9             casillero a_mano Vivo                      (18, 537) 284×48
+   t7             taquilla 08 «2312» (2 casillas)            (8, 707) 92×64 halo
+   l8             llave de la 08                             (266, 547) 28×28
+   k-l8           Llave: (280, 575) → (76, 707)
+── Paso 6 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   j25            tarjeta Extremo «cajas .iter()»            (18, 36) 89×103 halo
+   j26            tarjeta Estacion «filter (kilos > 10)»     (115, 36) 89×103 halo
+   j27            tarjeta Estacion «map (kilos - 2)»         (212, 36) 89×103 halo
+   j28            tarjeta Extremo «collect()»                (212, 147) 89×82 halo
+   j29            tarjeta Lata «9»                           (18, 237) 89×30 halo
+   j30            tarjeta Lata «9»                           (115, 237) 89×45 halo
+   j31            tarjeta Lata «25»                          (18, 290) 89×30 halo
+   j32            tarjeta Lata «25»                          (115, 290) 89×30 halo
+   j33            tarjeta Lata «23»                          (212, 290) 89×30 halo
+   j34            tarjeta Lata «14»                          (18, 328) 89×30 halo
+   j35            tarjeta Lata «14»                          (115, 328) 89×30 halo
+   j36            tarjeta Lata «12»                          (212, 328) 89×30 halo
+   j37            tarjeta Extremo «en_cinta»                 (212, 366) 89×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   b1             bandeja de main                            (8, 455) 304×200
+   c6             casillero cajas Vivo                       (18, 481) 284×48
+   c9             casillero a_mano Vivo                      (18, 537) 284×48
+   c40            casillero en_cinta Vivo                    (18, 593) 284×48 halo
+   t7             taquilla 08 «2312» (2 casillas)            (8, 707) 92×64
+   t38            taquilla 09 «2312» (2 casillas)            (108, 707) 92×64 halo
+   l8             llave de la 08                             (266, 547) 28×28
+   l39            llave de la 09                             (266, 603) 28×28 halo
+   k-l8           Llave: (280, 575) → (76, 707)
+   k-l39          Llave: (280, 631) → (176, 707)
+── Paso 7 · línea 14
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   j25            tarjeta Extremo «cajas .iter()»            (18, 36) 89×103
+   j26            tarjeta Estacion «filter (kilos > 10)»     (115, 36) 89×103
+   j27            tarjeta Estacion «map (kilos - 2)»         (212, 36) 89×103
+   j28            tarjeta Extremo «collect()»                (212, 147) 89×82
+   j29            tarjeta Lata «9»                           (18, 237) 89×30
+   j30            tarjeta Lata «9»                           (115, 237) 89×45
+   j31            tarjeta Lata «25»                          (18, 290) 89×30
+   j32            tarjeta Lata «25»                          (115, 290) 89×30
+   j33            tarjeta Lata «23»                          (212, 290) 89×30
+   j34            tarjeta Lata «14»                          (18, 328) 89×30
+   j35            tarjeta Lata «14»                          (115, 328) 89×30
+   j36            tarjeta Lata «12»                          (212, 328) 89×30
+   j37            tarjeta Extremo «en_cinta»                 (212, 366) 89×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   b1             bandeja de main                            (8, 455) 304×200
+   c6             casillero cajas Vivo                       (18, 481) 284×48
+   c9             casillero a_mano Vivo                      (18, 537) 284×48 halo
+   c40            casillero en_cinta Vivo                    (18, 593) 284×48 halo
+   t7             taquilla 08 «2312» (2 casillas)            (8, 707) 92×64
+   t38            taquilla 09 «2312» (2 casillas)            (108, 707) 92×64
+   l8             llave de la 08                             (266, 547) 28×28
+   l39            llave de la 09                             (266, 603) 28×28
+   k-l8           Llave: (280, 575) → (76, 707)
+   k-l39          Llave: (280, 631) → (176, 707)
+── Paso 8 · línea 15
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 304×411
+   j25            tarjeta Extremo «cajas .iter()»            (18, 36) 89×103
+   j26            tarjeta Estacion «filter (kilos > 10)»     (115, 36) 89×103
+   j27            tarjeta Estacion «map (kilos - 2)»         (212, 36) 89×103
+   j28            tarjeta Extremo «collect()»                (212, 147) 89×82
+   j29            tarjeta Lata «9»                           (18, 237) 89×30
+   j30            tarjeta Lata «9»                           (115, 237) 89×45
+   j31            tarjeta Lata «25»                          (18, 290) 89×30
+   j32            tarjeta Lata «25»                          (115, 290) 89×30
+   j33            tarjeta Lata «23»                          (212, 290) 89×30
+   j34            tarjeta Lata «14»                          (18, 328) 89×30
+   j35            tarjeta Lata «14»                          (115, 328) 89×30
+   j36            tarjeta Lata «12»                          (212, 328) 89×30
+   j37            tarjeta Extremo «en_cinta»                 (212, 366) 89×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 427) 304×236
+   zona-consigna  zona «Consigna (montículo)»                (8, 679) 304×92
+   t7             taquilla 08 «» (2 casillas)                (8, 707) 92×64 halo
+   t38            taquilla 09 «» (2 casillas)                (108, 707) 92×64 halo

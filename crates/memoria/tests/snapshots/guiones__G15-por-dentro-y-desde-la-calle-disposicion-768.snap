@@ -1,0 +1,35 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-por-dentro-y-desde-la-calle a 768 de ancho, 284 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×144
+   j1             Modulo banco Quieta                        (26, 36) 724×102 halo
+   j2             Funcion pub abrir Quieta                   (42, 66) 702×30 halo
+   j3             Funcion dientes Quieta                     (42, 102) 702×30 halo
+── Paso 2 · línea 12
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×180
+   j1             Modulo banco Activa                        (26, 36) 724×138
+   j2             Funcion pub abrir Quieta                   (42, 66) 702×30
+   j3             Funcion dientes Activa                     (42, 102) 702×30 halo
+   j4             Funcion cada_giro_mueve_cuatro Quieta      (42, 138) 702×30 halo
+   camino         camino 26,43 26,43 26,109 42,109 →         (8, 8) 752×180
+── Paso 3 · línea 16
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×268
+   j1             Modulo banco Activa                        (26, 36) 724×138
+   j2             Funcion pub abrir Activa                   (42, 66) 702×30
+   j3             Funcion dientes Quieta                     (42, 102) 702×30
+   j4             Funcion cada_giro_mueve_cuatro Quieta      (42, 138) 702×30
+   j5             Funcion con_tres_giros_se_abre Quieta      (26, 180) 724×30 halo
+   j6             Visita abrir (banco::abrir) Quieta         (26, 216) 724×46 halo
+   camino         camino 26,43 26,43 26,73 42,73 →           (8, 8) 752×268
+── Paso 4 · línea 20
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×268
+   j1             Modulo banco Quieta                        (26, 36) 724×138
+   j2             Funcion pub abrir Activa                   (42, 66) 702×30 halo
+   j3             Funcion dientes Quieta                     (42, 102) 702×30
+   j4             Funcion cada_giro_mueve_cuatro Quieta      (42, 138) 702×30
+   j5             Funcion con_tres_giros_se_abre Quieta      (26, 180) 724×30
+   j6             Visita abrir (banco::abrir) Activa         (26, 216) 724×46
+   camino         camino 26,223 26,223 26,73 42,73 →         (8, 8) 752×268

@@ -19,7 +19,7 @@ G09-o-te-vas a 320 de ancho, 766 de alto
    b1             bandeja de main                            (8, 468) 304×56
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 696) 304×62
    r4             rótulo «estetoscopio»                      (18, 724) 112×26 halo
-   k-r4-0         Rotulo: (290, 427) → (74, 724)
+   k-r4-f3        Rotulo: (290, 427) → (74, 724)
 ── Paso 3 · línea 2
    zona-tablero   zona «La mesa (let … else)»                (8, 8) 304×296
    j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 284×86
@@ -36,8 +36,8 @@ G09-o-te-vas a 320 de ancho, 766 de alto
    b1             bandeja de main                            (8, 524) 304×56
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 696) 304×62
    r4             rótulo «estetoscopio»                      (18, 724) 112×26
-   k-r4-0         Rotulo: (290, 427) → (74, 724)
-   k-r4-1         Rotulo: (294, 478) → (74, 724)
+   k-r4-f3        Rotulo: (290, 427) → (74, 724)
+   k-r4-c12       Rotulo: (294, 478) → (74, 724)
 ── Paso 4 · línea 5
    zona-tablero   zona «La mesa (let … else)»                (8, 8) 304×296
    j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 284×86

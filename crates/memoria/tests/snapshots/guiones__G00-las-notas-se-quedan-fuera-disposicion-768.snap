@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G00-las-notas-se-quedan-fuera a 768 de ancho, 256 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 732×45 halo
+── Paso 3 · línea 4
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 362×45
+   j3             tarjeta Etapa «Revisión»                   (388, 89) 362×45 halo
+── Paso 4 · línea 1
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 362×45
+   j3             tarjeta Etapa «Revisión»                   (388, 89) 362×45
+   j4             tarjeta Etapa «Maletín»                    (18, 142) 732×45 halo
+── Paso 5 · línea 3
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 362×45
+   j3             tarjeta Etapa «Revisión»                   (388, 89) 362×45
+   j4             tarjeta Etapa «Maletín»                    (18, 142) 732×45
+   j5             tarjeta Etapa «Ejecución»                  (18, 195) 732×45 halo
+── Paso 6 · línea 5
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 752×240
+   j1             tarjeta Etapa «Código»                     (18, 36) 732×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 362×45
+   j3             tarjeta Etapa «Revisión»                   (388, 89) 362×45
+   j4             tarjeta Etapa «Maletín»                    (18, 142) 732×45
+   j5             tarjeta Etapa «Ejecución»                  (18, 195) 732×45

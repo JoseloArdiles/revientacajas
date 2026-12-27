@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-vaciar-con-alguien-mirando a 360 de ancho, 196 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×180
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×180
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×180
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×180
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero nota Vivo                        (18, 62) 138×48 halo
+   t3             taquilla 08 «cámara 9» (8 casillas)        (194, 36) 156×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×180
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×180
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero nota Vivo                        (18, 62) 138×48
+   c7             casillero primera Vivo                     (18, 118) 138×48 halo
+   t3             taquilla 08 «cámara 9» (8 casillas)        (194, 36) 156×64
+   v0-p6          ventanilla Visita                          (198, 56) 116×26
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Visita                                (120, 128) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p6           Visita: (148, 142) → (256, 82)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×180
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×180
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero nota Vivo                        (18, 62) 138×48 halo ✕
+   c7             casillero primera Vivo                     (18, 118) 138×48 realce
+   t3             taquilla 08 «» (0 casillas)                (194, 36) 76×64 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Visita                                (120, 128) 28×28 realce
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×180
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×180
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero nota Vivo                        (18, 62) 138×48
+   c7             casillero primera Vivo                     (18, 118) 138×48 halo
+   t3             taquilla 08 «» (0 casillas)                (194, 36) 76×64
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Visita                                (120, 128) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)

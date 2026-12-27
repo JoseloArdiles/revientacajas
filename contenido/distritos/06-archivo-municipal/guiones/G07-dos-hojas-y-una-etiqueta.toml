@@ -1,0 +1,105 @@
+# Guion G07-dos-hojas-y-una-etiqueta: la lámina de R07.52, con su mismo código. Compila. Una función que promete un `&str` puede
+# entregar un recorte de lo que recibe o un literal suyo (C07.2).
+id = "G07-dos-hojas-y-una-etiqueta"
+titulo = "Dos hojas y una etiqueta"
+escena = "memoria"
+codigo = '''
+fn rotular(hoja: &str) -> &str {
+    if hoja.len() < 4 {
+        "sin datos"
+    } else {
+        &hoja[..4]
+    }
+}
+
+fn main() {
+    let a = String::from("Fuga en el faro");
+    let b = String::from("ya");
+    println!("{}", rotular(&a));
+    println!("{}", rotular(&b));
+}
+'''
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let a = Taquilla("a");
+    let b = Taquilla("b");
+    println!("{} {}", a.0, b.0);
+}
+'''
+resultado = { tipo = "compila", salida = "Fuga\nsin datos\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "a", tipo = "String", valor = { texto = "Fuga en el faro" } }]
+narracion = "Una hoja larga, en su taquilla."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "b", tipo = "String", valor = { texto = "ya" } }]
+narracion = "Y otra de dos letras, en la suya."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "rotular", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "&str", valor = { pase = { de = "a", tipo = "visita", tramo = [0, 15] } } },
+    ] },
+]
+narracion = "La función recibe un pase a la hoja larga."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "hoja" }]
+narracion = "Mide 15. No es menor que 4, así que se sigue por el `else`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "hoja" }, { op = "volver", valor = { pase = { de = "hoja", tipo = "visita", tramo = [0, 4] } } }]
+narracion = "Sale un recorte: un pase a cuatro letras de la taquilla de `a`."
+
+[[paso]]
+linea = 12
+ops = [{ op = "imprimir", texto = "Fuga" }]
+narracion = "Esas letras son de `a`."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "rotular", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "&str", valor = { pase = { de = "b", tipo = "visita", tramo = [0, 2] } } },
+    ] },
+]
+narracion = "Ahora, un pase a la hoja corta."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "hoja" }]
+narracion = "Mide 2, menos que 4."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { literal = "sin datos" } }]
+narracion = "Sale un literal: otro `&str`, pero este mira la pared. De la taquilla de `b` no sale ninguna letra."
+
+[[paso]]
+linea = 13
+ops = [{ op = "imprimir", texto = "sin datos" }]
+narracion = "Quien imprime no nota la diferencia. El tipo es el mismo."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van `b` y `a`, y se vacían sus taquillas."

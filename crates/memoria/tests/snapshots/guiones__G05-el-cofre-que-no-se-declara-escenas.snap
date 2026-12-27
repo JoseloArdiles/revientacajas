@@ -1,0 +1,58 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `limpia` (String) es dueño de la taquilla 08: «12 cajas», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+── Paso 3 · línea 3
+   Línea 3: `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `real`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+     c8 mut real: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «12 cajas», 8 de Some(8), ocupada
+── Paso 4 · línea 4
+   Línea 4: Cambia la taquilla 09 a través de su dueño, `real`: ahora «12 cajas y un cofre», 19 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+     c8 mut real: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «12 cajas y un cofre», 19 de None, ocupada
+── Paso 5 · línea 5
+   Línea 5: `clone()` encarga una taquilla gemela, la 10, con lo mismo que la 09 y una llave propia para `aduana`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+     c8 mut real: String, vivo, llave l7 de t6
+     c11 aduana: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «12 cajas y un cofre», 19 de None, ocupada
+   taquilla t9 n.º 10: «12 cajas y un cofre», 19 de Some(19), ocupada
+── Paso 6 · línea 6
+   Línea 6: `aduana` mira su taquilla, la 10: tiene la llave.
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+     c8 mut real: String, vivo, llave l7 de t6
+     c11 aduana: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «12 cajas y un cofre», 19 de None, ocupada
+   taquilla t9 n.º 10: «12 cajas y un cofre», 19 de Some(19), ocupada
+── Paso 7 · línea 7
+   Línea 7: `real` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 limpia: String, vivo, llave l4 de t3
+     c8 mut real: String, vivo, llave l7 de t6
+     c11 aduana: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «12 cajas y un cofre», 19 de None, ocupada
+   taquilla t9 n.º 10: «12 cajas y un cofre», 19 de Some(19), ocupada
+── Paso 8 · línea 8
+   Línea 8: La taquilla 10 se vacía. La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «12 cajas», 8 de Some(8), vaciada en la línea 8
+   taquilla t6 n.º 09: «12 cajas y un cofre», 19 de None, vaciada en la línea 8
+   taquilla t9 n.º 10: «12 cajas y un cofre», 19 de Some(19), vaciada en la línea 8

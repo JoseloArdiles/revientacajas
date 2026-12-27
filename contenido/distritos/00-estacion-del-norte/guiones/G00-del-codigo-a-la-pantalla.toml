@@ -1,0 +1,38 @@
+# Guion G00-del-codigo-a-la-pantalla (C00.5): qué parte de un `println!` llega a la pantalla y cuál se queda en el código.
+# El hueco `{nombre}` es de C01.2 y tiene su propia lámina.
+id = "G00-del-codigo-a-la-pantalla"
+titulo = "Del código a la pantalla"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Próximo tren");
+    println!("Sale de la vía 2 + 2");
+}
+'''
+resultado = { tipo = "compila", salida = "Próximo tren\nSale de la vía 2 + 2\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Dos frases para la pantalla." }]
+narracion = "Cada `println!` es un encargo: escribe esto en la pantalla. El `!` forma parte de la orden. Sin él, el Escribano no la reconoce."
+
+[[paso]]
+linea = 2
+ops = [{ op = "etapa", etapa = "revision", texto = "El texto va de comilla a comilla." }]
+narracion = "El Escribano busca las dos comillas: le dicen dónde empieza el texto y dónde acaba. Lo de dentro no es una orden: es lo que hay que escribir."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "Sale lo de dentro." },
+    { op = "imprimir", texto = "Próximo tren" },
+]
+narracion = "En marcha. En la pantalla sale lo de dentro, tal cual. Las comillas no: se quedan en el código."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "Letra por letra, sin cuentas." },
+    { op = "imprimir", texto = "Sale de la vía 2 + 2" },
+]
+narracion = "Aquí también: sale `2 + 2`, y no un 4. Entre comillas nadie hace cuentas. Y la frase va debajo de la otra, porque cada `println!` ocupa su línea."

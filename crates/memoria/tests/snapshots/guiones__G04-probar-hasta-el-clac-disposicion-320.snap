@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-probar-hasta-el-clac a 320 de ancho, 326 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 4 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   j5             tarjeta Circuito «while intento != secreto» (18, 76) 284×93 halo
+   j7             tarjeta Parada «1»                         (18, 177) 52×62 halo
+   j6             tarjeta Aguja «intento != secreto»         (38, 247) 264×63 halo
+   tranvia        tarjeta Tranvia «»                         (22, 177) 44×24
+── Paso 5 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   j5             tarjeta Circuito «while intento != secreto» (18, 76) 284×93
+   j7             tarjeta Parada «1»                         (18, 177) 52×62
+   j6             tarjeta Aguja «intento != secreto»         (38, 247) 264×63
+   tranvia        tarjeta Tranvia «»                         (22, 177) 44×24
+── Paso 6 · línea 6
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   j5             tarjeta Circuito «while intento != secreto» (18, 76) 284×93
+   j7             tarjeta Parada «1»                         (18, 177) 52×62
+   j6             tarjeta Aguja «intento != secreto»         (38, 247) 264×63
+   tranvia        tarjeta Tranvia «»                         (22, 177) 44×24
+── Paso 7 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   j5             tarjeta Circuito «while intento != secreto» (18, 76) 284×78 halo
+   j7             tarjeta Parada «1»                         (18, 162) 52×62
+   j6             tarjeta Aguja «intento != secreto»         (38, 232) 264×78 halo
+   tranvia        tarjeta Tranvia «»                         (252, 36) 44×24
+── Paso 8 · línea 8
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 304×310
+   via            tarjeta Via «»                             (18, 36) 284×32
+   j5             tarjeta Circuito «while intento != secreto» (18, 76) 284×78
+   j7             tarjeta Parada «1»                         (18, 162) 52×62
+   j6             tarjeta Aguja «intento != secreto»         (38, 232) 264×78
+   tranvia        tarjeta Tranvia «»                         (252, 36) 44×24

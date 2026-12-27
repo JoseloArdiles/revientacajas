@@ -1,0 +1,50 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-la-rueda-que-se-va a 1280 de ancho, 259 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero vista SinValor                   (18, 62) 561×48 halo
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×119
+   c3             casillero vista SinValor                   (18, 62) 561×48
+   a4             bloque de la línea 7                       (18, 118) 561×27 halo
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×207
+   c3             casillero vista SinValor                   (18, 62) 561×48
+   a4             bloque de la línea 7                       (18, 118) 561×115
+   c6             casillero rueda Vivo                       (28, 140) 541×80 halo
+   f5             campo dientes Some("60")                   (36, 188) 525×26
+── Paso 5 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×207
+   c3             casillero vista Vivo                       (18, 62) 561×48 halo
+   a4             bloque de la línea 7                       (18, 118) 561×115
+   c6             casillero rueda Vivo                       (28, 140) 541×80
+   f5             campo dientes Some("60")                   (36, 188) 525×26
+   p7             pase Visita                                (543, 72) 28×28 halo
+   k-p7           Visita: (571, 86) → (569, 164)
+── Paso 6 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero vista Vivo                       (18, 62) 561×48 realce
+   p7             pase Visita                                (543, 72) 28×28 realce
+── Paso 7 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×243
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×243
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero vista Vivo                       (18, 62) 561×48 halo
+   p7             pase Visita                                (543, 72) 28×28

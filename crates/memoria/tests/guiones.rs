@@ -66,10 +66,21 @@ fn instantaneas_de_las_escenas() {
     }
 }
 
+/// Los dos anchos que pide la web.
 #[test]
 fn instantaneas_de_la_disposicion_a_480_y_320() {
+    instantaneas_de_la_disposicion(&[480, 320]);
+}
+
+/// Los demás del plan (6.9.6): el primero que pone las zonas lado a lado, el de una tableta y el de un escritorio.
+#[test]
+fn instantaneas_de_la_disposicion_a_360_768_y_1280() {
+    instantaneas_de_la_disposicion(&[360, 768, 1280]);
+}
+
+fn instantaneas_de_la_disposicion(anchos: &[i32]) {
     for (nombre, guion) in guiones() {
-        for ancho in [480, 320] {
+        for &ancho in anchos {
             let lamina = preparar(&guion, ancho).unwrap();
             let mut texto = format!(
                 "{} a {} de ancho, {} de alto\n",

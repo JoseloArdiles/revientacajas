@@ -1,0 +1,55 @@
+# Guion G15-rojo-verde-mejorar: el mismo ensayo con tres versiones de una función: sale roja, sale verde y se ordena (C15.8).
+id = "G15-rojo-verde-mejorar"
+titulo = "El mismo ensayo, tres veces"
+escena = "ensayos"
+simplificado = "De verdad es una sola función, que va cambiando. Aquí están juntas sus tres versiones."
+codigo = '''
+fn tablas_1(metros: u32) -> u32 {
+    metros
+}
+
+fn tablas_2(metros: u32) -> u32 {
+    metros + metros + metros
+}
+
+fn tablas_3(metros: u32) -> u32 {
+    metros * 3
+}
+
+#[test]
+fn rojo() {
+    assert_eq!(tablas_1(4), 12);
+}
+
+#[test]
+fn verde() {
+    assert_eq!(tablas_2(4), 12);
+}
+
+#[test]
+fn mejorar() {
+    assert_eq!(tablas_3(4), 12);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 15
+ops = [{ op = "ensayo", nombre = "rojo" }]
+narracion = "Primero se escribe el ensayo: cada metro de puente lleva 3 tablas, así que 4 metros son 12. La función está a medias."
+
+[[paso]]
+linea = 2
+ops = [{ op = "ensayo", nombre = "rojo", pasa = false, mensaje = '''left: 4
+right: 12''' }]
+narracion = "Se pasa, y sale rojo. Es lo que se buscaba: así se sabe que el ensayo comprueba algo. Uno que sale verde sin haber hecho nada no sirve."
+
+[[paso]]
+linea = 6
+ops = [{ op = "ensayo", nombre = "verde", pasa = true }]
+narracion = "Después se cambia la función, lo justo para que salga verde. Aunque quede larga: 4 y 4 y 4 son 12."
+
+[[paso]]
+linea = 10
+ops = [{ op = "ensayo", nombre = "mejorar", pasa = true }]
+narracion = "Con la luz en verde, se ordena el código sin miedo. El ensayo no ha cambiado, y sigue verde. Si al ordenar se rompe algo, avisa."

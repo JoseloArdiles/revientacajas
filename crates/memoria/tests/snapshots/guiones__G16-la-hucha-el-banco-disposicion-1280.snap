@@ -1,0 +1,58 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-la-hucha-el-banco a 1280 de ancho, 321 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×88
+   c9             casillero golpes_de_hoy Vivo               (18, 100) 561×48 halo
+   t3             taquilla 08 «» (2 casillas)                (691, 74) 92×64 halo
+   t5             taquilla 09 «Hucha» (5 casillas)           (791, 74) 92×64 halo
+   t7             taquilla 10 «Banco» (5 casillas)           (891, 74) 92×64 halo
+   l4             llave de la 08                             (543, 110) 28×28 halo
+   l6             llave de la 09                             (717, 98) 18×18 halo
+   l8             llave de la 10                             (757, 98) 18×18 halo
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-l6           Llave: (726, 98) → (815, 138)
+   k-l8           Llave: (766, 98) → (915, 138)
+── Paso 3 · línea 4
+   aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c9             casillero golpes_de_hoy Movido { linea: 4 } (18, 100) 561×48 halo
+   c10            casillero for Vivo                         (18, 156) 561×48 halo
+   a11            bloque de la línea 4                       (18, 212) 561×83
+   c12            casillero g Vivo                           (28, 234) 541×48 halo
+   t3             taquilla 08 «—» (2 casillas)               (691, 74) 92×64
+   t5             taquilla 09 «Hucha» (5 casillas)           (791, 74) 92×64
+   t7             taquilla 10 «Banco» (5 casillas)           (891, 74) 92×64
+   l4             llave de la 08                             (543, 166) 28×28 halo
+   l6             llave de la 09                             (533, 244) 28×28
+   l8             llave de la 10                             (757, 98) 18×18
+   k-l4           Llave: (571, 180) → (691, 107)
+   k-l6           Llave: (561, 258) → (837, 138)
+   k-l8           Llave: (766, 98) → (915, 138)
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c9             casillero golpes_de_hoy Movido { linea: 4 } (18, 100) 561×48 halo ✕
+   c10            casillero for Vivo                         (18, 156) 561×48 realce
+   a11            bloque de la línea 4                       (18, 212) 561×83
+   c12            casillero g Vivo                           (28, 234) 541×48 realce
+   t3             taquilla 08 «—» (2 casillas)               (691, 74) 92×64
+   t5             taquilla 09 «Hucha» (5 casillas)           (791, 74) 92×64
+   t7             taquilla 10 «Banco» (5 casillas)           (891, 74) 92×64
+   l4             llave de la 08                             (543, 166) 28×28
+   l6             llave de la 09                             (533, 244) 28×28
+   l8             llave de la 10                             (757, 98) 18×18
+   k-l4           Llave: (571, 180) → (691, 107)
+   k-l6           Llave: (561, 258) → (837, 138)
+   k-l8           Llave: (766, 98) → (915, 138)

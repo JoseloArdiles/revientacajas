@@ -1,0 +1,93 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `barco` (&str) mira un rótulo pintado, "Marina": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+── Paso 3 · línea 8
+   Línea 8: `carga` (String) es dueño de la taquilla 08: «canela», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 4 · línea 9
+   Línea 9: `popa` recibe una fotocopia de `barco`: las dos valen.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+     c8 popa: &str, vivo, "Marina"
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 5 · línea 10
+   Línea 10: `barco` mira su rótulo. Empieza `pintar`: su bandeja se pone encima del mostrador. `rotulo` (String) es dueño de la taquilla 09: «Marina», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+     c8 popa: &str, vivo, "Marina"
+   bandeja b11 de pintar
+     c13 mut rotulo: String, vivo, llave l10 de t9
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina», 6 de Some(6), ocupada
+── Paso 6 · línea 2
+   Línea 2: Cambia la taquilla 09 a través de su dueño, `rotulo`: ahora «Marina II», 9 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+     c8 popa: &str, vivo, "Marina"
+   bandeja b11 de pintar
+     c13 mut rotulo: String, vivo, llave l10 de t9
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, ocupada
+── Paso 7 · línea 3
+   Línea 3: `rotulo` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+     c8 popa: &str, vivo, "Marina"
+   bandeja b11 de pintar
+     c13 mut rotulo: String, vivo, llave l10 de t9
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, ocupada
+── Paso 8 · línea 4
+   Línea 4: La taquilla 09 se vacía. Termina `pintar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, vivo, llave l6 de t5
+     c8 popa: &str, vivo, "Marina"
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, vaciada en la línea 4
+── Paso 9 · línea 11
+   Línea 11: La llave de la taquilla 08 pasa de `carga` a `bodega`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, movido en la línea 11, gancho vacío
+     c8 popa: &str, vivo, "Marina"
+     c14 bodega: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, vaciada en la línea 4
+── Paso 10 · línea 12
+   Línea 12: `popa` mira su rótulo.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, movido en la línea 11, gancho vacío
+     c8 popa: &str, vivo, "Marina"
+     c14 bodega: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, vaciada en la línea 4
+── Paso 11 · línea 13
+   Línea 13: `bodega` mira su taquilla, la 08: tiene la llave. `barco` mira su rótulo.
+   bandeja b1 de main
+     c4 barco: &str, vivo, "Marina"
+     c7 carga: String, movido en la línea 11, gancho vacío
+     c8 popa: &str, vivo, "Marina"
+     c14 bodega: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «canela», 6 de Some(6), ocupada
+   taquilla t9 n.º 09: «Marina II», 9 de None, vaciada en la línea 4
+── Paso 12 · línea 14
+   Línea 14: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t5 n.º 08: «canela», 6 de Some(6), vaciada en la línea 14
+   taquilla t9 n.º 09: «Marina II», 9 de None, vaciada en la línea 4

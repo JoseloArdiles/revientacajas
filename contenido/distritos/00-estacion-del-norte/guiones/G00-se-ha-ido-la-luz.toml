@@ -1,0 +1,41 @@
+# Guion G00-se-ha-ido-la-luz (C00.8): el Escribano da su conforme y el programa se detiene después, ya en marcha. Es el
+# paso 5 de la lámina L00 (plan maestro 2.6), con su propio programa.
+id = "G00-se-ha-ido-la-luz"
+titulo = "Se ha ido la luz"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Bajo al sótano");
+    panic!("se ha ido la luz");
+}
+'''
+resultado = { tipo = "compila", salida = "Bajo al sótano\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Lo que has escrito." }]
+narracion = "En la línea 3 hay un `panic!`: detiene el programa en ese punto. ¿Quién se dará cuenta, el Escribano o la inspectora?"
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "revision", texto = "Bien escrito. Conforme." }]
+narracion = "El Escribano mira cómo está escrito, y está bien: no falta ningún símbolo. Da su conforme, y su trabajo termina aquí."
+hipotesis = "Si faltara una comilla, pararía ahora, antes de empezar. Eso sería un error al compilar."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "maletin", texto = "Ya hay programa." }]
+narracion = "Ya hay programa, y se puede ejecutar. A partir de aquí, el Escribano no está."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "El programa se pone en marcha." },
+    { op = "imprimir", texto = "Bajo al sótano" },
+]
+narracion = "El programa se pone en marcha y sale la primera frase. Con un error al compilar no habría salido ninguna."
+
+[[paso]]
+linea = 3
+ops = [{ op = "panico", mensaje = "se ha ido la luz" }]
+narracion = "Aquí se detiene, a la mitad. Es un error al ejecutar, y lo trae la inspectora Montero. La frase que ya había salido se queda en la pantalla."

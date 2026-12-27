@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Una lista de dos instrucciones.
+── Paso 2 · línea 1
+   Línea 1: Revisión: Bien escrito. Conforme.
+── Paso 3 · línea 2
+   Línea 2: Ejecución: Primero, la de arriba.
+── Paso 4 · línea 3
+   Línea 3: Ejecución: Después, la siguiente.

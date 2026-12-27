@@ -1,0 +1,35 @@
+# Guion G00-el-texto-y-el-programa (C00.2): al compilar salen dos cosas distintas, y la que se pone en marcha no es el
+# texto. Por eso cambiar el código no cambia el programa que ya está hecho.
+id = "G00-el-texto-y-el-programa"
+titulo = "El texto y el programa"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Última llamada");
+}
+'''
+resultado = { tipo = "compila", salida = "Última llamada\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Un texto. Lo lees tú." }]
+narracion = "Esto es el código fuente: un texto, como una receta. Lo puedes leer y corregir, pero el ordenador no sabe cocinar con él."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "revision", texto = "El Escribano lo revisa y lo traduce." }]
+narracion = "El Escribano hace de traductor. Lee el texto entero y, si está en regla, lo pasa al idioma del ordenador. No toca ni una letra del tuyo."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "maletin", texto = "Un programa. Lo entiende el ordenador." }]
+narracion = "De ahí sale una cosa nueva, aparte: el programa ejecutable. Ahora tienes dos: el texto, para ti, y el programa, para el ordenador."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "Se abre el maletín, no el texto." },
+    { op = "imprimir", texto = "Última llamada" },
+]
+narracion = "Lo que se pone en marcha es el programa. El texto se queda en su sitio: ya no hace falta para ejecutarlo."
+hipotesis = "Si ahora cambias la frase en el código, el programa seguirá diciendo «Última llamada» hasta que lo compiles otra vez."

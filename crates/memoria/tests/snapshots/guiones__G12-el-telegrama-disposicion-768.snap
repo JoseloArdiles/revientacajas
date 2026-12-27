@@ -1,0 +1,131 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-telegrama a 768 de ancho, 705 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 46) 752×296
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×56 halo
+── Paso 2 · línea 2
+   aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 752×30 halo
+   zona-tablero   zona «La mesa»                             (8, 46) 752×296
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×119
+   a3             bloque de la línea 2                       (18, 404) 325×83 halo
+   c5             casillero texto Vivo                       (28, 426) 305×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26 halo
+   k-r4-c5        Rotulo: (325, 450) → (38, 663)
+── Paso 3 · línea 3
+   zona-tablero   zona «La mesa»                             (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 732×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×175
+   a3             bloque de la línea 2                       (18, 404) 325×139
+   c5             casillero texto Vivo                       (28, 426) 305×48 halo
+   c8             casillero peso Vivo [posición 1 de 2]      (28, 482) 305×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   k-r4-c5        Rotulo: (325, 450) → (38, 663)
+── Paso 4 · línea 4
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» None                     (18, 168) 732×46
+   j9             rampa Quieta «Ok(gramos)»                  (18, 218) 732×54 halo
+   j10            rampa Quieta «Err(motivo)»                 (18, 276) 732×54 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×175
+   a3             bloque de la línea 2                       (18, 404) 325×139
+   c5             casillero texto Vivo                       (28, 426) 305×48
+   c8             casillero peso Vivo [posición 1 de 2]      (28, 482) 305×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   k-r4-c5        Rotulo: (325, 450) → (38, 663)
+── Paso 5 · línea 5
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» Some("Ok(250)")          (18, 168) 732×46
+   j9             rampa Activa «Ok(gramos)» sale gramos = 250 (18, 218) 732×54
+   j10            rampa Quieta «Err(motivo)»                 (18, 276) 732×54
+   j11            ficha Ok(250)                              (715, 237) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×175
+   a3             bloque de la línea 2                       (18, 404) 325×139
+   c5             casillero texto Vivo                       (28, 426) 305×48
+   c8             casillero peso Vivo [posición 1 de 2]      (28, 482) 305×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   k-r4-c5        Rotulo: (325, 450) → (38, 663)
+── Paso 6 · línea 2
+   aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 752×30 halo
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: ▸Ok(u32) · Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» Some("Ok(250)")          (18, 168) 732×46
+   j9             rampa Activa «Ok(gramos)» sale gramos = 250 (18, 218) 732×54
+   j10            rampa Quieta «Err(motivo)»                 (18, 276) 732×54
+   j11            ficha Ok(250)                              (715, 237) 26×26
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×119
+   a12            bloque de la línea 2                       (18, 404) 325×83 halo
+   c14            casillero texto Vivo                       (28, 426) 305×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   r13            rótulo «mucho»                             (66, 663) 56×26 halo
+   k-r13-c14      Rotulo: (325, 450) → (94, 663)
+── Paso 7 · línea 3
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» None                     (18, 168) 732×46
+   j9             rampa Quieta «Ok(gramos)»                  (18, 218) 732×54
+   j10            rampa Quieta «Err(motivo)»                 (18, 276) 732×54
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×233
+   a12            bloque de la línea 2                       (18, 404) 325×197
+   c14            casillero texto Vivo                       (28, 426) 305×48 halo
+   c17            casillero peso Vivo [posición 2 de 2]      (28, 482) 305×106 halo
+   f15            campo 0 Some("ParseIntError")              (36, 530) 289×26
+   f16            campo kind Some("InvalidDigit")            (48, 556) 277×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   r13            rótulo «mucho»                             (66, 663) 56×26
+   k-r13-c14      Rotulo: (325, 450) → (94, 663)
+── Paso 8 · línea 6
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» Some("Err(ParseIntError { kind: InvalidDigit })") (18, 168) 732×46
+   j9             rampa Mal «Ok(gramos)» no encaja           (18, 218) 732×54
+   j10            rampa Activa «Err(motivo)» sale motivo = ParseIntError { kind: InvalidDigit } (18, 276) 732×54
+   j18            ficha Err(ParseIntError { kind: InvalidDigit }) (715, 295) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×233
+   a12            bloque de la línea 2                       (18, 404) 325×197
+   c14            casillero texto Vivo                       (28, 426) 305×48
+   c17            casillero peso Vivo [posición 2 de 2]      (28, 482) 305×106
+   f15            campo 0 Some("ParseIntError")              (36, 530) 289×26
+   f16            campo kind Some("InvalidDigit")            (48, 556) 277×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   r13            rótulo «mucho»                             (66, 663) 56×26
+   k-r13-c14      Rotulo: (325, 450) → (94, 663)
+── Paso 9 · línea 9
+   zona-tablero   zona «La mesa (match)»                     (8, 46) 752×296
+   j7             selector Result<u32, ParseIntError>: Ok(u32) · ▸Err(ParseIntError) (18, 74) 732×86
+   boca           boca «match peso» Some("Err(ParseIntError { kind: InvalidDigit })") (18, 168) 732×46
+   j9             rampa Mal «Ok(gramos)» no encaja           (18, 218) 732×54
+   j10            rampa Activa «Err(motivo)» sale motivo = ParseIntError { kind: InvalidDigit } (18, 276) 732×54
+   j18            ficha Err(ParseIntError { kind: InvalidDigit }) (715, 295) 26×26
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 345×269
+   zona-consigna  zona «Consigna (montículo)»                (415, 350) 345×269
+   b1             bandeja de main                            (8, 378) 345×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 635) 752×62
+   r4             rótulo «250»                               (18, 663) 40×26
+   r13            rótulo «mucho»                             (66, 663) 56×26

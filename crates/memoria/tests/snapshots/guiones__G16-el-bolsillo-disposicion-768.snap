@@ -1,0 +1,96 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-el-bolsillo a 768 de ancho, 424 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero clave Vivo                       (18, 62) 325×48 halo
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64 halo
+   l4             llave de la 08                             (307, 72) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×144
+   c5             casillero clave Vivo                       (18, 62) 325×48
+   c6             casillero turno Vivo                       (18, 118) 325×48 halo
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64
+   l4             llave de la 08                             (307, 72) 28×28
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×258
+   c5             casillero clave Vivo                       (18, 62) 325×48
+   c6             casillero turno Vivo                       (18, 118) 325×48
+   c11            casillero mirar Vivo                       (18, 174) 325×106 halo
+   f7             campo clave None                           (26, 222) 309×26
+   f9             campo turno None                           (26, 248) 309×26
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64
+   l4             llave de la 08                             (307, 72) 28×28
+   p8             pase Visita                                (311, 225) 20×20 halo
+   p10            pase Visita                                (311, 251) 20×20 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-p8           Visita: (331, 235) → (343, 86)
+   k-p10          Visita: (331, 261) → (343, 142)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×258
+   c5             casillero clave Vivo                       (18, 62) 325×48
+   c6             casillero turno Vivo                       (18, 118) 325×48
+   c11            casillero mirar Vivo                       (18, 174) 325×106 halo
+   f7             campo clave None                           (26, 222) 309×26
+   f9             campo turno None                           (26, 248) 309×26
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64
+   l4             llave de la 08                             (307, 72) 28×28
+   p8             pase Visita                                (311, 225) 20×20
+   p10            pase Visita                                (311, 251) 20×20
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-p8           Visita: (331, 235) → (343, 86)
+   k-p10          Visita: (331, 261) → (343, 142)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×372
+   c5             casillero clave Movido { linea: 6 }        (18, 62) 325×48 halo
+   c6             casillero turno Vivo                       (18, 118) 325×48
+   c11            casillero mirar Vivo                       (18, 174) 325×106
+   f7             campo clave None                           (26, 222) 309×26
+   f9             campo turno None                           (26, 248) 309×26
+   c14            casillero llevar Vivo                      (18, 288) 325×106 halo
+   f12            campo clave None                           (26, 336) 309×26
+   f13            campo turno Some("3")                      (26, 362) 309×26
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64
+   p8             pase Visita caducado                       (311, 225) 20×20
+   p10            pase Visita caducado                       (311, 251) 20×20
+   l4             llave de la 08                             (311, 339) 20×20 halo
+   k-l4           Llave: (331, 349) → (415, 69)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   b1             bandeja de main                            (8, 36) 345×372
+   c5             casillero clave Movido { linea: 6 }        (18, 62) 325×48
+   c6             casillero turno Vivo                       (18, 118) 325×48
+   c11            casillero mirar Vivo                       (18, 174) 325×106
+   f7             campo clave None                           (26, 222) 309×26
+   f9             campo turno None                           (26, 248) 309×26
+   c14            casillero llevar Vivo                      (18, 288) 325×106 halo
+   f12            campo clave None                           (26, 336) 309×26
+   f13            campo turno Some("3")                      (26, 362) 309×26
+   t3             taquilla 08 «4092» (4 casillas)            (415, 36) 76×64
+   p8             pase Visita caducado                       (311, 225) 20×20
+   p10            pase Visita caducado                       (311, 251) 20×20
+   l4             llave de la 08                             (311, 339) 20×20
+   k-l4           Llave: (331, 349) → (415, 69)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×408
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×408
+   t3             taquilla 08 «» (4 casillas)                (415, 36) 76×64 halo

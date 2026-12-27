@@ -1,0 +1,73 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-del-apartado-al-telegrama a 360 de ancho, 720 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 324×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×120
+   c5             casillero lleno Vivo [posición 1 de 2]     (18, 294) 138×80 halo
+   f3             campo 0 Some("14")                         (26, 342) 122×26
+── Paso 3 · línea 3
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   j4             selector Option<u32>: Some(u32) · ▸None    (18, 36) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×182
+   c5             casillero lleno Vivo [posición 1 de 2]     (18, 294) 138×80
+   f3             campo 0 Some("14")                         (26, 342) 122×26
+   c6             casillero vacio Vivo [posición 2 de 2]     (18, 382) 138×54 halo
+── Paso 4 · línea 4
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   j4             selector Option<u32>: Some(u32) · None     (18, 36) 324×86
+   j8             selector Result<u32, &str>: ▸Ok(u32) · Err(&str) (18, 130) 324×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×270
+   c5             casillero lleno Vivo [posición 1 de 2]     (18, 294) 138×80 halo
+   f3             campo 0 Some("14")                         (26, 342) 122×26
+   c6             casillero vacio Vivo [posición 2 de 2]     (18, 382) 138×54
+   c9             casillero uno Vivo [posición 1 de 2]       (18, 444) 138×80 halo
+   f7             campo 0 Some("14")                         (26, 492) 122×26
+── Paso 5 · línea 5
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   j4             selector Option<u32>: Some(u32) · None     (18, 36) 324×86
+   j8             selector Result<u32, &str>: Ok(u32) · ▸Err(&str) (18, 130) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×358
+   c5             casillero lleno Vivo [posición 1 de 2]     (18, 294) 138×80
+   f3             campo 0 Some("14")                         (26, 342) 122×26
+   c6             casillero vacio Vivo [posición 2 de 2]     (18, 382) 138×54 halo
+   c9             casillero uno Vivo [posición 1 de 2]       (18, 444) 138×80
+   f7             campo 0 Some("14")                         (26, 492) 122×26
+   c12            casillero otro Vivo [posición 2 de 2]      (18, 532) 138×80 halo
+   f10            campo 0 None                               (26, 580) 122×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 650) 344×62
+   r11            rótulo «nada en el 5»                      (18, 678) 112×26 halo
+   k-r11-f10      Rotulo: (144, 593) → (74, 678)
+── Paso 6 · línea 6
+   zona-tablero   zona «La mesa»                             (8, 8) 344×224
+   j4             selector Option<u32>: Some(u32) · None     (18, 36) 324×86
+   j8             selector Result<u32, &str>: Ok(u32) · ▸Err(&str) (18, 130) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 240) 158×394
+   zona-consigna  zona «Consigna (montículo)»                (194, 240) 158×394
+   b1             bandeja de main                            (8, 268) 158×358
+   c5             casillero lleno Vivo [posición 1 de 2]     (18, 294) 138×80
+   f3             campo 0 Some("14")                         (26, 342) 122×26
+   c6             casillero vacio Vivo [posición 2 de 2]     (18, 382) 138×54
+   c9             casillero uno Vivo [posición 1 de 2]       (18, 444) 138×80 halo
+   f7             campo 0 Some("14")                         (26, 492) 122×26
+   c12            casillero otro Vivo [posición 2 de 2]      (18, 532) 138×80 halo
+   f10            campo 0 None                               (26, 580) 122×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 650) 344×62
+   r11            rótulo «nada en el 5»                      (18, 678) 112×26
+   k-r11-f10      Rotulo: (144, 593) → (74, 678)

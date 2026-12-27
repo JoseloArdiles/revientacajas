@@ -1,0 +1,59 @@
+# Guion G06-un-precio-en-el-mostrador: la lámina de R06.53, con su mismo código. Compila. También se presta un valor que no está en
+# ninguna variable (C06.1). El motor solo presta variables, así que el 50 se dibuja como un rótulo: está escrito en el programa.
+id = "G06-un-precio-en-el-mostrador"
+titulo = "Un precio en el mostrador"
+escena = "memoria"
+simplificado = "El 50 de la línea 5 se dibuja como un rótulo, porque está escrito en el propio programa."
+codigo = '''
+fn main() {
+    let precio = 30;
+    let mut pase = &precio;
+    println!("Antes: {pase}");
+    pase = &50;
+    println!("Ahora: {pase}");
+    println!("Precio: {precio}");
+}
+'''
+resultado = { tipo = "compila", salida = "Antes: 30\nAhora: 50\nPrecio: 30\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "precio", tipo = "i32", valor = { entero = 30 } }]
+narracion = "`precio` guarda un 30 en su casillero. No lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "pase", tipo = "&i32", mutable = true, valor = { pase = { de = "precio", tipo = "visita" } } },
+]
+narracion = "`pase` guarda una flecha hasta `precio`. Esta variable sí lleva `mut`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "pase" }, { op = "imprimir", texto = "Antes: 30" }]
+narracion = "Se sigue la flecha y se lee el 30."
+
+[[paso]]
+linea = 5
+ops = [{ op = "asignar", variable = "pase", valor = { literal = "50" } }]
+narracion = "Otra flecha para `pase`. Lleva a un 50 que no está en ninguna variable: está escrito en el programa, como un rótulo. `precio` sigue en 30."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "pase" }, { op = "imprimir", texto = "Ahora: 50" }]
+narracion = "La misma orden de antes, y la flecha lleva a otro número."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "precio" }, { op = "imprimir", texto = "Precio: 30" }]
+narracion = "En `precio` no ha escrito nadie."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja. No había ninguna taquilla que vaciar."

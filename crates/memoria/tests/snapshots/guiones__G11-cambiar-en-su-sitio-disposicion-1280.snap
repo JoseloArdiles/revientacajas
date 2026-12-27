@@ -1,0 +1,126 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-cambiar-en-su-sitio a 1280 de ancho, 321 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×88
+   c5             casillero intentos Vivo                    (18, 100) 561×48 halo
+   t3             taquilla 08 «123» (3 casillas)             (691, 74) 132×64 halo
+   l4             llave de la 08                             (543, 110) 28×28 halo
+   k-l4           Llave: (571, 124) → (691, 107)
+── Paso 3 · línea 3
+   aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48 halo
+   a9             bloque de la línea 3                       (18, 212) 561×83
+   c10            casillero i Vivo                           (28, 234) 541×48 halo
+   t3             taquilla 08 «123» (3 casillas)             (691, 74) 132×64
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28 halo
+   p8             pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p8           Obra: (561, 258) → (717, 118)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48
+   a9             bloque de la línea 3                       (18, 212) 561×83
+   c10            casillero i Vivo                           (28, 234) 541×48
+   t3             taquilla 08 «1023» (3 casillas)            (691, 74) 132×64 halo
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28
+   p8             pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p8           Obra: (561, 258) → (717, 118)
+── Paso 5 · línea 3
+   aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48
+   a12            bloque de la línea 3                       (18, 212) 561×83
+   c13            casillero i Vivo                           (28, 234) 541×48 halo
+   t3             taquilla 08 «1023» (3 casillas)            (691, 74) 132×64
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28
+   p11            pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p11          Obra: (561, 258) → (757, 118)
+── Paso 6 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48
+   a12            bloque de la línea 3                       (18, 212) 561×83
+   c13            casillero i Vivo                           (28, 234) 541×48
+   t3             taquilla 08 «10203» (3 casillas)           (691, 74) 132×64 halo
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28
+   p11            pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p11          Obra: (561, 258) → (757, 118)
+── Paso 7 · línea 3
+   aviso          tarjeta Aviso «vuelta 3»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48
+   a15            bloque de la línea 3                       (18, 212) 561×83
+   c16            casillero i Vivo                           (28, 234) 541×48 halo
+   t3             taquilla 08 «10203» (3 casillas)           (691, 74) 132×64
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28
+   p14            pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p14          Obra: (561, 258) → (797, 118)
+── Paso 8 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   c7             casillero for Vivo                         (18, 156) 561×48
+   a15            bloque de la línea 3                       (18, 212) 561×83
+   c16            casillero i Vivo                           (28, 234) 541×48
+   t3             taquilla 08 «102030» (3 casillas)          (691, 74) 132×64 halo
+   l4             llave de la 08                             (543, 110) 28×28
+   p6             pase Obra                                  (543, 166) 28×28
+   p14            pase Obra                                  (533, 244) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+   k-p6           Obra: (571, 180) → (579, 124)
+   k-p14          Obra: (561, 258) → (797, 118)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×88
+   c5             casillero intentos Vivo                    (18, 100) 561×48
+   t3             taquilla 08 «102030» (3 casillas)          (691, 74) 132×64
+   l4             llave de la 08                             (543, 110) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)
+── Paso 10 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×88
+   c5             casillero intentos Vivo                    (18, 100) 561×48 halo
+   t3             taquilla 08 «102030» (3 casillas)          (691, 74) 132×64
+   l4             llave de la 08                             (543, 110) 28×28
+   k-l4           Llave: (571, 124) → (691, 107)

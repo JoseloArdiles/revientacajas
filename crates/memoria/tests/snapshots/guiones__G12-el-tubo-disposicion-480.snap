@@ -17,8 +17,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
    r3             rótulo «300»                               (18, 408) 40×26 halo
    r4             rótulo «poco»                              (66, 408) 48×26 halo
-   k-r3-0         Rotulo: (203, 142) → (38, 408)
-   k-r4-1         Rotulo: (203, 198) → (90, 408)
+   k-r3-c7        Rotulo: (203, 142) → (38, 408)
+   k-r4-c8        Rotulo: (203, 198) → (90, 408)
 ── Paso 3 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300
    zona-consigna  zona «Consigna (montículo)»                (259, 64) 213×300
@@ -30,8 +30,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
    r3             rótulo «300»                               (18, 408) 40×26
    r4             rótulo «poco»                              (66, 408) 48×26
-   k-r3-0         Rotulo: (203, 142) → (38, 408)
-   k-r4-1         Rotulo: (203, 198) → (90, 408)
+   k-r3-c7        Rotulo: (203, 142) → (38, 408)
+   k-r4-c8        Rotulo: (203, 198) → (90, 408)
 ── Paso 4 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300
    zona-consigna  zona «Consigna (montículo)»                (259, 64) 213×300
@@ -43,8 +43,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
    r3             rótulo «300»                               (18, 408) 40×26
    r4             rótulo «poco»                              (66, 408) 48×26
-   k-r3-0         Rotulo: (203, 142) → (38, 408)
-   k-r4-1         Rotulo: (203, 198) → (90, 408)
+   k-r3-c7        Rotulo: (203, 142) → (38, 408)
+   k-r4-c8        Rotulo: (203, 198) → (90, 408)
 ── Paso 5 · línea 5
    aviso          tarjeta Tubo «vuelve por el tubo: Err(ParseIntError { kind: InvalidDigit })» (8, 8) 464×48 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300

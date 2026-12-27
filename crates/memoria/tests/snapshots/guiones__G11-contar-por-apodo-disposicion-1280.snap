@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-contar-por-apodo a 1280 de ancho, 140 de alto
+── Paso 1 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero cuenta Vivo                      (18, 62) 561×48 halo
+   t3             taquilla 08 «» (0 casillas)                (691, 36) 76×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero cuenta Vivo                      (18, 62) 561×48
+   t3             taquilla 08 «'G'1» (2 casillas)            (691, 36) 580×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 4 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero cuenta Vivo                      (18, 62) 561×48
+   t3             taquilla 08 «'G'1'S'1» (4 casillas)        (691, 36) 580×86 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 5 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero cuenta Vivo                      (18, 62) 561×48
+   t3             taquilla 08 «'G'2'S'1» (4 casillas)        (691, 36) 580×86 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero cuenta Vivo                      (18, 62) 561×48 halo
+   t3             taquilla 08 «'G'2'S'1» (4 casillas)        (691, 36) 580×86
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)

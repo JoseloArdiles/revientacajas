@@ -1,0 +1,72 @@
+# Guion G15-por-dentro-y-desde-la-calle: una prueba unitaria llega a lo privado, y una de integración, solo a lo que lleva `pub` (C15.7).
+# Compila. La biblioteca va en un `mod` para que quepa todo en un programa: lo que se ve desde fuera es lo mismo. `rustc --test` da verde en las dos.
+id = "G15-por-dentro-y-desde-la-calle"
+titulo = "Por dentro y desde la calle"
+escena = "organigrama"
+simplificado = "La biblioteca está aquí en un `mod`. De verdad es `src/lib.rs`, y la prueba de fuera va en la carpeta `tests/`."
+codigo = '''
+mod banco {
+    pub fn abrir(giros: u32) -> bool {
+        dientes(giros) == 12
+    }
+
+    fn dientes(giros: u32) -> u32 {
+        giros * 4
+    }
+
+    #[test]
+    fn cada_giro_mueve_cuatro() {
+        assert_eq!(dientes(2), 8);
+    }
+}
+
+use banco::abrir;
+
+#[test]
+fn con_tres_giros_se_abre() {
+    assert!(abrir(3));
+}
+
+fn main() {}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "se pone con la biblioteca, en la línea 1" },
+    { linea = 3, motivo = "lo que hace `abrir`: se cuenta en la línea 20" },
+    { linea = 6, motivo = "se pone con la biblioteca, en la línea 1" },
+    { linea = 7, motivo = "lo que hace `dientes`: el número sale en la línea 12" },
+    { linea = 11, motivo = "la prueba se pone con lo que hace, en la línea 12" },
+    { linea = 19, motivo = "la prueba se pone con su `use`, en la línea 16" },
+    { linea = 23, motivo = "una biblioteca no tiene `main`: está para que el programa suelto compile" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "despacho", ruta = "banco", clase = "modulo" },
+    { op = "despacho", ruta = "banco::abrir", clase = "funcion", publico = true },
+    { op = "despacho", ruta = "banco::dientes", clase = "funcion" },
+]
+narracion = "Una biblioteca, `banco`. `abrir` lleva `pub`: es la puerta con atención al público. `dientes` no lo lleva, y solo la usan los de dentro."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "despacho", ruta = "banco::cada_giro_mueve_cuatro", clase = "funcion" },
+    { op = "visitar", ruta = "dientes", desde = "banco" },
+]
+narracion = "Una prueba unitaria está dentro. Entra por todas partes, también en `dientes`: con 2 giros, 8. Verde."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "despacho", ruta = "con_tres_giros_se_abre", clase = "funcion" },
+    { op = "tarjeta_de_visita", ruta = "banco::abrir" },
+]
+narracion = "Una de integración está en la calle. Usa la biblioteca como lo haría otro programa, y empieza por decir a quién llama."
+
+[[paso]]
+linea = 20
+ops = [{ op = "visitar", ruta = "abrir" }]
+narracion = "Por la puerta de `abrir` se pasa: 3 giros, 12 dientes, `true`. Verde. De paso se ha probado `dientes`, que `abrir` usa por dentro."
+hipotesis = "Si la prueba de fuera llamara a `banco::dientes`, el camino se cortaría en esa puerta: artículo E0603."

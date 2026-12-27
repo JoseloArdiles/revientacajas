@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-los-tres-sellos a 360 de ancho, 202 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str ] [-> &str ] [Pendiente, Pendiente, Pendiente] (18, 36) 324×150 halo
+── Paso 2 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str '1] [-> &str ] [Puesto, Pendiente, Pendiente] (18, 36) 324×150 halo
+── Paso 3 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str '1] [-> &str '1] [Puesto, Puesto, Pendiente] (18, 36) 324×150 halo
+── Paso 4 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str '1] [-> &str '1] [Puesto, Puesto, NoToca] (18, 36) 324×150 halo
+── Paso 5 · línea 2
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str '1 sale] [-> &str '1] [Puesto, Puesto, NoToca] (18, 36) 324×150 halo
+── Paso 6 · línea 7
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×186
+   j1             firma fn primera_hora Quieta [parte: &str '1 sale] [-> &str '1] [Puesto, Puesto, NoToca] (18, 36) 324×150

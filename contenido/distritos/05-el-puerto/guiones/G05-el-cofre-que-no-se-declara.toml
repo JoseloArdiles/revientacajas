@@ -1,0 +1,78 @@
+# Guion G05-el-cofre-que-no-se-declara: la lámina de R05.62, con su mismo código: una gemela que sale de la lista
+# equivocada (C05.7). Compila. La sonda dice el orden en que se vacían las tres taquillas.
+id = "G05-el-cofre-que-no-se-declara"
+titulo = "El cofre que no se declara"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let limpia = String::from("12 cajas");
+    let mut real = limpia.clone();
+    real.push_str(" y un cofre");
+    let aduana = real.clone();
+    println!("Aduana: {aduana}");
+    println!("Banda: {real}");
+}
+'''
+resultado = { tipo = "compila", salida = "Aduana: 12 cajas y un cofre\nBanda: 12 cajas y un cofre\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let limpia = Taquilla("limpia");
+    let real = Taquilla("real");
+    let aduana = Taquilla("aduana");
+    println!("{} {} {}", limpia.0, aduana.0, real.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "limpia", tipo = "String", valor = { texto = "12 cajas" } }]
+narracion = "La lista sin nada raro, en la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "clonar", de = "limpia", a = "real", mutable = true }]
+narracion = "Una gemela para `real`, en la 09. De momento, las dos dicen lo mismo."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "real", nuevo = { texto = "12 cajas y un cofre" } }]
+narracion = "El cofre se apunta en la 09. En la 08 siguen las 12 cajas, sin más."
+
+[[paso]]
+linea = 5
+ops = [{ op = "clonar", de = "real", a = "aduana" }]
+narracion = "La lista de la aduana sale de la 09, que ya lleva el cofre. Tendría que haber salido de la 08."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "aduana" },
+    { op = "imprimir", texto = "Aduana: 12 cajas y un cofre" },
+]
+narracion = "Esta línea lee bien lo que se guardó mal."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "real" },
+    { op = "imprimir", texto = "Banda: 12 cajas y un cofre" },
+]
+narracion = "La de la banda es la que tenía que ser."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacían las tres. La de `limpia`, que era la buena, no la ha leído nadie."

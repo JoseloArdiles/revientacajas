@@ -1,0 +1,51 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-el-estante-se-muda a 768 de ancho, 140 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero maletas Vivo                     (18, 62) 325×48 halo
+   t3             taquilla 08 «» (2 casillas)                (415, 36) 92×64 halo
+   l4             llave de la 08                             (307, 72) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero maletas Vivo                     (18, 62) 325×48
+   t3             taquilla 08 «12» (2 casillas)              (415, 36) 92×64 halo
+   l4             llave de la 08                             (307, 72) 28×28
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero maletas Vivo                     (18, 62) 325×48
+   t3             taquilla 08 «1220» (2 casillas)            (415, 36) 92×64 halo
+   l4             llave de la 08                             (307, 72) 28×28
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero maletas Vivo                     (18, 62) 325×48
+   t3             taquilla 08 «» (2 casillas)                (415, 36) 92×64 halo
+   t6             taquilla 09 «12207» (4 casillas)           (515, 36) 172×64 halo
+   l4             llave de la 09                             (307, 72) 28×28
+   k-l4           Llave: (335, 86) → (601, 100)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×124
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero maletas Vivo                     (18, 62) 325×48 halo
+   t3             taquilla 08 «» (2 casillas)                (415, 36) 92×64
+   t6             taquilla 09 «12207» (4 casillas)           (515, 36) 172×64
+   l4             llave de la 09                             (307, 72) 28×28
+   k-l4           Llave: (335, 86) → (601, 100)

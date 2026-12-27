@@ -1,0 +1,19 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-la-bascula-se-bloquea a 360 de ancho, 327 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 344×172
+   b1             bandeja de main                            (8, 89) 344×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 344×172
+   b1             bandeja de main                            (8, 89) 344×136
+   c3             casillero cerrojos Vivo [1 byte · 0..=255; regla de 184 en 126, aguja en 180] (18, 115) 324×96 halo
+   bascula        báscula 250 «Marca del 0 al 255.»          (8, 241) 344×78
+── Paso 3 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 344×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 344×172
+   b1             bandeja de main                            (8, 89) 344×136
+   c3             casillero cerrojos Vivo [1 byte · 0..=255; regla de 184 en 126, aguja en 180] (18, 115) 324×96 linterna
+   bascula        báscula 250 «250 + 10 = 260 / Se bloquea: va del 0 al 255.» (8, 241) 344×78 halo

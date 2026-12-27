@@ -17,8 +17,8 @@ G12-el-tubo a 320 de ancho, 560 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
    r3             rótulo «300»                               (18, 518) 40×26 halo
    r4             rótulo «poco»                              (66, 518) 48×26 halo
-   k-r3-0         Rotulo: (294, 160) → (38, 518)
-   k-r4-1         Rotulo: (294, 216) → (90, 518)
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
 ── Paso 3 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
    zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
@@ -30,8 +30,8 @@ G12-el-tubo a 320 de ancho, 560 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
    r3             rótulo «300»                               (18, 518) 40×26
    r4             rótulo «poco»                              (66, 518) 48×26
-   k-r3-0         Rotulo: (294, 160) → (38, 518)
-   k-r4-1         Rotulo: (294, 216) → (90, 518)
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
 ── Paso 4 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
    zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
@@ -43,8 +43,8 @@ G12-el-tubo a 320 de ancho, 560 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
    r3             rótulo «300»                               (18, 518) 40×26
    r4             rótulo «poco»                              (66, 518) 48×26
-   k-r3-0         Rotulo: (294, 160) → (38, 518)
-   k-r4-1         Rotulo: (294, 216) → (90, 518)
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
 ── Paso 5 · línea 5
    aviso          tarjeta Tubo «vuelve por el tubo: Err(ParseIntError { kind: InvalidDigit })» (8, 8) 304×66 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300

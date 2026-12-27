@@ -1,0 +1,51 @@
+# Guion G00-la-puerta-esta-abajo (C00.4): se empieza por `main`, esté donde esté, y lo demás solo se hace si alguien lo pide.
+id = "G00-la-puerta-esta-abajo"
+titulo = "La puerta está abajo"
+escena = "memoria"
+codigo = '''
+fn subir() {
+    println!("Subo al tren");
+}
+
+fn main() {
+    println!("Miro el panel");
+    subir();
+    println!("Busco mi asiento");
+}
+'''
+resultado = { tipo = "compila", salida = "Miro el panel\nSubo al tren\nBusco mi asiento\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El ordenador no empieza por la línea 1. Busca la función que se llama `main`, esté donde esté, y entra por ahí: es la puerta. En el dibujo se pone su bandeja."
+
+[[paso]]
+linea = 6
+ops = [{ op = "imprimir", texto = "Miro el panel" }]
+narracion = "Ya dentro, de arriba abajo. La primera frase que sale es la de `main`, aunque en la hoja haya otra más arriba."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "subir", firma = 1 }]
+narracion = "`subir();` quiere decir: ve a `subir`, haz lo que pone y vuelve. Su bandeja se pone encima de la de `main`, que se queda esperando."
+
+[[paso]]
+linea = 2
+ops = [{ op = "imprimir", texto = "Subo al tren" }]
+narracion = "Ahora sí se lee la línea 2. No porque esté arriba, sino porque `main` lo ha pedido."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver" }]
+narracion = "La `}` cierra `subir`. Se retira su bandeja y el ordenador vuelve a `main`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "imprimir", texto = "Busco mi asiento" }]
+narracion = "Sigue justo donde lo había dejado, en la línea de después."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La `}` de `main` es también la salida: aquí termina el programa. Si nadie hubiera pedido `subir`, su frase no habría salido nunca."

@@ -1,0 +1,20 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-tubo-que-no-va-a-ninguna-parte a 768 de ancho, 178 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×124
+   b1             bandeja de main                            (8, 74) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×124
+   b1             bandeja de main                            (8, 74) 345×88
+   c3             casillero intentos SinValor                (18, 100) 325×48 halo
+── Paso 3 · línea 2
+   aviso          tarjeta Tubo «este tubo no lleva a ninguna parte» (8, 8) 752×30
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×124
+   b1             bandeja de main                            (8, 74) 345×88
+   c3             casillero intentos SinValor                (18, 100) 325×48

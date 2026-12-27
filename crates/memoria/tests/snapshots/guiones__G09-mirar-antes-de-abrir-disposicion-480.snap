@@ -22,8 +22,8 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26 halo
    r9             rótulo «linterna»                          (90, 773) 80×26 halo
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
 ── Paso 3 · línea 3
    aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa»                             (8, 46) 464×296
@@ -43,9 +43,9 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
-   k-r5-2         Rotulo: (189, 679) → (50, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
+   k-r5-f12       Rotulo: (189, 679) → (50, 773)
 ── Paso 4 · línea 4
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
    j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
@@ -67,9 +67,9 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
-   k-r5-2         Rotulo: (189, 679) → (50, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
+   k-r5-f12       Rotulo: (189, 679) → (50, 773)
 ── Paso 5 · línea 5
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
    j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
@@ -92,9 +92,9 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
-   k-r5-2         Rotulo: (189, 679) → (50, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
+   k-r5-f12       Rotulo: (189, 679) → (50, 773)
 ── Paso 6 · línea 3
    aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
@@ -116,8 +116,8 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
 ── Paso 7 · línea 7
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
    j13            selector Option<&str>: Some(&str) · ▸None  (18, 74) 444×86
@@ -139,8 +139,8 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
 ── Paso 8 · línea 3
    aviso          tarjeta Aviso «vuelta 3»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
@@ -163,9 +163,9 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
-   k-r9-2         Rotulo: (189, 679) → (130, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
+   k-r9-f22       Rotulo: (189, 679) → (130, 773)
 ── Paso 9 · línea 5
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
    j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
@@ -188,6 +188,6 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
    r9             rótulo «linterna»                          (90, 773) 80×26
-   k-r5-0         Rotulo: (199, 491) → (50, 773)
-   k-r9-1         Rotulo: (199, 569) → (130, 773)
-   k-r9-2         Rotulo: (189, 679) → (130, 773)
+   k-r5-f4        Rotulo: (199, 491) → (50, 773)
+   k-r9-f8        Rotulo: (199, 569) → (130, 773)
+   k-r9-f22       Rotulo: (189, 679) → (130, 773)

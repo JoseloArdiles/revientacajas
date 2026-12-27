@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-de-quien-es-el-resultado a 360 de ancho, 236 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn mas_largo Quieta [a: &str ] [b: &str ] [-> &str ] [Pendiente, Pendiente, Pendiente] (18, 36) 324×184 halo
+── Paso 2 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn mas_largo Quieta [a: &str '1] [b: &str '2] [-> &str ] [Puesto, Pendiente, Pendiente] (18, 36) 324×184 halo
+── Paso 3 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn mas_largo Quieta [a: &str '1] [b: &str '2] [-> &str ] [Puesto, NoToca, Pendiente] (18, 36) 324×184 halo
+── Paso 4 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn mas_largo Mal [a: &str '1] [b: &str '2] [-> &str ] [Puesto, NoToca, NoToca] (18, 36) 324×184 halo ✕

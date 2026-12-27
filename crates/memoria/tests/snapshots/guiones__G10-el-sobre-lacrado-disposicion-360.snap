@@ -1,0 +1,67 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G10-el-sobre-lacrado a 360 de ancho, 304 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×72
+   j1             Modulo banda Quieta                        (26, 36) 316×30 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×108
+   j1             Modulo banda Quieta                        (26, 36) 316×66
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×30 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×144
+   j1             Modulo banda Quieta                        (26, 36) 316×102
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×66
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30 halo
+── Paso 4 · línea 4
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×180
+   j1             Modulo banda Quieta                        (26, 36) 316×138
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×102
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Quieta                        (58, 132) 272×30 halo
+── Paso 5 · línea 8
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×216
+   j1             Modulo banda Quieta                        (26, 36) 316×174
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×138
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Quieta                        (58, 132) 272×30
+   j5             Funcion pub nuevo() Quieta                 (58, 168) 272×30 halo
+── Paso 6 · línea 15
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×252
+   j1             Modulo banda Quieta                        (26, 36) 316×210
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×174
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Quieta                        (58, 132) 272×30
+   j5             Funcion pub nuevo() Quieta                 (58, 168) 272×30
+   j6             Funcion pub dinero() Quieta                (58, 204) 272×30 halo
+── Paso 7 · línea 21
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×288
+   j1             Modulo banda Quieta                        (26, 36) 316×210
+   j2             Formulario pub Ladron Quieta               (42, 66) 294×174
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Quieta                        (58, 132) 272×30
+   j5             Funcion pub nuevo() Quieta                 (58, 168) 272×30
+   j6             Funcion pub dinero() Quieta                (58, 204) 272×30
+   j7             Funcion main Quieta                        (26, 252) 316×30 halo
+── Paso 8 · línea 22
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×288
+   j1             Modulo banda Activa                        (26, 36) 316×210
+   j2             Formulario pub Ladron Activa               (42, 66) 294×174
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Quieta                        (58, 132) 272×30
+   j5             Funcion pub nuevo() Activa                 (58, 168) 272×30 halo
+   j6             Funcion pub dinero() Quieta                (58, 204) 272×30
+   j7             Funcion main Activa                        (26, 252) 316×30
+   camino         camino 26,259 10,259 10,43 26,43 26,43 26,73 42,73 42,73 42,175 58,175 → (8, 8) 344×288
+── Paso 9 · línea 23
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 344×288
+   j1             Modulo banda Activa                        (26, 36) 316×210
+   j2             Formulario pub Ladron Activa               (42, 66) 294×174
+   j3             Campo pub apodo Quieta                     (58, 96) 272×30
+   j4             Campo dinero Mal                           (58, 132) 272×30 ✕
+   j5             Funcion pub nuevo() Quieta                 (58, 168) 272×30
+   j6             Funcion pub dinero() Quieta                (58, 204) 272×30
+   j7             Funcion main Activa                        (26, 252) 316×30
+   camino         camino 26,259 10,259 10,43 26,43 26,43 26,73 42,73 42,73 42,139 58,139 ✕ (8, 8) 344×288

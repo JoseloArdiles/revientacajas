@@ -143,6 +143,8 @@ test tests::siempre_sobra_una ... ok
 
 Si las pruebas no compilan, no se pasa ninguna.
 
+:::visual G15-la-habitacion-de-al-lado
+
 :::pregunta R15.18
 
 :::pantalla Comparar fichas
@@ -176,6 +178,8 @@ Los números, los `bool` y los `String` ya traen las dos.
 :::dialogo reme
 «Entonces te basta con `PartialEq`. Pero si sale roja, no verás en qué no coinciden.»
 :::
+
+:::visual G15-campo-a-campo
 
 :::pantalla Ensayar la alarma
 

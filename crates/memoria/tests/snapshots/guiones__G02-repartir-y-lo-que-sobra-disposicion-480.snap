@@ -1,0 +1,46 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-repartir-y-lo-que-sobra a 480 de ancho, 604 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×136
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×240
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96 halo
+   c4             casillero cada Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 166) 444×96 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×344
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96 halo
+   c4             casillero cada Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 166) 444×96
+   c5             casillero sobran Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 270) 444×96 halo
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×448
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96
+   c4             casillero cada Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 166) 444×96
+   c5             casillero sobran Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 270) 444×96
+   c6             casillero harina Vivo [8 bytes]            (18, 374) 444×96 halo
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×552
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96
+   c4             casillero cada Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 166) 444×96
+   c5             casillero sobran Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 270) 444×96
+   c6             casillero harina Vivo [8 bytes]            (18, 374) 444×96 halo
+   c7             casillero saco Vivo [8 bytes]              (18, 478) 444×96 halo
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×588
+   b1             bandeja de main                            (8, 36) 464×552
+   c3             casillero naranjas Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 62) 444×96
+   c4             casillero cada Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 166) 444×96 halo
+   c5             casillero sobran Vivo [4 bytes · -2147483648..=2147483647; regla de 278 en 152, aguja en 139] (18, 270) 444×96 halo
+   c6             casillero harina Vivo [8 bytes]            (18, 374) 444×96
+   c7             casillero saco Vivo [8 bytes]              (18, 478) 444×96 halo

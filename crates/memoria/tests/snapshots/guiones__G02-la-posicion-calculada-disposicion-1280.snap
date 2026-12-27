@@ -1,0 +1,33 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-la-posicion-calculada a 1280 de ancho, 387 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 1264×318
+   b1             bandeja de main                            (8, 89) 1264×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 1264×318
+   b1             bandeja de main                            (8, 89) 1264×178
+   c6             casillero codigo Vivo [12 bytes]           (18, 115) 1244×138 halo
+   f3             casilla [0]: 4                             (28, 171) 52×48
+   f4             casilla [1]: 0                             (86, 171) 52×48
+   f5             casilla [2]: 9                             (144, 171) 52×48
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 1264×318
+   b1             bandeja de main                            (8, 89) 1264×282
+   c6             casillero codigo Vivo [12 bytes]           (18, 115) 1244×138 halo
+   f3             casilla [0]: 4                             (28, 171) 52×48
+   f4             casilla [1]: 0                             (86, 171) 52×48
+   f5             casilla [2]: 9                             (144, 171) 52×48
+   c7             casillero posicion Vivo [8 bytes · 0..=18446744073709551615; regla de 950 en 280, aguja en 0] (18, 261) 1244×96 halo
+── Paso 4 · línea 4
+   linterna       tarjeta Linterna «Pánico en la línea 4»    (8, 8) 1264×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 1264×318
+   b1             bandeja de main                            (8, 89) 1264×282
+   c6             casillero codigo Vivo [12 bytes]           (18, 115) 1244×138
+   f3             casilla [0]: 4                             (28, 171) 52×48
+   f4             casilla [1]: 0                             (86, 171) 52×48
+   f5             casilla [2]: 9                             (144, 171) 52×48
+   hueco          casilla [3]: no existe                     (202, 171) 88×48 halo linterna
+   c7             casillero posicion Vivo [8 bytes · 0..=18446744073709551615; regla de 950 en 280, aguja en 0] (18, 261) 1244×96 halo

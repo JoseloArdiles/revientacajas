@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-el-disparador a 1280 de ancho, 228 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×212
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×212
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×212
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×212
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero alarmas Vivo                     (18, 62) 561×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×212
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×212
+   b1             bandeja de main                            (8, 36) 581×176
+   c3             casillero alarmas Vivo                     (18, 62) 561×48
+   c6             casillero disparar Vivo                    (18, 118) 561×80 halo
+   f4             campo alarmas None                         (26, 166) 545×26
+   p5             pase Obra                                  (547, 169) 20×20 halo
+   k-p5           Obra: (567, 179) → (579, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×212
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×212
+   b1             bandeja de main                            (8, 36) 581×176
+   c3             casillero alarmas Vivo                     (18, 62) 561×48
+   c6             casillero disparar Vivo                    (18, 118) 561×80 halo ✕
+   f4             campo alarmas None                         (26, 166) 545×26
+   p5             pase Obra                                  (547, 169) 20×20
+   k-p5           Obra: (567, 179) → (579, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×212
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×212
+   b1             bandeja de main                            (8, 36) 581×176
+   c3             casillero alarmas Vivo                     (18, 62) 561×48
+   c6             casillero disparar Vivo                    (18, 118) 561×80 halo
+   f4             campo alarmas None                         (26, 166) 545×26
+   p5             pase Obra                                  (547, 169) 20×20
+   k-p5           Obra: (567, 179) → (579, 86)

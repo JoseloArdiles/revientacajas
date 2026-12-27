@@ -1,0 +1,114 @@
+# Guion G06-la-lupa-del-pedido: la lámina de R06.55, con su mismo código. Compila, pero la lupa se apunta en una copia que no guarda
+# nadie (C06.2, C05.7). La copia no tiene nombre en el programa, y el motor solo dibuja variables: por eso se le da a `hoja`.
+id = "G06-la-lupa-del-pedido"
+titulo = "La lupa del pedido"
+escena = "memoria"
+simplificado = "La copia de la línea 7 no tiene nombre en el programa. Aquí la guarda `hoja`, que en realidad solo tiene un pase hasta ella."
+codigo = '''
+fn anadir(hoja: &mut String, cosa: &str) {
+    hoja.push_str(", ");
+    hoja.push_str(cosa);
+}
+
+fn preparar(pedido: &mut String) {
+    anadir(&mut pedido.clone(), "lupa");
+    anadir(pedido, "lacre");
+}
+
+fn main() {
+    let mut pedido = String::from("mapa");
+    preparar(&mut pedido);
+    println!("{pedido}");
+}
+'''
+resultado = { tipo = "compila", salida = "mapa, lacre\n" }
+
+[[paso]]
+linea = 11
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 12
+ops = [{ op = "declarar", variable = "pedido", tipo = "String", mutable = true, valor = { texto = "mapa" } }]
+narracion = "El pedido, en la taquilla 08. La llave la tiene `main`."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "preparar", firma = 6, argumentos = [
+        { parametro = "pedido", tipo = "&mut String", valor = { pase = { de = "pedido", tipo = "obra" } } },
+    ] },
+]
+narracion = "`preparar` recibe un pase de obra. Con él se puede escribir en la 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "anadir", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "String", mutable = true, valor = { clonar = "pedido" } },
+        { parametro = "cosa", tipo = "&str", valor = { literal = "lupa" } },
+    ] },
+]
+narracion = "`.clone()` encarga una taquilla gemela, y a `anadir` se le da un pase a la gemela. Hay dos textos iguales."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "hoja", nuevo = { texto = "mapa, " } }]
+narracion = "Se escribe la coma, pero mira en cuál de las dos taquillas."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "cosa" },
+    { op = "modificar", variable = "hoja", nuevo = { texto = "mapa, lupa" } },
+]
+narracion = "La lupa también va a la gemela. En la 08 sigue poniendo `mapa`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Nadie ha guardado la copia: se vacía, con la lupa dentro."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "anadir", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "&mut String", valor = { pase = { de = "*pedido", tipo = "obra" } } },
+        { parametro = "cosa", tipo = "&str", valor = { literal = "lacre" } },
+    ] },
+]
+narracion = "Esta vez se da `pedido`, que ya es un pase de obra. La flecha lleva hasta la 08."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "hoja", nuevo = { texto = "mapa, " } }]
+narracion = "La coma cae en el pedido de verdad."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "cosa" },
+    { op = "modificar", variable = "hoja", nuevo = { texto = "mapa, lacre" } },
+]
+narracion = "Y el lacre, detrás."
+
+[[paso]]
+linea = 4
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el pase. Lo escrito se queda, porque está en la taquilla de `main`."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `preparar`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "usar", variable = "pedido" }, { op = "imprimir", texto = "mapa, lacre" }]
+narracion = "Falta la lupa. Dando `pedido` también en la línea 7, habría llegado."
+
+[[paso]]
+linea = 15
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la 08."

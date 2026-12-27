@@ -4,32 +4,32 @@ expression: texto
 ---
 G10-el-sobre-lacrado a 480 de ancho, 304 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×72
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×72
    j1             Modulo banda Quieta                        (26, 36) 436×30 halo
 ── Paso 2 · línea 2
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×108
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×108
    j1             Modulo banda Quieta                        (26, 36) 436×66
    j2             Formulario pub Ladron Quieta               (42, 66) 414×30 halo
 ── Paso 3 · línea 3
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×144
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×144
    j1             Modulo banda Quieta                        (26, 36) 436×102
    j2             Formulario pub Ladron Quieta               (42, 66) 414×66
    j3             Campo pub apodo Quieta                     (58, 96) 392×30 halo
 ── Paso 4 · línea 4
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×180
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×180
    j1             Modulo banda Quieta                        (26, 36) 436×138
    j2             Formulario pub Ladron Quieta               (42, 66) 414×102
    j3             Campo pub apodo Quieta                     (58, 96) 392×30
    j4             Campo dinero Quieta                        (58, 132) 392×30 halo
 ── Paso 5 · línea 8
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×216
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×216
    j1             Modulo banda Quieta                        (26, 36) 436×174
    j2             Formulario pub Ladron Quieta               (42, 66) 414×138
    j3             Campo pub apodo Quieta                     (58, 96) 392×30
    j4             Campo dinero Quieta                        (58, 132) 392×30
    j5             Funcion pub nuevo() Quieta                 (58, 168) 392×30 halo
 ── Paso 6 · línea 15
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×252
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×252
    j1             Modulo banda Quieta                        (26, 36) 436×210
    j2             Formulario pub Ladron Quieta               (42, 66) 414×174
    j3             Campo pub apodo Quieta                     (58, 96) 392×30
@@ -37,7 +37,7 @@ G10-el-sobre-lacrado a 480 de ancho, 304 de alto
    j5             Funcion pub nuevo() Quieta                 (58, 168) 392×30
    j6             Funcion pub dinero() Quieta                (58, 204) 392×30 halo
 ── Paso 7 · línea 21
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×288
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×288
    j1             Modulo banda Quieta                        (26, 36) 436×210
    j2             Formulario pub Ladron Quieta               (42, 66) 414×174
    j3             Campo pub apodo Quieta                     (58, 96) 392×30
@@ -46,7 +46,7 @@ G10-el-sobre-lacrado a 480 de ancho, 304 de alto
    j6             Funcion pub dinero() Quieta                (58, 204) 392×30
    j7             Funcion main Quieta                        (26, 252) 436×30 halo
 ── Paso 8 · línea 22
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×288
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×288
    j1             Modulo banda Activa                        (26, 36) 436×210
    j2             Formulario pub Ladron Activa               (42, 66) 414×174
    j3             Campo pub apodo Quieta                     (58, 96) 392×30
@@ -56,7 +56,7 @@ G10-el-sobre-lacrado a 480 de ancho, 304 de alto
    j7             Funcion main Activa                        (26, 252) 436×30
    camino         camino 26,259 10,259 10,43 26,43 26,43 26,73 42,73 42,73 42,175 58,175 → (8, 8) 464×288
 ── Paso 9 · línea 23
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 464×288
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×288
    j1             Modulo banda Activa                        (26, 36) 436×210
    j2             Formulario pub Ladron Activa               (42, 66) 414×174
    j3             Campo pub apodo Quieta                     (58, 96) 392×30

@@ -178,7 +178,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 464×62
    r14            rótulo «botín»                             (18, 384) 56×26 halo
    l4             llave de la 08                             (175, 168) 28×28
-   k-r14-0        Rotulo: (203, 86) → (46, 384)
+   k-r14-c17      Rotulo: (203, 86) → (46, 384)
    k-l4           Llave: (203, 182) → (259, 69)
 ── Paso 13 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -192,7 +192,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 464×62
    r14            rótulo «botín»                             (18, 384) 56×26
    l4             llave de la 08                             (175, 224) 28×28
-   k-r14-0        Rotulo: (203, 86) → (46, 384)
+   k-r14-c17      Rotulo: (203, 86) → (46, 384)
    k-l4           Llave: (203, 238) → (259, 69)
 ── Paso 14 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -206,7 +206,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 464×62
    r14            rótulo «botín»                             (18, 384) 56×26
    l4             llave de la 08                             (175, 224) 28×28
-   k-r14-0        Rotulo: (203, 86) → (46, 384)
+   k-r14-c17      Rotulo: (203, 86) → (46, 384)
    k-l4           Llave: (203, 238) → (259, 69)
 ── Paso 15 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -220,7 +220,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 356) 464×62
    r14            rótulo «botín»                             (18, 384) 56×26
    l4             llave de la 08                             (175, 224) 28×28
-   k-r14-0        Rotulo: (203, 86) → (46, 384)
+   k-r14-c17      Rotulo: (203, 86) → (46, 384)
    k-l4           Llave: (203, 238) → (259, 69)
 ── Paso 16 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -254,7 +254,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    r14            rótulo «botín»                             (18, 384) 56×26
    r19            rótulo «»                                  (82, 384) 40×26 halo
    l4             llave de la 08                             (175, 168) 28×28
-   k-r19-0        Rotulo: (203, 86) → (102, 384)
+   k-r19-c22      Rotulo: (203, 86) → (102, 384)
    k-l4           Llave: (203, 182) → (259, 69)
 ── Paso 19 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -269,7 +269,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    r14            rótulo «botín»                             (18, 384) 56×26
    r19            rótulo «»                                  (82, 384) 40×26
    l4             llave de la 08                             (175, 224) 28×28
-   k-r19-0        Rotulo: (203, 86) → (102, 384)
+   k-r19-c22      Rotulo: (203, 86) → (102, 384)
    k-l4           Llave: (203, 238) → (259, 69)
 ── Paso 20 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
@@ -284,7 +284,7 @@ G07-tres-cintas a 480 de ancho, 426 de alto
    r14            rótulo «botín»                             (18, 384) 56×26
    r19            rótulo «»                                  (82, 384) 40×26
    l4             llave de la 08                             (175, 224) 28×28
-   k-r19-0        Rotulo: (203, 86) → (102, 384)
+   k-r19-c22      Rotulo: (203, 86) → (102, 384)
    k-l4           Llave: (203, 238) → (259, 69)
 ── Paso 21 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332

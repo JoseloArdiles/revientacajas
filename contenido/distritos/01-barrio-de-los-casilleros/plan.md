@@ -100,6 +100,8 @@ Hay 40 casilleros
 
 Una [[constante]] se escribe en mayúsculas, puede ir fuera de `main` y lleva siempre su [[tipo]] escrito. `u32` es un número entero sin signo: 0, 1, 2... Los tipos se ven despacio en la próxima parada.
 
+:::visual G01-grabado-en-la-placa
+
 :::pantalla El plan de esta noche
 
 :::dialogo jefe

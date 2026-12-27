@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-el-examen a 768 de ancho, 236 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [sueldo Pide] (18, 36) 732×80 halo
+── Paso 2 · línea 8
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [sueldo Pide] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [nombre Hecha] [sueldo Hecha] (18, 124) 362×96 halo
+── Paso 3 · línea 19
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [sueldo Pide] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [»nombre Hecha] [»sueldo Hecha] (18, 124) 362×96 halo

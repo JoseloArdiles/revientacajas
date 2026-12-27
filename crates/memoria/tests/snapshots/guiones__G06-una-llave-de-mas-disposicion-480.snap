@@ -75,7 +75,7 @@ G06-una-llave-de-mas a 480 de ancho, 482 de alto
    l4             llave de la 08                             (175, 72) 28×28 halo
    p6             pase Visita caducado                       (175, 280) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-r9-1         Rotulo: (203, 142) → (42, 440)
+   k-r9-c13       Rotulo: (203, 142) → (42, 440)
 ── Paso 8 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -92,7 +92,7 @@ G06-una-llave-de-mas a 480 de ancho, 482 de alto
    l4             llave de la 08                             (175, 72) 28×28
    p6             pase Visita caducado                       (175, 280) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-r9-1         Rotulo: (203, 142) → (42, 440)
+   k-r9-c13       Rotulo: (203, 142) → (42, 440)
 ── Paso 9 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -109,7 +109,7 @@ G06-una-llave-de-mas a 480 de ancho, 482 de alto
    l4             llave de la 08                             (175, 72) 28×28
    p6             pase Visita caducado                       (175, 280) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-r9-1         Rotulo: (203, 142) → (42, 440)
+   k-r9-c13       Rotulo: (203, 142) → (42, 440)
 ── Paso 10 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -126,7 +126,7 @@ G06-una-llave-de-mas a 480 de ancho, 482 de alto
    l4             llave de la 08                             (175, 72) 28×28
    p6             pase Visita caducado                       (175, 280) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-r9-1         Rotulo: (203, 142) → (42, 440)
+   k-r9-c13       Rotulo: (203, 142) → (42, 440)
 ── Paso 11 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388

@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `banco` es privado. `banco::abrir` es para el público (`pub`). `banco::dientes` es privado.
+── Paso 2 · línea 12
+   Línea 12: `banco::cada_giro_mueve_cuatro` es privado. El camino `dientes` está abierto hasta el final.
+── Paso 3 · línea 16
+   Línea 16: `con_tres_giros_se_abre` es privado. En adelante, `abrir` es `banco::abrir`.
+── Paso 4 · línea 20
+   Línea 20: El camino `abrir` está abierto hasta el final.

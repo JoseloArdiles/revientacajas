@@ -1,0 +1,55 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-el-mas-que-se-come-el-apodo a 360 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero nombre Vivo                      (18, 62) 138×48 halo
+   t3             taquilla 08 «Gato» (4 casillas)            (194, 36) 76×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero nombre Vivo                      (18, 62) 138×48
+   c8             casillero apodo Vivo                       (18, 118) 138×48 halo
+   t3             taquilla 08 «Gato» (4 casillas)            (194, 36) 76×64
+   t6             taquilla 09 «El » (3 casillas)             (194, 108) 76×64 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 141)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero nombre Vivo                      (18, 62) 138×48 halo
+   c8             casillero apodo Movido { linea: 4 }        (18, 118) 138×48 halo
+   c9             casillero completo Vivo                    (18, 174) 138×48 halo
+   t3             taquilla 08 «Gato» (4 casillas)            (194, 36) 76×64
+   t6             taquilla 09 «El Gato» (7 casillas)         (194, 108) 124×64 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 184) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 198) → (194, 141)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero nombre Vivo                      (18, 62) 138×48
+   c8             casillero apodo Movido { linea: 4 }        (18, 118) 138×48 halo ✕
+   c9             casillero completo Vivo                    (18, 174) 138×48 halo realce
+   t3             taquilla 08 «Gato» (4 casillas)            (194, 36) 76×64
+   t6             taquilla 09 «El Gato» (7 casillas)         (194, 108) 124×64
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 198) → (194, 141)

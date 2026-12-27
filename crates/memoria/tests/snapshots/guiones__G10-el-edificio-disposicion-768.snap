@@ -1,0 +1,62 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G10-el-edificio a 768 de ancho, 304 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×108
+   j1             Modulo padron Quieta                       (26, 36) 724×66 halo
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30 halo
+── Paso 2 · línea 6
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×180
+   j1             Modulo padron Quieta                       (26, 36) 724×138
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30
+   j3             Modulo pub altas Quieta                    (42, 102) 702×66 halo
+   j4             Funcion pub turno Quieta                   (58, 132) 680×30 halo
+── Paso 3 · línea 13
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×252
+   j1             Modulo padron Quieta                       (26, 36) 724×138
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30
+   j3             Modulo pub altas Quieta                    (42, 102) 702×66
+   j4             Funcion pub turno Quieta                   (58, 132) 680×30
+   j5             Modulo multas Quieta                       (26, 180) 724×66 halo
+   j6             Funcion pub turno Quieta                   (42, 210) 702×30 halo
+── Paso 4 · línea 19
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×288
+   j1             Modulo padron Quieta                       (26, 36) 724×138
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30
+   j3             Modulo pub altas Quieta                    (42, 102) 702×66
+   j4             Funcion pub turno Quieta                   (58, 132) 680×30
+   j5             Modulo multas Quieta                       (26, 180) 724×66
+   j6             Funcion pub turno Quieta                   (42, 210) 702×30
+   j7             Funcion main Quieta                        (26, 252) 724×30 halo
+── Paso 5 · línea 20
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×288
+   j1             Modulo padron Activa                       (26, 36) 724×138
+   j2             Funcion pub turno Activa                   (42, 66) 702×30 halo
+   j3             Modulo pub altas Quieta                    (42, 102) 702×66
+   j4             Funcion pub turno Quieta                   (58, 132) 680×30
+   j5             Modulo multas Quieta                       (26, 180) 724×66
+   j6             Funcion pub turno Quieta                   (42, 210) 702×30
+   j7             Funcion main Activa                        (26, 252) 724×30
+   camino         camino 26,259 10,259 10,43 26,43 26,43 26,73 42,73 → (8, 8) 752×288
+── Paso 6 · línea 21
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×288
+   j1             Modulo padron Activa                       (26, 36) 724×138
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30
+   j3             Modulo pub altas Activa                    (42, 102) 702×66
+   j4             Funcion pub turno Activa                   (58, 132) 680×30 halo
+   j5             Modulo multas Quieta                       (26, 180) 724×66
+   j6             Funcion pub turno Quieta                   (42, 210) 702×30
+   j7             Funcion main Activa                        (26, 252) 724×30
+   camino         camino 26,259 10,259 10,43 26,43 26,43 26,109 42,109 42,109 42,139 58,139 → (8, 8) 752×288
+── Paso 7 · línea 22
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 752×288
+   j1             Modulo padron Quieta                       (26, 36) 724×138
+   j2             Funcion pub turno Quieta                   (42, 66) 702×30
+   j3             Modulo pub altas Quieta                    (42, 102) 702×66
+   j4             Funcion pub turno Quieta                   (58, 132) 680×30
+   j5             Modulo multas Activa                       (26, 180) 724×66
+   j6             Funcion pub turno Activa                   (42, 210) 702×30 halo
+   j7             Funcion main Activa                        (26, 252) 724×30
+   camino         camino 26,259 10,259 10,187 26,187 26,187 26,217 42,217 → (8, 8) 752×288

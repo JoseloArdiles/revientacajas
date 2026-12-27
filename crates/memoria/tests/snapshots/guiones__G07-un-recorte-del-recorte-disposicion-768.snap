@@ -1,0 +1,65 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-un-recorte-del-recorte a 768 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero aviso Vivo                       (18, 62) 325×48 halo
+   t3             taquilla 08 «clave brisa» (11 casillas)    (415, 36) 188×64 halo
+   l4             llave de la 08                             (307, 72) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×144
+   c5             casillero aviso Vivo                       (18, 62) 325×48
+   c7             casillero clave Vivo                       (18, 118) 325×48 halo
+   t3             taquilla 08 «clave brisa» (11 casillas)    (415, 36) 188×64
+   v0-p6          ventanilla Visita                          (515, 56) 84×26
+   l4             llave de la 08                             (307, 72) 28×28
+   p6             pase Visita                                (307, 128) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-p6           Visita: (335, 142) → (557, 82)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c5             casillero aviso Vivo                       (18, 62) 325×48
+   c7             casillero clave Vivo                       (18, 118) 325×48
+   c9             casillero centro Vivo                      (18, 174) 325×48 halo
+   t3             taquilla 08 «clave brisa» (11 casillas)    (415, 36) 188×64
+   v0-p6          ventanilla Visita                          (515, 56) 84×26
+   v0-p8          ventanilla Visita                          (531, 56) 52×26
+   l4             llave de la 08                             (307, 72) 28×28
+   p6             pase Visita                                (307, 128) 28×28
+   p8             pase Visita                                (307, 184) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-p6           Visita: (335, 142) → (557, 82)
+   k-p8           Visita: (335, 198) → (557, 82)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c5             casillero aviso Vivo                       (18, 62) 325×48
+   c7             casillero clave Vivo                       (18, 118) 325×48 halo
+   c9             casillero centro Vivo                      (18, 174) 325×48 halo
+   t3             taquilla 08 «clave brisa» (11 casillas)    (415, 36) 188×64
+   v0-p6          ventanilla Visita                          (515, 56) 84×26
+   v0-p8          ventanilla Visita                          (531, 56) 52×26
+   l4             llave de la 08                             (307, 72) 28×28
+   p6             pase Visita                                (307, 128) 28×28
+   p8             pase Visita                                (307, 184) 28×28
+   k-l4           Llave: (335, 86) → (415, 69)
+   k-p6           Visita: (335, 142) → (557, 82)
+   k-p8           Visita: (335, 198) → (557, 82)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   t3             taquilla 08 «» (11 casillas)               (415, 36) 188×64 halo

@@ -1,0 +1,217 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-tres-letreros-y-un-marco a 320 de ancho, 574 de alto
+── Paso 1 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero aviso Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (172, 424)
+── Paso 3 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b8             bandeja de cartel                          (8, 36) 304×144 halo
+   c10            casillero titulo Vivo                      (18, 62) 284×48 halo
+   c11            casillero nota Vivo                        (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero aviso Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26 halo
+   p7             pase Visita                                (266, 128) 28×28 halo
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r6-c10       Rotulo: (294, 86) → (54, 532)
+   k-p7           Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (172, 424)
+── Paso 4 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b12            bandeja de marco                           (8, 36) 304×88 halo
+   c14            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   p7             pase Visita                                (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-r6-c14       Rotulo: (294, 86) → (54, 532)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-p7           Visita: (294, 238) → (302, 334)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b12            bandeja de marco                           (8, 36) 304×88
+   c14            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   p7             pase Visita                                (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-r6-c14       Rotulo: (294, 86) → (54, 532)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-p7           Visita: (294, 238) → (302, 334)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b8             bandeja de cartel                          (8, 36) 304×144
+   c10            casillero titulo Vivo                      (18, 62) 284×48
+   c11            casillero nota Vivo                        (18, 118) 284×48
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero aviso Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   p7             pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r6-c10       Rotulo: (294, 86) → (54, 532)
+   k-p7           Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (172, 424)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b16            bandeja de marco                           (8, 36) 304×88 halo
+   c18            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   v0-p15         ventanilla Visita                          (12, 444) 180×26
+   p15            pase Visita                                (266, 72) 28×28 halo
+   p7             pase Visita                                (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-p15          Visita: (294, 86) → (102, 470)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-p7           Visita: (294, 238) → (302, 334)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 8 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b16            bandeja de marco                           (8, 36) 304×88
+   c18            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   v0-p15         ventanilla Visita                          (12, 444) 180×26
+   p15            pase Visita                                (266, 72) 28×28
+   p7             pase Visita                                (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-p15          Visita: (294, 86) → (102, 470)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-p7           Visita: (294, 238) → (302, 334)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b8             bandeja de cartel                          (8, 36) 304×144
+   c10            casillero titulo Vivo                      (18, 62) 284×48
+   c11            casillero nota Vivo                        (18, 118) 284×48
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero aviso Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   p7             pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r6-c10       Rotulo: (294, 86) → (54, 532)
+   k-p7           Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (172, 424)
+── Paso 10 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b20            bandeja de marco                           (8, 36) 304×88 halo
+   c22            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   v0-p19         ventanilla Visita                          (12, 444) 84×26
+   p19            pase Visita                                (266, 72) 28×28 halo
+   p7             pase Visita                                (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-p19          Visita: (294, 86) → (54, 470)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-p7           Visita: (294, 238) → (302, 334)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 11 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b20            bandeja de marco                           (8, 36) 304×88
+   c22            casillero texto Vivo                       (18, 62) 284×48 halo
+   b8             bandeja de cartel                          (8, 132) 304×144
+   c10            casillero titulo Vivo                      (18, 158) 284×48
+   c11            casillero nota Vivo                        (18, 214) 284×48
+   b1             bandeja de main                            (8, 284) 304×88
+   c5             casillero aviso Vivo                       (18, 310) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   v0-p19         ventanilla Visita                          (12, 444) 84×26
+   p19            pase Visita                                (266, 72) 28×28
+   p7             pase Visita caducado                       (266, 224) 28×28
+   l4             llave de la 08                             (266, 320) 28×28
+   k-p19          Visita: (294, 86) → (54, 470)
+   k-r6-c10       Rotulo: (294, 182) → (54, 532)
+   k-l4           Llave: (280, 348) → (172, 424)
+── Paso 12 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b8             bandeja de cartel                          (8, 36) 304×144
+   c10            casillero titulo Vivo                      (18, 62) 284×48
+   c11            casillero nota Vivo                        (18, 118) 284×48
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero aviso Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   p7             pase Visita caducado                       (266, 128) 28×28
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r6-c10       Rotulo: (294, 86) → (54, 532)
+   k-l4           Llave: (280, 252) → (172, 424)
+── Paso 13 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cinco salas» (11 casillas)    (8, 424) 188×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (172, 424)
+── Paso 14 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×372
+   zona-consigna  zona «Consigna (montículo)»                (8, 396) 304×92
+   t3             taquilla 08 «» (11 casillas)               (8, 424) 188×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 504) 304×62
+   r6             rótulo «Visitas»                           (18, 532) 72×26

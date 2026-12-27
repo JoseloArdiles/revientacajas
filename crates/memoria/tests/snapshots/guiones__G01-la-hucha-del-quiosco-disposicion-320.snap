@@ -41,7 +41,7 @@ G01-la-hucha-del-quiosco a 320 de ancho, 478 de alto
    c7             casillero mensaje Vivo                     (18, 230) 284×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 408) 304×62
    r6             rótulo «Noche tranquila»                   (18, 436) 136×26 halo
-   k-r6-0         Rotulo: (294, 254) → (86, 436)
+   k-r6-c7        Rotulo: (294, 254) → (86, 436)
 ── Paso 7 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×76
@@ -52,7 +52,7 @@ G01-la-hucha-del-quiosco a 320 de ancho, 478 de alto
    c7             casillero mensaje Vivo                     (18, 230) 284×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 408) 304×62
    r6             rótulo «Noche tranquila»                   (18, 436) 136×26
-   k-r6-0         Rotulo: (294, 254) → (86, 436)
+   k-r6-c7        Rotulo: (294, 254) → (86, 436)
 ── Paso 8 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×76

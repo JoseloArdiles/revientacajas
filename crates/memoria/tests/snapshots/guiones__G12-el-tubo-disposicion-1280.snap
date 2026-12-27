@@ -1,0 +1,64 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-tubo a 1280 de ancho, 432 de alto
+── Paso 1 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b1             bandeja de main                            (8, 74) 581×56 halo
+── Paso 2 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b5             bandeja de pesar                           (8, 74) 581×144 halo
+   c7             casillero a Vivo                           (18, 100) 561×48 halo
+   c8             casillero b Vivo                           (18, 156) 561×48 halo
+   b1             bandeja de main                            (8, 226) 581×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 362) 1264×62
+   r3             rótulo «300»                               (18, 390) 40×26 halo
+   r4             rótulo «poco»                              (66, 390) 48×26 halo
+   k-r3-c7        Rotulo: (571, 124) → (38, 390)
+   k-r4-c8        Rotulo: (571, 180) → (90, 390)
+── Paso 3 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b5             bandeja de pesar                           (8, 74) 581×200
+   c7             casillero a Vivo                           (18, 100) 561×48 halo
+   c8             casillero b Vivo                           (18, 156) 561×48
+   c9             casillero carton Vivo                      (18, 212) 561×48 halo
+   b1             bandeja de main                            (8, 282) 581×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 362) 1264×62
+   r3             rótulo «300»                               (18, 390) 40×26
+   r4             rótulo «poco»                              (66, 390) 48×26
+   k-r3-c7        Rotulo: (571, 124) → (38, 390)
+   k-r4-c8        Rotulo: (571, 180) → (90, 390)
+── Paso 4 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b5             bandeja de pesar                           (8, 74) 581×200
+   c7             casillero a Vivo                           (18, 100) 561×48
+   c8             casillero b Vivo                           (18, 156) 561×48 halo
+   c9             casillero carton Vivo                      (18, 212) 561×48
+   b1             bandeja de main                            (8, 282) 581×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 362) 1264×62
+   r3             rótulo «300»                               (18, 390) 40×26
+   r4             rótulo «poco»                              (66, 390) 48×26
+   k-r3-c7        Rotulo: (571, 124) → (38, 390)
+   k-r4-c8        Rotulo: (571, 180) → (90, 390)
+── Paso 5 · línea 5
+   aviso          tarjeta Tubo «vuelve por el tubo: Err(ParseIntError { kind: InvalidDigit })» (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b1             bandeja de main                            (8, 74) 581×88
+   c12            casillero peso Vivo [posición 2 de 2]      (18, 100) 561×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 362) 1264×62
+   r3             rótulo «300»                               (18, 390) 40×26
+   r4             rótulo «poco»                              (66, 390) 48×26
+── Paso 6 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×300
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×300
+   b1             bandeja de main                            (8, 74) 581×88
+   c12            casillero peso Vivo [posición 2 de 2]      (18, 100) 561×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 362) 1264×62
+   r3             rótulo «300»                               (18, 390) 40×26
+   r4             rótulo «poco»                              (66, 390) 48×26

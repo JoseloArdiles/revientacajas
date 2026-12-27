@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G03-la-cuerda a 1280 de ancho, 348 de alto
+── Paso 1 · línea 1
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104 halo
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+── Paso 2 · línea 6
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b2             bandeja de main                            (8, 148) 1264×56 halo
+── Paso 3 · línea 7
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b2             bandeja de main                            (8, 148) 1264×88
+   c4             casillero antes Vivo                       (18, 174) 1244×48 halo
+── Paso 4 · línea 8
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» Some("10") (fotocopia) (18, 36) 148×66 halo
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b5             bandeja de dar_cuerda                      (8, 148) 1264×88 halo
+   c7             casillero vueltas Vivo                     (18, 174) 1244×48 halo
+   b2             bandeja de main                            (8, 244) 1264×88
+   c4             casillero antes Vivo                       (18, 270) 1244×48
+   k-c7           Viaje: (1262, 294) → (1262, 198)
+── Paso 5 · línea 2
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b5             bandeja de dar_cuerda                      (8, 148) 1264×88
+   c7             casillero vueltas Vivo                     (18, 174) 1244×48 halo
+   b2             bandeja de main                            (8, 244) 1264×88
+   c4             casillero antes Vivo                       (18, 270) 1244×48
+── Paso 6 · línea 3
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» Some("15")                 (1178, 36) 84×66 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b5             bandeja de dar_cuerda                      (8, 148) 1264×88
+   c7             casillero vueltas Vivo                     (18, 174) 1244×48 halo
+   b2             bandeja de main                            (8, 244) 1264×88
+   c4             casillero antes Vivo                       (18, 270) 1244×48
+── Paso 7 · línea 4
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» Some("15")                 (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b2             bandeja de main                            (8, 148) 1264×144
+   c4             casillero antes Vivo                       (18, 174) 1244×48
+   c8             casillero despues Vivo                     (18, 230) 1244×48 halo
+   k-c8           Viaje: (1262, 69) → (1262, 254)
+── Paso 8 · línea 9
+   o1             zona «Taller de dar_cuerda»                (8, 8) 1264×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «-> u32» None                       (1178, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×220
+   b2             bandeja de main                            (8, 148) 1264×144
+   c4             casillero antes Vivo                       (18, 174) 1244×48 halo
+   c8             casillero despues Vivo                     (18, 230) 1244×48 halo

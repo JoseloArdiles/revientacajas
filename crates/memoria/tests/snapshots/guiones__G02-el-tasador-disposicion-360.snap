@@ -1,0 +1,88 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-el-tasador a 360 de ancho, 480 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×146
+   c5             casillero oro Vivo                         (18, 62) 138×106 halo
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×202
+   c5             casillero oro Vivo                         (18, 62) 138×106 halo
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×316
+   c5             casillero oro Vivo                         (18, 62) 138×106
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48
+   c9             casillero cajas Vivo                       (18, 232) 138×106 halo
+   f7             campo 0 Some("250")                        (26, 280) 122×26
+   f8             campo 1 Some("6")                          (26, 306) 122×26
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×372
+   c5             casillero oro Vivo                         (18, 62) 138×106
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48
+   c9             casillero cajas Vivo                       (18, 232) 138×106 halo
+   f7             campo 0 Some("250")                        (26, 280) 122×26
+   f8             campo 1 Some("6")                          (26, 306) 122×26
+   c10            casillero cerrojos Vivo                    (18, 346) 138×48 halo
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×372
+   c5             casillero oro Vivo                         (18, 62) 138×106
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48
+   c9             casillero cajas Vivo                       (18, 232) 138×106 halo
+   f7             campo 0 Some("250")                        (26, 280) 122×26
+   f8             campo 1 Some("6")                          (26, 306) 122×26
+   c10            casillero cerrojos Vivo                    (18, 346) 138×48 halo
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×428
+   c5             casillero oro Vivo                         (18, 62) 138×106
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48
+   c9             casillero cajas Vivo                       (18, 232) 138×106
+   f7             campo 0 Some("250")                        (26, 280) 122×26
+   f8             campo 1 Some("6")                          (26, 306) 122×26
+   c10            casillero cerrojos Vivo                    (18, 346) 138×48
+   c11            casillero inicial Vivo                     (18, 402) 138×48 halo
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464
+   b1             bandeja de main                            (8, 36) 158×428
+   c5             casillero oro Vivo                         (18, 62) 138×106
+   f3             campo 0 Some("12.0")                       (26, 110) 122×26
+   f4             campo 1 Some("55.5")                       (26, 136) 122×26
+   c6             casillero valor Vivo                       (18, 176) 138×48 halo
+   c9             casillero cajas Vivo                       (18, 232) 138×106
+   f7             campo 0 Some("250")                        (26, 280) 122×26
+   f8             campo 1 Some("6")                          (26, 306) 122×26
+   c10            casillero cerrojos Vivo                    (18, 346) 138×48 halo
+   c11            casillero inicial Vivo                     (18, 402) 138×48 halo
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×464
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×464

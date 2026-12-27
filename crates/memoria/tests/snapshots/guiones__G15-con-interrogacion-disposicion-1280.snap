@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-con-interrogacion a 1280 de ancho, 135 de alto
+── Paso 1 · línea 9
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 1264×119
+   j1             tarjeta Ensayo «una_cifra_escrita_bien»    (18, 36) 1244×30 halo
+   j2             tarjeta Ensayo «una_letra_en_la_clave»     (18, 74) 1244×30 halo
+── Paso 2 · línea 10
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 1264×119
+   j1             tarjeta Ensayo «una_cifra_escrita_bien»    (18, 36) 1244×30 halo
+   j2             tarjeta Ensayo «una_letra_en_la_clave»     (18, 74) 1244×30
+── Paso 3 · línea 16
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 1264×119
+   j1             tarjeta Ensayo «una_cifra_escrita_bien»    (18, 36) 1244×30
+   j2             tarjeta Ensayo «una_letra_en_la_clave»     (18, 74) 1244×45 halo

@@ -1,0 +1,45 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `tren` ([i32; 3]) guarda [20, 8, 35] en la bandeja.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+── Paso 3 · línea 3
+   Línea 3: Empieza el circuito de `for plazas in tren`: el tranvía para 3 veces. Vuelta 1 de 3: `plazas` vale 20.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+     bloque a11 (línea 3)
+     c12 plazas: i32, vivo, valor 20
+── Paso 4 · línea 4
+   Línea 4: Se lee `plazas`: vale 20.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+     bloque a11 (línea 3)
+     c12 plazas: i32, vivo, valor 20
+── Paso 5 · línea 3
+   Línea 3: Vuelta 2 de 3: `plazas` vale 8.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+     bloque a13 (línea 3)
+     c14 plazas: i32, vivo, valor 8
+── Paso 6 · línea 4
+   Línea 4: Se lee `plazas`: vale 8.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+     bloque a13 (línea 3)
+     c14 plazas: i32, vivo, valor 8
+── Paso 7 · línea 3
+   Línea 3: Vuelta 3 de 3: `plazas` vale 35.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]
+     bloque a15 (línea 3)
+     c16 plazas: i32, vivo, valor 35
+── Paso 8 · línea 4
+   Línea 4: Se lee `plazas`: vale 35. El circuito de `for plazas in tren` termina: no quedan más paradas.
+   bandeja b1 de main
+     c6 tren: [i32; 3], vivo, [20, 8, 35]

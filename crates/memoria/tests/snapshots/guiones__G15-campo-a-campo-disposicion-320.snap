@@ -1,0 +1,21 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-campo-a-campo a 320 de ancho, 150 de alto
+── Paso 1 · línea 8
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «donde_dice_el_plano»       (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «donde_esta_en_el_banco»    (18, 74) 284×30 halo
+── Paso 2 · línea 14
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «donde_dice_el_plano»       (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «donde_esta_en_el_banco»    (18, 74) 284×30
+── Paso 3 · línea 20
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «donde_dice_el_plano»       (18, 36) 284×30
+   j2             tarjeta Ensayo «donde_esta_en_el_banco»    (18, 74) 284×60 halo
+── Paso 4 · línea 1
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «donde_dice_el_plano»       (18, 36) 284×30
+   j2             tarjeta Ensayo «donde_esta_en_el_banco»    (18, 74) 284×60 halo

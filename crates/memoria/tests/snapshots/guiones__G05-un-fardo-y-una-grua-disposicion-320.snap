@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-fardo-y-una-grua a 320 de ancho, 362 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
+   zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
+   zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
+   b1             bandeja de main                            (8, 36) 304×146
+   c7             casillero fardo Vivo                       (18, 62) 284×106 halo
+   f3             campo 0 None                               (26, 110) 268×26
+   f6             campo 1 Some("25")                         (26, 136) 268×26
+   t4             taquilla 08 «lana» (4 casillas)            (8, 290) 76×64 halo
+   l5             llave de la 08                             (270, 113) 20×20 halo
+   k-l5           Llave: (280, 133) → (60, 290)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
+   zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
+   b1             bandeja de main                            (8, 36) 304×202
+   c7             casillero fardo Movido { linea: 3 }        (18, 62) 284×48 halo
+   c8             casillero bordo Vivo                       (18, 118) 284×106 halo
+   f3             campo 0 None                               (26, 166) 268×26
+   f6             campo 1 Some("25")                         (26, 192) 268×26
+   t4             taquilla 08 «lana» (4 casillas)            (8, 290) 76×64
+   l5             llave de la 08                             (270, 169) 20×20
+   k-l5           Llave: (280, 189) → (60, 290)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
+   zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
+   b1             bandeja de main                            (8, 36) 304×202
+   c7             casillero fardo Movido { linea: 3 }        (18, 62) 284×48
+   c8             casillero bordo Vivo                       (18, 118) 284×106 halo
+   f3             campo 0 None                               (26, 166) 268×26
+   f6             campo 1 Some("25")                         (26, 192) 268×26
+   t4             taquilla 08 «lana» (4 casillas)            (8, 290) 76×64
+   l5             llave de la 08                             (270, 169) 20×20
+   k-l5           Llave: (280, 189) → (60, 290)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
+   zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
+   b1             bandeja de main                            (8, 36) 304×202
+   c7             casillero fardo Movido { linea: 3 }        (18, 62) 284×48 halo ✕
+   c8             casillero bordo Vivo                       (18, 118) 284×106 realce
+   f3             campo 0 None                               (26, 166) 268×26
+   f6             campo 1 Some("25")                         (26, 192) 268×26
+   t4             taquilla 08 «lana» (4 casillas)            (8, 290) 76×64
+   l5             llave de la 08                             (270, 169) 20×20
+   k-l5           Llave: (280, 189) → (60, 290)

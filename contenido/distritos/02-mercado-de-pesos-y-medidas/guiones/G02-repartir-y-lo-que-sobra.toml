@@ -1,0 +1,64 @@
+# Guion G02-repartir-y-lo-que-sobra: `/` y `%` entre enteros y la división con decimales (C02.4). Compila.
+id = "G02-repartir-y-lo-que-sobra"
+titulo = "Catorce naranjas y catorce kilos"
+escena = "molde"
+codigo = '''
+fn main() {
+    let naranjas = 14;
+    let cada = naranjas / 4;
+    let sobran = naranjas % 4;
+    let harina = 14.0;
+    let saco = harina / 4.0;
+    println!("{cada} y sobran {sobran}; {saco} kg");
+}
+'''
+resultado = { tipo = "compila", salida = "3 y sobran 2; 3.5 kg\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. Hay que repartir dos cosas entre cuatro puestos: naranjas y harina."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "naranjas", valor = { entero = 14 } }]
+narracion = "Catorce naranjas. Un 14 sin punto es un entero, un `i32`: en ese molde no caben medias naranjas."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "naranjas" },
+    { op = "declarar", variable = "cada", valor = { entero = 3 } },
+]
+narracion = "`/` entre enteros da otro entero: 3 para cada puesto. No es 3.5 ni se redondea a 4. Y `naranjas` no cambia: solo se ha leído."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "naranjas" },
+    { op = "declarar", variable = "sobran", valor = { entero = 2 } },
+]
+narracion = "Con `/` no se ve que haya sobrado algo. Se pide aparte, con `%`: se han repartido 12, 3 en cada uno de los 4 puestos, y de 14 quedan 2. Es el resto."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "harina", valor = { decimal = "14.0" } }]
+narracion = "Catorce kilos de harina, que sí se puede partir. Con el punto, `14.0` va en otro molde: `f64`, de 8 bytes."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "harina" },
+    { op = "declarar", variable = "saco", valor = { decimal = "3.5" } },
+]
+narracion = "El mismo signo entre dos `f64` conserva lo que va detrás del punto: 3.5. Aquí no sobra nada. El 4 también lleva punto, `4.0`: no se pueden mezclar."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "cada" },
+    { op = "usar", variable = "sobran" },
+    { op = "usar", variable = "saco" },
+    { op = "imprimir", texto = "3 y sobran 2; 3.5 kg" },
+]
+narracion = "El mismo reparto, 14 entre 4, con dos respuestas: 3 y sobran 2, o 3.5. Lo decide el molde de los números, no el signo."

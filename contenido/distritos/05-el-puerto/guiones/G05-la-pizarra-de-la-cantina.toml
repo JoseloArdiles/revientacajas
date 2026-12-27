@@ -1,0 +1,94 @@
+# Guion G05-la-pizarra-de-la-cantina: la lámina de R05.61, con su mismo código: dos gemelas encargadas en momentos
+# distintos, y un original que sigue creciendo (C05.7). Compila. La sonda dice el orden en que se vacían las tres
+# taquillas.
+id = "G05-la-pizarra-de-la-cantina"
+titulo = "La pizarra de la cantina"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut pizarra = String::from("Merluza");
+    let cocina = pizarra.clone();
+    pizarra.push_str(" fresca");
+    let calle = pizarra.clone();
+    pizarra.push_str(" de hoy");
+    println!("{cocina}");
+    println!("{calle}");
+    println!("{pizarra}");
+}
+'''
+resultado = { tipo = "compila", salida = "Merluza\nMerluza fresca\nMerluza fresca de hoy\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let pizarra = Taquilla("pizarra");
+    let cocina = Taquilla("cocina");
+    let calle = Taquilla("calle");
+    println!("{} {} {}", cocina.0, calle.0, pizarra.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "pizarra", tipo = "String", mutable = true, valor = { texto = "Merluza" } }]
+narracion = "Una palabra en la pizarra. Con `mut`, se podrá añadir más."
+
+[[paso]]
+linea = 3
+ops = [{ op = "clonar", de = "pizarra", a = "cocina" }]
+narracion = "La primera gemela sale con lo que hay ahora: una palabra."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "pizarra", nuevo = { texto = "Merluza fresca" } }]
+narracion = "Se escribe en la taquilla de `pizarra`. La de `cocina` es otra, y no se entera."
+
+[[paso]]
+linea = 5
+ops = [{ op = "clonar", de = "pizarra", a = "calle" }]
+narracion = "La segunda gemela sale con lo que hay ahora, que ya son dos palabras."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "pizarra", nuevo = { texto = "Merluza fresca de hoy" } }]
+narracion = "La pizarra sigue creciendo. Las dos gemelas se quedan como estaban."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "cocina" },
+    { op = "imprimir", texto = "Merluza" },
+]
+narracion = "En `cocina`, lo que había en la línea 3."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "calle" },
+    { op = "imprimir", texto = "Merluza fresca" },
+]
+narracion = "En `calle`, lo que había en la 5."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "pizarra" },
+    { op = "imprimir", texto = "Merluza fresca de hoy" },
+]
+narracion = "Y en `pizarra`, todo."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Tres llaves y tres taquillas. Se vacían las tres, del revés de como llegaron."

@@ -1,0 +1,47 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-sin-insignia-no-hay-venta a 768 de ancho, 408 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58 halo
+── Paso 2 · línea 7
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74 halo
+── Paso 3 · línea 13
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74
+   j3             Oferta fn anunciar(h: &impl Herramienta) (solo con la insignia Herramienta) Quieta (18, 184) 732×46 halo
+── Paso 4 · línea 17
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74
+   j3             Oferta fn anunciar(h: &impl Herramienta) (solo con la insignia Herramienta) Quieta (18, 184) 732×46
+   j4             Oferta fn anunciar_generico<T: Herramienta> (solo con la insignia Herramienta) Quieta (18, 238) 732×46 halo
+── Paso 5 · línea 22
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74
+   j3             Oferta fn anunciar(h: &impl Herramienta) (solo con la insignia Herramienta) Quieta (18, 184) 732×46
+   j4             Oferta fn anunciar_generico<T: Herramienta> (solo con la insignia Herramienta) Quieta (18, 238) 732×46
+   j5             Copia anunciar (copia del molde para Linterna) Bien (18, 292) 362×46 halo
+── Paso 6 · línea 23
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74
+   j3             Oferta fn anunciar(h: &impl Herramienta) (solo con la insignia Herramienta) Quieta (18, 184) 732×46
+   j4             Oferta fn anunciar_generico<T: Herramienta> (solo con la insignia Herramienta) Quieta (18, 238) 732×46
+   j5             Copia anunciar (copia del molde para Linterna) Bien (18, 292) 362×46
+   j6             Copia anunciar_generico::<Linterna> (copia del molde para Linterna) Bien (388, 292) 362×46 halo
+── Paso 7 · línea 24
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×392
+   j1             Insignia trait Herramienta () Quieta [nombre Pide] (18, 36) 732×58
+   j2             Gremial Linterna (lleva la insignia Herramienta) Bien [nombre Hecha] (18, 102) 362×74
+   j3             Oferta fn anunciar(h: &impl Herramienta) (solo con la insignia Herramienta) Quieta (18, 184) 732×46
+   j4             Oferta fn anunciar_generico<T: Herramienta> (solo con la insignia Herramienta) Quieta (18, 238) 732×46
+   j5             Copia anunciar (copia del molde para Linterna) Bien (18, 292) 362×46
+   j6             Copia anunciar_generico::<Linterna> (copia del molde para Linterna) Bien (388, 292) 362×46
+   j7             Copia anunciar (no se talla para i32) Mal  (18, 346) 362×46 halo ✕

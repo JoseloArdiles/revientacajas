@@ -1,0 +1,43 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-las-cifras a 768 de ancho, 329 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×103
+   zona-mostrador zona «Mostrador (pila)»                    (8, 119) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 119) 345×124
+   b1             bandeja de main                            (8, 147) 345×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×103
+   zona-mostrador zona «Mostrador (pila)»                    (8, 119) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 119) 345×124
+   b1             bandeja de main                            (8, 147) 345×88
+   c4             casillero codigo Vivo                      (18, 173) 325×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 752×62
+   r3             rótulo «4092»                              (18, 287) 48×26 halo
+   k-r3-c4        Rotulo: (335, 197) → (42, 287)
+── Paso 3 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×103
+   j5             tarjeta Extremo «codigo.chars()»           (18, 36) 238×67 halo
+   j6             tarjeta Estacion «map(to_digit)»           (264, 36) 238×67 halo
+   j7             tarjeta Extremo «¿quién recoge?»           (510, 36) 238×67 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 119) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 119) 345×124
+   b1             bandeja de main                            (8, 147) 345×88
+   c4             casillero codigo Vivo                      (18, 173) 325×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 752×62
+   r3             rótulo «4092»                              (18, 287) 48×26
+   k-r3-c4        Rotulo: (335, 197) → (42, 287)
+── Paso 4 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×103
+   j5             tarjeta Extremo «codigo.chars()»           (18, 36) 238×67
+   j6             tarjeta Estacion «map(to_digit)»           (264, 36) 238×67
+   j7             tarjeta Extremo «collect()»                (510, 36) 238×67 halo ✕
+   zona-mostrador zona «Mostrador (pila)»                    (8, 119) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 119) 345×124
+   b1             bandeja de main                            (8, 147) 345×88
+   c4             casillero codigo Vivo                      (18, 173) 325×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 752×62
+   r3             rótulo «4092»                              (18, 287) 48×26
+   k-r3-c4        Rotulo: (335, 197) → (42, 287)

@@ -14,7 +14,7 @@ G05-un-rotulo-que-tiene-que-crecer a 320 de ancho, 310 de alto
    c4             casillero rotulo Vivo                      (18, 62) 284×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 240) 304×62
    r3             rótulo «Muelle»                            (18, 268) 64×26 halo
-   k-r3-0         Rotulo: (294, 86) → (50, 268)
+   k-r3-c4        Rotulo: (294, 86) → (50, 268)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×76
@@ -22,4 +22,4 @@ G05-un-rotulo-que-tiene-que-crecer a 320 de ancho, 310 de alto
    c4             casillero rotulo Vivo                      (18, 62) 284×48 ✕
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 240) 304×62
    r3             rótulo «Muelle»                            (18, 268) 64×26
-   k-r3-0         Rotulo: (294, 86) → (50, 268)
+   k-r3-c4        Rotulo: (294, 86) → (50, 268)

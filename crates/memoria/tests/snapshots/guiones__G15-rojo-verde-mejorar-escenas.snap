@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 15
+   Línea 15: El ensayo `rojo` está en marcha.
+── Paso 2 · línea 2
+   Línea 2: El ensayo `rojo` sale rojo. left: 4, right: 12.
+── Paso 3 · línea 6
+   Línea 6: El ensayo `verde` sale verde.
+── Paso 4 · línea 10
+   Línea 10: El ensayo `mejorar` sale verde.

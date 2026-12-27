@@ -91,6 +91,8 @@ Entre enteros, `/` da otro entero. No redondea: corta. Lo que sobra se pide con 
 
 Los números con punto son [[decimal|decimales]], y entre ellos la división sí conserva lo que hay detrás del punto. Lo que no se puede es mezclar: `10 + 2.5` no compila. O los dos con punto, o ninguno.
 
+:::visual G02-repartir-y-lo-que-sobra
+
 :::pregunta R02.1
 
 :::pantalla Una ficha no es una cinta

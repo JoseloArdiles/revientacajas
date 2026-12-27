@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-pase-de-obra a 1280 de ancho, 196 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero plano Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «patio» (5 casillas)           (691, 36) 92×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero plano Vivo                       (18, 62) 561×48
+   c7             casillero obra Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «patio» (5 casillas)           (691, 36) 92×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Obra                                  (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p6           Obra: (571, 142) → (579, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero plano Vivo                       (18, 62) 561×48
+   c7             casillero obra Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «patio y pozo» (12 casillas)   (691, 36) 204×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Obra                                  (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p6           Obra: (571, 142) → (579, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero plano Vivo                       (18, 62) 561×48 halo
+   c7             casillero obra Vivo                        (18, 118) 561×48
+   t3             taquilla 08 «patio y pozo» (12 casillas)   (691, 36) 204×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Obra caducado                         (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   t3             taquilla 08 «» (12 casillas)               (691, 36) 204×64 halo

@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G00-leer-no-es-hacer a 1280 de ancho, 150 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 1264×134
+   j1             tarjeta Etapa «Código»                     (18, 36) 1244×45 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 1264×134
+   j1             tarjeta Etapa «Código»                     (18, 36) 1244×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 1244×45 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 1264×134
+   j1             tarjeta Etapa «Código»                     (18, 36) 1244×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 618×45
+   j3             tarjeta Etapa «Revisión»                   (644, 89) 618×45 halo

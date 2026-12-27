@@ -1,0 +1,95 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `a` (String) es dueño de la taquilla 08: «Fuga en el faro», 15 de 15 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+── Paso 3 · línea 11
+   Línea 11: `b` (String) es dueño de la taquilla 09: «ya», 2 de 2 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+── Paso 4 · línea 12
+   Línea 12: Empieza `rotular`: su bandeja se pone encima del mostrador. `hoja` recibe un pase de visita sobre un trozo de `a`, «Fuga en el faro». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   bandeja b10 de rotular
+     c12 hoja: &str, vivo, pase p9
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 15 }, titular Some("c12"), cinta 12-12
+── Paso 5 · línea 2
+   Línea 2: `hoja` usa su pase de visita.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   bandeja b10 de rotular
+     c12 hoja: &str, vivo, pase p9
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 15 }, titular Some("c12"), cinta 12-12
+── Paso 6 · línea 5
+   Línea 5: `hoja` usa su pase de visita. `quien llamó` recibe un pase de visita sobre un trozo de `hoja`, «Fuga». Su cinta de tiempo empieza aquí. Termina `rotular`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+   pase p13 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular None, cinta 12-12
+── Paso 7 · línea 12
+   Línea 12: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+── Paso 8 · línea 13
+   Línea 13: Empieza `rotular`: su bandeja se pone encima del mostrador. `hoja` recibe un pase de visita sobre un trozo de `b`, «ya». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   bandeja b15 de rotular
+     c17 hoja: &str, vivo, pase p14
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+   pase p14 Visita sobre Tramo { taquilla: "t6", desde: 0, hasta: 2 }, titular Some("c17"), cinta 13-13
+── Paso 9 · línea 2
+   Línea 2: `hoja` usa su pase de visita.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   bandeja b15 de rotular
+     c17 hoja: &str, vivo, pase p14
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+   pase p14 Visita sobre Tramo { taquilla: "t6", desde: 0, hasta: 2 }, titular Some("c17"), cinta 13-13
+── Paso 10 · línea 3
+   Línea 3: Termina `rotular`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+── Paso 11 · línea 13
+   Línea 13: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 a: String, vivo, llave l4 de t3
+     c8 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), ocupada
+   taquilla t6 n.º 09: «ya», 2 de Some(2), ocupada
+── Paso 12 · línea 14
+   Línea 14: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «Fuga en el faro», 15 de Some(15), vaciada en la línea 14
+   taquilla t6 n.º 09: «ya», 2 de Some(2), vaciada en la línea 14
+cinta p9 (Some("hoja"), Visita): líneas 12 a 12
+cinta p13 (None, Visita): líneas 12 a 12
+cinta p14 (Some("hoja"), Visita): líneas 13 a 13

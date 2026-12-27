@@ -1,0 +1,112 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-lavar-y-etiquetar a 768 de ancho, 398 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85 halo
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85 halo
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85 halo
+   j6             tarjeta Extremo «¿quién recoge?»           (573, 36) 177×85 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 3 · línea 12
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 4 · línea 5
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30 halo
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 5 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30
+   j9             tarjeta Lata «atún»                        (388, 129) 177×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 6 · línea 5
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30
+   j9             tarjeta Lata «atún»                        (388, 129) 177×30
+   j10            tarjeta Lata «sardina»                     (18, 167) 177×30 halo
+   j11            tarjeta Lata «sardina»                     (203, 167) 177×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 7 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30
+   j9             tarjeta Lata «atún»                        (388, 129) 177×30
+   j10            tarjeta Lata «sardina»                     (18, 167) 177×30
+   j11            tarjeta Lata «sardina»                     (203, 167) 177×30
+   j12            tarjeta Lata «sardina»                     (388, 167) 177×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×56
+── Paso 8 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30
+   j9             tarjeta Lata «atún»                        (388, 129) 177×30
+   j10            tarjeta Lata «sardina»                     (18, 167) 177×30
+   j11            tarjeta Lata «sardina»                     (203, 167) 177×30
+   j12            tarjeta Lata «sardina»                     (388, 167) 177×30
+   j13            tarjeta Extremo «2»                        (573, 205) 177×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124
+   b1             bandeja de main                            (8, 294) 345×88
+   c14            casillero latas Vivo                       (18, 320) 325×48 halo
+── Paso 9 · línea 13
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 752×250
+   j3             tarjeta Extremo «["atún", "sardina"] .iter()» (18, 36) 177×85
+   j4             tarjeta Estacion «map(lavar)»              (203, 36) 177×85
+   j5             tarjeta Estacion «map(etiquetar)»          (388, 36) 177×85
+   j6             tarjeta Extremo «count()»                  (573, 36) 177×85
+   j7             tarjeta Lata «atún»                        (18, 129) 177×30
+   j8             tarjeta Lata «atún»                        (203, 129) 177×30
+   j9             tarjeta Lata «atún»                        (388, 129) 177×30
+   j10            tarjeta Lata «sardina»                     (18, 167) 177×30
+   j11            tarjeta Lata «sardina»                     (203, 167) 177×30
+   j12            tarjeta Lata «sardina»                     (388, 167) 177×30
+   j13            tarjeta Extremo «2»                        (573, 205) 177×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 266) 345×124
+   zona-consigna  zona «Consigna (montículo)»                (415, 266) 345×124

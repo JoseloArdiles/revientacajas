@@ -1,0 +1,34 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G00-la-puerta-esta-abajo a 320 de ancho, 264 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b1             bandeja de main                            (8, 36) 304×56
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b3             bandeja de subir                           (8, 36) 304×56 halo
+   b1             bandeja de main                            (8, 100) 304×56
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b3             bandeja de subir                           (8, 36) 304×56
+   b1             bandeja de main                            (8, 100) 304×56
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b1             bandeja de main                            (8, 36) 304×56
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76
+   b1             bandeja de main                            (8, 36) 304×56
+── Paso 7 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×156
+   zona-consigna  zona «Consigna (montículo)»                (8, 180) 304×76

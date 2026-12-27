@@ -1,0 +1,190 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-nudos-en-la-maroma a 1280 de ancho, 399 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×88
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26 halo
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×144
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   t5             taquilla 08 «o» (1 casillas)               (691, 74) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28 halo
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 4 · línea 4
+   aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48
+   a8             bloque de la línea 4                       (18, 212) 561×83 halo
+   c9             casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o» (1 casillas)               (691, 74) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a8             bloque de la línea 4                       (18, 212) 561×83
+   c9             casillero metro Vivo                       (28, 234) 541×48
+   t5             taquilla 08 «o-» (2 casillas)              (691, 74) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a8             bloque de la línea 4                       (18, 212) 561×83
+   c9             casillero metro Vivo                       (28, 234) 541×48
+   t5             taquilla 08 «o-o» (3 casillas)             (691, 74) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a8             bloque de la línea 4                       (18, 212) 561×83
+   c9             casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o-o» (3 casillas)             (691, 74) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 8 · línea 4
+   aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48
+   a10            bloque de la línea 4                       (18, 212) 561×83 halo
+   c11            casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o-o» (3 casillas)             (691, 74) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 9 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a10            bloque de la línea 4                       (18, 212) 561×83
+   c11            casillero metro Vivo                       (28, 234) 541×48
+   t5             taquilla 08 «o-o-o» (5 casillas)           (691, 74) 92×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 10 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a10            bloque de la línea 4                       (18, 212) 561×83
+   c11            casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o-o-o» (5 casillas)           (691, 74) 92×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 11 · línea 4
+   aviso          tarjeta Aviso «vuelta 3»                   (8, 8) 1264×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48
+   a12            bloque de la línea 4                       (18, 212) 561×83 halo
+   c13            casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o-o-o» (5 casillas)           (691, 74) 92×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 12 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a12            bloque de la línea 4                       (18, 212) 561×83
+   c13            casillero metro Vivo                       (28, 234) 541×48
+   t5             taquilla 08 «o-o-o-o» (7 casillas)         (691, 74) 124×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 13 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×231
+   c4             casillero nudo Vivo                        (18, 100) 561×48
+   c7             casillero maroma Vivo                      (18, 156) 561×48 halo
+   a12            bloque de la línea 4                       (18, 212) 561×83
+   c13            casillero metro Vivo                       (28, 234) 541×48 halo
+   t5             taquilla 08 «o-o-o-o» (7 casillas)         (691, 74) 124×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 14 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   b1             bandeja de main                            (8, 74) 581×144
+   c4             casillero nudo Vivo                        (18, 100) 561×48 halo
+   c7             casillero maroma Vivo                      (18, 156) 561×48
+   t5             taquilla 08 «o-o-o-o» (7 casillas)         (691, 74) 124×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26
+   l6             llave de la 08                             (543, 166) 28×28
+   k-r3-c4        Rotulo: (571, 124) → (38, 357)
+   k-l6           Llave: (571, 180) → (691, 107)
+── Paso 15 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 46) 581×267
+   t5             taquilla 08 «» (7 casillas)                (691, 74) 124×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 329) 1264×62
+   r3             rótulo «o»                                 (18, 357) 40×26

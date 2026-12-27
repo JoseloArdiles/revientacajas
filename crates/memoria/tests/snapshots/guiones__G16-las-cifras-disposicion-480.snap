@@ -16,7 +16,7 @@ G16-las-cifras a 480 de ancho, 329 de alto
    c4             casillero codigo Vivo                      (18, 173) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 464×62
    r3             rótulo «4092»                              (18, 287) 48×26 halo
-   k-r3-0         Rotulo: (203, 197) → (42, 287)
+   k-r3-c4        Rotulo: (203, 197) → (42, 287)
 ── Paso 3 · línea 3
    zona-tablero   zona «Cinta (iterador)»                    (8, 8) 464×103
    j5             tarjeta Extremo «codigo.chars()»           (18, 36) 142×67 halo
@@ -28,7 +28,7 @@ G16-las-cifras a 480 de ancho, 329 de alto
    c4             casillero codigo Vivo                      (18, 173) 193×48
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 464×62
    r3             rótulo «4092»                              (18, 287) 48×26
-   k-r3-0         Rotulo: (203, 197) → (42, 287)
+   k-r3-c4        Rotulo: (203, 197) → (42, 287)
 ── Paso 4 · línea 3
    zona-tablero   zona «Cinta (iterador)»                    (8, 8) 464×103
    j5             tarjeta Extremo «codigo.chars()»           (18, 36) 142×67
@@ -40,4 +40,4 @@ G16-las-cifras a 480 de ancho, 329 de alto
    c4             casillero codigo Vivo                      (18, 173) 193×48
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 259) 464×62
    r3             rótulo «4092»                              (18, 287) 48×26
-   k-r3-0         Rotulo: (203, 197) → (42, 287)
+   k-r3-c4        Rotulo: (203, 197) → (42, 287)

@@ -1,0 +1,259 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-la-clave-de-las-tres-salas a 320 de ancho, 553 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×76
+   b1             bandeja de main                            (8, 36) 304×172
+   c9             casillero salas Vivo                       (18, 62) 284×132 halo
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26 halo
+   r6             rótulo «Índices»                           (98, 511) 72×26 halo
+   r8             rótulo «Óleos»                             (178, 511) 56×26 halo
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×228
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48 halo
+   t10            taquilla 08 «» (0 casillas)                (8, 403) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28 halo
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   a13            bloque de la línea 4                       (18, 258) 284×83 halo
+   c14            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «» (0 casillas)                (8, 403) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+   k-r4-c14       Rotulo: (284, 304) → (54, 511)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48 halo
+   a13            bloque de la línea 4                       (18, 258) 284×83
+   c14            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «Á» (1 casillas)               (8, 403) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+   k-r4-c14       Rotulo: (284, 304) → (54, 511)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×228
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   t10            taquilla 08 «Á» (1 casillas)               (8, 403) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+── Paso 7 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   a15            bloque de la línea 4                       (18, 258) 284×83 halo
+   c16            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «Á» (1 casillas)               (8, 403) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+   k-r6-c16       Rotulo: (284, 304) → (134, 511)
+── Paso 8 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48 halo
+   a15            bloque de la línea 4                       (18, 258) 284×83
+   c16            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «ÁÍ» (2 casillas)              (8, 403) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+   k-r6-c16       Rotulo: (284, 304) → (134, 511)
+── Paso 9 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×228
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   t10            taquilla 08 «ÁÍ» (2 casillas)              (8, 403) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+── Paso 10 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   a17            bloque de la línea 4                       (18, 258) 284×83 halo
+   c18            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «ÁÍ» (2 casillas)              (8, 403) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (60, 403)
+   k-r8-c18       Rotulo: (284, 304) → (206, 511)
+── Paso 11 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×315
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48 halo
+   a17            bloque de la línea 4                       (18, 258) 284×83
+   c18            casillero sala Vivo                        (28, 280) 264×48 halo
+   t10            taquilla 08 «ÁÍÓ» (3 casillas)             (8, 403) 108×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (92, 403)
+   k-r8-c18       Rotulo: (284, 304) → (206, 511)
+── Paso 12 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×228
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48
+   t10            taquilla 08 «ÁÍÓ» (3 casillas)             (8, 403) 108×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (92, 403)
+── Paso 13 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   b1             bandeja de main                            (8, 36) 304×228
+   c9             casillero salas Vivo                       (18, 62) 284×132
+   f3             campo 0 None                               (26, 110) 268×26
+   f5             campo 1 None                               (26, 136) 268×26
+   f7             campo 2 None                               (26, 162) 268×26
+   c12            casillero clave Vivo                       (18, 202) 284×48 halo
+   t10            taquilla 08 «ÁÍÓ» (3 casillas)             (8, 403) 108×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26
+   l11            llave de la 08                             (266, 212) 28×28
+   k-r4-f3        Rotulo: (290, 123) → (54, 511)
+   k-r6-f5        Rotulo: (290, 149) → (134, 511)
+   k-r8-f7        Rotulo: (290, 175) → (206, 511)
+   k-l11          Llave: (280, 240) → (92, 403)
+── Paso 14 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×351
+   zona-consigna  zona «Consigna (montículo)»                (8, 375) 304×92
+   t10            taquilla 08 «» (3 casillas)                (8, 403) 108×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 483) 304×62
+   r4             rótulo «Álbumes»                           (18, 511) 72×26
+   r6             rótulo «Índices»                           (98, 511) 72×26
+   r8             rótulo «Óleos»                             (178, 511) 56×26

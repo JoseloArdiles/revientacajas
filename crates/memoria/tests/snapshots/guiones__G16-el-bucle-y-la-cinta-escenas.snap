@@ -1,0 +1,50 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `cajas` ([i32; 3]) guarda [9, 25, 14] en la bandeja.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+── Paso 3 · línea 3
+   Línea 3: `a_mano` (Vec<i32>) es dueño de la taquilla 08: un estante con [], 0 de 0 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+     c9 mut a_mano: Vec<i32>, vivo, llave l8 de t7
+   taquilla t7 n.º 08: [], 0 de Some(0), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se monta una cinta que saldrá de `&cajas`. Está parada: nadie recoge todavía al final. `push()` recoge al final: ahora sí se mueve la cinta.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+     c9 mut a_mano: Vec<i32>, vivo, llave l8 de t7
+   taquilla t7 n.º 08: [], 0 de Some(0), ocupada
+── Paso 5 · línea 6
+   Línea 6: 9 entra en la cinta: la retiran en la estación 1. 25 entra en la cinta: llega al final como 23. `a_mano` recibe 23 en el hueco 0: ahora un estante con [23], 1 hueco (capacidad: suficiente). 14 entra en la cinta: llega al final como 12. `a_mano` recibe 12 en el hueco 1: ahora un estante con [23, 12], 2 huecos (capacidad: suficiente). La cinta se para. Al final queda a_mano.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+     c9 mut a_mano: Vec<i32>, vivo, llave l8 de t7
+   taquilla t7 n.º 08: [23, 12], 2 de None, ocupada
+── Paso 6 · línea 9
+   Línea 9: `cinta` recibe un pase de visita sobre `cajas`. Su cinta de tiempo empieza aquí. Se monta una cinta que saldrá de `cajas.iter()`. Está parada: nadie recoge todavía al final. `collect()` recoge al final: ahora sí se mueve la cinta. 9 entra en la cinta: la retiran en la estación 1. 25 entra en la cinta: llega al final como 23. 14 entra en la cinta: llega al final como 12. La cinta se para. Al final queda en_cinta. `en_cinta` (Vec<i32>) es dueño de la taquilla 09: un estante con [23, 12], 2 de 2 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+     c9 mut a_mano: Vec<i32>, vivo, llave l8 de t7
+     c40 en_cinta: Vec<i32>, vivo, llave l39 de t38
+   taquilla t7 n.º 08: [23, 12], 2 de None, ocupada
+   taquilla t38 n.º 09: [23, 12], 2 de Some(2), ocupada
+── Paso 7 · línea 14
+   Línea 14: `a_mano` mira su taquilla, la 08: tiene la llave. `en_cinta` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c6 cajas: [i32; 3], vivo, [9, 25, 14]
+     c9 mut a_mano: Vec<i32>, vivo, llave l8 de t7
+     c40 en_cinta: Vec<i32>, vivo, llave l39 de t38
+   taquilla t7 n.º 08: [23, 12], 2 de None, ocupada
+   taquilla t38 n.º 09: [23, 12], 2 de Some(2), ocupada
+── Paso 8 · línea 15
+   Línea 15: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t7 n.º 08: [23, 12], 2 de None, vaciada en la línea 15
+   taquilla t38 n.º 09: [23, 12], 2 de Some(2), vaciada en la línea 15
+cinta p23 (Some("cinta"), Visita): líneas 9 a 9

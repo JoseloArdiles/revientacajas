@@ -1,0 +1,129 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 11
+   Línea 11: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 12
+   Línea 12: `aviso` (String) es dueño de la taquilla 08: «cinco salas», 11 de 11 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+── Paso 3 · línea 13
+   Línea 13: Empieza `cartel`: su bandeja se pone encima del mostrador. `nota` recibe un pase de visita sobre `aviso`. Su cinta de tiempo empieza aquí. `titulo` (&str) mira un rótulo pintado, "Visitas": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+── Paso 4 · línea 6
+   Línea 6: Empieza `marco`: su bandeja se pone encima del mostrador. `texto` recibe una fotocopia de `titulo`: las dos valen.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b12 de marco
+     c14 texto: &str, vivo, "Visitas"
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+── Paso 5 · línea 2
+   Línea 2: `texto` mira su rótulo.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b12 de marco
+     c14 texto: &str, vivo, "Visitas"
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+── Paso 6 · línea 3
+   Línea 3: Termina `marco`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+── Paso 7 · línea 7
+   Línea 7: Empieza `marco`: su bandeja se pone encima del mostrador. `texto` recibe un pase de visita sobre un trozo de `*nota`, «cinco salas». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b16 de marco
+     c18 texto: &str, vivo, pase p15
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+   pase p15 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 11 }, titular Some("c18"), cinta 7-7
+── Paso 8 · línea 2
+   Línea 2: `texto` usa su pase de visita.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b16 de marco
+     c18 texto: &str, vivo, pase p15
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+   pase p15 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 11 }, titular Some("c18"), cinta 7-7
+── Paso 9 · línea 3
+   Línea 3: Termina `marco`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+── Paso 10 · línea 8
+   Línea 8: Empieza `marco`: su bandeja se pone encima del mostrador. `texto` recibe un pase de visita sobre un trozo de `*nota`, «cinco». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b20 de marco
+     c22 texto: &str, vivo, pase p19
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13
+   pase p19 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 5 }, titular Some("c22"), cinta 8-8
+── Paso 11 · línea 2
+   Línea 2: `texto` usa su pase de visita.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   bandeja b20 de marco
+     c22 texto: &str, vivo, pase p19
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13, caducado
+   pase p19 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 5 }, titular Some("c22"), cinta 8-8
+── Paso 12 · línea 3
+   Línea 3: Termina `marco`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   bandeja b8 de cartel
+     c10 titulo: &str, vivo, "Visitas"
+     c11 nota: &String, vivo, pase p7
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 13-13, caducado
+── Paso 13 · línea 9
+   Línea 9: Termina `cartel`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), ocupada
+── Paso 14 · línea 14
+   Línea 14: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «cinco salas», 11 de Some(11), vaciada en la línea 14
+cinta p7 (Some("nota"), Visita): líneas 13 a 13
+cinta p15 (Some("texto"), Visita): líneas 7 a 7
+cinta p19 (Some("texto"), Visita): líneas 8 a 8

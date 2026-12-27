@@ -1,0 +1,132 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-un-hilo-de-mas a 1280 de ancho, 435 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero parte Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota SinValor                    (18, 118) 561×48 halo
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 4 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×175
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota SinValor                    (18, 118) 561×48
+   a7             bloque de la línea 9                       (18, 174) 561×27 halo
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 5 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×231
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota SinValor                    (18, 118) 561×48
+   a7             bloque de la línea 9                       (18, 174) 561×83
+   c10            casillero hora Vivo                        (28, 196) 541×48 halo
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «02:15» (5 casillas)           (999, 36) 92×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l9             llave de la 09                             (533, 206) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l9           Llave: (561, 220) → (1045, 100)
+── Paso 6 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b13            bandeja de apuntar                         (8, 36) 581×144 halo
+   c15            casillero texto Vivo                       (18, 62) 561×48 halo
+   c16            casillero hora Vivo                        (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×231
+   c5             casillero parte Vivo                       (18, 214) 561×48
+   c6             casillero nota SinValor                    (18, 270) 561×48
+   a7             bloque de la línea 9                       (18, 326) 561×83
+   c10            casillero hora Vivo                        (28, 348) 541×48
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «02:15» (5 casillas)           (999, 36) 92×64
+   p11            pase Visita                                (543, 72) 28×28 halo
+   p12            pase Visita                                (543, 128) 28×28 halo
+   l4             llave de la 08                             (543, 224) 28×28
+   l9             llave de la 09                             (533, 358) 28×28
+   k-p11          Visita: (571, 86) → (579, 238)
+   k-p12          Visita: (571, 142) → (569, 372)
+   k-l4           Llave: (571, 238) → (691, 69)
+   k-l9           Llave: (561, 372) → (1045, 100)
+── Paso 7 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b13            bandeja de apuntar                         (8, 36) 581×144
+   c15            casillero texto Vivo                       (18, 62) 561×48
+   c16            casillero hora Vivo                        (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×231
+   c5             casillero parte Vivo                       (18, 214) 561×48
+   c6             casillero nota SinValor                    (18, 270) 561×48
+   a7             bloque de la línea 9                       (18, 326) 561×83
+   c10            casillero hora Vivo                        (28, 348) 541×48
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «02:15» (5 casillas)           (999, 36) 92×64
+   p11            pase Visita                                (543, 72) 28×28
+   p12            pase Visita                                (543, 128) 28×28
+   l4             llave de la 08                             (543, 224) 28×28
+   l9             llave de la 09                             (533, 358) 28×28
+   k-p11          Visita: (571, 86) → (579, 238)
+   k-p12          Visita: (571, 142) → (569, 372)
+   k-l4           Llave: (571, 238) → (691, 69)
+   k-l9           Llave: (561, 372) → (1045, 100)
+── Paso 8 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×231
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota Vivo                        (18, 118) 561×48 halo
+   a7             bloque de la línea 9                       (18, 174) 561×83
+   c10            casillero hora Vivo                        (28, 196) 541×48
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «02:15» (5 casillas)           (999, 36) 92×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p17            pase Visita                                (543, 128) 28×28
+   l9             llave de la 09                             (533, 206) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p17          Visita: (571, 142) → (579, 86)
+   k-l9           Llave: (561, 220) → (1045, 100)
+── Paso 9 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota Vivo                        (18, 118) 561×48 realce
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «» (5 casillas)                (999, 36) 92×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   p17            pase Visita                                (543, 128) 28×28 realce
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p17          Visita: (571, 142) → (579, 86)
+── Paso 10 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×419
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×419
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero parte Vivo                       (18, 62) 561×48
+   c6             casillero nota Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «suena el carillón» (17 casillas) (691, 36) 300×64
+   t8             taquilla 09 «» (5 casillas)                (999, 36) 92×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p17            pase Visita                                (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p17          Visita: (571, 142) → (579, 86)

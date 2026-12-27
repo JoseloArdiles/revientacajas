@@ -4,19 +4,19 @@ expression: texto
 ---
 G10-la-puerta-cerrada a 320 de ancho, 160 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 304×72
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×72
    j1             Modulo tienda Quieta                       (26, 36) 276×30 halo
 ── Paso 2 · línea 2
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 304×108
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×108
    j1             Modulo tienda Quieta                       (26, 36) 276×66
    j2             Funcion precio_estetoscopio Quieta         (42, 66) 254×30 halo
 ── Paso 3 · línea 7
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 304×144
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×144
    j1             Modulo tienda Quieta                       (26, 36) 276×66
    j2             Funcion precio_estetoscopio Quieta         (42, 66) 254×30
    j3             Funcion main Quieta                        (26, 108) 276×30 halo
 ── Paso 4 · línea 8
-   zona-tablero   zona «El Ayuntamiento (crate)»             (8, 8) 304×144
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×144
    j1             Modulo tienda Activa                       (26, 36) 276×66
    j2             Funcion precio_estetoscopio Mal            (42, 66) 254×30 ✕
    j3             Funcion main Activa                        (26, 108) 276×30

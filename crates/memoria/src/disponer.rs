@@ -594,6 +594,8 @@ fn nodo(id: &str, caja: Caja, pieza: Pieza) -> Nodo {
 
 /// Una llave, un pase o un `&'static str`, y la caja en la que va su icono.
 struct Enchufe {
+    /// El casillero o el campo que lo guarda. Vacío dentro de una taquilla: ahí no hay rótulos.
+    dueno: Id,
     contenido: Contenido,
     icono: Caja,
 }
@@ -1180,7 +1182,7 @@ impl Plano<'_> {
             alto += self.colocar_campos(campos, zona, 0) + 6;
             valor = (!titulo.is_empty()).then(|| recortar(titulo, sobra));
         } else if valor.is_none() {
-            self.enchufar(&c.contenido, caja.icono(ICONO, 8, ALTO_CASILLERO));
+            self.enchufar(&c.id, &c.contenido, caja.icono(ICONO, 8, ALTO_CASILLERO));
         }
         let molde = self.escena.molde_de(c).map(|molde| {
             let (pie, mide) = pie_de_molde(molde, alto, caja.ancho);
@@ -1367,7 +1369,7 @@ impl Plano<'_> {
                 alto += self.colocar_campos(campos, debajo, sangria + 1);
                 valor = (!titulo.is_empty()).then(|| recortar(titulo, letras));
             } else if valor.is_none() {
-                self.enchufar(&c.contenido, caja.icono(ICONO_CAMPO, 4, ALTO_CAMPO));
+                self.enchufar(&c.id, &c.contenido, caja.icono(ICONO_CAMPO, 4, ALTO_CAMPO));
             }
             let pieza = Pieza::Campo {
                 nombre: c.nombre.clone(),
@@ -1380,11 +1382,12 @@ impl Plano<'_> {
         alto
     }
 
-    fn enchufar(&mut self, contenido: &Contenido, icono: Caja) {
+    fn enchufar(&mut self, dueno: &str, contenido: &Contenido, icono: Caja) {
         if let Contenido::Llave { .. } | Contenido::Pase { .. } | Contenido::Rotulo { .. } =
             contenido
         {
             self.enchufes.push(Enchufe {
+                dueno: dueno.into(),
                 contenido: contenido.clone(),
                 icono,
             });
@@ -1506,6 +1509,7 @@ impl Plano<'_> {
             for (n, contenido) in dentro.into_iter().enumerate() {
                 let margen = 2 + n as i32 * ALTO_CELDA;
                 medida.enchufes.push(Enchufe {
+                    dueno: Id::new(),
                     contenido,
                     icono: hueco.icono(ALTO_CELDA - 4, margen, ALTO_CELDA),
                 });
@@ -1659,7 +1663,8 @@ impl Plano<'_> {
         let escena = self.escena;
         self.colocar_ventanillas();
         let mut nuevos = Vec::new();
-        for Enchufe { contenido, icono } in std::mem::take(&mut self.enchufes) {
+        for enchufe in std::mem::take(&mut self.enchufes) {
+            let (contenido, icono) = (enchufe.contenido, enchufe.icono);
             match &contenido {
                 Contenido::Llave { llave, taquilla } => {
                     let Some(t) = escena.taquilla(taquilla) else {
@@ -1683,7 +1688,8 @@ impl Plano<'_> {
                 }
                 Contenido::Rotulo { rotulo } => {
                     if let Some(caja) = self.caja_de(rotulo) {
-                        let id = format!("k-{rotulo}-{}", self.conectores.len());
+                        // Un rótulo lo pueden mirar varios: cada línea se llama como quien lo mira.
+                        let id = format!("k-{rotulo}-{}", enchufe.dueno);
                         let clase = ClaseConector::Rotulo;
                         self.conectores.push(if self.molde {
                             bajada_a_la_cinta(id, icono, caja)

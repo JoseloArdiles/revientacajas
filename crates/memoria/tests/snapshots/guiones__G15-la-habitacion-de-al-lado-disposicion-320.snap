@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-la-habitacion-de-al-lado a 320 de ancho, 248 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×72
+   j1             Funcion cubos Quieta                       (26, 36) 276×30 halo
+── Paso 2 · línea 6
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×108
+   j1             Funcion cubos Activa                       (26, 36) 276×30 halo
+   j2             Funcion main Activa                        (26, 72) 276×30 halo
+   camino         camino 26,79 10,79 10,43 26,43 →           (8, 8) 304×108
+── Paso 3 · línea 10
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×144
+   j1             Funcion cubos Quieta                       (26, 36) 276×30
+   j2             Funcion main Quieta                        (26, 72) 276×30
+   j3             Modulo tests Quieta                        (26, 108) 276×30 halo
+── Paso 4 · línea 14
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×180
+   j1             Funcion cubos Quieta                       (26, 36) 276×30
+   j2             Funcion main Quieta                        (26, 72) 276×30
+   j3             Modulo tests Quieta                        (26, 108) 276×66
+   j4             Funcion dos_por_gotera Quieta              (42, 138) 254×30 halo
+── Paso 5 · línea 11
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×232
+   j1             Funcion cubos Activa                       (26, 36) 276×30
+   j2             Funcion main Activa                        (26, 72) 276×30
+   j3             Modulo tests Activa                        (26, 108) 276×118
+   j4             Funcion dos_por_gotera Quieta              (42, 138) 254×30
+   j5             Visita cubos (cubos) Quieta                (42, 174) 254×46 halo
+   camino         camino 26,115 10,115 10,79 26,79 10,79 10,43 26,43 → (8, 8) 304×232
+── Paso 6 · línea 15
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×232
+   j1             Funcion cubos Activa                       (26, 36) 276×30 halo
+   j2             Funcion main Quieta                        (26, 72) 276×30
+   j3             Modulo tests Activa                        (26, 108) 276×118
+   j4             Funcion dos_por_gotera Quieta              (42, 138) 254×30
+   j5             Visita cubos (cubos) Activa                (42, 174) 254×46
+   camino         camino 26,115 26,115 26,181 42,181 10,181 10,43 26,43 → (8, 8) 304×232

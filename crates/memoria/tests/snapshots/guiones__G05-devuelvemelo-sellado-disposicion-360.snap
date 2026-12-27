@@ -1,0 +1,59 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-devuelvemelo-sellado a 360 de ancho, 236 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero paquete Vivo                     (18, 62) 138×48 halo
+   t3             taquilla 08 «caja 7» (6 casillas)          (194, 36) 108×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b6             bandeja de marcar                          (8, 36) 158×88 halo
+   c8             casillero paquete Vivo                     (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero paquete Movido { linea: 8 }      (18, 158) 138×48 halo
+   t3             taquilla 08 «caja 7» (6 casillas)          (194, 36) 108×64
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b6             bandeja de marcar                          (8, 36) 158×88
+   c8             casillero paquete Vivo                     (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero paquete Movido { linea: 8 }      (18, 158) 138×48
+   t3             taquilla 08 «caja 7 [revisado]» (17 casillas) (194, 36) 156×86 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero paquete Movido { linea: 8 }      (18, 62) 138×48
+   c9             casillero paquete Vivo                     (18, 118) 138×48 halo
+   t3             taquilla 08 «caja 7 [revisado]» (17 casillas) (194, 36) 156×86
+   l4             llave de la 08                             (120, 128) 28×28 halo
+   k-l4           Llave: (148, 142) → (194, 69)
+── Paso 6 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero paquete Movido { linea: 8 }      (18, 62) 138×48
+   c9             casillero paquete Vivo                     (18, 118) 138×48 halo
+   t3             taquilla 08 «caja 7 [revisado]» (17 casillas) (194, 36) 156×86
+   l4             llave de la 08                             (120, 128) 28×28
+   k-l4           Llave: (148, 142) → (194, 69)
+── Paso 7 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   t3             taquilla 08 «» (17 casillas)               (194, 36) 156×86 halo

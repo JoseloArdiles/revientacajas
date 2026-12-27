@@ -1,0 +1,88 @@
+# Guion G05-vainilla-para-dos: la lámina de R05.60, con su mismo código: dos funciones con la misma cantidad de bandejas y
+# distinta cantidad de taquillas (C05.1). Compila.
+id = "G05-vainilla-para-dos"
+titulo = "Vainilla para dos"
+escena = "memoria"
+codigo = '''
+fn tasar(kilos: u32) -> u32 {
+    kilos / 10
+}
+
+fn embarcar(carga: String) {
+    println!("A bordo: {carga}");
+}
+
+fn main() {
+    let carga = String::from("vainilla");
+    let copia = carga.clone();
+    embarcar(carga);
+    let tasa = tasar(150);
+    println!("{copia}: {tasa} monedas");
+}
+'''
+resultado = { tipo = "compila", salida = "A bordo: vainilla\nvainilla: 15 monedas\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "vainilla" } }]
+narracion = "La vainilla, en la taquilla 08. La llave es de `carga`."
+
+[[paso]]
+linea = 11
+ops = [{ op = "clonar", de = "carga", a = "copia" }]
+narracion = "Una taquilla gemela, la 09, con su propia llave. Las dos llaves están en la bandeja de `main`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "embarcar", firma = 5, argumentos = [
+        { parametro = "carga", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "Se pone la bandeja de `embarcar`, y la llave de la 08 pasa a ella. Dos bandejas y dos taquillas ocupadas."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "carga" },
+    { op = "imprimir", texto = "A bordo: vainilla" },
+]
+narracion = "La función lee su vainilla. La otra espera en la bandeja de abajo."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja, y la 08 se vacía."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "tasar", firma = 1, argumentos = [
+        { parametro = "kilos", tipo = "u32", valor = { entero = 150 } },
+    ] },
+]
+narracion = "Otra bandeja encima de la de `main`. La cuenta de la línea 2 se hace así: con dos bandejas y una sola taquilla ocupada, la de `copia`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { entero = 15 }, a = "tasa", tipo = "u32" }]
+narracion = "Vuelve el 15. Los números van de bandeja en bandeja, sin pasar por la consigna."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "copia" },
+    { op = "usar", variable = "tasa" },
+    { op = "imprimir", texto = "vainilla: 15 monedas" },
+]
+narracion = "`copia` ha tenido su llave todo este rato: puede leer."
+
+[[paso]]
+linea = 15
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `main`, y se vacía la 09."

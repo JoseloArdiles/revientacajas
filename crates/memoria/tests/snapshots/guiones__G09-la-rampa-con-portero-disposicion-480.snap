@@ -53,7 +53,7 @@ G09-la-rampa-con-portero a 480 de ancho, 744 de alto
    c6             casillero texto Vivo                       (18, 588) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 674) 464×62
    r12            rótulo «¡corre!»                           (18, 702) 72×26 halo
-   k-r12-0        Rotulo: (203, 612) → (54, 702)
+   k-r12-c6       Rotulo: (203, 612) → (54, 702)
 ── Paso 6 · línea 17
    zona-tablero   zona «La mesa (match)»                     (8, 8) 464×430
    j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 444×86
@@ -71,4 +71,4 @@ G09-la-rampa-con-portero a 480 de ancho, 744 de alto
    c6             casillero texto Vivo                       (18, 588) 193×48 halo
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 674) 464×62
    r12            rótulo «¡corre!»                           (18, 702) 72×26
-   k-r12-0        Rotulo: (203, 612) → (54, 702)
+   k-r12-c6       Rotulo: (203, 612) → (54, 702)

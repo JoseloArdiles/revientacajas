@@ -1,0 +1,98 @@
+# Guion G05-un-farol-por-la-ventanilla: la lámina de R05.65, con su mismo código: dos llaves que vuelven de la misma
+# función. Una la recoge un `let` y la otra no la recoge nadie (C05.3). Compila.
+id = "G05-un-farol-por-la-ventanilla"
+titulo = "Un farol por la ventanilla"
+escena = "memoria"
+codigo = '''
+fn revisar(bulto: String) -> String {
+    println!("Revisado: {bulto}");
+    bulto
+}
+
+fn main() {
+    let farol = String::from("farol");
+    let brujula = String::from("brújula");
+    revisar(farol);
+    let brujula = revisar(brujula);
+    println!("Queda: {brujula}");
+    println!("Se cierra la ventanilla");
+}
+'''
+resultado = { tipo = "compila", salida = "Revisado: farol\nRevisado: brújula\nQueda: brújula\nSe cierra la ventanilla\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "farol", tipo = "String", valor = { texto = "farol" } }]
+narracion = "El farol, en la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "brujula", tipo = "String", valor = { texto = "brújula" } }]
+narracion = "La brújula, en la 09."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "revisar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "farol" } },
+    ] },
+]
+narracion = "La llave del farol entra en la función, y en `farol` queda el gancho vacío."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "imprimir", texto = "Revisado: farol" },
+]
+narracion = "`bulto` lee su taquilla. La firma promete devolver un `String`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "bulto" } }]
+narracion = "La llave vuelve a la línea 9, y allí no hay ningún `let` que la guarde. Sin dueño, no espera a ninguna `}`: la 08 se vacía en esa misma línea."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "revisar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "brujula" } },
+    ] },
+]
+narracion = "La misma función, con la llave de la brújula."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "imprimir", texto = "Revisado: brújula" },
+]
+narracion = "Se lee igual que antes."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "bulto" }, a = "brujula" }]
+narracion = "Esta vez hay un `let` esperando: la llave tiene dueño nuevo, y la 09 sigue ocupada."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "brujula" },
+    { op = "imprimir", texto = "Queda: brújula" },
+]
+narracion = "La brújula se puede leer. El farol ya no está en la consigna."
+
+[[paso]]
+linea = 12
+ops = [{ op = "imprimir", texto = "Se cierra la ventanilla" }]
+narracion = "Queda una taquilla ocupada."
+
+[[paso]]
+linea = 13
+ops = [{ op = "cerrar_ambito" }]
+narracion = "En la `}` se vacía la de la brújula. La del farol se había vaciado mucho antes."

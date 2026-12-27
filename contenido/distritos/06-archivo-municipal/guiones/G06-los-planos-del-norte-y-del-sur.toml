@@ -1,0 +1,72 @@
+# Guion G06-los-planos-del-norte-y-del-sur: la lámina de R06.56, con su mismo código. Compila. Con dos pases de obra y una variable
+# más, dos números cambian de sitio (C06.5, C01.3).
+id = "G06-los-planos-del-norte-y-del-sur"
+titulo = "Los planos del norte y del sur"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut norte = 4;
+    let mut sur = 9;
+    let a = &mut norte;
+    let b = &mut sur;
+    let antes = *a;
+    *a = *b;
+    *b = antes;
+    println!("{norte} y {sur}");
+}
+'''
+resultado = { tipo = "compila", salida = "9 y 4\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "norte", mutable = true, valor = { entero = 4 } }]
+narracion = "Un 4 en la sala norte."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "sur", mutable = true, valor = { entero = 9 } }]
+narracion = "Y un 9 en la sur."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "norte", a = "a", tipo = "obra" }]
+narracion = "`a` lleva hasta `norte`. Mientras `a` se vaya a usar, `norte` no puede ni leerse a sí misma."
+
+[[paso]]
+linea = 5
+ops = [{ op = "prestar", de = "sur", a = "b", tipo = "obra" }]
+narracion = "Y `b`, hasta `sur`. Son dos obras, pero en dos sitios distintos: no chocan."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "antes", valor = { copiar = "*a" } }]
+narracion = "Se sigue la flecha de `a` y se saca una fotocopia del 4. En la línea siguiente se habría perdido."
+
+[[paso]]
+linea = 7
+ops = [{ op = "asignar", variable = "*a", valor = { copiar = "*b" } }]
+narracion = "A la derecha, `*b` lee el 9. A la izquierda, `*a` lo escribe en `norte`. Durante un momento hay dos nueves."
+
+[[paso]]
+linea = 8
+ops = [{ op = "asignar", variable = "*b", valor = { copiar = "antes" } }]
+narracion = "El 4 que se guardó va a `sur`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "norte" },
+    { op = "usar", variable = "sur" },
+    { op = "imprimir", texto = "9 y 4" },
+]
+narracion = "Los pases ya no se usan, y los dueños pueden leer lo suyo."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja."
