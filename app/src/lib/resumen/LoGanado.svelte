@@ -52,9 +52,12 @@
 			<p class="nuevo">
 				<Insignia {insignia} tam={insignias.length > 3 ? 48 : 60} nueva /><span>
 					<strong>Insignia nueva:</strong>
-					{insignia.texto?.nombre ?? 'Insignia secreta'}{#if insignia.texto?.descripcion}. <Texto
-							texto={insignia.texto.descripcion}
-						/>{/if}
+					{#if insignia.texto?.descripcion}
+						{textos.frases(insignia.texto.nombre)}
+						<Texto texto={insignia.texto.descripcion} />
+					{:else}
+						{insignia.texto?.nombre ?? 'Insignia secreta'}
+					{/if}
 				</span>
 			</p>
 		{/each}

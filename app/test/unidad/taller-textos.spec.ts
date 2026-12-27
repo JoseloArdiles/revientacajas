@@ -1,7 +1,7 @@
 // Lo que dice el taller al acabar: una frase para cada final, y los errores de rustc en la forma que entienden el
 // editor y la ficha del Escribano.
 import { expect, test } from '@playwright/test';
-import type { Diagnostico, InformeEjecucion, InformeReto } from '../../src/lib/taller.ts';
+import type { Diagnostico, InformeEjecucion, InformeReto, PruebaHecha } from '../../src/lib/taller.ts';
 import { comoError, errores, notas, paraElEditor } from '../../src/lib/taller/diagnosticos.ts';
 import {
 	comoAcabo,
@@ -9,6 +9,7 @@ import {
 	resumenDeEjecutar,
 	resumenDelReto,
 	resumenDePruebas,
+	salidasDe,
 	versionDeRust
 } from '../../src/lib/taller/textos.ts';
 
@@ -107,4 +108,20 @@ test('para el editor, solo lo de su archivo y lo que tiene sitio', () => {
 	// Sin final, un carácter: algo hay que subrayar.
 	expect(segundo!.spans[0]).toMatchObject({ column_start: 9, column_end: 10 });
 	expect(comoError(diagnostico({ codigo: null, linea: null }))).toMatchObject({ codigo: '', linea: 1 });
+});
+
+test('de un programa que falla se ve lo que ha escrito, y de una función basta la explicación', () => {
+	const prueba = (distinto: PruebaHecha['distinto'], bien = false): PruebaHecha => ({
+		nombre: 'Una palabra en la radio',
+		visible: true,
+		resultado: bien ? { tipo: 'Pasa', ms: 1 } : { tipo: 'Falla', obtenido: '', esperado: 'Torre: falsa alarma\n' },
+		explicacion: 'Tu programa no escribe lo que se esperaba.',
+		distinto
+	});
+	expect(salidasDe(prueba('Salida'))).toEqual([
+		{ titulo: 'Ha escrito:', texto: '' },
+		{ titulo: 'Tenía que escribir:', texto: 'Torre: falsa alarma\n' }
+	]);
+	expect(salidasDe(prueba('Errores'))).toEqual([{ titulo: 'Por la salida de error ha escrito:', texto: '' }]);
+	for (const sin of [prueba('Codigo'), prueba(null), prueba('Salida', true)]) expect(salidasDe(sin)).toEqual([]);
 });

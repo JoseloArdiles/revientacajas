@@ -16,6 +16,15 @@
 			.some((c) => c.programa?.archivos.some(([otra, suyo]) => otra === ruta && suyo === texto));
 	const conArgumentos = $derived(casos.some((c) => c.programa?.argumentos.length));
 	const lineas = (texto: string) => cuantos(texto.replace(/\n$/, '').split('\n').length, 'línea', 'líneas');
+	/** Cada línea del código, con su sangría aparte. Si no cabe, se parte antes de un punto o tras un `(` o un `::`. */
+	const lineasDeCodigo = (codigo: string) =>
+		codigo
+			.trim()
+			.split('\n')
+			.map((linea) => ({
+				sangria: linea.search(/\S|$/),
+				trozos: linea.trimStart().split(/(?<=\(|::)(?!\))|(?=\.\p{L})/u)
+			}));
 	const enCodigo = (textos: readonly string[]) => lista(textos.map((t) => `\`${t}\``));
 </script>
 
@@ -23,7 +32,15 @@
 	{#each casos as { nombre, codigo, programa }, i (i)}
 		<li>
 			<Texto texto={nombre} />
-			{#if codigo}<code class="llamada" translate="no">{codigo.trim()}</code>{/if}
+			{#if codigo}
+				<code class="llamada" translate="no">
+					{#each lineasDeCodigo(codigo) as { sangria, trozos }, j (j)}
+						<span style:--sangria="{sangria}ch"
+							>{#each trozos as trozo, k (k)}{#if k > 0}<wbr />{/if}{trozo}{/each}</span
+						>
+					{/each}
+				</code>
+			{/if}
 			{#if programa}
 				{@const { argumentos, archivos, entorno, entrada, salida, errores_contienen, codigo_de_salida } = programa}
 				{#if argumentos.length > 0}
@@ -77,6 +94,12 @@
 		display: block;
 		margin-top: var(--esp-1);
 		overflow-wrap: anywhere;
+	}
+	/* Lo que no cabe sigue debajo, más adentro que el principio de su línea. */
+	.llamada > span {
+		display: block;
+		padding-left: calc(var(--sangria) + 2ch);
+		text-indent: -2ch;
 	}
 	.tenue {
 		display: block;

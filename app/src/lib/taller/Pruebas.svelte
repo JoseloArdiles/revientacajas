@@ -1,9 +1,10 @@
 <script lang="ts">
 	// El ensayo: las pruebas que se han pasado, una por línea. Las que fallan van primero y dicen por qué.
+	import SalidaTerminal from '#lib/cerradura/SalidaTerminal.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { PropiaHecha, PruebaHecha } from '#lib/taller.ts';
 	import Texto from '#lib/texto/Texto.svelte';
-	import { pasa } from './textos.ts';
+	import { pasa, salidasDe } from './textos.ts';
 
 	interface Props {
 		pruebas?: readonly PruebaHecha[];
@@ -15,23 +16,45 @@
 
 	const lineas = $derived(
 		[
-			...pruebas.map((p) => ({ nombre: p.nombre, codigo: false, bien: pasa(p), dice: p.explicacion })),
-			...propias.map((p) => ({ nombre: p.prueba.nombre, codigo: true, bien: pasa(p), dice: p.explicacion }))
+			...pruebas.map((p) => ({
+				nombre: p.nombre,
+				codigo: false,
+				bien: pasa(p),
+				dice: p.explicacion,
+				salidas: salidasDe(p)
+			})),
+			...propias.map((p) => ({
+				nombre: p.prueba.nombre,
+				codigo: true,
+				bien: pasa(p),
+				dice: p.explicacion,
+				salidas: []
+			}))
 		].toSorted((a, b) => Number(a.bien) - Number(b.bien))
 	);
 </script>
 
 <ul>
-	{#each lineas as { nombre, codigo, bien, dice }, i (i)}
+	{#each lineas as { nombre, codigo, bien, dice, salidas }, i (i)}
 		<li class:bien>
 			<Icono nombre={bien ? 'exito' : 'error'} tam={22} />
 			<div>
 				<p>
-					{#if codigo}<code translate="no">{nombre}</code>{:else}<strong>{nombre}</strong>{/if}{bien
+					{#if codigo}<code translate="no">{nombre}</code>{:else}<strong><Texto texto={nombre} /></strong>{/if}{bien
 						? ': pasa'
 						: ': no pasa'}
 				</p>
 				{#if !bien}<p class="dice"><Texto texto={dice} /></p>{/if}
+				{#if salidas.length > 0}
+					<dl>
+						{#each salidas as { titulo, texto } (titulo)}
+							<div>
+								<dt>{titulo}</dt>
+								<dd><SalidaTerminal salida={{ texto, panico: false }} /></dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 			</div>
 		</li>
 	{/each}
@@ -65,8 +88,23 @@
 	div {
 		min-width: 0;
 	}
-	p {
+	li > div {
+		flex: 1;
+	}
+	p,
+	dd {
 		margin: 0;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: var(--esp-2) var(--esp-3);
+		margin: var(--esp-2) 0 var(--esp-1);
+	}
+	dt {
+		margin-bottom: var(--esp-1);
+		color: var(--texto-tenue);
+		font-size: 1rem;
 	}
 	.dice {
 		overflow-wrap: anywhere;

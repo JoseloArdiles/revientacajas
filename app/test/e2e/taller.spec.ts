@@ -261,7 +261,8 @@ test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ pag
 		nombre,
 		visible: true,
 		resultado: bien ? { tipo: 'Pasa', ms: 1 } : { tipo: 'Falla', obtenido: '0', esperado: '40' },
-		explicacion: bien ? 'Pasa' : 'Se esperaba 40 y tu función dejó 0'
+		explicacion: bien ? 'Pasa' : 'Se esperaba 40 y tu función dejó 0',
+		distinto: null
 	});
 	const informe = (bien: boolean): InformeReto => ({
 		reto: 'J03',

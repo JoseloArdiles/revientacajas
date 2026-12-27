@@ -321,9 +321,11 @@
 						<Rubrica {medido} ocupado={taller.trabajando || !taller.listo} alMedir={() => void medir()} />
 					{/if}
 					{#if informe}
+						<!-- El atraco es la única prueba de la última fase, y se cuenta mejor en su cuadro. -->
+						{@const pruebas = informe.atraco ? [] : informe.pruebas}
 						{#if informe.atraco}<Atraco atraco={informe.atraco} />{/if}
-						{#if informe.pruebas.length + informe.propias.length > 0}
-							<Pruebas pruebas={informe.pruebas} propias={informe.propias} />
+						{#if pruebas.length + informe.propias.length > 0}
+							<Pruebas {pruebas} propias={informe.propias} />
 						{/if}
 						{#if informe.solucion.length > 0}
 							{@const suya = informe.solucion.filter((a) => !reto?.hechos.includes(a.ruta))}

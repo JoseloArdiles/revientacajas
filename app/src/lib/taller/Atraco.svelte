@@ -39,8 +39,8 @@
 			<dd>
 				<code translate="no">{alarma.entrada}</code>
 				<small>
-					El secreto es <code translate="no">{secreto}</code>, y se ha tecleado
-					{#if tecleado}<code translate="no">{tecleado}</code>{:else}nada{/if}.
+					El secreto es <code translate="no">{secreto}</code>, y
+					{#if tecleado}se ha tecleado <code translate="no">{tecleado}</code>{:else}no se ha tecleado nada{/if}.
 				</small>
 			</dd>
 			<dt>Tu cerradura contesta</dt>

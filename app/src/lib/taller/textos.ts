@@ -7,6 +7,7 @@ import type {
 	InformeProyecto,
 	InformeReto,
 	PropiaHecha,
+	PruebaHecha,
 	Rustc
 } from '#lib/taller.ts';
 import { cuantos } from '#lib/textos.ts';
@@ -72,6 +73,20 @@ export function resumenDeEjecutar(informe: InformeEjecucion, que: string): strin
 
 export const pasa = ({ resultado }: { resultado: { tipo: string } }): boolean =>
 	resultado.tipo === 'Pasa';
+
+/** De la prueba de un programa que falla, lo que se ve en una terminal: lo que ha escrito y lo que tenía que salir. */
+export function salidasDe({ resultado, distinto }: PruebaHecha): { titulo: string; texto: string }[] {
+	if (resultado.tipo !== 'Falla') return [];
+	const { obtenido, esperado } = resultado;
+	if (distinto === 'Salida') {
+		return [
+			{ titulo: 'Ha escrito:', texto: obtenido },
+			{ titulo: 'Tenía que escribir:', texto: esperado }
+		];
+	}
+	// Lo que tenía que decir y el código de salida ya van en la explicación.
+	return distinto === 'Errores' ? [{ titulo: 'Por la salida de error ha escrito:', texto: obtenido }] : [];
+}
 
 /** «2 de 4 pruebas pasan.» */
 export function resumenDePruebas(informe: Corte, propias: readonly PropiaHecha[], que: string): string {
