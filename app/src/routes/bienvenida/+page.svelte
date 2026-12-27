@@ -80,6 +80,16 @@
 					<p class="ayuda">
 						Solo sirve para recomendarte una dificultad; no cambia nada por su cuenta.
 					</p>
+					<!-- La región está siempre: así un lector de pantalla dice lo que aparezca en ella. -->
+					<div role="status">
+						{#if programado === 'si'}
+							<p class="consejo">
+								<strong>Si ya sabes Rust, no hace falta empezar de cero.</strong> En la ficha de cada distrito tienes
+								su prueba de acceso: 8 ruedas sin pistas ni alarmas. Con 7 aciertos queda convalidado y se abre
+								el siguiente.
+							</p>
+						{/if}
+					</div>
 				</fieldset>
 
 				<fieldset>
@@ -176,6 +186,13 @@
 		margin: var(--esp-1) 0 0;
 		color: var(--texto-tenue);
 		font-size: 1rem;
+	}
+	.consejo {
+		margin: var(--esp-3) 0 0;
+		padding: var(--esp-3) var(--esp-4);
+		border-left: 4px solid var(--laton);
+		border-radius: 0 var(--radio-ficha) var(--radio-ficha) 0;
+		background: var(--esmalte-alto);
 	}
 	.opcion {
 		display: flex;

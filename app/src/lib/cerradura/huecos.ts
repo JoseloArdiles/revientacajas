@@ -54,6 +54,13 @@ export const comoSeVe = (marcado: string, anchos: Record<string, number>): strin
 		texto ?? '_'.repeat(Math.max(4, anchos[id] ?? 0))
 	);
 
+/** El programa para llevárselo: los huecos, con lo que se haya puesto; los que siguen vacíos, con su raya. */
+export const paraCopiar = (marcado: string, valores: Record<string, string>): string =>
+	marcado.replace(
+		/@@(h\d+)(?::([^@]*))?@@/g,
+		(_, id: string, texto?: string) => texto ?? (valores[id] || '____')
+	);
+
 const juntar = (fichas: readonly Ficha[]) => fichas.map((f) => f.texto).join('');
 
 /** La línea, desde 1, en la que empieza la ficha número `cual`. */

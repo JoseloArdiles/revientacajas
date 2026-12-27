@@ -192,6 +192,7 @@
 		</p>
 		<div data-editor="zona">
 			<EditorRust
+				barra
 				codigo={codigoZona}
 				etiqueta="Editor: arreglar la línea 4"
 				{diagnosticos}
@@ -215,6 +216,7 @@
 		{/if}
 		<div data-editor="libre">
 			<EditorRust
+				barra
 				codigo=""
 				etiqueta="Editor libre"
 				{atajosOriginales}

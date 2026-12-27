@@ -6,74 +6,33 @@
 	// Las dos son la misma lista de enlaces, colocada de dos maneras con CSS: el lector de pantalla y el teclado
 	// encuentran siempre las 17 paradas una sola vez y en orden.
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
-	import type { VistaParada, VistaPartida } from '#lib/nucleo/motor.ts';
+	import type { Parada } from '#lib/nucleo/motor.ts';
 	import { rutaDeParada } from '#lib/rutas.ts';
-	import * as textos from '#lib/textos.ts';
 	import { ALTO, ANCHO, LUGARES } from './ciudad.ts';
 	import Ciudad from './Ciudad.svelte';
 	import Disco from './Disco.svelte';
 	import Edificio from './Edificio.svelte';
+	import { recorrer, type ParadaDelPlano } from './paradas.ts';
+	import Rotulo from './Rotulo.svelte';
 
 	interface Props {
-		vista: VistaPartida;
-		/** Donde se está: la caja a medias o la primera que se puede abrir. */
-		aqui?: VistaParada['parada'];
+		paradas: readonly ParadaDelPlano[];
+		/** La que tiene su ficha al lado. */
+		elegida?: Parada;
+		/** Al pulsar en una, antes de seguir su enlace. */
+		alElegir?: (e: MouseEvent, parada: ParadaDelPlano) => void;
 	}
 
-	let { vista, aqui }: Props = $props();
+	let { paradas, elegida, alElegir }: Props = $props();
 
-	/** Solo la primera parada sin servicio y la primera cerrada lo dicen en pantalla (plan 1.1.3); las demás, al
-	 *  lector de pantalla: el plano se llenaría de la misma frase. */
-	const sinServicio = $derived(vista.paradas.find((p) => p.estado === 'sin_servicio'));
-	const cerrada = $derived(vista.paradas.find((p) => p.estado === 'bloqueada'));
-
-	const enServicio = (p?: VistaParada) =>
-		p !== undefined && p.estado !== 'sin_servicio' && p.estado !== 'bloqueada';
 	/** Hasta dónde llega la vía de latón: los tramos seguidos, desde la estación, que ya se han hecho. */
 	const recorridos = $derived.by(() => {
 		let cuantos = 0;
-		while (enServicio(vista.paradas[cuantos + 1])) cuantos++;
+		while (paradas[cuantos + 1]?.enServicio) cuantos++;
 		return cuantos;
 	});
 
-	const cajasDe = (parada: VistaParada) => vista.cajas.filter((c) => c.parada === parada.parada);
-	const abiertasDe = (parada: VistaParada) => cajasDe(parada).filter((c) => c.acceso === 'Abierta').length;
-
-	const empezada = (parada: VistaParada) =>
-		cajasDe(parada).some((c) => c.acceso === 'Abierta' || c.acceso === 'AMedias');
-
-	/** Cómo va una parada, en palabras. El dibujo del disco solo lo repite. */
-	function comoVa(parada: VistaParada): string {
-		const cajas = cajasDe(parada).length;
-		const abiertas = abiertasDe(parada);
-		switch (parada.estado) {
-			case 'terminada':
-				return `Terminada: ${abiertas} de ${textos.cuantasCajas(parada.parada, cajas)}`;
-			case 'convalidada':
-				return 'Convalidada: falta su caja del distrito';
-			case 'abierta':
-				// El proyecto final se puede dejar a medias y retomarlo otra noche.
-				if (parada.parada === 'banco' && empezada(parada)) {
-					return `En curso: ${abiertas} de ${textos.cuantasCajas('banco', cajas)}`;
-				}
-				return abiertas === 0 && parada.parada !== aqui
-					? 'Disponible'
-					: parada.parada === 'banco'
-						? `${abiertas} de ${textos.cuantasCajas('banco', cajas)}`
-						: `${abiertas} de ${textos.cuantos(cajas, 'caja abierta', 'cajas abiertas')}`;
-			case 'bloqueada': {
-				if (parada.parada === 'banco') return 'Se abre con los 15 pestillos retirados';
-				const antes = vista.paradas[vista.paradas.indexOf(parada) - 1];
-				return antes ? `Se abre al terminar ${antes.nombre}` : 'Se abre después';
-			}
-			case 'sin_servicio':
-				return parada.parada === 'banco'
-					? 'Se abre con los 15 pestillos retirados'
-					: 'Sin servicio todavía';
-		}
-	}
-	const loDiceEnPantalla = (parada: VistaParada) =>
-		enServicio(parada) || parada.parada === 'banco' || parada === sinServicio || parada === cerrada;
+	const aqui = $derived(paradas.find((p) => p.aqui));
 
 	/** Lo que significa cada disco. Solo los que hay ahora mismo en el plano. */
 	const LEYENDA = [
@@ -81,129 +40,93 @@
 		['abierta', 'Disponible'],
 		['convalidada', 'Convalidada'],
 		['bloqueada', 'Cerrada'],
-		['sin_servicio', 'Sin servicio todavía']
+		['sin_servicio', 'Sin servicio todavía: el tranvía llegará en una próxima versión']
 	] as const;
 	const leyenda = $derived(
-		LEYENDA.filter(([estado]) =>
-			vista.paradas.some((p) => p.estado === estado && p.parada !== aqui && p.parada !== 'banco')
-		)
+		LEYENDA.flatMap(([estado, texto]) => {
+			const ejemplo = paradas.find((p) => p.estado === estado && !p.aqui && !p.dorado && p.parada !== 'banco');
+			return ejemplo ? [{ estado, texto, parada: ejemplo.parada }] : [];
+		})
 	);
-
-	let lista = $state<HTMLElement>();
-
-	/** Las flechas recorren la línea; Inicio y Fin van a las puntas. */
-	function tecla(e: KeyboardEvent) {
-		const paradas = [...(lista?.querySelectorAll('a') ?? [])];
-		const cual = paradas.indexOf(document.activeElement as HTMLAnchorElement);
-		const adonde = {
-			ArrowDown: cual + 1,
-			ArrowRight: cual + 1,
-			ArrowUp: cual - 1,
-			ArrowLeft: cual - 1,
-			Home: 0,
-			End: paradas.length - 1
-		}[e.key];
-		if (cual === -1 || adonde === undefined || e.ctrlKey || e.altKey || e.metaKey) return;
-		e.preventDefault();
-		paradas[adonde]?.focus();
-	}
+	const dorada = $derived(paradas.find((p) => p.dorado));
 </script>
 
-<section class="linea" aria-labelledby="titulo-linea">
-	<div class="chapa">
-		<h2 id="titulo-linea">Paradas de la Línea 1</h2>
-		<div class="plano">
-			<div class="ciudad">
-				<Ciudad {recorridos} />
-				<!-- La rosa de los vientos va aparte: si se estirara con el plano, dejaría de ser redonda. -->
-				<svg class="rosa" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-					<circle cx="40" cy="44" r="25" /><circle cx="40" cy="44" r="21.5" />
-					<path class="punta" d="M40 14L45.5 38.5 70 44 45.5 49.5 40 74 34.5 49.5 10 44 34.5 38.5Z" />
-					<path class="canto" d="M40 14V44L45.5 38.5ZM70 44H40L45.5 49.5ZM40 74V44L34.5 49.5ZM10 44H40L34.5 38.5Z" />
-					<text x="40" y="10.5">N</text>
-				</svg>
-			</div>
-			<!-- Las teclas las atiende la lista entera: el foco va de un enlace a otro. -->
-			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-			<ol bind:this={lista} aria-labelledby="titulo-linea" role="list" onkeydown={tecla}>
-				{#each vista.paradas as parada, i (parada.parada)}
-					{@const estaAqui = parada.parada === aqui}
-					{@const lugar = LUGARES[i]}
-					<li
-						class={[
-							lugar?.lado,
-							{
-								banco: parada.parada === 'banco',
-								aqui: estaAqui,
-								apagada: !enServicio(parada),
-								llega: i > 0 && i <= recorridos,
-								sale: i < recorridos
-							}
-						]}
-						style:--x="{((lugar?.x ?? 0) / ANCHO) * 100}%"
-						style:--y="{((lugar?.y ?? 0) / ALTO) * 100}%"
-					>
-						<a
-							href={rutaDeParada(parada.parada)}
-							aria-current={estaAqui ? 'location' : undefined}
-							{@attach estaAqui && consejo('linea')}
-						>
-							<span class="disco">
-								<Disco
-									parada={parada.parada}
-									estado={parada.parada === 'banco' && !enServicio(parada) ? 'bloqueada' : parada.estado}
-									actual={estaAqui}
-									cajas={cajasDe(parada).length || undefined}
-									abiertas={abiertasDe(parada)}
-								/>
-							</span>
-							<span class="rotulo">
-								<strong>
-									<span class="solo-lector"
-										>{parada.parada === 'banco' ? '' : `Parada ${parada.parada}: `}</span
-									>{parada.nombre}
-								</strong>
-								<small class={{ 'solo-lector': !loDiceEnPantalla(parada) }}>
-									{parada.parada === 0 ? 'Prólogo. ' : ''}{comoVa(parada)}{#if parada === sinServicio}<span
-											class="promesa">. El tranvía llegará hasta aquí en una próxima versión.</span
-										>{/if}{#if estaAqui}. <b>Estás aquí</b>{/if}
-								</small>
-							</span>
-							<span class="edificio">
-								<Edificio parada={parada.parada} encendido={parada.estado === 'terminada' || estaAqui} />
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ol>
-		</div>
-		<!-- El lector de pantalla no la necesita: cada parada dice cómo está con palabras. -->
-		<div class="leyenda" aria-hidden="true">
-			{#if aqui !== undefined}
-				<span><Disco parada={aqui} estado="abierta" actual abiertas={1} />Estás aquí</span>
-			{/if}
-			{#each leyenda as [estado, texto] (estado)}
-				{@const ejemplo = vista.paradas.find((p) => p.estado === estado && p.parada !== aqui)}
-				<span>
-					<Disco parada={ejemplo?.parada ?? 0} {estado} abiertas={estado === 'terminada' ? 4 : 0} />
-					{texto}{estado === 'sin_servicio'
-						? ': el tranvía llegará en una próxima versión'
-						: ''}
-				</span>
-			{/each}
-			<span class="nota">Cada muesca del anillo es una caja.</span>
-		</div>
+<div class="plano">
+	<div class="ciudad">
+		<Ciudad {recorridos} />
+		<!-- La rosa de los vientos va aparte: si se estirara con el plano, dejaría de ser redonda. -->
+		<svg class="rosa" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+			<circle cx="40" cy="44" r="25" /><circle cx="40" cy="44" r="21.5" />
+			<path class="punta" d="M40 14L45.5 38.5 70 44 45.5 49.5 40 74 34.5 49.5 10 44 34.5 38.5Z" />
+			<path class="canto" d="M40 14V44L45.5 38.5ZM70 44H40L45.5 49.5ZM40 74V44L34.5 49.5ZM10 44H40L34.5 38.5Z" />
+			<text x="40" y="10.5">N</text>
+		</svg>
 	</div>
-</section>
+	<!-- Las teclas las atiende la lista entera: el foco va de un enlace a otro. -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<ol aria-labelledby="titulo-linea" role="list" onkeydown={recorrer}>
+		{#each paradas as parada, i (parada.parada)}
+			{@const lugar = LUGARES[i]}
+			<li
+				class={[
+					lugar?.lado,
+					{
+						banco: parada.parada === 'banco',
+						aqui: parada.aqui,
+						elegida: parada.parada === elegida,
+						apagada: !parada.enServicio,
+						llega: i > 0 && i <= recorridos,
+						sale: i < recorridos
+					}
+				]}
+				style:--x="{((lugar?.x ?? 0) / ANCHO) * 100}%"
+				style:--y="{((lugar?.y ?? 0) / ALTO) * 100}%"
+			>
+				<a
+					href={rutaDeParada(parada.parada)}
+					aria-current={parada.aqui ? 'location' : undefined}
+					onclick={(e) => alElegir?.(e, parada)}
+					{@attach parada.aqui && consejo('linea')}
+				>
+					<span class="disco">
+						<Disco
+							parada={parada.parada}
+							estado={parada.parada === 'banco' && !parada.enServicio ? 'bloqueada' : parada.estado}
+							actual={parada.aqui}
+							cajas={parada.cajas || undefined}
+							abiertas={parada.abiertas}
+							blindada={parada.blindada}
+							dorado={parada.dorado}
+						/>
+					</span>
+					<span class="rotulo"><Rotulo {parada} /></span>
+					<span class="edificio">
+						<Edificio parada={parada.parada} encendido={parada.estado === 'terminada' || parada.aqui} />
+					</span>
+				</a>
+			</li>
+		{/each}
+	</ol>
+</div>
+<!-- El lector de pantalla no la necesita: cada parada dice cómo está con palabras. -->
+<div class="leyenda" aria-hidden="true">
+	{#if aqui}
+		<span><Disco parada={aqui.parada} estado="abierta" actual abiertas={1} />{aqui.cartel}</span>
+	{/if}
+	{#each leyenda as { estado, texto, parada } (estado)}
+		<span><Disco {parada} {estado} abiertas={estado === 'terminada' ? 4 : 0} />{texto}</span>
+	{/each}
+	{#if dorada}
+		<span><Disco parada={dorada.parada} estado="terminada" abiertas={4} dorado />Con el pestillo dorado</span>
+	{/if}
+	<span class="nota"
+		>Cada muesca del anillo es una caja{paradas.some((p) => p.enServicio && p.blindada !== undefined)
+			? '. La de puntos es la blindada, que es opcional'
+			: ''}.</span
+	>
+</div>
 
 <style>
-	.linea {
-		container-type: inline-size;
-	}
-	h2 {
-		margin: 0 0 var(--esp-3);
-		font-size: 1.375rem;
-	}
 	ol {
 		margin: 0;
 		padding: 0;
@@ -216,22 +139,6 @@
 		display: grid;
 		color: var(--texto);
 		text-decoration: none;
-	}
-	strong {
-		display: block;
-	}
-	small {
-		display: block;
-		color: var(--texto-tenue);
-	}
-	/* El cartel de la parada en la que se está: una chapita de latón. */
-	b {
-		display: inline-block;
-		padding: 0 var(--esp-2);
-		border-radius: var(--radio-ficha);
-		background: var(--laton);
-		color: var(--sobre-laton);
-		white-space: nowrap;
 	}
 	.edificio :global(svg) {
 		width: 100%;
@@ -286,18 +193,18 @@
 	a:hover {
 		background: color-mix(in srgb, var(--esmalte-alto) 70%, transparent);
 	}
-	small {
+	.rotulo :global(small) {
 		font-size: 1rem;
 		line-height: 1.4;
 	}
-	strong {
+	.rotulo :global(strong) {
 		line-height: 1.3;
 	}
 	.edificio {
 		display: none;
 		height: 3rem;
 	}
-	.apagada strong {
+	.apagada :global(strong) {
 		font-weight: 600;
 	}
 	.aqui {
@@ -306,6 +213,13 @@
 	.aqui a {
 		background: var(--esmalte-alto);
 		box-shadow: var(--relieve-1);
+	}
+	/* La que tiene su ficha al lado. */
+	.elegida :global(strong) {
+		text-decoration: underline;
+		text-decoration-color: var(--laton);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 3px;
 	}
 	/* Junto al texto, el edificio, si al texto le queda sitio. */
 	@container (min-width: 19rem) {
@@ -321,31 +235,6 @@
 	/* --- Con sitio: el plano ------------------------------------------------------------------------------- */
 	/* En `rem`, para que cuente también el tamaño del texto: al 200 % hace falta el doble de pantalla. */
 	@container (min-width: 43rem) {
-		.chapa {
-			overflow: hidden;
-			position: relative;
-			border-radius: var(--radio-puerta);
-			background: var(--esmalte-alto);
-			box-shadow: var(--puerta), var(--relieve-1);
-		}
-		/* El marco: un canto de esmalte oscuro y su filete de pan de oro. */
-		.chapa::after {
-			content: '';
-			position: absolute;
-			inset: 7px;
-			border: 1.5px solid var(--pan-de-oro);
-			border-radius: calc(var(--radio-puerta) - 7px);
-			box-shadow: 0 0 0 9px var(--terciopelo);
-			pointer-events: none;
-		}
-		/* La cenefa del título, de esmalte oscuro con cualquier luz, como la de los letreros de calle. */
-		h2 {
-			margin: 0;
-			padding: calc(var(--esp-3) + 4px) var(--esp-6) var(--esp-3);
-			border-bottom: 1.5px solid var(--pan-de-oro);
-			background: var(--terciopelo);
-			color: var(--marfil-esfera);
-		}
 		.plano {
 			position: relative;
 			height: clamp(47rem, 65cqi, 50rem);
@@ -425,23 +314,20 @@
 			height: 100%;
 			margin-top: 3px;
 		}
-		strong {
+		.rotulo :global(strong) {
 			font-size: 1rem;
 			font-stretch: 88%;
 			line-height: 1.2;
 			text-wrap: balance;
 		}
-		small {
+		.rotulo :global(small) {
 			font-size: 0.9375rem;
 			font-stretch: 88%;
 			line-height: 1.25;
 			text-wrap: balance;
 		}
-		b {
-			text-shadow: none;
-		}
 		/* La promesa larga va en la leyenda; aquí la sigue diciendo el lector de pantalla. */
-		.promesa {
+		.rotulo :global(.promesa) {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -473,7 +359,7 @@
 		a:hover {
 			background: none;
 		}
-		a:hover strong {
+		a:hover :global(strong) {
 			text-decoration: underline;
 			text-decoration-color: var(--laton);
 			text-decoration-thickness: 2px;
@@ -504,15 +390,19 @@
 		li:not(.banco) {
 			--ancho: 12.7cqi;
 		}
-		strong,
-		small {
+		.rotulo :global(:is(strong, small)) {
 			font-stretch: 75%;
+		}
+		/* No cabe todo debajo: que está terminada ya lo dice el anillo, y las llaves que piden repaso, solo esto. */
+		.rotulo :global(.pide .va) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 	}
 	:global(:root[data-contraste='alto']) :is(.rosa, .edificio) {
-		display: none;
-	}
-	:global(:root[data-contraste='alto']) .chapa::after {
 		display: none;
 	}
 </style>

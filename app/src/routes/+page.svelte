@@ -23,8 +23,9 @@
 	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
 	import { cargarWasm, type Parada } from '#lib/nucleo/motor.ts';
 	import type NochesLibres from '#lib/plano/NochesLibres.svelte';
+	import type PortadaViva from '#lib/plano/PortadaViva.svelte';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
-	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
+	import { avisarListo, cerrarElJuego, esEscritorio } from '#lib/plataforma.ts';
 	import { cuandoHayaUnRato } from '#lib/rato.ts';
 	import { dondeSeguir, finalSuperado } from '#lib/rutas.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
@@ -40,6 +41,11 @@
 	const parada = $derived(vista?.paradas.findLast((p) => p.estado === 'abierta'));
 	const libres = $derived(!!vista && finalSuperado(vista));
 	let Noches = $state.raw<typeof NochesLibres>();
+
+	let portada = $state<HTMLElement>();
+	/** Lo que se mueve en la portada: llega cuando ya está pintada. */
+	let Viva = $state.raw<typeof PortadaViva>();
+	let insignias = $state<string>();
 
 	/** Las veces seguidas que se ha llevado el dial al cero. A la tercera, sale de dónde viene el juego. */
 	let ceros = 0;
@@ -70,6 +76,9 @@
 				Noches = (await import('#lib/plano/NochesLibres.svelte')).default;
 			}
 			lista = true;
+			cuandoHayaUnRato()
+				.then(() => import('#lib/plano/PortadaViva.svelte'))
+				.then((m) => (Viva = m.default), console.error);
 			if (!conPartida) await cuandoHayaUnRato(500);
 			const version = await cargarWasm();
 			// Marca para medir el arranque (criterios del spike S1).
@@ -86,7 +95,7 @@
 <svelte:window onkeydown={(e) => esAtajo(e) && !e.repeat && alDial(e.key === '0')} />
 
 <div class="pared">
-	<main id="contenido" data-listo={lista || error ? '' : undefined}>
+	<main id="contenido" bind:this={portada} data-listo={lista || error ? '' : undefined}>
 		<header>
 			<div class="rotulo">
 				<h1><Logo /></h1>
@@ -142,7 +151,7 @@
 							</p>
 						{/if}
 					</section>
-					<section class={{ enDos: hayMercado(vista) }} aria-labelledby="titulo-banda">
+					<section class="enDos" aria-labelledby="titulo-banda">
 						<h2 id="titulo-banda">Tu banda</h2>
 						<Entrada
 							href="/plano"
@@ -150,7 +159,8 @@
 							titulo="Plano de Herrumbre"
 							nota={parada && `Vas por ${dondeVa(parada.parada)}`}
 						/>
-						<Entrada href="/llavero" icono="llave" titulo="Expediente" nota="Tus llaves, tus insignias y cómo te va." />
+						<Entrada href="/llavero" icono="llave" titulo="Expediente" nota="Tus llaves y cómo te va." />
+						<Entrada href="/insignias" icono="insignia" titulo="Insignias" nota={insignias ?? 'Las que tienes y las que te faltan.'} />
 						<Entrada
 							href="/cuaderno/apuntes"
 							icono="cuaderno"
@@ -205,14 +215,19 @@
 					<li>
 						<a class="boton boton--texto" href="/creditos"><Icono nombre="insignia" />Créditos y licencias</a>
 					</li>
-					{#if !esEscritorio()}
-						<li>
+					<li>
+						{#if esEscritorio()}
+							<button class="boton boton--texto" onclick={() => void cerrarElJuego()}>
+								<Icono nombre="quitar" />Salir del juego
+							</button>
+						{:else}
 							<a class="boton boton--texto" href={MODO_CLASICO} rel="external" target="_blank">
 								<Icono nombre="teclado" />Jugar al modo clásico (terminal)
 							</a>
-						</li>
-					{/if}
+						{/if}
+					</li>
 				</ul>
+				{#if portada}<Viva {portada} bind:insignias />{/if}
 			</nav>
 		{/if}
 
@@ -227,8 +242,8 @@
 				</p>
 			{/if}
 		</footer>
+		<div class="marco"><Fileteado /><p class="lema">Las cajas no se fuerzan: se entienden</p></div>
 	</main>
-	<div class="marco"><Fileteado /></div>
 	<Cajon bind:abierto={secreto} />
 </div>
 
@@ -400,6 +415,13 @@
 			position: absolute;
 			inset: var(--esp-4);
 			pointer-events: none;
+		}
+		/* El lema de la casa (ART-A05), sobre el filete de abajo. */
+		.marco .lema {
+			position: absolute;
+			bottom: -0.75rem;
+			left: 50%;
+			translate: -50%;
 		}
 	}
 </style>

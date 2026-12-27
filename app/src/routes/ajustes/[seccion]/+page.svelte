@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import Ajuste from '#lib/ajustes/Ajuste.svelte';
+	import CambiarAtajos from '#lib/ajustes/CambiarAtajos.svelte';
 	import { cambios } from '#lib/ajustes/cambios.svelte.ts';
 	import ElTaller from '#lib/ajustes/ElTaller.svelte';
 	import { FICHAS } from '#lib/ajustes/fichas.ts';
@@ -12,7 +13,6 @@
 	import TuPerfil from '#lib/ajustes/TuPerfil.svelte';
 	import TusDatos from '#lib/ajustes/TusDatos.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import { paneles } from '#lib/interfaz/paneles.svelte.ts';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
 
@@ -96,13 +96,7 @@
 			{#if seccion.id === 'aspecto' || seccion.id === 'lectura'}<Muestra />{/if}
 		{/if}
 
-		{#if seccion.id === 'accesibilidad'}
-			<p>
-				<button class="boton boton--texto" onclick={() => (paneles.abierto = 'atajos')}>
-					Ver los atajos de teclado
-				</button>
-			</p>
-		{/if}
+		{#if seccion.id === 'accesibilidad'}<CambiarAtajos />{/if}
 
 		<div class="pie">
 			{#if fichas.length > 0 && (!pidePartida || juego.vista)}

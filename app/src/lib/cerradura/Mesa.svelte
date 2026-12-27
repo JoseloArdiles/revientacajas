@@ -12,20 +12,24 @@
 	// o los rayos X; después, entera.
 	import { tick, untrack, type Snippet } from 'svelte';
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
+	import { esTactil } from '#lib/codigo/tactil.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
+	import { elQueToca } from '#lib/texto/facil.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import { cuantos } from '#lib/textos.ts';
 	import { esTexto, lineasDe, vanPlegados } from './archivos.ts';
 	import Dial from './Dial.svelte';
-	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
+	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco, paraCopiar } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { esAtajo } from './teclas.ts';
+	import { ponSenales, type Donde } from './senales.ts';
+	import { atajoDe, teclaDe } from './teclas.ts';
 	import { loQuePasa, type Borrador, type Resuelto, type VerLamina } from './tipos.ts';
 	import Ventanuco from './Ventanuco.svelte';
 
@@ -74,6 +78,7 @@
 	let huecoActivo = $state<string>();
 	let respuesta = $state<Reto>();
 	let enunciado = $state<HTMLElement>();
+	const queSePide = $derived(elQueToca(reto.enunciado, reto.enunciado_facil));
 	let zona = $state<HTMLElement>();
 
 	const losHuecos = $derived(huecosDe(reto.cuerpo));
@@ -83,9 +88,18 @@
 		if (conZona) return conZonas(reto.fichas, conZona.zonas, conZona.modo === 'Escribir');
 		return textoDe(reto.fichas);
 	});
+	/** En el nivel 1, siempre con fichas. En los demás se escribe, salvo que cueste teclear: lo dice Ajustes. */
+	const conFichas = $derived.by(() => {
+		const { cuerpo } = reto;
+		if (cuerpo.tipo !== 'Hueco' && cuerpo.tipo !== 'CompletarMatch') return false;
+		if (cuerpo.modo === 'Elegir') return true;
+		if (cuerpo.tipo !== 'Hueco' || cuerpo.fichas.length === 0) return false;
+		const cuando = ajustes.valores.huecosConFichas;
+		return cuando === 'siempre' || (cuando === 'automatico' && esTactil());
+	});
 	const huecos = $derived({
 		anchos: Object.fromEntries(losHuecos?.map((h, i) => [idDeHueco(i), h.ancho]) ?? []),
-		conFichas: !!losHuecos && 'modo' in reto.cuerpo && reto.cuerpo.modo === 'Elegir',
+		conFichas,
 		resueltos:
 			resuelto &&
 			Object.fromEntries(
@@ -177,6 +191,34 @@
 		return abre(resuelto.explicacion) ? 'bien' : 'mal';
 	});
 
+	// --- El mensaje de `rustc` y el código ------------------------------------------------------------
+
+	const principal = $derived(reto.ensayo?.ruta ?? 'src/main.rs');
+	/** La línea de la que habla la nota que se está mirando. */
+	let senalada = $state.raw<Donde>();
+	let ventanilla = $state<CodigoLeible>();
+	const lasDemas = $state<Record<string, CodigoLeible>>({});
+	const senaladaEn = (archivo: string) => (senalada?.archivo === archivo ? senalada.linea : undefined);
+
+	ponSenales({
+		senalar: (donde) => (senalada = donde),
+		seVe: (archivo) =>
+			(!!codigo && archivo === principal) || reto.archivos.some((a) => a.ruta === archivo && !esTexto(a)),
+		irA({ archivo, linea }) {
+			senalada = { archivo, linea };
+			if (archivo === principal) return ventanilla?.irA(linea);
+			// Con varios archivos, los demás pueden estar plegados.
+			const plegado = zona?.querySelector<HTMLDetailsElement>(`details[data-archivo="${CSS.escape(archivo)}"]`);
+			if (plegado) plegado.open = true;
+			lasDemas[archivo]?.irA(linea);
+		}
+	});
+
+	/** «Saltar al código». */
+	export function enfocarCodigo() {
+		ventanilla?.enfocar();
+	}
+
 	// --- La lámina ------------------------------------------------------------------------------------
 
 	interface Puesta {
@@ -225,7 +267,7 @@
 			aMano = null;
 			await tick();
 			// Al cerrarla se vuelve a donde se estaba o, si no se sabe, al botón que la abre.
-			const boton = zona?.querySelector<HTMLElement>('[aria-keyshortcuts="L"]');
+			const boton = zona?.querySelector<HTMLElement>('[data-ver-lamina]');
 			(volverA?.isConnected ? volverA : boton)?.focus();
 			volverA = null;
 		} else if (deAntes) {
@@ -263,12 +305,23 @@
 
 <svelte:window
 	onkeydown={(e) => {
-		if (e.key.toLowerCase() !== 'l' || e.repeat || !esAtajo(e)) return;
+		if (e.repeat || atajoDe(e) !== 'lamina') return;
 		if (!lamina && !deAntes && !resuelto?.explicacion.guion) return;
 		e.preventDefault();
 		void abrirOCerrar();
 	}}
 />
+
+{#snippet elArchivo(ruta: string, suyo: string)}
+	<CodigoLeible
+		bind:this={lasDemas[ruta]}
+		codigo={suyo}
+		marcas={[]}
+		etiqueta={`Archivo ${ruta}`}
+		senalada={senaladaEn(ruta)}
+		copia={() => suyo}
+	/>
+{/snippet}
 
 {#snippet losDemas()}
 	{#each reto.archivos as archivo (archivo.ruta)}
@@ -277,16 +330,16 @@
 			<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
 			<SalidaTerminal salida={{ texto: suyo }} />
 		{:else if plegados}
-			<details>
+			<details data-archivo={ruta}>
 				<summary class="ruta">
 					<Icono nombre="archivo" />{ruta}
 					<span class="lineas">{cuantos(lineasDe(suyo), 'línea', 'líneas')}</span>
 				</summary>
-				<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
+				{@render elArchivo(ruta, suyo.trimEnd())}
 			</details>
 		{:else}
 			<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
-			<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
+			{@render elArchivo(ruta, suyo.trimEnd())}
 		{/if}
 	{/each}
 	{#if reto.ensayo?.dice}
@@ -302,20 +355,30 @@
 		style:--columnas={columnas || undefined}
 	>
 		{#if codigo}
-			<div class="codigo">
+			<div class={['codigo', { sola: reto.archivos.length === 0 }]}>
 				{#if reto.archivos.length > 0 || reto.ensayo}
-					<p class="ruta"><Icono nombre="archivo" />{reto.ensayo?.ruta ?? 'src/main.rs'}</p>
+					<p class="ruta"><Icono nombre="archivo" />{principal}</p>
 				{/if}
-				<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+				<CodigoLeible
+					bind:this={ventanilla}
+					{codigo}
+					{marcas}
+					{seleccion}
+					{huecos}
+					bind:valores
+					senalada={senaladaEn(principal)}
+					copia={() => paraCopiar(codigo, valores)}
+				/>
 				{@render losDemas()}
+				<ConsejoLector sobre="codigo" />
 			</div>
 		{/if}
 
 		<section class="respuesta" aria-labelledby="titulo-reto">
 			<h2 id="titulo-reto" bind:this={enunciado} tabindex="-1">{reto.titulo}</h2>
 			{#if origen}<p class="origen">{origen}</p>{/if}
-			<div class="enunciado"><Texto texto={reto.enunciado} largo /></div>
-			<EnVozAlta texto={reto.enunciado} que="el enunciado" />
+			<div class="enunciado"><Texto texto={queSePide} largo /></div>
+			<EnVozAlta texto={queSePide} que="el enunciado" />
 			{@render ayuda?.()}
 			{#if !corazonada}
 				<Reto
@@ -327,6 +390,7 @@
 					huecos={{
 						valores,
 						activo: huecoActivo,
+						conFichas,
 						poner: (id, texto) => (valores = { ...valores, [id]: texto })
 					}}
 					alCambiar={(nuevo) => (borrador = nuevo)}
@@ -371,13 +435,18 @@
 		<section class="la-lamina" bind:this={zonaDeLamina} tabindex="-1" aria-label="Lámina del reto">
 			{#if lamina}
 				{#key `${lamina.id} ${lamina.hasta}`}
-					<LaminaDelJuego id={lamina.id} hasta={lamina.hasta} empezar={lamina.empezar} />
+					<LaminaDelJuego
+						id={lamina.id}
+						hasta={lamina.hasta}
+						empezar={lamina.empezar}
+						desde={resuelto ? 'resultado' : lamina.empezar ? 'rayos_x' : 'reto'}
+					/>
 				{/key}
 			{/if}
 			<button
 				class="boton boton--secundario"
 				aria-expanded={!!lamina}
-				aria-keyshortcuts="L"
+				aria-keyshortcuts={teclaDe('lamina')}
 				onclick={() => void abrirOCerrar()}
 			>
 				{lamina ? 'Cerrar la lámina' : 'Ver la lámina'}
@@ -579,6 +648,13 @@
 			grid-template-rows: auto auto 1fr;
 			.codigo {
 				grid-row: 1 / span 3;
+				/* Lo que cabe en la pantalla, y nunca menos de 18 líneas: lo demás se desplaza por dentro. */
+				--tope-codigo: max(33rem * var(--escala-codigo, 1), 100dvh - 10rem);
+			}
+			/* Al leer un resultado largo, el código del que habla sigue a la vista. */
+			.codigo.sola {
+				position: sticky;
+				top: var(--esp-4);
 			}
 			.mecanismo {
 				grid-row: 1;

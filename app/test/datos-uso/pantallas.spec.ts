@@ -129,6 +129,14 @@ test('el ajuste se enciende con la misma pregunta, y lo enviado se ve, se descar
 	await expect(page.getByText('Empieza la sesión. Pantalla')).toBeVisible();
 	await page.getByText('Ver el texto tal cual (como salió)').click();
 	await expect(page.getByRole('region', { name: /^Texto enviado/ })).toContainText('"tipo":"inicio"');
+	// Cada nombre que sale en ese texto está explicado un poco más abajo.
+	const enviado = await page.getByRole('region', { name: /^Texto enviado/ }).innerText();
+	const nombres = new Set([...enviado.matchAll(/"([a-z_]+)":/g)].map(([, nombre]) => nombre!));
+	expect(nombres).toContain('preguntar_seguridad');
+	await page.getByText('Qué significa cada dato').click();
+	await expect(page.getByRole('heading', { name: 'En cada envío' })).toBeVisible();
+	const explicados = await page.locator('.significado dt').allInnerTexts();
+	expect([...nombres].filter((nombre) => !explicados.includes(nombre))).toEqual([]);
 	await sinFaltas(page);
 	await page.setViewportSize({ width: 360, height: 740 });
 	await sinFaltas(page);

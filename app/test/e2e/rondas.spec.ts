@@ -37,11 +37,12 @@ test('el golpe del día: se abre desde la portada, se juega y hoy ya no hay otro
 	await page.getByRole('link', { name: /Empezar el golpe del día/ }).click();
 	await expect(titulo(page, 'Golpe del día')).toBeVisible();
 	await expect(page.getByText('En el golpe del día la bolsa nunca se cae.')).toBeVisible();
-	await expect(page.locator('.origen')).toHaveText(/^(De la Estación|Del Barrio)/);
+	await expect(page.locator('.origen')).toHaveText(/^(De la Estación|Del Barrio|Rareza del Escribano)/);
 	await jugarHasta(jugador, 'Girar la manivela', 1);
 
 	await expect(titulo(page, 'Golpe del día terminado')).toBeVisible();
-	await expect(page.getByText(/^Sello \d+ de 40, pegado en tu álbum\.$/)).toBeVisible();
+	await expect(page.getByText(/^Sello \d+ de 40: .+\. Pegado en el álbum del Cuaderno\.$/)).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Ver el álbum de sellos' })).toHaveAttribute('href', '/cuaderno/sellos');
 	await expect(page.getByText('Golpes del día: 1.')).toBeVisible();
 	await descansar(page);
 	// Al recargar no se puede repetir, pero el resumen sigue ahí.
@@ -82,6 +83,83 @@ test('la mesa de trabajo: ruedas de una llave hasta que se deja', async ({ page 
 	await jugador.boton('Dejar la mesa').click();
 	await expect(titulo(page, 'Práctica terminada')).toBeVisible();
 	await expect(page.getByText('Has practicado 2 ruedas de')).toBeVisible();
+	// Y cómo ha quedado la llave. Una rueda puede tocar también otra, de paso.
+	const trabajadas = page.getByRole('region', { name: 'Llaves que has trabajado' });
+	await expect(trabajadas.getByRole('listitem').first()).toContainText(/tallada, \d de 3 dientes/);
+	await page.getByRole('link', { name: 'Practicar una llave' }).click();
+	await expect(page.getByRole('group', { name: '¿Qué llave quieres practicar?' })).toBeVisible();
+});
+
+test('la mesa con una parada entera: se elige desde la trastienda con el teclado y se deja desde la pausa', async ({ page }) => {
+	test.setTimeout(60_000);
+	await entrarCon(page, partida(), '/trastienda');
+	const jugador = new Jugador(page, 0, 1);
+	await page.getByRole('link', { name: 'Practicar una llave' }).click();
+	await expect(titulo(page, 'La mesa de trabajo')).toBeVisible();
+
+	// Se abre la última parada con llaves, y ya hay una elegida.
+	const llaves = page.getByRole('group', { name: '¿Qué llave quieres practicar?' });
+	const juntas = llaves.getByRole('radio', { name: /^Todas las del Barrio de los Casilleros \d+ llaves, mezcladas$/ });
+	await expect(juntas).toBeVisible();
+	await expect(llaves.getByRole('radio', { checked: true })).toHaveCount(1);
+	await expect(llaves.getByRole('radio', { name: /^Todas las de la Estación del Norte/ })).toBeHidden();
+	// Con el tabulador se llega a la elegida; con las flechas, a las demás. Intro empieza.
+	const [primera] = await llaves.getByRole('radio', { checked: true }).all();
+	await primera!.focus();
+	for (let i = 0; i < 12 && !(await juntas.isChecked()); i++) await page.keyboard.press('ArrowUp');
+	await expect(juntas).toBeFocused();
+	await expect(jugador.boton('Practicar estas llaves')).toBeVisible();
+	await page.keyboard.press('Enter');
+	await page.waitForURL('**/distrito/1/practica');
+
+	await expect(page.getByText('Barrio de los Casilleros: todas las llaves')).toBeVisible();
+	await expect(page.getByTestId('alarmas')).toHaveCount(0);
+	await expect(page.getByTestId('bolsa')).toHaveCount(0);
+	const monedas = await page.getByTestId('monedas').innerText();
+	for (let i = 1; i <= 3; i++) {
+		await jugador.contestar(true);
+		await seExplica(page);
+		await expect(page.getByText(`Ruedas practicadas: ${i}.`)).toBeVisible();
+		await jugador.boton('Siguiente rueda').click();
+	}
+	await expect(page.getByTestId('monedas')).toHaveText(monedas);
+	await jugador.boton('Pausa').click();
+	await page.getByRole('dialog', { name: 'Pausa' }).getByRole('button', { name: 'Dejar la mesa' }).click();
+
+	await expect(titulo(page, 'Práctica terminada')).toBeVisible();
+	await expect(page.getByText('Has practicado 3 ruedas de las llaves del Barrio de los Casilleros. A la primera: 3.')).toBeVisible();
+	// Tres ruedas seguidas son de tres llaves distintas, además de las que se tocan de paso.
+	const trabajadas = page.getByRole('region', { name: 'Llaves que has trabajado' });
+	await expect(trabajadas.getByRole('listitem').nth(2)).toBeVisible();
+	await page.getByRole('link', { name: 'Volver a la trastienda' }).click();
+	await expect(titulo(page, 'La trastienda')).toBeVisible();
+});
+
+test('sin ninguna llave tallada, la trastienda y la mesa dicen dónde se consigue la primera', async ({ page }) => {
+	await entrarCon(page, partidaEnLaParada(0, 'Rosa'), '/trastienda');
+	await expect(page.getByText('La primera llave se talla en la Estación del Norte.')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Ver las láminas' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Practicar una llave' })).toHaveCount(0);
+	await page.goto('/practica');
+	await expect(page.getByText('Todavía no hay llaves que practicar.')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Ir a la Estación del Norte' })).toHaveAttribute('href', '/distrito/0');
+});
+
+test('de una llave se vuelve a su lámina, con su manivela y su tabla', async ({ page }) => {
+	await entrarCon(page, partida(), '/llavero?llave=C01.2');
+	await page.getByRole('link', { name: 'Ver la lámina paso a paso' }).click();
+	await page.waitForURL('**/cuaderno/laminas/G01-lo-que-dice-el-cartel');
+	const lamina = page.locator('.lamina');
+	await expect(lamina).toBeVisible();
+	await expect(lamina.getByRole('group', { name: 'Manivela: controles de la lámina' })).toBeVisible();
+	await lamina.getByRole('button', { name: 'Ver como tabla' }).click();
+	await expect(lamina.getByRole('table').first()).toBeVisible();
+	// Desde su apunte del Cuaderno también se llega.
+	await page.goto('/cuaderno/apuntes/C01.2');
+	await expect(page.getByRole('link', { name: 'Ver la lámina paso a paso' })).toHaveAttribute(
+		'href',
+		'/cuaderno/laminas/G01-lo-que-dice-el-cartel'
+	);
 });
 
 test('lo que aún no se puede empezar dice por qué', async ({ page }) => {
@@ -120,6 +198,9 @@ for (const colorScheme of ['dark', 'light'] as const) {
 			await page.goto('/repaso');
 			await expect(page.getByTestId('llaves')).toBeVisible();
 			await mirar('repaso');
+			await page.goto('/practica');
+			await expect(page.getByRole('group', { name: '¿Qué llave quieres practicar?' })).toBeVisible();
+			await mirar('qué se practica');
 			await page.goto('/practica/C01.1');
 			await page.getByRole('button', { name: 'Dejar la mesa' }).click();
 			await expect(titulo(page, 'Práctica terminada')).toBeVisible();

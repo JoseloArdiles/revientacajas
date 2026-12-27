@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Una etapa del juego de terminal, en una copia: se ejecuta, se cambia y se pasan sus pruebas.
+	// Una etapa del juego de terminal, en una copia: se ejecuta, se cambia, se pasan sus pruebas y se le hacen encargos.
 	import { onMount, untrack } from 'svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
@@ -15,6 +15,7 @@
 		type InformeEtapa
 	} from '#lib/taller.ts';
 	import { PRINCIPAL } from '#lib/taller/diagnosticos.ts';
+	import Encargos from '#lib/taller/Encargos.svelte';
 	import { mensaje, taller } from '#lib/taller/estado.svelte.ts';
 	import Indicador from '#lib/taller/Indicador.svelte';
 	import Programa from '#lib/taller/Programa.svelte';
@@ -60,13 +61,20 @@
 		void taller.registrar(informe.apunte);
 		return informe;
 	}
+
+	const ejecutar = async (codigo: string, escrito: string) =>
+		apuntada(await ejecutarEtapa(etapa?.id ?? '', codigo, escrito)).informe;
 </script>
 
 <svelte:head>
 	<title>Etapa {data.numero}. {etapa ? sinMarcas(etapa.titulo) : ''} Taller. Revientacajas</title>
 </svelte:head>
 
-<Barra titulo="Etapa {data.numero}" detalle={etapa ? sinMarcas(etapa.titulo) : 'Taller'}>
+<Barra
+	titulo="Etapa {data.numero}"
+	detalle={etapa ? sinMarcas(etapa.titulo) : 'Taller'}
+	monedas={escritorio ? juego.vista?.monedas : undefined}
+>
 	{#if escritorio}<Indicador />{/if}
 	<a class="boton boton--secundario" href="/taller"><Icono nombre="atras" />Volver al taller</a>
 </Barra>
@@ -85,6 +93,7 @@
 		</Problema>
 	{:else if etapa && trabajo}
 		{@const { id, con_azar, con_pruebas, numero } = etapa}
+		{@const que = `la etapa ${String(numero).padStart(2, '0')}`}
 		<p>
 			Es una copia de <code>examples/{id}.rs</code>: cambia lo que quieras, y si se estropea, «Restaurar el
 			original».
@@ -95,17 +104,18 @@
 			{/if}
 		</p>
 		{#key trabajo}
-			<Programa
-				{trabajo}
-				que="la etapa {String(numero).padStart(2, '0')}"
-				quien="La etapa"
-				ejecutar={async ([archivo], escrito) =>
-					apuntada(await ejecutarEtapa(id, archivo?.codigo ?? '', escrito)).informe}
-				probar={con_pruebas
-					? async ([archivo]) => apuntada(await probarEtapa(id, archivo?.codigo ?? ''))
-					: undefined}
-				botones={{ ejecutar: 'Ejecutar la etapa', probar: 'Pasar las pruebas' }}
-			/>
+			<Encargos {etapa} {trabajo} {que} {ejecutar}>
+				<Programa
+					{trabajo}
+					{que}
+					quien="La etapa"
+					ejecutar={([archivo], escrito) => ejecutar(archivo?.codigo ?? '', escrito)}
+					probar={con_pruebas
+						? async ([archivo]) => apuntada(await probarEtapa(id, archivo?.codigo ?? ''))
+						: undefined}
+					botones={{ ejecutar: 'Ejecutar la etapa', probar: 'Pasar las pruebas' }}
+				/>
+			</Encargos>
 		{/key}
 		<nav aria-label="Otras etapas">
 			{#if numero > 1}<a href="/taller/etapa/{numero - 1}">Etapa {numero - 1}</a>{/if}
@@ -124,6 +134,13 @@
 	}
 	main > p {
 		margin: 0 0 var(--esp-4);
+	}
+	/* Hay etapas de 600 líneas: el editor se desplaza por dentro, y los botones y el resultado quedan a la vista. */
+	main :global(.cm-editor) {
+		max-height: min(70vh, 44rem);
+	}
+	main :global(.cm-scroller) {
+		overflow: auto;
 	}
 	nav {
 		display: flex;

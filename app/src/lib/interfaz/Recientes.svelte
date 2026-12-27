@@ -3,6 +3,10 @@
 	import { avisos } from './avisos.svelte.ts';
 	import Dialogo from './Dialogo.svelte';
 	import { paneles } from './paneles.svelte.ts';
+
+	$effect(() => {
+		if (paneles.abierto === 'recientes' && avisos.sinLeer > 0) avisos.leidos();
+	});
 </script>
 
 <Dialogo

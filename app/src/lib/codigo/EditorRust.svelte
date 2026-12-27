@@ -14,6 +14,8 @@
 	import type { ControlEditor } from './editor.ts';
 	import { textoYZonas } from './marcadores.ts';
 	import { seParten } from './partir.ts';
+	import { esTactil } from './tactil.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 
 	interface Props {
 		/** El programa, con marcadores `@@id:texto@@` para las zonas editables (o sin ninguno). */
@@ -22,7 +24,7 @@
 		etiqueta: string;
 		/** Diagnósticos de `rustc --error-format=json` que se subrayan. */
 		diagnosticos?: readonly DiagnosticoRustc[];
-		/** Muestra la barra de teclas de Rust debajo (sí por defecto). */
+		/** Muestra la barra de teclas de Rust debajo. Si no se dice, según Ajustes: en las pantallas táctiles. */
 		barra?: boolean;
 		/** Solo para el banco de pruebas: los atajos de CodeMirror sin quitar los que chocan con AltGr. */
 		atajosOriginales?: boolean;
@@ -36,12 +38,18 @@
 		codigo,
 		etiqueta,
 		diagnosticos = [],
-		barra = true,
+		barra,
 		atajosOriginales = false,
 		oncambio,
 		oncompilar,
 		alCompilar = 'compila'
 	}: Props = $props();
+
+	const conBarra = $derived.by(() => {
+		if (barra !== undefined) return barra;
+		const cuando = ajustes.valores.teclasRust;
+		return cuando === 'siempre' || (cuando === 'automatica' && esTactil());
+	});
 
 	// Identificador único por editor, para enlazar la ayuda con `aria-describedby`.
 	const id = $props.id();
@@ -75,6 +83,7 @@
 					etiqueta,
 					idAyuda,
 					atajosOriginales,
+					autocompletado: ajustes.valores.autocompletado,
 					alCambiar(texto, zonas) {
 						aviso = '';
 						oncambio?.(texto, zonas);
@@ -132,7 +141,7 @@
 	</p>
 	<p class="aviso" role="status">{aviso}</p>
 
-	{#if barra}
+	{#if conBarra}
 		<BarraTeclasRust oninsertar={insertar} editor={etiqueta} />
 	{/if}
 </div>

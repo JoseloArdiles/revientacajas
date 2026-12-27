@@ -22,7 +22,8 @@
 
 <script lang="ts">
 	// Un piloto (CMP-08): una lámpara con su aro, su cristal y su forma. Es solo dibujo: lo que significa va
-	// siempre escrito al lado. `late` son los latidos que da al encenderse; con el movimiento reducido, ninguno.
+	// siempre escrito al lado. `late` son los latidos que da al encenderse; con el movimiento reducido
+	// o con «Pilotos que laten» en «No», ninguno.
 	let { estado = 'apagado', late = 0 }: { estado?: EstadoPiloto; late?: number } = $props();
 </script>
 
@@ -103,7 +104,7 @@
 			transform: scale(1.3);
 		}
 	}
-	:global(:root[data-movimiento='reducido']) .late {
+	:global(:root:is([data-movimiento='reducido'], [data-pilotos='fijos'])) .late {
 		animation: none;
 	}
 </style>

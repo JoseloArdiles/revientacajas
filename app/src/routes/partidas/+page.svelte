@@ -198,7 +198,7 @@
 				</button>
 			</div>
 		{:else if elegida}
-			<Problema titulo="Esta partida guardada no se puede leer">
+			<Problema cual="P28-4" titulo="Esta partida guardada no se puede leer">
 				<p>{elegida.problema ?? 'Puede que el archivo se cortara al guardar.'}</p>
 				{#if buena}
 					<p>Hay una copia buena de {cuando(buena.guardada)}.</p>

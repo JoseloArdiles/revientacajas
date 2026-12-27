@@ -108,6 +108,17 @@ test('con el archivo roto o de otra pantalla, la app se abre a la vista', async 
 	}
 });
 
+test('Ctrl y + agrandan la ventana entera, y con Ctrl y 0 vuelve a su tamaño', async ({ app }) => {
+	const ancho = () => app.pagina.evaluate(() => innerWidth);
+	const deSiempre = await ancho();
+	await app.pagina.keyboard.press('Control++');
+	await app.pagina.keyboard.press('Control++');
+	// Con el zoom al 125 % caben menos píxeles de la página en la misma ventana.
+	await expect.poll(ancho).toBeLessThan(deSiempre * 0.85);
+	await app.pagina.keyboard.press('Control+0');
+	await expect.poll(ancho).toBe(deSiempre);
+});
+
 type Pantalla = {
 	position: { x: number; y: number };
 	size: { width: number; height: number };

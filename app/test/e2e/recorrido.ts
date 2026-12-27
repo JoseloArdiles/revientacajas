@@ -33,6 +33,13 @@ export async function entrarCon(page: Page, partida: string, ruta = '/plano', co
 	await page.goto(ruta);
 }
 
+/** Empieza otra vez una caja que ya se abrió. Con su dirección no basta: se pide en su resumen. */
+export async function repetirCaja(page: Page, parada: number, caja: string) {
+	await page.goto(`/distrito/${parada}/caja/${caja}/resumen`);
+	await page.getByRole('button', { name: 'Repetir esta caja' }).click();
+	await page.waitForURL(`**/caja/${caja}/rueda/**`);
+}
+
 /** Tras cada respuesta sale el resultado con su explicación. Falle o acierte: de eso depende que se aprenda. */
 export async function seExplica(page: Page): Promise<string> {
 	const porque = page.getByRole('heading', { name: 'Dígame por qué' });
@@ -45,13 +52,22 @@ export async function seExplica(page: Page): Promise<string> {
 	return (await titulo.innerText()).trim();
 }
 
-/** Espera a que acaben las transiciones: a mitad de un fundido, los colores todavía no son los buenos. */
+/**
+ * Espera a que acaben las transiciones: a mitad de un fundido, los colores todavía no son los buenos. Una puede empezar un
+ * fotograma después de que salga lo que la pone en marcha, o al acabar otra: por eso se mira hasta que no queda ninguna.
+ */
 export const quieta = (page: Page) =>
 	page.evaluate(async () => {
-		const acaban = document
-			.getAnimations()
-			.filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime));
-		await Promise.allSettled(acaban.map((a) => a.finished));
+		const fotograma = () => new Promise((listo) => requestAnimationFrame(listo));
+		for (let veces = 0; veces < 20; veces++) {
+			await fotograma();
+			await fotograma();
+			const enMarcha = document
+				.getAnimations()
+				.filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+			if (enMarcha.length === 0) return;
+			await Promise.allSettled(enMarcha.map((a) => a.finished));
+		}
 	});
 
 /** Lee el plan del Jefe entero, con sus preguntas. */

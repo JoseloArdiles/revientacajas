@@ -1,7 +1,7 @@
 // La lámina de un reto (plan 4.6 y 6.9.7): antes de contestar, solo hasta lo que decide; después, entera.
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, seExplica } from './recorrido.ts';
+import { entrarCon, repetirCaja, seExplica } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -45,7 +45,8 @@ test('los rayos X la abren justo antes de lo que decide, sin decir si compila', 
 	test.skip(browserName !== 'chromium', 'Hay que jugar cinco paradas para llegar: basta con uno');
 	test.setTimeout(60_000);
 	const jugador = new Jugador(page, 5);
-	await entrarCon(page, partidaEnLaParada(6, 'Rosa'), '/distrito/5/caja/muelle/rueda/1');
+	await entrarCon(page, partidaEnLaParada(6, 'Rosa'));
+	await repetirCaja(page, 5, 'muelle');
 	// La partida viene jugada sin pantalla: las escenas del Puerto están por ver.
 	const reto = page.locator('#titulo-reto');
 	const saltar = jugador.boton('Saltar la escena');
@@ -103,8 +104,8 @@ test('ampliada se sigue en el mismo paso, y al volver está todo como se dejó',
 	const grande = page.getByRole('dialog', { name: 'Lámina a pantalla completa' });
 	await expect(grande.getByText(/^Paso 2 de \d+$/)).toBeVisible();
 	await expect(page).toHaveURL(/\/distrito\/5\/lamina\/G05-/);
-	await page.keyboard.press('Tab');
-	await grande.getByRole('button', { name: 'Paso adelante' }).click();
+	// Las flechas valen desde el principio, sin tener que entrar en ella con Tab.
+	await page.keyboard.press('ArrowRight');
 	await expect(grande.getByText(/^Paso 3 de \d+$/)).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(grande).toHaveCount(0);

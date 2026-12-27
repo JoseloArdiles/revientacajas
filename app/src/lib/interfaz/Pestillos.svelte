@@ -17,8 +17,8 @@
 			return { grabado, estado, abierta: parada?.estado === 'abierta' };
 		})
 	);
-	/** La parada por la que se va: la última abierta de las que aún tienen el pestillo echado. */
-	const enCurso = $derived(pestillos.findLastIndex((p) => p.abierta && p.estado === 'echado'));
+	/** La parada por la que se va, la misma que señala el plano: la primera abierta que aún tiene el pestillo echado. */
+	const enCurso = $derived(pestillos.findIndex((p) => p.abierta && p.estado === 'echado'));
 	const retirados = $derived(pestillos.filter((p) => p.estado !== 'echado').length);
 	const dorados = $derived(pestillos.filter((p) => p.estado === 'dorado').length);
 </script>

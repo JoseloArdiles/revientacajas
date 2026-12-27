@@ -1,12 +1,12 @@
 <script lang="ts">
-	// Las opciones de un reto: botones de opción de verdad (o casillas, si hay que elegir varias) con el número
-	// de su tecla delante. Después de probar se quedan a la vista solo la tuya y la buena, cada una con su
-	// icono y su palabra.
+	// Las opciones de un reto: botones de opción de verdad (o casillas, si hay que elegir varias) con su número
+	// delante, que de serie es también su tecla. Después de probar se quedan a la vista solo la tuya y la buena, cada
+	// una con su icono y su palabra.
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Salida } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { esAtajo } from './teclas.ts';
+	import { atajoDe } from './teclas.ts';
 
 	/** Una opción es una frase o lo que imprime un programa. */
 	export type Opcion = { texto: string } | { salida: Salida };
@@ -23,7 +23,7 @@
 		buenas?: number[];
 		/** Los espacios se ven como puntos. */
 		mostrarEspacios?: boolean;
-		/** Las teclas `1` a `9` eligen. Con varias preguntas a la vez, solo en una. */
+		/** Las teclas `1` a `6` eligen (o las que se hayan puesto en Ajustes). Con varias preguntas a la vez, solo en una. */
 		atajos?: boolean;
 	}
 
@@ -54,8 +54,8 @@
 	}
 
 	function tecla(e: KeyboardEvent) {
-		const cual = Number(e.key) - 1;
-		if (!atajos || buenas || !esAtajo(e) || !(cual >= 0 && cual < total)) return;
+		const cual = Number(/^opcion(\d)$/.exec(atajoDe(e) ?? '')?.[1]) - 1;
+		if (!atajos || buenas || !(cual >= 0 && cual < total)) return;
 		e.preventDefault();
 		elegir(cual);
 		grupo.querySelectorAll('input')[cual]?.focus();

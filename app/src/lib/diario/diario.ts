@@ -56,6 +56,9 @@ export class Diario {
 	#desde = 0;
 	#ultima = 0;
 	#reloj: ReturnType<typeof setTimeout> | undefined;
+	/** Cómo se cierra cada cosa que se está mirando (ver `mirar`). */
+	readonly #mirando = new Set<() => void>();
+	#cerrado = false;
 
 	constructor(motor: MotorDelDiario, equipo: Equipo, ahora: () => number = Date.now) {
 		this.#motor = motor;
@@ -89,8 +92,24 @@ export class Diario {
 		this.#anotar(apunte);
 	}
 
+	/**
+	 * Algo que se empieza a mirar: una lámina, el resultado de una rueda, el plan... Se apunta una sola vez, al llamar
+	 * a lo que devuelve. Si antes se contesta a la rueda o se cierra la partida, se apunta en ese momento: así, la lámina
+	 * que se miró para pensar va delante de su respuesta. `alCerrar` puede decir que no hay nada que apuntar.
+	 */
+	mirar(alCerrar: () => Apunte | undefined): () => void {
+		const cerrar = () => {
+			if (!this.#mirando.delete(cerrar)) return;
+			const apunte = alCerrar();
+			if (apunte) this.apuntar(apunte);
+		};
+		this.#mirando.add(cerrar);
+		return cerrar;
+	}
+
 	/** Una acción que ha salido bien. Devuelve el mismo resultado, para poder encadenarla. */
 	hecha(accion: Accion, minuto: number, resultado: Resultado): Resultado {
+		if (accion.tipo === 'Responder' || accion.tipo === 'NoLoSe') this.#dejarDeMirar();
 		this.#anotar(deAccion(accion, minuto, resultado));
 		return resultado;
 	}
@@ -109,8 +128,11 @@ export class Diario {
 
 	/** Al cerrar la partida. */
 	async cerrar(): Promise<void> {
+		this.#dejarDeMirar();
 		this.#terminar();
 		this.#oyente = undefined;
+		// Lo que avise tarde ya no se apunta: guardarlo devolvería el diario de una partida que puede haberse borrado.
+		this.#cerrado = true;
 		await this.guardar().catch(() => {});
 	}
 
@@ -143,7 +165,12 @@ export class Diario {
 		return this.sesion;
 	}
 
+	#dejarDeMirar(): void {
+		for (const cerrar of [...this.#mirando]) cerrar();
+	}
+
 	#anotar(apunte: Apunte): void {
+		if (this.#cerrado) return;
 		this.#ultima = this.#ahora();
 		const entrada: Entrada = { t: this.#ultima - this.#desde, ...apunte };
 		this.sesion.entradas.push(entrada);

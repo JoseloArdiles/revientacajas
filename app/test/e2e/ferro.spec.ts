@@ -53,12 +53,15 @@ test('con el teclado, al cerrarlo el foco vuelve a donde estaba', async ({ page 
 test('en el móvil cabe, y señala también si no anda', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 });
 	await entrar(page);
+	// Solo señala lo que se ve: en una pantalla baja, la parada puede quedar más abajo.
+	await aqui(page).scrollIntoViewIfNeeded();
 	await expect(ferro(page)).toBeVisible();
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
 	await page.goto('/ajustes/movimiento');
 	await page.getByRole('switch', { name: 'Ferro camina' }).click();
 	await page.goto('/plano');
+	await aqui(page).scrollIntoViewIfNeeded();
 	await expect(entendido(page)).toBeVisible();
 	await expect(ferro(page)).toHaveCount(0);
 	await expect(aqui(page)).toHaveAttribute('data-senalado', '');

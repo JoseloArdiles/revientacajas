@@ -20,7 +20,9 @@ import { juego } from '#lib/estado/juego.svelte.ts';
 import { consejos } from '#lib/ferro/consejos.svelte.ts';
 import type { AjustesDeJuego } from '#lib/nucleo/motor.ts';
 import { DIFICULTADES } from '#lib/perfil/perfil.ts';
+import { esEscritorio } from '#lib/plataforma.ts';
 import type { Seccion } from './secciones.ts';
+import { hastaDondeLlegan } from './textos-faciles.svelte.ts';
 
 /** Teclas para elegir una, una lista desplegable, un interruptor o un regulador. */
 export type Control<T> =
@@ -115,8 +117,9 @@ const contraste = presentacion('contraste', {
 
 const daltonismo = presentacion('daltonismo', {
 	titulo: 'Colores para daltonismo',
-	ayuda: 'Cambia el verde y el rojo por azul y naranja. Las formas y los iconos ya ayudan siempre.',
-	control: teclas(['no', 'No'], ['rojo-verde', 'Rojo y verde'])
+	ayuda:
+		'Cambia los colores de lo que está bien, de lo que falla y de los avisos por otros que se distinguen. Las formas y los iconos ya ayudan siempre.',
+	control: teclas(['no', 'No'], ['rojo-verde', 'Rojo y verde'], ['azul-amarillo', 'Azul y amarillo'])
 });
 
 const tamano = presentacion('tamano', {
@@ -132,8 +135,9 @@ const tamano = presentacion('tamano', {
 
 const lecturaFacil = presentacion('lecturaFacil', {
 	titulo: 'Lectura fácil',
-	ayuda:
-		'Más aire, sin cursivas ni adornos, una instrucción en cada paso y un botón para oír los textos. Manda sobre el espaciado, el ancho, los fondos y las texturas.',
+	ayuda: () =>
+		'Más aire, sin cursivas ni adornos, una instrucción en cada paso y un botón para oír los textos. Manda sobre el espaciado, el ancho, los fondos y las texturas.' +
+		hastaDondeLlegan(),
 	control: interruptor
 });
 
@@ -178,19 +182,21 @@ const ESMALTES = [
 	['azul-telegrafo', 'Azul telégrafo (noche)', 'interfaz_azul_telegrafo'],
 	['gris-acero', 'Gris acero (día)', 'interfaz_gris_acero']
 ] as const;
-/** Los que se han visto elegidos en esta partida: al cambiar a otro para probar, se puede volver. */
-const yaElegidos = new Set<Valores['esmalte']>();
+/** Los que se llevaban sin haberlos comprado: al cambiar a otro para probar, se puede volver. */
+const deAntes = new Set<Valores['esmalte']>();
 let deQuien: string | null | undefined;
 
 function esmaltesQueHay() {
-	if (deQuien !== ajustes.activa) yaElegidos.clear();
+	if (deQuien !== ajustes.activa) deAntes.clear();
 	deQuien = ajustes.activa;
-	yaElegidos.add(ajustes.valores.esmalte);
-	const cosmeticos = puesto.trastienda?.cosmeticos ?? [];
-	return ESMALTES.filter(
-		([valor, , id]) =>
-			!id || yaElegidos.has(valor) || cosmeticos.some((c) => c.tuyo && c.cosmetico.id === id)
-	).map(([valor, nombre]) => [valor, nombre] as const);
+	const elegido = ajustes.valores.esmalte;
+	const cosmeticos = puesto.trastienda?.cosmeticos;
+	const esSuyo = (id: string) => !!cosmeticos?.some((c) => c.tuyo && c.cosmetico.id === id);
+	const quedan = ESMALTES.filter(([valor, , id]) => !id || valor === elegido || deAntes.has(valor) || esSuyo(id));
+	if (elegido !== 'serie') deAntes.add(elegido);
+	// Los comprados no se apuntan: si se devuelven al Tuerto, dejan de salir. Hasta que se abre la partida no se sabe.
+	for (const [valor, , id] of ESMALTES) if (id && esSuyo(id)) deAntes.delete(valor);
+	return quedan.map(([valor, nombre]) => [valor, nombre] as const);
 }
 
 const esmalte = presentacion('esmalte', {
@@ -268,6 +274,27 @@ const lectura = [
 		ayuda: 'Las que no se parten se desplazan de lado.',
 		control: teclas(['estrechas', 'En pantallas estrechas'], ['siempre', 'Siempre'], ['nunca', 'Nunca'])
 	}),
+	presentacion('terminosIngles', {
+		titulo: 'Mostrar los términos en inglés',
+		ayuda: 'Al lado de cada término del glosario, el original: préstamo (borrow). Ayuda a buscar en internet.',
+		control: interruptor
+	}),
+	presentacion('velocidadTexto', {
+		titulo: 'Cómo aparece el texto de las escenas',
+		ayuda: () =>
+			'Un clic en la frase la enseña entera. Los enunciados, las fichas y el código salen siempre de una vez.' +
+			((ajustes.resuelto?.movimiento ?? 'completo') === 'completo'
+				? ajustes.valores.lecturaFacil
+					? ' Ahora las escenas también, por «Lectura fácil».'
+					: ''
+				: ' Ahora las escenas también, por cómo tienes las animaciones.'),
+		control: teclas(['entero', 'De una vez'], ['rapido', 'Letra a letra, rápido'], ['pausado', 'Letra a letra, pausado'])
+	}),
+	presentacion('avanceDialogos', {
+		titulo: 'Avance de las escenas',
+		ayuda: 'Si avanzan solas, cada frase dura lo que se tarda en leerla, y se pueden pausar.',
+		control: teclas(['manual', 'Avanzo yo'], ['automatico', 'Avanzan solas'])
+	}),
 	presentacion('subrayarEnlaces', {
 		titulo: 'Subrayar los enlaces',
 		ayuda: 'Sin subrayar, solo se distinguen por el color.',
@@ -280,6 +307,12 @@ const lectura = [
 	})
 ];
 
+/** Lo que no hace nada mientras las animaciones no estén completas (plan 5.7.5). */
+const conReducidas = () =>
+	(ajustes.resuelto?.movimiento ?? 'completo') === 'completo'
+		? ''
+		: ` Ahora no: las animaciones están en ${NOMBRE_MOVIMIENTO[ajustes.resuelto!.movimiento]}.`;
+
 const movimiento = [
 	animaciones,
 	presentacion('apertura', {
@@ -290,6 +323,19 @@ const movimiento = [
 			['corta', 'Siempre corta'],
 			['resultado', 'Solo el resultado']
 		)
+	}),
+	presentacion('paralaje', {
+		titulo: 'Profundidad en los fondos',
+		ayuda: () =>
+			'Los decorados de las escenas y del plan del Jefe se mueven un poco al mover el puntero.' + conReducidas(),
+		control: interruptor
+	}),
+	presentacion('pilotos', {
+		titulo: 'Pilotos que laten',
+		ayuda: () =>
+			'Dos latidos al encenderse una alarma, tres si es la general, y el del botón que está trabajando. Sin latido se ve igual: cambia de forma y va escrito.' +
+			conReducidas(),
+		control: interruptor
 	}),
 	presentacion('ferroCamina', {
 		titulo: 'Ferro camina',
@@ -339,9 +385,7 @@ const sonidos = [
 	sonido('musicaCapas', {
 		titulo: 'Música que crece con las ruedas',
 		ayuda: 'Con «No», cada lugar tiene una sola pista.',
-		control: interruptor,
-		// Ningún lugar tiene capas todavía: hoy no cambiaría nada.
-		haceFalta: () => false
+		control: interruptor
 	}),
 	sonido('bajarAlLeer', {
 		titulo: 'Bajar la música al leer',
@@ -428,8 +472,19 @@ const cerraduras = [
 	}),
 	presentacion('mensajeRustc', {
 		titulo: 'Mensaje original del compilador',
-		ayuda: 'En las primeras fichas sale siempre desplegado, con sus notas a lápiz.',
-		control: teclas(['plegado', 'Plegado'], ['desplegado', 'Desplegado'])
+		ayuda:
+			'En las primeras fichas sale siempre desplegado. Al lado de la traducción, cada parte tiene enfrente lo que quiere decir; si en la ficha no cabe, se abre en grande.',
+		control: teclas(['plegado', 'Plegado'], ['desplegado', 'Desplegado'], ['al-lado', 'Al lado de la traducción'])
+	}),
+	presentacion('notasRustc', {
+		titulo: 'Notas en español en ese mensaje',
+		ayuda: 'Con «No» sale limpio, como en la terminal. También se cambia en la propia ficha.',
+		control: interruptor
+	}),
+	presentacion('codigoError', {
+		titulo: 'Mostrar el código de error',
+		ayuda: 'El número de artículo de las fichas del Escribano: E0382. Sirve para buscarlo.',
+		control: interruptor
 	})
 ];
 
@@ -491,6 +546,21 @@ const repaso = [
 	})
 ];
 
+// Su ruta y cómo se quita: `routes/(juego)/contrarreloj/farol.ts`.
+const sereno = [
+	reglas('contrarreloj', {
+		titulo: 'Mostrar el contrarreloj',
+		ayuda: 'Diez ruedas de llaves que ya has pulido, a la luz de un farol que se apaga. Está en la trastienda.',
+		control: interruptor
+	}),
+	reglas('contrarreloj_tiempo', {
+		titulo: 'Tiempo del contrarreloj',
+		ayuda: 'Con ×1, de 30 a 45 segundos por rueda. Vale desde la ronda siguiente, y cada tiempo tiene su marca.',
+		control: teclas(['justo', '×1'], ['vez_y_media', '×1,5'], ['doble', '×2'], ['triple', '×3']),
+		haceFalta: () => juego.vista?.ajustes.contrarreloj ?? false
+	})
+];
+
 // --- Accesibilidad ----------------------------------------------------------------------------------
 
 const teclado = [
@@ -507,6 +577,53 @@ const teclado = [
 	presentacion('atajos', {
 		titulo: 'Atajos de una tecla',
 		ayuda: 'Desactívalos si chocan con tu lector de pantalla o con tu programa de voz.',
+		control: interruptor
+	}),
+	presentacion('zoomVentana', {
+		titulo: 'Zoom de la ventana con Ctrl',
+		ayuda: 'Ctrl con la rueda, + o - agranda todo, además del tamaño del texto. Con Ctrl y 0 vuelve a su tamaño.',
+		control: interruptor,
+		haceFalta: esEscritorio
+	}),
+	// No es una fila: se cambia con esas mismas teclas. Está aquí para que se restablezca con lo demás de la sección.
+	presentacion('nivelZoom', { titulo: 'Zoom de la ventana', control: interruptor, haceFalta: () => false }),
+	// No es una fila: la pinta `CambiarAtajos.svelte`. Está aquí para que se restablezca con lo demás de la sección.
+	presentacion('teclas', { titulo: 'Cambiar los atajos', control: interruptor, haceFalta: () => false })
+];
+
+const alEscribir = [
+	presentacion('teclasRust', {
+		titulo: 'Barra de teclas de Rust',
+		ayuda: 'Debajo del editor, para escribir {, &, :: o -> sin buscarlos. Automática: en las pantallas táctiles.',
+		control: teclas(['automatica', 'Automática'], ['siempre', 'Siempre'], ['nunca', 'Nunca'])
+	}),
+	presentacion('huecosConFichas', {
+		titulo: 'Huecos con fichas en vez de escribir',
+		ayuda:
+			'Se pulsa lo que va en el hueco, y entre las fichas hay alguna trampa. Automático: en las pantallas táctiles.',
+		control: teclas(['automatico', 'Automático'], ['siempre', 'Siempre'], ['nunca', 'Nunca'])
+	})
+];
+
+const taller = [
+	presentacion('comprobarAlEscribir', {
+		titulo: 'Comprobar mientras escribo',
+		ayuda: 'El Escribano mira tu código un momento después de que dejes de teclear. Con «No», solo al compilar.',
+		control: interruptor,
+		haceFalta: esEscritorio
+	}),
+	presentacion('autocompletado', {
+		titulo: 'Autocompletado en el editor',
+		ayuda:
+			'Propone las palabras de Rust y los nombres que ya has escrito. Mientras aprendes, escribir cada palabra ayuda a recordarla.',
+		control: interruptor
+	})
+];
+
+const lector = [
+	presentacion('consejosLector', {
+		titulo: 'Consejos para lector de pantalla',
+		ayuda: 'Un consejo plegado donde más falta hace: al lado del código, de las láminas, del editor y de las escenas.',
 		control: interruptor
 	})
 ];
@@ -536,12 +653,16 @@ export const FICHAS = {
 	juego: [
 		{ titulo: 'En la cerradura', fichas: cerraduras },
 		{ titulo: 'El repaso', fichas: repaso },
+		{ titulo: 'La ronda del sereno', fichas: sereno },
 		{ titulo: 'Mientras juegas', fichas: alJugar },
 		{ titulo: 'El mercado del Tuerto', fichas: mercado }
 	],
 	accesibilidad: [
 		{ titulo: 'Ver y oír', fichas: [lecturaFacil, contraste, daltonismo, tamano, interlineado, animaciones, subtitulos] },
+		{ titulo: 'Con lector de pantalla', fichas: lector },
 		{ titulo: 'Láminas', fichas: laminas },
+		{ titulo: 'Escribir código', fichas: alEscribir },
 		{ titulo: 'Teclado y puntero', fichas: teclado }
-	]
+	],
+	taller: [{ fichas: taller }]
 } as unknown as { [K in Seccion]?: { titulo?: string; fichas: Ficha[] }[] };

@@ -10,9 +10,11 @@ import {
 	type Motor,
 	type Parada,
 	type Resultado,
+	type Termino,
 	type VistaPartida
 } from '#lib/nucleo/motor.ts';
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
+import { arranqueListo } from '#lib/diario/arranque.ts';
 import { almacen } from '#lib/partidas/almacen.ts';
 import { abrirPartida, nuevaPartida, type PartidaAbierta } from '#lib/partidas/partida.ts';
 import { cuandoHayaUnRato } from '#lib/rato.ts';
@@ -33,9 +35,9 @@ class Juego {
 	/** Por qué no se ha podido guardar, en español. Se vuelve a intentar solo. */
 	sinGuardar = $state<string | undefined>();
 
-	/** La definición de cada término del glosario, por su identificador. */
-	readonly definiciones: ReadonlyMap<string, string> = $derived(
-		new Map(this.conColeccion ? this.motor.glosario().map((t) => [t.id, t.definicion]) : [])
+	/** Los términos del glosario, por su identificador. */
+	readonly terminos: ReadonlyMap<string, Termino> = $derived(
+		new Map(this.conColeccion ? this.motor.glosario().map((t) => [t.id, t]) : [])
 	);
 
 	/** El rango que se ha ganado en esta caja. */
@@ -67,6 +69,7 @@ class Juego {
 		const id = await ultimaPartida();
 		if (id === undefined) return false;
 		await this.abrir(id);
+		arranqueListo(this);
 		return true;
 	}
 

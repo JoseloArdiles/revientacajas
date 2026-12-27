@@ -6,9 +6,11 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Lote } from '#lib/nucleo/generado/hechos.d.ts';
 	import { cuando } from '#lib/partidas/textos.ts';
+	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 	import BorrarEnviado from './BorrarEnviado.svelte';
 	import type { Enviada } from './cajon.ts';
+	import { DE_TODOS, DEL_ENVIO, TODOS } from './campos.ts';
 	import type { DatosDeUso } from './compartir.ts';
 	import { enPalabras, type Nombres } from './frases.ts';
 	import { usoDe } from './uso.svelte.ts';
@@ -149,6 +151,29 @@
 	</table>
 {/if}
 
+{#snippet lista(campos: [string, string][])}
+	<dl class="campos">
+		{#each campos as [campo, que] (campo)}
+			<div>
+				<dt><code translate="no">{campo}</code></dt>
+				<dd><Texto texto={que} /></dd>
+			</div>
+		{/each}
+	</dl>
+{/snippet}
+
+<details class="significado">
+	<summary>Qué significa cada dato</summary>
+	<h2>En cada envío</h2>
+	{@render lista(Object.entries(DEL_ENVIO))}
+	<h2>En todo lo que pasa</h2>
+	{@render lista(Object.entries(DE_TODOS))}
+	{#each TODOS as { tipo, cuando: momento, campos } (tipo)}
+		<h2>{momento} <span class="tenue">(<code translate="no">{tipo}</code>)</span></h2>
+		{@render lista(campos)}
+	{/each}
+</details>
+
 <p class="tenue">
 	Lo enviado se borra solo del servidor a los 180 días; sus copias de seguridad, 7 días después.
 </p>
@@ -190,6 +215,31 @@
 	dd {
 		margin: 0;
 		font-weight: 600;
+	}
+	.significado {
+		max-width: 75ch;
+	}
+	h2 {
+		margin: var(--esp-4) 0 var(--esp-2);
+		font-size: 1rem;
+	}
+	dl.campos {
+		display: grid;
+		gap: var(--esp-1);
+	}
+	.campos div {
+		display: grid;
+		grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+		gap: var(--esp-3);
+	}
+	.campos dd {
+		font-weight: 400;
+	}
+	.campos dt::after {
+		content: none;
+	}
+	.campos code {
+		overflow-wrap: anywhere;
 	}
 	.vacio {
 		padding: var(--esp-5);
@@ -307,7 +357,8 @@
 			padding-inline: var(--esp-1);
 			text-align: left;
 		}
-		li {
+		li,
+		.campos div {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 0;
 		}

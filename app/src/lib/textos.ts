@@ -160,6 +160,7 @@ export const RONDAS_TERMINADAS: Record<Asunto['tipo'], string> = {
 	PuestaAlDia: 'Puesta al día terminada',
 	GolpeDelDia: 'Golpe del día terminado',
 	Practica: 'Práctica terminada',
+	PracticaDeParada: 'Práctica terminada',
 	Contrarreloj: 'Ronda del sereno terminada',
 	Revision: 'Revisión del Jefe terminada',
 	PruebaDeAcceso: 'Prueba de acceso terminada',

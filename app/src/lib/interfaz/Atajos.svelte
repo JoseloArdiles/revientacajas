@@ -1,65 +1,43 @@
 <script lang="ts">
-	// Los atajos de teclado (P31, plan 4.2.6 y 4.11.4), agrupados por dónde funcionan. Se abre con `?` o con F1.
+	// Los atajos de teclado (P31, plan 4.2.6 y 4.11.4), agrupados por dónde funcionan. Se abre con `?` o con F1. Las
+	// teclas son las que valen ahora, que se pueden cambiar en Ajustes.
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { teclaEn, type Atajo } from '#lib/estado/atajos.ts';
+	import { comoSeEscribe, DONDE, OPCIONES, QUE_HACE, type Fija } from './atajos.ts';
 	import Dialogo from './Dialogo.svelte';
 	import Interruptor from './Interruptor.svelte';
 	import { paneles } from './paneles.svelte.ts';
+	import Tecla from './Tecla.svelte';
 
-	/** Las teclas de cada uno: una lista son teclas que hacen lo mismo; con `+`, a la vez. */
-	const GRUPOS: { donde: string; atajos: [string[], string][] }[] = [
-		{
-			donde: 'En todo el juego',
-			atajos: [
-				[['Escape'], 'Cerrar lo que está abierto o, si no hay nada, abrir la pausa'],
-				[['?', 'F1'], 'Ver estos atajos'],
-				[['M'], 'Silenciar o devolver el sonido']
-			]
-		},
-		{
-			donde: 'En la cerradura',
-			atajos: [
-				[['1', '6'], 'Elegir esa opción, de la primera a la sexta'],
-				[['Intro'], 'Probar la combinación'],
-				[['N'], 'No lo sé todavía'],
-				[['P'], 'Pedir una pista al Tuerto'],
-				[['S'], 'Cambiar la seguridad'],
-				[['L'], 'Ver la lámina paso a paso, o cerrarla'],
-				[['C'], 'Abrir el Cuaderno']
-			]
-		},
-		{
-			donde: 'En la lámina',
-			atajos: [
-				[['←', '→'], 'Paso atrás y paso adelante'],
-				[['Espacio'], 'Reproducir o pausar. Sobre un botón, lo pulsa'],
-				[['T'], 'Cambiar entre el dibujo y la tabla'],
-				[['Inicio', 'Fin'], 'Ir al principio o hasta el final']
-			]
-		},
-		{
-			donde: 'En otras pantallas',
-			atajos: [
-				[['←', '→'], 'Pasar las páginas del plan del Jefe'],
-				[['T'], 'Ver el llavero como tabla'],
-				[['/'], 'Buscar en el Cuaderno'],
-				[['Escape'], 'Saltar la animación de la apertura: sirve cualquier tecla']
-			]
-		},
-		{
-			donde: 'Al escribir código',
-			atajos: [
-				[['Ctrl+Intro'], 'Compilar y probar'],
-				[['Escape', 'Tab'], 'Salir del editor: primero una y después la otra']
-			]
-		}
-	];
+	/** Una línea de la hoja: las teclas, qué hay entre una y la siguiente, y qué hacen. */
+	interface Linea {
+		teclas: string[][];
+		entre: string;
+		que: string;
+	}
+
+	const deAtajo = (atajo: Atajo): Linea => ({
+		teclas: [comoSeEscribe(teclaEn(ajustes.valores.teclas, atajo))],
+		entre: '',
+		que: QUE_HACE[atajo]
+	});
+	const deFija = ([teclas, que]: Fija): Linea => ({
+		teclas: teclas.map((t) => t.split('+')),
+		entre: teclas.includes('Tab') ? 'y' : 'o',
+		que
+	});
+
+	/** Las seis opciones, con las teclas de serie, son una sola línea: «1 a 6». */
+	const seguidas = $derived(OPCIONES.every((o) => !ajustes.valores.teclas[o]));
+	const lineasDe = (atajos: readonly (Atajo | Fija)[]): Linea[] =>
+		atajos.flatMap((a) => {
+			if (typeof a !== 'string') return [deFija(a)];
+			if (!seguidas || !OPCIONES.includes(a)) return [deAtajo(a)];
+			return a === 'opcion1'
+				? [{ teclas: [['1'], ['6']], entre: 'a', que: 'Elegir esa opción, de la primera a la sexta' }]
+				: [];
+		});
 </script>
-
-{#snippet tecla(nombre: string)}
-	{#each nombre.split('+') as parte, i (i)}
-		{#if i > 0}{' + '}{/if}<kbd>{parte}</kbd>
-	{/each}
-{/snippet}
 
 <Dialogo
 	bind:abierto={() => paneles.abierto === 'atajos', (v) => (paneles.abierto = v ? 'atajos' : undefined)}
@@ -82,16 +60,16 @@
 		/>
 	</div>
 	<div class="grupos">
-		{#each GRUPOS as { donde, atajos } (donde)}
+		{#each DONDE as { donde, atajos } (donde)}
 			<section>
 				<h3>{donde}</h3>
 				<dl>
-					{#each atajos as [teclas, que] (que)}
+					{#each lineasDe(atajos) as { teclas, entre, que } (que)}
 						<div>
 							<dt>
-								{#each teclas as nombre, i (i)}
-									{#if i > 0}<span>{nombre === '6' ? 'a' : nombre === 'Tab' ? 'y' : 'o'}</span>{/if}
-									{@render tecla(nombre)}
+								{#each teclas as partes, i (i)}
+									{#if i > 0}<span>{entre}</span>{/if}
+									<Tecla {partes} />
 								{/each}
 							</dt>
 							<dd>{que}</dd>
@@ -102,6 +80,9 @@
 		{/each}
 	</div>
 	{#snippet botones()}
+		<a class="boton boton--texto" href="/ajustes/accesibilidad#cambiar-atajos" onclick={() => (paneles.abierto = undefined)}>
+			Cambiar los atajos
+		</a>
 		<!-- svelte-ignore a11y_autofocus -->
 		<button autofocus class="boton boton--secundario" onclick={() => (paneles.abierto = undefined)}>
 			Cerrar
@@ -130,7 +111,8 @@
 		column-gap: var(--esp-6);
 	}
 	section {
-		margin-top: var(--esp-5);
+		/* Relleno y no margen: el de la primera de la segunda columna se perdería, y quedarían a distinta altura. */
+		padding-top: var(--esp-5);
 		break-inside: avoid;
 	}
 	h3 {
@@ -144,7 +126,7 @@
 	}
 	dl > div {
 		display: grid;
-		grid-template-columns: 8.5rem minmax(0, 1fr);
+		grid-template-columns: minmax(8.5rem, max-content) minmax(0, 1fr);
 		align-items: center;
 		gap: var(--esp-3);
 	}
@@ -156,27 +138,5 @@
 	}
 	dd {
 		margin: 0;
-	}
-	/* Una tecla de baquelita. */
-	kbd {
-		display: inline-grid;
-		place-items: center;
-		min-width: 2rem;
-		min-height: 2rem;
-		padding: 0 0.5rem;
-		border-radius: 6px;
-		background: linear-gradient(var(--baquelita-luz), var(--baquelita) 30%);
-		box-shadow: 0 3px 0 var(--sombra-chapa);
-		color: var(--marfil-esfera);
-		font-family: var(--fuente-texto);
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.2;
-	}
-	:global(:root[data-contraste='alto']) kbd {
-		border: 2px solid var(--texto);
-		background: var(--esmalte);
-		color: var(--texto);
-		box-shadow: none;
 	}
 </style>

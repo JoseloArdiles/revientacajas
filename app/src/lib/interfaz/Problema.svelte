@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Algo no ha salido bien (P28, plan 4.11.6): qué ha pasado, por qué y qué se puede hacer. Va en el sitio
 	// donde ha pasado, nunca tapando toda la pantalla.
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import { errorVisto, type ErrorDelSistema } from '#lib/diario/errores.ts';
 	import Icono from './Icono.svelte';
 
 	interface Props {
@@ -9,13 +10,19 @@
 		titulo: string;
 		/** No hay nada más en la pantalla: su título es el de la página. */
 		solo?: boolean;
+		/** Cuál es de la tabla del plan (`P28-2`): lo apunta el diario. */
+		cual?: ErrorDelSistema;
 		/** Por qué. */
 		children?: Snippet;
 		/** Qué se puede hacer. */
 		botones?: Snippet;
 	}
 
-	let { titulo, solo = false, children, botones }: Props = $props();
+	let { titulo, solo = false, cual, children, botones }: Props = $props();
+
+	onMount(() => {
+		if (cual) errorVisto(cual);
+	});
 </script>
 
 <section class="problema" role="alert">

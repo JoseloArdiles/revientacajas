@@ -186,6 +186,9 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 				600
 			),
 			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala,
+			aMano: resolver({ movimiento: { paralaje: false, pilotos: false } }, sis, 600),
+			azul: resolver({ acceso: { daltonismo: 'azul-amarillo' } }, sis, 600).daltonismo,
+			otro: resolver({ acceso: { daltonismo: 'violeta' } }, sis, 600).daltonismo,
 			facil: resolver({ lectura: { facil: true, medida: 80 }, aspecto: { texturas: true } }, sis, 600),
 			cambiado: resolver(
 				{
@@ -217,7 +220,9 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		enlaces: 'subrayados',
 		fondos: 'completos',
 		texturas: 'si',
-		lectura: 'normal'
+		lectura: 'normal',
+		paralaje: 'si',
+		pilotos: 'laten'
 	});
 	expect(casos.cambiado).toMatchObject({
 		escalaCodigo: 1.15,
@@ -232,9 +237,16 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		medida: 56,
 		interlineado: 'amplio',
 		fondos: 'sencillos',
-		texturas: 'no'
+		texturas: 'no',
+		// Lectura fácil no quita las animaciones, pero sí lo que se mueve detrás de lo que se lee.
+		paralaje: 'no',
+		pilotos: 'laten'
 	});
-	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto' });
+	// Con las animaciones reducidas, ni los fondos se corren ni los pilotos laten, aunque sus ajustes digan que sí.
+	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto', paralaje: 'no', pilotos: 'fijos' });
+	expect(casos.aMano).toMatchObject({ movimiento: 'completo', paralaje: 'no', pilotos: 'fijos' });
+	expect(casos.azul).toBe('azul-amarillo');
+	expect(casos.otro).toBe('no');
 	expect(casos.forzado).toMatchObject({ movimiento: 'completo', contraste: 'normal' });
 	expect(casos.escala).toBe(1.5);
 });

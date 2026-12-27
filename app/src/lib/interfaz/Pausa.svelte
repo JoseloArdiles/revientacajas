@@ -3,12 +3,17 @@
 	// espera como está.
 	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { errorVisto } from '#lib/diario/errores.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { avisos } from './avisos.svelte.ts';
 	import BotonDeSonido from './BotonDeSonido.svelte';
 	import ComoSeVe from './ComoSeVe.svelte';
 	import Dialogo from './Dialogo.svelte';
 	import Icono from './Icono.svelte';
+	import Interruptor from './Interruptor.svelte';
 	import { paneles } from './paneles.svelte.ts';
+	import Regulador from './Regulador.svelte';
 
 	interface Props {
 		abierta: boolean;
@@ -21,6 +26,8 @@
 		avisoSinProbar?: boolean;
 		/** Justo antes de irse a otra pantalla. */
 		alSalir?: () => void;
+		/** En la mesa de trabajo, terminar la práctica: no tiene otro final. */
+		alDejar?: () => void;
 	}
 
 	let {
@@ -29,7 +36,8 @@
 		donde,
 		seguir = 'Seguir en la caja',
 		avisoSinProbar = false,
-		alSalir
+		alSalir,
+		alDejar
 	}: Props = $props();
 
 	const id = $props.id();
@@ -46,7 +54,12 @@
 			: `Guardado ${cuando.format(-Math.round(segundos / 60), 'minute')}.`;
 	});
 
-	function ir(ruta: '/' | '/plano' | '/ajustes/aspecto') {
+	const sinGuardar = $derived(abierta && !!juego.sinGuardar);
+	$effect(() => {
+		if (sinGuardar) errorVisto('P28-6');
+	});
+
+	function ir(ruta: '/' | '/plano' | '/insignias' | '/ajustes/aspecto') {
 		alSalir?.();
 		abierta = false;
 		void goto(ruta);
@@ -74,21 +87,51 @@
 	<section class="rapidos" aria-labelledby={id}>
 		<h3 {id}>Ajustes rápidos</h3>
 		<ComoSeVe />
-		<p class="sonido"><BotonDeSonido conTexto /></p>
+		<div class="sonido">
+			<label for="{id}-volumen">Volumen general</label>
+			<Regulador
+				id="{id}-volumen"
+				valor={ajustes.sonido.general}
+				paso={5}
+				texto={(v) => `${v} %`}
+				alCambiar={(general) => ajustes.cambiarSonido({ general })}
+			/>
+			<span id="{id}-subtitulos">Subtítulos de sonido</span>
+			<Interruptor
+				aria-labelledby="{id}-subtitulos"
+				activo={ajustes.sonido.subtitulos}
+				alCambiar={(subtitulos) => ajustes.cambiarSonido({ subtitulos })}
+			/>
+			<BotonDeSonido conTexto />
+		</div>
 	</section>
 
 	<p class="salidas">
+		{#if alDejar}
+			<button
+				class="boton boton--secundario"
+				onclick={() => {
+					abierta = false;
+					alDejar();
+				}}>Dejar la mesa</button
+			>
+		{/if}
 		<button class="boton boton--secundario" onclick={() => ir('/plano')}>
 			<Icono nombre="plano" tam={20} />Volver al plano
 		</button>
 		<button class="boton boton--secundario" onclick={() => ir('/')}>
 			<Icono nombre="casa" tam={20} />Volver a la portada
 		</button>
+		<button class="boton boton--texto" onclick={() => ir('/insignias')}>
+			<Icono nombre="insignia" tam={20} />Insignias
+		</button>
 		<button class="boton boton--texto" onclick={() => ir('/ajustes/aspecto')}>
 			<Icono nombre="engranaje" tam={20} />Todos los ajustes
 		</button>
 		<button class="boton boton--texto" onclick={() => void abrir('atajos')}>Atajos de teclado</button>
-		<button class="boton boton--texto" onclick={() => void abrir('recientes')}>Avisos recientes</button>
+		<button class="boton boton--texto" onclick={() => void abrir('recientes')}>
+			Avisos recientes{#if avisos.sinLeer > 0}&nbsp;({avisos.sinLeer} sin leer){/if}
+		</button>
 	</p>
 </Dialogo>
 
@@ -111,8 +154,26 @@
 		margin: 0 0 var(--esp-3);
 		font-size: 1.125rem;
 	}
+	/* El nombre a la izquierda y el mando a la derecha; en estrecho, debajo. */
 	.sonido {
-		margin: var(--esp-4) 0 0;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: var(--esp-2) var(--esp-4);
+		margin-top: var(--esp-4);
+	}
+	.sonido > :is(label, span) {
+		font-weight: 600;
+	}
+	.sonido > :global(.boton) {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-top: var(--esp-2);
+	}
+	@media (max-width: 30rem) {
+		.sonido {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	.salidas {
 		display: flex;

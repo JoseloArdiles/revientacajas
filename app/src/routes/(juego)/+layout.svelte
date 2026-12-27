@@ -7,6 +7,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { enlaceLeido, explorado } from '#lib/estado/lecturas.ts';
 	import Ferro from '#lib/ferro/Ferro.svelte';
+	import Cargando from '#lib/interfaz/Cargando.svelte';
 	import { vigilarDescanso } from '#lib/interfaz/descanso.ts';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
@@ -53,7 +54,7 @@
 		</Problema>
 	</main>
 {:else}
-	<main id="contenido"><p role="status">Abriendo tu partida…</p></main>
+	<main id="contenido"><Cargando texto="Abriendo tu partida…" /></main>
 {/if}
 
 <style>

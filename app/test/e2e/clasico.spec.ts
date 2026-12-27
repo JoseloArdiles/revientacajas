@@ -47,7 +47,7 @@ async function abrirLaHucha(page: Page) {
 test('se entra por la trastienda, se compra, se abre una hucha y el botín se queda en la máquina', async ({ page }) => {
 	await entrarCon(page, partidaEnLaParada(1, 'Rosa'), '/trastienda');
 	const lasMias = await page.getByTestId('monedas').innerText();
-	await page.getByRole('link', { name: 'La máquina del Tuerto' }).click();
+	await page.getByRole('link', { name: 'Jugar en la máquina' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'La máquina del Tuerto' })).toBeFocused();
 	await expect(page.getByText('Monedas de la máquina: 60')).toBeVisible();
 

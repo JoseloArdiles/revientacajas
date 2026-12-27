@@ -32,7 +32,7 @@
 			<label for={id}>Tu programa espera que escribas algo</label>
 			<div>
 				<input {id} bind:value={linea} autocomplete="off" autocapitalize="off" spellcheck="false" />
-				<button class="boton boton--secundario" type="submit" aria-disabled={ocupado}>Enviar</button>
+				<button class="boton boton--secundario" type="submit" aria-disabled={ocupado}>Dárselo</button>
 			</div>
 		</form>
 	{:else}

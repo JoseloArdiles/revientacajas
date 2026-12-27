@@ -9,8 +9,8 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { explorado } from '#lib/estado/lecturas.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
-	import Cangrejo from './Cangrejo.svelte';
 	import { consejos, type Consejo } from './consejos.svelte.ts';
+	import FerroDeCasa from './FerroDeCasa.svelte';
 
 	/** Lo que mide él, el aire que deja y lo que tarda en llegar. */
 	const TAM = 64;
@@ -58,14 +58,20 @@
 		void [ancho, alto];
 		if (!donde || !grupo) return;
 		elegirSitio();
-		// Lo de alrededor puede crecer después: la letra que llega, una lámina que se dibuja…
-		const vigia = new ResizeObserver(elegirSitio);
+		// Lo de alrededor puede crecer después: la letra que llega, una lámina que se dibuja… Se espera al dibujo siguiente:
+		// moverse mientras se mide cambia el alto de la página, y el navegador avisa de que se persigue la cola.
+		let pedido = 0;
+		const vigia = new ResizeObserver(() => {
+			cancelAnimationFrame(pedido);
+			pedido = requestAnimationFrame(elegirSitio);
+		});
 		vigia.observe(document.body);
 		vigia.observe(donde);
 		// Lo que se queda quieto al desplazar la página, como el dial, se mueve respecto a ella.
 		addEventListener('scroll', colocar, { capture: true, passive: true });
 		return () => {
 			vigia.disconnect();
+			cancelAnimationFrame(pedido);
 			removeEventListener('scroll', colocar, { capture: true });
 		};
 	});
@@ -159,7 +165,7 @@
 						onmousedown={sinFoco}
 						onclick={tocar}
 					>
-						<Cangrejo {andando} senala={!andando} />
+						<FerroDeCasa {andando} senala={!andando} />
 					</button>
 				{/if}
 				<div class={['etiqueta', { espera: andando }]}>

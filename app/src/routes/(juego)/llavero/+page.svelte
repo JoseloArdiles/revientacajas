@@ -2,10 +2,13 @@
 	// El llavero (P16, plan 4.9.1): una llave por concepto, colgadas de un aro por parada. La talla dice cuánto se
 	// domina y el óxido, si toca repasarla. Es la puerta del repaso.
 	import { page } from '$app/state';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import AlLado from '#lib/expediente/AlLado.svelte';
 	import * as llaves from '#lib/expediente/llaves.ts';
 	import Marco from '#lib/expediente/Marco.svelte';
-	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import { atajoDe, teclaDe } from '#lib/cerradura/teclas.ts';
+	import SuLamina from '#lib/cuaderno/SuLamina.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Llave from '#lib/interfaz/Llave.svelte';
@@ -14,6 +17,7 @@
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
+	import Aro from './Aro.svelte';
 
 	let filtro = $state<llaves.Filtro>('todas');
 	let enTabla = $state(false);
@@ -32,7 +36,6 @@
 	const nuevas = $derived(todas.every((ll) => ll.talla === 'en_bruto'));
 	const seguir = $derived(vista && dondeSeguir(vista));
 	const llave = $derived(todas.find((ll) => ll.concepto === elegida));
-	const sePracticaYa = $derived(llave && llave.talla !== 'en_bruto');
 
 	const actual = $derived(
 		vista?.cajas.find((c) => ['AMedias', 'Disponible'].includes(c.acceso))?.parada
@@ -54,6 +57,9 @@
 		})
 	);
 
+	/** Los que se han abierto: el dibujo del aro no se hace hasta que se va a ver. */
+	const vistos = new SvelteSet<string>();
+
 	/** Las flechas pasan de una llave a otra dentro de su aro. */
 	function flechas(e: KeyboardEvent & { currentTarget: HTMLElement }) {
 		const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -66,7 +72,7 @@
 	}
 
 	function atajos(e: KeyboardEvent) {
-		if (e.key.toLowerCase() === 't' && esAtajo(e)) enTabla = !enTabla;
+		if (atajoDe(e) === 'tabla') enTabla = !enTabla;
 	}
 
 	const nombre = (ll: VistaLlave) => textos.sinMarcas(ll.nombre);
@@ -114,7 +120,7 @@
 				</label>
 			{/each}
 		</fieldset>
-		<button class="boton boton--texto" aria-keyshortcuts="T" onclick={() => (enTabla = !enTabla)}>
+		<button class="boton boton--texto" aria-keyshortcuts={teclaDe('tabla')} onclick={() => (enTabla = !enTabla)}>
 			{enTabla ? 'Ver como llavero' : 'Ver como tabla'}
 		</button>
 	</div>
@@ -158,33 +164,54 @@
 		<AlLado titulo={llave && nombre(llave)} alCerrar={() => (elegida = undefined)}>
 			{#snippet lista()}
 				{#each aros as aro (`${aro.parada} ${filtro}`)}
-					<details open={aro.abierto}>
+					<details
+						open={aro.abierto}
+						ontoggle={(e) => e.currentTarget.open && vistos.add(`${aro.parada}`)}
+					>
 						<summary>
 							<h2>{aro.nombre}</h2>
 							<span class="de">{textos.cuantos(aro.pulidas, 'pulida', 'pulidas')} de {aro.total}</span>
 						</summary>
-						<!-- Las flechas son un atajo más: con el tabulador también se llega a todas. -->
-						<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-						<ul onkeydown={flechas}>
-							{#each aro.llaves as ll (ll.concepto)}
-								<li>
-									<button
-										aria-label="{nombre(ll)}: {llaves.enPocasPalabras(ll, hoy)}"
-										aria-pressed={ll.concepto === elegida}
-										onclick={() => (elegida = ll.concepto)}
-									>
-										<Llave talla={ll.talla} dientes={ll.dientes} oxido={ll.oxido} estuvoPulida={ll.pulida_el !== null} muda />
-										<span>
-											<strong><Texto texto={ll.nombre} /></strong>
-											<span class="estado">{textos.comoEstaLaLlave(ll.talla, ll.dientes)}</span>
-											{#if llaves.oxidoCorto(ll, hoy)}
-												<span class="oxido">{llaves.oxidoCorto(ll, hoy)}</span>
-											{/if}
-										</span>
-									</button>
-								</li>
-							{/each}
-						</ul>
+						<div class="manojo">
+							{#if vistos.has(`${aro.parada}`)}
+								<Aro
+									anilla={puesto.anilla}
+									llaves={aro.llaves}
+									chapa={aro.parada === 'banco' ? '★' : `${aro.parada}`}
+									{elegida}
+									alElegir={(cual) => (elegida = cual)}
+								/>
+							{/if}
+							<!-- Las flechas son un atajo más: con el tabulador también se llega a todas. -->
+							<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+							<ul onkeydown={flechas}>
+								{#each aro.llaves as ll (ll.concepto)}
+									<li>
+										<button
+											aria-label="{nombre(ll)}: {llaves.enPocasPalabras(ll, hoy)}"
+											aria-pressed={ll.concepto === elegida}
+											onclick={() => (elegida = ll.concepto)}
+										>
+											<Llave
+												talla={ll.talla}
+												dientes={ll.dientes}
+												oxido={ll.oxido}
+												estuvoPulida={ll.pulida_el !== null}
+												tam={24}
+												muda
+											/>
+											<span>
+												<strong><Texto texto={ll.nombre} /></strong>
+												<span class="estado">{textos.comoEstaLaLlave(ll.talla, ll.dientes)}</span>
+												{#if llaves.oxidoCorto(ll, hoy)}
+													<span class="oxido">{llaves.oxidoCorto(ll, hoy)}</span>
+												{/if}
+											</span>
+										</button>
+									</li>
+								{/each}
+							</ul>
+						</div>
 					</details>
 				{/each}
 			{/snippet}
@@ -214,8 +241,11 @@
 						{#if llaves.pideRepaso(llave, hoy)}
 							<a class="boton boton--principal" href="/repaso?llave={llave.concepto}">Repasar esta llave</a>
 						{/if}
-						{#if sePracticaYa}
+						{#if llave.se_practica}
 							<a class="boton boton--texto" href="/practica/{llave.concepto}">Practicar esta llave</a>
+						{/if}
+						{#if llave.talla !== 'en_bruto'}
+							<SuLamina {llave} />
 							<a class="boton boton--texto" href="/cuaderno/apuntes/{llave.concepto}">
 								Ver el apunte del Cuaderno
 							</a>
@@ -256,6 +286,7 @@
 		margin: 0 0 var(--esp-4);
 	}
 	details {
+		container-type: inline-size;
 		margin-bottom: var(--esp-4);
 		border-radius: var(--radio-puerta);
 		box-shadow: inset 0 0 0 1px var(--borde);
@@ -292,22 +323,34 @@
 	.de {
 		color: var(--texto-tenue);
 	}
+	/* El aro, a un lado de sus llaves; si no cabe, encima. */
+	.manojo {
+		display: grid;
+		gap: var(--esp-3);
+		align-items: start;
+		padding: 0 var(--esp-3) var(--esp-3);
+	}
+	@container (min-width: 34rem) {
+		.manojo {
+			grid-template-columns: 15rem minmax(0, 1fr);
+		}
+	}
 	details ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-		gap: var(--esp-2);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+		gap: 4px var(--esp-2);
 		margin: 0;
-		padding: 0 var(--esp-3) var(--esp-3);
+		padding: 0;
 		list-style: none;
 	}
 	details button {
 		display: flex;
 		align-items: flex-start;
-		gap: var(--esp-3);
+		gap: var(--esp-2);
 		width: 100%;
 		height: 100%;
 		min-height: var(--zona-pulsable);
-		padding: var(--esp-3);
+		padding: var(--esp-2) var(--esp-3);
 		border: 0;
 		border-radius: var(--radio-ficha);
 		background: none;

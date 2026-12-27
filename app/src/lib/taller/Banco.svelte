@@ -3,6 +3,7 @@
 	// y las dos salidas de siempre: abrirlo en otro editor y volver al código del principio.
 	import { onDestroy, type Snippet } from 'svelte';
 	import EditorRust from '#lib/codigo/EditorRust.svelte';
+	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import { alOcultarse } from '#lib/plataforma.ts';
@@ -73,6 +74,7 @@
 			{alCompilar}
 		/>
 	{/key}
+	<ConsejoLector sobre="editor" />
 
 	<!-- Cambia cada poco mientras se escribe: no se anuncia, o no dejaría escribir a quien usa lector. -->
 	<div class="margen">

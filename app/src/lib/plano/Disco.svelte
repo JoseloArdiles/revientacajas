@@ -2,11 +2,13 @@
 	// El disco de una parada (ART-U15): el número y, alrededor, un anillo con una muesca por caja. Cada estado se
 	// distingue por la forma y no solo por el color (plan 4.5.1):
 	// - terminada: el anillo entero y un filete de latón alrededor del número;
+	// - con el pestillo dorado: además, una estrella de pan de oro al lado;
 	// - la actual: relleno de latón;
 	// - abierta: contorno firme y las muescas vacías;
 	// - convalidada: como abierta, con un sello redondo al lado;
 	// - cerrada: a trazos;
 	// - sin servicio: a trazos y con una tablilla colgada, que lleva una raya.
+	// La caja blindada es opcional y va aparte (canon d.2): su muesca es la última, y es de puntos.
 	// Es solo el dibujo: quien lo usa escribe al lado lo que significa.
 	import type { Parada, VistaParada } from '#lib/nucleo/motor.ts';
 
@@ -18,13 +20,20 @@
 		/** Las cajas de la parada y cuántas están abiertas. */
 		cajas?: number;
 		abiertas?: number;
+		/** La caja blindada, si tiene: si está abierta o no. */
+		blindada?: boolean;
+		/** Su pestillo es dorado. */
+		dorado?: boolean;
 	}
 
-	let { parada, estado, actual = false, cajas = 4, abiertas = 0 }: Props = $props();
+	let { parada, estado, actual = false, cajas = 4, abiertas = 0, blindada, dorado = false }: Props = $props();
 
 	const cerrada = $derived(estado === 'bloqueada' || estado === 'sin_servicio');
-	/** Las muescas de las cajas abiertas: el anillo mide 10 por caja, 8 de latón y 2 de hueco. */
-	const llenas = $derived('8 2 '.repeat(abiertas) + '0 999');
+	/** El anillo mide 10 por caja: 8 de latón y 2 de hueco. */
+	const vuelta = $derived((cajas + (blindada === undefined ? 0 : 1)) * 10);
+	const muescas = (cuantas: number) => '8 2 '.repeat(cuantas) + '0 999';
+	/** La de la blindada, después de las demás: tres trozos en vez de uno. */
+	const dePuntos = $derived(`0 ${cajas * 10} 2 1 2 1 2 999`);
 </script>
 
 <svg class={['disco', estado, { actual, cerrada }]} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -33,8 +42,11 @@
 		<circle class="trazos" cx="32" cy="32" r="27" pathLength="48" stroke-dasharray="1.6 2.4" />
 	{:else}
 		<g transform="rotate(-81 32 32)">
-			<circle class="muescas" cx="32" cy="32" r="27" pathLength={cajas * 10} stroke-dasharray="8 2" />
-			<circle class="llenas" cx="32" cy="32" r="27" pathLength={cajas * 10} stroke-dasharray={llenas} />
+			<circle class="muescas" cx="32" cy="32" r="27" pathLength={vuelta} stroke-dasharray={muescas(cajas)} />
+			<circle class="llenas" cx="32" cy="32" r="27" pathLength={vuelta} stroke-dasharray={muescas(abiertas)} />
+			{#if blindada !== undefined}
+				<circle class={blindada ? 'llenas' : 'muescas'} cx="32" cy="32" r="27" pathLength={vuelta} stroke-dasharray={dePuntos} />
+			{/if}
 		</g>
 	{/if}
 	<circle class="esfera" cx="32" cy="32" r="20" />
@@ -45,6 +57,8 @@
 	{/if}
 	{#if estado === 'convalidada'}
 		<circle class="sello" cx="53" cy="12" r="10" /><path class="visto" d="M48.5 12L52 15.5L58 8.5" />
+	{:else if dorado}
+		<path class="dorado" d="M53 0L56.3 8.2 65 8.8 58.3 14.4 60.4 23 53 18.4 45.6 23 47.7 14.4 41 8.8 49.7 8.2Z" />
 	{:else if estado === 'sin_servicio'}
 		<path class="cordel" d="M41 53L51 44L61 53" />
 		<path class="tablilla" d="M38 52H64V64H38Z" /><path class="raya" d="M44 58H58" />
@@ -131,6 +145,12 @@
 	.visto {
 		stroke: var(--sobre-laton);
 		stroke-width: 3;
+	}
+	.dorado {
+		fill: var(--pan-de-oro);
+		stroke: var(--fondo-del-disco, var(--esmalte-alto));
+		stroke-width: 2.4;
+		paint-order: stroke;
 	}
 	.cordel {
 		stroke: var(--borde);

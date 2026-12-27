@@ -7,7 +7,9 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import Panel from '#lib/cuaderno/Panel.svelte';
+	import { cerraduraEnElDiario } from '#lib/diario/pantallas.svelte.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { cambiarSeccion, seccion } from '#lib/estado/documento.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
@@ -21,6 +23,7 @@
 	import * as rondas from '#lib/ronda/rondas.ts';
 	import TiraDeLlaves from '#lib/ronda/TiraDeLlaves.svelte';
 	import { nombreEnLaRuta } from '#lib/rutas.ts';
+	import Tecla from '#lib/interfaz/Tecla.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 	import AlAbrirla from './AlAbrirla.svelte';
@@ -32,7 +35,7 @@
 	import Resultado from './Resultado.svelte';
 	import Ruedas from './Ruedas.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { esAtajo } from './teclas.ts';
+	import { atajoDe, esAtajo, teclaDe } from './teclas.ts';
 	import type { Borrador, Resuelto, VerLamina } from './tipos.ts';
 
 	interface Props {
@@ -76,6 +79,7 @@
 	const conSeguridad = $derived(control.foto.turno.seguridad && !ajustes.valores.lecturaFacil);
 	let aviso = $state('');
 	let conPistas = $state(false);
+	cerraduraEnElDiario(control, () => conPistas);
 	let enPausa = $state(false);
 	let yaHayIdea = $state(false);
 	let botonDePistas = $state<HTMLButtonElement>();
@@ -140,8 +144,25 @@
 		}
 		aviso = '';
 		conPistas = false;
+		if (ensenaElAtajo) yaSabeElAtajo();
 		await control.probar(borrador.respuesta, conSeguridad ? seguridad : null);
 	}
+
+	// --- «Atajo: Intro» -------------------------------------------------------------------------------
+
+	const YA_SABE = 'atajo_de_probar';
+	/** Solo se enseña la primera vez: después de probar una combinación no vuelve a salir. */
+	let ensenaElAtajo = $state(!!ajustes.activa && !seccion(ajustes.activa, 'juego')[YA_SABE]);
+	function yaSabeElAtajo() {
+		ensenaElAtajo = false;
+		if (ajustes.activa) cambiarSeccion(ajustes.activa, 'juego', { [YA_SABE]: true });
+	}
+	/** Donde se escribe, Intro es otra línea u otro campo. */
+	const seEscribe = $derived.by(() => {
+		const cuerpo = foto.reto?.cuerpo;
+		if (!cuerpo) return false;
+		return ['Escribir', 'Traza'].includes(cuerpo.tipo) || ('modo' in cuerpo && cuerpo.modo === 'Escribir');
+	});
 
 	function noLoSe() {
 		aviso = '';
@@ -165,17 +186,18 @@
 			void probar();
 			return;
 		}
-		if (!esAtajo(e) || e.repeat) return;
-		const letra = e.key.toLowerCase();
-		if (e.key === 'Escape' && conCuaderno) conCuaderno = false;
-		else if (e.key === 'Escape') enPausa = true;
-		else if (letra === 'c' && conCuadernoAbierto) conCuaderno = !conCuaderno;
+		if (e.repeat) return;
+		const fija = esAtajo(e) ? e.key : undefined;
+		const atajo = atajoDe(e);
+		if (fija === 'Escape' && conCuaderno) conCuaderno = false;
+		else if (fija === 'Escape') enPausa = true;
+		else if (atajo === 'cuaderno' && conCuadernoAbierto) conCuaderno = !conCuaderno;
 		else if (!contestando) return;
 		// En un botón o un enlace, Intro es pulsarlo.
-		else if (e.key === 'Enter' && !(e.target as Element).closest('button, a, summary')) void probar();
-		else if (letra === 'n') noLoSe();
-		else if (letra === 'p' && foto.tuerto) conPistas = !conPistas;
-		else if (letra === 's' && conSeguridad) {
+		else if (fija === 'Enter' && !(e.target as Element).closest('button, a, summary')) void probar();
+		else if (atajo === 'noLoSe') noLoSe();
+		else if (atajo === 'pista' && foto.tuerto) conPistas = !conPistas;
+		else if (atajo === 'seguridad' && conSeguridad) {
 			const cual = SEGURIDADES.findIndex(([id]) => id === seguridad);
 			seguridad = SEGURIDADES[(cual + 1) % SEGURIDADES.length]?.[0] ?? null;
 		} else return;
@@ -240,6 +262,16 @@
 	<title>{textos.frases(titulo, caja && textos.cualCaja(caja), detalle ?? cualRueda)} Revientacajas</title>
 </svelte:head>
 
+{#if foto.reto && foto.reto.fichas.length > 0}
+	<a
+		class="saltar"
+		href="#titulo-reto"
+		onclick={(e) => {
+			e.preventDefault();
+			mesa?.enfocarCodigo();
+		}}>Saltar al código</a
+	>
+{/if}
 <a
 	class="saltar"
 	href="#titulo-reto"
@@ -251,7 +283,7 @@
 <Barra
 	{titulo}
 	detalle={donde}
-	bolsa={ronda?.tipo === 'Practica' ? undefined : control.visto.bolsa}
+	bolsa={rondas.enLaMesa(ronda) ? undefined : control.visto.bolsa}
 	monedas={control.visto.monedas}
 	pilotos={control.visto.pilotos}
 	late={control.visto.late}
@@ -260,7 +292,7 @@
 		<button
 			class="boton boton--secundario"
 			aria-expanded={conCuaderno}
-			aria-keyshortcuts="C"
+			aria-keyshortcuts={teclaDe('cuaderno')}
 			onclick={() => (conCuaderno = !conCuaderno)}
 		>
 			<Icono nombre="cuaderno" />Cuaderno
@@ -282,10 +314,7 @@
 
 <main id="contenido">
 	{#if nota}
-		<p class="nota">
-			{nota}
-			{#if alDejar}<strong>Ruedas practicadas: {control.encajadas}.</strong>{/if}
-		</p>
+		<p class="nota">{nota}</p>
 	{/if}
 	{#if control.lista && (!ronda || rondas.acabaEnApertura(ronda))}
 		<AlAbrirla
@@ -316,7 +345,13 @@
 				{#snippet mecanismo()}
 					{#if ronda && rondas.conTiraDeLlaves(ronda)}
 						<TiraDeLlaves ruedas={control.visto.ruedas} llaves={foto.llaves} />
-					{:else if ronda?.tipo !== 'Practica'}
+					{:else if rondas.enLaMesa(ronda)}
+						<!-- Aquí no hay un total de ruedas que enseñar. -->
+						<div class="practicadas">
+							<p><strong>Ruedas practicadas: {control.encajadas}.</strong></p>
+							{#if control.sinOficio}<p>Por hoy, la mesa ya no da más oficio. Puedes seguir practicando.</p>{/if}
+						</div>
+					{:else}
 						<Ruedas ruedas={control.visto.ruedas} />
 					{/if}
 				{/snippet}
@@ -373,18 +408,26 @@
 								>
 									{control.ocupado ? 'Lo estoy probando…' : 'Probar combinación'}
 								</button>
-								<button class="boton boton--secundario" onclick={noLoSe}>No lo sé todavía</button>
+								<button class="boton boton--secundario" aria-keyshortcuts={teclaDe('noLoSe')} onclick={noLoSe}>
+									No lo sé todavía
+								</button>
 								{#if foto.tuerto}
 									<button
 										bind:this={botonDePistas}
 										class="boton boton--secundario"
 										aria-expanded={conPistas}
+										aria-keyshortcuts={teclaDe('pista')}
 										onclick={() => (conPistas = !conPistas)}
 									>
 										<Icono nombre="estetoscopio" />{pideA}
 									</button>
 								{/if}
 							</div>
+							{#if ensenaElAtajo}
+								<p class="tenue atajo">
+									Atajo: <Tecla partes={seEscribe ? ['Ctrl', 'Intro'] : ['Intro']} />
+								</p>
+							{/if}
 							{#if foto.silenciador === 'puesto'}
 								<p class="tenue">
 									Silenciador puesto: si esta combinación falla, no se enciende el piloto. Se gasta al
@@ -499,6 +542,7 @@
 	seguir={ronda ? 'Seguir con las ruedas' : undefined}
 	avisoSinProbar={sinProbar}
 	alSalir={() => (salirSinPreguntar = true)}
+	alDejar={alDejar && dejar}
 />
 
 <Dialogo bind:abierto={preguntaAlSalir} titulo="¿Salir sin probar tu combinación?">
@@ -517,6 +561,12 @@
 		max-width: 96rem;
 		margin-inline: auto;
 		padding: var(--esp-5);
+	}
+	.practicadas {
+		text-align: center;
+	}
+	.practicadas p {
+		margin: 0;
 	}
 	.nota {
 		margin: 0 0 var(--esp-4);
@@ -567,6 +617,12 @@
 	.tenue {
 		color: var(--texto-tenue);
 		font-size: 1rem;
+	}
+	/* Sin teclado no hay atajo que enseñar. */
+	@media (hover: none) and (pointer: coarse) {
+		.atajo {
+			display: none;
+		}
 	}
 	.problema {
 		margin-top: var(--esp-4);

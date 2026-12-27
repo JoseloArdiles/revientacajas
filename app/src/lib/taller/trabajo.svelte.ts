@@ -1,7 +1,7 @@
 // El código que se está escribiendo: el de un reto, el de una etapa o el del taller libre.
 //
 // Se guarda solo, en la carpeta del taller (`escritorio/src/trabajos.rs`), y un rato después de dejar de
-// teclear se comprueba con `rustc`, sin ejecutar nada.
+// teclear se comprueba con `rustc`, sin ejecutar nada (se apaga en Ajustes: «Comprobar mientras escribo»).
 import {
 	abrirEnEditor,
 	comprobarCodigo,
@@ -12,6 +12,9 @@ import {
 	type Diagnostico,
 	type FirmaDistinta
 } from '#lib/taller.ts';
+import type { InformeDelTaller } from '#lib/diario/mirado.ts';
+import { limiteVisto } from '#lib/diario/pantallas.svelte.ts';
+import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 import { mensaje, taller } from './estado.svelte.ts';
 
 const GUARDAR_A_LOS = 400;
@@ -137,7 +140,7 @@ export class Trabajo {
 	}
 
 	/** Compila o ejecuta lo que hay escrito, y se queda con lo que diga `rustc`. */
-	async probar<T>(
+	async probar<T extends InformeDelTaller>(
 		con: (archivos: Archivo[]) => Promise<T>,
 		diagnosticosDe: (informe: T) => readonly Diagnostico[]
 	): Promise<T | undefined> {
@@ -145,6 +148,7 @@ export class Trabajo {
 		if (this.paraGuardar) await this.guardar();
 		const { archivos } = this;
 		const informe = await taller.hacer(() => con([...archivos]));
+		if (informe) limiteVisto(informe);
 		if (this.archivos !== archivos) this.comprobarLuego();
 		else if (informe) this.diagnosticos = diagnosticosDe(informe);
 		return informe;
@@ -184,7 +188,7 @@ export class Trabajo {
 
 	/** Mientras se compila no se comprueba: pararía la compilación. */
 	private async comprobar() {
-		if (!taller.listo || taller.trabajando) return;
+		if (!taller.listo || taller.trabajando || !ajustes.valores.comprobarAlEscribir) return;
 		const { archivos } = this;
 		try {
 			const informe = await comprobarCodigo(this.reto, [...archivos]);

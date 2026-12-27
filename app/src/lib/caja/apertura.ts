@@ -1,12 +1,12 @@
-// La apertura de una caja (ART-S01 y S01b): fotogramas sueltos pintados en un <canvas> (plan 5.7.4). La completa tiene
-// 24, y la corta, los suyos: 12.
+// La apertura de una caja (ART-S01, S01b y S02): fotogramas sueltos pintados en un <canvas> (plan 5.7.4). La completa
+// de la caja fuerte tiene 24, y la corta, los suyos: 12. La hucha, que solo se abre con la corta, 16.
 //
 // Al entrar en la caja se descargan y se descodifican todos los fotogramas como `ImageBitmap`, para
 // que estén listos antes de 1300 ms tras pulsar «Girar la manivela» (6.12.3). Después se pintan
 // según un reloj: hoy el de la página; con sonido, el del `AudioContext`, para ir con la bisagra.
 // Al terminar se liberan (`ImageBitmap.close()`): los 24 fotogramas a 2x ocupan unos 105 MiB.
 //
-// Los fotogramas son solo la puerta de la caja fuerte. Lo demás (el dial, la cerca, los pestillos, la luz, el
+// Los fotogramas son solo la puerta. Lo demás (el dial, la cerca, los pestillos, la luz, el
 // sello y las monedas) son dibujos, y lo que marca cuándo le toca a cada uno es la **partitura**.
 //
 // La carpeta se llama `caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
@@ -24,15 +24,29 @@ export interface Manifiesto {
 	recursos: Record<string, Recurso>;
 }
 
+export interface Anclaje {
+	x: number;
+	y: number;
+	r?: number;
+	fondo?: number;
+}
+
 export interface Recurso {
 	tipo: 'fijo' | 'secuencia';
 	tam_2x: [number, number];
 	tam_1x: [number, number];
 	fotogramas?: number;
 	fps?: number;
-	/** En píxeles de la imagen a 2x (`anclajes_base`). */
-	anclajes?: Record<string, { x: number; y: number; r?: number }>;
+	/** En píxeles de la imagen a 2x (`anclajes_base`). `fondo`, lo lejos que está de la cámara. */
+	anclajes?: Record<string, Anclaje>;
 	anclajes_base?: [number, number];
+	/**
+	 * La parte de la imagen que traen los fotogramas, si no la traen entera: [x0, y0, x1, y1], a 2x. Lo de alrededor no
+	 * cambia al abrirse y lo pone la capa frontal, que se queda debajo.
+	 */
+	recorte?: [number, number, number, number];
+	/** Lo que ha girado la puerta en cada fotograma. */
+	grados?: number[];
 	modos: Record<Modo, Record<Escala, Record<Formato, { archivos: string[]; bytes: number }>>>;
 }
 
@@ -96,16 +110,17 @@ export async function preparar(
 	modo: Modo,
 	escala: Escala,
 	formato: Formato | 'auto' = 'auto',
-	hasta?: number,
+	/** Los fotogramas que hacen falta, contados desde 1. Sin decir nada, todos. */
+	cuales?: readonly number[],
 	senal?: AbortSignal
 ): Promise<Preparados> {
 	const inicio = performance.now();
-	const n = hasta ?? recurso.fotogramas ?? 1;
 	const intentos: Formato[] = formato === 'auto' ? ['avif', 'webp'] : [formato];
 	let ultimoError: unknown;
 	for (const f of intentos) {
 		try {
-			const lista = urls(base, recurso, modo, escala, f).slice(0, n);
+			const todos = urls(base, recurso, modo, escala, f);
+			const lista = cuales?.map((n) => todos[n - 1]!) ?? todos;
 			const { mapas, bytes, msDescarga } = await descargarYDescodificar(lista, senal);
 			return { mapas, formato: f, bytes, msDescarga, msListos: performance.now() - inicio };
 		} catch (e) {
@@ -221,11 +236,17 @@ export function reproducir(
 // ----------------------------------------------------------------------------------------------------
 
 /**
- * Las que se ven abrirse. De la caja fuerte hay render; la hucha y la caja del distrito se dibujan
+ * Las que se ven abrirse. De la caja fuerte y de la hucha hay render; la caja del distrito se dibuja
  * (`CajaDibujada.svelte`) hasta que lo haya. La cámara del Banco Central es la puerta redonda de la portada
  * (`PuertaCamara.svelte`).
  */
 export type TipoDeCaja = 'hucha' | 'caja-fuerte' | 'distrito' | 'camara';
+
+/** Dónde está el render de cada caja y cómo se llama su capa frontal, la que se ve cerrada y sin dial. */
+export const RENDERS: Partial<Record<TipoDeCaja, { base: string; frontal: string }>> = {
+	hucha: { base: '/arte/hucha', frontal: 'comun_hucha-frontal' },
+	'caja-fuerte': { base: '/arte/caja-fuerte', frontal: 'comun_caja-fuerte-frontal' }
+};
 
 /**
  * La que toca a cada clase de caja del juego. En el golpe del día no hay ninguna: se abre una caja fuerte. La cámara no
@@ -262,10 +283,7 @@ export interface Partitura {
 	entra: Partial<Record<Compas, number>>;
 	/** Lo que dura en total: lo mismo que su paso en `director/puesta.ts`. */
 	dura: number;
-	/**
-	 * Los fotogramas de la puerta de la caja fuerte: cómo se llaman en el manifiesto, cuántos son y a cuántos por
-	 * segundo se pintan.
-	 */
+	/** Los fotogramas de la puerta: cómo se llaman en el manifiesto, cuántos son y a cuántos por segundo se pintan. */
 	secuencia: string;
 	fotogramas: number;
 	fps: number;
@@ -321,8 +339,19 @@ const DE_LA_CAMARA: Record<Version, Partitura> = {
 	}
 };
 
+/** La hucha tiene una sola secuencia. La completa solo se ve en `/dev/apertura`: la misma, a la mitad de velocidad. */
+const DE_LA_HUCHA: Record<Version, Partitura> = {
+	completa: { ...PARTITURAS.completa, secuencia: 'comun_hucha-apertura', fotogramas: 16, fps: 20 },
+	corta: { ...PARTITURAS.corta, secuencia: 'comun_hucha-apertura', fotogramas: 16, fps: 40 }
+};
+
+const DE_CADA_CAJA: Partial<Record<TipoDeCaja, Record<Version, Partitura>>> = {
+	hucha: DE_LA_HUCHA,
+	camara: DE_LA_CAMARA
+};
+
 export const partituraDe = (tipo: TipoDeCaja, version: Version): Partitura =>
-	(tipo === 'camara' ? DE_LA_CAMARA : PARTITURAS)[version];
+	(DE_CADA_CAJA[tipo] ?? PARTITURAS)[version];
 
 /**
  * Sigue una partitura: avisa al entrar cada compás y, al acabar, cumple `terminada` (`true` si se ha saltado).

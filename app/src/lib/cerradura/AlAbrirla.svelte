@@ -153,5 +153,7 @@
 	}
 	.entera p {
 		justify-content: end;
+		/* Lo que mide la voluta de la esquina del marco. */
+		padding-right: clamp(3.5rem, 14vmin, 6rem);
 	}
 </style>

@@ -3,6 +3,8 @@
 	// respuesta, por qué, por qué tentaba la que se eligió, lo que dice el Escribano, qué ha cambiado y qué se
 	// puede hacer ahora.
 	import { onMount, type Snippet } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
@@ -11,6 +13,10 @@
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Evento, Explicacion, Motor, Parte, Respuesta, VistaReto } from '#lib/nucleo/motor.ts';
+	import Escribano from '#lib/personajes/Escribano.svelte';
+	import { esEscritorio } from '#lib/plataforma.ts';
+	import { llevar } from '#lib/taller/llevar.ts';
+	import { elQueToca } from '#lib/texto/facil.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 	import { porArticulo } from './articulos.ts';
@@ -24,6 +30,7 @@
 	import { enElPlayground, programaDe } from './playground.ts';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
+	import { atajoDe, teclaDe } from './teclas.ts';
 	import { cambiaElPrograma, conElCambio, loQuePasa, type VerLamina } from './tipos.ts';
 
 	interface Props {
@@ -58,6 +65,7 @@
 	const bien = $derived(relato.tono === 'bien');
 	const dictamen = $derived(loQuePasa(reto.cuerpo, explicacion));
 	const comparada = $derived(explicacion.diferencias.length > 0);
+	const elPorque = $derived(elQueToca(explicacion.explicacion, explicacion.explicacion_facil));
 	/** Se ha escrito la salida: se compara línea a línea en vez de repetirla. */
 	const solucion = $derived(explicacion.soluciones[0]);
 	const programa = $derived(programaDe(reto, respuesta, solucion?.respuesta));
@@ -111,7 +119,30 @@
 		leido({ tipo, reto: reto.id });
 	}
 
+	/** El mensaje original de `rustc`: se enseña o se oculta con su atajo, y el foco va a donde se despliega. */
+	let seccion: HTMLElement;
+	function conElMensaje(e: KeyboardEvent) {
+		if (e.repeat || atajoDe(e) !== 'mensaje') return;
+		const plegables = [...seccion.querySelectorAll('details')].filter((d) =>
+			d.querySelector('[data-mensaje-rustc]')
+		);
+		const abrir = plegables.some((d) => !d.open);
+		for (const plegable of plegables) plegable.open = abrir;
+		if (plegables.length === 0) return;
+		e.preventDefault();
+		plegables[0]?.querySelector('summary')?.focus();
+	}
+
+	/** «Probarlo en el taller»: allí espera en la práctica libre, y se vuelve a esta caja. */
+	function alTaller() {
+		if (!programa) return;
+		llevar({ codigo: programa, titulo: reto.titulo, volver: page.url.pathname });
+		void goto('/taller');
+	}
+
 	const ICONO = { bien: 'exito', mal: 'error', neutro: 'info' } as const;
+	/** Lo que hace el Escribano con el papel. */
+	const POSTURA = { bien: 'aprobando', mal: 'rechazando', neutro: 'leyendo' } as const;
 
 	let titulo: HTMLElement;
 	onMount(() => {
@@ -121,15 +152,22 @@
 	});
 </script>
 
-<section class={['resultado', relato.tono]} aria-labelledby="titulo-resultado">
-	<h2 id="titulo-resultado" bind:this={titulo} tabindex="-1">
-		<Icono nombre={ICONO[relato.tono]} tam={28} />{relato.titulo}
-	</h2>
-	{#if relato.frases.length > 0}
-		<p class="frases">
-			{#each relato.frases as frase, i (i)}<Texto texto={`${frase} `} />{/each}
-		</p>
-	{/if}
+<svelte:window onkeydown={conElMensaje} />
+
+<section bind:this={seccion} class={['resultado', relato.tono]} aria-labelledby="titulo-resultado">
+	<div class="cabecera">
+		<div>
+			<h2 id="titulo-resultado" bind:this={titulo} tabindex="-1">
+				<Icono nombre={ICONO[relato.tono]} tam={28} />{relato.titulo}
+			</h2>
+			{#if relato.frases.length > 0}
+				<p class="frases">
+					{#each relato.frases as frase, i (i)}<Texto texto={`${frase} `} />{/each}
+				</p>
+			{/if}
+		</div>
+		<div class="escribano"><Escribano postura={POSTURA[relato.tono]} /></div>
+	</div>
 	{#if tanteo}
 		<Bocadillo
 			quien="Reme"
@@ -151,10 +189,10 @@
 	{/if}
 	{#if solucion?.comentario}<p><Texto texto={solucion.comentario} /></p>{/if}
 
-	{#if explicacion.explicacion}
+	{#if elPorque}
 		<h3>Por qué</h3>
-		<div class="prosa"><Texto texto={explicacion.explicacion} largo glosario /></div>
-		<EnVozAlta texto={explicacion.explicacion} que="el porqué" />
+		<div class="prosa"><Texto texto={elPorque} largo glosario /></div>
+		<EnVozAlta texto={elPorque} que="el porqué" />
 	{/if}
 
 	{#each notas as nota (nota)}<p><Texto texto={nota} /></p>{/each}
@@ -206,6 +244,7 @@
 				acertado={bien && reto.cuerpo.tipo === 'Compila'}
 				desplegado={desplegado && i === 0}
 				todavia={reto.cuerpo.tipo === 'Arreglar' && !!conElCambio(explicacion)}
+				conAtajo
 			/>
 		{/each}
 	{:else if dictamen?.tipo === 'Panico'}
@@ -241,6 +280,13 @@
 	{/if}
 
 	{#if programa}
+		{#if esEscritorio()}
+			<p class="fuera">
+				<button class="boton boton--secundario" onclick={alTaller}>
+					<Icono nombre="lapiz" />Probarlo en el taller
+				</button>
+			</p>
+		{/if}
 		<p class="fuera">
 			<a
 				href={enElPlayground(programa)}
@@ -264,7 +310,8 @@
 				<!-- Tras un fallo, lo primero es verlo. -->
 				<button
 					class={['boton', bien ? 'boton--secundario' : 'boton--principal']}
-					aria-keyshortcuts="L"
+					aria-keyshortcuts={teclaDe('lamina')}
+					data-ver-lamina
 					onclick={() => void verLamina(lamina)}
 				>
 					Ver la lámina paso a paso
@@ -297,6 +344,13 @@
 		from {
 			opacity: 0;
 		}
+	}
+	/* El Escribano, en la esquina: ocupa lo que ya ocupaban el titular y sus frases. */
+	.cabecera {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) clamp(4rem, 16vw, 5.5rem);
+		align-items: start;
+		gap: var(--esp-3);
 	}
 	h2 {
 		display: flex;
@@ -351,6 +405,9 @@
 		flex-wrap: wrap;
 		gap: var(--esp-3);
 		margin-top: var(--esp-5);
+	}
+	.fuera .boton {
+		margin-top: var(--esp-3);
 	}
 	.fuera a {
 		display: inline-block;

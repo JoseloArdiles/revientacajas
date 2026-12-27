@@ -3,6 +3,7 @@
 	// Aquí no se decide nada: cada vez que se mueve una pieza, el motor en Rust dice cómo queda el programa, si compila
 	// y qué falta. No da monedas ni enciende alarmas, así que se puede repetir todas las veces que se quiera.
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { FichaMinijuego, Jugada, VistaMinijuego } from '#lib/nucleo/laminas.ts';
@@ -66,7 +67,7 @@
 			{#if vista.error}
 				<p class="titular">
 					<Icono nombre="error" tam={24} /><strong
-						>No compila: artículo {vista.error.codigo}, línea {vista.error.linea}</strong
+						>No compila: {ajustes.valores.codigoError ? `artículo ${vista.error.codigo}, ` : ''}línea {vista.error.linea}</strong
 					>
 				</p>
 				<p><Texto texto={frase(vista.error.mensaje)} /></p>

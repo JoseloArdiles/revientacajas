@@ -32,3 +32,10 @@ export function pasosDe({ bloques }: Escena, tono: Tono | undefined): PasoDeEsce
 	}
 	return pasos;
 }
+
+/** Si el Jefe lleva los guantes puestos en el paso `cual`: hay una acotación en la que se los quita. */
+export function conGuantes(pasos: readonly PasoDeEscena[], cual: number): boolean {
+	return !pasos
+		.slice(0, cual + 1)
+		.some(({ bloque }) => bloque.tipo === 'Acotacion' && /\bse quita los guantes\b/i.test(bloque.texto));
+}

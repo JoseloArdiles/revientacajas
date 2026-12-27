@@ -1,6 +1,8 @@
 <script lang="ts">
-	// T02, predecir la salida. En el nivel 1 se elige entre varias; en los demás, se escribe tal cual.
+	// T02, predecir la salida. En el nivel 1 se elige entre varias; en los demás, se escribe tal cual y, si se detiene,
+	// se dice con qué mensaje.
 	import { conEnsayo } from './ensayo.ts';
+	import Icono from '#lib/interfaz/Icono.svelte';
 	import Opciones from './Opciones.svelte';
 	import type { PropsDeReto } from './tipos.ts';
 
@@ -10,6 +12,7 @@
 	let elegida = $state<number | undefined>();
 	let texto = $state('');
 	let panico = $state(false);
+	let mensaje = $state<number>();
 	const id = $props.id();
 
 	const eligiendo = $derived(cuerpo.modo === 'Elegir');
@@ -17,6 +20,13 @@
 		resuelto?.explicacion.soluciones.flatMap(({ respuesta: r }) =>
 			r.tipo === 'Opcion' ? [r.indice] : []
 		)
+	);
+
+	/** El mensaje de verdad, si se detiene. Al resolver, se marca. */
+	const bueno = $derived(
+		resuelto?.explicacion.soluciones.flatMap(({ respuesta: r }) =>
+			r.tipo === 'Texto' ? (r.mensaje ?? []) : []
+		)[0]
 	);
 
 	/** Pulsar una marca del dial. */
@@ -36,9 +46,13 @@
 			// Un programa puede no imprimir nada, pero dejarlo vacío suele ser un despiste. Con la casilla
 			// del pánico marcada sí vale: se detuvo antes de imprimir.
 			const hayAlgo = texto.trim() !== '' || panico;
+			const faltaElMensaje = panico && mensaje === undefined;
 			alCambiar({
-				respuesta: hayAlgo ? { tipo: 'Texto', texto, panico } : undefined,
-				falta: 'Escribe lo que imprime el programa',
+				respuesta:
+					hayAlgo && !faltaElMensaje
+						? { tipo: 'Texto', texto, panico, mensaje: panico ? mensaje : undefined }
+						: undefined,
+				falta: faltaElMensaje ? 'Elige con qué mensaje se detiene' : 'Escribe lo que imprime el programa',
 				empezada: hayAlgo
 			});
 		}
@@ -78,6 +92,23 @@
 		<input type="checkbox" bind:checked={panico} disabled={!!resuelto} />
 		El programa se detiene con un error al ejecutar (pánico)
 	</label>
+	{#if panico}
+		<fieldset class="mensajes">
+			<legend>¿Con qué mensaje?</legend>
+			{#each cuerpo.mensajes as texto, cual (cual)}
+				{@const bien = resuelto && cual === bueno}
+				{@const mal = resuelto && cual === mensaje && !bien}
+				<label class={['casilla', { bien, mal }]}>
+					<input type="radio" name="{id}-mensaje" value={cual} bind:group={mensaje} disabled={!!resuelto} />
+					<code lang="en" translate="no">{texto}</code>
+					{#if bien || mal}
+						<Icono nombre={bien ? 'exito' : 'error'} tam={20} />
+						<span class="solo-lector">{bien ? '(es este)' : '(no es este)'}</span>
+					{/if}
+				</label>
+			{/each}
+		</fieldset>
+	{/if}
 {/if}
 
 <style>
@@ -103,6 +134,40 @@
 		align-items: center;
 		gap: var(--esp-3);
 		min-height: var(--zona-pulsable);
+	}
+	.mensajes {
+		display: grid;
+		gap: var(--esp-1);
+		margin: var(--esp-2) 0 0;
+		padding: 0;
+		border: none;
+	}
+	.mensajes legend {
+		margin-bottom: var(--esp-1);
+		padding: 0;
+		font-weight: 600;
+	}
+	.mensajes code {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	.mensajes .casilla {
+		padding: var(--esp-1) var(--esp-3);
+		border-radius: var(--radio-campo);
+		background: var(--pizarra);
+		cursor: pointer;
+	}
+	.mensajes .casilla:has(input:checked) {
+		box-shadow: inset 0 0 0 2px var(--laton);
+	}
+	.mensajes .bien {
+		color: var(--exito);
+	}
+	.mensajes .mal {
+		color: var(--error);
+	}
+	.mensajes .casilla > :global(svg) {
+		flex: none;
 	}
 	.casilla input {
 		flex: none;

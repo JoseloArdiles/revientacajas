@@ -56,12 +56,14 @@ export const finalSuperado = ({ paradas }: VistaPartida): boolean =>
 
 /**
  * Por dónde se sigue, con el lugar en palabras: «El Puerto, caja fuerte 2 de 4». Primero, la caja que hay a
- * medias; si no, la primera que se pueda abrir. En una parada sin empezar se entra por su ficha, que cuenta
- * la llegada. Con el golpe del siglo hecho y todo abierto no hay nada que seguir.
+ * medias; si no, la primera que se pueda abrir. Las blindadas, que son opcionales, solo si no queda otra cosa. En
+ * una parada sin empezar se entra por su ficha, que cuenta la llegada. Con el golpe del siglo hecho y todo abierto
+ * no hay nada que seguir.
  */
 export function dondeSeguir(vista: VistaPartida): { ruta: string; lugar: string } | undefined {
 	const caja =
 		vista.cajas.find((c) => c.acceso === 'AMedias') ??
+		vista.cajas.find((c) => c.acceso === 'Disponible' && c.clase !== 'CajaBlindada') ??
 		vista.cajas.find((c) => c.acceso === 'Disponible');
 	const parada = vista.paradas.find((p) => p.parada === caja?.parada);
 	if (!caja || !parada) {

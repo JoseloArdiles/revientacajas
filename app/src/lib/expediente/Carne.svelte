@@ -2,7 +2,10 @@
 	// El carné de la banda (CMP-06, plan 4.12.3): quién eres, tu rango con su sello y lo que falta para el siguiente. El
 	// oficio nunca baja. Después del último rango, una estrella por cada 3000 puntos: las cuenta el núcleo.
 	//
-	// Es una ficha de papel. La silueta, el sello y las estrellas son dibujos: lo que dicen está también escrito.
+	// Es una ficha de papel con su retrato y su placa de nombre, que se cambian en la trastienda. La silueta, el sello y
+	// las estrellas son dibujos: lo que dicen está también escrito.
+	import MarcoDeRetrato from '#lib/coleccion/MarcoDeRetrato.svelte';
+	import PlacaDeNombre from '#lib/coleccion/PlacaDeNombre.svelte';
 	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Silueta from '#lib/perfil/Silueta.svelte';
@@ -31,50 +34,56 @@
 	{@const total = (oficio.hasta ?? oficio.puntos) - oficio.desde}
 	{@const falta = textos.loQueFalta(oficio, trato)}
 	<section class="carne" aria-labelledby="{id}-carne">
-		<p class="cabecera" id="{id}-carne">Carné de la banda</p>
-		<div class="foto">
-			<Silueta silueta={vista.perfil.silueta} panuelo={puesto.panuelo} tam={5} />
-		</div>
-		<div class="quien">
-			<p class="alias">{vista.perfil.alias || 'Sin alias'}</p>
-			{#if titulo}<p class="titulo">«{titulo}»</p>{/if}
-		</div>
-		<svg class="sello" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-			<circle cx="32" cy="32" r="29" stroke-width="3" />
-			<circle cx="32" cy="32" r="22.5" stroke-width="1.5" />
-			<text x="32" y="41" text-anchor="middle">{oficio.rango}</text>
-		</svg>
-		<div class="rango">
-			<p>Rango {oficio.rango} de {RANGOS}: <strong>{textos.rango(oficio.rango, trato)}</strong></p>
-			{#if oficio.estrellas > 0}
-				<p class="estrellas">
-					{#each { length: dibujadas }, i (i)}
-						<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={ESTRELLA} /></svg>
-					{/each}
-					{textos.cuantos(oficio.estrellas, 'estrella', 'estrellas')} de oficio
-				</p>
-			{/if}
-		</div>
-		<div class="oficio">
-			<p>Oficio {textos.numero(oficio.puntos)}. {falta}.</p>
-			<Rail
-				nombre="Oficio"
-				parte={total > 0 ? (oficio.puntos - oficio.desde) / total : 1}
-				texto="Oficio {textos.numero(oficio.puntos)}. {falta}"
-			/>
+		<div class="ficha">
+			<p class="cabecera" id="{id}-carne">Carné de la banda</p>
+			<div class="foto">
+				<MarcoDeRetrato id={puesto.marco}>
+					<Silueta silueta={vista.perfil.silueta} panuelo={puesto.panuelo} tam={null} />
+				</MarcoDeRetrato>
+			</div>
+			<div class="quien">
+				<PlacaDeNombre id={puesto.placa} alias={vista.perfil.alias || 'Sin alias'}>
+					{textos.rango(oficio.rango, trato)}
+				</PlacaDeNombre>
+				{#if titulo}<p class="titulo">«{titulo}»</p>{/if}
+			</div>
+			<div class="oficio">
+				<p>Rango {oficio.rango} de {RANGOS}. Oficio {textos.numero(oficio.puntos)}. {falta}.</p>
+				{#if oficio.estrellas > 0}
+					<p class="estrellas">
+						{#each { length: dibujadas }, i (i)}
+							<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={ESTRELLA} /></svg>
+						{/each}
+						{textos.cuantos(oficio.estrellas, 'estrella', 'estrellas')} de oficio
+					</p>
+				{/if}
+				<Rail
+					nombre="Oficio"
+					parte={total > 0 ? (oficio.puntos - oficio.desde) / total : 1}
+					texto="Oficio {textos.numero(oficio.puntos)}. {falta}"
+				/>
+			</div>
+			<svg class="sello" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+				<circle cx="32" cy="32" r="29" stroke-width="3" />
+				<circle cx="32" cy="32" r="22.5" stroke-width="1.5" />
+				<text x="32" y="41" text-anchor="middle">{oficio.rango}</text>
+			</svg>
 		</div>
 	</section>
 {/if}
 
 <style>
+	/* Se reparte según el ancho que le dejan, que depende también del tamaño de la letra. */
 	.carne {
+		container-type: inline-size;
+		width: 100%;
+		max-width: 32rem;
+	}
+	.ficha {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
 		gap: var(--esp-3) var(--esp-4);
-		box-sizing: border-box;
-		width: 100%;
-		max-width: 32rem;
 		padding: 0 var(--esp-4) var(--esp-4);
 		overflow: hidden;
 		border-radius: var(--radio-ficha);
@@ -96,24 +105,19 @@
 		font-weight: 700;
 		letter-spacing: 0.04em;
 	}
-	/* La foto: la silueta de quien juega, con el pañuelo que lleva puesto. */
 	.foto {
-		padding: 4px 2px 0;
-		border: 3px solid var(--esmalte);
-		border-radius: 3px;
-		background: var(--cardenillo);
-		box-shadow: 0 0 0 1px var(--borde);
-		color: var(--tinta-esfera);
+		width: 7rem;
 	}
-	.alias {
-		overflow-wrap: anywhere;
-		font-family: var(--fuente-titulos);
-		font-size: 1.5rem;
-		font-weight: 700;
-		line-height: 1.2;
+	.quien {
+		display: grid;
+		grid-column: 2 / -1;
+		justify-items: center;
+		gap: var(--esp-2);
+		min-width: 0;
 	}
 	.titulo {
 		font-style: italic;
+		text-align: center;
 	}
 	/* Un tampón: un poco torcido y con la tinta gastada. */
 	.sello {
@@ -129,17 +133,14 @@
 		font-size: 26px;
 		font-weight: 700;
 	}
-	.rango,
-	.oficio {
-		grid-column: 1 / -1;
-	}
-	.rango p {
-		hyphens: manual;
-	}
 	.oficio {
 		display: grid;
+		grid-column: 1 / 3;
 		gap: 6px;
 		font-variant-numeric: tabular-nums;
+	}
+	.oficio p {
+		hyphens: manual;
 	}
 	.estrellas {
 		display: flex;
@@ -156,9 +157,32 @@
 	.estrellas path {
 		fill: var(--laton);
 	}
-	@media (max-width: 359px) {
+	@container (max-width: 27rem) {
+		.ficha {
+			column-gap: var(--esp-3);
+		}
+		.foto {
+			width: 5.5rem;
+		}
+	}
+	/* Sin sitio para el tampón, el rango ya está escrito. */
+	@container (max-width: 20rem) {
 		.sello {
 			display: none;
+		}
+		.oficio {
+			grid-column: 1 / -1;
+		}
+	}
+	/* Ni para la foto al lado de la placa. */
+	@container (max-width: 15rem) {
+		.foto,
+		.quien {
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+		.quien {
+			width: 100%;
 		}
 	}
 </style>

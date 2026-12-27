@@ -2,6 +2,7 @@
 	// Lo de un distrito: sus cajas, su plan y sus escenas se descargan al entrar, si no estaban ya.
 	import { untrack, type Snippet } from 'svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Cargando from '#lib/interfaz/Cargando.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 
@@ -31,7 +32,7 @@
 
 {#if fallo}
 	<main id="contenido">
-		<Problema solo titulo="No se ha podido cargar {nombre ?? 'el distrito'}">
+		<Problema solo cual="P28-2" titulo="No se ha podido cargar {nombre ?? 'el distrito'}">
 			<p>La conexión se cortó mientras descargaba sus cajas. Tu progreso está a salvo.</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={() => void cargar(data.parada)}>
@@ -44,7 +45,7 @@
 {:else if cargada === data.parada}
 	{@render children()}
 {:else}
-	<main id="contenido"><p role="status">Cargando {nombre ?? 'el distrito'}…</p></main>
+	<main id="contenido"><Cargando texto="Cargando {nombre ?? 'el distrito'}…" /></main>
 {/if}
 
 <style>

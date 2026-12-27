@@ -9,6 +9,7 @@
 	import Silenciador from '#lib/coleccion/Silenciador.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Personaje } from '#lib/nucleo/motor.ts';
+	import Carrito from '#lib/personajes/Carrito.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -67,7 +68,10 @@
 />
 
 <aside aria-labelledby="titulo-pistas">
-	<h2 id="titulo-pistas" bind:this={titulo} tabindex="-1">Pistas</h2>
+	<div class="cabecera">
+		<h2 id="titulo-pistas" bind:this={titulo} tabindex="-1">Pistas</h2>
+		{#if quien === 'Tuerto'}<div class="carrito"><Carrito {usadas} silenciador={!!foto.silenciador && foto.silenciador !== 'puesto'} /></div>{/if}
+	</div>
 	<Bocadillo
 		{quien}
 		texto={quien === 'Jefe'
@@ -148,8 +152,25 @@
 		background: var(--esmalte-alto);
 		box-shadow: var(--relieve-1);
 	}
+	/* El carrito, a la altura del título. En un móvil es más pequeño, para no empujar las pistas hacia abajo. */
+	.cabecera {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: var(--esp-4);
+		margin-bottom: var(--esp-3);
+	}
+	.carrito {
+		width: 8rem;
+		margin-top: calc(-1 * var(--esp-3));
+	}
+	@media (max-width: 40rem) {
+		.carrito {
+			width: 5rem;
+		}
+	}
 	h2 {
-		margin: 0 0 var(--esp-3);
+		margin: 0;
 		font-size: 1.375rem;
 	}
 	h3 {

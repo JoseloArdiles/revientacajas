@@ -1,9 +1,10 @@
 // Todas las pantallas a la vez (plan 4.15.2 y 7.6.6): que quepan en 320 px, con el texto al doble y con más espacio
 // entre letras; y axe, también con sus buenas prácticas. Lo de cada pantalla, con sus estados, está en su prueba.
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon, quieta } from './recorrido.ts';
+import { Jugador, partidaEnLaParada } from './jugador.ts';
+import { descansar, entrarCon, quieta, seExplica } from './recorrido.ts';
 
 const DE_LA_PARTIDA = [
 	'/',
@@ -23,11 +24,18 @@ const DE_LA_PARTIDA = [
 	'/cuaderno/sellos',
 	'/mercado',
 	'/mercado?ver=panuelos',
+	'/mercado?ver=placas',
+	'/mercado?ver=interfaz',
 	'/trastienda',
+	'/trastienda?ver=cuaderno',
+	'/trastienda?ver=ferro',
+	'/trastienda?ver=trofeos',
 	'/clasico',
 	'/repaso',
 	'/golpe-del-dia',
-	'/practica/C01.3'
+	'/practica',
+	'/practica/C01.3',
+	'/distrito/1/practica'
 ];
 const DEL_JUEGO = [
 	...['aspecto', 'lectura', 'movimiento', 'sonido', 'juego', 'perfil', 'accesibilidad', 'datos', 'taller'].map(
@@ -73,6 +81,22 @@ const seSale = (page: Page) =>
 		return [`mide ${scrollWidth} px, por ${culpable?.tagName}.${culpable?.className}`];
 	});
 
+/** Lo que ningún botón puede decir a secas, porque no cuenta qué pasa al pulsarlo (E2E-20). */
+const SIN_DECIR_NADA = (() => {
+	const archivo = new URL('../../../contenido/terminos-prohibidos.toml', import.meta.url);
+	const patron = /id = "verbos-boton"\s+patron = '(.+)'/.exec(readFileSync(archivo, 'utf8'))?.[1];
+	if (!patron) throw new Error('No está «verbos-boton» en contenido/terminos-prohibidos.toml');
+	return new RegExp(patron, 'i');
+})();
+
+/** Los botones, y los enlaces que lo parecen, con un verbo de esos. */
+async function botonesMudos(page: Page): Promise<string[]> {
+	const nombres = await page
+		.locator('button, a.boton, [role="button"], input[type="submit"]')
+		.evaluateAll((todos) => todos.map((e) => e.getAttribute('aria-label') ?? (e as HTMLElement).innerText));
+	return nombres.filter((n) => SIN_DECIR_NADA.test(n)).map((n) => `el botón «${n.trim()}» no dice qué hace`);
+}
+
 /** Lo que pide WCAG 1.4.12: que nada se corte aunque quien lee ponga más aire. */
 const MAS_AIRE = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
 p { margin-bottom: 2em !important; }`;
@@ -106,18 +130,21 @@ for (const [grupo, rutas] of Object.entries({ 'de la partida': DE_LA_PARTIDA, 'd
 			await recorrer(page, rutas, () => seSale(page));
 		});
 
-		test('pasan axe con sus buenas prácticas', async ({ page }) => {
+		test('pasan axe con sus buenas prácticas, y cada botón dice qué hace', async ({ page }) => {
 			await page.setViewportSize({ width: 390, height: 844 });
 			await recorrer(page, rutas, async () => {
 				const { violations } = await new AxeBuilder({ page }).analyze();
-				return violations.map((v) => `${v.id}, en ${v.nodes[0]?.target}`);
+				return [
+					...violations.map((v) => `${v.id}, en ${v.nodes[0]?.target}`),
+					...(await botonesMudos(page))
+				];
 			});
 		});
 	});
 }
 
-test('la lectura fácil: una instrucción en cada paso, menos que decidir y los textos en voz alta', async ({ page }) => {
-	// Los navegadores de prueba no traen voces: se pone una y se apunta lo que dice.
+/** Los navegadores de prueba no traen voces: se pone una y se apunta lo que dice. Devuelve cómo leer lo apuntado. */
+async function conVoz(page: Page): Promise<() => Promise<string[]>> {
 	await page.addInitScript(() => {
 		const dicho: string[] = [];
 		const voz = { lang: 'es-ES', localService: true };
@@ -134,6 +161,14 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 			}
 		});
 	});
+	return () => page.evaluate(() => (window as unknown as { dicho: string[] }).dicho);
+}
+
+/** Un texto como lo dice la voz: sin saltos de línea. */
+const deCorrido = (texto: string) => texto.replace(/\s+/g, ' ').trim();
+
+test('la lectura fácil: una instrucción en cada paso, menos que decidir y los textos en voz alta', async ({ page }) => {
+	const dicho = await conVoz(page);
 	await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 5 }), '/distrito/2/caja/especias/rueda/1');
 	await page.getByRole('button', { name: 'Saltar la escena' }).click();
 	await expect(page.locator('#titulo-reto')).toBeVisible();
@@ -151,14 +186,66 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 	await expect(page.getByText(/Después pulsa «Probar combinación»\.$/)).toBeVisible();
 	if (habia) await expect(seguridad).toBeHidden();
 	await leer.click();
-	const enunciado = (await page.locator('.enunciado').innerText()).replace(/\s+/g, ' ').trim();
-	const dicho = () => page.evaluate(() => (window as unknown as { dicho: string[] }).dicho);
+	const enunciado = deCorrido(await page.locator('.enunciado').innerText());
 	expect(await dicho()).toEqual([enunciado]);
 	await page.getByRole('button', { name: 'Dejar de leer: el enunciado' }).click();
 	expect(await dicho()).toEqual([enunciado, '(calla)']);
 	await quieta(page);
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations).toEqual([]);
+});
+
+test('con la lectura fácil salen los textos fáciles donde los hay, y nunca los dos', async ({ page, context }) => {
+	const dicho = await conVoz(page);
+	const jugador = new Jugador(page, 1);
+	const enElPlan = {
+		normal: page.getByText(/un nombre que guarda un valor/),
+		facil: page.getByText(/El casillero es una variable, y la etiqueta es su nombre\./)
+	};
+	const enunciado = page.locator('.enunciado');
+	const porque = page.locator('section.resultado h3', { hasText: /^Por qué$/ }).locator('+ *');
+	const abrirElReto = async () => {
+		await page.goto('/dev/reto/R01.12');
+		await expect(enunciado).toBeVisible();
+	};
+	const cambiarElAjuste = async (pestana: Page) => {
+		await pestana.goto('/ajustes/accesibilidad');
+		const lecturaFacil = pestana.getByRole('switch', { name: 'Lectura fácil' });
+		await expect(lecturaFacil).toHaveAccessibleDescription(/ Hay textos fáciles en 2 de las 17 paradas\.$/);
+		await lecturaFacil.click();
+	};
+
+	await entrarCon(page, partidaEnLaParada(1, 'Rosa', { haceDias: 5 }), '/distrito/1/plan');
+	await expect(enElPlan.normal).toBeVisible();
+	await expect(enElPlan.facil).toHaveCount(0);
+	await abrirElReto();
+	await expect(enunciado).toContainText('Tres líneas nombran');
+
+	await cambiarElAjuste(page);
+	await expect(page.locator('html')).toHaveAttribute('data-lectura', 'facil');
+	await page.goto('/distrito/1/plan');
+	await expect(enElPlan.facil).toBeVisible();
+	await expect(enElPlan.normal).toHaveCount(0);
+	// Lo demás de la página se queda, como el programa.
+	await expect(page.getByRole('region', { name: 'Ejemplo, 4 líneas' })).toContainText('Llevo {botin} monedas');
+	await quieta(page);
+	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+	await abrirElReto();
+	await expect(enunciado).toHaveText(/^\s*Las líneas 3, 4 y 5 nombran saldo\. Solo una lo cambia:\s*$/);
+	await page.getByRole('button', { name: 'Leer en voz alta: el enunciado' }).click();
+	expect(await dicho()).toEqual([deCorrido(await enunciado.innerText())]);
+	await jugador.contestar(true);
+	await seExplica(page);
+	await expect(porque).toContainText('En la línea 3, saldo está a la derecha.');
+	await expect(porque).not.toContainText('se fotocopia');
+	await quieta(page);
+	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+	// Al quitarlo vuelven los de siempre en el momento: aquí, desde otra pestaña y sin recargar esta.
+	await cambiarElAjuste(await context.newPage());
+	await expect(enunciado).toContainText('Tres líneas nombran');
+	await expect(porque).toContainText('se fotocopia');
 });
 
 test('lo primero con el tabulador es saltar al contenido', async ({ page, browserName }) => {

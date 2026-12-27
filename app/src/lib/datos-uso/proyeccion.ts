@@ -42,12 +42,38 @@ export const LIMITES: Limites = {
 	sesiones_por_borrado: 100
 };
 
+/**
+ * Los avisos de `rustc` que se pueden enviar por su nombre: los mismos que admite `crates/datos-uso` (`LINTS`). Uno de
+ * fuera de la lista estropearía el lote entero.
+ */
+export const LINTS: ReadonlySet<string> = new Set([
+	'arithmetic_overflow',
+	'dead_code',
+	'irrefutable_let_patterns',
+	'non_camel_case_types',
+	'non_snake_case',
+	'overflowing_literals',
+	'redundant_semicolons',
+	'unconditional_panic',
+	'unconditional_recursion',
+	'unreachable_code',
+	'unreachable_patterns',
+	'unused_assignments',
+	'unused_imports',
+	'unused_mut',
+	'unused_must_use',
+	'unused_parens',
+	'unused_variables'
+]);
+
 /** Una rueda respondida a la que le falta el resultado o el porqué. */
 interface Respondida {
 	medida: MedidaRueda;
 	seguridad: Seguridad | undefined;
 	tiempo_ms: number;
 	lamina_antes: boolean;
+	/** Las que se miraron en el Cuaderno: que una fuera la del reto solo se sabe al explicarlo. */
+	laminas: ReadonlySet<string>;
 	tanteo: boolean;
 }
 
@@ -73,8 +99,10 @@ export class Proyeccion {
 	#foto: Foto | undefined;
 	#enCurso: EnCurso | undefined;
 	#respondida: Respondida | undefined;
-	/** Se abrió la lámina antes de responder a la rueda que hay delante. */
+	/** Se ha visto la lámina del reto que hay delante, o la de su llave. */
 	#laminaAntes = false;
+	/** Las del Cuaderno que se han visto con él delante. */
+	#laminas = new Set<string>();
 	/** Reme se ha ofrecido a explicarlo otra vez y no se sabe aún si se ha querido. */
 	#refuerzo = false;
 	/** El último H04: a él se refiere la explicación que se cierra después. */
@@ -101,16 +129,34 @@ export class Proyeccion {
 				break;
 			case 'plan': {
 				const { que: _, t: _t, tiempo_ms, ...plan } = entrada;
-				this.#sale({ tipo: 'plan_del_jefe', ...plan, tiempo_s: segundos(tiempo_ms, 1800) });
+				const total = Math.min(plan.pantallas_total, 50);
+				const micro = Math.min(plan.micro_total, 50);
+				this.#sale({
+					tipo: 'plan_del_jefe',
+					...plan,
+					pantallas_vistas: Math.min(plan.pantallas_vistas, total),
+					pantallas_total: total,
+					micro_acertadas: Math.min(plan.micro_acertadas, micro),
+					micro_total: micro,
+					sin_chuleta_acertadas: Math.min(plan.sin_chuleta_acertadas, 2),
+					tiempo_s: segundos(tiempo_ms, 1800)
+				});
 				break;
 			}
 			case 'explicacion':
 				this.#explicacion(entrada);
 				break;
 			case 'lamina': {
-				const { que: _, t: _t, tiempo_ms, ...lamina } = entrada;
-				if (lamina.origen === 'reto') this.#laminaAntes = true;
-				this.#sale({ tipo: 'lamina', ...lamina, tiempo_s: segundos(tiempo_ms, 1800) });
+				const { que: _, t: _t, tiempo_ms, de_la_llave, ...lamina } = entrada;
+				const { origen } = lamina;
+				if (origen === 'reto' || origen === 'rayos_x' || de_la_llave) this.#laminaAntes = true;
+				if (origen === 'cuaderno') this.#laminas.add(lamina.guion);
+				this.#sale({
+					tipo: 'lamina',
+					...lamina,
+					...pasos(lamina),
+					tiempo_s: segundos(tiempo_ms, 1800)
+				});
 				break;
 			}
 			case 'pista_ofrecida':
@@ -118,11 +164,14 @@ export class Proyeccion {
 				break;
 			case 'taller': {
 				const { que: _, t: _t, tiempo_ms, ...taller } = entrada;
+				const total = Math.min(taller.pruebas_total, 99);
 				this.#sale({
 					tipo: 'taller',
 					...taller,
 					compilaciones: Math.min(taller.compilaciones, 99),
-					errores: [...new Set(taller.errores)].slice(0, 10),
+					errores: [...new Set(taller.errores)].filter(esDeLaLista).slice(0, 10),
+					pruebas_pasan: Math.min(taller.pruebas_pasan, total),
+					pruebas_total: total,
 					tiempo_s: segundos(tiempo_ms, 7200)
 				});
 				break;
@@ -190,9 +239,10 @@ export class Proyeccion {
 					seguridad: (accion.tipo === 'Responder' && accion.seguridad) || undefined,
 					tiempo_ms: accion.tipo === 'Responder' ? accion.tiempo_ms : this.#t - this.#delante,
 					lamina_antes: this.#laminaAntes,
+					laminas: this.#laminas,
 					tanteo: eventos.some((e) => e.tipo === 'TanteoDetectado')
 				};
-				this.#laminaAntes = false;
+				this.#sinLaminas();
 				break;
 			case 'BajarMarcha':
 				this.#sale({ tipo: 'ayuda', clase: 'bajar_marcha', aceptada: accion.aceptar });
@@ -304,6 +354,7 @@ export class Proyeccion {
 		// Se puede ir a otra sin haber dejado la de antes.
 		this.#terminar(false, 0);
 		this.#delante = this.#t;
+		this.#sinLaminas();
 		if (!sitio) return;
 		const contexto = contextoDe(sitio);
 		const repasa = contexto === 'repaso';
@@ -371,6 +422,12 @@ export class Proyeccion {
 	// Las ruedas
 	// ---------------------------------------------------------------------------------------------
 
+	/** Hay otra rueda delante: lo que se mirara antes no era para ella. */
+	#sinLaminas(): void {
+		this.#laminaAntes = false;
+		this.#laminas = new Set();
+	}
+
 	/** Cuenta la rueda que se había respondido. Sin `explicada`, es que encajó y faltaba el porqué. */
 	#rueda(explicada?: Explicado): void {
 		const suya = this.#respondida;
@@ -401,7 +458,7 @@ export class Proyeccion {
 			pista: entre(medida.pista, 0, 3),
 			estetoscopio_gratis: medida.estetoscopio_gratis,
 			silenciador: medida.silenciador,
-			lamina_antes: suya.lamina_antes,
+			lamina_antes: suya.lamina_antes || (!!explicada?.guion && suya.laminas.has(explicada.guion)),
 			modo_respuesta: medida.modo ? MODOS[medida.modo] : undefined,
 			tiempo_s: segundos(suya.tiempo_ms, 900),
 			tanteo: suya.tanteo,
@@ -417,6 +474,7 @@ export class Proyeccion {
 
 	#explicacion(entrada: De<'explicacion'>): void {
 		this.#delante = this.#t;
+		this.#sinLaminas();
 		if (this.#ultima?.reto !== entrada.reto) return;
 		this.#sale({
 			tipo: 'explicacion',
@@ -425,8 +483,7 @@ export class Proyeccion {
 			// Cerrarla en un segundo no es leer cero segundos redondeando: es no leerla.
 			ficha_s: entrada.ficha_ms < 3000 ? 0 : Math.max(5, segundos(entrada.ficha_ms, 600)),
 			guion: entrada.guion,
-			pasos_vistos: entrada.pasos_vistos,
-			pasos_total: entrada.pasos_total,
+			...pasos(entrada),
 			mensaje_original: entrada.mensaje_original,
 			inspectora: entrada.inspectora
 		});
@@ -442,6 +499,14 @@ function redondear(valor: number, paso: number, tope: number): number {
 	const redondo = Math.round(Math.max(0, valor) / paso) * paso;
 	return Math.min(redondo, Math.floor(tope / paso) * paso);
 }
+
+/** El servidor no admite más de 50, ni haber visto más de los que hay. */
+function pasos({ pasos_vistos, pasos_total }: { pasos_vistos: number; pasos_total: number }) {
+	const total = Math.min(pasos_total, 50);
+	return { pasos_vistos: Math.min(pasos_vistos, total), pasos_total: total };
+}
+
+const esDeLaLista = (error: string) => /^E\d{4}$/.test(error) || LINTS.has(error);
 
 const segundos = (ms: number, tope: number) => redondear(ms / 1000, 5, tope);
 
@@ -547,6 +612,7 @@ const CONTEXTOS: Record<NonNullable<Sitio['ronda']>['tipo'], Contexto> = {
 	PuestaAlDia: 'repaso',
 	GolpeDelDia: 'golpe_del_dia',
 	Practica: 'mesa_de_trabajo',
+	PracticaDeParada: 'mesa_de_trabajo',
 	Contrarreloj: 'ronda_del_sereno',
 	Revision: 'revision_jefe',
 	PruebaDeAcceso: 'prueba_acceso',

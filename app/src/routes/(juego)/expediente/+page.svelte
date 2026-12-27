@@ -5,9 +5,19 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Carne from '#lib/expediente/Carne.svelte';
 	import Marco from '#lib/expediente/Marco.svelte';
-	import { hayBastantes, parte, proporcion, tiempo, ZONAS } from '#lib/expediente/medidas.ts';
+	import {
+		codigoReal,
+		cuandoSeSabra,
+		hayBastantes,
+		lecturaDeErrores,
+		parte,
+		proporcion,
+		tiempo,
+		ZONAS
+	} from '#lib/expediente/medidas.ts';
 	import Rail from '#lib/expediente/Rail.svelte';
 	import type { Cuenta, Parada } from '#lib/nucleo/motor.ts';
+	import { esEscritorio } from '#lib/plataforma.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -20,6 +30,11 @@
 	const cuentas = $derived.by(() => {
 		void juego.vista;
 		return juego.motor.expediente();
+	});
+	/** Las que ya van a la mesa de trabajo: una idea a revisar puede ser de una llave en bruto. */
+	const sePractican = $derived.by(() => {
+		void juego.vista;
+		return juego.motor.llavero().flatMap((ll) => (ll.se_practica ? [ll.concepto] : []));
 	});
 	const seguir = $derived(vista && dondeSeguir(vista));
 	const retirados = $derived(
@@ -36,6 +51,11 @@
 			.filter((p) => hayBastantes(p.aciertos) && parte(p.aciertos) < FLOJO)
 			.toSorted((a, b) => parte(a.aciertos) - parte(b.aciertos))[0]?.parada
 	);
+
+	/** Con pocas ruedas en cada parada no hay porcentajes, ni nada que proponer. */
+	const falta = $derived(cuandoSeSabra(cuentas.a_la_primera));
+	/** Lo escrito en el taller. En la web solo sale si se ha hecho en el escritorio, con la misma partida. */
+	const escrito = $derived(codigoReal(cuentas.cajas_escritas, cuentas.encargos));
 
 	const nombre = (parada: Parada) => juego.indice?.distritos.find((d) => d.parada === parada)?.nombre ?? '';
 	const pistas = $derived(
@@ -109,6 +129,7 @@
 					{/each}
 				</dl>
 			{/if}
+			{#if falta}<p class="nota falta">{falta}</p>{/if}
 		</section>
 
 		<section aria-labelledby="t-aprendes">
@@ -152,18 +173,34 @@
 						{:else}
 							<ul>
 								{#each cuentas.ideas_a_revisar as idea (idea.malentendido)}
-									{#if idea.texto}<li><Texto texto={idea.texto} /></li>{/if}
+									{#if idea.texto}
+										<li>
+											<Texto texto={idea.texto} /> ({textos.cuantos(idea.veces, 'vez', 'veces')})
+											{#if idea.concepto && sePractican.includes(idea.concepto)}
+												<a href="/practica/{idea.concepto}">
+													{idea.contraste ? 'Ver el reto de contraste' : 'Practicar esa llave'}<span class="solo-lector"
+														>: {textos.sinMarcas(idea.texto)}</span
+													>
+												</a>
+											{/if}
+										</li>
+									{/if}
 								{/each}
 							</ul>
 							<a href="/cuaderno/ideas">Ver las ideas en el Cuaderno</a>
 						{/if}
 					</dd>
 				</div>
-				{@render medida(
-					'Lectura de errores',
-					textos.cuantos(cuentas.fichas_leidas, 'ficha del Escribano leída', 'fichas del Escribano leídas')
-				)}
+				{@render medida('Lectura de errores', lecturaDeErrores(cuentas.fichas_leidas, cuentas.arreglos_sin_pistas))}
 				{#if zona}{@render medida('Ajuste de las cerraduras', ZONAS[zona])}{/if}
+				{#if escrito}
+					{@render medida('Código real', escrito)}
+				{:else if esEscritorio()}
+					<div class="renglon">
+						<dt>Código real</dt>
+						<dd><span>Todavía no has escrito ninguna caja entera. <a href="/taller">Ir al taller</a></span></dd>
+					</div>
+				{/if}
 			</dl>
 		</section>
 	{/if}
@@ -204,6 +241,9 @@
 	.nota {
 		margin: 0;
 		color: var(--texto-tenue);
+	}
+	.falta {
+		margin-top: var(--esp-3);
 	}
 	.accion {
 		margin: 0;

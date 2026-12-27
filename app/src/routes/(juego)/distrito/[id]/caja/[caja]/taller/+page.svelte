@@ -7,6 +7,7 @@
 	import { tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
+	import { retoEnElDiario } from '#lib/diario/pantallas.svelte.ts';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
@@ -86,6 +87,7 @@
 	let premio = $state<HTMLElement>();
 
 	const total = $derived((reto?.visibles.length ?? 0) + (reto?.ocultas ?? 0));
+	const enElDiario = retoEnElDiario(() => ({ reto: reto?.id, pruebas: total, listo: taller.listo }));
 	const esFase = $derived(data.parada === 'banco');
 	/** Los mismos archivos que `propias`, como los hizo el Jefe. */
 	const delJefe = $derived(reto?.archivos.filter((a) => propias.some((p) => p.ruta === a.ruta)) ?? []);
@@ -168,6 +170,7 @@
 		);
 		informe = nuevo;
 		if (!nuevo) return;
+		enElDiario(nuevo);
 		diagnosticos = nuevo.diagnosticos;
 		resumen = { frase: resumenDelReto(nuevo), bien: nuevo.superado };
 		const eventos = await taller.registrar(nuevo.apunte);

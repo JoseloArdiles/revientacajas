@@ -70,6 +70,8 @@ export interface Explicado {
 	malentendido: string | null;
 	/** Si se acertó el porqué, cuando se preguntó. */
 	porque: boolean | null;
+	/** La lámina del reto, si tiene: antes de contestar no se sabe. */
+	guion: string | null;
 }
 export type EventoApuntado = Exclude<Evento, { tipo: 'ExplicacionLista' }> | Explicado;
 
@@ -96,8 +98,8 @@ export type Apunte =
 			VistaExplicacion,
 			'rueda' | 'ficha_s'
 	  >)
-	/** Al cerrar una lámina abierta fuera del resultado. */
-	| ({ que: 'lamina' } & ConTiempo<LaminaVista>)
+	/** Al cerrar una lámina abierta fuera del resultado. `de_la_llave`: es la del concepto de la rueda que hay delante. */
+	| ({ que: 'lamina'; de_la_llave?: boolean } & ConTiempo<LaminaVista>)
 	/** El juego ofreció una pista. */
 	| { que: 'pista_ofrecida'; aceptada: boolean }
 	/** Al cerrar un reto de código de verdad. */
@@ -186,13 +188,14 @@ export function deAccion(accion: Accion, minuto: number, resultado: Resultado): 
 
 function aligerar(evento: Evento): EventoApuntado {
 	if (evento.tipo !== 'ExplicacionLista') return evento;
-	const { veredicto, partes, conjunto, porque } = evento.explicacion;
+	const { veredicto, partes, conjunto, porque, guion } = evento.explicacion;
 	const idea = [...partes, ...(conjunto ? [conjunto] : [])].find((p) => p.malentendido);
 	return {
 		tipo: 'ExplicacionLista',
 		reto: evento.reto,
 		veredicto,
 		malentendido: idea?.malentendido ?? null,
-		porque: porque?.bien ?? null
+		porque: porque?.bien ?? null,
+		guion
 	};
 }

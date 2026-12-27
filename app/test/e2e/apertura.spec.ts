@@ -5,7 +5,7 @@
 //    convertidos en `ImageBitmap`, contados desde que la caja empieza a prepararlos.
 // 2. Es fluida: al reproducirla no se salta ningún fotograma.
 // 3. Sin violaciones de axe, de noche y de día, con la caja cerrada y abierta.
-// 4. Cabe en su presupuesto (6.12.1): capa frontal ≤ 25 KB y apertura ≤ 500 KB a 2x, y el arte de
+// 4. Cabe en su presupuesto (6.12.1): capa frontal ≤ 25 KB, apertura ≤ 500 KB y corta ≤ 260 KB a 2x, y el arte de
 //    la caja (capa y dial) dentro de los 300 KB de una parada.
 // Y además: movimiento reducido (canon K52), saltar la animación (K59), cambio de modo y el dial
 // SVG en su anclaje.
@@ -198,14 +198,34 @@ test('Escape salta la animación y deja la caja abierta', async ({ page }) => {
 	await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'lista');
 });
 
-test('la versión corta pinta los fotogramas 1 a 5', async ({ page, browserName }, info) => {
+test('la versión corta pinta su propia secuencia, y la puerta queda igual de abierta', async ({ page, browserName }, info) => {
 	await abrir(page, 'noche', '?movimiento=completo&version=corta');
 	await page.getByRole('button', { name: 'Girar la manivela' }).click();
 	await page.waitForTimeout(900);
 	await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abierta');
 	const r = await medidaReproduccion(page);
-	expect(r.pintados + r.saltados).toBe(5);
-	expect(r.saltados).toBeLessThanOrEqual(umbrales(info, browserName).saltados);
+	expect(r.pintados + r.saltados).toBe(12);
+	// A solas, ninguno. Con otras pruebas a la vez, que al menos se vea moverse.
+	expect(r.saltados).toBeLessThanOrEqual(Math.min(umbrales(info, browserName).saltados, 10));
+
+	// El último fotograma es el mismo que el de la completa: la caja no cambia de una versión a otra.
+	const parecido = await page.evaluate(async () => {
+		const { recursos } = await (await fetch('/arte/caja-fuerte/manifiesto.json')).json();
+		const ultimo = async (nombre: string) => {
+			const archivo = recursos[nombre].modos.noche['1x'].webp.archivos.at(-1);
+			const mapa = await createImageBitmap(await (await fetch(`/arte/caja-fuerte/${archivo}`)).blob());
+			// Un `<canvas>` de siempre: el WebKit de Playwright para Windows no tiene `OffscreenCanvas`.
+			const lienzo = Object.assign(document.createElement('canvas'), { width: 48, height: 60 }).getContext('2d')!;
+			lienzo.drawImage(mapa, 0, 0, 48, 60);
+			return lienzo.getImageData(0, 0, 48, 60).data;
+		};
+		const [corta, completa] = await Promise.all([
+			ultimo('comun_caja-fuerte-apertura-corta'),
+			ultimo('comun_caja-fuerte-apertura')
+		]);
+		return corta.reduce((suma, valor, i) => suma + Math.abs(valor - completa[i]!), 0) / corta.length;
+	});
+	expect(parecido).toBeLessThan(4);
 });
 
 // De la hucha y de la caja del distrito no hay fotogramas: están dibujadas, pero se abren igual.
@@ -305,14 +325,17 @@ test('el arte de la caja cabe en su presupuesto', async ({ browserName }, info) 
 	for (const modo of ['noche', 'dia']) {
 		const frontal = manifiesto.recursos['comun_caja-fuerte-frontal'].modos[modo]['2x'].avif.bytes;
 		const apertura = manifiesto.recursos['comun_caja-fuerte-apertura'].modos[modo]['2x'].avif.bytes;
+		const corta = manifiesto.recursos['comun_caja-fuerte-apertura-corta'].modos[modo]['2x'].avif.bytes;
 		apuntar(
 			info,
 			`${modo}: capa frontal ${(frontal / KB).toFixed(1)} KB, apertura ${(apertura / KB).toFixed(1)} KB, ` +
+				`corta ${(corta / KB).toFixed(1)} KB, ` +
 				`dial ${(dialBrotli / KB).toFixed(1)} KB (brotli); arte de la caja en la parada ` +
 				`${((frontal + dialBrotli) / KB).toFixed(1)} KB`
 		);
 		expect(frontal).toBeLessThanOrEqual(25 * KB);
 		expect(apertura).toBeLessThanOrEqual(500 * KB);
+		expect(corta).toBeLessThanOrEqual(260 * KB);
 		expect(frontal + dialBrotli).toBeLessThanOrEqual(300 * KB);
 	}
 	expect(dialBrotli).toBeLessThanOrEqual(4 * KB); // ART-U05

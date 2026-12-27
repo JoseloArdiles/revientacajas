@@ -28,7 +28,7 @@
 	<p><strong>Todas tus llaves brillan.</strong> Vuelve mañana{seguir ? ' o sigue el golpe' : ''}.</p>
 	<p class="botones">
 		{#if seguir}<a class="boton boton--principal" href={seguir.ruta}>Seguir el golpe</a>{/if}
-		<a class="boton boton--texto" href="/llavero">Practicar una llave</a>
+		<a class="boton boton--texto" href="/practica">Practicar una llave</a>
 	</p>
 {/snippet}
 

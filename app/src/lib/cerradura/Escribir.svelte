@@ -3,6 +3,7 @@
 	// compilaron. Si no es ninguno de ellos no es un fallo, porque puede que funcione.
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import EditorRust from '#lib/codigo/EditorRust.svelte';
+	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import { lista } from '#lib/textos.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
@@ -44,6 +45,7 @@
 		}}
 		alCompilar="prueba la combinación"
 	/>
+	<ConsejoLector sobre="editor" />
 {/if}
 
 <style>

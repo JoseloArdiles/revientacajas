@@ -2,23 +2,23 @@
 	// El mercado del Tuerto (P34, plan 4.10.2): donde se gastan las monedas en caprichos que se ven. Nada de lo que
 	// enseña cuesta dinero, nada sale al azar y nada desaparece.
 	//
-	// Elegir algo es probarlo: el dial o la silueta de al lado se lo ponen, y no se gasta nada hasta pulsar «Comprar».
-	// Lo que se acaba de comprar se puede devolver. En esta versión se venden los esmaltes del dial, los pañuelos y el
-	// silenciador; las demás secciones del puesto llegan con sus sitios.
+	// Elegir algo es probarlo: el dial, el carné o Ferro se lo ponen al lado, y no se gasta nada hasta pulsar «Comprar».
+	// Lo que se acaba de comprar se puede devolver. Las obras de Herrumbre se pagan donde se ven: en la vista Ciudad.
 	import { untrack } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import Carteles from '#lib/coleccion/Carteles.svelte';
 	import * as genero from '#lib/coleccion/genero.ts';
 	import '#lib/coleccion/madera.css';
 	import Percha from '#lib/coleccion/Percha.svelte';
 	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
+	import * as secciones from '#lib/coleccion/secciones.ts';
 	import Silenciador from '#lib/coleccion/Silenciador.svelte';
 	import Toldo from '#lib/coleccion/Toldo.svelte';
-	import { Tratos } from '#lib/coleccion/tratos.svelte.ts';
+	import { loLleva, Tratos } from '#lib/coleccion/tratos.svelte.ts';
 	import VistaPrevia from '#lib/coleccion/VistaPrevia.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import Separadores from '#lib/expediente/Separadores.svelte';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
@@ -26,15 +26,18 @@
 	import type { VistaCosmetico } from '#lib/nucleo/motor.ts';
 	import * as textos from '#lib/textos.ts';
 
-	const { PRECIO_SILENCIADOR, MAX_SILENCIADORES, SECCIONES } = genero;
+	const { PRECIO_SILENCIADOR, MAX_SILENCIADORES } = genero;
+	const CARTELES = secciones.SECCIONES.map((s) => ({
+		ruta: secciones.rutaDeSeccion(s),
+		nombre: s.cartel,
+		dibujo: s.categoria
+	}));
 
 	const vista = $derived(juego.vista);
 	const monedas = $derived(vista?.monedas ?? 0);
 	const trato = $derived(vista?.perfil.trato ?? 'neutro');
-	const seccion = $derived(
-		page.url.searchParams.get('ver') === 'panuelos' ? SECCIONES[1] : SECCIONES[0]
-	);
-	const cosas = $derived(genero.enElPuesto(puesto.trastienda?.cosmeticos ?? [], seccion));
+	const seccion = $derived(secciones.seccionDe(page.url.searchParams.get('ver')));
+	const cosas = $derived(secciones.enElPuesto(puesto.trastienda?.cosmeticos ?? [], seccion));
 
 	/** Lo que se está probando en cada sección. Al llegar, lo primero que hay colgado. */
 	let probado = $state<Record<string, string>>({});
@@ -85,28 +88,25 @@
 			const { id, nombre } = elegida.cosmetico;
 			const hecho = await tratos.conAviso(
 				{ tipo: 'Comprar', cosmetico: id },
-				`${mayuscula(seccion.pieza)} ${nombre}: es tuyo`,
+				`${mayuscula(seccion.pieza)} ${nombre}: ${secciones.segun(seccion, 'es tuyo', 'es tuya')}`,
 				(v) => teQuedan(v.monedas)
 			);
 			if (hecho) enfocar(elTrato);
 		}
 	}
 
-	async function devolver({ cosmetico: { id, nombre, precio = 0 } }: VistaCosmetico) {
-		const hecho = await tratos.conAviso(
-			{ tipo: 'Devolver', cosmetico: id },
-			`${mayuscula(seccion.pieza)} ${nombre}: devuelto`,
+	async function devolver(c: VistaCosmetico) {
+		const { nombre, precio = 0 } = c.cosmetico;
+		const hecho = await tratos.devolver(
+			c,
+			`${mayuscula(seccion.pieza)} ${nombre}: ${secciones.segun(seccion, 'devuelto', 'devuelta')}`,
 			(v) => `Recuperas ${textos.monedas(precio)}. Tienes ${textos.numero(v.monedas)}.`
 		);
 		if (hecho) enfocar(elTrato);
 	}
 
-	async function ponerOQuitar({ cosmetico: { id, nombre }, puesto: yaPuesto }: VistaCosmetico) {
-		const hecho = await tratos.dicho(
-			{ tipo: yaPuesto ? 'Quitar' : 'Equipar', cosmetico: id },
-			yaPuesto ? `${nombre}: quitado.` : `${nombre}: puesto.`
-		);
-		if (hecho) enfocar(elTrato);
+	async function ponerOQuitar(c: VistaCosmetico) {
+		if (await tratos.poner(c, seccion, !loLleva(c))) enfocar(elTrato);
 	}
 
 	const enfocar = (donde: HTMLElement | undefined) =>
@@ -132,15 +132,15 @@
 		/>
 	</div>
 
-	<!-- Pasar de una sección a otra no es cambiar de pantalla: ni el foco ni la página se mueven. -->
-	<div class="secciones" data-sveltekit-keepfocus data-sveltekit-noscroll data-sveltekit-replacestate>
-		<Separadores nombre="El género" partes={SECCIONES} actual={seccion.ruta} />
+	<div class="secciones">
+		<Carteles nombre="El género" partes={CARTELES} actual={secciones.rutaDeSeccion(seccion)} />
 	</div>
 
 	<div class="puesto">
 		<Toldo />
 		<div class="pared">
 			{#if elegida}
+				<p class="papel que"><strong>{seccion.nombre}.</strong> {seccion.que}</p>
 				<Percha
 					rotulo={seccion.nombre}
 					que={seccion.categoria}
@@ -148,10 +148,10 @@
 						id: c.cosmetico.id,
 						nombre: c.cosmetico.nombre,
 						precio: c.cosmetico.precio,
-						estado: genero.enLaEtiqueta(c, monedas),
+						estado: secciones.enLaEtiqueta(c, seccion, { tiene: monedas, puesto: loLleva(c) }),
 						tuya: c.tuyo
 					}))}
-					elegida={elegida.cosmetico.id}
+					elegidas={[elegida.cosmetico.id]}
 					alElegir={(id) => {
 						probado[seccion.categoria] = id;
 						tratos.error = '';
@@ -165,6 +165,7 @@
 
 	{#if elegida}
 		{@const { cosmetico, insignia, tuyo } = elegida}
+		{@const loLlevo = loLleva(elegida)}
 		{@const falta = genero.loQueFalta(cosmetico.precio ?? 0, monedas)}
 		<section
 			class={['probador', { pegado: ajustes.valores.tamano < 1.5 }]}
@@ -174,19 +175,23 @@
 				que={seccion.categoria}
 				cual={cosmetico.id}
 				descripcion={seccion.vistaPrevia(cosmetico.nombre)}
-				silueta={vista?.perfil.silueta}
 			>
 				<h2 id="titulo-probador">{cosmetico.nombre}</h2>
 				<div class="trato" bind:this={elTrato}>
 					{#if tuyo}
-						<p class="tuyo"><Icono nombre="exito" tam={20} />{elegida.puesto ? 'Es tuyo y lo llevas puesto.' : 'Es tuyo.'}</p>
+						<p class="tuyo">
+							<Icono nombre="exito" tam={20} />
+							{loLlevo
+								? secciones.segun(seccion, 'Es tuyo y está puesto.', 'Es tuya y está puesta.')
+								: secciones.segun(seccion, 'Es tuyo.', 'Es tuya.')}
+						</p>
 						<div class="botones">
 							<button
-								class={['boton', elegida.puesto ? 'boton--secundario' : 'boton--principal']}
+								class={['boton', loLlevo ? 'boton--secundario' : 'boton--principal']}
 								aria-disabled={tratos.ocupado}
 								onclick={() => void ponerOQuitar(elegida)}
 							>
-								{elegida.puesto ? seccion.quitar : seccion.poner}
+								{loLlevo ? seccion.quitar : seccion.poner}
 							</button>
 							{#if puesto.trastienda?.se_puede_devolver.includes(cosmetico.id)}
 								<button
@@ -198,9 +203,9 @@
 								</button>
 							{/if}
 						</div>
-					{:else if genero.seGana(elegida)}
+					{:else if secciones.seGana(elegida)}
 						{@const nombre = nombreDeInsignia(insignia)}
-						<p>No se vende. {genero.comoSeGana(elegida, nombre, trato)}.</p>
+						<p>No se vende. {secciones.comoSeGana(elegida, nombre, trato)}.</p>
 						{#if nombre}
 							<a class="boton boton--texto" href="/insignias?ver={insignia}">
 								<Icono nombre="insignia" tam={20} />Ver la insignia
@@ -217,7 +222,7 @@
 								aria-disabled={tratos.ocupado}
 								onclick={() => comprar('pieza')}
 							>
-								Comprar el {seccion.pieza}
+								Comprar {secciones.conArticulo(seccion)}
 							</button>
 						{/if}
 					{/if}
@@ -260,7 +265,10 @@
 					</button>
 				{/if}
 			</div>
-			<p class="regla">Aquí no se vende nada que enseñe: ni pistas, ni láminas, ni distritos, ni llaves.</p>
+			<p class="regla">
+				Aquí no se vende nada que enseñe: ni pistas, ni láminas, ni distritos, ni llaves. Las obras de Herrumbre se
+				pagan <a href="/plano?vista=ciudad">en la vista Ciudad del plano</a>.
+			</p>
 		</section>
 	{/if}
 </main>
@@ -269,7 +277,7 @@
 	bind:abierto={preguntando}
 	titulo={pregunta === 'silenciador'
 		? '¿Comprar un silenciador?'
-		: `¿Comprar el ${seccion.pieza} ${elegida?.cosmetico.nombre}?`}
+		: `¿Comprar ${secciones.conArticulo(seccion)} ${elegida?.cosmetico.nombre}?`}
 >
 	{@const precio = pregunta === 'silenciador' ? PRECIO_SILENCIADOR : (elegida?.cosmetico.precio ?? 0)}
 	<p>
@@ -277,13 +285,13 @@
 		{textos.numero(monedas - precio)}.
 		{pregunta === 'silenciador'
 			? 'El silenciador no se puede devolver.'
-			: 'Mientras no salgas del mercado, puedes devolverlo.'}
+			: `Mientras no salgas del mercado, puedes ${secciones.segun(seccion, 'devolverlo', 'devolverla')}.`}
 	</p>
 	{#snippet botones()}
 		<button class="boton boton--secundario" onclick={() => (preguntando = false)}>Seguir mirando</button>
 		<!-- svelte-ignore a11y_autofocus -->
 		<button autofocus class="boton boton--principal" onclick={() => void cobrar()}>
-			Comprar el {pregunta === 'silenciador' ? 'silenciador' : seccion.pieza}
+			Comprar {pregunta === 'silenciador' ? 'el silenciador' : secciones.conArticulo(seccion)}
 		</button>
 	{/snippet}
 </Dialogo>
@@ -320,9 +328,12 @@
 		border-radius: var(--radio-ficha);
 		background: var(--hoja);
 	}
-	.secciones > :global(nav) {
-		padding: 0 var(--esp-4);
-		border-bottom: 0;
+	.que {
+		width: auto;
+		margin: 0 0 var(--esp-2);
+	}
+	.secciones {
+		margin-bottom: var(--esp-3);
 	}
 	.probador {
 		padding: var(--esp-4);

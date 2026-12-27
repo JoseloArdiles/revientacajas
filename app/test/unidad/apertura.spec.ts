@@ -1,10 +1,12 @@
 // La partitura de la apertura (plan 5.7.4), sin navegador: que cada cosa se vea cuando suena, que se siga en
 // orden aunque el equipo se atasque y que se pueda saltar. Verla de verdad está en `e2e/apertura.spec.ts`.
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { SONIDO_POR_DEFECTO } from '../../src/lib/audio/ajustes-sonido.ts';
 import {
 	COMPASES,
 	type Compas,
+	type Manifiesto,
 	NOMBRES_DE_CAJA,
 	PARTITURAS,
 	partituraDe,
@@ -65,6 +67,19 @@ test.describe('la partitura y el sonido', () => {
 			expect(cuando.at(-1)).toBeLessThan(dura);
 		}
 	});
+});
+
+test('la caja fuerte tiene los fotogramas que pide cada versión', () => {
+	const archivo = new URL('../../static/arte/caja-fuerte/manifiesto.json', import.meta.url);
+	const { recursos } = JSON.parse(readFileSync(archivo, 'utf8')) as Manifiesto;
+	for (const { secuencia, fotogramas, fps } of Object.values(PARTITURAS)) {
+		const recurso = recursos[secuencia]!;
+		expect({ fotogramas: recurso.fotogramas, fps: recurso.fps }).toEqual({ fotogramas, fps });
+		// En el mismo sitio y del mismo tamaño que la capa frontal: al cambiar una por otra, nada salta.
+		const { tam_2x, anclajes } = recursos['comun_caja-fuerte-frontal']!;
+		expect(recurso.tam_2x).toEqual(tam_2x);
+		expect(recurso.anclajes?.dial).toEqual(anclajes?.dial);
+	}
 });
 
 test('la puerta de la cámara tiene un pestillo por distrito, y tarda lo mismo que las demás', () => {

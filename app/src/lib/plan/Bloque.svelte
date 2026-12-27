@@ -13,7 +13,7 @@
 	import LaminaDelJuego from './LaminaDelJuego.svelte';
 	import MinijuegoDelJuego from './MinijuegoDelJuego.svelte';
 
-	let { bloque }: { bloque: BloquePlan } = $props();
+	let { bloque, alContestar }: { bloque: BloquePlan; alContestar?: (reto: string, bien: boolean) => void } = $props();
 
 	const seccion = $derived(
 		bloque.tipo === 'Libro' ? juego.indice?.libro.find((s) => s.id === bloque.seccion) : undefined
@@ -39,7 +39,7 @@
 	}
 </script>
 
-{#if bloque.tipo === 'Texto'}
+{#if bloque.tipo === 'Texto' || bloque.tipo === 'Facil'}
 	<div class="prosa"><Texto texto={bloque.texto} largo glosario /></div>
 	<EnVozAlta texto={bloque.texto} que={bloque.texto.slice(0, 40)} />
 {:else if bloque.tipo === 'Dialogo'}
@@ -65,7 +65,8 @@
 {:else if bloque.tipo === 'Lamina'}
 	<LaminaDelJuego id={bloque.guion} />
 {:else if bloque.tipo === 'Pregunta'}
-	<Pregunta id={bloque.reto} />
+	{@const { reto } = bloque}
+	<Pregunta id={reto} alContestar={(bien) => alContestar?.(reto, bien)} />
 {:else if bloque.tipo === 'Regla'}
 	<section class="regla" aria-label="La regla">
 		<h3>La regla</h3>

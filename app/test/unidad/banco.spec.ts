@@ -110,6 +110,10 @@ test('con el golpe del siglo hecho, las noches son libres', () => {
 		'Repetir una caja',
 		'Taller'
 	]);
+	// La ronda del sereno, solo si está encendida y hay llaves pulidas para jugarla.
+	const conRonda = (llaves_que_faltan: number) => titulos(noche({ contrarreloj: { llaves_que_faltan, marcas: [] } }));
+	expect(conRonda(0)).toContain('La ronda del sereno');
+	expect(conRonda(2)).not.toContain('La ronda del sereno');
 	// Una caja que se dejó a medias sale en la lista, con su sitio.
 	const aMedias = { ...piden, cajas: vista.cajas.map((c) => (c.id === 'PF2' ? { ...c, acceso: 'AMedias' as const } : c)) };
 	expect(paraEstaNoche(aMedias, false)).toContainEqual({

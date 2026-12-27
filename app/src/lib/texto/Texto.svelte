@@ -2,10 +2,12 @@
 	// Pinta un texto del contenido con sus marcas (ver `marcas.ts`). Por defecto, solo lo que cabe en una
 	// línea, para meterlo en un `<p>` o en un botón; con `largo`, párrafos, listas y código en bloque.
 	//
-	// Con `glosario`, cada término lleva su etiqueta con la definición. No vale dentro de un botón, y no se pone
-	// en las preguntas: allí se trata de recordar.
+	// Con `glosario`, cada término lleva su etiqueta con la definición y, detrás, cómo se dice en inglés. No vale dentro de
+	// un botón, y no se pone en las preguntas: allí se trata de recordar.
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Etiqueta from '#lib/interfaz/Etiqueta.svelte';
+	import { enIngles } from './ingles.ts';
 	import { bloques, enLinea, type EnLinea } from './marcas.ts';
 
 	interface Props {
@@ -15,13 +17,23 @@
 	}
 
 	let { texto, largo = false, glosario = false }: Props = $props();
+
+	const partes = $derived(largo ? bloques(texto) : []);
+	const seguido = $derived(largo ? [] : enLinea(texto));
+	const originales = $derived(
+		glosario && ajustes.valores.terminosIngles
+			? enIngles(largo ? partes : seguido, texto, (id) => juego.terminos.get(id)?.original)
+			: undefined
+	);
 </script>
 
 {#snippet pintar(piezas: EnLinea[])}
 	{#each piezas as p, i (i)}
-		{@const definicion = glosario && p.tipo === 'termino' && juego.definiciones.get(p.id)}
-		{#if definicion}<Etiqueta {definicion}>{@render pintar(p.dentro)}</Etiqueta
-			>{:else if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no"
+		{@const termino = glosario && p.tipo === 'termino' ? juego.terminos.get(p.id) : undefined}
+		{@const original = originales?.get(p)}
+		{#if termino && p.tipo === 'termino'}<Etiqueta definicion={termino.definicion}>{@render pintar(p.dentro)}</Etiqueta
+			>{#if original}{' '}{#if ajustes.valores.lecturaFacil}(en inglés, <span lang="en" translate="no">{original}</span
+				>){:else}(<i lang="en" translate="no">{original}</i>){/if}{/if}{:else if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no"
 				>{#if p.texto.startsWith('#[')}<span class="junto">#[</span>{p.texto.slice(2)}{:else}{p.texto}{/if}</code
 			>{:else if p.tipo === 'fuerte'}<strong>{@render pintar(p.dentro)}</strong
 			>{:else if p.tipo === 'enfasis'}<em>{@render pintar(p.dentro)}</em
@@ -31,7 +43,7 @@
 {/snippet}
 
 {#if largo}
-	{#each bloques(texto) as b, i (i)}
+	{#each partes as b, i (i)}
 		{#if b.tipo === 'parrafo'}
 			<p>{@render pintar(b.dentro)}</p>
 		{:else if b.tipo === 'codigo'}
@@ -45,7 +57,7 @@
 		{/if}
 	{/each}
 {:else}
-	{@render pintar(enLinea(texto))}
+	{@render pintar(seguido)}
 {/if}
 
 <style>

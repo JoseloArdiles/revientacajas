@@ -7,8 +7,12 @@
 	import type { Personaje } from '#lib/nucleo/motor.ts';
 	import Fondo from '#lib/escena/Fondo.svelte';
 	import Busto from '#lib/personajes/Busto.svelte';
+	import Carrito from '#lib/personajes/Carrito.svelte';
+	import ElJefeEntero from '#lib/personajes/ElJefeEntero.svelte';
+	import Escribano, { type Postura } from '#lib/personajes/Escribano.svelte';
 	import { GESTOS } from '#lib/personajes/gestos.ts';
 
+	const POSTURAS: Postura[] = ['leyendo', 'aprobando', 'rechazando'];
 	const TODOS = Object.entries(PERSONAJES) as [Personaje, { nombre: string }][];
 </script>
 
@@ -39,6 +43,41 @@
 			</div>
 		</section>
 	{/each}
+	<section aria-label="De cuerpo entero">
+		<h2>El Jefe, de cuerpo entero</h2>
+		<div class="fila">
+			{#each GESTOS as gesto, i (gesto)}
+				<figure>
+					<div class="entero"><ElJefeEntero {gesto} baston={i % 2 === 0} guantes={i < 4} /></div>
+					<figcaption>{gesto}</figcaption>
+				</figure>
+			{/each}
+			<figure>
+				<div class="entero"><div class="silueta"><ElJefeEntero /></div></div>
+				<figcaption>silueta</figcaption>
+			</figure>
+		</div>
+	</section>
+	<section aria-label="Posturas y carrito">
+		<h2>El Escribano en su ventanuco y el carrito del Tuerto</h2>
+		<div class="fila">
+			{#each POSTURAS as postura (postura)}
+				<figure>
+					<div class="postura"><Escribano {postura} /></div>
+					<figcaption>{postura}</figcaption>
+				</figure>
+				<figure>
+					<div class="postura pequena"><Escribano {postura} /></div>
+				</figure>
+			{/each}
+			{#each [0, 2] as usadas (usadas)}
+				<figure>
+					<div class="carrito"><Carrito {usadas} silenciador={usadas === 0} /></div>
+					<figcaption>{usadas} pistas usadas</figcaption>
+				</figure>
+			{/each}
+		</div>
+	</section>
 	<h2>Fondos</h2>
 	<div class="fila">
 		{#each [0, 1, 2, 5] as parada (parada)}<div class="fondo"><Fondo {parada} /></div>{/each}
@@ -71,6 +110,23 @@
 		border-radius: var(--radio-ventanilla);
 		background: var(--esmalte-alto);
 		overflow: hidden;
+	}
+	.entero {
+		width: 10rem;
+		height: 20rem;
+		border-radius: var(--radio-ventanilla);
+		background: var(--esmalte-alto);
+	}
+	.postura {
+		width: 10rem;
+		height: 10rem;
+	}
+	.pequena {
+		width: 5rem;
+		height: 5rem;
+	}
+	.carrito {
+		width: 18rem;
 	}
 	.fondo {
 		width: 36rem;

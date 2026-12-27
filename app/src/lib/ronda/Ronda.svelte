@@ -60,11 +60,14 @@
 		hecha = { resumen, total: ruedas.length, sello: juego.motor.expediente().sellos.at(-1) };
 	}
 
-	/** «Dejar la mesa»: la práctica se acaba cuando quien practica quiere. */
+	/** «Dejar la mesa»: la práctica se acaba cuando quien practica quiere. Sus ruedas las cuenta el evento: el resumen del
+	 *  núcleo solo tiene las de la última vuelta. */
 	async function dejar() {
-		const { eventos } = await juego.jugar({ tipo: 'Dejar' });
+		const { eventos, vista } = await juego.jugar({ tipo: 'Dejar' });
 		const fin = eventos.find((e) => e.tipo === 'RondaTerminada');
-		hecha = { total: fin?.total ?? 0, aciertos: fin?.aciertos ?? 0 };
+		const cerradura = vista.en_juego?.cerradura;
+		const resumen = cerradura?.tipo === 'Ruedas' ? (cerradura.resumen ?? undefined) : undefined;
+		hecha = { resumen, total: fin?.total ?? 0, aciertos: fin?.aciertos ?? 0 };
 	}
 </script>
 
@@ -81,7 +84,7 @@
 			alAbrirse={resumir}
 			{detalle}
 			nota={nota ?? rondas.REGLAS[asunto.tipo]}
-			alDejar={asunto.tipo === 'Practica' ? () => void dejar() : undefined}
+			alDejar={rondas.enLaMesa(asunto) ? () => void dejar() : undefined}
 		/>
 	{/key}
 {:else if error || cerrada}

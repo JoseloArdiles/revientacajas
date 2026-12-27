@@ -2,20 +2,30 @@
 	// Una escena de diálogo (P04, plan 4.4.4): frases cortas, se avanza a mano y siempre se puede saltar. Va por
 	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta. La del
 	// final de la historia es la única que pregunta antes de saltarse.
-	import { onMount } from 'svelte';
+	//
+	// Se avanza con el botón o con un clic en la frase, nunca en el fondo. Según los ajustes, la frase sale letra a letra
+	// (la primera pulsación la completa) y la escena avanza sola, salvo donde hay algo que contestar o que mirar.
+	import { onMount, untrack } from 'svelte';
 	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
+	import Icono from '#lib/interfaz/Icono.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
+	import { voz } from '#lib/interfaz/voz.svelte.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
 	import type { Escena, Parada } from '#lib/nucleo/motor.ts';
 	import Busto from '#lib/personajes/Busto.svelte';
 	import { gestoDe } from '#lib/personajes/gestos.ts';
 	import Texto from '#lib/texto/Texto.svelte';
-	import { pasosDe, type Tono } from './escena.ts';
+	import { sinMarcas } from '#lib/textos.ts';
+	import { conGuantes, pasosDe, type Tono } from './escena.ts';
 	import Fondo from './Fondo.svelte';
+	import { escribir, espera } from './letras.ts';
+	import { capa } from './paralaje.ts';
 
 	interface Props {
 		escena: Escena;
@@ -23,11 +33,13 @@
 		parada: Parada;
 		/** En el Archivo Municipal, en cuál de sus dos salas. */
 		sala?: string;
+		/** Se vuelve a ver desde el Cuaderno: dejarla a medias no pregunta nada. */
+		repetida?: boolean;
 		/** Vista o saltada: es lo mismo. */
 		alTerminar: () => void;
 	}
 
-	let { escena, parada, sala, alTerminar }: Props = $props();
+	let { escena, parada, sala, repetida = false, alTerminar }: Props = $props();
 
 	const id = $props.id();
 	let dialogo: HTMLDialogElement;
@@ -37,6 +49,17 @@
 	/** Los pasos en los que se ha mirado de cerca. */
 	let mirado = $state(false);
 	let preguntaAlSaltar = $state(false);
+	let frase: HTMLElement;
+	let boton: HTMLButtonElement;
+	/** Enseña lo que falta de la frase. Mientras no la haya, ya está entera. */
+	let completar = $state.raw<() => void>();
+	/** Cuándo ha salido la frase, y cuándo se ha pulsado algo que ha cambiado lo que se ve. */
+	let desde = 0;
+	let cambio = 0;
+	/** Con «Avanzan solas»: se han pausado, y se está leyendo lo de antes. */
+	let pausada = $state(false);
+	let releyendo = $state(false);
+	let escondida = $state(false);
 
 	const pasos = $derived(pasosDe(escena, tono));
 	const paso = $derived(pasos[cual]);
@@ -50,12 +73,82 @@
 		return undefined;
 	});
 	const habla = $derived(paso?.bloque.tipo === 'Dialogo');
+	/** En la cámara, el Jefe sale de cuerpo entero (ART-P01). */
+	const deCuerpoEntero = $derived(escena.cuando.tipo === 'Giro' && enEscena?.quien === 'Jefe');
 
 	onMount(() => {
 		dialogo.showModal();
 		// La de la cámara tiene su propia música.
 		if (escena.cuando.tipo === 'Giro') return sonido.enLaSala('banco-camara');
 	});
+
+	/** Lo que se dice o se cuenta en este paso, si es algo así. */
+	const texto = $derived(
+		paso?.bloque.tipo === 'Dialogo' || paso?.bloque.tipo === 'Acotacion' ? paso.bloque.texto : undefined
+	);
+	const velocidad = $derived(
+		(ajustes.resuelto?.movimiento ?? 'completo') === 'completo' && !ajustes.valores.lecturaFacil
+			? ajustes.valores.velocidadTexto
+			: 'entero'
+	);
+	const avanzaSola = $derived(ajustes.valores.avanceDialogos === 'automatico');
+	const seEspera = $derived(
+		avanzaSola &&
+			!pausada &&
+			!releyendo &&
+			!escondida &&
+			!preguntaAlSaltar &&
+			!voz.leyendo &&
+			!completar &&
+			!ultimo &&
+			!paso?.detalle
+	);
+
+	// El tono elegido cambia los pasos, pero no la frase que se ve: solo cuenta cuál es.
+	$effect(() => {
+		void cual;
+		desde = cambio = performance.now();
+		const como = velocidad;
+		return untrack(() => {
+			if (como === 'entero' || texto === undefined) return;
+			const parar = escribir([...frase.querySelectorAll('p:not(.nombre)')], como, () => (completar = undefined));
+			completar = () => {
+				parar();
+				completar = undefined;
+			};
+			return completar;
+		});
+	});
+
+	$effect(() => {
+		void cual;
+		if (!seEspera || texto === undefined) return;
+		const reloj = setTimeout(siguiente, espera(sinMarcas(texto).length, performance.now() - desde));
+		return () => clearTimeout(reloj);
+	});
+
+	/** Un doble clic no se come la frase que acaba de salir, ni la que acaba de completar. */
+	const sinQuerer = (e: MouseEvent) => e.detail > 1 && performance.now() - cambio < 400;
+
+	function avanzar(e: MouseEvent) {
+		if (sinQuerer(e)) return;
+		if (completar) {
+			completar();
+			cambio = performance.now();
+		} else siguiente();
+	}
+
+	/** En la frase, lo mismo que en «Siguiente», salvo si se está marcando texto o se pulsa algo de dentro. */
+	function enLaFrase(e: MouseEvent) {
+		if (texto === undefined || (e.target as Element).closest('a, button')) return;
+		if (getSelection()?.isCollapsed === false) return;
+		avanzar(e);
+	}
+
+	/** Al pulsar en la frase o en el fondo, el foco se va del botón: vuelve a él, y así Intro sigue siendo «Siguiente». */
+	function queNoSePierda() {
+		if (!document.activeElement?.matches('dialog *')) boton.focus({ preventScroll: true });
+	}
 
 	function siguiente() {
 		if (paso?.bloque.tipo === 'Eleccion' && !tono) {
@@ -69,7 +162,7 @@
 	}
 
 	function saltar() {
-		if (escena.cuando.tipo === 'Giro') preguntaAlSaltar = true;
+		if (escena.cuando.tipo === 'Giro' && !repetida) preguntaAlSaltar = true;
 		else alTerminar();
 	}
 
@@ -81,10 +174,14 @@
 	}
 </script>
 
+<svelte:document onvisibilitychange={() => (escondida = document.hidden)} />
+
 <!-- Escape salta la escena, como el botón. -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <dialog
 	bind:this={dialogo}
 	aria-labelledby={id}
+	onclick={queNoSePierda}
 	oncancel={(e) => {
 		e.preventDefault();
 		saltar();
@@ -93,19 +190,33 @@
 	<div class="escena">
 		<h1 {id} class="solo-lector">{escena.titulo}</h1>
 		<div class="escenario" aria-hidden="true">
-			<Fondo {parada} {sala} />
+			<div class="fondo" {@attach capa(8, true)}><Fondo {parada} {sala} /></div>
 			{#if enEscena}
 				{#key enEscena.quien}
-					<div class={['actor', { habla }]}>
-						<Busto quien={enEscena.quien} gesto={gestoDe(enEscena.expresion)} />
+					<div class={['actor', { habla, entero: deCuerpoEntero }]} {@attach capa(18)}>
+						{#if deCuerpoEntero}
+							{#await import('#lib/personajes/ElJefeEntero.svelte') then { default: ElJefeEntero }}
+								<ElJefeEntero gesto={gestoDe(enEscena.expresion)} baston={false} guantes={conGuantes(pasos, cual)} />
+							{/await}
+						{:else}
+							<Busto quien={enEscena.quien} gesto={gestoDe(enEscena.expresion)} />
+						{/if}
 					</div>
 				{/key}
 			{/if}
 		</div>
 
 		<div class="papel">
-			<!-- La frase entera, de una vez: se lee sola al cambiar, y el foco se queda en «Siguiente». -->
-			<div class="frase" aria-live="polite" aria-atomic="true">
+			<!-- La frase entera, de una vez: se lee sola al cambiar, y el foco se queda en «Siguiente», que es lo mismo que
+			     pulsar en ella. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+			<div
+				bind:this={frase}
+				class={['frase', { pulsable: texto !== undefined }]}
+				aria-live="polite"
+				aria-atomic="true"
+				onclick={enLaFrase}
+			>
 				{#if paso?.bloque.tipo === 'Dialogo'}
 					<Bocadillo quien={paso.bloque.quien} texto={paso.bloque.texto} sinRetrato />
 				{:else if paso?.bloque.tipo === 'Acotacion'}
@@ -137,9 +248,11 @@
 			<div class="mandos">
 				<!-- svelte-ignore a11y_autofocus -->
 				<button
+					bind:this={boton}
 					autofocus
 					class={['boton', paso?.bloque.tipo === 'Pregunta' ? 'boton--secundario' : 'boton--principal']}
-					onclick={siguiente}
+					onclick={avanzar}
+					onkeydown={(e) => e.repeat && e.key === 'Enter' && e.preventDefault()}
 				>
 					{paso?.bloque.tipo === 'Eleccion' ? 'Contestar' : ultimo ? 'Terminar' : 'Siguiente'}
 				</button>
@@ -147,12 +260,17 @@
 					{@const { pista } = paso.detalle}
 					<button class="boton boton--secundario" onclick={() => mirar(pista)}>Mirar de cerca</button>
 				{/if}
-				<button class="boton boton--texto" onclick={saltar}>Saltar la escena</button>
+				{#if avanzaSola && !ultimo}
+					<button class="boton boton--texto" onclick={() => (pausada = !pausada)}>
+						<Icono nombre={pausada ? 'reproducir' : 'pausa'} />{pausada ? 'Reanudar' : 'Pausar'}
+					</button>
+				{/if}
+				<button class="boton boton--texto" onclick={saltar}>{repetida ? 'Dejar de verla' : 'Saltar la escena'}</button>
 				<span class="cuenta">{cual + 1} de {pasos.length}</span>
 			</div>
 
 			{#if dichos.length > 0}
-				<details>
+				<details bind:open={releyendo}>
 					<summary>Ver lo que se ha dicho</summary>
 					<ul>
 						{#each dichos.filter((d) => d.bloque.tipo !== 'Pregunta') as { bloque }, i (i)}
@@ -171,18 +289,17 @@
 					</ul>
 				</details>
 			{/if}
+			<ConsejoLector sobre="escena" />
 		</div>
 	</div>
 </dialog>
 
-<Dialogo bind:abierto={preguntaAlSaltar} titulo="Saltar la escena">
-	<p>Es el final de la historia. ¿Saltarla igualmente?</p>
+<Dialogo bind:abierto={preguntaAlSaltar} titulo="¿Saltar el final de la historia?">
+	<p>Podrás verla después desde el Cuaderno.</p>
 	{#snippet botones()}
-		<button class="boton boton--secundario" onclick={alTerminar}>Saltarla</button>
+		<button class="boton boton--secundario" onclick={alTerminar}>Saltar la escena</button>
 		<!-- svelte-ignore a11y_autofocus -->
-		<button autofocus class="boton boton--principal" onclick={() => (preguntaAlSaltar = false)}>
-			Seguir con la escena
-		</button>
+		<button autofocus class="boton boton--principal" onclick={() => (preguntaAlSaltar = false)}>Seguir viéndola</button>
 	{/snippet}
 </Dialogo>
 
@@ -207,7 +324,7 @@
 		overflow: hidden;
 		border-bottom: 3px solid var(--laton);
 	}
-	.escenario > :global(svg) {
+	.fondo {
 		position: absolute;
 		inset: 0;
 	}
@@ -220,6 +337,13 @@
 		aspect-ratio: 200 / 240;
 		filter: drop-shadow(0 10px 24px rgb(4 16 13 / 0.45));
 		animation: entrar var(--dur-base) var(--curva-salida);
+	}
+	/* Donde no cabe entero, se ve de cintura para arriba: lo demás queda detrás del borde. */
+	.actor.entero {
+		top: 7%;
+		bottom: auto;
+		height: max(90%, 28rem);
+		aspect-ratio: 1 / 2;
 	}
 	.actor:not(.habla) {
 		filter: brightness(0.72) saturate(0.8);
@@ -249,6 +373,13 @@
 		align-content: start;
 		margin-inline: auto;
 		padding: var(--esp-5) var(--esp-5) var(--esp-6);
+	}
+	.pulsable {
+		cursor: pointer;
+	}
+	/* Lo que falta por decir, sin tinta (`letras.ts`). */
+	:global(::highlight(por-decir)) {
+		color: transparent;
 	}
 	.acotacion {
 		margin: 0;

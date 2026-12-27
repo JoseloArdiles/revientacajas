@@ -23,7 +23,11 @@ import {
 	type VistaRueda
 } from '#lib/nucleo/motor.ts';
 import { conElTaller } from '#lib/nucleo/responder.ts';
+import { enLaMesa } from '#lib/ronda/rondas.ts';
 import * as textos from '#lib/textos.ts';
+
+/** El oficio que da una rueda por sí sola. */
+const DE_UNA_RUEDA: Extract<Evento, { tipo: 'OficioSube' }>['motivo'][] = ['rueda', 'rueda_de_repaso', 'rueda_de_practica'];
 
 /** La cerradura de una caja con ruedas. La taquilla de la estación tiene la suya, y su propia pantalla. */
 export type ConRuedas = Extract<VistaCerradura, { tipo: 'Ruedas' }>;
@@ -72,6 +76,8 @@ export class ControlDeCerradura {
 	ofrecePista = $state(false);
 	/** Las ruedas que han encajado desde que se entró: en la mesa de trabajo no hay un total. */
 	encajadas = $state(0);
+	/** La última ya no ha dado oficio: en la mesa de trabajo, lo que se practica tiene un tope al día. */
+	sinOficio = $state(false);
 	/** La caja ya está abierta, pero en la puerta hay algo que leer: se sigue cuando se pida. */
 	esperaALeerla = $state(false);
 
@@ -216,7 +222,11 @@ export class ControlDeCerradura {
 		this.director.cerrarExplicacion();
 		this.empezar();
 		const { rueda, ruedas } = this.foto;
-		if (rueda) anunciador().decir(`${textos.rueda(rueda, ruedas.length)}.`);
+		if (rueda) {
+			// En la mesa de trabajo no hay un total que contar.
+			const cual = enLaMesa(juego.vista?.en_juego?.ronda) ? 'Otra rueda' : textos.rueda(rueda, ruedas.length);
+			anunciador().decir(`${cual}.`);
+		}
 		this.alCambiarDeRueda();
 	}
 
@@ -280,7 +290,10 @@ export class ControlDeCerradura {
 		clearTimeout(this.reloj);
 		const lista = eventos.find((e) => e.tipo === 'ExplicacionLista');
 		const porque = eventos.find((e) => e.tipo === 'PreguntaPorque');
-		if (eventos.some((e) => e.tipo === 'RuedaAlineada')) this.encajadas += 1;
+		if (eventos.some((e) => e.tipo === 'RuedaAlineada')) {
+			this.encajadas += 1;
+			this.sinOficio = !eventos.some((e) => e.tipo === 'OficioSube' && DE_UNA_RUEDA.includes(e.motivo));
+		}
 		if (lista) {
 			const { explicacion } = lista;
 			this.golpe = { explicacion, respuesta: this.respuesta, eventos, antes, despues };

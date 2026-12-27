@@ -4,6 +4,7 @@
 import type { Indice, SeccionDelLibro } from '#lib/nucleo/indice.ts';
 import type {
 	Ejemplo,
+	ErrorVisto,
 	FichaError,
 	IdeaARevisar,
 	Parada,
@@ -25,7 +26,7 @@ export const esSeccion = (texto: string): texto is Seccion => texto in SECCIONES
 
 /** Lo que se usa del archivo de un distrito. */
 export interface DistritoLeido {
-	retos: { conceptos: string[]; nivel: string; pistas?: { ejemplo?: Ejemplo }[] }[];
+	retos: { conceptos: string[]; nivel: string; guion?: string; pistas?: { ejemplo?: Ejemplo }[] }[];
 	malentendidos?: { id: string; concepto: string; cuaderno: string }[];
 	escribano?: FichaError[];
 	plan?: { pantallas: { bloques: { tipo: string; guion?: string }[] }[] };
@@ -41,10 +42,11 @@ export type Hoja = {
 	busca: string;
 	libro?: SeccionDelLibro;
 } & (
-	| { seccion: 'apuntes'; llave: VistaLlave; frases: string[]; ejemplo?: Ejemplo }
+	| { seccion: 'apuntes'; llave: VistaLlave; frases: string[]; ejemplo?: Ejemplo; lamina?: string }
 	| { seccion: 'glosario'; termino: Termino }
 	| { seccion: 'laminas'; parada: Parada }
-	| { seccion: 'articulos'; ficha: FichaError }
+	/** `veces`: cuántas veces se ha jugado una rueda con ese error. */
+	| { seccion: 'articulos'; ficha: FichaError; veces: number }
 	| { seccion: 'ideas'; idea: IdeaARevisar; concepto?: string }
 );
 
@@ -55,6 +57,7 @@ export interface Fuentes {
 	llaves: VistaLlave[];
 	terminos: Termino[];
 	ideas: IdeaARevisar[];
+	errores: ErrorVisto[];
 }
 
 /** Sin tildes ni mayúsculas: «prestamo» encuentra «préstamo». La ñ se queda: «año» no es «ano». */
@@ -65,13 +68,35 @@ export const llano = (texto: string): string =>
 		.replace(/(?<!n)[\u0300-\u036f]|(?<=n)[\u0300-\u0302\u0304-\u036f]/g, '')
 		.normalize('NFC');
 
-export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): Hoja[] {
+/**
+ * Las láminas de un distrito que ya se pueden volver a ver. Las que explican un reto cuentan su solución: hasta terminar
+ * la parada están solo las del plan y las de las llaves talladas (`suyas`) que no sean de ninguno.
+ */
+export function laminasVistas(terminada: boolean, datos: DistritoLeido, suyas: ReadonlySet<string>) {
+	const guiones = datos.laminas?.guiones ?? [];
+	if (terminada) return guiones;
+	const delPlan = new Set(
+		datos.plan?.pantallas.flatMap((p) => p.bloques.flatMap((b) => b.guion ?? [])) ?? []
+	);
+	const deUnReto = new Set(datos.retos.flatMap((r) => r.guion ?? []));
+	return guiones.filter(({ id }) => delPlan.has(id) || (suyas.has(id) && !deUnReto.has(id)));
+}
+
+/** Las láminas de las llaves talladas. */
+export const laminasDeLlaves = (indice: Pick<Indice, 'conceptos'>, llaves: readonly VistaLlave[]): Set<string> => {
+	const talladas = new Set(llaves.filter((ll) => ll.talla !== 'en_bruto').map((ll) => ll.concepto));
+	return new Set(indice.conceptos.flatMap((c) => (c.guion && talladas.has(c.id) ? [c.guion] : [])));
+};
+
+export function hojas({ indice, distritos, llaves, terminos, ideas, errores }: Fuentes): Hoja[] {
+	const vistos = new Map(errores.map((e) => [e.codigo, e.veces]));
 	const libro = (id: string | undefined) => indice.libro.find((s) => s.id === id);
 	const frasesDe = new Map<string, string[]>();
 	const conceptoDe = new Map<string, string>();
 	const ejemploDe = new Map<string, Ejemplo>();
 	const fichas = new Map<string, FichaError>();
 	const laminas: Hoja[] = [];
+	const deLlaves = laminasDeLlaves(indice, llaves);
 
 	for (const { parada, terminada, datos } of distritos) {
 		for (const { id, concepto, cuaderno } of datos.malentendidos ?? []) {
@@ -88,14 +113,10 @@ export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): 
 		}
 		for (const ficha of datos.escribano ?? []) fichas.set(ficha.codigo, ficha);
 
-		// Las que salen al explicar un reto cuentan su solución: hasta terminar la parada, solo las del plan.
-		const delPlan = new Set(
-			datos.plan?.pantallas.flatMap((p) => p.bloques.flatMap((b) => b.guion ?? [])) ?? []
-		);
-		for (const { id, titulo } of datos.laminas?.guiones ?? []) {
+		for (const { id, titulo } of laminasVistas(terminada, datos, deLlaves)) {
 			// Una misma lámina puede venir en varios archivos: en las dos salas del Archivo, por ejemplo.
 			if (laminas.some((l) => l.id === id)) continue;
-			if (terminada || delPlan.has(id)) laminas.push({ seccion: 'laminas', id, titulo, busca: titulo, parada });
+			laminas.push({ seccion: 'laminas', id, titulo, busca: titulo, parada });
 		}
 	}
 
@@ -103,15 +124,17 @@ export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): 
 		.filter((ll) => ll.talla !== 'en_bruto')
 		.map((llave): Hoja => {
 			const frases = frasesDe.get(llave.concepto) ?? [];
+			const concepto = indice.conceptos.find((c) => c.id === llave.concepto);
 			return {
 				seccion: 'apuntes',
 				id: llave.concepto,
 				titulo: llave.nombre,
 				busca: [llave.nombre, llave.llave, ...frases].join(' '),
-				libro: libro(indice.conceptos.find((c) => c.id === llave.concepto)?.libro),
+				libro: libro(concepto?.libro),
 				llave,
 				frases,
-				ejemplo: ejemploDe.get(llave.concepto)
+				ejemplo: ejemploDe.get(llave.concepto),
+				lamina: concepto?.guion
 			};
 		});
 	const glosario = terminos
@@ -135,7 +158,8 @@ export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): 
 				titulo: ficha.titulo,
 				busca: [ficha.codigo, ficha.titulo, ficha.articulo].join(' '),
 				libro: libro(ficha.libro),
-				ficha
+				ficha,
+				veces: vistos.get(ficha.codigo) ?? 0
 			})
 		);
 	const aRevisar = ideas.flatMap((idea): Hoja[] =>
@@ -147,7 +171,7 @@ export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): 
 						titulo: idea.texto,
 						busca: idea.texto,
 						idea,
-						concepto: conceptoDe.get(idea.malentendido)
+						concepto: idea.concepto ?? conceptoDe.get(idea.malentendido)
 					}
 				]
 			: []

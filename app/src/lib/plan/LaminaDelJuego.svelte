@@ -8,6 +8,7 @@
 	import { tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { laminaEnElDiario, type DesdeDonde } from '#lib/diario/pantallas.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { leido } from '#lib/estado/lecturas.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -25,9 +26,11 @@
 		empezar?: number;
 		/** Está en su propia página: ya es la grande. */
 		sola?: boolean;
+		/** Desde dónde se ha abierto, para el diario. */
+		desde?: DesdeDonde;
 	}
 
-	let { id, desdeCuaderno = false, hasta, empezar = 1, sola = false }: Props = $props();
+	let { id, desdeCuaderno = false, hasta, empezar = 1, sola = false, desde }: Props = $props();
 
 	let motor = $state.raw<MotorLaminas>();
 	let fallo = $state(false);
@@ -92,6 +95,14 @@
 		};
 	});
 
+	laminaEnElDiario(() => ({
+		guion: cual,
+		pasos: Math.min(hasta ?? Infinity, guion?.pasos.length ?? 0),
+		vistos,
+		desde: desde ?? (desdeCuaderno || !hasta ? 'cuaderno' : 'reto'),
+		sitio
+	}));
+
 	// --- Ampliada ---------------------------------------------------------------------------------------
 
 	let sitio: HTMLElement;
@@ -116,6 +127,10 @@
 	function delante(dialogo: HTMLDialogElement) {
 		dialogo.showModal();
 		return () => void tick().then(() => enlace?.focus());
+	}
+	/** Se abre para verla: con el foco en ella, las flechas ya mueven la manivela, sin tener que entrar con Tab. */
+	function alaLamina(donde: HTMLElement) {
+		donde.querySelector<HTMLElement>('.lamina')?.focus({ preventScroll: true });
 	}
 </script>
 
@@ -163,7 +178,9 @@
 			</button>
 		</header>
 		<div class="hoja" bind:clientWidth={anchoAmpliada}>
-			{#if guionAmpliado}<Lamina guion={guionAmpliado} {hasta} empezar={paso} {alIr} amplia />{/if}
+			{#if guionAmpliado}
+				<div {@attach alaLamina}><Lamina guion={guionAmpliado} {hasta} empezar={paso} {alIr} amplia /></div>
+			{/if}
 		</div>
 	</dialog>
 {/if}

@@ -276,7 +276,7 @@ for (const { reto, parada, plantilla, mal } of CAJAS) {
 		await conPartida(app, partidaEnLaParada(parada + 1, 'Rosa', { antesDe: reto }));
 		await sinConsejos(pagina);
 		await pagina.evaluate((n) => location.assign(`/distrito/${n}`), parada);
-		const seguir = pagina.getByRole('link', { name: /^Seguir en / });
+		const seguir = pagina.getByRole('link', { name: /^(Seguir en |Empezar la caja del distrito)/ });
 		await saltarEscenas(pagina, () => seguir.isVisible());
 		await seguir.click();
 		const editor = pagina.getByRole('textbox', { name: 'Tu código' });

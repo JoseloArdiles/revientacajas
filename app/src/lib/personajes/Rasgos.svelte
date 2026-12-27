@@ -14,6 +14,8 @@
 		ceja: string;
 		grosor?: number;
 		iris?: string;
+		/** Hacia dónde mira, si no es hacia donde manda el gesto. */
+		mira?: { x: number; y: number };
 		/** El ojo que no se ve, porque lleva algo encima. */
 		tapado?: 'izquierdo' | 'derecho';
 		sinBoca?: boolean;
@@ -28,11 +30,12 @@
 		ceja,
 		grosor = 4,
 		iris = '#2B2118',
+		mira,
 		tapado,
 		sinBoca = false
 	}: Props = $props();
 
-	const ojo = $derived(OJO[gesto]);
+	const ojo = $derived({ ...OJO[gesto], ...mira });
 	const LADOS = [
 		['izquierdo', -1],
 		['derecho', 1]

@@ -4,6 +4,9 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import type { Contraste } from '#lib/estado/catalogo.ts';
 	import { avisos } from '#lib/interfaz/avisos.svelte.ts';
+	import Ruedas from '#lib/cerradura/Ruedas.svelte';
+	import { parte, proporcion } from '#lib/expediente/medidas.ts';
+	import Rail from '#lib/expediente/Rail.svelte';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import ComoSeVe from '#lib/interfaz/ComoSeVe.svelte';
@@ -17,13 +20,17 @@
 	import Pausa from '#lib/interfaz/Pausa.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
 	import Piloto, { type EstadoPiloto } from '#lib/interfaz/Piloto.svelte';
+	import Pestillos from '#lib/interfaz/Pestillos.svelte';
 	import Pilotos from '#lib/interfaz/Pilotos.svelte';
 	import Plaquita from '#lib/interfaz/Plaquita.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import Regulador from '#lib/interfaz/Regulador.svelte';
 	import Sello from '#lib/interfaz/Sello.svelte';
 	import Telegrama from '#lib/interfaz/Telegrama.svelte';
-	import type { Personaje } from '#lib/nucleo/motor.ts';
+	import Cargando from '#lib/interfaz/Cargando.svelte';
+	import SelloNuevo from '#lib/cuaderno/SelloNuevo.svelte';
+	import Sellos from '#lib/cuaderno/Sellos.svelte';
+	import type { Personaje, VistaRueda } from '#lib/nucleo/motor.ts';
 	import Disco from '#lib/plano/Disco.svelte';
 	import Edificio from '#lib/plano/Edificio.svelte';
 
@@ -47,6 +54,20 @@
 		['Convalidada', { estado: 'convalidada' }],
 		['Cerrada', { estado: 'bloqueada' }],
 		['Sin servicio todavía', { estado: 'sin_servicio' }]
+	] as const;
+	/** Una rueda en cada estado. */
+	const RUEDAS: VistaRueda[] = [
+		{ estado: 'Alineada' },
+		{ estado: 'Fallada' },
+		{ estado: 'EnEspera', vuelve_tras: 4 },
+		{ estado: 'EnJuego' },
+		{ estado: 'Alineada' },
+		{ estado: 'PorJugar' }
+	];
+	/** Con menos de 10 casos, sin porcentaje. */
+	const BARRAS = [
+		['Ruedas a la primera', { cuantas: 3, total: 7 }],
+		['Llaves pulidas', { cuantas: 9, total: 12 }]
 	] as const;
 	const NOMBRES = Object.keys(ICONOS) as NombreIcono[];
 	const QUIENES = Object.keys(PERSONAJES) as Personaje[];
@@ -218,6 +239,21 @@
 		</div>
 	</section>
 
+	<section aria-labelledby="t-ruedas">
+		<h2 id="t-ruedas">Ruedas, pestillos y barras</h2>
+		<div class="fila"><Ruedas ruedas={RUEDAS} /></div>
+		<Pestillos />
+		<div class="panel rejilla">
+			{#each BARRAS as [nombre, cuenta] (nombre)}
+				<span class="rotulo">{nombre}</span>
+				<span class="con-cifra">
+					<Rail {nombre} parte={parte(cuenta)} texto={proporcion(cuenta)} />
+					<strong>{proporcion(cuenta)}</strong>
+				</span>
+			{/each}
+		</div>
+	</section>
+
 	<section aria-labelledby="t-papel">
 		<h2 id="t-papel">Papel</h2>
 		<p>
@@ -304,6 +340,19 @@
 				<li><Icono {nombre} /><Icono {nombre} tam={20} /><span>{nombre}</span></li>
 			{/each}
 		</ul>
+	</section>
+
+	<section id="sellos" aria-labelledby="t-sellos">
+		<h2 id="t-sellos">El álbum del golpe del día</h2>
+		<!-- Los cuarenta de la primera tirada y unos cuantos de la segunda. -->
+		<Sellos sellos={[...Array(43).keys()].map((i) => (i % 40) + 1)} />
+		<h3>Al terminar un golpe del día</h3>
+		<SelloNuevo numero={12} segunda={false} />
+	</section>
+
+	<section aria-labelledby="t-carga">
+		<h2 id="t-carga">Mientras se espera</h2>
+		<Cargando texto="Abriendo tu partida…" />
 	</section>
 
 	<section aria-labelledby="t-logo">
@@ -419,6 +468,13 @@
 	}
 	.rotulo {
 		font-weight: 600;
+	}
+	.con-cifra {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--esp-3);
+		width: min(100%, 24rem);
 	}
 	.piloto {
 		display: inline-flex;

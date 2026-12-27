@@ -20,3 +20,10 @@ export function dondeSale(errores: readonly { linea: number }[]): string | undef
 	const lineas = [...new Set(errores.map((e) => e.linea))].map(String);
 	return `Son ${errores.length} errores, en ${lineas.length === 1 ? 'la línea' : 'las líneas'} ${lista(lineas)}.`;
 }
+
+/**
+ * «Artículo E0046: sin el examen completo…», sin el número, para quien lo ha quitado en Ajustes: «Sin el examen
+ * completo…». El mensaje original no se toca nunca.
+ */
+export const sinNumero = (articulo: string): string =>
+	articulo.replace(/^Artículo E\d{4}: (`?)(.)/u, (_, codigo: string, letra: string) => codigo + (codigo ? letra : letra.toLocaleUpperCase('es')));

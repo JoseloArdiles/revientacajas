@@ -1,8 +1,13 @@
 <script lang="ts">
 	// Las llaves que se repasan (P17): en el repaso van en el sitio de las ruedas, porque lo que se arregla son
 	// ellas. La de ahora se ve marcada; las hechas, con su ✓. Está todo escrito: el dibujo solo acompaña.
+	//
+	// Cada una se ve como estaba al empezar hasta que se acierta la suya. Entonces se pone al día, y si tenía óxido, se
+	// le va con una pasada de lija (plan 3.7.3).
+	import { untrack } from 'svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import Llave from '#lib/interfaz/Llave.svelte';
 	import type { VistaRueda } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 
@@ -18,16 +23,42 @@
 	const hechas = $derived(ruedas.filter((r) => r.estado === 'Alineada').length);
 	const nombre = (id: string | undefined) =>
 		juego.indice?.conceptos.find((c) => c.id === id)?.nombre ?? id ?? '';
+
+	const comoEstan = () => {
+		const todas = juego.motor.llavero();
+		return llaves.map((id) => todas.find((ll) => ll.concepto === id));
+	};
+	const alEmpezar = untrack(comoEstan);
+	// El núcleo va por delante de lo que se ve: se miran cuando cambian las ruedas, no cuando cambia la partida.
+	const ahora = $derived.by(() => {
+		void ruedas;
+		return untrack(comoEstan);
+	});
+	const lijada = (i: number) =>
+		ruedas[i]?.estado === 'Alineada' && ahora[i]?.oxido === 'ninguno' ? alEmpezar[i]?.oxido : undefined;
 </script>
 
 <section aria-labelledby="titulo-llaves" data-testid="llaves">
 	<h3 id="titulo-llaves">Llaves del repaso: {hechas} de {ruedas.length}</h3>
 	<ol>
 		{#each ruedas as rueda, i (i)}
+			{@const hecha = rueda.estado === 'Alineada'}
+			{@const llave = (hecha || rueda.estado === 'Fallada' ? ahora : alEmpezar)[i]}
 			<li class={rueda.estado} aria-current={rueda.estado === 'EnJuego' ? 'step' : undefined}>
-				<Icono nombre={rueda.estado === 'Alineada' ? 'exito' : 'llave'} tam={20} />
+				{#if llave}
+					<Llave
+						talla={llave.talla}
+						dientes={llave.dientes}
+						oxido={llave.oxido}
+						lijada={lijada(i)}
+						tam={24}
+						muda
+					/>
+				{:else}
+					<Icono nombre="llave" tam={24} />
+				{/if}
 				<span class="nombre"><Texto texto={nombre(llaves[i])} /></span>
-				<span class="como">{COMO[rueda.estado]}</span>
+				<span class="como">{#if hecha}<Icono nombre="exito" tam={20} />{/if}{COMO[rueda.estado]}</span>
 			</li>
 		{/each}
 	</ol>
@@ -62,8 +93,10 @@
 	.nombre {
 		overflow-wrap: anywhere;
 	}
-	li :global(svg) {
-		color: var(--borde);
+	.como {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
 	}
 	.EnJuego {
 		background: var(--esmalte-alto);
@@ -73,10 +106,7 @@
 		color: var(--texto);
 		font-weight: 600;
 	}
-	.EnJuego :global(svg) {
-		color: var(--laton);
-	}
-	.Alineada :global(svg) {
+	.como :global(svg) {
 		color: var(--exito);
 	}
 </style>

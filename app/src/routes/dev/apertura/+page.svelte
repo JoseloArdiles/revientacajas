@@ -7,7 +7,7 @@
 	// (app/test/e2e/apertura.spec.ts). Parámetros de la dirección (todos opcionales):
 	// - `?caja=hucha`, `caja-fuerte`, `distrito` o `camara`;
 	// - `?movimiento=completo`, `reducido` o `ninguno` (por defecto, el del ajuste, que sigue al sistema);
-	// - `?version=corta` (fotogramas 1 a 5) o `completa`;
+	// - `?version=corta` (12 fotogramas) o `completa` (24);
 	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`.
 	import { page } from '$app/state';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
@@ -57,7 +57,8 @@
 	const ms = (n: number) => `${Math.round(n).toLocaleString('es-ES')} ms`;
 	const NOMBRES: Record<string, string> = {
 		'comun_caja-fuerte-frontal': 'Capa frontal sin dial (ART-T02)',
-		'comun_caja-fuerte-apertura': 'Apertura, 24 fotogramas (ART-S01)'
+		'comun_caja-fuerte-apertura': 'Apertura, 24 fotogramas (ART-S01)',
+		'comun_caja-fuerte-apertura-corta': 'Apertura corta, 12 fotogramas (ART-S01b)'
 	};
 </script>
 
@@ -95,7 +96,7 @@
 			Versión
 			<select bind:value={version}>
 				<option value="completa">Completa (24 fotogramas)</option>
-				<option value="corta">Corta (fotogramas 1 a 5)</option>
+				<option value="corta">Corta (12 fotogramas)</option>
 			</select>
 		</label>
 		<label>
@@ -204,7 +205,7 @@
 						{/each}
 					</tbody>
 				</table>
-				<p class="tenue">Presupuesto: capa frontal ≤ 25 KB y apertura ≤ 500 KB, a 2x y en AVIF, por modo.</p>
+				<p class="tenue">Presupuesto: capa frontal ≤ 25 KB, apertura ≤ 500 KB y corta ≤ 260 KB, a 2x y en AVIF, por modo.</p>
 			{/if}
 		</section>
 	</div>
@@ -232,6 +233,8 @@
 	main {
 		max-width: 80rem;
 		padding: var(--esp-4) var(--esp-5) var(--esp-8);
+		/* La luz sobresale de la caja: en un móvil, que no ensanche la página. */
+		overflow-x: clip;
 	}
 	.mandos {
 		display: flex;
@@ -306,5 +309,11 @@
 	}
 	td {
 		white-space: nowrap;
+	}
+	/* En un móvil no caben las cinco: se queda sin el WebP a 2x, que es el que menos se descarga. */
+	@media (max-width: 30rem) {
+		:is(th, td):nth-child(4) {
+			display: none;
+		}
 	}
 </style>

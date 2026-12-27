@@ -146,7 +146,9 @@ async function conEjemplos(page: Page) {
 	await page.route('**/contenido/distritos/04-*.json', async (ruta) => {
 		const respuesta = await ruta.fetch();
 		const distrito = (await respuesta.json()) as { retos: { id: string; cuerpo: object }[] };
-		const base = distrito.retos.find((r) => r.id === 'R04.52')!;
+		const base = distrito.retos.find((r) => r.id === 'R04.52');
+		// La caja blindada viene en un archivo aparte, sin ese reto.
+		if (!base) return ruta.fulfill({ response: respuesta });
 		const bug = (base.cuerpo as { EncontrarBug: object }).EncontrarBug;
 		distrito.retos.push(
 			{ ...base, ...RAMPA },

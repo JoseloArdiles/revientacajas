@@ -114,8 +114,9 @@ test('el carné: con un rango nuevo sale en el resumen, y siempre está en el ex
 	const oficio = carne.getByRole('progressbar', { name: 'Oficio' });
 
 	await entrarCon(page, conOficio(450), '/expediente');
-	await expect(carne).toContainText('Rosa');
-	await expect(carne).toContainText('Rango 2 de 12: Carné de la banda');
+	// En la placa, el alias y el rango; debajo, la cuenta.
+	await expect(carne).toContainText(/Rosa\s*Carné de la banda/);
+	await expect(carne).toContainText('Rango 2 de 12. Oficio 450. Faltan 50 para Mano ligera.');
 	await expect(oficio).toHaveAttribute('aria-valuetext', 'Oficio 450. Faltan 50 para Mano ligera');
 
 	await page.goto('/distrito/2/caja/especias/rueda/1');
@@ -123,7 +124,8 @@ test('el carné: con un rango nuevo sale en el resumen, y siempre está en el ex
 	await abrirCaja(new Jugador(page, 0, 1, 2), 'especias', 'bien');
 	// El rango llega con la tercera rueda, y lo cuenta el resumen.
 	await expect(page.locator('main').getByText('Nuevo rango: Mano ligera')).toBeVisible();
-	await expect(carne).toContainText('Rango 3 de 12: Mano ligera');
+	await expect(carne).toContainText(/Rosa\s*Mano ligera/);
+	await expect(carne).toContainText('Rango 3 de 12.');
 	await quieta(page);
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations).toEqual([]);
@@ -133,7 +135,8 @@ test('después del último rango, el carné lleva sus estrellas', async ({ page 
 	const terminada = conOficio(25_500).replace('"final_superado":false', '"final_superado":true');
 	await entrarCon(page, terminada, '/expediente');
 	const carne = page.getByRole('region', { name: 'Carné de la banda' });
-	await expect(carne).toContainText('Rango 12 de 12: Llave maestra de Herrumbre');
+	await expect(carne).toContainText(/Rosa\s*Llave maestra de Herrumbre/);
+	await expect(carne).toContainText('Rango 12 de 12.');
 	await expect(carne).toContainText('2 estrellas de oficio');
 	await expect(carne.getByRole('progressbar', { name: 'Oficio' })).toHaveAttribute(
 		'aria-valuetext',
@@ -155,6 +158,11 @@ test('el Cuaderno: apuntes, búsqueda en todo a la vez y sellos', async ({ page 
 	await page.getByRole('link', { name: 'ámbito', exact: true }).click();
 	await expect(page).toHaveURL(/\/cuaderno\/glosario\/ambito$/);
 	await expect(page.getByText('En inglés: scope.')).toBeVisible();
+	// Lo que la metáfora se deja, un ejemplo y su lámina, que en esta partida ya se ha visto.
+	const termino = page.getByRole('region', { name: 'ámbito' });
+	await expect(termino.getByText('Lo que la metáfora no dice:')).toBeVisible();
+	await expect(termino.getByText('let clave = 41;')).toBeVisible();
+	await expect(termino.getByRole('link', { name: 'Ver su lámina' })).toHaveAttribute('href', /^\/cuaderno\/laminas\/G01-/);
 	await buscador.fill('zzz');
 	await expect(page.getByText('No hay nada con «zzz» en tu cuaderno.')).toBeVisible();
 	await buscador.fill('');
@@ -170,6 +178,27 @@ test('el Cuaderno: apuntes, búsqueda en todo a la vez y sellos', async ({ page 
 	await expect(page.getByText('Insignia conseguida: Primera vuelta de manivela')).toBeVisible();
 	await page.getByRole('link', { name: 'Sellos' }).click();
 	await expect(page.getByText('El álbum está vacío.')).toBeVisible();
+});
+
+test('un artículo del Escribano dice cuántas veces se ha visto, con un programa al que le pasa', async ({ page }) => {
+	await entrarCon(page, partida(), '/cuaderno/articulos/E0384');
+	await expect(page.getByText(/^\s*Te lo has encontrado \d+ ve(z|ces) en las cajas\.\s*$/)).toBeVisible();
+	await expect(page.getByText('botin = 65;')).toBeVisible();
+});
+
+test('el estuche dice dónde se consiguió cada una y, tras el final, da una pista de las secretas', async ({ page }) => {
+	const guardada = JSON.parse(partida());
+	const { historia } = guardada;
+	for (const parada of [...Array(16).keys(), 'banco']) {
+		historia.paradas[parada] ??= { ...historia.paradas[0], cajas_abiertas: [] };
+	}
+	historia.final_superado = true;
+	guardada.logros = { ya_eres_de_la_banda: { dia: guardada.diario[0].dia, visto: false, lugar: 0 } };
+	await entrarCon(page, JSON.stringify(guardada), '/insignias?ver=ya_eres_de_la_banda');
+	await expect(page.getByText(/^Conseguida en la Estación del Norte, el \d+ de \w+ de 20\d\d\.$/)).toBeVisible();
+	await page.goto('/insignias?ver=vuelta_al_cero');
+	await expect(page.getByText('El dial de la portada se puede tocar.')).toBeVisible();
+	await expect(page.getByText('Insignia secreta: sigue jugando.')).toHaveCount(0);
 });
 
 test('dentro de una caja, el Cuaderno se abre al lado y no saca de ella', async ({ page }) => {
@@ -206,7 +235,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
 				['/expediente', 'Cómo aprendes'],
 				['/expediente/diario', 'Ver el día'],
 				['/cuaderno/apuntes/C01.4', 'Un ejemplo'],
-				['/cuaderno/articulos/E0384', 'Cómo se arregla'],
+				['/cuaderno/articulos/E0384', 'Un programa al que le pasa'],
+				['/cuaderno/glosario/mutable', 'Lo que la metáfora no dice:'],
 				['/cuaderno/sellos', 'El álbum está vacío.']
 			] as const) {
 				await page.goto(ruta);

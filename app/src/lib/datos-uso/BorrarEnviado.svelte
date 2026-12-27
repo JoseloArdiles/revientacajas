@@ -1,6 +1,7 @@
 <script lang="ts">
 	// «¿Borrar lo enviado desde esta partida?» (P27-11) y, si el servidor no contesta, por qué no se ha podido (P28-15).
 	// El foco empieza en lo que no borra nada.
+	import { errorVisto } from '#lib/diario/errores.ts';
 	import { avisos } from '#lib/interfaz/avisos.svelte.ts';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -19,6 +20,9 @@
 	let ocupado = $state(false);
 	let fallo = $state(false);
 	const comparte = $derived(datos.estado.comparte);
+	$effect(() => {
+		if (fallo) errorVisto('P28-15');
+	});
 
 	async function borrar() {
 		if (ocupado) return;

@@ -1,7 +1,9 @@
 <script lang="ts">
-	// Tu perfil: cambia lo que se eligió antes de subir al tren. Se guarda en la partida.
+	// Tu perfil: cambia lo que se eligió antes de subir al tren. Se guarda en la partida, y el carné lo va enseñando.
+	import { hayMercado } from '#lib/coleccion/genero.ts';
 	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Carne from '#lib/expediente/Carne.svelte';
 	import type { Perfil } from '#lib/nucleo/motor.ts';
 	import Figura from '#lib/perfil/Figura.svelte';
 	import Nombre from '#lib/perfil/Nombre.svelte';
@@ -42,6 +44,12 @@
 			<p class="ayuda">
 				Llevas puesto otro, de <a href="/trastienda">la trastienda</a>. Si eliges uno de estos, allí seguirá.
 			</p>
+		{/if}
+	</div>
+	<div>
+		<Carne />
+		{#if juego.vista && hayMercado(juego.vista)}
+			<p class="ayuda">El marco y la placa se cambian en <a href="/trastienda">la trastienda</a>.</p>
 		{/if}
 	</div>
 </div>

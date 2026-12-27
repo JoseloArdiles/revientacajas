@@ -21,6 +21,7 @@ import {
 	desdeBloque,
 	enBloque,
 	POR_DEFECTO,
+	type Daltonismo,
 	type Esmalte,
 	type NombreAjuste,
 	type Valores
@@ -39,8 +40,12 @@ export interface Resuelto {
 	esmalte: Esmalte;
 	movimiento: 'completo' | 'reducido' | 'ninguno';
 	contraste: 'normal' | 'alto';
-	daltonismo: 'no' | 'rojo-verde';
+	daltonismo: Daltonismo;
 	escala: number;
+	/** Los fondos se mueven con el puntero: lo pide el ajuste y las animaciones están completas. */
+	paralaje: 'si' | 'no';
+	/** Lo mismo, con los pilotos. */
+	pilotos: 'laten' | 'fijos';
 }
 
 /** Las funciones que deja `static/tema-inicial.js` en `window.rcTema`. */
@@ -164,8 +169,10 @@ class Ajustes {
 			esmalte: (d.esmalte as Esmalte) ?? 'serie',
 			movimiento: (d.movimiento as Resuelto['movimiento']) ?? 'completo',
 			contraste: d.contraste === 'alto' ? 'alto' : 'normal',
-			daltonismo: d.daltonismo === 'rojo-verde' ? 'rojo-verde' : 'no',
-			escala: Number(document.documentElement.style.getPropertyValue('--escala-texto')) || 1
+			daltonismo: (d.daltonismo as Daltonismo) ?? 'no',
+			escala: Number(document.documentElement.style.getPropertyValue('--escala-texto')) || 1,
+			paralaje: d.paralaje === 'si' ? 'si' : 'no',
+			pilotos: d.pilotos === 'fijos' ? 'fijos' : 'laten'
 		};
 	}
 

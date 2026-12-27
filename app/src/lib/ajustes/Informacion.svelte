@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Información: qué versión es, de quién es cada cosa y, en el escritorio, si hay otra más nueva.
 	import { buscarActualizacion, instalarAlCerrar, type VersionNueva } from '#lib/actualizaciones.ts';
+	import { errorVisto } from '#lib/diario/errores.ts';
 	import { INFORMAR, REPOSITORIO } from '#lib/enlaces.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
@@ -24,6 +25,7 @@
 			busqueda = await que();
 		} catch (e) {
 			busqueda = e instanceof Error ? e.message : String(e);
+			errorVisto('P28-12');
 		} finally {
 			ocupado = false;
 		}

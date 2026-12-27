@@ -3,7 +3,7 @@
 	// esquinas se recogen en volutas. Se usa solo en tres sitios: la portada, el estuche y la apertura.
 	//
 	// Es de adorno y va dentro de una caja con `position: relative`: ocupa su borde y no estorba al ratón. Las
-	// cuatro esquinas son la misma, girada.
+	// cuatro esquinas son la misma, girada; `--lado-del-filete` dice lo que miden, si no son los 6rem de siempre.
 	const ESQUINAS = ['', 'scaleX(-1)', 'scale(-1)', 'scaleY(-1)'];
 </script>
 
@@ -20,7 +20,7 @@
 
 <style>
 	.fileteado {
-		--lado: 6rem;
+		--lado: var(--lado-del-filete, 6rem);
 		position: absolute;
 		inset: 0;
 		pointer-events: none;

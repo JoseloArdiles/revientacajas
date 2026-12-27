@@ -14,10 +14,19 @@ class Avisos {
 	readonly visibles = $derived(this.#cola.visibles.map(({ aviso }) => aviso));
 	/** Todos quedan aquí, también los que ya se han ido. */
 	readonly recientes = $derived(this.#cola.recientes);
+	/** El último que había al abrir los avisos recientes. */
+	#leido = $state(0);
+	/** Cuántos han llegado desde entonces. */
+	readonly sinLeer = $derived(this.#cola.recientes.filter(({ id }) => id > this.#leido).length);
 
 	poner(aviso: cola.NuevoAviso) {
 		const { duracionAvisos } = ajustes.valores;
 		this.#dejar(cola.poner(this.#cola, aviso, performance.now(), duracionAvisos));
+	}
+
+	/** Se han abierto los recientes: los que hay, ya se han podido leer. */
+	leidos() {
+		this.#leido = this.#cola.proximoId - 1;
 	}
 
 	quitar(id: number) {

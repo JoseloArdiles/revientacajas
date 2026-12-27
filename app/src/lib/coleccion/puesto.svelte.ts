@@ -5,7 +5,7 @@
 // quien solo quiere saber de qué color es el dial no se repinta sin motivo.
 import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 import { juego } from '#lib/estado/juego.svelte.ts';
-import type { VistaTrastienda } from '#lib/nucleo/motor.ts';
+import type { CategoriaCosmetico, VistaTrastienda } from '#lib/nucleo/motor.ts';
 import { estanteria } from './genero.ts';
 import {
 	ESMALTE_ACCESIBLE,
@@ -30,11 +30,28 @@ class LoPuesto {
 		this.#de('panuelo') ?? juego.vista?.perfil.panuelo
 	);
 
+	/** Sin marco, el retrato lleva solo su filo. */
+	readonly marco: string | undefined = $derived(this.#de('marco'));
+	readonly placa: string = $derived(this.#de('placa') ?? 'placa_de_laton');
+	readonly sonido: string = $derived(this.#de('sonido_dial') ?? 'sonido_trinquete');
+	readonly terciopelo: string = $derived(this.#de('terciopelo') ?? 'terciopelo_verde');
+	readonly portada: string = $derived(this.#de('portada') ?? 'portada_hule_verde');
+	readonly anilla: string = $derived(this.#de('anilla') ?? 'anilla_de_hierro');
+
+	/** Los accesorios de Ferro, que se pueden llevar varios a la vez. En un texto: así solo cambia si cambian. */
+	readonly #enFerro: string = $derived(
+		(this.trastienda?.cosmeticos ?? [])
+			.filter((c) => c.puesto && c.cosmetico.categoria === 'ferro')
+			.map((c) => c.cosmetico.id)
+			.join(' ')
+	);
+	readonly ferro: readonly string[] = $derived(this.#enFerro ? this.#enFerro.split(' ') : []);
+
 	/** Contraste alto y colores para daltonismo mandan sobre los cosméticos de color (plan 3.11.1). */
 	readonly accesible: 'contraste' | 'daltonismo' | undefined = $derived(
 		ajustes.resuelto?.contraste === 'alto'
 			? 'contraste'
-			: ajustes.resuelto?.daltonismo === 'rojo-verde'
+			: (ajustes.resuelto?.daltonismo ?? 'no') !== 'no'
 				? 'daltonismo'
 				: undefined
 	);
@@ -51,7 +68,7 @@ class LoPuesto {
 			)
 	);
 
-	#de(categoria: 'esmalte_dial' | 'panuelo'): string | undefined {
+	#de(categoria: CategoriaCosmetico): string | undefined {
 		return this.trastienda?.cosmeticos.find((c) => c.puesto && c.cosmetico.categoria === categoria)
 			?.cosmetico.id;
 	}

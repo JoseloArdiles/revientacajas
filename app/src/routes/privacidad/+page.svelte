@@ -9,16 +9,16 @@
 	import { CONTACTO_PRIVACIDAD, REPOSITORIO } from '#lib/enlaces.ts';
 	import Placa from '#lib/interfaz/Placa.svelte';
 
-	const FECHA = '25 de diciembre de 2026';
+	const FECHA = '27 de diciembre de 2026';
 	const CON_DATOS = !!import.meta.env.PUBLIC_DATOS_USO;
 
 	const SE_COMPARTE: [string, string][] = [
 		['Al empezar', 'Si la pantalla es estrecha, media o ancha, la dificultad y los ajustes que cambian las reglas, y por dónde vas, en tramos: «de 1 a 2 paradas».'],
 		['Las ruedas', 'Qué reto era, si encajó, qué respuesta conocida elegiste, tu seguridad si la dijiste, qué pistas pediste y cuánto tardaste.'],
-		['Las explicaciones', 'Si leíste la ficha del Escribano, cuántos pasos de la lámina viste y si abriste el mensaje original.'],
+		['Las explicaciones y las láminas', 'Si leíste la ficha del Escribano y cuánto la tuviste delante, qué lámina abriste y desde dónde, cuántos pasos viste y si abriste el mensaje original.'],
 		['Las cajas y las paradas', 'Cuándo empiezan y terminan, las alarmas, y el botín en tramos.'],
 		['El resto del juego', 'Los planes del Jefe, los repasos, las insignias, las compras en el mercado y las ayudas que aceptas.'],
-		['El taller, en el escritorio', 'Qué encargo era, si pasó las pruebas y los códigos de los errores, como E0382. Nunca tu código.'],
+		['El taller, en el escritorio', 'Qué encargo era, cuántas veces compilaste, si pasó las pruebas y los códigos de los errores, como E0382. Nunca tu código.'],
 		['Los fallos del juego', 'El número del error y en qué pantalla salió, y cuánto tardó el juego en estar listo.']
 	];
 

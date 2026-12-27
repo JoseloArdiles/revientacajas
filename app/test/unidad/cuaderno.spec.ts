@@ -1,9 +1,10 @@
 // El Cuaderno, el llavero y el expediente en palabras (plan 4.9): lo que se busca, lo que se dice y lo que se calla.
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { buscar, hojas, llano, type Fuentes } from '../../src/lib/cuaderno/cuaderno.ts';
-import { cuantoFalta, enPalabras } from '../../src/lib/expediente/insignias.ts';
+import { buscar, hojas, llano, type DistritoLeido, type Fuentes } from '../../src/lib/cuaderno/cuaderno.ts';
+import { cuantoFalta, dondeYCuando, enPalabras, loDeUnaSecreta } from '../../src/lib/expediente/insignias.ts';
 import * as llaves from '../../src/lib/expediente/llaves.ts';
-import { loDelDia, proporcion, tiempo } from '../../src/lib/expediente/medidas.ts';
+import { codigoReal, cuandoSeSabra, loDelDia, proporcion, tiempo } from '../../src/lib/expediente/medidas.ts';
 import type { VistaDia, VistaInsignia, VistaLlave } from '../../src/lib/nucleo/motor.ts';
 import { fechaDelDia } from '../../src/lib/nucleo/reloj.ts';
 
@@ -17,6 +18,7 @@ const llave = (cambios: Partial<VistaLlave> = {}): VistaLlave => ({
 	oxido: 'ninguno',
 	pulida_el: null,
 	proximo_repaso: 103,
+	se_practica: true,
 	tipos_limpios: ['compila'],
 	dias_limpios: 1,
 	historial: [{ dia: 100, como: 'limpio' }],
@@ -63,6 +65,21 @@ test('con pocos casos no se dan porcentajes', () => {
 	expect([tiempo(52), tiempo(60), tiempo(860)]).toEqual(['52 min', '1 h', '14 h 20 min']);
 });
 
+test('mientras hay pocas ruedas, se dice cuántas cajas faltan para saber algo', () => {
+	const conRuedas = (...totales: number[]) => totales.map((total) => ({ aciertos: { cuantas: 1, total } }));
+	const falta = 'más y sabrás qué parada te cuesta y cuál tienes dominada.';
+	expect(cuandoSeSabra([])).toBe(`Juega 3 cajas ${falta}`);
+	expect(cuandoSeSabra(conRuedas(2, 7))).toBe(`Juega 1 caja ${falta}`);
+	expect(cuandoSeSabra(conRuedas(2, 10))).toBeUndefined();
+});
+
+test('el código escrito en el taller, en palabras', () => {
+	expect(codigoReal(0, 0)).toBeUndefined();
+	expect(codigoReal(1, 0)).toBe('1 caja del distrito escrita y compilada');
+	expect(codigoReal(0, 2)).toBe('2 encargos escritos y compilados');
+	expect(codigoReal(2, 1)).toBe('2 cajas del distrito y 1 encargo, escritos y compilados');
+});
+
 test('el diario cuenta el día en frases', () => {
 	const dia: VistaDia = {
 		dia: 1,
@@ -102,6 +119,7 @@ test('una insignia secreta no dice nada de sí misma', () => {
 		solo_escritorio: false,
 		texto: { nombre: 'Manos limpias', descripcion: 'Abre una caja sin pistas.', ambiente: null, titulo: null },
 		conseguida: 3,
+		lugar: 5,
 		progreso: null
 	};
 	expect(enPalabras(base)).toBe('Manos limpias, plata, conseguida');
@@ -112,6 +130,28 @@ test('una insignia secreta no dice nada de sí misma', () => {
 	expect(cuantoFalta({ ...base, progreso: { cuantas: 9, total: 10 } })).toBe('Llevas 9 de 10. Te falta 1.');
 });
 
+test('una secreta da su pista después del final, y nunca antes', () => {
+	const logros = readFileSync(new URL('../../../contenido/logros.toml', import.meta.url), 'utf8');
+	const secretas = logros
+		.split('[[logro]]')
+		.filter((l) => l.includes('categoria = "secretos"'))
+		.map((l) => /^id = "(\w+)"$/m.exec(l)![1]!);
+	expect(secretas).toHaveLength(7);
+	const pistas = secretas.map((id) => loDeUnaSecreta(id, true));
+	expect(new Set(pistas).size).toBe(7);
+	expect(pistas.join()).not.toContain('sigue jugando');
+	for (const id of [...secretas, 'otra']) expect(loDeUnaSecreta(id, false)).toBe('Insignia secreta: sigue jugando.');
+});
+
+test('una insignia dice dónde se consiguió, si se sabe', () => {
+	const cuando = '14 de diciembre de 2026';
+	expect(dondeYCuando('El Puerto', cuando)).toBe('Conseguida en el Puerto, el 14 de diciembre de 2026.');
+	expect(dondeYCuando('Estación del Norte', cuando)).toMatch(/^Conseguida en la Estación del Norte, /);
+	expect(dondeYCuando('Cocheras del Tranvía', cuando)).toMatch(/^Conseguida en las Cocheras del Tranvía, /);
+	expect(dondeYCuando('Correos y Telégrafos', cuando)).toMatch(/^Conseguida en Correos y Telégrafos, /);
+	expect(dondeYCuando(undefined, cuando)).toBe('Conseguida el 14 de diciembre de 2026.');
+});
+
 test('el Cuaderno solo apunta lo practicado, y no cuenta soluciones antes de tiempo', () => {
 	const fuentes: Fuentes = {
 		indice: { distritos: [], conceptos: [], libro: [] },
@@ -120,7 +160,8 @@ test('el Cuaderno solo apunta lo practicado, y no cuenta soluciones antes de tie
 			{ id: 'prestamo', termino: 'préstamo', definicion: 'Usar un valor sin quedártelo.' },
 			{ id: 'ambito', termino: 'ámbito', definicion: 'Dónde existe una variable.' }
 		] as Fuentes['terminos'],
-		ideas: [{ malentendido: 'm', texto: 'Dos `let` son dos variables.', contraste: null }],
+		ideas: [{ malentendido: 'm', veces: 2, concepto: null, texto: 'Dos `let` son dos variables.', contraste: null }],
+		errores: [{ codigo: 'E0384', veces: 3 }],
 		distritos: [
 			{
 				parada: 1,
@@ -132,6 +173,10 @@ test('el Cuaderno solo apunta lo practicado, y no cuenta soluciones antes de tie
 					],
 					malentendidos: [{ id: 'm', concepto: 'C01.1', cuaderno: 'Dos `let` son dos variables.' }],
 					plan: { pantallas: [{ bloques: [{ tipo: 'Texto' }, { tipo: 'Lamina', guion: 'G-plan' }] }] },
+					escribano: [
+						{ codigo: 'E0384', titulo: 'Sin `mut`', articulo: '', arreglos: [] },
+						{ codigo: 'E0308', titulo: 'Otro tipo', articulo: '', arreglos: [] }
+					] as unknown as DistritoLeido['escribano'],
 					laminas: { guiones: [{ id: 'G-plan', titulo: 'A' }, { id: 'G-reto', titulo: 'B' }] }
 				}
 			}
@@ -144,6 +189,27 @@ test('el Cuaderno solo apunta lo practicado, y no cuenta soluciones antes de tie
 	expect(de(fuentes, 'laminas').map((h) => h.id)).toEqual(['G-plan']);
 	const terminada = fuentes.distritos.map((d) => ({ ...d, terminada: true }));
 	expect(de({ ...fuentes, distritos: terminada }, 'laminas')).toHaveLength(2);
+	// La lámina de una llave tallada también está, salvo que explique un reto: esa contaría su solución.
+	const conSuya = (reto: { guion?: string }): Fuentes => ({
+		...fuentes,
+		indice: {
+			...fuentes.indice,
+			conceptos: [{ id: 'C01.1', nombre: '', llave: '', parada: 1, libro: '3.1', guion: 'G-reto' }]
+		},
+		distritos: fuentes.distritos.map((d) => ({
+			...d,
+			datos: { ...d.datos, retos: [...d.datos.retos, { conceptos: ['C01.2'], nivel: 'N1', ...reto }] }
+		}))
+	});
+	expect(de(conSuya({}), 'laminas').map((h) => h.id)).toEqual(['G-plan', 'G-reto']);
+	expect(de(conSuya({ guion: 'G-reto' }), 'laminas').map((h) => h.id)).toEqual(['G-plan']);
+	expect(de(conSuya({}), 'apuntes')).toMatchObject([{ lamina: 'G-reto' }]);
+	// Los artículos dicen cuántas veces se han visto; los demás, que todavía no.
+	expect(de(fuentes, 'articulos')).toMatchObject([
+		{ id: 'E0308', veces: 0 },
+		{ id: 'E0384', veces: 3 }
+	]);
+	expect(de(fuentes, 'ideas')).toMatchObject([{ id: 'm', concepto: 'C01.1' }]);
 	expect(de(fuentes, 'glosario').map((h) => h.id)).toEqual(['ambito', 'prestamo']);
 
 	expect(buscar(hojas(fuentes), 'PRESTAMO').map((h) => h.id)).toEqual(['prestamo']);

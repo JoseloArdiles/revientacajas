@@ -15,9 +15,11 @@
 	// - Teclado: `←` y `→` cambian de paso; `Inicio` y `Fin` van al primero y al último; `T` cambia entre el
 	//   dibujo y la tabla, y Espacio la hace andar sola, salvo sobre un botón, que se pulsa.
 	import { onMount, untrack } from 'svelte';
+	import { queAtajoEs } from '#lib/cerradura/teclas.ts';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
+	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
@@ -141,18 +143,22 @@
 
 	function teclado(e: KeyboardEvent) {
 		const destino = e.target as HTMLElement;
-		if (e.ctrlKey || e.altKey || e.metaKey) return;
 		if (destino.closest('input, textarea, select, [contenteditable]')) return;
+		if (queAtajoEs(e) === 'tabla') {
+			e.preventDefault();
+			comoTabla = !comoTabla;
+			return;
+		}
+		if (e.ctrlKey || e.altKey || e.metaKey) return;
 		const acciones: Record<string, (() => void) | false> = {
 			ArrowRight: () => (paso.numero < total ? ir(paso.numero + 1) : avisar('Ya estás en el último paso.')),
 			ArrowLeft: () => (paso.numero > 1 ? ir(paso.numero - 1) : avisar('Ya estás en el primer paso.')),
 			Home: () => ir(1),
 			End: () => ir(total),
 			// En un botón o en un «Ver más», Espacio lo pulsa, como siempre.
-			' ': !destino.closest('button, a, summary') && alternar,
-			t: ajustes.valores.atajos && (() => (comoTabla = !comoTabla))
+			' ': !destino.closest('button, a, summary') && alternar
 		};
-		const accion = acciones[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+		const accion = acciones[e.key];
 		if (accion) {
 			e.preventDefault();
 			accion();
@@ -257,7 +263,7 @@
 			<div class="ficha" role="note" aria-label="Ficha del Escribano">
 				<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
 				{#if /^E\d+$/.test(paso.error.codigo)}
-					<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}:
+					<strong>{ajustes.valores.codigoError ? `Artículo ${paso.error.codigo}` : 'No compila'}</strong>, línea {paso.error.linea}:
 				{:else if paso.error.codigo === 'sintaxis'}
 					<strong>Un error sin artículo</strong>, línea {paso.error.linea}:
 				{:else}
@@ -342,6 +348,7 @@
 					>{:else}{t.texto}{/if}{/each}
 			</p>
 		</details>
+		<ConsejoLector sobre="lamina" />
 	</div>
 	{#if apilada}<div class="fija">{@render mandos()}</div>{/if}
 </section>

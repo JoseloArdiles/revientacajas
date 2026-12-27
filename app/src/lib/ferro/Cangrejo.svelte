@@ -3,14 +3,23 @@
 	// comunidad de Rust, con dibujo propio: el caparazón de hojalata, la llave de darle cuerda y una pinza que señala.
 	//
 	// Mira siempre hacia arriba a la izquierda, que es hacia donde señala; quien lo coloca le da la vuelta.
+	// Lo que se le pone en la trastienda llega dibujado en `cuerda` y `loPuesto`: ver `coleccion/FerroVestido.svelte`.
+	import type { Snippet } from 'svelte';
+
 	interface Props {
 		/** Mueve las patas, como cuando va de un sitio a otro. */
 		andando?: boolean;
 		/** Levanta la pinza hacia lo que hay que mirar. */
 		senala?: boolean;
+		/** Las dos pinzas arriba y dos saltitos, una sola vez (ART-S05). */
+		celebra?: boolean;
+		/** Otra llave en vez de la suya, para darle cuerda. */
+		cuerda?: Snippet;
+		/** Los accesorios: encima de él y por debajo de la pinza que señala. */
+		loPuesto?: Snippet;
 	}
 
-	let { andando = false, senala = false }: Props = $props();
+	let { andando = false, senala = false, celebra = false, cuerda, loPuesto }: Props = $props();
 
 	const id = $props.id();
 	/** De dónde sale cada pata, y hacia dónde: tres por lado. */
@@ -25,7 +34,7 @@
 </script>
 
 <svg
-	class={{ andando, senala }}
+	class={{ andando, senala, celebra }}
 	viewBox="0 0 96 84"
 	style:--laton-de-ferro="url(#{id}-laton)"
 	aria-hidden="true"
@@ -45,12 +54,16 @@
 
 	<!-- La llave de darle cuerda, en la espalda. -->
 	<g class="cuerda">
-		<path class="eje" d="M48 30V18" />
-		<path d="M48 19C40 21 36 17 37 12.5 38 8 45 8 48 14 51 8 58 8 59 12.5 60 17 56 21 48 19Z" />
+		{#if cuerda}
+			{@render cuerda()}
+		{:else}
+			<path class="eje" d="M48 30V18" />
+			<path d="M48 19C40 21 36 17 37 12.5 38 8 45 8 48 14 51 8 58 8 59 12.5 60 17 56 21 48 19Z" />
+		{/if}
 	</g>
 
 	<!-- La pinza de descanso, a la derecha. -->
-	<g>
+	<g class="descanso">
 		<path class="brazo" d="M66 46 76 40" />
 		<path d="M75 43C71 36 74 27 82 26 80 30 81 32 84 33 86 31 88 30 90 31 91 39 83 46 75 43Z" />
 	</g>
@@ -67,6 +80,8 @@
 		<circle class="lente" cx={x} cy="42" r="4" />
 		<circle class="brillo" cx={x - 1.4} cy="40.4" r="1.2" />
 	{/each}
+
+	{@render loPuesto?.()}
 
 	<!-- La que señala, delante de todo. -->
 	<g class="pinza">
@@ -135,6 +150,15 @@
 	svg:not(.senala) .pinza {
 		rotate: -22deg;
 	}
+	.descanso {
+		transform-origin: 66px 46px;
+	}
+	svg.celebra .pinza {
+		rotate: 20deg;
+	}
+	svg.celebra .descanso {
+		rotate: -16deg;
+	}
 	.cuerda {
 		transform-origin: 48px 14px;
 	}
@@ -151,6 +175,42 @@
 	.andando .cuerda {
 		animation: cuerda 300ms linear infinite alternate;
 	}
+	/* Dos saltos, las pinzas dos veces arriba y la cuerda disparada. Se queda con las pinzas en alto. */
+	.celebra {
+		animation: saltos 900ms var(--curva-salida) both;
+	}
+	svg.celebra .pinza {
+		animation: pinza 225ms ease-in-out 4 alternate;
+	}
+	svg.celebra .descanso {
+		animation: descanso 225ms ease-in-out 4 alternate;
+	}
+	.celebra .cuerda {
+		animation: cuerda 150ms linear 6 alternate;
+	}
+	@keyframes saltos {
+		0%,
+		50%,
+		100% {
+			translate: 0 0;
+		}
+		22% {
+			translate: 0 -14%;
+		}
+		72% {
+			translate: 0 -8%;
+		}
+	}
+	@keyframes pinza {
+		from {
+			rotate: -22deg;
+		}
+	}
+	@keyframes descanso {
+		from {
+			rotate: 8deg;
+		}
+	}
 	@keyframes paso {
 		from {
 			rotate: -7deg;
@@ -164,7 +224,7 @@
 			scale: 0.25 1;
 		}
 	}
-	:global(:root:not([data-movimiento='completo'])) :is(.pata, .cuerda, .pinza) {
+	:global(:root:not([data-movimiento='completo'])) :is(svg, .pata, .cuerda, .pinza, .descanso) {
 		animation: none;
 		transition: none;
 	}

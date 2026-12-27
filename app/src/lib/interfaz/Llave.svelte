@@ -27,6 +27,10 @@
 		nombre?: string;
 		/** Lo que significa ya está escrito al lado: el lector de pantalla se la salta. */
 		muda?: boolean;
+		/** Llena su sitio, mida lo que mida. `tam` dice entonces solo cuánto detalle lleva. */
+		llena?: boolean;
+		/** El óxido que se le acaba de quitar: se ve irse con una pasada de lija (plan 3.7.3). */
+		lijada?: Oxido;
 	}
 
 	let {
@@ -37,7 +41,9 @@
 		tam = 48,
 		grabado,
 		nombre,
-		muda = false
+		muda = false,
+		llena = false,
+		lijada = 'ninguno'
 	}: Props = $props();
 
 	const id = $props.id();
@@ -84,7 +90,7 @@
 	const fino = $derived(tam === 48);
 </script>
 
-<span class="llave" style:width={`${tam / 16}rem`}>
+<span class="llave" style:width={llena ? '100%' : `${tam / 16}rem`}>
 	<svg
 		class={[talla, `t${tam}`]}
 		viewBox="0 0 48 48"
@@ -98,6 +104,10 @@
 				<path d={CABEZA} />
 				{#each DIENTES.slice(0, cuantos) as diente (diente)}<path d={diente} />{/each}
 			</clipPath>
+			{#if lijada !== 'ninguno'}
+				<!-- Lo que queda por lijar: se va estrechando hacia la cabeza, por delante de la lija. -->
+				<clipPath id="{id}-queda"><rect class="queda" x="-16" y="-16" width="64" height="34" /></clipPath>
+			{/if}
 			<linearGradient id="{id}-metal" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="13">
 				<stop offset="0" stop-color="var(--claro)" />
 				<stop offset=".48" stop-color="var(--medio)" />
@@ -137,6 +147,19 @@
 				<g clip-path="url(#{id}-forma)">
 					<path class="mancha" d={MANCHAS[oxido]} />
 					<path class="grano" d={GRANO[oxido]} />
+				</g>
+			{/if}
+
+			{#if lijada !== 'ninguno'}
+				<g class="se-va" clip-path="url(#{id}-queda)">
+					<g clip-path="url(#{id}-forma)">
+						<path class="mancha" d={MANCHAS[lijada]} />
+						<path class="grano" d={GRANO[lijada]} />
+					</g>
+				</g>
+				<g class="lija">
+					<rect x="-5" y="-15" width="13" height="31" rx="1.5" />
+					<path d="M-2-11v.01M3-8v.01M-1-4v.01M5-2v.01M1 2v.01M-2 7v.01M4 6v.01M1 12v.01M5-12v.01M5 11v.01" />
 				</g>
 			{/if}
 
@@ -263,6 +286,60 @@
 	.t24 .grano,
 	.t16 .grano {
 		stroke-width: 2.6;
+	}
+	/* La pasada: 400 ms de la punta a la cabeza, con el papel por delante de lo que ya brilla. */
+	.queda {
+		transform-origin: -16px 0;
+		animation: queda 400ms linear both;
+	}
+	.se-va {
+		animation: se-va 400ms step-end both;
+	}
+	.lija {
+		animation: lija 400ms linear both;
+	}
+	.lija rect {
+		fill: #a9825a;
+		stroke: #4a3218;
+		stroke-width: 1.4;
+	}
+	.lija path {
+		fill: none;
+		stroke: #4a3218;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+	@keyframes queda {
+		to {
+			transform: scaleX(0);
+		}
+	}
+	@keyframes se-va {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes lija {
+		from {
+			transform: translateX(46px);
+		}
+		90% {
+			opacity: 1;
+		}
+		to {
+			transform: translateX(-16px);
+			opacity: 0;
+		}
+	}
+	/* Con menos movimiento, el óxido se funde y ya está. */
+	:global(:root:not([data-movimiento='completo'])) .queda {
+		animation: none;
+	}
+	:global(:root:not([data-movimiento='completo'])) .se-va {
+		animation: se-va 120ms linear both;
+	}
+	:global(:root:not([data-movimiento='completo'])) .lija {
+		display: none;
 	}
 	.estrella circle {
 		fill: var(--tinta-esfera);

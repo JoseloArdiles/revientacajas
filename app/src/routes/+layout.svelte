@@ -13,7 +13,7 @@
 	import { paneles } from '#lib/interfaz/paneles.svelte.ts';
 	import SubtitulosDeSonido from '#lib/interfaz/SubtitulosDeSonido.svelte';
 	import Telegramas from '#lib/interfaz/Telegramas.svelte';
-	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
+	import { esEscritorio, interceptarEnlacesExternos } from '#lib/plataforma.ts';
 	import { iniciarSinConexion } from '#lib/sin-conexion.ts';
 
 	let { children }: { children: Snippet } = $props();
@@ -28,6 +28,11 @@
 	// En el escritorio, los enlaces externos se abren en el navegador del sistema y nunca dentro
 	// de la ventana del juego (plan 6.10.3, spike S9). En la web no hace nada.
 	onMount(() => interceptarEnlacesExternos());
+
+	// En el escritorio, Ctrl con la rueda, + o - agranda la ventana entera (plan 3.12.9). En la web lo hace el navegador.
+	onMount(() => {
+		if (esEscritorio()) import('#lib/zoom.svelte.ts').then((m) => m.seguirElZoom(), console.error);
+	});
 
 	// El service worker solo en las compilaciones web con la bandera (spike S7); sin ella, se
 	// retira el que hubiera. Nunca en el escritorio ni en `npm run dev`.

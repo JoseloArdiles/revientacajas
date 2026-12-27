@@ -52,7 +52,10 @@
 	//   Escribano ilumina (las marcas `---` de rustc).
 	// - Con `seleccion`, cada línea es un botón de opción (o una casilla): se responde tocando el código.
 	//   `marcas` pone un icono en el margen: dónde está el error, cuál era la línea buena...
+	// - Quien la enseña puede ponerle un tope de alto (`--tope-codigo`): si no cabe entera, se desplaza por
+	//   dentro y, debajo, dice cuántas líneas quedan más abajo.
 	import './codigo.css';
+	import { untrack } from 'svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { NombreIcono } from '#lib/interfaz/iconos.ts';
 	import { ponerNombres, prepararCodigo, type LineaLeible, type Nombre, type TrozoConNombre } from './leible.ts';
@@ -75,6 +78,10 @@
 		/** Las líneas se pueden tocar. */
 		seleccion?: { varias: boolean; elegidas: number[]; alElegir: (lineas: number[]) => void };
 		cintas?: readonly CintaDeTiempo[];
+		/** La línea de la que habla lo que se está leyendo al lado: una nota del mensaje de `rustc`. */
+		senalada?: number;
+		/** Lo que se lleva el botón «Copiar código». Sin ello, no hay botón. */
+		copia?: () => string;
 		/** Las variables del código que están en el dibujo de al lado, y los casilleros que se señalan ahora. */
 		enlace?: { nombres: readonly Nombre[]; senalados: readonly string[]; alSenalar: (cuales: string[]) => void };
 	}
@@ -97,21 +104,29 @@
 		marcas,
 		seleccion,
 		cintas = [],
+		senalada,
+		copia,
 		enlace
 	}: Props = $props();
 
 	const grupo = $props.id();
 	let region = $state<HTMLElement>();
 	let lista = $state<HTMLElement>();
-	/** Hay líneas que no caben: se desplaza de lado, y con el teclado eso pide poder recibir el foco. */
+	/** Hay algo que no cabe: se desplaza, y con el teclado eso pide poder recibir el foco. */
 	let desborda = $state(false);
+	/** Tiene un tope de alto y no cabe entera, y las líneas que quedan por debajo de lo que se ve. */
+	let masAlta = $state(false);
+	let porDebajo = $state(0);
+	let dicho = $state('');
 
 	$effect(() => {
 		if (!region || !lista) return;
 		const caja = region;
 		const medir = () => {
 			ajustarHuecos(caja);
-			desborda = caja.scrollWidth > caja.clientWidth;
+			masAlta = caja.scrollHeight > caja.clientHeight + 1;
+			desborda = masAlta || caja.scrollWidth > caja.clientWidth;
+			contarLasDeAbajo();
 		};
 		// Cambia con el ancho de la ventana y también al llegar la fuente del código.
 		const vigia = new ResizeObserver(medir);
@@ -126,29 +141,122 @@
 		if (region) ajustarHuecos(region);
 	});
 
+	/** Una línea cuenta como vista si se ve más de la mitad. */
+	function contarLasDeAbajo() {
+		if (!region || !lista) return;
+		const fondo = region.getBoundingClientRect().top + region.clientTop + region.clientHeight;
+		porDebajo = [...lista.children].filter((li) => {
+			const { top, height } = li.getBoundingClientRect();
+			return top + height / 2 > fondo;
+		}).length;
+	}
+
+	const lineaDe = (cual: number) => lista?.children[cual - 1] as HTMLElement | undefined;
+
+	/** Si está fuera de lo que se ve, la ventanilla se desplaza por dentro hasta dejarla en medio. */
+	function asomar(cual: number) {
+		const linea = lineaDe(cual);
+		if (!region || !linea) return;
+		const { top, bottom } = region.getBoundingClientRect();
+		const suya = linea.getBoundingClientRect();
+		if (suya.top >= top && suya.bottom <= bottom) return;
+		region.scrollTop += (suya.top + suya.bottom - top - bottom) / 2;
+	}
+
+	// Lo que hay que mirar está a la vista: la línea que marca el resultado o una pista y, al empezar, el primer hueco.
+	const primeraMarca = $derived(marcas?.length ? Math.min(...marcas.map((m) => m.linea)) : undefined);
+	$effect(() => {
+		if (!masAlta) return;
+		const hueco = untrack(() => preparado.lineas.find((l) => l.trozos.some((t) => t.tipo === 'hueco')));
+		const cual = primeraMarca ?? hueco?.numero;
+		if (cual) asomar(cual);
+	});
+
+	/** Lleva el foco a la ventanilla: «Saltar al código». */
+	export function enfocar() {
+		if (!region) return;
+		if (!desborda) region.tabIndex = -1;
+		region.focus();
+	}
+
+	/** Lleva la ventanilla y el foco a esa línea. */
+	export function irA(cual: number) {
+		const linea = lineaDe(cual);
+		if (!linea) return;
+		asomar(cual);
+		linea.tabIndex = -1;
+		linea.focus({ preventScroll: true });
+		linea.scrollIntoView({ block: 'nearest' });
+	}
+
+	async function copiar() {
+		try {
+			await navigator.clipboard.writeText(copia?.() ?? '');
+			dicho = 'Copiado.';
+		} catch {
+			dicho = 'No se ha podido copiar. Puedes seleccionarlo y copiarlo a mano.';
+		}
+	}
+
 	/**
 	 * En una pantalla estrecha, una ficha larga no cabe ni en un renglón para ella sola: empieza donde empieza el código, sin
 	 * sangría, y su letra encoge lo justo para que se lea entera. Donde se escribe, nunca por debajo de 16 px: un iPhone
 	 * ampliaría la página al tocarlo.
 	 */
 	function ajustarHuecos(caja: HTMLElement) {
-		const minimo = huecos.conFichas || huecos.resueltos ? 0.6 : 0.89;
+		const minimo = huecos.conFichas || huecos.resueltos ? 0.5 : 0.89;
 		for (const hueco of caja.querySelectorAll<HTMLInputElement>('.hueco')) {
-			hueco.style.fontSize = hueco.style.marginLeft = '';
+			const { style } = hueco;
+			style.fontSize = style.marginLeft = style.maxWidth = '';
 			const linea = hueco.closest('li');
 			if (!seParten() || !linea?.firstElementChild) continue;
 			const borde = linea.getBoundingClientRect().right - parseFloat(getComputedStyle(linea).paddingRight) - 2;
 			const { left, top, width, height } = hueco.getBoundingClientRect();
-			if (left + width <= borde) continue;
-			const encoger = (desde: number) => (hueco.style.fontSize = `${Math.min(1, Math.max(minimo, (borde - desde) / width)) * 100}%`);
+			const entera = esLaLineaEntera(hueco, linea);
+			// Ya probado, detrás lleva si estaba bien: va en su renglón, si no hay que encoger demasiado para eso.
+			const veredicto = entera && hueco.nextElementSibling;
+			const detras =
+				veredicto && veredicto.matches('.veredicto')
+					? veredicto.getBoundingClientRect().width + parseFloat(getComputedStyle(veredicto).marginLeft)
+					: 0;
+			if (left + width + detras <= borde) continue;
+			// Lo que ocupa lo que lleva puesto: el hueco suele ser más ancho, para que no cambie con cada ficha.
+			const lleno = (width * (hueco.value.length + 1)) / parseFloat(style.width);
+			const encoger = (desde: number) => {
+				const conVeredicto = borde - detras - desde;
+				const sitio = conVeredicto < minimo * lleno ? borde - desde : conVeredicto;
+				const escala = Math.max(minimo, sitio / lleno);
+				if (escala < 1) style.fontSize = `${escala * 100}%`;
+				if (sitio >= escala * lleno) style.maxWidth = `${sitio}px`;
+			};
+			if (entera) {
+				// Solo lleva delante la sangría: va en su mismo renglón, y la conserva si casi cabe.
+				style.maxWidth = '0';
+				const suyo = hueco.getBoundingClientRect().left;
+				style.maxWidth = '';
+				const casi = (borde - suyo) / width >= Math.max(minimo, 0.8);
+				const desde = casi ? suyo : (linea.querySelector('.sangria')?.getBoundingClientRect().left ?? suyo);
+				style.marginLeft = `${desde - suyo}px`;
+				encoger(desde);
+				continue;
+			}
 			const inicio = linea.firstElementChild.getBoundingClientRect().left;
-			hueco.style.marginLeft = `${Math.min(0, inicio - left)}px`;
+			style.marginLeft = `${Math.min(0, inicio - left)}px`;
 			encoger(Math.min(inicio, left));
 			// Con dos letras delante, ahora cabría en el renglón de arriba, encima de ellas.
 			if (hueco.getBoundingClientRect().top > top - height / 2) continue;
-			hueco.style.marginLeft = '';
+			style.marginLeft = '';
 			encoger(left);
 		}
+	}
+
+	/** En esa línea no hay nada antes que el hueco, salvo espacios. */
+	function esLaLineaEntera(hueco: HTMLInputElement, linea: HTMLElement): boolean {
+		if (linea.querySelector('.hueco') !== hueco) return false;
+		const delante = document.createRange();
+		delante.setStart(linea, 0);
+		delante.setEndBefore(hueco);
+		return !delante.toString().trim();
 	}
 
 	const preparado = $derived(prepararCodigo(codigo));
@@ -198,6 +306,7 @@
 	bind:this={region}
 	class={['codigo-leible', { 'con-margen': marcas || seleccion, 'con-cintas': cintas.length > 0, 'con-flecha': lineaActual, partida: seParten() }]}
 	style:--cintas={cintas.length || undefined}
+	onscroll={masAlta ? contarLasDeAbajo : undefined}
 	role="region"
 	aria-label={`${etiqueta}, ${totalLineas} ${totalLineas === 1 ? 'línea' : 'líneas'}`}
 	tabindex={desborda ? 0 : undefined}
@@ -216,6 +325,7 @@
 					actual && 'actual',
 					relacionada && 'relacionada',
 					elegida && 'elegida',
+					senalada === linea.numero && 'senalada',
 					marca && `marcada ${marca.clase}`
 				]}
 				aria-current={actual ? 'step' : undefined}
@@ -290,6 +400,22 @@
 		{/each}
 	</ol>
 </div>
+{#if masAlta || copia}
+	<div class="pie">
+		<!-- El lector de pantalla ya dice cuántas líneas hay y las lee todas. -->
+		{#if porDebajo > 0}
+			<span class="mas" aria-hidden="true">
+				Hay {porDebajo} {porDebajo === 1 ? 'línea' : 'líneas'} más abajo ▾
+			</span>
+		{/if}
+		{#if copia}
+			<span role="status">{dicho}</span>
+			<button type="button" class="boton boton--texto" onclick={() => void copiar()}>
+				<Icono nombre="copiar" tam={18} />Copiar código
+			</button>
+		{/if}
+	</div>
+{/if}
 
 <style>
 	.codigo-leible {
@@ -302,7 +428,8 @@
 		border: 1px solid var(--borde);
 		border-radius: 8px;
 		padding: 0.5rem 0;
-		overflow-x: auto;
+		overflow: auto;
+		max-height: var(--tope-codigo, none);
 		font-family: var(--fuente-codigo);
 		font-size: calc(1.125rem * var(--escala-codigo, 1)); /* el rem ya crece con el tamaño del texto (S8) */
 		line-height: 1.56;
@@ -408,6 +535,36 @@
 			font-size: 0.55em;
 			line-height: 2.8;
 		}
+	}
+	/* La línea de la que habla una nota del mensaje: un cerco, para que no se confunda con la del paso ni con las marcas. */
+	/* La que lleva el foco es a la que se ha ido desde el mensaje de `rustc`: con el ratón, el navegador no pone cerco. */
+	li:is(.senalada, :focus) {
+		background: var(--linea-actual);
+		box-shadow:
+			inset 4px 0 0 var(--laton),
+			inset 0 0 0 1px var(--laton);
+	}
+	li:focus-visible {
+		outline: var(--foco-anillo);
+		outline-offset: -3px;
+	}
+	.pie {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0 var(--esp-3);
+		color: var(--texto-tenue);
+		font-size: 1rem;
+	}
+	.pie button {
+		gap: var(--esp-1);
+		font-size: 1rem;
+	}
+	.mas {
+		margin-right: auto;
+		color: var(--laton);
+		font-weight: 600;
 	}
 	li.relacionada {
 		box-shadow: inset 3px 0 0 var(--laton);

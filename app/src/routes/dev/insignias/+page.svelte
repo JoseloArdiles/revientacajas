@@ -50,6 +50,7 @@
 		solo_escritorio: false,
 		texto: null,
 		conseguida: null,
+		lugar: null,
 		progreso: null
 	});
 	const pesa = (id: string) => EMBLEMAS[id]?.length ?? 0;

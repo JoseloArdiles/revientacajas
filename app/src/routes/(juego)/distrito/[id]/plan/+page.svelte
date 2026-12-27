@@ -7,6 +7,7 @@
 	import { page } from '$app/state';
 	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import { planEnElDiario } from '#lib/diario/pantallas.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { leido } from '#lib/estado/lecturas.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
@@ -15,7 +16,10 @@
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import Bloque from '#lib/plan/Bloque.svelte';
+	import { fueraDelJuego } from '#lib/resumen/fuera.ts';
 	import { rutaDelPlan, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
+	import { bloquesQueTocan } from '#lib/texto/facil.ts';
+	import Decorado from './Decorado.svelte';
 
 	let { data }: { data: { parada: Parada } } = $props();
 
@@ -35,9 +39,12 @@
 	const cual = $derived(
 		Math.min(Math.max(1, Number(page.url.searchParams.get('pagina')) || 1), Math.max(1, total))
 	);
+	const enElDiario = planEnElDiario(() => ({ parada: data.parada, plan, pagina: cual }));
 	const pantalla = $derived(plan?.pantallas[cual - 1]);
 	const sinChuleta = $derived(plan?.sin_chuleta[cual - 1 - plan.pantallas.length]);
 	const ultima = $derived(cual === total);
+	/** Las preguntas y las láminas ponen dos cosas a la vez, una al lado de otra. */
+	const ancha = $derived(!!sinChuleta || !!pantalla?.bloques.some((b) => ['Pregunta', 'Lamina'].includes(b.tipo)));
 
 	/** La caja con la que se sigue: la que hay a medias o la primera que se pueda abrir. */
 	const caja = $derived(
@@ -54,7 +61,12 @@
 		return `Empezar la ${primera?.id === caja.id ? 'primera' : 'siguiente'} ${cosa}`;
 	});
 	const adonde = $derived(caja ? rutaDeRueda(caja) : rutaDeParada(data.parada));
-	const orden = $derived(plan?.etapa && `cargo run --example ${plan.etapa}`);
+	/** En las paradas 14 y 15, lo que se lanza son las pruebas de la etapa. */
+	const orden = $derived(
+		plan?.etapa &&
+			(fueraDelJuego(data.parada)?.etapas.find((e) => e.nombre === plan.etapa)?.orden ??
+				`cargo run --example ${plan.etapa}`)
+	);
 	const libro = $derived(juego.indice?.libro.filter((s) => plan?.libro.includes(s.id)) ?? []);
 
 	async function ir(pagina: number) {
@@ -80,6 +92,7 @@
 	}
 
 	function contestada(reto: string, bien: boolean) {
+		enElDiario.contestada(reto, bien);
 		if (!bien || !plan || acertadas.has(reto)) return;
 		acertadas = new Set([...acertadas, reto]);
 		if (!plan.sin_chuleta.every((r) => acertadas.has(r))) return;
@@ -128,11 +141,14 @@
 			{#snippet botones()}<a class="boton boton--principal" href={adonde}>Seguir</a>{/snippet}
 		</Problema>
 	{:else}
+		<Decorado parada={data.parada} ancho={ancha} />
 		{#key cual}
-			<div class="pagina" class:ancha={sinChuleta || pantalla?.bloques.some((b) => ['Pregunta', 'Lamina'].includes(b.tipo))}>
+			<div class={['pagina', { ancha }]}>
 				<h2 bind:this={titulo} tabindex="-1">{pantalla?.titulo ?? 'Sin chuleta'}</h2>
 				{#if pantalla}
-					{#each pantalla.bloques as bloque, i (i)}<Bloque {bloque} />{/each}
+					{#each bloquesQueTocan(pantalla.bloques) as { bloque, puesto } (puesto)}
+						<Bloque {bloque} alContestar={enElDiario.contestada} />
+					{/each}
 				{:else if sinChuleta}
 					<p>Lo de antes ya no está delante, a propósito. Si no te sale, no pasa nada: se explica.</p>
 					<Pregunta id={sinChuleta} alContestar={(bien) => contestada(sinChuleta, bien)} />
@@ -178,7 +194,7 @@
 				<button class="boton boton--principal" onclick={() => void ir(cual + 1)}>
 					Siguiente<Icono nombre="adelante" />
 				</button>
-				<a class="saltar-plan" href={adonde}>Saltar el plan</a>
+				<a class="saltar-plan" href={adonde} onclick={enElDiario.saltar}>Saltar el plan</a>
 			{/if}
 		</nav>
 	{/if}
@@ -204,7 +220,6 @@
 		max-width: 50rem;
 		margin-inline: auto;
 	}
-	/* Las preguntas y las láminas ponen dos cosas a la vez, una al lado de otra. */
 	.ancha {
 		max-width: none;
 	}

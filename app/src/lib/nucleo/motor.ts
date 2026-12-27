@@ -33,6 +33,7 @@ export type {
 	Dictamen,
 	Ejemplo,
 	ErrorRustc,
+	ErrorVisto,
 	Escena,
 	Evento,
 	Explicacion,

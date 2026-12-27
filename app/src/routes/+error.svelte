@@ -16,7 +16,7 @@
 <svelte:head><title>{titulo}. Revientacajas</title></svelte:head>
 
 <main id="contenido">
-	<Problema solo {titulo}>
+	<Problema solo cual={noExiste ? 'P28-13' : undefined} {titulo}>
 		{#if noExiste}
 			<p>Puede que el enlace esté mal copiado.</p>
 		{:else}

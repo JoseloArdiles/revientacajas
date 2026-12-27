@@ -374,7 +374,7 @@ a.boton:not(.boton--texto) {
 	}
 }
 
-:root[data-movimiento='reducido'] .boton::before {
+:root:is([data-movimiento='reducido'], [data-pilotos='fijos']) .boton::before {
 	animation: none;
 }
 

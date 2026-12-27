@@ -4,15 +4,18 @@
 	import { untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { page } from '$app/state';
+	import { forroDe } from '#lib/coleccion/forro.svelte.ts';
+	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import AlLado from '#lib/expediente/AlLado.svelte';
+	import FileteDelEstuche from '#lib/expediente/FileteDelEstuche.svelte';
 	import Insignia from '#lib/expediente/Insignia.svelte';
 	import * as insignias from '#lib/expediente/insignias.ts';
 	import { fecha } from '#lib/expediente/llaves.ts';
 	import Marco from '#lib/expediente/Marco.svelte';
 	import type { Metal, VistaInsignia } from '#lib/nucleo/motor.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
-	import { dondeSeguir } from '#lib/rutas.ts';
+	import { dondeSeguir, finalSuperado } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 
 	type Filtro = 'todas' | 'conseguidas' | 'faltan';
@@ -26,6 +29,8 @@
 	let elegida = $state(page.url.searchParams.get('ver') ?? undefined);
 
 	const vista = $derived(juego.vista);
+	/** El terciopelo que se le ha puesto en la trastienda. */
+	const forro = $derived(forroDe(puesto.terciopelo));
 	const seguir = $derived(vista && dondeSeguir(vista));
 	const todas = $derived.by(() => {
 		void juego.vista;
@@ -56,6 +61,9 @@
 		const { titulo, titulos } = juego.motor.trastienda();
 		return { puesto: titulo, ganados: titulos };
 	});
+
+	const nombreDeParada = (parada: VistaInsignia['lugar']) =>
+		juego.indice?.distritos.find((d) => d.parada === parada)?.nombre;
 
 	const seVe = (i: VistaInsignia) =>
 		filtro === 'todas' || (filtro === 'conseguidas') === (i.conseguida !== null);
@@ -117,7 +125,8 @@
 
 		<AlLado titulo={insignia && (insignia.texto?.nombre ?? 'Insignia secreta')} alCerrar={() => (elegida = undefined)}>
 			{#snippet lista()}
-				<div class="estuche">
+				<div class="estuche" style:--terciopelo={forro?.color} style:--terciopelo-hueco={forro?.hueco}>
+					<FileteDelEstuche />
 					{#each apartados as { nombre, suyas } (nombre)}
 						<section aria-label={nombre}>
 							<h2>{nombre}</h2>
@@ -151,12 +160,14 @@
 
 			{#snippet detalle()}
 				{#if insignia}
-					<div class="grande"><Insignia {insignia} tam={112} /></div>
+					<div class="grande" style:--terciopelo={forro?.color} style:--terciopelo-hueco={forro?.hueco}>
+						<Insignia {insignia} tam={112} />
+					</div>
 					<p class="metal">{insignias.metalYPapel(insignia.metal)}.</p>
 					{#if insignia.texto}
 						<p><Texto texto={insignia.texto.descripcion} /></p>
 						{#if insignia.conseguida !== null}
-							<p>Conseguida el {fecha(insignia.conseguida)}.</p>
+							<p>{insignias.dondeYCuando(nombreDeParada(insignia.lugar), fecha(insignia.conseguida))}</p>
 							{#if insignia.texto.ambiente}<p class="ambiente">«{insignia.texto.ambiente}»</p>{/if}
 						{:else if insignias.cuantoFalta(insignia)}
 							<p>{insignias.cuantoFalta(insignia)}</p>
@@ -170,7 +181,7 @@
 							{/if}
 						{/if}
 					{:else}
-						<p>Insignia secreta: sigue jugando.</p>
+						<p>{insignias.loDeUnaSecreta(insignia.id, !!vista && finalSuperado(vista))}</p>
 					{/if}
 				{/if}
 			{/snippet}

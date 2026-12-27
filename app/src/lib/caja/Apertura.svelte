@@ -38,8 +38,9 @@
 	//   z4  la luz que sale de dentro: un degradado radial en modo «screen»
 	//   z5  el sello del Escribano
 	//
-	// De la hucha y de la caja del distrito no hay render: en su lugar va `CajaDibujada`, que trae la puerta con
-	// su dial. Debajo de la caja está la cartela: las ruedas con su cerca, lo que abrió cada pestillo y el botín.
+	// De la caja del distrito no hay render: en su lugar va `CajaDibujada`, que trae la puerta con su dial. También se
+	// ve esa si no se pueden traer los fotogramas de las demás. Debajo de la caja está la cartela: las ruedas con su
+	// cerca, lo que abrió cada pestillo y el botín.
 	//
 	// La cámara del Banco Central es la puerta redonda de la portada. En su cartela están los quince pestillos con lo
 	// que llevan grabado, y cada placa se vuelve de latón cuando se retira el suyo.
@@ -57,6 +58,7 @@
 	import Sello from '#lib/interfaz/Sello.svelte';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
 	import * as textos from '#lib/textos.ts';
+	import { esmaltar } from './anillo.ts';
 	import {
 		cargarManifiesto,
 		COMPASES,
@@ -66,6 +68,7 @@
 		partituraDe,
 		pintar,
 		preparar,
+		RENDERS,
 		reproducir,
 		saltaCon,
 		seguirPartitura,
@@ -98,7 +101,6 @@
 		formato?: Formato | 'auto';
 		/** Enseña el fotograma 01 (con el dial 3D) en lugar de la capa y el dial SVG, para compararlos. */
 		compararDial?: boolean;
-		base?: string;
 		/**
 		 * La manda otra pantalla: no enseña botones ni dice nada, y se abre al ponerla a `true`. Quien la
 		 * usa se ocupa de «Girar la manivela», de «Saltar la animación» y del anuncio.
@@ -120,13 +122,11 @@
 		escala = 'auto',
 		formato = 'auto',
 		compararDial = false,
-		base = '/arte/caja-fuerte',
 		abriendo,
 		alPreparar,
 		alReproducir
 	}: Props = $props();
 
-	const FRONTAL = 'comun_caja-fuerte-frontal';
 	/** Los grados que se abre la puerta dibujada: 105, como en el render; en la corta queda entreabierta. */
 	const GRADOS: Record<Version, number> = { completa: 105, corta: 38 };
 
@@ -141,6 +141,7 @@
 	let manifiesto = $state<Manifiesto | null>(null);
 	let mapas: ImageBitmap[] = [];
 	let lienzo = $state<HTMLCanvasElement>();
+	let capaDelDial = $state<HTMLElement>();
 	let botonSaltar = $state<HTMLButtonElement>();
 	let botonGirar = $state<HTMLButtonElement>();
 	let botonCerrar = $state<HTMLButtonElement>();
@@ -151,22 +152,33 @@
 	let saltarAhora: (() => void) | null = null;
 
 	const mandada = $derived(abriendo !== undefined);
+	const render = $derived(RENDERS[tipo]);
 	/** Si no se han podido traer los fotogramas, en el juego se abre la dibujada: nadie se queda sin apertura. */
-	const vista = $derived<TipoDeCaja>(mandada && carga === 'error' ? 'distrito' : tipo);
-	const conRender = $derived(vista === 'caja-fuerte');
+	const conRender = $derived(render !== undefined && !(mandada && carga === 'error'));
+	/** De la caja fuerte no hay dibujo: en su lugar va el de la caja del distrito, que es el que se le parece. */
+	const vista = $derived<TipoDeCaja>(!conRender && tipo === 'caja-fuerte' ? 'distrito' : tipo);
 	const estado = $derived(marcha !== 'quieta' ? marcha : conRender ? carga : 'lista');
-	const partitura = $derived(partituraDe(vista, version));
+	const partitura = $derived(partituraDe(tipo, version));
 	/** ¿Ha entrado ya este compás? En la versión corta no están todos. */
 	const ha = (compas: Compas) =>
 		partitura.entra[compas] !== undefined && vaPor >= COMPASES.indexOf(compas);
 
 	const escalaUsada = $derived<Escala>(escala === 'auto' ? elegirEscala() : escala);
-	const frontal = $derived(manifiesto?.recursos[FRONTAL]);
+	const frontal = $derived(render && manifiesto?.recursos[render.frontal]);
 	const apertura = $derived(manifiesto?.recursos[partitura.secuencia]);
+	/** El ancho y el alto de lo que se ve: el render mide lo mismo que el dibujo de su caja. */
 	const tam = $derived.by<readonly [number, number]>(() => {
 		if (vista === 'camara') return [600, 600];
-		if (vista !== 'caja-fuerte') return [MEDIDAS[vista].ancho, MEDIDAS[vista].alto];
-		return apertura?.[escalaUsada === '2x' ? 'tam_2x' : 'tam_1x'] ?? [480, 600];
+		if (vista === 'caja-fuerte') return [480, 600];
+		return [MEDIDAS[vista].ancho, MEDIDAS[vista].alto];
+	});
+	/** Lo que mide el lienzo por dentro y, en tantos por ciento de la caja, dónde va: los fotogramas pueden ser un trozo. */
+	const enElLienzo = $derived.by(() => {
+		const [ancho, alto] = apertura?.[escalaUsada === '2x' ? 'tam_2x' : 'tam_1x'] ?? tam;
+		const [w, h] = apertura?.anclajes_base ?? [960, 1200];
+		const [x0, y0, x1, y1] = apertura?.recorte ?? [0, 0, w, h];
+		const donde = [x0 / w, y0 / h, (x1 - x0) / w, (y1 - y0) / h].map((parte) => `${parte * 100}%`);
+		return { ancho, alto, donde: `left:${donde[0]};top:${donde[1]};width:${donde[2]};height:${donde[3]}` };
 	});
 
 	// Dónde va el dial: el anclaje está en píxeles de la imagen a 2x. El radio del anillo fijo del
@@ -185,10 +197,22 @@
 
 	/** La junta entre la puerta y el marco, por donde asoman los pestillos. En tantos por ciento de la caja. */
 	const junta = $derived.by(() => {
-		// En el render, medido sobre los fotogramas: a la altura de los tres agujeros del canto.
-		if (vista === 'caja-fuerte') return { x: 85, ancho: 4, alto: 4.2, alturas: [25.6, 45, 64] };
 		// Los de la cámara van en su puerta.
 		if (vista === 'camara') return undefined;
+		if (conRender) {
+			const { junta: hueco, ...los } = frontal?.anclajes ?? {};
+			const [w, h] = frontal?.anclajes_base ?? [960, 1200];
+			// En la caja fuerte, medido sobre los fotogramas: a la altura de los tres agujeros del canto.
+			if (!hueco?.r) return { x: 85, ancho: 4, alto: 4.2, alturas: [25.6, 45, 64] };
+			const pestillos = [los.pestillo_1, los.pestillo_2, los.pestillo_3];
+			return {
+				x: ((hueco.x - hueco.r) / w) * 100,
+				ancho: ((hueco.r * 2) / w) * 100,
+				alto: (((pestillos[0]?.r ?? 0) * 2) / h) * 100,
+				alturas: pestillos.map((p) => ((p?.y ?? 0) / h) * 100)
+			};
+		}
+		if (vista === 'caja-fuerte') return undefined;
 		const { ancho, alto, hueco, puerta } = MEDIDAS[vista];
 		const [x, y, w, h] = hueco;
 		return {
@@ -199,26 +223,40 @@
 		};
 	});
 
+	/** La sombra en el suelo, por debajo de las patas. En la caja fuerte, medida sobre su capa. */
+	const suelo = $derived.by(() => {
+		const { x, y, r = 0 } = frontal?.anclajes?.suelo ?? { x: 527, y: 1093, r: 347 };
+		const [w, h] = frontal?.anclajes_base ?? [960, 1200];
+		return `left:${((x - r * 1.2) / w) * 100}%;top:${(y / h) * 100}%;width:${((r * 2.4) / w) * 100}%`;
+	});
+
 	const monedas = new Tween(0, { easing: cubicOut });
 
-	function archivo(recurso: string, m: Modo, e: Escala, f: Formato) {
-		const a = manifiesto?.recursos[recurso]?.modos[m][e][f].archivos[0];
-		return a ? `${base}/${a}` : '';
+	/** La capa frontal de un modo. */
+	function capa(m: Modo, e: Escala, f: Formato) {
+		const a = frontal?.modos[m][e][f].archivos[0];
+		return a && render ? `${render.base}/${a}` : '';
 	}
 
-	// 1. El manifiesto (otra vez solo si cambia la carpeta). Las cajas dibujadas no necesitan nada.
+	// 1. El manifiesto (otra vez solo si cambia la caja). Las dibujadas no necesitan nada.
 	const control = new AbortController();
 	$effect(() => {
-		if (tipo !== 'caja-fuerte') return;
+		const base = render?.base;
+		manifiesto = null;
+		if (!base) return;
+		let vale = true;
 		cargarManifiesto(base, control.signal).then(
-			(m) => (manifiesto = m),
+			(m) => {
+				if (vale) manifiesto = m;
+			},
 			(e) => {
-				if (!control.signal.aborted) {
+				if (vale && !control.signal.aborted) {
 					error = String(e);
 					carga = 'error';
 				}
 			}
 		);
+		return () => (vale = false);
 	});
 	onDestroy(() => {
 		control.abort();
@@ -246,7 +284,7 @@
 	async function prepararTodo() {
 		const mia = ++vez;
 		cerrada();
-		if (tipo !== 'caja-fuerte') return;
+		if (!render) return;
 		carga = 'cargando';
 		const recurso = apertura;
 		if (!recurso) {
@@ -258,13 +296,13 @@
 			return;
 		}
 		try {
-			const cuantos = partitura.fotogramas;
-			const p = await preparar(base, recurso, modo, escalaUsada, formato, cuantos, control.signal);
+			const p = await preparar(render.base, recurso, modo, escalaUsada, formato, undefined, control.signal);
 			if (mia !== vez) return liberar(p.mapas);
 			mapas = p.mapas;
 			// Calentar el lienzo: el primer dibujo crea el contexto y sube la imagen a la tarjeta
 			// gráfica. Sin esto, Chromium se quedaba más de un segundo parado en el primer fotograma.
 			if (lienzo && mapas[0]) pintar(lienzo, mapas[0]);
+			conSuEsmalte(0);
 			carga = 'lista';
 			// Han llegado tarde, con la puerta ya abriéndose: se ve al menos cómo queda.
 			if (ha('puerta')) abiertaSinMas(true);
@@ -292,7 +330,10 @@
 	// Comparar el dial: el fotograma 01 encima, o la capa y el SVG.
 	$effect(() => {
 		if (estado !== 'lista' || !conRender) return;
-		if (compararDial && lienzo && mapas[0]) pintar(lienzo, mapas[0]);
+		if (compararDial && lienzo && mapas[0]) {
+			pintar(lienzo, mapas[0]);
+			conSuEsmalte(0);
+		}
 		lienzoVisible = compararDial;
 	});
 
@@ -303,7 +344,7 @@
 	/** En reposo, la capa frontal del otro modo, para que el cambio de modo no espere (5.9). */
 	function precargarOtroModo() {
 		const otro: Modo = modo === 'noche' ? 'dia' : 'noche';
-		const url = archivo(FRONTAL, otro, escalaUsada, 'avif');
+		const url = capa(otro, escalaUsada, 'avif');
 		if (!url) return;
 		const ric = (globalThis as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
 		const tarea = () => void fetch(url, { priority: 'low' } as RequestInit).catch(() => {});
@@ -312,6 +353,12 @@
 	}
 
 	// 3. «Girar la manivela».
+
+	/** Encima de un fotograma, el anillo del dial con el esmalte que se lleva puesto: en el render es de latón. */
+	function conSuEsmalte(fotograma: number) {
+		const anillo = capaDelDial?.querySelector('#dial-anillo-fijo circle + circle');
+		if (lienzo && apertura && anillo) esmaltar(lienzo, apertura, fotograma, getComputedStyle(anillo).stroke);
+	}
 
 	/** Pinta la puerta como queda al final, si es de las de fotogramas. */
 	function abiertaSinMas(conFundido: boolean) {
@@ -352,7 +399,7 @@
 			if (compas === 'puerta' && conRender && lienzo && mapas.length > 0) {
 				// El fotograma 01 trae el dial 3D en la misma posición que el SVG: se cambian sin que se note.
 				lienzoVisible = true;
-				puerta = reproducir(lienzo, mapas, partitura.fps);
+				puerta = reproducir(lienzo, mapas, partitura.fps, { alPintar: conSuEsmalte });
 			}
 			if (compas === 'botin') void monedas.set(botin?.monedas ?? 0, { duration: 420 });
 		});
@@ -416,7 +463,7 @@
 
 {#snippet elDial()}
 	<div
-		class={['dibujo-del-dial', { gira: ha('dial') && !deGolpe, esmaltado: !conRender }]}
+		class={['dibujo-del-dial', { gira: ha('dial') && !deGolpe, esmaltado: !conRender || apertura?.grados }]}
 		style:--esmalte-del-dial={esmalteDe(puesto.esmalte).color}
 	>
 		<!-- El SVG sale de arte/scripts/generar_svg.py: archivo propio, sin datos del jugador. -->
@@ -426,7 +473,7 @@
 {/snippet}
 
 <div
-	class={['apertura', `modo-${modo}`, version, vista, { 'de-golpe': deGolpe, crece: marcha !== 'quieta' }]}
+	class={['apertura', `modo-${modo}`, version, vista, { dibujada: !conRender, 'de-golpe': deGolpe }]}
 	style:--dura-el-dial="{partitura.entra.cerca}ms"
 >
 	{#if version === 'completa'}
@@ -440,7 +487,8 @@
 		aria-label="{NOMBRES_DE_CAJA[vista]}{vista === 'camara' ? '' : ' de Ferrán y Cía.'}, {estado === 'abierta' ? 'abierta' : 'cerrada'}"
 		data-estado={estado}
 		style:--proporcion={tam[0] / tam[1]}
-		style:--rendija="{vista === 'hucha' ? '68% 53%' : '76% 45%'}"
+		style:--rendija={vista === 'hucha' ? '68% 53%' : '76% 45%'}
+		style:--dentro-esta={vista === 'hucha' ? '55% 55%' : '55% 42%'}
 	>
 		{#if vista === 'camara'}
 			<div class={{ fundida: fundiendo && ha('puerta') }}>
@@ -457,7 +505,7 @@
 							}}
 				/>
 			</div>
-		{:else if vista !== 'caja-fuerte'}
+		{:else if !conRender && vista !== 'caja-fuerte'}
 			<CajaDibujada
 				tipo={vista}
 				grados={ha('puerta') ? GRADOS[version] : 0}
@@ -468,15 +516,13 @@
 			/>
 		{:else}
 			{#if frontal}
+				<div class="suelo" style={suelo}></div>
 				<picture>
-					<source
-						type="image/avif"
-						srcset="{archivo(FRONTAL, modo, '1x', 'avif')} 1x, {archivo(FRONTAL, modo, '2x', 'avif')} 2x"
-					/>
+					<source type="image/avif" srcset="{capa(modo, '1x', 'avif')} 1x, {capa(modo, '2x', 'avif')} 2x" />
 					<img
 						class="capa"
-						src={archivo(FRONTAL, modo, '1x', 'webp')}
-						srcset="{archivo(FRONTAL, modo, '1x', 'webp')} 1x, {archivo(FRONTAL, modo, '2x', 'webp')} 2x"
+						src={capa(modo, '1x', 'webp')}
+						srcset="{capa(modo, '1x', 'webp')} 1x, {capa(modo, '2x', 'webp')} 2x"
 						width={frontal.tam_1x[0]}
 						height={frontal.tam_1x[1]}
 						alt=""
@@ -485,6 +531,7 @@
 			{/if}
 			{#if dial}
 				<div
+					bind:this={capaDelDial}
 					class="dial-capa"
 					aria-hidden="true"
 					style:left="{dial.izquierda}%"
@@ -499,8 +546,9 @@
 				class="lienzo"
 				class:visible={lienzoVisible}
 				class:fundido={fundiendo}
-				width={tam[0]}
-				height={tam[1]}
+				style={enElLienzo.donde}
+				width={enElLienzo.ancho}
+				height={enElLienzo.alto}
 				aria-hidden="true"
 			></canvas>
 		{/if}
@@ -611,7 +659,15 @@
 		aspect-ratio: var(--proporcion);
 		isolation: isolate;
 	}
+	/* La sombra bajo las patas: el render no la trae, porque su fondo es transparente. */
+	.suelo {
+		position: absolute;
+		aspect-ratio: 13;
+		translate: 0 -50%;
+		background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), transparent);
+	}
 	.capa {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: auto;
@@ -656,8 +712,8 @@
 	.dibujo-del-dial :global(.dial-trazo) {
 		stroke: var(--dial-tinta);
 	}
-	/* El anillo lleva el esmalte que se ha puesto (plan 3.11.2). En la caja fuerte, no: sus fotogramas traen el dial
-	   dibujado con el suyo de latón, y al abrirse se vería cambiar de color. */
+	/* El anillo lleva el esmalte que se ha puesto (plan 3.11.2), y los fotogramas también (`anillo.ts`). Los de la caja
+	   fuerte no dicen dónde cae el dial: ahí el anillo es de latón, para que al abrirse no se vea cambiar de color. */
 	.esmaltado :global(#dial-anillo-fijo circle + circle) {
 		stroke: var(--esmalte-del-dial);
 		stroke-opacity: 1;
@@ -745,10 +801,7 @@
 	/* --- La puerta y la luz ----------------------------------------------------------------------------------- */
 	.lienzo {
 		position: absolute;
-		inset: 0;
 		z-index: 3;
-		width: 100%;
-		height: 100%;
 		visibility: hidden;
 	}
 	.lienzo.visible {
@@ -778,17 +831,17 @@
 		z-index: 4;
 		mix-blend-mode: screen;
 		background: radial-gradient(
-			ellipse 46% 40% at 55% 42%,
+			ellipse 46% 40% at var(--dentro-esta),
 			color-mix(in srgb, var(--luz-sodio) 38%, transparent),
 			transparent 70%
 		);
 	}
 	.modo-dia .luz {
 		/* De día, la luz de una ventana: más neutra. */
-		background: radial-gradient(ellipse 46% 40% at 55% 42%, rgb(255 248 228 / 0.3), transparent 70%);
+		background: radial-gradient(ellipse 46% 40% at var(--dentro-esta), rgb(255 248 228 / 0.3), transparent 70%);
 	}
 	/* En la corta, las dibujadas quedan entreabiertas: la luz solo asoma por la rendija que hay a la derecha de la puerta. */
-	.corta:not(.caja-fuerte) .luz {
+	.corta.dibujada .luz {
 		background: radial-gradient(
 			ellipse 26% 42% at var(--rendija),
 			color-mix(in srgb, var(--luz-sodio) 72%, transparent),
@@ -798,7 +851,7 @@
 		);
 	}
 	/* De día no llega más allá de la caja: sobre el fondo claro, la luz se vería como una mancha. */
-	.corta.modo-dia:not(.caja-fuerte) .luz {
+	.corta.modo-dia.dibujada .luz {
 		background: radial-gradient(
 			ellipse 15% 34% at var(--rendija),
 			color-mix(in srgb, var(--luz-sodio) 60%, transparent),

@@ -889,7 +889,7 @@ test('el Banco Central tiene su música, y la cámara, otra', async ({ page }) =
 	await expect(page.getByRole('dialog', { name: 'La cámara' })).toBeVisible();
 	await expect.poll(async () => (await buclesDe(page)).at(-1), { timeout: 15_000 }).toBe(70);
 	await saltar.click();
-	await page.getByRole('button', { name: 'Saltarla' }).click();
+	await page.getByRole('dialog', { name: '¿Saltar el final' }).getByRole('button', { name: 'Saltar la escena' }).click();
 	// Al acabar, lo de la parada.
 	const { bucles } = suenanEn('banco', [36, 64]);
 	await expect.poll(async () => (await buclesDe(page)).slice(-bucles.length), { timeout: 15_000 }).toEqual(bucles);

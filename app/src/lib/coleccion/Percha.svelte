@@ -1,15 +1,15 @@
 <script lang="ts">
 	// Un género colgado de su varilla de latón, cada cosa con su etiqueta de papel. Es un grupo de opciones de toda la
 	// vida: en el puesto del Tuerto, elegir es probar; en la trastienda, ponérselo. La etiqueta entera se pulsa, y con
-	// las flechas se pasa de una cosa a la de al lado.
+	// las flechas se pasa de una cosa a la de al lado. De lo que se puede llevar a la vez (`varias`), son casillas.
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import { numero } from '#lib/textos.ts';
-	import Esfera from './Esfera.svelte';
-	import type { SeVe } from './genero.ts';
 	import './madera.css';
-	import Panuelo from './Panuelo.svelte';
+	import Pieza from './Pieza.svelte';
+	import type { SeVe } from './secciones.ts';
 
 	export interface Colgada {
+		/** Vacío para «Ninguno». */
 		id: string;
 		nombre: string;
 		precio?: number;
@@ -24,13 +24,30 @@
 		rotulo: string;
 		que: SeVe;
 		cosas: readonly Colgada[];
-		elegida: string | undefined;
-		alElegir: (id: string) => void;
+		elegidas: readonly string[];
+		varias?: boolean;
+		/** Con casillas, también al quitar la marca. */
+		alElegir: (id: string, marcada: boolean) => void;
 	}
 
-	let { rotulo, que, cosas, elegida, alElegir }: Props = $props();
+	let { rotulo, que, cosas, elegidas, varias = false, alElegir }: Props = $props();
 
 	const nombre = $props.id();
+
+	/** Cómo se sujeta cada género: de un gancho, con sus pinzas o encima de una tabla con dos cuerdas. */
+	const COMO_CUELGA: Record<SeVe, 'gancho' | 'pinzas' | 'tabla'> = {
+		esmalte_dial: 'gancho',
+		placa: 'gancho',
+		marco: 'gancho',
+		panuelo: 'pinzas',
+		sonido_dial: 'tabla',
+		ferro: 'tabla',
+		terciopelo: 'tabla',
+		esmalte_interfaz: 'gancho',
+		portada: 'tabla',
+		anilla: 'gancho'
+	};
+	const cuelga = $derived(COMO_CUELGA[que]);
 </script>
 
 <fieldset>
@@ -40,24 +57,22 @@
 			<li>
 				<label>
 					<input
-						type="radio"
+						type={varias ? 'checkbox' : 'radio'}
 						name={nombre}
 						value={cosa.id}
-						checked={cosa.id === elegida}
-						onchange={() => alElegir(cosa.id)}
+						checked={elegidas.includes(cosa.id)}
+						onchange={(e) => alElegir(cosa.id, e.currentTarget.checked)}
 					/>
-					<span class={['pieza', que]}>
-						{#if que === 'esmalte_dial'}
-							<svg class="gancho" viewBox="0 0 20 34" aria-hidden="true" focusable="false">
+					<span class={['pieza', que, cuelga]}>
+						{#if cuelga === 'gancho'}
+							<svg class="gancho-de-laton" viewBox="0 0 20 34" aria-hidden="true" focusable="false">
 								<path d="M10 34V17M10 17C4 15 3 6 10 5S17 13 13.5 15" />
 							</svg>
-							<Esfera esmalte={cosa.id} />
-						{:else}
-							<Panuelo cual={cosa.id} />
 						{/if}
+						<span class="dibujo"><Pieza {que} cual={cosa.id} /></span>
 					</span>
 					<span class="etiqueta">
-						<span class="bola" aria-hidden="true"></span>
+						<span class={['bola', { casilla: varias }]} aria-hidden="true"></span>
 						<strong>{cosa.nombre}</strong>
 						{#if cosa.precio !== undefined}
 							<span class="precio">
@@ -148,15 +163,18 @@
 		transition: transform var(--dur-rapida) var(--curva-salida);
 		transform-origin: 50% 16px;
 	}
-	.esmalte_dial {
+	.dibujo {
+		display: block;
+	}
+	.gancho {
 		padding-top: 34px;
 	}
 	/* Las pinzas muerden la varilla. */
-	.panuelo {
+	.pinzas {
 		width: min(6.5rem, 92%);
 		padding-top: 7px;
 	}
-	.gancho {
+	.gancho-de-laton {
 		position: absolute;
 		top: 8px;
 		left: calc(50% - 10px);
@@ -167,6 +185,50 @@
 		stroke-width: 2.6;
 		stroke-linecap: round;
 		filter: drop-shadow(1px 2px 1px rgb(0 0 0 / 0.5));
+	}
+	/* Un columpio: dos cuerdas que bajan de la varilla y, abajo, la tabla. */
+	.tabla {
+		display: grid;
+		align-items: end;
+		padding: 30px 9px 19px;
+	}
+	.tabla::before {
+		content: '';
+		position: absolute;
+		inset: 12px 3px 14px;
+		border-inline: 2px solid color-mix(in oklab, var(--placa), var(--herrumbre) 45%);
+	}
+	.tabla::after {
+		content: '';
+		position: absolute;
+		right: -3px;
+		bottom: 10px;
+		left: -3px;
+		height: 9px;
+		border-radius: 2px;
+		background: var(--canto-de-madera);
+		box-shadow:
+			0 0 0 1px var(--madera-sombra),
+			0 5px 5px -1px rgb(0 0 0 / 0.5);
+	}
+	.tabla .dibujo {
+		position: relative;
+	}
+	.portada .dibujo {
+		width: 74%;
+		margin-inline: auto;
+	}
+	.placa,
+	.esmalte_interfaz {
+		width: min(7.5rem, 94%);
+	}
+	.placa {
+		display: grid;
+		align-content: center;
+		padding-block: 40px 14px;
+	}
+	.anilla {
+		width: min(5rem, 80%);
 	}
 	label:hover .pieza {
 		transform: rotate(-1.6deg);
@@ -225,6 +287,9 @@
 		color: var(--exito);
 		font-weight: 600;
 	}
+	.casilla {
+		border-radius: 4px;
+	}
 	label:has(:checked) .etiqueta {
 		box-shadow:
 			inset 0 0 0 3px var(--laton),
@@ -234,6 +299,9 @@
 	label:has(:checked) .bola {
 		background: radial-gradient(circle, var(--laton) 0 4px, transparent 4.5px);
 		box-shadow: inset 0 0 0 2px var(--laton);
+	}
+	label:has(:checked) .casilla {
+		background: conic-gradient(var(--laton) 0 0) center / 8px 8px no-repeat;
 	}
 	/* En el móvil caben tres con la letra normal, y dos cuando es grande. */
 	@media (max-width: 599px) {

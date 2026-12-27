@@ -3,15 +3,17 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Cajon, Enviada } from '../../src/lib/datos-uso/cajon.ts';
+import { DE_TODOS, DEL_ENVIO, HECHOS } from '../../src/lib/datos-uso/campos.ts';
 import { DatosDeUso } from '../../src/lib/datos-uso/compartir.ts';
 import type { Contestacion, Destino } from '../../src/lib/datos-uso/destino.ts';
 import { entender } from '../../src/lib/datos-uso/destino.ts';
 import { cortar, Envio } from '../../src/lib/datos-uso/envio.ts';
 import { borrarPendientes, olvidarHuerfanas } from '../../src/lib/datos-uso/enviado.ts';
-import { Proyeccion } from '../../src/lib/datos-uso/proyeccion.ts';
-import type { Entrada, Foto } from '../../src/lib/diario/apuntes.ts';
-import { Diario } from '../../src/lib/diario/diario.ts';
+import { LINTS, Proyeccion } from '../../src/lib/datos-uso/proyeccion.ts';
+import type { Apunte, Entrada, Foto } from '../../src/lib/diario/apuntes.ts';
+import { Diario, guardarSesiones } from '../../src/lib/diario/diario.ts';
 import { archivoDelDiario } from '../../src/lib/diario/exportar.ts';
+import { RetoDelTaller } from '../../src/lib/diario/mirado.ts';
 import type { Hecho, HechoEnSesion, Lote } from '../../src/lib/nucleo/generado/hechos.d.ts';
 import {
 	initSync,
@@ -20,6 +22,7 @@ import {
 	type Respuesta,
 	type VistaReto
 } from '../../src/lib/nucleo/generado/nucleo.js';
+import type { InformeReto } from '../../src/lib/nucleo/generado/taller.d.ts';
 import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
 
 const MINUTO = 60_000;
@@ -292,6 +295,56 @@ test('cada rueda se cuenta una vez, con lo que se hizo en ella', () => {
 	]);
 });
 
+type LaminaApuntada = Extract<Apunte, { que: 'lamina' }>;
+const lamina = (guion: string, origen: LaminaApuntada['origen'], de_la_llave?: boolean): LaminaApuntada => ({
+	que: 'lamina',
+	guion,
+	origen,
+	pasos_vistos: 2,
+	pasos_total: 9,
+	hasta_el_final: false,
+	tiempo_ms: 8000,
+	...(de_la_llave !== undefined && { de_la_llave })
+});
+
+// Con esto se mide si ver la lámina ayuda (plan 6.11.6): solo cuenta la que explica lo que se está preguntando.
+test('«lámina antes» es cierto si se vio la del reto o la de su llave con la rueda delante', () => {
+	const SUYA = 'G05-mover-string';
+	/** Qué dice de la primera rueda y de la segunda si en la primera se mira eso. */
+	const antes = (que: { alLlegar?: LaminaApuntada; delante?: LaminaApuntada }) => {
+		const jugada = new Jugada();
+		if (que.alLlegar) jugada.diario.apuntar(que.alLlegar);
+		jugada.empezar(HUCHA);
+		if (que.delante) jugada.diario.apuntar(que.delante);
+		jugada.abrir();
+		// Los retos de ejemplo no tienen lámina: se les pone una, como a los de verdad.
+		const entradas = structuredClone(jugada.diario.sesion.entradas);
+		for (const e of entradas) {
+			if (e.que !== 'accion') continue;
+			for (const evento of e.eventos) if (evento.tipo === 'ExplicacionLista') evento.guion = SUYA;
+		}
+		return deTipo(proyectar(entradas), 'rueda').map((r) => r.lamina_antes);
+	};
+	expect(antes({})).toEqual([false, false]);
+	expect(antes({ delante: lamina(SUYA, 'reto') })).toEqual([true, false]);
+	expect(antes({ delante: lamina(SUYA, 'rayos_x') })).toEqual([true, false]);
+	// En el Cuaderno se puede abrir cualquiera: la del reto, la de su llave o una que no tiene que ver.
+	expect(antes({ delante: lamina(SUYA, 'cuaderno', false) })).toEqual([true, false]);
+	expect(antes({ delante: lamina('G05-la-de-la-llave', 'cuaderno', true) })).toEqual([true, false]);
+	expect(antes({ delante: lamina('G05-otra', 'cuaderno', false) })).toEqual([false, false]);
+	// La del plan se ve antes de llegar a la caja: no es mirarla para esta rueda.
+	expect(antes({ alLlegar: lamina(SUYA, 'plan') })).toEqual([false, false]);
+	expect(antes({ alLlegar: lamina(SUYA, 'cuaderno', false) })).toEqual([false, false]);
+});
+
+test('si la lámina era la de la llave se sabe en el diario, pero no sale', () => {
+	const jugada = new Jugada();
+	jugada.diario.apuntar(lamina('G05-mover-string', 'cuaderno', true));
+	const [hecho] = deTipo(proyectar(jugada.diario.sesion.entradas), 'lamina');
+	expect(hecho).toMatchObject({ guion: 'G05-mover-string', origen: 'cuaderno', tiempo_s: 10 });
+	expect(hecho).not.toHaveProperty('de_la_llave');
+});
+
 test('una caja que se deja a medias se cuenta como dejada, y al volver la sesión se entiende sola', () => {
 	const jugada = new Jugada();
 	jugada.empezar(HUCHA);
@@ -360,6 +413,30 @@ test('nada de lo que se escribe llega a los hechos', () => {
 	};
 	expect(sesiones[0]!.datos.inicio).not.toHaveProperty('n');
 	expect(sesiones[0]!.datos.hechos).toEqual(hechos.slice(1));
+});
+
+// Un aviso con otro nombre haría que el servidor tirara el lote entero.
+test('los avisos de `rustc` que se envían son los que admite el servidor', () => {
+	const ids = readFileSync(new URL('../../../crates/datos-uso/src/ids.rs', import.meta.url), 'utf8');
+	const lista = /const LINTS: &\[&str\] = &\[([^\]]*)\]/.exec(ids)![1]!;
+	expect([...LINTS]).toEqual([...lista.matchAll(/"(\w+)"/g)].map(([, nombre]) => nombre));
+});
+
+// Lo que se lee en «Lo que se ha enviado» (P38) tiene que explicar todo lo que sale.
+test('cada campo que sale está explicado en «Qué significa cada dato»', () => {
+	const archivo = new URL('../../../crates/datos-uso/tests/lote-de-la-interfaz.json', import.meta.url);
+	const { hechos, ...sobre } = JSON.parse(readFileSync(archivo, 'utf8')) as Lote;
+	expect(Object.keys({ ...sobre, hechos }).sort()).toEqual(Object.keys(DEL_ENVIO).sort());
+	// Están todos los hechos que puede haber, así que no falta ninguno por mirar.
+	expect([...new Set(hechos.map((h) => h.tipo))].sort()).toEqual(Object.keys(HECHOS).sort());
+	const sinExplicar = hechos.flatMap((hecho) =>
+		Object.keys(hecho)
+			.filter((campo) => !(campo in DE_TODOS) && !(campo in HECHOS[hecho.tipo].campos))
+			.map((campo) => `${hecho.tipo}.${campo}`)
+	);
+	expect(sinExplicar).toEqual([]);
+	const textos = Object.values(HECHOS).flatMap(({ campos }) => Object.values<string>(campos));
+	expect(textos.filter((texto) => !/^[A-ZÁÉÍÓÚÑ¿].*\.$/.test(texto))).toEqual([]);
 });
 
 // -------------------------------------------------------------------------------------------------
@@ -446,6 +523,138 @@ test('sin aceptarlo no hay cola ni envíos, y sin marcar la edad no se enciende'
 	expect(cajon.cola()).toEqual([]);
 	expect(datos.estado).toMatchObject({ comparte: false, preguntar: false, pendientes: 0 });
 	expect(destino.lotes).toEqual([]);
+});
+
+test('con el diario y los datos de uso apagados no se guarda ni se calcula nada', async () => {
+	let abierta = 0;
+	const value = {
+		open() {
+			abierta++;
+			throw new Error('Aquí no hay navegador.');
+		}
+	};
+	Object.defineProperty(globalThis, 'indexedDB', { value, configurable: true });
+	let calculos = 0;
+	const { tras } = Proyeccion.prototype;
+	Proyeccion.prototype.tras = function (entrada) {
+		calculos++;
+		return tras.call(this, entrada);
+	};
+	try {
+		const { diario } = deTodo();
+		const cajon = new CajonDePrueba();
+		const destino = new DestinoDePrueba();
+		const datos = (await DatosDeUso.de(diario, cajon, destino))!;
+		diario.apuntar({ que: 'pista_ofrecida', aceptada: true });
+		await diario.guardar();
+		diario.otraSesion();
+		datos.alIrse();
+		await respirar();
+		expect({ abierta, calculos, guardado: cajon.dentro.size, enviado: destino.lotes.length }).toEqual({
+			abierta: 0,
+			calculos: 0,
+			guardado: 0,
+			enviado: 0
+		});
+
+		// Encendidos, sí: lo de antes era cero por estar apagados, y no por mirar donde no es.
+		await guardarSesiones(diario.partida, true);
+		await diario.guardar().catch(() => {});
+		expect(abierta).toBe(1);
+		await datos.compartir(true);
+		expect(calculos).toBeGreaterThan(0);
+		datos.soltar();
+	} finally {
+		Proyeccion.prototype.tras = tras;
+		Reflect.deleteProperty(globalThis, 'indexedDB');
+	}
+});
+
+// ES07: en el taller se escribe lo que se quiera. Ni eso ni lo que dice `rustc` de ello sale del equipo.
+test('nada de un programa del taller llega al diario ni a ningún lote', async () => {
+	const marcas = {
+		codigo: 'zz_marca_del_codigo',
+		nombre: 'ZzMarcaDelNombre',
+		texto: 'ZZ marca del texto',
+		panico: 'ZZ marca del pánico'
+	};
+	const { codigo, nombre, texto, panico } = marcas;
+	const programa = `struct ${nombre};\nfn main() {\n    let ${codigo} = "${texto}";\n    panic!("${panico}");\n}\n`;
+	const partes = [
+		{ clase: 'Mensaje', original: `unused variable: \`${codigo}\``, traduccion: `La variable \`${codigo}\` no se usa.`, en: 0 }
+	] as const;
+	const aviso = {
+		nivel: 'warning',
+		codigo: 'unused_variables',
+		mensaje: `unused variable: \`${codigo}\``,
+		archivo: `src/${codigo}.rs`,
+		linea: 3,
+		columna: 9,
+		texto: programa,
+		partes: [...partes]
+	};
+	const informe: InformeReto = {
+		reto: 'J05',
+		superado: false,
+		parado: false,
+		error: `No se ha podido leer ${codigo}.`,
+		rechazo: `${nombre} no se puede usar aquí.`,
+		compila: true,
+		diagnosticos: [aviso, { ...aviso, nivel: 'error', codigo: 'E0308' }, { ...aviso, codigo: 'unused_labels' }],
+		firmas: [],
+		nota: texto,
+		pruebas: [
+			{ nombre: 'Con 3', visible: true, resultado: { tipo: 'Pasa', ms: 1 }, explicacion: texto, distinto: null },
+			{
+				nombre: 'Con 4',
+				visible: true,
+				resultado: { tipo: 'Falla', obtenido: texto, esperado: '40' },
+				explicacion: texto,
+				distinto: null
+			},
+			{
+				nombre: 'Con 5',
+				visible: false,
+				resultado: { tipo: 'Panico', mensaje: panico, linea: 4, archivo: `src/${codigo}.rs` },
+				explicacion: panico,
+				distinto: null
+			}
+		],
+		propias: [],
+		chapuzas: [{ nombre: texto, descubierta: true, por: `tests::${codigo}` }],
+		atraco: null,
+		solucion: [{ ruta: 'src/main.rs', codigo: programa }],
+		ms_compilacion: 500,
+		ms_total: 700,
+		apunte: null
+	};
+	// La prueba solo vale si las cuatro marcas están en lo que llega del taller.
+	for (const marca of Object.values(marcas)) expect(JSON.stringify(informe)).toContain(marca);
+
+	const { jugada, destino, envio } = await compartiendo();
+	const reto = new RetoDelTaller(jugada.diario, informe.reto, informe.pruebas.length);
+	reto.compilado(informe);
+	reto.compilado({ ...informe, superado: true });
+	reto.cerrar();
+	await envio.mandar(true);
+	envio.soltar();
+
+	const deLosLotes = destino.lotes.flatMap((l) => l.hechos);
+	expect(deTipo(deLosLotes, 'taller')).toMatchObject([
+		{
+			reto: 'J05',
+			compilaciones: 2,
+			// Un aviso que el servidor no conoce se queda en el diario.
+			errores: ['unused_variables', 'E0308'],
+			pruebas_pasan: 1,
+			pruebas_total: 3,
+			resultado: 'resuelto'
+		}
+	]);
+	const MARCA = /zz[_ ]?marca/i;
+	for (const marca of Object.values(marcas)) expect(marca).toMatch(MARCA);
+	expect(JSON.stringify(destino.lotes)).not.toMatch(MARCA);
+	expect(archivoDelDiario([jugada.diario.sesion])).not.toMatch(MARCA);
 });
 
 test('al terminar una caja sale un lote, y queda su copia', async () => {

@@ -41,6 +41,12 @@ export async function antesDeCerrar(
 	});
 }
 
+/** «Salir del juego», en la app de escritorio. Es como cerrar la ventana: antes se guarda lo pendiente. */
+export async function cerrarElJuego(): Promise<void> {
+	const { getCurrentWindow } = await import('@tauri-apps/api/window');
+	await getCurrentWindow().close();
+}
+
 /**
  * Hace `trabajo` cada vez que la página deja de verse. En el móvil es el último aviso antes de que el
  * sistema la cierre. Devuelve la función que deja de hacerlo.

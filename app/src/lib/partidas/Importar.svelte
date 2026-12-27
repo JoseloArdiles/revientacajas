@@ -1,6 +1,7 @@
 <script lang="ts">
 	// «Importar progreso» (P26, plan 4.11.2): se elige un archivo, se enseña de quién es y se decide si entra
 	// como partida nueva o en el sitio de la de ahora. Lo valida siempre el núcleo.
+	import { errorVisto } from '#lib/diario/errores.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -32,6 +33,8 @@
 			await que();
 		} catch (e) {
 			problema = e instanceof Error ? e.message : String(e);
+			if (problema.includes('no es una partida')) errorVisto('P28-7');
+			else if (problema.includes('versión más nueva')) errorVisto('P28-8');
 		} finally {
 			ocupado = false;
 		}

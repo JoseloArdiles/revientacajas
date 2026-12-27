@@ -119,13 +119,13 @@ test('saltar la escena de la cámara se pregunta antes', async ({ page, browserN
 	const escena = page.getByRole('dialog', { name: 'La cámara' });
 	await expect(escena).toBeVisible();
 	await page.keyboard.press('Escape');
-	const pregunta = page.getByRole('dialog', { name: 'Saltar la escena' });
+	const pregunta = page.getByRole('dialog', { name: '¿Saltar el final de la historia?' });
 	await expect(pregunta).toBeVisible();
-	await pregunta.getByRole('button', { name: 'Seguir con la escena' }).click();
+	await pregunta.getByRole('button', { name: 'Seguir viéndola' }).click();
 	await expect(pregunta).toBeHidden();
 	await expect(escena).toBeVisible();
 	await escena.getByRole('button', { name: 'Saltar la escena' }).click();
-	await pregunta.getByRole('button', { name: 'Saltarla' }).click();
+	await pregunta.getByRole('button', { name: 'Saltar la escena' }).click();
 	await expect(escena).toBeHidden();
 });
 

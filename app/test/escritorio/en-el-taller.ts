@@ -50,7 +50,7 @@ export async function saltarEscenas(page: Page, hasta: () => Promise<boolean>): 
 		if (await escena.isVisible()) {
 			vistas.push(await escena.getByRole('heading', { level: 1 }).innerText());
 			await page.getByRole('button', { name: 'Saltar la escena' }).click({ timeout: 2_000 });
-			const seguro = page.getByRole('button', { name: 'Saltarla' });
+			const seguro = page.getByRole('dialog', { name: '¿Saltar el final' }).getByRole('button', { name: 'Saltar la escena' });
 			if (await seguro.isVisible()) await seguro.click();
 		}
 		expect((await hasta()) && !(await escena.isVisible())).toBe(true);

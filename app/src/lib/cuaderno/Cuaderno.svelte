@@ -2,8 +2,11 @@
 	// El Cuaderno por dentro (P20, plan 4.9.5): los separadores, la búsqueda, la lista y la hoja elegida. Lo usan su
 	// pantalla y el panel que se abre dentro de una caja. Todo son enlaces: cada hoja tiene su dirección.
 	import { onMount, tick } from 'svelte';
-	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import { atajoDe, teclaDe } from '#lib/cerradura/teclas.ts';
+	import Portada from '#lib/coleccion/Portada.svelte';
+	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import OtraVez from '#lib/escena/OtraVez.svelte';
 	import AlLado from '#lib/expediente/AlLado.svelte';
 	import Separadores from '#lib/expediente/Separadores.svelte';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
@@ -47,7 +50,7 @@
 			['abierta', 'terminada', 'convalidada'].includes(p.estado)
 		);
 	onMount(async () => {
-		for (const p of llegadas()) await juego.cargarParada(p.parada).catch(console.error);
+		for (const p of llegadas()) await juego.cargarParada(p.parada, { todo: true }).catch(console.error);
 		listo = true;
 	});
 
@@ -61,6 +64,7 @@
 	const todas = $derived.by(() => {
 		const { indice, vista, conColeccion } = juego;
 		if (!listo || !indice || !vista) return [];
+		const { ideas_a_revisar, errores_vistos } = juego.motor.expediente();
 		return cuaderno.hojas({
 			indice,
 			distritos: llegadas().flatMap(({ parada, estado }) => {
@@ -72,7 +76,8 @@
 			}),
 			llaves: juego.motor.llavero(),
 			terminos: conColeccion ? juego.motor.glosario() : [],
-			ideas: juego.motor.expediente().ideas_a_revisar
+			ideas: ideas_a_revisar,
+			errores: errores_vistos
 		});
 	});
 	const buscando = $derived(texto.trim() !== '');
@@ -86,6 +91,8 @@
 	);
 	const hoja = $derived(todas.find((h) => h.seccion === seccion && h.id === cual));
 	const ideas = $derived(todas.flatMap((h) => (h.seccion === 'ideas' ? [h.titulo] : [])));
+	/** Las láminas que se pueden abrir: un término solo enseña la suya si es una de ellas. */
+	const laminas = $derived(new Set(todas.flatMap((h) => (h.seccion === 'laminas' ? [h.id] : []))));
 
 	/** Al volver a la lista, el foco va a la hoja que se estaba leyendo. */
 	async function cerrar() {
@@ -96,7 +103,7 @@
 	}
 
 	function teclas(e: KeyboardEvent) {
-		if (e.key === '/' && esAtajo(e)) {
+		if (atajoDe(e) === 'buscar') {
 			e.preventDefault();
 			campo.focus();
 		}
@@ -108,23 +115,28 @@
 <Separadores nombre="Partes del Cuaderno" {partes} actual="/cuaderno/{seccion}" />
 
 <div class="dentro" bind:this={sitio}>
-	<search>
-		<label>
-			<span>Buscar en el cuaderno</span>
-			<input
-				bind:this={campo}
-				bind:value={texto}
-				type="search"
-				autocomplete="off"
-				spellcheck="false"
-				aria-keyshortcuts="/"
-				{@attach consejo('cuaderno')}
-			/>
-		</label>
-		<p class="solo-lector" role="status">
-			{buscando && listo ? textos.cuantos(seVen.length, 'resultado', 'resultados') : ''}
-		</p>
-	</search>
+	<!-- Cuál se lleva se sabe un momento después de abrir la partida: hasta entonces, solo su sitio. -->
+	<div class="entrada">
+		<div class="chica">{#if puesto.trastienda}<Portada id={puesto.portada} />{/if}</div>
+		<search>
+			<label>
+				<span>Buscar en el cuaderno</span>
+				<input
+					bind:this={campo}
+					bind:value={texto}
+					type="search"
+					autocomplete="off"
+					spellcheck="false"
+					aria-keyshortcuts={teclaDe('buscar')}
+					{@attach consejo('cuaderno')}
+				/>
+			</label>
+			<p class="solo-lector" role="status">
+				{buscando && listo ? textos.cuantos(seVen.length, 'resultado', 'resultados') : ''}
+			</p>
+		</search>
+	</div>
+	{#if listo}<OtraVez />{/if}
 
 	{#if !listo}
 		<p role="status">Abriendo el cuaderno…</p>
@@ -159,10 +171,13 @@
 				{/each}
 			{/snippet}
 			{#snippet detalle()}
-				{#if hoja}{#key `${hoja.seccion}/${hoja.id}`}<Detalle {hoja} {ideas} />{/key}{/if}
+				{#if hoja}{#key `${hoja.seccion}/${hoja.id}`}<Detalle {hoja} {ideas} {laminas} />{/key}{/if}
 			{/snippet}
 			{#snippet vacio()}
-				<p class="tenue">Elige una hoja para leerla.</p>
+				<div class="cerrado">
+					{#if puesto.trastienda}<Portada id={puesto.portada} ancho={216} />{/if}
+					<p class="tenue">Elige una hoja para leerla.</p>
+				</div>
 			{/snippet}
 		</AlLado>
 	{/if}
@@ -174,9 +189,34 @@
 		margin-inline: auto;
 		padding: var(--esp-5);
 	}
-	search {
-		display: block;
+	.entrada {
+		container-type: inline-size;
+		display: flex;
+		align-items: center;
+		gap: var(--esp-4);
 		margin-bottom: var(--esp-5);
+	}
+	search {
+		flex: 1;
+		min-width: 0;
+	}
+	/* La portada: grande al lado de la lista mientras no se lee ninguna hoja y, donde no cabe, con la búsqueda. */
+	.chica {
+		flex: none;
+		width: 3.5rem;
+		aspect-ratio: 102 / 131;
+	}
+	@container (min-width: 800px) {
+		.chica {
+			display: none;
+		}
+	}
+	.cerrado {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: var(--esp-4);
+		min-height: 24rem;
 	}
 	label {
 		display: flex;

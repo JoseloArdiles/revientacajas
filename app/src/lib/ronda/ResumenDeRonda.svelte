@@ -14,6 +14,8 @@
 <script lang="ts">
 	// El resumen de una ronda (4.8.3 y 4.6.5): qué llaves se han quitado el óxido y cuándo vuelven. Las noches
 	// trabajadas y los golpes del día son totales que nunca bajan: aquí no hay rachas (canon K36).
+	import type { Snippet } from 'svelte';
+	import SelloNuevo from '#lib/cuaderno/SelloNuevo.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
@@ -23,8 +25,15 @@
 	import { dondeSeguir, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
+	import { deLaParada, enLaMesa } from './rondas.ts';
 
-	let { asunto, hecha }: { asunto: Asunto; hecha: Hecha } = $props();
+	interface Props {
+		asunto: Asunto;
+		hecha: Hecha;
+		/** Las cuentas de una ronda que las lleva de otra manera, en vez de «Ruedas» y «A la primera». */
+		cuentas?: Snippet;
+	}
+	let { asunto, hecha, cuentas }: Props = $props();
 
 	const vista = $derived(juego.vista);
 	const seguir = $derived(vista && dondeSeguir(vista));
@@ -46,11 +55,12 @@
 	const deAcceso = $derived(asunto.tipo === 'PruebaDeAcceso' || asunto.tipo === 'ExamenDeAcceso');
 	/** Se admite un fallo. */
 	const aprobado = $derived(deAcceso && !!resumen && resumen.a_la_primera + 1 >= hecha.total);
-	const practicada = $derived(
-		asunto.tipo === 'Practica'
-			? juego.indice?.conceptos.find((c) => c.id === asunto.concepto)?.nombre
-			: undefined
-	);
+	/** Lo que había en la mesa de trabajo: una llave o las de una parada. */
+	const practicado = $derived.by(() => {
+		if (asunto.tipo === 'PracticaDeParada') return `las llaves ${textos.minuscula(deLaParada(parada?.nombre ?? ''))}`;
+		if (asunto.tipo !== 'Practica') return undefined;
+		return juego.indice?.conceptos.find((c) => c.id === asunto.concepto)?.nombre ?? asunto.concepto;
+	});
 	const botin = $derived(resumen ? resumen.cobro.bolsa + resumen.cobro.prima : 0);
 </script>
 
@@ -70,11 +80,14 @@
 				{/if}
 			{/if}
 
-			{#if asunto.tipo === 'Practica'}
+			{#if cuentas}
+				{@render cuentas()}
+			{:else if practicado && hecha.total === 0}
+				<p>Esta vez no has alineado ninguna rueda. La mesa sigue aquí cuando quieras.</p>
+			{:else if practicado}
 				<p>
-					Has practicado {textos.ruedas(hecha.total)} de <strong
-						><Texto texto={practicada ?? asunto.concepto} /></strong
-					>. A la primera: {hecha.aciertos}.
+					Has practicado {textos.ruedas(hecha.total)} de <strong><Texto texto={practicado} /></strong>. A la
+					primera: {hecha.aciertos}.
 				</p>
 			{:else if resumen}
 				<p>Ruedas: {resumen.aciertos} de {hecha.total}. A la primera: {resumen.a_la_primera}.</p>
@@ -82,7 +95,7 @@
 
 			{#if asunto.tipo === 'GolpeDelDia'}
 				{#if hecha.sello !== undefined}
-					<p class="sello"><Icono nombre="insignia" />{textos.sello(hecha.sello)}, pegado en tu álbum.</p>
+					<SelloNuevo numero={hecha.sello} segunda={expediente.sellos.length > 40} />
 				{/if}
 				<p>Golpes del día: {textos.numero(expediente.golpes_del_dia)}.</p>
 				<p class="tenue">El de mañana estará a partir de las 4:00.</p>
@@ -106,17 +119,29 @@
 		<LlavesTrabajadas llaves={resumen?.llaves ?? []} />
 	</div>
 
-	<div class="botones">
-		{#if delDistrito && (asunto.tipo === 'Revision' || aprobado)}
-			<a class="boton boton--principal" href={rutaDeRueda(delDistrito)}>Ir a la caja del distrito</a>
-		{:else if parada}
-			<a class="boton boton--principal" href={rutaDeParada(parada.parada)}>Volver a {parada.nombre}</a>
-		{:else if seguir}
-			<a class="boton boton--principal" href={seguir.ruta}>Seguir el golpe</a>
-		{/if}
-		<a class="boton boton--secundario" href="/llavero"><Icono nombre="llavero" />Ver el llavero</a>
-		<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
-	</div>
+	{#if enLaMesa(asunto)}
+		<div class="botones">
+			<a class="boton boton--principal" href="/practica"><Icono nombre="llave" />Practicar una llave</a>
+			<a class="boton boton--secundario" href="/trastienda">Volver a la trastienda</a>
+			{#if parada}
+				<a class="boton boton--secundario" href={rutaDeParada(parada.parada)}>Volver a {parada.nombre}</a>
+			{:else}
+				<a class="boton boton--secundario" href="/llavero"><Icono nombre="llavero" />Ver el llavero</a>
+			{/if}
+		</div>
+	{:else}
+		<div class="botones">
+			{#if delDistrito && (asunto.tipo === 'Revision' || aprobado)}
+				<a class="boton boton--principal" href={rutaDeRueda(delDistrito)}>Ir a la caja del distrito</a>
+			{:else if parada}
+				<a class="boton boton--principal" href={rutaDeParada(parada.parada)}>Volver a {parada.nombre}</a>
+			{:else if seguir}
+				<a class="boton boton--principal" href={seguir.ruta}>Seguir el golpe</a>
+			{/if}
+			<a class="boton boton--secundario" href="/llavero"><Icono nombre="llavero" />Ver el llavero</a>
+			<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
+		</div>
+	{/if}
 </main>
 
 <style>
@@ -140,15 +165,12 @@
 	p {
 		margin: 0 0 var(--esp-3);
 	}
-	.cifra,
-	.sello {
+	.cifra {
 		display: flex;
 		align-items: center;
 		gap: var(--esp-2);
 		color: var(--laton);
 		font-weight: 600;
-	}
-	.cifra {
 		font-family: var(--fuente-titulos);
 		font-size: 1.375rem;
 	}

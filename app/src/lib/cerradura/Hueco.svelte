@@ -4,13 +4,16 @@
 		valores: Record<string, string>;
 		/** El último en el que se ha entrado: ahí va la ficha que se pulse. */
 		activo?: string;
+		/** Se rellenan con fichas. */
+		conFichas?: boolean;
 		poner: (id: string, texto: string) => void;
 	}
 </script>
 
 <script lang="ts">
 	// T04, rellenar el hueco, y T09, completar el `match`: en ese, los huecos son los patrones de los brazos. Los
-	// huecos son campos de verdad dentro del código. En el nivel 1 se rellenan con fichas; en los demás, se teclean.
+	// huecos son campos de verdad dentro del código. En el nivel 1 se rellenan con fichas; en los demás se teclean, y
+	// quien lo prefiera (o juegue en una pantalla táctil) también tiene fichas, con las trampas de siempre.
 	import { enOrden, huecosDe, idDeHueco } from './huecos.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
@@ -23,7 +26,7 @@
 
 	const suyos = $derived(huecosDe(cuerpo) ?? []);
 	const puestos = $derived(enOrden(suyos, huecos.valores));
-	const eligiendo = $derived(cuerpo.modo === 'Elegir');
+	const eligiendo = $derived(!!huecos.conFichas);
 	const cuantos = $derived(suyos.length);
 	const esMatch = $derived(cuerpo.tipo === 'CompletarMatch');
 	const fichas = $derived(cuerpo.tipo === 'CompletarMatch' ? cuerpo.paleta : cuerpo.fichas);

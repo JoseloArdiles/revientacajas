@@ -105,13 +105,17 @@ export class Jugador {
 		} else if (respuesta.tipo === 'Texto') {
 			await page.locator('.respuesta textarea').fill(respuesta.texto.replace(/\n$/, ''));
 			if (respuesta.panico) await page.locator('.respuesta input[type="checkbox"]').check();
+			if (respuesta.mensaje !== undefined) {
+				await page.locator('.respuesta .mensajes input').nth(respuesta.mensaje).check();
+			}
 		} else if (respuesta.tipo === 'Compila' && cuerpo.tipo === 'Compila') {
 			await this.elegirSalida(cuerpo.salidas[respuesta.salida]!);
 		} else if (respuesta.tipo === 'NoCompila' && cuerpo.tipo === 'Compila') {
 			await this.elegir(cuerpo.motivos[respuesta.motivo]!);
 			if (cuerpo.pide_linea) await linea(respuesta.linea ?? 1).check();
-		} else if (respuesta.tipo === 'Huecos' && cuerpo.tipo === 'Hueco' && cuerpo.modo === 'Elegir') {
-			// Cada ficha va al primer hueco que siga vacío.
+		} else if (respuesta.tipo === 'Huecos' && (await page.locator('.codigo .hueco[readonly]').count()) > 0) {
+			// Con fichas: siempre en el nivel 1 y, en una pantalla táctil, también en los demás. Cada una va al primer hueco que
+			// siga vacío.
 			const fichas = page.getByRole('group', { name: 'Fichas' });
 			for (const valor of respuesta.valores) {
 				await fichas.getByRole('button', { name: valor, exact: true }).click();
@@ -282,11 +286,13 @@ export function partidaEnLaParada(
 	const textos = anteriores
 		.flatMap((d) => d.archivos ?? [])
 		.map(({ ruta }) => readFileSync(new URL(ruta, contenido), 'utf8'));
-	/** En qué textos está cada reto. */
+	/** Los archivos de la parada de cada reto. Todos: una llave puede tener ruedas en la caja blindada, que va aparte. */
 	const donde = new Map<string, string[]>();
-	for (const texto of textos) {
-		const { retos } = JSON.parse(texto) as { retos: RetoDelArchivo[] };
-		for (const { id } of retos) donde.set(id, [...(donde.get(id) ?? []), texto]);
+	for (const { archivos = [] } of anteriores) {
+		const suyos = archivos.map(({ ruta }) => readFileSync(new URL(ruta, contenido), 'utf8'));
+		for (const { id } of suyos.flatMap((texto) => (JSON.parse(texto) as { retos: RetoDelArchivo[] }).retos)) {
+			donde.set(id, suyos);
+		}
 	}
 	const nuevo = (suyos: string[], guardada?: string) => {
 		const motor = new Motor(indice, guardada, 7n);
@@ -359,7 +365,10 @@ function algo(reto: VistaReto | undefined): Respuesta {
 		case 'Compila':
 			return { tipo: 'Compila', salida: 0 };
 		case 'Hueco':
-			return { tipo: 'Huecos', valores: cuerpo.huecos.map(() => cuerpo.fichas[0] ?? 'nada') };
+			return {
+				tipo: 'Huecos',
+				valores: cuerpo.huecos.map(() => (cuerpo.modo === 'Elegir' && cuerpo.fichas[0]) || 'nada')
+			};
 		case 'Ordenar':
 			return { tipo: 'Orden', lineas: [0] };
 		case 'LeerFicha':
@@ -405,7 +414,11 @@ function otra({ cuerpo, id, fichas }: VistaReto, buena: Respuesta): Respuesta {
 			return {
 				tipo: 'Huecos',
 				valores: buena.valores.map(
-					(buen) => (cuerpo.tipo === 'Hueco' && cuerpo.fichas.find((f) => f !== buen)) || 'nada'
+					(buen) =>
+						(cuerpo.tipo === 'Hueco' &&
+							cuerpo.modo === 'Elegir' &&
+							cuerpo.fichas.find((f) => f !== buen)) ||
+						'nada'
 				)
 			};
 		case 'Orden':

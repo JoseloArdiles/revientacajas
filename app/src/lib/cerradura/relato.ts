@@ -7,6 +7,7 @@ import type {
 	Veredicto,
 	VistaPartida
 } from '#lib/nucleo/motor.ts';
+import { enLaMesa } from '#lib/ronda/rondas.ts';
 import * as textos from '#lib/textos.ts';
 
 export interface LoQueHaPasado {
@@ -67,14 +68,14 @@ export function relato(pasado: LoQueHaPasado): Relato {
 	if (botin) frases.push(`+${textos.monedas(botin)} a la bolsa${conDudas ? ' (la mitad)' : ''}`);
 	if (botin && !conDudas) frases.push(loQueSeQuedan(pasado, botin));
 	// En la mesa de trabajo no hay un total: siempre queda otra.
-	const sinFin = pasado.despues.en_juego?.ronda?.tipo === 'Practica';
+	const sinFin = enLaMesa(pasado.despues.en_juego?.ronda);
 	if (alineada && alineada.alineadas === alineada.total && !sinFin) {
 		frases.push('Todas las ruedas están alineadas');
 	}
 
 	const espera = busca('RuedaEnEspera');
 	const vuelve = espera
-		? `Esta rueda volverá después de la rueda ${espera.vuelve_tras}, con otro código.`
+		? `Esta rueda volverá ${sinFin ? 'dentro de poco' : `después de la rueda ${espera.vuelve_tras}`}, con otro código.`
 		: !alineada && vuelveAhora(pasado)
 			? 'Esta rueda vuelve ahora, con otro código.'
 			: undefined;

@@ -58,6 +58,12 @@
 		cuerpo.tipo === 'Arreglar'
 			? `Línea ${lineaDeFicha(fichas, cuerpo.zonas[i]?.desde ?? 0)}`
 			: `${respuesta.tipo === 'Brazos' ? 'Brazo' : 'Hueco'} ${i + 1}`;
+	/** Con qué mensaje se detiene, si se preguntaba. */
+	const mensaje = $derived(
+		cuerpo.tipo === 'PredecirSalida' && respuesta.tipo === 'Texto' && respuesta.mensaje !== undefined
+			? cuerpo.mensajes[respuesta.mensaje]
+			: undefined
+	);
 	const salida = $derived.by(() => {
 		if (respuesta.tipo === 'Texto') return respuesta;
 		if (cuerpo.tipo === 'PredecirSalida' && respuesta.tipo === 'Opcion') {
@@ -110,10 +116,14 @@
 		{esEnsayo() ? 'dice cargo test' : 'imprime'}:
 	</p>
 	<SalidaTerminal {salida} />
+	{#if mensaje}<p>Y se detiene con <code lang="en" translate="no">{mensaje}</code></p>{/if}
 {/if}
 
 <style>
 	p {
 		margin: 0 0 var(--esp-1);
+	}
+	code {
+		overflow-wrap: anywhere;
 	}
 </style>

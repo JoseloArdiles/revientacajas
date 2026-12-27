@@ -39,8 +39,8 @@
 			await goto(`${rutaDeParada(data.parada)}?aviso=bloqueada`, { replace: true });
 			return;
 		}
-		// Ya se abrió y faltaba ver el resumen: entrar otra vez la empezaría de nuevo.
-		if (puesta?.caja?.id === caja.id && puesta.abierta) {
+		// Ya se abrió: entrar otra vez la empezaría de nuevo, y eso se pide con el botón de su resumen (`repetir.ts`).
+		if (puesta?.caja?.id === caja.id ? puesta.abierta : caja.acceso === 'Abierta') {
 			await goto(rutaDelResumen(caja), { replace: true });
 			return;
 		}

@@ -18,6 +18,8 @@ export interface ConceptoDelIndice {
 	llave: string;
 	parada: Parada;
 	libro: string;
+	/** Su lámina. */
+	guion?: string;
 }
 
 export interface DistritoDelIndice {
@@ -39,6 +41,10 @@ export interface Indice {
 	libro: SeccionDelLibro[];
 	/** Los retos que enseñan algo sorprendente, para el golpe del día. Falta si aún no hay ninguno. */
 	rarezas?: string[];
+	/** Dónde se descarga lo que solo se lee en el Cuaderno. */
+	cuaderno?: string;
+	/** Cuántos textos de «Lectura fácil» hay en cada distrito, por su `id`. Los que no tienen ninguno no están. */
+	textos_faciles?: Record<string, number>;
 }
 
 /** Se descarga una vez. */

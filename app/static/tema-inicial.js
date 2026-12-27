@@ -14,7 +14,7 @@
  * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
  * <html> los atributos que usan tokens.css y base.css: data-tema, data-esmalte, data-movimiento,
  * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado,
- * data-enlaces y data-lectura, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
+ * data-enlaces, data-lectura, data-paralaje y data-pilotos, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
  * la clave no existe o está dañada, usa los valores por defecto y no falla.
  *
  * La interfaz reutiliza estas mismas funciones (window.rcTema) para aplicar los cambios: así solo
@@ -95,7 +95,10 @@
 				? aspecto.esmalte
 				: 'serie';
 
-		var daltonismo = acceso.daltonismo === 'rojo-verde' ? 'rojo-verde' : 'no';
+		var daltonismo =
+			acceso.daltonismo === 'rojo-verde' || acceso.daltonismo === 'azul-amarillo'
+				? acceso.daltonismo
+				: 'no';
 
 		// Solo valen los 7 pasos; cualquier otro número va al paso más cercano.
 		var pedido = Number(lectura.tamano) || 1;
@@ -118,7 +121,10 @@
 			enlaces: lectura.subrayar_enlaces === false ? 'lisos' : 'subrayados',
 			fondos: facil || aspecto.fondos === 'sencillos' ? 'sencillos' : 'completos',
 			texturas: facil || aspecto.texturas === false ? 'no' : 'si',
-			lectura: facil ? 'facil' : 'normal'
+			lectura: facil ? 'facil' : 'normal',
+			// Con las animaciones reducidas, ni los fondos se mueven ni los pilotos laten, se diga lo que se diga (5.7.5).
+			paralaje: mov === 'completo' && !facil && movimiento.paralaje !== false ? 'si' : 'no',
+			pilotos: mov === 'completo' && movimiento.pilotos !== false ? 'laten' : 'fijos'
 		};
 	}
 
@@ -137,6 +143,8 @@
 		raiz.dataset.interlineado = r.interlineado;
 		raiz.dataset.enlaces = r.enlaces;
 		raiz.dataset.lectura = r.lectura;
+		raiz.dataset.paralaje = r.paralaje;
+		raiz.dataset.pilotos = r.pilotos;
 		raiz.style.setProperty('--escala-texto', String(r.escala));
 		raiz.style.setProperty('--escala-codigo', String(r.escalaCodigo));
 		raiz.style.setProperty('--medida', r.medida + 'ch');

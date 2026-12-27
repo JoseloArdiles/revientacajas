@@ -10,6 +10,7 @@ export const NOMBRES: Record<Asunto['tipo'], string> = {
 	PuestaAlDia: 'Puesta al día',
 	GolpeDelDia: 'Golpe del día',
 	Practica: 'La mesa de trabajo',
+	PracticaDeParada: 'La mesa de trabajo',
 	Contrarreloj: 'La ronda del sereno',
 	Revision: 'Revisión del Jefe',
 	PruebaDeAcceso: 'Prueba de acceso',
@@ -34,6 +35,10 @@ export const conTiraDeLlaves = (asunto: Asunto): boolean =>
 export const conCuadernoCerrado = (asunto: Asunto): boolean =>
 	['Repaso', 'PuestaAlDia', 'PruebaDeAcceso', 'ExamenDeAcceso'].includes(asunto.tipo);
 
+/** La mesa de trabajo, con una llave o con las de una parada: ni alarmas, ni botín, ni un final. */
+export const enLaMesa = (asunto: Asunto | null | undefined): boolean =>
+	asunto?.tipo === 'Practica' || asunto?.tipo === 'PracticaDeParada';
+
 /** De las rondas, solo el golpe del día acaba abriendo una caja. */
 export const acabaEnApertura = (asunto: Asunto): boolean => asunto.tipo === 'GolpeDelDia';
 
@@ -47,6 +52,8 @@ export function rutaDeRonda(asunto: Asunto): string {
 			return '/repaso?puesta=si';
 		case 'Practica':
 			return `/practica/${asunto.concepto}`;
+		case 'PracticaDeParada':
+			return `${rutaDeParada(asunto.parada)}/practica`;
 		case 'Repaso':
 			return `/repaso${enLaRuta(asunto.filtro)}`;
 		case 'Revision':
@@ -85,6 +92,12 @@ export function deLaParada(nombre: string): string {
 	if (nombre.startsWith('Cocheras')) return `De las ${nombre}`;
 	return nombre.startsWith('Correos') ? `De ${nombre}` : `Del ${nombre}`;
 }
+
+/** «En el Puerto», «En la Estación del Norte»: dónde pasó algo. */
+export const enLaParada = (nombre: string): string =>
+	deLaParada(nombre)
+		.replace(/^De(?=l )/, 'En e')
+		.replace(/^De /, 'En ');
 
 /**
  * La etiqueta de origen de la rueda que toca, donde se mezclan paradas: en el golpe del día y, desde el

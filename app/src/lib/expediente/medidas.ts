@@ -14,6 +14,36 @@ export const hayBastantes = ({ total }: Cuenta): boolean => total >= BASTANTES;
 export const proporcion = (cuenta: Cuenta): string =>
 	hayBastantes(cuenta) ? PORCENTAJE.format(parte(cuenta)) : `${cuenta.cuantas} de ${cuenta.total}`;
 
+/** Las ruedas que tiene, como poco, una caja. */
+const POR_CAJA = 4;
+
+/**
+ * Lo que falta para poder decir qué cuesta y qué no: «Juega 2 cajas más y sabrás…». Hace falta que alguna parada tenga
+ * bastantes ruedas. `undefined`: ya se sabe.
+ */
+export function cuandoSeSabra(paradas: readonly { aciertos: Cuenta }[]): string | undefined {
+	const mejor = Math.max(0, ...paradas.map((p) => p.aciertos.total));
+	if (mejor >= BASTANTES) return undefined;
+	const cajas = Math.ceil((BASTANTES - mejor) / POR_CAJA);
+	return `Juega ${cuantos(cajas, 'caja', 'cajas')} más y sabrás qué parada te cuesta y cuál tienes dominada.`;
+}
+
+/** «9 fichas del Escribano leídas, 14 errores arreglados sin pistas». */
+export const lecturaDeErrores = (fichas: number, arreglos: number): string =>
+	[
+		cuantos(fichas, 'ficha del Escribano leída', 'fichas del Escribano leídas'),
+		cuantos(arreglos, 'error arreglado sin pistas', 'errores arreglados sin pistas')
+	].join(', ');
+
+/** Lo que se ha escrito entero en el taller: «2 cajas del distrito y 1 encargo, escritos y compilados». */
+export function codigoReal(cajas: number, encargos: number): string | undefined {
+	const suyas = cajas > 0 ? cuantos(cajas, 'caja del distrito', 'cajas del distrito') : undefined;
+	const otros = encargos > 0 ? cuantos(encargos, 'encargo', 'encargos') : undefined;
+	if (suyas && otros) return `${suyas} y ${otros}, escritos y compilados`;
+	if (suyas) return `${suyas} ${cajas === 1 ? 'escrita y compilada' : 'escritas y compiladas'}`;
+	return otros && `${otros} ${encargos === 1 ? 'escrito y compilado' : 'escritos y compilados'}`;
+}
+
 /** «14 h 20 min», «52 min». */
 export function tiempo(minutos: number): string {
 	const horas = Math.floor(minutos / 60);

@@ -9,6 +9,7 @@
 	import { leerIndice, type DistritoDelIndice } from '#lib/nucleo/indice.ts';
 	import * as textos from '#lib/textos.ts';
 	import { VERSION_TEMPRANA } from '#lib/version.ts';
+	import DesplazarSolo from './DesplazarSolo.svelte';
 
 	interface Obra {
 		titulo: string;
@@ -84,6 +85,7 @@
 </header>
 
 <main id="contenido">
+	<DesplazarSolo />
 	{#if VERSION_TEMPRANA}
 		<section id="esta-version" aria-labelledby="t-version">
 			<h2 id="t-version">Esta versión</h2>
