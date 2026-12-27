@@ -66,6 +66,8 @@ pub enum CuandoEscena {
         #[serde(skip_serializing_if = "Option::is_none")]
         tras: Option<CajaId>,
     },
+    /// Como la secreta, pero solo está cuando ya se ha superado el reto final, sea del distrito que sea.
+    SecretaTrasElFinal,
     /// Lo que hay dentro de la cámara del Banco Central. Solo hay una.
     Giro,
     /// Lo que pasa después del reto final. Solo hay una.
@@ -73,7 +75,8 @@ pub enum CuandoEscena {
 }
 json::variantes! {
     CuandoEscena {
-        AlLlegar, AlTerminar, AntesDe { caja }, Tras { caja }, Secreta { tras }, Giro, Epilogo,
+        AlLlegar, AlTerminar, AntesDe { caja }, Tras { caja }, Secreta { tras }, SecretaTrasElFinal, Giro,
+        Epilogo,
     }
 }
 
@@ -87,6 +90,14 @@ impl CuandoEscena {
         }
     }
 
+    /// ¿Hay que encontrarla? Entonces no sale sola.
+    pub fn es_secreta(&self) -> bool {
+        matches!(
+            self,
+            CuandoEscena::Secreta { .. } | CuandoEscena::SecretaTrasElFinal
+        )
+    }
+
     /// Cuál va delante cuando tocan varias a la vez: primero lo que ya ha pasado y después lo que viene.
     /// El giro es lo que hay dentro de la cámara, así que se cuenta antes de presentar el reto final.
     pub(super) fn orden(&self) -> u8 {
@@ -97,7 +108,7 @@ impl CuandoEscena {
             CuandoEscena::AntesDe { .. } => 3,
             CuandoEscena::AlTerminar => 4,
             CuandoEscena::Epilogo => 5,
-            CuandoEscena::Secreta { .. } => 6,
+            CuandoEscena::Secreta { .. } | CuandoEscena::SecretaTrasElFinal => 6,
         }
     }
 }

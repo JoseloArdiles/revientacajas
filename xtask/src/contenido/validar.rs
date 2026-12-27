@@ -7,6 +7,7 @@ use std::path::Path;
 
 use regex::Regex;
 
+use nucleo::Parada;
 use nucleo::contenido::Salida;
 
 use super::codigo::{self, Marcador};
@@ -19,6 +20,9 @@ use super::textos::{self, TerminoProhibido};
 use super::{
     Problemas, catalogos, coleccion, distrito, escena, laminas, plan, referencias, taller,
 };
+
+/// El último capítulo del temario.
+const ULTIMO_CAPITULO: u32 = 16;
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -68,8 +72,10 @@ pub fn validar_reto(
 
     // --- Identificador, archivo y capítulo ---
     let id = reto.variante.as_ref().map_or(&f.id, |v| &v.plantilla);
+    let en_el_banco = distrito.parada == Parada::Banco;
     let carpeta = match (&reto.variante, reto.de_la_caja) {
         (Some(_), _) => "PL",
+        (None, _) if en_el_banco => "PF",
         (None, true) => "J",
         (None, false) => "R",
     };
@@ -78,15 +84,18 @@ pub fn validar_reto(
             ruta,
             "id",
             format!(
-                "«{id}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), J05 y J05m en la caja del distrito, o PL05.1 en las plantillas"
+                "«{id}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), J05 y J05m en la caja del distrito, PF1, PF1m y PF1.2 en el Banco Central, o PL05.1 en las plantillas"
             ),
         );
     } else if f.id.trim_end_matches(|c: char| !c.is_ascii_uppercase()) != carpeta {
         problemas.error(
             ruta,
             "id",
-            "los retos R van en retos/, los J en caja-distrito/ y los PL en plantillas/: muévelo o cámbiale el identificador",
+            "los retos R van en retos/, los J en caja-distrito/, los PL en plantillas/ y los PF en el Banco Central: muévelo o cámbiale el identificador",
         );
+    } else if carpeta == "PF" && f.id.contains('.') == reto.de_la_caja {
+        let mensaje = "una fase (PF1, PF1m) va en caja-distrito/, y sus pasos (PF1.2), en retos/";
+        problemas.error(ruta, "id", mensaje);
     }
     if reto.variante.is_none() && (f.parametros.is_some() || f.combinar || f.salida_de.is_some()) {
         let mensaje = "sobra: `[parametros]`, `combinar` y `salida_de` son solo de las plantillas";
@@ -125,7 +134,8 @@ pub fn validar_reto(
             ),
         );
     }
-    let capitulo = capitulo.unwrap_or(0);
+    // El Banco Central es el proyecto final: ya se ha dado todo.
+    let capitulo = capitulo.unwrap_or(if en_el_banco { ULTIMO_CAPITULO } else { 0 });
 
     // --- Cabecera ---
     textos::corto(&f.titulo, 48, ruta, "titulo", problemas);
@@ -296,8 +306,12 @@ pub fn validar_reto(
         }
     };
     let es_caja = f.nivel == Nivel::J || reto.es_paso;
-    let maximo =
-        codigo::lineas_maximas(capitulo, es_caja).max(if elige_firmas(f) { 30 } else { 0 });
+    let maximo = match f.id.starts_with("PF") {
+        true => codigo::LINEAS_DE_UNA_FASE,
+        false => {
+            codigo::lineas_maximas(capitulo, es_caja).max(if elige_firmas(f) { 30 } else { 0 })
+        }
+    };
     if let Some(canonico) = &canonico {
         codigo::revisar(canonico, maximo, ruta, "codigo", problemas);
     }
@@ -568,7 +582,7 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             problemas.error(
                 ruta,
                 &campo,
-                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas, o `Cargo.toml`; `src/main.rs` es el `codigo`",
+                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas, un `<nombre>.txt` que lee el programa o `Cargo.toml`; `src/main.rs` es el `codigo`",
             );
         }
         if !rutas.insert(&archivo.ruta) {
@@ -589,13 +603,25 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             validar_manifiesto(&archivo.contenido, ruta, &campo, problemas);
             continue;
         }
-        codigo::revisar(
-            &archivo.contenido,
-            codigo::lineas_maximas(0, true),
-            ruta,
-            &campo,
-            problemas,
-        );
+        if archivo.es_de_datos() {
+            if archivo.contenido.trim().is_empty() {
+                problemas.error(ruta, &campo, "está vacío: el programa no leería nada");
+            }
+            continue;
+        }
+        // Si es el de otra fase, ya se ha mirado allí.
+        if archivo.de.is_some() {
+            continue;
+        }
+        // Un archivo del proyecto final lleva sus pruebas detrás, y no cuentan.
+        let maximo = match f.id.starts_with("PF") {
+            true => {
+                let sin_ellas = codigo::sin_pruebas(&archivo.contenido).lines().count();
+                codigo::LINEAS_DE_UNA_FASE + archivo.contenido.lines().count() - sin_ellas
+            }
+            false => codigo::lineas_maximas(0, true),
+        };
+        codigo::revisar(&archivo.contenido, maximo, ruta, &campo, problemas);
     }
     let escribir = f.tipo == TipoReto::Escribir;
     let con_manifiesto = f.archivo.iter().any(|a| a.ruta == MANIFIESTO);
@@ -603,12 +629,17 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
         let mensaje = "el taller compila sin Cargo: `Cargo.toml` no va en los retos de escribir";
         problemas.error(ruta, "[[archivo]]", mensaje);
     }
+    if escribir && f.archivo.iter().any(ArchivoExtra::es_de_datos) {
+        let mensaje = "lo que lee el programa va en `[escribir.capacidades].archivos`";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
     if !escribir && f.archivo.iter().any(|a| a.plantilla.is_some()) {
         let mensaje = "`plantilla` es solo de los retos de escribir";
         problemas.error(ruta, "[[archivo]]", mensaje);
     }
     let de_codigo = f.archivo.iter().any(|a| a.ruta != MANIFIESTO);
-    if de_codigo && f.codigo.is_none() && !escribir {
+    let montaje = f.tipo == TipoReto::Montaje;
+    if de_codigo && f.codigo.is_none() && !escribir && !montaje {
         problemas.error(
             ruta,
             "[[archivo]]",
@@ -784,8 +815,12 @@ fn validar_pruebas(v: &Verificacion, f: &RetoFuente, ruta: &str, problemas: &mut
     if !codigo.contains("#[test]") && f.tipo != Hueco {
         error("codigo", "con `pruebas` tiene que haber algún `#[test]`");
     }
-    if v.entrada.is_some() || !v.argumentos.is_empty() {
-        let mensaje = "sobran `entrada` y `argumentos`: a las pruebas no les llegan";
+    if v.entrada.is_some()
+        || !v.argumentos.is_empty()
+        || !v.entorno.is_empty()
+        || v.codigo_de_salida != 0
+    {
+        let mensaje = "sobran `entrada`, `argumentos`, `entorno` y `codigo_de_salida`: a las pruebas no les llegan";
         error("[verificacion]", mensaje);
     }
     // En los demás ya se ve o delataría la respuesta.

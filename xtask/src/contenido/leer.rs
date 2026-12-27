@@ -15,6 +15,7 @@ use taller::Escribano;
 
 use super::Problemas;
 use super::catalogos::{Catalogos, Leido};
+use super::codigo::sin_pruebas;
 use super::coleccion::Coleccion;
 use super::distrito::DistritoFuente;
 use super::escena::{self, EscenaLeida};
@@ -63,6 +64,7 @@ impl Distrito {
             && f.plan.is_none()
             && f.cajas.is_empty()
             && f.caja_del_distrito.is_none()
+            && f.fases.is_empty()
             && self.retos.is_empty()
             && self.guiones.is_empty()
             && self.minijuegos.is_empty()
@@ -183,6 +185,7 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             problemas,
         ));
         marcar_pasos(&mut retos);
+        copiar_archivos(&mut retos, problemas);
         let mut de_plantilla: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for reto in leer_retos(&carpeta, "plantillas", &nombre, repo, problemas) {
             for (fuente, variante) in plantillas::variantes(&reto.fuente, &reto.ruta, problemas) {
@@ -308,6 +311,48 @@ fn marcar_pasos(retos: &mut [RetoLeido]) {
         .collect();
     for reto in retos {
         reto.es_paso = pasos.contains(&reto.fuente.id);
+    }
+}
+
+/// Los archivos con `de = "PF1"` son los que se escribieron en ese reto: se copian de su solución. En el taller van
+/// con sus pruebas; en los demás retos, sin ellas, que solo alargan lo que hay que leer.
+fn copiar_archivos(retos: &mut [RetoLeido], problemas: &mut Problemas) {
+    let hechos: BTreeMap<(String, String), String> = retos
+        .iter()
+        .filter(|r| r.fuente.escribir.is_some())
+        .flat_map(|r| {
+            let suyos = r.fuente.archivo.iter().filter(|a| a.de.is_none());
+            suyos.map(|a| ((r.fuente.id.clone(), a.ruta.clone()), a.contenido.clone()))
+        })
+        .collect();
+    for reto in retos {
+        let del_taller = reto.fuente.escribir.is_some();
+        for archivo in &mut reto.fuente.archivo {
+            let campo = format!("[[archivo]] {}", archivo.ruta);
+            let Some(de) = &archivo.de else {
+                if archivo.contenido.is_empty() {
+                    problemas.error(
+                        &reto.ruta,
+                        campo,
+                        "falta su `contenido`, o de qué reto es (`de`)",
+                    );
+                }
+                continue;
+            };
+            if !archivo.contenido.is_empty() || archivo.plantilla.is_some() {
+                let mensaje = "con `de` sobran `contenido` y `plantilla`: se copia de allí";
+                problemas.error(&reto.ruta, campo, mensaje);
+                continue;
+            }
+            match hechos.get(&(de.clone(), archivo.ruta.clone())) {
+                Some(contenido) if del_taller => archivo.contenido.clone_from(contenido),
+                Some(contenido) => archivo.contenido = sin_pruebas(contenido),
+                None => {
+                    let mensaje = format!("no se escribe en {de}, o no hay tal reto de escribir");
+                    problemas.error(&reto.ruta, campo, mensaje);
+                }
+            }
+        }
     }
 }
 

@@ -62,6 +62,8 @@ pub struct Trabajo {
     pub ensayo: Option<Ensayo>,
     pub entrada: String,
     pub argumentos: Vec<String>,
+    /// El código con el que tiene que terminar el programa: casi siempre, 0.
+    pub codigo_de_salida: i32,
     pub espera: Espera,
     /// Qué hacer si una incorrecta resulta funcionar.
     pub consejo: &'static str,
@@ -74,13 +76,28 @@ impl Trabajo {
         if let Some(ensayo) = &self.ensayo {
             return ensayo.hacer(entorno);
         }
-        ejecucion::compilar_y_ejecutar(
+        let mut hecho = ejecucion::compilar_y_ejecutar(
             entorno,
             &self.programa,
             &self.entrada,
             &self.argumentos,
             encargo,
-        )
+        );
+        for corrida in hecho.taller.iter_mut().chain(&mut hecho.nativo) {
+            corrida.fin = self.fin_esperado(&corrida.fin);
+        }
+        hecho
+    }
+
+    /// Terminar con el código que dice el reto es terminar bien, y terminar con 0 no lo es.
+    fn fin_esperado(&self, fin: &FinPrograma) -> FinPrograma {
+        match fin {
+            FinPrograma::Codigo { codigo } if *codigo == self.codigo_de_salida => {
+                FinPrograma::Termina
+            }
+            FinPrograma::Termina if self.codigo_de_salida != 0 => FinPrograma::Codigo { codigo: 0 },
+            otro => otro.clone(),
+        }
     }
 
     fn encargo(&self) -> Encargo {
@@ -352,6 +369,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         .as_ref()
         .map(|v| (v.entrada.clone().unwrap_or_default(), v.argumentos.clone()))
         .unwrap_or_default();
+    let codigo_de_salida = f.verificacion.as_ref().map_or(0, |v| v.codigo_de_salida);
     let nuevo =
         |nombre: String, campo: String, codigo: String, espera: Espera, consejo: &'static str| {
             Trabajo {
@@ -361,6 +379,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 programa: Programa::del_reto(f, codigo),
                 entrada: entrada.clone(),
                 argumentos: argumentos.clone(),
+                codigo_de_salida,
                 espera,
                 consejo,
                 al_azar: false,
@@ -412,6 +431,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             // Es otro programa: no lleva los archivos del reto.
             lista.push(Trabajo {
                 programa: Programa::suelto(codigo.clone()),
+                codigo_de_salida: 0,
                 ensayo: trabajo.ensayo.as_ref().map(|e| e.con_otro(codigo)),
                 ..trabajo
             });

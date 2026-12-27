@@ -26,12 +26,14 @@ const MARCA: &str = "ZZ marca única";
 
 // Las expresiones del plan (6.6.2 y catálogo de hechos de 6.11.6).
 const RE_SESION: &str = "^[0-9a-f]{32}$";
-const RE_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|PL[0-9]{2}\.[0-9]{1,3}[a-z]?~[0-9]{1,3})$";
-const RE_RETO_TALLER: &str = r"^(J[0-9]{2}m?|R[0-9]{2}\.[0-9]{1,3}[a-z]?)$";
+const RE_RETO: &str =
+    r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|PF[1-6]\.[0-9]{1,2}|PL[0-9]{2}\.[0-9]{1,3}[a-z]?~[0-9]{1,3})$";
+const RE_RETO_TALLER: &str = r"^(J[0-9]{2}m?|PF[1-6]m?|R[0-9]{2}\.[0-9]{1,3}[a-z]?)$";
 const RE_GUION: &str = "^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 const RE_CATALOGO: &str = "^[a-z0-9]+(_[a-z0-9]+)*$";
 const RE_CODIGO: &str = "^(E[0-9]{4}|unused_mut|unused_variables)$";
-const RE_CAJA: &str = r"^(J[0-9]{2}m?|([0-9]{2}-[a-z0-9-]+|banco-central)/[a-z0-9]+(-[a-z0-9]+)*)$";
+const RE_CAJA: &str =
+    r"^(J[0-9]{2}m?|PF[1-6]m?|([0-9]{2}-[a-z0-9-]+|banco-central)/[a-z0-9]+(-[a-z0-9]+)*)$";
 const RE_PANTALLA: &str = r"^P[0-9]{2}$";
 const RE_ERROR: &str = r"^P28-[0-9]{1,2}$";
 const RE_MALENTENDIDO: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
@@ -41,8 +43,7 @@ const RE_CONTENIDO: &str =
 
 /// Para generar, las mismas formas con las repeticiones acotadas (si no, casi todo pasaría de la
 /// longitud máxima). Para comprobar se usan las de arriba, sin acotar.
-const GEN_CAJA: &str =
-    r"^(J[0-9]{2}m?|([0-9]{2}-[a-z0-9-]{1,16}|banco-central)/[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,3})$";
+const GEN_CAJA: &str = r"^(J[0-9]{2}m?|PF[1-6]m?|([0-9]{2}-[a-z0-9-]{1,16}|banco-central)/[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,3})$";
 const GEN_GUION: &str = "^G[0-9]{2}-[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,4}$";
 const GEN_CATALOGO: &str = "^[a-z0-9]{1,8}(_[a-z0-9]{1,8}){0,4}$";
 const GEN_MALENTENDIDO: &str = "^[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,4}$";

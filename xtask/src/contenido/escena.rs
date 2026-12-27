@@ -23,7 +23,7 @@
 //! ````
 //!
 //! `cuando` es `al_llegar`, `al_terminar`, `{ antes_de = "caja" }`, `{ tras = "caja" }`, `secreta`,
-//! `{ secreta = "caja" }` (se puede encontrar cuando se abre esa caja), `giro` o `epilogo`. Las directivas son `dialogo`, `eleccion`, `acotacion` y `detalle`, que llevan algo dentro, y
+//! `{ secreta = "caja" }` (se puede encontrar cuando se abre esa caja), `secreta_tras_el_final`, `giro` o `epilogo`. Las directivas son `dialogo`, `eleccion`, `acotacion` y `detalle`, que llevan algo dentro, y
 //! `pregunta`, que va sola en su línea: `:::pregunta R14.1`.
 
 use std::collections::BTreeMap;
@@ -67,10 +67,11 @@ const EXPRESIONES: [(&str, Expresion); 6] = [
 ];
 
 /// Los momentos que no dependen de una caja.
-const MOMENTOS: [(&str, CuandoEscena); 5] = [
+const MOMENTOS: [(&str, CuandoEscena); 6] = [
     ("al_llegar", CuandoEscena::AlLlegar),
     ("al_terminar", CuandoEscena::AlTerminar),
     ("secreta", CuandoEscena::Secreta { tras: None }),
+    ("secreta_tras_el_final", CuandoEscena::SecretaTrasElFinal),
     ("giro", CuandoEscena::Giro),
     ("epilogo", CuandoEscena::Epilogo),
 ];

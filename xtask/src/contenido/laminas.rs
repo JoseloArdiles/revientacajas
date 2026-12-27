@@ -21,7 +21,7 @@ use super::ejecucion::{
     Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, ejecutar_optimizado, formatear,
 };
 use super::ensayos;
-use super::fuente::{MANIFIESTO, PATRON_ARCHIVO};
+use super::fuente::PATRON_ARCHIVO;
 use super::leer::{Contenido, LaminaLeida};
 use super::referencias::capitulo_de;
 use super::salida::misma_salida;
@@ -144,9 +144,8 @@ fn validar_guion(leido: &LaminaLeida<Guion>, problemas: &mut Problemas) {
     }
     for archivo in &leido.lamina.archivos {
         let campo = format!("[[archivo]] {}", archivo.ruta);
-        if !coincide(PATRON_ARCHIVO, &archivo.ruta)
-            || matches!(archivo.ruta.as_str(), "src/main.rs" | MANIFIESTO)
-        {
+        let es_codigo = coincide(PATRON_ARCHIVO, &archivo.ruta) && archivo.ruta.ends_with(".rs");
+        if !es_codigo || archivo.ruta == "src/main.rs" {
             let mensaje = "en un guion, los demás archivos son `src/<nombre>.rs`";
             problemas.error(ruta, &campo, mensaje);
         }

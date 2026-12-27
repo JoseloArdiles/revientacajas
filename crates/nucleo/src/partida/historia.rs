@@ -367,7 +367,7 @@ impl Partida {
         };
         let mut oficio = self.ganar_oficio(motivo, motivo.puntos(), eventos);
         if caja.parada == Parada::Banco {
-            self.abrir_en_el_banco(caja, escrita, eventos);
+            self.abrir_en_el_banco(catalogo, caja, escrita, eventos);
         } else if caja.clase == ClaseCaja::Distrito {
             oficio += self.terminar_parada(caja.parada, eventos);
         }
@@ -530,10 +530,22 @@ impl Partida {
         self.ganar_oficio(motivo, motivo.puntos(), eventos)
     }
 
-    /// El Banco Central: su sala es la cámara y su caja del distrito, el reto final.
-    fn abrir_en_el_banco(&mut self, caja: &Caja, escrita: bool, eventos: &mut Vec<Evento>) {
-        let abre = |clase| matches!(clase, ClaseCaja::Sala | ClaseCaja::Distrito);
-        if abre(caja.clase) && !self.historia.camara_abierta {
+    /// El Banco Central: con todas sus fases abiertas se abre la cámara, y su caja del distrito es el
+    /// reto final.
+    fn abrir_en_el_banco(
+        &mut self,
+        catalogo: &Catalogo,
+        caja: &Caja,
+        escrita: bool,
+        eventos: &mut Vec<Evento>,
+    ) {
+        let es_fase = |c: &Caja| c.parada == Parada::Banco && c.clase == ClaseCaja::Sala;
+        let mut fases = catalogo.cajas().iter().filter(|c| es_fase(c));
+        let abre = match caja.clase {
+            ClaseCaja::Sala => fases.all(|fase| self.abierta_alguna_vez(fase)),
+            clase => clase == ClaseCaja::Distrito,
+        };
+        if abre && !self.historia.camara_abierta {
             self.historia.camara_abierta = true;
             self.cobrar(BOTIN_CAMARA, 0, eventos);
             eventos.push(Evento::CamaraAbierta);

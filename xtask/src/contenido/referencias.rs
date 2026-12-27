@@ -10,7 +10,7 @@ use serde_json::Value;
 
 use super::Problemas;
 use super::catalogos::buscar_ciclo;
-use super::codigo::fichas_significativas;
+use super::codigo::{fichas_significativas, sin_pruebas};
 use super::compilar::tabla_de_la_traza;
 use super::distrito::Aspecto;
 use super::escribano;
@@ -180,7 +180,9 @@ fn validar_distrito(
         );
     }
     let faltan: Vec<&str> = suyos.difference(&citados).copied().collect();
-    if (!faltan.is_empty() || suyos.is_empty()) && !distrito.solo_apuntado() {
+    // El Banco Central no estrena llaves: usa todas las de los demás.
+    let en_el_banco = f.parada == Parada::Banco;
+    if (!faltan.is_empty() || (suyos.is_empty() && !en_el_banco)) && !distrito.solo_apuntado() {
         let mensaje = if suyos.is_empty() {
             "conceptos.toml no tiene ninguno de este distrito".into()
         } else {
@@ -206,10 +208,20 @@ fn validar_distrito(
         validar_caja_montada(distrito, &cajas, problemas);
     }
 
+    for fase in &f.fases {
+        let cajas = CajaMontada {
+            campo: format!("[[fases]] {}", fase.montaje),
+            reto: Some(&fase.reto),
+            montaje: &fase.montaje,
+        };
+        validar_caja_montada(distrito, &cajas, problemas);
+    }
+
     let usados: BTreeSet<&str> = f
         .caja_del_distrito
         .iter()
         .flat_map(|c| c.reto.iter().chain([&c.montaje]))
+        .chain(f.fases.iter().flat_map(|c| [&c.reto, &c.montaje]))
         .chain(
             f.cajas_de_sala
                 .iter()
@@ -268,7 +280,8 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
     }
 
-    let con_escribir = capitulo_de(caja.montaje).is_some_and(|c| c >= PRIMER_J_DE_ESCRIBIR);
+    // Las fases del Banco Central no llevan capítulo, y se escriben todas.
+    let con_escribir = capitulo_de(caja.montaje).is_none_or(|c| c >= PRIMER_J_DE_ESCRIBIR);
     match caja.reto {
         None if con_escribir => distrito.fuente.falta(
             ruta,
@@ -303,6 +316,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
     };
     if let Some(solucion) = &escribir.solucion
         && !lleva_dentro(&tabla.programa, solucion, &reto.fuente.archivo)
+        && !lleva_lo_escrito(&montaje.fuente, &tabla.programa, &reto.fuente, escribir)
     {
         problemas.error(
             &montaje.ruta,
@@ -334,6 +348,47 @@ fn lleva_dentro(programa: &str, solucion: &str, archivos: &[ArchivoExtra]) -> bo
     fichas_significativas(programa)
         .windows(entera.len().max(1))
         .any(|trozo| trozo == entera)
+}
+
+/// Sin espacios, sin comentarios y sin la coma que `rustfmt` pone al final de una lista cuando la parte en
+/// varias líneas: un comentario de más o de menos la hace aparecer o desaparecer.
+fn fichas_que_cuentan(codigo: &str) -> Vec<String> {
+    let mut fichas = fichas_significativas(codigo);
+    let cierra = |f: Option<&String>| f.is_some_and(|f| matches!(f.as_str(), "}" | ")" | "]"));
+    let sobran: Vec<bool> = (0..fichas.len())
+        .map(|i| fichas[i] == "," && cierra(fichas.get(i + 1)))
+        .collect();
+    let mut sobran = sobran.into_iter();
+    fichas.retain(|_| !sobran.next().unwrap_or(false));
+    fichas
+}
+
+/// En las fases del Banco Central, el taller escribe un archivo y los demás ya vienen hechos. En el montaje, lo
+/// que se escribe está dentro del programa, ficha por ficha, o en un archivo igual. Sin sus comentarios ni sus
+/// pruebas, que alargan lo que hay que leer en un paso.
+fn lleva_lo_escrito(
+    montaje: &RetoFuente,
+    programa: &str,
+    reto: &RetoFuente,
+    escribir: &Escribir,
+) -> bool {
+    let programa = fichas_que_cuentan(programa);
+    let esta = |ruta: &str, codigo: &str| {
+        let codigo = fichas_que_cuentan(&sin_pruebas(codigo));
+        let igual = |a: &ArchivoExtra| a.ruta == ruta && fichas_que_cuentan(&a.contenido) == codigo;
+        let mut trozos = programa.windows(codigo.len().max(1));
+        trozos.any(|trozo| trozo == codigo) || montaje.archivo.iter().any(igual)
+    };
+    let escritos = reto.archivo.iter().filter(|a| a.plantilla.is_some());
+    let mut escritos: Vec<(&str, &str)> = escritos
+        .map(|a| (a.ruta.as_str(), a.contenido.as_str()))
+        .collect();
+    if let Some(solucion) = &escribir.solucion
+        && escribir.plantilla.as_ref() != Some(solucion)
+    {
+        escritos.push(("src/main.rs", solucion));
+    }
+    !escritos.is_empty() && escritos.iter().all(|(ruta, codigo)| esta(ruta, codigo))
 }
 
 fn validar_etapa(etapa: &str, repo: &Path, ruta: &str, campo: &str, problemas: &mut Problemas) {
@@ -593,6 +648,17 @@ fn validar_pasos<'a>(
                 format!("{id}, resuelto, no tiene el mismo programa que el montaje"),
             );
         }
+        let archivos = |f: &RetoFuente| -> Vec<(String, String)> {
+            let todos = f.archivo.iter();
+            todos
+                .map(|a| (a.ruta.clone(), a.contenido.clone()))
+                .collect()
+        };
+        let del_montaje = archivos(&montaje.fuente);
+        if !del_montaje.is_empty() && archivos(f) != del_montaje {
+            let mensaje = format!("{id} no lleva los mismos `[[archivo]]` que el montaje");
+            problemas.error(ruta, campo, mensaje);
+        }
         let principal = f.conceptos.first().map_or("", String::as_str);
         validar_variante(distrito, paso, principal, f.nivel, campo, problemas);
         apuntar(
@@ -846,12 +912,15 @@ fn validar_ficha_leida(
 mod pruebas {
     use nucleo::Parada;
 
-    use super::{ArchivoExtra, Nivel, lleva_dentro, lo_que_adelanta, necesita_guion_propio};
+    use super::{
+        ArchivoExtra, Nivel, RetoFuente, lleva_dentro, lo_que_adelanta, necesita_guion_propio,
+    };
 
     #[test]
     fn el_montaje_lleva_de_una_pieza_lo_que_la_solucion_reparte_en_archivos() {
         let solucion = "mod caja;\nmod reloj;\n";
         let archivo = |ruta: &str, contenido: &str| ArchivoExtra {
+            de: None,
             ruta: ruta.into(),
             contenido: contenido.into(),
             plantilla: None,
@@ -873,6 +942,33 @@ mod pruebas {
         // De un solo archivo, letra por letra.
         assert!(lleva_dentro("fn a() {}\nfn main() {}", "fn a() {}\n", &[]));
         assert!(!lleva_dentro("fn  a() {}", "fn a() {}\n", &[]));
+    }
+
+    #[test]
+    fn el_montaje_de_una_fase_lleva_lo_que_se_escribe_en_ella() {
+        let toml = |texto: &str| -> RetoFuente { toml::from_str(texto).unwrap() };
+        let cabecera = "titulo = 'Una'\nnivel = 'J'\nconceptos = ['C09.1']\nestado = 'borrador'\nlibro = '12.1'\nenunciado = '¿?'\nexplicacion = 'Sí'\npistas = []\n";
+        let fase = toml(&format!(
+            "id = 'PF1'\ntipo = 'escribir'\n{cabecera}
+            [[archivo]]\nruta = 'src/pista.rs'\nplantilla = 'x'
+            contenido = \"/// Una.\\npub struct Pista;\\n#[cfg(test)]\\nmod tests {{}}\\n\"
+            [escribir]\nforma = 'funciones'\nplantilla = 'mod pista;'\nsolucion = 'mod pista;'\n"
+        ));
+        let montaje = |mas: &str| toml(&format!("id = 'PF1m'\ntipo = 'montaje'\n{cabecera}{mas}"));
+        let escribir = fase.escribir.as_ref().unwrap();
+        let lleva = |mas: &str, programa: &str| {
+            super::lleva_lo_escrito(&montaje(mas), programa, &fase, escribir)
+        };
+        assert!(lleva("", "pub struct Pista;\nfn main() {}\n"));
+        assert!(!lleva("", "struct Pista;\nfn main() {}\n"));
+        // La coma que `rustfmt` pone o quita al final de una lista no cuenta.
+        assert_eq!(
+            super::fichas_que_cuentan("Largo { a: u8,\n b: u8, }, X"),
+            super::fichas_que_cuentan("Largo { a: u8, b: u8 }, X")
+        );
+        let aparte = "[[archivo]]\nruta = 'src/pista.rs'\ncontenido = 'pub struct Pista;'\n";
+        assert!(lleva(aparte, "mod pista;\nfn main() {}\n"));
+        assert!(!lleva(&aparte.replace("Pista", "Otra"), "mod pista;\n"));
     }
 
     #[test]

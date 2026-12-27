@@ -234,6 +234,30 @@ fn una_escena_secreta_se_encuentra_despues_de_su_caja() {
     assert_eq!(ciudad.parada(UNO).escena_escondida, None);
 }
 
+/// Una secreta de cualquier distrito puede esperar al final de la historia.
+#[test]
+fn una_escena_secreta_puede_esperar_al_final() {
+    let mut ciudad = ciudad();
+    let (indice, mut archivos) = ciudad_por_partes(|_| {});
+    archivos[0].escenas = vec![de("dos_tazas", CuandoEscena::SecretaTrasElFinal, &[])];
+    ciudad.catalogo = Catalogo::nuevo(indice).unwrap();
+    for archivo in archivos {
+        ciudad.catalogo.cargar(archivo).unwrap();
+    }
+    ciudad.terminar(&[1, 2, 6]);
+    assert_eq!(ciudad.parada(UNO).escena_escondida, None);
+    let error = ciudad.error(escena("dos_tazas"));
+    assert_eq!(error.to_string(), "Esa escena todavía no toca.");
+
+    for caja in ["hucha", "fuerte", "otra", "camara", "J"] {
+        ciudad.abrir(&format!("banco/{caja}"));
+    }
+    assert_eq!(pendiente(&ciudad, UNO), None);
+    let escondida = ciudad.parada(UNO).escena_escondida;
+    assert_eq!(escondida.as_deref(), Some("dos_tazas"));
+    ciudad.hacer(escena("dos_tazas"));
+}
+
 /// Nunca hace falta descargar otro distrito para saber qué toca.
 #[test]
 fn solo_se_sabe_de_los_distritos_cargados() {

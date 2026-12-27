@@ -23,7 +23,7 @@ use taller::propias::{self, PanicoEsperado, ResultadoPropia};
 use taller::{Diagnostico, FinPrograma};
 
 use super::ejecucion::{Corrida, Diag, Entorno, Hecho, normalizar};
-use super::fuente::{MANIFIESTO, Pruebas, RetoFuente};
+use super::fuente::{Pruebas, RetoFuente};
 
 /// Lo que hay que probar y cuánto se cuenta.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
@@ -84,7 +84,7 @@ impl Ensayo {
     /// `codigo` con los archivos que acompañan al reto, si el reto se prueba con `cargo test`.
     pub fn del_reto(f: &RetoFuente, codigo: &str) -> Option<Ensayo> {
         let mut archivos = vec![(ruta(f)?, codigo.to_string())];
-        let mas = f.archivo.iter().filter(|a| a.ruta != MANIFIESTO);
+        let mas = f.archivo.iter().filter(|a| a.es_codigo());
         archivos.extend(mas.map(|a| (a.ruta.clone(), a.contenido.clone())));
         Some(Ensayo {
             archivos,

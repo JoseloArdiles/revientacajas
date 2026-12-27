@@ -19,17 +19,18 @@ use serde::{Deserialize, Serialize};
 /// y no con `\d`, que en Rust y en JavaScript con la bandera `u` admite cifras de cualquier alfabeto.
 ///
 /// Un reto es `R05.51` (va en `retos/`) o `J05` y `J05m`: el de escribir y el montaje de la caja del
-/// distrito (van en `caja-distrito/`). `PL05.1` es una plantilla (va en `plantillas/`) y `PL05.1~2`, la
-/// segunda de sus variantes.
-pub const PATRON_RETO: &str =
-    r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PL[0-9]{2}\.[0-9]{1,3}(~[0-9]{1,2})?)$";
+/// distrito (van en `caja-distrito/`). En el Banco Central, `PF1` y `PF1m` son los de una fase, y `PF1.2`,
+/// uno de sus pasos. `PL05.1` es una plantilla (va en `plantillas/`) y `PL05.1~2`, la segunda de sus
+/// variantes.
+pub const PATRON_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\.[0-9]{1,2})?|PL[0-9]{2}\.[0-9]{1,3}(~[0-9]{1,2})?)$";
 pub const PATRON_CONCEPTO: &str = r"^C[0-9]{2}\.[0-9]{1,2}$";
 pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
 pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
-/// Un archivo más del programa: `src/tienda.rs`. O el `Cargo.toml` del paquete, que solo se enseña.
-pub const PATRON_ARCHIVO: &str = r"^(src/[a-z][a-z0-9_]*\.rs|Cargo\.toml)$";
+/// Un archivo más del programa: `src/tienda.rs`. O uno que el programa lee, `radio.txt`. O el `Cargo.toml`
+/// del paquete, que solo se enseña.
+pub const PATRON_ARCHIVO: &str = r"^(src/[a-z][a-z0-9_]*\.rs|[a-z][a-z0-9_]*\.txt|Cargo\.toml)$";
 /// El archivo de un reto que se prueba con `cargo test`: el programa, la biblioteca o uno de `tests/`.
 pub const PATRON_RUTA_DE_PRUEBAS: &str = r"^(src/(main|lib)|tests/[a-z][a-z0-9_]*)\.rs$";
 /// Lo que describe el paquete. `rustc` no lo lee: aquí se compila sin Cargo.
@@ -51,6 +52,10 @@ fn es_falso(valor: &bool) -> bool {
     !valor
 }
 
+fn es_cero(valor: &i32) -> bool {
+    *valor == 0
+}
+
 fn uno() -> u32 {
     1
 }
@@ -66,7 +71,7 @@ fn uno() -> u32 {
 #[schemars(title = "Reto de Revientacajas")]
 pub struct RetoFuente {
     /// Identificador inmutable: `R` + capítulo del temario + número (`R05.51`), o `J05` y `J05m` en
-    /// la caja del distrito. Si el reto cambia de significado, se retira y se crea otro con número
+    /// la caja del distrito (`PF1`, `PF1m` y `PF1.2` en el Banco Central). Si el reto cambia de significado, se retira y se crea otro con número
     /// nuevo.
     #[schemars(regex(pattern = PATRON_RETO))]
     pub id: String,
@@ -356,11 +361,18 @@ pub struct Anotacion {
 #[serde(deny_unknown_fields)]
 pub struct ArchivoExtra {
     /// Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una
-    /// biblioteca y un binario, como hace Cargo. `Cargo.toml` solo se enseña: no se compila.
+    /// biblioteca y un binario, como hace Cargo. `radio.txt` lo lee el programa al ejecutarse.
+    /// `Cargo.toml` solo se enseña: no se compila.
     #[schemars(regex(pattern = PATRON_ARCHIVO))]
     pub ruta: String,
     /// El contenido del archivo, entre `'''`. En un reto de escribir, como lo hizo el Jefe.
+    #[serde(default)]
     pub contenido: String,
+    /// En vez de `contenido`: el reto de escribir del mismo distrito en el que se hizo este archivo
+    /// (`PF1`). Se copia de allí, y así no hay dos versiones.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub de: Option<String>,
     /// Solo en los retos de escribir: con qué se empieza. Si no se escribe, el archivo ya viene hecho.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plantilla: Option<String>,
@@ -369,6 +381,18 @@ pub struct ArchivoExtra {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[schemars(regex(pattern = PATRON_MARCADOR))]
     pub biblioteca: Option<String>,
+}
+
+impl ArchivoExtra {
+    /// ¿Se compila? `Cargo.toml` y los `.txt`, no.
+    pub fn es_codigo(&self) -> bool {
+        self.ruta.ends_with(".rs")
+    }
+
+    /// ¿Lo lee el programa al ejecutarse?
+    pub fn es_de_datos(&self) -> bool {
+        self.ruta.ends_with(".txt")
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -400,6 +424,12 @@ pub struct Verificacion {
     /// Argumentos de la línea de órdenes.
     #[serde(default)]
     pub argumentos: Vec<String>,
+    /// Las variables de entorno con las que se ejecuta: `{ IGNORAR_MAYUSCULAS = "1" }`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub entorno: BTreeMap<String, String>,
+    /// Con qué código termina, si no es 0: el de `process::exit(1)`.
+    #[serde(default, skip_serializing_if = "es_cero")]
+    pub codigo_de_salida: i32,
     /// El programa se prueba con `cargo test` en vez de ejecutarse. `salida` es lo que dice: una línea
     /// `test pruebas::suma ... ok` (o `FAILED`) por prueba, por orden alfabético, y con `detalle` también
     /// el mensaje de cada una que falla.

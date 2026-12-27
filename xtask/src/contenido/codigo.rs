@@ -124,6 +124,18 @@ pub fn lineas_maximas(capitulo: u32, es_caja_del_distrito: bool) -> usize {
     }
 }
 
+/// Las fases del Banco Central son trozos de un programa de verdad: cada una, hasta 75 líneas. Las
+/// pruebas propias de un archivo se cuentan aparte.
+pub const LINEAS_DE_UNA_FASE: usize = 75;
+
+/// Un archivo sin su `mod tests`, que va siempre al final.
+pub fn sin_pruebas(codigo: &str) -> String {
+    match codigo.split_once("#[cfg(test)]") {
+        Some((antes, _)) => format!("{}\n", antes.trim_end()),
+        None => codigo.to_string(),
+    }
+}
+
 /// Columnas: aviso a partir de 61 (la ventanilla es de 60) y error a partir de 73 (`rustfmt` con
 /// `max_width = 72`). Se cuentan caracteres, no bytes.
 pub const COLUMNAS_AVISO: usize = 60;

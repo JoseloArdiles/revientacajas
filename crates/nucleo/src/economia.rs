@@ -19,7 +19,7 @@ pub(crate) const MAX_SILENCIADORES: u8 = 3;
 const PORCENTAJE_REPETIDA: u32 = 25;
 /// Con una marcha menos, la mitad.
 const PORCENTAJE_MARCHA_BAJA: u32 = 50;
-/// Lo que da cada fase del Banco Central.
+/// Lo que da cada fase del Banco Central, repartido entre sus pasos.
 const BOTIN_FASE_DEL_BANCO: u32 = 100;
 /// Y lo que da abrir su cámara.
 pub(crate) const BOTIN_CAMARA: u32 = 500;
@@ -149,10 +149,10 @@ pub(crate) fn valor_de_la_rueda(caja: &Caja, numero: u8) -> u32 {
         ClaseCaja::Hucha => 10,
         ClaseCaja::CajaFuerte => 15,
         ClaseCaja::CajaBlindada => 20,
-        _ if caja.parada == Parada::Banco => BOTIN_FASE_DEL_BANCO,
         ClaseCaja::Sala | ClaseCaja::Distrito => {
             let total = match caja.parada {
                 Parada::Numero(0) => 60,
+                Parada::Banco => BOTIN_FASE_DEL_BANCO,
                 _ => 150,
             };
             // El montaje tiene de 3 a 6 pasos: se reparte sin que se pierda ninguna moneda.
@@ -271,11 +271,16 @@ mod pruebas {
             nivel: Nivel::J,
             variantes: Vec::new(),
         };
-        for (parada, total) in [(0, 60), (5, 150)] {
+        let paradas = [
+            (Parada::Numero(0), 60),
+            (Parada::Numero(5), 150),
+            (Parada::Banco, 100),
+        ];
+        for (parada, total) in paradas {
             for pasos in 3..=6 {
                 let caja = Caja {
                     id: CajaId("J".into()),
-                    parada: Parada::Numero(parada),
+                    parada,
                     sala: None,
                     nombre: String::new(),
                     clase: ClaseCaja::Distrito,

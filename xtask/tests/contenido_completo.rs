@@ -1851,6 +1851,10 @@ fn cuando_toca_cada_escena() {
                 tras: Some(caja("03-calle-de-prueba/segunda")),
             },
         ),
+        (
+            "\"secreta_tras_el_final\"",
+            CuandoEscena::SecretaTrasElFinal,
+        ),
         ("\"giro\"", CuandoEscena::Giro),
         ("\"epilogo\"", CuandoEscena::Epilogo),
         (

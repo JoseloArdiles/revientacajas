@@ -220,7 +220,13 @@ impl Ciudad {
 
     /// La ciudad con los retos retocados.
     pub fn con_retos(semilla: u64, cambiar: impl Fn(&mut Reto)) -> Ciudad {
-        let (indice, archivos) = ciudad_por_partes(cambiar);
+        Ciudad::por_partes(semilla, ciudad_por_partes(cambiar))
+    }
+
+    pub fn por_partes(
+        semilla: u64,
+        (indice, archivos): (Indice, Vec<ArchivoDistrito<()>>),
+    ) -> Ciudad {
         let mut catalogo = Catalogo::nuevo(indice).unwrap();
         for archivo in archivos {
             catalogo.cargar(archivo).unwrap();

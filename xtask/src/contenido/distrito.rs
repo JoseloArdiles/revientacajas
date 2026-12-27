@@ -76,6 +76,10 @@ pub struct DistritoFuente {
     /// Solo en el Archivo Municipal: las cajas que cierran una sala sin retirar el pestillo (`J06`).
     #[serde(default)]
     pub cajas_de_sala: Vec<CajaDeSala>,
+    /// Solo en el Banco Central, en vez de `[[cajas]]`: las fases del proyecto final que hay que terminar
+    /// para que se abra la cámara. La última (`PF6`) es la `[caja_del_distrito]`.
+    #[serde(default)]
+    pub fases: Vec<FaseFuente>,
 }
 
 /// La forma de `parada` para el esquema: `nucleo::Parada` no conoce `schemars`, que no debe llegar
@@ -208,6 +212,21 @@ pub struct CajaDeSala {
     /// Siempre `false`: el pestillo lo retira la caja del distrito.
     pub retira_pestillo: bool,
 }
+
+/// Una fase del proyecto final: se monta en la web y se escribe en el taller.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FaseFuente {
+    /// El reto de escribirla: `PF1`.
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub reto: String,
+    /// Su montaje por pasos: `PF1m`.
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub montaje: String,
+}
+
+/// Cuántas fases hay antes de abrir la cámara. Con la última, son seis.
+const FASES_ANTES_DE_LA_CAMARA: usize = 5;
 
 impl DistritoFuente {
     /// ¿Se reparte en salas? Solo el Archivo Municipal.
@@ -383,7 +402,33 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
     }
 }
 
+/// El Banco Central: ni cajas con ruedas ni salas. Tiene las fases del proyecto final.
+fn validar_fases(f: &DistritoFuente, ruta: &str, problemas: &mut Problemas) {
+    if !f.cajas.is_empty() || !f.cajas_de_sala.is_empty() {
+        let mensaje = "sobran: el Banco Central tiene `[[fases]]`";
+        problemas.error(ruta, "[[cajas]]", mensaje);
+    }
+    if f.fases.len() != FASES_ANTES_DE_LA_CAMARA {
+        let mensaje = format!(
+            "hay {} y tiene que haber {FASES_ANTES_DE_LA_CAMARA} antes de la caja del distrito",
+            f.fases.len()
+        );
+        f.falta(ruta, "[[fases]]", mensaje, problemas);
+    }
+    if f.caja_del_distrito.is_none() {
+        let mensaje = "falta la última fase, que termina el juego";
+        f.falta(ruta, "[caja_del_distrito]", mensaje, problemas);
+    }
+}
+
 fn validar_cajas(f: &DistritoFuente, ruta: &str, problemas: &mut Problemas) {
+    if f.parada == Parada::Banco {
+        return validar_fases(f, ruta, problemas);
+    }
+    if !f.fases.is_empty() {
+        let mensaje = "solo el Banco Central tiene fases: aquí van `[[cajas]]`";
+        problemas.error(ruta, "[[fases]]", mensaje);
+    }
     let mut ids = BTreeSet::new();
     for caja in &f.cajas {
         let campo = format!("[[cajas]] {}", caja.id);

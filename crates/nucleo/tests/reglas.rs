@@ -720,10 +720,33 @@ fn la_camara_y_el_reto_final_dan_el_ultimo_rango() {
     let antes = monedas(&ciudad);
     let eventos = ciudad.abrir("banco/camara");
     assert!(eventos.contains(&Evento::CamaraAbierta));
-    // Dos fases de 100, su prima del 25 % y las 500 de la cámara.
-    assert_eq!(monedas(&ciudad) - antes, 200 + 50 + 500);
+    // Las 100 de una fase, su prima del 25 % y las 500 de la cámara.
+    assert_eq!(monedas(&ciudad) - antes, 100 + 25 + 500);
     let eventos = ciudad.abrir("banco/J");
     assert!(eventos.contains(&Evento::FinalSuperado));
     assert_eq!(eventos.last(), Some(&Evento::RangoNuevo { rango: 12 }));
     assert_eq!(ciudad.vista().oficio.hasta, None);
+}
+
+#[test]
+fn la_camara_espera_a_todas_las_fases() {
+    let (mut indice, archivos) = ciudad_por_partes(|_| {});
+    let fases = ["banco/fuerte", "banco/otra", "banco/camara"];
+    for caja in &mut indice.cajas {
+        if fases.contains(&caja.id.0.as_str()) {
+            caja.clase = ClaseCaja::Sala;
+        }
+    }
+    let mut ciudad = Ciudad::por_partes(30, (indice, archivos));
+    ciudad.terminar(&[1, 2, 6]);
+    ciudad.abrir("banco/hucha");
+    for fase in &fases[..2] {
+        let eventos = ciudad.abrir(fase);
+        assert!(!eventos.contains(&Evento::CamaraAbierta), "{fase}");
+    }
+    let eventos = ciudad.abrir(fases[2]);
+    assert!(eventos.contains(&Evento::CamaraAbierta));
+    // Repetir una no la vuelve a abrir.
+    let eventos = ciudad.abrir(fases[0]);
+    assert!(!eventos.contains(&Evento::CamaraAbierta));
 }

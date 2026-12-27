@@ -65,8 +65,11 @@ fn dos_cifras(texto: &str) -> Option<u8> {
     son_cifras.then(|| texto.parse().ok())?
 }
 
-/// `p05`, `p06a`.
+/// `p05`, `p06a`, y `banco`, que no lleva número (K92).
 pub fn es_parada(ambito: &str) -> bool {
+    if ambito == "banco" {
+        return true;
+    }
     let numero = ambito
         .strip_prefix('p')
         .map(|n| n.strip_suffix(['a', 'b']).unwrap_or(n));
@@ -92,6 +95,8 @@ mod pruebas {
         assert_eq!(Imagen::leer(nombre), Some(esperada));
         let fija = Imagen::leer("p06a_fondo_noche_1x.3f7f2c7a.webp").unwrap();
         assert_eq!((fija.ambito, fija.fotograma), ("p06a", None));
+        let del_banco = Imagen::leer("banco_fondo_dia_1x.3f7f2c7a.webp").unwrap();
+        assert_eq!(del_banco.ambito, "banco");
     }
 
     #[test]

@@ -8,7 +8,7 @@ use std::path::Path;
 
 use taller::etapas::{EncargoTaller, Validacion};
 use taller::retos::{
-    ArchivoDeReto, Chapuza, Forma, PruebaPrograma, PruebaReto, QuePrueba, RetoTaller,
+    ArchivoDeReto, Chapuza, Forma, PruebaPrograma, PruebaReto, QuePrueba, RetoTaller, todo_seguido,
 };
 use taller::{Archivo, Capacidades, ContenidoTaller, firmas, mezcla, prefiltro};
 
@@ -225,7 +225,8 @@ fn validar_codigo(
         }
         _ => {}
     }
-    for distinta in firmas::comparar(&reto.firmas, principal) {
+    // Lo que piden las pruebas puede estar en otro archivo: `src/pista.rs`.
+    for distinta in firmas::comparar(&reto.firmas, &todo_seguido(archivos)) {
         let mensaje = match distinta.escrita {
             Some(escrita) => format!("pide `{}` y tiene `{escrita}`", distinta.esperada),
             None => format!("falta `{}`, que está en `firmas`", distinta.esperada),

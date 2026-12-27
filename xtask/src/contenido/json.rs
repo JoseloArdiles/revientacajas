@@ -16,8 +16,8 @@ use std::path::Path;
 
 use memoria::{Guion, Laminas, Minijuego};
 use nucleo::contenido::{
-    ArchivoDistrito, ArchivoIndice, Concepto, CuandoEscena, Distrito, Escena, Indice, Malentendido,
-    Ranura, SeccionLibro, VERSION_CONTENIDO,
+    ArchivoDistrito, ArchivoIndice, Concepto, CuandoEscena, Cuerpo, Distrito, Escena, Indice,
+    Malentendido, Ranura, Reto, SeccionLibro, VERSION_CONTENIDO,
 };
 use nucleo::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada, RetoId};
 use serde::Serialize;
@@ -121,7 +121,7 @@ pub fn generar(
             for &reto in &suyos {
                 let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
                     .map_err(|e| format!("{}: {e}", reto.ruta))?;
-                retos.push(compilado.reto);
+                retos.push(sin_lo_que_no_se_ensena(compilado.reto));
                 codigos.extend(compilado.codigos);
             }
             let archivo = ArchivoDistrito {
@@ -228,6 +228,32 @@ pub fn generar(
     todos.extend(de_distritos);
     comprobar(&todos)?;
     Ok(todos)
+}
+
+/// En los retos de huecos y de ordenar, a quien falla se le enseña el comentario de lo que ha puesto, y no lo
+/// que dice `rustc` de ese programa. Es lo que más pesaba de un distrito, y no lo leía nadie.
+fn sin_lo_que_no_se_ensena(mut reto: Reto) -> Reto {
+    match &mut reto.cuerpo {
+        Cuerpo::Hueco {
+            huecos,
+            combinaciones,
+            ..
+        } => {
+            for respuesta in huecos.iter_mut().flat_map(|h| &mut h.respuestas) {
+                respuesta.dictamen = None;
+            }
+            for combinacion in combinaciones {
+                combinacion.dictamen = None;
+            }
+        }
+        Cuerpo::Ordenar { trampas, .. } => {
+            for trampa in trampas {
+                trampa.dictamen = None;
+            }
+        }
+        _ => {}
+    }
+    reto
 }
 
 /// Escribe los JSON en `destino` y borra los de antes: llevan otra huella y ya no los pide nadie.
@@ -526,6 +552,11 @@ pub(super) fn cajas(distrito: &leer::Distrito) -> Vec<Caja> {
             ));
         }
     }
+    for fase in &f.fases {
+        let reto = Some(fase.reto.clone());
+        let clase = ClaseCaja::Sala;
+        lista.push(caja_montada(distrito, None, clase, &reto, &fase.montaje));
+    }
     if let Some(c) = &f.caja_del_distrito {
         let sala = f.con_salas().then_some(Sala::P06b);
         lista.push(caja_montada(
@@ -539,7 +570,7 @@ pub(super) fn cajas(distrito: &leer::Distrito) -> Vec<Caja> {
     lista
 }
 
-/// La caja del distrito o la de una sala: sus ruedas son los pasos del montaje, y su nombre, el
+/// La caja del distrito, la de una sala o una fase del Banco Central: sus ruedas son los pasos del montaje, y su nombre, el
 /// título del montaje. Su identificador es el del reto de escribirla: `J05`.
 fn caja_montada(
     distrito: &leer::Distrito,

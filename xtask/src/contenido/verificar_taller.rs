@@ -185,17 +185,14 @@ fn solucion(mesa: &Mesa, reto: &RetoTaller) -> Vec<Fallo> {
     fallos
 }
 
-/// La solución, con las pruebas que no necesitan los archivos ni las variables del reto: fuera del
-/// taller no los tendría.
+/// La solución, con lo que ve en cada prueba: también sus archivos y sus variables de entorno.
 fn en_la_terminal(entorno: &Entorno, reto: &RetoTaller) -> Vec<Fallo> {
-    let programa = Programa::de_archivos(&reto.solucion(), reto.biblioteca.as_deref());
     for prueba in &reto.pruebas {
         let QuePrueba::Programa(como) = &prueba.que else {
             continue;
         };
-        if !como.capacidades.archivos.is_empty() || !como.capacidades.entorno.is_empty() {
-            continue;
-        }
+        let programa = Programa::de_archivos(&reto.solucion(), reto.biblioteca.as_deref())
+            .que_ve(&como.capacidades);
         let encargo = Encargo {
             ejecutar: true,
             nativo: true,

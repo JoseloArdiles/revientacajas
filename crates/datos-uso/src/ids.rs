@@ -47,15 +47,27 @@ fn es_numero_sesion(s: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-/// Reto: `^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|PL[0-9]{2}\.[0-9]{1,3}[a-z]?~[0-9]{1,3})$`: `R05.1`, `R06.1b` o
-/// la variante de una plantilla, `PL05.1~2`.
+/// Reto: `^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|PF[1-6]\.[0-9]{1,2}|PL[0-9]{2}\.[0-9]{1,3}[a-z]?~[0-9]{1,3})$`:
+/// `R05.1`, `R06.1b`, un paso de una fase del Banco Central, `PF2.1`, o la variante de una plantilla,
+/// `PL05.1~2`.
 fn es_reto(s: &str) -> bool {
     if let Some(resto) = s.strip_prefix("PL") {
         return resto.split_once('~').is_some_and(|(plantilla, variante)| {
             es_numero_de_reto(plantilla) && variante.len() <= 3 && digitos(variante)
         });
     }
+    if let Some((fase, paso)) = s.split_once('.')
+        && es_fase(fase)
+    {
+        return (1..=2).contains(&paso.len()) && digitos(paso);
+    }
     s.strip_prefix('R').is_some_and(es_numero_de_reto)
+}
+
+/// Una fase del Banco Central: `^PF[1-6]$`.
+fn es_fase(s: &str) -> bool {
+    let numero = s.strip_prefix("PF").map(str::as_bytes);
+    matches!(numero, Some([b'1'..=b'6']))
 }
 
 /// Lo que va detrás de `R` o de `PL`: `05.1`, `06.1b`.
@@ -84,8 +96,12 @@ fn es_distrito(s: &str) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-')
 }
 
-/// Caja: la del distrito (`^J[0-9]{2}m?$`: `J05`, `J05m`) o `<distrito>/<caja>` (`05-el-puerto/aduana`).
+/// Caja: la del distrito (`^J[0-9]{2}m?$`: `J05`, `J05m`), una fase del Banco Central (`^PF[1-6]m?$`) o
+/// `<distrito>/<caja>` (`05-el-puerto/aduana`).
 fn es_caja(s: &str) -> bool {
+    if es_fase(s.strip_suffix('m').unwrap_or(s)) {
+        return true;
+    }
     if let Some(resto) = s.strip_prefix('J') {
         let resto = resto.strip_suffix('m').unwrap_or(resto);
         return resto.len() == 2 && digitos(resto);
@@ -96,7 +112,7 @@ fn es_caja(s: &str) -> bool {
     }
 }
 
-/// Reto del taller: el de escribir una caja entera (`^J[0-9]{2}m?$`) o un reto normal.
+/// Reto del taller: el de escribir una caja entera (`^(J[0-9]{2}|PF[1-6])m?$`) o un reto normal.
 fn es_reto_del_taller(s: &str) -> bool {
     es_reto(s) || (!s.contains('/') && es_caja(s))
 }
@@ -238,21 +254,21 @@ identificador!(
     es_numero_sesion
 );
 identificador!(
-    /// Un reto: `R05.1`, `R06.1b`, `PL05.1~2`.
+    /// Un reto: `R05.1`, `R06.1b`, `PF2.1`, `PL05.1~2`.
     IdReto,
     "id de reto",
     13,
     es_reto
 );
 identificador!(
-    /// Una caja: `J05`, `J05m` o `05-el-puerto/aduana`.
+    /// Una caja: `J05`, `J05m`, `PF1` o `05-el-puerto/aduana`.
     IdCaja,
     "id de caja",
     64,
     es_caja
 );
 identificador!(
-    /// Un reto de escribir del taller: `J03` (la caja entera) o `R05.70`.
+    /// Un reto de escribir del taller: `J03` (la caja entera), `PF1` (una fase del Banco) o `R05.70`.
     IdRetoTaller,
     "id de reto del taller",
     13,
@@ -347,6 +363,9 @@ mod pruebas {
         assert!(!IdReto::cumple("PL05.1") && !IdReto::cumple("R05.1~2"));
         assert!(!IdReto::cumple("PL05.1~") && !IdReto::cumple("PL05.1~a"));
         assert!(IdRetoTaller::cumple("J03") && IdRetoTaller::cumple("R05.70"));
+        assert!(IdReto::cumple("PF2.1") && !IdReto::cumple("PF2") && !IdReto::cumple("PF7.1"));
+        assert!(IdCaja::cumple("PF1") && IdCaja::cumple("PF6m") && !IdCaja::cumple("PF0"));
+        assert!(IdRetoTaller::cumple("PF5") && !IdRetoTaller::cumple("PF51"));
         assert!(!IdRetoTaller::cumple("05-el-puerto/aduana"));
         assert!(IdGuion::cumple("G05-mover-string") && !IdGuion::cumple("G05"));
         assert!(!IdGuion::cumple("G5-mover") && !IdGuion::cumple("G05-Mover"));

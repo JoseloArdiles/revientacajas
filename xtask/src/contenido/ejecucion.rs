@@ -7,6 +7,7 @@
 //!   taller imprime lo mismo que la terminal. En el taller el azar está fijado, así que repetir allí
 //!   no demostraría nada.
 
+use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -16,10 +17,10 @@ use nucleo::contenido::{ClaseParte, ParteFicha};
 use serde::{Deserialize, Serialize};
 use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
-use taller::{Diagnostico, FinPrograma, Rustc};
+use taller::{Capacidades, Diagnostico, FinPrograma, Rustc};
 
 use super::cache::Cache;
-use super::fuente::{MANIFIESTO, RetoFuente};
+use super::fuente::RetoFuente;
 
 /// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
 const TIEMPO_NATIVO: Duration = Duration::from_secs(5);
@@ -118,6 +119,10 @@ pub struct Programa {
     archivos: Vec<(String, String)>,
     /// El nombre de la biblioteca de `src/lib.rs`.
     biblioteca: String,
+    /// Los archivos que lee al ejecutarse, sin compilar: `radio.txt`.
+    datos: BTreeMap<String, String>,
+    /// Sus variables de entorno.
+    entorno: BTreeMap<String, String>,
 }
 
 /// Cómo se llaman el binario y, si el reto no dice otra cosa, la biblioteca.
@@ -129,6 +134,8 @@ impl Programa {
         Programa {
             archivos: vec![("src/main.rs".into(), codigo)],
             biblioteca: NOMBRE.into(),
+            datos: BTreeMap::new(),
+            entorno: BTreeMap::new(),
         }
     }
 
@@ -137,19 +144,37 @@ impl Programa {
         Programa {
             archivos,
             biblioteca: biblioteca.unwrap_or(NOMBRE).into(),
+            datos: BTreeMap::new(),
+            entorno: BTreeMap::new(),
+        }
+    }
+
+    /// El mismo programa, con lo que ve al ejecutarse.
+    pub fn que_ve(self, capacidades: &Capacidades) -> Programa {
+        Programa {
+            datos: capacidades.archivos.clone(),
+            entorno: capacidades.entorno.clone(),
+            ..self
         }
     }
 
     /// `codigo` con los archivos que acompañan al reto.
     pub fn del_reto(f: &RetoFuente, codigo: String) -> Programa {
         let mut programa = Programa::suelto(codigo);
-        for archivo in f.archivo.iter().filter(|a| a.ruta != MANIFIESTO) {
+        for archivo in f.archivo.iter().filter(|a| a.es_codigo()) {
             programa
                 .archivos
                 .push((archivo.ruta.clone(), archivo.contenido.clone()));
             if let Some(nombre) = &archivo.biblioteca {
                 programa.biblioteca = nombre.clone();
             }
+        }
+        for archivo in f.archivo.iter().filter(|a| a.es_de_datos()) {
+            let (nombre, texto) = (archivo.ruta.clone(), archivo.contenido.clone());
+            programa.datos.insert(nombre, texto);
+        }
+        if let Some(verificacion) = &f.verificacion {
+            programa.entorno.clone_from(&verificacion.entorno);
         }
         programa
     }
@@ -229,9 +254,13 @@ fn de_verdad(
             return hecho;
         }
     };
+    let ve = Capacidades {
+        archivos: programa.datos.clone(),
+        entorno: programa.entorno.clone(),
+    };
     let ejecucion = entorno
         .ejecutor
-        .ejecutar_programa(&modulo, entrada, argumentos);
+        .ejecutar_programa_con(&modulo, entrada, argumentos, &ve);
     let termino = matches!(
         ejecucion.fin,
         FinPrograma::Termina | FinPrograma::Codigo { .. } | FinPrograma::Panico { .. }
@@ -367,8 +396,12 @@ fn ejecutar_nativo(
         .tempdir()
         .map_err(|e| format!("no se pudo crear la carpeta temporal: {e}"))?;
     std::fs::create_dir(carpeta.path().join("src")).map_err(|e| e.to_string())?;
-    for (ruta, codigo) in &programa.archivos {
-        std::fs::write(carpeta.path().join(ruta), codigo).map_err(|e| e.to_string())?;
+    let codigos = programa
+        .archivos
+        .iter()
+        .map(|(ruta, codigo)| (ruta, codigo));
+    for (ruta, texto) in codigos.chain(&programa.datos) {
+        std::fs::write(carpeta.path().join(ruta), texto).map_err(|e| e.to_string())?;
     }
 
     // Primero la biblioteca, si la hay, y después el binario, que la usa: como Cargo.
@@ -409,6 +442,7 @@ fn ejecutar_nativo(
             una_ejecucion(
                 &carpeta.path().join(&ejecutable),
                 carpeta.path(),
+                &programa.entorno,
                 entrada,
                 argumentos,
             )
@@ -454,6 +488,7 @@ fn compilar_nativo(
 fn una_ejecucion(
     ejecutable: &Path,
     carpeta: &Path,
+    entorno: &BTreeMap<String, String>,
     entrada: &str,
     argumentos: &[String],
 ) -> Result<Corrida, String> {
@@ -461,6 +496,7 @@ fn una_ejecucion(
         .current_dir(carpeta)
         .args(argumentos)
         .env_remove("RUST_BACKTRACE")
+        .envs(entorno)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

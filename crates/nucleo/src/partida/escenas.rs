@@ -26,7 +26,7 @@ impl Partida {
         let mut suyas = catalogo.escenas_de(parada);
         suyas.find(|escena| {
             let sale_sola = match &escena.cuando {
-                CuandoEscena::Secreta { .. } => false,
+                cuando if cuando.es_secreta() => false,
                 // Presentar una caja que ya se ha abierto no tiene gracia.
                 CuandoEscena::AntesDe { .. } => !self.se_abrio_su_caja(catalogo, escena),
                 _ => true,
@@ -43,7 +43,7 @@ impl Partida {
     ) -> Option<&'a Escena> {
         let mut suyas = catalogo.escenas_de(parada);
         suyas.find(|escena| {
-            matches!(escena.cuando, CuandoEscena::Secreta { .. })
+            escena.cuando.es_secreta()
                 && !self.escena_vista(&escena.id)
                 && self.ha_llegado(catalogo, parada, escena)
         })
@@ -66,7 +66,9 @@ impl Partida {
             }
             CuandoEscena::AlTerminar => self.terminada(parada),
             CuandoEscena::Giro => self.historia.camara_abierta,
-            CuandoEscena::Epilogo => self.historia.final_superado,
+            CuandoEscena::Epilogo | CuandoEscena::SecretaTrasElFinal => {
+                self.historia.final_superado
+            }
         }
     }
 
