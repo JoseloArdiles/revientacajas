@@ -31,6 +31,7 @@ fn main() {
 }
 '''
 libro = "7.3"
+etiquetas = ["rareza"]
 explicacion = """
 En un `pub struct`, cada campo decide. En un `pub enum` se ve todo: las [[variante|variantes]] y lo que lleva dentro cada una. Por eso `main` puede
 ponerles una rampa a las dos y sacar `sello`, sin más `pub`. Con 5 pisos se entra en el `if`, y `return` entrega `Devuelta` y deja la función.

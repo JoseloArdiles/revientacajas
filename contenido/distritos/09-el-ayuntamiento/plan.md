@@ -45,7 +45,7 @@ Y cada uno tiene sus propios nombres:
 
 :::pantalla Cerrado por defecto
 
-Dentro de un módulo todo es [[privado]]. Desde fuera no se puede usar, aunque esté en el mismo programa y unas líneas más arriba. Para abrir un despacho se le pone el letrero de «Atención al público», que es [[pub|`pub`]]:
+Dentro de un módulo todo es [[privado]]. Desde fuera no se puede usar, aunque esté en el mismo programa y unas líneas más arriba. Para abrir un despacho se le pone el letrero de «Atención al [[publico|público]]», que es [[pub|`pub`]]:
 
 :::visual G10-la-puerta-cerrada
 

@@ -238,7 +238,7 @@ test sin_nadie_se_pasa ... ok
 
 - **Rojo**: primero la prueba, y se ve fallar. Así se sabe que comprueba algo.
 - **Verde**: se cambia lo justo, `== 0` en vez de `< 2`.
-- **Mejorar**: se ordena el código sin miedo. Las pruebas avisan.
+- **Mejorar**: se [[refactorizar|ordena el código]] sin miedo. Las pruebas avisan.
 
 Es el [[tdd|TDD]]. Y verde no quiere decir perfecto: solo que pasa lo que se ha probado.
 

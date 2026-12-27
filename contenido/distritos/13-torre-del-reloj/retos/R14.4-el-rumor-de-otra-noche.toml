@@ -23,6 +23,7 @@ fn main() {
 '''
 guion = "G14-elegir-fuera"
 libro = "10.3"
+etiquetas = ["rareza"]
 explicacion = """
 Al ejecutar saldría `plano`, y no pasaría nada. Pero el Escribano no ejecuta: lee la firma, y según ella `elegido` puede ser cualquiera de los dos. Solo vale
 mientras estén los dos. `rumor` se va en la línea 11, y `elegido` se usa en la 12: artículo E0597. El [[anotacion-de-lifetime|hilo]] no alarga ninguna cinta, solo dice

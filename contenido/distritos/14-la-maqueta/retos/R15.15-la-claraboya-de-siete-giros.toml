@@ -17,6 +17,7 @@ fn con_siete_giros_se_abre() {
 }
 '''
 libro = "11.1"
+etiquetas = ["rareza"]
 explicacion = """
 Compila, y el ensayo sale verde con la función mal escrita. `se_abre(7)` da `false`, pero nadie lo mira. Una [[prueba]] solo falla si hay un pánico, y sin
 ninguna [[asercion|aserción]] no hay quien lo provoque. Con `assert!(se_abre(7));` habría salido roja, y el 8 estaría arreglado antes de cenar.

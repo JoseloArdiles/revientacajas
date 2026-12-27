@@ -16,7 +16,7 @@ En Rust, cada valor va en un molde de tamaño fijo: su [[tipo]]. Para los númer
 
 - La letra: con `i` caben negativos; con `u`, no.
 - El número: cuántos bits ocupa. Con 8, un `u8` va del 0 al 255 y un `i8`, del -128 al 127.
-- `i32` y `u32` pasan de los dos mil millones. `usize` es el de las posiciones y los tamaños.
+- `i32` y `u32` pasan de los dos mil millones. `usize` es el de las [[posicion|posiciones]] y los tamaños.
 
 :::visual G02-moldes-de-numeros
 
@@ -97,7 +97,7 @@ Los números con punto son [[decimal|decimales]], y entre ellos la división sí
 
 Hay moldes que no son de números.
 
-Un `bool` contesta a un sí o no. Solo vale `true` o `false`, sin comillas, y no se puede sumar.
+Un [[booleano|`bool`]] contesta a un sí o no. Solo vale `true` o `false`, sin comillas, y no se puede sumar.
 
 Un `char` es una ficha suelta: un solo [[caracter|carácter]], entre comillas **simples**. Un texto es un tramo de cinta de teletipo, entre comillas **dobles**, con las letras que hagan falta.
 

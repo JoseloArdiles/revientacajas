@@ -14,6 +14,7 @@ fn main() {
 }
 '''
 libro = "7.5"
+etiquetas = ["rareza"]
 explicacion = """
 [[dar-de-alta|`mod toldos;`]] ya dice que todo lo de `src/toldos.rs` es del departamento `toldos`. Con otro `mod toldos { }` dentro, sale un `toldos`
 metido en otro. `tasa` queda un piso más abajo, y donde se la busca no hay nada: artículo E0425. Al de dentro tampoco se llega desde `main`,

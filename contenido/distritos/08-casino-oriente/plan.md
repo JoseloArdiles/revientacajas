@@ -50,7 +50,7 @@ Para hacer una cosa u otra según la posición, está [[match|match]]. Son las r
 
 Cada línea es un [[brazo]]: a la izquierda de `=>`, lo que admite; a la derecha, lo que entrega.
 
-¿Y si una posición se queda sin rampa? El Escribano no deja abrir la mesa:
+Un `match` es [[exhaustivo]]: lleva una rampa para cada posición. ¿Y si una se queda sin la suya? El Escribano no deja abrir la mesa:
 
 :::visual G09-falta-una-rampa
 

@@ -21,6 +21,7 @@ fn la_rueda_3_no_existe() {
 }
 '''
 libro = "11.1"
+etiquetas = ["rareza"]
 explicacion = """
 3 no es mayor que 3, así que el aviso de la función no llega a darse. Se lee `clave[3]`, que no existe, y ese otro pánico pone la prueba en verde. Con
 [[should-panic|`expected = "no existe"`]] habría salido roja, y se habría visto el fallo: en la línea 2 tiene que ir `>=`. Un verde por casualidad no avisa de nada.

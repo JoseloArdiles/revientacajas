@@ -17,6 +17,7 @@ fn main() {
 }
 '''
 libro = "10.3"
+etiquetas = ["rareza"]
 explicacion = """
 En la línea 6 se va `rotulo`, pero `rotulo` solo miraba. Las letras son de un [[literal]]: están pintadas en la pared del programa, y siguen ahí toda la
 noche. Su tipo entero es [[static|`&'static str`]], y no hace falta escribirlo. Con `String::from(...)` y `aviso = &rotulo;` las letras serían de
