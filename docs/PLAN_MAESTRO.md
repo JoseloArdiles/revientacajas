@@ -23123,7 +23123,11 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     luego bien, cierra el juego a mitad y sigue, mide la rúbrica y llega a los créditos. Tarda menos de un minuto. Cambió tres cosas: de un programa que falla se
     ve lo que ha escrito al lado de lo que tenía que escribir (`PruebaHecha::distinto`); el atraco, que es la única prueba de `PF6`, se cuenta solo en su
     cuadro; y un error de dos palabras vale si enseña lo que sobra, porque `sobra 'a'` (punto 135) dejaba en latón al propio Jefe.
-    Las cajas escritas `J08` a `J16` todavía no se han jugado en la app: su código sí lo comprueba `contenido --verificar`.
+142. **Las cajas escritas, jugadas en la app de escritorio.** `app/test/escritorio/cajas.spec.ts` juega las 14 que se escriben (`J03` a `J16`): tal
+    como vienen, con un error de los de cada parada, con código que compila y no hace lo que se pide, y bien. Todas se abren. Lo que cambió es cómo se cuenta lo
+    que falla: un `todo!()`, un `assert!` o un `assert_eq!` se explican en español (`panico_en_claro`); si varias pruebas fallan por lo mismo, el motivo se dice
+    una vez, y los avisos iguales van en una sola nota con sus líneas; si se cuela una chapuza, se dice cuál; y en `J15`, un aviso ya no señala una línea que
+    quien juega no tiene. `contenido --verificar` comprueba además que los avisos con los que se empieza un reto tengan ficha y traducción.
 
 ---
 
