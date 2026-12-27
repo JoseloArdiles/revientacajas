@@ -1,11 +1,10 @@
 <script lang="ts">
-	// La versión de escritorio (P33, plan 4.10.4): qué añade y cómo llevarse la partida, sin presión.
+	// La versión de escritorio (P33, plan 4.10.4): qué añade, cómo instalarla y cómo llevarse la partida, sin presión.
+	import { descargaDe } from '#lib/instalador/instalador.ts';
+	import Instalador from '#lib/instalador/Instalador.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import { esEscritorio } from '#lib/plataforma.ts';
-
-	/** La dirección del instalador. Vacía hasta que se publique el primero. */
-	const INSTALADOR = '';
 </script>
 
 <svelte:head><title>Versión de escritorio. Revientacajas</title></svelte:head>
@@ -32,20 +31,7 @@
 			</ul>
 		</section>
 
-		<section aria-labelledby="titulo-llevarsela">
-			<h2 id="titulo-llevarsela">Cómo conseguirla</h2>
-			<p>Es para Windows 10 y 11, y ocupa como mucho 60 MB.</p>
-			{#if INSTALADOR}
-				<p>
-					<a class="boton boton--principal" href={INSTALADOR} rel="external">
-						<Icono nombre="descargar" />Descargar para Windows
-					</a>
-				</p>
-				<p>Windows puede avisar de que el programa no es conocido. Es porque todavía lo usa poca gente.</p>
-			{:else}
-				<p>Todavía no se puede descargar: cuando esté, el botón saldrá aquí.</p>
-			{/if}
-		</section>
+		<Instalador descarga={descargaDe()} />
 
 		<section aria-labelledby="titulo-partida">
 			<h2 id="titulo-partida">Llévate tu partida</h2>
