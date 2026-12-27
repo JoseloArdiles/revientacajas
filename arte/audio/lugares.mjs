@@ -5,8 +5,8 @@
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
 // vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
 // el salón; en Correos, un telégrafo y un tubo neumático; en los Gremios, un yunque; en la Torre, unas palomas y una campana,
-// en La Maqueta, una tiza y una tabla que se queja, y en la Conservera, un escape de vapor y unas latas que se dan, pero tan
-// flojos que hay que buscarlos.
+// en La Maqueta, una tiza y una tabla que se queja, en la Conservera, un escape de vapor y unas latas que se dan, y en el Banco,
+// una chapa que se acomoda y alguien que cruza el mármol, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -862,6 +862,22 @@ function latas(azar, donde, cuando, cuantas, { volumen, de, a }) {
 	}
 }
 
+/**
+ * El gran mecanismo del Banco, detrás de un metro de acero: no se oye, se nota. Cada cuatro segundos caen quince pestillos a la vez,
+ * que es un solo peso, y al momento se asientan, más abajo y más flojo. La puerta entera se queda sonando un poco.
+ */
+function latir(azar, sitio, { cada, volumen }) {
+	const peso = (base, blando) => golpear(azar, [[62, 0.6, 0.6], [93, 0.8, 0.5], [139, 1, 0.4], [208, 0.75, 0.28], [317, 0.42, 0.17], [476, 0.16, 0.09], [790, 0.06, 0.05]].map(([f, v, c]) => [f * base, v, c]), { blando, varia: 0.006 });
+	for (let t = 0.2; t < sitio.segundos; t += cada) {
+		sitio.poner(peso(1, 2.4), t + azar.entre(-0.004, 0.004), volumen * azar.entre(0.94, 1));
+		sitio.poner(peso(0.86, 3.2), t + 0.5, volumen * 0.62 * azar.entre(0.92, 1));
+		// Los que llegan un suspiro tarde, uno por cada lado.
+		for (const [luego, lado] of [[0.05, 0.24], [0.085, 0.76], [0.55, 0.3]]) {
+			sitio.poner(golpear(azar, [[226, 1, 0.12], [371, 0.8, 0.09], [742, 0.35, 0.05], [1310, 0.12, 0.03]], { blando: 1, varia: 0.05 }), t + azar.cerca(luego, 0.1), volumen * 0.5, lado);
+		}
+	}
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1586,6 +1602,45 @@ export const LUGARES = {
 			// El aire de la nave y, por el portón, el muelle.
 			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.022);
 			s.sumar(cortina(azar, T, 60, 220, 0.5), 0.06);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Banco Central, de madrugada: no hay nadie, y aun así algo respira. La ventilación no para, y debajo va un zumbido en re con su
+	 * quinta que casi no se mueve: es silencio, pero aprieta. Cada cuatro segundos late el gran mecanismo de la cámara; son dos
+	 * compases de la música, así que caen juntos. Solo pasan dos cosas más: una chapa del conducto se acomoda, y alguien cruza el
+	 * mármol muy lejos.
+	 */
+	banco: {
+		nombre: 'banco_ambiente',
+		subtitulo: 'silencio y ventilación; el latido de un gran mecanismo',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			const puerta = new Sitio(T);
+			latir(azar, puerta, { cada: 4, volumen: 0.2 });
+			s.sumar(puerta.canales.map((c) => filtrar(filtrar(c, 'graves', 1100, EN_BUCLE), 'graves', 1900, EN_BUCLE)), 0.7);
+			const lejos = new Sitio(T);
+			for (const [cuando, volumen] of [[10.6, 0.05], [10.83, 0.03], [26.9, 0.04]]) {
+				lejos.poner(golpear(azar, [[268, 0.7, 0.16], [431, 1, 0.13], [905, 0.5, 0.07], [1530, 0.2, 0.04]], { blando: 1.1, varia: 0.05 }), cuando, volumen, 0.8);
+			}
+			const suela = varias(4, () => golpear(azar, [[190, 0.6, 0.06], [420, 1, 0.05], [980, 0.6, 0.03]], { blando: 0.9, varia: 0.07 }));
+			for (let i = 0; i < 7; i++) lejos.poner(suela[i % 4], 17.4 + i * 0.62 + azar.entre(-0.02, 0.02), 0.05 * Math.sin((Math.PI * (i + 0.7)) / 7.4), 0.2 + i * 0.06);
+			s.sumar(lejos.canales.map((c) => filtrar(c, 'graves', 1500, EN_BUCLE)), 0.6);
+			// Mármol y techos de tres pisos, y todo cerrado: lo que entra en ese eco tarda en salir.
+			conEco(s, { cola: 3.2, brillo: 1100 }, 0.5);
+			// El aire a presión: re y la, y cada una, dos notas tan juntas que tardan en separarse. Todas con vueltas enteras.
+			const aprieta = racha(azar, T, 0.35);
+			const giros = [['re2', 1], ['re2', 0.8, 3], ['la2', 0.5], ['la2', 0.4, -4], ['re3', 0.3, 5], ['la3', 0.1, 7]].map(([nota, cuanto, vueltas = 0]) =>
+				[(2 * Math.PI * (Math.round(hercios(nota) * T) + vueltas)) / (T * RITMO), cuanto]);
+			s.poner(vacio(T).map((_, i) => aprieta(i / RITMO) * giros.reduce((suma, [giro, cuanto]) => suma + cuanto * Math.sin(giro * i), 0)), 0, 0.013, 0.5);
+			// Y la ventilación: el soplo de la rejilla y el conducto, que lo ahueca. Sube justo cuando el mecanismo calla: por eso respira.
+			const respira = (t) => 1 - 0.4 * Math.cos((2 * Math.PI * (t - 0.8)) / 4);
+			for (const [desde, hasta, cuanto, volumen] of [[150, 560, 0.25, 0.15], [70, 210, 0.35, 0.24]]) {
+				s.sumar(cortina(azar, T, desde, hasta, cuanto).map((c) => conForma(c, respira)), volumen);
+			}
 			return s.canales;
 		}
 	}

@@ -384,6 +384,37 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p15_musica.c0264f09.webm', m4a: '/audio/p15_musica.9dfa3939.m4a' },
 				subtitulo: 'música: una marimba que no para y latas afinadas'
 			}
+		},
+		banco: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/banco_ambiente.69a09d42.webm',
+					m4a: '/audio/banco_ambiente.8e1975b2.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'silencio y ventilación; el latido de un gran mecanismo'
+			},
+			musica: {
+				ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+				inicio: 0.1,
+				pista: {
+					webm: '/audio/banco_musica.9e6abcc2.webm',
+					m4a: '/audio/banco_musica.5d18318a.m4a'
+				},
+				subtitulo: 'música: big band, con saxos, trompetas y trombones'
+			}
+		},
+		'banco-camara': {
+			musica: {
+				ritmo: { ppm: 48, pulsos: 4, compases: 14 },
+				inicio: 0.1,
+				pista: {
+					webm: '/audio/banco_musica-camara.7cfcc889.webm',
+					m4a: '/audio/banco_musica-camara.7c7332f8.m4a'
+				},
+				subtitulo: 'música: el mismo tema, muy despacio, en un piano solo'
+			}
 		}
 	}
 };

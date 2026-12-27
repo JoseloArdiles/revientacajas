@@ -497,6 +497,8 @@ test('sin Web Audio (aquí, en Node, no lo hay) el motor calla, pero escribe los
 });
 
 test.describe('los archivos de sonido', () => {
+	/** La escena de la cámara del Banco: un piano solo, sin nada detrás. */
+	const SOLO_MUSICA = 'banco-camara';
 	const trozos = Object.assign({}, ...MANIFIESTO.paquetes.map((p) => p.efectos)) as Record<string, Trozo[]>;
 
 	test('están los 24 efectos, cada uno en un paquete y con todas sus grabaciones', () => {
@@ -528,6 +530,7 @@ test.describe('los archivos de sonido', () => {
 			if (SONIDOS[id].bucle) for (const { inicio } of trozos[id]!) expect(inicio, id).toBeGreaterThan(0.03);
 		}
 		for (const [id, { ambiente }] of Object.entries(MANIFIESTO.lugares)) {
+			if (id === SOLO_MUSICA) continue;
 			expect(ambiente?.inicio, id).toBeGreaterThan(0.03);
 			expect(ambiente?.subtitulo, id).toBeTruthy();
 		}
@@ -535,15 +538,16 @@ test.describe('los archivos de sonido', () => {
 
 	test('cada parada que ya se juega tiene su ambiente y su música, de una pista', () => {
 		const { lugares } = MANIFIESTO;
-		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'plano']);
+		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'plano', 'banco', SOLO_MUSICA].toSorted());
 		const pistas = Object.entries(lugares).map(([id, { ambiente, musica }]) => {
-			expect(ambiente, id).toBeDefined();
+			if (id === SOLO_MUSICA) expect(ambiente, id).toBeUndefined();
+			else expect(ambiente, id).toBeDefined();
 			expect(musica?.capas, id).toBeUndefined();
 			expect(musica?.subtitulo, id).toMatch(/^música: \w/);
 			return musica?.pista?.webm;
 		});
 		// Ninguna repetida.
-		expect(new Set(pistas).size).toBe(17);
+		expect(new Set(pistas).size).toBe(19);
 	});
 
 	test('las músicas duran de 60 a 90 segundos, en compases de muestras justas y con su repaso delante', () => {
@@ -601,6 +605,7 @@ test.describe('lo que suena según la pantalla', () => {
 		expect(lugarDe(DISTRITO, { id: '10' })).toBe('p10');
 		expect(lugarDe(DISTRITO, { id: '11' })).toBe('p11');
 		expect(lugarDe(`${DISTRITO}/plan`, { id: '12' })).toBe('p12');
+		expect(lugarDe(DISTRITO, { id: 'banco' })).toBe('banco');
 		expect(lugarDe('/(juego)/plano')).toBe('plano');
 	});
 

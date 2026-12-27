@@ -125,6 +125,24 @@ export function contrabajo(azar, nota, dura, fuerza) {
 	return conForma(salida, (t) => Math.min(1, t / 0.009) * forma(t) * fuerza);
 }
 
+/**
+ * Un saxo tenor de los de orquesta, a media voz. El tubo se abre desde la boquilla, como un cono: suenan todos los armónicos, y
+ * no solo los impares del clarinete. Entra un poco por debajo de la nota y sube, y si es larga vibra más que nadie.
+ */
+export function saxo(azar, nota, dura, fuerza) {
+	const cierra = 0.09;
+	const larga = Math.max(0.13, dura);
+	const forma = porPuntos([[0, 0], [0.04, 0.8], [0.13, 1], [Math.max(0.14, larga * 0.75), 0.84], [larga + cierra, 0]]);
+	const campana = (f) => (0.32 + Math.exp(-(((f - 540) / 300) ** 2)) + 0.3 * Math.exp(-(((f - 1250) / 380) ** 2))) * Math.exp(-f / (850 + 650 * fuerza));
+	const pesos = Array.from({ length: 17 }, (_, n) => n && n ** -0.4 * campana(n * nota));
+	const fase = azar.entre(0, 6);
+	const vibra = (t) => Math.min(1, Math.max(0, t - 0.28) / 0.45) * Math.sin(2 * Math.PI * 5 * t + fase);
+	const salida = soplar(larga + cierra, nota * azar.cerca(1, 0.0015), 16, (t) => 1 - 0.016 * Math.exp(-t / 0.035) + 0.0042 * vibra(t), (n, t) =>
+		pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.12) * (1 + 0.06 * vibra(t)));
+	const aire = entreFrecuencias(ruido(azar, larga + cierra), 600, 2300);
+	return salida.map((m, i) => fuerza * (m + aire[i] * 0.02 * forma(i / RITMO)));
+}
+
 /** Un barrido de escobilla por el parche, que llega y se va. No tiene nota. */
 export function barrido(azar, _, dura, fuerza) {
 	const sube = porPuntos([[0, 0], [dura * 0.42, 1], [dura * 1.05, 0]]);

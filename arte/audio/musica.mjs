@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): diecisiete piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): diecinueve piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -38,6 +38,7 @@ import {
 	PERCUSION,
 	piano,
 	rodillo,
+	saxo,
 	tac,
 	tacDeTorre,
 	tic,
@@ -291,6 +292,15 @@ const A_TRES = [aTres('fa4 re4 sib3'), aTres('fa4 do4 la3', 0.95), aTres('sol4 r
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
+
+/** Lo que canta una sección al unísono: cada nota, con la de una octava más abajo. */
+const enOctavas = (texto) => texto.trim().replace(/([a-z]+[#b]?)(\d):/g, (_, nota, octava) => `${nota}${octava}+${nota}${octava - 1}:`);
+/** La guitarra de la orquesta: el acorde de cada compás, en los cuatro pulsos. Si hay dos, cada uno ocupa la mitad, y `-` es ninguno. */
+const aCuatro = (texto) =>
+	juntos(...texto.trim().split('|').map((compas) => {
+		const [a, b = a] = compas.trim().split(/\s+/);
+		return a === '-' ? '-:4' : `${a}:1*0.8 ${a}:1 ${b}:1*0.8 ${b}:1`;
+	}));
 
 /**
  * Cada voz es un instrumento y lo que toca (`que`). `nivel` es lo fuerte que suena ella sola, en LUFS; `lado`, dónde
@@ -1428,6 +1438,137 @@ export const PIEZAS = {
 			},
 			{ instrumento: bombo, nivel: -30, eco: 0.5, torpe: 0.004, que: `${veces(4, '-:6')} | ${veces(4, 'x:3 x:3*0.65')} | ${veces(4, '-:6')} | ${veces(4, 'x:3 x:3*0.65')}` },
 			{ instrumento: bufido, lado: 0.74, nivel: -36, eco: 1.2, torpe: 0.01, que: veces(8, '-:6 | -:4.5 x:1.5') }
+		]
+	},
+
+	/**
+	 * El Banco Central: el tema entero, como canción de treinta y dos compases, y por fin con toda la orquesta. Lo dicen los saxos con
+	 * la melodía de la portada, luego lo cogen las trompetas y contestan los saxos. En medio, el motivo se marca como en un dial,
+	 * número a número: uno los trombones, otro los saxos, otro las trompetas, y el cuarto, todos. Lo hacen cuatro veces, y a la última
+	 * se quedan esperando. Vuelven a decirlo todos juntos, los trombones lo repiten detrás, y al final queda el bajo solo.
+	 */
+	banco: {
+		nombre: 'banco_musica',
+		subtitulo: 'música: big band, con saxos, trompetas y trombones',
+		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+		balanceo: 0.63,
+		sala: { cola: 1.6, brillo: 1900 },
+		voces: [
+			{
+				instrumento: saxo, lado: 0.34, abre: 0.05, nivel: -21, eco: 1.2, ligado: 0.96, torpe: 0.01,
+				que: `
+					${enOctavas(`
+					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1.5 la4:.5*0.8 sol4:1*0.9 mi4:1*0.8 | -:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1 sol4:.5*0.9 fa4:.5*0.8 mi4:1*0.9 do#4:1*0.8 |
+					-:1 sol4:.5 re5:.5 la4:.5 sib4:1.5 | -:1.5 sib4:.5*0.8 la4:1*0.9 sol4:1*0.8 | -:1 fa4:.5 do5:.5 sol4:.5 la4:1.5 | -:1 re4:.5*0.8 mi4:.5*0.8 sol4:1*0.8 sib4:1*0.7`)} |
+					-:4 | -:1 mi4+la4:.5*0.7 mi4+sol4:1*0.75 do4+mi4:.5*0.6 -:1 | -:4 | -:3 sib3+do#4+mi4:1*0.6 |
+					-:4 | -:1 sol4+sib4:.5*0.7 mi4+la4:1*0.75 mi4+sol4:.5*0.6 -:1 | -:4 | -:3 sib3+do#4+mi4:1*0.6 |
+					-:2 fa4+la4+do5:1.5*0.75 -:.5 | -:2 la3+do4+fa4+la4:2*0.85 | -:2 sol4+sib4+re5:1.5*0.75 -:.5 | -:2 sib3+re4+sol4+sib4:2*0.85 |
+					-:2 la4+do5+mi5:1.5*0.75 -:.5 | -:2 do4+mi4+sol4+do5:2*0.85 | -:2 re4+fa4+la4:1.5*0.75 -:.5 | -:2 sol3+do#4+fa4:2*0.8 |
+					fa3+la3+re4:.5 do4+fa4+la4:1 sol3+do#4+mi4:.5*0.9 la3+re4+fa4:2 | -:4 | sib3+re4+sol4:.5 fa4+sib4+re5:1 do4+fa#4+la4:.5*0.9 re4+sol4+sib4:2 | -:4 |
+					la3+do4+fa4:.5 fa4+la4+do5:1 sib3+mi4+sol4:.5*0.9 do4+fa4+la4:2 | re4+sol4+sib4:1.5*0.9 sib3+mi4+sol4:.5*0.7 sol3+do#4+mi4:1*0.8 mi3+sib3+do#4:1*0.7 | -:4 | -:4`
+			},
+			{
+				instrumento: trompeta, lado: 0.64, abre: 0.05, nivel: -23, eco: 1.5, ligado: 0.95, torpe: 0.01,
+				que: `
+					${veces(8, '-:4')} |
+					re4:.5 la4:1 mi4:.5*0.9 fa4:2 | -:4 | re4:.5 la4:1 mi4:.5*0.9 fa4:1 sol4:.5*0.8 la4:.5*0.7 | sol4:1.5*0.9 mi4:.5*0.7 do#4:1*0.8 -:1 |
+					sol4:.5 re5:1 la4:.5*0.9 sib4:2 | -:4 | fa4:.5 do5:1 sol4:.5*0.9 la4:1 do5:1*0.7 | sib4:1.5*0.9 sol4:.5*0.7 mi4:1*0.8 -:1 |
+					-:4 | sib3+mi4+sol4:1.5*0.75 -:.5 do4+fa4+la4:2*0.9 | -:4 | do4+fa#4+la4:1.5*0.75 -:.5 re4+sol4+sib4:2*0.9 |
+					-:4 | re4+fa4+si4:1.5*0.75 -:.5 mi4+sol4+do5:2*0.9 | -:4 | sol3+do#4+mi4:1.5*0.75 -:.5 sol3+do#4+fa4:2*0.85 |
+					re4:.5 la4:1 mi4:.5*0.9 fa4:2 | -:4 | sol4:.5 re5:1 la4:.5*0.9 sib4:2 | -:4 |
+					fa4:.5 do5:1 sol4:.5*0.9 la4:2 | sib4:1.5*0.9 sol4:.5*0.7 mi4:1*0.8 do#4:1*0.7 | -:4 | -:4`
+			},
+			{
+				// Primero solo puntúan. Debajo de las trompetas se quedan, y al final repiten lo que dicen los demás.
+				instrumento: trombon, lado: 0.5, abre: 0.05, nivel: -23, eco: 1.3, ligado: 0.95, torpe: 0.012,
+				que: `
+					-:3 fa3+la3+do4:.5*0.7 -:.5 | mi3+sol3+do4:1.5*0.7 -:2.5 | -:3 fa3+sib3+re4:.5*0.7 -:.5 | sol3+sib3+do#4:1.5*0.7 -:2.5 |
+					-:3 re3+sol3+sib3:.5*0.7 -:.5 | mi3+sib3+re4:1.5*0.7 -:2.5 | -:3 fa3+la3+do4:.5*0.7 -:.5 | sol3+sib3+re4:1.5*0.7 -:.5 sol3+sib3+do#4:1*0.7 -:1 |
+					re3+fa3+do4:4*0.55 | mi3+sol3+do4:4*0.55 | re3+fa3+sib3:4*0.55 | do#3+sol3+sib3:4*0.55 |
+					re3+sol3+sib3:4*0.55 | mi3+sib3+re4:4*0.55 | fa3+la3+do4:4*0.55 | re3+sol3+sib3:2*0.55 do#3+sol3+sib3:2*0.55 |
+					sib2+re3+fa3:1.5*0.75 -:2.5 | -:2 do3+fa3+la3:2*0.85 | sib2+re3+sol3:1.5*0.75 -:2.5 | -:2 re3+sol3+sib3:2*0.85 |
+					do3+fa3+la3:1.5*0.75 -:2.5 | -:2 do3+mi3+sol3:2*0.85 | fa3+sib3+re4:1.5*0.75 -:2.5 | -:2 do#3+fa3+sol3:2*0.8 |
+					-:2 re3+la3:2*0.65 | re3:.5*0.9 la3:1*0.95 mi3:.5*0.85 fa3:2*0.9 | -:2 re3+sol3:2*0.65 | sol3:.5*0.9 re4:1*0.95 la3:.5*0.85 sib3:2*0.9 |
+					-:2 do3+fa3:2*0.65 | re3+sol3:2*0.65 do#3+sol3:2*0.6 | -:4 | -:4`
+			},
+			{
+				instrumento: piano, lado: 0.6, abre: 0.05, nivel: -26.5, eco: 1, ligado: 0.9, torpe: 0.012,
+				que: `
+					${deSalon('bcbcbcbc', 'fa3+la3+do4 mi3+la3+do4 fa3+sib3+re4 sol3+sib3+do#4 sol3+sib3+re4 mi3+sib3+re4 fa3+la3+do4 sol3+sib3+re4')} |
+					${deSalon('cbcbcbcb', 'fa3+la3+do4 mi3+la3+do4 fa3+sib3+re4 sol3+sib3+do#4 sol3+sib3+re4 mi3+sib3+re4 fa3+la3+do4 sol3+sib3+do#4')} |
+					${veces(8, '-:4')} | ${veces(6, '-:4')} |
+					-:1.5 re5:.5*0.7 fa5:1*0.6 re5:1*0.6 | -:1 re5:.5*0.8 la5:.5*0.7 mi5:.5*0.8 fa5:1.5*0.7`
+			},
+			{
+				// Cuatro por compás, cortos: es lo que lleva a los demás de la mano. Más que oírse, se echa de menos.
+				instrumento: guitarra, lado: 0.44, nivel: -28.5, eco: 0.6, ligado: 0.42, torpe: 0.005,
+				que: aCuatro(`
+					fa3+la3+do4 | mi3+sol3+do4 | fa3+sib3+re4 | sol3+sib3+do#4 | re3+sol3+sib3 | mi3+sib3+re4 | fa3+la3+do4 | sol3+sib3+re4 sol3+sib3+do#4 |
+					fa3+la3+do4 | mi3+sol3+do4 | fa3+sib3+re4 | sol3+sib3+do#4 | re3+sol3+sib3 | mi3+sib3+re4 | fa3+la3+do4 | sol3+sib3+re4 sol3+sib3+do#4 |
+					fa3+sib3+re4 | mi3+sib3+do4 fa3+la3+do4 | sol3+sib3+re4 | fa#3+do4+re4 sol3+sib3+re4 | la3+do4+mi4 | fa3+si3+re4 mi3+sol3+do4 | fa3+sib3+re4 | sol3+do#4+mi4 sol3+la3+do#4 |
+					fa3+la3+re4 | fa3+la3+do4 | sol3+sib3+re4 | sol3+sib3+re4 | fa3+la3+do4 | sol3+sib3+re4 sol3+sib3+do#4 | - | -`)
+			},
+			{
+				// A dos por compás, y desde que entran las trompetas, andando. En el penúltimo compás se queda solo con las cuatro notas.
+				instrumento: contrabajo, nivel: -21.5, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:2 la1:1.5*0.9 re2:.5*0.6 | do2:2 sol2:1.5*0.9 do2:.5*0.6 | sib1:2 fa2:1.5*0.9 sib1:.5*0.6 | la1:2 mi2:1*0.9 do#2:1*0.8 |
+					sol1:2 re2:1.5*0.9 sol1:.5*0.6 | do2:2 sol2:1*0.9 mi2:1*0.8 | fa2:2 do2:1.5*0.9 fa2:.5*0.6 | mi2:2 la1:1*0.9 do#2:1*0.8 |
+					re2:1 la1:1*0.9 re2:1*0.9 fa2:1*0.8 | do2:1 mi2:1*0.9 sol2:1*0.9 mi2:1*0.8 | sib1:1 re2:1*0.9 fa2:1*0.9 re2:1*0.8 | la1:1 do#2:1*0.9 mi2:1*0.9 la1:1*0.8 |
+					sol1:1 sib1:1*0.9 re2:1*0.9 sol1:1*0.8 | do2:1 mi2:1*0.9 sol2:1*0.9 do2:1*0.8 | fa2:1 la2:1*0.9 do3:1*0.9 la2:1*0.8 | mi2:1 sol2:1*0.9 la1:1*0.9 do#2:1*0.8 |
+					sib1:1 re2:1*0.9 fa2:1*0.9 re2:1*0.8 | do2:1 mi2:1*0.9 fa2:1*0.9 do2:1*0.8 | sol1:1 re2:1*0.9 sol2:1*0.9 re2:1*0.8 | re2:1 fa#2:1*0.9 sol2:1*0.9 re2:1*0.8 |
+					fa2:1 do2:1*0.9 la1:1*0.9 do2:1*0.8 | sol1:1 si1:1*0.9 do2:1*0.9 sol1:1*0.8 | sib1:1 fa2:1*0.9 re2:1*0.9 fa2:1*0.8 | la1:1 mi2:1*0.9 la1:1*0.9 sol1:1*0.8 |
+					re2:1 la1:1*0.9 re2:1*0.9 fa2:1*0.8 | re2:1 do2:1*0.9 la1:1*0.9 do2:1*0.8 | sol1:1 re2:1*0.9 sol1:1*0.9 sib1:1*0.8 | sol1:1 re2:1*0.9 sib1:1*0.9 re2:1*0.8 |
+					fa2:1 do2:1*0.9 la1:1*0.9 fa2:1*0.8 | mi2:1 sol2:1*0.9 la1:1*0.9 do#2:1*0.8 | re2:1 la2:1 mi2:1 fa2:1 | la1:2.5*0.9 -:.5 la1:1*0.7`
+			},
+			{
+				instrumento: barrido, lado: 0.58, nivel: -37.5, eco: 0.5, torpe: 0.012,
+				que: `${veces(8, 'x:2 x:2*0.8')} | ${veces(22, 'x:1 x:1*0.8 x:1 x:1*0.8')} | ${veces(2, 'x:2 x:2*0.8')}`
+			},
+			{
+				// El dos y el cuatro, con su corchea de antes. En los números, un toque con cada uno.
+				instrumento: toque, lado: 0.58, nivel: -34, eco: 0.5, torpe: 0.005,
+				que: juntos(
+					veces(3, '-:1 x:1 -:1 x:1 | -:1 x:1 -:.5 x:.5*0.5 x:1'), '-:1 x:1 -:1 x:1', '-:1 x:1 -:.5 x:.5*0.5 x:.5 x:.5*0.6',
+					veces(3, 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5 | x:1*0.5 x:1 x:1*0.5 x:.5 x:.5*0.5'), 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5', 'x:1*0.5 x:1 x:.5*0.6 x:.5*0.7 x:1*0.8',
+					veces(3, 'x:1*0.8 x:1*0.5 x:1*0.8 x:1*0.5 | x:1*0.8 x:.5*0.5 x:.5*0.6 x:1 x:1*0.5'), 'x:1*0.8 x:1*0.5 x:1*0.8 x:1*0.5', 'x:1*0.8 x:.5*0.5 x:.5*0.6 x:1 -:.5 x:.5*0.7',
+					veces(3, 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5 | x:1*0.5 x:1 x:1*0.5 x:.5 x:.5*0.5'), '-:1 x:1*0.6 -:1 x:1*0.6', '-:1 x:1*0.6 -:.5 x:.5*0.4 x:1*0.6'
+				)
+			}
+		]
+	},
+
+	/**
+	 * La otra del Banco, para la escena de la cámara: el mismo motivo sin orquesta, al piano y muy despacio, como quien lo repasa
+	 * mientras hace otra cosa. Se dice entero cada vez, y casi siempre se le deja solo. Al final sube octava a octava, cada vez más
+	 * lejos, y el último compás vuelve a pedir el primero.
+	 */
+	'banco-camara': {
+		nombre: 'banco_musica-camara',
+		subtitulo: 'música: el mismo tema, muy despacio, en un piano solo',
+		ritmo: { ppm: 48, pulsos: 4, compases: 14 },
+		sala: { cola: 2.2, brillo: 1800 },
+		voces: [
+			{
+				instrumento: piano, lado: 0.56, abre: 0.05, nivel: -19, ligado: 1.02, torpe: 0.016,
+				que: `
+					re4:.5 la4:.5*0.9 mi4:1*0.9 fa4:2 | -:1.5 la4:.5*0.7 sol4:1*0.8 mi4:1*0.7 |
+					re4:.5 la4:.5*0.9 mi4:1*0.9 fa4:2 | -:1 sol4:1*0.8 mi4:1*0.75 do#4:1*0.7 |
+					sol4:.5 re5:.5*0.9 la4:1*0.9 sib4:2 | -:1.5 sib4:.5*0.7 la4:1*0.8 sol4:1*0.7 |
+					fa4:.5 do5:.5*0.9 sol4:1*0.9 la4:2 | -:1 re5:1*0.8 do5:1*0.75 la4:1*0.7 |
+					sib4:1.5*0.9 la4:.5*0.7 sol4:1*0.8 re4:1*0.7 | mi4:1.5*0.85 sol4:.5*0.65 do#4:2*0.75 |
+					re3:1*0.9 la3:1*0.9 mi3:1*0.9 fa3:1*0.9 | re4:1*0.8 la4:1*0.8 mi4:1*0.8 fa4:1*0.8 |
+					re5:1*0.7 la5:1*0.65 mi5:1*0.7 fa5:1*0.65 | -:1 sol4:1*0.65 mi4:1*0.65 do#4:1*0.6`
+			},
+			{
+				// La izquierda, tres notas por compás. El pedal las deja sonando, y no hace falta más.
+				instrumento: piano, lado: 0.44, abre: 0.05, nivel: -22, pedal: true, torpe: 0.014,
+				que: juntos(
+					...['re2 la2 fa3', 'do2 la2 fa3', 'sib1 fa2 re3', 'la1 mi2 sol3', 'sol2 re3 sib3', 'do2 sol2 mi3', 'fa2 do3 la3', 'sib1 fa2 re3', 'sol2 re3 fa3', 'la1 mi2 sol3']
+						.map((a) => arpegio(a, '0..1..2.')),
+					're2:4', arpegio('sib1 fa2 re3', '0..1..2.'), arpegio('sol2 re3 sib3', '0..1..2.'), arpegio('la1 mi2 sol3', '0..1..2.')
+				)
+			}
 		]
 	}
 };

@@ -174,7 +174,7 @@ const efectos = MANIFIESTO.paquetes.map((p) => p.archivos);
 const deLosLugares = Object.values(MANIFIESTO.lugares).flatMap((l) => [l.ambiente?.archivos, l.musica?.pista]).filter(Boolean);
 for (const archivos of [...efectos, ...deLosLugares]) {
 	const pesa = peso(archivos.webm);
-	const tope = /\/(p\d\d|comun_musica)/.test(archivos.webm) ? 340 : 60;
+	const tope = /\/(p\d\d|banco|comun_musica)/.test(archivos.webm) ? 340 : 60;
 	fila(archivos.webm.replace('/audio/', '').split('.')[0], `${(pesa / KB).toFixed(1)} KB`, `${(peso(archivos.m4a) / KB).toFixed(1)} KB`);
 	debe(pesa <= tope * KB, `${archivos.webm} pesa ${(pesa / KB).toFixed(1)} KB, y son ${tope}`);
 }
