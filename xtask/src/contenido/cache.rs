@@ -6,6 +6,10 @@
 //! Si algo de eso cambia, cambia el nombre, no se encuentra y se vuelve a compilar.
 //!
 //! El nombre es un SHA-256 (ver [`crate::huella`]).
+//!
+//! **Rust que se ve aquí:** [`Cache::recordar`] es genérica: guarda cualquier cosa que se pueda
+//! escribir y volver a leer (parada 12). El trabajo le llega en un *closure*, y si el resultado ya
+//! está guardado no se llega a llamar (parada 15).
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -40,6 +44,7 @@ pub struct Cache {
 }
 
 impl Cache {
+    /// Prepara lo que va delante de todas las claves. `rustc` es lo que dice de su versión.
     pub fn nueva(repo: &Path, rustc: &str, regenerar: bool) -> Result<Cache, String> {
         let mut huella = Sha256::new();
         huella.update(rustc);

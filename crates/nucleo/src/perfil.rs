@@ -2,6 +2,9 @@
 //!
 //! Los nombres se guardan en minúsculas y con guion bajo (`"panuelo_laton"`), como en el ejemplo de
 //! partida de sistemas §10.3.
+//!
+//! **Rust que se ve aquí:** el alias se corta con `chars()` y `take`, que cuentan letras y no
+//! bytes: una «ñ» vale por una y nunca se parte por la mitad (parada 10).
 
 use serde::Serialize;
 
@@ -22,6 +25,7 @@ pub enum Trato {
 }
 json::nombres! { Trato { Neutro, Femenino, Masculino } }
 
+/// El dibujo de quien juega. No cambia ninguna regla.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -69,6 +73,7 @@ impl Panuelo {
     }
 }
 
+/// Quién juega. Se elige al empezar y se puede cambiar en los ajustes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Perfil {

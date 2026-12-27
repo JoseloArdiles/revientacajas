@@ -1,6 +1,10 @@
 //! Lo que comparten las órdenes que generan un archivo versionado desde un TOML (`cargo xtask sonidos` y
 //! `cargo xtask creditos`): leer el TOML con errores en español y escribir el resultado, o solo comprobar
 //! que está al día.
+//!
+//! **Rust que se ve aquí:** [`leer_toml`] es genérica: quien la llama decide en qué tipo se
+//! convierte el texto (parada 12). Y el `match` de [`sin_problemas`] distingue una lista vacía, una
+//! con un solo elemento y las demás (parada 8).
 
 use std::fs;
 use std::path::Path;

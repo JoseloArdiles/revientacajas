@@ -11,6 +11,10 @@
 //! Una **jugada** es dónde está cada pieza, nada más: la web la guarda y pide la vista cada vez que
 //! cambia algo. Aquí se convierte en un programa de verdad, con su guion, y decide el comprobador de
 //! préstamos. La interfaz nunca juzga.
+//!
+//! **Rust que se ve aquí:** todo lo que cambia de un minijuego a otro es un `match` sobre [`Juego`]
+//! que nombra los cuatro. Si un día hay un quinto, el compilador dirá en qué sitios falta (parada
+//! 8).
 
 pub mod furgon;
 pub mod guardia;

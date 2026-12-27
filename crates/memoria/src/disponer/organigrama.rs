@@ -3,6 +3,10 @@
 //! El edificio es el *crate*. Cada módulo es un recuadro con sus despachos dentro, así que se ve quién está dentro de
 //! qué: es lo que decide quién puede pasar. Fuera, debajo, los archivos sin dar de alta y los otros *crates*. Encima de
 //! todo, el camino que se ha seguido en el paso, por los pasillos.
+//!
+//! **Rust que se ve aquí:** los módulos son la parada 9. Un despacho se coloca con todo lo que
+//! lleva dentro, así que `colocar_despacho` se llama a sí misma, y su alto no se sabe hasta que
+//! vuelve.
 
 use super::{Caja, HUECO, Pieza, Plano, Punto, RELLENO_BANDEJA, TITULO_ZONA, nodo};
 use crate::escena::{Despacho, EstadoTarjeta, Tablero};

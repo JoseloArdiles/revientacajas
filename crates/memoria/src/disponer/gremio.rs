@@ -2,6 +2,10 @@
 //!
 //! Las insignias y las ofertas ocupan el ancho entero. Quienes las llevan y las copias de un molde van de dos en dos, para
 //! poder comparar una lista con la de al lado; en el móvil, una debajo de otra.
+//!
+//! **Rust que se ve aquí:** `a_medias` es un `Option<i32>`: o hay una mitad esperando compañera,
+//! con su alto, o no hay ninguna. No hace falta un número inventado que quiera decir «nada» (parada
+//! 8).
 
 use super::{Caja, HUECO, Pieza, Plano, RELLENO_BANDEJA, TITULO_ZONA, nodo};
 use crate::escena::{ClaseTarjeta, Tablero};

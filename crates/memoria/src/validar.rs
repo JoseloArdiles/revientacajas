@@ -2,8 +2,12 @@
 //!
 //! Lo que se comprueba aquí es la **forma**: que cada línea con código tenga su paso, que un guion
 //! que no compila no imprima, que cada variable que nombra un paso aparezca de verdad en su línea...
-//! Lo que el programa **hace** (si compila, qué error da) lo comprueba [`crate::verificar`]
+//! Lo que el programa **hace** (si compila, qué error da) lo comprueba [`mod@crate::verificar`]
 //! contra el comprobador de juguete y contra `rustc`.
+//!
+//! **Rust que se ve aquí:** un `Vec<String>` en vez de un `Result`: interesan todos los problemas,
+//! no solo el primero. Y `if no_compila && let Some(que) = ...` junta una condición con un patrón
+//! (parada 8).
 
 use crate::codigo;
 use crate::escena::Clase;

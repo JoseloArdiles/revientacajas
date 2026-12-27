@@ -4,6 +4,9 @@
 //! cada operación comprobándolo todo ([`aplicar()`]). El primer error del Escribano se guarda; los
 //! pasos siguientes se siguen calculando, sin comprobar nada, para dibujar «Lo que vendría después»
 //! (6.9.7).
+//!
+//! **Rust que se ve aquí:** las dos pasadas son el mismo código. Lo que cambia es un campo,
+//! `vidas`: un `Option<&'a Vidas>` que en la primera es `None` (paradas 8 y 13).
 
 use serde::{Deserialize, Serialize};
 

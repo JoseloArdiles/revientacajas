@@ -2,6 +2,9 @@
 //!
 //! Sirve para dos cosas: pintar el código con sus clases (palabra clave, texto, número...) y comparar
 //! respuestas escritas ficha a ficha en vez de letra a letra (plan 6.7.3).
+//!
+//! **Rust que se ve aquí:** `Pieza<'a>` no copia el código: guarda trozos suyos, que son `&str`, y
+//! el compilador vigila que no duren más que el texto del que salen (paradas 6 y 13).
 
 use std::fmt;
 
@@ -44,6 +47,18 @@ const PALABRAS_CLAVE: &[&str] = &[
 ];
 
 /// Separa `codigo` en fichas. Al unir los textos de todas las fichas sale el código original.
+///
+/// ```
+/// use nucleo::{ClaseFicha, separar_en_fichas};
+///
+/// let codigo = r#"println!("Hola"); // saluda"#;
+/// let fichas = separar_en_fichas(codigo);
+/// assert_eq!(fichas[0].texto, "println");
+/// assert_eq!(fichas[0].clase, ClaseFicha::Macro);
+///
+/// let unidas: String = fichas.iter().map(|f| f.texto.as_str()).collect();
+/// assert_eq!(unidas, codigo);
+/// ```
 pub fn separar_en_fichas(codigo: &str) -> Vec<Ficha> {
     let mut fichas: Vec<Ficha> = Vec::new();
     let mut inicio = 0usize;

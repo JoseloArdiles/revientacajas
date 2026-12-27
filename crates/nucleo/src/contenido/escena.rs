@@ -3,6 +3,9 @@
 //! Se escriben en Markdown con directivas (`escenas/<id>.md`), como el plan del Jefe, y aquí llegan ya
 //! en piezas. La interfaz las pasa una a una con «Siguiente». Aquí solo está lo que se cuenta: cuándo
 //! toca cada una y cuáles se han visto lo sabe la partida.
+//!
+//! **Rust que se ve aquí:** `Escena::pistas` y `Escena::preguntas` recorren los bloques con
+//! `filter_map`: el `match` da `Some` con lo que se busca y `None` con lo demás (paradas 8 y 15).
 
 use serde::Serialize;
 

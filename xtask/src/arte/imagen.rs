@@ -1,9 +1,13 @@
 //! El nombre de una imagen: `<ámbito>_<recurso>[-<variante>]_<modo>_<escala>[_<fotograma>].<huella>.<ext>`
 //! (plan 5.10.10). Por ejemplo, `p05_fondo-capa2_noche_1x.0c55e9f1.avif`.
+//!
+//! **Rust que se ve aquí:** [`Imagen`] no copia nada. Sus campos son trozos del nombre, y la `'a`
+//! dice que no puede durar más que él (paradas 6 y 13).
 
 /// Cuántas cifras de la huella del archivo van en su nombre.
 pub const CIFRAS_DE_LA_HUELLA: usize = 8;
 
+/// Las partes de un nombre.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Imagen<'a> {
     /// `comun` o una parada: `p05`.

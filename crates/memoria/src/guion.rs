@@ -5,6 +5,10 @@
 //!
 //! Los tipos de este archivo son el formato del guion tal como se escribe en TOML (6.9.11). Rechazan
 //! los campos desconocidos: un `varible = "botin"` mal escrito es un error, no un campo ignorado.
+//!
+//! **Rust que se ve aquí:** [`Valor`] y [`Op`] son `enum` con datos distintos en cada variante, y
+//! un `Valor` puede llevar otros dentro (parada 8). [`Guion::programa`] devuelve un `Cow`: el texto
+//! prestado si no hay que tocarlo, y uno nuevo si hay que añadirle algo (paradas 5 y 6).
 
 use std::borrow::Cow;
 
@@ -118,7 +122,7 @@ pub struct Paso {
     /// rotulado como hipótesis, nunca como un hecho.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hipotesis: Option<String>,
-    /// La taquilla que habría en esa hipótesis: «¿estante nuevo? [100][250][400]». En discontinuo.
+    /// La taquilla que habría en esa hipótesis: «¿estante nuevo? `[100][250][400]`». En discontinuo.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub supuesta: Option<Valor>,
     /// Lo de `hipotesis` y `supuesta` sí pasa, pero en otra ejecución del mismo programa: es como se

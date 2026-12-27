@@ -3,6 +3,9 @@
 //! `--verificar` comprueba que lo que dice el reto es lo que hace `rustc`. Esto comprueba lo que falta:
 //! que el juego lo corregirá así. Una respuesta incorrecta que, ficha a ficha, es igual que una
 //! aceptada pasaría todas las demás pruebas y daría por buena la mala.
+//!
+//! **Rust que se ve aquí:** un `match` sobre dos `bool` a la vez, lo que tenía que pasar y lo que
+//! ha pasado. Solo hay mensaje en las dos parejas que no coinciden (parada 8).
 
 use nucleo::contenido::{Conocida, Cuerpo, Hueco, Reto};
 use nucleo::evaluar::{evaluar, soluciones};

@@ -4,6 +4,10 @@
 //! falta también en la web, y ahí ese analizador ocupa demasiado: trae las tablas de todos los alfabetos
 //! (plan 6.12.1). Por eso [`nombres`] trocea el código por su cuenta, y las pruebas comprueban que dice lo
 //! mismo que el de `rustc` en todos los guiones.
+//!
+//! **Rust que se ve aquí:** los trozos son `&str` del mismo texto, medidos en bytes (parada 6),
+//! pero la columna se cuenta en letras, con `chars()`: la `ñ` son dos bytes y una letra (parada
+//! 10).
 
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 

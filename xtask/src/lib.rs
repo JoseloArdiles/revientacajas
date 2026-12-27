@@ -4,6 +4,9 @@
 //! uso y del diario ([`datos`]), lo que pesa la web ([`presupuesto`]), la versión del juego ([`version`]) y el
 //! código que se enseña al responder ([`como_esta_hecho`]). Las órdenes de compilar el WASM viven solo en
 //! `main.rs`.
+//!
+//! Lo que comparten varias órdenes está en [`generado`] (leer un TOML y escribir lo que sale de
+//! él), [`huella`] (saber si un archivo ha cambiado) y [`peso`].
 
 pub mod arte;
 pub mod como_esta_hecho;

@@ -43,6 +43,7 @@ struct Archivos {
     bytes: u64,
 }
 
+/// Cuántas imágenes se han mirado y todo lo que está mal: no se para en el primer fallo.
 #[derive(Debug, Default)]
 pub struct Revision {
     pub imagenes: usize,

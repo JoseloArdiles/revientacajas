@@ -35,6 +35,9 @@ pub use leer::{Campos, Leer, indice_de};
 use std::fmt;
 
 /// Un JSON ya analizado.
+///
+/// Es un `enum` que se contiene a sí mismo: una lista guarda más valores, y cada uno puede ser otra
+/// lista. Quien lo recibe hace un `match` y no se deja ninguna forma sin mirar (parada 8).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Valor {
     Nulo,
@@ -95,6 +98,8 @@ pub struct Error(Box<String>);
 
 #[cfg(not(all(target_arch = "wasm32", feature = "confiada")))]
 impl Error {
+    /// Recibe lo que da `format_args!`, un texto a medio montar: quien llama no crea un `String`, y
+    /// ese código pesa menos.
     #[cold]
     #[inline(never)]
     pub fn nuevo(mensaje: fmt::Arguments<'_>) -> Error {

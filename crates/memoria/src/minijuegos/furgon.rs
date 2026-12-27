@@ -13,8 +13,9 @@ use crate::guion::{Op, Valor};
 use crate::texto::Texto;
 use crate::tipos;
 
-/// Las dos puertas del furgón.
+/// Las dos puertas del furgón. Por esta va lo que ocupa siempre lo mismo.
 pub const MOSTRADOR: u8 = 0;
+/// Aquí va lo que puede crecer.
 pub const CONSIGNA: u8 = 1;
 
 /// Algo que hay que cargar.

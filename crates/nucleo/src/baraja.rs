@@ -1,5 +1,9 @@
 //! El orden en que se ofrecen las opciones de un reto (plan maestro 3.3.1: «opciones barajadas
 //! siempre»).
+//!
+//! **Rust que se ve aquí:** un *tuple struct*. Por dentro es un `u64`, pero el compilador no deja
+//! confundirlo con cualquier otro número (parada 7). Como es `Copy`, `barajar` recibe `self` y la
+//! baraja sigue sirviendo después (parada 5).
 
 use serde::Serialize;
 

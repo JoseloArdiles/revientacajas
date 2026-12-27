@@ -2,6 +2,10 @@
 //! De ahí la toman los crates, el instalador de Windows y la interfaz, que se la pregunta al núcleo.
 //!
 //! El juego de terminal no cuenta: se queda en la 0.1.0.
+//!
+//! **Rust que se ve aquí:** dos *traits* de la biblioteca estándar. Con `FromStr`, un texto se
+//! convierte en [`Version`] con `parse`; con `Display`, una [`Version`] se escribe con `{}`
+//! (parada 12).
 
 use std::fmt;
 use std::str::FromStr;

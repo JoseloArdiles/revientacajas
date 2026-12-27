@@ -6,6 +6,10 @@
 //! ve los dientes y el brillo de una llave.
 //!
 //! Todo es puro: ni reloj, ni azar. El día llega de fuera.
+//!
+//! **Rust que se ve aquí:** [`Talla`] y [`Oxido`] derivan `Ord`: el orden en que se escriben las
+//! variantes es su orden de menos a más (parada 12). En `Llave::mover`, un `match` con guardas dice
+//! cada regla en una línea (parada 8).
 
 use crate::mapa::ordenar;
 use serde::Serialize;
@@ -51,6 +55,7 @@ json::nombres! {
 }
 
 impl Desenlace {
+    /// Acertar con ayuda o a la segunda también cuenta.
     pub fn es_acierto(self) -> bool {
         !matches!(self, Desenlace::Fallo | Desenlace::NoLoSe)
     }
@@ -270,6 +275,7 @@ impl Llave {
         }
     }
 
+    /// Los días que pasan hasta el siguiente repaso, según su caja.
     pub fn intervalo(&self) -> u32 {
         INTERVALOS[usize::from(self.caja.min(CAJA_MAS_ALTA))]
     }
@@ -292,6 +298,8 @@ impl Llave {
         }
     }
 
+    /// Compara el retraso con el intervalo: tres días tarde es mucho para una llave que se repasa
+    /// cada día y casi nada para una que se repasa cada mes.
     pub fn oxido(&self, hoy: u32) -> Oxido {
         let (retraso, intervalo) = (self.retraso(hoy), self.intervalo().max(1));
         if self.aciertos == 0 || retraso == 0 {
@@ -310,6 +318,7 @@ impl Llave {
         self.caja >= CAJA_PULIDA && self.tipos_limpios.len() >= 2 && self.dias_limpios >= 2
     }
 
+    /// No se guarda: sale de los aciertos y de la caja. Por eso puede bajar de pulida a tallada.
     pub fn talla(&self) -> Talla {
         if self.aciertos == 0 {
             Talla::EnBruto

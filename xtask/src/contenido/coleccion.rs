@@ -3,6 +3,10 @@
 //!
 //! Ninguno hace falta para jugar una rueda, así que un contenido de pruebas puede no traerlos. Las
 //! insignias y los cosméticos salen en `coleccion.json`, y los renombres, en el índice.
+//!
+//! **Rust que se ve aquí:** en [`Coleccion::renombres`], `CajaId` se pasa como si fuera una
+//! función, porque lo es: recibe un `String` y devuelve un `CajaId`. Así `pares` sirve para los
+//! tres identificadores (paradas 7 y 12).
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -155,6 +159,7 @@ pub struct RenombresFuente {
     pub conceptos: BTreeMap<String, String>,
 }
 
+/// Los tres archivos, leídos.
 #[derive(Debug, Default)]
 pub struct Coleccion {
     pub logros: Leido<LogrosFuente>,
@@ -200,6 +205,7 @@ impl Coleccion {
         (!vacia).then_some(coleccion)
     }
 
+    /// Lo que va en el índice: de cada identificador antiguo, el de ahora.
     pub fn renombres(&self) -> Renombres {
         fn pares<T: Ord>(de: &BTreeMap<String, String>, id: fn(String) -> T) -> Mapa<T, T> {
             de.iter()

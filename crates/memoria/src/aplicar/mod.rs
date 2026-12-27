@@ -16,6 +16,9 @@
 //!
 //! Un pase vive desde que se crea hasta su **último uso**, no hasta la `}`. Por eso el guion se
 //! recorre dos veces: ver [`crate::vidas`].
+//!
+//! **Rust que se ve aquí:** la escena llega prestada, con `&`, y se trabaja sobre un `clone`: quien
+//! llama conserva la suya tal como estaba (paradas 5 y 6).
 
 mod comprobar;
 mod gremio;

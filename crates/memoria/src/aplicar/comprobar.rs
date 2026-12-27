@@ -2,6 +2,9 @@
 //!
 //! Cada regla da el mismo código que `rustc`, en la misma línea y con las mismas líneas
 //! relacionadas. Está comprobado contra `rustc` 1.100, caso por caso, en `tests/rustc.rs`.
+//!
+//! **Rust que se ve aquí:** la regla de los préstamos (parada 6) cabe en el `match` de [`choque`]:
+//! una pareja, el pase que vive y el que se pide, y tres brazos (parada 8).
 
 use super::Mesa;
 use super::sitio::{Permiso, Sitio};
@@ -24,6 +27,15 @@ pub(super) enum Acceso {
 
 /// Qué artículo da pedir un pase `nuevo` mientras otro pase `vivo` sigue en uso sobre el mismo
 /// casillero. `None`: se pueden tener a la vez (el núcleo de la regla, plan 6.9.4).
+///
+/// ```
+/// use memoria::TipoPase::{Obra, Visita};
+/// use memoria::choque;
+///
+/// assert_eq!(choque(Visita, Visita), None); // muchos `&` a la vez, sin problema
+/// assert_eq!(choque(Visita, Obra), Some("E0502"));
+/// assert_eq!(choque(Obra, Obra), Some("E0499"));
+/// ```
 pub fn choque(vivo: TipoPase, nuevo: TipoPase) -> Option<&'static str> {
     match (vivo, nuevo) {
         (TipoPase::Visita, TipoPase::Visita) => None,
@@ -61,6 +73,8 @@ impl Mesa<'_> {
         );
     }
 
+    /// Como `falla`, pero en otra línea: a veces `rustc` señala donde falta algo y no donde se
+    /// nota.
     pub fn falla_en(
         &mut self,
         linea: u16,

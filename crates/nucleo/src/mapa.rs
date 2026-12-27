@@ -7,6 +7,11 @@
 //!
 //! Se usan como los de la biblioteca estándar: las funciones se llaman igual y hacen lo mismo. La
 //! excepción son `get_or_default` y `get_or_insert_with`, que allí serían `entry(...)`.
+//!
+//! **Rust que se ve aquí:** buscar da un `Result` que no habla de fallos: `Ok` con el sitio de la
+//! clave o `Err` con el sitio en el que iría (parada 11). `K: Ord` pide claves que se puedan
+//! ordenar (parada 12); por eso este mapa, al revés que un `HashMap`, se recorre siempre en el
+//! mismo orden (parada 10).
 
 use std::borrow::Borrow;
 use std::ops::Index;

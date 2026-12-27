@@ -15,6 +15,8 @@
 //! Que la vida se calcule para todo el programa no quiere decir que la lámina la enseñe entera
 //! desde el principio: antes de responder, la cinta se dibuja abierta hasta la línea actual
 //! (6.9.7).
+//!
+//! Es lo que cuenta la parada 6: un préstamo dura hasta su último uso.
 
 use crate::escena::Id;
 

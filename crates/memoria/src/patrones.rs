@@ -6,6 +6,8 @@
 //! y una columna por cada cosa que mirar. Se toma la primera columna y se prueba cada variante del
 //! tipo, quedándose con las filas que la aceptan. Si para alguna no queda ninguna fila, ese caso
 //! está sin cubrir.
+//!
+//! Es la regla de la parada 8, que un `match` cubra todos los casos, vista por dentro.
 
 use crate::codigo::{de_nombre, es_minuscula};
 use crate::texto::Texto;
@@ -292,6 +294,13 @@ fn en_tramo(tramo: &str, ficha: &str) -> bool {
 
 /// Las fichas que no encajan en ninguna puerta, escritas como las escribe `rustc`. Vacío: el `match`
 /// está completo. `selector`: el tipo de lo que se mira.
+///
+/// ```
+/// use memoria::patrones::{Patron, faltan};
+///
+/// let puertas: Vec<Patron> = ["Some(true)", "None"].into_iter().filter_map(Patron::leer).collect();
+/// assert_eq!(faltan(&puertas, "Option<bool>", &[]), ["Some(false)"]);
+/// ```
 pub fn faltan(puertas: &[Patron], selector: &str, selectores: Selectores) -> Vec<String> {
     let filas = puertas
         .iter()

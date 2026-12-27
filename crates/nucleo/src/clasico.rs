@@ -10,6 +10,10 @@
 //! Aquí solo está **la caja**. Lo que la rodea en la terminal (dinero, tienda, alarmas de la noche y
 //! rangos) está en `maquina.rs`, la máquina del Tuerto.
 //!
+//! **Rust que se ve aquí:** la combinación es un campo privado, y solo sale por
+//! [`Caja::combinacion_descubierta`], cuando ya no importa (parada 9). [`calcular_pistas`] recorre
+//! dos listas a la vez con `zip` (parada 15).
+//!
 //! ```
 //! use nucleo::clasico::{Pista, calcular_pistas};
 //!
@@ -69,6 +73,7 @@ pub enum Pista {
 json::nombres! { Pista { EnSuSitio, EnOtroSitio, NoEsta } }
 
 impl Pista {
+    /// Como se escribe en la terminal.
     pub fn simbolo(&self) -> char {
         match self {
             Pista::EnSuSitio => '#',
@@ -220,6 +225,7 @@ impl Caja {
         self.intentos_restantes = self.intentos_restantes.saturating_add(INTENTOS_SILENCIADOR);
     }
 
+    /// Se calcula cada vez, sin guardarla: así no puede contradecir a los intentos.
     pub fn situacion(&self) -> Situacion {
         let acertada = self
             .intentos

@@ -4,6 +4,10 @@
 //! llegue la policía. Tiene su propio monedero: lo que se gana aquí no sale de aquí.
 //!
 //! Los números son los de `src/ajustes.rs` y `src/caja.rs`, copiados a propósito, como en `clasico`.
+//!
+//! **Rust que se ve aquí:** cada jugada es una variante de un `enum`, y `jugar` las reparte con un
+//! `match`. Las de comprar llevan una guarda, `if en_el_mercado`; más abajo, las mismas sin ella
+//! son el error (parada 8).
 
 use serde::Serialize;
 
@@ -67,6 +71,7 @@ pub enum Golpe {
 }
 json::nombres! { Golpe { Abierta, Huida, Alarma } }
 
+/// Una noche, tal como se guarda con la partida.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
 pub(crate) struct Maquina {
     /// El monedero de la máquina, aparte del de la partida.
@@ -94,6 +99,7 @@ pub struct VistaMaquina {
     pub detenido: bool,
 }
 
+/// Una caja de la máquina, con sus pistas. La combinación solo va cuando ya no importa.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaCajaClasica {
@@ -143,6 +149,8 @@ impl Maquina {
             .count() as u8
     }
 
+    /// Hace una jugada y cuenta lo que ha pasado. Si no se puede, es un error y la noche sigue como
+    /// estaba.
     pub fn jugar(
         &mut self,
         jugada: JugadaMaquina,

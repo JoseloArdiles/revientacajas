@@ -1,4 +1,8 @@
 //! Encontrar Blender, y que sea el de la receta: otra versión puede cambiar el aspecto (riesgo AR5).
+//!
+//! **Rust que se ve aquí:** [`elegir`] recibe un *closure* que pregunta la versión. En las pruebas
+//! se le pasa otro que contesta lo que haga falta, y así no hay que tener Blender
+//! (paradas 14 y 15).
 
 use std::env;
 use std::ffi::OsStr;
@@ -7,6 +11,7 @@ use std::path::{Path, PathBuf};
 /// Dónde se instala en Windows.
 pub const PROGRAMAS: &str = r"C:\Program Files\Blender Foundation";
 
+/// Un Blender que vale, con la versión que dice tener.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Blender {
     pub ruta: PathBuf,

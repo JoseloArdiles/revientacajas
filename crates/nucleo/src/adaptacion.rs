@@ -2,6 +2,10 @@
 //!
 //! Nunca cambia **qué** se aprende ni qué hace falta para avanzar: solo qué variante sale y qué ayuda
 //! se ofrece. Y nada de esto toca el botín.
+//!
+//! **Rust que se ve aquí:** para empezar otra sesión se cambia el valor entero, con
+//! `*self = Sesion { .. }`. Se nombra lo que se conserva y `..Sesion::default()` pone lo demás
+//! (parada 7).
 
 use crate::mapa::ordenar;
 use serde::Serialize;

@@ -29,6 +29,10 @@
 //!
 //! Cada pieza conserva su `id`: si la llave pasa de `botin` a `maleta`, cambian sus coordenadas
 //! pero no su `id`, y la piel la desliza de un sitio a otro.
+//!
+//! **Rust que se ve aquí:** cada [`Pieza`] es una variante de un `enum` con sus propios datos
+//! (parada 8). Y `Plano<'a>` guarda la escena prestada: el dibujo se hace mirándola, sin copiarla
+//! (parada 13).
 
 use serde::{Deserialize, Serialize};
 
@@ -346,6 +350,8 @@ pub struct PieDeMolde {
     pub regla: Option<Regla>,
 }
 
+/// Los números que caben en un tipo, puestos en fila: el menor a la izquierda y el mayor a la
+/// derecha.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Regla {
@@ -388,6 +394,7 @@ pub struct Conector {
     pub hasta: Punto,
 }
 
+/// Qué une una curva. Cada clase se pinta a su manera.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -401,6 +408,8 @@ pub enum ClaseConector {
     Viaje,
 }
 
+/// En unidades SVG. En un [`Conector`] cuenta desde la esquina de la lámina; en un camino, desde la
+/// de su pieza.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Punto {
@@ -480,6 +489,22 @@ impl Reserva {
 }
 
 /// Calcula dónde va cada pieza de `escena` en una lámina de `ancho` unidades.
+///
+/// ```
+/// # #[cfg(feature = "toml")] {
+/// # let texto = include_str!("../../../contenido/distritos/05-el-puerto/guiones/G05-mover-string.toml");
+/// use memoria::{disponer, leer_toml, resolver};
+///
+/// let guion = leer_toml(texto).unwrap();
+/// let pasos = resolver(&guion).unwrap().pasos;
+/// let ancha = disponer(&pasos[0].escena, 480);
+/// assert!(ancha.lado_a_lado); // la consigna, a la derecha del mostrador
+///
+/// let movil = disponer(&pasos[0].escena, 320);
+/// assert!(!movil.lado_a_lado && movil.alto > ancha.alto); // y aquí, debajo
+/// assert_eq!(ancha, disponer(&pasos[0].escena, 480)); // siempre las mismas coordenadas
+/// # }
+/// ```
 pub fn disponer(escena: &Escena, ancho: i32) -> Disposicion {
     disponer_con(escena, ancho, Reserva::default()).0
 }

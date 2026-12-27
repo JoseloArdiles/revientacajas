@@ -1,3 +1,12 @@
+//! Todo lo que el núcleo puede contestar cuando algo no se puede hacer, en un solo tipo:
+//! [`ErrorNucleo`].
+//!
+//! Cada motivo es una variante con sus datos, y no un texto suelto: así las pruebas y el programa
+//! de escritorio pueden distinguir uno de otro. La frase que se lee la pone `Display`.
+//!
+//! **Rust que se ve aquí:** un `enum` propio de errores, que sube de función en función con `?`
+//! (parada 11), y el *trait* `Display` escrito a mano (parada 12).
+
 use std::fmt;
 
 /// Lo que puede salir mal al pedirle algo al núcleo.

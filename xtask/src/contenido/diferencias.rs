@@ -3,6 +3,10 @@
 //! `--verificar` deja al lado de cada instantánea que cambia una nueva (`.snap.new`). Aquí se comparan
 //! programa por programa y se dice **de qué clase** es cada cambio, para mirar primero lo que de verdad
 //! toca un reto.
+//!
+//! **Rust que se ve aquí:** [`Clase`] deriva `Ord`, y el orden es aquel en el que están escritas
+//! sus variantes. Por eso la D va delante de la C, y basta ordenar para ver antes lo grave
+//! (parada 12).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -106,6 +110,7 @@ pub fn buscar(carpeta: &Path) -> Result<Vec<Cambio>, String> {
     Ok(cambios)
 }
 
+/// Los programas se emparejan por su nombre, no por su puesto.
 pub fn comparar(vieja: &Instantanea, nueva: &Instantanea) -> Vec<Cambio> {
     let por_nombre = |i: &Instantanea| -> BTreeMap<String, TrabajoGuardado> {
         let suyos = i.trabajos.iter().map(|t| (t.nombre.clone(), t.clone()));

@@ -2,6 +2,9 @@
 //!
 //! La tabla buena la calculó el motor de memoria a partir del guion (`memoria::tabla`): aquí solo se
 //! compara casilla a casilla.
+//!
+//! **Rust que se ve aquí:** `zip` recorre a la vez la tabla buena y la rellenada, primero por filas
+//! y después por casillas (parada 15).
 
 use super::{Correccion, Estado, Parte, misma_cantidad, no_encaja};
 use crate::contenido::{FilaTraza, Vocabulario};
@@ -23,6 +26,7 @@ pub(crate) const ESTADOS: [&str; 6] = [
 const ACIERTO_SOBRE_10: usize = 9;
 
 // rayos-x: inicio traza
+/// Casilla a casilla. Se perdona algún despiste: con el 90 % bien, el reto está superado.
 pub(super) fn corregir(
     columnas: usize,
     vocabulario: Vocabulario,

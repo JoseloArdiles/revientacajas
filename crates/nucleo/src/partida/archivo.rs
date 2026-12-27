@@ -2,6 +2,9 @@
 //!
 //! Nada de esto necesita el contenido del juego. Lo usan la pantalla «¿Quién juega?», que enseña varias
 //! sin abrir ninguna, y el programa de escritorio, que comprueba cada partida antes de escribirla.
+//!
+//! **Rust que se ve aquí:** `map_err` cambia el error técnico de dentro por una frase que entiende
+//! cualquiera, y `?` la devuelve (parada 11).
 
 use serde::Serialize;
 

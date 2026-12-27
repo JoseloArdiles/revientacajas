@@ -6,6 +6,9 @@
 //!
 //! El guion no dice qué paradas hay: escribe el bucle tal como está en el código (`for i in 1..4`) y las
 //! calcula el motor. Así una lámina no puede dar una vuelta de más.
+//!
+//! **Rust que se ve aquí:** los bucles son la parada 4. Y `paradas_de` encadena `?` sobre `Option`:
+//! si algo de `1..4` no se entiende, la función acaba con `None` en ese punto (parada 11).
 
 use super::{Hecho, Mesa};
 use crate::escena::{

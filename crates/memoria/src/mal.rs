@@ -4,7 +4,11 @@
 //! mismo motor. Por eso en el WASM [`Mal`] es un `enum` sin variantes: no se puede construir ninguno, el compilador lo sabe
 //! y quita todos los caminos que solo sirven para devolverlo. Con esto y con `confiada`, que hace lo mismo al leer el JSON, pesa 8 KB menos (plan 6.12.1). Si aun así un guion no
 //! se pudiera seguir, el motor se para y la lámina dice que no ha podido abrirse.
+//!
+//! **Rust que se ve aquí:** un `match` tiene que cubrir todas las variantes. Con ninguna, ya están
+//! todas: por eso compila `match *self {}`, sin un solo brazo (parada 8).
 
+/// Lo que le pasa al guion, en una frase.
 #[cfg(not(target_arch = "wasm32"))]
 pub type Mal = String;
 

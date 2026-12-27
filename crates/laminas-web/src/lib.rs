@@ -6,6 +6,9 @@
 //!
 //! La interfaz usa una sola clase, `MotorLaminas`. No guarda nada de la partida: recibe el mismo JSON de
 //! cada distrito que el núcleo y resuelve lo que se le pide.
+//!
+//! **Rust que se ve aquí:** `a_ts` es una función genérica con dos restricciones: vale para
+//! cualquier tipo que se pueda escribir y que tenga su forma en TypeScript (parada 12).
 
 use memoria::{FichaMinijuego, GuionResuelto, Laminas, Minijuego, VistaMinijuego};
 use serde::Serialize;
@@ -32,6 +35,7 @@ pub struct MotorLaminas {
 
 #[wasm_bindgen]
 impl MotorLaminas {
+    /// Sin ninguna lámina: llegan con cada distrito.
     #[wasm_bindgen(constructor)]
     pub fn new() -> MotorLaminas {
         console_error_panic_hook::set_once();

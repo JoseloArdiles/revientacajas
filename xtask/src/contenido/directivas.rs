@@ -3,6 +3,10 @@
 //!
 //! Los dos empiezan con una cabecera TOML entre dos líneas `+++` y siguen con bloques que abren con
 //! `:::nombre` al principio de una línea y cierran con `:::`.
+//!
+//! **Rust que se ve aquí:** `find` da un `Option`, y `ok_or_else` lo convierte en un `Result` con
+//! el mensaje para quien escribe (parada 11). El mensaje va en un *closure*: solo se prepara si
+//! hace falta (parada 15).
 
 use std::collections::BTreeSet;
 use std::ops::RangeInclusive;
@@ -33,6 +37,7 @@ const PERSONAJES: [(&str, Personaje); 6] = [
     ("escribano", Personaje::Escribano),
 ];
 
+/// Cómo dicen todos los mensajes dónde está un problema.
 pub fn en_la_linea(linea: usize) -> String {
     format!("línea {linea}")
 }

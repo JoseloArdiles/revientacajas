@@ -1,4 +1,11 @@
 //! Los valores del guion: de `{ texto = "oro" }` a una taquilla con su llave.
+//!
+//! Un valor puede llevar otros dentro, como una tupla de textos: `evaluar` se llama a sí misma con
+//! cada uno, y `vaciar` hace lo mismo al revés, como cuando Rust libera un `Vec<String>`
+//! (parada 5).
+//!
+//! **Rust que se ve aquí:** un `match` es una expresión. El de `evaluar` da dos cosas a la vez, el
+//! contenido y su tipo, en una tupla (parada 8).
 
 use super::comprobar::{Acceso, clase};
 use super::{Hecho, Mesa};
@@ -748,6 +755,7 @@ impl Mesa<'_> {
         }
     }
 
+    /// El número pintado en una taquilla. Es el que se dice en las frases: el `id` no lo ve nadie.
     pub fn numero(&self, taquilla: &str) -> u16 {
         self.e.taquilla(taquilla).map_or(0, |t| t.numero)
     }

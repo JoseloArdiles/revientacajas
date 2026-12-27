@@ -4,6 +4,9 @@
 //! De arriba abajo: los selectores, la boca del tubo (`match orden`) y un renglón por rampa. El tubo baja por la
 //! izquierda de todos los renglones, y cada rampa acaba a la derecha, en su bandeja. La ficha está en la boca o en
 //! la bandeja de la rampa por la que ha bajado; si no ha encajado en ninguna, al final del tubo.
+//!
+//! **Rust que se ve aquí:** `Caja { y, ..dentro }` copia una caja cambiando solo lo que se dice
+//! (parada 7). Vale porque `Caja` es `Copy`: `dentro` se puede seguir usando (parada 5).
 
 use super::{
     ALTO_CASILLERO, Caja, Celda, HUECO, LETRA, Pieza, Plano, RELLENO_BANDEJA, TITULO_ZONA,

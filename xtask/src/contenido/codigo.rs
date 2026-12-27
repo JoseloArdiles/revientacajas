@@ -1,4 +1,11 @@
 //! Reglas del código de los retos (6.6.3) y marcadores `@@id@@` / `@@id:texto@@`.
+//!
+//! Un marcador señala, dentro del programa, el sitio que se rellena, se elige o se cambia al jugar.
+//! Aquí se buscan, se sustituyen por una respuesta para poder compilar, y se convierten en
+//! posiciones para la web.
+//!
+//! **Rust que se ve aquí:** [`marcadores`] recorre el texto con `find` y trozos de `&str`, sin
+//! copiarlo (parada 6). `let…else` corta en cuanto un marcador se queda sin cerrar (parada 8).
 
 use std::collections::BTreeMap;
 

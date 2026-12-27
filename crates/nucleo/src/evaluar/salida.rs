@@ -2,6 +2,9 @@
 //!
 //! Estas reglas las usan el núcleo, para corregir, y `cargo xtask contenido`, para comprobar los
 //! retos: así «la misma salida» significa lo mismo en los dos sitios.
+//!
+//! **Rust que se ve aquí:** lo que se ve como una letra pueden ser dos `char`: la `n` y su
+//! virgulilla. `peekable` deja mirar el siguiente antes de decidir (paradas 10 y 15).
 
 use serde::Serialize;
 
@@ -47,6 +50,13 @@ fn componer_espanol(texto: &str) -> String {
 /// Las líneas que cuentan. No cuentan los saltos de línea de Windows, los espacios al final de cada
 /// línea ni las líneas vacías del final. Mayúsculas, tildes, puntuación y espacios iniciales o
 /// interiores **sí** cuentan.
+///
+/// ```
+/// use nucleo::evaluar::normalizar_salida;
+///
+/// assert_eq!(normalizar_salida("Total: 750  \r\n\r\n"), ["Total: 750"]);
+/// assert_eq!(normalizar_salida("  a\n\nb"), ["  a", "", "b"]);
+/// ```
 pub fn normalizar_salida(texto: &str) -> Vec<String> {
     let texto = componer_espanol(&texto.replace("\r\n", "\n").replace('\r', "\n"));
     let mut lineas: Vec<String> = texto

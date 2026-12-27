@@ -3,6 +3,9 @@
 //! Una insignia es una lista de habilidades. Quien la quiere las demuestra en el examen, salvo las que ya vienen hechas.
 //! Un genérico es una oferta de trabajo: dentro solo se puede hacer lo que prometen las insignias que pide. Y cada tipo
 //! que se presenta se lleva su propia copia del molde.
+//!
+//! **Rust que se ve aquí:** `DelGremio { nombre, lista, ..DelGremio::default() }`: se escriben los
+//! campos que importan y los demás salen de otro valor (parada 7).
 
 use super::tablero::en_lista;
 use super::{Hecho, Mesa};

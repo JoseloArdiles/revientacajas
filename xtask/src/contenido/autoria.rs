@@ -1,5 +1,8 @@
 //! Lo que ayuda a quien escribe retos (plan 6.8.9): qué identificador toca, qué falta por cubrir, qué
 //! falta por traducir y qué hace cada paso de una lámina.
+//!
+//! **Rust que se ve aquí:** en [`siguiente_id`] hay un `?` dentro de un *closure*. Solo termina el
+//! *closure*, no la función: ese reto da `None` y `filter_map` lo salta (paradas 11 y 15).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;

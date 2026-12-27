@@ -5,6 +5,9 @@
 //!
 //! 1. [`para_el_taller`] monta el programa del reto con esa respuesta puesta y dice qué debería verse.
 //! 2. [`dictar`] apunta en la explicación lo que contestó el taller.
+//!
+//! **Rust que se ve aquí:** `?` también sirve con `Option`: en cuanto falta algo, la función acaba
+//! y devuelve `None` (parada 11).
 
 use serde::Serialize;
 

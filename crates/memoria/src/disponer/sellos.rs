@@ -1,5 +1,8 @@
 //! La Torre del Reloj (lámina L17): cada firma, con los pases que entran a la izquierda, el que sale a la derecha y, debajo,
 //! los tres sellos del Escribano.
+//!
+//! **Rust que se ve aquí:** esto es otro trozo de `impl Plano`. Los métodos de un tipo se pueden
+//! repartir en varios archivos, y un módulo ve lo privado de los que lo contienen (parada 9).
 
 use super::{Caja, HUECO, Pieza, Plano, RELLENO_BANDEJA, TITULO_ZONA, nodo};
 use crate::escena::Tablero;

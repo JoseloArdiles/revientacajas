@@ -1,5 +1,8 @@
 //! Lo que la web pide: «el guion X resuelto», cada paso con su escena, su disposición y su error
 //! si lo hay (plan 6.9.1 y 6.9.9). La piel de Svelte no decide nada: solo dibuja esto.
+//!
+//! **Rust que se ve aquí:** `into_iter()` se lleva los pasos en vez de prestarlos. Así, la
+//! narración de cada uno pasa a la lámina sin copiarse (paradas 5 y 15).
 
 use serde::{Deserialize, Serialize};
 

@@ -12,6 +12,9 @@
 //!
 //! Aquí están los tipos **compilados**. Los del TOML (`RetoFuente`...) viven en `xtask` y no llegan
 //! a la web (plan maestro 6.6.9).
+//!
+//! **Rust que se ve aquí:** cada módulo vive en su archivo y es privado. Los `pub use` de abajo
+//! deciden qué se ve desde fuera, sin que importe en cuál está (parada 9).
 
 mod catalogo;
 mod coleccion;

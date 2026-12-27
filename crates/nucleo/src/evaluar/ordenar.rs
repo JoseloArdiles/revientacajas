@@ -1,4 +1,11 @@
 //! Corregir «ordenar las líneas» (T05; plan maestro 6.7.4).
+//!
+//! Las líneas del programa salen barajadas, a veces con alguna trampa. Hay retos en los que valen
+//! varios órdenes; si el enviado no es ninguno, `parejas` dice qué líneas sí están bien puestas
+//! respecto a las demás.
+//!
+//! **Rust que se ve aquí:** `Lineas<'a>` no copia el programa: guarda trozos suyos, y el `'a` dice
+//! que no puede durar más que el reto del que salen (parada 13).
 
 use super::parejas::parejas;
 use super::{Correccion, Estado, Parte, no_encaja, si_faltan};
@@ -45,6 +52,7 @@ struct Puesta<'a> {
 }
 
 impl<'a> Lineas<'a> {
+    /// Las del programa del reto. `fijas` y `libres` llevan números de línea, que empiezan en 1.
     pub fn de(reto: &'a Reto, fijas: &[u32], libres: &[Vec<u32>]) -> Lineas<'a> {
         let codigo = reto.codigo.as_ref().map_or("", |c| c.texto.as_str());
         Lineas(
@@ -108,6 +116,8 @@ impl<'a> Lineas<'a> {
     }
 
     // rayos-x: inicio ordenar_lineas
+    /// Monta el programa con las líneas enviadas y mira si su orden vale. Si no vale, dice cuáles
+    /// están en su sitio y cuáles usan un nombre que todavía no existe.
     pub(super) fn corregir(
         &self,
         baraja: Baraja,
@@ -220,8 +230,8 @@ impl<'a> Lineas<'a> {
                 .filter(|(linea, _)| linea.grupo == Some(grupo))
                 .map(|(linea, puesta)| (linea.texto, puesta.texto))
                 .unzip();
-            buenas.sort();
-            puestas.sort();
+            ordenar(&mut buenas);
+            ordenar(&mut puestas);
             buenas == puestas
         };
         puestos().all(|(linea, puesta)| match linea.grupo {

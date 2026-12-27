@@ -600,6 +600,7 @@ pub fn parada_de(id: &str) -> Option<Parada> {
     id.get(..2)?.parse().ok().map(Parada::Numero)
 }
 
+/// Como se escribe en `distrito.toml`.
 pub fn describir(parada: Parada) -> String {
     match parada {
         Parada::Numero(numero) => numero.to_string(),

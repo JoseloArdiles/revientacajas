@@ -3,6 +3,9 @@
 //!
 //! Los tipos llegan escritos como en el programa (`Vec<(i32, bool)>`), así que aquí se leen como
 //! texto. Los tamaños son los de un equipo de 64 bits, que es lo que dice la lámina.
+//!
+//! **Rust que se ve aquí:** lo que ocupa cada entero, lo que cabe en él y lo que pasa cuando no
+//! cabe (parada 2). `ENTEROS` es un *array* de tuplas, y con eso basta: son doce y no cambian.
 
 use crate::texto::Texto;
 

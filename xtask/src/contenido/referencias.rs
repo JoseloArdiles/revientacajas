@@ -1,6 +1,9 @@
 //! Fase 3 (6.8.2): lo que un archivo cita de otro. Los retos, los distritos, los catálogos y los
 //! guiones se escriben por separado y se nombran con identificadores; aquí se comprueba que lo que se
 //! nombra existe y encaja.
+//!
+//! **Rust que se ve aquí:** en `necesita_guion_propio`, un `match` mira la parada y el nivel a la
+//! vez, y `5 | 6` junta dos paradas en el mismo brazo (parada 8).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -35,6 +38,7 @@ fn necesita_guion_propio(parada: Parada, llave: &str, nivel: Nivel) -> bool {
 /// La primera caja del distrito con un reto de escribir: hasta `J02` solo hay montaje (canon K98).
 const PRIMER_J_DE_ESCRIBIR: u32 = 3;
 
+/// `repo` es la raíz del repositorio: ahí están las etapas del juego de terminal que se citan.
 pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     validar_catalogos(contenido, problemas);
     escribano::validar_referencias(contenido, problemas);

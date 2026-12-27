@@ -29,6 +29,7 @@ use super::textos::{self, TerminoProhibido};
 use super::validar::coincide;
 use super::verificar::en_paralelo;
 
+/// Lo que se comprueba deprisa, sin `rustc`.
 pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
     let mut vistos: BTreeMap<&str, &str> = BTreeMap::new();
     for distrito in &contenido.distritos {

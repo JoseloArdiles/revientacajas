@@ -3,6 +3,10 @@
 //! La biblioteca estándar lo hace igual, pero cada corte (`&texto[a..b]`) lleva detrás el mensaje de cuando sale mal, con
 //! las tablas de Unicode para escribirlo, y cada búsqueda de un texto dentro de otro, un buscador pensado para textos
 //! enormes. En el WASM de las láminas ocupan más que las propias láminas.
+//!
+//! **Rust que se ve aquí:** un *trait* propio puesto a un tipo que no es nuestro. Con
+//! `impl Texto for str`, cualquier texto de este *crate* tiene `desde`, `hasta` y los demás como si
+//! fueran suyos (parada 12).
 
 pub(crate) trait Texto {
     /// Desde el byte `n` hasta el final. Vacío, si se sale o parte una letra.

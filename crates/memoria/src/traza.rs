@@ -3,6 +3,9 @@
 //!
 //! Sale del guion ya resuelto, así que no puede decir otra cosa que la lámina. La calcula
 //! `cargo xtask contenido`; al juego le llega hecha.
+//!
+//! **Rust que se ve aquí:** `peekable()` deja mirar el siguiente elemento de un iterador antes de
+//! cogerlo. Así se para justo en el último paso de cada línea (parada 15).
 
 use crate::escena::{Casillero, Contenido, Escena, EstadoCasillero, EstadoTaquilla, Id};
 use crate::guion::TipoPase;
@@ -19,6 +22,8 @@ pub enum Pregunta {
 
 /// Todavía no existe, o ya no hay nada que decir de ella.
 pub const NADA: &str = "—";
+/// Estas palabras son las que se eligen en la tabla. `nucleo` tiene las mismas para corregir, en
+/// `evaluar/traza.rs`: si cambia una, cambia en los dos sitios.
 pub const DUENO: &str = "dueño";
 pub const MOVIDO: &str = "movido";
 pub const VISITA: &str = "pase de visita";

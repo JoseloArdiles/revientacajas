@@ -1,4 +1,7 @@
 //! El oficio y el rango: lo que premia el esfuerzo, se acierte o no (canon d.7). **Nunca baja.**
+//!
+//! **Rust que se ve aquí:** los puntos salen de un `match` con todos los motivos y sin `_`: un
+//! motivo nuevo no compila hasta que se dice cuánto da (parada 8).
 
 use serde::Serialize;
 
@@ -61,6 +64,7 @@ impl MotivoOficio {
     }
 }
 
+/// Los puntos de siempre y lo que se lleva ganado hoy de lo que tiene tope.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
 pub(crate) struct Oficio {
     pub puntos: u32,
@@ -117,6 +121,7 @@ impl Oficio {
         (UMBRALES[rango - 1], UMBRALES.get(rango).copied())
     }
 
+    /// Las que se han ganado después del reto final. Antes de él no hay ninguna.
     pub fn estrellas(&self, final_superado: bool) -> u32 {
         match final_superado {
             true => self.puntos.saturating_sub(PRIMERA_ESTRELLA) / PUNTOS_POR_ESTRELLA,

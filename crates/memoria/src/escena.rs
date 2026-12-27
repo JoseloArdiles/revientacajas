@@ -9,6 +9,10 @@
 //!
 //! Lo que no es memoria (las rampas de un `match`, la cinta de un iterador, el organigrama de los
 //! módulos...) son tarjetas puestas en un **tablero** ([`Tablero`]), encima del mostrador.
+//!
+//! **Rust que se ve aquí:** `struct` para lo que siempre tiene los mismos campos (parada 7) y
+//! `enum` para lo que puede ser varias cosas, como [`Contenido`] (parada 8). Las búsquedas dan un
+//! `Option<&...>`: la pieza, prestada, o nada.
 
 use serde::{Deserialize, Serialize};
 
@@ -33,6 +37,7 @@ pub enum Clase {
 }
 
 impl Clase {
+    /// La que se llama así en el campo `escena` de un guion. `None`: no hay ninguna.
     pub fn de(escena: &str) -> Option<Clase> {
         Some(match escena {
             "memoria" => Clase::Memoria,
@@ -228,6 +233,7 @@ pub struct Habilidad {
     pub activa: bool,
 }
 
+/// En qué ha quedado una habilidad de la lista.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -370,6 +376,7 @@ pub struct Casillero {
     pub(crate) gastado: bool,
 }
 
+/// Si el casillero tiene valor. Uno movido se queda a la vista, vacío: en eso consiste mover.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "estado", rename_all = "snake_case")]
@@ -456,6 +463,8 @@ pub struct Taquilla {
     pub(crate) encargo: String,
 }
 
+/// Qué guarda una taquilla. Las tres cosas pueden crecer: por eso van a la consigna y no a la
+/// bandeja.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "forma", rename_all = "snake_case")]
 pub enum FormaTaquilla {
@@ -598,6 +607,7 @@ pub struct Tablero {
     pub tarjetas: Vec<Tarjeta>,
 }
 
+/// Qué se enseña en un tablero: lo que no se vería mirando la memoria.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ClaseTablero {
@@ -633,6 +643,7 @@ pub struct Tarjeta {
     pub sangria: u16,
 }
 
+/// Qué representa una tarjeta. Cada tablero usa las suyas.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -678,6 +689,7 @@ pub enum ClaseTarjeta {
     Firma,
 }
 
+/// Cómo se ve una tarjeta en este paso.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -736,6 +748,7 @@ pub struct Bascula {
     pub cuenta: Option<Cuenta>,
 }
 
+/// Una cuenta en la báscula y cómo acaba.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Cuenta {
     /// `250 + 10 = 260`, con el resultado de verdad, aunque no quepa.
@@ -929,6 +942,8 @@ impl Escena {
             .flat_map(|a| a.casilleros.iter())
     }
 
+    /// El casillero con ese `id`, esté en la bandeja que esté. Por el nombre de la variable se
+    /// busca con [`buscar`](Self::buscar), que solo mira en la función actual.
     pub fn casillero(&self, id: &str) -> Option<&Casillero> {
         self.casilleros().find(|c| c.id == id)
     }

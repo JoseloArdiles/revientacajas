@@ -77,6 +77,7 @@ fn tipos_de_los_hechos() -> String {
     texto
 }
 
+/// Escribe `taller.d.ts` y `hechos.d.ts` en `carpeta`.
 pub fn escribir(carpeta: &Path) -> Result<(), String> {
     for (nombre, texto) in [
         ("taller.d.ts", tipos()),

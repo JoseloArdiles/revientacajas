@@ -1,4 +1,11 @@
 //! La historia: qué cajas se pueden empezar, con qué ruedas y qué pasa al abrirlas.
+//!
+//! Cada caja abre la siguiente de su parada, y abrir la del distrito termina la parada y retira su
+//! pestillo. Al empezar una se eligen sus preguntas, con alguna de paradas anteriores mezclada. Lo
+//! que pasa mientras se juega es de `cerradura`.
+//!
+//! **Rust que se ve aquí:** `bloqueada` pregunta con `take_while`, `filter` y `any` si falta alguna
+//! caja anterior. En cuanto encuentra una, para: no mira las demás (parada 15).
 
 use crate::mapa::{Conjunto, Mapa, ordenar_por};
 

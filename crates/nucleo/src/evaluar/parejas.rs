@@ -1,4 +1,11 @@
 //! La subsecuencia común más larga: lo que dos listas tienen en común sin cambiar el orden.
+//!
+//! La usa `salida`, para poner dos salidas una al lado de la otra, y `ordenar`, para saber qué
+//! líneas están bien puestas. Prueba todas las formas de emparejar, pero cada cuenta se hace una
+//! sola vez y se guarda en una tabla.
+//!
+//! **Rust que se ve aquí:** no recibe las listas, sino un *closure* que dice si dos elementos valen
+//! lo mismo. Por eso sirve igual para líneas que para letras (parada 15).
 
 /// Empareja los elementos de una lista de `n` con los de otra de `m`, todos los que se pueda y sin
 /// que se crucen. `iguales(i, j)` dice si el `i` de la primera vale como el `j` de la segunda.

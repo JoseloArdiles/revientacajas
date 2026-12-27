@@ -5,6 +5,9 @@
 //! interfaz lo junta con lo que sabe ella, como el tiempo, en el diario de la sesión.
 //!
 //! Nunca lleva nada de lo que se ha tecleado.
+//!
+//! **Rust que se ve aquí:** `collect::<Option<_>>()` junta muchos `Option` en uno: la lista entera
+//! o, si falta alguno, `None` (paradas 8 y 15).
 
 use serde::Serialize;
 
@@ -12,6 +15,7 @@ use crate::baraja::Baraja;
 use crate::contenido::{CajaId, Cuerpo, ModoRespuesta, Nivel, Reto, RetoId, TipoReto};
 use crate::evaluar::Respuesta;
 
+/// Una rueda jugada: qué reto salió, en qué momento de la partida y con qué ayudas.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct MedidaRueda {

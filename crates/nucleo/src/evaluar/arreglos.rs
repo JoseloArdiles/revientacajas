@@ -2,6 +2,9 @@
 //!
 //! En los dos se cambia un trozo del programa y se compara, ficha a ficha, con los arreglos que ya se
 //! compilaron. Uno que no está en la lista puede valer: aquí no hay compilador para probarlo.
+//!
+//! **Rust que se ve aquí:** `find` da un `Option`, y `map_or_else` dice qué hacer en cada caso: la
+//! nota del arreglo, si se conoce, o «no lo sé» (paradas 8 y 15).
 
 use super::{Correccion, Estado, Parte, Respuesta, Solucion, misma_cantidad, no_encaja};
 use crate::contenido::{Conocida, Linea, ModoRespuesta, Reto};

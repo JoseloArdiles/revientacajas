@@ -7,6 +7,9 @@
 //! 2. comprueba que nada se publica sin registrar y que cada licencia se acepta ([`revisar`]);
 //! 3. genera `app/static/creditos.json`, para la pantalla Créditos, y `CREDITS.md`, para quien lee el
 //!    repositorio ([`generar_json`] y [`generar_md`]).
+//!
+//! **Rust que se ve aquí:** `encajan_carpetas` compara dos listas con un `match` que separa la
+//! primera pieza del resto, y se llama a sí misma con lo que queda (paradas 6 y 8).
 
 use std::collections::BTreeSet;
 use std::fmt::Write;
@@ -34,6 +37,7 @@ const CARPETAS: [&str; 3] = ["app/src", "app/static", "arte"];
 // El registro
 // ---------------------------------------------------------------------------------------------
 
+/// `arte/CREDITOS.toml`, entero.
 #[derive(Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Registro {
@@ -165,6 +169,7 @@ fn ids(licencias: &[Licencia]) -> String {
     ids.join(", ")
 }
 
+/// Solo lee. Si falta algo, lo dice [`revisar`].
 pub fn leer(texto: &str) -> Result<Registro, String> {
     generado::leer_toml(TOML, texto)
 }

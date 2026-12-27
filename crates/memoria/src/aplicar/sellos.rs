@@ -2,6 +2,10 @@
 //! solo (la elisión de *lifetimes*).
 //!
 //! Cada pase que entra es un cabo, y el que sale, otro. La salida tiene que acabar atada a alguno de los que entran.
+//!
+//! **Rust que se ve aquí:** los *lifetimes* son la parada 13. Y un `Option` se recorre como una
+//! lista de ninguno o uno: `cabos.iter().chain(&salida)` pasa por los cabos y, si la hay, por la
+//! salida (parada 15).
 
 use super::tablero::{en_lista, pases_sin_nombre};
 use super::{Hecho, Mesa};

@@ -3,6 +3,10 @@
 //! El lector de TOML (`toml` con `serde`) da mensajes en inglés como
 //! ``unknown field `aceptada`, expected one of `texto`, `nota` ``. Aquí se convierten en
 //! «el campo «aceptada» no existe aquí. ¿Querías decir «aceptadas»?», con la línea del archivo.
+//!
+//! **Rust que se ve aquí:** [`LaminaLeida`] es genérica: la misma pieza vale para un guion y para
+//! un minijuego (parada 12). [`Contenido::retos`] devuelve un iterador, no una lista, y quien lo
+//! pide decide si lo recorre entero (parada 15).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -35,6 +39,7 @@ pub struct Contenido {
     pub distritos: Vec<Distrito>,
 }
 
+/// Una carpeta de `contenido/distritos/`, leída.
 #[derive(Debug)]
 pub struct Distrito {
     /// El nombre de la carpeta: `05-el-puerto`.
@@ -102,6 +107,7 @@ pub struct RetoLeido {
 }
 
 impl Contenido {
+    /// Los de todos los distritos, también los que salen de una plantilla.
     pub fn retos(&self) -> impl Iterator<Item = &RetoLeido> {
         self.distritos.iter().flat_map(|d| d.retos.iter())
     }

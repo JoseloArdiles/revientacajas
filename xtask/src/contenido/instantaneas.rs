@@ -46,6 +46,7 @@ pub struct TrabajoGuardado {
     pub ejecuciones_nativas_iguales: Option<usize>,
 }
 
+/// Junta cada programa que se pidió compilar con lo que pasó.
 pub fn construir(reto: &RetoLeido, rustc: &str, trabajos: &[(&Trabajo, &Hecho)]) -> Instantanea {
     Instantanea {
         reto: reto.fuente.id.clone(),

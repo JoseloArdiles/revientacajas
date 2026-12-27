@@ -1,4 +1,13 @@
 //! Lo que hay en `indice.json` y la forma de los archivos de cada distrito.
+//!
+//! El [`Indice`] dice qué paradas, cajas y conceptos hay, y en qué archivos están los retos, sin
+//! llevar ninguno: con él se pinta el plano sin descargar el juego entero. Los retos llegan
+//! después, en un [`ArchivoDistrito`].
+//!
+//! **Rust que se ve aquí:** los identificadores son *tuple structs*. [`CajaId`] y [`ConceptoId`]
+//! llevan los dos un `String`, pero no compila poner uno donde se pide el otro (parada 7).
+//! [`Parada`] escribe a mano los *traits* de leer y guardar porque los del `derive` le darían otra
+//! forma (parada 12).
 
 use crate::mapa::Mapa;
 
@@ -49,6 +58,7 @@ pub struct Renombres {
 json::campos! { Renombres por_defecto { cajas, retos, conceptos } }
 
 impl Renombres {
+    /// ¿No ha cambiado de nombre nada? Entonces no se escribe en el índice.
     pub fn vacio(&self) -> bool {
         *self == Renombres::default()
     }

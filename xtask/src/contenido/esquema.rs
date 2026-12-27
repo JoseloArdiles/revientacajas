@@ -5,6 +5,9 @@
 //! `schemars` no sabe que `tipo = "hueco"` exige la tabla `[hueco]` y ninguna otra: para él son
 //! quince campos opcionales. Por eso, después de generarlo, se añade un `allOf` con una cláusula
 //! `if`/`then` por tipo. Se usa el borrador 7 de JSON Schema, que es el que mejor conoce Taplo.
+//!
+//! **Rust que se ve aquí:** `generar::<RetoFuente>()`. La función no recibe nada, así que el tipo
+//! hay que decírselo entre `::<` y `>` (parada 12).
 
 use std::path::{Path, PathBuf};
 

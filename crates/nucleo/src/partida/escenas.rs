@@ -4,6 +4,9 @@
 //! Dos reglas mandan aquí. Una escena **nunca** cierra el paso: lo que se puede jugar lo decide
 //! `historia` sin mirarlas. Y solo se sabe de las de los distritos cargados: para contar una no se
 //! descarga otro.
+//!
+//! **Rust que se ve aquí:** `escena_pendiente<'a>` recibe dos préstamos, y el `'a` dice de cuál
+//! sale la respuesta: la escena es del catálogo, no de la partida (parada 13).
 
 use super::Partida;
 use crate::contenido::{Catalogo, CuandoEscena, Escena, Medida, Parada};

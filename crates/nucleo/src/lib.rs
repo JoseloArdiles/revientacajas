@@ -17,6 +17,17 @@
 //!   crea con el índice y recibe los distritos según se entra en ellos.
 //! - [`clasico`]: la caja del juego de terminal, para la taquilla de la estación.
 //!
+//! Los demás módulos no se ven desde fuera, pero son los que más hay que leer:
+//!
+//! - `partida`: las reglas, repartidas en un archivo por asunto. Su entrada dice qué hay en cada uno;
+//! - `ruedas` y `seleccion`: las ruedas de una caja y qué pregunta sale en cada una;
+//! - `dominio`: la llave de cada concepto y cuándo toca repasarla;
+//! - `economia` y `oficio`: el botín, que se gasta, y los puntos, que solo suben;
+//! - `adaptacion`, `ajustes` y `perfil`: lo que cambia según quién juega y cómo le va;
+//! - `maquina` y `rubrica`: la máquina del Tuerto y las notas del proyecto final;
+//! - `vista` y `vista_reto`: lo que se enseña;
+//! - `fichas`, `mapa`, `azar` y `baraja`: herramientas que usan todos los anteriores.
+//!
 //! ```
 //! use nucleo::{Accion, Catalogo, Evento, Parada, Partida, Respuesta, Veredicto, VistaCerradura};
 //!

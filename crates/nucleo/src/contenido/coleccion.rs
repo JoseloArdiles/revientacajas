@@ -2,6 +2,12 @@
 //!
 //! Va en un archivo aparte porque no hace falta para jugar la primera rueda. Hasta que se carga no se
 //! entrega ninguna insignia; en cuanto llega, se entregan las que ya tocaban.
+//!
+//! Qué hay que hacer para ganar una insignia es un dato, no código: cada [`Condicion`] dice qué
+//! [`Medida`] se mira y hasta dónde. Así se añade una insignia sin tocar el núcleo.
+//!
+//! **Rust que se ve aquí:** lo que puede faltar es un `Option`. Un cosmético sin `precio` no cuesta
+//! 0 monedas: no está a la venta, y quien lo usa tiene que decidir qué hace en ese caso (parada 8).
 
 // `Deserialize`: estas listas de nombres también se leen de los TOML del contenido.
 use serde::{Deserialize, Serialize};
@@ -58,6 +64,7 @@ json::envoltura!(LogroId);
 pub struct CosmeticoId(pub String);
 json::envoltura!(CosmeticoId);
 
+/// Una insignia: lo que pide y lo que da.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Logro {
     pub id: LogroId,
@@ -97,6 +104,7 @@ fn es_falso(valor: &bool) -> bool {
     !*valor
 }
 
+/// El apartado en el que sale en la pantalla de las insignias.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -117,6 +125,7 @@ json::nombres! {
     }
 }
 
+/// De menos a más valioso.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -266,6 +275,7 @@ json::nombres! {
     }
 }
 
+/// Un adorno. Se compra, se gana o viene de serie, y no cambia ninguna regla.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Cosmetico {
@@ -287,6 +297,7 @@ pub struct Cosmetico {
 }
 json::campos! { Cosmetico { id, nombre, categoria, precio, desde, rango; de_serie } }
 
+/// Qué se adorna con él. De casi todas se lleva puesto uno a la vez.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]

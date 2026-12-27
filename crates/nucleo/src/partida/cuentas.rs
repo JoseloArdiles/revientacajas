@@ -1,4 +1,12 @@
 //! Lo que se cuenta: contadores para las insignias, el diario y el oficio.
+//!
+//! Aquí no se decide nada: las demás reglas apuntan lo que pasa y `logros` lo mide después.
+//! [`Cuentas`] lleva lo de toda la partida y [`DiaJugado`], lo de un día. Los días más antiguos se
+//! suman en uno solo, para que la partida guardada no crezca sin fin.
+//!
+//! **Rust que se ve aquí:** contar cosas con un mapa. `get_or_default` da el contador de una
+//! medida, o uno a 0 si no lo había; con un `HashMap` sería `entry(medida).or_insert(0)`
+//! (parada 10).
 
 use crate::mapa::{Conjunto, Mapa};
 
@@ -18,6 +26,7 @@ const MARCADAS: usize = 100;
 /// Y las marcadas «Lo sé», para la insignia «Sé lo que sé».
 const MARCADAS_LO_SE: usize = 40;
 
+/// Los contadores de toda la partida. Cada [`Medida`] es un número o una lista de cosas distintas.
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
 pub(super) struct Cuentas {
     numeros: Mapa<Medida, u32>,
@@ -41,14 +50,17 @@ impl Cuentas {
         *numero = numero.saturating_add(cuantos);
     }
 
+    /// Para lo que no se va sumando, como la racha más larga: cambia el número entero.
     pub fn poner(&mut self, medida: Medida, valor: u32) {
         self.numeros.insert(medida, valor);
     }
 
+    /// Añade una cosa a una lista. Si ya estaba, no cambia nada.
     pub fn anotar(&mut self, lista: Medida, cosa: impl Into<String>) {
         self.listas.get_or_default(lista).insert(cosa.into());
     }
 
+    /// Lo que nunca se ha contado vale 0.
     pub fn numero(&self, medida: Medida) -> u32 {
         self.numeros.get(&medida).copied().unwrap_or(0)
     }

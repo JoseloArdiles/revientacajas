@@ -10,6 +10,10 @@
 //!   sola cuando la orden la lanza `tauri build`.
 //!
 //! Se para en el primer paso que falla. No instala nada: `npm ci` se hace aparte.
+//!
+//! **Rust que se ve aquí:** los pasos son un `enum`, y cada perfil tiene su lista escrita en el
+//! programa. Como esas listas no se borran nunca, `pasos` puede prestarlas con `&'static`
+//! (paradas 8 y 13).
 
 use std::fs;
 use std::path::Path;

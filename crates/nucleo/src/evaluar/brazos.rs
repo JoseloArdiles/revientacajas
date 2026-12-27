@@ -2,6 +2,9 @@
 //!
 //! `cargo xtask contenido --verificar` compiló **todas** las combinaciones de la paleta, así que de
 //! cualquiera se puede enseñar lo que dice `rustc`.
+//!
+//! **Rust que se ve aquí:** un `?` dentro de un *closure* sale del *closure*, no de la función.
+//! Así, un patrón que no está en la paleta se queda en `None` y los demás siguen (paradas 11 y 15).
 
 use super::{Correccion, Estado, Parte, Respuesta, Solucion, misma_cantidad, no_encaja};
 use crate::contenido::{Conocida, ModoRespuesta};
@@ -9,6 +12,8 @@ use crate::error::ErrorNucleo;
 use crate::fichas::mismo_codigo;
 
 // rayos-x: inicio completar_match
+/// Primero, brazo a brazo: un patrón está bien si vale en alguna combinación buena. Después, lo que
+/// dice el compilador de todos a la vez.
 pub(super) fn corregir(
     modo: ModoRespuesta,
     paleta: &[String],

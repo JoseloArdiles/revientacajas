@@ -45,6 +45,7 @@ pub fn reunir(contenido: &Contenido, perfil: Perfil) -> ContenidoTaller {
     reunido
 }
 
+/// Lo guarda en [`DESTINO`].
 pub fn escribir(contenido: &ContenidoTaller, repo: &Path) -> Result<(), String> {
     let destino = repo.join(DESTINO);
     if let Some(carpeta) = destino.parent() {
@@ -125,6 +126,7 @@ fn prueba(t: &Escribir, p: &PruebaEscribir) -> PruebaReto {
     }
 }
 
+/// `None` si el reto no es un encargo.
 pub fn encargo_del_taller(f: &RetoFuente) -> Option<EncargoTaller> {
     let t = f.encargo.as_ref()?;
     Some(EncargoTaller {
@@ -328,6 +330,7 @@ fn validar_impostores(t: &Escribir, reto: &RetoTaller, ruta: &str, problemas: &m
     }
 }
 
+/// Cada clase de validación pide unos campos, y los de las otras sobran.
 pub fn validar_encargo(t: &Encargo, ruta: &str, problemas: &mut Problemas) {
     let sabotaje = t.validacion == ValidacionEncargo::Sabotaje;
     let salida = t.validacion == ValidacionEncargo::SalidaContiene;

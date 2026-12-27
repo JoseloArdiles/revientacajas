@@ -1,5 +1,8 @@
 //! Qué hay que volver a hacer y por qué: se compara la huella de todo lo que entra ahora con la de la
 //! última vez, que se guarda junto a los maestros.
+//!
+//! **Rust que se ve aquí:** en `cambios`, una guarda (`Some(suya) if suya == huella`) separa lo que
+//! sigue igual de lo que ha cambiado, y `filter_map` deja fuera lo primero (paradas 8 y 15).
 
 use std::collections::BTreeMap;
 use std::fs;

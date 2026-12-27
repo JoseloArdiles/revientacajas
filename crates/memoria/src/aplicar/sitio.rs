@@ -1,5 +1,12 @@
 //! De cómo se escribe un sitio en el programa (`ficha.dueno`, `botines[0]`, `*pase`) a la pieza de la
 //! escena que es.
+//!
+//! Un sitio se lee de izquierda a derecha: se empieza en el casillero de la variable y cada
+//! `.campo`, `[0]` o `*` lleva a otra pieza. Por el camino se apunta con qué permiso se llega.
+//!
+//! **Rust que se ve aquí:** lo que falta por leer es siempre un trozo prestado del mismo texto,
+//! cada vez más corto (parada 6). Y `hasta_el_final` recibe un `Sitio`, lo cambia y lo devuelve: su
+//! dueño va y vuelve (parada 5).
 
 use super::{Hecho, Mesa};
 use crate::escena::{Contenido, Destino, FormaTaquilla, Id, Lugar};

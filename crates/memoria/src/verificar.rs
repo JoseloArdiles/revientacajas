@@ -8,6 +8,9 @@
 //! Este módulo no compila ni ejecuta nada: recibe lo que pasó de verdad ([`Realidad`]). Quien lo
 //! averigua es el taller, en las pruebas y en `cargo xtask contenido --verificar`. Así `memoria`
 //! sigue siendo Rust puro y entra en el WASM de la web.
+//!
+//! **Rust que se ve aquí:** los tres veredictos son del mismo tipo, con `#[derive(PartialEq)]`:
+//! compararlos enteros, con sus listas, es escribir `!=` (parada 12).
 
 use std::collections::BTreeSet;
 
@@ -53,6 +56,7 @@ pub struct Ejecucion {
     pub fin: Fin,
 }
 
+/// Cómo acaba un programa que ha llegado a ejecutarse.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Fin {
     Bien,

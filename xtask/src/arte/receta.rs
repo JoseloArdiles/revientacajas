@@ -1,5 +1,8 @@
 //! Las recetas de `arte/recetas/`: qué se renderiza. Aquí se lee solo lo que hace falta para lanzar los
 //! guiones y saber si está todo; lo demás (cámaras, luces, colores) lo leen ellos.
+//!
+//! **Rust que se ve aquí:** el nombre no está dentro del TOML. [`Receta::leer`] lo pone después,
+//! con una receta nueva que toma lo demás de la leída: `..receta` (parada 7).
 
 use std::path::{Path, PathBuf};
 
@@ -9,6 +12,7 @@ use super::RECETAS;
 use crate::generado::{leer_texto, leer_toml};
 use crate::huella::archivos_de;
 
+/// De qué archivo de Blender sale y qué imágenes da.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Receta {
     /// El de su archivo, sin `.toml`.
@@ -22,6 +26,7 @@ pub struct Receta {
     pub salida: Vec<Salida>,
 }
 
+/// Una imagen o una animación, una vez por cada modo.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Salida {
     pub nombre: String,
@@ -32,6 +37,7 @@ pub struct Salida {
     pub secuencia: Option<Secuencia>,
 }
 
+/// Lo que hace que una salida sea una animación.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Secuencia {
     pub fotogramas: u32,
@@ -52,6 +58,7 @@ impl Receta {
         archivo(&self.nombre)
     }
 
+    /// Donde Blender deja los PNG de los que salen las imágenes de la web.
     pub fn carpeta_de_maestros(&self, raiz: &Path) -> PathBuf {
         raiz.join("arte").join(&self.maestros)
     }

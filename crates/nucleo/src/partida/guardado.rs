@@ -3,6 +3,9 @@
 //!
 //! La regla: nunca se pierde nada que se pueda salvar, y nunca se da por buena una partida cuyas
 //! cuentas no salen.
+//!
+//! **Rust que se ve aquí:** todo lo que puede ir mal al leer sale como `Err`, con `map_err` y `?`,
+//! y no como un pánico. Un archivo dañado es algo que pasa, no un fallo del programa (parada 11).
 
 use json::{Leer, Valor};
 

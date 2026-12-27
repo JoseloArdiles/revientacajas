@@ -1,9 +1,19 @@
 //! Del [`Valor`] a cada tipo.
+//!
+//! [`Leer`] es lo que tiene que saber hacer un tipo para salir de un JSON. Al final del archivo lo
+//! aprenden los de siempre (números, textos, `Option`, `Vec`...); los del juego, con las macros.
+//! Una macro escribe código antes de compilar: la lista de campos se pone una vez y de ella sale
+//! todo lo demás.
+//!
+//! **Rust que se ve aquí:** un *trait* con un método por defecto (`si_falta`) e implementaciones
+//! genéricas. `impl<T: Leer> Leer for Vec<T>` vale para una lista de cualquier cosa que se sepa
+//! leer (parada 12).
 
 use super::{Error, Valor};
 
 /// Un tipo que se puede leer de un JSON. Lo implementan las macros de abajo.
 pub trait Leer: Sized {
+    /// Saca de `valor` uno de estos, o dice por qué no se puede.
     fn leer(valor: &Valor) -> Result<Self, Error>;
 
     /// Lo que vale un campo que no está en el JSON. `None`: tiene que estar.
@@ -12,7 +22,8 @@ pub trait Leer: Sized {
     }
 }
 
-/// Los campos de un objeto.
+/// Los campos de un objeto. Es una lista prestada del [`Valor`], no una copia: por eso lleva el
+/// `'a`. Se buscan uno a uno: son pocos, y así el código es el más corto.
 #[derive(Clone, Copy)]
 pub struct Campos<'a>(&'a [(String, Valor)]);
 
@@ -57,6 +68,7 @@ fn falta(nombre: &str) -> Error {
 const ETIQUETAS: [&str; 2] = ["op", "tipo"];
 
 impl Valor {
+    /// El error de encontrar una cosa donde iba otra: «hay un texto donde iba un número entero».
     #[cold]
     #[inline(never)]
     pub fn no_es(&self, esperado: &str) -> Error {
@@ -72,6 +84,7 @@ impl Valor {
         Error::nuevo(format_args!("hay {hallado} donde iba {esperado}"))
     }
 
+    /// Sus campos, si es un objeto.
     pub fn objeto(&self) -> Result<Campos<'_>, Error> {
         match self {
             Valor::Objeto(campos) => Ok(Campos(campos)),
@@ -79,6 +92,7 @@ impl Valor {
         }
     }
 
+    /// Sus elementos, si es una lista. Los presta: no copia ninguno.
     pub fn lista(&self) -> Result<&[Valor], Error> {
         match self {
             Valor::Lista(lista) => Ok(lista),
@@ -163,7 +177,7 @@ fn es_la_variante(variante: &str, escrito: &str) -> bool {
     }) && escrito.next().is_none()
 }
 
-/// Para [`nombres!`]: el puesto de una variante sin datos.
+/// Para [`nombres!`](crate::nombres!): el puesto de una variante sin datos.
 pub fn indice_de(valor: &Valor, nombres: &[&str]) -> Result<usize, Error> {
     match valor {
         Valor::Texto(_) => Ok(valor.variante(nombres)?.0),

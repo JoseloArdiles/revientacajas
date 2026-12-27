@@ -2,12 +2,17 @@
 //!
 //! Una huella es un SHA-256: 64 cifras que resumen un contenido de cualquier largo, y que en la práctica
 //! nunca salen iguales para dos contenidos distintos.
+//!
+//! **Rust que se ve aquí:** [`archivos_de`] se llama a sí misma con lo que hay en cada carpeta, y
+//! el `?` corta la cadena entera al primer fallo (parada 11). [`en_hexadecimal`] junta en un
+//! `String` lo que da un iterador (parada 15).
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
 
+/// La de unos datos que ya están en memoria.
 pub fn de_datos(datos: &[u8]) -> String {
     en_hexadecimal(&Sha256::digest(datos))
 }
@@ -27,6 +32,7 @@ pub fn de_archivo(ruta: &Path) -> Result<String, String> {
     })
 }
 
+/// Dos cifras por byte.
 pub fn en_hexadecimal(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }

@@ -102,8 +102,36 @@ impl Mesa<'_> {
                 mensaje,
             } => self.ensayo(nombre, *pasa, mensaje.as_deref()),
             Op::Etapa { etapa, texto } => self.etapa(*etapa, texto),
-            // Las demás son de la memoria: las aplica `hacer`.
-            _ => Ok(()),
+            // Estas ya las han aplicado `hacer` y `en_las_vias`. Van con su nombre, y no con un `_`, para que una
+            // operación nueva no compile hasta que alguien la aplique.
+            Op::Entrar { .. }
+            | Op::Volver { .. }
+            | Op::Entregar { .. }
+            | Op::AbrirAmbito
+            | Op::CerrarAmbito
+            | Op::Declarar { .. }
+            | Op::Asignar { .. }
+            | Op::Calcular { .. }
+            | Op::Mover { .. }
+            | Op::Copiar { .. }
+            | Op::Clonar { .. }
+            | Op::Prestar { .. }
+            | Op::Usar { .. }
+            | Op::Modificar { .. }
+            | Op::Empujar { .. }
+            | Op::Insertar { .. }
+            | Op::Sacar { .. }
+            | Op::Recorrer { .. }
+            | Op::Llamar { .. }
+            | Op::Imprimir { .. }
+            | Op::Decidir { .. }
+            | Op::Vuelta { .. }
+            | Op::Panico { .. }
+            | Op::Rechazar { .. }
+            | Op::Circuito { .. }
+            | Op::Frenar { .. }
+            | Op::Saltar { .. }
+            | Op::Acabar => Ok(()),
         }
     }
 

@@ -1,6 +1,9 @@
 //! El mercado del Tuerto y la trastienda: comprar, devolver y ponerse las cosas (sistemas §8).
 //!
 //! Todo es de adorno. Lo único que ayuda a jugar es el silenciador, y solo protege la prima.
+//!
+//! **Rust que se ve aquí:** `ok_or(…)?` convierte un `Option` en un `Result`: si no hay nada, la
+//! función acaba ahí con el motivo (parada 11).
 
 use super::Partida;
 use crate::acciones::Evento;

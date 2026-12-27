@@ -1,5 +1,9 @@
 //! Del texto al [`Valor`]. Sigue la norma (RFC 8259) con un límite de bloques anidados: un archivo
 //! estropeado no puede agotar la memoria de la pila.
+//!
+//! **Rust que se ve aquí:** `Lector<'a>` no copia el texto: guarda una referencia a él, y el `'a`
+//! dice que no puede durar más que ese texto (parada 13). Casi todo devuelve un `Result`: con `?`, el
+//! primer error sale solo hasta arriba (parada 11).
 
 use super::{Error, Valor};
 
@@ -7,6 +11,21 @@ use super::{Error, Valor};
 const MAXIMO_ANIDADO: u32 = 100;
 
 /// Analiza un JSON entero: no puede sobrar nada detrás.
+///
+/// ```
+/// use json::{Valor, analizar};
+///
+/// let valor = analizar(r#"["ámbar", 7]"#).unwrap();
+/// let siete = Valor::Entero { negativo: false, cifras: 7 };
+/// assert_eq!(valor, Valor::Lista(vec![Valor::Texto("ámbar".into()), siete]));
+///
+/// // Si algo falta, dice en qué línea.
+/// let error = analizar("[1,\n2").unwrap_err();
+/// assert_eq!(
+///     error.to_string(),
+///     "el JSON está mal escrito en la línea 2: falta una coma o el cierre"
+/// );
+/// ```
 pub fn analizar(texto: &str) -> Result<Valor, Error> {
     let mut lector = Lector {
         texto,

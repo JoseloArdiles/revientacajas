@@ -482,6 +482,7 @@ pub fn textos_visibles(escena: &EscenaLeida) -> Vec<(String, &str)> {
     lista
 }
 
+/// La forma de cada escena, la caja a la que va y lo que no se puede repetir en todo el juego.
 pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
     // Lo que no se puede repetir en todo el juego, y dónde salió por primera vez.
     let mut ids: BTreeMap<&str, &str> = BTreeMap::new();

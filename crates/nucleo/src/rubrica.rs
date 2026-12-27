@@ -4,6 +4,9 @@
 //! El taller **mide** (cuántas pruebas hay, si algo entra en pánico, cuánto ocupa la función más larga)
 //! y el núcleo **juzga**. No bloquea nada ni se compara con nadie: dice qué falta para el metal
 //! siguiente.
+//!
+//! **Rust que se ve aquí:** las reglas son datos, un array de tuplas (parada 2), y un solo
+//! recorrido con `map` pone todas las notas (parada 15).
 
 use serde::Serialize;
 
@@ -50,6 +53,7 @@ json::campos! {
     }
 }
 
+/// Lo que se mira de un proyecto. Cada uno tiene su metal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Criterio {
@@ -71,6 +75,7 @@ pub struct Nota {
     pub falta: Option<String>,
 }
 
+/// El juicio entero: una [`Nota`] por criterio, siempre en el mismo orden.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Rubrica {

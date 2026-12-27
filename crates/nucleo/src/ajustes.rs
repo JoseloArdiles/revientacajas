@@ -1,10 +1,16 @@
 //! Los ajustes que cambian reglas (sistemas §9.5). Viajan con la partida; los de presentación, como
 //! el tamaño del texto o el volumen, los guarda la interfaz.
+//!
+//! **Rust que se ve aquí:** `oferta` hace un `match` sobre dos valores a la vez y junta casos con
+//! `|`. Si un día hay otra dificultad, no compila hasta que se decida qué hacer con ella
+//! (parada 8).
 
 use serde::Serialize;
 
 use crate::perfil::Dificultad;
 
+/// Los de una partida. Si una guardada no trae alguno, porque es de antes de que existiera, vale el
+/// de serie.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct AjustesDeJuego {
@@ -87,6 +93,7 @@ impl AjustesDeJuego {
     }
 }
 
+/// Cuándo se ofrece una pista a quien no la ha pedido.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
