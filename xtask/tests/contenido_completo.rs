@@ -877,6 +877,7 @@ fn lo_del_taller_se_prueba_de_verdad() {
     let bueno = || {
         let mut mini = Mini::completo();
         mini.pon("examples/etapa03_alarma.rs", "fn main() {}\n");
+        mini.pon(ERRORES, &format!("{ERRORES_RUSTC}{VARIABLE_SIN_USAR}"));
         for (ruta, id, tipo, texto) in [
             (&programa, "R03.56", "escribir", ESCRIBIR_PROGRAMA),
             (&bits, "R03.55", "escribir", ESCRIBIR_BITS),
@@ -937,10 +938,16 @@ fn lo_del_taller_se_prueba_de_verdad() {
         // La etapa ya lo escribe sin tocar nada.
         .cambia(&encargo, "¡Aviso!", "Gira el dial")
         // Uno de los programas que se dan por buenos escribe otra cosa.
-        .cambia(&con_red, "4 + 4", "4 + 5");
+        .cambia(&con_red, "4 + 4", "4 + 5")
+        // Al empezar sale un aviso, y el Escribano no sabe contarlo.
+        .con(ERRORES, ERRORES_RUSTC);
     let lista = revisar(malo);
     for (donde, mensaje) in [
         ("[escribir].plantilla", "ya pasa todas las pruebas"),
+        (
+            "[escribir].plantilla",
+            "ponle ficha a `unused_variables` en errores-rustc.toml",
+        ),
         ("«se queda corta", "solo lo caza una prueba que se ve"),
         ("«Cuenta otro botín»", "se esperaba `9`"),
         (
@@ -957,7 +964,7 @@ fn lo_del_taller_se_prueba_de_verdad() {
             "falta «{donde}» … «{mensaje}» en {lista:#?}"
         );
     }
-    assert_eq!(lista.len(), 6, "{lista:#?}");
+    assert_eq!(lista.len(), 7, "{lista:#?}");
 }
 
 /// Lo que el taller no podría juzgar se dice al validar, sin compilar nada.
@@ -3050,6 +3057,22 @@ texto = "No se cambia dos veces."
 
 [[error.arreglos]]
 texto = "Escribe `mut`."
+coste = "Ninguno"
+"#;
+
+const VARIABLE_SIN_USAR: &str = r#"
+[[error]]
+codigo = "unused_variables"
+titulo = "Una variable que no se usa"
+articulo = "Norma `unused_variables`: guardar algo y no leerlo nunca."
+libro = "3.3"
+
+[[error.mensajes]]
+patron = 'unused variable: `(?P<v>[^`]+)`'
+texto = "Nadie usa `{v}`."
+
+[[error.arreglos]]
+texto = "Úsala."
 coste = "Ninguno"
 "#;
 

@@ -863,12 +863,28 @@ libro = "5.1"
 guion = "G08-el-formulario-y-la-ficha"
 
 [[error.mensajes]]
-patron = 'missing fields? (?P<c>`[^`]+`(?:(?:, | and |, and )`[^`]+`)*) in initializer of `(?P<t>[^`]+)`'
-texto = "Falta por rellenar {c}, que está en el formulario `{t}`."
+patron = 'missing field `(?P<c>[^`]+)` in initializer of `(?P<t>[^`]+)`'
+texto = "Falta por rellenar `{c}`, que está en el formulario `{t}`."
+
+[[error.mensajes]]
+patron = 'missing fields `(?P<a>[^`]+)` and `(?P<b>[^`]+)` in initializer of `(?P<t>[^`]+)`'
+texto = "Faltan por rellenar `{a}` y `{b}`, que están en el formulario `{t}`."
+
+[[error.mensajes]]
+patron = 'missing fields .+ in initializer of `(?P<t>[^`]+)`'
+texto = "Faltan por rellenar varios campos del formulario `{t}`."
 
 [[error.etiquetas]]
-patron = 'missing (?P<c>`[^`]+`(?:(?:, | and |, and )`[^`]+`)*)'
-texto = "En esta ficha falta {c}."
+patron = 'missing `(?P<a>[^`]+)` and `(?P<b>[^`]+)`'
+texto = "En esta ficha faltan `{a}` y `{b}`."
+
+[[error.etiquetas]]
+patron = 'missing `[^`]+`, .+'
+texto = "En esta ficha faltan varios campos."
+
+[[error.etiquetas]]
+patron = 'missing `(?P<c>[^`]+)`'
+texto = "En esta ficha falta `{c}`."
 
 [[error.arreglos]]
 texto = "Escribe el campo que falta con su valor. Rust no pone ninguno por su cuenta, ni siquiera un 0."
@@ -5345,6 +5361,32 @@ texto = "Si sobra, quita su línea."
 coste = "Ninguno."
 
 [[error]]
+codigo = "unused_imports"
+titulo = "Un `use` que no hace falta"
+articulo = "Norma `unused_imports`: traer algo y no usarlo nunca."
+libro = "7.4"
+
+[[error.mensajes]]
+patron = 'unused import: `(?P<v>[^`]+)`'
+texto = "Nadie usa lo que trae `{v}`."
+
+[[error.mensajes]]
+patron = 'unused imports: `(?P<a>[^`]+)` and `(?P<b>[^`]+)`'
+texto = "Nadie usa ni `{a}` ni `{b}`."
+
+[[error.mensajes]]
+patron = 'unused imports: .+'
+texto = "Trae varias cosas que nadie usa."
+
+[[error.arreglos]]
+texto = "Si lo vas a usar enseguida, déjalo: el aviso se irá solo."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si sobra, quita su línea."
+coste = "Ninguno."
+
+[[error]]
 codigo = "unused_must_use"
 titulo = "Preparas algo, y nadie recoge lo que da"
 articulo = "Norma `unused_must_use`: esta línea da algo, y se pierde."
@@ -5525,12 +5567,72 @@ patron = 'variants `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never constructed'
 texto = "En todo el programa no se crea ningún `{a}` ni ningún `{b}`."
 
 [[error.mensajes]]
-patron = 'function `(?P<f>[^`]+)` is never used'
+patron = '(?:multiple )?variants(?: .+)? are never constructed'
+texto = "En todo el programa no se crea ninguna de estas variantes."
+
+[[error.mensajes]]
+patron = '(?:associated )?function `(?P<f>[^`]+)` is never used'
 texto = "Nadie llama a la función `{f}`."
+
+[[error.mensajes]]
+patron = '(?:associated )?functions `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never used'
+texto = "Nadie llama a las funciones `{a}` y `{b}`."
+
+[[error.mensajes]]
+patron = '(?:multiple )?(?:(?:associated )?functions|associated items)(?: .+)? are never used'
+texto = "Hay varias funciones a las que nadie llama."
+
+[[error.mensajes]]
+patron = 'method `(?P<v>[^`]+)` is never used'
+texto = "Nadie llama al método `{v}`."
+
+[[error.mensajes]]
+patron = 'methods `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never used'
+texto = "Nadie llama a los métodos `{a}` y `{b}`."
+
+[[error.mensajes]]
+patron = '(?:multiple )?methods(?: .+)? are never used'
+texto = "Hay varios métodos a los que nadie llama."
+
+[[error.mensajes]]
+patron = 'field `(?P<v>[^`]+)` is never read'
+texto = "Nadie lee el campo `{v}`."
+
+[[error.mensajes]]
+patron = 'fields `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never read'
+texto = "Nadie lee los campos `{a}` y `{b}`."
+
+[[error.mensajes]]
+patron = '(?:multiple )?fields(?: .+)? are never read'
+texto = "Hay varios campos que nadie lee."
+
+[[error.mensajes]]
+patron = 'struct `(?P<v>[^`]+)` is never constructed'
+texto = "En todo el programa no se crea ningún `{v}`."
+
+[[error.mensajes]]
+patron = 'constant `(?P<v>[^`]+)` is never used'
+texto = "Nadie usa la constante `{v}`."
+
+[[error.mensajes]]
+patron = '(?:enum|trait|static|type alias) `(?P<v>[^`]+)` is never used'
+texto = "Nadie usa `{v}`."
 
 [[error.etiquetas]]
 patron = 'variants? in this enum'
 texto = "Está en esta lista."
+
+[[error.etiquetas]]
+patron = 'fields? in this struct'
+texto = "Está en este formulario."
+
+[[error.etiquetas]]
+patron = '(?:methods?|associated functions?|associated items) in this implementation'
+texto = "Está en este `impl`."
+
+[[error.ayudas]]
+patron = '`(?P<v>[^`]+)` has (?:a )?derived impls? for the traits? .+ intentionally ignored during dead code analysis'
+texto = "Lo que `#[derive]` escribe para `{v}` no cuenta como uso."
 
 [[error.arreglos]]
 texto = "Si lo vas a usar más adelante, déjalo: es un aviso, y el programa compila."

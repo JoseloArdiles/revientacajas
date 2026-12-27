@@ -3,7 +3,7 @@
 //!
 //! De un reto de escribir se comprueba que:
 //!
-//! - la **plantilla** compila, y que no está resuelto ya;
+//! - la **plantilla** compila, que no está resuelto ya y que los avisos con los que se empieza están traducidos;
 //! - la **solución** del Jefe pasa todas las pruebas; si es un programa, hace lo mismo en la terminal, y si es la
 //!   cerradura entera, saca pan de oro en toda la rúbrica: nadie va a pulir más que el modelo;
 //! - cada **impostor** cae en alguna prueba oculta. Si no cae, las pruebas dan por bueno código malo.
@@ -12,9 +12,12 @@
 
 use std::process::Command;
 
+use nucleo::contenido::ClaseParte;
 use serde::Serialize;
 use taller::correr::UltimoPrograma;
+use taller::escribano::{Articulos, Escribano};
 use taller::etapas::{self, EncargoTaller};
+use taller::informe::Diagnostico;
 use taller::proyecto;
 use taller::retos::{self, Chapuza, Forma, InformeReto, Mesa, QuePrueba, RetoTaller};
 use taller::{Archivo, ResultadoPrueba};
@@ -37,7 +40,8 @@ pub struct DelTaller {
 /// Una comprobación, que compila por su cuenta.
 #[derive(Serialize)]
 enum Prueba<'a> {
-    Plantilla(&'a RetoTaller),
+    /// Con las traducciones: si cambian, hay que volver a mirarla.
+    Plantilla(&'a RetoTaller, &'a Articulos),
     Solucion(&'a RetoTaller),
     /// Solo con forma = "programa": la solución, también en nativo.
     Terminal(&'a RetoTaller),
@@ -66,9 +70,10 @@ pub fn verificar(
         .filter_map(|r| Some((r, encargo_del_taller(&r.fuente)?)))
         .collect();
 
+    let articulos = contenido.catalogos.errores.fuente.articulos();
     let mut pruebas: Vec<(&RetoLeido, Prueba)> = Vec::new();
     for (leido, reto) in &de_escribir {
-        pruebas.push((leido, Prueba::Plantilla(reto)));
+        pruebas.push((leido, Prueba::Plantilla(reto, &articulos)));
         pruebas.push((leido, Prueba::Solucion(reto)));
         if reto.forma == Forma::Programa {
             pruebas.push((leido, Prueba::Terminal(reto)));
@@ -87,7 +92,7 @@ pub fn verificar(
     let fallos = en_paralelo(&pruebas, hilos, |(_, prueba)| {
         // Solo se recuerda lo que está bien: lo demás hay que arreglarlo y volver a probarlo.
         let vale = |fallos: &Vec<Fallo>| fallos.is_empty();
-        let hacer = || comprobar(entorno, prueba);
+        let hacer = || comprobar(entorno, &contenido.escribano, prueba);
         entorno.cache.recordar(prueba, vale, hacer)
     });
     for ((leido, _), suyos) in pruebas.iter().zip(fallos) {
@@ -102,10 +107,10 @@ pub fn verificar(
     }
 }
 
-fn comprobar(entorno: &Entorno, prueba: &Prueba) -> Vec<Fallo> {
+fn comprobar(entorno: &Entorno, escribano: &Escribano, prueba: &Prueba) -> Vec<Fallo> {
     let mesa = Mesa::callada(&entorno.rustc);
     match prueba {
-        Prueba::Plantilla(reto) => plantilla(&mesa, reto),
+        Prueba::Plantilla(reto, _) => plantilla(&mesa, escribano, reto),
         Prueba::Solucion(reto) => solucion(&mesa, reto),
         Prueba::Terminal(reto) => en_la_terminal(entorno, reto),
         Prueba::Impostor(reto, impostor) => cazado(&mesa, reto, impostor),
@@ -132,9 +137,9 @@ fn primer_error(informe: &InformeReto) -> String {
     }
 }
 
-fn plantilla(mesa: &Mesa, reto: &RetoTaller) -> Vec<Fallo> {
+fn plantilla(mesa: &Mesa, escribano: &Escribano, reto: &RetoTaller) -> Vec<Fallo> {
     let campo = "[escribir].plantilla";
-    let informe = retos::probar(mesa, reto, &reto.plantilla(), 1);
+    let mut informe = retos::probar(mesa, reto, &reto.plantilla(), 1);
     if let Some(motivo) = sin_juzgar(&informe) {
         return fallo(campo, motivo);
     }
@@ -150,8 +155,32 @@ fn plantilla(mesa: &Mesa, reto: &RetoTaller) -> Vec<Fallo> {
             campo,
             "ya pasa todas las pruebas: no queda nada que escribir",
         ),
-        false => Vec::new(),
+        false => sin_traducir(escribano, &mut informe.diagnosticos)
+            .map(|que| (campo.into(), que))
+            .collect(),
     }
+}
+
+/// Los avisos que saldrían en inglés. Los de la plantilla los ve todo el mundo nada más empezar.
+fn sin_traducir<'a>(
+    escribano: &Escribano,
+    avisos: &'a mut [Diagnostico],
+) -> impl Iterator<Item = String> + 'a {
+    escribano.anotar(avisos);
+    let en_espanol = |d: &Diagnostico| {
+        let mut mensajes = d.partes.iter().filter(|p| p.clase == ClaseParte::Mensaje);
+        d.ficha.is_some() && mensajes.all(|p| p.traduccion.is_some())
+    };
+    avisos
+        .iter()
+        .filter(move |d| d.linea.is_some() && !en_espanol(d))
+        .map(|d| {
+            let codigo = d.codigo.as_deref().unwrap_or("sin nombre");
+            format!(
+                "al empezar sale un aviso en inglés, «{}»: ponle ficha a `{codigo}` en errores-rustc.toml",
+                d.mensaje
+            )
+        })
 }
 
 fn solucion(mesa: &Mesa, reto: &RetoTaller) -> Vec<Fallo> {
