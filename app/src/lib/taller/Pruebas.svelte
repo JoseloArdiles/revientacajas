@@ -4,7 +4,7 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { PropiaHecha, PruebaHecha } from '#lib/taller.ts';
 	import Texto from '#lib/texto/Texto.svelte';
-	import { pasa, salidasDe } from './textos.ts';
+	import { enOrden, pasa, salidasDe } from './textos.ts';
 
 	interface Props {
 		pruebas?: readonly PruebaHecha[];
@@ -16,12 +16,12 @@
 
 	const lineas = $derived(
 		[
-			...pruebas.map((p) => ({
+			...enOrden(pruebas).map(({ prueba: p, repetida }) => ({
 				nombre: p.nombre,
 				codigo: false,
 				bien: pasa(p),
-				dice: p.explicacion,
-				salidas: salidasDe(p)
+				dice: repetida ? 'Por lo mismo.' : p.explicacion,
+				salidas: repetida ? [] : salidasDe(p)
 			})),
 			...propias.map((p) => ({
 				nombre: p.prueba.nombre,

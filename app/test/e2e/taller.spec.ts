@@ -271,12 +271,12 @@ test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ pag
 		error: null,
 		rechazo: null,
 		compila: true,
-		diagnosticos: [],
+		diagnosticos: bien ? [] : [AVISO, { ...AVISO, linea: 7 }],
 		firmas: [],
 		nota: null,
 		pruebas: [prueba('Si el reparto es exacto, no sobra nada', true), prueba('Con 4 intentos, 40 monedas', bien)],
 		propias: [],
-		chapuzas: [],
+		chapuzas: bien ? [{ nombre: 'Se olvida de lo que sobra', descubierta: true, por: 'tests::con_resto' }] : [],
 		atraco: null,
 		solucion: bien ? [buena] : [],
 		ms_compilacion: 500,
@@ -326,12 +326,16 @@ test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ pag
 		'1 de 2 pruebas pasan. Falla «Con 4 intentos, 40 monedas».'
 	);
 	await expect(resultado.getByRole('listitem').first()).toContainText('Se esperaba 40');
+	// El mismo aviso en dos líneas es una sola nota.
+	await expect(resultado.getByRole('group')).toHaveCount(1);
+	await expect(resultado.getByRole('group')).toContainText(`: líneas ${AVISO.linea} y 7`);
 	await sinFallosDeAxe(page);
 
 	await escribir(page, buena.codigo);
 	await probar.click();
 	await expect(resultado.getByRole('status')).toHaveText('Conforme. Doy fe.');
 	await expect(page.getByRole('heading', { name: 'Cómo lo hizo el Jefe' })).toBeVisible();
+	await expect(resultado.getByText('Se olvida de lo que sobra: la descubre tests::con_resto.')).toBeVisible();
 	await sinFallosDeAxe(page);
 	expect(app.trabajos.get('J03')).toEqual([buena]);
 	await page.getByRole('link', { name: 'Ver lo que te llevas' }).click();

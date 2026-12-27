@@ -38,6 +38,7 @@
 	import Atraco from '#lib/taller/Atraco.svelte';
 	import Banco from '#lib/taller/Banco.svelte';
 	import Casos from '#lib/taller/Casos.svelte';
+	import Chapuzas from '#lib/taller/Chapuzas.svelte';
 	import { encargoDe, type Encargo } from '#lib/taller/encargo.ts';
 	import Errores from '#lib/taller/Errores.svelte';
 	import { mensaje, taller } from '#lib/taller/estado.svelte.ts';
@@ -326,6 +327,13 @@
 						{#if informe.atraco}<Atraco atraco={informe.atraco} />{/if}
 						{#if pruebas.length + informe.propias.length > 0}
 							<Pruebas {pruebas} propias={informe.propias} />
+						{/if}
+						{#if informe.chapuzas.length > 0}
+							<div class="jefe">
+								<h2>Las chapuzas del Palanca</h2>
+								<p>El taller pone cada una en tu código y vuelve a pasar tus pruebas: alguna tiene que fallar.</p>
+								<Chapuzas chapuzas={informe.chapuzas} />
+							</div>
 						{/if}
 						{#if informe.solucion.length > 0}
 							{@const suya = informe.solucion.filter((a) => !reto?.hechos.includes(a.ruta))}

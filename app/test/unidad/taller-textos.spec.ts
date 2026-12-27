@@ -5,6 +5,7 @@ import type { Diagnostico, InformeEjecucion, InformeReto, PruebaHecha } from '..
 import { comoError, errores, notas, paraElEditor } from '../../src/lib/taller/diagnosticos.ts';
 import {
 	comoAcabo,
+	enOrden,
 	nombreDeRust,
 	resumenDeEjecutar,
 	resumenDelReto,
@@ -42,7 +43,7 @@ const ejecutado = (cambios: Partial<InformeEjecucion> = {}): InformeEjecucion =>
 const prueba = (nombre: string, tipo = 'Pasa') => ({ nombre, resultado: { tipo } });
 
 const reto = (cambios: object = {}): InformeReto =>
-	({ ...ejecutado(), superado: false, pruebas: [], propias: [], ...cambios }) as unknown as InformeReto;
+	({ ...ejecutado(), superado: false, pruebas: [], propias: [], chapuzas: [], ...cambios }) as unknown as InformeReto;
 
 test('la versión de Rust, corta', () => {
 	const rustc = { version: 'rustc 1.100.0 (4b1a6d5e2 2026-11-05)' } as Parameters<typeof nombreDeRust>[0];
@@ -84,6 +85,48 @@ test('un reto dice cuál es la primera que falla, y conforme si no falla ninguna
 	const alarma = { turno: 13, entrada: '482 4482', tuya: '##~', del_jefe: 'ERROR sobran cifras' };
 	const atraco = { respuestas: [], alarma, fin: { tipo: 'termina' as const }, errores: '' };
 	expect(resumenDelReto(reto({ atraco }))).toBe('Salta la alarma en el intento 13.');
+});
+
+test('si se cuela alguna chapuza, el resumen lo dice', () => {
+	const chapuza = (nombre: string, descubierta: boolean) => ({ nombre, descubierta, por: null });
+	const bien = { propias: [{ prueba: { nombre: 'a' }, resultado: { tipo: 'Pasa' } }] };
+	const tres = (a: boolean, b: boolean) =>
+		reto({ ...bien, chapuzas: [chapuza('una', a), chapuza('dos', b), chapuza('tres', true)] });
+	expect(resumenDelReto(tres(true, true))).toBe('La prueba pasa.');
+	expect(resumenDelReto(tres(false, true))).toBe('La prueba pasa, pero se cuela 1 de las 3 chapuzas.');
+	expect(resumenDelReto(tres(false, false))).toBe('La prueba pasa, pero se cuelan 2 de las 3 chapuzas.');
+});
+
+test('las que fallan van primero, y las que fallan por lo mismo, seguidas', () => {
+	const hecha = (nombre: string, tipo: string, explicacion: string, resto: object = {}) =>
+		({ nombre, explicacion, distinto: null, ...resto, resultado: { tipo } }) as unknown as PruebaHecha;
+	const salida = (nombre: string, obtenido: string) =>
+		({
+			nombre,
+			explicacion: 'No escribe lo que tenía que escribir.',
+			distinto: 'Salida',
+			resultado: { tipo: 'Falla', obtenido, esperado: 'hola' }
+		}) as PruebaHecha;
+	const orden = enOrden([
+		hecha('a', 'Panico', 'todavía hay un `todo!()`'),
+		hecha('b', 'Pasa', ''),
+		salida('c', ''),
+		hecha('d', 'Falla', 'da 3'),
+		salida('e', 'adiós'),
+		hecha('f', 'Panico', 'todavía hay un `todo!()`'),
+		salida('g', ''),
+		hecha('h', 'Falla', 'da 3')
+	]);
+	expect(orden.map(({ prueba, repetida }) => prueba.nombre + (repetida ? ' (por lo mismo)' : ''))).toEqual([
+		'a',
+		'f (por lo mismo)',
+		'c',
+		'g (por lo mismo)',
+		'd',
+		'e',
+		'h',
+		'b'
+	]);
 });
 
 test('el «aborting due to…» del final solo cuenta si no hay otro error', () => {

@@ -88,6 +88,23 @@ export function salidasDe({ resultado, distinto }: PruebaHecha): { titulo: strin
 	return distinto === 'Errores' ? [{ titulo: 'Por la salida de error ha escrito:', texto: obtenido }] : [];
 }
 
+/**
+ * Las que fallan, primero; y las que fallan por lo mismo, seguidas: el motivo se dice una vez. Solo se juntan los
+ * pánicos y lo que escribe un programa: dos comparaciones que dan lo mismo pueden venir de sitios distintos.
+ */
+export function enOrden(pruebas: readonly PruebaHecha[]): { prueba: PruebaHecha; repetida: boolean }[] {
+	const grupos = new Map<unknown, PruebaHecha[]>();
+	for (const p of pruebas.filter((p) => !pasa(p))) {
+		const igual = p.resultado.tipo === 'Panico' || p.distinto === 'Salida';
+		const motivo = igual ? JSON.stringify([p.explicacion, salidasDe(p)]) : p;
+		grupos.set(motivo, [...(grupos.get(motivo) ?? []), p]);
+	}
+	return [
+		...[...grupos.values()].flatMap((g) => g.map((prueba, i) => ({ prueba, repetida: i > 0 }))),
+		...pruebas.filter(pasa).map((prueba) => ({ prueba, repetida: false }))
+	];
+}
+
 /** «2 de 4 pruebas pasan.» */
 export function resumenDePruebas(informe: Corte, propias: readonly PropiaHecha[], que: string): string {
 	const corte = sinCompilar(informe, que);
@@ -117,6 +134,12 @@ export function resumenDelReto(informe: InformeReto): string {
 	if (corte) return corte;
 	if (informe.superado) return 'Conforme. Doy fe.';
 	if (informe.atraco?.alarma) return `Salta la alarma en el intento ${informe.atraco.alarma.turno}.`;
+	const pruebas = [...informe.pruebas, ...informe.propias];
 	const falla = informe.pruebas.find((p) => !pasa(p));
-	return `${cuantasPasan([...informe.pruebas, ...informe.propias])}${falla ? ` Falla «${falla.nombre}».` : ''}`;
+	if (falla) return `${cuantasPasan(pruebas)} Falla «${falla.nombre}».`;
+	const coladas = informe.chapuzas.filter((c) => !c.descubierta).length;
+	if (coladas === 0 || !pruebas.every(pasa)) return cuantasPasan(pruebas);
+	const todas = informe.chapuzas.length;
+	const cuales = todas === 1 ? 'la chapuza' : `${coladas} de las ${todas} chapuzas`;
+	return `${cuantasPasan(pruebas).slice(0, -1)}, pero se ${coladas === 1 ? 'cuela' : 'cuelan'} ${cuales}.`;
 }

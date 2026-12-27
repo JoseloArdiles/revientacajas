@@ -221,7 +221,7 @@
 		<p>El programa compila, pero no termina nunca.</p>
 	{/if}
 	{#each explicacion.avisos as aviso, i (i)}
-		<NotaAlMargen {aviso} ficha={motor.ficha_de_error(aviso.codigo)} />
+		<NotaAlMargen avisos={[aviso]} ficha={motor.ficha_de_error(aviso.codigo)} />
 	{/each}
 
 	{#if refuerzo?.tipo === 'RefuerzoOfrecido'}

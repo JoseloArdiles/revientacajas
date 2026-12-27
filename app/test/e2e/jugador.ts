@@ -263,12 +263,17 @@ export class Jugador {
  * Una partida con las paradas anteriores ya terminadas, como la guarda «Exportar progreso». La juega el núcleo
  * aquí mismo, sin navegador: así la prueba de una parada no repite las de antes. `haceDias`: cuándo se jugó, para
  * las pruebas en las que importa si las llaves tienen óxido. Sin decirlo, no lo tienen. `sinLaUltima`: queda por
- * abrir la caja del distrito de la parada anterior.
+ * abrir la caja del distrito de la parada anterior. `antesDe`: quedan por abrir esa caja y las que van detrás.
  */
 export function partidaEnLaParada(
 	parada: number,
 	alias: string,
-	{ haceDias, sinLaUltima = false, fases = 0 }: { haceDias?: number; sinLaUltima?: boolean; fases?: number } = {}
+	{
+		haceDias,
+		sinLaUltima = false,
+		antesDe,
+		fases = 0
+	}: { haceDias?: number; sinLaUltima?: boolean; antesDe?: string; fases?: number } = {}
 ): string {
 	initSync({ module: readFileSync(wasm) });
 	const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
@@ -313,7 +318,9 @@ export function partidaEnLaParada(
 	const suyas = vista.cajas
 		.filter((c) => c.parada !== 'banco' && anteriores.some((d) => d.parada === c.parada))
 		.concat(enElBanco);
-	for (const { id: caja, parada: suya } of sinLaUltima ? suyas.slice(0, -1) : suyas) {
+	const hasta = antesDe ? suyas.findIndex((c) => c.id === antesDe) : suyas.length - Number(sinLaUltima);
+	if (hasta < 0) throw new Error(`No hay ninguna caja ${antesDe}`);
+	for (const { id: caja, parada: suya } of suyas.slice(0, hasta)) {
 		vista = hacer({ tipo: 'EmpezarCaja', parada: suya, caja });
 		let posibles = todasLasCombinaciones();
 		for (let i = 0; i < 40; i++) {

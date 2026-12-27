@@ -2,39 +2,14 @@
 // `rustc` del equipo; el atraco, la rúbrica y el final. En el navegador se prueba montado por piezas (`e2e/banco.spec.ts`).
 //
 // Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
-import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { importar_partida } from '../../src/lib/nucleo/generado/nucleo.js';
 import { Jugador, partidaEnLaParada } from '../e2e/jugador.ts';
 import { leerElPlan, sinConsejos } from '../e2e/recorrido.ts';
-import { expect, pedir, test, type App } from './app.ts';
+import { expect, test } from './app.ts';
+import { conPartida, delJefe, saltarEscenas, traeLaParada } from './en-el-taller.ts';
 
-const FASES = new URL('../../../contenido/distritos/banco-central/caja-distrito/', import.meta.url);
-const INDICE = new URL('../../static/contenido/indice.json', import.meta.url);
 /** Con lo que se firma la primera pieza, para reconocerla en las fases de después. */
 const FIRMA = '\n// Esta pieza la ha escrito Rosa.\n';
-
-/** ¿Trae el juego el Banco? Una parada sin terminar de revisar se anuncia, pero va sin archivos. */
-function traeElBanco(): boolean {
-	const { distritos } = JSON.parse(readFileSync(INDICE, 'utf8')) as {
-		distritos: { parada: unknown; archivos?: unknown[] }[];
-	};
-	return distritos.some((d) => d.parada === 'banco' && !!d.archivos?.length);
-}
-
-/** Lo que escribió el Jefe en una fase: el código de cada archivo suyo. */
-function delJefe(fase: number): Map<string, string> {
-	const nombre = readdirSync(FASES).find((n) => n.startsWith(`PF${fase}-`))!;
-	const texto = readFileSync(new URL(nombre, FASES), 'utf8').replaceAll('\r\n', '\n');
-	const suyos = new Map<string, string>();
-	for (const trozo of texto.split('\n[').filter((t) => t.startsWith('[archivo]]'))) {
-		const codigo = /^contenido = '''\n(.*?)^'''$/ms.exec(trozo)?.[1];
-		if (codigo) suyos.set(/^ruta = "(.*)"$/m.exec(trozo)![1]!, codigo);
-	}
-	const programa = /^solucion = '''\n(.*?)^'''$/ms.exec(texto)?.[1];
-	if (programa) suyos.set('src/main.rs', programa);
-	return suyos;
-}
 
 interface Fase {
 	/** El archivo que se escribe. */
@@ -66,36 +41,11 @@ const LAS_SEIS: Fase[] = [
 	}
 ];
 
-/** Abre la app con esa partida ya guardada. */
-async function conPartida({ pagina }: App, partida: string) {
-	await expect(pagina.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible({ timeout: 30_000 });
-	const { partida: texto, resumen } = importar_partida(partida, 5n);
-	await pedir(pagina, 'guardar_partida', { id: resumen.id, partida: texto });
-	await pagina.evaluate(() => location.assign('/'));
-	await expect(pagina.getByRole('link', { name: /^Seguir el golpe/ })).toBeVisible({ timeout: 30_000 });
-}
-
-/** Salta las escenas que haya delante, y dice cuáles eran. */
-async function saltarEscenas(page: Page, hasta: () => Promise<boolean>): Promise<string[]> {
-	const vistas: string[] = [];
-	await expect(async () => {
-		const escena = page.getByRole('dialog');
-		if (await escena.isVisible()) {
-			vistas.push(await escena.getByRole('heading', { level: 1 }).innerText());
-			await page.getByRole('button', { name: 'Saltar la escena' }).click({ timeout: 2_000 });
-			const seguro = page.getByRole('button', { name: 'Saltarla' });
-			if (await seguro.isVisible()) await seguro.click();
-		}
-		expect((await hasta()) && !(await escena.isVisible())).toBe(true);
-	}).toPass({ timeout: 40_000 });
-	return vistas;
-}
-
 async function escribirla(page: Page, n: number) {
 	const { ruta, mal, dice } = LAS_SEIS[n - 1]!;
 	const editor = page.getByRole('textbox', { name: 'Tu código' });
 	await saltarEscenas(page, async () => page.url().endsWith(`/caja/PF${n}/taller`) && (await editor.isVisible()));
-	const bueno = delJefe(n).get(ruta)!;
+	const bueno = delJefe('banco', `PF${n}`).get(ruta)!;
 	const malo = bueno.replace(...mal);
 	expect(malo).not.toBe(bueno);
 
@@ -119,7 +69,7 @@ async function escribirla(page: Page, n: number) {
 	await expect(estado).toHaveText('Conforme. Doy fe.', { timeout: 60_000 });
 }
 
-test.skip(!traeElBanco(), 'El Banco Central todavía no se publica');
+test.skip(!traeLaParada('banco'), 'El Banco Central todavía no se publica');
 
 test('el golpe del siglo se escribe entero en el taller, fase a fase', async ({ app }, info) => {
 	test.skip(info.repeatEachIndex > 0, 'Es larga: con una vez basta');

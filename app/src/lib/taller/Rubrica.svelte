@@ -8,6 +8,7 @@
 	import type { InformeProyecto } from '#lib/taller.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import { minuscula } from '#lib/textos.ts';
+	import Chapuzas from './Chapuzas.svelte';
 	import { CRITERIOS, ESCALONES, loMedido } from './rubrica.ts';
 
 	interface Props {
@@ -88,16 +89,7 @@
 			<details>
 				<summary>Las chapuzas del Palanca, una por una</summary>
 				<p>El Palanca ha estropeado tu cerradura de varias maneras. Tus pruebas tendrían que notarlo.</p>
-				<ul class="detalles">
-					{#each chapuzas as { nombre, descubierta, por }, i (i)}
-						<li>
-							<Texto texto={nombre} />:
-							{#if descubierta}la descubre {#if por}<code translate="no">{por}</code>{:else}tu ensayo{/if}.{:else}<strong
-									>no la descubre ninguna prueba</strong
-								>.{/if}
-						</li>
-					{/each}
-				</ul>
+				<Chapuzas {chapuzas} />
 			</details>
 		{/if}
 	{/if}

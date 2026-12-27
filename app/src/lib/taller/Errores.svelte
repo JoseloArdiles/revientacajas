@@ -13,7 +13,12 @@
 	const A_LA_VEZ = 3;
 	const fallos = $derived(errores(diagnosticos));
 	const fichas = $derived(porArticulo(fallos.slice(0, A_LA_VEZ)));
-	const avisos = $derived(notas(diagnosticos));
+	/** El mismo aviso en varias líneas es una nota, y las líneas de una nota son todas del mismo archivo. */
+	const avisos = $derived.by(() => {
+		const todas = notas(diagnosticos);
+		const archivos = [...new Set(todas.map((d) => d.archivo))];
+		return archivos.flatMap((archivo) => porArticulo(todas.filter((d) => d.archivo === archivo)));
+	});
 </script>
 
 {#if fallos.length > 1}
@@ -31,8 +36,8 @@
 	{#if fallos.length > A_LA_VEZ}
 		<p>Y {fallos.length - A_LA_VEZ} más, que saldrán si siguen ahí al volver a compilar.</p>
 	{/if}
-	{#each avisos as d, i (i)}
-		<NotaAlMargen aviso={comoError(d)} ficha={d.ficha ?? undefined} />
+	{#each avisos as [primero, ...otros], i (i)}
+		<NotaAlMargen avisos={[comoError(primero), ...otros.map(comoError)]} ficha={primero.ficha ?? undefined} />
 	{/each}
 </div>
 
