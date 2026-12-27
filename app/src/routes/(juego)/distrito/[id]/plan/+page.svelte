@@ -45,6 +45,14 @@
 			(c) => c.parada === data.parada && ['AMedias', 'Disponible'].includes(c.acceso)
 		)
 	);
+	/** El plan se puede volver a leer a mitad de la parada, y también con todo hecho. */
+	const loSiguiente = $derived.by(() => {
+		if (!caja) return 'Volver a la parada';
+		const cosa = data.parada === 'banco' ? 'fase' : 'caja';
+		if (caja.acceso === 'AMedias') return `Seguir en la ${cosa}`;
+		const primera = juego.vista?.cajas.find((c) => c.parada === data.parada);
+		return `Empezar la ${primera?.id === caja.id ? 'primera' : 'siguiente'} ${cosa}`;
+	});
 	const adonde = $derived(caja ? rutaDeRueda(caja) : rutaDeParada(data.parada));
 	const orden = $derived(plan?.etapa && `cargo run --example ${plan.etapa}`);
 	const libro = $derived(juego.indice?.libro.filter((s) => plan?.libro.includes(s.id)) ?? []);
@@ -165,10 +173,7 @@
 			</button>
 			<span>Página {cual} de {total}</span>
 			{#if ultima}
-				<a class="boton boton--principal" href={adonde}>
-					{caja?.acceso === 'AMedias' ? 'Seguir en' : 'Empezar'}
-					{data.parada === 'banco' ? 'la primera fase' : caja?.acceso === 'AMedias' ? 'la caja' : 'la primera caja'}
-				</a>
+				<a class="boton boton--principal" href={adonde}>{loSiguiente}</a>
 			{:else}
 				<button class="boton boton--principal" onclick={() => void ir(cual + 1)}>
 					Siguiente<Icono nombre="adelante" />

@@ -18,17 +18,40 @@
 	const id = $derived(page.params.id ?? '');
 	const semilla = $derived(BigInt(page.url.searchParams.get('semilla') ?? 1));
 
+	interface Distrito {
+		parada: number | 'banco';
+		archivos?: { ruta: string }[];
+	}
+	let distritos: Distrito[] = [];
+
+	/** Los textos de esas paradas. En el Archivo, los retos que pregunta el plan van en los archivos de las dos salas. */
+	async function leer(cuales: Distrito[]) {
+		const rutas = cuales.flatMap((d) => d.archivos ?? []).map((a) => a.ruta);
+		const textos = await Promise.all(rutas.map(descargarContenido));
+		const suyos = textos.flatMap((t) => (JSON.parse(t) as { retos: { id: string }[] }).retos.map((r) => r.id));
+		return { rutas, suyos: [...new Set(suyos)] };
+	}
+
+	/** La lista entera pesa 3 MB: se lee al ir a elegir otro. */
+	let enteros = false;
+	async function todos() {
+		if (enteros) return;
+		enteros = true;
+		retos = (await leer(distritos)).suyos;
+	}
+
 	onMount(async () => {
 		try {
 			const indice = await descargarContenido('indice.json');
-			const { distritos } = JSON.parse(indice) as { distritos: { archivos?: { ruta: string }[] }[] };
+			distritos = (JSON.parse(indice) as { distritos: Distrito[] }).distritos;
 			const cargado = await cargarMotor(indice);
-			const rutas = distritos.flatMap((d) => d.archivos ?? []).map((a) => a.ruta);
-			const textos = await Promise.all(rutas.map(descargarContenido));
-			// En el Archivo, los que pregunta el plan van en los archivos de las dos salas.
-			retos = [
-				...new Set(textos.flatMap((t) => (JSON.parse(t) as { retos: { id: string }[] }).retos.map((r) => r.id)))
-			];
+			// `PF3.2` es del Banco Central. Los `R06` y los `R07` son de las dos salas del Archivo, la parada 6: desde ahí, el
+			// número va uno por delante de la parada.
+			const numero = Number(/\d+/.exec(id)?.[0]);
+			const parada = id.startsWith('PF') ? 'banco' : numero > 6 ? numero - 1 : numero;
+			let { rutas, suyos } = await leer(distritos.filter((d) => d.parada === parada));
+			if (!suyos.includes(id)) ({ rutas, suyos } = await leer(distritos));
+			retos = suyos;
 			for (const ruta of rutas) await cargarDistrito(cargado.motor, ruta);
 			juego.indice = await leerIndice();
 			motor = cargado.motor;
@@ -43,7 +66,12 @@
 <Barra titulo="Reto {id}" detalle="Banco de pruebas">
 	<label>
 		Reto
-		<select class="campo" value={id} onchange={(e) => (location.href = `/dev/reto/${e.currentTarget.value}`)}>
+		<select
+			class="campo"
+			value={id}
+			onfocus={() => void todos()}
+			onchange={(e) => (location.href = `/dev/reto/${e.currentTarget.value}`)}
+		>
 			{#each retos as uno (uno)}<option>{uno}</option>{/each}
 		</select>
 	</label>
