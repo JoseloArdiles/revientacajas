@@ -4,8 +4,9 @@
 //! - `coleccion.<huella>.json`: las insignias, los cosméticos y el glosario. Se descarga después: para
 //!   jugar no hace falta.
 //! - `distritos/<distrito>.<huella>.json`: su plan del Jefe, sus escenas, sus retos, los malentendidos
-//!   que citan, los guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas. La
-//!   huella cambia con el contenido, así que el navegador nunca usa una copia vieja.
+//!   que citan, los guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas, y lo
+//!   que solo usa la caja blindada va en su propio archivo, que se descarga al abrirla. La huella cambia con
+//!   el contenido, así que el navegador nunca usa una copia vieja.
 //!
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
 //! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
@@ -17,14 +18,14 @@ use std::path::Path;
 use memoria::{Guion, Laminas, Minijuego};
 use nucleo::contenido::{
     ArchivoDistrito, ArchivoIndice, Concepto, CuandoEscena, Cuerpo, Distrito, Escena, Indice,
-    Malentendido, Ranura, Reto, SeccionLibro, VERSION_CONTENIDO,
+    LA_BLINDADA, Malentendido, Ranura, Reto, SeccionLibro, VERSION_CONTENIDO,
 };
 use nucleo::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada, RetoId};
 use serde::Serialize;
 
 use super::Problemas;
 use super::compilar::{self, nivel};
-use super::distrito::{Aspecto, Sala, parada_de, salas};
+use super::distrito::{Aspecto, ClaseFuente, DistritoFuente, Sala, parada_de, salas};
 use super::escena::EscenaLeida;
 use super::escribano;
 use super::fuente::Estado;
@@ -112,11 +113,11 @@ pub fn generar(
         let f = &distrito.fuente;
         let publicado = perfil.trae_distrito(distrito);
         let mut archivos = Vec::new();
-        for sala in salas(f).into_iter().filter(|_| publicado) {
-            let suyos = retos_de(distrito, sala, perfil);
+        for parte in partes(f).into_iter().filter(|_| publicado) {
+            let suyos = retos_de(distrito, parte, perfil);
             let mut retos = Vec::new();
             // En el Archivo Municipal, con la primera sala.
-            let plan = distrito.plan.as_ref().filter(|_| es_la_entrada(sala));
+            let plan = distrito.plan.as_ref().filter(|_| parte.es_la_entrada());
             let mut codigos = plan.map(PlanLeido::codigos).unwrap_or_default();
             for &reto in &suyos {
                 let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
@@ -127,20 +128,20 @@ pub fn generar(
             let archivo = ArchivoDistrito {
                 version: VERSION_CONTENIDO,
                 distrito: f.id.clone(),
-                sala: sala.map(|s| s.nombre().to_string()),
+                sala: parte.nombre().map(str::to_string),
                 retos,
                 malentendidos: malentendidos(contenido, &suyos),
                 escribano: escribano::fichas(&contenido.escribano, &codigos),
                 plan: plan.map(|p| plan::compilar(p, f.etapa_relacionada.clone())),
-                escenas: escenas(distrito, sala),
+                escenas: escenas(distrito, parte),
                 laminas: Laminas {
-                    guiones: guiones(contenido, distrito, sala, &suyos, plan),
-                    minijuegos: minijuegos(distrito, sala),
+                    guiones: guiones(contenido, distrito, parte, &suyos, plan),
+                    minijuegos: minijuegos(distrito, parte),
                 },
             };
-            let nombre = match sala {
+            let nombre = match parte.nombre() {
                 None => f.id.clone(),
-                Some(sala) => format!("{}-{}", f.id, sala.nombre()),
+                Some(parte) => format!("{}-{parte}", f.id),
             };
             let json = a_json(&archivo)?;
             let archivo = ArchivoJson {
@@ -149,7 +150,7 @@ pub fn generar(
                 brotli: json.1,
             };
             if archivo.brotli > MAXIMO_DISTRITO {
-                let consejo = if f.parada == Parada::Numero(6) && sala.is_none() {
+                let consejo = if f.parada == Parada::Numero(6) && !f.con_salas() {
                     "pártelo por salas"
                 } else {
                     "quita retos o acorta sus textos"
@@ -165,7 +166,7 @@ pub fn generar(
             }
             archivos.push(ArchivoIndice {
                 ruta: archivo.ruta.clone(),
-                sala: sala.map(|s| s.nombre().to_string()),
+                sala: parte.nombre().map(str::to_string),
             });
             de_distritos.push(archivo);
         }
@@ -310,6 +311,36 @@ fn pesa_de_mas(nombre: &str, brotli: u64, maximo: u64) -> String {
 // Qué va en cada archivo
 // ---------------------------------------------------------------------------------------------
 
+/// Cada uno de los archivos en los que se parte un distrito.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Parte {
+    /// Todo el distrito o, en el Archivo Municipal, una de sus salas.
+    Sala(Option<Sala>),
+    /// Lo que solo usa la caja blindada.
+    Blindada,
+}
+
+impl Parte {
+    /// Como lo busca el núcleo en el índice.
+    fn nombre(self) -> Option<&'static str> {
+        match self {
+            Parte::Sala(sala) => sala.map(Sala::nombre),
+            Parte::Blindada => Some(LA_BLINDADA),
+        }
+    }
+
+    /// ¿Es lo primero que se descarga del distrito?
+    fn es_la_entrada(self) -> bool {
+        matches!(self, Parte::Sala(None | Some(Sala::P06a)))
+    }
+}
+
+fn partes(f: &DistritoFuente) -> Vec<Parte> {
+    let blindada = f.cajas.iter().any(|c| c.clase == ClaseFuente::Blindada);
+    let salas = salas(f).into_iter().map(Parte::Sala);
+    salas.chain(blindada.then_some(Parte::Blindada)).collect()
+}
+
 /// La sala de un reto del Archivo Municipal: la de la caja que lo usa o, si no lo usa ninguna, la de
 /// su capítulo (el 6 en la primera y el 7 en la segunda).
 pub(super) fn sala_de(distrito: &leer::Distrito, id: &str) -> Sala {
@@ -360,22 +391,30 @@ fn pasos_de<'a>(distrito: &'a leer::Distrito, montaje: &str) -> &'a [String] {
 }
 
 /// Los retos de un archivo: los de esa sala y, con la primera del Archivo Municipal, también los que pregunta el
-/// plan, que habla de las dos. Esos van en los dos archivos: así ninguno necesita al otro.
-fn retos_de(distrito: &leer::Distrito, sala: Option<Sala>, perfil: Perfil) -> Vec<&RetoLeido> {
-    let plan = distrito.plan.as_ref().filter(|_| es_la_entrada(sala));
-    let del_plan: BTreeSet<&str> = plan
-        .iter()
-        .flat_map(|p| p.preguntas().map(|(_, id)| id))
-        .collect();
-    distrito
-        .retos
-        .iter()
-        .filter(|r| perfil.trae_reto(r))
-        .filter(|r| {
-            let id = r.fuente.id.as_str();
-            sala.is_none_or(|s| s == sala_de(distrito, id)) || del_plan.contains(id)
-        })
-        .collect()
+/// plan, que habla de las dos. Esos van en los dos archivos: así ninguno necesita al otro. Lo mismo con un reto de
+/// la caja blindada que también use otra caja o el plan.
+fn retos_de(distrito: &leer::Distrito, parte: Parte, perfil: Perfil) -> Vec<&RetoLeido> {
+    let preguntas = || distrito.plan.iter().flat_map(|p| p.preguntas());
+    let del_plan: BTreeSet<&str> = preguntas().map(|(_, id)| id).collect();
+    let en_cajas = |clase: ClaseFuente| -> BTreeSet<&str> {
+        let cajas = distrito.fuente.cajas.iter().filter(|c| c.clase == clase);
+        let ranuras = cajas.flat_map(|c| &c.ranuras);
+        ranuras
+            .flat_map(|r| r.variantes.iter().map(String::as_str))
+            .collect()
+    };
+    let de_la_blindada = en_cajas(ClaseFuente::Blindada);
+    let de_las_demas = en_cajas(ClaseFuente::Obligatoria);
+    let suyo = |id: &str| match parte {
+        Parte::Blindada => de_la_blindada.contains(id),
+        Parte::Sala(_) if parte.es_la_entrada() && del_plan.contains(id) => true,
+        Parte::Sala(sala) => {
+            (!de_la_blindada.contains(id) || de_las_demas.contains(id))
+                && sala.is_none_or(|s| s == sala_de(distrito, id))
+        }
+    };
+    let salen = distrito.retos.iter().filter(|r| perfil.trae_reto(r));
+    salen.filter(|r| suyo(&r.fuente.id)).collect()
 }
 
 /// Los retos de un distrito con la etiqueta de las rarezas.
@@ -416,7 +455,7 @@ fn malentendidos(contenido: &Contenido, retos: &[&RetoLeido]) -> Vec<Malentendid
 fn guiones(
     contenido: &Contenido,
     distrito: &leer::Distrito,
-    sala: Option<Sala>,
+    parte: Parte,
     retos: &[&RetoLeido],
     plan: Option<&PlanLeido>,
 ) -> Vec<Guion> {
@@ -431,9 +470,13 @@ fn guiones(
         })
         .chain(plan.iter().flat_map(|p| p.guiones()))
         .collect();
-    let propio = |id: &str| {
-        distrito.guiones.iter().any(|g| g.lamina.id == id)
-            && sala.is_none_or(|s| s == sala_del_capitulo(id))
+    // Los que no pide nadie van con el distrito, y no con la caja blindada.
+    let propio = |id: &str| match parte {
+        Parte::Blindada => false,
+        Parte::Sala(sala) => {
+            distrito.guiones.iter().any(|g| g.lamina.id == id)
+                && sala.is_none_or(|s| s == sala_del_capitulo(id))
+        }
     };
     contenido
         .guiones()
@@ -443,13 +486,14 @@ fn guiones(
         .collect()
 }
 
-/// Las escenas de un distrito, o las de una de sus salas.
-fn escenas(distrito: &leer::Distrito, sala: Option<Sala>) -> Vec<Escena> {
+/// Las escenas de un distrito, o las de una de sus salas. Con la caja blindada no viaja ninguna.
+fn escenas(distrito: &leer::Distrito, parte: Parte) -> Vec<Escena> {
+    let suya = |e: &&EscenaLeida| match parte {
+        Parte::Blindada => false,
+        Parte::Sala(sala) => sala.is_none_or(|s| s == sala_de_la_escena(distrito, &e.cuando)),
+    };
     let suyas = distrito.escenas.iter();
-    suyas
-        .filter(|e| sala.is_none_or(|s| s == sala_de_la_escena(distrito, &e.cuando)))
-        .map(EscenaLeida::compilar)
-        .collect()
+    suyas.filter(suya).map(EscenaLeida::compilar).collect()
 }
 
 /// En el Archivo Municipal, cada escena va con la sala en la que pasa: cuando le toca salir, esa ya se ha
@@ -468,14 +512,9 @@ pub(super) fn sala_de_la_escena(distrito: &leer::Distrito, cuando: &CuandoEscena
     }
 }
 
-/// ¿Es lo primero que se descarga del distrito?
-fn es_la_entrada(sala: Option<Sala>) -> bool {
-    sala.is_none_or(|s| s == Sala::P06a)
-}
-
 /// Los minijuegos van con la entrada del distrito: en el Archivo, con la primera sala.
-fn minijuegos(distrito: &leer::Distrito, sala: Option<Sala>) -> Vec<Minijuego> {
-    let suyos = distrito.minijuegos.iter().filter(|_| es_la_entrada(sala));
+fn minijuegos(distrito: &leer::Distrito, parte: Parte) -> Vec<Minijuego> {
+    let suyos = distrito.minijuegos.iter().filter(|_| parte.es_la_entrada());
     suyos.map(|m| m.lamina.clone()).collect()
 }
 

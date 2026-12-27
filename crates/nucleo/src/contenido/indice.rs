@@ -84,11 +84,15 @@ json::campos! { Distrito { id, parada, nombre, publicado, pestillo, insignia; tr
 pub struct ArchivoIndice {
     /// Desde la carpeta del índice: `"distritos/05-el-puerto.3f9a1c.json"`.
     pub ruta: String,
-    /// La sala, si el distrito se reparte en varios: `"p06a"`.
+    /// Qué trae, si el distrito se reparte en varios: una sala (`"p06a"`) o [`LA_BLINDADA`].
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sala: Option<String>,
 }
 json::campos! { ArchivoIndice { ruta, sala } }
+
+/// El archivo con los retos de la caja blindada. Va aparte porque es opcional: solo se descarga si se
+/// abre, y así el del distrito cabe en lo suyo.
+pub const LA_BLINDADA: &str = "blindada";
 
 /// Una parada de la Línea 1 o el Banco Central.
 ///
@@ -214,6 +218,16 @@ pub struct Caja {
 }
 json::campos! { Caja { id, parada, sala, nombre, clase, montaje, reto; ranuras, intercaladas } }
 
+impl Caja {
+    /// En cuál de los archivos de su distrito están sus retos.
+    pub fn archivo(&self) -> Option<&str> {
+        match self.clase {
+            ClaseCaja::CajaBlindada => Some(LA_BLINDADA),
+            _ => self.sala.as_deref(),
+        }
+    }
+}
+
 fn es_cero(numero: &u8) -> bool {
     *numero == 0
 }
@@ -271,7 +285,7 @@ pub struct Malentendido {
 }
 json::campos! { Malentendido { id, concepto, cuaderno; contraste } }
 
-/// Uno de los archivos de `distritos/`: los retos de un distrito, o de una de sus salas.
+/// Uno de los archivos de `distritos/`: los retos de un distrito, de una de sus salas o de su caja blindada.
 ///
 /// `L` es lo de las láminas: los guiones y los minijuegos. Va como parámetro porque viven en otro
 /// *crate*, `memoria`: `xtask` los escribe, `laminas-web` los lee y el núcleo solo los deja pasar.

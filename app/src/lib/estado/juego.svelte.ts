@@ -91,10 +91,14 @@ class Juego {
 	/**
 	 * Descarga el distrito de una parada, si no está: hace falta para sus escenas, su plan y sus cajas. Las que
 	 * no están en esta versión no tienen nada que cargar.
+	 *
+	 * Los retos de la caja blindada van aparte y los pide ella al empezar. Con `todo` también se traen: el Cuaderno
+	 * y el expediente cuentan lo que se ha visto en ella.
 	 */
-	async cargarParada(parada: Parada): Promise<void> {
+	async cargarParada(parada: Parada, { todo = false } = {}): Promise<void> {
 		// La taquilla no tiene retos y no pide nada: se pregunta por todas sus cajas.
-		const cajas = this.vista?.cajas.filter((c) => c.parada === parada) ?? [];
+		const cajas =
+			this.vista?.cajas.filter((c) => c.parada === parada && (todo || c.clase !== 'CajaBlindada')) ?? [];
 		const rutas = new Set(cajas.flatMap((c) => this.motor.por_cargar(c.id) ?? []));
 		if (rutas.size === 0) return;
 		for (const ruta of rutas) await cargarDistrito(this.motor, ruta);

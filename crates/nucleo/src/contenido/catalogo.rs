@@ -112,13 +112,13 @@ impl Catalogo {
             .archivos
             .iter()
             .find(|a| a.sala == archivo.sala)
-            .ok_or_else(|| format!("el índice no espera esa sala de {}", distrito.id))?
+            .ok_or_else(|| format!("el índice no espera ese archivo de {}", distrito.id))?
             .ruta;
 
         let es_nuevo = !self.cargados.contains(ruta);
         // El plan del Archivo Municipal pregunta también lo de la segunda sala, y cada archivo se basta solo: esos
-        // retos van en los dos, iguales.
-        let con_su_otra_sala = distrito
+        // retos van en los dos, iguales. Igual con lo que la caja blindada comparte con las demás.
+        let con_otro_archivo = distrito
             .archivos
             .iter()
             .any(|a| self.cargados.contains(&a.ruta));
@@ -129,7 +129,7 @@ impl Catalogo {
                 && self
                     .retos
                     .get(id)
-                    .is_some_and(|otro| !con_su_otra_sala || otro != reto);
+                    .is_some_and(|otro| !con_otro_archivo || otro != reto);
             if !ids.insert(id) || ya_estaba {
                 return Err(format!("el reto {} está repetido", id.0));
             }
@@ -168,7 +168,8 @@ impl Catalogo {
             }
         }
         // Lo que usan sus cajas tiene que venir aquí: si no, una rueda se quedaría sin pregunta.
-        let suyas = |c: &&Caja| c.parada == distrito.parada && c.sala == archivo.sala;
+        let suyas =
+            |c: &&Caja| c.parada == distrito.parada && c.archivo() == archivo.sala.as_deref();
         for caja in self.indice.cajas.iter().filter(suyas) {
             let de_ranuras = caja.ranuras.iter().flat_map(|r| &r.variantes);
             if let Some(falta) = de_ranuras
@@ -192,7 +193,8 @@ impl Catalogo {
             return None;
         }
         let distrito = self.distrito(caja.parada)?;
-        let archivo = distrito.archivos.iter().find(|a| a.sala == caja.sala)?;
+        let mut archivos = distrito.archivos.iter();
+        let archivo = archivos.find(|a| a.sala.as_deref() == caja.archivo())?;
         (!self.cargados.contains(&archivo.ruta)).then_some(&archivo.ruta)
     }
 
@@ -807,7 +809,7 @@ mod pruebas {
             ),
             (
                 queja(|_, a| a.sala = Some("p06a".into())),
-                "no espera esa sala",
+                "no espera ese archivo",
             ),
             (queja(|_, a| drop(a.retos.pop())), "que no existe"),
             (

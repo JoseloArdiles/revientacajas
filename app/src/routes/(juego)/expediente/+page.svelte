@@ -49,7 +49,7 @@
 	onMount(async () => {
 		for (const p of juego.vista?.paradas ?? []) {
 			if (['abierta', 'terminada', 'convalidada'].includes(p.estado)) {
-				await juego.cargarParada(p.parada).catch(console.error);
+				await juego.cargarParada(p.parada, { todo: true }).catch(console.error);
 			}
 		}
 	});

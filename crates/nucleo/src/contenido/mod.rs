@@ -26,7 +26,9 @@ pub use coleccion::{CategoriaCosmetico, CategoriaLogro, Coleccionables, Condicio
 pub use coleccion::{CosmeticoId, Logro, LogroId, Medida, Metal, Termino};
 pub use escena::{BloqueEscena, CuandoEscena, Escena, Expresion, RespuestaEscena, Tono};
 pub use escribano::{ArregloFicha, ClaseParte, FichaError, ParteFicha, Valoracion};
-pub use indice::{ArchivoDistrito, ArchivoIndice, Distrito, Indice, Parada, VERSION_CONTENIDO};
+pub use indice::{
+    ArchivoDistrito, ArchivoIndice, Distrito, Indice, LA_BLINDADA, Parada, VERSION_CONTENIDO,
+};
 pub use indice::{
     Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, Renombres, SeccionLibro,
 };

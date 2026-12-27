@@ -11,8 +11,8 @@ const DOS: Parada = Parada::Numero(2);
 const SEIS: Parada = Parada::Numero(6);
 
 /// La parada 2 (una caja y la del distrito) y, detrás, la 6 con dos salas: en la primera, una caja,
-/// una blindada y la de sala; en la segunda, una caja y la del distrito.
-fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 3]) {
+/// una blindada y la de sala; en la segunda, una caja y la del distrito. La blindada tiene su archivo.
+fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 4]) {
     let mut fabrica = Fabrica::default();
     let mut caja = |id: &str, clase, parada, sala: Option<&str>| {
         let caja = fabrica.caja(id, clase, 1, 1);
@@ -29,18 +29,21 @@ fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 3]) {
     caja("J07", Distrito, SEIS, Some("p06b"));
 
     let mut archivo_municipal = distrito("06-archivo", SEIS, &[DOS]);
-    archivo_municipal.archivos = ["p06a", "p06b"]
+    archivo_municipal.archivos = ["p06a", "p06b", LA_BLINDADA]
         .map(|sala| ArchivoIndice {
             ruta: sala.into(),
             sala: Some(sala.into()),
         })
         .to_vec();
     let distritos = vec![distrito("02-metro", DOS, &[]), archivo_municipal];
-    let mut retos = fabrica.retos.into_iter();
+    let mut retos = fabrica.retos;
+    let de_la_blindada = retos.remove(3);
+    let mut retos = retos.into_iter();
     let archivos = [
         archivo("02-metro", None, retos.by_ref().take(2).collect()),
-        archivo("06-archivo", Some("p06a"), retos.by_ref().take(3).collect()),
+        archivo("06-archivo", Some("p06a"), retos.by_ref().take(2).collect()),
         archivo("06-archivo", Some("p06b"), retos.collect()),
+        archivo("06-archivo", Some(LA_BLINDADA), vec![de_la_blindada]),
     ];
     (solo_indice(distritos, fabrica.cajas), archivos)
 }
@@ -116,6 +119,32 @@ fn una_parada_se_abre_al_terminar_la_anterior_y_la_blindada_no_cierra_el_paso() 
     // La partida guardada recuerda las dos paradas.
     let cargada = Partida::cargar(&partida.exportar(), &catalogo).unwrap();
     assert_eq!(cargada.partida, partida);
+}
+
+/// La caja blindada es opcional: sus retos solo se descargan para abrirla.
+#[test]
+fn la_blindada_se_descarga_aparte() {
+    let (mut catalogo, [metro, primera, segunda, blindada]) = dos_paradas();
+    for archivo in [metro, primera, segunda] {
+        catalogo.cargar(archivo).unwrap();
+    }
+    let mut partida = Partida::nueva(1);
+    for caja in ["a", "J02", "b"] {
+        abrir(&mut partida, &catalogo, caja);
+    }
+    let empezar = Accion::EmpezarCaja {
+        parada: SEIS,
+        caja: CajaId("extra".into()),
+    };
+    let falta = ErrorNucleo::SinCargar {
+        archivo: LA_BLINDADA.into(),
+    };
+    let error = partida.despachar(&catalogo, empezar, 600).unwrap_err();
+    assert_eq!(error, falta);
+    // Lo demás de la parada se juega sin ella.
+    abrir(&mut partida, &catalogo, "J06");
+    catalogo.cargar(blindada).unwrap();
+    abrir(&mut partida, &catalogo, "extra");
 }
 
 #[test]
