@@ -18,7 +18,7 @@ Una cerradura compara su secreto con cada intento, y contesta con una marca por 
 - `~`: está, pero en otro.
 - `.`: no está.
 
-Con el secreto `409`, el intento `491` da `#~.`.
+Con el secreto `409`, el intento `491` da `#~.`, una marca por cifra.
 
 :::dialogo jefe
 # lint: permitir codex-archivo
@@ -203,7 +203,7 @@ fn main() {
 
 - **La cerradura, las pistas, la entrada y la caja** salen de otras paradas: un `enum`, una función, un `Result` y un `struct`.
 - **El chivato** es un programa aparte, con todo lo de este plan.
-- **La última** es la cerradura entera. Le llega `409 491`, y contesta `#~.`.
+- **La última** es la cerradura entera. Le llega la línea `409 491`, contesta `#~.` y espera otra.
 
 :::regla
 `main` decide. Las funciones trabajan y contestan.

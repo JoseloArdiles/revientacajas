@@ -6,7 +6,7 @@ titulo = "Del texto a las pistas"
 nivel = "N2"
 conceptos = ["C12.4", "C12.6", "C16.8"]
 estado = "borrador"
-enunciado = "Llega `409 491` y tiene que salir `#~.`. Se parte la línea, se lee el secreto, se prueba el intento en una caja recién hecha y se juntan los signos. Monta `responder`. Sobran dos líneas:"
+enunciado = "Llega `409 491` y tiene que salir `#~.`, tres signos. Se parte la línea, se lee el secreto, se prueba el intento en una caja recién hecha y se juntan los signos. Monta `responder`. Sobran dos líneas:"
 codigo = '''
 use std::io;
 
