@@ -1,4 +1,4 @@
-// Qué sala del Archivo Municipal se enseña: su distrito todavía no tiene cajas, así que las de aquí son de mentira.
+// Qué sala se enseña en el Archivo Municipal y en el Banco Central. Las cajas de aquí son de mentira.
 import { expect, test } from '@playwright/test';
 import { salaQueToca } from '../../src/lib/escena/salas.ts';
 
@@ -20,6 +20,7 @@ const DEL_ARCHIVO = [
 const conAbiertas = (abiertas: number, siguiente: Acceso = 'Disponible'): Cajas =>
 	DEL_ARCHIVO.map(([id, sala], i) => ({
 		id,
+		parada: 6,
 		sala,
 		acceso: i < abiertas ? 'Abierta' : i === abiertas ? siguiente : 'Bloqueada'
 	}));
@@ -51,10 +52,51 @@ test('se llega por la primera sala y se termina en la última', () => {
 
 test('las demás paradas no tienen salas', () => {
 	const cajas: Cajas = [
-		{ id: 'hucha', sala: null, acceso: 'Abierta' },
-		{ id: 'J05', sala: null, acceso: 'Disponible' }
+		{ id: 'hucha', parada: 5, sala: null, acceso: 'Abierta' },
+		{ id: 'J05', parada: 5, sala: null, acceso: 'Disponible' }
 	];
 	expect(salaQueToca(cajas)).toBeUndefined();
 	expect(salaQueToca(cajas, { tipo: 'AlTerminar' })).toBeUndefined();
 	expect(salaQueToca([], { tipo: 'AlLlegar' })).toBeUndefined();
+});
+
+/** Las seis fases del Banco con `abiertas` ya abiertas. La quinta es la que abre la cámara. */
+const fases = (abiertas: number, siguiente: Acceso = 'Disponible'): Cajas =>
+	['PF1', 'PF2', 'PF3', 'PF4', 'PF5', 'PF6'].map((id, i) => ({
+		id,
+		parada: 'banco',
+		sala: null,
+		acceso: i < abiertas ? 'Abierta' : i === abiertas ? siguiente : 'Bloqueada'
+	}));
+
+test('en el Banco se entra en la cámara con la penúltima caja, y con todas se llega al final', () => {
+	for (const abiertas of [0, 1, 3, 4]) expect(salaQueToca(fases(abiertas))).toBe('vestibulo');
+	expect(salaQueToca(fases(4, 'AMedias'))).toBe('vestibulo');
+	expect(salaQueToca(fases(5))).toBe('camara');
+	expect(salaQueToca(fases(5, 'AMedias'))).toBe('camara');
+	expect(salaQueToca(fases(6))).toBe('epilogo');
+});
+
+test('en el Banco, una escena pasa donde le toca, se vaya por donde se vaya', () => {
+	// Con todo abierto, las que se vuelven a ver siguen pasando en su sitio.
+	for (const cajas of [fases(5), fases(6)]) {
+		expect(salaQueToca(cajas, { tipo: 'AlLlegar' })).toBe('vestibulo');
+		expect(salaQueToca(cajas, { tipo: 'Tras', caja: 'PF4' })).toBe('vestibulo');
+		expect(salaQueToca(cajas, { tipo: 'AntesDe', caja: 'PF5' })).toBe('vestibulo');
+		expect(salaQueToca(cajas, { tipo: 'Tras', caja: 'PF5' })).toBe('camara');
+		expect(salaQueToca(cajas, { tipo: 'Giro' })).toBe('camara');
+		expect(salaQueToca(cajas, { tipo: 'AntesDe', caja: 'PF6' })).toBe('camara');
+		expect(salaQueToca(cajas, { tipo: 'Tras', caja: 'PF6' })).toBe('camara');
+		expect(salaQueToca(cajas, { tipo: 'AlTerminar' })).toBe('camara');
+		expect(salaQueToca(cajas, { tipo: 'Epilogo' })).toBe('epilogo');
+		expect(salaQueToca(cajas, { tipo: 'Secreta', tras: 'PF2' })).toBe('vestibulo');
+		expect(salaQueToca(cajas, { tipo: 'Secreta', tras: 'PF5' })).toBe('camara');
+	}
+	expect(salaQueToca(fases(2), { tipo: 'Secreta' })).toBe('vestibulo');
+});
+
+test('mientras el Banco no tenga cajas, solo tienen sala las dos escenas que son suyas', () => {
+	expect(salaQueToca([])).toBeUndefined();
+	expect(salaQueToca([], { tipo: 'Giro' })).toBe('camara');
+	expect(salaQueToca([], { tipo: 'Epilogo' })).toBe('epilogo');
 });

@@ -1,14 +1,17 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F15), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
-	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
-	// el suyo enseñan la ciudad.
+	// El sitio donde pasa una escena (F00 a F15 y los tres del Banco), dibujado como un decorado: el cielo, lo de lejos, lo de
+	// en medio y lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales.
 	//
 	// Es un adorno: nada de lo que hay que saber está solo aquí.
+	import '#lib/caja/materiales.css';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 
 	interface Propiedades {
 		parada: Parada;
-		/** En el Archivo Municipal, la sala: con `p06b`, la de recortes; si no, la de las ventanillas. */
+		/**
+		 * En el Archivo Municipal, la sala: con `p06b`, la de recortes; si no, la de las ventanillas. En el Banco Central, `camara` o
+		 * `epilogo`; si no, el vestíbulo.
+		 */
 		sala?: string;
 		/** En una franja se ve el centro del decorado; si no, se recorta por arriba y el suelo queda siempre a la vista. */
 		franja?: boolean;
@@ -155,6 +158,12 @@
 		const [a, b] = [largo / 2, largo / 5];
 		return `M${x - a} ${y}Q${x - a * 0.3} ${y - b * 1.7} ${x + a * 0.5} ${y - b * 0.2}L${x + a} ${y - b}V${y + b}L${x + a * 0.5} ${y + b * 0.2}Q${x - a * 0.3} ${y + b * 1.7} ${x - a} ${y}Z`;
 	};
+	/** Una junta de la pared de la cámara, que es redonda: lo que está a `alto` por encima de los ojos (y = 270) se comba al dar la vuelta. */
+	const comba = (alto: number, delante = '', detras = '') =>
+		`M${delante}0 ${(270 - alto * 1.35).toFixed(1)}Q600 ${(270 - alto * 0.65).toFixed(1)} 1200 ${(270 - alto * 1.35).toFixed(1)}${detras}`;
+	/** Un candado, con la esquina de abajo a la izquierda en (x, y): el cuerpo y, aparte, el arco. */
+	const candado = (x: number, y: number) => `M${x} ${y}v-26h34v26z`;
+	const arcoDeCandado = (x: number, y: number) => `M${x + 8} ${y - 26}v-7a9 9 0 0 1 18 0v7`;
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -482,6 +491,20 @@
 	<path class="vetas" d="M0 262C16 270 18 292 36 300M58 392C82 396 96 410 130 414M200 420C224 402 250 408 280 390M306 236C296 252 316 270 306 296" />
 {/snippet}
 
+<!-- Una columna de mármol, del capitel a la basa. -->
+{#snippet columna(x: number)}
+	<path class="marmol pulido" d="M{x - 22} 60H{x + 22}V424H{x - 22}ZM{x - 32} 40H{x + 32}L{x + 24} 62H{x - 24}ZM{x - 30} 424H{x + 30}V446H{x - 30}Z" />
+	<path class="estrias" d="M{x - 12} 66V418M{x} 66V418M{x + 12} 66V418M{x - 24} 62H{x + 24}M{x - 30} 432H{x + 30}" />
+{/snippet}
+
+<!-- Tres postes de latón con su cordón, para la cola: el de en medio, en `x`. -->
+{#snippet postes(x: number, separados: number)}
+	<path class="cordon" d="M{x - separados} 400Q{x - separados / 2} 452 {x} 400 {x + separados / 2} 452 {x + separados} 400" />
+	{#each [x - separados, x, x + separados] as p (p)}
+		<path class="oro" d="M{p - 3} 398H{p + 3}V462H{p - 3}ZM{p - 7} 396A7 7 0 1 1 {p + 7} 396ZM{p - 18} 468C{p - 18} 460 {p + 18} 460 {p + 18} 468Z" />
+	{/each}
+{/snippet}
+
 <!-- Una ventanilla del Ayuntamiento, con lo que atiende puesto en su letrero: 112 de ancho, desde x = 0. -->
 {#snippet taquilla(que: string, abierta: boolean)}
 	<path class="marmol pulido" d="M-10 250H122V352H-10Z" />
@@ -614,7 +637,96 @@
 	<path class="clavos" d="M5-5h0M{ancho - 5}-5h0M5-{alto - 5}h0M{ancho - 5}-{alto - 5}h0" />
 {/snippet}
 
+<!-- Dos ventanillas del Banco, las de la izquierda, detrás de su reja de latón, y el mostrador de mármol. -->
+{#snippet cajeros(rotulos: string[])}
+	<path class="marmol" d="M0 366H336V440H0Z" />
+	<path class="marmol hondo" d="M0 366H336V372H0ZM0 432H336V440H0ZM30 382h136v42h-136zM188 382h136v42h-136z" />
+	<path class="vetas" d="M52 412C74 396 92 408 118 390M206 394C232 400 252 414 296 402M4 190C16 206 10 226 24 244M330 150C318 176 334 190 326 220" />
+	{#each [42, 200] as x, i (x)}
+		{@const arco = `M${x} 352V256A56 42 0 0 1 ${x + 112} 256V352Z`}
+		<path class="marmol pulido" d="M{x - 14} 352V256A70 56 0 0 1 {x + 126} 256V352Z" />
+		<path class="tras-la-reja" d={arco} />
+		<path class="estantes" d="M{x} 294h112v7h-112zM{x + 10} 268h9v26h-9zM{x + 21} 272h11v22h-11zM{x + 34} 266h8v28h-8zM{x + 72} 270h10v24h-10zM{x + 84} 265h12v29h-12z" />
+		<path
+			class="filete reja"
+			d={serie(7).map((n) => `M${x + 14 + n * 14} ${(256 - 42 * Math.sqrt(1 - ((n - 3) / 4) ** 2)).toFixed(0)}V${[2, 3, 4].includes(n) ? 318 : 352}`).join('')}
+		/>
+		<path class="hueco" d="M{x + 30} 352V330A26 14 0 0 1 {x + 82} 330V352Z" />
+		<path class="ventanilla" d="M{x + 30} 352V330A26 14 0 0 1 {x + 82} 330V352M{x} 256H{x + 112}" />
+		<path class="marco laton" d={arco} />
+		<path class="cerca" d="M{x - 6} 170H{x + 118}V195H{x - 6}Z" />
+		<path class="filete" d="M{x - 3} 173H{x + 115}V192H{x - 3}Z" />
+		<text class="letra" x={x + 56} y="188.500">{rotulos[i]}</text>
+	{/each}
+	<path class="marmol pulido" d="M0 352H346V366H0Z" />
+{/snippet}
+
+<!-- Una luz de emergencia, en su jaula: solo alumbra de noche. -->
+{#snippet emergencia(x: number, y: number)}
+	<g transform="translate({x} {y})">
+		<circle class="de-emergencia" r="170" fill="url(#{id}-roja)" />
+		<path class="hierro" d="M-15-24H15V-15H-15Z" />
+		<path class="lampara-roja" d="M-11-15H11V6A11 11 0 0 1-11 6Z" />
+		<path class="tirante fino" d="M-13-15V8A13 13 0 0 0 13 8V-15M-13-5H13M-13 6H13M0-15V21" />
+	</g>
+{/snippet}
+
+<!--
+	La puerta redonda de la cámara, la misma de la portada (`PuertaCamara.svelte`), más sencilla: con el centro en (0, 0) y 292 de radio.
+	Aquí ya se llega con los 15 pestillos retirados, y por los huecos sale la luz de dentro. `nueva` es otra, con los suyos echados.
+-->
+{#snippet puertaRedonda(nueva = false)}
+	<g class={['redonda', { nueva }]}>
+		<linearGradient id="{id}-chapa" x1=".15" y1="0" x2=".85" y2="1">
+			<stop offset="0" stop-color="var(--chapa-luz)" /><stop offset=".3" stop-color="var(--chapa)" /><stop offset="1" stop-color="var(--chapa-sombra)" />
+		</linearGradient>
+		<linearGradient id="{id}-laton" x1=".15" y1="0" x2=".85" y2="1">
+			<stop offset="0" stop-color="var(--metal-luz)" /><stop offset=".3" stop-color="var(--metal)" />
+			<stop offset=".62" stop-color="var(--metal-medio)" /><stop offset=".8" stop-color="var(--metal-claro)" /><stop offset="1" stop-color="var(--metal-medio)" />
+		</linearGradient>
+		<circle class="caida" cy="9" r="296" />
+		<circle r="292" fill="url(#{id}-chapa)" />
+		<circle class="remaches-de-puerta" r="276" pathLength="60" />
+		<circle class="ranura" r="236" />
+		<circle r="230" fill="url(#{id}-chapa)" />
+		{#each serie(15) as i (i)}
+			<g transform="rotate({(i + 0.5) * 24})">
+				<path class="cajetin" d="M-19-274H19V-204H-19Z" />
+				<path class={['cerradero', { retirado: !nueva }]} d="M-14-269H14V-209H-14Z" />
+				<path class="canto-de-laton" d={nueva ? 'M-12-265H12V-206H-12Z' : 'M-12-236H12V-206H-12Z'} fill="url(#{id}-laton)" />
+				<path class="canto-de-laton" d="M-21-203H21V-181H-21Z" fill="url(#{id}-laton)" />
+			</g>
+		{/each}
+		<path class="pan-de-oro" d="M0-172A172 172 0 1 1-.1-172ZM0-165A165 165 0 1 0 .1-165ZM0-182L9-172 0-162-9-172ZM0 162L9 172 0 182-9 172ZM-172-9-163 0-172 9-181 0ZM172-9 181 0 172 9 163 0Z" />
+		<circle class="caida" cx="4" cy="12" r="106" />
+		<circle class="canto-de-laton" cy="2" r="106" fill="url(#{id}-laton)" />
+		<circle class="anillo-de-esmalte" cy="2" r="95" />
+		<circle class="marfil-de-esfera" cy="2" r="87" />
+		<circle class="marcas" cy="2" r="77" pathLength="100" />
+		<g transform="translate(0 2) rotate({nueva ? 0 : -66})">
+			<path class="canto-de-laton" d="M0-76 17-16A26 26 0 1 1-17-16Z" fill="url(#{id}-laton)" />
+			<circle class="ranura" r="7" />
+		</g>
+		{#if nueva}
+			<!-- La cerradura recién puesta: cuatro cifras, y todavía con su etiqueta. -->
+			<path class="canto-de-laton" d="M-98 116H98L106 124V176L98 184H-98L-106 176V124Z" fill="url(#{id}-laton)" />
+			<path class="ranura" d="M-88 126H88V174H-88Z" />
+			{#each ['3', '1', '4', '2'] as cifra, i (i)}
+				<path class="marfil-de-esfera" d="M{i * 43 - 83} 130h37v40h-37z" />
+				<text class="cifra-de-puerta" x={i * 43 - 64.5} y="163">{cifra}</text>
+			{/each}
+			<path class="cordel" d="M98 178C112 186 118 192 122 204" />
+			<path class="rotulo" d="M110 214 122 198 136 210 150 266 124 273Z" />
+		{:else}
+			<path class="canto-de-laton" d="M-86-153H86L94-145V-127L86-119H-86L-94-127V-145Z" fill="url(#{id}-laton)" />
+			<path class="canto-de-laton" d="M-16 118H16L20 122V152L16 156H-16L-20 152V122Z" fill="url(#{id}-laton)" />
+			<path class="ranura" d="M-4.500 138A7 7 0 1 1 4.500 138L7 149H-7Z" />
+		{/if}
+	</g>
+{/snippet}
+
 <svg
+	class={parada === 'banco' ? ['banco', sala] : undefined}
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
 	aria-hidden="true"
@@ -626,7 +738,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10, 11, 15].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: parada === 'banco' || [3, 4, 5, 6, 7, 8, 9, 10, 11, 15].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -724,6 +836,26 @@
 			</pattern>
 			<clipPath id="{id}-sin-vestir"><path d="M200 240H344V340H200Z" /></clipPath>
 			<clipPath id="{id}-vestidas"><path d="M344 240H872V340H344Z" /></clipPath>
+		{:else if parada === 'banco'}
+			<radialGradient id="{id}-muro" gradientUnits="userSpaceOnUse" cx="600" cy="276" r="680">
+				<stop offset=".12" stop-color="var(--muro-cerca)" /><stop offset=".5" stop-color="var(--muro-medio)" /><stop offset="1" stop-color="var(--muro-lejos)" />
+			</radialGradient>
+			<radialGradient id="{id}-lumbre">
+				<stop offset="0" stop-color="var(--lumbre)" /><stop offset=".45" stop-color="var(--lumbre)" stop-opacity=".34" /><stop offset="1" stop-color="var(--lumbre)" stop-opacity="0" />
+			</radialGradient>
+			<radialGradient id="{id}-roja">
+				<stop class="roja" offset="0" /><stop class="roja media-roja" offset=".45" /><stop class="roja fin-roja" offset="1" />
+			</radialGradient>
+			<linearGradient id="{id}-entra" gradientUnits="userSpaceOnUse" x1="1060" y1="0" x2="600" y2="60">
+				<stop class="entra" offset="0" /><stop class="entra fin-entra" offset="1" />
+			</linearGradient>
+			<clipPath id="{id}-boca"><ellipse cx="1052" cy="262" rx="88" ry="172" /></clipPath>
+			<linearGradient id="{id}-alba" x1="0" y1="0" x2="0" y2="1">
+				<stop class="alba-alta" offset="0" /><stop class="alba-media" offset=".42" /><stop class="alba-baja" offset=".68" />
+			</linearGradient>
+			<radialGradient id="{id}-rincones" gradientUnits="userSpaceOnUse" cx="600" cy="270" r="700">
+				<stop class="esquina fin-esquina" offset=".45" /><stop class="esquina" offset="1" />
+			</radialGradient>
 		{/if}
 	</defs>
 	<rect width="1200" height="520" fill="url(#{id}-cielo)" />
@@ -1152,10 +1284,7 @@
 		<path class="oro" d="M662 356C662 340 690 340 690 356ZM674 336H678V342H674Z" />
 		{#each [600, 756] as x (x)}<g transform="translate({x} 356)">{@render lampara()}</g>{/each}
 		<!-- Los postes de la cola. -->
-		<path class="cordon" d="M480 400Q560 452 640 400 720 452 800 400" />
-		{#each [480, 640, 800] as x (x)}
-			<path class="oro" d="M{x - 3} 398H{x + 3}V462H{x - 3}ZM{x - 7} 396A7 7 0 1 1 {x + 7} 396ZM{x - 18} 468C{x - 18} 460 {x + 18} 460 {x + 18} 468Z" />
-		{/each}
+		{@render postes(640, 160)}
 		<!-- El reloj de pared. -->
 		<circle class="madera oscura" cx="1128" cy="222" r="44" />
 		<circle class="oro" cx="1128" cy="222" r="38" />
@@ -1490,8 +1619,7 @@
 		<path class="tirante fino" d="M1056 344H1101M1054 337H1101" />
 		<!-- Las dos columnas, de abajo arriba. -->
 		{#each [342, 858] as x (x)}
-			<path class="marmol pulido" d="M{x - 22} 60H{x + 22}V424H{x - 22}ZM{x - 32} 40H{x + 32}L{x + 24} 62H{x - 24}ZM{x - 30} 424H{x + 30}V446H{x - 30}Z" />
-			<path class="estrias" d="M{x - 12} 66V418M{x} 66V418M{x + 12} 66V418M{x - 24} 62H{x + 24}M{x - 30} 432H{x + 30}" />
+			{@render columna(x)}
 			{@render farola(x, 244, 76)}
 			{@render aplique(x, 262)}
 		{/each}
@@ -2302,21 +2430,173 @@
 			<path class="ojos-de-gato" d="M-3-63h0M9-63h0" />
 		</g>
 		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
+	{:else if sala === 'camara'}
+		<!-- Dentro de la cámara del Banco: una habitación redonda de acero, y en ella, un taller. Ni una moneda. -->
+		<path fill="url(#{id}-muro)" d="M0 0H1200V520H0Z" />
+		<path class="juntas-de-chapa" d={[80, 250, 430, 575].map((x) => `M${600 - x} 0V500M${600 + x} 0V500`).join('')} />
+		{#each [70, -50] as alto (alto)}
+			<path class="cincho" d={comba(alto)} />
+			<path class="remaches-de-chapa" d={comba(alto + 11) + comba(alto - 11)} />
+		{/each}
+		<path class="techo-de-acero" d="M0 0H1200V13Q600 146 0 13Z" />
+		<path class="cincho" d={comba(190)} />
+		<ellipse class="aro-de-puerta" cx="600" cy="32" rx="92" ry="19" />
+		<path class="rendijas-del-aire" d="M532 24H668M518 32H682M532 40H668" />
+		<path class="suelo-de-acero" d="M0 493Q600 377 1200 493V520H0Z" />
+		<path class="juntas-de-chapa" d="M190 520 330 450M430 520 474 438M770 520 726 438M1010 520 870 450M0 516Q600 430 1200 516" />
+		<!-- La puerta, abierta. Fuera se ve el vestíbulo: de noche, con su luz de emergencia; de día, con toda la que entra aquí. -->
+		<path fill="url(#{id}-entra)" d="M1010 96 600 190V520H1130L1052 434Z" />
+		<ellipse class="aro-de-puerta" cx="1048" cy="262" rx="110" ry="196" />
+		<ellipse class="remaches-de-chapa" cx="1050" cy="262" rx="99" ry="184" />
+		<g class="banco" clip-path="url(#{id}-boca)">
+			<path class="marmol" d="M960 80H1144V440H960Z" />
+			<path class="suelo-de-marmol" d="M960 390H1144V440H960Z" />
+			<path class="moqueta" d="M1034 390H1060L1076 440H1024Z" />
+			<g transform="translate(846 84) scale(.7)">{@render cajeros(['Cobros', 'Pagos'])}</g>
+			<g transform="translate(1108 44) scale(.8)">{@render columna(0)}</g>
+			{@render emergencia(1014, 158)}
+		</g>
+		<g transform="translate(1204 268) scale(.27 .7)">{@render puertaRedonda()}</g>
+		<!-- A la izquierda, la balda de los candados, las llaves en bruto y el mueble de los cajones. -->
+		<path class="tabla clara" d="M80 256H346V266H80Z" />
+		<path class="tabla honda" d="M98 266H108V284H98ZM318 266H328V284H318Z" />
+		<path class="arco-de-candado" d={arcoDeCandado(98, 256) + arcoDeCandado(212, 256)} />
+		<path class="oro" d={candado(98, 256) + candado(212, 256)} />
+		<path class="arco-de-candado" d="{arcoDeCandado(155, 256)}M290 230v-19a9 9 0 0 1 18 0v4" />
+		<path class="acero claro" d={candado(155, 256) + candado(282, 256)} />
+		<path class="hueco" d={[115, 172, 229, 299].map((x) => `M${x - 2} 245a4 4 0 1 1 4 0l1.500 7h-7z`).join('')} />
+		<path class="filete grueso" d={serie(6).map((i) => `M${128 + i * 33} 272V278M${128 + i * 33} 278a7 7 0 1 1-.1 0M${128 + i * 33} 292V${316 + (i % 3) * 6}m0-4h6m-6-8h${4 + (i % 2) * 3}`).join('')} />
+		<path class="tabla" d="M80 354H346V466H80Z" />
+		<path class="tabla clara" d="M72 344H354V356H72Z" />
+		<path class="talla" d={serie(6).map((i) => `M${90 + (i % 3) * 84} ${364 + Math.floor(i / 3) * 48}h78v40h-78z`).join('')} />
+		<path class="tornillos dorados" d={serie(6).map((i) => `M${129 + (i % 3) * 84} ${384 + Math.floor(i / 3) * 48}h0`).join('')} />
+		<path class="marfil" d="M104 344 90 300 101 297 118 344ZM122 344 126 292H139L137 344ZM142 344 158 304 169 308 156 344Z" />
+		<path class="madera oscura" d="M98 324H164L159 344H103Z" />
+		<g transform="translate(236 344)">{@render cajon(86, 46, false)}</g>
+		<!-- El tablero de las herramientas y los planos: siempre la misma cerradura, cada vez de una manera. -->
+		<path class="tabla" d="M396 122H584V236H396Z" />
+		<path class="contorno-de-tablero" d="M396 122H584V236H396Z" />
+		<path class="tabla clara" d="M423 158H432V220H423ZM454 138H482V160H468L464 168H454ZM546 146A6 6 0 0 1 558 146V170H546Z" />
+		<path class="toldo" d="M568 146A6 6 0 0 1 580 146V170H568Z" />
+		<path class="filo" d="M410 138H440C446 140 447 146 448 152L440 156H410ZM454 168H482L476 226H462ZM550 170H554V212H550ZM572 170H576V204L574 212 572 204ZM502 158 508 138H514L516 158ZM530 158 524 138H518L516 158Z" />
+		<path class="mangos" d="M505 160C512 176 500 196 502 220M527 160C520 176 532 196 530 220" />
+		<circle class="oro" cx="516" cy="162" r="5" />
+		<g transform="translate(618 128) rotate(-1.500)">
+			<path class="cianotipo" d="M0 0H176V100H0Z" />
+			<path class="blanco-de-plano" d="M14 12H96V86H14ZM55 49m-26 0a26 26 0 1 0 52 0a26 26 0 1 0-52 0M55 49m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M55 5V94M8 49H102M110 18H162M110 30H150M110 42H158M110 62h16v22h-16zM134 62h28v22h-28z" />
+			<path class="cinta" d="M-8 5 8-7 14-1-2 11ZM168-7 184 5 178 11 162-1Z" />
+		</g>
+		<g transform="translate(806 150) rotate(3)">
+			<path class="rotulo" d="M0 0H92V118H0Z" />
+			<path class="titular" d="M12 14H60M12 100H80M12 90H52" />
+			<path class="tirante fino" d="M46 52m-24 0a24 24 0 1 0 48 0a24 24 0 1 0-48 0M46 52m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M46 45V28M53 52H70M39 52H22M46 59V76" />
+			<path class="clavos" d="M46 5h0" />
+		</g>
+		<!-- La mesa de trabajo, con lo que se guarda debajo. -->
+		<ellipse class="sombra-de-mesa" cx="612" cy="474" rx="262" ry="13" />
+		<path class="tabla honda" d="M410 388H434V474H410ZM790 388H814V474H790ZM434 440H790V450H434Z" />
+		<g transform="translate(456 440)">{@render cajon(104, 38, true)}</g>
+		<path class="hojalata" d="M690 406H724V440H690ZM732 414H758V440H732Z" />
+		<path class="toldo" d="M690 416H724V430H690Z" />
+		<path class="tabla" d="M400 372H824V392H400Z" />
+		<path class="talla" d="M560 376H664V389H560Z" />
+		<path class="tabla clara" d="M388 356H836V372H388Z" />
+		<g class="del-flexo">
+			<ellipse cx="596" cy="300" rx="330" ry="210" fill="url(#{id}-lumbre)" />
+			<g transform="translate(446 356) scale(1.150)">{@render flexo()}</g>
+		</g>
+		<!-- El libro grande, abierto por la última página, que está a medias. -->
+		<path class="madera oscura" d="M546 356 560 338H652L666 356Z" />
+		<path class="cuero" d="M514 268H606 698V352H606 514Z" />
+		<path class="cantos-de-libro" d="M520 346Q564 336 606 350 648 336 692 346M520 342Q564 332 606 346 648 332 692 342" />
+		<path class="esfera" d="M606 278C582 260 548 260 520 266V338C548 332 582 332 606 346 630 332 664 332 692 338V266C664 260 630 260 606 278Z" />
+		<path class="titular" d={[284, 294, 304, 314].map((y) => `M534 ${y - 4}Q566 ${y - 9} 592 ${y + 3}`).join('') + 'M620 287Q646 275 678 280M620 297Q646 285 662 288'} />
+		<path class="tirante fino" d="M606 278V346" />
+		<path class="cordon fino" d="M606 280C612 310 604 336 612 366L606 374" />
+		<!-- La cerradura, a medio hacer: le falta la tapa, y se ve por dentro. -->
+		<g transform="translate(712 246)">
+			<path class="filo" d="M96 20H114V36H96ZM96 66H114V82H96Z" />
+			<path class="acero claro" d="M0 8A8 8 0 0 1 8 0H92A8 8 0 0 1 100 8V110H0Z" />
+			<path class="hueco" d="M8 8H92V102H8Z" />
+			<path class="muelle" d="M54 20H88" />
+			<path class="laton-hondo" fill-rule="evenodd" d={engranaje(13, 5, 0, 2.1)} transform="translate(36 42)" />
+			<path class="oro" fill-rule="evenodd" d={engranaje(10, 4, 12, 2.1)} transform="translate(70 76)" />
+			<circle class="hierro" cx="36" cy="42" r="4" /><circle class="hierro" cx="70" cy="76" r="4" />
+			<path class="chapa" d="M8 78H42V102H8Z" />
+			<path class="hueco" d="M22.500 90A4.500 4.500 0 1 1 27.500 90L29 98H21Z" />
+			<path class="tornillos dorados" d="M6 5h0M94 5h0" />
+		</g>
+		<path class="clavos" d="M694 353h0M702 353h0" />
+		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
+	{:else if sala === 'epilogo'}
+		<!-- La nueva cámara de la ciudad: la puerta recién puesta, delante de un ventanal por el que amanece. De noche falta un minuto. -->
+		<path fill="url(#{id}-alba)" d="M0 0H1200V520H0Z" />
+		<path class="estrellas" d="M300 96h0M392 60h0M476 104h0M560 44h0M662 72h0M764 58h0M880 108h0M958 92h0" />
+		<ellipse cx="780" cy="300" rx="560" ry="290" fill="url(#{id}-lumbre)" />
+		<circle class="sol-naciente" cx="782" cy="208" r="29" />
+		<path class="nubes" d="M236 176H352M262 188H318M826 150H936M858 162H902M440 150H498" />
+		<g class="ciudad">
+			{@render tejados()}
+			<path class="medio" d="M80 440V356H150V330H196V356H262L300 322 338 356H452V440ZM748 440V350H806V324H852V350H930L968 316 1006 350H1050V330H1120V440Z" />
+			<path class="luces" d="M160 342h8v12h-8zM178 342h8v12h-8zM292 340h8v12h-8zM308 340h8v12h-8zM196 322h7v10h-7zM232 326h7v10h-7zM822 336h8v12h-8zM960 334h8v12h-8zM976 334h8v12h-8zM880 258h7v10h-7zM888 282h7v10h-7zM1068 342h8v12h-8z" />
+		</g>
+		<path class="emplomado del-alba" d="M210 0V400M330 0V400M450 0V400M750 0V400M870 0V400M990 0V400M96 170H1104M96 282H1104" />
+		<path fill="url(#{id}-muro)" fill-rule="evenodd" d="M0 0H1200V440H0ZM96 396V250A504 236 0 0 1 1104 250V396Z" />
+		<path class="marco-del-alba" d="M96 396V250A504 236 0 0 1 1104 250V396Z" />
+		<path class="marmol pulido" d="M74 392H1126V406H74ZM0 430H1200V440H0Z" />
+		<path class="marmol hondo" d={serie(15).filter((i) => i < 5 || i > 9).map((i) => `M${i * 80 + 10} 412h60v12h-60z`).join('')} />
+		<path class="suelo-de-marmol" d="M0 440H1200V520H0Z" />
+		<path class="losas" d={LOSAS} />
+		<path class="sol-en-el-suelo" d="M770 440H880L800 520H640ZM900 440H1010L960 520H830ZM330 440H430L330 520H190Z" />
+		{@render columna(140)}
+		{@render columna(1060)}
+		<!-- El frontispicio y la puerta. -->
+		<path class="marmol pulido" d="M440 440V276A160 160 0 0 1 760 276V440Z" />
+		<path class="marmol hondo" d="M456 440V276A144 144 0 0 1 744 276V440Z" />
+		<g transform="translate(600 276) scale(.470)">{@render puertaRedonda(true)}</g>
+		<path class="destello" d="M516 176 519.500 190.500 534 194 519.500 197.500 516 212 512.500 197.500 498 194 512.500 190.500Z" />
+		<path class="destello tardio" d="M654 322 656.500 332.500 667 335 656.500 337.500 654 348 651.500 337.500 641 335 651.500 332.500Z" />
+		<path class="marmol pulido" d="M420 424H780V440H420ZM406 438H794V452H406Z" />
+		<!-- Lo que aún no ha recogido quien la ha puesto: la escalera y la caja de herramientas. -->
+		<path class="escalera" d="M884 474 912 300M960 474 928 300M890 438H954M896 402H948M902 366H942M907 332H935" />
+		<path class="asa-de-caja" d="M812 446V428H856V446" />
+		<path class="toldo" d="M792 444H876V482H792Z" />
+		<path class="oro" d="M826 440H842V454H826Z" />
+		<path class="filete" d="M792 456H876" />
 	{:else}
-		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
-		{@render tejados()}
-		<path class="medio" d="M430 520V300H480C480 240 530 206 594 200V180H606V200C670 206 720 240 720 300H770V520Z" />
-		<path class="claro" d="M430 300H770V312H430Z" />
-		<path class="tirante grueso" d={serie(8).map((i) => `M${462 + i * 39} 330V440`).join('')} />
-		<path class="cerca" d="M0 520V330H140V290H290V360H360V520ZM860 520V350H930V300H1060V270H1200V520Z" />
-		{#each [30, 80, 180, 236, 960, 1010, 1100, 1150] as x, i (x)}
-			<rect class={i % 3 === 1 ? 'hueco' : 'ventana'} {x} y={360 + (i % 2) * 40} width="22" height="34" rx="2" />
-		{/each}
-		<path class="anden" d="M0 460H1200V520H0Z" />
-		{#each [330, 890] as x (x)}
-			<path class="hierro" d="M{x - 3} 250H{x + 3}V460H{x - 3}ZM{x - 12} 236H{x + 12}L{x + 7} 262H{x - 7}Z" />
-			{@render farola(x, 248, 150)}
-		{/each}
+		<!-- El vestíbulo del Banco Central: mármol, ventanillas de latón y, al fondo, la puerta de la cámara. Encima, el lucernario. -->
+		<path class="marmol hondo" d="M0 0H1200V100H0Z" />
+		<path class="cupula" d="M404 0H796L732 84H468Z" />
+		<path class="estrellas" d="M470 20h0M528 52h0M560 18h0M624 60h0M652 24h0M704 48h0M742 16h0" />
+		<path class="nervios" d="M404 0 468 84H732L796 0M502 0 534 84M600 0V84M698 0 666 84M434 40H766" />
+		<path fill="url(#{id}-muro)" d="M0 26H394V84H806V26H1200V440H0Z" />
+		<path class="marmol pulido" d="M0 26H396V40H0ZM804 26H1200V40H804ZM394 82H806V92H394Z" />
+		<path class="marmol hondo" d={serie(36).map((i) => `M${(i < 18 ? 4 : 484) + i * 20} 40h10v8h-10z`).join('') + 'M24 66H330V146H24ZM870 66H1176V146H870Z'} />
+		<path class="marmol" d="M32 74H322V138H32ZM878 74H1168V138H878Z" />
+		{@render cajeros(['Cobros', 'Pagos'])}
+		<!-- Al espejo, menos los letreros. -->
+		<g transform="translate(864)">{@render cajeros(['Cambio', 'Ahorro'])}</g>
+		<path class="suelo-de-marmol" d="M0 440H1200V520H0Z" />
+		<path class="losas" d={LOSAS} />
+		<path class="rayo" d="M480 92H574L470 520H300ZM620 92H700L900 520H760Z" />
+		<!-- El nicho y la puerta. -->
+		{@render farola(600, 276, 270)}
+		<path class="marmol pulido" d="M432 440V276A168 168 0 0 1 768 276V440Z" />
+		<path class="estrias" d={serie(9).map((i) => `M${600 + Number(alrededor(180 + i * 22.5, 152).split(' ')[0])} ${276 + Number(alrededor(180 + i * 22.5, 152).split(' ')[1])}L${600 + Number(alrededor(180 + i * 22.5, 168).split(' ')[0])} ${276 + Number(alrededor(180 + i * 22.5, 168).split(' ')[1])}`).join('') + 'M432 330H448M432 384H448M752 330H768M752 384H768'} />
+		<path class="marmol hondo" d="M448 440V276A152 152 0 0 1 752 276V440Z" />
+		<g transform="translate(600 276) scale(.490)">{@render puertaRedonda()}</g>
+		<path class="cerca" d="M508 88H692V114H508Z" />
+		<path class="filete" d="M512 92H688V110H512Z" />
+		<text class="letra" x="600" y="107">Banco Central</text>
+		<path class="marmol pulido" d="M446 424H754V438H446ZM430 436H770V450H430Z" />
+		<path class="moqueta" d="M556 424H644L648 438 668 520H532L552 438Z" />
+		<path class="filete" d="M561 424 557 438 538 520M639 424 643 438 662 520" />
+		{@render columna(372)}
+		{@render columna(828)}
+		{#each [[177, 98], [1023, 98], [372, 196], [828, 196]] as const as [x, y] (x)}{@render emergencia(x, y)}{/each}
+		{@render postes(170, 112)}
+		{@render postes(1030, 112)}
+		<rect width="1200" height="520" fill="url(#{id}-rincones)" />
 	{/if}
 </svg>
 
@@ -4093,6 +4373,277 @@
 		25%,
 		73% {
 			opacity: 0;
+		}
+	}
+	/*
+	 * El Banco Central, en tres sitios. Comparten el dibujo de la pared, el mármol y la luz, y cada uno les pone sus colores. El
+	 * vestíbulo es de mármol frío: de noche solo quedan las luces de emergencia, rojas, y lo que sale por los pestillos; de día lo baña
+	 * el lucernario. Dentro de la cámara no entra el sol: siempre está encendido el flexo. En la nueva, amanece.
+	 */
+	.banco {
+		--muro-cerca: light-dark(#f3f1e6, #46524f);
+		--muro-medio: light-dark(#dfe7e0, #202e30);
+		--muro-lejos: light-dark(#c5d2cc, #0e191c);
+		--marmol: light-dark(#dde5de, #25353a);
+		--pulido: light-dark(#fdfcf6, #5e6f6e);
+		--hondo: light-dark(#b3c4bc, #15242a);
+		--estria: light-dark(#cbd7d0, #45575a);
+	}
+	.banco.camara {
+		--muro-cerca: light-dark(#cdccbd, #7d725b);
+		--muro-medio: light-dark(#94a3a2, #35423f);
+		--muro-lejos: light-dark(#6c7e82, #0f191b);
+		--lumbre: light-dark(rgb(255 243 210 / 0.6), rgb(255 214 146 / 0.5));
+	}
+	.banco.epilogo {
+		--muro-cerca: light-dark(#fff4df, #6a5866);
+		--muro-medio: light-dark(#f4e4cb, #403749);
+		--muro-lejos: light-dark(#dccab0, #211e2e);
+		--marmol: light-dark(#efe3ce, #4a4052);
+		--pulido: light-dark(#fffaf0, #927b84);
+		--hondo: light-dark(#d2c2aa, #2e2839);
+		--estria: light-dark(#e3d5bd, #71606b);
+		--lumbre: light-dark(rgb(255 238 178 / 0.9), rgb(255 146 84 / 0.8));
+	}
+	.banco .marmol {
+		fill: var(--marmol);
+	}
+	.banco .marmol.pulido {
+		fill: var(--pulido);
+	}
+	.banco .marmol.hondo {
+		fill: var(--hondo);
+	}
+	.banco :is(.estrias, .vetas) {
+		stroke: var(--estria);
+	}
+	.suelo-de-marmol {
+		fill: var(--hondo);
+	}
+	.tras-la-reja {
+		fill: light-dark(#8fa79d, #0c1a1c);
+	}
+	.banco .estantes {
+		fill: light-dark(#b9a27c, #2c3532);
+	}
+	.roja {
+		stop-color: light-dark(rgb(255 96 56 / 0), rgb(255 96 56 / 0.7));
+	}
+	.media-roja {
+		stop-color: light-dark(rgb(255 96 56 / 0), rgb(255 96 56 / 0.24));
+	}
+	.fin-roja {
+		stop-color: rgb(255 96 56 / 0);
+	}
+	.lampara-roja {
+		fill: light-dark(#a6414b, #ff7a4d);
+	}
+	/* La puerta. Los metales son los de la caja (`materiales.css`); la nueva es de acero pulido. */
+	.redonda.nueva {
+		--chapa-luz: light-dark(#ffffff, #f0dcd2);
+		--chapa: light-dark(#c3d0d3, #a5a0ae);
+		--chapa-sombra: light-dark(#86989d, #5a566a);
+		--esmalte: light-dark(#a6414b, #b8404f);
+	}
+	.caida {
+		fill: rgb(6 18 16 / 0.32);
+	}
+	.remaches-de-puerta {
+		fill: none;
+		stroke: var(--chapa-luz);
+		stroke-width: 7;
+		stroke-linecap: round;
+		stroke-dasharray: 0 2;
+	}
+	.ranura {
+		fill: var(--hueco);
+	}
+	.cajetin {
+		fill: var(--chapa-sombra);
+		stroke: rgb(0 0 0 / 0.4);
+	}
+	.cerradero {
+		fill: var(--hueco);
+	}
+	.cerradero.retirado {
+		fill: color-mix(in oklab, var(--luz-sodio), white 58%);
+		stroke: color-mix(in srgb, var(--luz-sodio) 40%, transparent);
+		stroke-width: 8;
+	}
+	.canto-de-laton {
+		stroke: var(--metal-sombra);
+		stroke-width: 2;
+	}
+	.pan-de-oro {
+		fill: var(--pan-de-oro);
+	}
+	.anillo-de-esmalte {
+		fill: none;
+		stroke: var(--esmalte, var(--cardenillo));
+		stroke-width: 12;
+	}
+	.marfil-de-esfera {
+		fill: var(--marfil-esfera);
+	}
+	.marcas {
+		fill: none;
+		stroke: var(--tinta-esfera);
+		stroke-width: 15;
+		stroke-dasharray: 0.8 4.200;
+		stroke-dashoffset: 25.400;
+	}
+	.cifra-de-puerta {
+		fill: var(--tinta-esfera);
+		font-size: 36px;
+	}
+	/* La cámara, por dentro: chapa remachada, que da la vuelta. */
+	.camara .halo {
+		stop-color: light-dark(rgb(255 246 214 / 0.7), rgb(246 198 107 / 0.55));
+	}
+	.camara .luz {
+		fill: light-dark(rgb(255 246 214 / 0.42), rgb(255 226 160 / 0.32));
+	}
+	.juntas-de-chapa,
+	.cincho {
+		fill: none;
+		stroke: light-dark(rgb(44 64 68 / 0.3), rgb(4 12 14 / 0.42));
+		stroke-width: 3;
+	}
+	.cincho {
+		stroke-width: 34;
+		stroke: light-dark(rgb(44 64 68 / 0.17), rgb(4 12 14 / 0.3));
+	}
+	.remaches-de-chapa {
+		fill: none;
+		stroke: light-dark(rgb(255 255 255 / 0.5), rgb(255 226 170 / 0.24));
+		stroke-width: 5;
+		stroke-linecap: round;
+		stroke-dasharray: 0 23;
+	}
+	.techo-de-acero {
+		fill: light-dark(#52656a, #0a1214);
+	}
+	.suelo-de-acero {
+		fill: light-dark(#6e8084, #172224);
+	}
+	.aro-de-puerta {
+		fill: light-dark(#5f7479, #223134);
+	}
+	.entra {
+		stop-color: light-dark(rgb(255 251 226 / 0.62), rgb(255 110 70 / 0.14));
+	}
+	.fin-entra {
+		stop-color: light-dark(rgb(255 251 226 / 0), rgb(255 110 70 / 0));
+	}
+	.rendijas-del-aire {
+		fill: none;
+		stroke: light-dark(#33454a, #070d0f);
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+	.arco-de-candado,
+	.mangos {
+		fill: none;
+		stroke: light-dark(#dfe6e4, #9fb0ae);
+		stroke-width: 5;
+	}
+	.mangos {
+		stroke: light-dark(#a6414b, #b8404f);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+	.tornillos.dorados {
+		stroke: light-dark(#a47c1e, #d9a93f);
+	}
+	.contorno-de-tablero {
+		fill: none;
+		stroke: light-dark(#c2a98e, #705640);
+		stroke-width: 6;
+	}
+	.cantos-de-libro {
+		fill: none;
+		stroke: light-dark(#cdbf97, #b99f62);
+		stroke-width: 4;
+	}
+	/* El amanecer. */
+	.alba-alta {
+		stop-color: light-dark(#9ccbe0, #16204a);
+	}
+	.alba-media {
+		stop-color: light-dark(#fbe3c2, #6f4a78);
+	}
+	.alba-baja {
+		stop-color: light-dark(#ffc988, #f2895a);
+	}
+	.sol-naciente {
+		fill: light-dark(#fffdf0, transparent);
+	}
+	.nubes {
+		fill: none;
+		stroke: light-dark(#fffaf0, #a2647e);
+		stroke-width: 7;
+		stroke-linecap: round;
+	}
+	.ciudad .lejos {
+		fill: light-dark(#c79f92, #3c2f58);
+	}
+	.ciudad .medio {
+		fill: light-dark(#8e7a82, #1f1c38);
+	}
+	.emplomado.del-alba {
+		stroke: light-dark(#8a7468, #2a2235);
+		stroke-width: 5;
+	}
+	.marco-del-alba {
+		fill: none;
+		stroke: var(--pulido);
+		stroke-width: 14;
+	}
+	.sol-en-el-suelo {
+		fill: light-dark(rgb(255 236 170 / 0.6), rgb(255 150 90 / 0.16));
+	}
+	.escalera {
+		fill: none;
+		stroke: light-dark(#a87a4c, #b07f52);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+	.asa-de-caja {
+		fill: none;
+		stroke: light-dark(#40605a, #12302a);
+		stroke-width: 5;
+	}
+	.destello {
+		fill: #fff;
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+	}
+	/*
+	 * Las luces de emergencia flaquean muy de vez en cuando, y la puerta nueva da algún destello. A golpes sueltos, como todo lo demás,
+	 * y solo con las animaciones completas.
+	 */
+	:global(:root[data-movimiento='completo']) .de-emergencia {
+		animation: fallar 19s step-end infinite;
+	}
+	:global(:root[data-movimiento='completo']) .destello {
+		animation: brillar 9s step-end infinite;
+	}
+	:global(:root[data-movimiento='completo']) .destello.tardio {
+		animation-delay: 4s;
+	}
+	@keyframes brillar {
+		0%,
+		8% {
+			transform: scale(0.5);
+		}
+		3% {
+			transform: none;
+		}
+		11% {
+			transform: scale(0);
+		}
+		97% {
+			transform: scale(0.25);
 		}
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */

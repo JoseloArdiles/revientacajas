@@ -446,6 +446,44 @@
 		<rect class="canto" x="8" y="42.500" width="92" height="13" rx="6.500" fill="var(--hojalata)" />
 		<path d="M14 52.500H94" stroke="#000" stroke-opacity=".28" stroke-width="3.400" stroke-linecap="round" />
 		<path d="M14 45.700H94" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" />
+	{:else if cual === 'trofeo_cerradura_a_medio_hacer'}
+		<!-- Una cerradura que alguien dejó a medias: media tapa puesta, la rueda y dos pestillos en su sitio, y el tercero, solo a lápiz. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M14.500 104.500H105.500L106.500 107H13.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M22 95H36L41 105H17ZM70 95H84L89 105H65Z" fill="url(#{id}-laton)" />
+		<rect class="canto" x="16" y="27" width="79" height="73" rx="6" fill="var(--hierro-claro)" />
+		<rect class="canto" x="11" y="24" width="79" height="73" rx="6" fill="var(--hojalata)" />
+		<rect x="11" y="24" width="79" height="73" rx="6" fill="url(#{id}-luz)" />
+		<path class="canto" d="M40 33H75V31H80V88H75V90H40Z" fill="var(--hueco)" />
+		<!-- El hueco del tercero, que ya está abierto en el canto. -->
+		<path d="M80 73H90V85H80Z" fill="var(--hueco)" />
+		<path d="M52 73H106V85H52Z" fill="none" stroke="var(--marfil-esfera)" stroke-width="1.800" stroke-dasharray="4 3" />
+		{#each [35, 54] as y (y)}
+			<path class="canto" d="M50 {y}H104L108 {y + 3}V{y + 9}L104 {y + 12}H50Z" fill="url(#{id}-laton)" />
+			<path d="M52 {y + 2.500}H103" stroke="#fff" stroke-opacity=".6" stroke-width="1.800" stroke-linecap="round" />
+		{/each}
+		<g transform="translate(46 61) scale(.52)">
+			<path d={dentada(3, 2)} fill="#000" fill-opacity=".5" />
+			<path class="canto" d={dentada(0, 0)} fill="url(#{id}-laton)" /><path d={dentada(0, 0)} fill="url(#{id}-luz)" />
+			<circle r="24" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="4" />
+		</g>
+		<!-- La media tapa, con su ojo y sus dos tornillos. Los otros dos agujeros esperan. -->
+		<path d="M46 28V93H50V28Z" fill="#000" fill-opacity=".34" />
+		<path class="canto" d="M46 27H18A4 4 0 0 0 14 31V90A4 4 0 0 0 18 94H46Z" fill="var(--telegrafo)" />
+		<path d="M46 27H18A4 4 0 0 0 14 31V90A4 4 0 0 0 18 94H46Z" fill="url(#{id}-luz)" />
+		<circle class="canto" cx="30" cy="59" r="10" fill="url(#{id}-laton)" />
+		<path d="M27.500 58.500A4 4 0 1 1 32.500 58.500L34 66H26Z" fill="var(--hueco)" />
+		{#each [35, 86] as y (y)}
+			<circle class="canto" cx="22" cy={y} r="4" fill="url(#{id}-laton)" />
+			<path d="M19.500 {y + 1.500}L24.500 {y - 1.500}" stroke="var(--bronce)" stroke-width="1.600" />
+			<circle cx="85" cy={y === 35 ? 29.500 : 91.500} r="2.600" fill="var(--hueco)" />
+		{/each}
+		<!-- Y el destornillador, donde lo dejó. -->
+		<g transform="rotate(46 85 29)">
+			<path class="canto" d="M83.500 29V16H86.500V29Z" fill="var(--hierro-luz)" />
+			<path class="canto" d="M80.500 16V1A4.500 4.500 0 0 1 89.500 1V16Z" fill="var(--lacre)" />
+			<path d="M83 13V2" stroke="#fff" stroke-opacity=".45" stroke-width="1.800" stroke-linecap="round" />
+		</g>
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />

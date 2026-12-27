@@ -2,14 +2,13 @@
 	// Banco de los decorados: el de cada parada como se ve en el juego, en la franja del distrito y detrás de quien
 	// habla en una escena, en una pantalla ancha y en un móvil.
 	//
-	// `?parada=3` enseña solo ese; sirve para las fotos. Los del Archivo se piden por su sala: `?parada=p06b`.
+	// `?parada=3` enseña solo ese; sirve para las fotos. Los del Archivo y los del Banco se piden por su sala: `?parada=p06b`.
 	import { page } from '$app/state';
 	import Fondo from '#lib/escena/Fondo.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import Busto from '#lib/personajes/Busto.svelte';
 
-	/** Las que tienen el suyo, y la que enseña la ciudad. */
 	const DECORADOS: [Parada, string, sala?: string][] = [
 		[0, 'Estación del Norte'],
 		[1, 'Barrio de los Casilleros'],
@@ -28,7 +27,9 @@
 		[13, 'La Torre del Reloj'],
 		[14, 'La Maqueta'],
 		[15, 'La Conservera del Muelle'],
-		['banco', 'La que aún no tiene el suyo']
+		['banco', 'Banco Central: el vestíbulo', 'vestibulo'],
+		['banco', 'Banco Central: la cámara', 'camara'],
+		['banco', 'Banco Central: el epílogo', 'epilogo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));
