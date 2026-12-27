@@ -470,11 +470,13 @@ fn guiones(
         })
         .chain(plan.iter().flat_map(|p| p.guiones()))
         .collect();
-    // Los que no pide nadie van con el distrito, y no con la caja blindada.
+    // Los que no pide nadie van con el distrito, y no con la caja blindada. Los de sus retos solo viajan con ella.
+    let de_la_blindada = guiones_de_la_blindada(contenido, distrito);
     let propio = |id: &str| match parte {
         Parte::Blindada => false,
         Parte::Sala(sala) => {
             distrito.guiones.iter().any(|g| g.lamina.id == id)
+                && !de_la_blindada.contains(id)
                 && sala.is_none_or(|s| s == sala_del_capitulo(id))
         }
     };
@@ -484,6 +486,20 @@ fn guiones(
         .filter(|g| pedidos.contains(g.id.as_str()) || propio(&g.id))
         .cloned()
         .collect()
+}
+
+/// Las láminas propias de los retos de la caja blindada. La de una llave no cuenta: también se ve fuera de ella.
+fn guiones_de_la_blindada<'a>(
+    contenido: &Contenido,
+    distrito: &'a leer::Distrito,
+) -> BTreeSet<&'a str> {
+    let de_una_llave = |id: &str| {
+        let mut conceptos = contenido.catalogos.conceptos.fuente.concepto.iter();
+        conceptos.any(|c| c.guion.as_deref() == Some(id))
+    };
+    let retos = retos_de(distrito, Parte::Blindada, Perfil::Desarrollo);
+    let suyos = retos.into_iter().filter_map(|r| r.fuente.guion.as_deref());
+    suyos.filter(|id| !de_una_llave(id)).collect()
 }
 
 /// Las escenas de un distrito, o las de una de sus salas. Con la caja blindada no viaja ninguna.
