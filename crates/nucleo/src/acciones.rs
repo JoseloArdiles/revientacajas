@@ -6,6 +6,9 @@
 //!
 //! Los nombres siguen el canon: `PonerSilenciador` y no «montar» (K55), `CajaDistritoAbierta` y no
 //! «bóveda» (K73), el refuerzo es de Reme (K07).
+//!
+//! **Rust que se ve aquí:** dos `enum` con datos. Cada variante lleva justo lo que necesita, y un
+//! `match` que se olvide de una acción no compila (parada 8).
 
 use serde::Serialize;
 
@@ -159,6 +162,10 @@ pub enum Asunto {
     Practica {
         concepto: ConceptoId,
     },
+    /// La misma mesa con todas las llaves talladas de una parada, mezcladas.
+    PracticaDeParada {
+        parada: Parada,
+    },
     /// «La ronda del sereno».
     Contrarreloj,
     /// La revisión del Jefe: 2 ruedas por cada llave floja de la parada.
@@ -176,11 +183,13 @@ pub enum Asunto {
 }
 json::variantes! {
     Asunto {
-        Repaso { filtro }, PuestaAlDia, GolpeDelDia, Practica { concepto }, Contrarreloj,
-        Revision { parada }, PruebaDeAcceso { parada }, ExamenDeAcceso { parada },
+        Repaso { filtro }, PuestaAlDia, GolpeDelDia, Practica { concepto },
+        PracticaDeParada { parada }, Contrarreloj, Revision { parada }, PruebaDeAcceso { parada },
+        ExamenDeAcceso { parada },
     }
 }
 
+/// De qué llaves se arma el repaso.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
@@ -305,6 +314,8 @@ json::variantes! {
     }
 }
 
+/// Lo que cuenta el taller de escritorio, que es el que tiene compilador. El núcleo se lo cree:
+/// solo decide lo que vale.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]

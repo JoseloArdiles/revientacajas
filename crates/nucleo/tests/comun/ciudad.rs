@@ -71,6 +71,7 @@ fn reto_de(id: String, numero: usize, concepto: &str, nivel: Nivel) -> Reto {
                 mala(salida("2\n", false), &idea()),
             ],
             mostrar_espacios: false,
+            mensajes: Vec::new(),
         }
     };
     Reto {

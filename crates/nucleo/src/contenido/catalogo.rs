@@ -1,4 +1,11 @@
 //! El catálogo: el índice comprobado y los distritos que se han ido cargando.
+//!
+//! Todo lo que entra se comprueba al entrar, y así el resto del núcleo no tiene que volver a
+//! mirarlo. No se guarda con la partida.
+//!
+//! **Rust que se ve aquí:** los campos son privados, y la única manera de llenarlos es pasar por
+//! las comprobaciones (parada 9). Buscar presta un `Option<&Reto>`: el reto sigue siendo del
+//! catálogo y puede no estar (paradas 6 y 8).
 
 use crate::mapa::{Conjunto, Mapa};
 
@@ -39,6 +46,7 @@ impl Catalogo {
     /// Las ruedas que caben en una caja: el componente que las dibuja admite 10 (canon d.2).
     pub(crate) const MAX_RUEDAS: usize = 10;
 
+    /// Un catálogo sin ningún distrito cargado. Es un error si el índice no cuadra.
     pub fn nuevo(indice: Indice) -> Result<Catalogo, ErrorNucleo> {
         comprobar_indice(&indice).map_err(ErrorNucleo::ContenidoInvalido)?;
         Ok(Catalogo {
@@ -220,6 +228,7 @@ impl Catalogo {
         self.retos.get(id)
     }
 
+    /// Una idea equivocada, si está en algún distrito cargado.
     pub fn malentendido(&self, id: &str) -> Option<&Malentendido> {
         self.malentendidos.get(id)
     }
@@ -260,6 +269,7 @@ impl Catalogo {
         Ok(())
     }
 
+    /// Vacía hasta que se llama a [`cargar_coleccion`](Catalogo::cargar_coleccion).
     pub fn coleccion(&self) -> &Coleccionables {
         &self.coleccion
     }
@@ -348,6 +358,7 @@ impl Catalogo {
                 personaje: Personaje::Jefe,
                 etiquetas: Vec::new(),
                 enunciado: "¿Compila este programa?".into(),
+                enunciado_facil: None,
                 codigo: Some(CodigoMarcado {
                     texto: codigo.into(),
                     marcas: Vec::new(),
@@ -359,6 +370,7 @@ impl Catalogo {
                 pistas: Vec::new(),
                 porque: Vec::new(),
                 explicacion: explicacion.into(),
+                explicacion_facil: None,
                 libro: "4.2".into(),
                 guion: None,
                 cuerpo: segundo_paso(pasos),

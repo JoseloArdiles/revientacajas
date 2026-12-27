@@ -3,6 +3,9 @@
 //! Se escribe en Markdown con directivas (`plan.md`) y aquí llega ya en piezas: la interfaz pinta cada
 //! [`BloquePlan`] con su componente y nunca tiene que entender el Markdown de bloques. Los textos llevan
 //! solo el de siempre: `**negrita**`, `` `código` `` y `[[término]]`.
+//!
+//! **Rust que se ve aquí:** `PlanDelJefe::bloques` devuelve `impl Iterator`: recorre los bloques de
+//! todas las páginas como si fueran una sola lista, sin crear ninguna (paradas 12 y 15).
 
 use serde::Serialize;
 
@@ -42,6 +45,8 @@ json::campos! { PantallaPlan { titulo, bloques } }
 pub enum BloquePlan {
     /// Párrafos y listas cortas.
     Texto { texto: String },
+    /// Lo que se lee con «Lectura fácil» en vez de los `Texto` de su página. Sin ese ajuste no se enseña.
+    Facil { texto: String },
     /// Un bocadillo con el retrato de quien habla.
     Dialogo { quien: Personaje, texto: String },
     /// Un programa, o un trozo. Lo que se dice de él está comprobado con `rustc`.
@@ -89,8 +94,9 @@ pub enum BloquePlan {
 }
 json::variantes! {
     BloquePlan {
-        Texto { texto }, Dialogo { quien, texto }, Codigo { codigo, salida; errores, panico, ensayo },
-        Lamina { guion, paso }, Pregunta { reto }, Regla { texto }, Escribano { texto },
+        Texto { texto }, Facil { texto }, Dialogo { quien, texto },
+        Codigo { codigo, salida; errores, panico, ensayo }, Lamina { guion, paso }, Pregunta { reto },
+        Regla { texto }, Escribano { texto },
         Simplificado { texto }, Cuaderno { texto }, Detalle { pista, texto }, Libro { seccion },
         Ferro { objetivo },
     }

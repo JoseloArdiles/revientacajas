@@ -19,6 +19,11 @@
 //! - `guardado`: leer una partida guardada, también las de versiones anteriores;
 //! - `archivo`: el resumen de una partida y el archivo que se exporta;
 //! - `vistas`: lo que se enseña.
+//!
+//! **Rust que se ve aquí:** hay un `impl Partida` en cada uno de esos archivos. Un módulo de dentro
+//! ve lo privado del que lo contiene, así que los campos no tienen que ser `pub` (parada 9).
+//! [`Partida::despachar`] trabaja sobre un `clone` y solo al final cambia una partida por otra: si
+//! algo falla a medias, la de antes sigue entera (parada 5).
 
 use crate::mapa::{Conjunto, Mapa};
 
@@ -156,8 +161,11 @@ struct LogroObtenido {
     dia: u32,
     /// Ya se ha mirado en el estuche.
     visto: bool,
+    /// La parada de la caja en la que se estaba. Las partidas de antes no lo tienen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    lugar: Option<Parada>,
 }
-json::campos! { LogroObtenido { dia, visto } }
+json::campos! { LogroObtenido { dia, visto, lugar } }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
 struct Coleccion {
@@ -282,9 +290,12 @@ impl Partida {
         if accion != toque {
             self.sesion.toques_ferro = 0;
         }
+        let de_otro_dia = matches!(accion, Accion::Entrar | Accion::VerInsignias);
         let mut eventos = self.aplicar(catalogo, accion, ahora)?;
         self.dorar_pestillos(catalogo, &mut eventos);
-        self.entregar_insignias(catalogo, &mut eventos);
+        // Al abrir el juego o el estuche llegan las que se ganaron antes: no se sabe dónde.
+        let lugar = (!de_otro_dia).then(|| self.donde_se_esta(catalogo, &eventos));
+        self.entregar_insignias(catalogo, lugar.flatten(), &mut eventos);
         if self.rango() > rango {
             eventos.push(Evento::RangoNuevo {
                 rango: self.rango(),

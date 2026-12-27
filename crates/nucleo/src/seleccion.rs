@@ -1,4 +1,10 @@
 //! Qué pregunta sale esta vez en una rueda (plan maestro 3.3.1; sistemas §4.6).
+//!
+//! No se busca la pregunta perfecta: se va reduciendo la lista, de la preferencia más importante a
+//! la menos. Una que no cumple nadie no cuenta, y así siempre sale alguna.
+//!
+//! **Rust que se ve aquí:** cada preferencia es un *closure* que se pasa a `preferir`, y `retain`
+//! se queda con las que lo cumplen (parada 15).
 
 use crate::mapa::Mapa;
 
@@ -109,6 +115,7 @@ mod pruebas {
             personaje: Personaje::Reme,
             etiquetas: Vec::new(),
             enunciado: String::new(),
+            enunciado_facil: None,
             codigo: None,
             archivos: Vec::new(),
             ensayo: None,
@@ -117,6 +124,7 @@ mod pruebas {
             pistas: Vec::new(),
             porque: Vec::new(),
             explicacion: String::new(),
+            explicacion_facil: None,
             libro: String::new(),
             guion: None,
             cuerpo,

@@ -3,6 +3,9 @@
 //!
 //! Aquí se decide con qué llaves se arma cada una y qué pasa al terminarla. Lo que pasa en medio es de
 //! `cerradura`, como en cualquier otra caja.
+//!
+//! **Rust que se ve aquí:** `std::mem::replace` pone en la partida otro azar mientras se prepara el
+//! golpe del día, y devuelve el que había para dejarlo después como estaba (parada 6).
 
 use crate::mapa::{Conjunto, ordenar, ordenar_por};
 
@@ -63,12 +66,13 @@ json::nombres! {
 }
 
 impl ClaseRonda {
+    /// Sin los detalles: un repaso es de la misma clase con cualquier filtro.
     pub fn de(asunto: &Asunto) -> ClaseRonda {
         match asunto {
             Asunto::Repaso { .. } => ClaseRonda::Repaso,
             Asunto::PuestaAlDia => ClaseRonda::PuestaAlDia,
             Asunto::GolpeDelDia => ClaseRonda::GolpeDelDia,
-            Asunto::Practica { .. } => ClaseRonda::Practica,
+            Asunto::Practica { .. } | Asunto::PracticaDeParada { .. } => ClaseRonda::Practica,
             Asunto::Contrarreloj => ClaseRonda::Contrarreloj,
             Asunto::Revision { .. } => ClaseRonda::Revision,
             Asunto::PruebaDeAcceso { .. } => ClaseRonda::PruebaDeAcceso,
@@ -85,8 +89,8 @@ pub(super) struct Ronda {
     pub dia: u32,
     pub ruedas: Ruedas,
     pub terminada: bool,
-    /// En la mesa de trabajo las ruedas no se acumulan: aquí se cuentan las hechas y, de esas, las
-    /// acertadas a la primera.
+    /// En la mesa de trabajo las ruedas no se acumulan: aquí se cuentan las de las vueltas anteriores
+    /// y, de esas, las acertadas a la primera.
     pub hechas: (u32, u32),
     /// En el contrarreloj, el tiempo con el que se juega y lo que se va tardando.
     pub tiempo: TiempoContrarreloj,
@@ -204,12 +208,12 @@ impl Partida {
                 intercalar(catalogo, llaves)
             }
             Asunto::GolpeDelDia => return self.llaves_del_golpe(catalogo),
-            Asunto::Practica { concepto } => {
-                let tallada = self.conceptos.get(concepto).is_some_and(|l| l.aciertos > 0);
-                if !tallada || !catalogo.se_practica(concepto) {
+            Asunto::Practica { .. } | Asunto::PracticaDeParada { .. } => {
+                let llaves = self.llaves_de_la_mesa(catalogo, asunto, &[]);
+                if llaves.is_empty() {
                     return no("Solo se practica con llaves talladas.");
                 }
-                vec![concepto.clone()]
+                llaves
             }
             Asunto::Contrarreloj => {
                 if !self.juego.contrarreloj {
@@ -255,6 +259,40 @@ impl Partida {
             return no("Todavía no hay ruedas para esto.");
         }
         Ok(llaves.into_iter().map(|llave| (llave, None)).collect())
+    }
+
+    /// ¿Se puede poner en la mesa de trabajo? Tallada y con preguntas: hay alguna que no las tiene.
+    pub(super) fn va_a_la_mesa(&self, catalogo: &Catalogo, llave: &ConceptoId) -> bool {
+        let tallada = self.conceptos.get(llave).is_some_and(|l| l.aciertos > 0);
+        tallada && catalogo.se_practica(llave)
+    }
+
+    /// Las llaves de una vuelta a la mesa de trabajo, mezcladas. `antes` son las de la vuelta anterior, con
+    /// la que se acaba de jugar al final: delante van las que se quedaron fuera, y esa no sale dos veces
+    /// seguidas si hay otra.
+    fn llaves_de_la_mesa(
+        &mut self,
+        catalogo: &Catalogo,
+        asunto: &Asunto,
+        antes: &[ConceptoId],
+    ) -> Vec<ConceptoId> {
+        let elegidas = match asunto {
+            Asunto::Practica { concepto } => vec![concepto],
+            Asunto::PracticaDeParada { parada } => catalogo.llaves_de(*parada),
+            _ => Vec::new(),
+        };
+        let mut llaves: Vec<ConceptoId> = elegidas
+            .into_iter()
+            .filter(|id| self.va_a_la_mesa(catalogo, id))
+            .cloned()
+            .collect();
+        self.azar.barajar(&mut llaves);
+        ordenar_por(&mut llaves, |id| antes.contains(id));
+        llaves.truncate(Catalogo::MAX_RUEDAS);
+        if llaves.len() > 1 && llaves.first() == antes.last() {
+            llaves.rotate_left(1);
+        }
+        llaves
     }
 
     /// Todas las que tocan hoy y se pueden preguntar, en el orden del repaso.
@@ -436,23 +474,19 @@ impl Partida {
     // Terminar
     // -----------------------------------------------------------------------------------------
 
-    /// Ya no queda ninguna rueda. En la mesa de trabajo se pone otra: solo termina al dejarla.
+    /// Ya no queda ninguna rueda. En la mesa de trabajo empieza otra vuelta: solo termina al dejarla.
     pub(super) fn acabar_ronda(
         &mut self,
-        catalogo: &Catalogo,
+        mesa: &mut Mesa,
         clase: ClaseRonda,
-        ruedas: &mut Ruedas,
         ahora: u32,
         eventos: &mut Vec<Evento>,
     ) -> Result<(), ErrorNucleo> {
-        let aciertos = a_la_primera(ruedas);
         if clase == ClaseRonda::Practica {
-            if let Some(ronda) = self.rondas.get_mut(&clase) {
-                ronda.hechas.0 += 1;
-                ronda.hechas.1 += u32::from(aciertos);
-            }
-            return self.poner_otra(catalogo, ruedas, ahora);
+            return self.otra_vuelta(mesa, ahora);
         }
+        let (catalogo, ruedas) = (mesa.catalogo, &mut mesa.ruedas);
+        let aciertos = a_la_primera(ruedas);
         let Some(ronda) = self.rondas.get_mut(&clase) else {
             return Ok(());
         };
@@ -502,7 +536,8 @@ impl Partida {
                     self.aprobar(catalogo, clase, parada, ruedas, eventos);
                 }
             }
-            Asunto::Revision { .. } | Asunto::Practica { .. } => {}
+            Asunto::Revision { .. } | Asunto::Practica { .. } | Asunto::PracticaDeParada { .. } => {
+            }
         }
         let (monedas, motivo) = premio;
         self.cobrar(monedas, 0, eventos);
@@ -516,31 +551,55 @@ impl Partida {
         Ok(())
     }
 
-    /// Otra rueda de la misma llave, sin repetir las últimas preguntas.
-    fn poner_otra(
-        &mut self,
-        catalogo: &Catalogo,
-        ruedas: &mut Ruedas,
-        ahora: u32,
-    ) -> Result<(), ErrorNucleo> {
-        let Some(mut anterior) = ruedas.ruedas.pop() else {
+    /// Otra vuelta a la mesa de trabajo: una rueda por llave, sin repetir las últimas preguntas.
+    fn otra_vuelta(&mut self, mesa: &mut Mesa, ahora: u32) -> Result<(), ErrorNucleo> {
+        let (catalogo, clase) = (mesa.catalogo, ClaseRonda::Practica);
+        let Some(ronda) = self.rondas.get_mut(&clase) else {
             return Ok(());
         };
-        let sobran = anterior.vistas.len().saturating_sub(PREGUNTAS_RECIENTES);
-        anterior.vistas.drain(..sobran);
+        ronda.hechas.0 += u32::from(mesa.ruedas.total());
+        ronda.hechas.1 += u32::from(a_la_primera(&mesa.ruedas));
+        let asunto = ronda.asunto.clone();
+
+        let ultima = usize::from(mesa.numero);
+        let mut anteriores = std::mem::take(&mut mesa.ruedas.ruedas);
+        // Una fallada vuelve más tarde: la última que se ha jugado no siempre es la última de la lista.
+        if ultima < anteriores.len() {
+            let rueda = anteriores.remove(ultima);
+            anteriores.push(rueda);
+        }
+        let antes: Vec<ConceptoId> = anteriores
+            .iter()
+            .filter_map(|r| match &r.fuente {
+                Fuente::Llave(llave) => Some(llave.clone()),
+                Fuente::Ranura(_) => None,
+            })
+            .collect();
+
         let preferencias = Preferencias {
-            clase: Some(ClaseRonda::Practica),
+            clase: Some(clase),
             ..Preferencias::default()
         };
-        let fuente = anterior.fuente.clone();
-        let otra = self.elegir(catalogo, None, &fuente, Some(&anterior), preferencias)?;
-        let mut rueda = EstadoRueda::nueva(fuente, otra.clone(), ahora);
-        rueda.vistas = anterior.vistas;
-        rueda.poner_variante(otra, ahora);
-        let mut otras = Ruedas::nuevas(vec![rueda]);
-        otras.oficio = ruedas.oficio;
-        otras.llaves = std::mem::take(&mut ruedas.llaves);
-        *ruedas = otras;
+        let mut ruedas = Vec::new();
+        for llave in self.llaves_de_la_mesa(catalogo, &asunto, &antes) {
+            let fuente = Fuente::Llave(llave);
+            let mut anterior = anteriores.iter_mut().find(|r| r.fuente == fuente);
+            if let Some(anterior) = &mut anterior {
+                let sobran = anterior.vistas.len().saturating_sub(PREGUNTAS_RECIENTES);
+                anterior.vistas.drain(..sobran);
+            }
+            let otra = self.elegir(catalogo, None, &fuente, anterior.as_deref(), preferencias)?;
+            let mut rueda = EstadoRueda::nueva(fuente, otra.clone(), ahora);
+            if let Some(anterior) = anterior {
+                rueda.vistas = std::mem::take(&mut anterior.vistas);
+                rueda.poner_variante(otra, ahora);
+            }
+            ruedas.push(rueda);
+        }
+        let mut otras = Ruedas::nuevas(ruedas);
+        otras.oficio = mesa.ruedas.oficio;
+        otras.llaves = std::mem::take(&mut mesa.ruedas.llaves);
+        mesa.ruedas = otras;
         Ok(())
     }
 
@@ -602,20 +661,28 @@ impl Partida {
         }
     }
 
-    /// «Dejar la mesa».
+    /// «Dejar la mesa»: la práctica termina y queda delante su resumen, como el de cualquier ronda. Si se
+    /// estaba con otra cosa, se aparta para seguir después.
     pub(super) fn dejar(&mut self) -> Result<Vec<Evento>, ErrorNucleo> {
         let clase = ClaseRonda::Practica;
-        let practicando = self.en_juego.take() == Some(EnJuego::Ronda(clase));
+        let practicando = self.en_juego == Some(EnJuego::Ronda(clase));
         match self.rondas.get_mut(&clase) {
             Some(ronda) if practicando && !ronda.terminada => {
                 ronda.terminada = true;
+                ronda.ruedas.retirar_las_que_faltan();
+                // Las de la vuelta que se deja a medias también se han hecho.
+                let total = ronda.hechas.0 + u32::from(ronda.ruedas.total());
+                let aciertos = ronda.hechas.1 + u32::from(a_la_primera(&ronda.ruedas));
                 let numero = |n: u32| u8::try_from(n).unwrap_or(u8::MAX);
                 Ok(vec![Evento::RondaTerminada {
-                    aciertos: numero(ronda.hechas.1),
-                    total: numero(ronda.hechas.0),
+                    aciertos: numero(aciertos),
+                    total: numero(total),
                 }])
             }
-            _ => Ok(Vec::new()),
+            _ => {
+                self.en_juego = None;
+                Ok(Vec::new())
+            }
         }
     }
 }

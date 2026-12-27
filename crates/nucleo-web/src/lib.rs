@@ -11,9 +11,12 @@
 //!
 //! Lo que se pinta en todas partes viene en `vista()`. Las pantallas grandes tienen la suya y se pide
 //! al abrirlas: `llavero()`, `expediente()`, `estuche()` y `trastienda()`.
+//!
+//! **Rust que se ve aquí:** lo que puede fallar devuelve `Result<_, JsError>`, y `?` convierte cada
+//! error del núcleo en uno de JavaScript sin escribir nada más (parada 11).
 
 use nucleo::contenido::{Escena, FichaError, PlanDelJefe, Termino};
-use nucleo::evaluar::{Explicacion, evaluar, para_el_taller};
+use nucleo::evaluar::{Explicacion, evaluar, para_el_taller, sin_responder};
 use nucleo::{Accion, Baraja, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
 use nucleo::{ParaElTaller, PartidaImportada, Respuesta, ResumenPartida, RetoId};
 use nucleo::{VistaExpediente, VistaInsignia, VistaLlave, VistaReto, VistaTrastienda};
@@ -201,6 +204,18 @@ impl Motor {
             return Err(JsError::new("esa pregunta no está cargada"));
         };
         Ok(evaluar(reto, Baraja(semilla), &respuesta)?.into_ts()?)
+    }
+
+    /// La solución y la explicación de una pregunta, sin contestarla: para releer las ruedas de una caja ya
+    /// abierta. Tampoco toca la partida. `undefined` si su distrito no está cargado.
+    pub fn explicar_pregunta(
+        &self,
+        reto: String,
+        semilla: u64,
+    ) -> Result<Option<Ts<Explicacion>>, JsError> {
+        let reto = self.catalogo.reto(&RetoId(reto));
+        let explicacion = reto.map(|r| sin_responder(r, Baraja(semilla)));
+        Ok(explicacion.transpose()?.map(|e| e.into_ts()).transpose()?)
     }
 
     /// Los términos del glosario. Vacío hasta que se carga la colección.

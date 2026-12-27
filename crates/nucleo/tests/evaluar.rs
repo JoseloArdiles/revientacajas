@@ -80,10 +80,24 @@ fn quien_no_lo_sabe_recibe_la_misma_explicacion_sin_correccion() {
         let explicacion = sin_responder(&reto, BARAJA).unwrap();
         assert_eq!(explicacion.veredicto, Veredicto::NoLoSe);
         assert_eq!(explicacion.explicacion, reto.explicacion);
+        assert!(explicacion.explicacion_facil.is_some());
+        assert_eq!(explicacion.explicacion_facil, reto.explicacion_facil);
         assert_eq!(explicacion.guion, reto.guion);
         assert_eq!(explicacion.dictamen, reto.dictamen);
         assert!(!explicacion.soluciones.is_empty() && explicacion.partes.is_empty());
     }
+}
+
+/// La interfaz recibe los dos enunciados y enseña uno. Lo que no tiene versión fácil no ocupa nada en el JSON.
+#[test]
+fn el_enunciado_facil_llega_si_lo_hay() {
+    let mut reto = uno_de_cada().remove(0);
+    let vista = |reto: &Reto| serde_json::to_string(&VistaReto::de(reto, BARAJA)).unwrap();
+    assert!(!vista(&reto).contains("enunciado_facil"));
+    reto.enunciado_facil = Some("Lee el programa. ¿Qué imprime?".into());
+    let con_los_dos = vista(&reto);
+    assert!(con_los_dos.contains(&reto.enunciado));
+    assert!(con_los_dos.contains(r#""enunciado_facil":"Lee el programa. ¿Qué imprime?""#));
 }
 
 /// Las opciones no salen siempre en el mismo orden, salvo que lo tengan.
@@ -99,8 +113,9 @@ fn las_opciones_se_barajan() {
     for reto in uno_de_cada() {
         let barajado = match &reto.cuerpo {
             Cuerpo::OpcionMultiple { orden_fijo, .. } => !orden_fijo,
+            // En los que se escriben, las fichas para quien no quiera teclear.
+            Cuerpo::Hueco { .. } => true,
             Cuerpo::PredecirSalida { modo, .. }
-            | Cuerpo::Hueco { modo, .. }
             | Cuerpo::Arreglar { modo, .. }
             | Cuerpo::EncontrarBug { modo, .. }
             | Cuerpo::CompletarMatch { modo, .. } => *modo == ModoRespuesta::Elegir,
@@ -283,16 +298,23 @@ fn predecir(modo: ModoRespuesta, dictamen: Dictamen) -> Reto {
             mala(salida("1\n2\n3\n", false), "una-de-mas"),
         ],
         mostrar_espacios: false,
+        mensajes: Vec::new(),
     };
     reto(cuerpo, dictamen)
 }
 
+/// Lo escrito. Si se detiene, con su mensaje, que es otro si el programa no se detiene.
 fn escribir(reto: &Reto, texto: &str, panico: bool) -> Explicacion {
+    let buena = nucleo::evaluar::soluciones(reto, BARAJA).unwrap().remove(0);
+    let Respuesta::Texto { mensaje, .. } = buena.respuesta else {
+        panic!("es de escribir");
+    };
     corregir(
         reto,
         Respuesta::Texto {
             texto: texto.into(),
             panico,
+            mensaje: panico.then_some(mensaje.unwrap_or(0)),
         },
     )
 }
@@ -361,6 +383,63 @@ fn al_elegir_la_real_se_mezcla_con_las_equivocadas() {
         panic!("es de predecir");
     };
     assert!(salidas.is_empty());
+}
+
+#[test]
+fn si_se_detiene_se_elige_con_que_mensaje() {
+    use Estado::{Bien, Mal};
+    let mut reto = predecir(
+        ModoRespuesta::Escribir,
+        Dictamen::Panico {
+            linea: 3,
+            mensaje: "attempt to divide by zero".into(),
+            salida: "1\n2\n".into(),
+        },
+    );
+    let Cuerpo::PredecirSalida { mensajes, .. } = &mut reto.cuerpo else {
+        unreachable!()
+    };
+    mensajes.push(mala("no se puede".into(), "habla-en-espanol"));
+    let mensajes_de = |reto: &Reto| match vista(reto) {
+        VistaCuerpo::PredecirSalida { mensajes, .. } => mensajes,
+        otro => panic!("{otro:?}"),
+    };
+    let con = |reto: &Reto, texto: &str, panico: bool, mensaje: Option<u8>| {
+        let respuesta = Respuesta::Texto {
+            texto: texto.into(),
+            panico,
+            mensaje,
+        };
+        evaluar(reto, BARAJA, &respuesta)
+    };
+
+    let vistos = mensajes_de(&reto);
+    assert_eq!(vistos.len(), 2);
+    let de = |texto: &str| Some(puesto(&vistos, &texto.to_string()));
+    let bien = con(&reto, "1\n2", true, de("attempt to divide by zero")).unwrap();
+    assert_eq!(bien.veredicto, Veredicto::Abierta);
+    assert_eq!(estados(&bien), [Bien, Bien]);
+    // La salida está bien, y aun así no abre: la segunda parte dice por qué.
+    let mal = con(&reto, "1\n2", true, de("no se puede")).unwrap();
+    assert_eq!(mal.veredicto, Veredicto::Alarma);
+    assert_eq!(estados(&mal), [Bien, Mal]);
+    assert_eq!(
+        mal.partes[1].malentendido.as_deref(),
+        Some("habla-en-espanol")
+    );
+    // Falta el mensaje, o sobra.
+    assert!(con(&reto, "1\n2", true, None).is_err());
+    assert!(con(&reto, "1\n2", false, Some(0)).is_err());
+    assert!(con(&reto, "1\n2", true, Some(9)).is_err());
+
+    // Si el programa no se detiene, también hay mensajes: que falten lo delataría.
+    let tranquilo = predecir(ModoRespuesta::Escribir, compila("1\n2\n"));
+    assert!(mensajes_de(&tranquilo).len() > 2);
+    let de_mas = con(&tranquilo, "1\n2", true, Some(0)).unwrap();
+    assert_eq!(de_mas.veredicto, Veredicto::Alarma);
+    assert_eq!(estados(&de_mas), [Mal, Mal]);
+    // Al elegir, el mensaje no se pregunta.
+    assert!(mensajes_de(&predecir(ModoRespuesta::Elegir, compila("1\n"))).is_empty());
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -565,6 +644,40 @@ fn las_soluciones_de_un_hueco_empiezan_por_la_canonica() {
             huecos(&["-> u32", "return n * 3;"])
         ]
     );
+}
+
+#[test]
+fn un_hueco_que_se_escribe_tambien_tiene_fichas_con_sus_trampas() {
+    let fichas = |reto: &Reto| match vista(reto) {
+        VistaCuerpo::Hueco {
+            modo, mut fichas, ..
+        } => {
+            assert_eq!(modo, ModoRespuesta::Escribir);
+            fichas.sort();
+            fichas
+        }
+        otro => panic!("{otro:?}"),
+    };
+    // Una por hueco y las malas conocidas. Que la otra también valga no hace falta decirlo.
+    let triple = el_triple();
+    assert_eq!(fichas(&triple), ["-> u32", "n * 3", "n * 3;"]);
+    // Con ellas se contesta igual que tecleando.
+    let bien = rellenar(&triple, &["-> u32", "n * 3"]);
+    assert_eq!(bien.veredicto, Veredicto::Abierta);
+
+    // Si los huecos se juzgan juntos, salen de las combinaciones, sin repetir ninguna.
+    let enlazados = de_huecos(
+        "let a: ▯ = ▯;",
+        ModoRespuesta::Escribir,
+        &[],
+        vec![Vec::new(), Vec::new()],
+        vec![
+            mala(textos(&["u8", "'1'"]), "letra-por-numero"),
+            buena(textos(&["u8", "1"])),
+            buena(textos(&["u16", "1"])),
+        ],
+    );
+    assert_eq!(fichas(&enlazados), ["'1'", "1", "u8"]);
 }
 
 #[test]

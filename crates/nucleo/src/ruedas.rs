@@ -2,6 +2,10 @@
 //!
 //! Aquí no se corrige nada: eso es de `evaluar`. Y las reglas (qué cuesta un fallo, cuándo se pregunta
 //! por qué) las pone la partida.
+//!
+//! **Rust que se ve aquí:** la cola es un `Vec` con los números de las ruedas, no con las ruedas
+//! (parada 10). Así `sacar` puede quitar un número de una lista y prestar, con `&mut`, la rueda que
+//! está en la otra (parada 6).
 
 use crate::mapa::{Mapa, ordenar};
 
@@ -31,6 +35,7 @@ pub(crate) enum Fuente {
 }
 json::variantes! { Fuente { Ranura(_), Llave(_) } }
 
+/// Todo lo que se recuerda de una rueda mientras su caja no se empiece otra vez.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub(crate) struct EstadoRueda {
     pub fuente: Fuente,
@@ -94,6 +99,8 @@ impl EstadoRueda {
         }
     }
 
+    /// Cambia la pregunta. Lo que ya ha costado la rueda se queda; las pistas abiertas eran de la
+    /// otra.
     pub fn poner_variante(&mut self, (variante, baraja): (RetoId, Baraja), ahora: u32) {
         self.vistas.retain(|v| *v != variante);
         self.vistas.push(variante.clone());
@@ -218,6 +225,14 @@ impl Ruedas {
         let rueda = &mut self.ruedas[usize::from(self.cola.remove(0))];
         rueda.intentos = rueda.intentos.saturating_add(1);
         Some(rueda)
+    }
+
+    /// Deja las cosas como están: se quedan las ruedas alineadas y las que faltaban se retiran.
+    pub fn retirar_las_que_faltan(&mut self) {
+        self.cola.clear();
+        self.ruedas.retain(|r| r.alineada);
+        self.porque = None;
+        self.refuerzo = None;
     }
 
     /// Manda la rueda que toca detrás de las dos siguientes, o al final si quedan menos.

@@ -322,8 +322,105 @@ fn la_mesa_de_trabajo_no_tiene_fin_ni_botin_ni_engana_al_calendario() {
             total: 6
         }]
     );
+    // Al dejarla queda su resumen, con la llave que se ha trabajado. Dejarla otra vez ya no hace nada.
+    assert!(ciudad.vista().en_juego.unwrap().abierta);
+    let llaves = ciudad.cerradura().resumen.unwrap().llaves;
+    assert_eq!((llaves.len(), &llaves[0].concepto), (1, &llave("C02.2")));
+    assert_eq!(ciudad.hacer(Accion::Dejar), []);
     assert_eq!(ciudad.vista().en_juego, None);
     assert_eq!(ciudad.vista().monedas, monedas);
+}
+
+const TODA_LA_DOS: Asunto = Asunto::PracticaDeParada { parada: DOS };
+
+/// La llave de la rueda que toca.
+fn llave_puesta(ciudad: &Ciudad) -> ConceptoId {
+    ciudad.reto().conceptos[0].clone()
+}
+
+#[test]
+fn una_parada_entera_mezcla_sus_llaves_talladas_en_la_mesa() {
+    let mut ciudad = con_llaves(8);
+    let sin_tallar = Asunto::PracticaDeParada { parada: SEIS };
+    assert!(no_se_puede(&mut ciudad, sin_tallar));
+    ciudad.ronda(TODA_LA_DOS);
+    let monedas = ciudad.vista().monedas;
+    let antes = ["C02.1", "C02.2"].map(|id| ciudad.guardado_de(id)["caja"].clone());
+    let mut jugadas = Vec::new();
+    for vez in 0..9 {
+        // La que se falla vuelve en la misma vuelta.
+        let bien = vez != 2;
+        jugadas.push(llave_puesta(&ciudad));
+        assert_eq!(ciudad.cerradura().pilotos, None);
+        assert!(!hay!(ciudad.contestar(bien), Evento::BotinCobrado { .. }));
+    }
+    assert!(
+        jugadas.windows(2).all(|dos| dos[0] != dos[1]),
+        "{jugadas:?}"
+    );
+    assert!(jugadas.iter().all(|l| l.0.starts_with("C02.")));
+
+    // Ocho alineadas: la que se falló no lo fue a la primera.
+    let eventos = ciudad.hacer(Accion::Dejar);
+    let fin = Evento::RondaTerminada {
+        aciertos: 7,
+        total: 8,
+    };
+    assert_eq!(eventos, [fin]);
+    assert_eq!(ciudad.vista().monedas, monedas);
+    let llaves = ciudad.cerradura().resumen.unwrap().llaves;
+    let trabajadas: Vec<&str> = llaves.iter().map(|l| l.concepto.0.as_str()).collect();
+    assert_eq!(trabajadas, ["C02.1", "C02.2"]);
+    // Solo se mueve la que tocaba repasar. La otra no ha subido por practicarla.
+    let ahora = ["C02.1", "C02.2"].map(|id| ciudad.guardado_de(id)["caja"].clone());
+    assert_ne!(ahora[0], antes[0]);
+    assert!(ahora[1].as_u64() <= antes[1].as_u64());
+}
+
+#[test]
+fn si_las_llaves_no_caben_en_una_vuelta_las_que_faltan_abren_la_siguiente() {
+    // Una parada con una llave distinta en cada una de las once ruedas que se practican.
+    let (mut indice, mut archivos) = ciudad_por_partes(|_| {});
+    let suyas = indice
+        .cajas
+        .iter_mut()
+        .filter(|c| c.parada == DOS && c.clase != ClaseCaja::Distrito);
+    let ranuras: Vec<&mut Ranura> = suyas.flat_map(|c| &mut c.ranuras).collect();
+    let mut llaves = Vec::new();
+    for (n, ranura) in ranuras.into_iter().enumerate() {
+        let id = format!("C02.{}", n + 1);
+        ranura.concepto = llave(&id);
+        for reto in &mut archivos[1].retos {
+            if ranura.variantes.contains(&reto.id) {
+                reto.conceptos = vec![llave(&id)];
+            }
+        }
+        llaves.push(id);
+    }
+    assert_eq!(llaves.len(), 11);
+    for id in &llaves[2..] {
+        let otra = indice.conceptos.iter().find(|c| c.id == llave("C02.1"));
+        let otra = Concepto {
+            id: llave(id),
+            ..otra.unwrap().clone()
+        };
+        indice.conceptos.push(otra);
+    }
+    let mut ciudad = Ciudad::por_partes(8, (indice, archivos));
+    for id in &llaves {
+        ciudad.poner_llave(id, 2, 5, false);
+    }
+
+    ciudad.ronda(TODA_LA_DOS);
+    assert_eq!(ciudad.cerradura().llaves.len(), 10);
+    let mut jugadas = Vec::new();
+    for _ in 0..11 {
+        jugadas.push(llave_puesta(&ciudad));
+        ciudad.contestar(true);
+    }
+    jugadas.sort();
+    jugadas.dedup();
+    assert_eq!(jugadas.len(), 11);
 }
 
 #[test]
@@ -559,6 +656,7 @@ fn las_insignias_llegan_solas_tambien_las_que_se_ganaron_antes_de_cargarlas() {
     assert_eq!(ids, ["primer_clac", "diez_ruedas", "secreta", "todas"]);
     let texto = insignias[0].texto.as_ref().unwrap();
     assert_eq!(texto.ambiente.as_deref(), Some("Clac."));
+    assert_eq!((insignias[0].lugar, insignias[1].lugar), (Some(UNO), None));
     let progreso = Cuenta {
         cuantas: 2,
         total: 10,
@@ -592,6 +690,109 @@ fn las_insignias_llegan_solas_tambien_las_que_se_ganaron_antes_de_cargarlas() {
         conseguidas(&ciudad.contestar(true)),
         ["diez_ruedas", "todas"]
     );
+}
+
+/// Se clava con su lugar: el de la caja que hay delante o el de la que se acaba de escribir. En un repaso no hay ninguno,
+/// y las partidas de antes no lo tienen apuntado.
+#[test]
+fn cada_insignia_recuerda_donde_se_consiguio() {
+    let lugar = |ciudad: &Ciudad| ciudad.partida.insignias(&ciudad.catalogo)[0].lugar;
+    // Con once ruedas alineadas y la colección sin descargar: la siguiente acción entrega lo que ya tocaba.
+    let con_todo_por_entregar = || {
+        let mut ciudad = Ciudad::nueva(19);
+        for caja in ["01/hucha", "01/fuerte", "01/otra"] {
+            ciudad.abrir(caja);
+        }
+        ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+        ciudad
+    };
+    let mut escribiendo = con_todo_por_entregar();
+    let mut repasando = con_todo_por_entregar();
+    escribiendo.hacer(Accion::RegistrarTaller {
+        informe: InformeTaller::Escrito {
+            reto: RetoId("01/escribir".into()),
+            superado: true,
+            compilaciones: 1,
+            pruebas_propias: 0,
+            impostores: None,
+        },
+    });
+    assert_eq!(lugar(&escribiendo), Some(UNO));
+
+    repasando.ronda(Asunto::Practica {
+        concepto: llave("C01.1"),
+    });
+    assert!(!repasando.vista().insignias_nuevas.is_empty());
+    assert_eq!(lugar(&repasando), None);
+
+    // Con la caja de delante ya abierta, se está de paseo. Y al abrir el juego llegan las de otro día.
+    let mut paseando = con_todo_por_entregar();
+    paseando.hacer(Accion::RegistrarExploracion {
+        exploracion: Exploracion::ToqueFerro,
+    });
+    let mut de_vuelta = Ciudad::nueva(19);
+    de_vuelta.abrir("01/hucha");
+    de_vuelta.empezar("01/fuerte");
+    de_vuelta.catalogo.cargar_coleccion(COLECCION).unwrap();
+    de_vuelta.hacer(Accion::Entrar);
+    for ciudad in [&paseando, &de_vuelta] {
+        assert!(!ciudad.vista().insignias_nuevas.is_empty());
+        assert_eq!(lugar(ciudad), None);
+    }
+
+    escribiendo.retocar(|j| {
+        let suya = j["logros"]["primer_clac"].as_object_mut().unwrap();
+        assert!(suya.remove("lugar").is_some());
+    });
+    assert_eq!(lugar(&escribiendo), None);
+}
+
+#[test]
+fn el_expediente_cuenta_el_codigo_escrito_y_los_errores_vistos() {
+    let falla = |reto: &mut Reto| {
+        if matches!(reto.cuerpo, Cuerpo::OpcionMultiple { .. }) {
+            // Dos veces el mismo en un programa es verlo una vez.
+            reto.dictamen = Some(no_compila(&[2, 3]));
+        }
+    };
+    let mut ciudad = Ciudad::con_retos(20, falla);
+    let expediente = |ciudad: &Ciudad| ciudad.partida.expediente(&ciudad.catalogo);
+    assert_eq!(expediente(&ciudad).errores_vistos, []);
+    let mut vistas = 0;
+    for caja in ["01/hucha", "01/fuerte", "01/otra"] {
+        ciudad.empezar(caja);
+        while !ciudad.vista().en_juego.unwrap().abierta {
+            vistas += u32::from(matches!(
+                ciudad.reto().cuerpo,
+                Cuerpo::OpcionMultiple { .. }
+            ));
+            ciudad.contestar(true);
+        }
+    }
+    assert!(vistas > 1);
+    let visto = ErrorVisto {
+        codigo: "E0384".into(),
+        veces: vistas,
+    };
+    assert_eq!(expediente(&ciudad).errores_vistos, [visto]);
+    assert_eq!(expediente(&ciudad).cajas_escritas, 0);
+    for informe in [
+        InformeTaller::Encargo {
+            etapa: "07".into(),
+            encargo: "a".into(),
+        },
+        InformeTaller::Escrito {
+            reto: RetoId("01/escribir".into()),
+            superado: true,
+            compilaciones: 1,
+            pruebas_propias: 0,
+            impostores: None,
+        },
+    ] {
+        ciudad.hacer(Accion::RegistrarTaller { informe });
+    }
+    let expediente = expediente(&ciudad);
+    assert_eq!((expediente.cajas_escritas, expediente.encargos), (1, 1));
 }
 
 #[test]

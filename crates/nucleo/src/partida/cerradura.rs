@@ -2,6 +2,11 @@
 //!
 //! Todo pasa sobre una [`Mesa`]: las ruedas que hay delante, con las reglas del sitio en el que se
 //! juegan. Una caja de la historia y un repaso se corrigen igual; lo que cambia son esas reglas.
+//!
+//! **Rust que se ve aquí:** las reglas de cada sitio parten de las de otro, con `..historia`, y
+//! solo se escribe lo que cambia (parada 7). `std::mem::take` saca las ruedas de la partida
+//! mientras dura la acción y deja otras vacías en su lugar: detrás de un `&mut` no puede quedar un
+//! hueco (paradas 5 y 6).
 
 use crate::mapa::{Mapa, ordenar};
 
@@ -171,6 +176,7 @@ pub(super) struct PorMedir {
 }
 
 impl PorMedir {
+    /// Convierte los dos días apuntados en «hace cuántos días».
     pub fn contar_dias(&mut self, hoy: u32) {
         let desde = |dia: Option<u32>| dia.map(|d| hoy.saturating_sub(d));
         self.de_la_rueda.visto_hace = desde(self.visto);
@@ -1222,9 +1228,7 @@ impl Partida {
                 self.abrir_caja(mesa.catalogo, caja, &mut mesa.ruedas, eventos);
                 Ok(())
             }
-            (None, Some(clase)) => {
-                self.acabar_ronda(mesa.catalogo, clase, &mut mesa.ruedas, ahora, eventos)
-            }
+            (None, Some(clase)) => self.acabar_ronda(mesa, clase, ahora, eventos),
             (None, None) => Ok(()),
         }
     }

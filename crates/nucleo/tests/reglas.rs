@@ -45,12 +45,103 @@ fn una_hucha_limpia_da_cuarenta_monedas_y_la_cuarta_parte_de_prima() {
     let resumen = ciudad.cerradura().resumen.unwrap();
     assert_eq!((resumen.cobro.bolsa, resumen.cobro.prima), (40, 10));
     assert_eq!((resumen.aciertos, resumen.a_la_primera), (4, 4));
+    let perfecta = Composicion {
+        valian: 40,
+        porcentaje_de_prima: 25,
+        prima_posible: 10,
+        ..Composicion::default()
+    };
+    assert_eq!(
+        (resumen.repetida, resumen.composicion),
+        (false, Some(perfecta))
+    );
 
     // Repetirla da la cuarta parte y no tiene prima.
     ciudad.empezar(HUCHA);
     assert_eq!(a_la_bolsa(&ciudad.contestar(true)), 2);
     ciudad.acertar_todo();
     assert_eq!(monedas(&ciudad), 118);
+    let resumen = ciudad.cerradura().resumen.unwrap();
+    let repetida = Composicion {
+        valian: 8,
+        ..Composicion::default()
+    };
+    assert_eq!(
+        (resumen.repetida, resumen.composicion),
+        (true, Some(repetida))
+    );
+}
+
+#[test]
+fn el_resumen_dice_por_donde_se_ha_ido_cada_moneda() {
+    let mut ciudad = Ciudad::nueva(2);
+    ciudad.empezar(HUCHA);
+    // La 1 se falla, y vuelve por el 40 %: 4 monedas. En la 2 se paga el estetoscopio: 7 de 10.
+    ciudad.contestar(false);
+    pedir_pista(&mut ciudad);
+    let segunda = ciudad.cerradura().reto.unwrap().id;
+    ciudad.acertar_todo();
+    let resumen = ciudad.cerradura().resumen.unwrap();
+    assert_eq!((resumen.cobro.bolsa, resumen.cobro.prima), (31, 3));
+    let composicion = resumen.composicion.unwrap();
+    assert_eq!(
+        composicion,
+        Composicion {
+            valian: 40,
+            por_tropiezos: 6,
+            por_pistas: 3,
+            porcentaje_de_prima: 10,
+            prima_posible: 10,
+        }
+    );
+    let como: Vec<_> = resumen
+        .ruedas
+        .iter()
+        .map(|r| (r.intentos, r.pista, r.botin))
+        .collect();
+    assert_eq!(como, [(2, 0, 4), (1, 1, 7), (1, 0, 10), (1, 0, 10)]);
+    assert_eq!(resumen.ruedas[1].reto, segunda);
+}
+
+#[test]
+fn las_cuentas_del_resumen_cuadran_con_una_alarma_general_y_una_marcha_menos() {
+    let mut ciudad = Ciudad::nueva(3);
+    ciudad.empezar(HUCHA);
+    ciudad.contestar(true);
+    ciudad.contestar(true);
+    for _ in 0..3 {
+        ciudad.contestar(false);
+    }
+    ciudad.hacer(Accion::BajarMarcha {
+        caja: CajaId(HUCHA.into()),
+        aceptar: true,
+    });
+    ciudad.acertar_todo();
+    let resumen = ciudad.cerradura().resumen.unwrap();
+    let suyo = resumen.composicion.unwrap();
+    assert_eq!((suyo.valian, suyo.por_pistas), (40, 0));
+    assert_eq!(resumen.cobro.bolsa + suyo.por_tropiezos, 40);
+    assert_eq!((suyo.porcentaje_de_prima, resumen.cobro.prima), (0, 0));
+}
+
+#[test]
+fn cada_caja_dice_cuantas_de_sus_ruedas_estan_alineadas() {
+    let mut ciudad = Ciudad::nueva(1);
+    let ruedas = |ciudad: &Ciudad| {
+        let vista = ciudad.vista();
+        let hucha = vista.cajas.iter().find(|c| c.id.0 == HUCHA).unwrap();
+        (hucha.ruedas.cuantas, hucha.ruedas.total)
+    };
+    assert_eq!(ruedas(&ciudad), (0, 4));
+    ciudad.empezar(HUCHA);
+    ciudad.contestar(true);
+    ciudad.contestar(false);
+    assert_eq!(ruedas(&ciudad), (1, 4));
+    ciudad.acertar_todo();
+    assert_eq!(ruedas(&ciudad), (4, 4));
+    // Al repetirla no se pierde lo que ya se había hecho.
+    ciudad.empezar(HUCHA);
+    assert_eq!(ruedas(&ciudad), (4, 4));
 }
 
 #[test]

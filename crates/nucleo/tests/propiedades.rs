@@ -44,8 +44,16 @@ fn respuesta() -> impl Strategy<Value = Respuesta> {
     prop_oneof![
         indice().prop_map(|indice| Respuesta::Opcion { indice }),
         indices().prop_map(|indices| Respuesta::Opciones { indices }),
-        (prop_oneof!["1 2", "\\PC{0,20}"], any::<bool>())
-            .prop_map(|(texto, panico)| Respuesta::Texto { texto, panico }),
+        (
+            prop_oneof!["1 2", "\\PC{0,20}"],
+            any::<bool>(),
+            prop::option::of(indice())
+        )
+            .prop_map(|(texto, panico, mensaje)| Respuesta::Texto {
+                texto,
+                panico,
+                mensaje,
+            }),
         indice().prop_map(|salida| Respuesta::Compila { salida }),
         (indice(), prop::option::of(linea()))
             .prop_map(|(motivo, linea)| Respuesta::NoCompila { motivo, linea }),
@@ -356,7 +364,8 @@ fn plantear(idea: &Idea, ciudad: &Ciudad) -> Option<Accion> {
                     },
                     1 => Asunto::PuestaAlDia,
                     2 => Asunto::GolpeDelDia,
-                    3 => Asunto::Practica { concepto },
+                    3 if cual % 16 < 8 => Asunto::Practica { concepto },
+                    3 => Asunto::PracticaDeParada { parada },
                     4 => Asunto::Contrarreloj,
                     5 => Asunto::Revision { parada },
                     6 => Asunto::PruebaDeAcceso { parada },

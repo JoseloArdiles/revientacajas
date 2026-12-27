@@ -34,6 +34,7 @@ fn lo_elegido_se_dice_con_los_puestos_del_archivo() {
         let respuesta = Respuesta::Texto {
             texto: "Paca".into(),
             panico: false,
+            mensaje: None,
         };
         assert_eq!(eleccion(&reto, Baraja(1), &respuesta), None);
     }

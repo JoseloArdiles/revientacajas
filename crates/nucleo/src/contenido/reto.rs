@@ -7,6 +7,10 @@
 //!   ([`Conocida::dictamen`]), porque en la web no hay compilador;
 //! - lo que solo sirve para comprobar el reto (la solución de «escribir», sus pruebas ocultas, los
 //!   impostores) no está: quien abra el JSON no puede encontrarlo.
+//!
+//! **Rust que se ve aquí:** [`Conocida`] es un genérico. La misma nota sirve para un texto, para un
+//! número de línea o para un arreglo entero: solo cambia el tipo de `valor` (parada 12). [`Cuerpo`]
+//! es un `enum`: un reto es de un tipo y solo de uno (parada 8).
 
 use serde::Serialize;
 
@@ -41,6 +45,9 @@ pub struct Reto {
     pub etiquetas: Vec<String>,
     /// La pregunta, en Markdown en línea.
     pub enunciado: String,
+    /// La que se enseña con «Lectura fácil», si la hay.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enunciado_facil: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codigo: Option<CodigoMarcado>,
     /// Los demás archivos del programa, si tiene más de uno.
@@ -63,6 +70,9 @@ pub struct Reto {
     pub porque: Vec<Conocida>,
     /// Lo que explica el Escribano después de responder, se acierte o no. En Markdown.
     pub explicacion: String,
+    /// La que se enseña con «Lectura fácil», si la hay.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub explicacion_facil: Option<String>,
     /// La sección del Libro: `"4.1"`. Su título y su dirección están en el índice.
     pub libro: String,
     /// El guion de su lámina: `"G05-mover-string"`.
@@ -72,11 +82,12 @@ pub struct Reto {
 }
 json::campos! {
     Reto {
-        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, codigo, ensayo, dictamen,
-        explicacion, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
+        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, enunciado_facil, codigo, ensayo,
+        dictamen, explicacion, explicacion_facil, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
     }
 }
 
+/// Lo que pide un reto, de menos a más.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Nivel {
@@ -98,6 +109,7 @@ pub enum Plataforma {
 }
 json::nombres! { Plataforma { Web, Escritorio } }
 
+/// Quien plantea un reto o habla en una escena.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Personaje {
@@ -182,7 +194,9 @@ impl Reto {
         en(&self.porque, id)
             || match &self.cuerpo {
                 Cuerpo::OpcionMultiple { opciones, .. } => en(opciones, id),
-                Cuerpo::PredecirSalida { salidas, .. } => en(salidas, id),
+                Cuerpo::PredecirSalida {
+                    salidas, mensajes, ..
+                } => en(salidas, id) || en(mensajes, id),
                 Cuerpo::Compila {
                     motivos, salidas, ..
                 } => en(motivos, id) || en(salidas, id),
@@ -419,6 +433,7 @@ pub struct Pista {
 }
 json::campos! { Pista { texto, paso_guion, ejemplo; lineas } }
 
+/// Un programa parecido al del reto, ya resuelto, con lo que imprime. Va en la última pista.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Ejemplo {
@@ -448,6 +463,10 @@ pub enum Cuerpo {
         salidas: Vec<Conocida<Salida>>,
         /// Se ven los espacios, porque cuentan.
         mostrar_espacios: bool,
+        /// Si el programa entra en pánico y se escribe la salida: los mensajes equivocados entre los que está
+        /// el de verdad, que es el del `dictamen`.
+        #[serde(skip_serializing_if = "Vec::is_empty")]
+        mensajes: Vec<Conocida>,
     },
     /// T03. ¿Compila? La respuesta sale del `dictamen` del reto.
     Compila {
@@ -563,7 +582,7 @@ pub enum Cuerpo {
 json::variantes! {
     Cuerpo {
         OpcionMultiple { varias, orden_fijo, opciones },
-        PredecirSalida { modo, salidas, mostrar_espacios },
+        PredecirSalida { modo, salidas, mostrar_espacios; mensajes },
         Compila { pide_linea, motivos, salidas }, Hueco { modo, fichas, huecos, combinaciones },
         Ordenar { fijas, libres, trampas },
         Arreglar { modo, salida_esperada, edicion_libre_escritorio, prohibido, arreglos },
@@ -682,6 +701,7 @@ pub struct FilaTraza {
 }
 json::campos! { FilaTraza { linea, valores } }
 
+/// Una pregunta sobre el mensaje de `rustc`: qué código es, qué señala una etiqueta...
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct PreguntaFicha {
     pub tipo: TipoPregunta,

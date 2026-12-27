@@ -1,4 +1,9 @@
 //! Lo que se enseña de la partida. Nada de aquí la cambia.
+//!
+//! Cada función rellena uno de los tipos de `vista`. Lo que todavía no se debe saber no se copia.
+//!
+//! **Rust que se ve aquí:** todas reciben `&self`. Que mirar no cambie nada no es una costumbre: lo
+//! comprueba el compilador (parada 6). Las listas salen de `iter`, `map` y `collect` (parada 15).
 
 use super::cerradura::{Pistas, Reglas, botin_de, cabe_silenciador, siguiente_pista, vista_pista};
 use super::cuentas::DiaJugado;
@@ -9,10 +14,11 @@ use crate::adaptacion::Zona;
 use crate::ajustes::LaminaEnReto;
 use crate::clasico;
 use crate::contenido::{
-    Caja, Catalogo, CategoriaCosmetico, ClaseCaja, ConceptoId, Cosmetico, Distrito, Medida, Nivel,
-    Parada, Reto,
+    Caja, Catalogo, CategoriaCosmetico, ClaseCaja, ConceptoId, Cosmetico, Dictamen, Distrito,
+    Medida, Nivel, Parada, Reto,
 };
 use crate::dominio::Llave;
+use crate::economia::{self, Botin};
 use crate::evaluar::ofrecer;
 use crate::perfil::Dificultad;
 use crate::ruedas::{EstadoRueda, Fuente, Ruedas};
@@ -167,8 +173,23 @@ impl Partida {
             clase: caja.clase,
             contador: contador(catalogo, caja),
             acceso,
+            ruedas: self.cuenta_de_ruedas(caja, acceso),
             reto_de_escribir: caja.reto.clone(),
             escrita: self.escrita_alguna_vez(caja),
+        }
+    }
+
+    /// «2 de 5 ruedas». A medias se cuentan también las intercaladas, que son las que se ven al jugarla.
+    fn cuenta_de_ruedas(&self, caja: &Caja, acceso: AccesoCaja) -> Cuenta {
+        match (acceso, self.cajas.get(&caja.id)) {
+            (AccesoCaja::AMedias, Some(EstadoCaja::Ruedas(ruedas))) => Cuenta {
+                cuantas: u32::from(ruedas.alineadas()),
+                total: u32::from(ruedas.total()),
+            },
+            _ => Cuenta {
+                cuantas: self.ruedas_hechas(caja),
+                total: caja.ranuras.len() as u32,
+            },
         }
     }
 
@@ -277,7 +298,9 @@ impl Partida {
                 .filter(|(clase, _)| *clase == ClaseRonda::Contrarreloj)
                 .zip(puesto)
                 .map(|((_, ronda), (_, reto))| limite_ms(reto, ronda.tiempo)),
-            resumen: actual.is_none().then(|| Box::new(self.resumen(ruedas))),
+            resumen: actual
+                .is_none()
+                .then(|| Box::new(self.resumen(caja, ruedas))),
         }
     }
 
@@ -320,7 +343,7 @@ impl Partida {
         }
     }
 
-    fn resumen(&self, ruedas: &Ruedas) -> VistaResumen {
+    fn resumen(&self, caja: Option<&Caja>, ruedas: &Ruedas) -> VistaResumen {
         let llaves = ruedas.llaves.iter().filter_map(|(id, antes)| {
             let llave = self.conceptos.get(id)?;
             Some(CambioDeUnaLlave {
@@ -339,6 +362,44 @@ impl Partida {
             a_la_primera: a_la_primera(ruedas),
             con_pistas: ruedas.ruedas.iter().filter(|r| r.pista_max > 0).count() as u8,
             llaves: llaves.collect(),
+            repetida: ruedas.repetida,
+            composicion: caja.map(|caja| self.composicion(caja, ruedas)),
+            ruedas: ruedas.ruedas.iter().map(rueda_hecha).collect(),
+        }
+    }
+
+    /// Reparte lo que valían las ruedas de una caja entre lo ganado y lo que se ha quedado por el camino.
+    ///
+    /// Cada rueda se vuelve a calcular sin tropiezos, con sus pistas y sin ellas: la diferencia es lo del
+    /// Tuerto. El resto de lo que falta en la bolsa son los tropiezos, y así las cifras cuadran siempre.
+    fn composicion(&self, caja: &Caja, ruedas: &Ruedas) -> Composicion {
+        let dificultad = self.juego.dificultad;
+        let (mut valian, mut por_pistas) = (0, 0);
+        for rueda in &ruedas.ruedas {
+            let suya = Botin {
+                factor: 100,
+                marcha_baja: false,
+                ..botin_de(Some(caja), None, ruedas, rueda, false)
+            };
+            // Si se ha bajado la dificultad a mitad de la caja, lo que dio puede ser más de lo que daría ahora.
+            let da = |botin: Botin| botin.calcular(dificultad).max(rueda.botin);
+            let sin_pistas = da(Botin { pista: 0, ..suya });
+            valian += sin_pistas;
+            por_pistas += sin_pistas - da(suya);
+        }
+        let (porcentaje_de_prima, prima_posible) = match ruedas.repetida {
+            true => (0, 0),
+            false => (
+                economia::porcentaje_de_prima(ruedas.pilotos, dificultad),
+                economia::prima(valian, 0, dificultad),
+            ),
+        };
+        Composicion {
+            valian,
+            por_tropiezos: (valian - por_pistas).saturating_sub(ruedas.bolsa),
+            por_pistas,
+            porcentaje_de_prima,
+            prima_posible,
         }
     }
 
@@ -366,6 +427,7 @@ impl Partida {
                     oxido: llave.oxido(hoy),
                     pulida_el: llave.pulida_el,
                     proximo_repaso: (llave.caja > 0).then_some(llave.proximo_repaso),
+                    se_practica: self.va_a_la_mesa(catalogo, &concepto.id),
                     tipos_limpios: llave.tipos_limpios.clone(),
                     dias_limpios: llave.dias_limpios,
                     historial: llave.historial.clone(),
@@ -435,16 +497,25 @@ impl Partida {
                 .malentendidos
                 .iter()
                 .filter(|(_, idea)| idea.activa())
-                .map(|(id, _)| {
+                .map(|(id, idea)| {
                     let suyo = catalogo.malentendido(id);
                     IdeaARevisar {
                         malentendido: id.clone(),
+                        veces: idea.veces,
+                        concepto: suyo.map(|m| m.concepto.clone()),
                         texto: suyo.map(|m| m.cuaderno.clone()),
                         contraste: suyo.and_then(|m| m.contraste.first().cloned()),
                     }
                 })
                 .collect(),
             fichas_leidas: self.cuentas.numero(Medida::FichasLeidas),
+            arreglos_sin_pistas: self.cuentas.numero(Medida::ArreglosConHelpSinPistas),
+            errores_vistos: self.errores_vistos(catalogo),
+            cajas_escritas: self.cuentas.numero(Medida::CajasDelDistritoEscritas),
+            encargos: self
+                .cuentas
+                .lista(Medida::Encargos)
+                .map_or(0, |l| l.len() as u32),
             mensajes_originales: self.cuentas.numero(Medida::MensajesOriginalesLeidos),
             noches_trabajadas: suma(|d| d.noches),
             golpes_del_dia: self.cuentas.numero(Medida::GolpesDelDia),
@@ -458,6 +529,29 @@ impl Partida {
                 .map(vista_dia)
                 .collect(),
         }
+    }
+
+    /// Los errores de los programas que ya han salido, y cuántas veces. No se apuntan aparte: se cuentan las
+    /// veces que se ha jugado cada reto que los tiene.
+    fn errores_vistos(&self, catalogo: &Catalogo) -> Vec<ErrorVisto> {
+        let mut veces = crate::mapa::Mapa::<String, u32>::new();
+        for (id, historial) in &self.retos {
+            let Some(Dictamen::NoCompila { errores }) =
+                catalogo.reto(id).and_then(|r| r.dictamen.as_ref())
+            else {
+                continue;
+            };
+            for (n, error) in errores.iter().enumerate() {
+                // Si un programa tiene dos veces el mismo, se ha visto una vez.
+                if errores[..n].iter().all(|e| e.codigo != error.codigo) {
+                    *veces.get_or_default(error.codigo.clone()) += historial.veces;
+                }
+            }
+        }
+        let vistos = veces.into_iter();
+        vistos
+            .map(|(codigo, veces)| ErrorVisto { codigo, veces })
+            .collect()
     }
 
     /// Las ruedas de una caja que ya se han alineado alguna vez.
@@ -498,6 +592,7 @@ impl Partida {
                         titulo: logro.titulo.clone(),
                     }),
                     conseguida,
+                    lugar: self.logros.get(&logro.id).and_then(|l| l.lugar),
                     progreso: match conseguida {
                         None if se_ve => self.progreso_de(catalogo, logro),
                         _ => None,
@@ -605,6 +700,15 @@ fn vista_taquilla(taquilla: &clasico::Caja) -> VistaCerradura {
         quedan: taquilla.intentos_restantes(),
         situacion: taquilla.situacion(),
         combinacion: taquilla.combinacion_descubierta().map(<[u8]>::to_vec),
+    }
+}
+
+fn rueda_hecha(rueda: &EstadoRueda) -> RuedaHecha {
+    RuedaHecha {
+        reto: rueda.variante.clone(),
+        intentos: rueda.intentos,
+        pista: rueda.pista_max,
+        botin: rueda.botin,
     }
 }
 

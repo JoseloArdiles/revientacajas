@@ -87,6 +87,7 @@ pub fn reto(cuerpo: Cuerpo, dictamen: Dictamen) -> Reto {
         personaje: Personaje::Jefe,
         etiquetas: Vec::new(),
         enunciado: "¿Qué hace este programa?".into(),
+        enunciado_facil: None,
         codigo: Some(CodigoMarcado {
             texto: PROGRAMA.into(),
             marcas: Vec::new(),
@@ -98,6 +99,7 @@ pub fn reto(cuerpo: Cuerpo, dictamen: Dictamen) -> Reto {
         pistas: Vec::new(),
         porque: Vec::new(),
         explicacion: format!("{SECRETO}: la explicación"),
+        explicacion_facil: Some(format!("{SECRETO}: la explicación fácil")),
         libro: "1.2".into(),
         guion: Some("L00".into()),
         cuerpo,
@@ -374,6 +376,7 @@ pub fn uno_de_cada() -> Vec<Reto> {
                 modo: ModoRespuesta::Elegir,
                 salidas: salidas(),
                 mostrar_espacios: false,
+                mensajes: Vec::new(),
             },
             compila("1 2\n"),
         ),
@@ -382,6 +385,7 @@ pub fn uno_de_cada() -> Vec<Reto> {
                 modo: ModoRespuesta::Escribir,
                 salidas: salidas(),
                 mostrar_espacios: false,
+                mensajes: Vec::new(),
             },
             compila("1 2\n"),
         ),
@@ -653,9 +657,12 @@ pub fn estropear(reto: &Reto, correcta: Respuesta) -> Respuesta {
         Respuesta::Opciones { indices } => Respuesta::Opciones {
             indices: indices[1..].to_vec(),
         },
-        Respuesta::Texto { panico, .. } => Respuesta::Texto {
+        Respuesta::Texto {
+            panico, mensaje, ..
+        } => Respuesta::Texto {
             texto: "otra cosa".into(),
             panico,
+            mensaje,
         },
         Respuesta::Compila { .. } => Respuesta::NoCompila {
             motivo: 0,

@@ -1,5 +1,12 @@
 //! Un reto tal como lo ve quien juega: con todo lo que hace falta para responder y **sin** nada que
 //! diga cuál es la respuesta.
+//!
+//! Es otro tipo, y no el mismo [`Reto`] con campos vacíos, a propósito: así no hay manera de
+//! olvidarse de borrar la respuesta. Quien lo recibe solo tiene lo que [`VistaReto::de`] ha
+//! copiado.
+//!
+//! **Rust que se ve aquí:** [`VistaCuerpo`] es un `enum` con datos: cada tipo de reto lleva los
+//! suyos, y la interfaz pinta uno u otro según cuál le llega (parada 8).
 
 use serde::Serialize;
 
@@ -9,15 +16,19 @@ use crate::contenido::{
     Salida,
 };
 use crate::contenido::{Conocida, Linea, TipoPregunta, Vocabulario};
-use crate::evaluar::{ofrecer, ordenar, salida_real, traza};
+use crate::evaluar::{hueco, mensaje_real, ofrecer, ordenar, salida_real, traza};
 use crate::fichas::{ClaseFicha, Ficha, separar_en_fichas};
 
+/// Un reto listo para pintarlo, con las opciones ya barajadas.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaReto {
     pub id: RetoId,
     pub titulo: String,
     pub enunciado: String,
+    /// El de «Lectura fácil», si lo hay: la interfaz enseña uno de los dos.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enunciado_facil: Option<String>,
     /// El programa. Vacío si no hay o si la gracia está en ordenarlo.
     pub fichas: Vec<Ficha>,
     /// Los demás archivos del programa, si tiene más de uno: `src/tienda.rs`, `Cargo.toml`...
@@ -41,6 +52,8 @@ pub enum VistaCuerpo {
         /// Solo al elegir.
         salidas: Vec<Salida>,
         mostrar_espacios: bool,
+        /// Solo al escribir: con cuál se detiene, para quien marque que entra en pánico.
+        mensajes: Vec<String>,
     },
     /// Se responde con `Compila` o con `NoCompila`.
     Compila {
@@ -52,7 +65,8 @@ pub enum VistaCuerpo {
     /// Se responde con `Huecos`.
     Hueco {
         modo: ModoRespuesta,
-        /// Solo al elegir.
+        /// Al elegir, todas las que hay. Al escribir, las que se ofrecen a quien prefiera no teclear: con sus
+        /// trampas, y sin que nadie tenga que usarlas.
         fichas: Vec<String>,
         huecos: Vec<VistaHueco>,
     },
@@ -125,6 +139,7 @@ pub enum VistaCuerpo {
     Pendiente,
 }
 
+/// Un hueco o el patrón de un brazo: dónde va, no lo que lleva.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaHueco {
@@ -153,6 +168,7 @@ pub struct VistaFija {
     pub fichas: Vec<Ficha>,
 }
 
+/// Un dato de la ciudad al que hay que ponerle su tipo.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaFila {
@@ -163,6 +179,7 @@ pub struct VistaFila {
     pub valor: String,
 }
 
+/// Una de las preguntas sobre la ficha del Escribano.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaPregunta {
@@ -184,12 +201,15 @@ impl VistaReto {
                 modo,
                 fichas,
                 huecos,
-                ..
+                combinaciones,
             } => {
                 let (programa, zonas) = partir_por_las_marcas(reto.codigo.as_ref());
                 let cuerpo = VistaCuerpo::Hueco {
                     modo: *modo,
-                    fichas: baraja.barajar(fichas.clone()),
+                    fichas: baraja.barajar(match modo {
+                        ModoRespuesta::Elegir => fichas.clone(),
+                        ModoRespuesta::Escribir => hueco::fichas(huecos, combinaciones),
+                    }),
                     huecos: vista_huecos(huecos.iter().map(|h| h.ancho), &zonas),
                 };
                 (programa, cuerpo)
@@ -252,6 +272,7 @@ impl VistaReto {
             id: reto.id.clone(),
             titulo: reto.titulo.clone(),
             enunciado: reto.enunciado.clone(),
+            enunciado_facil: reto.enunciado_facil.clone(),
             fichas,
             archivos: reto.archivos.clone(),
             ensayo: reto.ensayo.clone(),
@@ -275,6 +296,7 @@ fn vista_cuerpo(reto: &Reto, baraja: Baraja) -> VistaCuerpo {
             modo,
             salidas,
             mostrar_espacios,
+            mensajes,
         } => VistaCuerpo::PredecirSalida {
             modo: *modo,
             salidas: match (modo, salida_real(reto)) {
@@ -285,6 +307,12 @@ fn vista_cuerpo(reto: &Reto, baraja: Baraja) -> VistaCuerpo {
                 _ => Vec::new(),
             },
             mostrar_espacios: *mostrar_espacios,
+            mensajes: match modo {
+                ModoRespuesta::Elegir => Vec::new(),
+                ModoRespuesta::Escribir => {
+                    ofrecer::mensajes(baraja, mensaje_real(reto), mensajes).valores()
+                }
+            },
         },
         Cuerpo::Compila {
             pide_linea,

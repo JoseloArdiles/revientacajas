@@ -5,6 +5,10 @@
 //!
 //! [`VistaPartida`] llega con cada acción. Las pantallas grandes (el llavero, el expediente, las
 //! insignias y la trastienda) se piden aparte, cuando se abren.
+//!
+//! **Rust que se ve aquí:** cada situación es una variante de un `enum` con sus propios datos. Una
+//! rueda «en espera» dice tras cuál vuelve, y las demás no tienen ese campo vacío: no lo tienen
+//! (parada 8).
 
 use serde::Serialize;
 
@@ -22,6 +26,7 @@ use crate::perfil::Perfil;
 use crate::ruedas::{Cobro, Marcha};
 use crate::vista_reto::VistaReto;
 
+/// Lo que hace falta para pintar el plano, la portada y la caja que hay delante.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaPartida {
@@ -54,6 +59,7 @@ pub struct VistaOficio {
     pub estrellas: u32,
 }
 
+/// Lo que hay para hoy: el repaso, el golpe del día y la ronda del sereno.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaHoy {
@@ -71,6 +77,7 @@ pub struct VistaHoy {
     pub contrarreloj: Option<VistaContrarreloj>,
 }
 
+/// El golpe del día: uno al día, el mismo hasta que cambia la fecha.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -82,6 +89,7 @@ pub enum EstadoGolpe {
     Hecho,
 }
 
+/// La ronda del sereno, vista desde la portada.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaContrarreloj {
@@ -141,6 +149,7 @@ pub enum EstadoParada {
     Terminada,
 }
 
+/// Los de la cámara del Banco Central: cada distrito retira uno.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -165,6 +174,9 @@ pub struct VistaCaja {
     /// «Caja 2 de 4». La caja blindada no lleva: es opcional y va aparte (canon K24).
     pub contador: Option<Contador>,
     pub acceso: AccesoCaja,
+    /// Las que se han alineado y las que tiene. En una caja que ya se abrió, todas, aunque se esté repitiendo.
+    /// La taquilla no tiene ninguna.
+    pub ruedas: Cuenta,
     /// El reto de escribirla entera, para quien tenga el taller preparado.
     pub reto_de_escribir: Option<RetoId>,
     /// Ese reto se ha superado alguna vez en el taller.
@@ -205,6 +217,7 @@ pub struct CajaEnJuego {
     pub cerradura: VistaCerradura,
 }
 
+/// Lo que se abre: ruedas con retos o la combinación de la taquilla.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
@@ -275,6 +288,7 @@ pub struct LaminaParaPensar {
     pub hasta: u32,
 }
 
+/// Si se puede poner en esta caja, cómo está. Protege la prima, no ayuda a responder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
@@ -284,6 +298,7 @@ pub enum Silenciador {
     Puesto,
 }
 
+/// El carrito de las pistas: las que ya se han abierto en esta rueda y la que toca ahora.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaTuerto {
@@ -307,6 +322,7 @@ pub struct SiguientePista {
     pub con_lamina: bool,
 }
 
+/// Una pista abierta. Cada nivel rellena unos campos: el texto va siempre.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaPista {
@@ -330,8 +346,43 @@ pub struct VistaResumen {
     pub a_la_primera: u8,
     pub con_pistas: u8,
     pub llaves: Vec<CambioDeUnaLlave>,
+    /// La caja ya se había abierto antes: ha dado la cuarta parte, y sin prima.
+    pub repetida: bool,
+    /// De dónde sale su botín. Las rondas no lo llevan.
+    pub composicion: Option<Composicion>,
+    /// Cómo ha ido cada rueda, en su orden.
+    pub ruedas: Vec<RuedaHecha>,
 }
 
+/// La barra del botín (CMP-05): lo que valían las ruedas y por dónde se ha ido lo que falta.
+/// `valian` = la bolsa + `por_tropiezos` + `por_pistas`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Composicion {
+    /// Lo que habrían dado sin un solo tropiezo ni una pista.
+    pub valian: u32,
+    /// Los fallos, los «No lo sé todavía», los aciertos con dudas, la marcha de menos y la alarma general.
+    pub por_tropiezos: u32,
+    /// Lo que se ha quedado el Tuerto.
+    pub por_pistas: u32,
+    /// El % de la prima que ha dado, y las monedas que habría dado con todo perfecto.
+    pub porcentaje_de_prima: u32,
+    pub prima_posible: u32,
+}
+
+/// Una rueda ya alineada: la pregunta con la que encajó y lo que costó.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct RuedaHecha {
+    pub reto: RetoId,
+    /// Cuántas veces se ha jugado: con más de una, es que volvió.
+    pub intentos: u8,
+    /// La pista más profunda que se ha abierto: 0 ninguna, 1 estetoscopio, 2 rayos X, 3 chuleta.
+    pub pista: u8,
+    pub botin: u32,
+}
+
+/// Cómo estaba una llave al empezar la caja y cómo se queda.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct CambioDeUnaLlave {
@@ -344,6 +395,7 @@ pub struct CambioDeUnaLlave {
     pub proximo_repaso: u32,
 }
 
+/// Cómo está una rueda, para pintarla.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "estado")]
@@ -379,6 +431,8 @@ pub struct VistaLlave {
     pub pulida_el: Option<u32>,
     /// Sin practicar nunca, no hay.
     pub proximo_repaso: Option<u32>,
+    /// Se puede poner en la mesa de trabajo.
+    pub se_practica: bool,
     /// Los tipos de reto con aciertos limpios, y en cuántos días: para pulirla hacen falta 2 y 2.
     pub tipos_limpios: Vec<TipoReto>,
     pub dias_limpios: u32,
@@ -410,6 +464,13 @@ pub struct VistaExpediente {
     pub con_lo_dudo: Cuenta,
     pub ideas_a_revisar: Vec<IdeaARevisar>,
     pub fichas_leidas: u32,
+    /// Programas que no compilaban, con un `help:` en su mensaje, arreglados sin pedir ninguna pista.
+    pub arreglos_sin_pistas: u32,
+    /// Cuántas veces se ha jugado una rueda con cada error. Solo salen los de los distritos cargados.
+    pub errores_vistos: Vec<ErrorVisto>,
+    /// «Código real»: las cajas del distrito escritas enteras en el taller, y sus encargos.
+    pub cajas_escritas: u32,
+    pub encargos: u32,
     pub mensajes_originales: u32,
     pub noches_trabajadas: u32,
     pub golpes_del_dia: u32,
@@ -433,10 +494,24 @@ pub struct AciertoPorParada {
     pub aciertos: Cuenta,
 }
 
+/// Un código de error que ha salido en las ruedas jugadas.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct ErrorVisto {
+    /// `"E0382"`.
+    pub codigo: String,
+    pub veces: u32,
+}
+
+/// Una idea equivocada que han delatado varios retos. Se va cuando se corrige.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct IdeaARevisar {
     pub malentendido: String,
+    /// Las veces que ha salido.
+    pub veces: u32,
+    /// La llave en la que se ve la diferencia. `None` si su distrito no está cargado.
+    pub concepto: Option<ConceptoId>,
     /// La frase del Cuaderno. `None` si su distrito no está cargado.
     pub texto: Option<String>,
     /// Un reto en el que se ve la diferencia.
@@ -474,10 +549,14 @@ pub struct VistaInsignia {
     pub texto: Option<TextoInsignia>,
     /// El día en que se consiguió.
     pub conseguida: Option<u32>,
+    /// En qué parada se estaba. `None` si no se estaba en ninguna caja, o si se consiguió antes de que se
+    /// apuntara.
+    pub lugar: Option<Parada>,
     /// «7 de 10», si se cuenta.
     pub progreso: Option<Cuenta>,
 }
 
+/// Lo que se lee de una insignia. De una secreta no llega hasta que se consigue.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct TextoInsignia {
@@ -502,6 +581,7 @@ pub struct VistaTrastienda {
     pub maquina: VistaMaquina,
 }
 
+/// Un adorno, con lo que se puede hacer con él ahora mismo.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaCosmetico {

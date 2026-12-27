@@ -10,6 +10,10 @@
 //! 3. La peor de todas da el [`Veredicto`].
 //!
 //! La explicación llega siempre, se acierte o no.
+//!
+//! **Rust que se ve aquí:** `corregir` hace un `match` sobre la pareja que forman el reto y la
+//! respuesta; las que no casan son un error (parada 8). La peor parte sale con `max()`: [`Estado`]
+//! deriva `Ord` y sus variantes van de mejor a peor (parada 12).
 
 use serde::Serialize;
 
@@ -19,7 +23,7 @@ use crate::error::ErrorNucleo;
 
 mod arreglos;
 mod brazos;
-mod hueco;
+pub(crate) mod hueco;
 pub(crate) mod ofrecer;
 pub(crate) mod ordenar;
 mod parejas;
@@ -47,6 +51,9 @@ pub enum Respuesta {
         texto: String,
         /// «Y se detiene con un error».
         panico: bool,
+        /// Con qué mensaje, si se ha marcado que se detiene.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        mensaje: Option<u8>,
     },
     /// «Compila» (T03) y esto es lo que pasa al ejecutarlo.
     Compila { salida: u8 },
@@ -75,7 +82,7 @@ pub enum Respuesta {
 }
 json::variantes! {
     Respuesta {
-        Opcion { indice }, Opciones { indices }, Texto { texto, panico }, Compila { salida },
+        Opcion { indice }, Opciones { indices }, Texto { texto, panico; mensaje }, Compila { salida },
         NoCompila { motivo, linea }, Huecos { valores }, Orden { lineas }, Tipos { por_fila },
         Preguntas { por_pregunta }, Lineas { lineas }, Zonas { valores }, Bug { linea, arreglo },
         Brazos { patrones }, Casillas { valores }, Programa { texto },
@@ -121,6 +128,9 @@ pub struct Explicacion {
     pub avisos: Vec<ErrorRustc>,
     /// La explicación del Escribano, en Markdown.
     pub explicacion: String,
+    /// La de «Lectura fácil», si la hay: la interfaz enseña una de las dos.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub explicacion_facil: Option<String>,
     /// El guion de su lámina.
     pub guion: Option<String>,
     /// La corrección de la pregunta del porqué, si la hubo.
@@ -230,6 +240,17 @@ impl From<Vec<Parte>> for Correccion {
 ///
 /// Es un error si la respuesta no tiene la forma que pide el reto. No es lo mismo que una respuesta
 /// mala: con la interfaz bien hecha, no pasa nunca.
+///
+/// ```
+/// use nucleo::evaluar::evaluar;
+/// use nucleo::{Baraja, Catalogo, Respuesta, RetoId, Veredicto};
+///
+/// let catalogo = Catalogo::de_ejemplo();
+/// let reto = catalogo.reto(&RetoId("R06.51".into())).unwrap(); // no compila: E0499
+/// let dice_que_compila = Respuesta::Compila { salida: 0 };
+/// let explicacion = evaluar(reto, Baraja(1), &dice_que_compila).unwrap();
+/// assert_eq!(explicacion.veredicto, Veredicto::Alarma);
+/// ```
 pub fn evaluar(
     reto: &Reto,
     baraja: Baraja,
@@ -274,6 +295,7 @@ pub fn sin_responder(reto: &Reto, baraja: Baraja) -> Result<Explicacion, ErrorNu
         dictamen: reto.dictamen.clone(),
         avisos: reto.avisos.clone(),
         explicacion: reto.explicacion.clone(),
+        explicacion_facil: reto.explicacion_facil.clone(),
         guion: reto.guion.clone(),
         porque: None,
     })
@@ -335,9 +357,14 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             Cuerpo::PredecirSalida {
                 modo: ModoRespuesta::Escribir,
                 salidas,
+                mensajes,
                 ..
             },
-            Respuesta::Texto { texto, panico },
+            Respuesta::Texto {
+                texto,
+                panico,
+                mensaje,
+            },
         ) => {
             let real = salida_real(reto)?;
             let escrita = Salida {
@@ -345,7 +372,7 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 panico: *panico,
             };
             let conocida = salidas.iter().find(|s| s.valor.es_como(&escrita));
-            corregir_salida(
+            let mut correccion = corregir_salida(
                 &real,
                 &conocida.cloned().unwrap_or_else(|| Conocida {
                     correcta: real.es_como(&escrita),
@@ -354,7 +381,17 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                     malentendido: None,
                     dictamen: None,
                 }),
-            )
+            )?;
+            match (panico, mensaje) {
+                (true, Some(cual)) => {
+                    let ofrecidos = ofrecer::mensajes(baraja, mensaje_real(reto), mensajes);
+                    correccion.partes.push(Parte::de(ofrecidos.elegida(*cual)?));
+                }
+                (true, None) => return Err(no_encaja("falta decir con qué mensaje se detiene")),
+                (false, Some(_)) => return Err(no_encaja("si no se detiene, no hay mensaje")),
+                (false, None) => {}
+            }
+            Ok(correccion)
         }
         // rayos-x: fin
         // rayos-x: inicio compila
@@ -605,7 +642,12 @@ pub fn soluciones(reto: &Reto, baraja: Baraja) -> Result<Vec<Solucion>, ErrorNuc
                 una(Respuesta::Opcion { indice }, &opcion.comentario)
             }
         }
-        Cuerpo::PredecirSalida { modo, salidas, .. } => {
+        Cuerpo::PredecirSalida {
+            modo,
+            salidas,
+            mensajes,
+            ..
+        } => {
             let real = salida_real(reto)?;
             let respuesta = match modo {
                 ModoRespuesta::Elegir => Respuesta::Opcion {
@@ -616,6 +658,13 @@ pub fn soluciones(reto: &Reto, baraja: Baraja) -> Result<Vec<Solucion>, ErrorNuc
                 ModoRespuesta::Escribir => Respuesta::Texto {
                     texto: real.texto,
                     panico: real.panico,
+                    mensaje: match real.panico {
+                        true => {
+                            let ofrecidos = ofrecer::mensajes(baraja, mensaje_real(reto), mensajes);
+                            Some(ofrecidos.correcta(reto)?.0)
+                        }
+                        false => None,
+                    },
                 },
             };
             una(respuesta, &None)
@@ -752,6 +801,14 @@ pub(crate) fn salida_real(reto: &Reto) -> Result<Salida, ErrorNucleo> {
         texto: texto.clone(),
         panico,
     })
+}
+
+/// Con qué mensaje entra en pánico el programa del reto, si entra.
+pub(crate) fn mensaje_real(reto: &Reto) -> Option<&str> {
+    match &reto.dictamen {
+        Some(Dictamen::Panico { mensaje, .. }) => Some(mensaje),
+        _ => None,
+    }
 }
 
 /// Los errores que da `rustc`, o `None` si el programa compila. Uno que entra en pánico también

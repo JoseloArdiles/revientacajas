@@ -1,12 +1,16 @@
 //! Las insignias: medir la partida y entregar las que tocan (sistemas §6).
 //!
 //! Las condiciones están en el contenido (`coleccion.json`), no aquí: esto solo sabe medir.
+//!
+//! **Rust que se ve aquí:** `all` pregunta si se cumplen todas las condiciones, y `is_none_or` da
+//! por buenos los límites que no se han puesto (paradas 8 y 15).
 
 use super::cuentas::nombre_de;
-use super::{LogroObtenido, Partida};
+use super::{EnJuego, LogroObtenido, Partida};
 use crate::acciones::Evento;
 use crate::contenido::{
-    Catalogo, CategoriaCosmetico, Concepto, ConceptoId, Condicion, Logro, LogroId, Medida, Parada,
+    CajaId, Catalogo, CategoriaCosmetico, Concepto, ConceptoId, Condicion, Logro, LogroId, Medida,
+    Parada,
 };
 use crate::dominio::Oxido;
 use crate::vista::Cuenta;
@@ -17,7 +21,12 @@ const VENTANA_LO_SE: usize = 40;
 impl Partida {
     /// Entrega las insignias que ya se han ganado. Se mira después de cada acción, así que también
     /// llegan las que se ganaron antes de que `coleccion.json` estuviera cargado.
-    pub(super) fn entregar_insignias(&mut self, catalogo: &Catalogo, eventos: &mut Vec<Evento>) {
+    pub(super) fn entregar_insignias(
+        &mut self,
+        catalogo: &Catalogo,
+        lugar: Option<Parada>,
+        eventos: &mut Vec<Evento>,
+    ) {
         // Alguna depende de cuántas se tengan: se repasa la lista hasta que no salga ninguna más.
         loop {
             let ganadas: Vec<&Logro> = catalogo
@@ -29,10 +38,13 @@ impl Partida {
             if ganadas.is_empty() {
                 return;
             }
-            let dia = self.dia();
+            let nueva = LogroObtenido {
+                dia: self.dia(),
+                visto: false,
+                lugar,
+            };
             for logro in ganadas {
-                self.logros
-                    .insert(logro.id.clone(), LogroObtenido { dia, visto: false });
+                self.logros.insert(logro.id.clone(), nueva.clone());
                 self.coleccion
                     .poseidos
                     .extend(logro.recompensas.iter().cloned());
@@ -42,6 +54,21 @@ impl Partida {
                 });
             }
         }
+    }
+
+    /// La parada de la caja que se acaba de abrir, también si se ha escrito en el taller, o la de la que hay a medias
+    /// delante. En un repaso, en el mercado o paseando no se está en ninguna.
+    pub(super) fn donde_se_esta(&self, catalogo: &Catalogo, eventos: &[Evento]) -> Option<Parada> {
+        let parada_de = |id: &CajaId| catalogo.caja(id).map(|caja| caja.parada);
+        let recien_abierta = eventos.iter().find_map(|e| match e {
+            Evento::CajaDistritoAbierta { parada } => Some(*parada),
+            Evento::CajaAbierta { caja } => parada_de(caja),
+            _ => None,
+        });
+        recien_abierta.or_else(|| match &self.en_juego {
+            Some(EnJuego::Caja(id)) if !self.cajas.get(id)?.abierta() => parada_de(id),
+            _ => None,
+        })
     }
 
     fn la_ha_ganado(&self, catalogo: &Catalogo, logro: &Logro) -> bool {

@@ -1,6 +1,10 @@
 //! El botín: cuánto da cada rueda, qué se queda el Tuerto y qué prima hay al abrir (canon d.5 y d.6).
 //!
 //! Aquí solo hay cuentas. Quién gana qué, y cuándo, lo decide la partida.
+//!
+//! **Rust que se ve aquí:** `checked_sub` da `None` si no llega el dinero, en vez de un
+//! desbordamiento (parada 2); `ok_or_else` lo convierte en error y `?` lo devuelve antes de tocar
+//! nada (parada 11).
 
 use serde::Serialize;
 
@@ -121,6 +125,8 @@ pub(crate) struct Botin {
 }
 
 impl Botin {
+    /// Multiplica la base por todos los porcentajes: el factor, la pista, las dudas, la marcha, si
+    /// es repetida y la dificultad.
     pub fn calcular(self, dificultad: Dificultad) -> u32 {
         let si = |cumple: bool, porcentaje: u32| if cumple { porcentaje } else { 100 };
         let porcentajes = [
@@ -163,14 +169,18 @@ pub(crate) fn valor_de_la_rueda(caja: &Caja, numero: u8) -> u32 {
     }
 }
 
-/// La prima al abrir la caja, redondeada a la moneda más cercana.
-pub(crate) fn prima(bolsa: u32, pilotos: u8, dificultad: Dificultad) -> u32 {
-    let porcentaje = match (dificultad, pilotos) {
+/// El % de la bolsa que se da de prima al abrir la caja con esos pilotos encendidos.
+pub(crate) fn porcentaje_de_prima(pilotos: u8, dificultad: Dificultad) -> u32 {
+    match (dificultad, pilotos) {
         (Dificultad::Aprendiz, _) | (_, 0) => 25,
         (Dificultad::Oficial, 1) => 10,
         _ => 0,
-    };
-    (bolsa * porcentaje + 50) / 100
+    }
+}
+
+/// La prima al abrir la caja, redondeada a la moneda más cercana.
+pub(crate) fn prima(bolsa: u32, pilotos: u8, dificultad: Dificultad) -> u32 {
+    (bolsa * porcentaje_de_prima(pilotos, dificultad) + 50) / 100
 }
 
 #[cfg(test)]

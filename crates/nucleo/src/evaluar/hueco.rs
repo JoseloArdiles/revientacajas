@@ -1,4 +1,11 @@
 //! Corregir «rellenar el hueco» (T04; plan maestro 6.7.3).
+//!
+//! Cada hueco se compara, ficha a ficha, con las respuestas que ya se compilaron. Hay retos en los
+//! que lo que vale en uno depende de lo que se ponga en otro: esos traen combinaciones, y se juzgan
+//! todos juntos.
+//!
+//! **Rust que se ve aquí:** los iteradores son perezosos. `partes` describe cómo se corrige cada
+//! hueco, pero no corrige ninguno hasta el `collect` (parada 15).
 
 use super::{Correccion, Estado, Parte, Respuesta, Solucion, misma_cantidad, no_encaja};
 use crate::contenido::{Conocida, Hueco, ModoRespuesta};
@@ -6,6 +13,7 @@ use crate::error::ErrorNucleo;
 use crate::fichas::{mismo_codigo, mismos_codigos};
 
 // rayos-x: inicio rellenar_hueco
+/// Primero mira si la combinación entera es conocida. Si no lo es, corrige los huecos uno a uno.
 pub(super) fn corregir(
     modo: ModoRespuesta,
     fichas: &[String],
@@ -48,6 +56,32 @@ pub(super) fn corregir(
     Ok(partes.collect::<Vec<_>>().into())
 }
 // rayos-x: fin
+
+/// Las fichas para quien prefiere no teclear un hueco que se escribe: lo que va en cada uno y, de trampa, lo que
+/// se suele poner en su lugar.
+pub(crate) fn fichas(huecos: &[Hueco], combinaciones: &[Conocida<Vec<String>>]) -> Vec<String> {
+    let mut fichas: Vec<String> = Vec::new();
+    let mut anadir = |texto: &String| {
+        if !fichas.iter().any(|f| mismo_codigo(f, texto)) {
+            fichas.push(texto.clone());
+        }
+    };
+    if let Some(canonica) = combinaciones.iter().find(|c| c.correcta) {
+        let malas = combinaciones.iter().filter(|c| !c.correcta);
+        for combinacion in std::iter::once(canonica).chain(malas) {
+            combinacion.valor.iter().for_each(&mut anadir);
+        }
+    }
+    for hueco in huecos {
+        let buena = hueco.respuestas.iter().find(|r| r.correcta);
+        let malas = hueco.respuestas.iter().filter(|r| !r.correcta);
+        buena
+            .into_iter()
+            .chain(malas)
+            .for_each(|r| anadir(&r.valor));
+    }
+    fichas
+}
 
 /// Un valor que no está en ninguna lista. Si se elegía entre fichas, está mal: las que valen están
 /// todas. Si se escribía, puede que valga, y aquí no hay compilador para probarlo.
