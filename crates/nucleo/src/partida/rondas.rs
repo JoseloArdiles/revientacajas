@@ -242,13 +242,13 @@ impl Partida {
                 if !self.se_puede_la_prueba(catalogo, *parada) {
                     return no("Ahora no se puede hacer la prueba de acceso de esta parada.");
                 }
-                self.llaves_del_examen(catalogo, *parada, RUEDAS_PRUEBA)
+                self.llaves_del_examen(catalogo, *parada, RUEDAS_PRUEBA, Nivel::N2)
             }
             Asunto::ExamenDeAcceso { parada } => {
                 if !self.se_ofrece_el_examen(catalogo, *parada) {
                     return no("Ahora no se puede hacer el examen de acceso de esta parada.");
                 }
-                self.llaves_del_examen(catalogo, *parada, RUEDAS_EXAMEN)
+                self.llaves_del_examen(catalogo, *parada, RUEDAS_EXAMEN, Nivel::N3)
             }
         };
         if llaves.is_empty() {
@@ -313,11 +313,14 @@ impl Partida {
             .collect()
     }
 
+    /// Las llaves de una prueba o de un examen, al azar. Delante van las que tienen ruedas de la dificultad que
+    /// pide (`nivel` o más): si salieran las otras, el examen sería más fácil un día que otro.
     fn llaves_del_examen(
         &mut self,
         catalogo: &Catalogo,
         parada: Parada,
         cuantas: usize,
+        nivel: Nivel,
     ) -> Vec<ConceptoId> {
         // Un intento al día: empezar ya lo gasta, porque las preguntas se ven.
         self.progreso(parada).dia_prueba = Some(self.reloj.dia_actual);
@@ -328,6 +331,11 @@ impl Partida {
             .cloned()
             .collect();
         self.azar.barajar(&mut llaves);
+        let (mut llaves, faciles): (Vec<_>, Vec<_>) = llaves.into_iter().partition(|id| {
+            let mut ranuras = catalogo.ranuras_de(id);
+            ranuras.any(|(caja, ranura)| caja.parada == parada && ranura.nivel >= nivel)
+        });
+        llaves.extend(faciles);
         dar_vueltas(llaves, cuantas)
     }
 

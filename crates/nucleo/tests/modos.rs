@@ -447,6 +447,35 @@ fn quien_va_sobrado_puede_ir_directo_a_la_caja_del_distrito() {
 }
 
 #[test]
+fn el_examen_pregunta_antes_las_llaves_que_tienen_ruedas_dificiles() {
+    // Una tercera llave, que solo sale en la primera rueda de la hucha, de las fáciles.
+    let (mut indice, archivos) = ciudad_por_partes(|r| {
+        if r.nivel == Nivel::N1 && r.id.0.starts_with("01/hucha") {
+            r.conceptos = vec![llave("C01.3")];
+        }
+    });
+    let suya = Concepto {
+        id: llave("C01.3"),
+        ..indice.conceptos[0].clone()
+    };
+    indice.conceptos.insert(0, suya);
+    let hucha = indice.cajas.iter_mut().find(|c| c.id.0 == "01/hucha");
+    hucha.unwrap().ranuras[0].concepto = llave("C01.3");
+
+    for semilla in 0..20 {
+        let partes = (indice.clone(), archivos.clone());
+        let mut ciudad = Ciudad::por_partes(semilla, partes);
+        ciudad.abrir("01/hucha");
+        ciudad.abrir("01/fuerte");
+        ciudad.ronda(Asunto::ExamenDeAcceso { parada: UNO });
+        let llaves = ciudad.cerradura().llaves;
+        assert_eq!(llaves.len(), 5);
+        let facil = llaves.iter().position(|id| *id == llave("C01.3"));
+        assert_eq!(facil, Some(2), "{llaves:?}");
+    }
+}
+
+#[test]
 fn el_jefe_propone_repasar_las_llaves_flojas_antes_de_la_caja_del_distrito() {
     let mut ciudad = Ciudad::nueva(12);
     for caja in ["01/hucha", "01/fuerte", "01/otra"] {
