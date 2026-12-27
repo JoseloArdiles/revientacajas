@@ -21,6 +21,7 @@
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
+	import { sinMarcas } from '#lib/textos.ts';
 	import Escenario from './Escenario.svelte';
 	import Formas, { formasDe } from './Formas.svelte';
 	import { cintasAbiertas, cintasDe, duracionDelPaso } from './lamina.ts';
@@ -174,7 +175,9 @@
 	onkeydown={teclado}
 >
 	<header class="cabecera">
-		<h2 id="{id}-nombre">Lámina: {guion.titulo}</h2>
+		<h2 id="{id}-nombre">
+			Lámina: {#each trozos(guion.titulo) as t, i (i)}{#if t.codigo}<code>{t.texto}</code>{:else}{t.texto}{/if}{/each}
+		</h2>
 		<div class="sellos">
 			{#if revision}
 				<span class="sello">Así lo lee el Escribano</span>
@@ -237,7 +240,7 @@
 				{/if}
 			</p>
 			<div class="lienzo">
-				<Escenario {paso} titulo="Lámina: {guion.titulo}" prefijo={id} {senalados} {alSenalar} />
+				<Escenario {paso} titulo="Lámina: {sinMarcas(guion.titulo)}" prefijo={id} {senalados} {alSenalar} />
 			</div>
 		{/if}
 		{#if conTaquillas}
@@ -509,7 +512,7 @@
 		z-index: 1;
 		bottom: 0;
 		margin-inline: calc(-1 * var(--esp-3));
-		padding: var(--esp-3);
+		padding: var(--esp-3) var(--esp-3) max(var(--esp-3), var(--banda-sonido, 0px));
 		border-top: 2px solid var(--laton);
 		background: var(--esmalte-alto);
 	}

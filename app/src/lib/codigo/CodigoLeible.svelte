@@ -196,7 +196,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	bind:this={region}
-	class={['codigo-leible', { 'con-margen': marcas || seleccion, 'con-cintas': cintas.length > 0, partida: seParten() }]}
+	class={['codigo-leible', { 'con-margen': marcas || seleccion, 'con-cintas': cintas.length > 0, 'con-flecha': lineaActual, partida: seParten() }]}
 	style:--cintas={cintas.length || undefined}
 	role="region"
 	aria-label={`${etiqueta}, ${totalLineas} ${totalLineas === 1 ? 'línea' : 'líneas'}`}
@@ -349,6 +349,11 @@
 			--aire: 1ch;
 			--paso: 0.5ch;
 		}
+		/* La flecha de la línea del paso taparía el número: se corre un poco, sin quitarle sitio al código. */
+		.con-flecha {
+			--numero: 2.5ch;
+			--aire: 0.5ch;
+		}
 	}
 	.hueco {
 		font: inherit;
@@ -396,6 +401,13 @@
 		position: absolute;
 		left: 0.15ch;
 		color: var(--laton);
+	}
+	@media (max-width: 640px) {
+		li.actual::after {
+			left: 0;
+			font-size: 0.55em;
+			line-height: 2.8;
+		}
 	}
 	li.relacionada {
 		box-shadow: inset 3px 0 0 var(--laton);

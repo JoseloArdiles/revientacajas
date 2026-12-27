@@ -55,6 +55,15 @@
 	 */
 	const alturaDelValor = (tipo: string, valor: string, ancho: number) =>
 		12 + tipo.length * 6.8 + 8 + valor.length * 8.6 + 12 > ancho ? 21 : 30;
+	/**
+	 * Dónde va el sello «Movido», para no tapar ni el nombre ni el tipo: entre los dos renglones si ninguno llega a él; si
+	 * no, junto al más corto. Con los dos largos, abajo y un poco más a la derecha.
+	 */
+	function sitioDelSello(nombre: string, tipo: string, ancho: number): string {
+		const llega = (texto: string, letra: number) => 12 + texto.length * letra > ancho - 120;
+		if (!llega(nombre, 8.6)) return `${ancho - 116} ${llega(tipo, 7.2) ? 4 : 12}`;
+		return llega(tipo, 7.2) ? `${ancho - 101} 26` : `${ancho - 116} 24`;
+	}
 	/** Dentro de cada byte, las 7 rayas que separan sus 8 compartimentos. */
 	const rayas = (ancho: number, alto: number) =>
 		[1, 2, 3, 4, 5, 6, 7].map((n) => `M${(ancho * n) / 8} 0v${alto}`).join('');
@@ -174,7 +183,7 @@
 				width="28"
 				height="28"
 			/>
-			<g class="sello" transform="translate({w - 116} 12) rotate(-4)">
+			<g class="sello" transform="translate({sitioDelSello(p.nombre, tipo, w)}) rotate(-4)">
 				<rect width="70" height="24" rx="3" />
 				<text x="35" y="17" text-anchor="middle">Movido</text>
 			</g>
@@ -272,7 +281,8 @@
 		{/each}
 		{#if estante && !vaciada}
 			<!-- Arriba: a un hueco se le mira por debajo, y la flecha taparía la cuenta. -->
-			<text class="pie" x={w - 6} y="15" text-anchor="end">{cuenta(p, w - 30)}</text>
+			{@const van = cuenta(p, w - 30)}
+			<text class="pie" x={w - 6} y="15" text-anchor="end" textLength={apretado(van, 5.3, w - 32)} lengthAdjust="spacingAndGlyphs">{van}</text>
 			{#if p.ocultos > 0}<text class="pie" x="6" y={h - 6}>y {p.ocultos} más</text>{/if}
 		{:else}
 			<text class="pie" x="6" y={h - 6}>
