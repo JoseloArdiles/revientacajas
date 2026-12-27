@@ -318,6 +318,12 @@ fn principal(archivos: &[Archivo]) -> &str {
     main.map_or("", |a| a.codigo.as_str())
 }
 
+/// El código de todos los archivos, uno detrás de otro: para buscar en él, no para compilarlo.
+pub fn todo_seguido(archivos: &[Archivo]) -> String {
+    let codigos: Vec<&str> = archivos.iter().map(|a| a.codigo.as_str()).collect();
+    codigos.join("\n")
+}
+
 fn se_puede_leer(codigo: &str) -> bool {
     let bien = syn::parse_str::<syn::File>(codigo).is_ok();
     // Ver `propias::adaptar`: soltar la copia del texto que guarda `syn`.
@@ -342,7 +348,7 @@ impl Montado {
 
     /// Separa lo que dijo `rustc`: lo del código de quien juega se enseña; lo del arnés se convierte en
     /// una nota.
-    fn repartir(&self, reto: &RetoTaller, compilado: &Compilado, escrito: &str) -> Dicho {
+    fn repartir(&self, reto: &RetoTaller, compilado: &Compilado, escrito: &[Archivo]) -> Dicho {
         let mut del_arnes = Vec::new();
         let mut diagnosticos = Vec::new();
         for d in &compilado.diagnosticos {
@@ -362,7 +368,8 @@ impl Montado {
                 ..Dicho::default()
             };
         };
-        let distintas = firmas::comparar(&reto.firmas, escrito);
+        // Lo que piden las pruebas puede estar en `src/pista.rs` y no en `src/main.rs`.
+        let distintas = firmas::comparar(&reto.firmas, &todo_seguido(escrito));
         let escribano = match &primero.etiqueta {
             Some(etiqueta) => format!("{}: {etiqueta}", primero.mensaje),
             None => primero.mensaje.clone(),
@@ -560,7 +567,7 @@ pub fn comprobar(
     };
     match compilar_archivos(mesa.rustc, &montado.archivos, &opciones) {
         Ok(compilado) => {
-            let dicho = montado.repartir(reto, &compilado, principal(archivos));
+            let dicho = montado.repartir(reto, &compilado, archivos);
             InformeComprobacion {
                 compila: compilado.compila,
                 diagnosticos: dicho.diagnosticos,
@@ -653,7 +660,7 @@ fn juzgar(
     if reto.forma != Forma::Pruebas {
         let montado = reto.montar(archivos);
         let compilado = compilar_archivos(mesa.rustc, &montado.archivos, &mesa.opciones(reto))?;
-        let dicho = montado.repartir(reto, &compilado, principal(archivos));
+        let dicho = montado.repartir(reto, &compilado, archivos);
         informe.compila = compilado.compila;
         informe.ms_compilacion = compilado.ms;
         informe.diagnosticos = dicho.diagnosticos;

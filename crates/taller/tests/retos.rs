@@ -269,6 +269,64 @@ fn se_puede_parar_antes_de_terminar() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// PF2: lo que se escribe está en su propio archivo
+// ---------------------------------------------------------------------------------------------
+
+const COMPARADOR: &str = "\
+/// Cuántas cifras están en su sitio.
+pub fn aciertos(secreto: &[u8], intento: &[u8]) -> usize {
+    secreto.iter().zip(intento).filter(|(a, b)| a == b).count()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dos_de_tres() {
+        assert_eq!(aciertos(&[1, 2, 3], &[1, 5, 3]), 2);
+    }
+}
+";
+
+#[test]
+fn las_pruebas_llaman_a_lo_que_hay_en_otro_archivo() {
+    let Some(rustc) = rustc() else { return };
+    let mesa = Mesa::callada(&rustc);
+    let con = "mod comparador;\n\nuse comparador::aciertos;\n";
+    let vacio = "pub fn aciertos(secreto: &[u8], intento: &[u8]) -> usize {\n    todo!()\n}\n";
+    let mut pf2 = RetoTaller {
+        firmas: vec!["pub fn aciertos(secreto: &[u8], intento: &[u8]) -> usize".into()],
+        pruebas: vec![PruebaReto {
+            nombre: "Dos de tres".into(),
+            visible: true,
+            que: QuePrueba::Codigo("comparar(aciertos(&[4, 0, 9], &[4, 1, 9]), 2);".into()),
+        }],
+        pruebas_propias: 1,
+        ..reto("PF2", Forma::Funciones, con, con)
+    };
+    pf2.archivos.push(ArchivoDeReto {
+        ruta: "src/comparador.rs".into(),
+        plantilla: vacio.into(),
+        solucion: COMPARADOR.into(),
+    });
+    assert_eq!(pf2.vista().hechos, ["src/main.rs"]);
+
+    let buena = probar(&mesa, &pf2, &pf2.solucion(), 1);
+    assert!(buena.superado, "{buena:#?}");
+    let sin_hacer = probar(&mesa, &pf2, &pf2.plantilla(), 1);
+    assert!(sin_hacer.compila && !sin_hacer.superado);
+
+    // Con otra firma, lo que falla está en el arnés: la nota nombra la función, no una línea que no se ve.
+    let mut otra = pf2.plantilla();
+    otra[1].codigo = "pub fn aciertos(secreto: &[u8]) -> usize {\n    secreto.len()\n}\n".into();
+    let otra = probar(&mesa, &pf2, &otra, 1);
+    assert!(!otra.compila);
+    let nota = otra.nota.expect("lo cuenta la nota");
+    assert!(nota.contains("esperan esta firma"), "{nota}");
+}
+
+// ---------------------------------------------------------------------------------------------
 // J15: escribir las pruebas
 // ---------------------------------------------------------------------------------------------
 
