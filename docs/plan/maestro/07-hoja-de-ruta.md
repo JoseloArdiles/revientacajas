@@ -998,7 +998,7 @@ interfaz solo pinta lo que el núcleo decide.
 | TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
 | TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
 | TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho** el motor (6.10.3); faltan los retos `PF1` a `PF6` y su pantalla | 3-5 | TA02, S10 | v0.6 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho**: el motor (6.10.3), los retos `PF1` a `PF6` y sus pantallas (6.15, puntos 133 a 137) | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
@@ -1030,13 +1030,13 @@ interfaz solo pinta lo que el núcleo decide.
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido. **Hecha** para las seis clases de caja; la cámara del Banco, sin probar hasta que haya cajas allí | 4-6 | AP04, A303, AU02 | H1a-H1 |
 | AP13 | Expediente, estuche de insignias, llavero, Cuaderno. **Hechos** los cuatro. El Cuaderno enseña solo las paradas a las que se ha llegado | 6-10 | NR07, NR08 | H1-v0.3 |
 | AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema. **Hecho**, salvo los ajustes de cosas que aún no existen (6.15, punto 31) | 3-5 | AP02, NR09 | H1 |
-| AP15 | El trabajito de la noche y Noches libres | 3-5 | NR08 | H2-v0.6 |
+| AP15 | El trabajito de la noche y Noches libres. **Hechos** los dos (6.15, punto 137) | 3-5 | NR08 | H2-v0.6 |
 | AP16 | Taller, «Preparar el taller» y página de la versión de escritorio. **Hecho** (6.15, puntos 57 y 58) | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas encendidas) | 3-5 | A308 | v0.5 |
 | AP18 | `/dev/galeria` y `/dev/reto/[id]`. **Hecho**, con bancos también para las láminas, los personajes, las insignias y el sonido | 2-4 | AP03 | H0 y continuo |
 | AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto; no intercepta `/datos/` [usuario U04]. **El código ya está desde S7**, apagado: solo hay que poner la bandera `VITE_SERVICE_WORKER=si` en `web.yml` (6.5.7) [verificado en S7] | 2-3 (sin cambio) | WE01 | H2 |
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
-| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
+| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30). **Hecho** (6.15, punto 137) | 2-4 | CO07 | v0.6 |
 | AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
 | AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35). **Hechas** las dos en su versión mínima (6.15, punto 43) | 3-5 | AP03, NR15 | H2-v0.6 |
 | AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36). **Hechos** todos menos la ronda del sereno, que va en la v0.6 (U18) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
@@ -1060,12 +1060,12 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 15, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98, 106, 114, 121 y 128) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 85, más de las previstas (73 de errores con número, la de los errores de escritura y 11 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
-| CO05 [canon] | Glosario: unos **120** términos. Hay ya 161 | 3-5 | CO01 | Continuo |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las quince, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98, 106, 114, 121 y 128) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 87, más de las previstas (75 de errores con número, la de los errores de escritura y 11 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO05 [canon] | Glosario: unos **120** términos. Hay ya 165 | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
-| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
-| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
+| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca. **Hecho**, a falta de que alguien la lea seguida | 4-7 | FP3 | v0.3-v0.6 |
+| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web). **Hecho**, sin publicar todavía (6.15, puntos 133 a 135) | 8-12 | TA05, NR11 | v0.6 |
 | CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión). **Hecho** (6.15, punto 52) | 2-3 | Ninguna | H1 |
 | CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras. **Hecho en las paradas 0 a 2**: 101 retos, con el porqué donde el formato lo admite (6.15, punto 46) | 6-10 | CO03 | H1-v0.5 |
 
@@ -1099,12 +1099,12 @@ ritmo de producción es **una caja por semana**:
 | A208 | Fileteado: portada, estuche, marco de la apertura. **Hecho** el marco y puesto en la portada; faltan el estuche y la apertura | 2-4 | Ninguna | H1 |
 | A210 [nuevo] | Cosméticos y trofeos (sistemas §13): 17 trofeos, 40 sellos, 12 esmaltes, 10 placas, 8 marcos, 13 pañuelos, 6 anillas del llavero y 7 portadas del Cuaderno; llaves en 4 tallas × 3 óxidos | 10-18 | A202 | H2-v0.6 |
 | A301 | Biblioteca de materiales, montajes de luz y guion de render por lotes | 3-5 | S6 | H0 |
-| A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
+| A302 | ART-T01 puerta de la cámara con 15 pestillos. **Hecha** en SVG, y se abre (6.15, punto 137) | 3-5 | A301 | H1 |
 | A303 | ART-T02 caja fuerte y su apertura. Tras S6 faltan la secuencia propia de la versión corta (ART-S01b, 5.7.4) y bajar la exposición del marfil del dial (5.9.3) [usuario rev. 1.7] | 3-5 | A301 | H0-H1 |
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a, F06b y F07 a F15 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** los 19 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -1114,8 +1114,8 @@ ritmo de producción es **una caja por semana**:
 |---|---|---|---|---|
 | AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 15, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 15, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los 17, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 15 y la del Banco, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 

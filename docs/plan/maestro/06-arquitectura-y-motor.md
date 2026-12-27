@@ -1219,7 +1219,7 @@ VS Code no ayuda a escribirlo.
 | Concepto (llave) | `^C[0-9]{2}\.[0-9]{1,2}$` | `C05.4` | Del temario; nunca se reutiliza un número retirado |
 | Reto | `^R[0-9]{2}\.[0-9]{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** Si un reto cambia de significado, se retira y se crea otro con número nuevo |
 | Caja del distrito | `^J[0-9]{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable |
-| Fase del Banco Central | `^PF[1-6]$` | `PF3` | Inmutable |
+| Fase del Banco Central | `^PF[1-6]m?$`; sus pasos y las preguntas de su plan, `^PF[1-6]\.[0-9]{1,2}$` | `PF3` (escribir), `PF3m` (montarla), `PF3.2` (un paso) | Inmutable |
 | Guion | `^G[0-9]{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable |
 | Plantilla | `^PL[0-9]{2}\.[0-9]{1,3}$` | `PL11.1`; variantes `PL11.1~1`, `PL11.1~2` | Estable |
 | Malentendido, término | `^[a-z0-9]+(-[a-z0-9]+)*$` | `mover-borra-datos` | Estable: el Cuaderno los cita |
@@ -1432,7 +1432,7 @@ y en otro **cómo se pregunta**.
 | `etiquetas` | No | Para insignias y estadísticas |
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
-| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
+| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. En las fases del Banco Central, `de = "PF1"` en vez de `contenido` trae el que se escribió en esa fase (6.15, punto 134). La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
 | `guion` | No, salvo en los N2 y N3 de las paradas 5 y 6, y en los de cintas de la 13 (C14.1, C14.2 y los N3 de C14.3; 6.15, punto 117), donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
@@ -1450,7 +1450,8 @@ compilando y ejecutando el programa.
 | `avisos` | No (ninguno) | Conjunto exacto de avisos: un aviso no declarado sería una nota al margen del Escribano que nadie escribió |
 | `salida` | Si `compila` o `panico` | Salida exacta tras normalizar (6.7.2) |
 | `panico` | Si `panico` | `{ linea, mensaje }` del pánico |
-| `entrada`, `argumentos` | No | Lo que recibe el programa |
+| `entrada`, `argumentos`, `entorno` | No | Lo que recibe el programa |
+| `codigo_de_salida` | No (0) | Con qué código acaba. Si lo declara, terminar con ese código es terminar bien (6.15, punto 134) |
 | `determinista` | No (sí) | La CI lo ejecuta 3 veces y exige la misma salida |
 | `pruebas` | No | `lista` o `detalle`: el programa no se ejecuta, se prueba, y `salida` es lo que dice `cargo test` (6.15, punto 122) |
 | `se_ve` | No | Con `pruebas`, enseña esa `salida` con la pregunta |
@@ -7202,3 +7203,32 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     fluorescentes verdosos; por el portón del muelle se ven la barca y el gato. De día, las naves están abiertas. De los 19 fondos
     quedan `Fbanco` y `Fepi`. El ambiente y la música se sintetizan como los demás, y falta que alguien los escuche. `comprobar.mjs --solo p15` mira
     los de un solo lugar en unos 20 segundos.
+133. **El Banco Central** tiene su plan de 8 pantallas con seis preguntas (`PF1.11` a `PF1.16`), las seis fases y siete escenas, dos de ellas secretas y una
+    en otra parada. En `distrito.toml`, las cinco primeras son una lista `[[fases]]`, y la sexta es la caja del distrito. Cada una se puede escribir en el
+    taller (`PF1` a `PF6`) o montar por piezas (`PF1m` a `PF6m`), y abre lo mismo. Los 24 pasos de los montajes se llaman `PF1.1` a `PF6.3`. Su JSON pesa
+    39,8 KB de 40.
+134. **Una fase usa lo que se escribió en las de antes.** Un `[[archivo]]` puede llevar `de = "PF1"` en vez de contenido: en el taller sale el que haya
+    escrito quien juega, o el del Jefe si no lo ha escrito, y el comprobador usa siempre el del Jefe. Un programa de una fase puede tener hasta 75 líneas
+    por archivo, y sus pruebas no cuentan. `[verificacion]` lleva tres campos más, `argumentos`, `entorno` y `codigo_de_salida`: acabar con el código que
+    se declara es acabar bien. En un montaje, cada paso puede ejecutarse con datos distintos, pero el programa es el mismo en todos.
+135. **La cerradura de `PF6`.** El proyecto se llama `cerradura` en las dos versiones, y `src/main.rs` la usa por ese nombre (`use cerradura::caja::Caja`). Los
+    mensajes son `sobra 'a'`, `se repite 4`, `son 3 y hay 2` y `sin intentos`. Las pruebas ocultas de `PF3` no piden la frase exacta: miran que lleve el
+    dato. En la web, el atraco final no se juega con la cerradura de referencia, como decían 1.11.5 y 2.8: es el último paso, `PF6.3`, donde se escribe lo que
+    contesta la cerradura a cuatro líneas que manda el juego. Es lo mismo visto desde dentro, y se corrige igual que los demás retos.
+136. **La cámara se abre al terminar todas las fases que están delante de ella**, y no con una caja concreta. Hay un momento más para las escenas,
+    `cuando = "secreta_tras_el_final"`: una secreta de cualquier parada que solo aparece con el Banco terminado. Una escena de una parada no puede depender
+    de la caja de otra, y por eso hacía falta.
+137. **Pantallas del final.** En el Banco no se habla de cajas, sino de fases: en la ficha, en el plano, en el resumen y en el taller. La apertura de la cámara
+    es la puerta redonda de la portada, con lo que lleva grabado cada pestillo. Dura 2,6 segundos, como las demás. Con las animaciones quitadas se queda abierta hasta
+    que se pide seguir, porque hay quince nombres que leer. Su escena es la única que pregunta antes de saltarse. Tras el epílogo salen los
+    créditos y, desde entonces, el menú de la portada es el de las noches libres. Tres cosas no son como se planeó: la puerta es un SVG de unos pocos KB y no una
+    secuencia de 36 fotogramas (`ART-S04`), la ruta es `/distrito/banco`, como en las demás paradas, y las estrellas de oficio se dicen con el rango (en el resumen y en el expediente), pero el carné dibujado de 4.8.4 está sin hacer.
+138. **Decorado, ambiente y música del final.** Fbanco tiene dos vistas en un solo fondo, el vestíbulo y la cámara, y Fepi es la ciudad al amanecer. Con
+    ellos están los 19. El Banco lleva dos músicas: la del vestíbulo, «El golpe del siglo» con toda la orquesta, y la de la cámara, un piano solo a menos de la mitad de
+    velocidad. Suena mientras dura esa escena, y después vuelve la otra. Falta que alguien las escuche. El presupuesto de audio cuenta el Banco como una parada más.
+139. **El JSON lleva solo lo que se enseña.** En los retos de completar huecos y de ordenar líneas, lo que contesta el Escribano a cada respuesta mala viajaba
+    entero, y ninguna pantalla lo usaba: se dice por qué falla, no su salida. `xtask contenido` lo sigue comprobando con `rustc`, pero ya no lo escribe. Con eso, La
+    Jefatura bajó de 40,3 a 38,0 KB, y el Banco, de 42,2 a 39,8.
+140. **Ordenar un programa largo.** En T05, los programas con líneas puestas dicen dónde cae la siguiente. Las funciones de arriba y de abajo en las que no hay
+    nada que colocar empiezan plegadas si suman 8 líneas o más, y las líneas sueltas acompañan al bajar por la página. La sangría cuenta también
+    paréntesis, corchetes y las llamadas que siguen debajo (`.collect()`). Los demás archivos de una fase se pliegan si entre todos pasan de 20 líneas.

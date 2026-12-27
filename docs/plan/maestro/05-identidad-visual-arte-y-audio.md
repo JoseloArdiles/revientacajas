@@ -2244,7 +2244,7 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
 | ART-S05 | Ferro: andar, señalar, celebrar | 18 | MVP | ≤ 40 KB |
 | ART-S02 | Apertura de la hucha | 16 | 1.0 (en el MVP la hucha usa su render ART-T03 con la apertura corta de la caja fuerte) | ≤ 220 KB |
 | ART-S03 | Apertura de la cámara de banco | 24 | 1.0 | ≤ 650 KB |
-| ART-S04 | Cámara final: 15 pestillos y puerta redonda | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
+| ART-S04 | Cámara final: 15 pestillos y puerta redonda. **Hecha** en SVG, sin fotogramas (6.15, punto 137) | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
 | ART-S06 | Destello de la insignia | 8 | 1.0 | ≤ 12 KB |
 
 ### 5.12.2 Recuento y peso total
@@ -2340,7 +2340,7 @@ bucle de más de un minuto.
 | 13 La Torre del Reloj | Engranajes enormes, tictac grave | Palomas, campanada | Grabación propia; Sonniss |
 | 14 La Maqueta | Almacén vacío | Goteras, tiza | Sintetizado (6.15, punto 127) |
 | 15 La Conservera del Muelle | Cintas transportadoras | Vapor, latas | Sintetizado (6.15, punto 132) |
-| ★ Banco Central | Silencio con presión, ventilación | Latido del gran mecanismo | Síntesis |
+| ★ Banco Central | Silencio con presión, ventilación | Latido del gran mecanismo | Sintetizado (6.15, punto 138) |
 
 ### 5.13.3 Efectos de sonido
 

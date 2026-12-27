@@ -256,7 +256,7 @@ cambia y se anuncia al lector de pantalla.
 | P27 | Diálogos de confirmación | Diálogo | 4.11.5 |
 | P28 | Errores del sistema | Según el error | 4.11.6 |
 | P29 | Estados vacíos | Dentro de cada pantalla | 4.11.7 |
-| P30 | El golpe del siglo (cámara, giro y epílogo) | `/banco` | 4.8.4 |
+| P30 | El golpe del siglo (cámara, giro y epílogo) | `/distrito/banco` | 4.8.4 |
 | P31 | Atajos de teclado | Diálogo | 4.11.4 |
 | P32 | Avisos recientes | Panel | 4.11.4 |
 | P33 | Versión de escritorio (solo web) [ficha nueva] | `/escritorio` | 4.10.4 |
