@@ -5,9 +5,13 @@
 //!   7.8.1), y antes de compilar nada comprueba que todo tiene una licencia que permite publicarlo.
 //! - `--perfil desarrollo`: con los borradores, las páginas `/dev` y el *service worker*, para probar.
 //! - `--con-datos-de-uso`: compila también la pregunta y el envío de los datos de uso (plan 6.11.6).
+//! - `--escritorio`: es para la app de escritorio. Se quita el audio en AAC, que solo hace falta en Safari: el
+//!   navegador de la app (WebView2) siempre entiende Opus, y sin él el instalador cabe en sus 60 MB. Se pone
+//!   sola cuando la orden la lanza `tauri build`.
 //!
 //! Se para en el primer paso que falla. No instala nada: `npm ci` se hace aparte.
 
+use std::fs;
 use std::path::Path;
 use std::process::Command;
 use std::time::Instant;
@@ -18,7 +22,11 @@ use crate::{
     comprobar_presupuesto, ejecutar as lanzar, orden_contenido, orden_creditos, orden_wasm,
 };
 
-pub const USO: &str = "Uso: cargo xtask web [--perfil publicacion|desarrollo] [--con-datos-de-uso]";
+pub const USO: &str =
+    "Uso: cargo xtask web [--perfil publicacion|desarrollo] [--con-datos-de-uso] [--escritorio]";
+
+/// Tauri la pone al lanzar su `beforeBuildCommand`.
+const DESDE_TAURI: &str = "TAURI_ENV_PLATFORM";
 
 /// En Windows, `npm` no es un `.exe`.
 const NPM: &str = if cfg!(windows) { "npm.cmd" } else { "npm" };
@@ -27,6 +35,7 @@ const NPM: &str = if cfg!(windows) { "npm.cmd" } else { "npm" };
 struct Opciones {
     perfil: Perfil,
     con_datos_de_uso: bool,
+    escritorio: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -107,11 +116,13 @@ fn leer_opciones(argumentos: &[String]) -> Result<Opciones, String> {
     let mut leidas = Opciones {
         perfil: Perfil::Publicacion,
         con_datos_de_uso: false,
+        escritorio: false,
     };
     let mut resto = argumentos.iter().map(String::as_str);
     while let Some(argumento) = resto.next() {
         match argumento {
             "--con-datos-de-uso" => leidas.con_datos_de_uso = true,
+            "--escritorio" => leidas.escritorio = true,
             "--perfil" => {
                 leidas.perfil = match resto.next() {
                     Some("publicacion") => Perfil::Publicacion,
@@ -126,7 +137,8 @@ fn leer_opciones(argumentos: &[String]) -> Result<Opciones, String> {
 }
 
 pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
-    let opciones = leer_opciones(argumentos)?;
+    let mut opciones = leer_opciones(argumentos)?;
+    opciones.escritorio |= std::env::var_os(DESDE_TAURI).is_some();
     let inicio = Instant::now();
     let pasos = pasos(opciones.perfil);
     let mut sin_borradores = false;
@@ -140,6 +152,10 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
         }
         sin_borradores |= *paso == Paso::Contenido && opciones.perfil == Perfil::Publicacion;
     }
+    if resultado.is_ok() && opciones.escritorio {
+        let quitados = quitar_el_aac(&raiz.join("app/build/audio"))?;
+        println!("\nPara el escritorio se ha quitado el audio en AAC: {quitados} archivos.");
+    }
     if resultado.is_ok() {
         println!(
             "\nLa web está en app/build, en {:.0} s.",
@@ -152,6 +168,32 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
         );
     }
     resultado
+}
+
+/// Quita los `.m4a` de una carpeta y dice cuántos eran. Si uno no tiene al lado su `.webm`, no se quita nada: el
+/// juego se quedaría sin ese sonido.
+fn quitar_el_aac(carpeta: &Path) -> Result<usize, String> {
+    let nombres = || -> std::io::Result<Vec<String>> {
+        fs::read_dir(carpeta)?
+            .map(|e| Ok(e?.file_name().to_string_lossy().into_owned()))
+            .collect()
+    };
+    let nombres = nombres().map_err(|e| format!("{}: {e}", carpeta.display()))?;
+    // `p03_ambiente.1a2b3c4d.m4a`: la huella de cada formato es distinta.
+    let de = |extension: &str| -> Vec<&String> {
+        let acaba = |n: &&String| n.ends_with(extension);
+        nombres.iter().filter(acaba).collect()
+    };
+    let sonido = |nombre: &str| nombre.split('.').next().unwrap_or_default().to_string();
+    let en_opus: Vec<String> = de(".webm").iter().map(|n| sonido(n)).collect();
+    let en_aac = de(".m4a");
+    if let Some(solo) = en_aac.iter().find(|n| !en_opus.contains(&sonido(n))) {
+        return Err(format!("«{solo}» no está también en Opus"));
+    }
+    for nombre in &en_aac {
+        fs::remove_file(carpeta.join(nombre)).map_err(|e| format!("{nombre}: {e}"))?;
+    }
+    Ok(en_aac.len())
 }
 
 fn dar(paso: Paso, opciones: Opciones, raiz: &Path) -> Result<(), String> {
@@ -210,6 +252,8 @@ mod pruebas {
         assert_eq!(de_serie, leer(&["--perfil", "publicacion"]).unwrap());
         assert_eq!(de_serie.perfil, Perfil::Publicacion);
         assert!(!de_serie.con_datos_de_uso);
+        assert!(!de_serie.escritorio);
+        assert!(leer(&["--escritorio"]).unwrap().escritorio);
         let otra = leer(&["--con-datos-de-uso", "--perfil", "desarrollo"]).unwrap();
         assert_eq!(otra.perfil, Perfil::Desarrollo);
         assert!(otra.con_datos_de_uso);
@@ -237,6 +281,24 @@ mod pruebas {
         // Las licencias solo hacen falta para publicar, y se miran antes que nada.
         assert_eq!(pasos(Perfil::Publicacion)[0], Paso::Creditos);
         assert!(!pasos(Perfil::Desarrollo).contains(&Paso::Creditos));
+    }
+
+    #[test]
+    fn el_escritorio_no_lleva_aac() {
+        let carpeta = std::env::temp_dir().join(format!("rv-sin-aac-{}", std::process::id()));
+        fs::create_dir_all(&carpeta).unwrap();
+        let poner = |nombre: &str| fs::write(carpeta.join(nombre), "").unwrap();
+        for nombre in ["p00_a.11.webm", "p00_a.22.m4a", "p00_b.33.webm"] {
+            poner(nombre);
+        }
+        assert_eq!(quitar_el_aac(&carpeta), Ok(1));
+        assert!(!carpeta.join("p00_a.22.m4a").exists());
+        assert!(carpeta.join("p00_a.11.webm").exists());
+        // Uno que solo estuviera en AAC dejaría el juego sin ese sonido.
+        poner("p00_c.44.m4a");
+        assert!(quitar_el_aac(&carpeta).unwrap_err().contains("p00_c"));
+        assert!(carpeta.join("p00_c.44.m4a").exists());
+        fs::remove_dir_all(&carpeta).unwrap();
     }
 
     #[test]
