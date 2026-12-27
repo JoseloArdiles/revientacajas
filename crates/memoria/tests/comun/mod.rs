@@ -2,6 +2,8 @@
 
 #![allow(dead_code)] // Cada archivo de pruebas usa solo una parte.
 
+pub mod programas;
+
 use std::path::{Path, PathBuf};
 
 use memoria::guion::{ArchivoDelGuion, ErrorDeclarado, LineaSinPaso, ResultadoDeclarado};
