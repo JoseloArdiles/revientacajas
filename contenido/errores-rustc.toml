@@ -3155,7 +3155,7 @@ coste = "Ninguno."
 
 [[error]]
 codigo = "E0423"
-titulo = "Llamas a una función que no existe con ese nombre"
+titulo = "Usas como función o como valor algo que no lo es"
 articulo = "Artículo E0423: lo que se llama aquí no es una función."
 libro = "1.2"
 
