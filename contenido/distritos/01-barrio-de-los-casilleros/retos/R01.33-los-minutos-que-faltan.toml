@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.2", "C01.1"]
 estado = "borrador"
 enunciado = "El cartel del andén no compila: el nombre de la línea 3 está mal. Corrígelo para que imprima `Faltan 15 minutos`:"
+enunciado_facil = "El programa no compila. El nombre de la línea 3 está mal. Corrígelo para que imprima `Faltan 15 minutos`:"
 codigo = '''
 fn main() {
     let minutos = 15;
@@ -17,6 +18,15 @@ explicacion = """
 Entre las llaves va el nombre de una variable, letra a letra como se escribió en su `let`. `minuto` y `minutos` son dos
 nombres distintos, y el primero no existe: artículo E0425. La palabra `minutos` que va fuera de las llaves es texto, y ahí
 puedes poner lo que quieras.
+"""
+explicacion_facil = """
+Entre las llaves va el nombre de una variable.
+Se escribe igual que en su `let`, letra a letra.
+`minuto` y `minutos` son 2 nombres distintos.
+`minuto` no existe. Es el artículo E0425.
+
+La palabra `minutos` de fuera de las llaves es texto.
+Ahí puedes poner lo que quieras.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De dónde saca Rust el valor que va en el sitio de las llaves?" },

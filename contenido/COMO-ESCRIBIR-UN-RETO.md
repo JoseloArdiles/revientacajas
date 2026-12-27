@@ -311,6 +311,35 @@ cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-insta
    hacer en la terminal, sin abrir el juego, con `cargo xtask reto jugar R05.90`.
 3. Deja `estado = "borrador"` hasta que lo haya jugado otra persona; entonces, `revisado`.
 
+## Los textos de «Lectura fácil»
+
+Con ese ajuste puesto, donde hay una versión fácil de un texto sale esa. En un reto son dos campos, y puede llevar uno
+solo:
+
+```toml
+enunciado = "Tres líneas nombran `saldo` después de crearlo, pero solo una lo cambia:"
+enunciado_facil = "Las líneas 3, 4 y 5 nombran `saldo`. Solo una lo cambia:"
+
+explicacion_facil = """
+Una variable cambia cuando está **a la izquierda** del signo `=`.
+En la línea 4, `saldo` recibe un valor nuevo: 30.
+"""
+```
+
+En un `plan.md`, un bloque `:::facil` … `:::` sustituye a los párrafos de su `:::pantalla`. Los diálogos, el código, las
+láminas y las preguntas se quedan. Si la página tiene un párrafo antes del código y otro después, pon un `:::facil` junto a
+cada uno: sale donde lo pongas.
+
+- Frases de **20 palabras como mucho**, con una idea en cada una: quién, qué hace y a qué. En presente y en voz activa.
+- Los números, en cifras. Sin porcentajes («3 de 4»), sin paréntesis de más de 4 palabras y sin dobles negaciones.
+- Cada metáfora, con lo que quiere decir: «El casillero es la variable», «El Escribano (el compilador)».
+- No quites nada que haga falta para contestar ni regales la respuesta. En el enunciado tiene que estar todo el `código` del
+  normal.
+- Si el texto normal ya es así, no lo repitas: déjalo sin versión fácil. Los encargos y los montajes no la llevan.
+
+La validación mide las frases, los paréntesis y los porcentajes, y busca las palabras prohibidas; lo demás lo miras tú. En el
+código fuente, una frase por línea: se ve enseguida cuál es larga. Ajustes cuenta solo en cuántas paradas hay textos fáciles.
+
 ## Escribir una escena
 
 Las escenas cuentan la historia entre caja y caja: la llegada, el giro, las secretas... Cada una es un

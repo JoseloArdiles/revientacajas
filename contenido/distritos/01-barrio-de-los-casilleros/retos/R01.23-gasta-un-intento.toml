@@ -6,11 +6,20 @@ nivel = "N2"
 conceptos = ["C01.5", "C01.4", "C01.2"]
 estado = "borrador"
 enunciado = "Empiezas con 3 `intentos`. Resta uno con `-=` e imprime el texto `Quedan 2 intentos`, con la variable dentro:"
+enunciado_facil = "Crea `intentos` con un 3. Resta 1 con `-=`. Imprime el texto `Quedan 2 intentos`, con la variable dentro:"
 libro = "3.1"
 explicacion = """
 Tres pasos: crear, cambiar e imprimir. `intentos` necesita `mut` porque la línea siguiente lo cambia, e `intentos -=
 1;` guarda en el mismo casillero lo que había menos uno. En el texto va `{intentos}` y no un 2: así el cartel dice
 siempre la verdad.
+"""
+explicacion_facil = """
+Son 3 pasos: crear, cambiar e imprimir.
+`intentos` necesita `mut`, porque la línea siguiente lo cambia.
+`intentos -= 1;` resta 1 y guarda el resultado en la misma variable.
+
+En el texto va `{intentos}`, y no un 2.
+Así el cartel enseña siempre el valor de verdad.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son tres líneas dentro de `main`: crear, cambiar e imprimir. ¿Cuál obliga a pedir la tapa?" },

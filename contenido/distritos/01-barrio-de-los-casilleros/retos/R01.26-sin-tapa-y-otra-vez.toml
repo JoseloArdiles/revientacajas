@@ -20,6 +20,14 @@ La línea 3 está bien: con otro `let`, `codigo` pasa de guardar un texto a guar
 nuevo. La 4 no lleva `let`, así que quiere **cambiar** ese casillero, y nació lacrado: artículo E0384. Repetir el
 nombre y cambiar el valor son dos cosas distintas.
 """
+explicacion_facil = """
+La línea 3 está bien. Lleva `let`, y por eso crea una variable nueva.
+La primera guarda un texto, y la nueva guarda un número.
+
+La línea 4 no lleva `let`. Quiere **cambiar** la variable `codigo`.
+Esa variable no lleva `mut`. Es el artículo E0384.
+Repetir el nombre y cambiar el valor son 2 cosas distintas.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos maneras de que un nombre pase a valer otra cosa. ¿Cuál usa cada línea?" },
     { herramienta = "rayos_x", texto = "Las líneas 3 y 4 empiezan distinto. ¿Cuál crea y cuál cambia?", lineas = [3, 4] },

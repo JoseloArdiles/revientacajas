@@ -18,6 +18,15 @@ El Escribano da su **Conforme**: el programa está bien escrito, así que empiez
 y en la 3 el programa se detiene de golpe. Eso es un [[panico|pánico]]: un error **al ejecutar**. Lo que ya
 estaba en la pantalla se queda, y llega la inspectora Montero con el mensaje.
 """
+explicacion_facil = """
+El Escribano (el compilador) da su **Conforme**: el programa está bien escrito.
+El programa empieza. La línea 2 imprime su frase.
+En la línea 3, `panic!` detiene el programa.
+Eso es un [[panico|pánico]]: un error **al ejecutar**.
+
+La frase de la línea 2 ya estaba en la pantalla, y ahí se queda.
+La inspectora Montero trae el mensaje del error.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El fallo está en cómo está escrito el programa o pasa cuando ya está funcionando?" },
     { herramienta = "rayos_x", texto = "Baja línea a línea. ¿Qué ha hecho ya el programa cuando llega a la 3?", lineas = [2, 3] },

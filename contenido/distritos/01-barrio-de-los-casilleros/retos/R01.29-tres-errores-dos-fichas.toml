@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.4", "C01.8", "C01.1"]
 estado = "borrador"
 enunciado = "Hay **tres** errores, pero al principio el Escribano solo enseña dos. Arréglalos todos:"
+enunciado_facil = "Hay **3** errores. Al principio, el Escribano solo enseña 2. Arregla los 3:"
 codigo = '''
 const PREMIO: u32 = @@premio:"50"@@;
 
@@ -23,6 +24,17 @@ explicacion = """
 El Escribano revisa **por fases**: primero que los nombres existan y que los tipos encajen; después, lo demás. Por eso
 el lacre de `botin` no aparece hasta que arreglas los otros dos. Arreglar, volver a entregar y leer lo que sale es la
 manera normal de trabajar. `let alarmas = alarmas + 1;` no era un error: es otro casillero delante.
+"""
+explicacion_facil = """
+El Escribano (el compilador) revisa el código **por partes**.
+Primero mira que los nombres existan y que los tipos encajen.
+Después mira lo demás.
+Por eso el error de `botin` no sale hasta que arreglas los otros 2.
+
+Lo normal es arreglar, compilar otra vez y leer lo que sale.
+
+`let alarmas = alarmas + 1;` no es un error.
+Crea otra variable con el mismo nombre.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La ficha enseña dos errores. El tercero va de algo que cambia sin permiso." },

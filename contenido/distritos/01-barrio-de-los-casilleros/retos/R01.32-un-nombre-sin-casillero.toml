@@ -18,6 +18,15 @@ No compila: nadie ha creado `cajas`. Una variable nace con `let`, y hasta entonc
 Escribano. Por eso señala las dos líneas que la usan, con el mismo artículo: E0425. Con un `let` al principio de la
 línea 2 se arreglan las dos.
 """
+explicacion_facil = """
+No compila, porque nadie ha creado la variable `cajas`.
+Una variable se crea con `let`.
+Sin `let`, el Escribano (el compilador) no conoce ese nombre.
+
+Las líneas 2 y 3 usan `cajas`.
+La ficha señala las dos, con el mismo artículo: E0425.
+Con un `let` al principio de la línea 2 se arreglan las dos.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién crea la variable: su nombre, el signo `=` o alguna palabra que va delante?" },
     { herramienta = "rayos_x", texto = "Lee la línea 2 desde el principio. ¿Empieza como las demás variables que has visto?", lineas = [2] },

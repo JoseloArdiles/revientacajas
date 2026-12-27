@@ -135,6 +135,9 @@ pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
                 resumen.planes.planes, resumen.planes.programas
             );
         }
+        if resumen.ejemplos > 0 {
+            println!("Cuaderno: {} ejemplos.", resumen.ejemplos);
+        }
         let del_taller = resumen.del_taller;
         if del_taller != Default::default() {
             println!(

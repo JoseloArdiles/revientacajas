@@ -6,11 +6,23 @@ nivel = "N3"
 conceptos = ["C01.8", "C01.2"]
 estado = "borrador"
 enunciado = "Crea la constante `TARIFA`, de tipo `u32` y con un 3. En `main`, imprime el texto `Tarifa: 3`, con la constante dentro:"
+enunciado_facil = "Crea la constante `TARIFA`. Su tipo es `u32` y su valor es 3. En `main`, imprime el texto `Tarifa: 3`, con la constante dentro:"
 libro = "3.1"
 explicacion = """
 `const TARIFA: u32 = 3;` lleva las cuatro cosas de una [[constante]]: `const`, el nombre en mayúsculas, el tipo detrás de
 los dos puntos y el valor. Se imprime igual que una variable, con `{TARIFA}`. Si un día sube la tarifa, se cambia en
 una sola línea.
+"""
+explicacion_facil = """
+`const TARIFA: u32 = 3;` tiene las 4 partes de una [[constante]]:
+
+- La palabra `const`.
+- El nombre en mayúsculas: `TARIFA`.
+- El tipo, detrás de los dos puntos: `u32`.
+- El valor: 3.
+
+Se imprime igual que una variable: `{TARIFA}`.
+Si un día sube la tarifa, cambias una sola línea.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una constante lleva cuatro cosas: la palabra, el nombre, el tipo y el valor." },

@@ -1,12 +1,17 @@
 //! Reglas de los textos que ve quien juega: tipos de campo (6.6.3) y términos prohibidos del
 //! canon (b.10), leídos de `contenido/terminos-prohibidos.toml`.
+//!
+//! **Rust que se ve aquí:** en [`cargar_terminos`], `collect` junta muchos `Result` en uno: o la
+//! lista entera o el primer error (paradas 11 y 15).
 
 use std::path::Path;
+use std::sync::LazyLock;
 
 use regex::{Regex, RegexBuilder};
 use serde::Deserialize;
 
 use super::Problemas;
+use super::directivas::palabras;
 
 /// Un término prohibido ya preparado para buscarlo.
 #[derive(Debug)]
@@ -155,12 +160,85 @@ pub fn largo(texto: &str, maximo: usize, archivo: &str, campo: &str, problemas: 
     markdown_comun(texto, archivo, campo, problemas);
 }
 
+const PALABRAS_POR_FRASE: usize = 20;
+const PALABRAS_ENTRE_PARENTESIS: usize = 4;
+
+/// Lo que se puede medir de un texto de «Lectura fácil» (plan 4.15.6), además de lo que se le pide a cualquiera: frases de
+/// 20 palabras como mucho, sin paréntesis largos y sin porcentajes. `normal` es el texto al que sustituye. Las demás
+/// pautas están en `COMO-ESCRIBIR-UN-RETO.md`.
+pub fn facil(texto: &str, normal: &str, archivo: &str, campo: &str, problemas: &mut Problemas) {
+    static TERMINO: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]").expect("vale"));
+    static PARENTESIS: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\(([^()]*)\)").expect("vale"));
+
+    if texto.split_whitespace().eq(normal.split_whitespace()) {
+        let mensaje = "es igual que el normal: bórralo, que ya sale ese";
+        problemas.error(archivo, campo, mensaje);
+    }
+    // Un trozo de código cuenta como una palabra, y un término, como lo que se lee de él.
+    let sin_codigo = CODIGO.replace_all(texto, "`x`");
+    let limpio = TERMINO.replace_all(&sin_codigo, "$1");
+    for frase in frases(&limpio) {
+        let suyas = palabras(&frase);
+        if suyas > PALABRAS_POR_FRASE {
+            let empieza: Vec<&str> = frase.split_whitespace().take(5).collect();
+            let mensaje = format!(
+                "la frase «{}…» tiene {suyas} palabras (máximo {PALABRAS_POR_FRASE}): pártela en dos",
+                empieza.join(" ")
+            );
+            problemas.error(archivo, campo, mensaje);
+        }
+    }
+    for dentro in PARENTESIS.captures_iter(&limpio) {
+        if palabras(&dentro[1]) > PALABRAS_ENTRE_PARENTESIS {
+            let mensaje = format!(
+                "«{}» no va entre paréntesis: dilo en otra frase",
+                &dentro[1]
+            );
+            problemas.error(archivo, campo, mensaje);
+        }
+    }
+    if limpio.contains('%') || limpio.to_lowercase().contains("por ciento") {
+        let mensaje = "tiene un porcentaje: di cuántos de cuántos, «3 de 4»";
+        problemas.error(archivo, campo, mensaje);
+    }
+}
+
+/// Las frases de un texto. Cada párrafo y cada elemento de una lista empieza una; un salto de línea suelto, no.
+fn frases(texto: &str) -> Vec<String> {
+    let mut frases = vec![String::new()];
+    for linea in texto.lines() {
+        let primera = linea.split_whitespace().next().unwrap_or_default();
+        let numerado = |p: &str| p.strip_suffix('.').is_some_and(|n| n.parse::<u8>().is_ok());
+        let de_lista = primera == "-" || numerado(primera);
+        if primera.is_empty() || de_lista {
+            frases.push(String::new());
+        }
+        for palabra in linea.split_whitespace() {
+            if let Some(frase) = frases.last_mut() {
+                frase.push_str(palabra);
+                frase.push(' ');
+            }
+            let sin_cierre = palabra.trim_end_matches(['»', '”', '"', ')', '*']);
+            if sin_cierre.ends_with(['.', '?', '!']) {
+                frases.push(String::new());
+            }
+        }
+    }
+    frases
+}
+
+/// Los trozos de `código` de un texto.
+pub fn trozos_de_codigo(texto: &str) -> impl Iterator<Item = &str> {
+    CODIGO.find_iter(texto).map(|t| t.as_str())
+}
+
+static CODIGO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"`[^`]*`").expect("vale"));
+
 /// El texto sin sus trozos de `código`: dentro sí puede haber `<T>`, que no es HTML, o `vec![5]`, que no es una imagen.
 fn sin_codigo(texto: &str) -> String {
-    Regex::new(r"`[^`]*`")
-        .expect("patrón válido")
-        .replace_all(texto, "")
-        .into_owned()
+    CODIGO.replace_all(texto, "").into_owned()
 }
 
 fn markdown_comun(texto: &str, archivo: &str, campo: &str, problemas: &mut Problemas) {
@@ -251,6 +329,34 @@ mod pruebas {
             &mut problemas,
         );
         assert_eq!(problemas.lista.len(), 2);
+    }
+
+    #[test]
+    fn un_texto_facil_se_mide_frase_a_frase() {
+        let mide = |texto: &str| -> Vec<String> {
+            let mut problemas = Problemas::default();
+            facil(texto, "El normal.", "r", "c", &mut problemas);
+            problemas.lista.into_iter().map(|p| p.mensaje).collect()
+        };
+        let de = |palabras: usize| vec!["pa"; palabras].join(" ");
+        // 20 caben. Un salto de línea no parte la frase; un punto, un párrafo o una lista, sí.
+        assert!(mide(&format!("{}.", de(20))).is_empty());
+        assert_eq!(mide(&format!("{}\n{}.", de(10), de(11))).len(), 1);
+        for corte in [". ", ".» ", "? ", "\n\n", "\n- ", "\n2. "] {
+            let texto = format!("{}{corte}{}", de(15), de(15));
+            assert!(mide(&texto).is_empty(), "{texto}");
+        }
+        // El código es una palabra, y un término, lo que se lee.
+        let con_codigo = format!("{} `let mut a = 1 + 2;`", de(19));
+        assert!(mide(&con_codigo).is_empty());
+        assert!(mide(&format!("{} [[ambito|ámbito]]", de(19))).is_empty());
+        assert_eq!(mide(&format!("{} [[x|muy largo]]", de(19))).len(), 1);
+
+        assert!(mide("Un número (sin signo) vale.").is_empty());
+        assert!(mide("Un número (uno que no lleva signo) vale.")[0].contains("entre paréntesis"));
+        assert!(mide("Aciertas el 75 %.")[0].contains("«3 de 4»"));
+        assert!(mide("Usa `a % b`.").is_empty());
+        assert!(mide("El\nnormal.")[0].contains("bórralo"));
     }
 
     #[test]

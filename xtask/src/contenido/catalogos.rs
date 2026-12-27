@@ -15,6 +15,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::Problemas;
+use super::cuaderno;
 use super::distrito::parada_de;
 use super::escribano::{self, ErroresFuente};
 use super::fuente::*;
@@ -32,6 +33,7 @@ pub struct Catalogos {
     pub glosario: Leido<GlosarioFuente>,
 }
 
+/// Un archivo leído: de dónde sale, su texto y lo que significa.
 #[derive(Debug, Default)]
 pub struct Leido<T> {
     pub ruta: String,
@@ -164,6 +166,7 @@ pub fn validar(catalogos: &Catalogos, terminos: &[TerminoProhibido], problemas: 
     validar_libro(&catalogos.libro, problemas);
     escribano::validar(&catalogos.errores, terminos, problemas);
     glosario::validar(&catalogos.glosario, terminos, problemas);
+    cuaderno::avisar_de_los_que_faltan(catalogos, problemas);
 }
 
 fn validar_conceptos(

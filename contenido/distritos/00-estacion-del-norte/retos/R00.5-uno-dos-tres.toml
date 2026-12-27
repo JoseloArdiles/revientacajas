@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.1", "C00.4", "C00.5"]
 estado = "borrador"
 enunciado = "Ordena las líneas para que el programa imprima `Uno`, `Dos` y `Tres`, en ese orden. Sobran dos:"
+enunciado_facil = "El programa tiene que imprimir `Uno`, `Dos` y `Tres`, en ese orden. Ordena las líneas. Sobran 2:"
 codigo = '''
 fn main() {
     println!("Uno");
@@ -17,6 +18,13 @@ libro = "1.2"
 explicacion = """
 Las instrucciones se siguen de arriba abajo, en el orden en que están escritas. Y todas van dentro de las
 llaves de `main`: entre la `{` que la abre y la `}` que la cierra.
+"""
+explicacion_facil = """
+El ordenador sigue las instrucciones de arriba abajo.
+Las sigue en el orden en que están escritas.
+
+Todas las instrucciones van dentro de `main`.
+La llave `{` abre `main`, y la llave `}` la cierra.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por qué puerta entra siempre el ordenador en un programa?" },

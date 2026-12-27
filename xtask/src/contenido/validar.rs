@@ -200,14 +200,8 @@ pub fn validar_reto(
             );
         }
     }
-    textos::en_linea(&f.enunciado, 280, ruta, "enunciado", problemas);
-    if !(f.enunciado.trim_end().ends_with('?') || f.enunciado.trim_end().ends_with(':')) {
-        problemas.error(
-            ruta,
-            "enunciado",
-            "tiene que terminar en «?» o en «:»: es la pregunta del reto",
-        );
-    }
+    validar_enunciado(&f.enunciado, f.tipo, ruta, "enunciado", problemas);
+    validar_facil(f, ruta, problemas);
     if !coincide(PATRON_LIBRO, &f.libro) {
         problemas.error(
             ruta,
@@ -403,7 +397,6 @@ pub fn validar_reto(
     }
     if let Some(t) = &f.compila {
         validar_compila(t, v, ruta, problemas);
-        no_delata_el_lado(&f.enunciado, ruta, problemas);
     }
     if let Some(t) = &f.hueco {
         validar_hueco(t, &marcadores, ruta, problemas);
@@ -489,6 +482,50 @@ pub fn validar_reto(
     // --- Términos prohibidos en todo lo que se ve ---
     for (campo, texto) in textos_visibles(f) {
         textos::revisar_terminos(texto, &reto.texto, terminos, ruta, &campo, problemas);
+    }
+}
+
+fn validar_enunciado(
+    texto: &str,
+    tipo: TipoReto,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    textos::en_linea(texto, 280, ruta, campo, problemas);
+    if !texto.trim_end().ends_with(['?', ':']) {
+        let mensaje = "tiene que terminar en «?» o en «:»: es la pregunta del reto";
+        problemas.error(ruta, campo, mensaje);
+    }
+    if tipo == TipoReto::Compila {
+        no_delata_el_lado(texto, ruta, campo, problemas);
+    }
+}
+
+/// Los textos de «Lectura fácil»: lo que se pide a los normales, y lo suyo.
+fn validar_facil(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    if let Some(facil) = &f.enunciado_facil {
+        let campo = "enunciado_facil";
+        validar_enunciado(facil, f.tipo, ruta, campo, problemas);
+        textos::facil(facil, &f.enunciado, ruta, campo, problemas);
+        // Con él se contesta igual que con el normal.
+        for codigo in textos::trozos_de_codigo(&f.enunciado) {
+            if !facil.contains(codigo) {
+                let mensaje = format!("falta {codigo}, que en el normal sí está");
+                problemas.error(ruta, campo, mensaje);
+            }
+        }
+    }
+    if let Some(facil) = &f.explicacion_facil {
+        let campo = "explicacion_facil";
+        textos::largo(facil, 900, ruta, campo, problemas);
+        textos::facil(facil, &f.explicacion, ruta, campo, problemas);
+    }
+    // Los encargos se leen en el taller, y de un montaje solo se ve el título.
+    let lleva = f.enunciado_facil.is_some() || f.explicacion_facil.is_some();
+    if lleva && matches!(f.tipo, TipoReto::Encargo | TipoReto::Montaje) {
+        let mensaje = "un encargo o un montaje no lleva versión fácil: no se enseñaría";
+        problemas.error(ruta, "enunciado_facil", mensaje);
     }
 }
 
@@ -1055,6 +1092,8 @@ fn respuestas_canonicas(f: &RetoFuente) -> Vec<String> {
         && let Some(salida) = f.verificacion.as_ref().and_then(|v| v.salida.as_ref())
     {
         lista.push(salida.trim().to_string());
+        let panico = f.verificacion.as_ref().and_then(|v| v.panico.as_ref());
+        lista.extend(panico.map(|p| p.mensaje.trim().to_string()));
     }
     if let Some(t) = &f.hueco {
         for h in &t.huecos {
@@ -1329,6 +1368,53 @@ fn validar_predecir(
             feedback_valido(&c.feedback, ruta, &format!("{campo}.feedback"), problemas);
         }
     }
+    validar_mensajes(t, v, ruta, problemas);
+}
+
+/// Los mensajes de pánico entre los que se elige al escribir la salida de un programa que se detiene.
+fn validar_mensajes(
+    t: &PredecirSalida,
+    v: Option<&Verificacion>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    let campo = "[[predecir_salida.mensajes]]";
+    let real = v
+        .and_then(|v| v.panico.as_ref())
+        .map(|p| p.mensaje.trim())
+        .filter(|_| t.modo == ModoSalida::Escribir);
+    let Some(real) = real else {
+        if !t.mensajes.is_empty() {
+            let mensaje = "sobran: son de los programas que entran en pánico, en modo escribir";
+            problemas.error(ruta, campo, mensaje);
+        }
+        return;
+    };
+    if !(2..=3).contains(&t.mensajes.len()) {
+        let mensaje = "si el programa entra en pánico, van 2 o 3 mensajes equivocados";
+        problemas.error(ruta, campo, mensaje);
+    }
+    for (n, m) in t.mensajes.iter().enumerate() {
+        let campo = format!("{campo} {}", n + 1);
+        if m.texto.trim() == real {
+            let mensaje = "es el mensaje real: aquí van solo los equivocados";
+            problemas.error(ruta, &campo, mensaje);
+        }
+        if t.mensajes[..n]
+            .iter()
+            .any(|otro| otro.texto.trim() == m.texto.trim())
+        {
+            problemas.error(ruta, &campo, "este mensaje está repetido");
+        }
+        if m.texto.trim().is_empty() || m.texto.contains('\n') {
+            problemas.error(
+                ruta,
+                &campo,
+                "un mensaje es una línea, y no puede estar vacío",
+            );
+        }
+        feedback_valido(&m.feedback, ruta, &format!("{campo}.feedback"), problemas);
+    }
 }
 
 /// Lo que se ve al ejecutar el programa, según el reto. `None` si no compila o no lo dice.
@@ -1356,13 +1442,13 @@ fn decir_salida(salida: &Salida) -> String {
 
 /// «Si no compila, ¿por qué?» se escribe sin querer solo en los que no compilan, y entonces se acierta sin leer el código.
 /// La mesa ya pide el porqué o la salida.
-fn no_delata_el_lado(enunciado: &str, ruta: &str, problemas: &mut Problemas) {
+fn no_delata_el_lado(enunciado: &str, ruta: &str, campo: &str, problemas: &mut Problemas) {
     let enunciado = enunciado.to_lowercase();
     let habla_de_que_no = enunciado.contains("si no compila") || enunciado.contains("? si no, ");
     if habla_de_que_no != enunciado.contains("si compila") {
         problemas.error(
             ruta,
-            "enunciado",
+            campo,
             "solo habla de uno de los dos lados, y eso delata la respuesta: basta con «¿Compila este programa?»",
         );
     }
@@ -1975,6 +2061,12 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
         ("enunciado".into(), f.enunciado.as_str()),
         ("explicacion".into(), f.explicacion.as_str()),
     ];
+    for (campo, facil) in [
+        ("enunciado_facil", &f.enunciado_facil),
+        ("explicacion_facil", &f.explicacion_facil),
+    ] {
+        lista.extend(facil.as_deref().map(|texto| (campo.into(), texto)));
+    }
     for (n, p) in f.pistas.iter().enumerate() {
         lista.push((format!("[[pistas]] {}", n + 1), &p.texto));
     }
@@ -2006,6 +2098,10 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
     if let Some(t) = &f.predecir_salida {
         for c in t.candidatas.iter().chain(&t.conocidas) {
             extra.push(("[predecir_salida] feedback".into(), Some(&c.feedback)));
+        }
+        for m in &t.mensajes {
+            let campo = "[[predecir_salida.mensajes]].feedback";
+            extra.push((campo.into(), Some(&m.feedback)));
         }
     }
     if let Some(t) = &f.compila {

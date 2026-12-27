@@ -18,6 +18,15 @@ El `;` separa una instrucción de la siguiente. Al final de la línea 2 no hay n
 sigue leyendo la 3 como si las dos fueran una sola cosa, encuentra otro `println` y se detiene. Es un error
 de **sintaxis**, de escritura: por eso no lleva número de artículo.
 """
+explicacion_facil = """
+El signo `;` separa una instrucción de la siguiente.
+Al final de la línea 2 falta un `;`.
+El Escribano (el compilador) lee las líneas 2 y 3 como si fueran una sola.
+Encuentra otro `println` y se detiene.
+
+Es un error de **sintaxis**: el programa está mal escrito.
+Los errores de sintaxis no tienen número de artículo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe el Escribano dónde acaba una instrucción y empieza la siguiente?" },
     { herramienta = "rayos_x", texto = "Compara el final de la línea 2 con el final de la 3.", lineas = [2, 3] },

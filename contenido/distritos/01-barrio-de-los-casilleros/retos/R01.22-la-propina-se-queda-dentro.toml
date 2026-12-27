@@ -22,6 +22,14 @@ explicacion = """
 nombre: artículo E0425. Al revés sí funciona: desde dentro del bloque se ve `botin`, que está fuera. El rato en el que
 una variable existe es su [[ambito|ámbito]].
 """
+explicacion_facil = """
+`propina` se crea dentro del bloque.
+En la línea 6, la llave `}` cierra el bloque y `propina` desaparece.
+La línea 7 la nombra, pero ya no existe. Es el artículo E0425.
+
+Al revés sí funciona: dentro del bloque se puede usar `botin`, que está fuera.
+La parte del programa donde existe una variable es su [[ambito|ámbito]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hasta dónde vive una variable que se crea entre `{` y `}`?" },
     { herramienta = "rayos_x", texto = "Mira en qué línea nace cada variable que nombra la 7, y qué llaves la rodean.", lineas = [2, 4, 6, 7] },

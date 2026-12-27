@@ -21,6 +21,14 @@ Primero se crea el casillero, después se llena y solo entonces se lee. El valor
 hace falta `mut`: poner el **primer** valor no es cambiarlo. Para sumar 5 se crea otro casillero delante, y a ese es al
 que mira el último cartel.
 """
+explicacion_facil = """
+Primero se crea la variable. Después recibe un valor. Solo entonces se puede leer.
+El valor puede llegar más tarde que el `let`.
+El **primer** valor no es un cambio. Por eso no hace falta `mut`.
+
+Para sumar 5 se crea otra variable `botin`, que tapa a la primera.
+El último cartel enseña la nueva: 35.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué orden pasan estas tres cosas: leer un casillero, ponerlo y llenarlo?" },
     { herramienta = "rayos_x", texto = "Hay dos `let`. Uno no lleva ningún valor: ¿cuál de los dos puede ir antes?" },

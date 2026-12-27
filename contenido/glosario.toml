@@ -13,6 +13,12 @@ metafora = "el Escribano lee la receta"
 definicion = "Revisar el código y traducirlo a un programa que el ordenador entiende."
 libro = "1.3"
 distrito = "00-estacion-del-norte"
+ejemplo = '''
+fn main() {
+    println!("Si todo está bien escrito, se compila.");
+}'''
+no_dice = "El Escribano no adivina lo que querías hacer. Una receta bien escrita puede compilar y hacer otra cosa."
+guion = "G00-el-escribano-lee-la-receta"
 
 [[termino]]
 id = "ejecutar"
@@ -22,6 +28,13 @@ metafora = "poner la máquina en marcha"
 definicion = "Hacer que un programa ya compilado siga sus instrucciones."
 libro = "1.3"
 distrito = "00-estacion-del-norte"
+ejemplo = '''
+fn main() {
+    println!("Esto sale al ejecutar.");
+    println!("Y esto, justo después.");
+}'''
+no_dice = "Una máquina se gasta con el uso. Un programa se puede ejecutar mil veces, y siempre sigue las mismas instrucciones."
+guion = "G00-leer-no-es-hacer"
 
 [[termino]]
 id = "comentario"
@@ -31,6 +44,11 @@ metafora = "una nota para humanos"
 definicion = "Un texto detrás de `//` que el compilador se salta."
 libro = "3.4"
 distrito = "00-estacion-del-norte"
+ejemplo = '''
+// Esto solo lo leen las personas.
+println!("Esto sí se imprime."); // y esto, tampoco'''
+no_dice = "La nota no llega al programa: el compilador se la salta. Si se queda vieja, nadie avisa."
+guion = "G00-las-notas-se-quedan-fuera"
 
 [[termino]]
 id = "macro"
@@ -40,6 +58,12 @@ metafora = "una orden con su símbolo"
 definicion = "Una orden que se escribe con `!`, como `println!`. Por ahora basta con reconocerla."
 libro = "1.2"
 distrito = "00-estacion-del-norte"
+ejemplo = '''
+println!("Con el !, es una macro.");
+let aviso = format!("Esta también: {}", 7);
+println!("{aviso}");'''
+no_dice = "No es una función con un adorno: al compilar, se convierte en otras líneas de código, que no ves."
+guion = "G00-del-codigo-a-la-pantalla"
 
 [[termino]]
 id = "panico"
@@ -49,6 +73,12 @@ metafora = "llega la inspectora"
 definicion = "Un error que detiene un programa cuando ya está en marcha."
 libro = "1.2"
 distrito = "00-estacion-del-norte"
+ejemplo = '''
+let codigo = [4, 7, 1];
+let cual = codigo.len();
+println!("{}", codigo[cual]); // no hay casillero 3'''
+no_dice = "La inspectora no viene a castigar: el programa se detiene antes de seguir con un dato malo."
+guion = "G00-se-ha-ido-la-luz"
 
 [[termino]]
 id = "variable"
@@ -58,6 +88,11 @@ metafora = "un casillero con etiqueta"
 definicion = "Un nombre que guarda un valor. Se crea con `let`."
 libro = "3.1"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+let llave = 7;
+println!("La llave es la {llave}.");'''
+no_dice = "Un casillero puede estar vacío. Una variable no se puede leer hasta que tiene un valor."
+guion = "G01-los-casilleros-del-barrio"
 
 [[termino]]
 id = "mutable"
@@ -67,6 +102,12 @@ metafora = "un casillero con tapa"
 definicion = "Que puede cambiar. Se pide con `mut`; sin él, la variable se queda como nació."
 libro = "3.1"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+let mut botin = 40;
+botin += 25;
+println!("{botin}"); // 65'''
+no_dice = "La tapa deja cambiar el valor, pero no la forma: en una variable de números no se puede guardar un texto."
+guion = "G01-el-casillero-lacrado"
 
 [[termino]]
 id = "sombrear"
@@ -76,6 +117,12 @@ metafora = "otra etiqueta igual, delante"
 definicion = "Crear con `let` otra variable con el mismo nombre. La nueva tapa a la anterior, que no cambia."
 libro = "3.1"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+let turno = 3;
+let turno = turno + 1; // otra variable, igual llamada
+println!("{turno}"); // 4'''
+no_dice = "La etiqueta de atrás no se ha borrado: si la nueva estaba en un bloque, al cerrarlo se vuelve a ver la primera."
+guion = "G01-el-cuaderno-de-cuentas"
 
 [[termino]]
 id = "ambito"
@@ -85,6 +132,13 @@ metafora = "el rato que el casillero está puesto"
 definicion = "La parte del programa donde existe una variable: hasta la `}` que cierra su bloque."
 libro = "3.1"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+{
+    let clave = 41;
+    println!("{clave}");
+} // aquí se acaba `clave`'''
+no_dice = "No es un rato de reloj: son unas líneas. Lo deciden las llaves, y se sabe antes de ejecutar."
+guion = "G01-cajas-delante-de-cajas"
 
 [[termino]]
 id = "constante"
@@ -94,6 +148,11 @@ metafora = "una placa grabada"
 definicion = "Un valor fijo con nombre, para todo el programa. Se crea con `const` y lleva su tipo escrito."
 libro = "3.1"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+const GUARDIAS: u32 = 4;
+println!("Hay {GUARDIAS} guardias.");'''
+no_dice = "La placa no está en ningún sitio concreto: el compilador pone su valor en cada línea que la nombra."
+guion = "G01-grabado-en-la-placa"
 
 [[termino]]
 id = "tipo"
@@ -103,6 +162,12 @@ metafora = "la forma del molde"
 definicion = "La clase de valor que se guarda: un número, un texto... Decide qué se puede hacer con él."
 libro = "3.2"
 distrito = "01-barrio-de-los-casilleros"
+ejemplo = '''
+let pasos: u32 = 12;
+let peso: f64 = 2.5;
+let aviso: &str = "Cerrado";'''
+no_dice = "El molde solo existe al compilar. En la memoria hay ceros y unos: es el tipo el que dice cómo leerlos."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "entero"
@@ -112,6 +177,12 @@ metafora = "un molde sin decimales"
 definicion = "Un número sin decimales. Los tipos con `i` (`i32`) admiten negativos; los que llevan `u` (`u8`), no."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let altura: i32 = -3; // con negativos
+let puerta: u8 = 255; // el mayor que cabe
+println!("{altura} {puerta}");'''
+no_dice = "Un molde lleno rebosa. Un entero demasiado grande no pierde lo que sobra: detiene el programa o da la vuelta."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "byte"
@@ -121,6 +192,12 @@ metafora = "una cajita de 8 compartimentos"
 definicion = "La unidad con la que se mide la memoria: 8 bits, y cada bit es un 0 o un 1."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let letra: u8 = b'A';
+println!("{letra} {letra:08b}"); // 65 01000001
+println!("{}", size_of::<u32>()); // 4'''
+no_dice = "Los compartimentos no se abren por separado: la memoria se lee y se escribe byte a byte, no bit a bit."
+guion = "G02-as-recorta"
 
 [[termino]]
 id = "deducir"
@@ -130,6 +207,11 @@ metafora = "el Escribano mira y apunta"
 definicion = "Lo que hace el compilador cuando no escribes el tipo: lo averigua por el valor y por cómo se usa."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let mut cajas = Vec::new(); // ¿un `Vec` de qué?
+cajas.push(7_u8); // ah: de `u8`'''
+no_dice = "No apunta lo que ve al ejecutar. Lo decide todo antes, leyendo el código, y ya no cambia."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "anotacion"
@@ -139,6 +221,12 @@ metafora = "el tipo escrito en la etiqueta"
 definicion = "El tipo que escribes tú, detrás de dos puntos: `let llave: u8 = 7;`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let llave: u8 = 7;
+let numero: i32 = "12".parse().unwrap();
+println!("{llave} {numero}");'''
+no_dice = "La etiqueta no convierte nada: si pone `u8` y dentro hay un texto, no compila."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "desbordamiento"
@@ -148,6 +236,12 @@ metafora = "la báscula no marca más"
 definicion = "Lo que pasa cuando el resultado de una cuenta no cabe en su tipo."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let peso: u8 = 250;
+println!("{:?}", peso.checked_add(10)); // None
+println!("{}", peso.wrapping_add(10)); // 4'''
+no_dice = "La báscula se queda en el tope. Un entero no: o el programa se detiene, o la cuenta vuelve a empezar desde abajo."
+guion = "G02-la-bascula-se-bloquea"
 
 [[termino]]
 id = "modo-optimizado"
@@ -157,6 +251,12 @@ metafora = "las prisas"
 definicion = "El programa compilado con `cargo run --release`: va más deprisa y no comprueba si las cuentas caben."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+// cargo run --release
+let peso: u8 = "250".parse().unwrap();
+println!("{}", peso.wrapping_add(10)); // 4, siempre'''
+no_dice = "Las prisas no lo hacen peor: es el modo con el que se entrega un programa. Solo deja de comprobar esas cuentas."
+guion = "G02-con-prisas"
 
 [[termino]]
 id = "decimal"
@@ -166,6 +266,12 @@ metafora = "un molde con punto"
 definicion = "Un número con decimales, como `2.5`. Su tipo habitual es `f64`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let peso = 2.5;
+println!("{}", peso * 2.0); // 5
+println!("{}", 0.1 + 0.2); // 0.30000000000000004'''
+no_dice = "Un molde da siempre la medida justa. Un `f64` guarda el decimal más parecido que tiene, y a veces se nota."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "resto"
@@ -175,6 +281,11 @@ metafora = "lo que sobra del reparto"
 definicion = "Lo que queda al dividir dos enteros. Se pide con `%`: `7 % 2` es 1."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+println!("{}", 7 / 2); // 3 para cada uno
+println!("{}", 7 % 2); // y sobra 1'''
+no_dice = "Con negativos, lo que sobra también puede serlo: `-7 % 2` es -1."
+guion = "G02-repartir-y-lo-que-sobra"
 
 [[termino]]
 id = "booleano"
@@ -184,6 +295,12 @@ metafora = "sí o no"
 definicion = "Un valor que solo puede ser `true` (verdadero) o `false` (falso). Su tipo es `bool`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let abierta = true;
+let guardias = 3;
+println!("{}", abierta && guardias < 5); // true'''
+no_dice = "Un «sí» no es un 1. En Rust, un número no vale como condición: hay que compararlo con algo."
+guion = "G02-moldes-de-numeros"
 
 [[termino]]
 id = "caracter"
@@ -193,6 +310,11 @@ metafora = "una ficha suelta"
 definicion = "Una letra, una cifra o un signo, uno solo. Va entre comillas simples y su tipo es `char`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let inicial = 'Ñ';
+println!("{inicial} {}", inicial.len_utf8()); // Ñ 2'''
+no_dice = "Una ficha suelta ocupa siempre 4 bytes. La misma letra dentro de un texto puede ocupar uno."
+guion = "G02-ficha-y-cinta"
 
 [[termino]]
 id = "tupla"
@@ -202,6 +324,12 @@ metafora = "un estuche con piezas distintas"
 definicion = "Varios valores juntos, cada uno del tipo que sea. Se piden con un punto: `ficha.0`, `ficha.1`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let ficha = ("Reme", 7);
+println!("{} lleva {}", ficha.0, ficha.1);
+let (quien, cuantas) = ficha; // o abrirla de una vez'''
+no_dice = "En el estuche se puede meter otra pieza. En una tupla, no: cuántas lleva y de qué tipo son forma parte de su tipo."
+guion = "G02-el-estuche"
 
 [[termino]]
 id = "array"
@@ -211,6 +339,11 @@ metafora = "una fila de casilleros iguales"
 definicion = "Una fila de valores del mismo tipo, con un tamaño que no cambia. Se piden por su posición: `codigo[0]`."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let codigo = [4, 7, 1];
+println!("{} {}", codigo[0], codigo.len()); // 4 3'''
+no_dice = "La fila no se puede alargar: `[u32; 3]` y `[u32; 4]` son dos tipos distintos."
+guion = "G02-el-casillero-que-no-existe"
 
 [[termino]]
 id = "posicion"
@@ -220,6 +353,11 @@ metafora = "el número del casillero en la fila"
 definicion = "El número de un elemento dentro de un array. Se cuenta desde el 0."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let pisos = ["bajo", "primero", "segundo"];
+println!("{}", pisos[1]); // primero'''
+no_dice = "El número no está pintado en el casillero: dice cuántos hay que saltarse desde el principio. Por eso empieza en 0."
+guion = "G02-el-casillero-que-no-existe"
 
 [[termino]]
 id = "conversion"
@@ -229,6 +367,12 @@ metafora = "pasar a otro molde"
 definicion = "Sacar de un valor otro de un tipo distinto. Entre números se hace con `as`, que corta y no avisa."
 libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
+ejemplo = '''
+let grande: i32 = 300;
+println!("{}", grande as u8); // 44: se ha cortado
+println!("{:?}", u8::try_from(grande).is_err()); // true'''
+no_dice = "Al pasar a otro molde no se vacía el primero: con `as`, el valor de antes sigue como estaba."
+guion = "G02-as-recorta"
 
 [[termino]]
 id = "funcion"
@@ -238,6 +382,12 @@ metafora = "un taller con su nombre"
 definicion = "Un trozo de programa con nombre, que trabaja cada vez que alguien lo llama. Se crea con `fn`."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+fn doble(botin: u32) -> u32 {
+    botin * 2
+}'''
+no_dice = "El taller no guarda nada de un encargo a otro: sus variables se crean en cada llamada y se van al acabar."
+guion = "G03-la-llamada"
 
 [[termino]]
 id = "llamar"
@@ -247,6 +397,12 @@ metafora = "un encargo al taller"
 definicion = "Pedir a una función que haga su trabajo: su nombre y unos paréntesis, `saludar()`."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+# fn doble(botin: u32) -> u32 { botin * 2 }
+let suma = doble(20) + doble(5);
+println!("{suma}"); // 50'''
+no_dice = "Quien encarga algo puede irse a otra cosa. Quien llama a una función espera ahí hasta que contesta."
+guion = "G03-la-llamada"
 
 [[termino]]
 id = "parametro"
@@ -256,6 +412,12 @@ metafora = "una ventanilla con su rótulo"
 definicion = "Un dato que pide una función. En la firma lleva su nombre y su tipo: `botin: u32`."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+fn repartir(botin: u32, socios: u32) -> u32 {
+    botin / socios
+}'''
+no_dice = "La ventanilla no lee el nombre de lo que entregas: solo cuentan el orden y el tipo."
+guion = "G03-la-ventanilla-sin-llenar"
 
 [[termino]]
 id = "argumento"
@@ -265,6 +427,12 @@ metafora = "lo que se entrega por la ventanilla"
 definicion = "El valor que se le da a una función al llamarla, uno por cada parámetro y en el mismo orden."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+# fn repartir(botin: u32, socios: u32) -> u32 { botin / socios }
+println!("{}", repartir(90, 3)); // 30
+println!("{}", repartir(40 + 50, 3)); // también 30'''
+no_dice = "Lo entregado no siempre se pierde: un número se copia, y con `&` solo se presta."
+guion = "G03-la-ventanilla-sin-llenar"
 
 [[termino]]
 id = "firma"
@@ -274,6 +442,12 @@ metafora = "el cartel del taller"
 definicion = "La primera línea de una función: su nombre, lo que pide y lo que devuelve."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+fn cabe(rotulo: &str, ancho: usize) -> bool {
+    rotulo.len() <= ancho
+}'''
+no_dice = "Un cartel puede mentir. La firma, no: si el cuerpo no cumple lo que promete, no compila."
+guion = "G03-la-llamada"
 
 [[termino]]
 id = "devolver"
@@ -283,6 +457,12 @@ metafora = "lo que queda en el mostrador de salida"
 definicion = "Lo que hace una función con su resultado: entregárselo a quien la llamó. Su tipo va detrás de `->`."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+fn mitad(botin: u32) -> u32 {
+    botin / 2 // sin `;`: esto es lo que se devuelve
+}'''
+no_dice = "En el mostrador puede quedarse algo olvidado. Al devolver un valor, la función acaba en ese momento."
+guion = "G03-la-llamada"
 
 [[termino]]
 id = "expresion"
@@ -292,6 +472,13 @@ metafora = "algo que vale algo"
 definicion = "Un trozo de código que da un valor: `90`, `botin / 3` o una llamada a una función."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+let parte = {
+    let botin = 90;
+    botin / 3
+}; // todo el bloque vale 30'''
+no_dice = "Que algo valga algo no impide que haga más cosas: una llamada puede dar un valor y también imprimir."
+guion = "G03-el-bloque"
 
 [[termino]]
 id = "sentencia"
@@ -301,6 +488,12 @@ metafora = "una orden que no entrega nada"
 definicion = "Una línea que hace algo y no da ningún valor, como `let botin = 90;`. Acaba en `;`."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+let botin = 90; // sentencia
+let parte = botin / 3; // `botin / 3` es una expresión
+println!("{parte}");'''
+no_dice = "Con un `;` detrás, una expresión también pasa a ser una orden: su valor se calcula y se tira."
+guion = "G03-el-bloque"
 
 [[termino]]
 id = "valor-vacio"
@@ -310,6 +503,13 @@ metafora = "la caja vacía"
 definicion = "El valor `()`: el de lo que no tiene nada que entregar. Una función sin `->` devuelve eso."
 libro = "3.3"
 distrito = "03-calle-de-los-oficios"
+ejemplo = '''
+fn saludar() {
+    println!("Buenas noches.");
+}
+let nada: () = saludar();'''
+no_dice = "La caja vacía no es «falta algo»: `()` es un valor de verdad, el único de su tipo, y no ocupa nada."
+guion = "G03-la-caja-vacia"
 
 [[termino]]
 id = "condicion"
@@ -319,6 +519,13 @@ metafora = "el semáforo de la aguja"
 definicion = "La pregunta de un `if` o de un `while`. Su respuesta es `true` o `false`."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+let guardias = 2;
+if guardias < 3 && guardias != 0 {
+    println!("Se puede pasar.");
+}'''
+no_dice = "Un semáforo cambia solo. La condición de un `if` se mira una vez, al llegar; la de un `while`, antes de cada vuelta."
+guion = "G04-el-semaforo-en-gris"
 
 [[termino]]
 id = "rama"
@@ -328,6 +535,12 @@ metafora = "una de las vías de la aguja"
 definicion = "Lo que va entre las llaves de un `if` o de un `else`. De todas se toma una."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+let hora = 23;
+let turno = if hora > 21 { "noche" } else { "día" };
+println!("{turno}");'''
+no_dice = "El tranvía sigue por su vía. En un programa, al acabar la rama se vuelve al mismo camino."
+guion = "G04-la-aguja"
 
 [[termino]]
 id = "bucle"
@@ -337,6 +550,14 @@ metafora = "un circuito de tranvía"
 definicion = "Un trozo de programa que se repite. En Rust hay tres: `loop`, `while` y `for`."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+let mut intentos = 0;
+let total = loop {
+    intentos += 1;
+    if intentos == 3 { break intentos; }
+};'''
+no_dice = "Un circuito siempre pasa por lo mismo. Cada vuelta de un bucle puede hacer algo distinto, y alguna puede ser la última."
+guion = "G04-la-palanca-de-freno"
 
 [[termino]]
 id = "vuelta"
@@ -346,6 +567,13 @@ metafora = "una pasada por el circuito"
 definicion = "Cada vez que se repite lo que hay dentro de un bucle."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+for puerta in 1..=4 {
+    if puerta == 2 { continue; } // a la siguiente
+    println!("Puerta {puerta}");
+}'''
+no_dice = "Lo que se crea con `let` en una vuelta no llega a la siguiente: cada una empieza sin ello."
+guion = "G04-saltarse-una-vuelta"
 
 [[termino]]
 id = "rango"
@@ -355,6 +583,13 @@ metafora = "las paradas del recorrido"
 definicion = "Números seguidos: `1..4` son el 1, el 2 y el 3. Con `1..=4` entra también el 4."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+for piso in 1..4 {
+    println!("Piso {piso}"); // 1, 2 y 3
+}
+println!("{}", (1..=4).contains(&4)); // true'''
+no_dice = "Un recorrido se puede hacer al revés. `4..1` está vacío: para ir hacia atrás se escribe `(1..4).rev()`."
+guion = "G04-las-paradas-del-for"
 
 [[termino]]
 id = "etiqueta-de-bucle"
@@ -364,6 +599,14 @@ metafora = "el nombre de la vía"
 definicion = "Un nombre para un bucle, como `'vias:`. Con él, `break` y `continue` dicen de cuál hablan."
 libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
+ejemplo = '''
+'vias: for via in 1..=3 {
+    for vagon in 1..=9 {
+        if via * vagon == 8 { break 'vias; }
+    }
+}'''
+no_dice = "No sirve para volver a esa vía cuando quieras: solo se puede nombrar desde dentro de ese bucle."
+guion = "G04-frenar-los-dos-circuitos"
 
 [[termino]]
 id = "pila"
@@ -373,6 +616,12 @@ metafora = "el mostrador con bandejas"
 definicion = "La memoria de las funciones: cada una pone su bandeja al empezar y la retira al acabar. Guarda lo que no crece."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let peso = 12; // en la pila
+let nombre = String::from("Gaviota");
+// `nombre` también, pero sus letras no'''
+no_dice = "En un mostrador puedes coger la bandeja de en medio. En la pila se retira siempre la última que se puso."
+guion = "G05-mostrador-y-consigna"
 
 [[termino]]
 id = "monticulo"
@@ -382,6 +631,12 @@ metafora = "la consigna, con sus taquillas"
 definicion = "La memoria para lo que puede crecer, como las letras de un `String`. Se llega a ella con una llave."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let mut nombre = String::from("Gav"); // en el montículo
+nombre.push_str("iota"); // y ahí puede crecer
+println!("{nombre}");'''
+no_dice = "Las taquillas no son mejores ni peores: pedir una cuesta algo más de tiempo que usar el mostrador."
+guion = "G05-mostrador-y-consigna"
 
 [[termino]]
 id = "literal"
@@ -391,6 +646,12 @@ metafora = "un rótulo pintado en la pared"
 definicion = "Un valor escrito tal cual en el programa, como `\"Muelle 3\"`. Es fijo: ni cambia ni crece."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let muelle = "Muelle 3"; // `&str`: fijo
+let mut aviso = muelle.to_string(); // `String`
+aviso.push_str(", cerrado");'''
+no_dice = "También `7`, `'a'` y `true` son literales. El rótulo pintado es solo el de los textos."
+guion = "G05-la-taquilla-que-crece"
 
 [[termino]]
 id = "propiedad"
@@ -400,6 +661,12 @@ metafora = "una llave, un dueño"
 definicion = "La regla de Rust para la memoria: cada valor tiene un solo dueño y se libera cuando el dueño se va."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let copia = mapa.clone(); // otro valor, otro dueño
+println!("{mapa} {copia}");'''
+no_dice = "Una llave se puede perder o copiar a escondidas. La propiedad la comprueba el compilador, línea a línea."
+guion = "G05-mover-string"
 
 [[termino]]
 id = "mover"
@@ -409,6 +676,12 @@ metafora = "entregar la llave"
 definicion = "Pasar la propiedad de un valor a otra variable."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let guardado = mapa; // `mapa` ya no se puede usar
+println!("{guardado}");'''
+no_dice = "Nada cambia de sitio en el montículo: las letras siguen en su taquilla. Lo que cambia es quién responde de ella."
+guion = "G05-mover-string"
 
 [[termino]]
 id = "copy"
@@ -418,6 +691,12 @@ metafora = "lo que se fotocopia solo"
 definicion = "Un tipo que se copia al asignarlo, sin mover nada: los números, `bool`, `char` y las tuplas hechas solo con ellos."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let peso = 12;
+let apunte = peso; // se copia
+println!("{peso} {apunte}"); // valen los dos'''
+no_dice = "No se copia porque sea pequeño, sino porque su tipo lo permite. Un `String` vacío también se mueve."
+guion = "G05-copias-de-bolsillo"
 
 [[termino]]
 id = "clonar"
@@ -427,6 +706,12 @@ metafora = "encargar una taquilla gemela"
 definicion = "Pedir con `.clone()` una copia entera de un valor, con su propio dueño. Cuesta tiempo y memoria."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+let mapa = String::from("El puerto");
+let mut otro = mapa.clone();
+otro.push_str(", de noche"); // `mapa` no cambia'''
+no_dice = "La gemela no sigue a la primera: desde que se crea, cada una cambia por su cuenta."
+guion = "G05-clonar"
 
 [[termino]]
 id = "liberar"
@@ -436,6 +721,13 @@ metafora = "vaciar la taquilla"
 definicion = "Devolver la memoria de un valor cuando su dueño sale de su ámbito. En Rust pasa solo, en la `}`."
 libro = "4.1"
 distrito = "05-el-puerto"
+ejemplo = '''
+{
+    let mapa = String::from("El puerto");
+    println!("{mapa}");
+} // aquí se libera'''
+no_dice = "Vaciar no es borrar: esa memoria queda libre para otra cosa, y nadie limpia lo que ponía."
+guion = "G05-la-hora-del-cierre"
 
 [[termino]]
 id = "referencia"
@@ -445,6 +737,12 @@ metafora = "un pase"
 definicion = "Una flecha hasta un valor que es de otra variable. Con `&` se mira; con `&mut` también se cambia. No tiene la llave."
 libro = "4.2"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+let plano = String::from("Sala 3");
+let pase = &plano;
+println!("{pase} {plano}"); // valen los dos'''
+no_dice = "Un pase caduca con la fecha. Una referencia deja de valer tras su último uso, y eso se sabe al compilar."
+guion = "G06-pase-de-visita"
 
 [[termino]]
 id = "prestar"
@@ -454,6 +752,14 @@ metafora = "dar un pase"
 definicion = "Dejar usar un valor, con `&` o `&mut`, sin entregar su propiedad. Dura hasta el último uso del pase."
 libro = "4.2"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+fn anotar(lista: &mut String) {
+    lista.push_str(" y una lupa");
+}
+let mut lista = String::from("Cuerda");
+anotar(&mut lista);'''
+no_dice = "Lo prestado a una persona hay que reclamarlo. Aquí vuelve solo, en cuanto el pase deja de usarse."
+guion = "G06-pase-de-obra"
 
 [[termino]]
 id = "desreferenciar"
@@ -463,6 +769,13 @@ metafora = "seguir la flecha"
 definicion = "Llegar con `*` a lo que hay al final de una referencia. `*pase += 1` cambia el valor, no el pase."
 libro = "4.2"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+let mut botin = 40;
+let pase = &mut botin;
+*pase += 1;
+println!("{botin}"); // 41'''
+no_dice = "Muchas veces la flecha se sigue sola: al llamar a un método con un punto, no hace falta el `*`."
+guion = "G06-seguir-la-flecha"
 
 [[termino]]
 id = "referencia-colgante"
@@ -472,6 +785,13 @@ metafora = "un pase a ninguna parte"
 definicion = "Una referencia a un valor que ya se ha liberado. En Rust no puede existir: no compila."
 libro = "4.2"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+fn titulo() -> String { // con `-> &String` no compila
+    let texto = String::from("Sala 3");
+    texto // se entrega entero, sin pase
+}'''
+no_dice = "En otros lenguajes ese pase sí se puede dar, y falla un día cualquiera. En Rust no llega a existir."
+guion = "G06-pase-a-ninguna-parte"
 
 [[termino]]
 id = "recorte"
@@ -481,6 +801,12 @@ metafora = "una ventanilla sobre un tramo"
 definicion = "Un pase a un trozo de un texto (`&str`) o de una lista (`&[u32]`). No copia nada: solo mira."
 libro = "4.3"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+let titular = String::from("Robo en la torre");
+let trozo = &titular[..4];
+println!("{trozo}"); // Robo'''
+no_dice = "La ventanilla se cuenta en bytes, no en letras: si corta una `ñ` por la mitad, hay un pánico."
+guion = "G07-la-ventanilla-y-la-cinta"
 
 [[termino]]
 id = "utf-8"
@@ -490,6 +816,12 @@ metafora = "lo que ocupa cada letra en la cinta"
 definicion = "Cómo guarda Rust las letras. Una sin tilde ocupa un byte; la `ñ` y las vocales con tilde, dos; un emoji, cuatro."
 libro = "8.2"
 distrito = "06-archivo-municipal"
+ejemplo = '''
+println!("{}", "ano".len()); // 3
+println!("{}", "año".len()); // 4
+println!("{}", "año".chars().count()); // 3'''
+no_dice = "Una cinta de papel tiene casillas iguales. Aquí cada letra ocupa lo suyo, y no se salta a la quinta sin contar."
+guion = "G07-la-letra-partida"
 
 [[termino]]
 id = "struct"
@@ -499,6 +831,13 @@ metafora = "un formulario en blanco"
 definicion = "Un tipo que defines tú, con varios datos juntos y un nombre para cada uno. Se crea con `struct`."
 libro = "5.1"
 distrito = "07-la-jefatura"
+ejemplo = '''
+struct Caja {
+    botin: u32,
+    cerrada: bool,
+}'''
+no_dice = "Un formulario admite casillas en blanco. Un `struct`, no: hay que rellenar todos los campos."
+guion = "G08-el-formulario-y-la-ficha"
 
 [[termino]]
 id = "instancia"
@@ -508,6 +847,13 @@ metafora = "una ficha rellena"
 definicion = "Un valor de una estructura, con todos sus campos puestos. De un `struct` salen las que hagan falta."
 libro = "5.1"
 distrito = "07-la-jefatura"
+ejemplo = '''
+# struct Caja { botin: u32, cerrada: bool }
+let caja = Caja { botin: 90, cerrada: true };
+let otra = Caja { botin: 15, ..caja };
+println!("{} {}", caja.botin, otra.botin); // 90 15'''
+no_dice = "Las fichas no quedan apuntadas en ningún registro: si la variable se va, su ficha se va con ella."
+guion = "G08-el-formulario-y-la-ficha"
 
 [[termino]]
 id = "campo"
@@ -517,6 +863,13 @@ metafora = "un renglón de la ficha"
 definicion = "Cada dato de una estructura, con su nombre y su tipo. Se pide con un punto: `caja.botin`."
 libro = "5.1"
 distrito = "07-la-jefatura"
+ejemplo = '''
+# struct Caja { botin: u32 }
+let mut caja = Caja { botin: 90 };
+caja.botin += 10;
+println!("{}", caja.botin); // 100'''
+no_dice = "No se puede dejar un solo renglón a lápiz: el `mut` es de la ficha entera."
+guion = "G08-la-ficha-lacrada"
 
 [[termino]]
 id = "struct-de-tupla"
@@ -526,6 +879,12 @@ metafora = "una ficha sin rótulos"
 definicion = "Una estructura con los campos sin nombre: `struct Placa(u32);`. Se piden por su posición, `placa.0`."
 libro = "5.1"
 distrito = "07-la-jefatura"
+ejemplo = '''
+struct Placa(u32);
+let placa = Placa(302);
+println!("{}", placa.0); // 302'''
+no_dice = "Aunque dentro lleven lo mismo, `Placa(3)` y `Botin(3)` son de tipos distintos, y no se mezclan."
+guion = "G08-una-ficha-sin-rotulos"
 
 [[termino]]
 id = "derivar"
@@ -535,6 +894,13 @@ metafora = "que el Escribano rellene esa parte"
 definicion = "Pedir a Rust que escriba por ti algo que un tipo tiene que saber hacer. Se pone encima: `#[derive(Debug)]`."
 libro = "5.2"
 distrito = "07-la-jefatura"
+ejemplo = '''
+#[derive(Debug, Clone, PartialEq)]
+struct Placa(u32);
+let placa = Placa(302);
+println!("{placa:?} {}", placa == placa.clone());'''
+no_dice = "El Escribano solo sabe rellenar lo que hace siempre igual, campo a campo, y si cada campo también sabe hacerlo."
+guion = "G08-una-copia-para-el-taller"
 
 [[termino]]
 id = "metodo"
@@ -544,6 +910,13 @@ metafora = "un sello que se aplica a una ficha"
 definicion = "Una función de un tipo que trabaja sobre una instancia, `self`. Se llama con un punto: `caja.abrir()`."
 libro = "5.3"
 distrito = "07-la-jefatura"
+ejemplo = '''
+# struct Caja { botin: u32 }
+impl Caja {
+    fn vaciar(&mut self) { self.botin = 0; }
+}'''
+no_dice = "El sello no va dentro de cada ficha: el método se escribe una vez y sirve para todas."
+guion = "G08-mirar-corregir-o-entregar"
 
 [[termino]]
 id = "self"
@@ -553,6 +926,14 @@ metafora = "la ficha que hay encima de la mesa"
 definicion = "Dentro de un método, la instancia sobre la que trabaja. `&self` la mira, `&mut self` la corrige y `self` se la queda."
 libro = "5.3"
 distrito = "07-la-jefatura"
+ejemplo = '''
+# struct Caja { botin: u32 }
+impl Caja {
+    fn mirar(&self) -> u32 { self.botin }
+    fn entregar(self) -> u32 { self.botin }
+}'''
+no_dice = "`self` no es una palabra mágica: es el primer parámetro, y lo que va delante del punto es su argumento."
+guion = "G08-mirar-corregir-o-entregar"
 
 [[termino]]
 id = "funcion-asociada"
@@ -562,6 +943,14 @@ metafora = "la ventanilla de altas"
 definicion = "Una función de un tipo que no lleva `self`, casi siempre para crear uno. Se llama con `::`: `Caja::nueva(3)`."
 libro = "5.3"
 distrito = "07-la-jefatura"
+ejemplo = '''
+# struct Caja { botin: u32 }
+impl Caja {
+    fn nueva(botin: u32) -> Self { Self { botin } }
+}
+let caja = Caja::nueva(3);'''
+no_dice = "No hay que pasar por la ventanilla: `nueva` es una costumbre, y Rust no la llama por su cuenta."
+guion = "G08-la-ventanilla-de-altas"
 
 [[termino]]
 id = "enum"
@@ -571,6 +960,12 @@ metafora = "un selector rotativo"
 definicion = "Un tipo con unas posiciones fijas. Cada valor está en una, y solo en una: `enum Luz { Apagada, Fuerte }`."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+enum Luz { Apagada, Fuerte }
+let farol = Luz::Fuerte;
+let encendido = matches!(farol, Luz::Fuerte); // true'''
+no_dice = "Un selector tiene las mismas posiciones y nada más. Aquí cada una puede llevar además sus propios datos."
+guion = "G09-el-selector"
 
 [[termino]]
 id = "variante"
@@ -580,6 +975,12 @@ metafora = "una posición del selector"
 definicion = "Cada una de las posiciones de un `enum`. Se escribe con su tipo delante, `Luz::Fuerte`, y puede llevar datos."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+enum Aviso { Silencio, Sonando { segundos: u32 } }
+let aviso = Aviso::Sonando { segundos: 30 };
+let callado = Aviso::Silencio;'''
+no_dice = "Una variante no es un tipo: no se puede pedir en una firma «solo las que suenan»."
+guion = "G09-con-compartimento"
 
 [[termino]]
 id = "match"
@@ -589,6 +990,14 @@ metafora = "las rampas clasificadoras"
 definicion = "Elige qué hacer según cómo es un valor. Prueba sus patrones en orden y sigue solo el primero que encaja."
 libro = "6.2"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let precio = match 3 {
+    1 => 10,
+    2 | 3 => 25,
+    _ => 40,
+};'''
+no_dice = "La bola baja y se acabó. Un `match` además vale algo: lo que da el brazo elegido se puede guardar."
+guion = "G09-una-rampa-por-posicion"
 
 [[termino]]
 id = "brazo"
@@ -598,6 +1007,13 @@ metafora = "una rampa"
 definicion = "Cada caso de un `match`: un patrón, `=>` y lo que se hace si el valor encaja."
 libro = "6.2"
 distrito = "08-casino-oriente"
+ejemplo = '''
+match "norte" {
+    "norte" => println!("Al tejado."),
+    otra => println!("No hay salida por {otra}."),
+}'''
+no_dice = "Las rampas no trabajan a la vez: se hace un solo brazo, y detrás no se cae al siguiente."
+guion = "G09-una-rampa-por-posicion"
 
 [[termino]]
 id = "patron"
@@ -607,6 +1023,13 @@ metafora = "la boca de la rampa"
 definicion = "La forma con la que se compara un valor: `7`, `Luz::Fuerte`, `Some(n)`. Puede ponerle nombre a lo que lleva."
 libro = "6.2"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let ficha = ("Reme", 7);
+if let (quien, 5..=9) = ficha {
+    println!("{quien} llega a tiempo.");
+}'''
+no_dice = "Un nombre suelto no compara nada: encaja siempre y se queda con el valor, aunque fuera haya otro igual llamado."
+guion = "G09-la-primera-que-encaja"
 
 [[termino]]
 id = "exhaustivo"
@@ -616,6 +1039,13 @@ metafora = "una rampa para cada posición"
 definicion = "Que no se deja ningún caso. Un `match` tiene que serlo: si falta una variante, no compila."
 libro = "6.2"
 distrito = "08-casino-oriente"
+ejemplo = '''
+match true {
+    true => println!("Abierta"),
+    false => println!("Cerrada"),
+} // sin uno de los dos, no compila'''
+no_dice = "El Escribano no cuenta las guardas: aunque entre dos lo cubran todo, pide un brazo sin `if`."
+guion = "G09-falta-una-rampa"
 
 [[termino]]
 id = "comodin"
@@ -625,6 +1055,14 @@ metafora = "el cajón de restos"
 definicion = "El patrón `_`: encaja con cualquier valor y no le pone nombre. Va el último, porque lo recoge todo."
 libro = "6.2"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let planta = 7;
+match planta {
+    0 => println!("Calle"),
+    _ => println!("Arriba"),
+}'''
+no_dice = "El cajón también recoge lo que todavía no existe: si añades una variante, nadie te avisa de que ha caído ahí."
+guion = "G09-el-cajon-de-restos"
 
 [[termino]]
 id = "option"
@@ -634,6 +1072,14 @@ metafora = "un apartado de correos"
 definicion = "Un `enum` para lo que puede faltar: `Some(valor)` si lo hay y `None` si no. Antes de usar el valor, hay que mirar."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let apartado: Option<u32> = Some(302);
+match apartado {
+    Some(numero) => println!("{numero}"),
+    None => println!("Vacío"),
+}'''
+no_dice = "Si no hay carta, no dice por qué. Para llevar el motivo está `Result`."
+guion = "G09-el-apartado-cerrado"
 
 [[termino]]
 id = "some"
@@ -643,6 +1089,12 @@ metafora = "el apartado con carta"
 definicion = "La variante que lleva el valor dentro: `Some(302)`. Un 302 a secas es otra cosa."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let numero = 302;
+let carta = Some(numero);
+println!("{}", carta == Some(302)); // true'''
+no_dice = "No hace falta abrirlo para trabajar con lo de dentro: `map` lo cambia y lo vuelve a dejar en su apartado."
+guion = "G09-el-apartado-cerrado"
 
 [[termino]]
 id = "none"
@@ -652,6 +1104,12 @@ metafora = "la tarjeta «vacío»"
 definicion = "La variante que dice que no hay ningún valor. No es un 0 ni un texto sin letras."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let carta: Option<u32> = None;
+println!("{}", carta.is_none()); // true
+println!("{}", carta.unwrap_or(0)); // 0'''
+no_dice = "Una tarjeta sirve para cualquier apartado. `None` lleva su tipo: un `Option<u32>` vacío no es un `Option<char>`."
+guion = "G09-el-apartado-cerrado"
 
 [[termino]]
 id = "unwrap"
@@ -661,6 +1119,13 @@ metafora = "abrir el apartado a lo bruto"
 definicion = "Saca el valor sin mirar si lo hay. Si no lo hay, el programa entra en pánico."
 libro = "6.1"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let numero: u32 = "302".parse().unwrap(); // sale bien
+println!("{numero}");
+let otro = "tres".parse().unwrap_or(0); // sin riesgo
+# let _: u32 = otro;'''
+no_dice = "No rompe nada si hay valor. En una prueba o en un ensayo rápido es lo normal: el riesgo es dejarlo."
+guion = "G12-abrir-a-lo-bruto"
 
 [[termino]]
 id = "if-let"
@@ -670,6 +1135,13 @@ metafora = "mirar antes de abrir"
 definicion = "Mira si un valor encaja con un solo patrón. Si encaja, hace lo de dentro; si no, sigue o va al `else`."
 libro = "6.3"
 distrito = "08-casino-oriente"
+ejemplo = '''
+let apartado = Some(302);
+if let Some(numero) = apartado {
+    println!("Hay carta: {numero}");
+}'''
+no_dice = "Mirar no siempre es solo mirar: si lo de dentro no es `Copy` y no usas `&`, al encajar se mueve."
+guion = "G09-mirar-antes-de-abrir"
 
 [[termino]]
 id = "let-else"
@@ -679,6 +1151,13 @@ metafora = "o hay carta o te vas"
 definicion = "Saca el dato de un patrón y lo deja en una variable. Si no encaja, el bloque de `else` tiene que salir de ahí."
 libro = "6.3"
 distrito = "08-casino-oriente"
+ejemplo = '''
+fn puerta(texto: &str) -> u32 {
+    let Ok(numero) = texto.parse() else { return 0; };
+    numero
+}'''
+no_dice = "Irse no siempre es salir de la función: dentro de un bucle también valen `break` y `continue`."
+guion = "G09-o-te-vas"
 
 [[termino]]
 id = "guarda"
@@ -688,6 +1167,13 @@ metafora = "el portero de la rampa"
 definicion = "Un `if` detrás de un patrón. Si no se cumple, el valor prueba el brazo siguiente."
 libro = "19.3"
 distrito = "08-casino-oriente"
+ejemplo = '''
+match 12 {
+    n if n % 2 == 0 => println!("{n} es par"),
+    n => println!("{n} es impar"),
+}'''
+no_dice = "El portero no cambia la rampa: mira cuando el patrón ya ha encajado, y si dice que no, se prueba el siguiente."
+guion = "G09-la-rampa-con-portero"
 
 [[termino]]
 id = "paquete"
@@ -696,6 +1182,12 @@ original = "package"
 definicion = "Una carpeta con uno o varios *crates* dentro y un `Cargo.toml` que la describe."
 libro = "7.1"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// atraco/Cargo.toml
+// atraco/src/lib.rs   (biblioteca)
+// atraco/src/main.rs  (binario)
+let nombre = option_env!("CARGO_PKG_NAME"); // el suyo'''
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "crate"
@@ -705,6 +1197,12 @@ metafora = "el Ayuntamiento entero"
 definicion = "Lo que se compila de una vez: un programa o una biblioteca. El programa que escribes tú también lo es."
 libro = "7.1"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// Este programa es un crate, y `std`, otro.
+let mayor = std::cmp::max(3, 7);
+println!("{mayor}");'''
+no_dice = "El Ayuntamiento abre aunque falte un despacho. Un *crate* se compila entero: si falla un módulo, no hay programa."
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "binario"
@@ -714,6 +1212,13 @@ metafora = "un edificio con puerta a la calle"
 definicion = "Un *crate* que se puede ejecutar. Empieza en `main`, dentro de `src/main.rs`."
 libro = "7.1"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// src/main.rs
+fn main() {
+    println!("Se entra por aquí.");
+}'''
+no_dice = "Un edificio puede tener varias puertas. Un binario tiene un solo `main`; si hacen falta más, van en `src/bin/`."
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "biblioteca"
@@ -723,6 +1228,13 @@ metafora = "solo atiende en ventanilla"
 definicion = "Un *crate* sin `main`: no se ejecuta, lo usan otros programas. Empieza en `src/lib.rs`."
 libro = "7.1"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// src/lib.rs
+pub fn doble(botin: u32) -> u32 {
+    botin * 2
+}'''
+no_dice = "No espera a nadie detrás del cristal: su código se copia dentro del programa que la usa."
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "cargo-toml"
@@ -732,6 +1244,13 @@ metafora = "el papel que describe el paquete"
 definicion = "Dice cómo se llama el paquete, qué versión es y, en `[dependencies]`, qué *crates* de fuera usa."
 libro = "7.1"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// [package]
+// name = "atraco"
+let nombre = option_env!("CARGO_PKG_NAME");
+println!("{nombre:?}"); // Some("atraco")'''
+no_dice = "El papel también da órdenes: con lo que pone en él, `cargo` descarga lo que falta y decide cómo compilar."
+guion = "G10-otro-edificio"
 
 [[termino]]
 id = "modulo"
@@ -741,6 +1260,13 @@ metafora = "un departamento"
 definicion = "Un trozo de programa con nombre, que se escribe con `mod`. Dentro van funciones, tipos y otros `mod`."
 libro = "7.2"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod tienda {
+    pub fn precio() -> u32 { 25 }
+}
+println!("{}", tienda::precio());'''
+no_dice = "Repartir en departamentos no hace el programa más rápido ni más lento: ordena nombres, y al ejecutar no queda nada."
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "arbol-de-modulos"
@@ -750,6 +1276,14 @@ metafora = "el organigrama"
 definicion = "Qué módulo está dentro de cuál. Arriba está la entrada del *crate*, y de ella cuelga todo."
 libro = "7.2"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod oficina {
+    pub mod caja {
+        pub fn total() -> u32 { 90 }
+    }
+}'''
+no_dice = "El organigrama no se deduce de las carpetas: lo dicen los `mod`. Un `.rs` que nadie da de alta no existe."
+guion = "G10-el-edificio"
 
 [[termino]]
 id = "privado"
@@ -759,6 +1293,13 @@ metafora = "un despacho cerrado"
 definicion = "Lo que solo se usa en su módulo y en los que hay dentro de él. Es lo normal, si no se dice nada."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod tienda {
+    fn margen() -> u32 { 5 } // solo desde aquí dentro
+    pub fn precio() -> u32 { 20 + margen() }
+}'''
+no_dice = "No guarda secretos: quien lea el código lo ve todo. Solo impide usarlo desde otro sitio."
+guion = "G10-la-puerta-cerrada"
 
 [[termino]]
 id = "publico"
@@ -768,6 +1309,13 @@ metafora = "un despacho con letrero"
 definicion = "Lo que lleva `pub`: se puede usar también desde fuera de su módulo."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod tienda {
+    pub mod caja { pub fn abrir() -> bool { true } }
+}
+println!("{}", tienda::caja::abrir()); // true'''
+no_dice = "No basta con la última puerta: si el módulo que lo contiene es privado, el letrero no se ve desde fuera."
+guion = "G10-la-puerta-cerrada"
 
 [[termino]]
 id = "pub"
@@ -777,6 +1325,13 @@ metafora = "el letrero «Atención al público»"
 definicion = "Se pone delante de lo que se quiere usar desde fuera: una función, un tipo, un campo o un módulo."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod oficina {
+    pub struct Ficha { pub nombre: String, clave: u32 }
+    pub fn vale(f: &Ficha) -> bool { f.clave > 9 }
+}'''
+no_dice = "El letrero de un `struct` no abre sus campos: cada uno lleva el suyo. En un `enum`, en cambio, se ve todo."
+guion = "G10-el-sobre-lacrado"
 
 [[termino]]
 id = "ruta"
@@ -786,6 +1341,13 @@ metafora = "el camino por los pasillos"
 definicion = "Cómo se llega a un nombre, de módulo en módulo y con `::` entre uno y otro: `tienda::precio`."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod tienda {
+    pub mod caja { pub const CAMBIO: u32 = 5; }
+}
+println!("{}", tienda::caja::CAMBIO); // 5'''
+no_dice = "No se recorre al ejecutar. El compilador busca el nombre una vez, y una ruta larga no tarda más."
+guion = "G10-la-tarjeta-de-visita"
 
 [[termino]]
 id = "crate-ruta"
@@ -795,6 +1357,14 @@ metafora = "la entrada del edificio"
 definicion = "Al principio de una ruta: empieza por arriba del todo, estés en el módulo que estés."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+fn turno() -> u32 { 3 }
+mod multas {
+    pub fn importe() -> u32 { 10 * crate::turno() }
+}
+fn main() { println!("{}", multas::importe()); }'''
+no_dice = "La entrada es la de tu programa. Para llegar a otro *crate*, la ruta empieza por su nombre: `std::`, `rand::`."
+guion = "G10-subir-al-departamento-padre"
 
 [[termino]]
 id = "super"
@@ -804,6 +1374,15 @@ metafora = "subir al departamento padre"
 definicion = "Al principio de una ruta: empieza en el módulo de fuera, el que contiene a este."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod multas {
+    fn base() -> u32 { 10 }
+    pub mod coches {
+        pub fn importe() -> u32 { 3 * super::base() }
+    }
+}'''
+no_dice = "No pide permiso: el de dentro ya puede usar lo privado del de fuera. Al revés, no."
+guion = "G10-subir-al-departamento-padre"
 
 [[termino]]
 id = "self-ruta"
@@ -813,6 +1392,13 @@ metafora = "este mismo departamento"
 definicion = "Al principio de una ruta: empieza en el módulo en el que estás. Casi siempre se puede quitar."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod multas {
+    fn base() -> u32 { 10 }
+    pub fn importe() -> u32 { self::base() * 2 }
+}'''
+no_dice = "No tiene que ver con el `self` de un método: ese es una ficha, y este, un sitio del programa."
+guion = "G10-subir-al-departamento-padre"
 
 [[termino]]
 id = "use"
@@ -822,6 +1408,12 @@ metafora = "una tarjeta de visita"
 definicion = "Deja usar un nombre sin decir cada vez su ruta entera. No copia nada ni abre lo que es privado."
 libro = "7.4"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+use std::collections::HashMap;
+let mut resguardos: HashMap<u32, char> = HashMap::new();
+resguardos.insert(7, 'A');'''
+no_dice = "La tarjeta vale solo en el módulo en el que se escribe. Los de dentro necesitan la suya."
+guion = "G10-la-tarjeta-de-visita"
 
 [[termino]]
 id = "as-en-use"
@@ -831,6 +1423,12 @@ metafora = "otro nombre en la tarjeta"
 definicion = "Cambia el nombre con el que se usa algo: `use multas::turno as turno_multas;`."
 libro = "7.4"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+use std::fmt::Result as Impreso;
+let hecho: Impreso = Ok(());
+println!("{}", hecho.is_ok()); // true'''
+no_dice = "No es el `as` de los números: aquí no se convierte nada, solo se cambia el nombre con el que se llama."
+guion = "G10-la-tarjeta-de-visita"
 
 [[termino]]
 id = "dar-de-alta"
@@ -840,6 +1438,13 @@ metafora = "dar de alta el departamento"
 definicion = "Dice que el programa tiene un módulo más, y que lo suyo está en `src/tienda.rs`."
 libro = "7.5"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// src/main.rs           src/tienda.rs
+// mod tienda;           pub fn precio() -> u32 { 25 }
+# mod tienda { pub fn precio() -> u32 { 25 } }
+println!("{}", tienda::precio());'''
+no_dice = "Se da de alta una sola vez, en un sitio. Desde los demás se usa con su ruta, sin repetir el `mod`."
+guion = "G10-dar-de-alta"
 
 [[termino]]
 id = "dependencia"
@@ -849,6 +1454,13 @@ metafora = "otro edificio"
 definicion = "Un *crate* de fuera que usa tu programa. Se apunta en `Cargo.toml`, debajo de `[dependencies]`."
 libro = "2"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+// Cargo.toml, en [dependencies]: rand = "0.9"
+# mod rand { pub fn random_range(r: std::ops::RangeInclusive<u32>) -> u32 { *r.start() } }
+let clave = rand::random_range(1..=9);
+println!("{clave}");'''
+no_dice = "No se va hasta allí cada vez: `cargo` lo descarga una vez y lo compila junto con lo tuyo."
+guion = "G10-otro-edificio"
 
 [[termino]]
 id = "encapsulacion"
@@ -858,6 +1470,15 @@ metafora = "el sobre lacrado"
 definicion = "Dejar los campos privados y dar métodos para usarlos, y así nadie los deja mal."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+ejemplo = '''
+mod hucha {
+    pub struct Hucha { total: u32 } // `total`, privado
+    impl Hucha {
+        pub fn meter(&mut self, n: u32) { self.total += n; }
+    }
+}'''
+no_dice = "El lacre no es para los demás, sino para ti: puedes cambiar lo de dentro sin tocar a quien lo usa."
+guion = "G10-el-sobre-lacrado"
 
 [[termino]]
 id = "vec"
@@ -867,6 +1488,12 @@ metafora = "un estante que crece"
 definicion = "Una lista de valores del mismo tipo que puede crecer. Los huecos van seguidos y se cuentan desde el 0."
 libro = "8.1"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let mut cajas = vec![7, 4];
+cajas.push(9);
+println!("{:?} {}", cajas, cajas.len()); // [7, 4, 9] 3'''
+no_dice = "Un estante no se mueve. Un `Vec` que se llena se muda entero a un sitio mayor."
+guion = "G11-el-estante"
 
 [[termino]]
 id = "push"
@@ -876,6 +1503,12 @@ metafora = "guardar en el hueco siguiente"
 definicion = "Guarda algo al final de un `Vec`, detrás de lo que ya hay. En un `String`, añade una sola letra."
 libro = "8.1"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let mut turnos = vec!["Reme"];
+turnos.push("Palanca");
+println!("{:?}", turnos.pop()); // Some("Palanca")'''
+no_dice = "Al final cabe siempre algo más. Para dejarlo en medio, con `insert`, hay que correr todos los de detrás."
+guion = "G11-el-estante"
 
 [[termino]]
 id = "get"
@@ -885,6 +1518,12 @@ metafora = "preguntar antes de coger"
 definicion = "Pide un hueco de un `Vec`, o la clave de un `HashMap`, y da un `Option`: `None` si no está."
 libro = "8.1"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let cajas = vec![7, 4];
+println!("{:?}", cajas.get(1)); // Some(4)
+println!("{:?}", cajas.get(9)); // None'''
+no_dice = "Preguntar no es coger: `get` da un pase a lo que hay, y la cosa se queda en su hueco."
+guion = "G11-el-hueco-que-no-existe"
 
 [[termino]]
 id = "capacidad"
@@ -894,6 +1533,12 @@ metafora = "los huecos que tiene el estante"
 definicion = "Cuántas cosas caben en un `Vec` o en un `String` antes de tener que mudarse a otro sitio mayor."
 libro = "8.1"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let mut cajas = Vec::with_capacity(10);
+cajas.push(7);
+println!("{}", cajas.len()); // 1, aunque quepan 10'''
+no_dice = "Los huecos libres no guardan nada: no se pueden leer hasta que se llenan."
+guion = "G11-el-estante-se-muda"
 
 [[termino]]
 id = "push-str"
@@ -903,6 +1548,12 @@ metafora = "pegar cinta detrás"
 definicion = "Añade un texto al final de un `String`, detrás de lo que ya había."
 libro = "8.2"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let mut aviso = String::from("Muelle");
+aviso.push_str(" 3");
+println!("{aviso}"); // Muelle 3'''
+no_dice = "La cinta que se pega se copia. El texto que le das sigue siendo tuyo."
+guion = "G05-la-taquilla-que-crece"
 
 [[termino]]
 id = "format"
@@ -912,6 +1563,12 @@ metafora = "una cinta nueva"
 definicion = "Se escribe como `println!`, pero en vez de imprimir entrega un `String` nuevo. No se queda con nada."
 libro = "8.2"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+let quien = "Reme";
+let linea = format!("{quien} llega a las {:02}", 9);
+println!("{linea}"); // Reme llega a las 09'''
+no_dice = "Cada cinta nueva ocupa memoria. Para alargar un texto que ya tienes, cuesta menos `push_str`."
+guion = "G11-el-mas-que-se-come-el-apodo"
 
 [[termino]]
 id = "hashmap"
@@ -921,6 +1578,13 @@ metafora = "un guardarropa con resguardos"
 definicion = "Un mapa, o diccionario: guarda parejas de clave y valor, y busca por la clave. No tiene ningún orden."
 libro = "8.3"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+use std::collections::HashMap;
+let mut percha = HashMap::from([(7, "abrigo")]);
+percha.insert(9, "bufanda");
+println!("{:?}", percha.get(&7)); // Some("abrigo")'''
+no_dice = "En un guardarropa las perchas van en fila. Aquí no hay orden, y puede cambiar de una vez a otra."
+guion = "G11-el-guardarropa"
 
 [[termino]]
 id = "clave"
@@ -930,6 +1594,13 @@ metafora = "el resguardo"
 definicion = "Lo que se usa para buscar en un `HashMap`. No hay dos iguales."
 libro = "8.3"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+use std::collections::HashMap;
+let mut precios = HashMap::from([("mapa", 10)]);
+precios.insert("mapa", 25); // la misma clave
+println!("{}", precios["mapa"]); // 25'''
+no_dice = "El resguardo lo eliges tú, y puede ser un texto. Si se repite, lo nuevo ocupa el sitio de lo viejo."
+guion = "G11-el-guardarropa"
 
 [[termino]]
 id = "valor-de-un-mapa"
@@ -939,6 +1610,12 @@ metafora = "el abrigo"
 definicion = "Lo que hay guardado con una clave."
 libro = "8.3"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+use std::collections::HashMap;
+let precios = HashMap::from([("mapa", 10), ("lupa", 10)]);
+let total: i32 = precios.values().sum(); // 20'''
+no_dice = "Dos abrigos iguales pueden colgar a la vez. Lo que no se repite es el resguardo."
+guion = "G11-el-guardarropa"
 
 [[termino]]
 id = "entry"
@@ -948,6 +1625,15 @@ metafora = "buscar la percha, o colgar una"
 definicion = "Busca una clave en un `HashMap`. Con `.or_insert(0)`, si no está, la guarda con un 0. Da un `&mut` a su valor."
 libro = "8.3"
 distrito = "10-gran-hotel-continental"
+ejemplo = '''
+# use std::collections::HashMap;
+# let mut visitas: HashMap<&str, u32> = HashMap::new();
+for quien in ["Reme", "Palanca", "Reme"] {
+    *visitas.entry(quien).or_insert(0) += 1;
+}
+println!("{}", visitas["Reme"]); // 2'''
+no_dice = "Si la percha ya tiene algo, el 0 no se cuelga: no borra lo que había."
+guion = "G11-contar-por-apodo"
 
 [[termino]]
 id = "result"
@@ -957,6 +1643,14 @@ metafora = "un telegrama"
 definicion = "Un `enum` para lo que puede fallar: `Ok(valor)` si ha salido bien y `Err(motivo)` si no. Antes de usarlo, se abre."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let leido: Result<u32, _> = "250".parse::<u32>();
+match leido {
+    Ok(numero) => println!("{numero}"),
+    Err(motivo) => println!("{motivo}"),
+}'''
+no_dice = "Un telegrama se puede tirar sin abrir. Si no miras un `Result`, el compilador te avisa."
+guion = "G12-el-telegrama"
 
 [[termino]]
 id = "ok"
@@ -966,6 +1660,13 @@ metafora = "el telegrama con lo que se pidió"
 definicion = "La variante de `Result` que lleva el valor: `Ok(250)`. Si no hay nada que entregar, `Ok(())`."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+fn abrir(clave: u32) -> Result<u32, String> {
+    if clave != 7 { return Err("No es esa".to_string()); }
+    Ok(250)
+}'''
+no_dice = "«Lo que se pidió» puede ser malo igualmente: `Ok` dice que la función ha acabado, no que te guste el valor."
+guion = "G12-el-telegrama"
 
 [[termino]]
 id = "err"
@@ -975,6 +1676,13 @@ metafora = "el telegrama con el motivo"
 definicion = "La variante de `Result` que dice por qué no ha podido ser. No detiene nada: es una respuesta más."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let fallo: Result<u32, &str> = Err("Muelle cerrado");
+if let Err(motivo) = fallo {
+    println!("{motivo}");
+}'''
+no_dice = "El motivo no tiene por qué ser un texto: puede ser un `enum` tuyo, y entonces se mira con un `match`."
+guion = "G12-el-telegrama"
 
 [[termino]]
 id = "panic"
@@ -984,6 +1692,13 @@ metafora = "llamar tú a la inspectora"
 definicion = "Detiene el programa entero en esa línea, con tu mensaje. Es para fallos que solo pueden venir de un error al programar."
 libro = "9.1"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+fn mitad(botin: u32) -> u32 {
+    if botin % 2 != 0 { panic!("Botín impar: {botin}"); }
+    botin / 2
+}'''
+no_dice = "Quien llama no puede contestar a la inspectora. Si puede hacer algo con el fallo, se le devuelve un `Result`."
+guion = "G12-parar-en-seco"
 
 [[termino]]
 id = "expect"
@@ -993,6 +1708,12 @@ metafora = "abrir a lo bruto, con una nota"
 definicion = "Hace lo mismo que `unwrap()`, y si no hay valor añade tu nota al mensaje del pánico. La nota es para quien programa."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let texto = "302";
+let sala: u32 = texto.parse().expect("la sala, en cifras");
+println!("{sala}");'''
+no_dice = "La nota no evita nada: solo se lee cuando ya se ha parado todo. Di lo que tenía que cumplirse."
+guion = "G12-el-apartado-del-palanca"
 
 [[termino]]
 id = "parse"
@@ -1002,6 +1723,12 @@ metafora = "sacar un número de un impreso"
 definicion = "Intenta sacar de un texto otro tipo, casi siempre un número. Contesta con un `Result`, porque puede no salir."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let bien: Result<u32, _> = "250".parse::<u32>();
+let mal = "doscientos".parse::<u32>();
+println!("{} {}", bien.is_ok(), mal.is_err()); // true true'''
+no_dice = "No busca el número en el impreso: con un espacio o una letra de más, ya es un `Err`."
+guion = "G12-el-telegrama-no-es-el-numero"
 
 [[termino]]
 id = "parse-int-error"
@@ -1011,6 +1738,13 @@ metafora = "el motivo que escribe la biblioteca"
 definicion = "El error que da `parse` cuando de un texto no sale un número entero. Se trae con `use std::num::ParseIntError;`."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+use std::num::ParseIntError;
+fn sala(texto: &str) -> Result<u32, ParseIntError> {
+    texto.parse()
+}'''
+no_dice = "Dice qué ha pasado, pero no con qué texto. Si te hace falta, apúntalo tú con `map_err`."
+guion = "G12-el-telegrama-no-es-el-numero"
 
 [[termino]]
 id = "interrogacion"
@@ -1020,6 +1754,14 @@ metafora = "el tubo neumático"
 definicion = "Detrás de un `Result`, saca el valor si es un `Ok`. Si es un `Err`, lo devuelve a quien llamó, y la función acaba ahí."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+# use std::num::ParseIntError;
+fn doble(texto: &str) -> Result<u32, ParseIntError> {
+    let numero: u32 = texto.parse()?;
+    Ok(numero * 2)
+}'''
+no_dice = "El tubo no va siempre a la calle: devuelve el error a quien llamó, y ese puede mandarlo por el suyo o arreglarlo."
+guion = "G12-el-tubo"
 
 [[termino]]
 id = "propagar"
@@ -1029,6 +1771,13 @@ metafora = "devolverlo por el tubo"
 definicion = "Devolver un error a quien llamó a la función, para que decida qué se hace con él."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+# fn leer(_: &str) -> Result<u32, String> { Ok(3) }
+fn sumar(a: &str, b: &str) -> Result<u32, String> {
+    Ok(leer(a)? + leer(b)?)
+}'''
+no_dice = "No es esconder el fallo ni arreglarlo: es dejar la decisión a quien sabe para qué hacía falta ese valor."
+guion = "G12-el-tubo"
 
 [[termino]]
 id = "ok-or"
@@ -1038,6 +1787,12 @@ metafora = "de apartado a telegrama"
 definicion = "Convierte un `Option` en un `Result`: `Some(x)` pasa a `Ok(x)`, y `None`, a un `Err` con el motivo que le des."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let carta: Option<u32> = None;
+let respuesta = carta.ok_or("El apartado está vacío");
+println!("{respuesta:?}"); // Err("El apartado está vacío")'''
+no_dice = "El motivo se prepara siempre, aunque haya carta. Si cuesta hacerlo, está `ok_or_else`."
+guion = "G12-del-apartado-al-telegrama"
 
 [[termino]]
 id = "map-err"
@@ -1047,6 +1802,13 @@ metafora = "cambiar el motivo por otro"
 definicion = "Cambia el error que lleva un `Err` por otro. Un `Ok` pasa sin que nadie lo toque."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+let sala = "tres"
+    .parse::<u32>()
+    .map_err(|_| "La sala va en cifras");
+println!("{sala:?}"); // Err("La sala va en cifras")'''
+no_dice = "El motivo viejo no se guarda debajo del nuevo: si lo quieres, mételo dentro."
+guion = "G12-del-apartado-al-telegrama"
 
 [[termino]]
 id = "from"
@@ -1056,6 +1818,16 @@ metafora = "el traductor de telegramas"
 definicion = "Lo que usa `?` para cambiar un error por el que promete la firma. Si no sabe cambiarlo, no compila."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+ejemplo = '''
+# use std::num::ParseIntError;
+struct Aviso(String);
+impl From<ParseIntError> for Aviso {
+    fn from(e: ParseIntError) -> Self {
+        Aviso(e.to_string())
+    }
+}'''
+no_dice = "No es solo para errores: `String::from(\"mapa\")` usa la misma insignia."
+guion = "G12-del-apartado-al-telegrama"
 
 [[termino]]
 id = "generico"
@@ -1065,6 +1837,13 @@ metafora = "un molde ajustable"
 definicion = "Una función o un tipo con un hueco, `<T>`, que en cada uso se ajusta a un tipo."
 libro = "10.1"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+fn primero<T: Copy>(fila: &[T]) -> T {
+    fila[0]
+}
+println!("{} {}", primero(&[7, 4]), primero(&['a', 'b']));'''
+no_dice = "El molde no se ajusta al ejecutar: al compilar ya se sabe con qué tipos se usa."
+guion = "G13-el-molde"
 
 [[termino]]
 id = "parametro-de-tipo"
@@ -1074,6 +1853,12 @@ metafora = "el hueco del molde"
 definicion = "El nombre que se da, entre `<>`, a un tipo que todavía no se sabe. En cada uso es uno solo."
 libro = "10.1"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+struct Par<T> { a: T, b: T }
+let pesos = Par { a: 3, b: 5 };
+println!("{}", pesos.a + pesos.b); // 8'''
+no_dice = "`T` no es «lo que sea» en cada sitio: los dos campos de `Par<T>` son del mismo tipo. Para dos, harían falta dos huecos."
+guion = "G13-el-par-a-medida"
 
 [[termino]]
 id = "monomorfizacion"
@@ -1083,6 +1868,12 @@ metafora = "tallar una copia por cada tipo"
 definicion = "Hacer, al compilar, una copia de cada genérico por cada tipo con el que se usa."
 libro = "10.1"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+fn doble<T: Into<u64>>(n: T) -> u64 { n.into() * 2 }
+println!("{}", doble(7_u8)); // una copia para `u8`
+println!("{}", doble(7_u32)); // y otra para `u32`'''
+no_dice = "Las copias no las ves ni las mantienes tú. A cambio, el programa tarda más en compilar y ocupa algo más."
+guion = "G13-el-molde"
 
 [[termino]]
 id = "trait"
@@ -1092,6 +1883,13 @@ metafora = "una insignia de gremio"
 definicion = "La lista de métodos que promete tener quien lo implementa. No da datos ni parentesco."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+trait Oficio {
+    fn nombre(&self) -> String;
+    fn paga(&self) -> u32 { 10 }
+}'''
+no_dice = "La insignia no se gana una vez y vale para todo: hay que tenerla a mano con `use` para llamar a sus métodos."
+guion = "G13-el-examen"
 
 [[termino]]
 id = "impl-for"
@@ -1101,6 +1899,14 @@ metafora = "el examen del gremio"
 definicion = "El bloque en el que un tipo demuestra, método por método, que cumple lo que pide un *trait*."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+# trait Oficio { fn nombre(&self) -> String; }
+struct Cerrajera;
+impl Oficio for Cerrajera {
+    fn nombre(&self) -> String { "cerrajera".into() }
+}'''
+no_dice = "El examen comprueba que están los métodos y sus firmas. Que hagan lo que deben, eso no lo mira nadie."
+guion = "G13-el-examen"
 
 [[termino]]
 id = "metodo-por-defecto"
@@ -1110,6 +1916,13 @@ metafora = "lo que viene con la insignia"
 definicion = "El que un *trait* ya trae escrito. Se usa ese, si el tipo no pone el suyo."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+trait Oficio { fn paga(&self) -> u32 { 10 } }
+struct Vigia;
+impl Oficio for Vigia {} // se queda con el que viene
+println!("{}", Vigia.paga()); // 10'''
+no_dice = "Lo que viene con la insignia no ve los campos de la ficha: solo puede usar los otros métodos del *trait*."
+guion = "G13-viene-con-la-insignia"
 
 [[termino]]
 id = "restriccion"
@@ -1119,6 +1932,12 @@ metafora = "una oferta «solo con la insignia»"
 definicion = "Lo que se le exige a un genérico: con `T: PartialOrd`, solo valen los tipos que se pueden comparar."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+fn mayor<T: PartialOrd>(a: T, b: T) -> T {
+    if a > b { a } else { b }
+}'''
+no_dice = "La oferta es para los dos lados: dentro de la función solo puedes usar lo que has pedido."
+guion = "G13-solo-con-insignia"
 
 [[termino]]
 id = "where"
@@ -1128,6 +1947,13 @@ metafora = "la misma oferta, escrita debajo"
 definicion = "El sitio, detrás de la firma, donde se escribe lo que se le exige a cada `T`, si arriba no cabe."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+fn mayor<T>(a: T, b: T) -> T
+where T: PartialOrd {
+    if a > b { a } else { b }
+}'''
+no_dice = "No pide más ni menos que `<T: PartialOrd>`: es lo mismo, puesto donde se lee mejor."
+guion = "G13-solo-con-insignia"
 
 [[termino]]
 id = "impl-trait"
@@ -1137,6 +1963,13 @@ metafora = "la oferta, en corto"
 definicion = "La forma corta de pedir un tipo que lleve cierta insignia: `quien: &impl Oficio`."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+use std::fmt::Display;
+fn cartel(quien: &impl Display) -> String {
+    format!("Se busca a {quien}")
+}'''
+no_dice = "No vale cualquiera en cada momento: cada llamada es con un solo tipo, y se sabe al compilar."
+guion = "G13-sin-insignia-no-hay-venta"
 
 [[termino]]
 id = "debug"
@@ -1146,6 +1979,13 @@ metafora = "la copia para el taller"
 definicion = "El *trait* de `{:?}`: enseña lo que hay dentro de un valor, para quien programa."
 libro = "5.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+#[derive(Debug)]
+struct Placa { numero: u32 }
+println!("{:?}", Placa { numero: 7 });
+// Placa { numero: 7 }'''
+no_dice = "No es para el público: cómo sale puede cambiar de una versión de Rust a otra. No lo uses para guardar datos."
+guion = "G08-una-copia-para-el-taller"
 
 [[termino]]
 id = "partial-eq"
@@ -1155,6 +1995,12 @@ metafora = "la insignia de «¿son iguales?»"
 definicion = "El *trait* que permite comparar con `==` y con `!=`."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+#[derive(PartialEq)]
+struct Placa(u32);
+println!("{}", Placa(7) == Placa(7)); // true'''
+no_dice = "Iguales no quiere decir el mismo: compara lo que llevan dentro, no dónde están."
+guion = "G15-campo-a-campo"
 
 [[termino]]
 id = "partial-ord"
@@ -1164,6 +2010,12 @@ metafora = "la insignia de «¿cuál va antes?»"
 definicion = "El *trait* que permite comparar con `<` y con `>`."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+println!("{}", "Palanca" < "Reme"); // true
+println!("{}", (3, 9) < (4, 1)); // true: manda el primero
+println!("{:?}", 1.0_f64.partial_cmp(&f64::NAN)); // None'''
+no_dice = "Hay parejas sin respuesta: con un `NAN`, ni `<` ni `>` son `true`. Por eso se llama «parcial»."
+guion = "G13-el-molde-que-no-sabe-comparar"
 
 [[termino]]
 id = "display"
@@ -1173,6 +2025,16 @@ metafora = "el cartel de la puerta"
 definicion = "El *trait* de `{}`: dice cómo se presenta un valor al público. No se puede derivar: lo escribes tú."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+# use std::fmt;
+# struct Placa(u32);
+impl fmt::Display for Placa {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "n.º {}", self.0)
+    }
+}'''
+no_dice = "Con el cartel puesto viene algo más: todo lo que tiene `Display` tiene también `to_string()`."
+guion = "G13-el-cartel-propio"
 
 [[termino]]
 id = "write"
@@ -1182,6 +2044,13 @@ metafora = "pintar tu propio cartel"
 definicion = "Se usa como `println!`, pero escribe donde le digas, y no en la pantalla. Es la que hace falta en `Display`."
 libro = "10.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+use std::fmt::Write;
+let mut cartel = String::new();
+write!(cartel, "Sala {}", 3).unwrap();
+println!("{cartel}"); // Sala 3'''
+no_dice = "Pintar puede salir mal: `write!` da un `Result`, y hay que devolverlo o mirarlo."
+guion = "G13-el-cartel-propio"
 
 [[termino]]
 id = "box"
@@ -1191,6 +2060,11 @@ metafora = "una taquilla y su llave"
 definicion = "Deja un valor en el montículo y se queda con su llave. Sirve para que piezas distintas ocupen lo mismo."
 libro = "18.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+let peso = Box::new(12);
+println!("{}", *peso + 1); // 13'''
+no_dice = "No hay que devolver la llave: cuando `Box` sale de su ámbito, la taquilla se vacía."
+guion = "G13-contratar-por-insignia"
 
 [[termino]]
 id = "dyn"
@@ -1200,6 +2074,13 @@ metafora = "contratar sin saber quién vendrá"
 definicion = "Un valor del que solo se sabe qué *trait* cumple. Cómo hace cada cosa se mira al ejecutar."
 libro = "18.2"
 distrito = "12-barrio-de-los-gremios"
+ejemplo = '''
+use std::fmt::Display;
+let equipo: Vec<Box<dyn Display>> =
+    vec![Box::new(7), Box::new("Reme")];
+for alguien in &equipo { println!("{alguien}"); }'''
+no_dice = "Solo le puedes pedir lo que dice la insignia. Lo demás que supiera hacer deja de verse."
+guion = "G13-contratar-por-insignia"
 
 [[termino]]
 id = "lifetime"
@@ -1209,6 +2090,13 @@ metafora = "una cinta de tiempo"
 definicion = "De qué línea a qué línea vale una referencia: desde que nace hasta su último uso. Solo existe al compilar."
 libro = "10.3"
 distrito = "13-torre-del-reloj"
+ejemplo = '''
+let clave = 41;
+let pase = &clave; // empieza
+println!("{pase}"); // y acaba: no se usa más
+println!("{clave}");'''
+no_dice = "La cinta no marca tiempo de verdad: son líneas de código. Y no manda: solo describe lo que ya pasa."
+guion = "G14-dos-cintas"
 
 [[termino]]
 id = "anotacion-de-lifetime"
@@ -1218,6 +2106,12 @@ metafora = "un hilo de latón"
 definicion = "Un nombre que ata unas referencias con otras en una firma. No cambia cuánto duran: solo dice cuáles van juntas."
 libro = "10.3"
 distrito = "13-torre-del-reloj"
+ejemplo = '''
+fn larga<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}'''
+no_dice = "El hilo no sujeta nada: ningún dato dura más por llevarlo. Si el dueño se va antes, no compila."
+guion = "G14-el-hilo-de-laton"
 
 [[termino]]
 id = "elision"
@@ -1227,6 +2121,12 @@ metafora = "los tres sellos del Escribano"
 definicion = "Las tres reglas con las que el compilador pone los `'a` que no se escriben. Si no le bastan, los pide."
 libro = "10.3"
 distrito = "13-torre-del-reloj"
+ejemplo = '''
+fn primera(texto: &str) -> &str { // el `'a` está, sin verse
+    texto.split(' ').next().unwrap_or("")
+}'''
+no_dice = "Los sellos no miran el cuerpo de la función, solo la firma. Por eso a veces piden algo que a ti te parece claro."
+guion = "G14-los-tres-sellos"
 
 [[termino]]
 id = "static"
@@ -1236,6 +2136,11 @@ metafora = "pintado en la pared"
 definicion = "Lo que está durante todo el programa, como los textos literales. El tipo de un literal es `&'static str`."
 libro = "10.3"
 distrito = "13-torre-del-reloj"
+ejemplo = '''
+let aviso: &'static str = "Prohibido el paso";
+println!("{aviso}");'''
+no_dice = "Que el dato dure todo el programa no obliga a tenerlo siempre a mano: la variable que lo señala sí puede irse antes."
+guion = "G14-pintado-en-la-pared"
 
 [[termino]]
 id = "prueba"
@@ -1245,6 +2150,14 @@ metafora = "un ensayo en la maqueta"
 definicion = "Una función con `#[test]` encima que comprueba si otra hace lo que debe. Si llega al final sin entrar en pánico, pasa."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+fn doble(n: u32) -> u32 { n * 2 }
+#[test]
+fn dobla_el_botin() {
+    assert_eq!(doble(20), 40);
+}'''
+no_dice = "Un ensayo que sale bien solo habla de lo que ha probado: con otros números, nadie lo sabe todavía."
+guion = "G15-tres-ensayos-a-la-vez"
 
 [[termino]]
 id = "cargo-test"
@@ -1254,6 +2167,13 @@ metafora = "pasar los ensayos"
 definicion = "Compila el programa con sus pruebas, las pasa todas a la vez y dice cuáles van bien (`ok`) y cuáles fallan (`FAILED`)."
 libro = "11.2"
 distrito = "14-la-maqueta"
+ejemplo = '''
+// cargo test
+#[test]
+fn suma() { assert_eq!(2 + 2, 4); }
+// test suma ... ok'''
+no_dice = "Los ensayos no van en fila ni en orden: se hacen varios a la vez, así que ninguno puede contar con otro."
+guion = "G15-tres-ensayos-a-la-vez"
 
 [[termino]]
 id = "asercion"
@@ -1263,6 +2183,13 @@ metafora = "lo que mira el ensayo"
 definicion = "`assert!`, `assert_eq!` o `assert_ne!`: dice qué tiene que cumplirse. Si no se cumple, hay un pánico y la prueba falla."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+let botin = 40;
+assert!(botin > 0, "no hay botín");
+assert_eq!(botin, 40);
+assert_ne!(botin, 41);'''
+no_dice = "También funcionan fuera de las pruebas: en un programa normal, si no se cumplen, lo detienen."
+guion = "G15-tres-maneras-de-comprobar"
 
 [[termino]]
 id = "left-y-right"
@@ -1272,6 +2199,12 @@ metafora = "las dos columnas del parte"
 definicion = "El primer valor y el segundo de un `assert_eq!`, en el orden en que están escritos. No dicen cuál es el bueno."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+let calculado = 20 * 2;
+assert_eq!(calculado, 40);
+// Si falla:  left: lo primero   right: lo segundo'''
+no_dice = "No son la izquierda y la derecha de la pantalla: en el parte salen una debajo de otra."
+guion = "G15-una-luz-roja"
 
 [[termino]]
 id = "should-panic"
@@ -1281,6 +2214,14 @@ metafora = "la alarma que tiene que sonar"
 definicion = "Encima de una prueba: pasa si hay un pánico. Con `expected`, el mensaje tiene que llevar dentro ese trozo."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+#[test]
+#[should_panic(expected = "vacía")]
+fn sin_botin_se_para() {
+    panic!("La caja está vacía");
+}'''
+no_dice = "Vale cualquier pánico, aunque venga de otra línea. Con `expected` te aseguras de que es el tuyo."
+guion = "G15-cero-ladrones"
 
 [[termino]]
 id = "mod-tests"
@@ -1290,6 +2231,13 @@ metafora = "los bastidores"
 definicion = "El módulo en el que se guardan las pruebas, al final del mismo `.rs`. Se llama así por costumbre."
 libro = "11.3"
 distrito = "14-la-maqueta"
+ejemplo = '''
+#[cfg(test)]
+mod tests {
+    use super::*; // para ver lo de fuera
+}'''
+no_dice = "Los bastidores no ven el escenario por estar al lado: es otro módulo, y sin `use super::*;` no encuentra nada."
+guion = "G15-la-habitacion-de-al-lado"
 
 [[termino]]
 id = "cfg-test"
@@ -1299,6 +2247,12 @@ metafora = "solo se monta para los ensayos"
 definicion = "Lo que lo lleva encima solo se compila con `cargo test`. En el programa de verdad no está."
 libro = "11.3"
 distrito = "14-la-maqueta"
+ejemplo = '''
+#[cfg(test)]
+fn botin_de_mentira() -> u32 { 40 }
+println!("En el programa, esa función no está.");'''
+no_dice = "No es que se esconda: sin `cargo test`, el compilador hace como si esas líneas no estuvieran escritas."
+guion = "G15-la-habitacion-de-al-lado"
 
 [[termino]]
 id = "prueba-unitaria"
@@ -1308,6 +2262,14 @@ metafora = "un ensayo por dentro"
 definicion = "La que comprueba una pieza suelta. Va en `mod tests`, junto al código, y puede usar también lo privado."
 libro = "11.3"
 distrito = "14-la-maqueta"
+ejemplo = '''
+fn margen(precio: u32) -> u32 { precio / 10 } // privada
+#[test]
+fn el_margen_es_la_decima_parte() {
+    assert_eq!(margen(50), 5);
+}'''
+no_dice = "Que cada pieza vaya bien por separado no dice que encajen: para eso están las de integración."
+guion = "G15-por-dentro-y-desde-la-calle"
 
 [[termino]]
 id = "prueba-de-integracion"
@@ -1317,6 +2279,14 @@ metafora = "un ensayo desde la calle"
 definicion = "La que usa tu biblioteca como lo haría otro programa. Va en la carpeta `tests/`, y solo puede usar lo que lleva `pub`."
 libro = "11.3"
 distrito = "14-la-maqueta"
+ejemplo = '''
+# mod atraco { pub fn repartir(a: u32, b: u32) -> u32 { a / b } }
+// tests/reparto.rs
+use atraco::repartir;
+#[test]
+fn a_partes_iguales() { assert_eq!(repartir(90, 3), 30); }'''
+no_dice = "La calle es otro *crate*: cada `.rs` de `tests/` se compila aparte, y un programa sin biblioteca no se puede probar así."
+guion = "G15-por-dentro-y-desde-la-calle"
 
 [[termino]]
 id = "tdd"
@@ -1326,6 +2296,12 @@ metafora = "rojo, verde, mejorar"
 definicion = "Escribir primero la prueba, verla roja, ponerla verde con lo justo y mejorar después el código sin que deje de estarlo."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+#[test] // primero esto, en rojo
+fn el_impar_se_redondea() { assert_eq!(mitad(7), 4); }
+fn mitad(n: u32) -> u32 { n.div_ceil(2) } // y después, esto'''
+no_dice = "El verde no dice que esté terminado: dice que cumple lo que has pedido hasta ahora."
+guion = "G15-rojo-verde-mejorar"
 
 [[termino]]
 id = "refactorizar"
@@ -1335,6 +2311,12 @@ metafora = "ordenar sin cambiar nada"
 definicion = "Mejorar cómo está escrito un código sin cambiar lo que hace. Las pruebas avisan si algo se ha roto."
 libro = "11.1"
 distrito = "14-la-maqueta"
+ejemplo = '''
+fn vale(a: u32) -> bool { if a > 9 { true } else { false } }
+fn vale_igual(a: u32) -> bool { a > 9 }
+assert_eq!(vale(12), vale_igual(12));'''
+no_dice = "Al ordenar un cuarto se ve enseguida si falta algo. En un código, solo si hay pruebas que lo miren."
+guion = "G15-rojo-verde-mejorar"
 
 [[termino]]
 id = "closure"
@@ -1344,6 +2326,12 @@ metafora = "una navaja con bolsillo"
 definicion = "Una función sin nombre que se guarda en una variable, como `|x| x * 2`. Puede usar las variables de su alrededor."
 libro = "13.1"
 distrito = "15-la-conservera"
+ejemplo = '''
+let comision = 5;
+let cobrar = |botin| botin - comision;
+println!("{}", cobrar(90)); // 85'''
+no_dice = "Aunque dos navajas hagan lo mismo, cada *closure* tiene su propio tipo, y ese tipo no se puede escribir."
+guion = "G16-la-comision"
 
 [[termino]]
 id = "captura"
@@ -1353,6 +2341,14 @@ metafora = "lo que va en el bolsillo"
 definicion = "Lo que hace una *closure* al usar una variable de su alrededor: la mira, la cambia o se la queda."
 libro = "13.1"
 distrito = "15-la-conservera"
+ejemplo = '''
+let mut total = 0;
+let mut sumar = |n| total += n; // pide `&mut total`
+sumar(40);
+sumar(5);
+println!("{total}"); // 45'''
+no_dice = "En el bolsillo casi nunca va la cosa, sino un pase: mientras la *closure* se use, lo prestado está ocupado."
+guion = "G16-el-bolsillo"
 
 [[termino]]
 id = "move"
@@ -1362,6 +2358,12 @@ metafora = "se lo lleva puesto"
 definicion = "Delante de una *closure*, hace que se quede con lo que usa, en vez de mirarlo con un pase. Lo que es `Copy` se copia."
 libro = "13.1"
 distrito = "15-la-conservera"
+ejemplo = '''
+let apodo = String::from("Palanca");
+let saludo = move || format!("Hola, {apodo}");
+println!("{}", saludo()); // `apodo` ya no está fuera'''
+no_dice = "Llevárselo puesto no lo gasta: se puede llamar muchas veces a la *closure*, y lo sigue teniendo."
+guion = "G16-el-bolsillo"
 
 [[termino]]
 id = "fn-mut"
@@ -1371,6 +2373,13 @@ metafora = "las tres insignias de la navaja"
 definicion = "Lo que hace una *closure* con lo que lleva: `Fn` solo lo mira, `FnMut` lo cambia y `FnOnce` lo entrega, una sola vez."
 libro = "13.1"
 distrito = "15-la-conservera"
+ejemplo = '''
+fn dos_veces(mut hacer: impl FnMut()) { hacer(); hacer(); }
+let mut pasos = 0;
+dos_veces(|| pasos += 1);
+println!("{pasos}"); // 2'''
+no_dice = "No se eligen: las pone el compilador según lo que hace la *closure*. Quien tiene `Fn` tiene también las otras dos."
+guion = "G16-el-disparador"
 
 [[termino]]
 id = "iterador"
@@ -1380,6 +2389,13 @@ metafora = "una cinta transportadora"
 definicion = "Algo que da valores de uno en uno, hasta que no quedan. Lo dan `iter()` o `chars()`, y es lo que recorre un `for`."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let cajas = [7, 4];
+let mut cinta = cajas.iter();
+println!("{:?} {:?}", cinta.next(), cinta.next());
+println!("{:?}", cinta.next()); // None: se ha acabado'''
+no_dice = "La cinta no vuelve a empezar: lo que ha pasado, ha pasado. Para otra vuelta se pide otro iterador."
+guion = "G16-el-guardia-y-la-estacion"
 
 [[termino]]
 id = "into-iter"
@@ -1389,6 +2405,13 @@ metafora = "las latas, con sus llaves"
 definicion = "Recorre una colección y se queda con ella, como `for x in v`. `iter()` solo la presta, e `iter_mut()` deja cambiarla."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let nombres = vec!["Reme".to_string(), "Ada".to_string()];
+for nombre in nombres.into_iter() {
+    println!("{nombre}");
+} // `nombres` ya no se puede usar'''
+no_dice = "Depende de lo que recorras: con `(&v).into_iter()` no se entrega ninguna llave, solo pases."
+guion = "G16-tres-maneras"
 
 [[termino]]
 id = "adaptador"
@@ -1398,6 +2421,11 @@ metafora = "una estación de la cinta"
 definicion = "Un método que recibe un iterador y da otro, como `map` o `filter`. Por sí solo no hace nada."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let largas = ["Reme", "Ada"].iter().filter(|n| n.len() > 3);
+println!("{}", largas.count()); // hasta aquí, nada'''
+no_dice = "Las estaciones no trabajan por lotes: cada valor pasa por todas antes de que salga el siguiente."
+guion = "G16-dos-estaciones"
 
 [[termino]]
 id = "consumidor"
@@ -1407,6 +2435,13 @@ metafora = "quien recoge al final"
 definicion = "Un método que va pidiendo los valores, como `sum`, `count` o `collect`. Es el que pone en marcha el iterador."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let cajas = [7, 4, 9];
+let total: i32 = cajas.iter().sum();
+let mayor = cajas.iter().max(); // Some(9)
+println!("{total} {mayor:?}");'''
+no_dice = "Quien recoge no siempre espera al final: `any` y `find` paran la cinta en cuanto saben la respuesta."
+guion = "G16-el-guardia-y-la-estacion"
 
 [[termino]]
 id = "pereza"
@@ -1416,6 +2451,13 @@ metafora = "la cinta parada"
 definicion = "Lo que tiene un iterador: no hace nada hasta que alguien le pide un valor."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let mut veces = 0;
+let cinta = [1, 2, 3].iter().map(|n| { veces += 1; n * 2 });
+drop(cinta); // nadie ha pedido nada
+println!("{veces}"); // 0'''
+no_dice = "No es que tarde más: gracias a eso no se hace trabajo de sobra. Y se puede empezar una cinta sin final, `1..`."
+guion = "G16-tres-cajas"
 
 [[termino]]
 id = "map"
@@ -1425,6 +2467,12 @@ metafora = "la estación que transforma"
 definicion = "Da un iterador con lo que devuelve su *closure* para cada valor. Salen tantos como entran."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let dobles = [7, 4].iter().map(|n| n * 2);
+println!("{:?}", dobles.collect::<Vec<_>>()); // [14, 8]
+println!("{:?}", Some(7).map(|n| n * 2)); // Some(14)'''
+no_dice = "No tiene nada que ver con un `HashMap`. Y lo que entra no cambia: lo que sale es nuevo."
+guion = "G16-la-comision"
 
 [[termino]]
 id = "filter"
@@ -1434,6 +2482,11 @@ metafora = "la operaria que deja pasar o retira"
 definicion = "Da un iterador solo con los valores para los que su *closure* da `true`. Los mira con un pase, y no los cambia."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let altas = [7, 4, 9].into_iter().filter(|n| *n > 5);
+println!("{:?}", altas.collect::<Vec<_>>()); // [7, 9]'''
+no_dice = "`true` es «pasa», no «fuera». Y lo retirado no sale de la colección: solo deja de salir por esta cinta."
+guion = "G16-el-guardia-y-la-estacion"
 
 [[termino]]
 id = "collect"
@@ -1443,6 +2496,12 @@ metafora = "el carro con su cartel"
 definicion = "Guarda en una colección todo lo que da un iterador: un `Vec`, un `String`, un `HashMap`... Hay que decirle cuál."
 libro = "13.2"
 distrito = "15-la-conservera"
+ejemplo = '''
+let letras = ['R', 'e', 'm', 'e'];
+let nombre: String = letras.iter().collect();
+let lista: Vec<_> = letras.iter().rev().collect();'''
+no_dice = "También sabe parar: si recoge `Result` en un `Result<Vec<_>, _>`, el primer `Err` detiene la cinta."
+guion = "G16-las-cifras"
 
 [[termino]]
 id = "sort-by"
@@ -1452,6 +2511,12 @@ metafora = "quién va delante"
 definicion = "Ordena un `Vec` en su sitio. Su *closure* recibe dos valores y dice cuál va antes. `sort_by_key` compara un solo dato."
 libro = "13.1"
 distrito = "15-la-conservera"
+ejemplo = '''
+let mut cajas = vec![7, 4, 9];
+cajas.sort_by(|a, b| b.cmp(a)); // de mayor a menor
+println!("{cajas:?}"); // [9, 7, 4]'''
+no_dice = "No es un turno: si dos valen lo mismo, se quedan en el orden que ya tenían."
+guion = "G16-quien-va-delante"
 
 [[termino]]
 id = "argumentos-de-la-orden"
@@ -1461,6 +2526,11 @@ metafora = "lo que se le dice al llamarlo"
 definicion = "Lo que se escribe detrás de su nombre al lanzarlo. `env::args()` los da como textos, y el primero es el propio programa."
 libro = "12.1"
 distrito = "banco-central"
+ejemplo = '''
+let nombre = std::env::args().nth(1);
+println!("{}", nombre.unwrap_or("nadie".into()));
+// atraco Reme  ->  Reme'''
+no_dice = "Lo que se dice llega siempre como texto: `atraco 7` trae un `\"7\"`, y hay que pasarlo por `parse`."
 
 [[termino]]
 id = "variable-de-entorno"
@@ -1470,6 +2540,12 @@ metafora = "un papel en la puerta"
 definicion = "Un dato con nombre que se pone fuera del programa, antes de lanzarlo. `env::var` lo lee, y da un `Err` si no está."
 libro = "12.5"
 distrito = "banco-central"
+ejemplo = '''
+match std::env::var("BANDA") {
+    Ok(nombre) => println!("{nombre}"),
+    Err(_) => println!("No hay ninguna BANDA"),
+}'''
+no_dice = "Cada programa recibe su propia copia del papel: lo que cambie en ella no lo ven los que ya estaban en marcha."
 
 [[termino]]
 id = "salida-de-error"
@@ -1479,6 +2555,11 @@ metafora = "la otra puerta"
 definicion = "Por donde sale lo de `eprintln!`. Se ve en la pantalla, y `>` no se la lleva: solo guarda lo de `println!`."
 libro = "12.6"
 distrito = "banco-central"
+ejemplo = '''
+println!("Botín: 40"); // el resultado
+eprintln!("Aviso: falta una llave"); // lo demás
+// atraco > botin.txt  guarda solo la primera'''
+no_dice = "No es solo para errores: por esa puerta va todo lo que no es el resultado, como los avisos o el progreso."
 
 [[termino]]
 id = "codigo-de-salida"
@@ -1488,3 +2569,9 @@ metafora = "cómo ha ido, en un número"
 definicion = "El número que deja un programa al acabar: 0 si ha ido bien, y otro si no. `process::exit(1)` lo acaba y deja un 1."
 libro = "12.3"
 distrito = "banco-central"
+ejemplo = '''
+fn main() {
+    let abierta = "7" == "7";
+    if !abierta { std::process::exit(1); } // no se pudo
+} // si llega aquí, un 0'''
+no_dice = "Al revés que en un examen, el 0 es lo bueno. Y no lo lee una persona: lo lee el programa que lanzó este."

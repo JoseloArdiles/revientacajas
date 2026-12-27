@@ -46,7 +46,7 @@ fn error_con(antes: &str, despues: &str) -> String {
 #[test]
 fn los_sonidos_del_repositorio_valen_y_el_ts_esta_al_dia() {
     let efectos = sonidos::leer_efectos(&leer_texto(repo(), TIPOS).unwrap()).unwrap();
-    assert_eq!(efectos.len(), 24);
+    assert_eq!(efectos.len(), 25);
     let sonidos = sonidos::leer(&leer_texto(repo(), TOML).unwrap(), &efectos).unwrap();
     let ts = sonidos::generar_ts(&sonidos);
     poner_al_dia(repo(), "sonidos", &[(TS, ts)], true).unwrap();

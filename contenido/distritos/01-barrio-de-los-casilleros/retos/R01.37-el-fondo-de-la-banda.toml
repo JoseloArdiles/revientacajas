@@ -20,6 +20,14 @@ explicacion = """
 Cada `+=` suma sobre lo que hay en ese momento: 10 y 5 son 15, y 25 más son 40. El cartel enseña lo que vale la variable
 justo cuando le toca, así que su sitio importa tanto como la cuenta. Con `=`, los 15 que había se pierden.
 """
+explicacion_facil = """
+Cada `+=` suma sobre lo que hay en ese momento.
+Primero, 10 más 5 son 15. Después, 15 más 25 son 40.
+
+El cartel enseña lo que vale la variable cuando le toca imprimir.
+Por eso importa el sitio de cada línea.
+Con `=` en vez de `+=`, los 15 que había se pierden.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto tiene que haber en `fondo` cuando se imprime cada cartel?" },
     { herramienta = "rayos_x", texto = "Empieza con 10. ¿Qué línea lo lleva a 15? ¿Y cuál lo lleva después de 15 a 40?" },

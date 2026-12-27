@@ -3,6 +3,7 @@
 //! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
 //! - `coleccion.<huella>.json`: las insignias, los cosméticos y el glosario. Se descarga después: para
 //!   jugar no hace falta.
+//! - `cuaderno.<huella>.json`: los ejemplos del Cuaderno. Se descarga al abrirlo. Ver [`super::cuaderno`].
 //! - `distritos/<distrito>.<huella>.json`: su plan del Jefe, sus escenas, sus retos, los malentendidos
 //!   que citan, los guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas, y lo
 //!   que solo usa la caja blindada va en su propio archivo, que se descarga al abrirla. La huella cambia con
@@ -11,8 +12,11 @@
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
 //! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
 //! `cargo xtask contenido`.
+//!
+//! **Rust que se ve aquí:** `IndiceDeLaWeb` guarda una referencia al índice en vez de una copia:
+//! solo existe mientras se escribe el archivo (parada 13).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use memoria::{Guion, Laminas, Minijuego};
@@ -25,6 +29,7 @@ use serde::Serialize;
 
 use super::Problemas;
 use super::compilar::{self, nivel};
+use super::cuaderno;
 use super::distrito::{Aspecto, ClaseFuente, DistritoFuente, Sala, parada_de, salas};
 use super::escena::EscenaLeida;
 use super::escribano;
@@ -40,6 +45,8 @@ const MAXIMO_DISTRITO: u64 = 40 * 1024;
 /// Las insignias, los cosméticos y el glosario. No está en el canon: hoy son 8 KB, y faltan casi todos los
 /// textos de ambiente y los 120 términos.
 const MAXIMO_COLECCION: u64 = 24 * 1024;
+/// Los ejemplos del Cuaderno. Tampoco está en el canon.
+const MAXIMO_CUADERNO: u64 = 24 * 1024;
 
 /// La etiqueta de los retos con un comportamiento que sorprende: uno sale en cada golpe del día.
 const ETIQUETA_RAREZA: &str = "rareza";
@@ -65,6 +72,19 @@ impl Perfil {
             Perfil::Publicacion => reto.fuente.estado == Estado::Publicado,
         }
     }
+}
+
+/// `indice.json`: el índice que lee el núcleo y lo que solo mira la interfaz.
+#[derive(Serialize)]
+struct IndiceDeLaWeb<'a> {
+    #[serde(flatten)]
+    indice: &'a Indice,
+    /// Dónde están los ejemplos del Cuaderno: `"cuaderno.3f9a1c.json"`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    cuaderno: Option<String>,
+    /// Cuántos retos y páginas del plan tienen textos de «Lectura fácil», por distrito. Los que no tienen no están.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    textos_faciles: BTreeMap<&'a str, usize>,
 }
 
 /// Un JSON listo para escribir.
@@ -109,6 +129,7 @@ pub fn generar(
         renombres: contenido.coleccion.renombres(),
     };
     let mut de_distritos = Vec::new();
+    let mut textos_faciles = BTreeMap::new();
     for distrito in &contenido.distritos {
         let f = &distrito.fuente;
         let publicado = perfil.trae_distrito(distrito);
@@ -119,6 +140,14 @@ pub fn generar(
             // En el Archivo Municipal, con la primera sala.
             let plan = distrito.plan.as_ref().filter(|_| parte.es_la_entrada());
             let mut codigos = plan.map(PlanLeido::codigos).unwrap_or_default();
+            let con_facil = |r: &&&RetoLeido| {
+                r.fuente.enunciado_facil.is_some() || r.fuente.explicacion_facil.is_some()
+            };
+            let faciles =
+                suyos.iter().filter(con_facil).count() + plan.map_or(0, PlanLeido::faciles);
+            if faciles > 0 {
+                *textos_faciles.entry(f.id.as_str()).or_default() += faciles;
+            }
             for &reto in &suyos {
                 let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
                     .map_err(|e| format!("{}: {e}", reto.ruta))?;
@@ -212,7 +241,30 @@ pub fn generar(
         });
     }
 
-    let (texto, brotli) = a_json(&indice)?;
+    let mut de_la_web = IndiceDeLaWeb {
+        indice: &indice,
+        cuaderno: None,
+        textos_faciles,
+    };
+    if let Some(del_cuaderno) = cuaderno::compilar(&contenido.catalogos) {
+        let (texto, brotli) = a_json(&del_cuaderno)?;
+        if brotli > MAXIMO_CUADERNO {
+            problemas.error(
+                &contenido.catalogos.glosario.ruta,
+                "",
+                pesa_de_mas("cuaderno", brotli, MAXIMO_CUADERNO),
+            );
+        }
+        let ruta = format!("cuaderno.{}.json", huella(&texto));
+        de_la_web.cuaderno = Some(ruta.clone());
+        sueltos.push(ArchivoJson {
+            ruta,
+            texto,
+            brotli,
+        });
+    }
+
+    let (texto, brotli) = a_json(&de_la_web)?;
     if brotli > MAXIMO_INDICE {
         problemas.error(
             &contenido.catalogos.conceptos.ruta,
@@ -282,7 +334,9 @@ fn comprobar(archivos: &[ArchivoJson]) -> Result<(), String> {
     let (indice, demas) = archivos.split_first().ok_or("no hay índice")?;
     let mut catalogo = Catalogo::desde_json(&indice.texto).map_err(|e| e.to_string())?;
     let coleccion = catalogo.indice().coleccion.clone();
-    for archivo in demas {
+    // El del Cuaderno solo lo lee la interfaz.
+    let del_nucleo = demas.iter().filter(|a| !a.ruta.starts_with("cuaderno."));
+    for archivo in del_nucleo {
         let leido = if coleccion.as_ref() == Some(&archivo.ruta) {
             catalogo.cargar_coleccion(&archivo.texto)
         } else {

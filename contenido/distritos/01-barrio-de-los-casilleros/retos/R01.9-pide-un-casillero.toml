@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.1", "C01.2"]
 estado = "borrador"
 enunciado = "Falta la palabra que pide un casillero nuevo con la etiqueta `botin`:"
+enunciado_facil = "Un casillero es una variable, y su etiqueta es el nombre. Falta la palabra que crea la variable `botin`:"
 codigo = '''
 fn main() {
     @@pedir@@ botin = 10;
@@ -16,6 +17,12 @@ libro = "3.1"
 explicacion = """
 `let` crea una [[variable]]: un casillero con su etiqueta y un valor dentro. Aquí la etiqueta es `botin` y el
 valor, 10. Después, `{botin}` enseña en la pantalla lo que hay guardado.
+"""
+explicacion_facil = """
+`let` crea una [[variable]].
+Una variable es como un casillero: tiene una etiqueta y guarda un valor.
+Aquí la etiqueta es `botin` y el valor es 10.
+Dentro del texto, `{botin}` enseña ese valor en la pantalla.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se está creando en la línea 2: un valor grabado para todo el programa o una variable?" },

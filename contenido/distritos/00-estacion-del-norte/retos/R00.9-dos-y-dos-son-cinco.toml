@@ -18,6 +18,15 @@ Compila. El Escribano revisa que el programa esté **bien escrito**: que tenga s
 sus comillas y su `;`. Lo que dice un texto entre comillas no lo juzga: es cosa tuya. Un programa puede
 compilar y aun así decir algo que no es verdad.
 """
+explicacion_facil = """
+Compila.
+El Escribano (el compilador) revisa que el programa esté **bien escrito**.
+Busca la puerta `main`, las llaves, las comillas y los `;`.
+
+No mira si el texto entre comillas es verdad.
+Eso lo tienes que mirar tú.
+Un programa puede compilar y decir algo falso.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué revisa el Escribano: cómo está escrito el programa o si lo que cuenta es verdad?" },
     { herramienta = "rayos_x", texto = "Repasa la forma de la línea 2: el `!`, las comillas, los paréntesis y el `;`.", lineas = [2] },

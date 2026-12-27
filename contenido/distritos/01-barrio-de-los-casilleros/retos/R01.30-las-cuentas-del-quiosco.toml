@@ -24,6 +24,15 @@ explicacion = """
 primero guarda un 0 y el segundo, que se pone delante en la línea 7, un 1. El resultado se parece; lo que pasa por
 dentro, no.
 """
+explicacion_facil = """
+`botin` es una sola variable que cambia: vale 100 y después 150.
+
+`alarmas` son 2 variables con el mismo nombre.
+La primera guarda un 0.
+La línea 7 crea la segunda, que guarda un 1 y tapa a la primera.
+
+El resultado se parece, pero por dentro pasan cosas distintas.
+"""
 guion = "G01-la-hucha-del-quiosco"
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada línea cambia, como mucho, una columna. La otra repite lo de arriba." },

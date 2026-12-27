@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C00.2", "C00.3"]
 estado = "borrador"
 enunciado = "El Escribano ya ha compilado este código, y todo está en regla. No hace falta que lo entiendas todavía. Ahora toca ejecutar: ¿qué se pone en marcha?"
+enunciado_facil = "El Escribano ya ha compilado este código, y no hay errores. No hace falta que entiendas el código todavía. Ahora toca ejecutar. ¿Qué se pone en marcha?"
 codigo = '''
 fn main() {
     println!("Abro la puerta");
@@ -15,6 +16,14 @@ libro = "1.2"
 explicacion = """
 El código es un texto, y lo escribe una persona. El Escribano lo traduce, y de ahí sale otra cosa: un programa que el
 ordenador sí entiende. Eso es lo que se ejecuta. El código se queda como estaba, por si mañana quieres cambiar algo.
+"""
+explicacion_facil = """
+El código es un texto que escribe una persona.
+El Escribano (el compilador) lo traduce.
+De la traducción sale un programa que el ordenador entiende.
+Lo que se ejecuta es ese programa.
+
+El código no cambia. Así puedes corregirlo otro día.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué sale de las manos del Escribano cuando termina de compilar?" },

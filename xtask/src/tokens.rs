@@ -7,18 +7,26 @@
 //! 1. lee y valida el TOML ([`leer`]);
 //! 2. mide cada pareja con la fórmula de las WCAG 2.x ([`medir_contrastes`]) y comprueba que llega
 //!    al mínimo de su tipo y, si el canon declara una cifra, que coincide con la medida;
-//! 3. genera `tokens.css` ([`generar_css`]) con un solo mecanismo (canon K105): cada color se
+//! 3. mide lo que se parecen entre sí los colores que significan cosas distintas
+//!    ([`medir_distancias`]), también como los ve quien tiene daltonismo (módulo [`vision`]);
+//! 4. genera `tokens.css` ([`generar_css`]) con un solo mecanismo (canon K105): cada color se
 //!    escribe una vez con `light-dark(día, noche)` y el atributo `data-tema` solo fuerza
 //!    `color-scheme`. Sin atributo manda el sistema, así que «Como el sistema» funciona incluso
 //!    antes de que cargue el JavaScript.
 //!
 //! Todo es puro (texto que entra, texto que sale) para poder probarlo sin tocar el disco; la orden
 //! que lee y escribe archivos vive en `main.rs`.
+//!
+//! **Rust que se ve aquí:** el `match` de [`Tipo::minimo`] no lleva `_`. Una clase nueva de pareja
+//! no compila hasta que se dice cuánto contraste pide (parada 8).
 
 use std::collections::HashSet;
 use std::fmt::Write as _;
 
 use serde::Deserialize;
+
+pub mod vision;
+pub use vision::Vision;
 
 // ---------------------------------------------------------------------------------------------
 // El formato de tokens.toml
@@ -37,8 +45,12 @@ pub struct Tokens {
     /// Parejas de texto (o elemento) y fondo que deben contrastar.
     #[serde(default)]
     pub contraste: Vec<Contraste>,
+    /// Colores que significan cosas distintas y no se pueden parecer.
+    #[serde(default)]
+    pub distancia: Vec<Distancia>,
 }
 
+/// Unos tokens que van juntos en el CSS, debajo de su título.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Grupo {
@@ -60,6 +72,7 @@ pub struct Token {
     pub nota: Option<String>,
 }
 
+/// Los tokens que cambian cuando la página lleva un atributo.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Variante {
@@ -84,6 +97,7 @@ pub enum Tipo {
 }
 
 impl Tipo {
+    /// Lo que pide la norma: 4.5 quiere decir 4,5:1.
     pub fn minimo(self) -> f64 {
         match self {
             Tipo::Texto => 4.5,
@@ -108,6 +122,7 @@ pub struct PorModo {
     pub noche: Option<f64>,
 }
 
+/// Dos tokens que van uno encima del otro, y cuánto tienen que contrastar.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Contraste {
@@ -127,8 +142,44 @@ pub struct Contraste {
 }
 
 impl Contraste {
+    /// El suyo, si lo tiene; si no, el de su tipo.
     pub fn minimo(&self) -> f64 {
         self.minimo.unwrap_or(self.tipo.minimo())
+    }
+}
+
+/// Unos colores que tienen que verse distintos. O lleva `entre` (cada uno con todos los demás de la
+/// lista) o lleva `de` y `a` (cada uno de los primeros con cada uno de los segundos).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Distancia {
+    #[serde(default)]
+    pub entre: Vec<String>,
+    #[serde(default)]
+    pub de: Vec<String>,
+    #[serde(default)]
+    pub a: Vec<String>,
+    /// Con qué ojos se miden.
+    pub vision: Vec<Vision>,
+    /// Lo menos que se pueden parecer, en CIEDE2000: 0 es el mismo color y 100, blanco y negro.
+    pub minimo: f64,
+    /// Medir con los tokens de esta variante (si no, con los de `:root`).
+    pub variante: Option<String>,
+    pub nota: Option<String>,
+}
+
+impl Distancia {
+    /// Las parejas que hay que medir.
+    pub fn parejas(&self) -> Vec<(&str, &str)> {
+        let entre = self.entre.iter().enumerate().flat_map(|(i, uno)| {
+            let demas = self.entre[i + 1..].iter();
+            demas.map(move |otro| (uno.as_str(), otro.as_str()))
+        });
+        let de_a = self
+            .de
+            .iter()
+            .flat_map(|uno| self.a.iter().map(move |otro| (uno.as_str(), otro.as_str())));
+        entre.chain(de_a).collect()
     }
 }
 
@@ -152,8 +203,21 @@ impl Rgb {
         Some(Rgb(canal(0)?, canal(2)?, canal(4)?))
     }
 
+    /// Como se escribe en CSS: `#RRGGBB`.
     pub fn hex(self) -> String {
         format!("#{:02X}{:02X}{:02X}", self.0, self.1, self.2)
+    }
+
+    /// La luz de cada canal, de 0 a 1: los valores de un `#hex` no son proporcionales a ella.
+    pub fn lineal(self) -> [f64; 3] {
+        [self.0, self.1, self.2].map(|canal| {
+            let c = f64::from(canal) / 255.0;
+            if c <= 0.04045 {
+                c / 12.92
+            } else {
+                ((c + 0.055) / 1.055).powf(2.4)
+            }
+        })
     }
 }
 
@@ -164,15 +228,8 @@ impl Rgb {
 /// que el azul. El umbral 0,04045 es el de la norma sRGB; las WCAG citan 0,03928, que da el mismo
 /// resultado con colores de 8 bits.
 pub fn luminancia(color: Rgb) -> f64 {
-    let lineal = |canal: u8| {
-        let c = f64::from(canal) / 255.0;
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    0.2126 * lineal(color.0) + 0.7152 * lineal(color.1) + 0.0722 * lineal(color.2)
+    let [r, g, b] = color.lineal();
+    0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
 /// Contraste de las WCAG 2.x entre dos colores: de 1:1 (iguales) a 21:1 (negro y blanco). No
@@ -286,11 +343,58 @@ pub fn leer(texto: &str) -> Result<Tokens, String> {
         }
     }
 
+    for (i, distancia) in tokens.distancia.iter().enumerate() {
+        let cual = format!("la distancia {}", i + 1);
+        if let Some(variante) = &distancia.variante
+            && !variantes.contains(variante.as_str())
+        {
+            problemas.push(format!(
+                "{cual} cita la variante «{variante}», que no existe"
+            ));
+        }
+        for nombre in [&distancia.entre, &distancia.de, &distancia.a]
+            .into_iter()
+            .flatten()
+        {
+            if !nombres.contains(nombre.as_str()) {
+                problemas.push(format!("{cual} usa «{nombre}», que no existe"));
+            }
+        }
+        if distancia.parejas().is_empty() || distancia.vision.is_empty() {
+            problemas.push(format!(
+                "{cual} no mide nada: necesita `vision` y, o dos o más en `entre`, o `de` y `a`"
+            ));
+        }
+        if distancia.de.is_empty() != distancia.a.is_empty() {
+            problemas.push(format!("{cual} necesita `de` y `a`, los dos"));
+        }
+    }
+    problemas.extend(problemas_de_la_sintaxis(&tokens));
+
     if problemas.is_empty() {
         Ok(tokens)
     } else {
         Err(problemas.join("\n"))
     }
+}
+
+/// El código no usa los colores que significan algo en otra parte (canon K87): lo que sea del
+/// resaltado va en el color del texto, menos los comentarios, que llevan el gris de lápiz.
+fn problemas_de_la_sintaxis(tokens: &Tokens) -> Vec<String> {
+    let del_codigo = tokens
+        .grupo
+        .iter()
+        .flat_map(|g| &g.tokens)
+        .filter(|t| t.nombre.starts_with("codigo-") && t.nombre != "codigo-comentario");
+    del_codigo
+        .filter(|t| t.valor.as_deref() != Some("var(--texto)"))
+        .map(|t| {
+            format!(
+                "«{}» da color al código: solo puede ser var(--texto) (canon K87)",
+                t.nombre
+            )
+        })
+        .collect()
 }
 
 fn validar_token(token: &Token, problemas: &mut Vec<String>) {
@@ -484,6 +588,80 @@ pub fn medir_contrastes(tokens: &Tokens) -> Result<Vec<Medida>, String> {
         }
     }
     Ok(medidas)
+}
+
+/// Lo que se parecen dos colores en un modo, vistos con unos ojos.
+#[derive(Debug, Clone)]
+pub struct Parecido {
+    pub uno: String,
+    pub otro: String,
+    pub variante: Option<String>,
+    pub modo: Modo,
+    pub vision: Vision,
+    pub colores: [Rgb; 2],
+    pub distancia: f64,
+    pub minimo: f64,
+}
+
+impl Parecido {
+    /// ¿Se distinguen lo bastante?
+    pub fn cumple(&self) -> bool {
+        self.distancia >= self.minimo
+    }
+}
+
+/// Mide todas las distancias declaradas, de noche y de día. Como los contrastes, solo falla si
+/// algo no se puede medir; lo que no llega a su mínimo lo dice [`errores_de_distancia`].
+pub fn medir_distancias(tokens: &Tokens) -> Result<Vec<Parecido>, String> {
+    let mut medidas = Vec::new();
+    for declarada in &tokens.distancia {
+        let variante = declarada
+            .variante
+            .as_ref()
+            .and_then(|n| tokens.variante.iter().find(|v| &v.nombre == n));
+        for (uno, otro) in declarada.parejas() {
+            for modo in Modo::LOS_DOS {
+                let colores = [
+                    color_de(tokens, uno, variante, modo, 0)?,
+                    color_de(tokens, otro, variante, modo, 0)?,
+                ];
+                medidas.extend(declarada.vision.iter().map(|&vision| Parecido {
+                    uno: uno.to_string(),
+                    otro: otro.to_string(),
+                    variante: declarada.variante.clone(),
+                    modo,
+                    vision,
+                    colores,
+                    distancia: vision::distancia(colores[0], colores[1], vision),
+                    minimo: declarada.minimo,
+                }));
+            }
+        }
+    }
+    Ok(medidas)
+}
+
+/// Los mensajes de las distancias que se quedan cortas. Vacío si todo está bien.
+pub fn errores_de_distancia(medidas: &[Parecido]) -> Vec<String> {
+    medidas
+        .iter()
+        .filter(|m| !m.cumple())
+        .map(|m| {
+            let variante = m.variante.as_deref().map(|v| format!("{v}, "));
+            format!(
+                "{} y {} ({}{}, {}): {} y {} se parecen demasiado, {} de distancia y hacen falta {}. Cambia el tono de uno, o lo claro que es",
+                m.uno,
+                m.otro,
+                variante.unwrap_or_default(),
+                m.modo.nombre(),
+                m.vision.nombre(),
+                m.colores[0].hex(),
+                m.colores[1].hex(),
+                con_coma(m.distancia),
+                con_coma(m.minimo),
+            )
+        })
+        .collect()
 }
 
 /// Los mensajes de error de las parejas que no cumplen. Vacío si todo está bien.

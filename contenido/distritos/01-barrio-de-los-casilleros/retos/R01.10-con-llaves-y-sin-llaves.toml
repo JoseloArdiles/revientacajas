@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.2"]
 estado = "borrador"
 enunciado = "Las dos líneas nombran `botin`, pero no igual. ¿Qué aparece en la pantalla?"
+enunciado_facil = "Las líneas 3 y 4 nombran `botin`, pero no igual. ¿Qué aparece en la pantalla?"
 codigo = '''
 fn main() {
     let botin = 25;
@@ -17,6 +18,14 @@ libro = "3.1"
 explicacion = """
 Dentro de un texto, `{botin}` es un hueco: en su sitio sale **el valor** de la variable. Sin las llaves,
 `botin` es una palabra como cualquier otra, y se imprime tal cual. Las llaves no salen nunca en la pantalla.
+"""
+explicacion_facil = """
+Dentro de un texto, `{botin}` es un hueco.
+En su sitio sale **el valor** de la variable: 25.
+
+Sin las llaves, `botin` es una palabra como cualquier otra.
+Sale tal como está escrita.
+Las llaves no salen en la pantalla.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo distingue el ordenador una palabra del texto del nombre de una variable?" },

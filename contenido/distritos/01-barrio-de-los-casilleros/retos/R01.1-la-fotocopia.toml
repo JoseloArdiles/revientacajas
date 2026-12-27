@@ -20,6 +20,14 @@ explicacion = """
 15 y `copia` no se entera, porque son dos casilleros distintos. En un programa, `=` significa «guarda esto
 aquí», no «son iguales para siempre».
 """
+explicacion_facil = """
+`let copia = botin;` guarda en `copia` el valor que tiene `botin` **en ese momento**: 10.
+Después, `botin` pasa a valer 15.
+`copia` sigue valiendo 10, porque son 2 variables distintas.
+
+El signo `=` significa «guarda esto aquí».
+No significa «son iguales para siempre».
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En la línea 3, ¿qué se guarda en `copia`: el casillero `botin` o lo que hay dentro?" },
     { herramienta = "rayos_x", texto = "Apunta lo que vale cada variable después de la línea 3 y después de la 4.", lineas = [3, 4] },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.7", "C00.4"]
 estado = "borrador"
 enunciado = "A quien copió este programa se le olvidó un símbolo. ¿Qué cambio hace que imprima las dos frases?"
+enunciado_facil = "A este programa le falta un símbolo. ¿Qué cambio hace que imprima las 2 frases?"
 codigo = '''
 @@puerta:fn main()@@
     println!("Subo al vagón");
@@ -17,6 +18,17 @@ explicacion = """
 Las llaves van por parejas: `{` dice dónde empieza lo que hay dentro de `main`, y `}`, dónde acaba. Aquí estaba la
 segunda, pero no la primera, y el Escribano se queja de una llave que cierra sin que nadie haya abierto. El `;` es para
 las instrucciones: ni la puerta ni la llave final lo llevan.
+"""
+explicacion_facil = """
+Las llaves van por parejas.
+La llave `{` dice dónde empieza lo que hay dentro de `main`.
+La llave `}` dice dónde acaba.
+
+Aquí faltaba la primera.
+La ficha del Escribano se queja de una llave que cierra y no tiene pareja.
+
+El `;` es para las instrucciones.
+La puerta y la llave final no lo llevan.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué símbolos van siempre de dos en dos?" },

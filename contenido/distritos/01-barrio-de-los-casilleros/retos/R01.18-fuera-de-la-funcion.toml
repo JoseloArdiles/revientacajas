@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.8", "C01.1"]
 estado = "borrador"
 enunciado = "La tarifa no cambia nunca, así que alguien la ha puesto arriba del todo. ¿Compila?"
+enunciado_facil = "La tarifa no cambia nunca. Alguien la ha puesto arriba del todo, fuera de `main`. ¿Compila el programa?"
 codigo = '''
 let tarifa = 3;
 
@@ -18,6 +19,14 @@ explicacion = """
 Que una variable no cambie no la convierte en una constante. `let` crea un casillero en la bandeja de una función,
 y fuera de `main` no hay bandeja. Lo que sí puede ir ahí es una [[constante]]: `const TARIFA: u32 = 3;`, en
 mayúsculas y con su tipo escrito.
+"""
+explicacion_facil = """
+`let` crea una variable, y solo puede ir dentro de una función.
+La línea 1 está fuera de `main`. Por eso no compila.
+
+Fuera de las funciones sí puede ir una [[constante]]: un valor que no cambia nunca.
+Se escribe así: `const TARIFA: u32 = 3;`.
+El nombre va en mayúsculas, y el tipo va siempre escrito.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde vive una variable? ¿Y qué cosas conoce el programa entero?" },

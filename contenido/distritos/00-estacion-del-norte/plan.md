@@ -20,6 +20,20 @@ Un **programa** es un plan para el ordenador: una lista de instrucciones que sig
 
 Si cambias dos líneas de sitio, intentará abrir la caja antes de llegar. Y si escribes «Hacer lo que haga falta», no hará nada: el ordenador no adivina lo que quieres decir.
 
+:::facil
+Un **programa** es un plan para el ordenador.
+Es una lista de instrucciones.
+El ordenador las sigue **en orden** y hace solo lo que está escrito.
+
+- Llegar al banco.
+- Abrir la caja.
+- Volver a casa.
+
+Si cambias 2 líneas de sitio, el ordenador intenta abrir la caja antes de llegar.
+El ordenador no adivina lo que quieres decir.
+Si escribes «Hacer lo que haga falta», no hace nada.
+:::
+
 :::pantalla El Escribano lee la receta
 
 :::dialogo jefe
@@ -27,6 +41,17 @@ Si cambias dos líneas de sitio, intentará abrir la caja antes de llegar. Y si 
 :::
 
 El texto que escribes es el **código**. El Escribano lo revisa y lo traduce a un programa: eso es [[compilar]]. Después el programa se pone en marcha: eso es [[ejecutar]]. La orden `cargo run` hace las dos cosas seguidas.
+
+:::facil
+La receta es el **código**: el texto que escribes.
+El Escribano es el compilador: revisa el código y lo traduce a un programa.
+Eso es [[compilar]].
+
+Después, el programa se pone en marcha.
+Eso es [[ejecutar]].
+
+La orden `cargo run` hace las 2 cosas seguidas.
+:::
 
 :::visual G00-el-escribano-lee-la-receta
 
@@ -73,11 +98,25 @@ fn main() {
 
 Falta un `!`, y ya no hay programa. El Escribano entrega una **ficha**: dice qué ha pasado, dónde y cómo se puede arreglar. Es un error **al compilar**.
 
+:::facil
+Falta un `!`. Por eso no hay programa.
+El Escribano (el compilador) entrega una **ficha**.
+La ficha dice qué pasa, dónde está el problema y cómo se puede arreglar.
+Es un error **al compilar**.
+:::
+
 :::dialogo montero
 «Él te avisa antes de ejecutar. Yo llego después, cuando ya está en marcha.»
 :::
 
 Otras veces el código está bien escrito, el programa empieza y se detiene a la mitad. Es un error **al ejecutar**, y lo trae la inspectora Montero.
+
+:::facil
+Otras veces, el código está bien escrito.
+El programa empieza, pero se detiene a la mitad.
+Es un error **al ejecutar**.
+Ese error lo trae la inspectora Montero.
+:::
 
 :::pregunta R00.16
 
@@ -99,6 +138,14 @@ Llevo 10 monedas
 ```
 
 `let botin = 10;` guarda un 10 en una caja con nombre. Dentro de las comillas, `{botin}` se cambia por lo que hay en ella. En la próxima parada las verás de cerca.
+
+:::facil
+`let botin = 10;` crea una variable.
+Una variable es una caja con nombre que guarda un valor.
+Esta se llama `botin` y guarda un 10.
+Dentro de las comillas, `{botin}` se cambia por ese 10.
+En la próxima parada verás las variables de cerca.
+:::
 
 :::pantalla Leer antes de escribir
 

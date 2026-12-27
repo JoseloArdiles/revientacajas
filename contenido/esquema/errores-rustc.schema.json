@@ -101,6 +101,11 @@
           "pattern": "^(E[0-9]{4}|[a-z][a-z0-9_]*)$",
           "type": "string"
         },
+        "ejemplo": {
+          "description": "Para el Cuaderno: pocas líneas a las que `rustc` les pone este error y ningún otro. Las que empiezan por `# `\nno se enseñan.",
+          "minLength": 1,
+          "type": "string"
+        },
         "etiquetas": {
           "default": [],
           "description": "Las de lo que pone junto a las marcas `^^^` y `---`.",

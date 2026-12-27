@@ -6,11 +6,21 @@ nivel = "N2"
 conceptos = ["C01.4", "C00.9"]
 estado = "borrador"
 enunciado = "Alguien ha querido cambiar un casillero sin tapa. Lee la ficha del Escribano y contesta:"
+enunciado_facil = "Un casillero sin tapa es una variable que no puede cambiar. Alguien ha querido cambiar una. Lee la ficha del Escribano y contesta:"
 libro = "3.1"
 explicacion = """
 La ficha señala dos sitios. El de las `^^^` es donde salta el problema: la línea que intenta cambiar la
 variable. El de los `---` es donde nació, sin `mut`. El `help:` propone el arreglo en ese segundo sitio: una
 tapa para el casillero, `let mut`.
+"""
+explicacion_facil = """
+La ficha señala 2 sitios:
+
+- Los signos `^^^` marcan la línea que intenta cambiar la variable.
+- Los signos `---` marcan la línea que crea la variable, sin `mut`.
+
+La línea `help:` propone el arreglo en el segundo sitio: `let mut`.
+Eso es la tapa del casillero: el permiso para cambiar la variable.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una ficha puede señalar varias líneas. ¿Qué marca lleva la principal?" },

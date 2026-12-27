@@ -18,6 +18,12 @@ explicacion = """
 Un [[comentario]] empieza en las `//` y llega hasta el final de la línea. En la línea 2 la instrucción va
 **antes** de las barras, así que se ejecuta. En la 3 va **detrás**, así que toda ella es una nota.
 """
+explicacion_facil = """
+Un [[comentario]] empieza en `//` y llega hasta el final de la línea.
+
+En la línea 2, la instrucción va **antes** de `//`. Por eso se ejecuta.
+En la línea 3, la instrucción va **detrás** de `//`. Por eso es una nota y no se ejecuta.
+"""
 
 [[pistas]]
 herramienta = "estetoscopio"

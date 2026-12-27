@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.9", "C01.2"]
 estado = "borrador"
 enunciado = "Hay casillero, hay etiqueta y hay cartel. ¿Compila este programa?"
+enunciado_facil = "Hay un casillero (la variable), una etiqueta (su nombre) y un cartel (lo que se imprime). ¿Compila este programa?"
 codigo = '''
 fn main() {
     let botin: u32;
@@ -17,6 +18,15 @@ explicacion = """
 `let botin: u32;` pone el casillero y dice qué cabrá dentro, pero no guarda nada. Rust nunca deja leer un casillero
 vacío: artículo E0381. No supone un 0 ni imprime lo primero que encuentre. El `42` que propone el `help:` es solo un
 ejemplo: pon el valor que tenga sentido.
+"""
+explicacion_facil = """
+`let botin: u32;` crea la variable y dice de qué tipo es.
+No guarda ningún valor: el casillero está vacío.
+Rust no deja leer una variable vacía. Es el artículo E0381.
+Tampoco pone un 0 por su cuenta.
+
+El `42` de la línea `help:` es solo un ejemplo.
+Pon el valor que tenga sentido en tu programa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Entre crear una variable y leerla tiene que pasar algo. ¿Qué?" },

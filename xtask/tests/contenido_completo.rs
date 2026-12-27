@@ -17,7 +17,9 @@ use nucleo::contenido::{BloqueEscena, CuandoEscena, Escena, Expresion, Tono};
 use nucleo::contenido::{BloquePlan, ClaseParte, Cuerpo, Dictamen, Indice, ParteFicha, Personaje};
 use nucleo::contenido::{PlanDelJefe, Valoracion};
 use nucleo::evaluar::{evaluar, soluciones};
-use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto, VistaReto};
+use nucleo::{
+    Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto, VistaCuerpo, VistaReto,
+};
 use tempfile::TempDir;
 use xtask::contenido::ejecucion::{self, Diag, Entorno};
 use xtask::contenido::instantaneas::{self, Instantanea, TrabajoGuardado};
@@ -25,8 +27,8 @@ use xtask::contenido::json::{self, ArchivoJson, Perfil};
 use xtask::contenido::jugar::{self, Mesa};
 use xtask::contenido::leer::{self, Contenido};
 use xtask::contenido::{
-    Problemas, autoria, compilar, correccion, escena, laminas, plan, taller, textos, validar,
-    verificar,
+    Problemas, autoria, compilar, correccion, cuaderno, escena, laminas, plan, taller, textos,
+    validar, verificar,
 };
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
@@ -410,6 +412,15 @@ fn arreglar_completar_trazar_y_escribir_llegan_listos_para_corregir() {
     let valores = [["dueño", "—"], ["dueño", "dueño"], ["liberado", "liberado"]];
     let valores = valores.map(|fila| textos(&fila)).to_vec();
     assert_eq!(tabla.respuesta, Respuesta::Casillas { valores });
+
+    // Los estados que ofrece el núcleo son las palabras con las que la lámina rellena su tabla.
+    let VistaCuerpo::Traza { estados, .. } =
+        VistaReto::de(&compilado("R03.54"), Baraja::default()).cuerpo
+    else {
+        panic!("la vista de una traza es una tabla");
+    };
+    use memoria::traza::{DUENO, LIBERADO, MOVIDO, NADA, OBRA, VISITA};
+    assert_eq!(estados, [NADA, DUENO, MOVIDO, VISITA, OBRA, LIBERADO]);
 
     // Y lo que no puede ser se dice al validar.
     let traza = reto("R03.54");
@@ -1484,6 +1495,54 @@ fn el_plan_del_jefe_llega_en_piezas() {
     ));
 }
 
+const PLAN_FACIL: &str = ":::facil\nUna función es una herramienta. Le das algo y te devuelve algo.\n:::\n\n:::dialogo jefe";
+
+/// Con «Lectura fácil» se leen unos párrafos y sin ella, otros: viajan los dos y la interfaz enseña unos.
+#[test]
+fn una_pagina_del_plan_puede_llevar_sus_textos_faciles() {
+    let con_facil = Mini::completo().cambia(PLAN, ":::dialogo jefe", PLAN_FACIL);
+    let plan = plan_de(con_facil);
+    assert!(matches!(
+        &plan.pantallas[0].bloques[..2],
+        [BloquePlan::Texto { .. }, BloquePlan::Facil { texto }] if texto.ends_with("te devuelve algo.")
+    ));
+
+    // Donde no hay párrafos, no sustituye a nada.
+    Mini::completo()
+        .cambia(PLAN, ":::pregunta R03.2", ":::facil\nUna frase.\n:::")
+        .dice("plan.md: línea ", "esta pantalla no tiene");
+    let largo = format!(
+        ":::facil\n{}.\n:::\n\n:::dialogo jefe",
+        "pa ".repeat(21).trim()
+    );
+    Mini::completo()
+        .cambia(PLAN, ":::dialogo jefe", &largo)
+        .dice("plan.md: línea ", "21 palabras (máximo 20)");
+    // Las dos versiones tienen su tope, cada una por su lado.
+    let largo = format!(
+        ":::facil\n{}\n:::\n\n:::dialogo jefe",
+        "Una frase corta. ".repeat(41)
+    );
+    Mini::completo()
+        .cambia(PLAN, ":::dialogo jefe", &largo)
+        .dice("Esta noche", "pártela en dos");
+}
+
+/// Ajustes dice hasta dónde llegan los textos fáciles sin descargar ningún distrito.
+#[test]
+fn el_indice_dice_cuantos_textos_faciles_hay() {
+    let indice = |mini: Mini| mini.validado().json(Perfil::Publicacion)[0].texto.clone();
+    assert!(!indice(Mini::completo()).contains("textos_faciles"));
+    let mini = Mini::completo()
+        .cambia(PLAN, ":::dialogo jefe", PLAN_FACIL)
+        .cambia(
+            &reto("R03.41"),
+            "explicacion = ",
+            "explicacion_facil = \"Una frase.\"\nexplicacion = ",
+        );
+    assert!(indice(mini).contains(r#""textos_faciles":{"03-calle-de-prueba":2}"#));
+}
+
 /// La pista 2 del giro está en un plan, no en una escena.
 #[test]
 fn el_plan_del_jefe_puede_esconder_una_pista_del_giro() {
@@ -2322,12 +2381,13 @@ fn el_glosario() {
             "[[funcion|una herramienta]]",
         )
     };
+    let coleccion_de = |archivos: &[ArchivoJson]| {
+        let suyo = archivos.iter().find(|a| a.ruta.starts_with("coleccion."));
+        suyo.unwrap().texto.clone()
+    };
     let archivos = con_glosario(TERMINOS).validado().json(Perfil::Publicacion);
     let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
-    let coleccion = archivos.iter().find(|a| a.ruta.starts_with("coleccion."));
-    catalogo
-        .cargar_coleccion(&coleccion.unwrap().texto)
-        .unwrap();
+    catalogo.cargar_coleccion(&coleccion_de(&archivos)).unwrap();
     let glosario = catalogo.coleccion();
     let ids: Vec<&str> = glosario.glosario.iter().map(|t| t.id.as_str()).collect();
     assert_eq!(ids, ["ambito", "funcion"], "por orden alfabético");
@@ -2335,6 +2395,22 @@ fn el_glosario() {
     assert_eq!(funcion.termino, "función");
     assert_eq!(funcion.original.as_deref(), Some("function"));
     assert_eq!(funcion.parada, Parada::Numero(3));
+
+    // Lo que solo enseña el Cuaderno va en otro archivo, que el índice nombra y el núcleo no lee.
+    let cuaderno = archivos.iter().find(|a| a.ruta.starts_with("cuaderno."));
+    let cuaderno = cuaderno.unwrap();
+    let json = |texto: &str| serde_json::from_str::<serde_json::Value>(texto).unwrap();
+    assert_eq!(json(&archivos[0].texto)["cuaderno"], cuaderno.ruta.as_str());
+    let terminos = &json(&cuaderno.texto)["terminos"];
+    assert_eq!(
+        terminos["funcion"],
+        serde_json::json!({
+            "ejemplo": "fn doble(n: i32) -> i32 { n * 2 }\nlet total = doble(vueltas);",
+            "no_dice": "Una herramienta se gasta; una función, no.",
+            "guion": "G03-mover"
+        })
+    );
+    assert!(!coleccion_de(&archivos).contains("doble"));
 
     // Citar algo que no está, en un texto o en un concepto.
     con_glosario(&TERMINOS.replace("\"funcion\"", "\"metodo\"")).dice(
@@ -2367,9 +2443,50 @@ fn el_glosario() {
             &format!("metafora = \"{}\"", "x".repeat(41)),
             "máximo 40",
         ),
+        ("no_dice = ", "# no_dice = ", "falta `no_dice`"),
+        (
+            "\"G03-mover\"",
+            "\"G03-nada\"",
+            "el guion G03-nada no existe",
+        ),
+        ("ejemplo = \"{ let dentro = 1; }\"", "", "está vacío"),
+        (
+            "let dentro = 1;",
+            "let dentro = 1; let un_nombre_que_no_se_acaba_nunca_jamas = 2;",
+            "60 columnas",
+        ),
     ] {
         con_glosario(&TERMINOS.replacen(de, a, 1)).dice("", mensaje);
     }
+}
+
+/// Los ejemplos se compilan: los de los términos valen, y los de los artículos dan su error.
+#[test]
+fn los_ejemplos_del_cuaderno_pasan_por_rustc() {
+    let Some(entorno) = con_rustc() else { return };
+    let ejemplo = |codigo: &str| format!("codigo = \"E0384\"\nejemplo = \"{codigo}\"");
+    let con = |termino: &str, articulo: &str| {
+        let fichas = ERRORES_RUSTC.replace("codigo = \"E0384\"", &ejemplo(articulo));
+        let terminos = TERMINOS.replace("{ let dentro = 1; }", termino);
+        let mini = Mini::completo()
+            .con(GLOSARIO, &terminos)
+            .con(ERRORES, &fichas);
+        let validado = mini.validado();
+        let mut problemas = Problemas::default();
+        let catalogos = &validado.contenido.catalogos;
+        let cuantos = cuaderno::verificar(catalogos, &entorno, 2, &mut problemas);
+        assert_eq!(cuantos, 3);
+        let mensajes = problemas.lista.into_iter().map(|p| p.mensaje);
+        mensajes.collect::<Vec<_>>()
+    };
+    let bien = con("let n = 1;", "let n = 1; n = 2;");
+    assert!(bien.is_empty(), "{bien:?}");
+    let mal = con("let n: i32 = true;", "let mut n = 1; n = 2;");
+    assert!(
+        mal[0].contains("no compila: mismatched types (E0308)"),
+        "{mal:?}"
+    );
+    assert!(mal[1].contains("tenía que dar solo E0384"), "{mal:?}");
 }
 
 const TERMINOS: &str = r#"#:schema esquema/glosario.schema.json
@@ -2381,12 +2498,19 @@ metafora = "la herramienta"
 definicion = "Un trozo de programa con nombre, que se puede usar muchas veces."
 libro = "3.3"
 distrito = "03-calle-de-prueba"
+ejemplo = """
+# let vueltas = 4;
+fn doble(n: i32) -> i32 { n * 2 }
+let total = doble(vueltas);"""
+no_dice = "Una herramienta se gasta; una función, no."
+guion = "G03-mover"
 
 [[termino]]
 id = "ambito"
 termino = "ámbito"
 definicion = "Desde dónde se puede usar una variable."
 distrito = "03-calle-de-prueba"
+ejemplo = "{ let dentro = 1; }"
 "#;
 
 const PLAN_DEL_JEFE: &str = r#"+++

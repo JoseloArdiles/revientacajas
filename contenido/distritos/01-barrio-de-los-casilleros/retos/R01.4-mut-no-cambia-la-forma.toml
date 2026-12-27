@@ -19,6 +19,16 @@ Con `mut` puedes cambiar **el valor**, pero no **el [[tipo]]**. `espacios` naci�
 `espacios.len()` es un número: el molde no coincide, artículo E0308. Con otro `let` sí se puede: `let espacios =
 espacios.len();` crea un casillero nuevo, y uno nuevo puede ser de otro tipo.
 """
+explicacion_facil = """
+Con `mut` puedes cambiar **el valor** de una variable, pero no **su [[tipo]]**.
+El tipo es la clase de valor: un número, un texto...
+
+`espacios` empieza con un texto. `espacios.len()` es un número.
+Los tipos no coinciden. Es el artículo E0308.
+
+Con otro `let` sí funciona: `let espacios = espacios.len();`.
+Crea una variable nueva, y la nueva puede ser de otro tipo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clase de cosa se guarda en la línea 2? ¿Y qué clase de cosa da la cuenta de la 3?" },
     { herramienta = "rayos_x", texto = "Una línea lleva comillas y la otra cuenta letras. Compara lo que hay a la derecha de cada `=`.", lineas = [2, 3] },

@@ -1,5 +1,9 @@
 //! Jugar un reto en la terminal (`cargo xtask reto jugar`), con la vista y la corrección del núcleo: lo
 //! mismo que en el juego, sin abrirlo. Sirve para probar un reto mientras se escribe.
+//!
+//! **Rust que se ve aquí:** [`Mesa`] no sabe si habla con una terminal. Pide cualquier cosa que se
+//! pueda leer y cualquiera en la que se pueda escribir, con `dyn`, y por eso las pruebas le dan un
+//! texto (paradas 12 y 14).
 
 use std::io::{self, BufRead, Write};
 
@@ -156,7 +160,12 @@ pub fn responder(vista: &VistaReto, mesa: &mut Mesa) -> io::Result<Option<Respue
                 Respuesta::Opcion { indice }
             }
         }
-        VistaCuerpo::PredecirSalida { modo, salidas, .. } => match modo {
+        VistaCuerpo::PredecirSalida {
+            modo,
+            salidas,
+            mensajes,
+            ..
+        } => match modo {
             ModoRespuesta::Elegir => {
                 let salidas: Vec<String> = salidas.iter().map(decir_salida).collect();
                 let indice = puesto(mesa.elegir("Tu combinación:", &salidas)?);
@@ -165,7 +174,15 @@ pub fn responder(vista: &VistaReto, mesa: &mut Mesa) -> io::Result<Option<Respue
             ModoRespuesta::Escribir => {
                 let texto = mesa.parrafo("¿Qué aparece en la pantalla?")?;
                 let panico = mesa.si_o_no("¿Y se detiene con un error? (s/n)")?;
-                Respuesta::Texto { texto, panico }
+                let mensaje = match panico {
+                    true => Some(puesto(mesa.elegir("¿Con qué mensaje?", mensajes)?)),
+                    false => None,
+                };
+                Respuesta::Texto {
+                    texto,
+                    panico,
+                    mensaje,
+                }
             }
         },
         VistaCuerpo::Compila {
@@ -186,8 +203,15 @@ pub fn responder(vista: &VistaReto, mesa: &mut Mesa) -> io::Result<Option<Respue
                 Respuesta::NoCompila { motivo, linea }
             }
         }
-        VistaCuerpo::Hueco { fichas, huecos, .. } => Respuesta::Huecos {
-            valores: mesa.rellenar(huecos.len(), fichas)?,
+        VistaCuerpo::Hueco {
+            modo,
+            fichas,
+            huecos,
+        } => Respuesta::Huecos {
+            valores: match modo {
+                ModoRespuesta::Elegir => mesa.rellenar(huecos.len(), fichas)?,
+                ModoRespuesta::Escribir => mesa.rellenar(huecos.len(), &[])?,
+            },
         },
         VistaCuerpo::CompletarMatch { paleta, brazos, .. } => Respuesta::Brazos {
             patrones: mesa.rellenar(brazos.len(), paleta)?,
@@ -389,10 +413,25 @@ fn decir_respuesta(cuerpo: &VistaCuerpo, respuesta: &Respuesta) -> String {
             let todas: Vec<String> = pares.map(|(p, i)| de(&p.opciones, *i)).collect();
             todas.join("\n")
         }
-        (_, Respuesta::Texto { texto, panico }) => decir_salida(&nucleo::contenido::Salida {
-            texto: texto.clone(),
-            panico: *panico,
-        }),
+        (
+            cuerpo,
+            Respuesta::Texto {
+                texto,
+                panico,
+                mensaje,
+            },
+        ) => {
+            let salida = decir_salida(&nucleo::contenido::Salida {
+                texto: texto.clone(),
+                panico: *panico,
+            });
+            match (cuerpo, mensaje) {
+                (VistaCuerpo::PredecirSalida { mensajes, .. }, Some(cual)) => {
+                    format!("{salida}\n{}", de(mensajes, *cual))
+                }
+                _ => salida,
+            }
+        }
         (_, Respuesta::Orden { lineas }) => {
             let orden: Vec<String> = lineas.iter().map(|l| (l + 1).to_string()).collect();
             orden.join(" ")

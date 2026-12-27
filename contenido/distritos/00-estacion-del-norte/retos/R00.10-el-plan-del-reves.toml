@@ -19,6 +19,12 @@ El ordenador no sabe que para abrir una caja hay que haber llegado antes. Sigue 
 orden en que están escritas**, de arriba abajo, aunque el plan no tenga sentido. Poner el orden es trabajo
 tuyo.
 """
+explicacion_facil = """
+El ordenador sigue las instrucciones **en el orden en que están escritas**.
+Va de arriba abajo.
+No sabe que primero hay que llegar al banco y después abrir la caja.
+Poner las líneas en orden es trabajo tuyo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide el orden: el sentido común o el sitio que ocupa cada línea?" },
     { herramienta = "rayos_x", texto = "Pon el dedo en la línea 2 y baja de una en una, sin saltarte ninguna.", lineas = [2, 3, 4] },

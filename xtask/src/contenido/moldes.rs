@@ -126,6 +126,7 @@ feedback = "..."
             "Escribe exactamente lo que aparece en la pantalla:",
             r#"[predecir_salida]
 modo = "escribir"                # o "elegir" en N1, con [[predecir_salida.candidatas]]
+# Si entra en pánico: 2 o 3 [[predecir_salida.mensajes]] equivocados, con texto, malentendido y feedback.
 
 [[predecir_salida.conocidas]]
 salida = "..."

@@ -106,6 +106,11 @@ pub struct RetoFuente {
     /// La pregunta, en Markdown en línea, de hasta 280 caracteres. Termina en `?` o en `:`.
     #[schemars(length(min = 1, max = 280))]
     pub enunciado: String,
+    /// La misma pregunta para «Lectura fácil»: frases de 20 palabras como mucho, una idea en cada una, y todo el
+    /// `código` de la normal. Solo si la normal no lo cumple ya.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 280))]
+    pub enunciado_facil: Option<String>,
     /// El programa completo (`src/main.rs`) entre `'''`. Marcadores `@@id@@` solo en los tipos
     /// que los usan.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -123,6 +128,10 @@ pub struct RetoFuente {
     /// El porqué, en Markdown, de hasta 900 caracteres. Se enseña siempre, con acierto o fallo.
     #[schemars(length(min = 1, max = 900))]
     pub explicacion: String,
+    /// El mismo porqué para «Lectura fácil», con las reglas de `enunciado_facil`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 900))]
+    pub explicacion_facil: Option<String>,
     /// Segundos que se calcula que tarda. Lo usan las estadísticas.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tiempo_estimado: Option<u32>,
@@ -698,6 +707,10 @@ pub struct PredecirSalida {
     /// `true` cuando importan los espacios (formato con `{:>5}`).
     #[serde(default)]
     pub mostrar_espacios: bool,
+    /// En `escribir`, si el programa entra en pánico: 2 o 3 mensajes equivocados. Quien marca que se detiene
+    /// elige con cuál, entre estos y el de `verificacion.panico`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mensajes: Vec<MensajeEquivocado>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -705,6 +718,17 @@ pub struct PredecirSalida {
 pub enum ModoSalida {
     Escribir,
     Elegir,
+}
+
+/// Un mensaje de pánico que tienta, y no es el del programa.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct MensajeEquivocado {
+    /// Tal como saldría en la terminal, sin el «panicked at».
+    pub texto: String,
+    #[schemars(regex(pattern = PATRON_SLUG))]
+    pub malentendido: String,
+    pub feedback: String,
 }
 
 /// Una salida equivocada conocida.

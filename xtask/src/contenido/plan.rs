@@ -84,6 +84,7 @@ pub struct PlanLeido {
     pub pantallas: Vec<PantallaLeida>,
 }
 
+/// Desde un `:::pantalla` hasta el siguiente.
 #[derive(Debug, Clone)]
 pub struct PantallaLeida {
     pub linea: usize,
@@ -91,6 +92,7 @@ pub struct PantallaLeida {
     pub bloques: Vec<BloqueLeido>,
 }
 
+/// Una pieza de una pantalla: un diálogo, un programa, una pregunta...
 #[derive(Debug, Clone)]
 pub struct BloqueLeido {
     /// La línea del archivo en la que empieza.
@@ -124,6 +126,11 @@ impl PlanLeido {
         });
         let del_final = self.cabecera.sin_chuleta.iter();
         sueltas.chain(del_final.map(|id| ("sin_chuleta".to_string(), id.as_str())))
+    }
+
+    /// Cuántas de sus pantallas tienen textos de «Lectura fácil».
+    pub fn faciles(&self) -> usize {
+        self.pantallas.iter().filter(|p| lleva_facil(p)).count()
     }
 
     /// Las pistas del giro que esconde, con la línea de cada una.
@@ -238,6 +245,7 @@ impl<'a> Lector<'a> {
         let resto = resto.trim();
         // Las que llevan texto dentro, hasta `:::`.
         let con_texto: Option<fn(String) -> BloquePlan> = match nombre {
+            "facil" => Some(|texto| BloquePlan::Facil { texto }),
             "regla" => Some(|texto| BloquePlan::Regla { texto }),
             "escribano" => Some(|texto| BloquePlan::Escribano { texto }),
             "simplificado" => Some(|texto| BloquePlan::Simplificado { texto }),
@@ -301,7 +309,7 @@ impl<'a> Lector<'a> {
                 return self.error(
                     linea,
                     format!(
-                        "no hay ninguna directiva «{otra}»: son pantalla, dialogo, visual, pregunta, regla, escribano, simplificado, cuaderno, detalle, libro y ferro"
+                        "no hay ninguna directiva «{otra}»: son pantalla, facil, dialogo, visual, pregunta, regla, escribano, simplificado, cuaderno, detalle, libro y ferro"
                     ),
                 );
             }
@@ -433,6 +441,7 @@ pub fn textos_visibles(plan: &PlanLeido) -> Vec<(String, &str)> {
 fn texto_de(bloque: &BloquePlan) -> Option<&str> {
     match bloque {
         BloquePlan::Texto { texto }
+        | BloquePlan::Facil { texto }
         | BloquePlan::Dialogo { texto, .. }
         | BloquePlan::Regla { texto }
         | BloquePlan::Escribano { texto }
@@ -443,6 +452,7 @@ fn texto_de(bloque: &BloquePlan) -> Option<&str> {
     }
 }
 
+/// Todo lo que se comprueba sin `rustc`: la forma de cada plan y lo que cita.
 pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
     for distrito in &contenido.distritos {
         if let Some(plan) = &distrito.plan {
@@ -479,13 +489,20 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
         if pantalla.bloques.is_empty() {
             problemas.error(ruta, &donde, "esta pantalla está vacía");
         }
-        let suyas: usize = pantalla
-            .bloques
-            .iter()
-            .filter_map(|b| texto_de(&b.bloque))
-            .map(palabras)
-            .sum();
-        total += suyas;
+        // Con «Lectura fácil» se leen unos textos y sin ella, otros. Caben los dos.
+        let sin = |quitados: fn(&BloquePlan) -> bool| -> usize {
+            let bloques = pantalla.bloques.iter().map(|b| &b.bloque);
+            let textos = bloques.filter(|b| !quitados(b)).filter_map(texto_de);
+            textos.map(palabras).sum()
+        };
+        let del_normal = sin(|b| matches!(b, BloquePlan::Facil { .. }));
+        let del_facil = sin(|b| matches!(b, BloquePlan::Texto { .. }));
+        total += del_normal;
+        validar_facil(pantalla, ruta, problemas);
+        let suyas = match lleva_facil(pantalla) {
+            true => del_normal.max(del_facil),
+            false => del_normal,
+        };
         if suyas > PALABRAS_POR_PANTALLA {
             let mensaje = format!(
                 "«{}» tiene {suyas} palabras (máximo {PALABRAS_POR_PANTALLA}): pártela en dos",
@@ -558,6 +575,35 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
     }
     for (campo, texto) in textos_visibles(plan) {
         textos::revisar_terminos(texto, &plan.texto, terminos, ruta, &campo, problemas);
+    }
+}
+
+fn lleva_facil(pantalla: &PantallaLeida) -> bool {
+    let mut bloques = pantalla.bloques.iter();
+    bloques.any(|b| matches!(b.bloque, BloquePlan::Facil { .. }))
+}
+
+/// Los `:::facil` de una pantalla, que salen con «Lectura fácil» en lugar de sus párrafos.
+fn validar_facil(pantalla: &PantallaLeida, ruta: &str, problemas: &mut Problemas) {
+    let parrafos: Vec<&str> = pantalla
+        .bloques
+        .iter()
+        .filter_map(|b| match &b.bloque {
+            BloquePlan::Texto { texto } => Some(texto.as_str()),
+            _ => None,
+        })
+        .collect();
+    let normal = parrafos.join("\n\n");
+    for b in &pantalla.bloques {
+        let BloquePlan::Facil { texto } = &b.bloque else {
+            continue;
+        };
+        let donde = en_la_linea(b.linea);
+        if parrafos.is_empty() {
+            let mensaje = "sobra: `:::facil` sustituye a los párrafos, y esta pantalla no tiene";
+            problemas.error(ruta, &donde, mensaje);
+        }
+        textos::facil(texto, &normal, ruta, &donde, problemas);
     }
 }
 

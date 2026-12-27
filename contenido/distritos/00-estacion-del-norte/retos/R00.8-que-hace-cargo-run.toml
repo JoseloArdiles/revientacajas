@@ -17,6 +17,15 @@ explicacion = """
 revisa y lo traduce a un programa que el ordenador entiende. Después lo **ejecuta**. Si en la revisión
 aparece un problema, no hay programa, y no se ejecuta nada.
 """
+explicacion_facil = """
+La orden `cargo run` hace 2 cosas seguidas:
+
+1. **Compila**. El Escribano revisa el código y lo traduce a un programa.
+2. **Ejecuta**. El ordenador sigue las instrucciones de ese programa.
+
+Si la revisión encuentra un error, no hay programa.
+Entonces no se ejecuta nada.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Entiende el ordenador directamente el texto que escribes, o hace falta alguien en medio?" },
     { herramienta = "rayos_x", texto = "Fíjate en el orden: ¿el Escribano revisa antes o después de que el programa se mueva?" },

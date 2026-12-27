@@ -1,7 +1,8 @@
 //! El glosario (plan 6.6.5): los términos que abren las etiquetas de equipaje.
 //!
 //! En los textos del juego se citan como `[[mover]]`, o `[[mover|entregar la llave]]` si en esa frase
-//! hace falta decirlo de otra manera. Aquí se comprueba el catálogo y que lo que se cita está.
+//! hace falta decirlo de otra manera. Aquí se comprueba el catálogo y que lo que se cita está. Lo que solo se lee
+//! en el Cuaderno (el ejemplo, lo que la metáfora no dice y la lámina) viaja aparte: ver [`super::cuaderno`].
 
 use std::collections::BTreeSet;
 use std::sync::LazyLock;
@@ -19,7 +20,7 @@ use super::fuente::*;
 use super::leer::{Contenido, Distrito};
 use super::textos::{self, TerminoProhibido};
 use super::validar::{coincide, textos_visibles};
-use super::{escena, laminas, plan};
+use super::{cuaderno, escena, laminas, plan};
 
 /// Los términos del glosario, en `contenido/glosario.toml`. Plan maestro 6.6.5.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
@@ -58,6 +59,18 @@ pub struct TerminoFuente {
     /// El distrito donde aparece por primera vez: `05-el-puerto`.
     #[schemars(regex(pattern = PATRON_DISTRITO))]
     pub distrito: String,
+    /// Para el Cuaderno: de 1 a 4 líneas de código que compilan. Las que empiezan por `# ` no se enseñan.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[schemars(length(min = 1))]
+    pub ejemplo: String,
+    /// «Lo que la metáfora no dice», hasta 160 caracteres. Hace falta si hay `metafora`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 160))]
+    pub no_dice: Option<String>,
+    /// La lámina que lo dibuja: `G05-mover-string`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_GUION))]
+    pub guion: Option<String>,
 }
 
 /// Comprueba el catálogo por dentro.
@@ -104,6 +117,20 @@ pub fn validar(
                 ),
             );
         }
+        cuaderno::validar_ejemplo(&t.ejemplo, (ruta, texto), terminos, &campo, problemas);
+        match &t.no_dice {
+            Some(no_dice) => {
+                let campo = format!("{campo}.no_dice");
+                textos::en_linea(no_dice, 160, ruta, &campo, problemas);
+                textos::revisar_terminos(no_dice, texto, terminos, ruta, &campo, problemas);
+            }
+            None if t.metafora.is_some() => {
+                let mensaje =
+                    "falta `no_dice`: toda metáfora se queda corta en algo, y hay que decirlo";
+                problemas.error(ruta, &campo, mensaje);
+            }
+            None => {}
+        }
         if parada_de(&t.distrito).is_none() || !coincide(PATRON_DISTRITO, &t.distrito) {
             problemas.error(
                 ruta,
@@ -148,6 +175,12 @@ pub fn validar_referencias(contenido: &Contenido, problemas: &mut Problemas) {
                 format!("[[termino]] {}", t.id),
                 format!("la sección {seccion} del Libro no está en libro.toml"),
             );
+        }
+        if let Some(guion) = &t.guion
+            && contenido.guion(guion).is_none()
+        {
+            let campo = format!("[[termino]] {}.guion", t.id);
+            problemas.error(&glosario.ruta, campo, format!("el guion {guion} no existe"));
         }
     }
     for c in &catalogos.conceptos.fuente.concepto {

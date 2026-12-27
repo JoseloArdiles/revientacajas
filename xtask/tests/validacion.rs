@@ -352,3 +352,108 @@ feedback = "Se detiene en la línea 4."
         "{lista:#?}"
     );
 }
+
+/// «Lectura fácil»: lo mismo que se pide a los textos normales, y lo suyo.
+#[test]
+fn los_textos_faciles() {
+    let con = |enunciado: &str, explicacion: &str| {
+        let texto = BASE
+            .replace(
+                "¿Compila este programa?\"\n",
+                &format!("¿Compila con `copia`?\"\nenunciado_facil = \"{enunciado}\"\n"),
+            )
+            .replace(
+                "entrega la llave.\"\n",
+                &format!("entrega la llave.\"\nexplicacion_facil = \"{explicacion}\"\n"),
+            );
+        mensajes(&texto)
+    };
+    let bien = "La línea 3 mueve la llave a `copia`. `plano` se queda sin ella.";
+    let lista = con("Fíjate en `copia`. ¿Compila este programa?", bien);
+    assert!(lista.is_empty(), "{lista:#?}");
+
+    let largo = "Esto ".repeat(21);
+    for (enunciado, explicacion, dice) in [
+        (
+            "¿Compila `copia`? Sí o no.",
+            bien,
+            "enunciado_facil: tiene que terminar en",
+        ),
+        (
+            "¿Compila este programa?",
+            bien,
+            "enunciado_facil: falta `copia`",
+        ),
+        (
+            "¿Y `copia`? Si no compila, ¿por qué?",
+            bien,
+            "enunciado_facil: solo habla de uno",
+        ),
+        (
+            "¿Compila con `copia`?",
+            bien,
+            "enunciado_facil: es igual que el normal",
+        ),
+        (
+            "¿Compila `copia`?",
+            largo.as_str(),
+            "explicacion_facil: la frase «Esto Esto",
+        ),
+        (
+            "¿Compila `copia`?",
+            "Lee el informe.",
+            "explicacion_facil: «informe»",
+        ),
+    ] {
+        let lista = con(enunciado, explicacion);
+        assert!(contiene(&lista, dice), "«{dice}» en {lista:#?}");
+    }
+}
+
+/// Quien marca que el programa se detiene elige con qué mensaje, entre el real y los equivocados.
+#[test]
+fn si_entra_en_panico_van_los_mensajes_equivocados() {
+    let mensaje = |texto: &str| {
+        format!(
+            r#"
+[[predecir_salida.mensajes]]
+texto = "{texto}"
+malentendido = "sigue-tras-el-error"
+feedback = "Ese es de otro sitio."
+"#
+        )
+    };
+    let predecir = |mensajes: &[&str]| {
+        let principio = BASE.split("[verificacion]").next().unwrap();
+        let mensajes: String = mensajes.iter().map(|m| mensaje(m)).collect();
+        format!(
+            r#"{principio}
+[verificacion]
+resultado = "panico"
+salida = "3"
+panico = {{ linea = 4, mensaje = "¡uy!" }}
+
+[predecir_salida]
+modo = "escribir"
+{mensajes}"#
+        )
+        .replace("tipo = \"compila\"", "tipo = \"predecir_salida\"")
+        .replace("¿Compila este programa?", "¿Qué imprime?")
+    };
+    let lista = mensajes(&predecir(&["¡ay!", "¡eh!"]));
+    assert!(lista.is_empty(), "{lista:#?}");
+    let lista = mensajes(&predecir(&[]));
+    assert!(
+        contiene(&lista, "van 2 o 3 mensajes equivocados"),
+        "{lista:#?}"
+    );
+    let lista = mensajes(&predecir(&["¡uy!", "¡ay!", "¡ay!"]));
+    assert!(contiene(&lista, "es el mensaje real"), "{lista:#?}");
+    assert!(contiene(&lista, "está repetido"), "{lista:#?}");
+    // Si no se detiene, no hay nada que preguntar.
+    let tranquilo = predecir(&["¡ay!", "¡eh!"])
+        .replace("resultado = \"panico\"", "resultado = \"compila\"")
+        .replace("panico = { linea = 4, mensaje = \"¡uy!\" }\n", "");
+    let lista = mensajes(&tranquilo);
+    assert!(contiene(&lista, "sobran"), "{lista:#?}");
+}

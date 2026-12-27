@@ -8,6 +8,10 @@
 //! Lo que dijo `rustc` sale de las instantáneas de `--verificar`. Si falta la de un reto o ya no
 //! coincide con lo que declara, se usa lo declarado y se avisa: se puede ir probando un reto en la web
 //! antes de verificarlo.
+//!
+//! **Rust que se ve aquí:** `conocida` es genérica, porque una respuesta puede ser un texto, el
+//! número de una línea o varios textos en orden (parada 12). `aceptada` parte de ella con
+//! `..conocida(…)` y solo cambia un campo (parada 7).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -89,6 +93,7 @@ pub fn compilar(
         },
         etiquetas: f.etiquetas.clone(),
         enunciado: f.enunciado.trim().to_string(),
+        enunciado_facil: f.enunciado_facil.as_ref().map(|t| t.trim().to_string()),
         codigo,
         // En un reto de escribir, los archivos llevan la solución: esos van con el taller.
         archivos: f
@@ -131,6 +136,7 @@ pub fn compilar(
             .map(|r| conocida(r.texto.clone(), r.correcta, &None, &r.malentendido))
             .collect(),
         explicacion: f.explicacion.trim().to_string(),
+        explicacion_facil: f.explicacion_facil.as_ref().map(|t| t.trim().to_string()),
         libro: f.libro.clone(),
         guion: f.guion.clone(),
         cuerpo,
@@ -164,6 +170,7 @@ pub fn compilar(
     })
 }
 
+/// El mismo nivel, en el tipo del núcleo, que no conoce el TOML.
 pub fn nivel(nivel: Nivel) -> nc::Nivel {
     match nivel {
         Nivel::N1 => nc::Nivel::N1,
@@ -276,6 +283,11 @@ fn compilar_cuerpo(
                 })
                 .collect(),
             mostrar_espacios: t.mostrar_espacios,
+            mensajes: t
+                .mensajes
+                .iter()
+                .map(|m| incorrecta(m.texto.clone(), &m.malentendido, &m.feedback, None))
+                .collect(),
         });
     }
     if let Some(t) = &f.compila {

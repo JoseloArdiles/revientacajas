@@ -6,11 +6,19 @@ nivel = "N3"
 conceptos = ["C01.8", "C01.1", "C01.2"]
 estado = "borrador"
 enunciado = "Cambia el 40 por una constante `CASILLEROS`, de tipo `u32`. Tiene que seguir imprimiendo `Quedan 28`:"
+enunciado_facil = "Crea una constante `CASILLEROS`, de tipo `u32`. Ponla en lugar del 40. El programa tiene que seguir imprimiendo `Quedan 28`:"
 libro = "3.1"
 explicacion = """
 El 40 es una regla del barrio, no un dato de esta noche: por eso va en una [[constante]], arriba y con su tipo.
 `abiertos` y `quedan` son de esta función y siguen siendo variables. Con nombre, la resta se lee sola: los casilleros
 menos los abiertos.
+"""
+explicacion_facil = """
+El 40 es un número fijo del barrio. No cambia nunca.
+Por eso va en una [[constante]], arriba y con su tipo.
+
+`abiertos` y `quedan` son datos de esta noche. Siguen siendo variables.
+Con nombres, la resta se entiende mejor: los casilleros menos los abiertos.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué número es una regla fija y cuál es de esta noche?" },

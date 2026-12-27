@@ -1,5 +1,8 @@
 //! Las órdenes de quien escribe retos (plan 6.8.9): `reto`, `plantilla`, `guion`, `fichas` y `cobertura`.
 //! El trabajo lo hace `xtask::contenido::{autoria, moldes, jugar}`; aquí se leen los argumentos.
+//!
+//! **Rust que se ve aquí:** un `match` también mira listas. `["reto", "nuevo", opciones @ ..]` pide
+//! dos palabras exactas y se queda con todas las que vengan detrás (paradas 6 y 8).
 
 use std::io::{self, Write};
 use std::path::Path;
@@ -15,10 +18,12 @@ use xtask::contenido::leer::{Contenido, RetoLeido};
 use xtask::contenido::{Problemas, autoria, compilar, moldes, verificar};
 
 use crate::orden_contenido::leer_y_validar;
+use crate::reto_vista;
 
-pub const USO: &str = "Uso: cargo xtask reto nuevo --tipo TIPO --distrito 05-el-puerto [--concepto C05.4] [--id R05.60]
+pub const USO: &str = "Uso: cargo xtask reto nuevo --tipo TIPO --distrito 05-el-puerto [--concepto C05.4] [--id R05.90]
      cargo xtask reto probar R05.18
      cargo xtask reto jugar R05.18
+     cargo xtask reto vista R05.18
      cargo xtask plantilla ver PL05.1
      cargo xtask guion tabla G05-mover-string
      cargo xtask fichas faltan
@@ -30,6 +35,13 @@ pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
         ["reto", "nuevo", opciones @ ..] => nuevo(opciones, repo),
         ["reto", "probar", id] => probar(id, repo),
         ["reto", "jugar", id] => jugar(id, repo),
+        ["reto", "vista", id] => {
+            let (contenido, mut problemas) = leer(repo)?;
+            let leido = buscar(&contenido, id)?;
+            let vista = reto_vista::de(&contenido, leido, &mut problemas, repo)?;
+            print!("{vista}");
+            Ok(())
+        }
         ["plantilla", "ver", id] => {
             let (contenido, _) = leer(repo)?;
             let variantes = autoria::variantes_de(&contenido, id)

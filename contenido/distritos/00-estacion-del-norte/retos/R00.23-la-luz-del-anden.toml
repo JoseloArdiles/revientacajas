@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C00.6"]
 estado = "borrador"
 enunciado = "La línea 3 es una nota para quien venga después. Márcala para que el Escribano se la salte:"
+enunciado_facil = "La línea 3 es una nota para personas. Ponle delante la marca de las notas. Así el Escribano se la salta:"
 codigo = '''
 fn main() {
     println!("Último tren: 2:15");
@@ -16,6 +17,13 @@ libro = "3.4"
 explicacion = """
 Un [[comentario]] empieza por dos barras seguidas, `//`, y llega hasta el final de la línea. Con otra marca, el Escribano
 no sabe que es una nota: intenta leerla como si fuera código, y el programa no compila.
+"""
+explicacion_facil = """
+Un [[comentario]] empieza por dos barras seguidas: `//`.
+Llega hasta el final de la línea.
+
+Con otra marca, el Escribano (el compilador) cree que la nota es código.
+Intenta leerla y el programa no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo le dices al Escribano que una línea no es para él?" },

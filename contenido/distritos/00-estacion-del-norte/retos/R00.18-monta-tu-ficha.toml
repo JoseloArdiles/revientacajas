@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.1", "C00.4", "C00.5"]
 estado = "borrador"
 enunciado = "La ficha se ha desmontado. Las dos notas ya están en su sitio: coloca las demás líneas. Sobran dos:"
+enunciado_facil = "Las líneas de la ficha están desordenadas. Las 2 notas ya están en su sitio. Coloca las demás líneas. Sobran 2:"
 codigo = '''
 fn main() {
     // Cartel de entrada a la banda
@@ -19,6 +20,13 @@ libro = "1.2"
 explicacion = """
 La puerta `fn main() {` va la primera, y su `}`, la última. En medio, los tres `println!` en el orden en que
 tienen que salir en la pantalla. Las notas no cambian nada: podrían estar en cualquier otro sitio.
+"""
+explicacion_facil = """
+La primera línea es `fn main() {`. Es la puerta: ahí empieza el programa.
+La última línea es `}`. Cierra la puerta.
+En medio van los 3 `println!`, en el orden en que salen en la pantalla.
+
+Las notas no cambian nada. Podrían estar en otro sitio.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un programa se lee de arriba abajo: el orden de las líneas es el orden de la pantalla." },

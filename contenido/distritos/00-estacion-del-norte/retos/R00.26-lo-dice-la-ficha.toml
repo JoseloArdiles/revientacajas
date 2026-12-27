@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.9", "C00.5"]
 estado = "borrador"
 enunciado = "El Escribano no conoce la orden de la línea 2, y su ficha propone otra. Corrígela para que imprima `Aquí no para nadie`:"
+enunciado_facil = "El Escribano no conoce la orden de la línea 2. Su ficha propone otra. Corrige la línea para que imprima `Aquí no para nadie`:"
 codigo = '''
 fn main() {
     @@orden:prinln@@!("Aquí no para nadie");
@@ -16,6 +17,16 @@ explicacion = """
 A la orden le falta una letra. La primera línea de la ficha dice qué pasa: no encuentra `prinln!`. La flecha `-->` dice
 dónde. Y el `help:` enseña cómo quedaría, con un `+` debajo de la letra que hay que añadir. No hace falta entender la
 ficha entera: con esas tres cosas basta casi siempre.
+"""
+explicacion_facil = """
+A la orden le falta una letra.
+La ficha te da 3 datos:
+
+- La primera línea dice qué pasa: no encuentra `prinln!`.
+- La flecha `-->` dice dónde está el problema.
+- La línea `help:` enseña el arreglo. El signo `+` señala la letra que falta.
+
+Casi siempre basta con esos 3 datos.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué parte de la ficha dice cómo arreglarlo, y no solo qué ha fallado?" },

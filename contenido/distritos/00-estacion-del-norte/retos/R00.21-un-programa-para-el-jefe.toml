@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C00.3", "C00.2"]
 estado = "borrador"
 enunciado = "Quieres que el Jefe ejecute este programa en su ordenador, que es como el tuyo pero no tiene Rust. ¿Qué tienes que llevarle?"
+enunciado_facil = "El Jefe quiere ejecutar este programa en su ordenador. Su ordenador es como el tuyo, pero no tiene Rust. ¿Qué tienes que llevarle?"
 codigo = '''
 fn main() {
     println!("Quedamos a las once");
@@ -15,6 +16,13 @@ libro = "1.2"
 explicacion = """
 Rust hace falta para **compilar**. El programa que sale de ahí ya está traducido, y funciona solo: no necesita ni el
 código ni al Escribano. Por eso puedes dárselo a alguien que no haya oído hablar nunca de Rust.
+"""
+explicacion_facil = """
+Rust hace falta para **compilar**.
+Al compilar sale un programa ya traducido.
+Ese programa funciona solo.
+No necesita el código, y tampoco al Escribano (el compilador).
+Por eso el Jefe puede ejecutarlo sin tener Rust.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Para qué sirve Rust: para traducir el código o para que el programa funcione después?" },

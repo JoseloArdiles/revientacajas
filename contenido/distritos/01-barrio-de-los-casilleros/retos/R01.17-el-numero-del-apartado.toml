@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.6"]
 estado = "borrador"
 enunciado = "El número del apartado se calcula en tres pasos, siempre con el mismo nombre. ¿Qué imprime?"
+enunciado_facil = "El número del apartado se calcula en 3 pasos. Los 3 usan el mismo nombre. ¿Qué imprime el programa?"
 codigo = '''
 fn main() {
     let apartado = 4;
@@ -19,6 +20,14 @@ explicacion = """
 Cada `let` crea un casillero nuevo que tapa al anterior, y para llenarlo se usa el que se veía hasta entonces: 4,
 40 y 42. Son tres casilleros, ninguno lleva `mut` y ninguno ha cambiado. Es una forma limpia de llegar a un
 resultado por pasos sin inventar tres nombres.
+"""
+explicacion_facil = """
+Cada `let` crea una variable nueva que tapa a la anterior.
+Para calcular su valor se usa la anterior: 4, después 40 y después 42.
+Son 3 variables con el mismo nombre.
+Ninguna lleva `mut`, porque ninguna cambia.
+
+Así haces una cuenta por pasos sin inventar 3 nombres.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos casilleros se crean? Cuenta los `let`." },

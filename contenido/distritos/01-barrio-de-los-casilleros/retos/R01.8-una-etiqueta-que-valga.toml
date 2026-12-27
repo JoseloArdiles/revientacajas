@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.1"]
 estado = "borrador"
 enunciado = "Quieres añadir un casillero con la suma de los dos. ¿Qué etiqueta admite Rust?"
+enunciado_facil = "Un casillero es una variable, y su etiqueta es el nombre. Quieres otro casillero con la suma de los 2. ¿Qué etiqueta admite Rust?"
 codigo = '''
 fn main() {
     let botin = 10;
@@ -18,6 +19,15 @@ explicacion = """
 El nombre de una [[variable]] es **una sola palabra**: letras, cifras y `_`, sin empezar por una cifra. La
 costumbre en Rust es escribirlo en minúsculas y unir las partes con `_`: `botin_total`. A esa forma se la
 llama *snake case*.
+"""
+explicacion_facil = """
+El nombre de una [[variable]] es **una sola palabra**.
+Puede llevar letras, cifras y `_`.
+No puede empezar por una cifra.
+
+En Rust, la costumbre es escribirlo en minúsculas.
+Las partes se unen con `_`: `botin_total`.
+En inglés, esa forma se llama snake case.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El Escribano lee símbolo a símbolo. ¿Dónde pensaría que acaba cada nombre?" },

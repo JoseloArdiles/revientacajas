@@ -12,6 +12,7 @@ use taller::escribano::{self, Articulo, Articulos, Escribano, Regla, SINTAXIS};
 
 use super::Problemas;
 use super::catalogos::Leido;
+use super::cuaderno;
 use super::fuente::*;
 use super::leer::Contenido;
 use super::textos::{self, TerminoProhibido};
@@ -63,6 +64,11 @@ pub struct ErrorFuente {
     /// De 1 a 3 maneras de arreglarlo, de más a menos recomendable.
     #[schemars(length(min = 1, max = 3))]
     pub arreglos: Vec<Arreglo>,
+    /// Para el Cuaderno: pocas líneas a las que `rustc` les pone este error y ningún otro. Las que empiezan por `# `
+    /// no se enseñan.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1))]
+    pub ejemplo: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
@@ -224,6 +230,10 @@ pub fn validar(
         }
         for visible in visibles {
             textos::revisar_terminos(visible, &errores.texto, terminos, ruta, &campo, problemas);
+        }
+        if let Some(ejemplo) = &e.ejemplo {
+            let donde = (ruta.as_str(), errores.texto.as_str());
+            cuaderno::validar_ejemplo(ejemplo, donde, terminos, &campo, problemas);
         }
     }
     let articulos = errores.fuente.articulos();

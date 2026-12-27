@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C00.6"]
 estado = "borrador"
 enunciado = "Este es el programa que escribe el cartel del andén. Tiene una línea que solo leen las personas:"
+enunciado_facil = "Este programa imprime el cartel del andén. Una de sus líneas es solo para personas:"
 codigo = '''
 fn main() {
     println!("Turno de noche");
@@ -17,6 +18,12 @@ libro = "3.4"
 explicacion = """
 Las dos barras `//` empiezan un [[comentario]], que llega hasta el final de la línea. El Escribano se lo
 salta entero: sirve para dejar una nota a quien lea el código después, aunque seas tú.
+"""
+explicacion_facil = """
+Las barras `//` empiezan un [[comentario]].
+El comentario llega hasta el final de la línea.
+Es una nota para las personas que leen el código. También para ti.
+El Escribano (el compilador) se la salta entera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué señal se le dice al Escribano «esto no es para ti»?" },

@@ -19,6 +19,14 @@ En Rust las variables **no cambian salvo que lo pidas** con `mut`. Así, si algo
 `intentos` nació lacrado y la línea 3 quiere escribir dentro: artículo E0384. El `help:` propone justo el
 arreglo, `let mut intentos = 3;`, y marca con `+++` lo que hay que añadir.
 """
+explicacion_facil = """
+En Rust, una variable **no cambia si no lo pides** con `mut`.
+`intentos` es un casillero lacrado: una variable sin `mut`.
+La línea 3 intenta cambiar su valor. Es el artículo E0384.
+
+La línea `help:` propone el arreglo: `let mut intentos = 3;`.
+Los signos `+++` marcan lo que hay que añadir.
+"""
 guion = "G01-el-casillero-lacrado"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Puede cambiar cualquier variable, o hay que haberlo pedido al crearla?" },

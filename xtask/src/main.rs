@@ -4,8 +4,8 @@
 //!   a WebAssembly, genera su envoltura JavaScript y sus tipos TypeScript en
 //!   `app/src/lib/nucleo/generado/`, enseña cuánto pesan y escribe lo demás que la interfaz necesita para
 //!   compilarse y probarse: el JSON del contenido y el código de «Ver cómo está hecho».
-//! - `cargo xtask web [--perfil publicacion|desarrollo] [--con-datos-de-uso]`: la web entera, en una sola
-//!   orden: WASM, contenido, interfaz y presupuesto (plan 6.3.3). Ver `orden_web`.
+//! - `cargo xtask web [--perfil publicacion|desarrollo] [--con-datos-de-uso] [--escritorio]`: la web entera, en
+//!   una sola orden: WASM, contenido, interfaz y presupuesto (plan 6.3.3). Ver `orden_web`.
 //! - `cargo xtask medir`: compila los WASM de publicación (el núcleo, también con la superficie
 //!   completa) y compara su peso comprimido con su presupuesto. También escribe el JSON.
 //! - `cargo xtask contenido [--verificar] [--regenerar] [--publicacion]`: valida `contenido/` y lo
@@ -13,7 +13,7 @@
 //!   `--publicacion`, deja fuera lo que está a medias (plan 7.8.1). Lo que no ha cambiado sale de una
 //!   caché, salvo con `--regenerar`. Ver `xtask::contenido`.
 //! - `cargo xtask contenido diferencias`: qué ha cambiado en las instantáneas que esperan revisión.
-//! - `cargo xtask reto nuevo|probar|jugar`, `plantilla ver`, `guion tabla`, `fichas faltan` y
+//! - `cargo xtask reto nuevo|probar|jugar|vista`, `plantilla ver`, `guion tabla`, `fichas faltan` y
 //!   `cobertura`: para escribir retos (plan 6.8.9). Ver `orden_autoria`.
 //! - `cargo xtask datos informe|exportar|retencion|purgar` y `diario analizar`: qué dicen los datos de uso
 //!   y tus sesiones de prueba (plan 6.11.6 y 7.6.8). Ver `orden_datos`.
@@ -32,6 +32,10 @@
 //! - `cargo xtask version [X.Y.Z]`: dice la versión del juego o la cambia en todas partes (plan 7.8.4).
 //! - `cargo xtask fuentes`: comprueba que las fuentes `woff2` de `app/static/fuentes/` caben en su
 //!   presupuesto (plan 6.12.1, spike S11). Ver `orden_fuentes`.
+//!
+//! **Rust que se ve aquí:** `main` es un `match` sobre la primera palabra (parada 8). Cada orden
+//! devuelve un `Result`, y solo aquí se decide qué hacer con un error: decirlo y terminar con un
+//! código que no es 0 (parada 11).
 
 use std::collections::BTreeSet;
 use std::env;
@@ -53,6 +57,7 @@ mod orden_fuentes;
 mod orden_sonidos;
 mod orden_tokens;
 mod orden_web;
+mod reto_vista;
 mod tipos_taller;
 
 fn main() -> ExitCode {

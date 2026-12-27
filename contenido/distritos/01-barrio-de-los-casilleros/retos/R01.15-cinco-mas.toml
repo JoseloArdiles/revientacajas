@@ -18,6 +18,12 @@ explicacion = """
 `botin += 5;` suma 5 a lo que hay y guarda el resultado en el mismo casillero. Es la forma corta de `botin =
 botin + 5;`. El signo de la cuenta va siempre **delante** del `=`.
 """
+explicacion_facil = """
+`botin += 5;` suma 5 a lo que hay en `botin`.
+El resultado se guarda en la misma variable.
+Es la forma corta de `botin = botin + 5;`.
+El signo de la cuenta va siempre **delante** del `=`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hacen falta dos cosas en un solo símbolo: hacer la cuenta y guardar el resultado." },
     { herramienta = "rayos_x", texto = "En la línea 2 hay un 10 y al final tiene que haber un 15. ¿Qué ficha tiene en cuenta ese 10?", lineas = [2, 3] },

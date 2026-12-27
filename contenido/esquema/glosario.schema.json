@@ -17,6 +17,16 @@
           "pattern": "^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$",
           "type": "string"
         },
+        "ejemplo": {
+          "description": "Para el Cuaderno: de 1 a 4 líneas de código que compilan. Las que empiezan por `# ` no se enseñan.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "guion": {
+          "description": "La lámina que lo dibuja: `G05-mover-string`.",
+          "pattern": "^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
         "id": {
           "description": "Lo que se escribe entre `[[` y `]]`: minúsculas y guiones, sin tildes.",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -30,6 +40,12 @@
         "metafora": {
           "description": "Lo que es en Ferrán, hasta 40 caracteres: «entregar la llave».",
           "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+        },
+        "no_dice": {
+          "description": "«Lo que la metáfora no dice», hasta 160 caracteres. Hace falta si hay `metafora`.",
+          "maxLength": 160,
           "minLength": 1,
           "type": "string"
         },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.6", "C01.5", "C01.3"]
 estado = "borrador"
 enunciado = "Tres `let dial`, un `+=` y una fotocopia. Sigue el programa línea a línea. ¿Qué imprime?"
+enunciado_facil = "Hay 3 `let dial`, un `+=` y una copia. Sigue el programa línea a línea. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let dial = 2;
@@ -21,6 +22,16 @@ explicacion = """
 Con `let` nace un casillero; sin él, cambia el que está a la vista. La línea 3 crea uno con tapa, 6, y la 4 lo deja en
 7. La 5 fotocopia ese 7. La 6 crea otro `dial` delante, con 7 - 5. La copia no depende de ningún `dial`: se queda como
 estaba.
+"""
+explicacion_facil = """
+Con `let` nace una variable nueva. Sin `let`, cambia la que ya está.
+
+- La línea 3 crea otra variable `dial`, con `mut`. Vale 6.
+- La línea 4 la cambia: 6 más 1 son 7.
+- La línea 5 guarda ese 7 en `copia`.
+- La línea 6 crea otra variable `dial`: 7 menos 5 son 2.
+
+`copia` no cambia. Sigue valiendo 7.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada línea, pregúntate: ¿hay `let`? Con él nace otro casillero; sin él, cambia el que está a la vista." },

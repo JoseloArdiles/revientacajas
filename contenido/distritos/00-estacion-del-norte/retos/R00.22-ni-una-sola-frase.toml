@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C00.3", "C00.5", "C00.2"]
 estado = "borrador"
 enunciado = "Tecleas `cargo run` y no sale ninguna de las tres frases, ni siquiera la primera. Solo una línea está mal escrita:"
+enunciado_facil = "Tecleas `cargo run` y no sale ninguna de las 3 frases. Solo una línea está mal escrita:"
 codigo = '''
 fn main() {
     println!("Paso el control");
@@ -17,6 +18,14 @@ libro = "1.2"
 explicacion = """
 A la línea 4 le falta el `!`. El Escribano revisa el código **entero** antes de que nada se mueva, y con un solo error no
 hay programa. Las líneas 2 y 3 están bien, pero no llegan a ejecutarse: no hay nada que ejecutar.
+"""
+explicacion_facil = """
+A la línea 4 le falta el signo `!`.
+El Escribano (el compilador) revisa el código **entero** antes de ejecutar nada.
+Con un solo error no hay programa.
+
+Las líneas 2 y 3 están bien escritas.
+Tampoco se ejecutan, porque no hay programa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El Escribano revisa línea a línea mientras el programa funciona, o lo revisa todo antes?" },

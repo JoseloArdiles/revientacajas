@@ -12,6 +12,14 @@ La flecha `-->` dice el sitio exacto: línea 2, columna 30, justo al final de la
 `help:` propone poner ahí un `;`. La línea 3 también sale marcada, pero es donde el Escribano **se dio
 cuenta**, no donde falta el `;`.
 """
+explicacion_facil = """
+La flecha `-->` dice dónde está el problema: línea 2, columna 30.
+Es el final de la primera instrucción.
+La línea `help:` propone poner ahí un `;`.
+
+La ficha marca también la línea 3.
+Ahí **se dio cuenta** el Escribano, pero el `;` falta en la línea 2.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una ficha dice siempre tres cosas: qué ha pasado, dónde y qué se puede hacer." },
     { herramienta = "rayos_x", texto = "Busca la flecha `-->` y la palabra `help:`. El `^` señala el sitio exacto." },

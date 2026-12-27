@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.4", "C01.5"]
 estado = "borrador"
 enunciado = "El Escribano no deja compilar. Pon la tapa solo donde haga falta:"
+enunciado_facil = "El programa no compila. La tapa es el permiso para cambiar una variable. Pon la tapa solo donde haga falta:"
 codigo = '''
 fn main() {
     @@total:let@@ total = 30;
@@ -19,6 +20,14 @@ explicacion = """
 La línea 4 cambia `total`, así que es quien necesita la tapa: `let mut total`. `parte` se crea, se lee y se
 imprime, pero nadie la cambia. Si también le pones `mut`, compila, y el Escribano te deja una nota: esa tapa
 sobra. Quien lea el código buscaría un cambio que no existe.
+"""
+explicacion_facil = """
+La línea 4 cambia `total`. Por eso `total` necesita la tapa: `let mut total`.
+`parte` no cambia: se crea, se lee y se imprime.
+
+Si también le pones `mut` a `parte`, el programa compila.
+Pero el Escribano te deja una nota: esa tapa sobra.
+Quien lea el código buscaría un cambio que no existe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Usar una variable en una cuenta ¿la cambia? ¿Cuál de las dos recibe un valor nuevo?" },

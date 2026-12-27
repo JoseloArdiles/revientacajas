@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.8"]
 estado = "borrador"
 enunciado = "Dos alarmas y nos vamos: es una regla fija. Escribe lo que le falta a la constante para que compile:"
+enunciado_facil = "Con 2 alarmas, la banda se va. Esa regla no cambia nunca. Escribe lo que le falta a la constante para que compile:"
 codigo = '''
 const ALARMAS_MAXIMAS@@tipo@@ = 2;
 
@@ -18,6 +19,17 @@ explicacion = """
 Una [[constante]] lleva **siempre** su [[tipo]] escrito, detrás del nombre y de dos puntos. Con `let` Rust lo
 deduce; con `const` lo tienes que decir tú. Se escribe en mayúsculas, puede ir fuera de las funciones y la conoce
 todo el programa.
+"""
+explicacion_facil = """
+Una [[constante]] es un valor que no cambia nunca.
+**Siempre** lleva escrito su [[tipo]]: la clase de valor que guarda.
+El tipo va detrás del nombre y de dos puntos.
+
+Con `let`, Rust puede deducir el tipo.
+Con `const`, lo tienes que escribir tú.
+
+El nombre de una constante va en mayúsculas.
+Puede ir fuera de las funciones, y todo el programa la conoce.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que escribir siempre en una constante y casi nunca en una variable?" },

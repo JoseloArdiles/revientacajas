@@ -19,6 +19,14 @@ explicacion = """
 La línea 3 es un comentario: el Escribano se la salta, aunque dentro ponga `panic!`. La 5 no lo es. El programa llega a
 ella ya en marcha, después de imprimir dos frases, y se detiene ahí: es un [[panico|pánico]], un error **al ejecutar**.
 """
+explicacion_facil = """
+La línea 3 es un comentario. El Escribano se la salta, aunque dentro ponga `panic!`.
+La línea 5 no es un comentario.
+
+El programa ya está en marcha cuando llega a la línea 5.
+Antes ha impreso 2 frases.
+Ahí se detiene. Es un [[panico|pánico]]: un error **al ejecutar**.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué orden detiene un programa que ya está en marcha?" },
     { herramienta = "rayos_x", texto = "La orden que buscas aparece dos veces. Mira cómo empieza cada línea: una de las dos no se ejecuta.", lineas = [3, 5] },

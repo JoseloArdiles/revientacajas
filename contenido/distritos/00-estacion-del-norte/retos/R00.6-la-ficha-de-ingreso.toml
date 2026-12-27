@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.5", "C00.6", "C00.1"]
 estado = "borrador"
 enunciado = "El Jefe te da tu ficha de ingreso. Escribe exactamente lo que sale en la pantalla:"
+enunciado_facil = "Este programa imprime tu ficha de la banda. Escribe exactamente lo que sale en la pantalla:"
 codigo = '''
 fn main() {
     // Cartel de entrada a la banda
@@ -19,6 +20,13 @@ libro = "1.2"
 explicacion = """
 Son tres líneas, una por cada `println!` que no tiene `//` delante. Las líneas 2 y 5 son notas para personas:
 ni el cartel ni la edad salen en la pantalla.
+"""
+explicacion_facil = """
+Salen 3 líneas.
+Hay una por cada `println!` que no tiene `//` delante.
+
+Las líneas 2 y 5 son comentarios: notas para personas.
+Lo que dicen esas notas no sale en la pantalla.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Recuerda qué hace el ordenador con lo que va detrás de `//`." },

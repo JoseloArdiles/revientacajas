@@ -12,6 +12,10 @@
 //!
 //! Todos los mensajes dicen el archivo, el campo y qué arreglar, en español: son el primer
 //! profesor de quien escribe retos (6.8.2).
+//!
+//! **Rust que se ve aquí:** [`Problemas::error`] acepta `impl Into<String>`, así que vale igual un
+//! `&str` que un `String`; y [`Problema`] implementa `Display` para poder escribirse con `{}`
+//! (parada 12).
 
 pub mod autoria;
 pub mod cache;
@@ -20,6 +24,7 @@ pub mod codigo;
 pub mod coleccion;
 pub mod compilar;
 pub mod correccion;
+pub mod cuaderno;
 pub mod diferencias;
 pub mod directivas;
 pub mod distrito;
@@ -93,10 +98,12 @@ pub struct Problemas {
 }
 
 impl Problemas {
+    /// Algo que hay que arreglar para poder seguir.
     pub fn error(&mut self, archivo: &str, donde: impl Into<String>, mensaje: impl Into<String>) {
         self.apuntar(Gravedad::Error, archivo, donde.into(), mensaje.into());
     }
 
+    /// Algo que conviene mirar, pero que no para nada.
     pub fn aviso(&mut self, archivo: &str, donde: impl Into<String>, mensaje: impl Into<String>) {
         self.apuntar(Gravedad::Aviso, archivo, donde.into(), mensaje.into());
     }

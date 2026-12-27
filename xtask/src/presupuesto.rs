@@ -6,6 +6,9 @@
 //!
 //! De paso comprueba que los datos de uso están solo donde tienen que estar: en una compilación normal no
 //! puede quedar ni la dirección a la que se envían (plan 6.11.6).
+//!
+//! **Rust que se ve aquí:** `estado` es un `match` con guarda: lo que cabe por poco se dice de otra
+//! manera (parada 8).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -40,6 +43,7 @@ pub struct Fuentes {
     pub presupuesto: u64,
 }
 
+/// Un grupo por cada momento en el que se descargan fuentes.
 pub const FUENTES: [Fuentes; 2] = [
     Fuentes {
         nombre: "Archivo y Besley",
@@ -72,6 +76,7 @@ impl Medida {
         }
     }
 
+    /// Lo que pesa justo el máximo también cabe.
     pub fn cabe(&self) -> bool {
         self.pesa <= self.maximo
     }
@@ -303,6 +308,11 @@ fn codigo(
             web.brotli(web.que_empiezan("contenido/coleccion."))?,
             24 * KB,
         ),
+        Medida::nueva(
+            "Contenido: el Cuaderno",
+            web.brotli(web.que_empiezan("contenido/cuaderno."))?,
+            24 * KB,
+        ),
     ]);
     let mut mayor = ("", 0);
     for distrito in web.que_empiezan("contenido/distritos/") {
@@ -467,7 +477,10 @@ fn arte_y_audio(web: &Web, revision: &mut Revision) -> Result<(), String> {
     for archivo in web.que_empiezan("audio/").filter(|a| a.ends_with(".webm")) {
         let nombre = ultimo(archivo);
         let ambito = nombre.split('_').next().unwrap_or_default();
-        let clase = if es_parada(ambito) {
+        let clase = if nombre.starts_with("banco_musica-camara.") {
+            // Es otra pieza entera, y solo se descarga al llegar a la cámara: no se suma con la de las fases.
+            ("Música de la cámara".to_string(), 340 * KB, u64::MAX)
+        } else if es_parada(ambito) {
             (format!("Audio de {ambito}"), 340 * KB, 1229 * KB)
         } else if nombre.starts_with("comun_musica-") {
             // La de la portada no es de ninguna parada, pero es una pieza tan larga como las demás.
@@ -772,6 +785,20 @@ mod pruebas {
             fallos[1].starts_with("Efectos de sonido: el mayor (comun_efectos-caja)"),
             "{fallos:?}"
         );
+    }
+
+    #[test]
+    fn la_musica_de_la_camara_no_se_suma_con_la_del_banco() {
+        let web = DeMentira::nueva();
+        for pieza in ["ambiente", "musica", "musica-base", "musica-melodia"] {
+            web.archivo(&format!("audio/banco_{pieza}.0c55e9f1.webm"), 300 * 1024);
+        }
+        web.archivo("audio/banco_musica-camara.0c55e9f1.webm", 339 * 1024);
+        assert_eq!(web.fallos(), Vec::<String>::new());
+        web.archivo("audio/banco_sueltos.0c55e9f1.webm", 30 * 1024);
+        let fallos = web.fallos();
+        assert_eq!(fallos.len(), 1, "{fallos:?}");
+        assert!(fallos[0].starts_with("Audio de banco"), "{fallos:?}");
     }
 
     #[test]

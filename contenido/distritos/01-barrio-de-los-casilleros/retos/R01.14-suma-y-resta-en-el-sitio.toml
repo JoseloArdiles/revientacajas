@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.5"]
 estado = "borrador"
 enunciado = "El encargado apunta dos movimientos en la misma variable. ¿Qué imprime?"
+enunciado_facil = "El encargado hace 2 cuentas con la misma variable. ¿Qué imprime el programa?"
 codigo = '''
 fn main() {
     let mut botin = 20;
@@ -18,6 +19,13 @@ libro = "3.1"
 explicacion = """
 `botin += 5` es la forma corta de `botin = botin + 5`: suma sobre lo que ya había. Con `-=` pasa lo mismo, pero
 restando. Primero son 25 y después 15. Los dos necesitan que la variable sea `mut`, porque la cambian.
+"""
+explicacion_facil = """
+`botin += 5` es la forma corta de `botin = botin + 5`.
+Suma 5 a lo que ya había: 20 más 5 son 25.
+`botin -= 10` hace lo mismo, pero resta: 25 menos 10 son 15.
+
+Las 2 líneas cambian la variable. Por eso la variable lleva `mut`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`+=` ¿pone un valor nuevo o parte del que ya había?" },

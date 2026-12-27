@@ -17,6 +17,16 @@ No compila: falta el `!`. `println!`, con su exclamación, es una [[macro]]; sin
 llamada `println` y no la encuentra (artículo E0423). Lee la última parte de la ficha: el `help:` propone
 justo el arreglo, y el `+` señala lo que hay que añadir.
 """
+explicacion_facil = """
+No compila, porque falta el signo `!`.
+`println!`, con su `!`, es una [[macro]]: una orden de Rust.
+Sin el `!`, Rust busca una función llamada `println`.
+Esa función no existe. Es el artículo E0423.
+
+Lee el final de la ficha del Escribano.
+La línea `help:` propone el arreglo.
+El signo `+` señala lo que hay que añadir.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El ordenador sigue lo escrito al pie de la letra. ¿Está aquí cada símbolo en su sitio?" },
     { herramienta = "rayos_x", texto = "Compara la línea 2 con la de cualquier programa que hayas visto, símbolo a símbolo.", lineas = [2] },

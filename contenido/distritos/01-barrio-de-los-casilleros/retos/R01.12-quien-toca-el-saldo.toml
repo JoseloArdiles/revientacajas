@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C01.3", "C01.4"]
 estado = "borrador"
 enunciado = "Tres líneas nombran `saldo` después de crearlo, pero solo una lo cambia:"
+enunciado_facil = "Las líneas 3, 4 y 5 nombran `saldo`. Solo una lo cambia:"
 codigo = '''
 fn main() {
     let mut saldo = 50;
@@ -19,6 +20,13 @@ explicacion = """
 Una variable cambia cuando está **a la izquierda** del `=`. En la línea 3, `saldo` está a la derecha: se lee su
 valor y se fotocopia. En la 5 solo se imprime. La única que guarda algo nuevo en `saldo` es la 4, que lo deja
 en 30.
+"""
+explicacion_facil = """
+Una variable cambia cuando está **a la izquierda** del signo `=`.
+
+- En la línea 3, `saldo` está a la derecha. Solo se lee su valor.
+- En la línea 4 está a la izquierda. Recibe un valor nuevo: 30.
+- En la línea 5 solo se imprime.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde tiene que estar el nombre para que se guarde algo en él: a un lado o al otro del `=`?" },

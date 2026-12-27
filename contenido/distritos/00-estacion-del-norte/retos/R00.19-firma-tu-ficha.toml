@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.4", "C00.5"]
 estado = "borrador"
 enunciado = "Ahora, de memoria: teclea la puerta del programa y la línea que imprime `*** REVIENTACAJAS ***`:"
+enunciado_facil = "Faltan 2 líneas. Escríbelas de memoria. La primera es la puerta del programa. La otra imprime `*** REVIENTACAJAS ***`:"
 codigo = '''
 @@puerta@@
     // Cartel de entrada a la banda
@@ -19,6 +20,12 @@ libro = "1.2"
 explicacion = """
 Acabas de escribir tus dos primeras líneas de Rust. `fn main() {` abre la puerta del programa, y la `}` del
 final la cierra. `println!` va con su `!`, el texto entre comillas y un `;` al terminar.
+"""
+explicacion_facil = """
+Ya has escrito tus 2 primeras líneas de Rust.
+`fn main() {` abre la puerta: ahí empieza el programa.
+La llave `}` del final la cierra.
+`println!` lleva su `!`, el texto entre comillas y un `;` al terminar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La puerta se escribe igual en todos los programas: mira cualquiera de los de hoy." },

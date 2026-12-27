@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C00.4"]
 estado = "borrador"
 enunciado = "Alguien de la banda cambió el nombre de la función para que sonara mejor. ¿Compila?"
+enunciado_facil = "Alguien de la banda ha cambiado el nombre de la función. ¿Compila el programa?"
 codigo = '''
 fn principal() {
     println!("Empieza el golpe");
@@ -16,6 +17,15 @@ explicacion = """
 Todo programa necesita una función llamada exactamente `main`: es la puerta por la que entra el ordenador.
 Los nombres de **tus** funciones pueden estar en español, pero ese no se traduce. Sin `main`, el Escribano
 no sabe por dónde empieza el programa: artículo E0601.
+"""
+explicacion_facil = """
+Todo programa necesita una función llamada `main`.
+`main` es la puerta del programa: el ordenador empieza por ahí.
+Este programa no tiene `main`.
+El Escribano (el compilador) no sabe por dónde empieza. Es el artículo E0601.
+
+**Tus** funciones pueden llevar nombres en español.
+El nombre `main` no se traduce.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe el ordenador por dónde tiene que empezar?" },

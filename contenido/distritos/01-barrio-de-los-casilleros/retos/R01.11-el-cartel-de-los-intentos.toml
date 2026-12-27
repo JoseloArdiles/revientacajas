@@ -17,6 +17,12 @@ explicacion = """
 `println!` recibe un texto entre comillas. Dentro, cada `{nombre}` se cambia por el valor de esa variable. Así
 el cartel sirve siempre: si mañana `intentos` vale 5, dirá 5 sin tocar la línea 3.
 """
+explicacion_facil = """
+`println!` recibe un texto entre comillas.
+Dentro del texto, `{intentos}` se cambia por el valor de la variable.
+Si `intentos` vale 3, el cartel dice 3. Si vale 5, dice 5.
+Así no hay que tocar la línea 3 cuando cambia el número.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hacen falta dos cosas: un texto y un sitio para el valor. ¿Qué ficha tiene las dos?" },
     { herramienta = "rayos_x", texto = "En la línea 2 está el valor. En la 3, busca la ficha que lo pide por su nombre.", lineas = [2, 3] },

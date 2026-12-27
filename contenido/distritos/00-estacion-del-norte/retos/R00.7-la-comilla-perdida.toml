@@ -17,6 +17,13 @@ Un texto empieza con una comilla `"` y termina con otra. Aquí falta la segunda,
 todo lo que viene después, `);` incluido, sigue siendo texto. Llega al final del programa sin encontrar
 dónde acaba, y ahí se para: artículo E0765.
 """
+explicacion_facil = """
+Un texto empieza con una comilla `"` y termina con otra.
+Aquí falta la segunda comilla.
+El Escribano (el compilador) cree que el texto sigue.
+Para él, `);` también es parte del texto.
+Llega al final del programa sin encontrar la comilla. Es el artículo E0765.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe el ordenador dónde empieza un texto y dónde acaba?" },
     { herramienta = "rayos_x", texto = "En la línea 2, cuenta las comillas. ¿Van de dos en dos?", lineas = [2] },

@@ -21,6 +21,14 @@ explicacion = """
 Las llaves de las líneas 3 y 6 forman un **bloque**. Todo lo que se crea dentro desaparece al cerrarlo: después de la
 línea 6, `clave` ya no existe. `pasos` se creó fuera, así que dura hasta la `}` de `main`.
 """
+explicacion_facil = """
+Las llaves de las líneas 3 y 6 forman un **bloque**.
+Lo que se crea dentro de un bloque desaparece cuando el bloque se cierra.
+Por eso `clave` ya no existe después de la línea 6.
+
+`pasos` se creó fuera del bloque.
+Dura hasta la `}` de `main`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dentro de qué llaves nace esta variable?" },
     { herramienta = "rayos_x", texto = "El programa tiene dos `{` y dos `}`. Busca la pareja de la línea 3.", lineas = [3] },

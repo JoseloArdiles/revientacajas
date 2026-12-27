@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.3", "C01.4", "C01.6"]
 estado = "borrador"
 enunciado = "El encargado hace tres cuentas seguidas. ¿Cuánto valen `dinero` y `precio` después de cada línea?"
+enunciado_facil = "El encargado hace 3 cuentas seguidas. ¿Cuánto valen `dinero` y `precio` después de cada línea?"
 codigo = '''
 fn main() {
     let mut dinero = 60;
@@ -21,6 +22,15 @@ explicacion = """
 Cada línea hace una sola cosa. La 4 cambia el casillero `dinero`, que tiene tapa: 60 - 40 son 20. La 5 y la 6
 llevan `let`, así que crean casilleros **nuevos** con la misma etiqueta: 20 * 3 son 60 y 40 + 5 son 45. En cada
 cuenta se usa el valor que hay en ese momento, no el del principio.
+"""
+explicacion_facil = """
+Cada línea hace una sola cosa:
+
+- La línea 4 cambia la variable `dinero`, que lleva `mut`. 60 menos 40 son 20.
+- La línea 5 lleva `let`. Crea otra variable `dinero`. 20 por 3 son 60.
+- La línea 6 lleva `let`. Crea otra variable `precio`. 40 más 5 son 45.
+
+Cada cuenta usa el valor que hay en ese momento, no el del principio.
 """
 guion = "G01-el-cuaderno-de-cuentas"
 pistas = [

@@ -18,6 +18,15 @@ explicacion = """
 Todo lo que va detrás de `//` es un [[comentario]]: una nota para personas que el Escribano se salta.
 `println!` muestra el texto que hay **entre** las comillas, sin las comillas.
 """
+explicacion_facil = """
+Lo que va detrás de `//` es un [[comentario]].
+Un comentario es una nota para personas.
+El Escribano es el compilador, y se salta los comentarios.
+Por eso la línea 3 no imprime nada.
+
+`println!` imprime el texto que va **entre** las comillas.
+Las comillas no salen en la pantalla.
+"""
 
 [[pistas]]
 herramienta = "estetoscopio"

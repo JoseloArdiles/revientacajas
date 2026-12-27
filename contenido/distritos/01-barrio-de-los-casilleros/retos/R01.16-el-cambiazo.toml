@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.3", "C01.4"]
 estado = "borrador"
 enunciado = "Alguien ha querido cambiar el oro por la plata con dos líneas. ¿Qué imprime?"
+enunciado_facil = "Alguien quiere intercambiar los valores de `oro` y `plata`. Lo intenta con las líneas 5 y 6. ¿Qué imprime el programa?"
 codigo = '''
 fn main() {
     let mut oro = 1;
@@ -21,6 +22,13 @@ explicacion = """
 La línea 5 guarda un 2 en `oro`, y el 1 que había **se pierde**. Cuando llega la 6, `oro` ya vale 2, así que
 `plata` recibe otro 2. Para cambiar dos valores de sitio hay que apartar uno antes:
 `let aparte = oro;`.
+"""
+explicacion_facil = """
+La línea 5 guarda un 2 en `oro`. El 1 que había **se pierde**.
+La línea 6 lee `oro`, que ya vale 2.
+Por eso `plata` recibe otro 2.
+
+Para intercambiar 2 valores, primero hay que guardar uno aparte: `let aparte = oro;`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pasa con el valor que había en un casillero cuando guardas otro encima?" },

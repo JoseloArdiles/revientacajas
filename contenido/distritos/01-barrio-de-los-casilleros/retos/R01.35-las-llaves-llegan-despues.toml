@@ -18,6 +18,14 @@ explicacion = """
 La variable ya existe: solo hay que darle su valor con `=`, sin repetir el `let`. Tampoco hace falta `mut`, porque es el
 primer valor que recibe, y eso no es un cambio. Sin esa línea, el Escribano no dejaría leerla: artículo E0381.
 """
+explicacion_facil = """
+La variable ya existe. Solo falta darle un valor con `=`.
+No hay que repetir el `let`.
+Tampoco hace falta `mut`: el primer valor no es un cambio.
+
+Sin esa línea, la variable está vacía y no se puede leer.
+Es el artículo E0381.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le falta a esa variable, si ya tiene nombre y tipo?" },
     { herramienta = "rayos_x", texto = "La línea 4 lee la variable. En la 3 tiene que recibir ya el número del cartel.", lineas = [2, 4] },

@@ -2569,6 +2569,12 @@
       "minLength": 1,
       "type": "string"
     },
+    "enunciado_facil": {
+      "description": "La misma pregunta para «Lectura fácil»: frases de 20 palabras como mucho, una idea en cada una, y todo el\n`código` de la normal. Solo si la normal no lo cumple ya.",
+      "maxLength": 280,
+      "minLength": 1,
+      "type": "string"
+    },
     "escribano": {
       "$ref": "#/definitions/NotasDelEscribano",
       "description": "Lo que dice el Escribano de este programa, si la traducción general se queda corta."
@@ -2596,6 +2602,12 @@
     },
     "explicacion": {
       "description": "El porqué, en Markdown, de hasta 900 caracteres. Se enseña siempre, con acierto o fallo.",
+      "maxLength": 900,
+      "minLength": 1,
+      "type": "string"
+    },
+    "explicacion_facil": {
+      "description": "El mismo porqué para «Lectura fácil», con las reglas de `enunciado_facil`.",
       "maxLength": 900,
       "minLength": 1,
       "type": "string"

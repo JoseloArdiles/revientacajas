@@ -5,6 +5,10 @@
 //! `{ codigo, linea }`, el conjunto exacto de avisos, la salida tras normalizar (6.7.2), el pánico y
 //! que la salida no cambie entre ejecuciones. Y, según el tipo, las respuestas precalculadas:
 //! aceptadas que de verdad funcionan, incorrectas que de verdad fallan, órdenes, paleta, filas...
+//!
+//! **Rust que se ve aquí:** `en_paralelo` reparte el trabajo entre varios hilos. Todos usan el
+//! mismo *closure* a la vez, así que tiene que ser `Fn`: uno que cambie algo suyo no vale
+//! (parada 15).
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
@@ -17,6 +21,7 @@ use taller::{EstadoTaller, FinPrograma};
 use super::Problemas;
 use super::cache::Cache;
 use super::codigo;
+use super::cuaderno;
 use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
 use super::ensayos::Ensayo;
 use super::fuente::*;
@@ -152,6 +157,8 @@ pub struct Resumen {
     pub del_taller: DelTaller,
     /// Los planes del Jefe y los programas que enseñan.
     pub planes: plan::Verificados,
+    /// Los ejemplos del Cuaderno.
+    pub ejemplos: usize,
     pub segundos: f64,
     pub instantaneas_nuevas_o_cambiadas: Vec<String>,
     pub rustc: String,
@@ -312,6 +319,9 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
     resumen.laminas =
         laminas::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
     resumen.planes = plan::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
+    let catalogos = &contenido.catalogos;
+    resumen.ejemplos =
+        cuaderno::verificar(catalogos, entorno, opciones.hilos, &mut resumen.problemas);
     // Lo que juzga el taller: escribir código y los encargos.
     resumen.del_taller =
         verificar_taller::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
@@ -745,8 +755,14 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 .chain(fila.desaconsejados.iter().map(|d| d.tipo.as_str()))
                 .collect();
             for tipo in &t.opciones {
+                // Lo que lleva cosas dentro (`Vec<i32>`, `(i32, char)`) no se puede enseñar con `{}`.
+                let formato = if tipo.contains(['<', '(', '[']) {
+                    ":?"
+                } else {
+                    ""
+                };
                 let programa = format!(
-                    "fn main() {{\n    let {}: {tipo} = {};\n    println!(\"{{{}}}\");\n}}\n",
+                    "fn main() {{\n    let {}: {tipo} = {};\n    println!(\"{{{}{formato}}}\");\n}}\n",
                     fila.variable, fila.valor, fila.variable
                 );
                 let espera = if clasificados.contains(tipo.as_str()) {
@@ -767,8 +783,6 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
     lista
 }
 
-/// Ordenar líneas (6.7.4 y 6.8.4): los órdenes libres tienen que funcionar; las trampas y los
-/// intercambios de líneas vecinas no declarados, fallar.
 /// Todas las maneras de poner una ficha en cada hueco (como mucho, 216).
 fn combinaciones_de_fichas(t: &Hueco) -> Vec<BTreeMap<String, String>> {
     let mut lista = vec![BTreeMap::new()];
@@ -787,6 +801,8 @@ fn combinaciones_de_fichas(t: &Hueco) -> Vec<BTreeMap<String, String>> {
     lista
 }
 
+/// Ordenar líneas (6.7.4 y 6.8.4): los órdenes libres tienen que funcionar; las trampas y los
+/// intercambios de líneas vecinas no declarados, fallar.
 fn trabajos_ordenar(
     t: &Ordenar,
     codigo: &str,

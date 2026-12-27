@@ -19,6 +19,14 @@ explicacion = """
 `turno` tiene que valer 1 y después 2: es **la misma cosa que cambia**, y eso se dice con `let mut`. La línea 4 se
 queda como está. Las demás propuestas o no tocan el lacre, o hacen que el programa imprima otra cosa.
 """
+explicacion_facil = """
+`turno` vale 1 y después vale 2.
+Es **la misma variable, que cambia**. Eso se pide con `let mut`.
+La línea 4 se queda como está.
+
+Con algunas propuestas, la variable sigue sin poder cambiar.
+Con las demás, el programa imprime otra cosa.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea se queja y qué línea hay que cambiar? No siempre son la misma." },
     { herramienta = "rayos_x", texto = "Después del cambio, sigue el valor de `turno` hasta cada `println!`.", lineas = [3, 5] },

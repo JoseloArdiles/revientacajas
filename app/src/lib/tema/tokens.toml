@@ -204,6 +204,28 @@ tokens = [
 ]
 
 [[variante]]
+nombre = "daltonismo-azul-amarillo"
+selector = ":root[data-daltonismo='azul-amarillo']"
+nota = "Colores para daltonismo azul y amarillo (K64): con tritanopía, el verde y el azul se separan por lo claros que son, y el rojo y el amarillo, también"
+tokens = [
+  { nombre = "exito", dia = "#06452A", noche = "#CFFCE1" },
+  { nombre = "error", dia = "#C2122B", noche = "#FF9190" },
+  { nombre = "aviso", dia = "#533300", noche = "#D6CF52" },
+  { nombre = "info", dia = "#0F50DC", noche = "#52B6FA" },
+]
+
+[[variante]]
+nombre = "laminas-con-daltonismo"
+selector = ":root:is([data-daltonismo='rojo-verde'], [data-daltonismo='azul-amarillo']) :is(.lamina, .minijuego .tablero)"
+nota = "Con colores para daltonismo, dentro de una lámina solo tienen color los estados de la memoria (K88): lo demás se distingue por su forma"
+tokens = [
+  { nombre = "exito", valor = "var(--texto)" },
+  { nombre = "error", valor = "var(--texto)" },
+  { nombre = "aviso", valor = "var(--texto)" },
+  { nombre = "info", valor = "var(--texto)" },
+]
+
+[[variante]]
 nombre = "contraste-alto"
 selector = ":root[data-contraste='alto']"
 nota = "Contraste alto (canon d.13): sin superficies intermedias, bordes del color del texto y relieve plano de 2 px"
@@ -637,6 +659,103 @@ fondo = "exito-fondo"
 tipo = "texto"
 variante = "daltonismo-rojo-verde"
 
+# --- Daltonismo azul y amarillo ---------------------------------------------------------------------
+[[contraste]]
+texto = "exito"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "exito-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "error-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "aviso-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "info-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
 # --- Contraste alto ---------------------------------------------------------------------------------
 [[contraste]]
 texto = "texto"
@@ -685,3 +804,94 @@ texto = "exito"
 fondo = "esmalte"
 tipo = "texto"
 variante = "contraste-alto"
+
+# =================================================================================================
+# Distancias que se comprueban (CIEDE2000; plan 5.3.5, 5.3.6 y 6.5.8). Con «entre» se mide cada
+# color con todos los demás de la lista; con «de» y «a», uno con cada uno de los otros. `vision` dice
+# con qué ojos: "normal" y las tres simuladas con las matrices de Machado y colaboradores (2009).
+#
+# Por debajo de 10 dos colores se confunden si no están juntos; de 18 en adelante se distinguen sin
+# buscar la diferencia. Aun así, ningún estado depende solo de su color: todos llevan forma y palabra.
+# =================================================================================================
+
+# --- Lo que ha pasado: éxito, error, aviso e información -------------------------------------------------
+[[distancia]]
+entre = ["exito", "error", "aviso", "info"]
+vision = ["normal"]
+minimo = 18.0
+nota = "con daltonismo se juntan de dos en dos: para eso están las dos variantes"
+
+[[distancia]]
+entre = ["exito", "error", "aviso"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+nota = "la información lleva el mismo color que el éxito (K88)"
+
+[[distancia]]
+de = ["exito"]
+a = ["error", "aviso"]
+vision = ["normal", "protanopia", "deuteranopia"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+
+[[distancia]]
+entre = ["exito", "error", "aviso", "info"]
+vision = ["normal", "tritanopia"]
+minimo = 18.0
+variante = "daltonismo-azul-amarillo"
+
+# --- La memoria: los tres que se ven a la vez y, aparte, lo que ya no está ---------------------------------
+[[distancia]]
+entre = ["mem-dueno", "mem-compartido", "mem-mutable"]
+vision = ["normal", "protanopia", "deuteranopia", "tritanopia"]
+minimo = 19.0
+
+[[distancia]]
+de = ["mem-movido"]
+a = ["mem-dueno", "mem-compartido", "mem-mutable"]
+vision = ["normal", "protanopia", "deuteranopia", "tritanopia"]
+minimo = 16.0
+
+# --- El gris de lápiz de los comentarios no se confunde con ningún color que signifique algo -------------
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["mem-compartido", "mem-mutable", "mem-movido", "exito", "error", "aviso", "info", "laton"]
+vision = ["normal"]
+minimo = 18.0
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["protanopia", "deuteranopia", "tritanopia"]
+minimo = 15.0
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["error", "aviso"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["exito", "error", "aviso", "info"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-azul-amarillo"
+
+# --- Un aviso no es un préstamo: con colores para daltonismo, ninguno coincide con uno de la memoria (K88) -----
+[[distancia]]
+de = ["exito", "aviso", "info"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+nota = "falta el error, que K88 pone del mismo naranja que mem-mutable: por eso no se usa dentro de las láminas"
+
+[[distancia]]
+de = ["exito", "error", "aviso", "info"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["normal"]
+minimo = 6.0
+variante = "daltonismo-azul-amarillo"
