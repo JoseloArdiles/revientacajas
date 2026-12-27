@@ -671,6 +671,19 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 	expect(sube).toBeLessThanOrEqual(28);
 	await page.setViewportSize(antes);
 
+	// Un diálogo no los tapa: van en la capa de encima, y suben cuando se abre.
+	const lista = page.locator('.subtitulos-de-sonido:popover-open');
+	await expect(lista).toHaveCount(1);
+	await lista.evaluate((ul) =>
+		ul.addEventListener('beforetoggle', () => {
+			ul.dataset.conDialogo = String(document.querySelector('dialog[open]') !== null);
+		})
+	);
+	await page.keyboard.press('?');
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect(lista).toHaveAttribute('data-con-dialogo', 'true');
+	await page.keyboard.press('Escape');
+
 	await page.keyboard.press('m');
 	await expect.poll(callado).toBe(true);
 	await page.keyboard.press('m');

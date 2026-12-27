@@ -5,16 +5,42 @@
 	// Las líneas van en fila, para tapar lo menos posible. En una ventana estrecha, donde los botones se quedan pegados
 	// abajo, tienen su propia franja: `--banda-sonido` es su alto, y lo que se pega abajo lo deja libre.
 	//
+	// Un diálogo abierto (los ajustes, una escena) tapa todo lo demás. Por eso la lista va en la capa de encima del
+	// navegador (`popover`), y se vuelve a poner arriba del todo con cada línea nueva y con cada diálogo que se abre.
+	//
 	// El lector de pantalla no la lee: ya recibe cada cosa con su propio texto, y dos veces solo estorbaría.
 	import { onMount } from 'svelte';
 	import { comoSeLee } from '#lib/audio/subtitulos.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
 
-	onMount(() => sonido.iniciar());
+	let lista: HTMLUListElement;
+
+	function encima() {
+		// Un navegador viejo no tiene `popover`: la lista se ve igual, solo que detrás de los diálogos.
+		if (!lista?.showPopover) return;
+		if (lista.matches(':popover-open')) lista.hidePopover();
+		if (sonido.lineas.length > 0) lista.showPopover();
+	}
+
+	$effect(encima);
+
+	onMount(() => {
+		const alAbrir = (e: Event) => {
+			if (e.target instanceof HTMLDialogElement && e.target.open) encima();
+		};
+		document.addEventListener('toggle', alAbrir, true);
+		const parar = sonido.iniciar();
+		return () => {
+			document.removeEventListener('toggle', alAbrir, true);
+			parar();
+		};
+	});
 </script>
 
 <ul
+	bind:this={lista}
+	popover="manual"
 	class={[
 		'subtitulos-de-sonido',
 		{ activos: ajustes.sonido.subtitulos, grande: ajustes.sonido.subtitulosTamano === 'grande' }
@@ -31,8 +57,12 @@
 	ul {
 		position: fixed;
 		z-index: 45;
-		bottom: calc(var(--esp-2) + env(safe-area-inset-bottom));
-		left: var(--esp-3);
+		inset: auto auto calc(var(--esp-2) + env(safe-area-inset-bottom)) var(--esp-3);
+		/* Lo que el navegador le pone a un `popover`: caja, fondo y barras. */
+		overflow: visible;
+		border: 0;
+		background: none;
+		color: inherit;
 		/* Si no caben en una fila, las que no caben suben a otra. */
 		display: flex;
 		flex-wrap: wrap-reverse;
