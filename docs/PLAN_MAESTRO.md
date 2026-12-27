@@ -16190,7 +16190,7 @@ conexión).
 | `cargo xtask arte render`, `convertir` y `comprobar` | Lanza Blender sin ventana y prepara las imágenes, solo si algo ha cambiado (con `--simular` dice qué haría y por qué); la última mira lo ya publicado, sin Blender (5.10.9) |
 | `cargo xtask sonidos [--comprobar]` | Genera lo que lee el motor de sonido desde `contenido/sonidos.toml` (5.13.3) |
 | `cargo xtask creditos [--comprobar] [--publicacion]` | Comprueba que cada archivo que se publica tiene dueño y una licencia aceptada, y genera `CREDITS.md` y los datos de la pantalla Créditos (5.13.9) |
-| `cargo xtask web [--perfil publicacion\|desarrollo] [--con-datos-de-uso]` | La web entera, y se para en lo primero que falla: licencias, WASM, contenido, interfaz y presupuesto; es el `beforeBuildCommand` de Tauri. De serie compila lo que se publica, solo con los distritos terminados; con `--perfil desarrollo`, también los borradores y las páginas `/dev`, para las URL de versión (6.11.5) [usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
+| `cargo xtask web [--perfil publicacion\|desarrollo] [--con-datos-de-uso] [--escritorio]` | La web entera, y se para en lo primero que falla: licencias, WASM, contenido, interfaz y presupuesto; es el `beforeBuildCommand` de Tauri, y entonces, o con `--escritorio`, quita el audio en AAC, que solo hace falta en Safari. De serie compila lo que se publica, solo con los distritos terminados; con `--perfil desarrollo`, también los borradores y las páginas `/dev`, para las URL de versión (6.11.5) [usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
 | `cargo xtask presupuesto [--con-datos-de-uso]` | Mide la web ya compilada (`app/build`) y falla si algo supera su presupuesto (6.12.1 y 5.14.4), si alguna página carga CodeMirror nada más abrirse o si los datos de uso están donde no deben (6.11.6). Avisa desde el 80 % |
 | `cargo xtask version [X.Y.Z]` | Dice la versión del juego o la cambia (7.8.4) |
 | `cargo xtask datos informe`, `exportar`, `retencion` y `purgar` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio, comprobación de la retención y borrado de un día de basura; las lanzas tú, y la sesión de `wrangler` dura lo que la orden (6.11.6) |
@@ -19044,7 +19044,7 @@ cambian y un reto cuya respuesta cambia pasa a ser otro reto.
 | `cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto` | Crea el archivo con el siguiente `id` libre y la plantilla del tipo |
 | `cargo xtask reto probar R05.52` | Ejecuta los trabajos de ese reto y los resume en una tabla legible |
 | `cargo xtask reto jugar R05.52` | Juega el reto en la terminal con el mismo `nucleo::evaluar` del juego |
-| `cargo xtask reto vista R05.52` | Abre `/dev/reto/R05.52` en el navegador. Falta: llega con esa página |
+| `cargo xtask reto vista R05.52` | Enseña el reto en la terminal como se ve en la página: la pregunta, las opciones en su orden, las pistas, lo que se dice de cada respuesta y la explicación. Acaba con la dirección de `/dev/reto/R05.52` |
 | `cargo xtask plantilla ver PL05.1` | Los retos que salen de una plantilla, con sus valores |
 | `cargo xtask guion tabla G06-estante` | Imprime la tabla de pasos con lo que dicen el comprobador y `rustc` |
 | `cargo xtask fichas faltan` | Mensajes, etiquetas y `help:` sin traducir |
@@ -22723,8 +22723,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 21. **Cerrado**: el WASM se adelgazó antes de NR05 y NR06, de 188,4 a 145,7 KB con la superficie completa
     (6.12.1).
 22. En T02 de nivel 2, después de marcar la casilla del pánico, el diseño pide elegir también su mensaje
-    (5.6). El núcleo ya corrige la casilla, pero el contenido todavía no tiene dónde poner los mensajes
-    equivocados. Va con la pantalla de T02 (AP08).
+    (5.6). **Hecho** (punto 152).
 
 **Lo que dejó abierto el prólogo jugable (CO02):**
 
@@ -22751,12 +22750,12 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
     (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
     quepan. Los 60 KB de 5.13 son «en total» en un sitio y «por archivo» en `xtask`: manda `xtask` hasta que lo decidas.
-33. **Ferro es un dibujo en SVG**, no un render en 3D (A306), y todavía no lleva los accesorios de la trastienda.
+33. **Ferro es un dibujo en SVG**, no un render en 3D (A306), y los accesorios de la trastienda se dibujan encima (punto 147).
 34. **La lámina:** el enlace entre el código y el dibujo va con el puntero; con el teclado, lo mismo está en la
     descripción y en la tabla. Las cintas de tiempo salen enteras, así que solo se ponen en láminas con pases y después
     de responder. La manivela no se queda fija abajo en el móvil.
 35. **Las insignias por conseguir** enseñan su dibujo hundido en el esmalte; 5.6.4 solo hablaba de la silueta.
-36. **El plano** es una misma lista en las dos formas, colocada con CSS. Faltan la vista Ciudad y la ficha al lado.
+36. **El plano** es una misma lista en las dos formas, colocada con CSS. La vista Ciudad y la ficha al lado están en el punto 146.
 37. **Rutas que cambian respecto a 4.2:** el resumen del repaso no tiene la suya (`/repaso` lo enseña al terminar), la
     puesta al día es `/repaso?puesta=si`, y la revisión y los exámenes son `/distrito/[id]/revision`, `prueba` y
     `examen`.
@@ -22773,7 +22772,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 43. **El mercado y la trastienda (AP23)** están en su versión mínima. Por decidir: desde qué parada se vende cada esmalte
     (ninguno tiene `desde`, así que salen todos), y si el golpe del día da «unas 80» monedas (3.4.8) o «unas 90» (P34).
     El mercado se abre al acabar el prólogo, pero el Tuerto se presenta en la parada 1. Los esmaltes de la interfaz
-    todavía no se venden.
+    se venden desde el punto 150.
 44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
     se pulsa.
 45. **La máquina del Tuerto (P36)** ya tiene su pantalla, y se entra por la trastienda. La taquilla de la estación y ella
@@ -22845,7 +22844,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     no dicen dónde parar, no se enseña. El validador comprueba que hasta ahí la narración no da la respuesta. **P12** es un
     diálogo a pantalla completa con dirección propia: atrás, Escape y «Volver a la rueda» lo cierran sin perder
     lo contestado. El código de la mesa recibe el ancho de su línea más larga, y a 1280 px caben las 60 columnas de 2.4.
-    Falta `lamina_antes` en los datos de uso (3.12) y la lámina en el parte de la inspectora.
+    `lamina_antes` ya se apunta en los datos de uso (punto 153). Falta la lámina en el parte de la inspectora.
 64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
     letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
     literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
@@ -23070,7 +23069,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     vacío, goteras y tiza) y la música se sintetizan como los demás, en vez de grabarse. Falta que alguien los escuche.
 128. **La Conservera del Muelle (parada 15)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J16` y cinco escenas, una de ellas secreta, con
     decorado, ambiente y música propios. Son 14 ranuras suyas (4, 5 y 5) y 1, 2 y 2 mezcladas. No lleva la caja blindada que pide la tabla de 1.3: como
-    en las paradas 10, 11 y 12, falta su contenido. Su JSON pesa 37,5 KB de 40. Cambian cinco títulos del temario (R16.1, R16.3, R16.5, R16.7 y R16.8),
+    en las paradas 10, 11 y 12, faltaba su contenido, y llegó después (punto 144). Su JSON pesa 37,5 KB de 40. Cambian cinco títulos del temario (R16.1, R16.3, R16.5, R16.7 y R16.8),
     que repetían el de una llave o contaban la respuesta. En R16.3 y R16.7 cambian los nombres de dos variables, para
     que `rustfmt` parta las líneas y quepan junto al dibujo: el error de `rustc` sale en la 3 y en la 7. R16.5 se contesta escribiendo, como piden los
     N3. En R16.8 la ficha `sum` es `len`, y con `map` no contaría 4, como dice el temario: no compila (E0614).
@@ -23135,6 +23134,46 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     (`--banda-sonido`), que lo que se queda pegado al borde deja libre. Al encontrar un fallo que se arregla en varias líneas, se marca en verde
     solo la de «La respuesta» o la que acertó quien juega. `ok` y `FAILED` llevan su color también al comparar línea a línea.
     Y un fallo de antes: pasar de rueda volvía a pedir `EmpezarCaja` y borraba el rango recién ganado, que solo se contaba si llegaba con la última.
+144. **Las doce cajas blindadas.** Las llevan las paradas 1 a 8, 10, 11, 12 y 15, como pide la tabla de 1.3: 6 ruedas con dos variantes cada una, 144 retos en total. Mezclan
+    lo de toda la parada, con dos llaves de paradas anteriores y dos rarezas de Rust. Van en un archivo aparte, de 10 a 13,5 KB, que solo se descarga al abrirlas, y así
+    el tope de 40 KB por parada no se toca. No cuentan en «Caja 2 de 4», no abren nada y nunca son «lo que toca»: «Seguir el golpe» las deja para el final.
+    El comprobador admite ya que lo elegido sea de un tipo con cosas dentro (`Vec<i32>`), que antes no se podía imprimir.
+145. **Una lámina por llave y chuletas de verdad.** Todas las llaves de las paradas 0 a 4, 14 y 15 tienen su guion canónico, y los demás ya lo tenían: son 23 más. La garantía 5 (una
+    línea que el guion se salta) mira ahora la función en la que está, porque dos funciones pueden tener una variable con el mismo nombre. Las instantáneas de disposición
+    se hacen a 320, 360, 480, 768 y 1280. Las chuletas con programa llevan un caso parecido ya resuelto, de 39 columnas como mucho.
+146. **La vista Ciudad.** Herrumbre en axonometría, dibujada en SVG y no en un render: 17 edificios que se levantan con unas pocas piezas, de noche y de día, con las obras que se
+    pagan puestas en su sitio. Los enlaces son los mismos de la vista Plano, en el mismo orden. Pesa unos 21 KB y se descarga al abrirla. Se mueve con botones además de arrastrando.
+    Desde 1200 px, elegir una parada enseña su ficha al lado, y la dirección cambia a la suya. Al llegar al plano desde otra pantalla, el foco va a la parada actual y no al título.
+147. **Lo que se compra se ve puesto.** Ferro lleva sus 8 accesorios, cada uno en su sitio porque se pueden llevar todos a la vez; el cuaderno, sus 7 portadas; y el llavero, sus 6
+    anillas. Todo es SVG, y cada familia va en su trozo. Ferro celebra al abrir una caja. Pulir una llave se ve durante 400 ms en el repaso; en el resumen de la
+    ronda no, porque el núcleo no guarda el óxido que tenía antes.
+148. **La ficha de la parada y los resúmenes.** La ficha dice lo que toca, cuántas ruedas tiene cada caja, el óxido de cada llave (con «Practicar», sin alarma) y con qué seguir fuera del
+    juego (`resumen/fuera.ts`, comprobado contra `examples/`). El resumen de caja lleva la barra del botín, lo que costó cada rueda y su explicación para releerla; el del distrito, el pestillo,
+    la insignia y lo que se abre. El núcleo da ese reparto (`VistaResumen::composicion` y `ruedas`). Repetir una caja solo empieza al pulsar su botón: su dirección, un enlace
+    copiado o volver atrás llevan a su resumen. Dos cosas no son como en 4.8.1: con la parada terminada, el botón principal es «Seguir el golpe», y la barra dice «Por
+    tropiezos» en vez de «alarmas», porque cuenta también «No lo sé» y las dudas.
+149. **Los sellos, los personajes y los adornos.** El golpe del día tiene sus 40 sellos (A210), con nombre y valor, en un álbum; pasados los 40 empieza una segunda tirada en otra tinta. El Escribano
+    lee, aprueba o rechaza cada respuesta; el carrito del Tuerto acompaña a las pistas y se vacía; y el Jefe sale de cuerpo entero en una escena del final. El plan del Jefe lleva
+    detrás, muy apagado, el decorado de las escenas: se quita con contraste alto y con «Fondos sencillos». Las esperas enseñan un dial (`Cargando.svelte`).
+150. **La tienda entera.** El mercado vende ocho clases de cosas y todas se prueban antes: marcos y placas para el carné, terciopelos, esmaltes de la interfaz, sonidos del dial y accesorios de
+    Ferro, además de lo que ya había. La trastienda tiene siete pestañas (`?ver=`), dos más de las que cita 3.11.5: «Ferro» y «La interfaz». Son rejillas con todos los carteles, y no la tira con «Más
+    pestañas» de CMP-12. El esmalte de la interfaz es un ajuste del aparato: al devolverlo se quita. El marco y la placa no salen en «¿Quién juega?», porque el resumen de una partida guardada no los lleva.
+151. **El sonido, completo.** Cuatro sonidos de dial, en un paquete que solo se descarga si se usa; la lija, al dejar una llave de estar oxidada; los ruidos sueltos de 18 sitios, al azar cada 8 a 25 segundos
+    y apagados en el modo calma; y la música por capas (base, armonía y melodía) en todas las paradas, con un remate común al abrir. Fuera de las cajas suena solo la base. «Música que crece con las ruedas»
+    la apaga. U09 sigue abierta: está hecho con lo que ya había, y **nadie lo ha oído**. El audio publicado pasa de 24 a 53 MB, dos tercios en AAC para Safari: `cargo xtask web --escritorio` lo quita, y con eso
+    el instalador cabe en su presupuesto. `escritorio.yml` tiene que llamarlo así.
+152. **Teclado, editor y cerradura.** Los atajos de una tecla se cambian en Ajustes (`estado/atajos.ts` es el único registro), con aviso si la tecla ya es de otro. La barra de teclas de Rust y las fichas en los huecos tienen
+    tres posiciones: automático, siempre y nunca. El taller puede comprobar mientras se escribe y autocompletar (apagado de serie). En la cerradura se copia el código, se lleva al taller y se salta a él, y
+    cada nota de `rustc` se enlaza con su línea. Un T02 escrito que entra en pánico pide también el mensaje, como decía el punto 22: `[[predecir_salida.mensajes]]` lleva dos o tres equivocados.
+153. **El diario apunta desde las pantallas** lo que pide 6.11.6: el plan del Jefe, las explicaciones, las láminas, la pista ofrecida, los retos del taller, los errores y el arranque. Con el diario y los datos de uso apagados no se calcula nada.
+    «Lo que se ha enviado» explica cada campo, y si se añade uno sin explicar, no compila. No se apuntan los errores que salen sin partida abierta ni el arranque de la primera visita. El borrador de
+    privacidad nombra ahora también las veces que se compila y el tiempo delante de la ficha.
+154. **Los encargos del taller (T14).** Son 42, tres por etapa: 17 de romper algo a propósito, 21 de que salga un texto y 4 de escribir pruebas. Dan 25 monedas y 20 de oficio la primera vez, y con uno en cada etapa
+    se gana «La ruta completa». Los de una etapa comparten su copia, así que los de romper dicen al final qué volver a poner. `app/test/escritorio/encargos.spec.ts` los resuelve todos con `rustc`. Provocar un
+    pánico no es un encargo, porque el motor solo mira la salida normal.
+155. **Más pruebas del motor.** Las propiedades de `memoria` pasan con 10 000 guiones y 10 000 programas al azar, y las del dibujo con otros 10 000, a varios anchos. Encontraron que las líneas hacia un rótulo cambiaban de nombre entre pasos y
+    parpadeaban; ya no. `despachar` tarda 0,3 ms de los 5 que se permiten, y una lámina, 0,13 de 20, en un equipo de mesa: falta medirlo en un móvil. Una duda del plan: 7.6.2 dice que las pistas nunca dejan la rueda a cero, y en
+    una de menos de 7 monedas el redondeo puede hacerlo.
 
 ---
 
