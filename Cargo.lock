@@ -897,7 +897,7 @@ dependencies = [
 
 [[package]]
 name = "datos-uso"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "proptest",
  "regex",
@@ -1201,7 +1201,7 @@ dependencies = [
 
 [[package]]
 name = "escritorio"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "datos-uso",
  "nucleo",
@@ -2238,7 +2238,7 @@ dependencies = [
 
 [[package]]
 name = "json"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "proptest",
  "serde",
@@ -2279,7 +2279,7 @@ dependencies = [
 
 [[package]]
 name = "laminas-web"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",
@@ -2464,7 +2464,7 @@ dependencies = [
 
 [[package]]
 name = "memoria"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "insta",
  "json",
@@ -2618,7 +2618,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "json",
  "proptest",
@@ -2632,7 +2632,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo-web"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",
@@ -3919,7 +3919,7 @@ dependencies = [
 
 [[package]]
 name = "servicio-datos"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "datos-uso",
  "serde",
@@ -4214,7 +4214,7 @@ dependencies = [
 
 [[package]]
 name = "taller"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "nucleo",
@@ -6253,7 +6253,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "brotli",
  "datos-uso",

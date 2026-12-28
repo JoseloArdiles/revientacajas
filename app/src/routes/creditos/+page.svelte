@@ -90,7 +90,7 @@
 		<section id="esta-version" aria-labelledby="t-version">
 			<h2 id="t-version">Esta versión</h2>
 			<p>
-				<strong>Versión {VERSION_TEMPRANA}{VERSION_TEMPRANA === '0.1' ? ', «La primera noche»' : ''}.</strong> Es una versión temprana: tiene el prólogo en la Estación
+				<strong>Versión {VERSION_TEMPRANA}{VERSION_TEMPRANA === '0.1' && faltanParadas ? ', «La primera noche»' : ''}.</strong> Es una versión temprana: tiene el prólogo en la Estación
 				del Norte{#if paradas.length}{' '}y
 					{paradas.length === 1 ? 'la parada' : 'las paradas'}
 					{textos.lista(paradas.map((d) => `${d.parada}, ${d.nombre}`))}{/if}.
