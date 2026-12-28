@@ -76,9 +76,10 @@ export default defineConfig({
 	use: {
 		baseURL: `http://localhost:${PUERTO}`,
 		locale: 'es-ES',
-		// En Windows, el antivirus revisa los cientos de archivos de cada traza, y la suite tarda hasta ocho veces más. Para
-		// ver un fallo por dentro: `npx playwright test --trace on -g "su nombre"`.
-		trace: enCI ? 'retain-on-failure' : 'off'
+		// Grabar cada paso cuesta: en Windows, el antivirus revisa los cientos de archivos de cada traza, y Firefox tarda dos
+		// segundos en copiar el llavero. La CI graba solo al repetir lo que ha fallado. Para ver un fallo por dentro aquí:
+		// `npx playwright test --trace on -g "su nombre"`.
+		trace: enCI ? 'on-first-retry' : 'off'
 	},
 	projects: [
 		{ name: 'unidad', testMatch: /unidad[\\/].*\.spec\.ts$/ },

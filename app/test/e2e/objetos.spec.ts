@@ -62,6 +62,8 @@ test('las llaves cuelgan de su aro, y se pueden tocar en él', async ({ page }) 
 
 	const llave = barrio.locator('[data-llave="C01.4"]');
 	await llave.scrollIntoViewIfNeeded();
+	// Un clic del ratón no espera a nada: si el consejo de Ferro sigue ahí, se lo lleva él.
+	await expect(page.getByRole('button', { name: 'Entendido' })).toHaveCount(0);
 	const cana = (await llave.locator('.hendidura').last().boundingBox())!;
 	await page.mouse.click(cana.x + cana.width / 2, cana.y + cana.height / 2);
 	await expect(barrio.getByRole('button', { name: /^Inmutable por defecto/ })).toHaveAttribute('aria-pressed', 'true');

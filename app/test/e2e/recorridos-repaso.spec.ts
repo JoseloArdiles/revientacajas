@@ -120,7 +120,8 @@ async function repasarla(page: Page, llave: string) {
 	await expect(page.getByRole('link', { name: 'Ver el llavero' })).toBeVisible();
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, browserName }) => {
+	test.slow(browserName === 'firefox', 'El llavero va fluido, pero Playwright tarda en buscar por nombre entre tantas llaves');
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	sinExcepciones(page);
 });

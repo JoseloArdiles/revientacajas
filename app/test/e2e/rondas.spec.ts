@@ -187,6 +187,8 @@ test('lo que aún no se puede empezar dice por qué', async ({ page }) => {
 	await expect(page.getByText('El golpe del día se abre al terminar el Barrio')).toBeVisible();
 	// Se cuenta en la pantalla: no es un error del programa, y la consola se queda limpia.
 	const enLaConsola: string[] = [];
+	// Irse con una descarga a medias la corta, y eso sí sale.
+	await page.goto('about:blank');
 	page.on('console', (m) => m.type() === 'error' && enLaConsola.push(m.text()));
 	await page.goto('/practica/C09.1');
 	await expect(page.getByText('Solo se practica con llaves talladas.')).toBeVisible();

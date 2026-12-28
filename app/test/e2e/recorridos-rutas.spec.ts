@@ -207,7 +207,8 @@ async function visitar(page: Page, { ruta, queda = ruta, titulo, ve }: Visita) {
 	await expect.soft(h1(page, titulo), `el título de ${ruta}`).toBeVisible({ timeout: 10_000 });
 	if (ve) await expect.soft(ve(page).first(), `lo que enseña ${ruta}`).toBeVisible();
 	await expect.soft(page, `adónde lleva ${ruta}`).toHaveURL(queda);
-	await page.waitForLoadState('networkidle');
+	// Que dé tiempo a ver lo que se pide al final. Alguna vez Firefox no avisa de que ya no queda nada, y se sigue.
+	await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
 }
 
 const enElMercado = () => partidaEnLaParada(2, 'Rosa', { haceDias: 5 });
