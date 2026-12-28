@@ -1,0 +1,46 @@
+# Receta de la hucha de Ferrán y Cía.: qué se renderiza y cómo. Las claves están explicadas en `caja-fuerte.toml`.
+#
+# El `.blend` lo hace `arte/scripts/construir_hucha.py`. Las luces, la vista y la exposición son las de la caja fuerte,
+# y la cámara también, a la misma escala (674 px por metro): la imagen es más baja porque la caja lo es.
+
+blend = "blender/cajas/hucha.blend"
+blender = "5.2.3"
+motor = "eevee"
+vista = "agx"
+maestros = ".maestros/hucha"
+
+# ART-T03: la capa frontal sin dial.
+[[salida]]
+nombre = "comun_hucha-frontal"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 880]
+muestras = 64
+transparente = true
+ocultar = ["caja/puerta/dial"]
+anclajes = ["dial", "manivela", "placa", "suelo", "junta", "pestillo_1", "pestillo_2", "pestillo_3"]
+exposicion = { noche = -0.2, dia = -0.45 }
+# El esmalte del panel y el marfil del dial tienen que ser los de la caja fuerte.
+control_color = [
+  { zona = [455, 505, 480, 515], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 },
+]
+
+# ART-S02: la apertura. La hucha solo se abre con la partitura corta, que le deja 400 ms: 16 fotogramas a 40 fps son
+# 375. La curva es la de la corta de la caja fuerte.
+[[salida]]
+nombre = "comun_hucha-apertura"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 880]
+muestras = 48
+transparente = true
+ocultar = []
+anclajes = ["dial", "dial_esfera", "dial_pomo", "bisagra"]
+exposicion = { noche = -0.2, dia = -0.45 }
+# Lo que cambia al abrirse: la puerta y lo de dentro. Lo demás es la capa frontal, que se queda debajo. Con la imagen
+# entera pesaba 332 KB, y el tope son 220. Va [x0, y0, x1, y1] en píxeles a 2x, y pares: a 1x son la mitad.
+recorte = [40, 236, 840, 736]
+secuencia = { fotogramas = 16, fps = 40, accion = "apertura", curva = [0.3, 0.0, 0.2, 1.0] }
+control_color = [
+  { zona = [488, 485, 493, 490], noche = "#EFE0BF", dia = "#F1E8CF", tolerancia_de = 6 },
+]

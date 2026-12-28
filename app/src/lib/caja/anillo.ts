@@ -12,9 +12,10 @@ interface Elipse {
 	ry: number;
 }
 
-/** Lo que ocupa cada pieza del SVG del dial, en partes del radio de su anillo (`arte/scripts/generar_svg.py`). */
+/** Hasta dónde llega el esmalte, en partes del radio del anillo: lo mismo que en el SVG. Por fuera queda el latón. */
 const ESMALTE = 87.5 / 95;
-const INDICE = { ancho: 0.0625, desde: 0.85, hasta: 0.985 };
+/** El índice granate de arriba, un triángulo que va sobre el esmalte: la punta y su medio ancho donde el esmalte acaba. */
+const INDICE = { punta: 0.862, ancho: 0.03 };
 
 /**
  * Dónde se ve un círculo de la puerta cuando ha girado: `u` es lo que hay de la bisagra a su centro, y `sale`, lo que
@@ -64,9 +65,9 @@ export function esmaltar(lienzo: HTMLCanvasElement, recurso: Recurso, fotograma:
 	ctx.beginPath();
 	ctx.ellipse(anillo.x, anillo.y, anillo.rx * ESMALTE, anillo.ry * ESMALTE, 0, 0, Math.PI * 2);
 	// El índice, que está encima del esmalte.
-	ctx.moveTo(anillo.x, anillo.y - anillo.ry * INDICE.desde);
-	ctx.lineTo(anillo.x - anillo.rx * INDICE.ancho, anillo.y - anillo.ry * INDICE.hasta);
-	ctx.lineTo(anillo.x + anillo.rx * INDICE.ancho, anillo.y - anillo.ry * INDICE.hasta);
+	ctx.moveTo(anillo.x, anillo.y - anillo.ry * INDICE.punta);
+	ctx.lineTo(anillo.x - anillo.rx * INDICE.ancho, anillo.y - anillo.ry * ESMALTE);
+	ctx.lineTo(anillo.x + anillo.rx * INDICE.ancho, anillo.y - anillo.ry * ESMALTE);
 	ctx.closePath();
 	ctx.fillStyle = color;
 	ctx.fill('evenodd');

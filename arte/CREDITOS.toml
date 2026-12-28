@@ -41,7 +41,13 @@ licencia = "CC0-1.0"
 seccion = "imagen"
 origen = "https://polyhaven.com/a/studio_small_01"
 consultado = "2026-12-16"
-usado_en = ["arte/blender/biblioteca/herrumbre.blend", "app/static/arte/caja-fuerte/*", "app/static/imagen-para-redes.jpg"]
+usado_en = [
+    "arte/blender/biblioteca/herrumbre.blend",
+    "app/static/arte/caja-fuerte/*",
+    "app/static/arte/hucha/*",
+    "app/static/arte/caja-distrito/*",
+    "app/static/imagen-para-redes.jpg",
+]
 cambios = "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen."
 antes_de_publicar = "confirmar que el original es studio_small_01. El license.txt de Blender 5.2 solo dice «Probably studio_small_01»"
 nota = "CC0 no exige atribución: se lista por cortesía y trazabilidad."
@@ -85,14 +91,16 @@ usado_en = [
     "app/static/fuentes/besley.woff2",
     "app/static/fuentes/OFL-besley.txt",
     "app/static/arte/caja-fuerte/*",
+    "app/static/arte/hucha/*",
+    "app/static/arte/caja-distrito/*",
     "app/static/imagen-para-redes.jpg",
-    "arte/blender/cajas/caja_fuerte.blend",
+    "arte/blender/cajas/*.blend",
     "arte/fuentes/Besley-Bold.ttf",
     "arte/fuentes/OFL-besley.txt",
     "arte/svg/logo/*.svg",
 ]
-cambios = "Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas. En la caja fuerte, sus letras y sus números están en relieve sobre la placa y el dial."
-nota = "Besley-Bold.ttf es la misma fuente de la web con el peso fijo en 700: la escribe arte/scripts/besley.py, y va dentro de caja_fuerte.blend."
+cambios = "Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas. En las cajas, sus letras y sus números están en relieve sobre la placa y el dial."
+nota = "Besley-Bold.ttf es la misma fuente de la web con el peso fijo en 700: la escribe arte/scripts/besley.py, y va dentro del .blend de cada caja."
 atribucion = "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)"
 
 [[obra]]
@@ -112,12 +120,19 @@ atribucion = "Copyright 2020 The Recursive Project Authors (https://github.com/a
 # -------------------------------------------------------------------------------------------------
 
 [[propio]]
-titulo = "La caja fuerte de Ferrán y Cía., su apertura y la imagen para redes"
+titulo = "Las cajas de Ferrán y Cía., sus aperturas y la imagen para redes"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "imagen"
-patrones = ["arte/blender/**", "arte/recetas/**", "app/static/arte/caja-fuerte/**", "app/static/imagen-para-redes.jpg"]
-nota = "La imagen para redes la compone arte/scripts/imagen_redes.py con un render de la caja y el logo."
+patrones = [
+    "arte/blender/**",
+    "arte/recetas/**",
+    "app/static/arte/caja-fuerte/**",
+    "app/static/arte/hucha/**",
+    "app/static/arte/caja-distrito/**",
+    "app/static/imagen-para-redes.jpg",
+]
+nota = "Las modelan los guiones arte/scripts/construir_*.py. La imagen para redes la compone arte/scripts/imagen_redes.py con un render de la caja y el logo."
 
 [[propio]]
 titulo = "El dial de la cerradura"

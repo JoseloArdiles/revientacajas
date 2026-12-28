@@ -1,0 +1,45 @@
+# Receta de la caja del distrito de Ferrán y Cía.: qué se renderiza y cómo. Las claves están explicadas en
+# `caja-fuerte.toml`.
+#
+# El `.blend` lo hace `arte/scripts/construir_caja_distrito.py`. Las luces, la vista, la exposición, la cámara y el tamaño
+# de la imagen son los de la caja fuerte.
+
+blend = "blender/cajas/caja_distrito.blend"
+blender = "5.2.3"
+motor = "eevee"
+vista = "agx"
+maestros = ".maestros/caja-distrito"
+
+# ART-T03: la capa frontal sin dial.
+[[salida]]
+nombre = "comun_caja-distrito-frontal"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 1200]
+muestras = 64
+transparente = true
+ocultar = ["caja/puerta/dial"]
+anclajes = ["dial", "manivela", "placa", "suelo", "junta", "pestillo_1", "pestillo_2", "pestillo_3"]
+exposicion = { noche = -0.2, dia = -0.45 }
+control_color = [
+  { zona = [440, 545, 465, 555], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 },
+]
+
+# Su apertura: la completa, con los 24 fotogramas y la curva de la caja fuerte (ART-S01). La corta, que solo se ve con el
+# ajuste «Siempre corta», son 12 de estos mismos (los elige `apertura.ts`): no hay que hacer ni descargar otros.
+[[salida]]
+nombre = "comun_caja-distrito-apertura"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 1200]
+muestras = 48
+transparente = true
+ocultar = []
+anclajes = ["dial", "dial_esfera", "dial_pomo", "bisagra"]
+exposicion = { noche = -0.2, dia = -0.45 }
+# Solo lo que cambia al abrirse, como en la hucha.
+recorte = [16, 250, 860, 1010]
+secuencia = { fotogramas = 24, fps = 30, accion = "apertura", curva = [0.5, 0.0, 0.1, 1.0] }
+control_color = [
+  { zona = [482, 522, 488, 528], noche = "#EFE0BF", dia = "#F1E8CF", tolerancia_de = 6 },
+]

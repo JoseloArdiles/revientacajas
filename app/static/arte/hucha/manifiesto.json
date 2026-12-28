@@ -1,0 +1,435 @@
+{
+ "receta": "arte/recetas/hucha.toml",
+ "blender": "5.2.3",
+ "nota": "Generado por arte/scripts/convertir.py: no se edita a mano.",
+ "recursos": {
+  "comun_hucha-frontal": {
+   "tipo": "fijo",
+   "tam_2x": [
+    960,
+    880
+   ],
+   "tam_1x": [
+    480,
+    440
+   ],
+   "modos": {
+    "noche": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-frontal_noche_2x.87f86831.avif"
+       ],
+       "bytes": 21077
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-frontal_noche_2x.ff3d3912.webp"
+       ],
+       "bytes": 32578
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-frontal_noche_1x.3d5d22ee.avif"
+       ],
+       "bytes": 10301
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-frontal_noche_1x.6fac9420.webp"
+       ],
+       "bytes": 15562
+      }
+     }
+    },
+    "dia": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-frontal_dia_2x.004df4de.avif"
+       ],
+       "bytes": 19532
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-frontal_dia_2x.50d9122f.webp"
+       ],
+       "bytes": 31544
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-frontal_dia_1x.a5e0e50e.avif"
+       ],
+       "bytes": 9469
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-frontal_dia_1x.333df918.webp"
+       ],
+       "bytes": 15216
+      }
+     }
+    }
+   },
+   "anclajes": {
+    "dial": {
+     "x": 517.4,
+     "y": 514.2,
+     "r": 93.0,
+     "fondo": 3749.2
+    },
+    "manivela": {
+     "x": 667.1,
+     "y": 473.7,
+     "r": 100.4,
+     "fondo": 3759.1
+    },
+    "placa": {
+     "x": 517.4,
+     "y": 374.6,
+     "r": 104.5,
+     "fondo": 3752.4
+    },
+    "suelo": {
+     "x": 527.2,
+     "y": 831.0,
+     "r": 301.3,
+     "fondo": 4044.9
+    },
+    "junta": {
+     "x": 791.1,
+     "y": 483.8,
+     "r": 12.5,
+     "fondo": 3763.2
+    },
+    "pestillo_1": {
+     "x": 791.1,
+     "y": 349.0,
+     "r": 17.5,
+     "fondo": 3763.2
+    },
+    "pestillo_2": {
+     "x": 791.1,
+     "y": 483.8,
+     "r": 17.5,
+     "fondo": 3763.2
+    },
+    "pestillo_3": {
+     "x": 791.1,
+     "y": 618.7,
+     "r": 17.5,
+     "fondo": 3763.2
+    }
+   },
+   "anclajes_base": [
+    960,
+    880
+   ],
+   "control_color": [
+    {
+     "modo": "noche",
+     "zona": [
+      455,
+      505,
+      480,
+      515
+     ],
+     "objetivo": "#3F5739",
+     "medido": "#3A5337",
+     "de2000": 1.6
+    },
+    {
+     "modo": "dia",
+     "zona": [
+      455,
+      505,
+      480,
+      515
+     ],
+     "objetivo": "#3A6C5E",
+     "medido": "#376859",
+     "de2000": 1.5
+    }
+   ]
+  },
+  "comun_hucha-apertura": {
+   "tipo": "secuencia",
+   "tam_2x": [
+    800,
+    500
+   ],
+   "tam_1x": [
+    400,
+    250
+   ],
+   "modos": {
+    "noche": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-apertura_noche_2x_01.d0c8def5.avif",
+        "comun_hucha-apertura_noche_2x_02.218f0fe6.avif",
+        "comun_hucha-apertura_noche_2x_03.ff7d1c57.avif",
+        "comun_hucha-apertura_noche_2x_04.86959dd5.avif",
+        "comun_hucha-apertura_noche_2x_05.eee88277.avif",
+        "comun_hucha-apertura_noche_2x_06.c058ad59.avif",
+        "comun_hucha-apertura_noche_2x_07.6b5bab07.avif",
+        "comun_hucha-apertura_noche_2x_08.4ed43dde.avif",
+        "comun_hucha-apertura_noche_2x_09.18420f15.avif",
+        "comun_hucha-apertura_noche_2x_10.c8f5faa7.avif",
+        "comun_hucha-apertura_noche_2x_11.3da8c8d0.avif",
+        "comun_hucha-apertura_noche_2x_12.7ec49579.avif",
+        "comun_hucha-apertura_noche_2x_13.30bd0ec6.avif",
+        "comun_hucha-apertura_noche_2x_14.6c0b4462.avif",
+        "comun_hucha-apertura_noche_2x_15.fe42308d.avif",
+        "comun_hucha-apertura_noche_2x_16.32a195f0.avif"
+       ],
+       "bytes": 193660
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-apertura_noche_2x_01.0b83d607.webp",
+        "comun_hucha-apertura_noche_2x_02.a9865e77.webp",
+        "comun_hucha-apertura_noche_2x_03.564556a2.webp",
+        "comun_hucha-apertura_noche_2x_04.209c92e6.webp",
+        "comun_hucha-apertura_noche_2x_05.b5117320.webp",
+        "comun_hucha-apertura_noche_2x_06.4e974cfc.webp",
+        "comun_hucha-apertura_noche_2x_07.e852a6d4.webp",
+        "comun_hucha-apertura_noche_2x_08.b173e781.webp",
+        "comun_hucha-apertura_noche_2x_09.09523c01.webp",
+        "comun_hucha-apertura_noche_2x_10.a904789c.webp",
+        "comun_hucha-apertura_noche_2x_11.75c7e140.webp",
+        "comun_hucha-apertura_noche_2x_12.ac11ea4c.webp",
+        "comun_hucha-apertura_noche_2x_13.2aede196.webp",
+        "comun_hucha-apertura_noche_2x_14.00624221.webp",
+        "comun_hucha-apertura_noche_2x_15.1491ed1c.webp",
+        "comun_hucha-apertura_noche_2x_16.a425abdd.webp"
+       ],
+       "bytes": 333910
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-apertura_noche_1x_01.6c440903.avif",
+        "comun_hucha-apertura_noche_1x_02.cc2f081d.avif",
+        "comun_hucha-apertura_noche_1x_03.ce0f2d61.avif",
+        "comun_hucha-apertura_noche_1x_04.768cd407.avif",
+        "comun_hucha-apertura_noche_1x_05.598781e1.avif",
+        "comun_hucha-apertura_noche_1x_06.e0ae8cf9.avif",
+        "comun_hucha-apertura_noche_1x_07.1f0978ad.avif",
+        "comun_hucha-apertura_noche_1x_08.a06e28aa.avif",
+        "comun_hucha-apertura_noche_1x_09.12854651.avif",
+        "comun_hucha-apertura_noche_1x_10.7a6ec70b.avif",
+        "comun_hucha-apertura_noche_1x_11.d093c47d.avif",
+        "comun_hucha-apertura_noche_1x_12.451b7c40.avif",
+        "comun_hucha-apertura_noche_1x_13.02394375.avif",
+        "comun_hucha-apertura_noche_1x_14.569e2205.avif",
+        "comun_hucha-apertura_noche_1x_15.d9583b9c.avif",
+        "comun_hucha-apertura_noche_1x_16.52371578.avif"
+       ],
+       "bytes": 87068
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-apertura_noche_1x_01.90eb074c.webp",
+        "comun_hucha-apertura_noche_1x_02.f1df045b.webp",
+        "comun_hucha-apertura_noche_1x_03.b34fd339.webp",
+        "comun_hucha-apertura_noche_1x_04.42ddfcd2.webp",
+        "comun_hucha-apertura_noche_1x_05.56569204.webp",
+        "comun_hucha-apertura_noche_1x_06.f5263411.webp",
+        "comun_hucha-apertura_noche_1x_07.460d84e0.webp",
+        "comun_hucha-apertura_noche_1x_08.c0948c9b.webp",
+        "comun_hucha-apertura_noche_1x_09.d2979894.webp",
+        "comun_hucha-apertura_noche_1x_10.550c30d0.webp",
+        "comun_hucha-apertura_noche_1x_11.ecb7cba6.webp",
+        "comun_hucha-apertura_noche_1x_12.45c42ed3.webp",
+        "comun_hucha-apertura_noche_1x_13.0a811a30.webp",
+        "comun_hucha-apertura_noche_1x_14.3d713da3.webp",
+        "comun_hucha-apertura_noche_1x_15.63e18606.webp",
+        "comun_hucha-apertura_noche_1x_16.5840f417.webp"
+       ],
+       "bytes": 140702
+      }
+     }
+    },
+    "dia": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-apertura_dia_2x_01.253eb4ea.avif",
+        "comun_hucha-apertura_dia_2x_02.58102920.avif",
+        "comun_hucha-apertura_dia_2x_03.3cbaf82f.avif",
+        "comun_hucha-apertura_dia_2x_04.d9945504.avif",
+        "comun_hucha-apertura_dia_2x_05.65b8b29d.avif",
+        "comun_hucha-apertura_dia_2x_06.c4f90e40.avif",
+        "comun_hucha-apertura_dia_2x_07.cb55cb6a.avif",
+        "comun_hucha-apertura_dia_2x_08.acd5434c.avif",
+        "comun_hucha-apertura_dia_2x_09.f788bc55.avif",
+        "comun_hucha-apertura_dia_2x_10.5f414a90.avif",
+        "comun_hucha-apertura_dia_2x_11.ff3fd95b.avif",
+        "comun_hucha-apertura_dia_2x_12.b4528192.avif",
+        "comun_hucha-apertura_dia_2x_13.b1ef95da.avif",
+        "comun_hucha-apertura_dia_2x_14.e0f80f31.avif",
+        "comun_hucha-apertura_dia_2x_15.35127e5e.avif",
+        "comun_hucha-apertura_dia_2x_16.5cb2fa40.avif"
+       ],
+       "bytes": 190878
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-apertura_dia_2x_01.7cd3c85d.webp",
+        "comun_hucha-apertura_dia_2x_02.b0f3767e.webp",
+        "comun_hucha-apertura_dia_2x_03.91a24137.webp",
+        "comun_hucha-apertura_dia_2x_04.a7a24cdd.webp",
+        "comun_hucha-apertura_dia_2x_05.ffbff049.webp",
+        "comun_hucha-apertura_dia_2x_06.8a7e0a86.webp",
+        "comun_hucha-apertura_dia_2x_07.700b79ce.webp",
+        "comun_hucha-apertura_dia_2x_08.93b7a2e8.webp",
+        "comun_hucha-apertura_dia_2x_09.78f2788d.webp",
+        "comun_hucha-apertura_dia_2x_10.c2ce1ec8.webp",
+        "comun_hucha-apertura_dia_2x_11.df5c9b33.webp",
+        "comun_hucha-apertura_dia_2x_12.e7886223.webp",
+        "comun_hucha-apertura_dia_2x_13.62d5b4ba.webp",
+        "comun_hucha-apertura_dia_2x_14.8066acb2.webp",
+        "comun_hucha-apertura_dia_2x_15.423f6370.webp",
+        "comun_hucha-apertura_dia_2x_16.bde5d067.webp"
+       ],
+       "bytes": 357266
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_hucha-apertura_dia_1x_01.23d6ae3b.avif",
+        "comun_hucha-apertura_dia_1x_02.201dd338.avif",
+        "comun_hucha-apertura_dia_1x_03.867d2c59.avif",
+        "comun_hucha-apertura_dia_1x_04.4cc1d078.avif",
+        "comun_hucha-apertura_dia_1x_05.c0de7c83.avif",
+        "comun_hucha-apertura_dia_1x_06.403cb48a.avif",
+        "comun_hucha-apertura_dia_1x_07.cc273a67.avif",
+        "comun_hucha-apertura_dia_1x_08.23f247c6.avif",
+        "comun_hucha-apertura_dia_1x_09.cec08689.avif",
+        "comun_hucha-apertura_dia_1x_10.ce0c5992.avif",
+        "comun_hucha-apertura_dia_1x_11.0486d6c0.avif",
+        "comun_hucha-apertura_dia_1x_12.d893ba2e.avif",
+        "comun_hucha-apertura_dia_1x_13.467bff34.avif",
+        "comun_hucha-apertura_dia_1x_14.1a90256e.avif",
+        "comun_hucha-apertura_dia_1x_15.6eaa23fa.avif",
+        "comun_hucha-apertura_dia_1x_16.a79eba07.avif"
+       ],
+       "bytes": 86380
+      },
+      "webp": {
+       "archivos": [
+        "comun_hucha-apertura_dia_1x_01.97f5f36f.webp",
+        "comun_hucha-apertura_dia_1x_02.6b17e92f.webp",
+        "comun_hucha-apertura_dia_1x_03.e8dee884.webp",
+        "comun_hucha-apertura_dia_1x_04.b0560fff.webp",
+        "comun_hucha-apertura_dia_1x_05.fe24ac5e.webp",
+        "comun_hucha-apertura_dia_1x_06.c08d2e70.webp",
+        "comun_hucha-apertura_dia_1x_07.d25e762c.webp",
+        "comun_hucha-apertura_dia_1x_08.9d59d090.webp",
+        "comun_hucha-apertura_dia_1x_09.6aca44d0.webp",
+        "comun_hucha-apertura_dia_1x_10.1c442106.webp",
+        "comun_hucha-apertura_dia_1x_11.5cc4351c.webp",
+        "comun_hucha-apertura_dia_1x_12.fe63921a.webp",
+        "comun_hucha-apertura_dia_1x_13.a59c6608.webp",
+        "comun_hucha-apertura_dia_1x_14.e48c51c9.webp",
+        "comun_hucha-apertura_dia_1x_15.7f67f0b3.webp",
+        "comun_hucha-apertura_dia_1x_16.3ce91653.webp"
+       ],
+       "bytes": 149198
+      }
+     }
+    }
+   },
+   "fotogramas": 16,
+   "fps": 40,
+   "anclajes": {
+    "dial": {
+     "x": 517.4,
+     "y": 514.2,
+     "r": 93.0,
+     "fondo": 3749.2
+    },
+    "dial_esfera": {
+     "x": 517.4,
+     "y": 514.2,
+     "r": 77.2,
+     "fondo": 3734.4
+    },
+    "dial_pomo": {
+     "x": 517.4,
+     "y": 514.2,
+     "r": 31.7,
+     "fondo": 3709.3
+    },
+    "bisagra": {
+     "x": 242.7,
+     "y": 483.8,
+     "r": 14.8,
+     "fondo": 3763.1
+    }
+   },
+   "anclajes_base": [
+    960,
+    880
+   ],
+   "grados": [
+    0.0,
+    2.0,
+    9.4,
+    23.4,
+    41.1,
+    57.2,
+    70.0,
+    79.7,
+    87.2,
+    92.8,
+    97.1,
+    100.2,
+    102.5,
+    103.9,
+    104.7,
+    105.0
+   ],
+   "recorte": [
+    40,
+    236,
+    840,
+    736
+   ],
+   "control_color": [
+    {
+     "modo": "noche",
+     "zona": [
+      488,
+      485,
+      493,
+      490
+     ],
+     "objetivo": "#EFE0BF",
+     "medido": "#F5DDC2",
+     "de2000": 5.1
+    },
+    {
+     "modo": "dia",
+     "zona": [
+      488,
+      485,
+      493,
+      490
+     ],
+     "objetivo": "#F1E8CF",
+     "medido": "#EBE4CC",
+     "de2000": 1.3
+    }
+   ]
+  }
+ }
+}

@@ -18,8 +18,8 @@
 </script>
 
 <script lang="ts">
-	// Las cajas de las que aún no hay render: la hucha y la caja del distrito (ART-T03). Están dibujadas con los
-	// materiales de la caja fuerte: la misma chapa esmaltada, el mismo latón y la misma luz de dentro.
+	// La hucha y la caja del distrito, dibujadas: es lo que se ve si no llegan los fotogramas de su render, y la del
+	// distrito hace también de caja fuerte. Llevan los mismos materiales: la chapa esmaltada, el latón y la luz de dentro.
 	//
 	// El cuerpo y lo de dentro son un SVG quieto. La puerta es una plancha con su grueso, que gira de verdad sobre
 	// la bisagra con las transformaciones 3D de CSS: por delante lleva el dial y la manivela; por detrás, la

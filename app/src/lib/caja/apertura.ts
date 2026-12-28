@@ -1,5 +1,6 @@
 // La apertura de una caja (ART-S01, S01b y S02): fotogramas sueltos pintados en un <canvas> (plan 5.7.4). La completa
-// de la caja fuerte tiene 24, y la corta, los suyos: 12. La hucha, que solo se abre con la corta, 16.
+// de la caja fuerte tiene 24, y la corta, los suyos: 12. La hucha, que solo se abre con la corta, 16. La del distrito,
+// 24, y su corta, 12 de esos mismos.
 //
 // Al entrar en la caja se descargan y se descodifican todos los fotogramas como `ImageBitmap`, para
 // que estén listos antes de 1300 ms tras pulsar «Girar la manivela» (6.12.3). Después se pintan
@@ -236,16 +237,16 @@ export function reproducir(
 // ----------------------------------------------------------------------------------------------------
 
 /**
- * Las que se ven abrirse. De la caja fuerte y de la hucha hay render; la caja del distrito se dibuja
- * (`CajaDibujada.svelte`) hasta que lo haya. La cámara del Banco Central es la puerta redonda de la portada
- * (`PuertaCamara.svelte`).
+ * Las que se ven abrirse. De las tres cajas hay render, y un dibujo por si no llegan los fotogramas
+ * (`CajaDibujada.svelte`). La cámara del Banco Central es la puerta redonda de la portada (`PuertaCamara.svelte`).
  */
 export type TipoDeCaja = 'hucha' | 'caja-fuerte' | 'distrito' | 'camara';
 
 /** Dónde está el render de cada caja y cómo se llama su capa frontal, la que se ve cerrada y sin dial. */
 export const RENDERS: Partial<Record<TipoDeCaja, { base: string; frontal: string }>> = {
 	hucha: { base: '/arte/hucha', frontal: 'comun_hucha-frontal' },
-	'caja-fuerte': { base: '/arte/caja-fuerte', frontal: 'comun_caja-fuerte-frontal' }
+	'caja-fuerte': { base: '/arte/caja-fuerte', frontal: 'comun_caja-fuerte-frontal' },
+	distrito: { base: '/arte/caja-distrito', frontal: 'comun_caja-distrito-frontal' }
 };
 
 /**
@@ -287,6 +288,8 @@ export interface Partitura {
 	secuencia: string;
 	fotogramas: number;
 	fps: number;
+	/** Si no se usan todos los de la secuencia, cuáles, contados desde 1. */
+	elegidos?: readonly number[];
 	/** Los pestillos de la puerta y lo que tarda en retirarse uno detrás de otro, en milisegundos. */
 	cuantosPestillos: number;
 	entrePestillos: number;
@@ -345,8 +348,22 @@ const DE_LA_HUCHA: Record<Version, Partitura> = {
 	corta: { ...PARTITURAS.corta, secuencia: 'comun_hucha-apertura', fotogramas: 16, fps: 40 }
 };
 
+/**
+ * La del distrito se abre casi siempre con la completa. La corta solo se ve con el ajuste «Siempre corta», así que no
+ * tiene fotogramas propios: son los doce de la completa que más se parecen a los de la corta de la caja fuerte.
+ */
+const DE_LA_DEL_DISTRITO: Record<Version, Partitura> = {
+	completa: { ...PARTITURAS.completa, secuencia: 'comun_caja-distrito-apertura' },
+	corta: {
+		...PARTITURAS.corta,
+		secuencia: 'comun_caja-distrito-apertura',
+		elegidos: [1, 4, 7, 8, 10, 11, 13, 15, 17, 19, 22, 24]
+	}
+};
+
 const DE_CADA_CAJA: Partial<Record<TipoDeCaja, Record<Version, Partitura>>> = {
 	hucha: DE_LA_HUCHA,
+	distrito: DE_LA_DEL_DISTRITO,
 	camara: DE_LA_CAMARA
 };
 

@@ -228,7 +228,7 @@ test('la versión corta pinta su propia secuencia, y la puerta queda igual de ab
 	expect(parecido).toBeLessThan(4);
 });
 
-// De la hucha y de la caja del distrito no hay fotogramas: están dibujadas, pero se abren igual.
+// La hucha y la caja del distrito se manejan igual que la caja fuerte.
 for (const [caja, nombre] of [
 	['hucha', 'La hucha'],
 	['distrito', 'La caja del distrito']
@@ -256,6 +256,73 @@ for (const [caja, nombre] of [
 		await expect(dibujo('cerrada')).toBeVisible();
 	});
 }
+
+// Con las dos, la puerta se ve abierta del todo; de la del distrito, la corta usa doce fotogramas de los veinticuatro.
+for (const [caja, version, fotogramas, dura] of [
+	['hucha', 'corta', 16, 800],
+	['caja-distrito', 'corta', 12, 800],
+	['caja-distrito', 'completa', 24, 2600]
+] as const) {
+	test(`${caja} (${version}): abre con su secuencia, encima de su capa y con el esmalte del dial`, async ({
+		page,
+		browserName
+	}, info) => {
+		const tipo = caja === 'hucha' ? caja : 'distrito';
+		await abrir(page, 'noche', `?movimiento=completo&version=${version}&caja=${tipo}`);
+		// El fotograma 01 trae el anillo de latón: la interfaz le pinta el esmalte del SVG, y no se nota el cambio.
+		const casilla = page.getByLabel(/Ver el fotograma 01/);
+		await casilla.check();
+		await expect(page.locator('.lienzo')).toHaveClass(/visible/);
+		const [enElLienzo, enElDial] = await page.evaluate(async (caja) => {
+			const lienzo = document.querySelector<HTMLCanvasElement>('.lienzo')!;
+			const { recursos } = await (await fetch(`/arte/${caja}/manifiesto.json`)).json();
+			const { anclajes, recorte } = recursos[`comun_${caja}-apertura`];
+			const escala = lienzo.width / (recorte[2] - recorte[0]);
+			// En el anillo, abajo a la derecha: ahí no llegan ni la esfera ni el índice.
+			const lado = anclajes.dial.r * 0.87 * Math.SQRT1_2;
+			const [x, y] = [(anclajes.dial.x + lado - recorte[0]) * escala, (anclajes.dial.y + lado - recorte[1]) * escala];
+			const color = lienzo.getContext('2d')!.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+			const muestra = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
+			muestra.fillStyle = getComputedStyle(document.querySelector('#dial-anillo-fijo circle + circle')!).stroke;
+			muestra.fillRect(0, 0, 1, 1);
+			return [[...color], [...muestra.getImageData(0, 0, 1, 1).data]];
+		}, caja);
+		for (const [i, canal] of enElLienzo!.entries()) expect(Math.abs(canal - enElDial![i]!)).toBeLessThan(12);
+		await casilla.uncheck();
+
+		// Los fotogramas son un trozo de la imagen: van en su sitio, y la capa se queda debajo.
+		const entera = (await page.locator('.caja').boundingBox())!;
+		const lienzo = (await page.locator('.lienzo').boundingBox())!;
+		expect(lienzo.width).toBeLessThan(entera.width);
+		expect(lienzo.y + lienzo.height).toBeLessThan(entera.y + entera.height);
+		await page.getByRole('button', { name: 'Girar la manivela' }).click();
+		await page.waitForTimeout(dura + 100);
+		await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abierta');
+		await expect(page.locator('.capa')).toBeVisible();
+		const r = await medidaReproduccion(page);
+		expect(r.pintados + r.saltados).toBe(fotogramas);
+		// La hucha va a 40 por segundo: en una pantalla de 60 Hz se ven todos, si el equipo no está ocupado en otra cosa.
+		expect(r.saltados).toBeLessThanOrEqual(Math.min(umbrales(info, browserName).saltados + 1, fotogramas - 2));
+	});
+}
+
+test('en una partida, si no llegan los fotogramas se abre la caja dibujada', async ({ page }) => {
+	await page.route(/\/arte\/.+\.(avif|webp)$/, (ruta) => ruta.abort());
+	for (const [caja, nombre] of [
+		['hucha', 'La hucha'],
+		['distrito', 'La caja del distrito'],
+		// De la caja fuerte no hay dibujo: se le parece la del distrito.
+		['caja-fuerte', 'La caja del distrito']
+	] as const) {
+		await abrir(page, 'noche', `?mandada=si&movimiento=completo&version=corta&caja=${caja}`);
+		const dibujo = (como: string) =>
+			page.getByRole('img', { name: `${nombre} de Ferrán y Cía., ${como}`, exact: true });
+		await expect(dibujo('cerrada')).toBeVisible();
+		await expect(page.locator('.lienzo')).toHaveCount(0);
+		await page.getByRole('button', { name: 'Abrir desde fuera' }).click();
+		await expect(dibujo('abierta')).toBeVisible();
+	}
+});
 
 test('al cambiar de modo, la capa y los fotogramas son los del modo nuevo', async ({ page }) => {
 	await abrir(page, 'noche', '?escala=1x');
@@ -339,4 +406,15 @@ test('el arte de la caja cabe en su presupuesto', async ({ browserName }, info) 
 		expect(frontal + dialBrotli).toBeLessThanOrEqual(300 * KB);
 	}
 	expect(dialBrotli).toBeLessThanOrEqual(4 * KB); // ART-U05
+	for (const [caja, tope] of [
+		['hucha', 220],
+		['caja-distrito', 500]
+	] as const) {
+		const { recursos } = JSON.parse(readFileSync(new URL(`../${caja}/manifiesto.json`, carpeta), 'utf8'));
+		for (const modo of ['noche', 'dia']) {
+			const pesa = (cual: string) => recursos[`comun_${caja}-${cual}`].modos[modo]['2x'].avif.bytes / KB;
+			expect(pesa('frontal')).toBeLessThanOrEqual(30);
+			expect(pesa('apertura')).toBeLessThanOrEqual(tope);
+		}
+	}
 });

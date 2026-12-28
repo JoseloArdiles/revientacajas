@@ -3,6 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { SONIDO_POR_DEFECTO } from '../../src/lib/audio/ajustes-sonido.ts';
+import { girado } from '../../src/lib/caja/anillo.ts';
 import {
 	COMPASES,
 	type Compas,
@@ -10,9 +11,11 @@ import {
 	NOMBRES_DE_CAJA,
 	PARTITURAS,
 	partituraDe,
+	RENDERS,
 	saltaCon,
 	seguirPartitura,
-	tipoDeCaja
+	tipoDeCaja,
+	type TipoDeCaja
 } from '../../src/lib/caja/apertura.ts';
 import { puesta } from '../../src/lib/director/puesta.ts';
 import type { ClaseCaja, Evento, VistaPartida } from '../../src/lib/nucleo/generado/nucleo.js';
@@ -34,6 +37,7 @@ test.describe('la partitura y el sonido', () => {
 	for (const [nombre, tipo, version, clase, evento] of [
 		['la del distrito', 'distrito', 'completa', 'Distrito', { tipo: 'CajaDistritoAbierta', parada: 5 }],
 		['la corta', 'caja-fuerte', 'corta', 'CajaFuerte', { tipo: 'CajaAbierta', caja: '05-el-puerto/muelle' }],
+		['la de la hucha', 'hucha', 'corta', 'Hucha', { tipo: 'CajaAbierta', caja: '05-el-puerto/lonja' }],
 		['la de la cámara', 'camara', 'completa', 'Sala', { tipo: 'CamaraAbierta' }]
 	] as const) {
 		test(`en ${nombre}, cada cosa se mueve cuando suena`, () => {
@@ -69,17 +73,59 @@ test.describe('la partitura y el sonido', () => {
 	});
 });
 
-test('la caja fuerte tiene los fotogramas que pide cada versión', () => {
-	const archivo = new URL('../../static/arte/caja-fuerte/manifiesto.json', import.meta.url);
-	const { recursos } = JSON.parse(readFileSync(archivo, 'utf8')) as Manifiesto;
-	for (const { secuencia, fotogramas, fps } of Object.values(PARTITURAS)) {
-		const recurso = recursos[secuencia]!;
-		expect({ fotogramas: recurso.fotogramas, fps: recurso.fps }).toEqual({ fotogramas, fps });
-		// En el mismo sitio y del mismo tamaño que la capa frontal: al cambiar una por otra, nada salta.
-		const { tam_2x, anclajes } = recursos['comun_caja-fuerte-frontal']!;
-		expect(recurso.tam_2x).toEqual(tam_2x);
-		expect(recurso.anclajes?.dial).toEqual(anclajes?.dial);
-	}
+/** El manifiesto de una caja, tal como se publica. */
+function manifiestoDe(base: string): Manifiesto {
+	const archivo = new URL(`../../static${base}/manifiesto.json`, import.meta.url);
+	return JSON.parse(readFileSync(archivo, 'utf8')) as Manifiesto;
+}
+
+for (const [tipo, { base, frontal }] of Object.entries(RENDERS)) {
+	test(`${tipo}: están los fotogramas que pide cada versión, y casan con su capa`, () => {
+		const { recursos } = manifiestoDe(base);
+		const { tam_2x, anclajes } = recursos[frontal]!;
+		for (const version of ['completa', 'corta'] as const) {
+			const { secuencia, fotogramas, fps, elegidos, entra, dura } = partituraDe(tipo as TipoDeCaja, version);
+			const recurso = recursos[secuencia]!;
+			if (elegidos) {
+				// Los que se cogen de una más larga van en orden, del primero al último: la puerta queda igual de abierta.
+				expect(elegidos).toHaveLength(fotogramas);
+				expect([elegidos[0], elegidos.at(-1)]).toEqual([1, recurso.fotogramas]);
+				expect(elegidos).toEqual([...new Set(elegidos)].sort((a, b) => a - b));
+			} else expect(recurso.fotogramas).toBe(fotogramas);
+			expect(entra.puerta! + ((fotogramas - 1) * 1000) / fps).toBeLessThanOrEqual(dura);
+			// En el mismo sitio que la capa frontal: al cambiar una por otra, nada salta.
+			expect(recurso.anclajes_base).toEqual(tam_2x);
+			expect(recurso.anclajes?.dial).toEqual(anclajes?.dial);
+			const [x0, y0, x1, y1] = recurso.recorte ?? [0, 0, ...tam_2x];
+			expect(recurso.tam_2x).toEqual([x1 - x0, y1 - y0]);
+			expect(Math.min(x0, y0, tam_2x[0] - x1, tam_2x[1] - y1)).toBeGreaterThanOrEqual(0);
+		}
+	});
+}
+
+test('la corta del distrito abre la puerta al paso de la corta de la caja fuerte', () => {
+	const { elegidos, secuencia } = partituraDe('distrito', 'corta');
+	const { grados } = manifiestoDe('/arte/caja-distrito').recursos[secuencia]!;
+	const gira = elegidos!.map((n) => grados![n - 1]!);
+	// La curva de su receta: `cubic-bezier(0.3, 0, 0.2, 1)`, en doce fotogramas y hasta los 105 grados.
+	const comoLaCorta = [0, 4, 19, 42.7, 63.4, 78.1, 88.3, 95.3, 100, 102.9, 104.5, 105];
+	for (const [i, grado] of gira.entries()) expect(Math.abs(grado - comoLaCorta[i]!)).toBeLessThan(8);
+});
+
+test('el esmalte del dial sigue a la puerta mientras gira', () => {
+	const { anclajes, grados } = manifiestoDe('/arte/hucha').recursos['comun_hucha-apertura']!;
+	const { dial, bisagra } = anclajes!;
+	expect(grados![0]).toBe(0);
+	expect(grados!.at(-1)).toBe(105);
+	expect(girado(dial!, bisagra!, 0)).toEqual({ x: dial!.x, y: dial!.y, rx: dial!.r, ry: dial!.r });
+	// De canto, solo se ve lo que sobresale, y a la izquierda de la bisagra.
+	const deCanto = girado(dial!, bisagra!, 90);
+	expect(deCanto.rx).toBeCloseTo(0);
+	expect(deCanto.x).toBeCloseTo(bisagra!.x - (bisagra!.fondo! - dial!.fondo!));
+	// A medio abrir, más estrecho y sin cambiar de altura.
+	const aMedias = girado(dial!, bisagra!, 60);
+	expect(aMedias.rx).toBeCloseTo(dial!.r! / 2);
+	expect(aMedias).toMatchObject({ y: dial!.y, ry: dial!.r });
 });
 
 test('la puerta de la cámara tiene un pestillo por distrito, y tarda lo mismo que las demás', () => {

@@ -38,9 +38,8 @@
 	//   z4  la luz que sale de dentro: un degradado radial en modo «screen»
 	//   z5  el sello del Escribano
 	//
-	// De la caja del distrito no hay render: en su lugar va `CajaDibujada`, que trae la puerta con su dial. También se
-	// ve esa si no se pueden traer los fotogramas de las demás. Debajo de la caja está la cartela: las ruedas con su
-	// cerca, lo que abrió cada pestillo y el botín.
+	// Si en mitad de una partida no se pueden traer los fotogramas, en su lugar va `CajaDibujada`, que trae la puerta con
+	// su dial. Debajo de la caja está la cartela: las ruedas con su cerca, lo que abrió cada pestillo y el botín.
 	//
 	// La cámara del Banco Central es la puerta redonda de la portada. En su cartela están los quince pestillos con lo
 	// que llevan grabado, y cada placa se vuelve de latón cuando se retira el suyo.
@@ -296,7 +295,15 @@
 			return;
 		}
 		try {
-			const p = await preparar(render.base, recurso, modo, escalaUsada, formato, undefined, control.signal);
+			const p = await preparar(
+				render.base,
+				recurso,
+				modo,
+				escalaUsada,
+				formato,
+				partitura.elegidos,
+				control.signal
+			);
 			if (mia !== vez) return liberar(p.mapas);
 			mapas = p.mapas;
 			// Calentar el lienzo: el primer dibujo crea el contexto y sube la imagen a la tarjeta
@@ -355,9 +362,11 @@
 	// 3. «Girar la manivela».
 
 	/** Encima de un fotograma, el anillo del dial con el esmalte que se lleva puesto: en el render es de latón. */
-	function conSuEsmalte(fotograma: number) {
+	function conSuEsmalte(pintado: number) {
 		const anillo = capaDelDial?.querySelector('#dial-anillo-fijo circle + circle');
-		if (lienzo && apertura && anillo) esmaltar(lienzo, apertura, fotograma, getComputedStyle(anillo).stroke);
+		if (!lienzo || !apertura || !anillo) return;
+		const fotograma = (partitura.elegidos?.[pintado] ?? pintado + 1) - 1;
+		esmaltar(lienzo, apertura, fotograma, getComputedStyle(anillo).stroke);
 	}
 
 	/** Pinta la puerta como queda al final, si es de las de fotogramas. */

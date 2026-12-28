@@ -12,7 +12,9 @@ Opciones (después de «--»):
   --receta RUTA       la receta TOML (obligatoria)
   --modo noche|dia    solo ese modo (por defecto, los de cada salida)
   --salida NOMBRE     solo esa salida (por defecto, todas)
-  --fotogramas N      solo los N primeros fotogramas de las secuencias (para probar deprisa)
+  --fotogramas 1,24   de las secuencias, solo esos fotogramas (para probar deprisa)
+  --borrador          a un tercio del tamaño y con 16 muestras, para mirar la forma. De las secuencias, tres
+                      fotogramas. Va a la carpeta `borrador` de los maestros: `convertir.py` no lo ve
 
 `--python-exit-code 1` es imprescindible: sin esa opción, un error de Python termina con código 0
 y el lote parece correcto (5.10.9).
@@ -44,7 +46,8 @@ ap = argparse.ArgumentParser(prog="render_lote.py")
 ap.add_argument("--receta", required=True)
 ap.add_argument("--modo", choices=["noche", "dia"])
 ap.add_argument("--salida")
-ap.add_argument("--fotogramas", type=int)
+ap.add_argument("--fotogramas", type=lambda lista: [int(n) for n in lista.split(",")])
+ap.add_argument("--borrador", action="store_true")
 args = ap.parse_args(argv)
 
 with open(args.receta, "rb") as fh:
@@ -55,7 +58,7 @@ if not bpy.app.version_string.startswith(receta.get("blender", "")):
 if receta.get("motor", "eevee") != "eevee":
     raise SystemExit("este guion solo sabe renderizar con EEVEE (las recetas no mezclan motores)")
 
-MAESTROS = os.path.join(ARTE, receta["maestros"])
+MAESTROS = os.path.join(ARTE, receta["maestros"], *(["borrador"] if args.borrador else []))
 os.makedirs(MAESTROS, exist_ok=True)
 ruta_anclajes = os.path.join(MAESTROS, "anclajes.json")
 ruta_registro = os.path.join(MAESTROS, "registro.jsonl")
@@ -70,11 +73,11 @@ def ajustes_de_render(salida, modo):
     r = esc.render
     r.engine = "BLENDER_EEVEE"
     r.resolution_x, r.resolution_y = salida["resolucion_2x"]
-    r.resolution_percentage = 100
+    r.resolution_percentage = 34 if args.borrador else 100
     r.film_transparent = bool(salida.get("transparente"))
     r.filter_size = 1.2
     ee = esc.eevee
-    ee.taa_render_samples = salida["muestras"]
+    ee.taa_render_samples = 16 if args.borrador else salida["muestras"]
     ee.use_raytracing = True
     for prop, valor in [("ray_tracing_method", "SCREEN"), ("use_shadows", True), ("shadow_ray_count", 2),
                         ("shadow_step_count", 8), ("use_fast_gi", True), ("fast_gi_method", "GLOBAL_ILLUMINATION")]:
@@ -116,7 +119,8 @@ def registrar(info):
         fh.write(json.dumps(info, ensure_ascii=False) + "\n")
 
 
-def guardar_anclajes(nombre, salida):
+def guardar_anclajes(nombre, salida, **mas):
+    """Los de una salida. En `mas`, los `grados` de la puerta en cada fotograma de una secuencia."""
     if not salida.get("anclajes"):
         return
     ancho, alto = salida["resolucion_2x"]
@@ -126,7 +130,7 @@ def guardar_anclajes(nombre, salida):
     if os.path.exists(ruta_anclajes):
         with open(ruta_anclajes, encoding="utf-8") as fh:
             todos = json.load(fh)
-    todos[nombre] = {"base": [ancho, alto], "camara": salida["camara"], **datos}
+    todos[nombre] = {"base": [ancho, alto], "camara": salida["camara"], **mas, **datos}
     with open(ruta_anclajes, "w", encoding="utf-8") as fh:
         json.dump(todos, fh, ensure_ascii=False, indent=2)
     print("ANCLAJES", nombre, json.dumps(datos, ensure_ascii=False))
@@ -150,11 +154,13 @@ for salida in receta["salida"]:
             accion = ACCIONES[seq["accion"]]
             curva = cubic_bezier(*seq.get("curva", [0.0, 0.0, 1.0, 1.0]))
             n = seq["fotogramas"]
-            for f in range(min(n, args.fotogramas or n)):
+            grados = [round(accion(curva(f / (n - 1)), f / (n - 1)), 1) for f in range(n)]
+            solo = args.fotogramas or ([1, n // 2, n] if args.borrador else range(1, n + 1))
+            for f in (numero - 1 for numero in solo):
                 t = f / (n - 1)
                 accion(curva(t), t)
                 if f == 0:
-                    guardar_anclajes(nombre, salida)  # el dial 3D del fotograma 01, en su sitio
+                    guardar_anclajes(nombre, salida, grados=grados)  # el dial 3D del fotograma 01, en su sitio
                 esc.render.filepath = os.path.join(MAESTROS, f"{nombre}_{modo}_2x_{f + 1:02d}.png")
                 ti = time.perf_counter()
                 bpy.ops.render.render(write_still=True)

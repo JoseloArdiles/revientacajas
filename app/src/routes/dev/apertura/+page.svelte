@@ -7,8 +7,9 @@
 	// (app/test/e2e/apertura.spec.ts). Parámetros de la dirección (todos opcionales):
 	// - `?caja=hucha`, `caja-fuerte`, `distrito` o `camara`;
 	// - `?movimiento=completo`, `reducido` o `ninguno` (por defecto, el del ajuste, que sigue al sistema);
-	// - `?version=corta` (12 fotogramas) o `completa` (24);
-	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`.
+	// - `?version=corta` o `completa`; cuántos fotogramas tiene cada una lo dice `partituraDe`;
+	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`;
+	// - `?mandada=si`: se abre como en una partida, desde fuera del componente.
 	import { page } from '$app/state';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
@@ -16,9 +17,12 @@
 	import {
 		cargarManifiesto,
 		NOMBRES_DE_CAJA,
+		partituraDe,
+		RENDERS,
 		type Manifiesto,
 		type Reproduccion,
-		type TipoDeCaja
+		type TipoDeCaja,
+		type Version
 	} from '#lib/caja/apertura.ts';
 	import { leerIndice } from '#lib/nucleo/indice.ts';
 
@@ -38,10 +42,12 @@
 	let movimiento = $state<Movimiento>(
 		uno(parametro('movimiento'), ['sistema', 'completo', 'reducido', 'ninguno'], 'sistema')
 	);
-	let version = $state(uno(parametro('version'), ['completa', 'corta'], 'completa'));
+	let version = $state<Version>(uno(parametro('version'), ['completa', 'corta'], 'completa'));
 	let escala = $state(uno(parametro('escala'), ['auto', '1x', '2x'], 'auto'));
 	let formato = $state(uno(parametro('formato'), ['auto', 'avif', 'webp'], 'auto'));
 	let compararDial = $state(false);
+	const mandada = parametro('mandada') === 'si';
+	let abriendo = $state(false);
 
 	const modo = $derived(ajustes.resuelto?.tema ?? 'noche');
 	const movimientoUsado = $derived(
@@ -50,15 +56,27 @@
 
 	let preparada = $state<MedidaPreparar | null>(null);
 	let reproduccion = $state<Reproduccion | null>(null);
-	let manifiesto = $state<Manifiesto | null>(null);
-	cargarManifiesto('/arte/caja-fuerte').then((m) => (manifiesto = m));
+	/** Los de todas las cajas que tienen render, para la tabla de pesos. */
+	let manifiestos = $state.raw<Manifiesto[]>([]);
+	void Promise.all(Object.values(RENDERS).map(({ base }) => cargarManifiesto(base))).then(
+		(todos) => (manifiestos = todos)
+	);
+	const recursos = $derived(manifiestos.flatMap(({ recursos }) => Object.entries(recursos)));
+	const cuantos = (cual: Version) => {
+		const { fotogramas } = partituraDe(caja, cual);
+		return RENDERS[caja] ? ` (${fotogramas} fotogramas)` : '';
+	};
 
 	const kb = (b: number) => `${(b / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 })} KB`;
 	const ms = (n: number) => `${Math.round(n).toLocaleString('es-ES')} ms`;
 	const NOMBRES: Record<string, string> = {
-		'comun_caja-fuerte-frontal': 'Capa frontal sin dial (ART-T02)',
-		'comun_caja-fuerte-apertura': 'Apertura, 24 fotogramas (ART-S01)',
-		'comun_caja-fuerte-apertura-corta': 'Apertura corta, 12 fotogramas (ART-S01b)'
+		'comun_caja-fuerte-frontal': 'Caja fuerte, sin dial (ART-T02)',
+		'comun_caja-fuerte-apertura': 'Su apertura, 24 fotogramas (ART-S01)',
+		'comun_caja-fuerte-apertura-corta': 'La corta, 12 fotogramas (ART-S01b)',
+		'comun_hucha-frontal': 'Hucha, sin dial (ART-T03)',
+		'comun_hucha-apertura': 'Su apertura, 16 fotogramas (ART-S02)',
+		'comun_caja-distrito-frontal': 'Caja del distrito, sin dial (ART-T03)',
+		'comun_caja-distrito-apertura': 'Su apertura, 24 fotogramas; la corta son 12 de ellos'
 	};
 </script>
 
@@ -95,16 +113,16 @@
 		<label>
 			Versión
 			<select bind:value={version}>
-				<option value="completa">Completa (24 fotogramas)</option>
-				<option value="corta">Corta (12 fotogramas)</option>
+				<option value="completa">Completa{cuantos('completa')}</option>
+				<option value="corta">Corta{cuantos('corta')}</option>
 			</select>
 		</label>
 		<label>
 			Escala
 			<select bind:value={escala}>
 				<option value="auto">La de esta pantalla</option>
-				<option value="1x">1x (480 × 600)</option>
-				<option value="2x">2x (960 × 1200)</option>
+				<option value="1x">1x</option>
+				<option value="2x">2x</option>
 			</select>
 		</label>
 		<label>
@@ -126,7 +144,7 @@
 			<Apertura
 				{modo}
 				movimiento={movimientoUsado}
-				version={version as 'completa' | 'corta'}
+				{version}
 				tipo={caja}
 				ruedas={caja === 'hucha' ? 3 : caja === 'distrito' ? 7 : 5}
 				{grabados}
@@ -139,17 +157,21 @@
 				escala={escala as 'auto' | '1x' | '2x'}
 				formato={formato as 'auto' | 'avif' | 'webp'}
 				{compararDial}
+				abriendo={mandada ? abriendo : undefined}
 				alPreparar={(m) => {
 					preparada = m;
 					reproduccion = null;
 				}}
 				alReproducir={(r) => (reproduccion = r)}
 			/>
+			{#if mandada}
+				<button type="button" class="boton boton--principal" onclick={() => (abriendo = true)}>Abrir desde fuera</button>
+			{/if}
 		</div>
 
 		<section class="medidas" aria-labelledby="t-medidas">
 			<h2 id="t-medidas">Medidas en este navegador</h2>
-			{#if caja !== 'caja-fuerte'}
+			{#if !RENDERS[caja]}
 				<p>Esta caja está dibujada: no tiene fotogramas que preparar.</p>
 			{:else if preparada}
 				<dl>
@@ -185,14 +207,14 @@
 				</dl>
 			{/if}
 
-			{#if manifiesto}
+			{#if recursos.length > 0}
 				<h2>Pesos (6.12.1)</h2>
 				<table>
 					<thead>
 						<tr><th scope="col">Recurso</th><th scope="col">Modo</th><th scope="col">AVIF 2x</th><th scope="col">WebP 2x</th><th scope="col">AVIF 1x</th></tr>
 					</thead>
 					<tbody>
-						{#each Object.entries(manifiesto.recursos) as [nombre, r] (nombre)}
+						{#each recursos as [nombre, r] (nombre)}
 							{#each Object.entries(r.modos) as [m, e] (m)}
 								<tr>
 									<th scope="row">{NOMBRES[nombre] ?? nombre}</th>
@@ -205,7 +227,10 @@
 						{/each}
 					</tbody>
 				</table>
-				<p class="tenue">Presupuesto: capa frontal ≤ 25 KB, apertura ≤ 500 KB y corta ≤ 260 KB, a 2x y en AVIF, por modo.</p>
+				<p class="tenue">
+					Presupuesto, a 2x y en AVIF, por modo: capa frontal ≤ 25 KB (30 en la hucha y en la del distrito), apertura ≤
+					500 KB, corta ≤ 260 KB y la de la hucha, ≤ 220 KB.
+				</p>
 			{/if}
 		</section>
 	</div>

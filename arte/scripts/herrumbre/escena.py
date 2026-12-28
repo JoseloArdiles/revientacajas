@@ -49,5 +49,5 @@ def aplicar_modo(modo):
     dentro = bpy.data.objects.get("luz_dentro")
     if dentro is not None:
         dentro.data.temperature = m["luz_dentro_kelvin"]
-        dentro["potencia_abierta"] = m["luz_dentro_w"]
+        dentro["potencia_abierta"] = m["luz_dentro_w"] * dentro.get("escala_potencia", 1.0)
         dentro.data.energy = 0.0

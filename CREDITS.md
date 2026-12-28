@@ -22,14 +22,14 @@ CC BY-SA 4.0 ([texto completo](contenido/LICENSE)).
 ## Imagen
 
 - **Studio Small 01 (versión de 1K incluida en Blender como studio.exr)**, de Greg Zaal (Poly Haven). Licencia: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es). [Página de la obra](https://polyhaven.com/a/studio_small_01). Cambios: Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen.
-- **La caja fuerte de Ferrán y Cía., su apertura y la imagen para redes**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Las cajas de Ferrán y Cía., sus aperturas y la imagen para redes**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - **El dial de la cerradura**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - **El logo, el icono y el plano de Herrumbre**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Tipografía
 
 - **Archivo**, de The Archivo Project Authors (Omnibus-Type). Licencia: [SIL OFL 1.1](https://openfontlicense.org). [Página de la obra](https://github.com/Omnibus-Type/Archivo). Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo). Cambios: Recortada a los caracteres, los pesos y las anchuras que usa el juego.
-- **Besley**, de The Besley Project Authors (Owen Earl, indestructible type). Licencia: [SIL OFL 1.1](https://openfontlicense.org). [Página de la obra](https://github.com/indestructible-type/Besley). Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley). Cambios: Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas. En la caja fuerte, sus letras y sus números están en relieve sobre la placa y el dial.
+- **Besley**, de The Besley Project Authors (Owen Earl, indestructible type). Licencia: [SIL OFL 1.1](https://openfontlicense.org). [Página de la obra](https://github.com/indestructible-type/Besley). Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley). Cambios: Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas. En las cajas, sus letras y sus números están en relieve sobre la placa y el dial.
 - **Recursive**, de The Recursive Project Authors (Arrow Type, Stephen Nixon). Licencia: [SIL OFL 1.1](https://openfontlicense.org). [Página de la obra](https://github.com/arrowtype/recursive). Copyright 2020 The Recursive Project Authors (https://github.com/arrowtype/recursive). Cambios: Recortada a los caracteres, los pesos y los estilos que usa el juego. El cero lleva siempre la barra.
 
 ## Herramientas

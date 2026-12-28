@@ -42,7 +42,22 @@ fn la_receta_de_la_caja_dice_que_maestros_deja() {
         assert!(maestros.iter().any(|m| m == nombre), "{nombre}");
     }
     let error = elegir(repo(), Some("caja-floja")).unwrap_err();
-    assert!(error.contains("Las que hay: caja-fuerte"), "{error}");
+    for receta in ["caja-distrito", "caja-fuerte", "hucha"] {
+        assert!(error.contains(receta), "{receta} en {error}");
+    }
+}
+
+#[test]
+fn las_demas_cajas_tienen_su_capa_y_una_apertura() {
+    for (caja, fotogramas) in [("hucha", 16), ("caja-distrito", 24)] {
+        let recetas = elegir(repo(), Some(caja)).unwrap();
+        // La capa cerrada y la apertura, de noche y de día, y los anclajes.
+        assert_eq!(
+            recetas[0].maestros().len(),
+            2 + 2 * fotogramas + 1,
+            "{caja}"
+        );
+    }
 }
 
 // ---- Un repositorio de mentira -----------------------------------------------------------------
