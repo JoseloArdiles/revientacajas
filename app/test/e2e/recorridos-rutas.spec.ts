@@ -142,10 +142,15 @@ function politicaPara(html: string): string {
 	return POLITICA.replace(/script-src [^;]*/, (suya) => [suya, ...hashes].join(' '));
 }
 
+/** Las que se están yendo de una pantalla: irse con una descarga a medias la corta, y sale en la consola como un error. */
+const yendose = new WeakSet<Page>();
+
 /** Apunta todo lo que no tendría que pasar en una pantalla. Va antes de abrir ninguna. */
 async function vigilar(page: Page, origen: string): Promise<string[]> {
 	const faltas: string[] = [];
-	const apuntar = (que: string) => faltas.push(`${page.url().replace(origen, '')}: ${que}`);
+	const apuntar = (que: string) => {
+		if (!yendose.has(page)) faltas.push(`${page.url().replace(origen, '')}: ${que}`);
+	};
 	const deCasa = (url: string) => /^(data|blob):/.test(url) || new URL(url).origin === origen;
 
 	page.on('console', (m) => {
@@ -195,11 +200,13 @@ const h1 = (page: Page, name: string | RegExp = /\S/) => page.getByRole('heading
 
 /** Va a una dirección y mira que se vea lo suyo. Si no, se apunta y se sigue con las demás. */
 async function visitar(page: Page, { ruta, queda = ruta, titulo, ve }: Visita) {
+	yendose.add(page);
+	await page.goto('about:blank');
+	yendose.delete(page);
 	await page.goto(ruta);
 	await expect.soft(h1(page, titulo), `el título de ${ruta}`).toBeVisible({ timeout: 10_000 });
 	if (ve) await expect.soft(ve(page).first(), `lo que enseña ${ruta}`).toBeVisible();
 	await expect.soft(page, `adónde lleva ${ruta}`).toHaveURL(queda);
-	// Irse con una descarga a medias la corta, y Firefox lo apunta como un error.
 	await page.waitForLoadState('networkidle');
 }
 

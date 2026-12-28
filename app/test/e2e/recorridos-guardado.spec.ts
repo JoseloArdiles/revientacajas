@@ -268,7 +268,7 @@ test.describe('a mitad de una caja', () => {
 
 	test('una caja a medias se exporta en Chromium y se sigue en Firefox', async ({ page, browserName, baseURL }) => {
 		test.skip(browserName !== 'chromium', 'Ya usa los dos navegadores: basta con hacerlo una vez');
-		test.setTimeout(40_000);
+		test.slow();
 		const jugador = await entrar(page);
 		await jugador.contestar(true);
 		await seExplica(page);

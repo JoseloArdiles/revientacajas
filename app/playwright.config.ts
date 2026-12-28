@@ -69,6 +69,9 @@ export default defineConfig({
 	workers: enCI ? 2 : 3,
 	forbidOnly: enCI,
 	retries: enCI ? 1 : 0,
+	// Las máquinas de la CI van unas veces la mitad de deprisa que otras: que falle lo que está mal, no lo que tarda.
+	timeout: enCI ? 90_000 : 30_000,
+	expect: { timeout: enCI ? 15_000 : 5000 },
 	reporter: enCI ? [['list'], ['github']] : 'list',
 	use: {
 		baseURL: `http://localhost:${PUERTO}`,

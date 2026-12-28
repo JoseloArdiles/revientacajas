@@ -91,7 +91,7 @@ test('al llegar desde otra pantalla, el foco y la línea van a la parada actual'
 });
 
 test('una obra se paga en la vista Ciudad y se ve en su edificio', async ({ page }) => {
-	test.setTimeout(60_000);
+	test.slow();
 	await entrarCon(page, partidaEnLaParada(5, 'Rosa'), '/plano?vista=ciudad');
 	await enLaCiudad(page);
 	const obra = (n: number) => page.locator(`.ciudad [data-obra="${n}"]`);

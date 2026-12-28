@@ -41,7 +41,7 @@ test('tras un fallo, el botón principal es el de su lámina, que se ve entera y
 
 test('los rayos X la abren justo antes de lo que decide, sin decir si compila', async ({ page, browserName }) => {
 	test.skip(browserName !== 'chromium', 'Hay que jugar cinco paradas para llegar: basta con uno');
-	test.setTimeout(60_000);
+	test.slow();
 	const jugador = new Jugador(page, 5);
 	await entrarCon(page, partidaEnLaParada(6, 'Rosa'));
 	await repetirCaja(page, 5, 'muelle');
@@ -88,7 +88,7 @@ test('los rayos X la abren justo antes de lo que decide, sin decir si compila', 
 
 test('ampliada se sigue en el mismo paso, y al volver está todo como se dejó', async ({ page, browserName }) => {
 	test.skip(browserName !== 'chromium', 'Hay que jugar cuatro paradas para llegar: basta con uno');
-	test.setTimeout(60_000);
+	test.slow();
 	const jugador = new Jugador(page, 5);
 	await entrarCon(page, partidaEnLaParada(5, 'Rosa'), '/distrito/5/plan?pagina=2');
 	const saltar = jugador.boton('Saltar la escena');

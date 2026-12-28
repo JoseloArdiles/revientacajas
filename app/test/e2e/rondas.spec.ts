@@ -111,7 +111,7 @@ test('la mesa de trabajo: ruedas de una llave hasta que se deja', async ({ page 
 });
 
 test('la mesa con una parada entera: se elige desde la trastienda con el teclado y se deja desde la pausa', async ({ page }) => {
-	test.setTimeout(60_000);
+	test.slow();
 	await entrarCon(page, partida(), '/trastienda');
 	const jugador = new Jugador(page, 0, 1);
 	await page.getByRole('link', { name: 'Practicar una llave' }).click();

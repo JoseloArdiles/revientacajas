@@ -68,23 +68,22 @@ export async function seExplica(page: Page): Promise<string> {
 /**
  * Espera a que acaben las transiciones: a mitad de un fundido, los colores todavía no son los buenos. Una puede empezar un
  * fotograma después de que salga lo que la pone en marcha, o al acabar otra: por eso se mira hasta que no queda ninguna.
+ * No se espera a que cada una avise de que acaba (`finished`): si se cancela a la vez, puede no avisar nunca.
  */
-export async function quieta(page: Page) {
-	// Axe abre otra pestaña para sus cuentas, y después esta se puede quedar detrás: ahí no corren los fotogramas.
-	await page.bringToFront();
-	await page.evaluate(async () => {
-		const fotograma = () => new Promise((listo) => requestAnimationFrame(listo));
-		for (let veces = 0; veces < 20; veces++) {
-			await fotograma();
-			await fotograma();
-			const enMarcha = document
-				.getAnimations()
-				.filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
-			if (enMarcha.length === 0) return;
-			await Promise.allSettled(enMarcha.map((a) => a.finished));
-		}
+export const quieta = (page: Page) =>
+	page.evaluate(async () => {
+		const enMarcha = (a: Animation) =>
+			a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime);
+		const hasta = performance.now() + 10_000;
+		do {
+			for (let i = 0; i < 2; i++) {
+				await new Promise((listo) => {
+					requestAnimationFrame(listo);
+					setTimeout(listo, 500);
+				});
+			}
+		} while (document.getAnimations().some(enMarcha) && performance.now() < hasta);
 	});
-}
 
 /** Lee el plan del Jefe entero, con sus preguntas. */
 export async function leerElPlan(jugador: Jugador, como: Como, paginas: number, conPreguntas: number) {
