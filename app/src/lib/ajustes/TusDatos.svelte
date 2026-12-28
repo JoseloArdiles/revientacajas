@@ -15,6 +15,7 @@
 	import type { Permanencia } from '#lib/partidas/navegador.ts';
 	import { almacen, type EnLista } from '#lib/partidas/almacen.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
+	import { cabeServiceWorker } from '#lib/sin-conexion.ts';
 	import { cambios } from './cambios.svelte.ts';
 
 	const id = $derived(juego.abierta?.motor.id);
@@ -29,6 +30,14 @@
 		? () => import('#lib/datos-uso/EnAjustes.svelte')
 		: undefined;
 	const datosDeUso = $derived(juego.abierta?.datosDeUso);
+	/**
+	 * Lo mismo, con el service worker. La bandera es la de `conServiceWorker` y va escrita aquí a propósito: así, en una
+	 * compilación que no lo lleva, este trozo no llega ni a publicarse.
+	 */
+	const cargarGuardarElJuego =
+		import.meta.env.VITE_SERVICE_WORKER === 'si' && cabeServiceWorker()
+			? () => import('./GuardarElJuego.svelte')
+			: undefined;
 
 	const COMO_SE_GUARDA: Record<Permanencia, string> = {
 		permanente: 'Este navegador guarda tus partidas de forma permanente.',
@@ -111,6 +120,15 @@
 			<h3 id="t-copias">Copias automáticas</h3>
 			<Copias {id} />
 		</section>
+	{/if}
+
+	{#if cargarGuardarElJuego}
+		{#await cargarGuardarElJuego() then { default: GuardarElJuego }}
+			<section aria-labelledby="t-juego">
+				<h3 id="t-juego">Guardar el juego en este equipo</h3>
+				<GuardarElJuego bind:permanencia />
+			</section>
+		{/await}
 	{/if}
 
 	{#if cargarUso && datosDeUso}

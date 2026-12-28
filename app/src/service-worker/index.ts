@@ -11,32 +11,38 @@
 // |                                                           | guarda                              |
 // | Páginas, manifiestos e `indice.json`                       | Red primero; caché si no hay red    |
 // | Todo lo demás                                             | No se intercepta: va a la red       |
+// | Al cambiar de versión                                     | Se borran la precarga vieja y los   |
+// |                                                           | recursos que la nueva ya no nombra  |
 //
 // Solo atiende una LISTA BLANCA de prefijos del mismo origen. Lo que no está en ella (y en
 // particular la ruta de los datos de uso, 6.11.6) no pasa nunca por aquí. Por eso este archivo no
 // nombra esa ruta.
 //
-// El arte de todas las paradas NO se precarga: solo se guarda lo que se visita. «Guardar el juego
-// en este equipo» (descargarlo todo) es otra pieza de H2.
+// El arte y el sonido de todas las paradas NO se precargan: solo se guarda lo que se visita. Bajarlos
+// todos es cosa de «Guardar el juego en este equipo» (`lib/guardar-el-juego.ts`), y solo si se pide.
 
 import { version } from '$app/env';
 import { assets, immutable } from '$app/manifest';
 import { self as sw } from '$app/service-worker';
+import { guardable, limpiar, RECURSOS } from '#lib/cache-de-recursos.ts';
 
 /** Las rutas de `$app/manifest` son relativas a la base (aquí, la raíz): se ponen absolutas. */
 const absoluta = (ruta: string) => (ruta.startsWith('/') ? ruta : `/${ruta}`);
 
 /** Caché de la versión: la interfaz y lo de la primera pantalla. Se borra al cambiar de versión. */
 const PRECARGA = `rc-precarga-${version}`;
-/** Caché de los recursos con hash (arte, audio, distritos): sobrevive a las versiones. */
-const RECURSOS = 'rc-recursos-v1';
+/** Todos los archivos de esta versión: lo que haya en la caché de recursos y no esté aquí, sobra. */
+const NOMBRADOS = new Set([...immutable, ...assets].map((a) => absoluta(a.path)));
+
+/** Lo que está suelto en la raíz de `static/` y piden las páginas. No lleva hash en el nombre. */
+const DE_LA_RAIZ = ['/tema-inicial.js', '/icono.svg', '/creditos.json'];
 
 /** Lo que se precarga de `static/`: lo pequeño y lo de la primera pantalla, no el arte. */
 function precargarDeStatic(ruta: string): boolean {
 	if (ruta === '/_headers') return false;
 	if (ruta.startsWith('/arte/') || ruta.startsWith('/audio/')) return ruta.endsWith('/manifiesto.json');
 	return (
-		ruta === '/tema-inicial.js' ||
+		DE_LA_RAIZ.includes(ruta) ||
 		(ruta.startsWith('/fuentes/') && ruta.endsWith('.woff2')) ||
 		ruta.startsWith('/contenido/')
 	);
@@ -50,7 +56,7 @@ const LISTA_PRECARGA = [
 
 /** Prefijos que el service worker atiende. Todo lo demás va a la red sin pasar por aquí. */
 const CACHE_PRIMERO = ['/_app/immutable/', '/arte/', '/audio/', '/contenido/distritos/', '/fuentes/'];
-const RED_PRIMERO = ['/contenido/', '/tema-inicial.js'];
+const RED_PRIMERO = ['/contenido/', ...DE_LA_RAIZ];
 
 sw.addEventListener('install', (evento) => {
 	evento.waitUntil(
@@ -66,13 +72,16 @@ sw.addEventListener('install', (evento) => {
 sw.addEventListener('activate', (evento) => {
 	evento.waitUntil(
 		(async () => {
-			// Las precargas de versiones viejas se borran; la de recursos con hash se queda.
+			// Las precargas de versiones viejas se borran enteras; la de recursos, que sobrevive a las
+			// versiones, solo pierde lo que esta ya no nombra.
 			for (const nombre of await caches.keys()) {
 				if (nombre.startsWith('rc-') && nombre !== PRECARGA && nombre !== RECURSOS) {
 					await caches.delete(nombre);
 				}
 			}
 			await sw.clients.claim();
+			// Lo último: si falla, las páginas ya están atendidas, y lo que sobre se irá con la versión siguiente.
+			await limpiar(await caches.open(RECURSOS), NOMBRADOS);
 		})()
 	);
 });
@@ -102,16 +111,6 @@ sw.addEventListener('fetch', (evento) => {
 	}
 	// Lo demás no se intercepta.
 });
-
-/**
- * ¿Se puede guardar esta respuesta? Solo un 200 entero del mismo origen, y nunca HTML: con
- * `not_found_handling: "single-page-application"`, un archivo que no existe (un arte borrado, un
- * JSON mal escrito) responde 200 con index.html, y no se debe guardar como si fuera ese archivo.
- */
-function guardable(respuesta: Response): boolean {
-	const tipo = respuesta.headers.get('content-type') ?? '';
-	return respuesta.status === 200 && respuesta.type === 'basic' && !tipo.startsWith('text/html');
-}
 
 /** Páginas: red primero (así llega siempre la versión nueva); sin red, la SPA precargada. */
 async function paginaConRespaldo(peticion: Request): Promise<Response> {

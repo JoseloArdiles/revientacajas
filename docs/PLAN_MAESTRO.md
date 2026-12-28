@@ -23204,7 +23204,9 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 167. **Los recorridos que faltaban.** Los 24 de 7.6.4 están escritos, y el 24 espera a que haya una web publicada. Con ellos y con una búsqueda de errores a propósito se corrigieron fallos del motor y del guardado: acertar con «Dígame por
     qué» corta la racha de fallos, el examen de acceso es un intento al día y se sigue si se deja a medias, sin sitio para guardar no se pierde lo jugado, y dos pestañas no se pisan. Cada pestaña recuerda su partida en
     `sessionStorage` (`rc.partida`), que manda sobre la de `rc.ajustes.v1`. En las pruebas de acceso, una rueda con una respuesta desconocida vuelve al final (K41), pero ya no cuenta a la primera.
-168. **«Guardar el juego en este equipo»** (6.11.1) no está. El *service worker* guarda lo que se va visitando, pero nadie ofrece descargarlo todo, ni se borra lo que ya no nombra ningún manifiesto. Va con el resto del *service worker*, apagado hasta H2.
+168. **«Guardar el juego en este equipo»** (6.11.1 y 5.14.2) está en Ajustes, «Tus datos», detrás de la misma bandera que el *service worker*: apagado hasta H2. Baja de cuatro en cuatro solo lo que va a pedir ese navegador: **13,3 MB** (14,2 en
+    pantallas de densidad doble), y no los 29 que se calculaban. Dice cuánto falta, se puede parar y seguir otro día, avisa si no hay red o no cabe, y la copia se borra sin tocar las partidas. Al activarse una versión nueva se borra de la caché
+    lo que esa versión ya no nombra. Si cambian los sonidos, `node arte/audio/generar.mjs pesos` vuelve a apuntar lo que pesan. Sin probar en un Safari de verdad.
 
 ---
 

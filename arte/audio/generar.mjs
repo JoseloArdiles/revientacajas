@@ -3,17 +3,20 @@
 //   node arte/audio/generar.mjs            todo
 //   node arte/audio/generar.mjs efectos    solo los efectos, los «ambientes», los «sueltos» o la «musica»
 //   node arte/audio/generar.mjs musica p02 y de un solo lugar, o el «remate»
+//   node arte/audio/generar.mjs pesos      ninguno: solo apunta lo que pesan los que ya están publicados
 //   node arte/audio/comprobar.mjs          los mide, ya hechos
 //
-// Escribe en `app/static/audio/` cada sonido en Opus y en AAC, y en `app/src/lib/audio/manifiesto.ts` dónde está
-// cada cosa, que es lo que lee el motor. El azar tiene semilla: con el mismo `ffmpeg` salen siempre los mismos
-// archivos, byte a byte. Por eso no se guardan los maestros: se vuelven a calcular en unos segundos.
+// Escribe en `app/static/audio/` cada sonido en Opus y en AAC; en `app/src/lib/audio/manifiesto.ts`, dónde está
+// cada cosa, que es lo que lee el motor, y en `pesos.ts`, a su lado, lo que pesa cada archivo. El azar tiene semilla:
+// con el mismo `ffmpeg` salen siempre los mismos archivos, byte a byte. Por eso no se guardan los maestros: se vuelven
+// a calcular en unos segundos.
 //
 // Cómo suena cada efecto está en `efectos.mjs`; cada sitio, en `lugares.mjs`, lo que se oye en él de vez en cuando, en
 // `sueltos.mjs`, y lo que se toca, en `musica.mjs`.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { porLosDos, publicar } from './codificar.mjs';
+import { porLosDos, publicar, PUBLICADOS } from './codificar.mjs';
 import { DIALES, EFECTOS, grabar } from './efectos.mjs';
 import { LUGARES } from './lugares.mjs';
 import { picoEnDb, sonoridad } from './medidas.mjs';
@@ -22,6 +25,8 @@ import { Azar, cerrar, db, limitar, muestras, RITMO } from './sintesis.mjs';
 import { grabarSuelto, SUELTOS } from './sueltos.mjs';
 
 const MANIFIESTO = new URL('../../app/src/lib/audio/manifiesto.ts', import.meta.url);
+/** Va aparte del manifiesto porque ese lo descarga quien juega, y los pesos solo los lee «Guardar el juego en este equipo». */
+const PESOS = new URL('../../app/src/lib/audio/pesos.ts', import.meta.url);
 
 /** El silencio entre dos efectos de un paquete (5.13.8): ni uno se mete en el otro ni el códec los mezcla. */
 const HUECO = 0.1;
@@ -249,6 +254,13 @@ async function elDeAntes() {
 	}
 }
 
+/** Las direcciones de todos los archivos que nombra el manifiesto, sin repetir y en orden. */
+function direccionesDe(valor) {
+	if (typeof valor === 'string') return valor.startsWith('/audio/') ? [valor] : [];
+	if (typeof valor !== 'object' || valor === null) return [];
+	return [...new Set(Object.values(valor).flatMap(direccionesDe))].sort();
+}
+
 /** Escribe un valor como TypeScript, en el estilo del proyecto. */
 function escrito(valor, margen = '') {
 	if (typeof valor === 'string') return `'${valor.replaceAll("'", "\\'")}'`;
@@ -301,5 +313,14 @@ import type { Manifiesto } from './tipos.ts';
 
 /** Dónde está cada sonido del juego. */
 export const MANIFIESTO: Manifiesto = ${escrito(manifiesto)};
+`
+);
+const pesos = direccionesDe(manifiesto).map((a) => [a, statSync(join(PUBLICADOS, basename(a))).size]);
+writeFileSync(
+	fileURLToPath(PESOS),
+	`// GENERADO por \`node arte/audio/generar.mjs\`, con el manifiesto. No lo edites a mano.
+
+/** Lo que pesa cada archivo de sonido, en bytes. */
+export const PESOS: Readonly<Record<string, number>> = ${escrito(Object.fromEntries(pesos))};
 `
 );
