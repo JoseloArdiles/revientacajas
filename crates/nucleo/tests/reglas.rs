@@ -493,6 +493,30 @@ fn la_partida_guardada_recuerda_que_falta_el_porque() {
 }
 
 #[test]
+fn la_pregunta_que_espera_su_porque_no_se_cambia_al_acabar_el_refuerzo() {
+    let mut ciudad = con_porques(16);
+    ciudad.empezar(HUCHA);
+    ciudad.contestar(false);
+    ciudad.contestar(true);
+    decir_por_que(&mut ciudad, true);
+    assert!(hay!(
+        ciudad.contestar(false),
+        Evento::RefuerzoOfrecido { .. }
+    ));
+    // Vuelve la primera, de la misma llave, y se acierta. El refuerzo cambia las que faltan, pero no esta.
+    assert!(hay!(ciudad.contestar(true), Evento::PreguntaPorque { .. }));
+    let contestada = ciudad.reto().id.clone();
+    ciudad.hacer(Accion::TerminarRefuerzo {
+        concepto: llave("C01.1"),
+    });
+    assert_eq!(ciudad.reto().id, contestada);
+    assert!(hay!(
+        decir_por_que(&mut ciudad, true),
+        Evento::RuedaAlineada { .. }
+    ));
+}
+
+#[test]
 fn acertar_dudando_no_es_un_acierto_limpio_y_fallar_con_seguridad_se_repasa_primero() {
     let mut ciudad = Ciudad::nueva(15);
     ciudad.empezar(HUCHA);
@@ -557,6 +581,30 @@ fn dos_tropiezos_con_la_misma_llave_traen_a_reme() {
 }
 
 #[test]
+fn salir_con_un_refuerzo_ofrecido_no_deja_sin_reme_el_resto_de_la_caja() {
+    let mut ciudad = Ciudad::nueva(16);
+    ciudad.empezar(HUCHA);
+    ciudad.contestar(false);
+    ciudad.contestar(true);
+    assert!(hay!(
+        ciudad.contestar(false),
+        Evento::RefuerzoOfrecido { .. }
+    ));
+    // Se sale, o se recarga la página, sin pulsar «Siguiente rueda». Al volver, está visto.
+    ciudad.empezar(HUCHA);
+    assert_eq!(ciudad.cerradura().refuerzo, None);
+    assert!(ciudad.cerradura().sin_alarma);
+    // Y si se sigue tropezando con esa llave, Reme vuelve.
+    let vuelve = (0..8).any(|_| {
+        hay!(
+            ciudad.contestar(false),
+            Evento::RefuerzoOfrecido { concepto, .. } if concepto.0 == "C01.1"
+        )
+    });
+    assert!(vuelve);
+}
+
+#[test]
 fn una_idea_equivocada_se_anota_a_la_segunda_y_se_borra_al_acertar_su_contraste() {
     let mut ciudad = Ciudad::nueva(17);
     ciudad.empezar(HUCHA);
@@ -609,6 +657,17 @@ fn tres_fallos_seguidos_traen_una_rueda_mas_sencilla() {
     assert!(!hay!(ciudad.contestar(false), Evento::RuedaMasGuiada));
     assert!(!hay!(ciudad.contestar(false), Evento::RuedaMasGuiada));
     assert!(hay!(ciudad.contestar(false), Evento::RuedaMasGuiada));
+}
+
+#[test]
+fn acertar_corta_la_racha_de_fallos_aunque_haya_que_decir_por_que() {
+    let mut ciudad = con_porques(19);
+    ciudad.empezar(HUCHA);
+    ciudad.contestar(false);
+    ciudad.contestar(false);
+    assert!(hay!(ciudad.contestar(true), Evento::PreguntaPorque { .. }));
+    decir_por_que(&mut ciudad, true);
+    assert!(!hay!(ciudad.contestar(false), Evento::RuedaMasGuiada));
 }
 
 #[test]

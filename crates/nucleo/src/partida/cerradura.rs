@@ -351,6 +351,9 @@ impl Partida {
         if let Some(seguridad) = seguridad {
             self.cuentas.marcar(seguridad, bien);
         }
+        // Antes de elegir la pregunta que vuelve: si van tres fallos seguidos, será más guiada. Y antes de
+        // preguntar por qué: la respuesta ya está bien, así que la racha se corta igual.
+        let guiar = probada && !mesa.reglas.una_vez && self.sesion.contar_fallo(!bien);
 
         if let Some(respuesta) = respuesta
             && bien
@@ -372,14 +375,16 @@ impl Partida {
             self.recoger(mesa);
             return Ok(eventos);
         }
-        // Antes de elegir la pregunta que vuelve: si van tres fallos seguidos, será más guiada.
-        let guiar = probada && !mesa.reglas.una_vez && self.sesion.contar_fallo(!bien);
 
         let ideas = ideas_de(&explicacion);
         eventos.insert(0, explicacion_lista(mesa.reto, explicacion));
         if bien && a_tiempo {
             let dudas = seguridad == Some(Seguridad::LoDudo);
             self.acertar(&mut mesa, dudas, false, &mut eventos);
+        } else if bien {
+            // Con el farol del sereno ya apagado: la rueda no cuenta, pero saberla, se sabía. La llave se queda
+            // como estaba.
+            mesa.ruedas.sacar();
         } else if veredicto == Veredicto::Desconocida {
             // Ni acierto ni fallo: vuelve la misma pregunta, ahora que ya se han visto las respuestas
             // que valen (canon K41). Por eso acertarla después no demuestra nada.
@@ -1173,6 +1178,20 @@ impl Partida {
         Ok(Vec::new())
     }
 
+    /// Al volver a lo que se dejó a medias con un refuerzo ofrecido, se da por visto. La interfaz solo lo
+    /// enseña en el resultado de la rueda que lo trajo, y sin cerrarlo Reme no ofrecería ninguno más.
+    pub(super) fn cerrar_refuerzo(
+        &mut self,
+        catalogo: &Catalogo,
+        ahora: u32,
+    ) -> Result<(), ErrorNucleo> {
+        let ofrecido = self.ruedas_en_juego().and_then(|r| r.refuerzo.clone());
+        if let Some(concepto) = ofrecido {
+            self.terminar_refuerzo(catalogo, &concepto, ahora)?;
+        }
+        Ok(())
+    }
+
     /// Pone otra pregunta en las ruedas que faltan y cumplen `cual`.
     fn cambiar_preguntas(
         &mut self,
@@ -1181,7 +1200,9 @@ impl Partida {
         mut cual: impl FnMut(&Reto, &mut EstadoRueda) -> bool,
     ) -> Result<(), ErrorNucleo> {
         for n in 0..mesa.ruedas.ruedas.len() {
-            if !mesa.ruedas.espera(n as u8) {
+            // La que espera a que se diga por qué ya está contestada: esa no se cambia.
+            let contestada = mesa.ruedas.porque.is_some() && mesa.numero == n as u8;
+            if contestada || !mesa.ruedas.espera(n as u8) {
                 continue;
             }
             let rueda = &mut mesa.ruedas.ruedas[n];

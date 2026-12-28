@@ -479,6 +479,31 @@ fn la_ronda_del_sereno_esta_apagada_y_pide_diez_llaves_pulidas() {
     assert_eq!(ciudad.guardado_de("C01.1")["caja"], 4);
 }
 
+#[test]
+fn acertar_con_el_farol_apagado_no_adelanta_el_repaso_de_la_llave() {
+    let mut ciudad = con_llaves(9);
+    ciudad.ajustar(|a| a.contrarreloj = true);
+    for id in ["C01.1", "C01.2", "C02.1", "C02.2", "C06.1", "C06.2"] {
+        ciudad.poner_llave(id, 4, 5, true);
+    }
+    for n in 0..4 {
+        ciudad.poner_llave(&format!("C20.{n}"), 4, 5, true);
+    }
+    ciudad.ronda(Asunto::Contrarreloj);
+    let llaves = |ciudad: &Ciudad| guardada(&ciudad.partida)["conceptos"].clone();
+    let antes = llaves(&ciudad);
+    let tarde = ciudad.cerradura().tiempo_ms.unwrap() + 1;
+    let accion = ciudad.responder(true, None, tarde);
+    assert!(!hay!(ciudad.hacer(accion), Evento::RuedaAlineada { .. }));
+    assert_eq!(ciudad.cerradura().ruedas[0], VistaRueda::Fallada);
+    assert_eq!(llaves(&ciudad), antes, "la rueda no cuenta, y nada más");
+    // Fallar, sí: lo deja para mañana.
+    let fallada = ciudad.reto().conceptos[0].0.clone();
+    ciudad.contestar(false);
+    let proximo = |llaves: &serde_json::Value| llaves[&fallada]["proximo_repaso"].as_u64();
+    assert!(proximo(&llaves(&ciudad)) < proximo(&antes));
+}
+
 // ---------------------------------------------------------------------------------------------
 // Pruebas de acceso, exámenes y la revisión del Jefe
 // ---------------------------------------------------------------------------------------------
@@ -518,6 +543,38 @@ fn la_prueba_de_acceso_convalida_la_parada_y_se_intenta_una_vez_al_dia() {
         parada: UNO,
         dorado: false
     }));
+}
+
+#[test]
+fn un_acceso_a_medias_se_sigue_y_terminado_no_se_repite_hasta_manana() {
+    let prueba = || Asunto::PruebaDeAcceso { parada: UNO };
+    let mut ciudad = Ciudad::nueva(10);
+    ciudad.ronda(prueba());
+    ciudad.contestar(true);
+    ciudad.hacer(Accion::Dejar);
+    assert!(ciudad.parada(UNO).prueba_de_acceso);
+    ciudad.ronda(prueba());
+    assert_eq!(ciudad.cerradura().ruedas[0], VistaRueda::Alineada);
+
+    let examen = || Asunto::ExamenDeAcceso { parada: UNO };
+    let mut ciudad = Ciudad::nueva(11);
+    ciudad.abrir("01/hucha");
+    ciudad.abrir("01/fuerte");
+    ciudad.ronda(examen());
+    ciudad.contestar(false);
+    ciudad.hacer(Accion::Dejar);
+    assert!(ciudad.parada(UNO).examen_de_acceso);
+    // Es el mismo, con su fallo: con otro más, suspende.
+    ciudad.ronda(examen());
+    ciudad.contestar(false);
+    let eventos = ciudad.acertar_todo();
+    assert!(!hay!(eventos, Evento::AccesoAprobado { .. }));
+    assert!(!ciudad.parada(UNO).examen_de_acceso);
+    assert!(no_se_puede(&mut ciudad, examen()));
+    ciudad.pasar_dias(1);
+    ciudad.hacer(Accion::Entrar);
+    assert!(ciudad.parada(UNO).examen_de_acceso);
+    ciudad.ronda(examen());
 }
 
 #[test]

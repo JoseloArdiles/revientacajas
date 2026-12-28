@@ -80,24 +80,10 @@ fn quien_no_lo_sabe_recibe_la_misma_explicacion_sin_correccion() {
         let explicacion = sin_responder(&reto, BARAJA).unwrap();
         assert_eq!(explicacion.veredicto, Veredicto::NoLoSe);
         assert_eq!(explicacion.explicacion, reto.explicacion);
-        assert!(explicacion.explicacion_facil.is_some());
-        assert_eq!(explicacion.explicacion_facil, reto.explicacion_facil);
         assert_eq!(explicacion.guion, reto.guion);
         assert_eq!(explicacion.dictamen, reto.dictamen);
         assert!(!explicacion.soluciones.is_empty() && explicacion.partes.is_empty());
     }
-}
-
-/// La interfaz recibe los dos enunciados y enseña uno. Lo que no tiene versión fácil no ocupa nada en el JSON.
-#[test]
-fn el_enunciado_facil_llega_si_lo_hay() {
-    let mut reto = uno_de_cada().remove(0);
-    let vista = |reto: &Reto| serde_json::to_string(&VistaReto::de(reto, BARAJA)).unwrap();
-    assert!(!vista(&reto).contains("enunciado_facil"));
-    reto.enunciado_facil = Some("Lee el programa. ¿Qué imprime?".into());
-    let con_los_dos = vista(&reto);
-    assert!(con_los_dos.contains(&reto.enunciado));
-    assert!(con_los_dos.contains(r#""enunciado_facil":"Lee el programa. ¿Qué imprime?""#));
 }
 
 /// Las opciones no salen siempre en el mismo orden, salvo que lo tengan.

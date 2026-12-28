@@ -13,7 +13,7 @@ use serde::Serialize;
 
 use super::cerradura::{Preferencias, comprobar_ruedas};
 use super::{EnJuego, EstadoCaja, Partida};
-use crate::acciones::{Evento, InformeTaller};
+use crate::acciones::{Asunto, Evento, InformeTaller};
 use crate::adaptacion::{VENTANA_DE_ZONA, Zona, zona};
 use crate::clasico::{self, Situacion};
 use crate::contenido::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Medida, Parada, RetoId};
@@ -156,6 +156,7 @@ impl Partida {
             }
         }
         self.en_juego = Some(EnJuego::Caja(id));
+        self.cerrar_refuerzo(catalogo, ahora)?;
         Ok(Vec::new())
     }
 
@@ -710,11 +711,15 @@ impl Partida {
         }
     }
 
-    /// Las dos primeras cajas han ido tan bien que se ofrece saltarse las demás.
+    /// Las dos primeras cajas han ido tan bien que se ofrece saltarse las demás. Un intento al día, y el que se
+    /// ha dejado a medias se puede seguir.
     pub(super) fn se_ofrece_el_examen(&self, catalogo: &Catalogo, parada: Parada) -> bool {
         let Some(progreso) = self.historia.paradas.get(&parada) else {
             return false;
         };
+        let hecho_hoy = self
+            .ronda_de_hoy(&Asunto::ExamenDeAcceso { parada })
+            .is_some_and(|r| r.terminada);
         let (jugadas, bien) = progreso.primeras;
         let primeras_abiertas = catalogo
             .cajas()
@@ -728,6 +733,7 @@ impl Partida {
                 && !progreso.cajas_abiertas.contains(&c.id)
         });
         !progreso.examen
+            && !hecho_hoy
             && !progreso.terminada
             && parada != Parada::Numero(0)
             && primeras_abiertas
@@ -735,16 +741,22 @@ impl Partida {
             && bien * 100 > jugadas * ACIERTO_DEL_EXAMEN
     }
 
-    /// La prueba de acceso: antes de empezar la primera caja, un intento al día.
+    /// La prueba de acceso: antes de empezar la primera caja, un intento al día. La que se ha dejado a medias se
+    /// puede seguir.
     pub(super) fn se_puede_la_prueba(&self, catalogo: &Catalogo, parada: Parada) -> bool {
         let sin_empezar = !self
             .cajas
             .keys()
             .any(|id| catalogo.caja(id).is_some_and(|c| c.parada == parada));
+        let a_medias = self
+            .ronda_de_hoy(&Asunto::PruebaDeAcceso { parada })
+            .is_some_and(|r| !r.terminada);
+        let sin_gastar =
+            |p: &ProgresoParada| a_medias || p.dia_prueba != Some(self.reloj.dia_actual);
         let progreso = self.historia.paradas.get(&parada);
         !matches!(parada, Parada::Numero(0) | Parada::Banco)
             && self.parada_abierta(catalogo, parada)
             && sin_empezar
-            && progreso.is_none_or(|p| !p.convalidada && p.dia_prueba != Some(self.dia()))
+            && progreso.is_none_or(|p| !p.convalidada && sin_gastar(p))
     }
 }

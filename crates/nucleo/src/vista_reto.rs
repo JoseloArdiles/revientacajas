@@ -26,9 +26,6 @@ pub struct VistaReto {
     pub id: RetoId,
     pub titulo: String,
     pub enunciado: String,
-    /// El de «Lectura fácil», si lo hay: la interfaz enseña uno de los dos.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub enunciado_facil: Option<String>,
     /// El programa. Vacío si no hay o si la gracia está en ordenarlo.
     pub fichas: Vec<Ficha>,
     /// Los demás archivos del programa, si tiene más de uno: `src/tienda.rs`, `Cargo.toml`...
@@ -272,7 +269,6 @@ impl VistaReto {
             id: reto.id.clone(),
             titulo: reto.titulo.clone(),
             enunciado: reto.enunciado.clone(),
-            enunciado_facil: reto.enunciado_facil.clone(),
             fichas,
             archivos: reto.archivos.clone(),
             ensayo: reto.ensayo.clone(),

@@ -87,7 +87,6 @@ pub fn reto(cuerpo: Cuerpo, dictamen: Dictamen) -> Reto {
         personaje: Personaje::Jefe,
         etiquetas: Vec::new(),
         enunciado: "¿Qué hace este programa?".into(),
-        enunciado_facil: None,
         codigo: Some(CodigoMarcado {
             texto: PROGRAMA.into(),
             marcas: Vec::new(),
@@ -99,7 +98,6 @@ pub fn reto(cuerpo: Cuerpo, dictamen: Dictamen) -> Reto {
         pistas: Vec::new(),
         porque: Vec::new(),
         explicacion: format!("{SECRETO}: la explicación"),
-        explicacion_facil: Some(format!("{SECRETO}: la explicación fácil")),
         libro: "1.2".into(),
         guion: Some("L00".into()),
         cuerpo,

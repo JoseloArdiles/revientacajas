@@ -358,7 +358,6 @@ impl Catalogo {
                 personaje: Personaje::Jefe,
                 etiquetas: Vec::new(),
                 enunciado: "¿Compila este programa?".into(),
-                enunciado_facil: None,
                 codigo: Some(CodigoMarcado {
                     texto: codigo.into(),
                     marcas: Vec::new(),
@@ -370,7 +369,6 @@ impl Catalogo {
                 pistas: Vec::new(),
                 porque: Vec::new(),
                 explicacion: explicacion.into(),
-                explicacion_facil: None,
                 libro: "4.2".into(),
                 guion: None,
                 cuerpo: segundo_paso(pasos),

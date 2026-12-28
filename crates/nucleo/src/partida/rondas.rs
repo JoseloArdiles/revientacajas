@@ -111,10 +111,7 @@ impl Partida {
         let clase = ClaseRonda::de(&asunto);
         let en_juego = EnJuego::de(&asunto);
         let hoy = self.dia();
-        let sigue = self
-            .rondas
-            .get(&clase)
-            .filter(|r| r.asunto == asunto && r.dia == hoy && !r.terminada);
+        let sigue = self.ronda_de_hoy(&asunto).filter(|r| !r.terminada);
         if let Some(ronda) = sigue {
             comprobar_ruedas(catalogo, &ronda.ruedas)?;
         } else {
@@ -140,7 +137,15 @@ impl Partida {
             self.rondas.insert(clase, ronda);
         }
         self.en_juego = Some(en_juego);
+        self.cerrar_refuerzo(catalogo, ahora)?;
         Ok(Vec::new())
+    }
+
+    /// La ronda empezada hoy con este mismo asunto, si es la última de su clase.
+    pub(super) fn ronda_de_hoy(&self, asunto: &Asunto) -> Option<&Ronda> {
+        self.rondas
+            .get(&ClaseRonda::de(asunto))
+            .filter(|r| r.asunto == *asunto && r.dia == self.dia())
     }
 
     fn preparar_ruedas(

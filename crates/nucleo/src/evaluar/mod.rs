@@ -128,9 +128,6 @@ pub struct Explicacion {
     pub avisos: Vec<ErrorRustc>,
     /// La explicación del Escribano, en Markdown.
     pub explicacion: String,
-    /// La de «Lectura fácil», si la hay: la interfaz enseña una de las dos.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub explicacion_facil: Option<String>,
     /// El guion de su lámina.
     pub guion: Option<String>,
     /// La corrección de la pregunta del porqué, si la hubo.
@@ -295,7 +292,6 @@ pub fn sin_responder(reto: &Reto, baraja: Baraja) -> Result<Explicacion, ErrorNu
         dictamen: reto.dictamen.clone(),
         avisos: reto.avisos.clone(),
         explicacion: reto.explicacion.clone(),
-        explicacion_facil: reto.explicacion_facil.clone(),
         guion: reto.guion.clone(),
         porque: None,
     })

@@ -45,9 +45,6 @@ pub struct Reto {
     pub etiquetas: Vec<String>,
     /// La pregunta, en Markdown en línea.
     pub enunciado: String,
-    /// La que se enseña con «Lectura fácil», si la hay.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub enunciado_facil: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codigo: Option<CodigoMarcado>,
     /// Los demás archivos del programa, si tiene más de uno.
@@ -70,9 +67,6 @@ pub struct Reto {
     pub porque: Vec<Conocida>,
     /// Lo que explica el Escribano después de responder, se acierte o no. En Markdown.
     pub explicacion: String,
-    /// La que se enseña con «Lectura fácil», si la hay.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub explicacion_facil: Option<String>,
     /// La sección del Libro: `"4.1"`. Su título y su dirección están en el índice.
     pub libro: String,
     /// El guion de su lámina: `"G05-mover-string"`.
@@ -82,8 +76,8 @@ pub struct Reto {
 }
 json::campos! {
     Reto {
-        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, enunciado_facil, codigo, ensayo,
-        dictamen, explicacion, explicacion_facil, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
+        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, codigo, ensayo, dictamen,
+        explicacion, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
     }
 }
 
