@@ -23211,6 +23211,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     sigue marcado si se recarga en «Dígame por qué», y tras compilar se enseña el programa que se probó, no lo que se escribió después. El mercado, antes de acabar el prólogo, dice cuándo abre. Y P28-6 («No se ha podido guardar tu progreso») sale en cuanto pasa, y no
     solo al abrir la pausa: su botón exporta lo que se está jugando, aunque no se haya podido guardar.
 170. **La ventana cabe en su pantalla.** Los 1100 × 760 de la app de escritorio no caben en pantallas pequeñas, ni en un portátil Full HD con Windows al 150 %: se abría con un borde fuera, y a veces sin la barra de título a la vista. Ahora sale más pequeña y centrada, sin bajar de 800 × 600. Lo encontró la CI, que tiene una pantalla de 1024 × 768.
+171. **El foco, también en Safari.** Al pasar con las flechas de una opción a otra, Safari marca la nueva pero deja de enseñar dónde está el foco: quien juega sin ratón lo perdía de vista en cada pregunta. Ahora, si pasa, el juego lo quita y lo vuelve a poner, y se ve. En los demás navegadores no cambia nada. Lo encontró la CI; falta probarlo en un Safari de verdad, también con VoiceOver.
 
 ---
 

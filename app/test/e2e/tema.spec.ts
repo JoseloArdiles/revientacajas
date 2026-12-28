@@ -425,6 +425,27 @@ for (const modo of ['noche', 'dia'] as const) {
 	}
 }
 
+test('foco visible: al pasar con las flechas de una opción a otra', async ({ page }) => {
+	await abrir(page, '/ajustes/aspecto', 'h2#titulo-seccion');
+	const modos = page.getByRole('radiogroup', { name: 'Modo de color' }).getByRole('radio');
+	await page.keyboard.press('Shift');
+	await modos.first().focus();
+	// Hasta la última y una atrás: dar la vuelta, Safari no la da.
+	for (const [flecha, cual] of [
+		['ArrowRight', 1],
+		['ArrowRight', 2],
+		['ArrowRight', 3],
+		['ArrowLeft', 2]
+	] as const) {
+		await page.keyboard.press(flecha);
+		await expect(modos.nth(cual)).toBeFocused();
+		await expect(modos.nth(cual)).toBeChecked();
+		// Safari se quedaba sin anillo desde la primera.
+		await expect.poll(async () => (await page.evaluate(leerFoco))?.estilo).not.toBe('none');
+		expect((await page.evaluate(leerFoco))?.grosor).toBeGreaterThanOrEqual(3);
+	}
+});
+
 // ---------------------------------------------------------------------------------------------
 // Los ajustes se aplican, se guardan y siguen al sistema
 // ---------------------------------------------------------------------------------------------

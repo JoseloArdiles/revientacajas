@@ -60,7 +60,17 @@
 		main.focus();
 	}
 
+	/** Al pasar con las flechas de una opción a otra, Safari deja de enseñar el foco: quitarlo y ponerlo lo arregla. */
+	function ensenarFoco() {
+		const opcion = document.activeElement;
+		if (!(opcion instanceof HTMLInputElement) || opcion.type !== 'radio' || opcion.matches(':focus-visible')) return;
+		opcion.blur();
+		opcion.focus();
+	}
+
 	function teclas(e: KeyboardEvent) {
+		// En el fotograma siguiente el navegador ya ha pasado a la otra, y todavía no la ha pintado.
+		if (e.key.startsWith('Arrow')) requestAnimationFrame(ensenarFoco);
 		if ((e.key !== '?' && e.key !== 'F1') || !esAtajo(e)) return;
 		e.preventDefault();
 		paneles.abierto = 'atajos';
