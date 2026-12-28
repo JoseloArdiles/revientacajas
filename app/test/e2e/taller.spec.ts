@@ -301,6 +301,8 @@ test('el fallo de una etapa que ya se ha dejado no sale en la siguiente', async 
 			etapa === 'etapa1' ? 'fn main() {}\n' : new Promise((_, no) => (fallar = () => no('No se puede leer.')))
 	});
 	await page.goto('/taller/etapa/1');
+	// El editor llega después y empuja el enlace hacia abajo: si se pulsa entonces, el clic cae al lado.
+	await expect(page.getByRole('textbox', { name: 'Tu código' })).toBeVisible();
 	await page.getByRole('link', { name: 'Etapa 2' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Etapa 2' })).toBeVisible();
 	await expect(page.getByText('Abriendo la etapa…')).toBeVisible();

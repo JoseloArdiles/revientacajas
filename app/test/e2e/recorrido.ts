@@ -49,7 +49,11 @@ export async function entrarCon(page: Page, partida: string, ruta = '/plano', co
 /** Empieza otra vez una caja que ya se abrió. Con su dirección no basta: se pide en su resumen. */
 export async function repetirCaja(page: Page, parada: number, caja: string) {
 	await page.goto(`/distrito/${parada}/caja/${caja}/resumen`);
-	await page.getByRole('button', { name: 'Repetir esta caja' }).click();
+	const repetir = page.getByRole('button', { name: 'Repetir esta caja' });
+	await expect(repetir).toBeVisible();
+	// Mientras el resumen se coloca, el botón se mueve y el clic puede caer al lado.
+	await quieta(page);
+	await repetir.click();
 	await page.waitForURL(`**/caja/${caja}/rueda/**`);
 }
 

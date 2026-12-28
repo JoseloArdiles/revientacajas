@@ -15,16 +15,18 @@ const giro = (page: Page) =>
 		const { a, b } = new DOMMatrix(getComputedStyle(aguja).transform);
 		return Math.round((Math.atan2(b, a) * 180) / Math.PI);
 	});
-/** Dónde se queda la aguja cuando deja de girar. */
+/**
+ * Dónde se queda la aguja cuando deja de girar. No basta con verla dos veces en el mismo sitio: un navegador que va lento
+ * puede no pintar nada entre una y otra. Se espera a que, tras un par de fotogramas, no le quede ningún giro en marcha.
+ */
 async function seParaEn(page: Page): Promise<number> {
-	let antes: number;
-	let ahora = await giro(page);
-	do {
-		antes = ahora;
-		await page.waitForTimeout(250);
-		ahora = await giro(page);
-	} while (antes !== ahora);
-	return ahora;
+	const girando = () =>
+		page.locator('.puerta-camara .aguja').evaluate(async (aguja) => {
+			for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+			return aguja.getAnimations().length;
+		});
+	await expect.poll(girando).toBe(0);
+	return giro(page);
 }
 /** Ya ha llegado lo que se descarga después de pintar la portada. */
 const viva = (page: Page) => expect(page.getByText(/^\d+ de \d+ en el estuche$/)).toBeVisible();
