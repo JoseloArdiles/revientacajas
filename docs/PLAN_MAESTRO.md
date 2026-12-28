@@ -23212,6 +23212,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     solo al abrir la pausa: su botón exporta lo que se está jugando, aunque no se haya podido guardar.
 170. **La ventana cabe en su pantalla.** Los 1100 × 760 de la app de escritorio no caben en pantallas pequeñas, ni en un portátil Full HD con Windows al 150 %: se abría con un borde fuera, y a veces sin la barra de título a la vista. Ahora sale más pequeña y centrada, sin bajar de 800 × 600. Lo encontró la CI, que tiene una pantalla de 1024 × 768.
 171. **El foco, también en Safari.** Al pasar con las flechas de una opción a otra, Safari marca la nueva pero deja de enseñar dónde está el foco: quien juega sin ratón lo perdía de vista en cada pregunta. Ahora, si pasa, el juego lo quita y lo vuelve a poner, y se ve. En los demás navegadores no cambia nada. Lo encontró la CI; falta probarlo en un Safari de verdad, también con VoiceOver.
+172. **La 0.1.0 sale ya, y con el juego entero** (decisión del usuario, 28-12-2026). El plan la ponía en marzo de 2027, con el prólogo y dos paradas. Salen el prólogo, las quince paradas y el Banco Central: pasan todas las comprobaciones de `rustc`, pero solo consta que alguien haya jugado el prólogo y el Barrio de los Casilleros; en las demás, lo que falle se corrige sobre la marcha. El dominio principal pasa a la web nueva con la ruta de 6.11.5, y sin el ensayo general de la fase 2. Los datos de uso siguen apagados.
 
 ---
 

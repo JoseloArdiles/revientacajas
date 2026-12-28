@@ -1,12 +1,13 @@
 // deploy/cloudflare/wrangler.jsonc
 //
 // La web en Cloudflare Workers con archivos estáticos, sin código de Worker (plan maestro 6.11.1).
-// Estado «antes del cambio»: desde S7 hasta el día de publicar la v0.1.0. El Worker existe pero no
-// tiene ninguna dirección: ni rutas, ni dominio, ni workers.dev.
+// Estado «día del cambio» (fase 3 de 6.11.5): la ruta de abajo pone la web delante del juego de
+// terminal en el dominio principal, sin tocar el DNS. Para volver atrás se borra la ruta en el panel
+// (Workers & Pages > revientacajas > Settings > Domains & Routes) y, antes de otro despliegue, aquí.
 //
 // Este archivo es sensible (6.11.4): una PR que lo cambie necesita la etiqueta
-// `seguridad-revisada`. Los estados del día del cambio (con `routes`) y de la limpieza (con
-// `custom_domain`) NO se escriben aquí antes de tiempo (6.11.5, «wrangler.jsonc y los flujos»).
+// `seguridad-revisada`. El estado de la limpieza (con `custom_domain`) NO se escribe aquí antes de
+// tiempo (6.11.5, «wrangler.jsonc y los flujos»).
 //
 // Las URL de versión (`<alias>-revientacajas.<cuenta>.workers.dev`) solo se encienden durante una
 // prueba técnica sin personas: el flujo `web-vista-previa.yml` (acción `encender`) aplica una copia
@@ -27,5 +28,8 @@
   // Sin dirección pública en revientacajas.<cuenta>.workers.dev [usuario FP14].
   "workers_dev": false,
   // URL de versión apagadas; se encienden solo durante una prueba técnica sin personas.
-  "preview_urls": false
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "revientacajas.joseardiles.online/*", "zone_name": "joseardiles.online" }
+  ]
 }
