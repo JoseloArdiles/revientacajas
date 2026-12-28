@@ -40,7 +40,7 @@ autor = "Greg Zaal (Poly Haven)"
 licencia = "CC0-1.0"
 seccion = "imagen"
 origen = "https://polyhaven.com/a/studio_small_01"
-consultado = "2026-12-16"
+consultado = "2026-12-28"
 usado_en = [
     "arte/blender/biblioteca/herrumbre.blend",
     "app/static/arte/caja-fuerte/*",
@@ -49,8 +49,7 @@ usado_en = [
     "app/static/imagen-para-redes.jpg",
 ]
 cambios = "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen."
-antes_de_publicar = "confirmar que el original es studio_small_01. El license.txt de Blender 5.2 solo dice «Probably studio_small_01»"
-nota = "CC0 no exige atribución: se lista por cortesía y trazabilidad."
+nota = "CC0 no exige atribución: se lista por cortesía y trazabilidad. El license.txt de Blender 5.2 solo dice «Probably studio_small_01»: comparada a la vista con la página de Poly Haven el 28-12-2026, es la misma foto. Blender la trae comprimida de otra forma, así que los archivos no coinciden byte a byte."
 
 [[obra]]
 id = "sonido-cerradura-boveda-v6"
