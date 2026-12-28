@@ -108,6 +108,21 @@ test('con el archivo roto o de otra pantalla, la app se abre a la vista', async 
 	}
 });
 
+test('si es más grande que la pantalla, se abre más pequeña y con la barra de título a la vista', async ({ app }) => {
+	await app.cerrarConLaX();
+	const { main } = JSON.parse(readFileSync(archivo(app), 'utf8'));
+	writeFileSync(archivo(app), JSON.stringify({ main: { ...main, x: 0, y: 0, width: 9000, height: 7000 } }));
+	await app.reabrir();
+	const { sitio, maximizada } = await comoEsta(app);
+	const porFuera = await pedir<{ width: number; height: number }>(app.pagina, 'plugin:window|outer_size');
+	const pantallas = await pedir<Pantalla[]>(app.pagina, 'plugin:window|available_monitors');
+	const suya = pantallas.find((p) => dentro(sitio, p));
+	expect(maximizada).toBe(false);
+	expect(suya, `la esquina, en ${JSON.stringify(sitio)}`).toBeDefined();
+	expect(sitio.x + porFuera.width).toBeLessThanOrEqual(suya!.position.x + suya!.size.width);
+	expect(sitio.y + porFuera.height).toBeLessThanOrEqual(suya!.position.y + suya!.size.height);
+});
+
 test('Ctrl y + agrandan la ventana entera, y con Ctrl y 0 vuelve a su tamaño', async ({ app }) => {
 	const ancho = () => app.pagina.evaluate(() => innerWidth);
 	const deSiempre = await ancho();

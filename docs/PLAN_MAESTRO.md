@@ -23210,6 +23210,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 169. **Otra búsqueda de errores.** La etiqueta de Ferro elige un sitio que no tape ningún botón, si lo hay; en una pantalla estrecha aún puede taparlos, y se va con «Entendido». Durante la corazonada no funcionan las teclas de los botones que no se ven. Lo contestado
     sigue marcado si se recarga en «Dígame por qué», y tras compilar se enseña el programa que se probó, no lo que se escribió después. El mercado, antes de acabar el prólogo, dice cuándo abre. Y P28-6 («No se ha podido guardar tu progreso») sale en cuanto pasa, y no
     solo al abrir la pausa: su botón exporta lo que se está jugando, aunque no se haya podido guardar.
+170. **La ventana cabe en su pantalla.** Los 1100 × 760 de la app de escritorio no caben en pantallas pequeñas, ni en un portátil Full HD con Windows al 150 %: se abría con un borde fuera, y a veces sin la barra de título a la vista. Ahora sale más pequeña y centrada, sin bajar de 800 × 600. Lo encontró la CI, que tiene una pantalla de 1024 × 768.
 
 ---
 
