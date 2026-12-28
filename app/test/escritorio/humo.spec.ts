@@ -5,7 +5,7 @@
 // Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
 
 import { readFileSync } from 'node:fs';
-import type { Page, Route } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { initSync, Motor, type Accion } from '../../src/lib/nucleo/generado/nucleo.js';
 import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
 import type { Borrada, EnLista } from '../../src/lib/partidas/almacen.ts';
@@ -166,41 +166,34 @@ test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', 
 	expect(propias.map((p) => p.resultado.tipo)).toEqual(propias.map(() => 'Pasa'));
 });
 
-/** Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta. */
-async function interceptarOpener(pagina: Page): Promise<string[]> {
-	const pedidas: string[] = [];
-	// La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`.
-	const esAbrir = (url: URL) =>
-		url.hostname === 'ipc.localhost' && decodeURIComponent(url.pathname) === '/plugin:opener|open_url';
-	const responder = async (ruta: Route) => {
-		pedidas.push((ruta.request().postDataJSON() as { url: string }).url);
-		await ruta.fulfill({
-			status: 200,
-			contentType: 'application/json',
-			headers: {
-				'Tauri-Response': 'ok',
-				// Es otra «web» (ipc.localhost): sin esto la página no ve la cabecera.
-				'Access-Control-Allow-Origin': '*',
-				'Access-Control-Expose-Headers': 'Tauri-Response'
-			},
-			body: 'null'
-		});
-	};
-	// Antes de pulsar el enlace de verdad se comprueba que se intercepta. Alguna vez no se consigue: si había una llamada
-	// a medias, Tauri hace las demás sin `fetch` hasta que se recarga la página, y en la CI Playwright ha llegado a no
-	// ver la red de la página recargada. Entonces se pone otra vez y se recarga. No se abre ningún navegador: si la
-	// llamada se escapa, llega al backend, que la rechaza (no está en la capacidad).
+/**
+ * Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta: devuelve cómo leerlas.
+ *
+ * La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`, y se cambia ese `fetch` dentro de la página.
+ * Con `page.route` no vale: en la CI, una de cada tantas veces que se abre la app, Playwright deja de ver sus peticiones en
+ * cuanto empieza a interceptarlas, aunque se recargue, y la llamada llega al backend.
+ */
+async function interceptarOpener(pagina: Page): Promise<() => Promise<string[]>> {
+	await pagina.evaluate(() => {
+		const pedidasAOpener: string[] = [];
+		const deVerdad = window.fetch;
+		window.fetch = (que, opciones) => {
+			const url = new URL(que instanceof Request ? que.url : que, location.href);
+			const esAbrir = decodeURIComponent(url.pathname) === '/plugin:opener|open_url';
+			if (url.hostname !== 'ipc.localhost' || !esAbrir) return deVerdad(que, opciones);
+			pedidasAOpener.push((JSON.parse(String(opciones?.body)) as { url: string }).url);
+			const headers = { 'Content-Type': 'application/json', 'Tauri-Response': 'ok' };
+			return Promise.resolve(new Response('null', { headers }));
+		};
+		Object.assign(window, { pedidasAOpener });
+	});
+	const pedidas = () => pagina.evaluate(() => Reflect.get(window, 'pedidasAOpener') as string[]);
+	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la llamada se escapara, llegaría al backend, que la
+	// rechaza (no está en la capacidad), y la prueba pararía aquí sin abrir ningún navegador.
 	const sonda = 'https://example.com/sonda';
-	await expect(async () => {
-		await pagina.unroute(esAbrir);
-		await pagina.route(esAbrir, responder);
-		await pagina.reload();
-		await expect(empezar(pagina)).toBeVisible({ timeout: 15_000 });
-		expect(await invocar(pagina, 'plugin:opener|open_url', { url: sonda })).toBe('bien');
-	}).toPass({ timeout: 60_000 });
-	expect(pedidas).toEqual([sonda]);
-	pedidas.length = 0;
-	return pedidas;
+	expect(await invocar(pagina, 'plugin:opener|open_url', { url: sonda })).toBe('bien');
+	expect(await pedidas()).toEqual([sonda]);
+	return async () => (await pedidas()).slice(1);
 }
 
 test('el enlace del Libro se pide a opener y la ventana del juego no cambia de dirección', async ({
@@ -212,7 +205,7 @@ test('el enlace del Libro se pide a opener y la ventana del juego no cambia de d
 	const antes = pagina.url();
 
 	await pagina.getByRole('link', { name: 'El Libro' }).click();
-	await expect.poll(() => pedidas).toEqual([LIBRO]);
+	await expect.poll(pedidas).toEqual([LIBRO]);
 
 	// Un rato después, la ventana sigue en la portada.
 	await pagina.waitForTimeout(1_000);
