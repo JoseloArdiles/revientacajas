@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.6"]
 estado = "borrador"
 enunciado = "La prueba está en los bastidores, y `focos`, en la sala de al lado. ¿Qué línea hace falta para que se conozcan?"
+enunciado_facil = "La prueba está dentro de `mod tests`, y la función `focos` está fuera. ¿Qué línea hace falta para que se conozcan?"
 codigo = '''
 fn focos(filas: u32) -> u32 {
     filas * 4
@@ -26,6 +27,15 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 En [[mod-tests|los bastidores]] solo se conoce lo que se trae. `super` es la sala de al lado, lo que rodea a `tests`, y `*` quiere decir «todo lo que haya»: con
 `use super::*;` bajan los planos de `focos` y de cualquier otra función que se escriba ahí fuera.
+"""
+explicacion_facil = """
+En [[mod-tests|los bastidores]] (el módulo de pruebas) solo se conoce lo que se trae.
+La línea `use super::*;` tiene 2 partes:
+
+- `super` es lo que rodea a `tests`.
+- `*` quiere decir «todo lo que haya».
+
+Así llegan `focos` y cualquier otra función que escribas ahí fuera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`focos` está fuera de `tests`. ¿Cómo se llama lo de fuera, visto desde dentro?" },

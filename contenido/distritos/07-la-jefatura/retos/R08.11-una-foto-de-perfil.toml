@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.8"]
 estado = "borrador"
 enunciado = "Primero se pide una foto nueva y después se mira. Falta un signo en cada llamada de `main`. ¿Cuál va en cada una?"
+enunciado_facil = "Primero, el programa pide una foto nueva. Después, la mira. Falta un signo en cada llamada de `main`. ¿Cuál va en cada una?"
 codigo = '''
 struct Foto {
     copias: u32,
@@ -31,6 +32,17 @@ explicacion = """
 En la línea 16 todavía no hay ninguna foto. Se pide en la ventanilla: el nombre del tipo, `::` y la función. `nueva` no lleva `self`,
 porque no trabaja sobre ninguna ficha: es una [[funcion-asociada|función asociada]]. En la 17 ya hay una, `foto`, con minúscula, y se
 le habla con un punto. `mirar` sí lleva `self`: es un [[metodo|método]], y `self` es lo que va delante del punto.
+"""
+explicacion_facil = """
+En la línea 16 todavía no hay ninguna foto.
+Se la pides al tipo, con `::`: `Foto::nueva()`.
+`nueva` no lleva `self`, porque no trabaja con una ficha.
+Es una [[funcion-asociada|función asociada]].
+
+En la línea 17 ya hay una foto: `foto`, con minúscula.
+A una ficha se le habla con un punto: `foto.mirar()`.
+`mirar` lleva `self`. Es un [[metodo|método]].
+`self` es lo que va delante del punto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada llamada, mira lo que va delante del hueco. ¿Es el nombre de un tipo o una ficha que ya existe?" },

@@ -8,6 +8,7 @@ conceptos = ["C15.2"]
 etiquetas = ["prueba-propia"]
 estado = "borrador"
 enunciado = "En la furgoneta entra todo lo que mida menos de tres metros. ¿Qué le falta a la prueba del Palanca para comprobar que la suya cabe?"
+enunciado_facil = "En la furgoneta entra todo lo que mida menos de 3 metros. El Palanca quiere comprobar que su palanca cabe. ¿Qué le falta a la prueba?"
 codigo = '''
 fn cabe(metros: u32) -> bool {
     metros < 3
@@ -23,6 +24,13 @@ libro = "11.1"
 explicacion = """
 `assert!` pide un `bool`, y se conforma si es `true`. `cabe(palanca)` lo es: 2 es menor que 3. Ya está la prueba entera, con su letrero. Y si un día hay
 palanca nueva, se cambia el 2 y se vuelve a pasar, sin arañar ninguna puerta.
+"""
+explicacion_facil = """
+`assert!` pide un `bool`, y se cumple si es `true`.
+`cabe(palanca)` da `true`, porque 2 es menor que 3.
+Ya está la prueba entera.
+
+Si un día hay palanca nueva, cambia el 2 y pasa la prueba otra vez.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que ser verdad para que esa palanca entre?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C09.2", "C09.4"]
 estado = "borrador"
 enunciado = "La tragaperras del vestíbulo no da dinero, sino latas de caramelos, y algunas salen vacías. ¿Qué se pone en el hueco para contar los que hay?"
+enunciado_facil = "La tragaperras del vestíbulo da latas de caramelos. Algunas salen vacías. ¿Qué pones en el hueco para contar los caramelos?"
 codigo = '''
 enum Lata {
     Vacia,
@@ -29,6 +30,13 @@ explicacion = """
 En la lista, `Llena(u32)` dice **qué cabe** en el compartimento: un número. En la rampa, el [[patron|patrón]] `Llena(n)` le pone
 **nombre** a lo que venga dentro, y ese nombre se usa detrás de `=>`. Esta vez, `n` es 6. `Vacia` no tiene compartimento, y por eso va a
 secas.
+"""
+explicacion_facil = """
+En la lista, `Llena(u32)` dice **qué cabe** dentro: un número.
+En el brazo, el [[patron|patrón]] `Llena(n)` le pone **nombre** a ese número.
+Detrás de `=>` usas ese nombre. En la primera llamada, `n` es 6.
+
+`Vacia` no lleva datos. Por eso va a secas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El número está dentro del compartimento. ¿Qué hay que hacer en la boca de la rampa para poder usarlo después?" },

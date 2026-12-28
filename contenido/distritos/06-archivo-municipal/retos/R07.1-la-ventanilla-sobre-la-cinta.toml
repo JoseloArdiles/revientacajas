@@ -19,6 +19,14 @@ explicacion = """
 `[0..6]` toma las posiciones de la 0 a la 5: ahí está `perlas`. `[7..]` empieza en la 7 y llega hasta el final. La posición 6 es
 el espacio, y se queda fuera de los dos [[recorte|recortes]]. `joya` sigue entera en su taquilla: nadie ha cortado nada.
 """
+explicacion_facil = """
+`[0..6]` toma las posiciones de la 0 a la 5. Ahí está `perlas`.
+`[7..]` empieza en la 7 y llega hasta el final. Ahí está `rosas`.
+La posición 6 es el espacio. Queda fuera de los 2 [[recorte|recortes]].
+
+Un recorte solo mira un trozo del texto.
+`joya` sigue entera en su taquilla.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En un rango, ¿el segundo número entra o es donde se para?" },
     { herramienta = "rayos_x", texto = "Pon el dedo en la primera letra y empieza a contar por el 0. ¿Dónde cae el espacio?", lineas = [2, 3, 4] },

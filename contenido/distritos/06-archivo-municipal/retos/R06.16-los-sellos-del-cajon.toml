@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C06.5", "C06.2"]
 estado = "borrador"
 enunciado = "Hay 6 sellos en el cajón y llegan 4 más. `pase` se usa dos veces: primero para leer y después para sumar. ¿Qué imprime este programa?"
+enunciado_facil = "Hay 6 sellos en el cajón y llegan 4 más. `pase` se usa 2 veces: primero para leer y después para sumar. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let mut sellos = 6;
@@ -21,6 +22,14 @@ explicacion = """
 `*pase` es el número que hay al final de la flecha: el de `sellos`. En la línea 4 se lee, y como es un número, `antes` se lleva una
 fotocopia del 6. En la 5 se escribe en ese mismo sitio, y `sellos` pasa a valer 10. `antes` no se entera: guarda un número, no un
 pase.
+"""
+explicacion_facil = """
+`pase` es una flecha hasta `sellos`. `*pase` es el número que hay al final.
+
+- La línea 4 lee ese número. `antes` guarda una copia del 6.
+- La línea 5 escribe en ese mismo sitio. `sellos` pasa a valer 10.
+
+`antes` sigue valiendo 6, porque guarda un número y no un pase.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`*pase` lleva hasta un número. ¿De qué variable es ese número?" },

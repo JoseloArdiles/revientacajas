@@ -19,6 +19,15 @@ explicacion = """
 ese papel está en la carpeta, pero no en el organigrama, y el `use` es una tarjeta de visita para un sitio que no consta: artículo E0432.
 Hazle caso al `help:` de `rustc`, que propone ese mismo `mod`.
 """
+explicacion_facil = """
+[[dar-de-alta|`mod tienda;`]] da de alta el módulo.
+Le dice a Rust que `tienda` existe y que su código está en `src/tienda.rs`.
+
+Sin esa línea, `src/tienda.rs` está en la carpeta, pero no es parte del programa.
+El `use` busca un módulo que Rust no conoce. Es el artículo E0432.
+
+El `help:` de `rustc`, el compilador, propone ese mismo `mod`. Hazle caso.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Un `use` crea departamentos, o solo hace tarjetas de visita?" },
     { herramienta = "rayos_x", texto = "Aquí se nombra `tienda`. ¿Hay otra línea que diga que `tienda` existe?", lineas = [1] },

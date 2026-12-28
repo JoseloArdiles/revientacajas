@@ -24,6 +24,14 @@ explicacion = """
 suya, y no se toca: sigue siendo de Salas. No siempre va un 0 entre los paréntesis: va lo que haya que guardar. Y no hace falta el `*`,
 porque no se cambia lo que cuelga.
 """
+explicacion_facil = """
+[[entry|`entry(mesa)`]] busca esa mesa en el `HashMap`.
+`or_insert(quien)` guarda el nombre **solo si la mesa no estaba**.
+Cuando llega Vela, la 7 ya está, y no se toca. Sigue siendo de Salas.
+
+Entre los paréntesis va lo que quieras guardar. No siempre es un 0.
+Aquí no hace falta el `*`, porque no cambias lo que ya está guardado.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Vela pide una mesa que ya tiene nombre. ¿Qué tiene que pasar con lo que hay apuntado?" },
     { herramienta = "rayos_x", texto = "La 7 sale dos veces. Haz las tres vueltas con cada ficha, y mira qué queda al final.", lineas = [4] },

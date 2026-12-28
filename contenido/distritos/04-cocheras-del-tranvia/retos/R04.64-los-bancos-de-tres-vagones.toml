@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.8", "C04.3"]
 estado = "borrador"
 enunciado = "Cada vagón lleva un banco más que viajeros. El vacío no tiene que salir en la lista, pero sale con un 0. ¿Qué tiene que ir en el `else`?"
+enunciado_facil = "Cada vagón lleva 1 banco más que viajeros. El vagón vacío no tiene que salir en la lista. Pero sale con un 0. ¿Qué tiene que ir en el `else`?"
 codigo = '''
 fn main() {
     for gente in [3, 0, 5] {
@@ -20,6 +21,19 @@ explicacion = """
 Un 0 es un número como otro cualquiera: se guarda y se imprime. Para que esa vuelta no imprima nada hay que dejarla a medias, y eso es
 `continue`. La [[rama]] se va sin entregar ningún valor, y el Escribano no se lo pide. Con `break` no se miraría el último vagón, y con
 `return` se saldría de `main` sin llegar a la última línea.
+"""
+explicacion_facil = """
+Un 0 es un número como otro cualquiera.
+Se guarda y se imprime.
+
+Esa vuelta no tiene que imprimir nada.
+`continue` la deja a medias.
+Esa [[rama]] no entrega ningún valor, y el Escribano (el compilador) no se lo pide.
+
+Otros cambios no sirven:
+
+- Con `break`, el programa no mira el último vagón.
+- Con `return`, el programa sale de `main` sin llegar a la última línea.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Con el vagón vacío no se tiene que imprimir nada, y después hay que mirar otro. ¿Qué se deja a medias: la vuelta o el bucle?" },

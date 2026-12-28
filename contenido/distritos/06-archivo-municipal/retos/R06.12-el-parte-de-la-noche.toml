@@ -23,6 +23,14 @@ explicacion = """
 llave se ha quedado en `main` todo el rato, así que la línea 8 puede leer lo mismo. En El Puerto, con `String` y sin `&`, la función
 se habría quedado con la llave, y esa línea no compilaría.
 """
+explicacion_facil = """
+`leer` recibe `&parte`: un **pase de visita**.
+Con él llega hasta el texto y lo imprime.
+La llave se queda en `main`. Por eso la línea 8 puede leer lo mismo.
+
+Con `String` y sin `&`, la función se quedaría con la llave.
+Entonces, la línea 8 no compilaría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿La función se queda con el parte o solo lo mira?" },
     { herramienta = "rayos_x", texto = "Fíjate en el signo que llevan la firma y la llamada.", lineas = [1, 7] },

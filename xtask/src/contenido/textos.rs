@@ -167,8 +167,6 @@ const PALABRAS_ENTRE_PARENTESIS: usize = 4;
 /// 20 palabras como mucho, sin paréntesis largos y sin porcentajes. `normal` es el texto al que sustituye. Las demás
 /// pautas están en `COMO-ESCRIBIR-UN-RETO.md`.
 pub fn facil(texto: &str, normal: &str, archivo: &str, campo: &str, problemas: &mut Problemas) {
-    static TERMINO: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]").expect("vale"));
     static PARENTESIS: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"\(([^()]*)\)").expect("vale"));
 
@@ -176,20 +174,10 @@ pub fn facil(texto: &str, normal: &str, archivo: &str, campo: &str, problemas: &
         let mensaje = "es igual que el normal: bórralo, que ya sale ese";
         problemas.error(archivo, campo, mensaje);
     }
-    // Un trozo de código cuenta como una palabra, y un término, como lo que se lee de él.
-    let sin_codigo = CODIGO.replace_all(texto, "`x`");
-    let limpio = TERMINO.replace_all(&sin_codigo, "$1");
-    for frase in frases(&limpio) {
-        let suyas = palabras(&frase);
-        if suyas > PALABRAS_POR_FRASE {
-            let empieza: Vec<&str> = frase.split_whitespace().take(5).collect();
-            let mensaje = format!(
-                "la frase «{}…» tiene {suyas} palabras (máximo {PALABRAS_POR_FRASE}): pártela en dos",
-                empieza.join(" ")
-            );
-            problemas.error(archivo, campo, mensaje);
-        }
+    for mensaje in frases_largas(texto) {
+        problemas.error(archivo, campo, mensaje);
     }
+    let limpio = para_contar(texto);
     for dentro in PARENTESIS.captures_iter(&limpio) {
         if palabras(&dentro[1]) > PALABRAS_ENTRE_PARENTESIS {
             let mensaje = format!(
@@ -203,6 +191,38 @@ pub fn facil(texto: &str, normal: &str, archivo: &str, campo: &str, problemas: &
         let mensaje = "tiene un porcentaje: di cuántos de cuántos, «3 de 4»";
         problemas.error(archivo, campo, mensaje);
     }
+}
+
+/// Las narraciones de las láminas y las fichas del Escribano no tienen versión fácil: sus frases ya son así de cortas
+/// para todo el mundo. Avisa de las que no.
+pub fn avisar_de_las_largas(texto: &str, archivo: &str, campo: &str, problemas: &mut Problemas) {
+    for mensaje in frases_largas(texto) {
+        problemas.aviso(archivo, campo, mensaje);
+    }
+}
+
+/// Lo que se dice de cada frase de más de 20 palabras.
+fn frases_largas(texto: &str) -> Vec<String> {
+    let mut mensajes = Vec::new();
+    for frase in frases(&para_contar(texto)) {
+        let suyas = palabras(&frase);
+        if suyas > PALABRAS_POR_FRASE {
+            let empieza: Vec<&str> = frase.split_whitespace().take(5).collect();
+            mensajes.push(format!(
+                "la frase «{}…» tiene {suyas} palabras (máximo {PALABRAS_POR_FRASE}): pártela en dos",
+                empieza.join(" ")
+            ));
+        }
+    }
+    mensajes
+}
+
+/// Un trozo de código cuenta como una palabra, y un término, como lo que se lee de él.
+fn para_contar(texto: &str) -> String {
+    static TERMINO: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]").expect("vale"));
+    let sin_codigo = CODIGO.replace_all(texto, "`x`");
+    TERMINO.replace_all(&sin_codigo, "$1").into_owned()
 }
 
 /// Las frases de un texto. Cada párrafo y cada elemento de una lista empieza una; un salto de línea suelto, no.

@@ -29,6 +29,17 @@ Con `"seis"`, `contar` cambia el motivo de `parse` por el suyo, y `|_|` quiere d
 ciudad, y [[interrogacion|`?`]] lo devuelve a `main`: a la línea del `println!` no se llega. Con `"4"`, [[map-err|`map_err`]] no toca nada. Así, cada
 función añade al motivo lo que sabe.
 """
+explicacion_facil = """
+Con `"seis"`, el motivo cambia 2 veces:
+
+1. `contar` cambia el motivo de `parse` por el suyo. `|_|` quiere decir que no mira el de antes.
+2. `coste` le pone delante la ciudad.
+
+Después, [[interrogacion|`?`]] lo devuelve a `main`. No se llega a la línea del `println!`.
+
+Con `"4"`, [[map-err|`map_err`]] no toca nada.
+Así, cada función añade al motivo lo que sabe.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`map_err` cambia el motivo de un `Err`. ¿Cuántas veces se cambia el de `seis`?" },
     { herramienta = "rayos_x", texto = "Sigue el segundo telegrama por estas líneas. ¿Qué es `e`? ¿Se llega a la línea 8?", lineas = [2, 6, 7, 8] },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.2", "C09.4", "C09.6"]
 estado = "borrador"
 enunciado = "El aprendiz revisa los cajones y apunta lo que hay. Uno no se deja abrir, y otro se abre, pero no guarda nada. ¿Qué va en cada rampa?"
+enunciado_facil = "El aprendiz revisa los cajones y apunta lo que hay. Uno no se deja abrir. Otro se abre, pero no guarda nada. ¿Qué va en cada brazo del `match`?"
 codigo = '''
 enum Cajon<T> {
     Cerrado,
@@ -31,6 +32,16 @@ libro = "10.1"
 explicacion = """
 El hueco de un molde lo puede ocupar otro molde: aquí, `T` es un `Option<&str>`. Así hay tres respuestas: abierto con algo, abierto sin nada y cerrado. Con
 un `Option` a secas, «no hay nada» y «no se sabe» serían el mismo [[none|`None`]]. El patrón se escribe igual, uno dentro del otro.
+"""
+explicacion_facil = """
+`Cajon<T>` es un molde con un hueco. En el hueco puede ir otro molde.
+Aquí, `T` es un `Option<&str>`. Así hay 3 respuestas:
+
+- `Cajon::Abierto(Some(cosa))`: abierto y con algo.
+- `Cajon::Abierto(None)`: abierto y sin nada.
+- `Cajon::Cerrado`: cerrado. No se sabe qué hay.
+
+Con un `Option` solo, «no hay nada» y «no se sabe» serían el mismo [[none|`None`]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`T` es aquí un `Option<&str>`. ¿Qué puede haber dentro de un cajón abierto?" },

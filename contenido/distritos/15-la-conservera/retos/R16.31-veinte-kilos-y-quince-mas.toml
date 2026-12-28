@@ -20,6 +20,13 @@ explicacion = """
 `cargar` lleva en el bolsillo un pase de obra a `kilos`, y lo necesita hasta la última vez que se usa. Mientras tanto nadie más puede mirar `kilos`: sería el artículo
 E0502. Detrás de la línea 5 la obra ha terminado, y se imprime 35.
 """
+explicacion_facil = """
+`cargar` es una closure que cambia `kilos`. Lleva dentro un pase de obra (`&mut`).
+Lo necesita hasta su último uso, en la línea 5.
+Mientras tanto, nadie más puede mirar `kilos`: sería el artículo E0502.
+
+Detrás de la línea 5 ya se puede, y se imprime 35.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pase lleva la navaja en el bolsillo? ¿Hasta cuándo le hace falta?" },
     { herramienta = "rayos_x", texto = "Entre la 4 y la 5, a `cargar` todavía le queda trabajo.", lineas = [3, 4, 5] },

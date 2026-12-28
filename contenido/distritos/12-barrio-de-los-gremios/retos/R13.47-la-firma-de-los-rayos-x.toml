@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C13.4", "C13.5"]
 estado = "borrador"
 enunciado = "Los rayos X miran la caja y no le cambian nada. En su examen, a la firma de `usar` le falta un trozo. ¿Cómo recibe la caja?"
+enunciado_facil = "Los rayos X miran la caja y no le cambian nada. En su `impl`, a la firma de `usar` le falta un trozo. ¿Cómo recibe la caja?"
 codigo = '''
 struct Caja {
     codigo: Vec<u8>,
@@ -74,6 +75,16 @@ explicacion = """
 En el examen va la firma de la insignia tal cual, y la insignia pide `&mut Caja`. A los rayos X les bastaría con un `&Caja`, porque solo
 miran, pero el silenciador sí cambia los intentos. Como `usar` se pide de una sola forma para todas, `main` las usa igual, sin preguntar cuál
 es cada una. Quien recibe un pase de obra también puede limitarse a mirar.
+"""
+explicacion_facil = """
+La firma del `impl` tiene que ser la misma que la del trait. El trait pide `&mut Caja`.
+
+Los rayos X solo miran. Les bastaría con `&Caja`.
+Pero el silenciador cambia los intentos, y necesita `&mut Caja`.
+El trait pide una sola firma para todas.
+Así `main` las usa igual, sin preguntar cuál es cada una.
+
+`&mut Caja` te deja cambiar la caja. No te obliga: también puedes solo mirar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide cómo es la firma: quien se examina o la insignia?" },

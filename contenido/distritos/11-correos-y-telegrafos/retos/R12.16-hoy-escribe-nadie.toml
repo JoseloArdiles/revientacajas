@@ -20,6 +20,16 @@ explicacion = """
 [[unwrap|`unwrap`]] y [[expect|`expect`]] paran el programa si no hay nada dentro. `unwrap_or("nadie")` da el valor o, con el apartado vacío, lo que
 pongas entre paréntesis. Un `match` con sus dos rampas haría lo mismo.
 """
+explicacion_facil = """
+[[unwrap|`unwrap`]] y [[expect|`expect`]] paran el programa si no hay nada dentro.
+
+`unwrap_or("nadie")` no lo para:
+
+- Si hay un valor, da ese valor.
+- Si está vacío, da lo que pones entre paréntesis.
+
+Un `match` con 2 brazos haría lo mismo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un apartado puede estar vacío cualquier día. ¿Qué se guarda entonces en `firma`?" },
     { herramienta = "rayos_x", texto = "¿Qué llega en la segunda vuelta?", lineas = [2, 3] },

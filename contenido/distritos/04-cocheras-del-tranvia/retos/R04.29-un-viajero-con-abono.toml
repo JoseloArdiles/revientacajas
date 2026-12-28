@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.8", "C04.6"]
 estado = "borrador"
 enunciado = "Suben cuatro viajeros. El 2 lleva abono y no paga, así que su vuelta se queda a medias:"
+enunciado_facil = "Suben 4 viajeros. El 2 lleva abono y no paga. Por eso su vuelta se queda a medias:"
 codigo = '''
 fn main() {
     let mut billetes = 0;
@@ -23,6 +24,14 @@ libro = "3.5"
 explicacion = """
 En la [[vuelta]] del 2, la condición da `true` y se llega a `continue`: lo que queda de esa vuelta, la línea 8, no se hace. El
 `println!` de la 4 ya se había hecho. El bucle sigue con el 3 y con el 4, y al final hay tres billetes.
+"""
+explicacion_facil = """
+En la [[vuelta]] del 2, la condición da `true` y llega el `continue`.
+Lo que queda de esa vuelta es la línea 8, y no se hace.
+La línea 4 sí se ha hecho, porque va antes.
+
+El bucle sigue con el 3 y con el 4.
+Al final hay 3 billetes.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`continue` deja una vuelta sin acabar. ¿Qué parte de la vuelta se pierde: la de antes o la de después?" },

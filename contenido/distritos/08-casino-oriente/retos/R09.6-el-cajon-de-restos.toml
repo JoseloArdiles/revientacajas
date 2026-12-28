@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.5", "C09.3"]
 estado = "borrador"
 enunciado = "Una hucha y la caja de un banco pasan por las mismas rampas. ¿Qué imprime este programa?"
+enunciado_facil = "El programa calcula el botín de una hucha y el de la caja de un banco. ¿Qué imprime?"
 codigo = '''
 enum TipoCaja {
     Hucha,
@@ -29,6 +30,17 @@ explicacion = """
 El [[comodin|cajón de restos]] lo admite todo y está arriba: se queda con las dos cajas, y a la rampa de `Banco` no llega ninguna. El
 programa compila, pero el Escribano deja una nota al margen en la línea 9, «unreachable pattern»: ese [[brazo]] no se usa nunca. Léelas,
 que suelen señalar un despiste. Con `_` en el último lugar, el banco daría 1000.
+"""
+explicacion_facil = """
+El patrón `_` es el [[comodin|cajón de restos]]: lo admite todo.
+Aquí está arriba, y recoge las 2 cajas.
+Al [[brazo]] de `Banco` no llega ninguna.
+
+El programa compila, pero el Escribano (el compilador) da un aviso.
+Es para la línea 9: «unreachable pattern». Ese brazo no se usa nunca.
+Lee los avisos: suelen señalar un despiste.
+
+Con `_` en el último lugar, el banco daría 1000.
 """
 guion = "G09-el-cajon-de-restos"
 pistas = [

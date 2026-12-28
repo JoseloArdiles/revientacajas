@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C06.1", "C05.4"]
 estado = "borrador"
 enunciado = "La carta se lee en la ventanilla y después va al buzón. ¿Cómo están `carta` y `hoja` después de cada línea? «dueño» si tiene la llave, «pase de visita» si solo puede mirar, «movido» si ya la entregó, y «—» si no existe. No hay que usar los demás estados:"
+enunciado_facil = "La carta se lee en la ventanilla y después va al buzón. ¿Cómo están `carta` y `hoja` después de cada línea? «dueño»: tiene la llave. «pase de visita»: solo puede mirar. «movido»: ya entregó la llave. «—»: no existe. No uses los demás estados:"
 codigo = '''
 fn leer(hoja: &String) {
     println!("Leo: {hoja}");
@@ -23,6 +24,16 @@ explicacion = """
 `hoja` no es dueña en ningún momento: recibe un pase y mira. Cuando se cierra la función desaparece, pero no queda en «liberado»,
 porque no tenía ninguna taquilla que vaciar. Mientras tanto, `carta` conserva su llave. La entrega después, en la línea 8, donde no hay `&`, y desde
 ahí la dueña es `buzon`. Prestar no la cambió; entregar, sí.
+"""
+explicacion_facil = """
+`hoja` recibe un pase: puede mirar, pero no tiene la llave.
+Cuando la función termina, `hoja` desaparece.
+No queda en «liberado», porque no tenía una taquilla que vaciar.
+
+`carta` conserva su llave hasta la línea 8.
+Ahí no hay `&`, y la entrega a `buzon`. Desde ese momento, la dueña es `buzon`.
+
+Prestar no cambia de dueño el valor. Entregar, sí.
 """
 guion = "G06-una-carta-para-el-buzon"
 pistas = [

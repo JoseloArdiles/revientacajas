@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.3", "C12.4"]
 estado = "borrador"
 enunciado = "En la ventanilla de postales, cada cual escribe cuántas quiere, y no siempre con cifras. ¿Qué imprime este programa?"
+enunciado_facil = "En la ventanilla de postales, cada persona escribe cuántas quiere. No siempre usa cifras. ¿Qué imprime este programa?"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -32,6 +33,16 @@ explicacion = """
 «muchas» y «pocas» fallan igual, y [[interrogacion|`?`]] devuelve los dos errores. Lo que cambia es quién los recibe. `main` pregunta con `is_err()`, y
 sigue. `cobrar` lo abre a lo bruto con [[expect|`expect`]], y ahí acaba todo. La nota, `falta cuántas`, sale en el parte de la inspectora, y no entre lo
 que imprime el programa.
+"""
+explicacion_facil = """
+«muchas» y «pocas» fallan igual. [[interrogacion|`?`]] devuelve los 2 errores.
+Lo que cambia es quién los recibe:
+
+- `main` pregunta con `is_err()`, y sigue.
+- `cobrar` abre sin mirar, con [[expect|`expect`]]. Hay un pánico, y ahí acaba todo.
+
+La nota, `falta cuántas`, sale en el mensaje del pánico.
+No sale entre lo que imprime el programa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un error que vuelve con `?` no para nada por sí solo. ¿Qué hace con él quien lo recibe?" },

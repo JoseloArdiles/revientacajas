@@ -7,6 +7,7 @@ nivel = "N3"
 conceptos = ["C04.10", "C02.9"]
 estado = "borrador"
 enunciado = "Lo que se teclea en la garita llega como texto, y `parse` saca el número. Pero así no compila, y la caja no se abre. ¿Con qué línea 4 imprime `El 37: clac`?"
+enunciado_facil = "Lo que se teclea en la garita llega como texto. `parse` saca el número. Pero así no compila, y la caja no se abre. ¿Con qué línea 4 imprime `El 37: clac`?"
 codigo = '''
 fn main() {
     let secreto = 37;
@@ -24,6 +25,16 @@ explicacion = """
 `parse` sabe convertir un texto en muchos tipos, y hay que decirle en cuál: `let n: u32`. Sin eso, artículo E0284. Lo que entrega
 todavía no es el número, porque quizá alguien haya tecleado una letra. `expect` lo saca y, si no lo hay, para el programa con ese
 mensaje.
+"""
+explicacion_facil = """
+`parse` puede convertir un texto en muchos tipos.
+Hay que decirle en cuál: `let n: u32`.
+Sin eso no compila.
+Es el artículo E0284.
+
+`parse` no entrega todavía el número, porque alguien puede teclear una letra.
+`expect` saca el número.
+Si no hay ningún número, `expect` para el programa con ese mensaje.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`parse` puede dar un `u8`, un `i32`, un `f64`… ¿Quién le dice cuál se quiere?" },

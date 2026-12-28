@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C15.4", "C15.1"]
 estado = "borrador"
 enunciado = "Ya están las tres pruebas, y la función es la buena. ¿Qué dice `cargo test`?"
+enunciado_facil = "Ya están las 3 pruebas, y la función es la buena. ¿Qué dice `cargo test`?"
 codigo = '''
 fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
     if ladrones == 0 {
@@ -40,6 +41,14 @@ libro = "11.1"
 explicacion = """
 En `sin_nadie` hay un pánico, y es el que se esperaba: verde, como las otras dos. Y si alguien cambia la función, avisan. Con la segunda chapuza, la que
 **cuenta un ladrón de más**, `con_resto` y `exacto` saldrían rojas: diez entre cuatro ya no son tres. Sin ellas, se escaparía.
+"""
+explicacion_facil = """
+En `sin_nadie` hay un pánico, y es el que se esperaba. Sale verde, como las otras 2.
+
+Si alguien cambia la función, las pruebas avisan.
+La segunda chapuza **cuenta un ladrón de más**.
+Con ella, `con_resto` y `exacto` saldrían rojas: 10 entre 4 ya no son 3.
+Sin esas 2 pruebas, se escaparía.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de las tres pruebas acaba en pánico. ¿Lo estaba esperando alguien?" },

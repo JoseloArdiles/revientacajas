@@ -22,6 +22,15 @@ A un texto no se le pide «la 0»: Rust no elige entre el primer byte y la prime
 bytes. `Á`, `Í` y `Ó` ocupan dos cada una, así que hay que parar en el 2. Funciona porque las tres empiezan igual de anchas. Si una sala
 se llamara `Mapas`, se colaría también la `a`: para ir letra a letra, midan lo que midan, está `chars()`.
 """
+explicacion_facil = """
+`sala[0]` no sirve. Rust no elige entre el primer byte y la primera letra.
+Se pide un tramo, que se mide en bytes.
+`Á`, `Í` y `Ó` ocupan 2 bytes cada una. Por eso hay que parar en el 2: `&sala[..2]`.
+
+Funciona porque las 3 letras ocupan lo mismo.
+Con una sala `Mapas`, entraría también la `a`.
+Para ir letra a letra está `chars()`.
+"""
 guion = "G07-la-clave-de-las-tres-salas"
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta, `sala` es un texto entero. ¿Cómo se pide un trozo de un texto? ¿Y en qué se mide?" },

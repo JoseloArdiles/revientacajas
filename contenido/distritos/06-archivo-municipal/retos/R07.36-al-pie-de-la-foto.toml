@@ -20,6 +20,16 @@ explicacion = """
 final se empieza en la `e`; para llegar a la `P` hay que retroceder 5. La `ó` de `Ramón` también ocupa dos, pero queda delante:
 contando desde el final, no se nota.
 """
+explicacion_facil = """
+`len()` y las posiciones cuentan bytes.
+`Peña` tiene 4 letras y 5 bytes, porque la `ñ` ocupa 2.
+
+- Con `fin - 4`, el recorte empieza en la `e`.
+- Con `fin - 5`, empieza en la `P`.
+
+La `ó` de `Ramón` también ocupa 2 bytes, pero va delante.
+Si cuentas desde el final, no se nota.
+"""
 guion = "G07-al-pie-de-la-foto"
 pistas = [
     { herramienta = "estetoscopio", texto = "`fin` es una medida del texto. ¿En qué se mide un texto: en letras o en bytes?" },

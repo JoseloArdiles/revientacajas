@@ -21,6 +21,13 @@ explicacion = """
 `mod farol;` da de alta el [[modulo|módulo]]: el Escribano busca `src/farol.rs` y lo lee. El `use` solo acorta el camino hasta `encender`, y sin él se
 escribiría `farol::encender(3)`. Si falta el `mod`, da igual que el `.rs` esté en la carpeta: nadie lo abre.
 """
+explicacion_facil = """
+`mod farol;` da de alta el [[modulo|módulo]].
+El Escribano (el compilador) busca `src/farol.rs` y lo lee.
+El `use` solo acorta el camino. Sin él escribirías `farol::encender(3)`.
+
+Si falta el `mod`, nadie abre el `.rs`, aunque esté en la carpeta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace falta para que un `.rs` de la carpeta cuente como parte del programa?" },
     { herramienta = "rayos_x", texto = "Las dos nombran a `farol`. Una lo da de alta, y la otra ya cuenta con que está.", lineas = [1, 3] },

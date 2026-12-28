@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.9", "C04.6"]
 estado = "borrador"
 enunciado = "En las cocheras hay tres pasillos de taquillas, con cuatro cajas en cada uno. ¿Qué imprime?"
+enunciado_facil = "En las cocheras hay 3 pasillos de taquillas. Cada pasillo tiene 4 cajas. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let mut clave = (0, 0);
@@ -24,6 +25,18 @@ libro = "3.5"
 explicacion = """
 En el pasillo 1 ninguna caja da 6. En el 2 la da la 3, y ahí `break 'pasillos` acaba el [[bucle]] que se llama así, el de fuera, y
 con él el de dentro. Al pasillo 3 no se llega, aunque 3 por 2 también sean 6. Se queda guardada la primera que se encuentra.
+"""
+explicacion_facil = """
+El programa busca un pasillo y una caja que, multiplicados, den 6.
+
+- En el pasillo 1, ninguna caja da 6.
+- En el pasillo 2, la caja 3 da 6.
+
+Ahí, `break 'pasillos` acaba el [[bucle]] que tiene ese nombre: el de fuera.
+El de dentro acaba con él.
+
+El programa no llega al pasillo 3, aunque 3 por 2 también son 6.
+Se queda guardada la primera pareja: 2 y 3.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos bucles y un solo `break`. ¿A cuál de los dos frena?" },

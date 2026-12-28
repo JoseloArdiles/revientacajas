@@ -30,6 +30,17 @@ llave al clon. En la ficha vieja queda un renglón con el sello Movido, y `{gato
 sigue en su sitio, y `gato.botin` aún se podría leer. Si hacen falta las dos fichas, el clon se rellena con
 `apodo: gato.apodo.clone()`.
 """
+explicacion_facil = """
+`..gato` pone los campos que faltan por escribir. Aquí falta el apodo.
+El apodo es un `String`. No se copia: se mueve a `clon`.
+
+Ahora a la ficha de `gato` le falta un campo.
+La línea 13 la pide entera, con `{gato:?}`. Es el artículo E0382.
+El botín sigue ahí: `gato.botin` todavía se podría leer.
+
+¿Necesitas las 2 fichas?
+En la de `clon`, escribe `apodo: gato.apodo.clone()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es cada campo? ¿Qué le pasa a un valor de ese tipo cuando se da a otro?" },
     { herramienta = "rayos_x", texto = "En la línea 12 solo se escribe un campo. El otro sale de `gato`: mira cuál es.", lineas = [3, 12] },

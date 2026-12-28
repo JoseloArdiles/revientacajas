@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.8", "C12.4", "C13.7"]
 estado = "borrador"
 enunciado = "Hacen falta tres cifras distintas, y llegan cuatro textos. ¿Qué imprime este programa?"
+enunciado_facil = "Hacen falta 3 cifras distintas. Llegan 4 textos. ¿Qué imprime este programa?"
 codigo = '''
 use std::fmt;
 
@@ -64,6 +65,14 @@ libro = "9.2"
 explicacion = """
 ` 409` trae un espacio delante, y `trim` lo quita. En `4a9`, la `a` no es una cifra, y ahí se acaba la lectura: nadie llega a contar cuántas hay. En `449` se repite el 4. Y `40` se lee sin
 problemas, pero al contar faltan. Un `Err` acaba con su texto, no con el bucle de `main`.
+"""
+explicacion_facil = """
+- ` 409` trae un espacio delante. `trim` lo quita.
+- `4a9` lleva una `a`, que no es una cifra. Ahí se acaba la lectura.
+- `449` repite el 4.
+- `40` se lee sin problemas, pero al contar falta una cifra.
+
+Un `Err` acaba con su texto. El bucle de `main` sigue con el siguiente.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada texto se lee entero o hasta el primer fallo. ¿Qué pasa después con los demás?" },

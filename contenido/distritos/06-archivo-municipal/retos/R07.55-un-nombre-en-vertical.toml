@@ -21,6 +21,20 @@ explicacion = """
 letras y salen bien. El tercero, `[2..3]`, se quedaría con media `ó`: el programa entra en [[panico|pánico]] y no llega a `Fin`. Para ir
 letra a letra está `for letra in nombre.chars()`, que sabe cuánto ocupa cada una.
 """
+explicacion_facil = """
+`nombre` tiene 4 letras, pero `len()` da 5.
+La `ó` ocupa 2 bytes: el 2 y el 3.
+
+- `[0..1]` es la `L`.
+- `[1..2]` es la `e`.
+- `[2..3]` es solo media `ó`.
+
+Ahí el programa entra en [[panico|pánico]]: se para con un error.
+`Fin` no se imprime.
+
+Para ir letra a letra está `for letra in nombre.chars()`.
+`chars` sabe cuánto ocupa cada letra.
+"""
 guion = "G07-un-nombre-en-vertical"
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada trozo mide lo mismo: un byte. ¿Todas las letras caben en un byte?" },

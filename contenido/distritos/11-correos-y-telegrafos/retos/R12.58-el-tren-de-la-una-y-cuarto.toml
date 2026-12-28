@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.5", "C12.6"]
 estado = "borrador"
 enunciado = "Los trenes correo salen a las 6, a las 9 y a las 13, y con cada uno se apuntan los minutos. ¿Compila este programa?"
+enunciado_facil = "Los trenes correo salen a las 6, a las 9 y a las 13. Con cada uno se apuntan los minutos. ¿Compila este programa?"
 codigo = '''
 fn buscar(trenes: &[u32], n: usize) -> Option<u32> {
     let hora = trenes.get(n)?;
@@ -27,6 +28,15 @@ explicacion = """
 Hay tres [[interrogacion|`?`]], y cada uno se compara con la firma de su función. En `buscar`, un `Option` y otro `Option`: bien. En la línea 7, un
 `Result`, con un `&str` que se traduce a `String`: bien. En la 8, un `Option`, y la firma promete un motivo que un `None` no trae: artículo E0277. Se
 arregla poniéndoselo: `buscar(trenes, 2).ok_or("no hay tren")?`.
+"""
+explicacion_facil = """
+Hay 3 [[interrogacion|`?`]]. Compara cada uno con la firma de su función:
+
+- En `buscar` hay un `Option`, y la firma promete un `Option`. Bien.
+- En la línea 7 hay un `Result` con un `&str`, que `?` cambia a `String`. Bien.
+- En la línea 8 hay un `Option`, y la firma promete un motivo. Un `None` no trae ninguno. Es el artículo E0277.
+
+El arreglo es ponerle uno: `buscar(trenes, 2).ok_or("no hay tren")?`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada `?` hay dos cosas que mirar: qué tiene delante y qué promete la función en la que está." },

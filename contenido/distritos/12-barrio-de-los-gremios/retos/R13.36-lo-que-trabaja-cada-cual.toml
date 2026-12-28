@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.8", "C13.6"]
 estado = "borrador"
 enunciado = "A `turno` le llega la lista de quien trabaja hoy, y dice cuántas horas hace cada cual. ¿Qué va en el hueco?"
+enunciado_facil = "`turno` recibe la lista de quienes trabajan hoy. Dice cuántas horas hace cada persona. ¿Qué va en el hueco?"
 codigo = '''
 trait Oficio {
     fn horas(&self) -> u32 {
@@ -39,6 +40,15 @@ explicacion = """
 [[impl-trait|`impl Oficio`]] es un molde, y en cada llamada se ajusta a **un** tipo: valdría para una lista solo de torneras. Aquí llegan dos
 tipos juntos. Con [[dyn|`dyn Oficio`]] no se dice quién vendrá, sino qué insignia traerá, y caben los dos. La tornera se queda con las 8 horas
 que [[metodo-por-defecto|vienen hechas]], y el vidriero pone las suyas.
+"""
+explicacion_facil = """
+En la lista hay 2 tipos distintos: `Tornera` y `Vidriero`.
+
+- [[dyn|`dyn Oficio`]] acepta cualquier tipo que cumpla `Oficio`. Caben los 2 juntos.
+- [[impl-trait|`impl Oficio`]] se ajusta a **un** solo tipo en cada llamada. Valdría para una lista solo de torneras.
+
+La tornera usa las 8 horas que [[metodo-por-defecto|vienen hechas]] en el trait.
+El vidriero escribe las suyas: 6.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos tipos distintos hay en la lista? ¿Y a cuántos se ajusta un molde en cada llamada?" },

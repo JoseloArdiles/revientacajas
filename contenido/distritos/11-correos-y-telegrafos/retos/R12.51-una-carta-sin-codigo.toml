@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.1", "C04.8"]
 estado = "borrador"
 enunciado = "Un 0 es una carta sin código postal. Llega alguna casi a diario, y hoy ha parado la central entera. ¿Qué va en la línea 5 para que esa se salte, se sellen las demás y al final se guarde la tinta?"
+enunciado_facil = "Un 0 es una carta sin código postal. Hoy ha llegado una, y ha parado la central entera. Hay que saltarla, sellar las demás y guardar la tinta al final. ¿Qué va en la línea 5?"
 codigo = '''
 fn sellar(codigos: [u32; 4]) -> u32 {
     let mut selladas = 0;
@@ -30,6 +31,19 @@ explicacion = """
 Una carta sin código no es un fallo de quien ha escrito el programa: pasa cualquier día, y [[panic|`panic!`]] es demasiado. Hay cuatro maneras de no
 seguir, y cada una llega más lejos: `continue` deja una vuelta; `break`, el bucle; `return`, la función; y `panic!`, el programa entero. Se elige la que
 deja sin hacer solo lo que no se puede hacer.
+"""
+explicacion_facil = """
+Una carta sin código no es un error del programa.
+Ocurre cualquier día, y [[panic|`panic!`]] es demasiado.
+
+Hay 4 maneras de no seguir. Cada una deja más cosas sin hacer:
+
+- `continue` deja una vuelta.
+- `break` deja el bucle.
+- `return` deja la función.
+- `panic!` deja el programa entero.
+
+Elige la que deja menos sin hacer. Aquí basta con una vuelta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que quedarse sin hacer: una vuelta, el bucle, la función o el programa?" },

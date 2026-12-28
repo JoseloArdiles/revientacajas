@@ -6,12 +6,23 @@ nivel = "N2"
 conceptos = ["C05.4", "C00.9"]
 estado = "borrador"
 enunciado = "La carga pasa del barco a la grúa, y el Escribano pone una objeción. Lee su ficha y contesta:"
+enunciado_facil = "La carga pasa del barco a la grúa, pero el programa no compila. Lee la ficha del Escribano y contesta:"
 libro = "4.1"
 explicacion = """
 Una ficha E0382 cuenta una historia en tres sitios. «Move occurs because» dice qué se entrega: un `String`, que no es
 [[copy|`Copy`]]. «Value moved here», dónde se entrega. Y «value borrowed here after move», dónde se quiere leer cuando ya no hay
 llave: esa es la línea de la flecha. El `help:` propone una taquilla gemela. Funciona, pero cuesta memoria, y aquí bastaría con leer
 antes de entregar.
+"""
+explicacion_facil = """
+Una ficha E0382 señala 3 cosas:
+
+- «Move occurs because» dice qué se entrega: un `String`, que no es [[copy|`Copy`]].
+- «Value moved here» marca dónde se entrega la llave, el permiso para usarlo.
+- «Value borrowed here after move» marca dónde se quiere leer después. Es la línea de la flecha.
+
+El `help:` propone clonar el texto. Funciona, pero cuesta memoria.
+Aquí basta con leer antes de entregar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Separa dos momentos: cuándo se entrega la llave y cuándo se echa de menos." },

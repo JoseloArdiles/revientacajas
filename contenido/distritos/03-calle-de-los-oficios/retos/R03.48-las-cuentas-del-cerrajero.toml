@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.3", "C03.1", "C02.4"]
 estado = "borrador"
 enunciado = "Los tres talleres ya están montados, y `main` los llama. Escribe las dos líneas que imprime:"
+enunciado_facil = "Los 3 talleres (las funciones) ya están montados, y `main` los llama. Escribe las 2 líneas que imprime:"
 codigo = '''
 fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
     botin / ladrones
@@ -31,6 +32,14 @@ libro = "3.3"
 explicacion = """
 1000 entre 3 son 333, y sobra 1: `/` y `%` salen de la misma división. `bonus(4)` devuelve 40. Una llamada vale lo que
 [[devolver|devuelve]], así que se puede sumar ahí mismo, sin guardarla antes: 333 más 40 son 373.
+"""
+explicacion_facil = """
+1000 entre 3 son 333, y sobra 1.
+`/` da el 333 y `%` da el 1.
+
+`bonus(4)` devuelve 4 por 10, que son 40.
+Una llamada vale lo que [[devolver|devuelve]].
+Por eso se puede sumar sin guardarla antes: 333 + 40 son 373.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué devuelve cada llamada? Calcula las tres por separado y después pon cada número en su sitio." },

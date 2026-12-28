@@ -6,11 +6,21 @@ nivel = "N2"
 conceptos = ["C03.3", "C02.1"]
 estado = "borrador"
 enunciado = "Cuatro funciones, y a las cuatro les falta el tipo que va detrás de la flecha `->`. Elige el de cada una:"
+enunciado_facil = "Hay 4 funciones. A todas les falta el tipo que va detrás de la flecha `->`. Elige el de cada una:"
 libro = "3.3"
 explicacion = """
 Detrás de `->` va el tipo de lo que la función [[devolver|devuelve]], y no tiene por qué parecerse a lo que recibe. Quien
 cuenta retales entrega un entero; quien saca una media, un número con decimales; quien contesta sí o no, un `bool`, y quien
 da una letra, un `char`.
+"""
+explicacion_facil = """
+Detrás de `->` va el tipo de lo que la función [[devolver|devuelve]].
+Puede ser distinto del tipo de lo que recibe.
+
+- Contar retales da un entero: `u32`.
+- Sacar una media da un número con decimales: `f64`.
+- Decir si algo cabe es contestar sí o no: `bool`.
+- La letra de la talla es un solo carácter: `char`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada fila, tapa lo que recibe. ¿Qué clase de cosa entrega: un número, una letra, un sí o no?" },

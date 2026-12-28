@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C07.3", "C07.2"]
 estado = "borrador"
 enunciado = "Las dos funciones solo miran un texto, y `main` las llama tres veces. El Escribano no deja pasar una de esas llamadas:"
+enunciado_facil = "Las 2 funciones solo miran un texto, y `main` las llama 3 veces. El programa no compila por una de esas llamadas:"
 codigo = '''
 fn medir(texto: &str) -> usize {
     texto.len()
@@ -27,6 +28,16 @@ explicacion = """
 `&nota[..6]` es un `&str`, y `archivar` pide un `&String`: artículo E0308. La conversión solo va en un sentido. Un `String` entero se
 puede mirar como `&str`, y por eso vale `medir(&nota)`. Pero un trozo no es ningún `String`, y no se puede dar un pase a algo que no
 existe. Con `hoja: &str` en la línea 5 valdrían las tres llamadas.
+"""
+explicacion_facil = """
+`&nota[..6]` es un `&str`, y `archivar` pide un `&String`. Es el artículo E0308.
+
+Rust solo convierte en un sentido:
+
+- Un `String` entero se puede mirar como `&str`. Por eso vale `medir(&nota)`.
+- Un trozo no es un `String`. Por eso no se puede dar como `&String`.
+
+Con `hoja: &str` en la línea 5, sirven las 3 llamadas.
 """
 guion = "G07-medir-y-archivar"
 pistas = [

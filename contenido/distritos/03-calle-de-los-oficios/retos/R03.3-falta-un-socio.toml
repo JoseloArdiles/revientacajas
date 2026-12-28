@@ -22,6 +22,18 @@ La firma tiene dos [[parametro|parámetros]] y la llamada entrega un solo [[argu
 que falta con un 0 ni con un 1. La propuesta de la ficha, `repartir(900, /* u32 */)`, tampoco se copia tal cual: en ese
 sitio va el número de ladrones.
 """
+explicacion_facil = """
+La función tiene 2 [[parametro|parámetros]]: `botin` y `ladrones`.
+La llamada entrega un solo [[argumento]], el 900.
+Falta el otro.
+Es el artículo E0061.
+
+Rust no pone un 0 ni un 1 donde falta algo.
+
+La ficha propone `repartir(900, /* u32 */)`.
+No lo copies tal cual.
+En ese hueco va el número de ladrones.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas ventanillas tiene esta función? ¿Se han llenado todas?" },
     { herramienta = "rayos_x", texto = "Cuenta los nombres de la línea 1 y los números de la 6.", lineas = [1, 6] },

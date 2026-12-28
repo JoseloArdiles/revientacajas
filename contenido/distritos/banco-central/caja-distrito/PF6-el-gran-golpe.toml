@@ -8,10 +8,19 @@ conceptos = ["C10.1", "C12.4", "C16.8"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "La sexta pieza, `src/main.rs`. El juego manda una línea por intento, `409 491`: el secreto, un espacio y lo tecleado. Contesta a cada una con sus signos, `#~.`, o con `ERROR` y el motivo. Con tus piezas, que ya están en la biblioteca `cerradura`:"
+enunciado_facil = "La sexta pieza va en `src/main.rs`. El juego manda una línea por intento, `409 491`: el secreto, un espacio y lo tecleado. Contesta a cada una con sus signos, `#~.`, o con `ERROR` y el motivo. Usa tus piezas, que ya están en la biblioteca `cerradura`:"
 libro = "12.3"
 explicacion = """
 El juego compila tu cerradura, le manda un atraco entero y compara cada respuesta con la de la cerradura del Jefe. Si alguna es distinta, salta la alarma y te enseña cuál. Que cada línea traiga el
 secreto no es un descuido: así el programa no tiene que recordar nada, y se puede probar escribiéndole a mano.
+"""
+explicacion_facil = """
+El juego compila tu cerradura y le manda un atraco entero.
+Compara cada respuesta con la de la cerradura del Jefe.
+Si alguna es distinta, salta la alarma y te enseña cuál.
+
+Cada línea trae el secreto, y no es un descuido.
+Así el programa no tiene que recordar nada. Lo puedes probar escribiéndole a mano.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué parte de este trabajo no has hecho todavía? Es menos de lo que parece." },

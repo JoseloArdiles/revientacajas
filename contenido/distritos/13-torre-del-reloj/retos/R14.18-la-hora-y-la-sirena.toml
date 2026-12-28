@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.7", "C07.2"]
 estado = "borrador"
 enunciado = "Del parte de la noche, una función saca la hora, y la otra hace un aviso a gritos. ¿Qué devuelve cada una?"
+enunciado_facil = "Una función saca la hora del parte de la noche. La otra hace un aviso a gritos. ¿Qué devuelve cada una?"
 codigo = '''
 fn hora(parte: &str) -> @@una@@ {
     let trozo = &parte[..5];
@@ -27,6 +28,14 @@ libro = "10.3"
 explicacion = """
 `trozo` nace dentro de la función, pero solo mira: sus letras son de `parte`, que sigue en `main`. Puede salir como `&str`. `grito` tiene letras nuevas, que acaba de
 fabricar `format!`, y se entrega entero: `String`. Para decidir no se mira dónde nace la variable, sino de quién son las letras.
+"""
+explicacion_facil = """
+Para decidir, mira de quién son las letras:
+
+- `trozo` mira letras de `parte`, que sigue en `main`. Puede salir como `&str`.
+- `grito` tiene letras nuevas, creadas con `format!`. Se entrega entero: `String`.
+
+Las 2 variables nacen dentro de la función, pero eso no decide nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada función: las letras que salen, ¿han entrado o se han fabricado ahí?" },

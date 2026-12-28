@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C06.3", "C06.4"]
 estado = "borrador"
 enunciado = "En la ventanilla están rellenando la hoja de un pedido. Escribe qué hay que leer en la línea 5 para que imprima `Ahora: mapas y lupas`, sin tocar lo demás:"
+enunciado_facil = "En la ventanilla rellenan la hoja de un pedido. Escribe qué hay que leer en la línea 5 para que imprima `Ahora: mapas y lupas`. No cambies lo demás:"
 codigo = '''
 fn main() {
     let mut hoja = String::from("mapas");
@@ -21,6 +22,16 @@ explicacion = """
 `pluma` vuelve a escribir en la línea 6, así que en la 5 la obra sigue en marcha. Mientras dura, nadie más puede mirar la hoja: ni
 una visita, ni un `.clone()`, ni su propio dueño. Con `hoja` en la línea 5 saldría el artículo E0502. Pero quien tiene el pase de
 obra puede leer lo que está escribiendo. En la 7 la obra ya ha acabado, y ahí `hoja` se lee sin problema.
+"""
+explicacion_facil = """
+`pluma` tiene un pase de obra: el permiso para cambiar la hoja.
+Vuelve a escribir en la línea 6. Por eso, en la línea 5, la obra sigue en marcha.
+Mientras dura la obra, nadie más puede mirar la hoja. Tampoco su dueño.
+Con `hoja` en la línea 5 saldría el artículo E0502. Con `hoja.clone()`, también.
+
+Quien tiene el pase de obra sí puede leer lo que escribe. Por eso sirve `pluma`.
+
+En la línea 7, la obra ha terminado, y `hoja` ya se puede leer.
 """
 guion = "G06-un-pedido-a-medio-escribir"
 pistas = [

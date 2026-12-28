@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.2", "C05.4", "C05.6"]
 estado = "borrador"
 enunciado = "En un marco del pasillo se cambia la foto de Reme por la del Gato. El programa compila. Pero durante unas líneas a `marco` le falta algo, y ahí `{marco:?}` no compilaría:"
+enunciado_facil = "El programa compila. Cambia la foto de Reme por la del Gato. Durante unas líneas, a `marco` le falta algo. Ahí, `{marco:?}` no compilaría:"
 codigo = '''
 #[derive(Debug)]
 struct Marco {
@@ -31,7 +32,15 @@ libro = "5.1"
 explicacion = """
 La línea 12 no le quita nada: un número se fotocopia. La 13, sí: la foto es un `String`, se va con su llave y deja su renglón con el sello
 Movido. La 14 escribe en el otro, y no arregla nada. La 15 pone una foto en el renglón que la había entregado, y desde entonces `marco` se
-puede pedir entero. Entre medias, lo único que no se podía leer era `marco.foto`.
+puede pedir entero. Entre medias, `marco.clavos` se podía leer; `marco.foto` y el `marco` entero, no.
+"""
+explicacion_facil = """
+- La línea 12 lee un número. Se copia, y a `marco` no le falta nada.
+- La línea 13 saca la foto. Es un `String`, y se mueve a `vieja`. A `marco` le falta un campo.
+- La línea 14 cambia los clavos. La foto sigue faltando.
+- La línea 15 pone otra foto. `marco` vuelve a estar entero.
+
+Entre medias podías leer `marco.clavos`, pero no `marco.foto`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Antes de buscar dónde acaba, busca dónde empieza. ¿Qué campo entrega algo que ya no vuelve, y por qué el otro no?" },

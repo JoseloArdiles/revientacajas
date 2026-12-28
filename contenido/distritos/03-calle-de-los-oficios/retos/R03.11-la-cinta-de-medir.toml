@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.1"]
 estado = "borrador"
 enunciado = "La función `medir` sabe tomar una medida, y en la pantalla sale entre las otras dos frases:"
+enunciado_facil = "La función `medir` toma una medida. En la pantalla, esa medida sale entre las otras 2 frases:"
 codigo = '''
 fn medir() {
     println!("Cintura: 82");
@@ -22,6 +23,14 @@ explicacion = """
 Las líneas 1 a 3 **definen** `medir`: dicen lo que sabe hacer, y nada más. Trabaja cuando alguien la
 [[llamar|llama]], con su nombre y los paréntesis, y eso pasa en la línea 7. Por eso «Cintura: 82» sale en medio, aunque
 esté escrito más arriba que lo demás.
+"""
+explicacion_facil = """
+Las líneas 1 a 3 **definen** `medir`: dicen lo que sabe hacer.
+Definir una función no la pone a trabajar.
+
+La función trabaja cuando alguien la [[llamar|llama]], con su nombre y los paréntesis.
+Eso pasa en la línea 7.
+Por eso «Cintura: 82» sale entre las otras 2 frases.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Escribir lo que sabe hacer una función y pedirle que lo haga son dos cosas distintas." },

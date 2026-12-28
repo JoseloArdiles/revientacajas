@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C16.4", "C06.2"]
 estado = "borrador"
 enunciado = "Ha subido el precio de la hojalata, y cada caja cuesta 2 monedas más. ¿Qué va en el hueco para que el estante quede en `[8, 13]`?"
+enunciado_facil = "Ha subido el precio de la hojalata. Cada caja cuesta 2 monedas más. ¿Qué va en el hueco para que la lista quede en `[8, 13]`?"
 codigo = '''
 fn main() {
     let mut precios = vec![6, 11];
@@ -19,6 +20,14 @@ libro = "13.2"
 explicacion = """
 `iter_mut()` pone en la cinta transportadora un pase de obra por cada precio: el `*` lo sigue, y el cambio se hace en el estante. Es lo mismo que `for precio in
 &mut precios`. Con `iter()` los pases son de visita, y con [[into-iter|`into_iter()`]] llegan los números, sin estante al que volver.
+"""
+explicacion_facil = """
+`iter_mut()` da un pase de obra (`&mut`) por cada precio.
+El `*` sigue el pase, y el cambio se hace en la lista.
+Es lo mismo que `for precio in &mut precios`.
+
+- Con `iter()`, los pases solo dejan mirar.
+- Con [[into-iter|`into_iter()`]] llegan los números sueltos. Ya no hay lista que cambiar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Los precios se quedan en su estante, pero cambian. ¿Qué pase hace falta?" },

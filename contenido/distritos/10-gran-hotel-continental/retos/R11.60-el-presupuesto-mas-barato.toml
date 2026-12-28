@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.8", "C04.2"]
 estado = "borrador"
 enunciado = "De cada arreglo se piden precios, y hay que quedarse con el más barato: 70 por el piano y 40 por la luz. Pero salen dos ceros. Toca la línea culpable y elige el arreglo:"
+enunciado_facil = "El hotel busca el precio más barato de cada arreglo: 70 por el piano y 40 por la luz. Pero salen 2 ceros. Toca la línea culpable y elige el arreglo:"
 codigo = '''
 use std::collections::HashMap;
 
@@ -27,6 +28,15 @@ explicacion = """
 La primera vez, [[entry|`or_insert(0)`]] cuelga un 0, y ningún precio es más barato que eso: el `if` no se cumple nunca. Para sumar o contar se empieza en 0.
 Para buscar el menor, se empieza con el primero que llega: `or_insert(precio)`. Las demás veces la percha ya está, y solo la cambia el
 `if`.
+"""
+explicacion_facil = """
+La primera vez, [[entry|`or_insert(0)`]] guarda un 0.
+Ningún precio es menor que 0. El `if` no se cumple nunca.
+
+- Para sumar o contar, empieza en 0.
+- Para buscar el menor, empieza con el primer precio que llega: `or_insert(precio)`.
+
+Las demás veces la clave ya está, y el precio solo lo cambia el `if`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Contra qué se compara el primer precio de cada cosa? ¿Quién ha puesto ese número?" },

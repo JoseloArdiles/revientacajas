@@ -20,6 +20,18 @@ Para dar un pase de obra hay que poder cambiar el valor, y `mochila` nació sin 
 artículo E0596. La ficha señala la línea 3, donde se pide el pase, y la solución está en la 2: `let mut mochila`. El `mut` va
 dos veces, y cada uno dice una cosa: en la variable, que su valor puede cambiar; en `&mut`, que se presta para cambiarlo.
 """
+explicacion_facil = """
+`&mut mochila` pide un pase de obra: un permiso para cambiar el valor.
+Pero `mochila` nació sin `mut`. No puede prestar un permiso que no tiene. Es el artículo E0596.
+
+La ficha marca la línea 3, donde se pide el pase.
+Se arregla en la línea 2: `let mut mochila`.
+
+Hacen falta 2 `mut`, y cada uno dice una cosa:
+
+- En la variable, que su valor puede cambiar.
+- En `&mut`, que se presta para cambiarlo.
+"""
 guion = "G06-caja-cerrada"
 pistas = [
     { herramienta = "estetoscopio", texto = "Antes de prestar algo para cambiarlo, ¿puede cambiarlo su dueño?" },

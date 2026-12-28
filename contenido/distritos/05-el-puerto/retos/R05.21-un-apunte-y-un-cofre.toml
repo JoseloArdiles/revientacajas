@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.6", "C05.4"]
 estado = "borrador"
 enunciado = "Dos datos van a un apunte, y otros dos, a un cofre. ¿Cuáles de estas cuatro variables se pueden seguir usando después de la línea 7?"
+enunciado_facil = "El programa guarda 2 variables en `apunte` y otras 2 en `cofre`. Después de la línea 7, ¿cuáles de las 4 se pueden seguir usando?"
 codigo = '''
 fn main() {
     let sacos = 40;
@@ -22,6 +23,14 @@ explicacion = """
 Las líneas 6 y 7 se escriben igual y no hacen lo mismo. Un entero y un `char` son [[copy|`Copy`]]: en `apunte` entran dos fotocopias, y
 `sacos` y `grada` siguen valiendo. Un `String` entrega su llave: `carga` y `clave` se han [[mover|movido]] a `cofre`. Si después se
 pidiera una de las dos, saldría el artículo E0382.
+"""
+explicacion_facil = """
+Las líneas 6 y 7 se escriben igual, pero no hacen lo mismo.
+
+- Un entero y un `char` son [[copy|`Copy`]]. En `apunte` entran 2 copias. `sacos` y `grada` se pueden seguir usando.
+- Un `String` entrega su llave: el permiso para usarlo. `carga` y `clave` se han [[mover|movido]] a `cofre`.
+
+Si después pides `carga` o `clave`, sale el artículo E0382.
 """
 guion = "G05-un-apunte-y-un-cofre"
 pistas = [

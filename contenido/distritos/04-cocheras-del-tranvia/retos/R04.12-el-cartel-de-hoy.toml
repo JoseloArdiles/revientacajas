@@ -25,6 +25,15 @@ explicacion = """
 Las condiciones se miran de arriba abajo. 35 no es 0 ni es menor que 20, pero sí es menor que 50: se toma esa [[rama]] y se
 imprime `Casi lleno`. También es menor que 90, pero a esa pregunta no se llega.
 """
+explicacion_facil = """
+Las condiciones se miran de arriba abajo:
+
+- ¿35 es igual a 0? No.
+- ¿35 es menor que 20? No.
+- ¿35 es menor que 50? Sí. Se toma esa [[rama]] y se imprime `Casi lleno`.
+
+35 también es menor que 90, pero el programa no llega a esa pregunta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay cuatro vías y el tranvía toma una. ¿Cuál se mira primero?" },
     { herramienta = "rayos_x", texto = "Pon un 35 donde pone `viajeros`, contesta de arriba abajo y para en el primer sí.", lineas = [3, 5, 7, 9] },

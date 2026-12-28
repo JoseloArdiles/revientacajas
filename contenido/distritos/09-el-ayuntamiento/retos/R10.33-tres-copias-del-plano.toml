@@ -20,6 +20,14 @@ explicacion = """
 Son dos cosas distintas. [[dar-de-alta|`mod planos;`]] da de alta `src/planos.rs`, y con él entra todo lo que lleva dentro, también `copias`. La
 tarjeta de visita dice el camino entero, desde la entrada: `use planos::copias;`. A partir de ahí basta con decir `copias::hacer()`.
 """
+explicacion_facil = """
+Son 2 cosas distintas:
+
+- [[dar-de-alta|`mod planos;`]] da de alta `src/planos.rs` y todo lo que lleva dentro. También `copias`.
+- `use planos::copias;` acorta el camino. Lo dice entero, desde la entrada del programa.
+
+Después basta con escribir `copias::hacer()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `mod` acabado en `;` busca un `.rs`. ¿Cuál hay en la carpeta? ¿Y qué camino hace falta después?" },
     { herramienta = "rayos_x", texto = "Aquí, el camino empieza en `copias`. ¿De qué departamento es?", lineas = [6] },

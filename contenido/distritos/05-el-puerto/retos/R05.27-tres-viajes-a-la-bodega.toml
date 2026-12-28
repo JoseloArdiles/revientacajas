@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.5", "C05.6"]
 estado = "borrador"
 enunciado = "Tres llamadas a la misma función, con dos bultos y un número. Este programa no compila, y la culpa es de una sola línea:"
+enunciado_facil = "El programa llama 3 veces a la misma función, con 2 textos y un número. No compila por culpa de una sola línea:"
 codigo = '''
 fn subir(bulto: String, bodega: u32) {
     println!("Bodega {bodega}: {bulto}");
@@ -25,6 +26,17 @@ explicacion = """
 Cada llamada se lleva dos cosas, y no de la misma manera. Del número entra una fotocopia, así que `bodega` sirve las tres veces. Un
 `String` entra con su llave: `vino` la entrega en la línea 9 y nadie se la devuelve. En la 11 ya no hay llave que dar, y sale el
 artículo E0382. La línea 10 está bien, porque `miel` se entrega por primera vez.
+"""
+explicacion_facil = """
+En cada llamada entran 2 cosas:
+
+- El número entra copiado. Por eso `bodega` sirve las 3 veces.
+- El `String` entra con su llave: el permiso para usarlo. La función no la devuelve.
+
+`vino` entrega su llave en la línea 9.
+En la línea 11 ya no tiene llave que dar. Es el artículo E0382.
+
+La línea 10 está bien: `miel` entrega su llave por primera vez.
 """
 guion = "G05-tres-viajes-a-la-bodega"
 pistas = [

@@ -29,6 +29,16 @@ Un [[enum]] es la lista de las posiciones que existen, y la aguja apunta a **una
 en una, y puede cambiar porque `luz` lleva `mut`. No se parece a un `struct`, que guarda todos sus campos a la vez. Y una
 [[variante]] tampoco es un texto: `Lampara::Rota` no compila, porque nadie la ha puesto en la lista.
 """
+explicacion_facil = """
+Un [[enum]] es la lista de las posiciones que existen.
+Una variable está en **una** posición cada vez.
+`luz` pasa por las 3, de una en una. Puede cambiar porque lleva `mut`.
+
+Un `struct` es distinto: guarda todos sus campos a la vez.
+
+Una [[variante]] tampoco es un texto.
+`Lampara::Rota` no compila, porque no está en la lista.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El mando de un ventilador tiene varias posiciones. ¿En cuántas puede estar la aguja en un momento dado?" },
     { herramienta = "rayos_x", texto = "Aquí está la lista entera de posiciones. ¿Hay algo que deje añadir otras después?", lineas = [2, 3, 4, 5, 6] },

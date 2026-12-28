@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C13.7", "C12.8"]
 estado = "borrador"
 enunciado = "Cada motivo cuenta lo suyo en su `fmt`. Falta la frase de `NoEsDigito`, que lleva dentro el carácter que sobra. ¿Qué va en el hueco?"
+enunciado_facil = "Cada motivo cuenta lo suyo en su `fmt`. Falta la frase de `NoEsDigito`. Lleva dentro el carácter que sobra. ¿Qué va en el hueco?"
 codigo = '''
 use std::fmt;
 
@@ -64,6 +65,14 @@ libro = "10.2"
 explicacion = """
 Un `fmt` no imprime: escribe en el cartel que le pasan, `f`, y quien lo ha pedido decide dónde acaba. Eso hace [[write|`write!`]], que además devuelve el `fmt::Result` que pide la firma. Con
 `println!`, la frase saldría en la pantalla antes de tiempo, y el `match` se quedaría sin nada que devolver.
+"""
+explicacion_facil = """
+Un `fmt` no imprime. Escribe en `f`, que es como un cartel.
+Quien lo ha pedido decide dónde acaba ese cartel.
+Eso lo hace [[write|`write!`]]. Además devuelve el `fmt::Result` que pide la firma.
+
+Con `println!`, la frase saldría en la pantalla antes de tiempo.
+Y el `match` se quedaría sin nada que devolver.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde tiene que acabar la frase: en la pantalla, en un texto nuevo o en `f`?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.6"]
 estado = "borrador"
 enunciado = "El programa ya está probado, y ahora se lanza con `cargo run`. ¿Qué pasa con la habitación `tests`?"
+enunciado_facil = "El programa ya está probado. Ahora se lanza con `cargo run`. ¿Qué pasa con la habitación `tests`, que es el módulo de pruebas?"
 codigo = '''
 fn suena(puerta: u32) -> bool {
     puerta > 3
@@ -29,6 +30,14 @@ libro = "11.3"
 explicacion = """
 [[cfg-test|`#[cfg(test)]`]] quiere decir «solo para los ensayos». Con `cargo test`, los bastidores se montan y se pasa la prueba. Con `cargo run`, el
 Escribano se los salta: ni se compilan ni van en el programa. Por eso las pruebas se pueden quedar junto al código, sin estorbar a nadie.
+"""
+explicacion_facil = """
+[[cfg-test|`#[cfg(test)]`]] quiere decir «solo para las pruebas».
+
+- Con `cargo test`, el módulo `tests` se compila y se pasa su prueba.
+- Con `cargo run`, el Escribano (el compilador) se lo salta. No se compila, ni va en el programa.
+
+Por eso las pruebas pueden quedarse junto al código, sin estorbar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Para qué orden están pensadas las pruebas?" },

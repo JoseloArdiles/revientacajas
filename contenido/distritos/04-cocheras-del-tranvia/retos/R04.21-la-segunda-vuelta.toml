@@ -19,6 +19,14 @@ explicacion = """
 El `for` pasa por las tres piezas en orden, y en cada [[vuelta]] `precio` **es** la pieza: 8, después 4 y después 6. No es su
 posición ni la fila entera. Por eso no hacen falta corchetes: el `for` ya trae la pieza.
 """
+explicacion_facil = """
+El `for` pasa por las 3 piezas en orden.
+En cada [[vuelta]], `precio` **es** la pieza: 8, después 4 y después 6.
+
+`precio` no es la posición.
+Tampoco es el array entero.
+Por eso no hacen falta corchetes.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué trae el `for` en cada vuelta: la fila, un número de casillero o lo que hay dentro?" },
     { herramienta = "rayos_x", texto = "Apunta lo que sale en la pantalla en cada vuelta.", lineas = [2, 4] },

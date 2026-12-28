@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.3", "C03.2", "C03.5"]
 estado = "borrador"
 enunciado = "De memoria, la función `bonus`: su firma y su cuenta. Recibe `intentos` y devuelve 10 monedas por cada uno. Las dos cosas son `u32`:"
+enunciado_facil = "Escribe de memoria la función `bonus`: su firma y su cuenta. Recibe `intentos` y devuelve 10 monedas por cada uno. Las 2 cosas son `u32`:"
 codigo = '''
 fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
     botin / ladrones
@@ -31,6 +32,14 @@ libro = "3.3"
 explicacion = """
 `fn bonus(intentos: u32) -> u32 {` lo dice todo antes de empezar: cómo se llama, qué entra y qué sale. Después
 basta con la cuenta, `intentos * 10`. Como es la última línea y no lleva `;`, es lo que se entrega.
+"""
+explicacion_facil = """
+La firma es `fn bonus(intentos: u32) -> u32 {`.
+Dice cómo se llama la función, qué entra y qué sale.
+
+Después va la cuenta: `intentos * 10`.
+Es la última línea y no lleva `;`.
+Por eso la función entrega ese valor.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La primera línea dice cuatro cosas: que es una función, cómo se llama, qué entra y qué sale." },

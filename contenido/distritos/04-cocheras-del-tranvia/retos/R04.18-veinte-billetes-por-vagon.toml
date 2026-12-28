@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.4"]
 estado = "borrador"
 enunciado = "El revisor pica 20 billetes en cada vagón y para en el tercero. El `loop` tiene que entregar todos los billetes, pero no compila. Arregla el freno para que imprima `Billetes: 60`:"
+enunciado_facil = "El revisor pica 20 billetes en cada vagón y para en el tercero. El `loop` tiene que entregar todos los billetes, pero no compila. Arregla el freno (el `break`) para que imprima `Billetes: 60`:"
 codigo = '''
 fn main() {
     let mut vagones = 0;
@@ -22,6 +23,14 @@ libro = "3.5"
 explicacion = """
 `break` a secas sale del [[bucle]] sin entregar nada: `billetes` se queda con el [[valor-vacio|valor vacío]], `()`, que no se
 puede imprimir. Lo que se escribe detrás es lo que vale el `loop`: con `break vagones * 20;`, tres vagones por 20, 60.
+"""
+explicacion_facil = """
+Un `break` sin nada detrás sale del [[bucle]] y no entrega ningún valor.
+`billetes` se queda con `()`, el [[valor-vacio|valor vacío]].
+Eso no se puede imprimir.
+
+Lo que va detrás de `break` es lo que vale el `loop`.
+Con `break vagones * 20;`, son 3 vagones por 20: 60.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`billetes` guarda lo que vale el `loop`. ¿Quién dice cuánto vale un `loop`?" },

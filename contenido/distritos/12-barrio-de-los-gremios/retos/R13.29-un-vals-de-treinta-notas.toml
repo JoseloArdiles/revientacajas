@@ -31,6 +31,15 @@ explicacion = """
 Con [[derivar|`derive`]], el Escribano hace el examen **campo por campo**. Un número sabe enseñarse. Una `Melodia`, no: nadie ha
 pedido [[debug|`Debug`]] para ella, y es el artículo E0277. Se arregla con otro `#[derive(Debug)]`, encima del `enum`.
 """
+explicacion_facil = """
+Con [[derivar|`derive`]], el Escribano (el compilador) escribe el `impl` por ti.
+Para eso mira **campo por campo**:
+
+- `notas` es un número. Los números se pueden enseñar con `{:?}`.
+- `melodia` es una `Melodia`. Nadie ha pedido [[debug|`Debug`]] para ella: artículo E0277.
+
+Se arregla con otro `#[derive(Debug)]` encima del `enum`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Para escribir una caja con `{:?}` hay que escribir lo que lleva dentro. ¿Qué lleva?" },
     { herramienta = "rayos_x", texto = "Mira de qué tipo es cada campo, y qué hay encima de ese tipo.", lineas = [1, 6, 8, 9] },

@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.6", "C12.4", "C05.4"]
 estado = "borrador"
 enunciado = "Ya se sabe que quedan intentos. Falta leer el texto, comparar, apuntar lo probado y contestar. Coloca las líneas. Sobran dos:"
+enunciado_facil = "Ya se sabe que quedan intentos. Falta leer el texto, comparar, apuntar lo probado y contestar. Coloca las líneas. Sobran 2:"
 codigo = '''
 mod comparador;
 mod entrada;
@@ -84,6 +85,14 @@ libro = "5.3"
 explicacion = """
 El `?` de la lectura va antes de gastar: si el texto no vale, la función acaba ahí y el intento no se pierde. [[map-err|`map_err`]] mete el motivo de la lectura dentro del de la caja. Y se
 compara antes de apuntar, porque `push` se queda con `intento`: después ya no se le puede enseñar a `evaluar`.
+"""
+explicacion_facil = """
+1. Se lee el texto. Si no vale, el `?` acaba la función, y el intento no se pierde.
+2. Se gasta un intento.
+3. Se compara con `evaluar`.
+4. Se apunta. `push` se queda con `intento`, y después ya no se puede comparar.
+
+[[map-err|`map_err`]] mete el motivo de la lectura dentro del de la caja.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace falta para comparar? ¿Y qué deja de tener `intento` cuando se apunta en el historial?" },

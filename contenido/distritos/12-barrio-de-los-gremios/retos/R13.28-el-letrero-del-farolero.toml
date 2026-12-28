@@ -33,6 +33,14 @@ explicacion = """
 `Farolero` tiene un método `letrero`, y por eso vale la línea 18. Pero `colgar` no pide un método que se llame así: pide la insignia
 `Oficio`, y esa solo se gana con su [[impl-for|examen]], `impl Oficio for Farolero`. La marca va en la llamada: artículo E0277.
 """
+explicacion_facil = """
+`Farolero` tiene un método `letrero`. Por eso vale la línea 18.
+Pero `colgar` no pide un método con ese nombre. Pide el trait `Oficio`.
+Un tipo cumple un trait cuando tiene su [[impl-for|`impl`]]: `impl Oficio for Farolero`.
+Aquí no está.
+
+El error sale en la llamada, en la línea 19: artículo E0277.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que llevar para entrar en `colgar`? ¿Y cómo se consigue?" },
     { herramienta = "rayos_x", texto = "¿En cuáles de estas líneas pone `Oficio`? ¿En cuál no?", lineas = [1, 7, 13] },

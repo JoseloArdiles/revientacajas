@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.8"]
 estado = "borrador"
 enunciado = "Este programa tiene un bloque dentro de `main` y encarga dos taquillas:"
+enunciado_facil = "Dentro de `main` hay un bloque. El programa guarda 2 textos, cada uno en su taquilla de memoria:"
 codigo = '''
 fn main() {
     let a = String::from("lingote");
@@ -21,6 +22,15 @@ explicacion = """
 Es la tercera regla: cuando el dueño sale de su [[ambito|ámbito]], el valor se [[liberar|libera]]. `b` nació en el bloque de
 dentro, así que se va en la `}` de la línea 6. `a` es de `main` y dura hasta la línea 8. Si después de la 6 alguien pidiera
 `b`, el Escribano diría que ahí no hay nadie con ese nombre: artículo E0425.
+"""
+explicacion_facil = """
+Cuando una variable sale de su [[ambito|ámbito]], su valor se [[liberar|libera]]: su taquilla se vacía.
+
+- `b` nace en el bloque de dentro. Su taquilla se vacía en la `}` de la línea 6.
+- `a` nace en `main`. Su taquilla se vacía en la `}` de la línea 8.
+
+Después de la línea 6, `b` ya no existe.
+Si alguien la pide ahí, sale el artículo E0425.
 """
 guion = "G05-cuando-se-apaga-la-luz"
 pistas = [

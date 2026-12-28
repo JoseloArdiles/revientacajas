@@ -19,6 +19,16 @@ En [[utf-8|UTF-8]], una letra puede ocupar de 1 a 4 bytes: la `r` ocupa uno y la
 primera letra o el primer byte, y Rust no elige por ti: artículo E0277. Hay que pedir un tramo, `&clave[0..1]`, que se mide en
 bytes. La ficha propone además `.chars()`, que recorre las letras una a una, ocupen lo que ocupen. Se ve más adelante.
 """
+explicacion_facil = """
+En [[utf-8|UTF-8]], una letra ocupa de 1 a 4 bytes. La `r` ocupa 1, y la `í`, 2.
+`clave[0]` no dice si pides la primera letra o el primer byte.
+Rust no elige por ti. Es el artículo E0277.
+
+Hay que pedir un tramo, que se mide en bytes: `&clave[0..1]`.
+
+La ficha propone también `.chars()`, que recorre las letras una a una.
+Lo verás más adelante.
+"""
 guion = "G07-una-letra-sin-numero"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos bytes ocupa una letra sin tilde? ¿Y una con tilde?" },

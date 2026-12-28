@@ -26,6 +26,18 @@ explicacion = """
 Verde quiere decir que pasa lo que se ha probado, y nada más. Con 50 hay un fallo: `<` tendría que ser `<=`. Se arregla por orden. Primero, una prueba
 nueva, `assert!(cabe(50))`, que sale roja. Después se cambia `cabe`, y sale verde. Es el [[tdd|TDD]], y ese borde ya queda vigilado.
 """
+explicacion_facil = """
+Verde quiere decir que pasa lo que has probado, y nada más.
+Con 50 hay un fallo: `<` tendría que ser `<=`.
+
+Se arregla por orden:
+
+1. Escribe una prueba nueva, `assert!(cabe(50))`. Sale roja.
+2. Cambia `cabe`. Sale verde.
+
+Es el [[tdd|TDD]].
+Desde ahora, una prueba vigila los 50 kilos.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué ha mirado cada prueba, y qué no ha mirado ninguna?" },
     { herramienta = "rayos_x", texto = "Prueba a mano con el saco que está justo en el límite.", lineas = [2] },

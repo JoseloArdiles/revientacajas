@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C13.8", "C13.4"]
 estado = "borrador"
 enunciado = "El Palanca ha cosido la mochila con la forma de los rayos X, y las otras dos herramientas no caben. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "El Palanca ha hecho la mochila solo para los rayos X. Las otras 2 herramientas no caben. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 struct Caja {
     codigo: Vec<u8>,
@@ -72,8 +73,18 @@ fn main() {
 libro = "18.2"
 explicacion = """
 [[dyn|`dyn Herramienta`]] quiere decir «cualquier tipo que lleve esa insignia». Las tres la llevan, y por eso caben juntas. Como cada una ocupa
-lo suyo, en la mochila no van ellas, sino sus llaves: eso es lo que da [[box|`Box::new`]]. Si mañana llega otra herramienta, se examina y entra:
-`main` no cambia.
+lo suyo, en la mochila no van ellas, sino sus llaves: eso es lo que da [[box|`Box::new`]]. Si mañana llega otra herramienta, se examina y se
+mete en la lista: el bucle no cambia.
+"""
+explicacion_facil = """
+[[dyn|`dyn Herramienta`]] quiere decir «cualquier tipo que cumpla `Herramienta`».
+Las 3 lo cumplen. Por eso caben juntas.
+
+Cada herramienta puede ocupar un tamaño distinto.
+La mochila no las guarda a ellas: guarda sus llaves.
+Eso es lo que da [[box|`Box::new`]], y todas las llaves ocupan lo mismo.
+
+Si mañana llega otra herramienta, escribes su `impl` y también cabe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las tres son tipos distintos. ¿Qué tienen en común?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C09.3"]
 estado = "borrador"
 enunciado = "El ascensor del casino tiene dos botones, y cada uno lleva a un sitio. ¿Qué imprime este programa?"
+enunciado_facil = "El ascensor del casino tiene 2 botones. Cada uno lleva a un sitio. ¿Qué imprime este programa?"
 codigo = '''
 enum Boton {
     Subir,
@@ -28,6 +29,16 @@ libro = "6.2"
 explicacion = """
 El [[match]] tiene una rampa para cada botón, y en cada llamada se baja por una sola. Con `Bajar` se hace el segundo [[brazo]]; con `Subir`,
 el primero, y ahí se acaba. Que uno esté escrito encima del otro no decide qué sale antes: lo deciden las llamadas de `main`.
+"""
+explicacion_facil = """
+El [[match]] tiene un brazo para cada botón.
+Cada llamada sigue un solo [[brazo]]:
+
+- Con `Bajar`, sigue el segundo.
+- Con `Subir`, sigue el primero.
+
+El orden de los brazos no decide qué sale antes.
+Lo decide el orden de las llamadas de `main`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas veces se llama a `pulsar`? ¿Por cuántas rampas se baja cada vez?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.7"]
 estado = "borrador"
 enunciado = "En el pedido de bisagras se usan tres insignias. El aprendiz cree que `PartialEq` sobra, y la quiere quitar. ¿Qué dejaría de compilar?"
+enunciado_facil = "El pedido de bisagras usa 3 insignias. El aprendiz cree que `PartialEq` sobra, y la quiere quitar. ¿Qué dejaría de compilar?"
 codigo = '''
 #[derive(Debug, Clone, PartialEq)]
 enum Metal {
@@ -26,6 +27,16 @@ libro = "10.2"
 explicacion = """
 Cada insignia del [[derivar|`derive`]] trae lo suyo: `Clone`, el `.clone()`; `Debug`, el `{:?}`; y [[partial-eq|`PartialEq`]], el `==` y también el `!=`.
 Sin ella, la línea del `if` sería el artículo E0369. Un tipo tuyo no sabe hacer nada de esto hasta que se pide.
+"""
+explicacion_facil = """
+Una insignia es un trait. Cada una del [[derivar|`derive`]] trae algo:
+
+- `Clone` trae `.clone()`.
+- `Debug` trae `{:?}`.
+- [[partial-eq|`PartialEq`]] trae `==` y también `!=`.
+
+El `if` usa `!=`. Sin `PartialEq`, esa línea sería el artículo E0369.
+Un tipo tuyo no sabe hacer nada de esto hasta que lo pides.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`Eq` viene de *equal*, «igual». ¿Dónde se pregunta si dos cosas lo son?" },

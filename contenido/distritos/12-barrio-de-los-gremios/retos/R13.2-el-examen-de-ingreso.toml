@@ -31,6 +31,14 @@ El [[impl-for|examen]] es una promesa completa: hay que demostrar **todos** los 
 `precio`, y el Escribano no la entrega: artículo E0046, aunque nadie llame a ese método. Se arregla con `fn precio(&self) -> u32 { 25 }`
 dentro del `impl`.
 """
+explicacion_facil = """
+La [[trait|insignia]] es el `trait`: una lista de métodos.
+El [[impl-for|examen]] es el `impl`. Tiene que escribir **todos** los que acaban en `;`.
+Aquí falta `precio`. Es el artículo E0046.
+Da igual que nadie llame a ese método.
+
+Se arregla con `fn precio(&self) -> u32 { 25 }` dentro del `impl`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `trait` es una lista de lo que hay que saber hacer. ¿Qué pone en esta?" },
     { herramienta = "rayos_x", texto = "Compara la lista del `trait` con lo que hay en el `impl`.", lineas = [1, 8], paso_guion = 1 },

@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.4", "C16.5"]
 estado = "borrador"
 enunciado = "Es la hora. El juego manda cuatro líneas a tu cerradura: `409 904`, `409 40`, `4816 4190` y `409 409`. ¿Qué contesta?"
+enunciado_facil = "Es la hora. El juego manda 4 líneas a tu cerradura: `409 904`, `409 40`, `4816 4190` y `409 409`. ¿Qué contesta?"
 codigo = '''
 use std::io;
 
@@ -35,6 +36,14 @@ libro = "12.3"
 explicacion = """
 En la primera, el 0 está en su sitio, y el 9 y el 4 se han cambiado el suyo. La segunda trae dos cifras, y hacen falta tres. La tercera es otra caja, de cuatro: el 4 en su sitio, el 1 en otro, y ni el 9 ni el 0.
 La cuarta es la buena. Y la cerradura que la reconoce la has montado tú.
+"""
+explicacion_facil = """
+- `409 904`: el 0 está en su sitio. El 9 y el 4 se han cambiado el suyo.
+- `409 40`: trae 2 cifras, y hacen falta 3.
+- `4816 4190`: es otra caja, de 4 cifras. El 4 está en su sitio, y el 1, en otro. El 9 y el 0 no están.
+- `409 409`: es la buena.
+
+La cerradura que la reconoce la has montado tú.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada línea es una caja distinta: lo primero que lleva es su secreto. ¿Cuántas cifras tiene cada una?" },

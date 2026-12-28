@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C09.3", "C13.7"]
 estado = "borrador"
 enunciado = "La cerradura del Jefe pone `#` si la cifra está en su sitio, `~` si está en el secreto pero en otro sitio, y `.` si no está. ¿Qué va en las dos rampas que faltan?"
+enunciado_facil = "La cerradura del Jefe pone un signo por cifra. Pone `#` si está en su sitio. Pone `~` si está en el secreto, pero en otro sitio. Pone `.` si no está. ¿Qué va en los 2 brazos que faltan?"
 codigo = '''
 use std::fmt;
 
@@ -40,6 +41,13 @@ libro = "6.2"
 explicacion = """
 Cada brazo del [[match|`match`]] lleva la variante con el nombre de su [[enum|`enum`]] delante. `Ausente` a secas no es la variante: es un nombre nuevo, que recogería
 cualquier pista. El Escribano no lo deja pasar, porque sabe lo que querías decir.
+"""
+explicacion_facil = """
+Cada brazo del [[match|`match`]] lleva una variante. Delante va el nombre de su [[enum|`enum`]].
+
+`Ausente`, sin nada delante, no es la variante.
+Es el nombre de una variable nueva, que recogería cualquier pista.
+El Escribano (el compilador) no lo deja pasar, porque sabe lo que querías decir.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lee los tres signos y pregúntate dónde está la cifra en cada caso." },

@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C09.9", "C09.10", "C09.5"]
 estado = "borrador"
 enunciado = "Las rampas ya están puestas. Cada vuelta del `for` es un segundo, con ruido (`true`) o sin él (`false`). ¿Qué imprime este programa?"
+enunciado_facil = "El `match` ya está completo. Cada vuelta del `for` es 1 segundo. Con `true` hay ruido. Con `false` no hay ruido. ¿Qué imprime este programa?"
 codigo = '''
 // Debug deja verla con {:?}. PartialEq, compararla con ==.
 #[derive(Debug, PartialEq)]
@@ -49,6 +50,18 @@ explicacion = """
 Vuelta a vuelta: `Apagada`, `Sonando` con 0, con 1 y con 2. El último ruido no cambia nada, porque la rampa que lo escucha es solo para
 una alarma apagada. En la línea 34 lleva 2 segundos, el portero la deja pasar y llega la policía. Cada llamada da un paso y entrega la
 posición nueva; por eso se guarda otra vez en `alarma`.
+"""
+explicacion_facil = """
+Sigue la alarma vuelta a vuelta:
+
+1. No hay ruido. Sigue `Apagada`.
+2. Hay ruido. Pasa a `Sonando`, con 0 segundos.
+3. Ya suena. Suma 1 segundo.
+4. Suma otro, y lleva 2. El ruido ya no cambia nada: solo importa con la alarma apagada.
+
+En la línea 34 lleva 2 segundos. El `if segundos >= 2` la deja pasar, y llega la policía.
+
+Cada llamada entrega la alarma nueva. Por eso se guarda otra vez en `alarma`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La alarma está en una sola posición cada vez. Apunta en cuál acaba cada vuelta, y con cuántos segundos." },

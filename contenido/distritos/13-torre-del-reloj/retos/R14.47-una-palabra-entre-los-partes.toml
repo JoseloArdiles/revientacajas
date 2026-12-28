@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C14.3", "C14.1"]
 estado = "borrador"
 enunciado = "`buscar` mira los partes, línea a línea, y devuelve las que llevan la palabra. `main` las lee cuando la palabra ya se ha ido. ¿De qué tipo es cada entrada?"
+enunciado_facil = "`buscar` mira los partes, línea a línea. Devuelve las líneas que llevan la palabra. `main` las lee cuando la palabra ya se ha ido. ¿De qué tipo es cada entrada?"
 codigo = '''
 fn buscar<'a>(
     palabra: @@palabra@@,
@@ -45,6 +46,14 @@ explicacion = """
 Las líneas halladas son trozos de `contenido`: a él va atada la salida. De `palabra` no sale nada, y por eso puede irse antes. Sin ningún
 [[anotacion-de-lifetime|hilo]], el `help:` del Escribano propone atar las dos. Con eso `buscar` compila, pero `main` ya no: para él, la lista
 también dependería de la palabra. Un `help:` es una sugerencia, y no siempre acierta.
+"""
+explicacion_facil = """
+Las líneas que salen son trozos de `contenido`. La salida va atada a él.
+De `palabra` no sale nada. Por eso puede irse antes.
+
+Sin ningún [[anotacion-de-lifetime|hilo]], el Escribano (el compilador) propone en su `help:` atar las 2.
+Con eso `buscar` compila, pero `main` no: la lista también dependería de la palabra.
+Un `help:` es una sugerencia, y no siempre acierta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De cuál de los dos textos son las letras que hay en cada línea hallada?" },

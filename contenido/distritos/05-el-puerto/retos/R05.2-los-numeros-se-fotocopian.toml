@@ -6,7 +6,7 @@ titulo = "Los números se fotocopian"
 nivel = "N2"
 conceptos = ["C05.6"]
 estado = "borrador"
-enunciado = "Es el programa del plano, pero con un número. ¿Compila?"
+enunciado = "Aquí lo que pasa de una variable a otra es un número, y después se usan las dos. ¿Compila?"
 codigo = '''
 fn main() {
     let codigo = 4092;
@@ -19,6 +19,16 @@ explicacion = """
 Los enteros son de los tipos [[copy|Copy]]: al asignarlos, Rust los fotocopia, y valen los dos. No depende de lo que ocupen,
 sino de que copiarlos tal cual es seguro. Se mueven los que no son `Copy`, como un `String` o un `Vec`, que tienen su taquilla
 en la consigna.
+"""
+explicacion_facil = """
+Los números enteros son de los tipos [[copy|Copy]].
+`let copia = codigo;` copia el número. Las 2 variables se pueden usar.
+
+El tamaño no importa. Importa que copiarlos es seguro.
+
+Un `String` o un `Vec` no son `Copy`.
+Tienen una taquilla: un trozo de memoria en la consigna, el montículo.
+Con un `=`, esos valores se mueven.
 """
 guion = "G05-los-numeros-se-fotocopian"
 pistas = [

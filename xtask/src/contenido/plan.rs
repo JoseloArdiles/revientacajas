@@ -90,6 +90,27 @@ pub struct PantallaLeida {
     pub linea: usize,
     pub titulo: String,
     pub bloques: Vec<BloqueLeido>,
+    /// Los que salen con «Lectura fácil» en vez de los `Texto` de `bloques`.
+    pub faciles: Vec<FacilLeido>,
+}
+
+/// Un `:::facil`. No es un [`BloquePlan`]: viaja en otro archivo (ver [`super::facil`]).
+#[derive(Debug, Clone)]
+pub struct FacilLeido {
+    linea: usize,
+    /// Cuántos bloques de la pantalla tiene delante.
+    pub puesto: usize,
+    pub texto: String,
+}
+
+impl PantallaLeida {
+    /// Los textos a los que sustituyen los fáciles.
+    fn parrafos(&self) -> impl Iterator<Item = &str> {
+        self.bloques.iter().filter_map(|b| match &b.bloque {
+            BloquePlan::Texto { texto } => Some(texto.as_str()),
+            _ => None,
+        })
+    }
 }
 
 /// Una pieza de una pantalla: un diálogo, un programa, una pregunta...
@@ -126,11 +147,6 @@ impl PlanLeido {
         });
         let del_final = self.cabecera.sin_chuleta.iter();
         sueltas.chain(del_final.map(|id| ("sin_chuleta".to_string(), id.as_str())))
-    }
-
-    /// Cuántas de sus pantallas tienen textos de «Lectura fácil».
-    pub fn faciles(&self) -> usize {
-        self.pantallas.iter().filter(|p| lleva_facil(p)).count()
     }
 
     /// Las pistas del giro que esconde, con la línea de cada una.
@@ -218,16 +234,33 @@ impl<'a> Lector<'a> {
             .error(self.ruta, en_la_linea(linea), mensaje.into());
     }
 
-    fn poner(&mut self, linea: usize, bloque: BloquePlan, prueba: Option<Prueba>) {
-        let Some(pantalla) = self.pantallas.last_mut() else {
+    /// La pantalla en la que va lo que se está leyendo.
+    fn pantalla(&mut self, linea: usize) -> Option<&mut PantallaLeida> {
+        if self.pantallas.is_empty() {
             let mensaje = "va antes de la primera pantalla: empieza con `:::pantalla Título`";
-            return self.error(linea, mensaje);
-        };
-        pantalla.bloques.push(BloqueLeido {
-            linea,
-            bloque,
-            prueba,
-        });
+            self.error(linea, mensaje);
+        }
+        self.pantallas.last_mut()
+    }
+
+    fn poner(&mut self, linea: usize, bloque: BloquePlan, prueba: Option<Prueba>) {
+        if let Some(pantalla) = self.pantalla(linea) {
+            pantalla.bloques.push(BloqueLeido {
+                linea,
+                bloque,
+                prueba,
+            });
+        }
+    }
+
+    fn poner_facil(&mut self, linea: usize, texto: String) {
+        if let Some(pantalla) = self.pantalla(linea) {
+            pantalla.faciles.push(FacilLeido {
+                linea,
+                puesto: pantalla.bloques.len(),
+                texto,
+            });
+        }
     }
 
     /// Lo que se ha ido leyendo sin directiva: párrafos y listas.
@@ -243,9 +276,14 @@ impl<'a> Lector<'a> {
     fn directiva(&mut self, directiva: &str, linea: usize) {
         let (nombre, resto) = directiva.split_once(' ').unwrap_or((directiva, ""));
         let resto = resto.trim();
-        // Las que llevan texto dentro, hasta `:::`.
+        if nombre == "facil" {
+            if let Some(texto) = self.lineas.texto(linea, self.problemas) {
+                self.poner_facil(linea, texto);
+            }
+            return;
+        }
+        // Las demás que llevan texto dentro, hasta `:::`.
         let con_texto: Option<fn(String) -> BloquePlan> = match nombre {
-            "facil" => Some(|texto| BloquePlan::Facil { texto }),
             "regla" => Some(|texto| BloquePlan::Regla { texto }),
             "escribano" => Some(|texto| BloquePlan::Escribano { texto }),
             "simplificado" => Some(|texto| BloquePlan::Simplificado { texto }),
@@ -277,6 +315,7 @@ impl<'a> Lector<'a> {
                     linea,
                     titulo: resto.into(),
                     bloques: Vec::new(),
+                    faciles: Vec::new(),
                 });
                 return;
             }
@@ -434,6 +473,8 @@ pub fn textos_visibles(plan: &PlanLeido) -> Vec<(String, &str)> {
                 lista.push((en_la_linea(b.linea), texto));
             }
         }
+        let faciles = pantalla.faciles.iter();
+        lista.extend(faciles.map(|f| (en_la_linea(f.linea), f.texto.as_str())));
     }
     lista
 }
@@ -441,7 +482,6 @@ pub fn textos_visibles(plan: &PlanLeido) -> Vec<(String, &str)> {
 fn texto_de(bloque: &BloquePlan) -> Option<&str> {
     match bloque {
         BloquePlan::Texto { texto }
-        | BloquePlan::Facil { texto }
         | BloquePlan::Dialogo { texto, .. }
         | BloquePlan::Regla { texto }
         | BloquePlan::Escribano { texto }
@@ -489,20 +529,14 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
         if pantalla.bloques.is_empty() {
             problemas.error(ruta, &donde, "esta pantalla está vacía");
         }
-        // Con «Lectura fácil» se leen unos textos y sin ella, otros. Caben los dos.
-        let sin = |quitados: fn(&BloquePlan) -> bool| -> usize {
-            let bloques = pantalla.bloques.iter().map(|b| &b.bloque);
-            let textos = bloques.filter(|b| !quitados(b)).filter_map(texto_de);
-            textos.map(palabras).sum()
-        };
-        let del_normal = sin(|b| matches!(b, BloquePlan::Facil { .. }));
-        let del_facil = sin(|b| matches!(b, BloquePlan::Texto { .. }));
+        let textos = pantalla.bloques.iter().filter_map(|b| texto_de(&b.bloque));
+        let del_normal: usize = textos.map(palabras).sum();
         total += del_normal;
         validar_facil(pantalla, ruta, problemas);
-        let suyas = match lleva_facil(pantalla) {
-            true => del_normal.max(del_facil),
-            false => del_normal,
-        };
+        // Con «Lectura fácil» se leen unos textos y sin ella, otros. Tienen que caber los que más ocupen.
+        let de_los_parrafos: usize = pantalla.parrafos().map(palabras).sum();
+        let de_los_faciles: usize = pantalla.faciles.iter().map(|f| palabras(&f.texto)).sum();
+        let suyas = del_normal + de_los_faciles.saturating_sub(de_los_parrafos);
         if suyas > PALABRAS_POR_PANTALLA {
             let mensaje = format!(
                 "«{}» tiene {suyas} palabras (máximo {PALABRAS_POR_PANTALLA}): pártela en dos",
@@ -578,32 +612,19 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
     }
 }
 
-fn lleva_facil(pantalla: &PantallaLeida) -> bool {
-    let mut bloques = pantalla.bloques.iter();
-    bloques.any(|b| matches!(b.bloque, BloquePlan::Facil { .. }))
-}
-
 /// Los `:::facil` de una pantalla, que salen con «Lectura fácil» en lugar de sus párrafos.
 fn validar_facil(pantalla: &PantallaLeida, ruta: &str, problemas: &mut Problemas) {
-    let parrafos: Vec<&str> = pantalla
-        .bloques
-        .iter()
-        .filter_map(|b| match &b.bloque {
-            BloquePlan::Texto { texto } => Some(texto.as_str()),
-            _ => None,
-        })
-        .collect();
+    let parrafos: Vec<&str> = pantalla.parrafos().collect();
     let normal = parrafos.join("\n\n");
-    for b in &pantalla.bloques {
-        let BloquePlan::Facil { texto } = &b.bloque else {
-            continue;
-        };
-        let donde = en_la_linea(b.linea);
+    for FacilLeido { linea, texto, .. } in &pantalla.faciles {
+        let donde = en_la_linea(*linea);
         if parrafos.is_empty() {
             let mensaje = "sobra: `:::facil` sustituye a los párrafos, y esta pantalla no tiene";
             problemas.error(ruta, &donde, mensaje);
         }
+        textos::largo(texto, 2_000, ruta, &donde, problemas);
         textos::facil(texto, &normal, ruta, &donde, problemas);
+        avisar_del_usted(None, texto, ruta, &donde, problemas);
     }
 }
 

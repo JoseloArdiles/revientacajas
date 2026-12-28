@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.5", "C13.4"]
 estado = "borrador"
 enunciado = "Para encender una calle hace falta una cerilla por farol, y dos más por si hay viento. Esa cuenta ya viene hecha con la insignia. ¿Qué va en el hueco?"
+enunciado_facil = "Para encender una calle hace falta una cerilla por farol. Se añaden 2 más por si hay viento. El trait ya trae hecha esa cuenta. ¿Qué va en el hueco?"
 codigo = '''
 trait Encender {
     fn faroles(&self) -> u32;
@@ -35,6 +36,14 @@ libro = "10.2"
 explicacion = """
 Un [[metodo-por-defecto|método por defecto]] se escribe sin saber quién lo usará. Solo puede contar con lo que promete la insignia, y por eso llama a
 `self.faroles()`, aunque ahí no tenga cuerpo: lo pone cada tipo en su examen. `Calle` cuenta postes; una plaza contaría otra cosa.
+"""
+explicacion_facil = """
+`cerillas` es un [[metodo-por-defecto|método por defecto]]: el trait ya lo trae escrito.
+El trait no sabe qué tipo lo va a usar. No conoce sus campos, como `postes`.
+Solo puede usar los métodos del trait. Por eso llama a `self.faroles()`.
+
+En el trait, `faroles` no tiene cuerpo. Lo pone cada tipo en su `impl`.
+`Calle` cuenta postes. Una plaza puede contar otra cosa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`cerillas` está escrito dentro del `trait`. ¿Qué se sabe ahí de quien lleve la insignia?" },

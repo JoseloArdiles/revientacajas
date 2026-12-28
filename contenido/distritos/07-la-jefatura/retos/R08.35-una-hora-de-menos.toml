@@ -31,6 +31,17 @@ explicacion = """
 Cada método pone su condición. `adelantar` corrige la ficha: tiene que nacer con `mut`, y el 4 hay que apuntarlo antes de que lo borre.
 `guardar` se la queda, así que va el último: detrás, `reloj.hora` daría el artículo E0382.
 """
+explicacion_facil = """
+Cada método pone su condición:
+
+- `adelantar` cambia la ficha. Por eso `reloj` lleva `mut`.
+- `guardar` se queda la ficha. Por eso va en último lugar.
+
+`adelantar` cambia el 4 por un 5.
+Por eso guardas el 4 en `antes` antes de llamarlo.
+
+Detrás de `guardar`, leer `reloj.hora` sería el artículo E0382.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le hace a la ficha cada uno de los dos métodos? ¿Después de cuál ya no se puede leer?" },
     { herramienta = "rayos_x", texto = "Lee las dos firmas. En una hay un pase de obra, y en la otra ni siquiera hay `&`.", lineas = [5, 8] },

@@ -27,6 +27,18 @@ Un `match` no se queda con lo que mira: se queda con lo que recoge el nombre de 
 nada, así que el motivo, que es un `String`, sigue en `peso`. Con `Err(motivo)` en la línea 9 se lo habría llevado, y la 11 ya no compilaría: artículo
 E0382.
 """
+explicacion_facil = """
+Un `match` no se queda con lo que mira.
+Se queda con lo que recoge el nombre de un brazo:
+
+- `gramos` recoge un número, que se copia.
+- `_` no recoge nada. El motivo, que es un `String`, sigue en `peso`.
+
+Por eso la línea 11 puede imprimir `peso`.
+
+Con `Err(motivo)` en la línea 9, el brazo se llevaría el `String`.
+Entonces, la línea 11 sería el artículo E0382.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`peso` se usa en dos sitios. Después del primero, ¿le falta algo de lo que llevaba dentro?" },
     { herramienta = "rayos_x", texto = "En cada rampa, mira qué nombre hay entre los paréntesis y qué se lleva.", lineas = [8, 9, 11] },

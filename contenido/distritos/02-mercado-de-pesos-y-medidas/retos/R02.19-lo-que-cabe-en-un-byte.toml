@@ -18,6 +18,16 @@ Un `u8` guarda enteros del 0 al 255. Un número de puesto y una edad caben con h
 se queda fuera por uno, y una planta del sótano, por el signo: para esa vale un `i8`. Al elegir un tipo no cuenta el
 valor de hoy, sino todos los que pueda tener el dato.
 """
+explicacion_facil = """
+Un `u8` guarda enteros del 0 al 255.
+
+- La edad cabe: llega a 120.
+- El número del puesto cabe: llega a 90.
+- El número del cajón no cabe: llega a 256, uno más que el tope.
+- La planta no cabe: puede ser -3, y un `u8` no tiene negativos. Para ella sirve un `i8`.
+
+Al elegir un tipo, piensa en todos los valores que puede tener el dato.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada dato, busca el valor más bajo y el más alto que puede tener." },
     { herramienta = "rayos_x", texto = "Un `u8` tiene dos bordes. Una de las cuatro opciones se sale por abajo y otra, por arriba." },

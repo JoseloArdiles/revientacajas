@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C14.1", "C06.5"]
 estado = "borrador"
 enunciado = "`antes` dice qué suena primero, si el tranvía o la sirena. El Escribano no deja pasar la línea 10. ¿Qué tiene que ir en el trozo marcado?"
+enunciado_facil = "`antes` dice qué suena primero: el tranvía o la sirena. El Escribano no deja pasar la línea 10. ¿Qué tiene que ir en el trozo marcado?"
 codigo = '''
 fn antes<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
     if a < b { a } else { b }
@@ -26,6 +27,13 @@ libro = "10.3"
 explicacion = """
 La firma ata lo que sale a los dos números, y `sirena` se va en la línea 11. Un pase no puede llegar a la 12, pero una copia del número, sí: con el
 [[desreferenciar|`*`]], `primero` guarda un 5 suyo y ya no mira a nadie. Con un `String` haría falta `.clone()`, o sacar `sirena` del bloque.
+"""
+explicacion_facil = """
+La firma ata la salida a los 2 números, y `sirena` desaparece en la línea 11.
+Un pase no puede llegar a la 12. Una copia del número, sí.
+Con el [[desreferenciar|`*`]], `primero` guarda un 5 suyo y ya no mira a nadie.
+
+Con un `String` haría falta `.clone()`, o sacar `sirena` del bloque.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La última línea, ¿necesita a `sirena`, o solo el número?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.8", "C10.1"]
 estado = "borrador"
 enunciado = "Que un plano se selle hoy depende del azar, y para eso está `rand`. Su línea ya sale en el `Cargo.toml`, pero el programa no compila. ¿Qué hay que cambiar?"
+enunciado_facil = "El programa usa `rand` para sellar un plano al azar. Su línea ya sale en el `Cargo.toml`. Pero el programa no compila. ¿Qué hay que cambiar?"
 codigo = '''
 fn main() {
     let hoy: bool = rand::random();
@@ -20,6 +21,17 @@ libro = "2"
 explicacion = """
 En `Cargo.toml`, cada línea cuenta para el apartado que tiene encima. `[package]` describe el [[paquete]]: cómo se llama y qué versión es. Los
 *crates* de fuera se apuntan debajo de `[dependencies]`, y ahí `rand` sí es una [[dependencia]]. `cargo add rand` lo pone directamente en su sitio.
+"""
+explicacion_facil = """
+En `Cargo.toml`, cada línea cuenta para el apartado que tiene encima.
+
+- `[package]` describe el [[paquete]]: su nombre y su versión.
+- `[dependencies]` apunta los crates de fuera.
+
+La línea de `rand` está en `[package]`. Ahí no cuenta como [[dependencia]].
+Debajo de `[dependencies]`, sí.
+
+`cargo add rand` la pone directamente en su sitio.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `Cargo.toml` tiene varios apartados, con su nombre entre corchetes. ¿Para qué sirve cada uno?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.4"]
 estado = "borrador"
 enunciado = "Cuanto más zinc lleva el latón, antes se funde. Arriba va lo que pide la insignia, y debajo, el examen del latón. Ordena las líneas. Sobra una:"
+enunciado_facil = "Cuanto más zinc lleva el latón, antes se funde. Arriba va la insignia, que es el `trait`. Debajo va el examen del latón, que es el `impl`. Ordena las líneas. Sobra una:"
 codigo = '''
 trait Fundir {
     fn grados(&self) -> u32;
@@ -30,6 +31,13 @@ libro = "10.2"
 explicacion = """
 El [[trait]] dice qué hay que saber hacer, y su firma acaba en `;`. El [[impl-for|examen]] lo demuestra con **la misma firma** y, en vez del `;`, un cuerpo.
 Con `&mut self` ya es otra firma: artículo E0053.
+"""
+explicacion_facil = """
+El [[trait]] dice qué hay que saber hacer. Su firma acaba en `;`.
+El [[impl-for|`impl`]] dice cómo se hace.
+Lleva **la misma firma**, pero con un cuerpo en vez del `;`.
+
+La línea con `&mut self` sobra. Es otra firma, y daría el artículo E0053.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay firmas casi iguales. ¿Cuál promete, y cuál demuestra?" },

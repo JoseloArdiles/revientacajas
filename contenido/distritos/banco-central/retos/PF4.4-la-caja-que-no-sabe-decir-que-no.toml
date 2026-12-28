@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.2", "C12.8"]
 estado = "borrador"
 enunciado = "La copia del Palanca no compila: la firma promete un `Result`, y cuando no quedan intentos sale otra cosa. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "La copia del Palanca no compila. La firma promete un `Result`, y cuando no quedan intentos sale otra cosa. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 mod comparador;
 mod entrada;
@@ -84,6 +85,13 @@ libro = "9.2"
 explicacion = """
 `ErrorCaja::SinIntentos` es un motivo, y la firma promete una respuesta: `Ok` con las pistas o [[err|`Err`]] con un motivo. El motivo va dentro del `Err`. En la línea de la lectura no se
 ve porque `?` ya devuelve el `Err` hecho; cuando el `return` lo escribes tú, el envoltorio también.
+"""
+explicacion_facil = """
+La firma promete `Ok` con las pistas o [[err|`Err`]] con un motivo.
+`ErrorCaja::SinIntentos` es el motivo. Tiene que ir dentro del `Err`.
+
+En la línea que lee el texto no se ve, porque el `?` ya devuelve el `Err` hecho.
+Cuando el `return` lo escribes tú, el `Err` también.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un motivo suelto, ¿es ya un `Result`?" },

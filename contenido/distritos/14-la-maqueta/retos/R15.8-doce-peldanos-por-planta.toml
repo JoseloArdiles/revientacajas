@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.1"]
 estado = "borrador"
 enunciado = "La función de abajo tiene que pasarla `cargo test`, sin que nadie la llame. ¿Qué hay que poner en la línea de encima?"
+enunciado_facil = "`cargo test` tiene que pasar la función de abajo. En el código no la llama nadie. ¿Qué hay que poner en la línea de encima?"
 codigo = '''
 fn peldanos(plantas: u32) -> u32 {
     plantas * 12
@@ -21,6 +22,14 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 `#[test]` es lo que convierte una función en una [[prueba]]. [[cargo-test|`cargo test`]] busca todas las que lo llevan y las llama él, sin que haya que escribirlo en ninguna
 parte. Por eso no reciben nada entre los paréntesis: nadie sabría qué darles.
+"""
+explicacion_facil = """
+`#[test]` convierte una función en una [[prueba]].
+[[cargo-test|`cargo test`]] busca todas las que lo llevan, y las llama.
+Tú no tienes que escribir la llamada.
+
+Por eso no reciben nada entre los paréntesis.
+Nadie sabría qué darles.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe `cargo test` cuáles son las pruebas y cuáles las demás funciones?" },

@@ -8,6 +8,7 @@ nivel = "N3"
 conceptos = ["C14.4", "C00.9"]
 estado = "borrador"
 enunciado = "Si no le saludan, La Sombra dice su apodo; si le saludan, devuelve el saludo. El Escribano no deja pasar la línea 10. ¿Qué firma tiene que ir en la 6?"
+enunciado_facil = "Si nadie le saluda, La Sombra dice su apodo. Si le saludan, devuelve el saludo. El Escribano no deja pasar la línea 10. ¿Qué firma tiene que ir en la línea 6?"
 codigo = '''
 struct Ladron {
     apodo: String,
@@ -35,6 +36,15 @@ libro = "10.3"
 explicacion = """
 El tercer [[elision|sello]] ata lo que sale a `self`, y aquí a veces sale `saludo`. Hay que escribir el hilo, y en los dos pases, porque puede salir cualquiera. El `help:` solo
 ataba `saludo`: es una sugerencia, y no siempre acierta a la primera. Aun así, sirve: se aplica, se vuelve a compilar y se lee lo nuevo.
+"""
+explicacion_facil = """
+En un método, el tercer [[elision|sello]] ata la salida a `self`.
+Los sellos son reglas del Escribano (el compilador).
+Pero aquí a veces sale `saludo`.
+Tienes que escribir el hilo en los 2 pases, porque puede salir cualquiera.
+
+El `help:` solo ataba `saludo`. Es una sugerencia, y no siempre acierta a la primera.
+Aun así, sirve: la aplicas, compilas otra vez y lees lo nuevo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De cuántos sitios puede venir lo que devuelve este método?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.2", "C12.9"]
 estado = "borrador"
 enunciado = "Los tres últimos han dado su motivo, por este orden: `invalid digit found in string`, `cannot parse integer from empty string` y `number too large to fit in target type`. ¿Qué pone en cada uno?"
+enunciado_facil = "Los 3 últimos fallan. Sus motivos son, por este orden: `invalid digit found in string`, `cannot parse integer from empty string` y `number too large to fit in target type`. ¿Qué pone en cada uno?"
 codigo = '''
 fn main() {
     let codigos = ["4092", @@cifra@@, @@vacio@@, @@grande@@];
@@ -22,6 +23,14 @@ explicacion = """
 El primer motivo dice que hay una cifra que no vale: en un `u32` no hay negativos, y el `-` es un carácter como otro cualquiera. El segundo, que
 no hay nada escrito. El tercero, que el número es demasiado grande: un `u32` acaba en el 4294967295. Son los tres que más verás, y el
 bucle no se para en ninguno.
+"""
+explicacion_facil = """
+- El primer motivo dice que hay una cifra que no vale. Un `u32` no tiene negativos, y el `-` es un carácter más.
+- El segundo dice que no hay nada escrito.
+- El tercero dice que el número es demasiado grande. Un `u32` acaba en el 4294967295.
+
+Son los 3 motivos que más verás.
+El bucle no se para en ninguno.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Puede un `u32` ser negativo? ¿Hasta qué número llega?" },

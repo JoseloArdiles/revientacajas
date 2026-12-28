@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.2", "C01.4"]
 estado = "borrador"
 enunciado = "La inspectora Montero guarda dos tazas en su cajón y saca una lupa. El Escribano no deja apuntarlo: da un error en la línea 8 y otro en la 9. ¿Qué cambio arregla los dos?"
+enunciado_facil = "La inspectora Montero guarda 2 tazas en su cajón y saca 1 lupa. El programa no compila. Hay un error en la línea 8 y otro en la 9. ¿Qué cambio arregla los 2?"
 codigo = '''
 struct Cajon {
     tazas: u32,
@@ -25,6 +26,17 @@ explicacion = """
 Es el artículo E0594, y sale dos veces porque se escribe en dos campos. Pero el lacre es uno solo, el de la ficha entera, y se rompe al
 crearla: `let mut cajon`. Desde ahí se puede corregir cualquier renglón. En Rust ningún [[campo]] tiene su propio `mut`. Y guardar la
 cuenta en otra variable compila, pero no corrige nada: en la ficha seguiría habiendo 1 taza y 2 lupas.
+"""
+explicacion_facil = """
+El artículo E0594 sale 2 veces, porque el programa cambia 2 campos.
+Pero el arreglo es uno solo: `let mut cajon`.
+Sin `mut`, no puedes cambiar nada de la ficha.
+Con `mut`, puedes cambiar todos sus campos.
+
+En Rust, un [[campo]] no puede llevar su propio `mut`.
+
+Guardar la cuenta en otra variable compila, pero no cambia la ficha.
+En ella seguiría habiendo 1 taza y 2 lupas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos errores. ¿Hay también dos lacres, o los dos vienen del mismo?" },

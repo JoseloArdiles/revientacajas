@@ -12,6 +12,16 @@ La primera línea dice **qué pasó** (artículo E0382). La flecha `-->` dice **
 marcas `---` cuentan la historia: en la 7, `aviso` entrega la llave a `faro`, y en la 8 ya no tiene nada que dar a
 `colgar`. El `help:` propone `.clone()`: una taquilla gemela.
 """
+explicacion_facil = """
+La ficha cuenta 3 cosas:
+
+- La primera línea dice **qué pasa**: el artículo E0382.
+- La flecha `-->` dice **dónde**: en la línea 8.
+- Las marcas `---` cuentan la historia. En la línea 7, `aviso` entrega la llave a `faro`. En la 8 ya no tiene llave que dar a `colgar`.
+
+El `help:` propone `.clone()`.
+Eso encarga una taquilla gemela: otro texto igual, con su propia llave.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una ficha se lee de arriba abajo: primero el artículo, después la flecha." },
     { herramienta = "rayos_x", texto = "Busca la línea que empieza por `-->`: el número antes de los dos puntos es la línea." },

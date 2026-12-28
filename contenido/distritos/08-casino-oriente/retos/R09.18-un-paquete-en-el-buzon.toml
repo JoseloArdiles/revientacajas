@@ -29,6 +29,15 @@ explicacion = """
 `Paquete` tiene un compartimento con rótulo, `kilos`, y hay que llenarlo al crear el valor: entre llaves, como una ficha de la Jefatura.
 Si no, es el artículo E0533. `Vacio` no tiene ninguno y va a secas. De un [[enum]] se rellenan solo los campos de la [[variante]] que se elige.
 """
+explicacion_facil = """
+`Paquete` lleva un dato con nombre: `kilos`.
+Al crear el valor, lo pones entre llaves, como en una ficha de la Jefatura.
+Si no lo pones, es el artículo E0533.
+
+`Vacio` no lleva datos, y va a secas.
+
+En un [[enum]] solo rellenas los campos de la [[variante]] que eliges.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Todas las posiciones de este selector llevan lo mismo dentro? ¿Qué lleva la de hoy?" },
     { herramienta = "rayos_x", texto = "Las dos llamadas se parecen mucho. Sus posiciones, en la lista, no.", lineas = [2, 3, 14, 15] },

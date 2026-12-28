@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C14.3", "C06.4"]
 estado = "borrador"
 enunciado = "`antes` se queda con el parte más temprano. Después se guardan los dos en el cajón, y el programa no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "`antes` elige el parte más temprano. Después se guardan los 2 en el cajón. El programa no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 fn antes<'a>(a: &'a str, b: &'a str) -> &'a str {
     if a < b { a } else { b }
@@ -29,6 +30,14 @@ libro = "10.3"
 explicacion = """
 El más temprano es `ruido`, pero eso se sabe al ejecutar. La [[anotacion-de-lifetime|firma]] ata lo que sale a las dos entradas: hasta que se lee `primero`, en la línea 14, los dos
 partes están prestados. Entregar `niebla` en la 13 es el artículo E0505. En la 15 ya no mira nadie, y `ruido` se puede entregar.
+"""
+explicacion_facil = """
+El más temprano es `ruido`, pero eso solo se sabe al ejecutar.
+La [[anotacion-de-lifetime|firma]] ata la salida a las 2 entradas.
+Por eso los 2 partes están prestados hasta la línea 14, donde se lee `primero`.
+
+La línea 13 entrega `niebla` antes de tiempo: artículo E0505.
+En la 15 ya no mira nadie. Ahí `ruido` se puede entregar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿A quién va atado `primero`? ¿Hasta qué línea se usa?" },

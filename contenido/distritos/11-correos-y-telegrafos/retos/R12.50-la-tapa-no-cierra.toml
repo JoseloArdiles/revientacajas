@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.1", "C04.4"]
 estado = "borrador"
 enunciado = "Por el tubo neumático viajan cápsulas. Un 0 quiere decir que la tanda se ha acabado. Más de 500 gramos no puede ser nunca: la tapa no cierra. ¿Qué imprime este programa?"
+enunciado_facil = "Por el tubo viajan cápsulas. Un 0 quiere decir que la tanda se ha acabado. Una cápsula de más de 500 gramos no cabe: la tapa no cierra. ¿Qué imprime este programa?"
 codigo = '''
 fn lanzar(tanda: [u32; 4]) {
     for gramos in tanda {
@@ -31,6 +32,15 @@ explicacion = """
 `break` sale del bucle, y la función sigue: por eso la primera tanda acaba con `Tubo libre`, aunque quedaran dos números. [[panic|`panic!`]] no sale
 de ningún sitio: para el programa entero. Con 750 ya no se libera el tubo, no se vuelve a `main`, y nadie se despide. Lo que se había impreso antes,
 impreso está.
+"""
+explicacion_facil = """
+`break` sale del bucle, y la función sigue.
+Por eso la primera tanda acaba con `Tubo libre`, aunque quedan 2 números.
+
+[[panic|`panic!`]] para el programa entero.
+Con 750, ya no sale el segundo `Tubo libre`. Tampoco se vuelve a `main`, y falta `Hasta mañana`.
+
+Lo que ya estaba impreso se queda.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Aquí hay dos maneras de no seguir con la tanda. ¿Hasta dónde llega cada una?" },

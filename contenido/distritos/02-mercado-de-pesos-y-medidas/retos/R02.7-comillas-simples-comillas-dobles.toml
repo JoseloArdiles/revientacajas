@@ -19,6 +19,16 @@ Las comillas dobles hacen un texto, un tramo de cinta, tenga cuatro letras o una
 entre comillas simples: `'G'`. Son tipos distintos, así que no encajan: artículo E0308. En la ficha verás el tipo del
 texto con el nombre que le da Rust, `&str`.
 """
+explicacion_facil = """
+Las comillas dobles crean un texto, aunque tenga una sola letra.
+Un `char` es un solo carácter.
+Va entre comillas simples: `'G'`.
+Un texto y un `char` son tipos distintos.
+Es el artículo E0308.
+
+En la ficha, el tipo del texto se llama `&str`.
+Es su nombre en Rust.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una cinta con una sola letra, ¿es una ficha suelta o sigue siendo una cinta?" },
     { herramienta = "rayos_x", texto = "Compara las comillas de las líneas 2 y 3 con el tipo que pide la 3.", lineas = [2, 3] },

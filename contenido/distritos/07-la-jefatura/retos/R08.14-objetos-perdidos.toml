@@ -24,6 +24,15 @@ Una ficha se rellena entera. Faltaba `dias`, y Rust ni deja un [[campo]] en blan
 en cambio, da igual. `dias` puede ir delante, aunque en el `struct` vaya detrás, porque cada valor lleva el nombre de su campo. Sin
 los nombres no se sabría si el 4 es el estante o son los días.
 """
+explicacion_facil = """
+Una ficha se rellena entera. Aquí faltaba `dias`.
+Rust no deja un [[campo]] en blanco. Tampoco pone un 0 por su cuenta.
+Es el artículo E0063.
+
+El orden da igual: `dias` puede ir delante de `estante`.
+Cada valor lleva el nombre de su campo.
+Sin los nombres, no sabrías si el 4 es el estante o los días.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos renglones tiene el formulario, y cuántos hay rellenos en la ficha?" },
     { herramienta = "rayos_x", texto = "Cada uno de estos renglones tiene que salir en la ficha, con su nombre y con su dato.", lineas = [2, 3] },

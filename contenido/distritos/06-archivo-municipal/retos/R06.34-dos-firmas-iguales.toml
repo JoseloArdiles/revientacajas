@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C06.6", "C05.8"]
 estado = "borrador"
 enunciado = "Las dos funciones tienen la misma firma: reciben un pase y prometen devolver otro. ¿Cuál de las dos puede cumplirlo?"
+enunciado_facil = "Las 2 funciones tienen la misma firma. Cada una recibe un pase y promete devolver otro. ¿Cuál de las 2 puede cumplirlo?"
 codigo = '''
 fn mostrar(hoja: &String) -> &String {
     hoja
@@ -27,6 +28,15 @@ explicacion = """
 La firma vale en los dos casos: entra un pase y sale otro. `mostrar` devuelve el mismo que recibe, y la llave de ese texto está en
 `main`, que sigue ahí. En `copiar`, la llave la tiene `copia`, que se va en la línea 8. El pase llevaría a una taquilla vacía:
 artículo E0515. Lo que crea una función se devuelve entero: `-> String` en la firma y `copia` al final, sin `&`.
+"""
+explicacion_facil = """
+La firma vale en los 2 casos: entra un pase y sale otro.
+
+- `mostrar` devuelve el mismo pase que recibe. El dueño del texto es `plano`, que sigue en `main`.
+- `copiar` devuelve un pase a `copia`. Pero `copia` desaparece en la línea 8, y su taquilla se vacía. Es el artículo E0515.
+
+Lo que crea una función se devuelve entero, con su llave.
+La firma dice `-> String`, y la última línea dice `copia`, sin el `&`.
 """
 guion = "G06-dos-firmas-iguales"
 pistas = [

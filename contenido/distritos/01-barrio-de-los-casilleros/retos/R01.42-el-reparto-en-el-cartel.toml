@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.2", "C01.1"]
 estado = "borrador"
 enunciado = "Cuarenta monedas, cuatro partes y un solo cartel. ¿Compila este programa?"
+enunciado_facil = "Hay 40 monedas, 4 partes y un solo cartel. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let botin = 40;
@@ -18,6 +19,15 @@ explicacion = """
 Entre las llaves va **el nombre** de una variable, y ahí no cabe una cuenta. El Escribano lee `botin`, espera la `}` y
 encuentra una `/`. La cuenta se hace antes, en su propia línea: con `let parte = botin / partes;`, el
 cartel ya puede llevar `{parte}`.
+"""
+explicacion_facil = """
+Entre las llaves va **el nombre** de una variable.
+Ahí no cabe una cuenta.
+El Escribano (el compilador) lee `botin` y espera la `}`.
+Pero encuentra una `/`.
+
+La cuenta se hace antes, en otra línea: `let parte = botin / partes;`.
+Después, el cartel puede llevar `{parte}`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En los carteles que has visto hasta ahora, ¿qué había siempre entre las llaves?" },

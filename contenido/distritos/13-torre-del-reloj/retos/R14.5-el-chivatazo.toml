@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C14.5", "C14.3"]
 estado = "borrador"
 enunciado = "Un chivatazo no copia el texto: lo mira. El Escribano no deja pasar la línea 2. ¿Cómo tienen que quedar los tres trozos marcados del código?"
+enunciado_facil = "Un chivatazo no copia el texto: lo mira. El Escribano no deja pasar la línea 2. ¿Cómo tienen que quedar los 3 trozos marcados del código?"
 codigo = '''
 struct @@ficha:Chivatazo@@ {
     texto: @@campo:&str@@,
@@ -23,6 +24,15 @@ libro = "10.3"
 explicacion = """
 Una ficha que guarda un pase lo dice con un [[anotacion-de-lifetime|hilo]]: se anuncia en `<'a>` y se usa en el campo. Así queda escrito que `c` no puede durar más que `t`.
 También vale `texto: String`, y entregarle `t`, sin el `&`: la ficha se queda con el texto, y no hay hilos. Para empezar, es igual de buena.
+"""
+explicacion_facil = """
+Una ficha (un `struct`) que guarda un pase necesita un [[anotacion-de-lifetime|hilo]].
+El hilo se anuncia en `<'a>` y se usa en el campo.
+Así queda escrito que `c` no puede durar más que `t`.
+
+También vale `texto: String`, y entregarle `t`, sin el `&`.
+La ficha se queda con el texto, y no hacen falta hilos.
+Para empezar, es igual de bueno.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Los hilos hablan de tipos. En estas tres líneas, ¿dónde hay un tipo y dónde hay un valor?" },

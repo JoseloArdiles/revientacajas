@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.5", "C05.4"]
 estado = "borrador"
 enunciado = "La señora Vela viaja con tres bultos, y cada uno necesita su etiqueta. ¿Qué se pone en el hueco para que salgan las tres?"
+enunciado_facil = "La señora Vela viaja con 3 bultos. Cada bulto necesita su etiqueta. ¿Qué se pone en el hueco para que salgan las 3?"
 codigo = '''
 fn main() {
     let duena = String::from("Sra. Vela: ");
@@ -19,6 +20,15 @@ libro = "8.2"
 explicacion = """
 Un bucle repite también las entregas. En la primera vuelta, `+` se quedaría con la cinta de `duena`, y en la segunda ya no la habría: artículo
 E0382. [[format|`format!`]] solo mira los dos textos y escribe una cinta nueva cada vez, así que `duena` sirve para todas las vueltas.
+"""
+explicacion_facil = """
+El bucle da 3 vueltas, y todas usan `duena`.
+
+Con `duena + bulto`, el `+` se quedaría con el texto de `duena` en la primera vuelta.
+En la segunda ya no estaría. Sería el artículo E0382.
+
+[[format|`format!`]] solo mira los 2 textos y crea uno nuevo.
+Por eso `duena` sirve para todas las vueltas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "No basta con que salga la primera etiqueta. ¿Qué hace falta que siga en su sitio para la segunda?" },

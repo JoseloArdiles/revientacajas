@@ -11,6 +11,17 @@ explicacion = """
 Un bloque vale su última línea sin `;`, y su tipo es el de esa línea. Lo que guarde el `let` de dentro no decide: con un 60 se
 puede contestar `true`, y de un 7.8 puede salir un 7. Todo lo demás desaparece al cerrar las llaves.
 """
+explicacion_facil = """
+Un bloque vale lo mismo que su última línea sin `;`.
+Su tipo es el tipo de esa línea.
+
+El `let` de dentro no decide el tipo:
+
+- Un bloque puede guardar un 7.8 y entregar un 7, que es un entero.
+- Otro puede guardar un 60 y contestar `true`, que es un `bool`.
+
+Todo lo demás desaparece al cerrar las llaves.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué parte de un bloque sale de él, y qué parte se queda dentro?" },
     { herramienta = "rayos_x", texto = "En cada fila, tapa con el dedo todo lo que hay hasta el `;`. Lo que queda es lo que cuenta." },

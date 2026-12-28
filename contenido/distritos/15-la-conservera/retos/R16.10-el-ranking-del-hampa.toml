@@ -21,6 +21,13 @@ explicacion = """
 [[sort-by|`sort_by`]] le da dos tuplas a su navaja, y ella dice cuál va delante. Aquí compara `b` con `a`, al revés que siempre, y por eso queda arriba el botín mayor.
 El `.1` es el botín: el apodo no cuenta. `enumerate` numera desde el 0, y de ahí el `i + 1`.
 """
+explicacion_facil = """
+[[sort-by|`sort_by`]] le da 2 tuplas a su closure. Ella dice cuál va delante.
+Aquí compara `b` con `a`. Por eso queda arriba el botín mayor.
+El `.1` es el botín. El apodo no cuenta.
+
+`enumerate` pone números desde el 0. Por eso se escribe `i + 1`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "De cada tupla, ¿qué dato se compara? ¿Y cuál de las dos se pone delante del `cmp`?" },
     { herramienta = "rayos_x", texto = "Fíjate en el orden de `b` y `a`: entre las barras es uno, y en la cuenta, otro.", lineas = [4] },

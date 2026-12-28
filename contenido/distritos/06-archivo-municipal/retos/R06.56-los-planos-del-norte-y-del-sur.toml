@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C06.5", "C01.3"]
 estado = "borrador"
 enunciado = "Alguien ha apuntado al revés cuántos planos hay en cada sala. Con los pases `a` y `b`, ordena las líneas para que los dos números cambien de sitio y se imprima `9 y 4`. Sobran dos:"
+enunciado_facil = "Alguien ha apuntado al revés cuántos planos hay en cada sala. Usa los pases `a` y `b` para cambiar de sitio los 2 números. Ordena las líneas para que imprima `9 y 4`. Sobran 2:"
 codigo = '''
 fn main() {
     let mut norte = 4;
@@ -23,6 +24,16 @@ explicacion = """
 Al escribir en `*a`, lo que había se pierde. Por eso primero se guarda: `let antes = *a;` sigue la flecha y saca una fotocopia del 4.
 Después, el 9 de la sala sur se copia en la norte, y el 4 guardado va a la sur. Con `norte` y `sur` a secas no se podría: mientras `a`
 y `b` se vayan a usar, la puerta está cerrada también para sus dueños.
+"""
+explicacion_facil = """
+Al escribir en `*a`, el número que había se pierde. Por eso se guarda antes:
+
+1. `let antes = *a;` sigue la flecha y copia el 4.
+2. `*a = *b;` copia el 9 en la sala norte.
+3. `*b = antes;` pone el 4 en la sala sur.
+
+Con `norte` y `sur` no se podría.
+Mientras `a` y `b` se usen, sus dueños no pueden leer ni escribir.
 """
 guion = "G06-los-planos-del-norte-y-del-sur"
 pistas = [

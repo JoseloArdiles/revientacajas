@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.4", "C04.6"]
 estado = "borrador"
 enunciado = "En cada turno se llena el farol. Cada variable parece usarse como toca, pero el programa no compila, y la culpa es de una sola línea:"
+enunciado_facil = "En cada turno se llena el farol. El programa no compila, y la culpa es de una sola línea:"
 codigo = '''
 fn main() {
     let turnos = 3;
@@ -22,6 +23,16 @@ explicacion = """
 La línea 5 está escrita una vez, pero se hace en cada vuelta. En la primera, `aceite` entrega su llave a `farol`, que se va en la `}` y
 vacía la taquilla. En la segunda, la misma línea vuelve a pedirla, y ya no hay: artículo E0382. El Escribano lo ve sin dar ninguna
 vuelta. `turnos` también sale dos veces, y no pasa nada: es un número.
+"""
+explicacion_facil = """
+La línea 5 está escrita una vez, pero se ejecuta en cada vuelta.
+
+- En la primera vuelta, `aceite` entrega su llave a `farol`. En la `}`, la taquilla se vacía.
+- En la segunda vuelta, la línea 5 pide otra vez la llave, y ya no está.
+
+Es el artículo E0382. El Escribano lo ve antes de ejecutar el programa.
+
+`turnos` también se usa 2 veces. Puede, porque es un número.
 """
 guion = "G05-aceite-para-el-farol"
 pistas = [

@@ -12,12 +12,24 @@ conceptos = ["C13.4", "C13.5", "C13.8"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Acaba la insignia `Herramienta`: `tecla` y `usar` se piden, y `precio` viene hecho, con 50. Después, escribe los tres exámenes. La tecla, el precio y la frase exacta de cada una están apuntados encima de su `struct`. Solo el silenciador cambia la caja:"
+enunciado_facil = "Acaba el trait `Herramienta`: `tecla` y `usar` se piden, y `precio` viene hecho, con 50. Después, escribe los 3 exámenes (los `impl`). Encima de cada `struct` están su tecla, su precio y su frase exacta. Solo el silenciador cambia la caja:"
 libro = "10.2"
 explicacion = """
 `tecla` y `usar` acaban en `;`: la insignia los pide. `precio` lleva cuerpo, [[metodo-por-defecto|viene hecho]], y el silenciador no lo escribe.
 `usar` recibe `&mut Caja` en las tres, aunque dos no cambien nada: la insignia pide una sola forma de hacerlo, y tiene que servirle también al
 silenciador. Con un `todo!()` en `tecla` y `usar`, las pruebas pasan igual, pero una herramienta nueva que se los olvide se para al usarla. Con
 `;`, el Escribano avisa antes.
+"""
+explicacion_facil = """
+- `tecla` y `usar` acaban en `;`. Cada herramienta tiene que escribirlos.
+- `precio` lleva cuerpo: [[metodo-por-defecto|viene hecho]]. El silenciador no lo escribe.
+
+`usar` recibe `&mut Caja` en las 3 herramientas, aunque 2 no cambien nada.
+El trait pide una sola firma. Tiene que servir también para el silenciador.
+
+Con un `todo!()` en `tecla` y `usar`, las pruebas también pasan.
+Pero una herramienta nueva que se los olvide se para al usarla.
+Con `;`, el Escribano (el compilador) avisa antes.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace cada herramienta a su manera, sin excepción? ¿Y qué puede venir ya escrito para casi todas?" },

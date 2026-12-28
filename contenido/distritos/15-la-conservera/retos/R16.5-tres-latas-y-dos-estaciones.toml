@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.7", "C16.5"]
 estado = "borrador"
 enunciado = "En la cinta transportadora hay tres latas, y cada estación escribe algo cuando le llega una. ¿Qué imprime este programa?"
+enunciado_facil = "En la cinta transportadora hay 3 latas. Cada estación escribe algo cuando le llega una. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let total: u32 = [1, 2, 3]
@@ -27,6 +28,16 @@ libro = "13.4"
 explicacion = """
 Cada lata recorre **toda** la cinta antes de que entre la siguiente. El 1 sale de `map` como 10, y `filter` lo retira. Solo entonces entra el 2. Al final llegan 20 y
 30: 50. Así no hay que guardar nada a medias, y por eso una cadena de estaciones va tan rápida como un `for`.
+"""
+explicacion_facil = """
+Cada lata recorre **toda** la cinta antes de que entre la siguiente:
+
+1. El 1 sale de `map` como 10. `filter` lo retira.
+2. El 2 sale como 20, y pasa.
+3. El 3 sale como 30, y pasa.
+
+Llegan 20 y 30. Suman 50.
+No se guarda nada a medias. Por eso va tan rápido como un `for`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo entra la segunda lata en la cinta: al acabar la primera con todas las estaciones, o al acabar la primera estación con todas las latas?" },

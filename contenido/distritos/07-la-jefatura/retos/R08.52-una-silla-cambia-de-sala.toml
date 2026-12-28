@@ -36,6 +36,16 @@ explicacion = """
 [[self|self]], y pierde una silla. La que va entre los paréntesis, `despacho`, es `otra`, y la gana. Del revés, con
 `despacho.mandar(&mut espera)`, la silla iría en sentido contrario. En `Sala::nueva(5)` no hay ninguna delante: todavía no existe.
 """
+explicacion_facil = """
+`mandar` trabaja con 2 salas. Su sitio en la llamada dice cuál es cada una:
+
+- La que va delante del punto es [[self|self]]. Aquí es `espera`, y pierde 1 silla.
+- La que va entre los paréntesis es `otra`. Aquí es `despacho`, y gana 1 silla.
+
+Con `despacho.mandar(&mut espera)`, la silla iría al revés.
+
+En `Sala::nueva(5)` no hay una sala delante, porque todavía no existe.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En el método hay dos salas: `self` y `otra`. ¿Cuál es cada una en la llamada?" },
     { herramienta = "rayos_x", texto = "Compara la firma con la llamada: a qué sala le toca cada nombre, y qué se le hace.", lineas = [10, 11, 12, 19] },

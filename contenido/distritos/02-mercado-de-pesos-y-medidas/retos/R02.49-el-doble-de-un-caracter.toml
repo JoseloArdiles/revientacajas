@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.6", "C02.9", "C02.4"]
 estado = "borrador"
 enunciado = "Este programa imprime 104, porque cada carácter lleva un código: el de `'0'` es 48, el de `'1'`, 49, y así hasta el `'9'`. ¿Qué cambio hace que imprima `El doble de 4 es 8`?"
+enunciado_facil = "Este programa imprime 104. Cada carácter tiene un código: el de `'0'` es 48, el de `'1'` es 49 y así hasta el `'9'`. ¿Qué cambio hace que imprima `El doble de 4 es 8`?"
 codigo = '''
 fn main() {
     let cifra = '4';
@@ -18,6 +19,18 @@ explicacion = """
 `cifra as u8` no da un 4, sino el código del `'4'`, que es 52. Como los códigos de las cifras van seguidos desde el 48, `52 - 48`
 dice cuántos pasos hay desde el `'0'`: justo 4. Eso es lo que hay que doblar, y por eso la resta va entre paréntesis: sin ellos,
 `*` se hace antes que `-`. En lugar de 48 también vale `'0' as u8`.
+"""
+explicacion_facil = """
+`cifra as u8` no da 4.
+Da el código del `'4'`, que es 52.
+
+Los códigos de las cifras van seguidos y empiezan en 48.
+52 - 48 son 4.
+Ese es el número que hay que doblar.
+
+La resta va entre paréntesis.
+Sin paréntesis, `*` se hace antes que `-`.
+En lugar de 48 también puedes escribir `'0' as u8`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué código lleva el `'4'`? ¿Cómo se llega desde ese código hasta el 4?" },

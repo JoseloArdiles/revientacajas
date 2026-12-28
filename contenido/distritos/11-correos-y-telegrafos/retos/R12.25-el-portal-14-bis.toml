@@ -32,6 +32,16 @@ explicacion = """
 De «14 bis» no sale un número: `leer` devuelve el [[err|`Err`]] a `llevar`, y el [[interrogacion|`?`]] de `llevar` se lo pasa a `main`. Las dos
 funciones acaban antes de tiempo, pero nada se para. `Sale la bicicleta` ya se había impreso, y devolver un error no lo borra.
 """
+explicacion_facil = """
+De «14 bis» no sale un número. El error vuelve paso a paso:
+
+1. `leer` devuelve el [[err|`Err`]] a `llevar`.
+2. El [[interrogacion|`?`]] de `llevar` se lo pasa a `main`.
+3. `main` imprime `true` y sigue.
+
+Las 2 funciones acaban antes de tiempo, pero el programa no se para.
+`Sale la bicicleta` ya estaba impreso. Devolver un error no lo borra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién ha llamado a `leer`? ¿Y a `llevar`? El error pasa por cada una de esas ventanillas." },
     { herramienta = "rayos_x", texto = "En cada función, mira qué se imprime antes de su `?` y qué se queda detrás.", lineas = [4, 5, 10, 11, 12] },

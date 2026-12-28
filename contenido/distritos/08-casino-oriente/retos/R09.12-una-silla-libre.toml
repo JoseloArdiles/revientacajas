@@ -22,6 +22,15 @@ Un [[option|`Option`]] es un apartado de correos. Con algo dentro, es `Some(4)`;
 no lo es. Tampoco vale un 0 para decir «no hay»: sería un número como otro cualquiera, y alguien acabaría buscando la silla 0. Con
 `None` no hay confusión posible.
 """
+explicacion_facil = """
+Un [[option|`Option`]] es como un apartado de correos.
+Con algo dentro es `Some(4)`. Vacío es `None`.
+La función promete un `Option`. Un 4 a secas es solo un número.
+
+Un 0 tampoco sirve para decir «no hay».
+El 0 es un número, y alguien podría buscar la silla 0.
+Con `None` está claro que no hay silla.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuáles son las dos únicas maneras de estar de un apartado de correos?" },
     { herramienta = "rayos_x", texto = "La [[firma]] dice qué entrega la función. ¿Es un número, o algo que puede llevar un número?", lineas = [1] },

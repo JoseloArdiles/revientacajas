@@ -24,6 +24,16 @@ El array tiene tres elementos, y el `for` pasa por los tres. En cada vuelta, [[i
 `Some`, saca lo de dentro con el nombre `nombre`; si es un `None`, va al `else`. Es como un `match` con una sola rampa y un sitio para todo
 lo demás.
 """
+explicacion_facil = """
+El array tiene 3 elementos. El `for` da 3 vueltas, una por hueco.
+En cada vuelta, [[if-let|`if let`]] mira si el hueco lleva algo:
+
+- Si es un `Some`, saca lo de dentro y lo llama `nombre`.
+- Si es un `None`, hace el `else`.
+
+Es como un `match` con un solo brazo.
+El `else` es el sitio para todo lo demás.
+"""
 guion = "G09-mirar-antes-de-abrir"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos elementos tiene el array? ¿Cuántas vueltas da el `for`?" },

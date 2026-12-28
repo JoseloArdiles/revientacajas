@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.3"]
 estado = "borrador"
 enunciado = "El Palanca quiere saber de dónde sale el tren correo, y lo abre todo con `unwrap`, sin mirar. ¿Hasta dónde llega el programa?"
+enunciado_facil = "El Palanca quiere saber de dónde sale el tren correo. Lo abre todo con `unwrap`, sin mirar. ¿Hasta dónde llega el programa?"
 codigo = '''
 fn main() {
     let hora = "7".parse::<u32>();
@@ -21,6 +22,16 @@ libro = "9.2"
 explicacion = """
 [[unwrap|`unwrap`]] saca lo de dentro: el 7 del `Ok` y el nombre del `Some`. En `anden` no hay nada que sacar, y llega la inspectora:
 [[panico|pánico]]. Guardar un `None` no es ningún fallo. El fallo es abrirlo sin mirar.
+"""
+explicacion_facil = """
+[[unwrap|`unwrap`]] saca lo de dentro:
+
+- De `hora` saca el 7 del `Ok`.
+- De `tren` saca el nombre del `Some`.
+- En `anden` no hay nada que sacar. Es un [[panico|pánico]]: llega la inspectora, y el programa se para.
+
+Guardar un `None` no es un fallo.
+El fallo es abrirlo sin mirar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Se abren a lo bruto un telegrama y dos apartados. ¿Traen algo los tres?" },

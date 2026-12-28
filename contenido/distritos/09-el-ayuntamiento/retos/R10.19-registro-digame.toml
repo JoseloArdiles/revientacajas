@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.6"]
 estado = "borrador"
 enunciado = "En el Registro suena el teléfono: hay que contestar, `Dígame`, y después despedirse, `Adiós`. ¿Qué se pone en el hueco?"
+enunciado_facil = "En el Registro suena el teléfono. Primero tiene que salir `Dígame`. Después tiene que salir `Adiós`. ¿Qué pones en el hueco?"
 codigo = '''
 mod telefono {
     pub fn descolgar() {
@@ -30,6 +31,15 @@ explicacion = """
 Cada [[use|`use`]] es una tarjeta de visita. En la primera pone `contestar`, porque [[as-en-use|`as`]] le ha cambiado el nombre. En la segunda
 pone `despedirse`, igual que en su departamento. La función sigue siendo la misma, y dentro de `telefono` se sigue llamando `descolgar`:
 el camino entero, `telefono::descolgar()`, también vale.
+"""
+explicacion_facil = """
+Cada [[use|`use`]] es como una tarjeta de visita: un nombre que dice adónde ir.
+
+- En la primera, [[as-en-use|`as`]] cambia el nombre. La tarjeta pone `contestar`.
+- En la segunda, el nombre es el de la función: `despedirse`.
+
+La función es la misma. Dentro de `telefono` se sigue llamando `descolgar`.
+El camino entero, `telefono::descolgar()`, también vale.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué nombre pone en cada tarjeta de visita?" },

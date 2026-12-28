@@ -8,6 +8,7 @@ estado = "borrador"
 personaje = "palanca"
 etiquetas = ["desastre-palanca"]
 enunciado = "El plan del Palanca: mirar tres cajas y llevarse la que tenga más monedas. Ha vuelto con la última, la de 500. Toca la línea culpable y arréglala:"
+enunciado_facil = "El plan del Palanca es mirar 3 cajas y llevarse la que tenga más monedas. Pero vuelve con la última, la de 500. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let cajas = [300, 900, 500];
@@ -25,6 +26,16 @@ explicacion = """
 `monedas > 0` solo pregunta si la caja tiene algo. Las tres lo cumplen, y cada una le quita el sitio a la anterior. Para quedarse con la
 más llena, cada caja se compara con la mejor vista hasta ese momento, que es justo lo que guarda `mejor`. Como empieza en 0, la primera
 siempre entra.
+"""
+explicacion_facil = """
+`monedas > 0` solo pregunta si la caja tiene algo.
+Las 3 cajas lo cumplen.
+Por eso `mejor` se queda con la última.
+
+`mejor` guarda la caja más llena que se ha visto hasta ese momento.
+Hay que comparar cada caja con ella: `monedas > mejor`.
+`mejor` empieza en 0.
+Por eso la primera caja entra siempre.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas de las tres cajas cumplen la condición? ¿Y qué le pasa a `mejor` cada vez?" },

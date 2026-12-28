@@ -32,6 +32,16 @@ explicacion = """
 timbre con el que trabajar. En la línea 17 solo se dice de qué tipo sería. El Escribano echa en falta un argumento, artículo E0061, y
 ese argumento es `self`. Con un punto ya va dicho: `timbre.sonar()`.
 """
+explicacion_facil = """
+`nuevo` no lleva `self`. Se le pide al tipo: `Timbre::nuevo()`.
+`sonar` sí lleva `self`. Es un [[metodo|método]], y necesita un timbre.
+
+La línea 17 solo dice el tipo. No dice qué timbre suena.
+El Escribano (el compilador) ve que falta un argumento: `self`.
+Es el artículo E0061.
+
+Con un punto sí dices qué timbre es: `timbre.sonar()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Podría haber veinte timbres. ¿Sabe cada función con cuál tiene que trabajar?" },
     { herramienta = "rayos_x", texto = "Las dos llamadas de `main` se escriben igual. ¿Son iguales las dos firmas?", lineas = [6, 10, 16, 17] },

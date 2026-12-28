@@ -8,6 +8,7 @@ estado = "borrador"
 personaje = "palanca"
 etiquetas = ["desastre-palanca"]
 enunciado = "El plan del Palanca: subir cinco sacos al tranvía, de dos en dos, y dejar en el andén el que sobre. Después del segundo viaje, el programa se para con un error. Toca la línea culpable y arréglala:"
+enunciado_facil = "El plan del Palanca es subir 5 sacos al tranvía, de 2 en 2. El que sobre se queda en el andén. Después del segundo viaje, el programa se para con un error. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let mut sacos: u32 = 5;
@@ -25,6 +26,17 @@ explicacion = """
 Con 1 saco, `sacos != 0` da `true`, y la vuelta intenta quitar 2. En un `u32` no caben números negativos, y la inspectora detiene el
 programa. `sacos > 0` no lo arregla: el 1 también es mayor que 0. La [[condicion|condición]] tiene que preguntar por lo que esa
 [[vuelta]] necesita: que queden dos sacos por lo menos.
+"""
+explicacion_facil = """
+Con 1 saco, `sacos != 0` da `true`, y la vuelta intenta quitar 2.
+En un `u32` no caben números negativos.
+El programa se para.
+Es un pánico: llega la inspectora.
+
+`sacos > 0` no lo arregla, porque 1 también es mayor que 0.
+
+La [[condicion|condición]] tiene que preguntar por lo que necesita esa [[vuelta]].
+Hacen falta 2 sacos por lo menos: `sacos >= 2`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando queda un solo saco, ¿se da otra vuelta? ¿Qué intenta hacer esa vuelta?" },

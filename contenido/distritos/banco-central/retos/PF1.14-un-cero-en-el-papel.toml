@@ -21,6 +21,14 @@ explicacion = """
 `is_ok()` pregunta si la [[variable-de-entorno|variable]] está, y no qué pone. `SIN_RUIDO` está, aunque lleve un `0`: `true`. `SIN_LUZ` no está, y
 `env::var` da un `Err`: `false`. Para no callar hay que quitar el papel, no escribir un cero.
 """
+explicacion_facil = """
+`is_ok()` pregunta si la [[variable-de-entorno|variable de entorno]] está. No mira qué pone.
+
+- `SIN_RUIDO` está, aunque lleve un `0`: `true`.
+- `SIN_LUZ` no está, y `env::var` da un `Err`: `false`.
+
+Para no callar hay que quitar la variable. Ponerla a 0 no sirve.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué quiere decir que `env::var` conteste con un `Ok`?" },
     { herramienta = "rayos_x", texto = "En una puerta hay un papel, y en la otra, no. ¿Alguien lee lo que pone?", lineas = [4, 5] },

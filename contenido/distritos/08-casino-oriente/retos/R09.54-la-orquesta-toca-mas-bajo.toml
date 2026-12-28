@@ -27,6 +27,15 @@ En un `u8` caben los números del 0 al 255, y ninguno más. El Escribano los rep
 Conforme sin pedir un `_`. Con `volumen: u32` no compilaría: a partir del 256 no habría rampa. Un [[match]] no pide un cajón de restos;
 pide que no quede nada fuera.
 """
+explicacion_facil = """
+En un `u8` caben los números del 0 al 255.
+Los 3 brazos los recogen todos. Por eso compila sin un `_`.
+
+Con `volumen: u32` no compilaría.
+Los números a partir del 256 se quedarían sin brazo.
+
+Un [[match]] no pide un `_`. Pide que cada valor tenga su brazo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué números caben en un `u8`? ¿Cuál es el más pequeño, y cuál el más grande?" },
     { herramienta = "rayos_x", texto = "Mira dónde acaba cada rampa y dónde empieza la siguiente. ¿Se escapa algún número?", lineas = [3, 4, 5] },

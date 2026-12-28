@@ -33,6 +33,7 @@ pub mod ensayos;
 pub mod escena;
 pub mod escribano;
 pub mod esquema;
+pub mod facil;
 pub mod ficha;
 pub mod fuente;
 pub mod glosario;

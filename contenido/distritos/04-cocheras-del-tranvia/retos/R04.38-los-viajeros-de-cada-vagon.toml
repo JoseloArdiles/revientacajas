@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.7", "C02.8"]
 estado = "borrador"
 enunciado = "Un array guarda los viajeros de tres vagones, y un `for` lo recorre. ¿Compila este programa?"
+enunciado_facil = "Un array guarda los viajeros de 3 vagones. Un `for` lo recorre. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let vagones = [2, 0, 5];
@@ -20,6 +21,18 @@ explicacion = """
 En un `for` sobre un [[array]], la variable es la **pieza**: `i` vale 2, 0 y 5. Aquí se usa como si fuera una posición, así que sale
 lo que hay en la 2, un 5, y lo que hay en la 0, un 2. La posición 5 no existe, y llega la inspectora. Basta con imprimir la pieza:
 `println!("Suben {i}")`.
+"""
+explicacion_facil = """
+En un `for` sobre un [[array]], la variable es la **pieza**.
+Aquí `i` vale 2, después 0 y después 5.
+
+Pero el programa usa `i` como si fuera una posición:
+
+- En la posición 2 hay un 5.
+- En la posición 0 hay un 2.
+- La posición 5 no existe. Es un pánico: llega la inspectora.
+
+El arreglo es imprimir la pieza: `println!("Suben {i}")`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Detrás del `in` va el array, y no un rango. ¿Qué guarda entonces `i` en cada vuelta?" },

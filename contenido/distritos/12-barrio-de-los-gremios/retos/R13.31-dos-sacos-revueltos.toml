@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.3", "C13.7"]
 estado = "borrador"
 enunciado = "En un saco hay limas marcadas con una letra, y en el otro, clavos apuntados por su largo. `contar` busca una pieza y dice cuántas hay como ella. ¿Qué va en el hueco?"
+enunciado_facil = "En un saco hay limas marcadas con una letra. En el otro hay clavos, apuntados por su largo. `contar` busca una pieza y dice cuántas hay como ella. ¿Qué va en el hueco?"
 codigo = '''
 use std::fmt::Display;
 
@@ -29,6 +30,16 @@ explicacion = """
 Hacen falta dos [[restriccion|insignias]], y cada una por lo suyo. `==` pide [[partial-eq|`PartialEq`]]: sin ella, E0369. Y `{pieza}` pide
 [[display|`Display`]]: sin ella, E0277. El `+` exige las dos, y las letras y los números las traen de serie. `Clone` sobra: aquí
 no se encarga ninguna copia.
+"""
+explicacion_facil = """
+Hacen falta 2 [[restriccion|restricciones]], una por cada cosa que hace la función:
+
+- `==` pide [[partial-eq|`PartialEq`]]. Sin él, sale E0369.
+- `{pieza}` pide [[display|`Display`]]. Sin él, sale E0277.
+
+Con `+` pides los 2 a la vez.
+Las letras y los números ya cumplen los 2.
+`Clone` sobra: aquí no se hace ninguna copia.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos cosas se hacen con la pieza que no sepan hacer todos los tipos?" },

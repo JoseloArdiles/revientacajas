@@ -7,6 +7,7 @@ conceptos = ["C04.4", "C04.9"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "La clave del patio son dos cifras: una vía y un puesto que suman 7. ¿Compila este programa?"
+enunciado_facil = "La clave del patio son 2 cifras: una vía y un puesto que suman 7. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut via = 0;
@@ -26,6 +27,20 @@ explicacion = """
 La etiqueta dice qué [[bucle]] se acaba, y lo de detrás, qué entrega. `break 'patio` frena el `loop`, y un `loop` sí puede entregar un
 valor. Con las vías 1 y 2 ningún puesto llega a sumar 7; con la 3, el puesto 4 sí, y sale 3 * 10 + 4. Sin la etiqueta se frenaría el
 `for`, que no entrega nada, y no compilaría.
+"""
+explicacion_facil = """
+El programa compila.
+La etiqueta dice qué [[bucle]] acaba.
+`break 'patio` frena el `loop`.
+Lo que va detrás es el valor que entrega.
+Un `loop` sí puede entregar un valor.
+
+Con las vías 1 y 2, ningún puesto llega a sumar 7.
+Con la vía 3 y el puesto 4, sí.
+3 por 10, más 4, son 34.
+
+Sin la etiqueta, `break` frena el `for`.
+Un `for` no entrega nada, y el programa no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos bucles y un solo `break`. ¿A cuál de los dos frena?" },

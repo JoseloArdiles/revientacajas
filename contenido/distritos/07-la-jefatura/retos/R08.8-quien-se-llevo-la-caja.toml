@@ -29,6 +29,18 @@ explicacion = """
 sin su ficha en la línea 13, y la 14 es donde se nota: artículo E0382. En esa llamada no se ve nada raro, porque quien lo dice es la
 firma, en la línea 6. Si `vaciar` solo tuviera que mirar, pediría `&self` y la línea 14 funcionaría.
 """
+explicacion_facil = """
+`vaciar` pide `self`, sin `&`. Por eso se queda la ficha.
+Pasa lo mismo con una función que pide un `String`.
+
+La línea 13 llama a `vaciar`, y `caja` se queda sin su ficha.
+El error sale después, en la línea 14, que intenta leerla.
+Es el artículo E0382.
+
+En la llamada no se ve nada raro.
+Quien lo dice es la firma, en la línea 6.
+Con `&self`, `vaciar` solo miraría, y la línea 14 funcionaría.
+"""
 guion = "G08-quien-se-llevo-la-caja"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué línea se usa `caja` por última vez sin que haya ningún problema? ¿Qué se hace ahí con ella?" },

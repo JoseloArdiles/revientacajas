@@ -6,11 +6,22 @@ nivel = "N3"
 conceptos = ["C03.3", "C03.2"]
 estado = "borrador"
 enunciado = "Escribe la función `factura`. Recibe dos `u32`, las copias y el precio de cada una, y devuelve otro: lo que cuestan todas, más 5 por la visita. El programa tiene que imprimir `Total: 65`:"
+enunciado_facil = "Escribe la función `factura`. Recibe 2 `u32`: las copias y el precio de cada una. Devuelve otro `u32`: lo que cuestan todas, más 5 por la visita. El programa tiene que imprimir `Total: 65`:"
 libro = "3.3"
 explicacion = """
 La [[firma]] dice qué entra y qué sale: `fn factura(copias: u32, precio: u32) -> u32`. Dentro basta una línea,
 `copias * precio + 5`, sin `;`, porque es el resultado. Da igual escribir la función antes o después de `main`, y también cómo
 llames a los dos parámetros.
+"""
+explicacion_facil = """
+La [[firma]] dice qué entra y qué sale.
+Aquí es `fn factura(copias: u32, precio: u32) -> u32`.
+
+Dentro basta una línea: `copias * precio + 5`.
+Va sin `;`, porque es el resultado.
+
+La función puede ir antes o después de `main`.
+Los 2 parámetros se pueden llamar de otra manera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Empieza por la firma: cómo se llama, qué dos cosas entran y qué sale." },

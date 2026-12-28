@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.9"]
 estado = "borrador"
 enunciado = "Dos números cambian de tipo con `as`: uno pierde los decimales y el otro, el signo. ¿Qué imprime?"
+enunciado_facil = "Hay 2 números que cambian de tipo con `as`. Uno pierde los decimales. El otro pierde el signo. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let peso = 2.9;
@@ -20,6 +21,15 @@ explicacion = """
 `as` hace la [[conversion|conversión]] sin preguntar. Al 2.9 le corta los decimales, aunque esté más cerca del 3. El -1 no
 existe en un `u8`, así que da la vuelta: un paso por debajo del 0 está el 255. No hay error ni aviso, ni ahora ni al
 ejecutar. Úsalo cuando sepas que el valor cabe.
+"""
+explicacion_facil = """
+`as` hace la [[conversion|conversión]] sin avisar.
+
+- `peso as u32` quita los decimales de 2.9. Da 2, aunque 2.9 está más cerca de 3.
+- `negativo as u8` da la vuelta al -1. Un `u8` no tiene negativos, y antes del 0 viene el 255.
+
+No hay error ni aviso, ni al compilar ni al ejecutar.
+Usa `as` solo si sabes que el valor cabe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le pasa a un peso con decimales cuando va a un tipo que no los tiene? ¿Y qué número hay justo antes del 0 si las ruedas dan la vuelta?" },

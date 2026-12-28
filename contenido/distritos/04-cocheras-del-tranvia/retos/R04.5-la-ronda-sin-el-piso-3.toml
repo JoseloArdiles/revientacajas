@@ -23,6 +23,14 @@ explicacion = """
 `continue` se salta **el resto de esta [[vuelta]]** y vuelve a mirar la condición. Solo falta el piso 3. Como la suma va antes
 del `continue`, el bucle avanza; si fuera la última línea, `piso` se quedaría en 3 y la ronda no acabaría nunca.
 """
+explicacion_facil = """
+`continue` se salta **el resto de esta [[vuelta]]** y vuelve a mirar la condición.
+Por eso solo falta el piso 3.
+
+La suma va antes del `continue`.
+Por eso `piso` sigue subiendo.
+Con la suma en la última línea, `piso` se queda en 3 y el bucle no acaba nunca.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre salir de un bucle y saltarse una vuelta?" },
     { herramienta = "rayos_x", texto = "Fíjate en el orden: primero se suma, después se pregunta y al final se imprime.", lineas = [4, 5, 8] },

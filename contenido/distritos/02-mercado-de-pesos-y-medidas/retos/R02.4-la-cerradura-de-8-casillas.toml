@@ -19,6 +19,19 @@ Un `u8` va del 0 al 255. El 8 cabe; el 300, no. Como el número está escrito ta
 ejecutar nada: norma `overflowing_literals`. Ni lo recorta ni le da la vuelta. Con un `u16`, que pasa de sesenta mil,
 la llave cabe de sobra.
 """
+explicacion_facil = """
+Un `u8` guarda números del 0 al 255.
+El 8 cabe.
+El 300 no cabe.
+
+El 300 está escrito en el código.
+Por eso el Escribano (el compilador) lo ve antes de ejecutar nada.
+No recorta el número: da un error.
+Es la norma `overflowing_literals`.
+
+Un `u16` llega hasta 65535.
+Ahí el 300 sí cabe.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál es el tope de un `u8`? ¿Se pasa alguno de los dos números?" },
     { herramienta = "rayos_x", texto = "Las líneas 2 y 3 usan el mismo tipo. Compara lo que se guarda en cada una con el tope.", lineas = [2, 3] },

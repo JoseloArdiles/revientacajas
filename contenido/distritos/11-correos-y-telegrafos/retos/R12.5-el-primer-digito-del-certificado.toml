@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.6"]
 estado = "borrador"
 enunciado = "Si el código llega sin dígitos, `primer_digito` tiene que devolver el motivo, y el programa, seguir. ¿Qué va en el hueco?"
+enunciado_facil = "A veces, el código llega sin dígitos. Entonces, `primer_digito` tiene que devolver el motivo, y el programa tiene que seguir. ¿Qué va en el hueco?"
 codigo = '''
 fn primer_digito(codigo: &[u8]) -> Result<u8, String> {
     let d = codigo.first().@@metodo@@(String::from("Vacío"))?;
@@ -21,6 +22,16 @@ libro = "9.2"
 explicacion = """
 `first()` da un `Option<&u8>`: un apartado, que está vacío si no hay dígitos. [[ok-or|`ok_or`]] lo convierte en un telegrama: `Some(x)` pasa
 a `Ok(x)`, y `None`, a un `Err` con ese motivo. Detrás, `?` abre el `Ok` o devuelve el `Err`. En `d` queda un pase, y `*d` es el dígito.
+"""
+explicacion_facil = """
+`first()` da un `Option<&u8>`. Si no hay dígitos, está vacío.
+[[ok-or|`ok_or`]] lo convierte en un `Result`:
+
+- `Some(x)` pasa a `Ok(x)`.
+- `None` pasa a un `Err` con ese motivo.
+
+Detrás, `?` abre el `Ok` o devuelve el `Err`.
+En `d` queda un pase: el permiso para mirar el dígito. El dígito es `*d`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué contesta `first()` si no hay ningún dígito? ¿Y qué promete la firma?" },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.3", "C11.10"]
 estado = "borrador"
 enunciado = "Primero se hace pasar a quien espera en la cola, y después su nombre va al libro. Ordena las líneas para que imprima `Pase, Vela`, `Pase, Ríos` y `[\"Vela\", \"Ríos\"]`. Sobra una:"
+enunciado_facil = "Primero pasa quien espera en la cola. Después, su nombre va al libro. Ordena las líneas para que imprima `Pase, Vela`, `Pase, Ríos` y `[\"Vela\", \"Ríos\"]`. Sobra una:"
 codigo = '''
 fn main() {
     let mut cola = Vec::new();
@@ -26,6 +27,15 @@ explicacion = """
 `&cola` solo presta el estante: el primer `for` mira los nombres, y siguen todos en su hueco. `cola`, a secas, lo entrega: cada vuelta recibe
 un `String` con su llave, y `push` se la pasa al libro. Por eso va el último. Al revés, en el segundo `for` ya no quedaría estante que
 mirar: artículo E0382.
+"""
+explicacion_facil = """
+`&cola` solo presta la lista. El primer `for` mira los nombres, y todos siguen en su hueco.
+
+`cola`, a secas, entrega la lista.
+Cada vuelta recibe un `String` con su llave, el permiso para usarlo. `push` se lo pasa al libro.
+Por eso este `for` va el último.
+
+Al revés, el otro `for` ya no tendría lista que mirar. Sería el artículo E0382.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Uno de los dos bucles presta el estante y el otro lo entrega. ¿Cuál puede ir delante?" },

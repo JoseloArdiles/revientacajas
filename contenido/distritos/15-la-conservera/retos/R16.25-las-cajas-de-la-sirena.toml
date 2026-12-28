@@ -23,6 +23,15 @@ explicacion = """
 En la línea 3 se monta la cinta transportadora y se guarda, parada. Por eso lo primero que se lee es `Sirena`. En la 8 llega `sum` y pide las cajas: ahí se cierra la de 5,
 que vale 10, y la de 9, que vale 18. Lo que hay dentro de `map` se hace cuando alguien recoge, no donde está escrito.
 """
+explicacion_facil = """
+En la línea 3 la cinta se prepara y se guarda, parada.
+Por eso lo primero que sale es `Sirena`.
+
+En la línea 8 llega `sum` y pide las cajas.
+Entonces se cierra la de 5, que da 10, y la de 9, que da 18. Suman 28.
+
+Lo que hay dentro de `map` se hace cuando alguien recoge, no donde está escrito.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién pide las cajas, y en qué línea?" },
     { herramienta = "rayos_x", texto = "Mira qué está antes: la sirena o quien recoge.", lineas = [3, 7, 8] },

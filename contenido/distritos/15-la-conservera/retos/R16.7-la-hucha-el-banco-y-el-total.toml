@@ -23,6 +23,14 @@ Un `for` sobre un `Vec` a secas llama por dentro a [[into-iter|`into_iter()`]]: 
 contar. Artículo E0382. El mensaje lo dice: «implicit call to `.into_iter()`», una llamada que no se ve escrita. Se arregla con un `&` delante del estante, en la
 línea 4: así el `for` solo mira.
 """
+explicacion_facil = """
+Un `for` sobre un `Vec`, sin `&`, llama por dentro a [[into-iter|`into_iter()`]].
+Se queda con la lista entera.
+En la línea 7 ya no hay nada que contar: artículo E0382.
+
+El mensaje habla de una llamada que no se ve escrita: «implicit call to `.into_iter()`».
+Se arregla con un `&` delante de la lista, en la línea 4. Así el `for` solo mira.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le das al `for` en la línea 4: el estante, o un pase para mirarlo?" },
     { herramienta = "rayos_x", texto = "El `Vec` se usa dos veces después de crearlo. ¿Quién tiene la llave en la segunda?", lineas = [4, 7], paso_guion = 2 },

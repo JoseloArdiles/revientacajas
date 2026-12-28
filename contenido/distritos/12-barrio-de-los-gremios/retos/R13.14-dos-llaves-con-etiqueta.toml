@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.2"]
 estado = "borrador"
 enunciado = "El cerrajero cuelga dos llaves en el escaparate: la del cajón B y la de la habitación 302. ¿Compila este programa?"
+enunciado_facil = "El cerrajero tiene 2 llaves en el escaparate. Una abre el cajón B. La otra abre la habitación 302. ¿Compila este programa?"
 codigo = '''
 struct Llave<T, U> {
     abre: T,
@@ -29,6 +30,16 @@ libro = "10.1"
 explicacion = """
 Cada llave ajusta el molde por su cuenta: la primera es una `Llave<char, i32>`, y la segunda, una `Llave<i32, i32>`. Con dos letras, los campos
 **pueden** ser de tipos distintos, pero nadie los obliga.
+"""
+explicacion_facil = """
+`Llave` es un molde con 2 huecos: `T` y `U`.
+Cada llave los llena por su cuenta:
+
+- `cajon` es una `Llave<char, i32>`.
+- `cuarto` es una `Llave<i32, i32>`.
+
+Con 2 letras, los campos **pueden** ser de tipos distintos.
+También pueden ser del mismo tipo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué exigen dos letras distintas? ¿Y qué solo permiten?" },

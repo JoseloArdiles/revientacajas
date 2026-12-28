@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.1"]
 estado = "borrador"
 enunciado = "En este paquete hay un programa y una biblioteca, `src/lib.rs`, que sabe el precio. ¿Con qué nombre se la llama?"
+enunciado_facil = "En este paquete hay un programa y una biblioteca. La biblioteca, `src/lib.rs`, sabe el precio. ¿Con qué nombre la llama el programa?"
 codigo = '''
 fn main() {
     println!("Un sello: {} monedas", @@edificio@@::precio());
@@ -15,6 +16,14 @@ libro = "7.1"
 explicacion = """
 El programa es un [[crate|*crate*]], y la [[biblioteca]], otro. A otro edificio se va por su nombre, y el de una biblioteca es el de su
 [[paquete]]: lo dice `name`, en `Cargo.toml`. `crate::` no llega, porque empieza en la entrada de este edificio, el [[binario]].
+"""
+explicacion_facil = """
+El programa es un [[crate|crate]]. La [[biblioteca]] es otro.
+A otro crate se le llama por su nombre.
+La biblioteca se llama igual que su [[paquete]]. Lo dice `name`, en `Cargo.toml`.
+
+`crate::` no llega hasta ella.
+Empieza en la entrada del crate en el que estás: aquí, el [[binario]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El programa y la biblioteca son el mismo edificio, o son dos?" },

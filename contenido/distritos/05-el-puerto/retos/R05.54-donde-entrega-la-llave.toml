@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.5", "C05.7"]
 estado = "borrador"
 enunciado = "Este programa compila. Piensa como el Escribano y sigue la llave de `carga`:"
+enunciado_facil = "Este programa compila. La llave es el permiso para usar un valor. Sigue la llave de `carga`:"
 codigo = '''
 fn guardar(bulto: String) {
     println!("Guardado: {bulto}");
@@ -23,6 +24,14 @@ explicacion = """
 En la línea 8, `guardar(carga)` **entrega la llave** al parámetro `bulto`: desde ahí `carga` ya no
 se puede usar. La línea 7 no entrega nada: `clone()` encarga una taquilla gemela con su propia
 llave, y por eso `copia` sigue sirviendo en la línea 9.
+"""
+explicacion_facil = """
+En la línea 8, `guardar(carga)` **entrega la llave** al parámetro `bulto`.
+Después de esa línea, `carga` ya no se puede usar.
+
+En la línea 7, `carga` conserva su llave.
+`clone()` encarga una taquilla gemela: otro texto igual, con su propia llave.
+Por eso `copia` se puede usar en la línea 9.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pasa con la llave cuando una función pide un `String` y le pasas la variable tal cual?" },

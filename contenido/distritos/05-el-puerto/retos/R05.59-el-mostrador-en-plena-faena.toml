@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.1", "C05.5"]
 estado = "borrador"
 enunciado = "El programa está haciendo la cuenta de la línea 2. En ese momento, ¿cuántas bandejas hay en el mostrador y cuántas taquillas ocupadas en la consigna?"
+enunciado_facil = "El programa hace la cuenta de la línea 2. El mostrador es la pila, con sus bandejas. La consigna es el montículo, con sus taquillas. En ese momento, ¿cuántas bandejas y cuántas taquillas ocupadas hay?"
 codigo = '''
 fn tasar(kilos: u32) -> u32 {
     kilos / 10 + 5
@@ -26,6 +27,18 @@ explicacion = """
 En el mostrador hay una bandeja por cada función que ha empezado y no ha terminado. `main` espera en la línea 12 y `despachar`, en la 6:
 con la de `tasar`, son tres. En la consigna solo están las letras de «canela», en una taquilla, y su llave cuelga en la bandeja de
 `despachar`. Los números no salen de la suya.
+"""
+explicacion_facil = """
+Una función pone su bandeja al empezar y la retira al terminar.
+En la línea 2 hay 3 funciones sin terminar:
+
+- `main` espera en la línea 12.
+- `despachar` espera en la línea 6.
+- `tasar` hace la cuenta.
+
+En la consigna solo están las letras de «canela», en una taquilla.
+Su llave está en la bandeja de `despachar`.
+Los números están en las bandejas.
 """
 guion = "G05-el-mostrador-en-plena-faena"
 pistas = [

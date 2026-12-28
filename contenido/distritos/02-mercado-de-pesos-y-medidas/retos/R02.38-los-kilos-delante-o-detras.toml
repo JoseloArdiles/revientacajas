@@ -20,6 +20,19 @@ explicacion = """
 kilos. La tupla no sabe qué significa cada número: solo guarda en qué sitio va, y los sitios se cuentan desde el 0. Para
 sumar los kilos haría falta `peras.0 + higos.1`, que son 14.
 """
+explicacion_facil = """
+Los valores de una [[tupla]] se cuentan desde el 0.
+`peras.1` y `higos.1` son el segundo valor de cada tupla: 3 y 10.
+Suman 13.
+
+Pero el 3 de las peras es un precio.
+No son kilos.
+La tupla no sabe qué significa cada número.
+Solo sabe en qué sitio está.
+
+Para sumar los kilos hay que escribir `peras.0 + higos.1`.
+Son 14.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué número lleva la primera pieza de una tupla? ¿Y sabe el programa si esa pieza son kilos o monedas?" },
     { herramienta = "rayos_x", texto = "La línea 4 pide a las dos tuplas la misma pieza. Búscala en la línea 2 y después en la 3.", lineas = [2, 3, 4] },

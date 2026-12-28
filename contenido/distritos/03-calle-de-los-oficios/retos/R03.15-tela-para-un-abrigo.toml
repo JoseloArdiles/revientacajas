@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.4"]
 estado = "borrador"
 enunciado = "El sastre hace la cuenta dentro de un bloque y guarda en `tela` lo que vale. Imprime `Tela: 5 metros`:"
+enunciado_facil = "El sastre hace la cuenta dentro de un bloque. Lo que vale el bloque se guarda en `tela`. El programa imprime `Tela: 5 metros`:"
 codigo = '''
 fn main() {
     let tela = {
@@ -20,6 +21,15 @@ libro = "3.3"
 explicacion = """
 Un bloque vale lo que su última línea, si no lleva `;`: `cuerpo + mangas`, que son 5. Los dos `let` preparan la cuenta,
 pero son [[sentencia|sentencias]] y no valen nada. El `;` de la línea 6 es de otro: cierra el `let` que empezó en la 2.
+"""
+explicacion_facil = """
+Un bloque vale lo mismo que su última línea, si no lleva `;`.
+Aquí es la línea 5: `cuerpo + mangas`, que son 5.
+
+Las líneas 3 y 4 preparan la cuenta.
+Son [[sentencia|sentencias]]: hacen algo, pero no valen nada.
+
+El `;` de la línea 6 cierra el `let` que empieza en la línea 2.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Dentro de las llaves hay tres líneas, y una no es como las otras dos." },

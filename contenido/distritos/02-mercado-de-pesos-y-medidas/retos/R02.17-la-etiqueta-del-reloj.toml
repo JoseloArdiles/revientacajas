@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C02.7"]
 estado = "borrador"
 enunciado = "La etiqueta del reloj lleva el nombre, el estante y el peso, en ese orden. ¿Cómo se saca el estante?"
+enunciado_facil = "La etiqueta del reloj lleva 3 datos, en este orden: el nombre, el estante y el peso. ¿Cómo se saca el estante?"
 codigo = '''
 fn main() {
     let reloj = ("Reloj de oro", 'B', 120);
@@ -17,6 +18,18 @@ explicacion = """
 Una [[tupla]] se abre con un punto y el número de la pieza, y la primera es la 0. Aquí `reloj.0` es el nombre,
 `reloj.1`, el estante y `reloj.2`, el peso. Los corchetes son de los arrays. Y los nombres de cada cosa solo están en
 el enunciado: la tupla no los guarda.
+"""
+explicacion_facil = """
+Un valor de una [[tupla]] se lee con un punto y su número.
+El primer valor es el 0.
+
+- `reloj.0` es el nombre.
+- `reloj.1` es el estante.
+- `reloj.2` es el peso.
+
+Los corchetes son para los arrays.
+La tupla no guarda los nombres de sus valores.
+Por eso `reloj.estante` no existe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El programa ya saca una de las tres piezas. ¿Cuál es, y qué número lleva?" },

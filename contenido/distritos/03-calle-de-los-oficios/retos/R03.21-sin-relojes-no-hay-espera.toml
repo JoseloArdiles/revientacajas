@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.6"]
 estado = "borrador"
 enunciado = "El relojero tarda tres días por reloj, y uno más en probarlos. Si no hay relojes, no hay espera: escribe la línea que entrega un 0 y acaba ahí mismo:"
+enunciado_facil = "El relojero tarda 3 días por reloj, y 1 día más en probarlos. Si hay 0 relojes, la espera es 0. Escribe la línea que entrega un 0 y acaba ahí mismo:"
 codigo = '''
 fn espera(relojes: u32) -> u32 {
     if relojes == 0 {
@@ -24,6 +25,15 @@ explicacion = """
 `return 0;` entrega el 0 y acaba la función en ese momento. Un `0` a secas no basta: entre las llaves de un `if` no es la
 última línea de la función, sino la del `if`, y la función todavía tendría trabajo. Con 2 relojes no se entra ahí, y se
 llega a la última línea, que entrega 7.
+"""
+explicacion_facil = """
+`return 0;` entrega el 0 y acaba la función en ese momento.
+
+Un `0` sin `return` no basta.
+Es la última línea del `if`, no la última de la función.
+
+Con 2 relojes no se entra en el `if`.
+La función llega a su última línea: 2 por 3, más 1, son 7.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué palabra entrega un valor y sale de la función sin llegar al final?" },

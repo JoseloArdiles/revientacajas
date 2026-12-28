@@ -23,6 +23,14 @@ explicacion = """
 `{}` escribe para el público, y pone la letra tal cual. `{:?}` y `{:#?}` escriben para el taller, con el nombre del tipo, los campos y
 las comillas: así se ve que `'Ñ'` es un `char`. Los dos dicen lo mismo: `{:?}`, en una línea, y `{:#?}`, con un renglón por [[campo]].
 """
+explicacion_facil = """
+- `{}` escribe para el público. Pone la letra tal cual.
+- `{:?}` escribe para quien programa, en una línea.
+- `{:#?}` escribe para quien programa, con un renglón por [[campo]].
+
+Las 2 últimas ponen el nombre del tipo, los campos y las comillas.
+Con las comillas ves que `'Ñ'` es un `char`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Para quién es cada línea: para el público o para el taller?" },
     { herramienta = "rayos_x", texto = "Mira qué recibe cada `println!`: un campo o la ficha entera.", lineas = [8, 9] },

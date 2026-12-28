@@ -20,6 +20,15 @@ explicacion = """
 encargado otra taquilla ni se ha cortado nada, y por eso la línea 5 imprime el aviso entero. Un [[literal]] también es un `&str`:
 la diferencia es que sus letras están en la pared.
 """
+explicacion_facil = """
+`recorte` es un `&str`: mira unas letras que ya están en otro sitio.
+Aquí mira 5 letras de la taquilla de `aviso`.
+Las letras no se copian, y `aviso` sigue entero.
+Por eso la línea 5 imprime el aviso completo.
+
+Un [[literal]] también es un `&str`.
+Sus letras están en la pared, es decir, escritas en el propio programa.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se hace con un `&`: copiar, quitar o mirar?" },
     { herramienta = "rayos_x", texto = "Busca dónde se encarga una taquilla. ¿Cuántas veces pasa en este programa?", lineas = [2, 3] },

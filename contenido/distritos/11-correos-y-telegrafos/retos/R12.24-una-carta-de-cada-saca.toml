@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.1", "C12.2"]
 estado = "borrador"
 enunciado = "Que una saca llegue vacía pasa a diario. Que llegue con más de 50 cartas, nunca: no caben. ¿Qué imprime este programa?"
+enunciado_facil = "Casi a diario llega una saca vacía. En una saca caben 50 cartas como mucho. ¿Qué imprime este programa?"
 codigo = '''
 fn sacar(cartas: u32) -> Result<u32, String> {
     if cartas == 0 {
@@ -27,6 +28,14 @@ libro = "9.3"
 explicacion = """
 Con 0, la función contesta con un [[err|`Err`]]: `main` lo imprime, y el bucle sigue. Con 80 no contesta nadie. Si llega ese número, el programa
 está mal en otra parte, y [[panic|`panic!`]] lo para: ni se imprime esa vuelta ni se llega a la del 3. Que la firma prometa un `Result` no cambia nada.
+"""
+explicacion_facil = """
+- Con 12, la función contesta `Ok(11)`.
+- Con 0, contesta con un [[err|`Err`]]. `main` lo imprime, y el bucle sigue.
+- Con 80 no contesta. [[panic|`panic!`]] para el programa. No imprime esa vuelta, ni llega a la del 3.
+
+Si llega un 80, el programa está mal en otra parte. Por eso ahí hay un `panic!`.
+La firma promete un `Result`, pero eso no cambia lo que hace `panic!`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Aquí hay dos maneras de decir que algo no puede ser. ¿Con cuál de ellas sigue el bucle?" },

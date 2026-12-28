@@ -28,6 +28,15 @@ explicacion = """
 escribir `medir("clave")` o `medir(&nota[..2])`. En `firmar`, `push_str` añade letras a la taquilla. Un `&str` ni tiene taquilla
 ni deja cambiar nada, así que ahí hace falta `&mut String`.
 """
+explicacion_facil = """
+`medir` solo lee. Con `&str` tiene bastante.
+La llamada no cambia, porque Rust convierte `&nota` solo.
+Además, podrías escribir `medir("clave")` o `medir(&nota[..2])`.
+
+`firmar` añade letras a la taquilla con `push_str`.
+Un `&str` solo deja mirar, y no tiene taquilla propia.
+Por eso `firmar` necesita un `&mut String`.
+"""
 guion = "G07-un-cambio-en-la-firma"
 pistas = [
     { herramienta = "estetoscopio", texto = "Antes de cambiar una firma se mira el cuerpo. ¿Qué hace cada función con el texto?" },

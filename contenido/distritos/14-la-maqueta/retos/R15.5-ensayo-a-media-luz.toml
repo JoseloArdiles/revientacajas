@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.6"]
 estado = "borrador"
 enunciado = "La prueba de `bonus` se guarda en `mod tests`, entre los focos y las cuerdas. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "La prueba de `bonus` se guarda dentro de `mod tests`. ¿Compila este programa con `cargo test`?"
 codigo = '''
 fn bonus(intentos_sobrantes: u32) -> u32 {
     intentos_sobrantes * 10
@@ -24,6 +25,17 @@ explicacion = """
 Un `mod` es una habitación aparte, aunque esté en el mismo `.rs`: dentro solo se conocen los nombres que se crean o se traen. `bonus` se quedó fuera, artículo
 E0425. En [[mod-tests|los bastidores]], lo primero es bajar los planos: `use super::*;`. `super` es lo de fuera, y `*`, todo lo que tenga. El `use crate::bonus;`
 que propone el Escribano trae solo esa función, y también vale.
+"""
+explicacion_facil = """
+Un `mod` es una habitación aparte, aunque esté en el mismo `.rs`.
+Dentro solo se conocen los nombres que se crean o se traen.
+`bonus` se ha quedado fuera. Es el artículo E0425.
+
+En [[mod-tests|los bastidores]] (el módulo de pruebas), lo primero es `use super::*;`.
+`super` es lo de fuera, y `*`, todo lo que tenga.
+
+El Escribano (el compilador) propone `use crate::bonus;`.
+Trae solo esa función, y también vale.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`mod tests` es una habitación con sus propias paredes. ¿Qué se conoce ahí dentro?" },

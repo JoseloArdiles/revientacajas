@@ -24,6 +24,15 @@ Los dos `?` llevan un telegrama delante, y los dos motivos son un `&str`. La fir
 [[from|`From`]]: de un `&str` hace un `String`. Con el [[parse-int-error|`ParseIntError`]] de `parse` no sabría, y por eso va delante un
 [[map-err|`map_err`]] que lo cambia. `|_|` quiere decir que el motivo de antes ni se mira.
 """
+explicacion_facil = """
+Los 2 `?` van detrás de un `Result`, y los 2 motivos son un `&str`.
+La firma promete un `String`.
+Ahí ayuda [[from|`From`]], el traductor de `?`: de un `&str` hace un `String`.
+
+Con el [[parse-int-error|`ParseIntError`]] de `parse` no sabría.
+Por eso va delante un [[map-err|`map_err`]], que cambia ese motivo por un `&str`.
+`|_|` quiere decir que no mira el motivo de antes.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es el motivo que llega a cada `?`? ¿Se puede hacer de él un `String`?" },
     { herramienta = "rayos_x", texto = "Mira solo lo que hay justo delante de cada `?`, y compáralo con la firma.", lineas = [1, 2, 3] },

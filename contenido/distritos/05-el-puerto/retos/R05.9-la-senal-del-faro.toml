@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.5", "C05.8"]
 estado = "borrador"
 enunciado = "La luz va del muelle al faro, y nadie la devuelve. ¿En qué línea se vacía la taquilla de «verde»?"
+enunciado_facil = "La función `encender` recibe «verde» y no lo devuelve. La taquilla es la memoria donde está ese texto. ¿En qué línea se vacía?"
 codigo = '''
 fn encender(luz: String) {
     println!("Señal: {luz}");
@@ -22,6 +23,18 @@ explicacion = """
 En la línea 7, la llave pasa de `farol` a `luz`: solo cambia de dueño. Cuando `encender` llega a su `}`, su bandeja se retira
 con la llave dentro, y la taquilla se vacía ahí. Todavía falta por imprimir `Barco a la vista`. En la línea 9, `farol` tiene el
 gancho vacío y no vacía nada.
+"""
+explicacion_facil = """
+En la línea 7, la llave pasa de `farol` a `luz`.
+La llave es el permiso para usar el texto.
+La taquilla sigue llena: solo cambia de dueño.
+
+`encender` termina en la línea 3.
+Ahí desaparece `luz`, que tiene la llave, y la taquilla se vacía.
+`Barco a la vista` se imprime después.
+
+En la línea 9, `farol` ya no tiene la llave.
+Por eso esa línea no vacía la taquilla.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién es el último dueño? ¿Dónde acaba su bloque?" },

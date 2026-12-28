@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.9", "C02.4", "C02.1"]
 estado = "borrador"
 enunciado = "Alguien pasó a `u8` un saldo que estaba por debajo de cero, y luego quiso sacar la mitad. ¿Qué imprime?"
+enunciado_facil = "Un saldo está por debajo de 0. Alguien lo convierte en `u8` y después calcula la mitad. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let saldo = -3;
@@ -19,6 +20,17 @@ explicacion = """
 Un `u8` va del 0 al 255 y no tiene negativos. Con `as`, un -3 da la vuelta: 256 menos 3 son 253, y nadie avisa. La línea 4
 pasa ese 253 a `f64` antes de dividir, así que la mitad conserva su decimal: 126.5. Y `saldo` sigue siendo -3, porque `as`
 no lo toca.
+"""
+explicacion_facil = """
+Un `u8` va del 0 al 255.
+No tiene negativos.
+Con `as`, el -3 da la vuelta: 256 - 3 son 253.
+Nadie avisa.
+
+La línea 4 convierte el 253 en `f64` antes de dividir.
+Por eso la mitad guarda su decimal: 126.5.
+
+`saldo` sigue siendo -3, porque `as` crea un valor nuevo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `as` cuando el número no cabe en el tipo nuevo: avisa, se queda en el borde o da la vuelta?" },

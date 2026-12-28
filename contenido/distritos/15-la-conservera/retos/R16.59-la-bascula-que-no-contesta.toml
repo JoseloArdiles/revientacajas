@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.8", "C09.6"]
 estado = "borrador"
 enunciado = "De tres básculas, una no ha contestado. Si falta un peso, no vale ninguno: tiene que salir `None`, a secas. ¿Qué cartel va en la firma?"
+enunciado_facil = "Hay 3 básculas, y una no ha contestado. Si falta un peso, no vale ninguno: tiene que salir `None`, a secas. ¿Qué tipo va en la firma?"
 codigo = '''
 fn juntar(pesos: [Option<u32>; 3]) -> @@cartel@@ {
     let cinta = pesos.into_iter();
@@ -20,6 +21,14 @@ libro = "13.2"
 explicacion = """
 [[collect|`collect`]] llena lo que promete la firma, y un tipo se lee de fuera adentro. `Vec<Option<u32>>` es una lista con un apartado por peso, y alguno puede ir
 vacío. `Option<Vec<u32>>` es un solo apartado: o lleva la lista entera, o no lleva nada. Con ese cartel, `collect` para en el primer `None`.
+"""
+explicacion_facil = """
+[[collect|`collect`]] llena el tipo que promete la firma. Un tipo se lee de fuera adentro:
+
+- `Vec<Option<u32>>` es una lista. Cada peso puede estar o faltar.
+- `Option<Vec<u32>>` es un solo `Option`. O lleva la lista entera, o no lleva nada.
+
+Con el segundo, `collect` para en el primer `None`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué puede faltar aquí: un peso suelto o la lista entera?" },

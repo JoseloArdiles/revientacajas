@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.3", "C01.4"]
 estado = "borrador"
 enunciado = "`norte` nace con un 8 y `sur`, con 5 menos. Coloca las líneas para que se cambien los valores e imprima `Norte: 3. Sur: 8.` Sobra una:"
+enunciado_facil = "`norte` empieza con 8 y `sur`, con 5 menos. Ordena las líneas para que se cambien los valores. Tiene que imprimir `Norte: 3. Sur: 8.` Sobra una línea:"
 codigo = '''
 fn main() {
     let mut norte = 8;
@@ -21,6 +22,19 @@ explicacion = """
 Cada `=` guarda el valor que hay **en ese momento** y borra el anterior. Por eso, antes de escribir en `sur`, su 3 se
 fotocopia en `aparte`. Después `sur` recibe el 8, y `norte` recupera el 3 de la fotocopia. Con `norte = sur;` ya no
 quedaría ningún 3 que copiar: `sur` acaba de cambiar.
+"""
+explicacion_facil = """
+Cada `=` guarda el valor que hay **en ese momento**.
+El valor anterior se borra.
+
+El orden que funciona es este:
+
+1. `aparte` guarda el 3 de `sur`.
+2. `sur` recibe el 8 de `norte`.
+3. `norte` recibe el 3 que guarda `aparte`.
+
+La línea `norte = sur;` sobra.
+En ese momento, `sur` ya vale 8, y el 3 no llega a `norte`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando guardas un valor en un casillero, ¿qué pasa con el que había? ¿Cuál hay que poner a salvo?" },

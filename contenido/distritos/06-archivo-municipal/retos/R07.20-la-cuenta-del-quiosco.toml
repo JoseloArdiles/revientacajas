@@ -19,6 +19,16 @@ explicacion = """
 ni quitarlo, y por eso `ventas` se imprime entera después: `[20, 50] de [30, 45, 20, 50]`. El tipo de `tramo` es `&[i32]`: un pase a
 un tramo de números. Con una lista de las que se crean con `vec!` sería igual.
 """
+explicacion_facil = """
+`[2..]` empieza en la posición 2 y llega hasta el final.
+Ahí están el 20 y el 50.
+
+El `&` da un pase a ese trozo de la fila. Los números no se copian ni se quitan.
+Por eso `ventas` se imprime entera después: `[20, 50] de [30, 45, 20, 50]`.
+
+El tipo de `tramo` es `&[i32]`.
+Con una lista creada con `vec!` sería igual.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se hace con un `&`: copiar, quitar o mirar?" },
     { herramienta = "rayos_x", texto = "Busca la posición 2, contando desde el 0. Al rango le falta el segundo número: ¿hasta dónde llega?", lineas = [2, 3] },

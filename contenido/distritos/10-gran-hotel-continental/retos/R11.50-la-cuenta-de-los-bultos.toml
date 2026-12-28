@@ -20,6 +20,15 @@ explicacion = """
 `pesos[0] =` no añade ninguno: quita el 0 que había allí y pone un 4. El último hueco es el 3, uno menos que `len()`, porque se numeran
 desde el 0.
 """
+explicacion_facil = """
+[[push|`push(20)`]] guarda el 20 en un hueco nuevo, al final.
+Ya hay 4 huecos ocupados. `len()` los cuenta todos, también el hueco 0.
+
+`pesos[0] =` no añade ningún hueco. Quita el 0 que había y pone un 4.
+
+El último hueco es el 3, uno menos que `len()`.
+Es así porque se numeran desde el 0.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de estas líneas añade un hueco y otra cambia lo que hay en uno. ¿Cuál es cuál?" },
     { herramienta = "rayos_x", texto = "Dibuja la lista después de cada línea. ¿Cuántos huecos hay cuando se llega a la segunda?", lineas = [3, 4] },

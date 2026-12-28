@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.2", "C07.7"]
 estado = "borrador"
 enunciado = "La hoja se borra para escribir otra cosa, pero el titular tiene que seguir ahí. El Escribano no deja pasar la línea 4. ¿Qué hay que guardar en `titular` para que imprima `[viento] y []`?"
+enunciado_facil = "La hoja se borra para escribir otra cosa, pero el titular tiene que seguir ahí. El programa no compila por la línea 4. ¿Qué hay que guardar en `titular` para que imprima `[viento] y []`?"
 codigo = '''
 fn main() {
     let mut hoja = String::from("viento sur");
@@ -19,6 +20,16 @@ explicacion = """
 Un [[recorte]] no tiene letras suyas: mira las de `hoja`. Mientras se vaya a leer, nadie las puede borrar: artículo E0502. Para que el
 titular no dependa de la hoja hace falta otro texto. `String::from` encarga una taquilla y copia en ella solo esas seis letras. Cuesta
 algo de memoria. Si la hoja no fuera a cambiar, bastaría con el recorte.
+"""
+explicacion_facil = """
+Un [[recorte]] mira las letras de otro texto. Aquí, las de `hoja`.
+Esas letras no se pueden borrar si `titular` se va a leer después. Es el artículo E0502.
+
+El titular necesita sus propias letras.
+`String::from` encarga una taquilla y copia en ella esas 6 letras.
+Cuesta algo de memoria.
+
+Si la hoja no fuera a cambiar, bastaría con el recorte.
 """
 guion = "G07-la-hoja-se-vuelve-a-usar"
 pistas = [

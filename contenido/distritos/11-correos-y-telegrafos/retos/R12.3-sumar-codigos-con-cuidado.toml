@@ -32,6 +32,16 @@ Con `"dos"`, el segundo [[interrogacion|`?`]] devuelve el `Err` por el tubo: `su
 recibe, lo lee con su `match` y sigue. Un [[err|`Err`]] no detiene nada. El motivo viene en inglés porque lo escribe la biblioteca de Rust: a
 quien usa el programa, dale una frase tuya.
 """
+explicacion_facil = """
+Con `"dos"`, el segundo [[interrogacion|`?`]] devuelve el `Err` a `main`.
+`sumar` acaba en la línea 5, y no llega a sumar.
+
+`main` recibe el error, lo lee con su `match` y sigue.
+Un [[err|`Err`]] no detiene nada.
+
+El motivo viene en inglés porque lo escribe la biblioteca de Rust.
+A quien usa el programa, dale una frase tuya.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En la segunda llamada, ¿qué contesta cada `parse`? ¿Qué hace `?` con eso?" },
     { herramienta = "rayos_x", texto = "Sigue las dos llamadas. ¿Se llega a la línea 6 las dos veces? ¿Quién recibe lo que sale?", lineas = [5, 6, 14] },

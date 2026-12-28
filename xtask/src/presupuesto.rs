@@ -299,7 +299,10 @@ fn codigo(
     }
 
     let indice = web.brotli(["contenido/indice.json"])?;
-    let prologo = web.brotli(web.que_empiezan("contenido/distritos/00-"))?;
+    // Los de «Lectura fácil» solo se descargan con ese ajuste.
+    let son_faciles = |ruta: &&str| ruta.contains(".facil.");
+    let del_prologo = web.que_empiezan("contenido/distritos/00-");
+    let prologo = web.brotli(del_prologo.filter(|r| !son_faciles(r)))?;
     revision.medidas.extend([
         Medida::nueva("Contenido: índice", indice, 20 * KB),
         Medida::nueva("Contenido: índice y prólogo", indice + prologo, 40 * KB),
@@ -314,25 +317,32 @@ fn codigo(
             24 * KB,
         ),
     ]);
-    let mut mayor = ("", 0);
-    for distrito in web.que_empiezan("contenido/distritos/") {
-        let pesa = web.brotli([distrito])?;
-        if pesa > mayor.1 {
-            mayor = (distrito, pesa);
+    let (faciles, distritos): (Vec<&str>, Vec<&str>) = web
+        .que_empiezan("contenido/distritos/")
+        .partition(son_faciles);
+    let que_mas_pesa = |rutas: &[&str]| -> Result<(String, u64), String> {
+        let mut mayor = ("", 0);
+        for &ruta in rutas {
+            let pesa = web.brotli([ruta])?;
+            if pesa > mayor.1 {
+                mayor = (ruta, pesa);
+            }
         }
-    }
-    let nombre = mayor
-        .0
-        .rsplit('/')
-        .next()
-        .unwrap_or_default()
-        .split('.')
-        .next()
-        .unwrap_or_default();
+        let archivo = mayor.0.rsplit('/').next().unwrap_or_default();
+        let nombre = archivo.split('.').next().unwrap_or_default();
+        Ok((nombre.to_string(), mayor.1))
+    };
+    let (nombre, pesa) = que_mas_pesa(&distritos)?;
     revision.medidas.push(Medida::nueva(
         format!("Contenido: el distrito que más pesa ({nombre})"),
-        mayor.1,
+        pesa,
         40 * KB,
+    ));
+    let (nombre, pesa) = que_mas_pesa(&faciles)?;
+    revision.medidas.push(Medida::nueva(
+        format!("Contenido: los textos de «Lectura fácil» que más pesan ({nombre})"),
+        pesa,
+        12 * KB,
     ));
 
     // CodeMirror y los datos de uso llegan solo cuando hacen falta. Se cuenta lo que añaden.
@@ -449,6 +459,10 @@ fn arte_y_audio(web: &Web, revision: &mut Revision) -> Result<(), String> {
             ..
         } = imagen;
         let (que, por_archivo, por_grupo) = match (ambito, fotograma.is_some(), escala) {
+            // La corta lleva la mitad de fotogramas (ART-S01b).
+            ("comun", true, "2x") if recurso.ends_with("-corta") => {
+                (format!("Apertura {recurso}, {modo}, 2x"), 30 * KB, 260 * KB)
+            }
             ("comun", true, "2x") => (format!("Apertura {recurso}, {modo}, 2x"), 30 * KB, 520 * KB),
             ("comun", false, "2x") => {
                 ("Renders fijos comunes a 2x".to_string(), 120 * KB, u64::MAX)
@@ -641,6 +655,7 @@ mod pruebas {
                 "contenido/coleccion.1.json",
                 "contenido/distritos/00-ejemplo.1.json",
                 "contenido/distritos/05-el-puerto.1.json",
+                "contenido/distritos/05-el-puerto.facil.1.json",
                 "fuentes/archivo.woff2",
                 "fuentes/besley.woff2",
                 "fuentes/recursive-codigo.woff2",
@@ -702,14 +717,19 @@ mod pruebas {
         // Lo comparten el editor y la portada: se cuenta en la portada, que es quien lo trae.
         web.archivo("_app/comun.js", 101 * 1024);
         web.archivo("contenido/distritos/05-el-puerto.1.json", 41 * 1024);
+        web.archivo("contenido/distritos/05-el-puerto.facil.1.json", 13 * 1024);
         let fallos = web.fallos();
-        assert_eq!(fallos.len(), 2, "{fallos:?}");
+        assert_eq!(fallos.len(), 3, "{fallos:?}");
         assert!(
             fallos[0].starts_with("Interfaz inicial pesa 101."),
             "{fallos:?}"
         );
         assert!(
             fallos[1].contains("(05-el-puerto) pesa 41.0 KB"),
+            "{fallos:?}"
+        );
+        assert!(
+            fallos[2].contains("(05-el-puerto) pesa 13.0 KB"),
             "{fallos:?}"
         );
     }

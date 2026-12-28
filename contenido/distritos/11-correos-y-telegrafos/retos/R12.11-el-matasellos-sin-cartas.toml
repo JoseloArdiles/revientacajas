@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.1"]
 estado = "borrador"
 enunciado = "A `sellar` nunca hay que llamarla sin cartas, y aquí alguien lo ha hecho. ¿Qué pasa con las otras llamadas?"
+enunciado_facil = "A `sellar` hay que llamarla siempre con cartas. Aquí, alguien la ha llamado con 0. ¿Qué pasa con las otras llamadas?"
 codigo = '''
 fn sellar(cartas: u32) {
     if cartas == 0 {
@@ -24,6 +25,13 @@ libro = "9.1"
 explicacion = """
 La primera sella tres. La segunda se ejecuta, y dentro se encuentra con [[panic|`panic!`]]: el programa **entero** se para ahí, y a la tercera
 no se llega. Un `return` habría salido solo de `sellar`, y `main` habría seguido.
+"""
+explicacion_facil = """
+- La primera llamada sella 3.
+- La segunda se ejecuta, y dentro encuentra [[panic|`panic!`]]. El programa **entero** se para ahí.
+- A la tercera no se llega.
+
+Un `return` saldría solo de `sellar`, y `main` seguiría.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando llega la inspectora, ¿quién sigue trabajando?" },

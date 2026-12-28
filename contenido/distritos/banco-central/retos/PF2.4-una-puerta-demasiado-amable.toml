@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C16.5", "C07.6"]
 estado = "borrador"
 enunciado = "Con la copia del Palanca salen tres filas de `###`: la puerta se abre con cualquier cosa. ¿Con qué hay que emparejar el intento?"
+enunciado_facil = "Con la copia del Palanca salen 3 filas de `###`. La puerta se abre con cualquier cosa. ¿Con qué hay que emparejar el intento?"
 codigo = '''
 mod pista;
 
@@ -42,6 +43,14 @@ libro = "13.2"
 explicacion = """
 Si el intento se empareja consigo mismo, `cifra` y `buena` son siempre la misma, y todo está en su sitio. Compila sin una queja: las dos son filas de cifras, y el Escribano no sabe cuál es cuál.
 Esto lo descubre una prueba. Una sola con una cifra mala, y se habría puesto en rojo.
+"""
+explicacion_facil = """
+Si el intento se empareja consigo mismo, `cifra` y `buena` son siempre la misma.
+Entonces todo está en su sitio.
+
+Compila sin una queja. Las 2 son filas de cifras.
+El Escribano (el compilador) no sabe cuál es cuál.
+Esto lo descubre una prueba. Basta con una que lleve una cifra mala.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si todo sale en su sitio, ¿con qué se está comparando cada cifra?" },

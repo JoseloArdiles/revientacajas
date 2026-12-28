@@ -10,11 +10,22 @@ conceptos = ["C11.8", "C11.10", "C11.7"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe `total_por_ladron`: cada pareja dice quién ha contado y cuántos bultos. Da el total de cada nombre, también si es 0. Los nombres se guardan tal como llegan, con sus tildes y sus mayúsculas. No se inventa ninguno: sin parejas, sale vacío:"
+enunciado_facil = "Escribe `total_por_ladron`. Cada pareja dice quién ha contado y cuántos bultos. Da el total de cada nombre, también si es 0. Guarda los nombres como llegan, con sus tildes y sus mayúsculas. No inventes ninguno. Sin parejas, sale vacío:"
 libro = "8.3"
 explicacion = """
 [[entry|`entry(...).or_insert(0)`]] encuentra la percha o la cuelga con un 0, y `+=` suma en ella. La [[clave]] es un `String`, que se queda
 dentro del `HashMap`; lo que llega es un `&str`, que solo mira. Por eso hace falta `to_string()`: escribe una cinta nueva, y esa ya se puede
 entregar. Al final, la función entrega el `HashMap` entero, con todas sus claves.
+"""
+explicacion_facil = """
+- [[entry|`entry(...).or_insert(0)`]] busca la clave. Si no estaba, la pone con un 0.
+- `+=` suma los bultos en ella.
+
+La [[clave]] es un `String`, y se queda dentro del `HashMap`.
+De la lista llega un `&str`, que solo mira el texto de otro.
+Por eso hace falta `to_string()`: crea un `String` nuevo, y ese sí se puede entregar.
+
+Al final, la función entrega el `HashMap` entero, con todas sus claves.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que hacer cuando un nombre sale por primera vez? ¿Y cuando ya había salido? Las dos cosas caben en una línea." },

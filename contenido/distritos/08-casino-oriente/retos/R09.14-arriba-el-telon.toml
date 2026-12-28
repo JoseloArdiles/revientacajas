@@ -26,6 +26,14 @@ explicacion = """
 se llamara igual, y entre los dos van `::`. La aguja deja `Bajado` y pasa a la otra: nunca está en las dos. Puede moverse porque `telon` se
 creó con `mut`.
 """
+explicacion_facil = """
+`Telon::Subido` es la posición `Subido` de `Telon`.
+Primero va el nombre del [[enum]], después `::` y después la posición.
+El nombre hace falta, porque otro `enum` podría tener una posición que se llame igual.
+
+`telon` deja la posición `Bajado` y pasa a la otra. Nunca está en las 2.
+Puede cambiar porque lleva `mut`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El telón ya está en una posición cuando empieza el programa. ¿Cómo se ha escrito?" },
     { herramienta = "rayos_x", texto = "Mira lo que hay detrás del `=`. En el hueco va lo mismo, pero con la otra posición de la lista.", lineas = [3, 4, 8] },

@@ -20,6 +20,16 @@ explicacion = """
 otra, si se crea con `mut`. El `None` del principio no es un 0 ni un olvido: dice que todavía no hay ningún número. Y `{:?}` escribe el
 [[option|`Option`]] entero, no solo el 14.
 """
+explicacion_facil = """
+`Option<u32>` es un solo tipo con 2 posiciones.
+`None` está vacía. `Some` lleva un número.
+`turno` puede pasar de una a otra, porque lleva `mut`.
+
+El `None` del principio no es un 0 ni un olvido.
+Dice que todavía no hay número.
+
+`{:?}` escribe el [[option|`Option`]] entero: `Some(14)`, no solo el 14.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos cosas puede ser un apartado de correos? ¿Puede cambiar de una a otra?" },
     { herramienta = "rayos_x", texto = "Lee el tipo de `turno`, y después, lo que se guarda en él en estas dos líneas.", lineas = [2, 4] },

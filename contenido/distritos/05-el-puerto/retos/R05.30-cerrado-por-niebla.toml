@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.7", "C05.4", "C05.5"]
 estado = "borrador"
 enunciado = "El aviso tiene que estar en el tablón y en el faro, pero el Escribano no deja pasar la línea 8. Arregla el programa sin encargar más taquillas de las que hacen falta:"
+enunciado_facil = "El aviso tiene que salir en el tablón y en el faro. El programa no compila por la línea 8. Arréglalo y encarga solo las taquillas que hagan falta:"
 codigo = '''
 fn colgar(cartel: String) {
     println!("En el tablón: {cartel}");
@@ -23,6 +24,17 @@ explicacion = """
 `aviso` entrega su llave en la línea 7, y en la 8 ya no tiene qué dar: artículo E0382. Hacen falta dos textos, así que una gemela es
 obligatoria. Pero con una basta: `aviso.clone()` para el faro, y en la 8 `aviso` entrega su propia llave, porque más abajo nadie lo
 vuelve a pedir. Clonar también ahí compilaría, y se encargaría una taquilla para nada.
+"""
+explicacion_facil = """
+En la línea 7, `aviso` entrega su llave a `faro`.
+En la línea 8 ya no tiene llave que dar. Es el artículo E0382.
+
+Hacen falta 2 textos. Basta con clonar una vez:
+
+- En la línea 7, `aviso.clone()` encarga una taquilla gemela para el faro.
+- En la línea 8, `aviso` entrega su propia llave, porque ya no se usa después.
+
+Con otro `.clone()` en la línea 8 también compila, pero encarga una taquilla que sobra.
 """
 guion = "G05-cerrado-por-niebla"
 pistas = [

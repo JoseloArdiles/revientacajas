@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.4", "C02.2"]
 estado = "borrador"
 enunciado = "Hay diez monedas, y cada una pesa 2.5 gramos. ¿Compila este programa?"
+enunciado_facil = "Hay 10 monedas. Cada una pesa 2.5 gramos. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let monedas = 10;
@@ -19,6 +20,18 @@ explicacion = """
 `monedas` es un entero y `gramos`, un `f64`. Rust no los mezcla en una cuenta, ni convierte uno de los dos sin que se lo
 pidas: artículo E0277. Tiene dos arreglos: poner el punto en la línea 2, `10.0`, o convertir a la vista en la 4, con
 `monedas as f64 * gramos`.
+"""
+explicacion_facil = """
+`monedas` es un entero.
+`gramos` es un `f64`: un número con decimales.
+Rust no multiplica un entero por un `f64`.
+Es el artículo E0277.
+Tampoco convierte uno de los 2 si no se lo pides.
+
+Hay 2 arreglos:
+
+- En la línea 2, escribir `10.0`.
+- En la línea 4, convertir el entero: `monedas as f64 * gramos`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es cada una de las dos variables que se multiplican?" },

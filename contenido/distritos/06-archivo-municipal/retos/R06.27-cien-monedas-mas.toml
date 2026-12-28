@@ -21,6 +21,16 @@ explicacion = """
 final, el 50 de `botin`, y por eso con `*r += 100` el programa imprime 150. Con `push_str` no hacía falta el `*`, porque al llamar a
 un método Rust sigue la flecha solo. Con `+=` hay que pedírselo.
 """
+explicacion_facil = """
+`r` guarda una flecha, y no un número.
+A una flecha no se le puede sumar 100. Es el artículo E0368.
+
+`*r` es lo que hay al final de la flecha: el 50 de `botin`.
+Con `*r += 100`, el programa imprime 150.
+
+Al llamar a un método, como `push_str`, Rust sigue la flecha solo.
+Con `+=` tienes que pedirlo con el `*`.
+"""
 guion = "G06-cien-monedas-mas"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay en el casillero de `r`: un número o el camino hasta un número?" },

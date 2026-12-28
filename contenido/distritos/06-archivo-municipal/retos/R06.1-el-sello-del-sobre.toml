@@ -24,6 +24,18 @@ artículo E0596. Para arreglarlo hay que tocar dos sitios: la firma, `sobre: &mu
 La ficha solo propone el primero. Fíjate también en la nota al margen: avisa de que el `mut` de `main` no sirve de nada, porque
 ahí nadie llega a cambiar el sobre.
 """
+explicacion_facil = """
+`&String` es un **pase de visita**: solo deja mirar el texto.
+`push_str` cambia el texto. Para eso hace falta un pase de obra, `&mut`. Es el artículo E0596.
+
+Se arregla en 2 sitios:
+
+- En la firma: `sobre: &mut String`.
+- En la llamada: `sellar(&mut sobre)`.
+
+La ficha solo propone el primero.
+También avisa de que el `mut` de `main` sobra, porque el sobre no llega a cambiar.
+"""
 guion = "G06-el-pase-de-solo-lectura"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se puede hacer con un `&`? ¿Y con un `&mut`?" },

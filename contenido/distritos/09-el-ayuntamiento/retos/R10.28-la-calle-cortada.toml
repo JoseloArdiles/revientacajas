@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.6", "C10.5"]
 estado = "borrador"
 enunciado = "Para podar un árbol hay que cortar la calle, y de eso se encarga Obras. ¿Compila este programa?"
+enunciado_facil = "Para podar un árbol hay que cortar la calle. De eso se encarga Obras. ¿Compila este programa?"
 codigo = '''
 use obras::cortar;
 
@@ -32,6 +33,18 @@ explicacion = """
 Cada departamento tiene sus tarjetas de visita. La de la línea 1 se hizo en la entrada, y vale para `main`. Dentro de `jardines` no hay ninguna, y
 un nombre no se sale a buscar fuera: artículo E0425. Hace falta otro [[use|`use`]] allí dentro, `use crate::obras::cortar;`, o decir la [[ruta]]
 entera.
+"""
+explicacion_facil = """
+Cada módulo tiene sus propios `use`.
+El de la línea 1 está en la entrada, y vale para `main`.
+
+`jardines` no tiene ningún `use`.
+Si un nombre no está en el módulo, Rust no lo busca fuera. Es el artículo E0425.
+
+Hay 2 arreglos:
+
+- Poner otro [[use|`use`]] dentro de `jardines`: `use crate::obras::cortar;`.
+- Escribir la [[ruta]] entera en la llamada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Para quién vale una tarjeta de visita: para todo el edificio o para el departamento en el que se hace?" },

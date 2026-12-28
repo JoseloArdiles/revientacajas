@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.1"]
 estado = "borrador"
 enunciado = "El joyero saca brillo a un anillo. El programa compila, con una nota al margen del Escribano. ¿Qué sale en la pantalla, línea a línea?"
+enunciado_facil = "El joyero saca brillo a un anillo. El programa compila. El Escribano (el compilador) deja una nota al margen: un aviso. ¿Qué sale en la pantalla, línea a línea?"
 codigo = '''
 fn frotar() {
     println!("Frota que frota");
@@ -22,6 +23,15 @@ explicacion = """
 En la línea 6, `frotar;` nombra la función, pero no la [[llamar|llama]]: le faltan los paréntesis. Rust lo deja pasar, y
 avisa en una nota al margen de que esa línea no hace nada. La única llamada es la de la línea 8. Por eso la frase de la
 función sale una sola vez, y al final.
+"""
+explicacion_facil = """
+La línea 6 es `frotar;`.
+Nombra la función, pero no la [[llamar|llama]].
+Le faltan los paréntesis.
+Rust avisa de que esa línea no hace nada, y el programa compila igual.
+
+La única llamada es la de la línea 8: `frotar();`.
+Por eso la frase de la función sale una sola vez, al final.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace falta para que una función trabaje, además de escribir su nombre?" },

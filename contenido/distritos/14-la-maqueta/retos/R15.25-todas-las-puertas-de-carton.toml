@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.3", "C03.6"]
 estado = "borrador"
 enunciado = "`cerradas` tiene que decir si están cerradas **todas** las puertas. Lee lo que dice `cargo test`. ¿Qué cambio pone las dos pruebas en verde?"
+enunciado_facil = "`cerradas` tiene que decir si están cerradas **todas** las puertas. Lee lo que dice `cargo test`. ¿Qué cambio pone las 2 pruebas en verde?"
 codigo = '''
 fn cerradas(puertas: &[bool]) -> bool {
     for cerrada in puertas {
@@ -30,6 +31,14 @@ libro = "11.1"
 explicacion = """
 `assert!` no enseña `left` ni `right`: repite lo que no se ha cumplido. Con una puerta abierta, la función dice que están todas cerradas. Se fía de la primera, y el `return` no
 la deja mirar la segunda. Para decir «todas» hay que llegar al final. Lo que sí se puede decir enseguida es «no»: basta con una abierta.
+"""
+explicacion_facil = """
+`assert!` no enseña `left` ni `right`. Repite lo que no se ha cumplido.
+Con una puerta abierta, la función dice que están todas cerradas.
+Se fía de la primera, y el `return` no la deja mirar la segunda.
+
+- Para decir «todas», hay que llegar al final.
+- Para decir «no», basta con una abierta. Eso se puede decir enseguida.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En `[true, false]`, ¿cuántas puertas llega a mirar la función?" },

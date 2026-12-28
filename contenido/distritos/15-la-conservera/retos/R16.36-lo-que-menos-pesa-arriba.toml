@@ -20,6 +20,12 @@ explicacion = """
 `sort_by_key` le pide a su navaja un solo dato de cada caja, y ordena por él, de menor a mayor. Los kilos son el segundo de la tupla, y se cuenta desde cero: `caja.1`.
 Con `caja.0` saldrían por orden alfabético, con la sal al final.
 """
+explicacion_facil = """
+`sort_by_key` pide un solo dato de cada caja. Ordena por él, de menor a mayor.
+Los kilos son el segundo dato de la tupla. Se cuenta desde 0: `caja.1`.
+
+Con `caja.0` ordenaría por el nombre, y la sal quedaría al final.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por qué dato se ordena: por el nombre o por los kilos?" },
     { herramienta = "rayos_x", texto = "En `(\"sal\", 2)`, ¿qué número lleva cada dato? Se empieza a contar en el 0.", lineas = [2, 3] },

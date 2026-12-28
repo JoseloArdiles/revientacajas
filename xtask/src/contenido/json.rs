@@ -8,6 +8,8 @@
 //!   que citan, los guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas, y lo
 //!   que solo usa la caja blindada va en su propio archivo, que se descarga al abrirla. La huella cambia con
 //!   el contenido, así que el navegador nunca usa una copia vieja.
+//! - `distritos/<distrito>.facil.<huella>.json`: sus textos de «Lectura fácil». Se descarga con ese ajuste
+//!   puesto. Ver [`super::facil`].
 //!
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
 //! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
@@ -33,6 +35,7 @@ use super::cuaderno;
 use super::distrito::{Aspecto, ClaseFuente, DistritoFuente, Sala, parada_de, salas};
 use super::escena::EscenaLeida;
 use super::escribano;
+use super::facil;
 use super::fuente::Estado;
 use super::leer::{self, Contenido, RetoLeido};
 use super::plan::{self, PlanLeido};
@@ -47,6 +50,8 @@ const MAXIMO_DISTRITO: u64 = 40 * 1024;
 const MAXIMO_COLECCION: u64 = 24 * 1024;
 /// Los ejemplos del Cuaderno. Tampoco está en el canon.
 const MAXIMO_CUADERNO: u64 = 24 * 1024;
+/// Los textos de «Lectura fácil» de un distrito o de una sala. Tampoco está en el canon: los más largos son 9 KB.
+const MAXIMO_FACIL: u64 = 12 * 1024;
 
 /// La etiqueta de los retos con un comportamiento que sorprende: uno sale en cada golpe del día.
 const ETIQUETA_RAREZA: &str = "rareza";
@@ -82,9 +87,10 @@ struct IndiceDeLaWeb<'a> {
     /// Dónde están los ejemplos del Cuaderno: `"cuaderno.3f9a1c.json"`.
     #[serde(skip_serializing_if = "Option::is_none")]
     cuaderno: Option<String>,
-    /// Cuántos retos y páginas del plan tienen textos de «Lectura fácil», por distrito. Los que no tienen no están.
+    /// Dónde están los textos de «Lectura fácil» de cada distrito: en el Archivo Municipal, uno por sala. Los que no
+    /// tienen ninguno no salen.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    textos_faciles: BTreeMap<&'a str, usize>,
+    textos_faciles: BTreeMap<&'a str, Vec<String>>,
 }
 
 /// Un JSON listo para escribir.
@@ -129,7 +135,7 @@ pub fn generar(
         renombres: contenido.coleccion.renombres(),
     };
     let mut de_distritos = Vec::new();
-    let mut textos_faciles = BTreeMap::new();
+    let mut textos_faciles: BTreeMap<&str, Vec<String>> = BTreeMap::new();
     for distrito in &contenido.distritos {
         let f = &distrito.fuente;
         let publicado = perfil.trae_distrito(distrito);
@@ -140,14 +146,6 @@ pub fn generar(
             // En el Archivo Municipal, con la primera sala.
             let plan = distrito.plan.as_ref().filter(|_| parte.es_la_entrada());
             let mut codigos = plan.map(PlanLeido::codigos).unwrap_or_default();
-            let con_facil = |r: &&&RetoLeido| {
-                r.fuente.enunciado_facil.is_some() || r.fuente.explicacion_facil.is_some()
-            };
-            let faciles =
-                suyos.iter().filter(con_facil).count() + plan.map_or(0, PlanLeido::faciles);
-            if faciles > 0 {
-                *textos_faciles.entry(f.id.as_str()).or_default() += faciles;
-            }
             for &reto in &suyos {
                 let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
                     .map_err(|e| format!("{}: {e}", reto.ruta))?;
@@ -168,10 +166,7 @@ pub fn generar(
                     minijuegos: minijuegos(distrito, parte),
                 },
             };
-            let nombre = match parte.nombre() {
-                None => f.id.clone(),
-                Some(parte) => format!("{}-{parte}", f.id),
-            };
+            let nombre = parte.archivo(f);
             let json = a_json(&archivo)?;
             let archivo = ArchivoJson {
                 ruta: format!("distritos/{nombre}.{}.json", huella(&json.0)),
@@ -198,6 +193,30 @@ pub fn generar(
                 sala: parte.nombre().map(str::to_string),
             });
             de_distritos.push(archivo);
+        }
+        for sala in salas(f).into_iter().filter(|_| publicado) {
+            let suyo = |r: &&RetoLeido| {
+                perfil.trae_reto(r) && sala.is_none_or(|s| s == sala_de(distrito, &r.fuente.id))
+            };
+            let parte = Parte::Sala(sala);
+            let plan = distrito.plan.as_ref().filter(|_| parte.es_la_entrada());
+            let Some(faciles) = facil::compilar(distrito.retos.iter().filter(suyo), plan) else {
+                continue;
+            };
+            let (texto, brotli) = a_json(&faciles)?;
+            let nombre = format!("{}.facil", parte.archivo(f));
+            if brotli > MAXIMO_FACIL {
+                let mensaje = pesa_de_mas(&nombre, brotli, MAXIMO_FACIL);
+                problemas.error(&distrito.ruta, "", mensaje);
+            }
+            let ruta = format!("distritos/{nombre}.{}.json", huella(&texto));
+            let suyas = textos_faciles.entry(&f.id).or_default();
+            suyas.push(ruta.clone());
+            de_distritos.push(ArchivoJson {
+                ruta,
+                texto,
+                brotli,
+            });
         }
         if publicado {
             indice.cajas.extend(cajas(distrito));
@@ -334,8 +353,9 @@ fn comprobar(archivos: &[ArchivoJson]) -> Result<(), String> {
     let (indice, demas) = archivos.split_first().ok_or("no hay índice")?;
     let mut catalogo = Catalogo::desde_json(&indice.texto).map_err(|e| e.to_string())?;
     let coleccion = catalogo.indice().coleccion.clone();
-    // El del Cuaderno solo lo lee la interfaz.
-    let del_nucleo = demas.iter().filter(|a| !a.ruta.starts_with("cuaderno."));
+    // El del Cuaderno y los de «Lectura fácil» solo los lee la interfaz.
+    let solo_interfaz = |ruta: &str| ruta.starts_with("cuaderno.") || ruta.contains(".facil.");
+    let del_nucleo = demas.iter().filter(|a| !solo_interfaz(&a.ruta));
     for archivo in del_nucleo {
         let leido = if coleccion.as_ref() == Some(&archivo.ruta) {
             catalogo.cargar_coleccion(&archivo.texto)
@@ -380,6 +400,14 @@ impl Parte {
         match self {
             Parte::Sala(sala) => sala.map(Sala::nombre),
             Parte::Blindada => Some(LA_BLINDADA),
+        }
+    }
+
+    /// El nombre de su archivo, sin la huella.
+    fn archivo(self, f: &DistritoFuente) -> String {
+        match self.nombre() {
+            None => f.id.clone(),
+            Some(parte) => format!("{}-{parte}", f.id),
         }
     }
 

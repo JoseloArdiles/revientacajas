@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.1", "C05.2"]
 estado = "borrador"
 enunciado = "Mientras se ejecuta `main`, ¿quién tiene algo guardado en una taquilla de la consigna?"
+enunciado_facil = "La consigna es el montículo: la parte de la memoria con taquillas. Mientras se ejecuta `main`, ¿quién tiene algo guardado ahí?"
 codigo = '''
 fn main() {
     let sacos = 900000;
@@ -19,6 +20,15 @@ explicacion = """
 Las letras de un `String` van siempre a la consigna, que es el [[monticulo|montículo]]: en la bandeja solo queda la llave. No
 importa que sean dos letras ni que falte `mut`. Un número y un `char` ocupan siempre lo mismo y viven enteros en el mostrador,
 la [[pila]].
+"""
+explicacion_facil = """
+Un `String` guarda sus letras en la consigna, que es el [[monticulo|montículo]].
+En la bandeja de `main` solo queda la llave: lo que permite llegar a esas letras.
+Da igual que el texto tenga 2 letras.
+Da igual que la variable no lleve `mut`.
+
+Un número y un `char` ocupan siempre lo mismo.
+Por eso se guardan enteros en el mostrador, que es la [[pila]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de los tres tipos sirve para algo que puede crecer?" },

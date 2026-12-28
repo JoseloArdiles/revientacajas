@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C14.3", "C14.4"]
 estado = "borrador"
 enunciado = "`buscar` recibe dos pases y devuelve una lista de otros, que miran las líneas que ha encontrado. El Escribano no sabe de cuál de los dos salen. ¿Qué firma se lo dice?"
+enunciado_facil = "`buscar` recibe 2 pases. Devuelve una lista de pases a las líneas que ha encontrado. El Escribano no sabe de cuál de los 2 salen. ¿Qué firma se lo dice?"
 codigo = '''
 use std::{env, fs, io, process};
 
@@ -77,6 +78,14 @@ libro = "12.4"
 explicacion = """
 Las líneas son trozos de la radio, y no de la palabra. El [[lifetime|hilo]] `'a` va del texto que entra a los trozos que salen, y se anuncia entre `<` y `>`. Así el Escribano vigila lo que importa: que la radio
 siga ahí mientras alguien tenga una de sus líneas. La palabra se puede tirar en cuanto acaba la búsqueda.
+"""
+explicacion_facil = """
+Las líneas son trozos de la radio, no de la palabra.
+El [[lifetime|hilo]] `'a` ata el texto que entra con los trozos que salen. Se anuncia entre `<` y `>`.
+
+Así el Escribano (el compilador) vigila lo que importa.
+La radio tiene que seguir ahí mientras alguien use una de sus líneas.
+La palabra se puede ir en cuanto acabe la búsqueda.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De dónde se recorta cada línea que sale en la lista?" },

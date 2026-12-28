@@ -27,6 +27,20 @@ hecho. Con un [[struct]] tuyo, no: Rust no sabe si quieres el apodo, el botín o
 por ti es una versión para el taller: con `#[derive(Debug)]` encima del `struct` y `{gato:?}` en el `println!`, sale
 `Ladron { apodo: "El Gato", botin: 300 }`. La forma bonita, la de `{}`, la escribirás tú más adelante.
 """
+explicacion_facil = """
+`{}` escribe un valor para el público.
+Rust ya sabe hacerlo con los números y los textos.
+Con un [[struct]] tuyo no sabe: ¿pone el apodo, el botín o los 2?
+Es el artículo E0277.
+
+Rust sí puede preparar una versión para quien programa:
+
+1. Pon `#[derive(Debug)]` encima del `struct`.
+2. Escribe `{gato:?}` en el `println!`.
+
+Sale `Ladron { apodo: "El Gato", botin: 300 }`.
+La forma para el público, la de `{}`, la escribirás tú más adelante.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si te dieran una ficha con dos renglones y te dijeran «escríbela», ¿sabrías qué poner? ¿Lo sabe Rust?" },
     { herramienta = "rayos_x", texto = "Lee otra vez el hueco de la línea 11: ahí entra la ficha entera, y no uno de sus campos.", lineas = [1, 11] },

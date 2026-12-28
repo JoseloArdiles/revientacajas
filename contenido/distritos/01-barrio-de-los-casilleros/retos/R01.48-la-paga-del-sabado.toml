@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.7", "C01.4", "C01.6"]
 estado = "borrador"
 enunciado = "Los sábados se cobra un extra, que se calcula aparte. Tiene que imprimir `Total: 10`. ¿Qué cambio lo consigue?"
+enunciado_facil = "Los sábados se cobra un extra. Ese extra se calcula en un bloque aparte. El programa tiene que imprimir `Total: 10`. ¿Qué cambio lo consigue?"
 codigo = '''
 fn main() {
     @@crear:let paga = 8@@;
@@ -21,6 +22,19 @@ explicacion = """
 Lo que nace dentro de un bloque se va con su `}`: `total` ya no existe al llegar al cartel, artículo E0425. Para que la
 cuenta dure, tiene que guardarse en un casillero **de fuera**. `paga` está fuera, y con `mut` se deja cambiar: `paga +=
 extra;` lo deja en 10. Con un `let` en esa línea nacería otra `paga`, que tampoco saldría del bloque.
+"""
+explicacion_facil = """
+Lo que se crea dentro de un bloque desaparece con su `}`.
+La línea 7 lee `total`, que ya no existe.
+Es el artículo E0425.
+
+El resultado tiene que guardarse en una variable **de fuera** del bloque.
+`paga` está fuera.
+Con `mut`, puede cambiar.
+La línea `paga += extra;` suma 8 + 2 y deja `paga` en 10.
+
+Con `let` en esa línea se crea otra `paga` dentro del bloque.
+Esa también desaparece con la `}`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué casillero sigue existiendo cuando se cierra el bloque? ¿Y qué hace falta para poder cambiarlo?" },

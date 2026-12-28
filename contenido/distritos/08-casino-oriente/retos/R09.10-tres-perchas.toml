@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C09.3"]
 estado = "borrador"
 enunciado = "En el guardarropa cada prenda va a su percha, pero falta una rampa. ¿Qué se pone en el hueco?"
+enunciado_facil = "En el guardarropa, cada prenda va a su percha. A un brazo del `match` le falta el patrón. ¿Qué pones en el hueco?"
 codigo = '''
 enum Prenda {
     Abrigo,
@@ -32,6 +33,14 @@ explicacion = """
 Un [[match]] necesita una rampa por posición: la prenda prueba las bocas de arriba abajo y entra por la que encaja. En la boca va un
 [[patron|patrón]], y el de una [[variante]] se escribe con su tipo delante: `Prenda::Sombrero`. Lo que hay detrás de `=>` es lo que
 entrega esa rampa. Si falta una, el Escribano no abre la mesa: artículo E0004.
+"""
+explicacion_facil = """
+Un [[match]] necesita un brazo para cada variante.
+A la izquierda de `=>` va un [[patron|patrón]]. Dice qué prenda admite el brazo.
+A la derecha va lo que entrega.
+
+El patrón de una [[variante]] lleva su tipo delante: `Prenda::Sombrero`.
+Si falta un brazo, el programa no compila. Es el artículo E0004.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene el [[enum]]? ¿Y cuántas tienen ya su [[brazo]]?" },

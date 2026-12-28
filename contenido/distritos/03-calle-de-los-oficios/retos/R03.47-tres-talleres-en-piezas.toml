@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.3", "C03.5", "C03.2"]
 estado = "borrador"
 enunciado = "El plan se ha desmontado. `main` y parte de los talleres ya están en su sitio: coloca las demás líneas. Sobran dos:"
+enunciado_facil = "El plan se ha desmontado. `main` y parte de los talleres (las funciones) ya están en su sitio. Coloca las demás líneas. Sobran 2:"
 codigo = '''
 fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
     botin / ladrones
@@ -31,6 +32,15 @@ libro = "3.3"
 explicacion = """
 Cada función lleva su [[firma]], su cuenta y su `}`. `/` reparte y `%` dice lo que sobra. Las dos líneas que no valen se
 parecen mucho a las buenas: a una, el `;` le tira el resultado; la otra no dice de qué tipo es lo que entra.
+"""
+explicacion_facil = """
+Cada función lleva su [[firma]], su cuenta y su `}`.
+`/` reparte el botín y `%` dice lo que sobra.
+
+Las 2 líneas que no valen se parecen mucho a las buenas:
+
+- `botin % ladrones;` lleva `;`, y el resultado se tira.
+- `fn bonus(intentos) -> u32 {` no dice el tipo de `intentos`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El nombre de cada función dice qué cuenta hace. ¿Cuál reparte? ¿Cuál se queda con lo que sobra?" },

@@ -20,6 +20,16 @@ explicacion = """
 pararía igual, y esa nota saldría en el parte, delante del motivo: es para quien programa. Los dos valen en pruebas y borradores. Con lo que
 escribe otra persona, `match`.
 """
+explicacion_facil = """
+`"12a4"` lleva una letra, y `parse` contesta con un `Err`.
+[[unwrap|`unwrap`]] lo abre sin mirar. Llega la inspectora: es un pánico, y el programa se para.
+
+Con `expect("El código debe tener solo dígitos")` se pararía igual.
+Esa nota saldría en el mensaje del pánico, delante del motivo. Es para quien programa.
+
+Los 2 valen en pruebas y borradores.
+Con lo que escribe otra persona, usa `match`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`\"12a4\"` es un número válido? ¿Qué hace `unwrap` cuando el telegrama trae un `Err`?" },
     { herramienta = "rayos_x", texto = "La lámina se para con el telegrama sin abrir. ¿Qué crees que trae dentro?", lineas = [2, 3], paso_guion = 3 },

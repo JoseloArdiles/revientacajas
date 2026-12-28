@@ -25,6 +25,13 @@ explicacion = """
 Dos [[hashmap|`HashMap`]] son iguales si tienen las mismas claves con los mismos valores. El orden no cuenta, porque no lo tienen: da igual que hoy
 el café se guardara antes. En un [[vec|`Vec`]] cada cosa tiene su hueco, y se compara hueco con hueco: el 3 con el 5 ya no coincide.
 """
+explicacion_facil = """
+Un [[hashmap|`HashMap`]] es igual a otro si tiene las mismas claves con los mismos valores.
+El orden no cuenta, porque no lo tienen. Sale `true`.
+
+En un [[vec|`Vec`]], cada cosa tiene su hueco. Rust compara hueco con hueco.
+En el hueco 0, uno tiene un 3 y el otro un 5. Sale `false`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de los dos recuerda en qué orden se han guardado las cosas: el guardarropa o el estante?" },
     { herramienta = "rayos_x", texto = "Busca cada clave de `ayer` en `hoy`. ¿Está? ¿Y con el mismo número?", lineas = [5, 6, 8, 9] },

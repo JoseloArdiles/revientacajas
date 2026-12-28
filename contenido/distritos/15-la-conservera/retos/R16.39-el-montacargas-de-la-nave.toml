@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.5"]
 estado = "borrador"
 enunciado = "El montacargas baja desde la azotea, la planta 2, hasta el sótano, que es la 0. La primera línea que salga tiene que ser `2: azotea`. ¿Qué va en el hueco?"
+enunciado_facil = "El montacargas baja desde la azotea, la planta 2, hasta el sótano, que es la 0. La primera línea tiene que ser `2: azotea`. ¿Qué va en el hueco?"
 codigo = '''
 fn main() {
     let plantas = ["sótano", "nave", "azotea"];
@@ -18,6 +19,12 @@ libro = "13.2"
 explicacion = """
 Con `enumerate` delante, cada planta recibe su número y después se les da la vuelta, ya numeradas. Con `rev` delante, la primera que llega a `enumerate` es la azotea, y le
 toca el 0. Las mismas dos estaciones, en otro orden, dan otra cosa.
+"""
+explicacion_facil = """
+Son las mismas 2 estaciones, pero el orden importa:
+
+- Con `enumerate` delante, cada planta recibe su número. Después `rev` da la vuelta. La azotea lleva el 2.
+- Con `rev` delante, la azotea llega la primera a `enumerate`. Lleva el 0.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos trabajos: poner número y dar la vuelta. ¿Cuál va antes para que la azotea sea la 2?" },

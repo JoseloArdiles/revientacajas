@@ -24,6 +24,14 @@ explicacion = """
 `loop` repite sin fin, y `break` sale del [[bucle]] en el acto. No acaba el programa: sigue por la línea que hay detrás de la
 llave del `loop`. En la segunda [[vuelta]], `vueltas` vale 2, se frena y se imprime el final.
 """
+explicacion_facil = """
+`loop` repite sin fin.
+`break` sale del [[bucle]] en el acto.
+En la segunda [[vuelta]], `vueltas` vale 2 y llega el `break`.
+
+`break` no acaba el programa.
+El programa sigue detrás de la llave del `loop` e imprime «Fin del trayecto».
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De dónde sale el tranvía cuando alguien frena? ¿Por dónde sigue?" },
     { herramienta = "rayos_x", texto = "Apunta cuánto vale `vueltas` cada vez que se llega a la pregunta. Después, busca la llave que cierra el `loop`.", lineas = [3, 6, 9] },

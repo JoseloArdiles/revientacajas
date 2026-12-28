@@ -32,6 +32,14 @@ explicacion = """
 Dentro de un método, [[self|`self`]] es el valor que va delante del punto: primero, un vigilante dormido, y después, uno despierto. `match self`
 mira en qué posición está. `Self`, con mayúscula, es el tipo, y sirve para nombrar las posiciones: un tipo no está ni dormido ni despierto.
 """
+explicacion_facil = """
+Dentro de un método, [[self|`self`]] es el valor que va delante del punto.
+Primero es un vigilante dormido. Después es uno despierto.
+`match self` mira cómo está ese vigilante.
+
+`Self`, con mayúscula, es el tipo. Sirve para nombrar las variantes: `Self::Dormido`.
+Un tipo no está dormido ni despierto. Por eso no se puede mirar con `match`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En `turno.hablar()`, ¿cómo se llama, dentro del método, lo que va delante del punto?" },
     { herramienta = "rayos_x", texto = "Un método solo ve lo que recibe. ¿Qué ha recibido este?", lineas = [7] },

@@ -38,6 +38,15 @@ explicacion = """
 Con `impl Taller for Bisutero {}` se pide la insignia, y todo lo demás [[metodo-por-defecto|viene hecho]]. `Herrero` solo escribe `abre`, pero su cartel
 también cambia: el `cartel` del `trait` llama a `self.abre()`, y `self` es quien va delante del punto.
 """
+explicacion_facil = """
+`Bisutero` tiene un `impl` vacío.
+Usa los 2 métodos que [[metodo-por-defecto|vienen hechos]] en el trait.
+
+`Herrero` solo escribe `abre`, pero su cartel también cambia.
+El `cartel` del trait llama a `self.abre()`.
+`self` es quien va delante del punto.
+En `Herrero.cartel()` es el herrero, que abre a las 6.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué método es obligatorio demostrar aquí? ¿Y quién es `self` en `Herrero.cartel()`?" },
     { herramienta = "rayos_x", texto = "`cartel` está escrito una sola vez. Mira a quién le pregunta la hora.", lineas = [7, 17] },

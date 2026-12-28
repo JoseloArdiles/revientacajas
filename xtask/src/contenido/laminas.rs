@@ -121,6 +121,7 @@ pub(super) fn textos_del_guion(guion: &Guion) -> Vec<(String, &str)> {
 fn validar_guion(leido: &LaminaLeida<Guion>, problemas: &mut Problemas) {
     let ruta = leido.ruta.as_str();
     for (campo, texto) in textos_del_guion(&leido.lamina) {
+        textos::avisar_de_las_largas(texto, ruta, &campo, problemas);
         // Lo de entre comillas de código sí se pinta bien: `a * b` vale.
         if texto.split('`').step_by(2).any(|t| t.contains('*')) {
             let mensaje = "las láminas no tienen negritas ni cursivas: `*` saldría tal cual";

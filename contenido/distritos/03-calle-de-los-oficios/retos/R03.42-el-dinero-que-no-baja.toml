@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.7", "C01.3"]
 estado = "borrador"
 enunciado = "Este programa compila, pero imprime `Quedan 100`, como si no se hubiera gastado nada. Cambia lo necesario en `main` para que imprima `Quedan 60`:"
+enunciado_facil = "Este programa compila, pero imprime `Quedan 100`. Parece que nadie ha gastado nada. Cambia lo necesario en `main` para que imprima `Quedan 60`:"
 codigo = '''
 fn gastar(dinero: u32) -> u32 {
     dinero - 40
@@ -22,6 +23,16 @@ explicacion = """
 La función recibe una copia del 100 y devuelve 60, pero no toca el `dinero` de `main`. Ese 60 hay que guardarlo. Hay dos
 formas: `dinero = gastar(dinero);`, con la variable creada con `mut`, o `let dinero = gastar(dinero);`, que crea otra con el
 mismo nombre.
+"""
+explicacion_facil = """
+La función recibe una copia del 100 y devuelve 60.
+El `dinero` de `main` no cambia.
+Hay que guardar el 60.
+
+Hay 2 maneras de guardarlo:
+
+- `dinero = gastar(dinero);` si la variable se crea con `mut`.
+- `let dinero = gastar(dinero);`, que crea otra variable con el mismo nombre.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La función devuelve un 60. ¿Quién lo recoge?" },

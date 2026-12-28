@@ -29,6 +29,14 @@ Cada [[modulo|módulo]] es un departamento con sus propios despachos. Los dos ti
 `padron::turno` son funciones distintas. El orden de los `mod` da igual, porque no se ejecutan: solo dicen dónde está cada cosa.
 Aquí manda la línea de `main`, que pregunta primero en Multas.
 """
+explicacion_facil = """
+Cada [[modulo|módulo]] es como un departamento, con sus propias funciones.
+Los 2 tienen una función `turno`, pero son distintas: `multas::turno` y `padron::turno`.
+
+Los `mod` no se ejecutan. Solo dicen dónde está cada cosa. Por eso su orden da igual.
+
+El orden lo decide la línea de `main`: pregunta primero en Multas.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos funciones que se llaman igual. ¿Qué lleva delante cada una cuando se la llama?" },
     { herramienta = "rayos_x", texto = "Aquí se pregunta en los dos departamentos. ¿En cuál primero?", lineas = [14] },

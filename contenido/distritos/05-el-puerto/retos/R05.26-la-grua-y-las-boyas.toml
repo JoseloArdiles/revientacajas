@@ -21,6 +21,17 @@ Compila. En la línea 3, `grua` entrega la llave de las redes y se queda con el 
 boyas: puede, porque lleva `mut`. Desde entonces hay dos taquillas, y cada una tiene un dueño. Lo que no se puede es leer `grua`
 mientras el gancho está vacío: entre la línea 3 y la 4, un `println!` con `grua` daría el artículo E0382.
 """
+explicacion_facil = """
+El programa compila.
+
+- En la línea 3, `grua` entrega a `barco` la llave de las redes.
+- En la línea 4, `grua` recibe otra llave: la de las boyas. Puede, porque lleva `mut`.
+
+Ahora hay 2 taquillas, y cada una tiene su dueño.
+
+Entre las líneas 3 y 4, `grua` no tiene llave.
+Un `println!` con `grua` en ese punto daría el artículo E0382.
+"""
 guion = "G05-la-grua-y-las-boyas"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas taquillas se encargan en este programa? Al llegar a los `println!`, ¿quién tiene la llave de cada una?" },

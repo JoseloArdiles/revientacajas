@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.3", "C05.6"]
 estado = "borrador"
 enunciado = "¿Qué pasa si en la línea 2 se escribe `String::from(\"noche\")`, y no se toca nada más?"
+enunciado_facil = "En la línea 2 escribes `String::from(\"noche\")`, y no tocas nada más. ¿Qué pasa?"
 codigo = '''
 fn main() {
     let turno = "noche";
@@ -19,6 +20,14 @@ libro = "13.1"
 explicacion = """
 El `=` de la línea 4 mira si la navaja se puede copiar, y eso depende de lo que lleva dentro. Con un `&str`, sí: queda una para cada nombre. Con un `String` se entrega
 entera a `relevo`, y usar `avisar` en la línea 5 es el artículo E0382. Con `avisar.clone()` habría dos, cada una con su propio texto.
+"""
+explicacion_facil = """
+La línea 4 copia la closure o la entrega. Depende de lo que lleva dentro:
+
+- Un `&str` se copia. Queda una closure para cada nombre.
+- Un `String` se entrega. Es de `relevo`, y `avisar` ya no sirve en la línea 5: artículo E0382.
+
+Con `avisar.clone()` habría 2, cada una con su propio texto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En la línea 4 hay un `=`. ¿Qué hace un `=` con un número? ¿Y con un `String`?" },

@@ -20,6 +20,14 @@ explicacion = """
 La [[condicion|condición]] de un `if` tiene que ser un `bool`, y `alarmas` es un `u32`: artículo E0308. En otros lenguajes, un
 número distinto de 0 vale como un sí. Rust pide la pregunta entera: `if alarmas > 0`.
 """
+explicacion_facil = """
+La [[condicion|condición]] de un `if` tiene que ser un `bool`: `true` o `false`.
+`alarmas` es un `u32`, un número.
+Es el artículo E0308.
+
+En otros lenguajes, un número distinto de 0 vale como un sí.
+En Rust se escribe la pregunta entera: `if alarmas > 0`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos valores entiende una aguja? ¿Cuál de los dos es `alarmas`?" },
     { herramienta = "rayos_x", texto = "Mira qué tipo lleva `alarmas` en la línea 2 y dónde se usa en la 3.", lineas = [2, 3] },

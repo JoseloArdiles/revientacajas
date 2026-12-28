@@ -36,6 +36,16 @@ El método contesta según la posición de cada sala. La llena entrega `Some(0)`
 no hay ningún número. A `if let Some(sillas)` le da igual cuánto sea; solo mira si hay algo. Por eso el 0 se imprime, y de la sala cerrada no
 se dice nada.
 """
+explicacion_facil = """
+`libres` contesta según cómo está cada sala:
+
+- La sala con 6 personas entrega `Some(0)`. Hay un número dentro, y es un 0.
+- La sala cerrada entrega `None`. No hay número.
+- La sala con 2 personas entrega `Some(4)`.
+
+`if let Some(sillas)` solo mira si hay algo dentro. Le da igual qué número sea.
+Por eso el 0 se imprime, y la sala cerrada no imprime nada.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una sala llena y una sala cerrada, ¿entregan lo mismo?" },
     { herramienta = "rayos_x", texto = "Apunta lo que entrega `libres` con cada sala del array, entero. Después, pásalo por el `if let`.", lineas = [9, 10, 16, 18] },

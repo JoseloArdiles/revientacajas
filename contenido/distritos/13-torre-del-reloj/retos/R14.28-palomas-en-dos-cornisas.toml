@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C14.3", "C06.3"]
 estado = "borrador"
 enunciado = "En la cornisa norte hay 12 palomas, y en la sur, 8. ¿Qué línea se puede poner en el sitio del comentario?"
+enunciado_facil = "En la cornisa norte hay 12 palomas. En la sur hay 8. ¿Qué línea puedes poner en el sitio del comentario?"
 codigo = '''
 fn mayor<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
     if a > b { a } else { b }
@@ -27,6 +28,14 @@ libro = "10.3"
 explicacion = """
 El [[anotacion-de-lifetime|hilo]] ata `grupo` a los dos números, salga el que salga. Hasta la línea 10, donde se lee por última vez, los dos están prestados: se miran, y no se
 cambian. Poner ahí `sur += 5;` es el artículo E0506. Desde la línea 11 ya no los mira nadie, y se cambian los dos sin problema.
+"""
+explicacion_facil = """
+El [[anotacion-de-lifetime|hilo `'a`]] ata `grupo` a los 2 números, salga el que salga.
+`grupo` se lee por última vez en la línea 10. Hasta ahí, los 2 están prestados.
+Puedes mirarlos, pero no cambiarlos.
+Por ejemplo, `sur += 5;` es el artículo E0506.
+
+Desde la línea 11 ya no los mira nadie, y los 2 se pueden cambiar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quiénes están prestados en ese momento? ¿Qué se puede hacer con algo prestado?" },

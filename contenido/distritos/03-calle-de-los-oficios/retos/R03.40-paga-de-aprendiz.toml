@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.6", "C03.5"]
 estado = "borrador"
 enunciado = "Quien aprende el oficio cobra 5 aunque no haya trabajado ninguna hora. ¿Compila este programa?"
+enunciado_facil = "Quien aprende el oficio cobra 5 aunque trabaje 0 horas. ¿Compila este programa?"
 codigo = '''
 fn paga(horas: u32) -> u32 {
     if horas == 0 {
@@ -22,6 +23,13 @@ libro = "3.3"
 explicacion = """
 El 5 es la última línea del `if`, no la de la función. Ahí no lo recoge nadie, y Rust no lo deja pasar. Para entregarlo y
 acabar hace falta decirlo: `return 5;`. Solo lo último de la función entera sale sin `return`.
+"""
+explicacion_facil = """
+El 5 es la última línea del `if`, no la de la función.
+Ahí nadie recoge ese valor, y Rust no lo acepta.
+
+Para entregar el 5 y acabar hay que escribir `return 5;`.
+Solo la última línea de la función entrega su valor sin `return`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función entrega sin `return` lo de su última línea. ¿Es ese el sitio en el que está el 5?" },

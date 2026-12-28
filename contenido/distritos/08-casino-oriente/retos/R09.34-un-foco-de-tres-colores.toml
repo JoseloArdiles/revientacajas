@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.5", "C04.6"]
 estado = "borrador"
 enunciado = "El foco cambia de color según dónde se para la bola. En una rampa, `7 | 17` admite el 7 o el 17. ¿Con qué números se pone azul?"
+enunciado_facil = "El foco cambia de color según dónde se para la bola. En un brazo, `7 | 17` admite el 7 o el 17. ¿Con qué números se pone azul?"
 codigo = '''
 fn foco(bola: u32) {
     match bola {
@@ -25,6 +26,15 @@ libro = "19.3"
 explicacion = """
 El 1 y el 18 no encajan en `7 | 17` y caen por la segunda rampa: con `..=` entran los dos extremos. El 7 también cabría ahí, pero ya ha caído
 por la primera. Con las dos cambiadas de sitio, el foco no se pondría dorado nunca.
+"""
+explicacion_facil = """
+Cada número entra por el primer brazo que encaja:
+
+- El 1 y el 18 no encajan en `7 | 17`. Entran por `1..=18`, que incluye los 2 extremos.
+- El 7 también cabe en `1..=18`, pero ya ha entrado por el primer brazo.
+- El 0 no cabe en los de arriba. Entra por `_`.
+
+Si cambias de sitio los 2 primeros, el foco no se pone dorado nunca.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cabe el número en la rampa del azul? ¿Y llega hasta ella, o cae antes por otra?" },

@@ -17,6 +17,15 @@ explicacion = """
 Un `char` es una ficha suelta: un solo [[caracter|carácter]], entre comillas simples. Con comillas dobles sería
 un texto, un tramo de cinta, aunque tuviera una sola letra.
 """
+explicacion_facil = """
+Un `char` guarda un solo [[caracter|carácter]].
+Va entre comillas simples: `'G'`.
+
+`"G"` lleva comillas dobles.
+Es un texto, aunque tenga una sola letra.
+`'Gata'` tiene 4 letras.
+En un `char` solo cabe una.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Un `char` es una ficha suelta o un tramo de cinta? ¿Qué comillas lleva?" },
     { herramienta = "rayos_x", texto = "Las tres fichas se distinguen en dos cosas: las comillas y cuántas letras hay entre ellas.", lineas = [2] },

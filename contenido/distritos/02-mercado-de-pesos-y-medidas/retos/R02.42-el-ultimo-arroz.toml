@@ -20,6 +20,17 @@ Nadie ha escrito el tipo de `piden`, pero se le resta a un `u8`, así que el Esc
 `quedan`, también. Como conoce los dos números, hace la cuenta sin ejecutar nada: 30 menos 40 baja de cero, y en un `u8` no
 cabe. Es la norma `arithmetic_overflow`. Con `let hay: i32 = 30;` compilaría, y quedarían -10.
 """
+explicacion_facil = """
+Nadie ha escrito el tipo de `piden`, pero se resta de un `u8`.
+El Escribano (el compilador) [[deducir|deduce]] que `piden` también es un `u8`.
+`quedan` también lo es.
+
+El Escribano conoce los 2 números y hace la cuenta: 30 - 40 son -10.
+Un `u8` no baja de 0.
+Es la norma `arithmetic_overflow`.
+
+Con `let hay: i32 = 30;` compila, y quedan -10.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`piden` no lleva tipo. ¿De qué tipo tiene que ser para poder restárselo a `hay`?" },
     { herramienta = "rayos_x", texto = "Con los tipos claros, haz la resta de la línea 4. ¿Puede guardar `quedan` ese resultado?", lineas = [2, 3, 4] },

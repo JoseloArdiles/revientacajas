@@ -8,10 +8,20 @@ conceptos = ["C03.3", "C03.5", "C02.4"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe las tres funciones: lo que se lleva cada ladrón, lo que sobra al repartir y el bonus, que son 10 monedas por cada intento sin gastar. Pon cada cuenta en el sitio de su `todo!()`:"
+enunciado_facil = "Escribe las 3 funciones: lo que se lleva cada ladrón, lo que sobra al repartir y el bonus. El bonus son 10 monedas por cada intento sin gastar. Pon cada cuenta en el sitio de su `todo!()`:"
 libro = "3.3"
 explicacion = """
 `/` da la parte de cada uno y `%`, lo que sobra: entre los dos no se pierde ni una moneda. El bonus es una multiplicación, y
 con 0 intentos da 0 sin hacer nada especial. En las tres, el resultado es la última línea, sin `;`.
+"""
+explicacion_facil = """
+`/` da la parte de cada uno y `%` da lo que sobra.
+Entre los 2 no se pierde ninguna moneda.
+
+El bonus es una multiplicación: `intentos * 10`.
+Con 0 intentos da 0, sin hacer nada especial.
+
+En las 3 funciones, el resultado es la última línea, sin `;`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las tres firmas prometen un `u32`. ¿Qué tiene que quedar en la última línea de cada función?" },

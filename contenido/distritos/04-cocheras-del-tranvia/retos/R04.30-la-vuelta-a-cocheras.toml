@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.6"]
 estado = "borrador"
 enunciado = "El último tranvía vuelve parando en la 5, la 4, la 3, la 2 y la 1, y después entra en cocheras. Escribe lo que recorre el `for`:"
+enunciado_facil = "El último tranvía vuelve. Para en la 5, la 4, la 3, la 2 y la 1. Después entra en cocheras. Escribe lo que recorre el `for`:"
 codigo = '''
 fn main() {
     for parada in @@vuelta@@ {
@@ -19,6 +20,14 @@ explicacion = """
 Un [[rango]] solo cuenta hacia arriba. Se escribe la ida, `1..=5`, con su `=` para que entre la 5, y se le da la vuelta con
 `.rev()`. Los paréntesis hacen falta: sin ellos, el `.rev()` se lo queda el 5, y a un número suelto no se le puede dar la
 vuelta.
+"""
+explicacion_facil = """
+Un [[rango]] solo cuenta hacia arriba.
+Se escribe `1..=5`, con su `=` para que entre el 5.
+Después se le da la vuelta: `(1..=5).rev()`.
+
+Los paréntesis hacen falta.
+Sin ellos, `.rev()` se aplica solo al 5, y eso no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Los rangos no saben bajar. ¿Cómo sería la ida? ¿Y qué se le hace para que vaya al revés?" },

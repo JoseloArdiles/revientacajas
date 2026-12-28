@@ -7,6 +7,7 @@ conceptos = ["C02.6", "C02.9"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "En la placa de un carro del mercado hay un `'7'`, y alguien lo convierte en número con `as`. ¿Qué pasa?"
+enunciado_facil = "La placa de un carro del mercado lleva un `'7'`. Alguien lo convierte en número con `as`. ¿Qué pasa?"
 codigo = '''
 fn main() {
     let cifra = '7';
@@ -19,6 +20,19 @@ explicacion = """
 `'7'` no es un siete: es el [[caracter|carácter]] que se dibuja como un siete. Cada carácter lleva por dentro un código, y eso
 es lo que saca `as u8`. El de `'0'` es 48 y los de las cifras van seguidos, así que el de `'7'` es 55. `cifra` no cambia, y se
 sigue imprimiendo 7. Para hacer cuentas con un 7, escríbelo sin comillas.
+"""
+explicacion_facil = """
+`'7'` no es el número 7.
+Es el [[caracter|carácter]] que se dibuja como un 7.
+Cada carácter tiene un código: un número que lo identifica.
+`as u8` da ese código.
+
+El código de `'0'` es 48.
+Los códigos de las cifras van seguidos.
+Por eso el código de `'7'` es 55.
+
+`cifra` no cambia: se imprime 7.
+Para hacer cuentas con un 7, escríbelo sin comillas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué número esperarías de `'G' as u8`? Con una cifra entre comillas pasa lo mismo que con una letra." },

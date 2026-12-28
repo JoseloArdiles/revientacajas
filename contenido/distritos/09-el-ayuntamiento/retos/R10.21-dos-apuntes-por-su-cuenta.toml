@@ -36,6 +36,14 @@ explicacion = """
 además dice cuántos van. Con el sobre abierto compilaría, pero cualquiera podría cambiar la cuenta sin decir nada. Para evitarlo está la
 [[encapsulacion|encapsulación]].
 """
+explicacion_facil = """
+El campo `apuntes` no lleva `pub`. Desde `main` no puedes usarlo. Es el artículo E0616.
+Para eso está el método `apuntar`. Suma y además dice cuántos van.
+
+Con `pub` en el campo compilaría.
+Pero cualquiera podría cambiar la cuenta sin decir nada.
+Para evitarlo está la [[encapsulacion|encapsulación]]: cierras el dato y lo cambias con un método.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién puede cambiar un campo que no lleva `pub`? ¿Y cómo se le pide?" },
     { herramienta = "rayos_x", texto = "Aquí se hacen dos cosas con el campo. ¿Cuáles tienen que pasar con los 2 apuntes nuevos?", lineas = [12, 13] },

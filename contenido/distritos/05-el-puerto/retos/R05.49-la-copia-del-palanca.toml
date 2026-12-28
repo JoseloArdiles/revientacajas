@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C05.9", "C05.7", "C05.5"]
 estado = "borrador"
 enunciado = "El Palanca se copió el plan. En el suyo, `revisar` se queda con la llave y solo devuelve el peso. De estos cuatro arreglos, dos funcionan. ¿Con cuál te quedas?"
+enunciado_facil = "El Palanca se copió el plan. En el suyo, `revisar` se queda con la llave y solo devuelve el peso. Hay 4 arreglos, y 2 funcionan. ¿Con cuál te quedas?"
 codigo = '''
 fn revisar(bulto: String) -> @@devuelve:usize@@ {
     let peso = bulto.len();
@@ -31,6 +32,20 @@ explicacion = """
 La línea 13 entrega la llave a `revisar`, y la 14 quiere volver a entregarla: artículo E0382. Hay dos salidas. Que la función
 devuelva la llave junto con el peso, en una [[tupla]]; o encargar antes una gemela con `.clone()`. Las dos imprimen lo mismo, pero la
 gemela copia el texto entero solo para medirlo. En la próxima parada hay otra: dejar mirar sin entregar la llave.
+"""
+explicacion_facil = """
+La línea 13 entrega la llave a `revisar`.
+La línea 14 quiere entregarla otra vez. Es el artículo E0382.
+
+Hay 2 soluciones:
+
+- La función devuelve la llave junto con el peso, en una [[tupla]].
+- `main` encarga antes una taquilla gemela con `.clone()`.
+
+Las 2 imprimen lo mismo.
+Pero la gemela copia el texto entero solo para medirlo.
+
+En la próxima parada verás otra: dejar mirar sin entregar la llave.
 """
 guion = "G05-la-copia-del-palanca"
 pistas = [

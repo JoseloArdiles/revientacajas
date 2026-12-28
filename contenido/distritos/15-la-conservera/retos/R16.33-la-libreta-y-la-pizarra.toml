@@ -23,6 +23,14 @@ explicacion = """
 Con [[move|`move`]], la navaja se lleva `latas`. Un número es [[copy|`Copy`]]: se lleva una copia, y la de fuera se queda como estaba. La copia se queda en su bolsillo de una
 llamada a otra: 11, y después 12. En la pizarra sigue el 10. Sin `move` habría una sola cuenta, y saldría 12.
 """
+explicacion_facil = """
+Con [[move|`move`]], la closure se lleva `latas`.
+Un número es [[copy|`Copy`]]: se lleva una copia. La de fuera se queda como estaba.
+
+La closure guarda su copia de una llamada a otra: 11 y después 12.
+En la pizarra sigue el 10.
+Sin `move` habría una sola cuenta, y la pizarra diría 12.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas cuentas hay: una o dos? ¿Quién cambia cada una?" },
     { herramienta = "rayos_x", texto = "`move` está en la línea 3. ¿Qué se lleva de un número: el número o una copia?", lineas = [2, 3, 9] },

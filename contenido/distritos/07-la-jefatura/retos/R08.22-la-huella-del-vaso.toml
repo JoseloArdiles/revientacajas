@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.4", "C02.7"]
 estado = "borrador"
 enunciado = "Alguien ha dejado una huella en un vaso. Su ficha guarda dos números, sin rótulos. ¿Qué imprime este programa?"
+enunciado_facil = "Alguien ha dejado una huella en un vaso. Su ficha guarda 2 números sin nombre. ¿Qué imprime este programa?"
 codigo = '''
 struct Huella(u32, u32);
 
@@ -20,6 +21,17 @@ explicacion = """
 Los campos sin nombre se piden por su posición, como en una [[tupla]]: `huella.0` es el 9 y `huella.1`, el 4. Pero la línea 1 no
 dice cuál es el dedo y cuál el vaso, y se pueden confundir. Por eso, con dos datos parecidos suele convenir un
 [[struct]] con rótulos.
+"""
+explicacion_facil = """
+Los campos sin nombre se piden por su posición, como en una [[tupla]].
+La primera posición es el 0.
+
+- `huella.0` es el 9.
+- `huella.1` es el 4.
+
+La línea 1 no dice cuál es el dedo y cuál es el vaso.
+Por eso puedes confundirlos.
+Con 2 datos parecidos, suele ser mejor un [[struct]] con nombres.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Estos campos no tienen nombre. ¿Qué dice el número que va detrás del punto?" },

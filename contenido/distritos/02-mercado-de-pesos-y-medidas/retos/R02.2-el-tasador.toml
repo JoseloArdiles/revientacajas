@@ -6,11 +6,23 @@ nivel = "N2"
 conceptos = ["C02.1", "C02.4"]
 estado = "borrador"
 enunciado = "El tasador apunta tres datos. Elige para cada uno un tipo en el que quepan todos sus valores, no solo el de hoy:"
+enunciado_facil = "El tasador apunta 3 datos. Elige un tipo para cada uno. En ese tipo tienen que caber todos sus valores, no solo el de hoy:"
 libro = "3.2"
 explicacion = """
 Cada dato pide su tipo. El saldo puede bajar de cero, así que necesita signo y sitio: `i32`. Los gramos nunca son
 negativos, y 900 no caben en 8 bits: `u32`. El precio lleva punto: `f64`. Los números sin punto y con punto no se cambian
 solos: en un `u32` no entra un 12.5, ni en un `f64`, un 240 sin punto.
+"""
+explicacion_facil = """
+Cada dato necesita un tipo distinto:
+
+- El saldo puede bajar de 0. Necesita signo y sitio para 1200: `i32`.
+- Los gramos nunca bajan de 0. Llegan a 900, y en 8 bits no caben: `u32`.
+- El precio lleva punto: `f64`.
+
+Rust no cambia solo un número sin punto por uno con punto.
+En un `u32` no cabe 12.5.
+En un `f64` no vale 240: hay que escribir 240.0.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada dato, tres preguntas: ¿puede bajar de cero? ¿Lleva punto? ¿Puede pasar de 255?" },

@@ -34,6 +34,19 @@ La condición del `while` no solo pregunta: llama a un [[metodo|método]] con `&
 contesta `true`, y se apunta una copia. La tercera llamada deja 0 y contesta `false`: no hay vuelta, pero el uso ya se ha gastado. Tres
 usos y solo dos copias. En una condición conviene llamar a métodos con `&self`, que miran y no tocan nada.
 """
+explicacion_facil = """
+La condición del `while` llama a un [[metodo|método]] con `&mut self`.
+Cada llamada gasta un uso:
+
+- La primera deja 2 y contesta `true`. Hay una copia.
+- La segunda deja 1 y contesta `true`. Hay otra copia.
+- La tercera deja 0 y contesta `false`. El bucle termina.
+
+La última llamada gasta un uso, pero no hace ninguna copia.
+Son 3 usos y solo 2 copias.
+
+En una condición, usa mejor métodos con `&self`: miran y no cambian nada.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cambia cada vez que se hace la pregunta del `while`? ¿Y la vez que contesta que no?" },
     { herramienta = "rayos_x", texto = "Haz una tabla con una fila por llamada: los usos que deja, lo que contesta y cuántas copias van.", lineas = [7, 8, 15, 16] },

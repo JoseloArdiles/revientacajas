@@ -7,6 +7,7 @@ conceptos = ["C09.4", "C01.8", "C01.6"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "El crupier saca dos cartas. En la boca de una rampa, el nombre de una constante admite solo su valor: la primera es la del 7. ¿Qué imprime este programa?"
+enunciado_facil = "El crupier saca 2 cartas. En un patrón, el nombre de una constante solo admite su valor. El primer brazo es el del 7. ¿Qué imprime este programa?"
 codigo = '''
 const PREMIO: u32 = 7;
 
@@ -26,6 +27,16 @@ explicacion = """
 Dos nombres, y dos maneras de entrar. `PREMIO` es una constante, y esa rampa solo admite el 7. `carta` es una variable, y ahí Rust no mira cuánto
 vale: crea otra que se llama igual y recoge el 9. La nueva solo existe en su rampa, así que fuera sigue el 3. Por eso las constantes van en
 mayúsculas: para distinguirlas al leer.
+"""
+explicacion_facil = """
+Los 2 patrones son nombres, pero funcionan de manera distinta:
+
+- `PREMIO` es una constante. Ese brazo solo admite el 7.
+- `carta` es una variable. Rust no mira cuánto vale: crea otra `carta`, que recoge el 9.
+
+La `carta` nueva solo existe en su brazo. Fuera sigue la primera, que vale 3.
+
+Las constantes van en mayúsculas. Así las distingues al leer.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de las dos rampas pide un número exacto. ¿Qué hace la otra con lo que le llega?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.3", "C07.1"]
 estado = "borrador"
 enunciado = "`cartel` escribe tres letreros con ayuda de `marco`. ¿Compila este programa?"
+enunciado_facil = "`cartel` escribe 3 letreros con ayuda de `marco`. ¿Compila este programa?"
 codigo = '''
 fn marco(texto: &str) {
     println!("| {texto} |");
@@ -27,6 +28,17 @@ explicacion = """
 `marco` pide un `&str`, y le valen los tres. `titulo` ya lo es: se da tal cual, sin otro `&` delante. `nota` es un `&String`, y Rust lo
 convierte solo. Y el recorte de un texto es justo un `&str`. El único `&` que hace falta es el del recorte, porque ahí se pide un pase
 nuevo, a un trozo.
+"""
+explicacion_facil = """
+El programa compila.
+`marco` pide un `&str`, y le sirven los 3 textos:
+
+- `titulo` ya es un `&str`. Se da tal cual, sin otro `&` delante.
+- `nota` es un `&String`. Rust lo convierte solo.
+- `&nota[..5]` es un recorte, y un recorte es un `&str`.
+
+Solo hace falta el `&` del recorte.
+Ahí se pide un pase nuevo, a un trozo.
 """
 guion = "G07-tres-letreros-y-un-marco"
 pistas = [

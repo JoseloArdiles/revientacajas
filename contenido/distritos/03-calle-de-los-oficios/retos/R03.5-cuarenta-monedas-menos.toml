@@ -24,6 +24,14 @@ explicacion = """
 En la llamada entra una **copia** del 100. El `mut` de la [[firma]] deja cambiar esa copia, que baja a 60 y desaparece al
 acabar la función. El `dinero` de `main` es otra variable, aunque se llame igual: sigue en 100.
 """
+explicacion_facil = """
+La llamada entrega una **copia** del 100.
+El `mut` de la [[firma]] deja cambiar esa copia.
+La copia baja a 60 y desaparece al acabar la función.
+
+El `dinero` de `main` es otra variable, aunque se llame igual.
+Sigue en 100.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos variables se llaman igual. ¿Son la misma?" },
     { herramienta = "rayos_x", texto = "Mira cuál de las dos lleva `mut` y cuál no.", lineas = [1, 7] },

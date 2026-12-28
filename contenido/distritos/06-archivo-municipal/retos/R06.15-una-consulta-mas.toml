@@ -20,6 +20,15 @@ explicacion = """
 E0368. Con `*pase` se sigue la flecha, y la suma se hace en el número que hay al final, que es el de `consultas`. Por eso sale un 9.
 Seguir la flecha se llama [[desreferenciar]].
 """
+explicacion_facil = """
+`pase` no guarda un 8. Guarda una flecha que lleva hasta `consultas`.
+A una flecha no se le puede sumar 1.
+Por eso `pase += 1` no compila. Es el artículo E0368.
+
+`*pase` sigue la flecha hasta el número.
+La suma se hace en `consultas`, que pasa de 8 a 9.
+Seguir la flecha se llama [[desreferenciar]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una cosa es la flecha y otra, el número al que lleva. ¿A cuál de las dos hay que sumarle 1?" },
     { herramienta = "rayos_x", texto = "En la línea 3 se guarda algo en `pase`. ¿Es un 8, o es el camino hasta el 8?", lineas = [3] },

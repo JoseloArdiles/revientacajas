@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C11.4"]
 estado = "borrador"
 enunciado = "El mozo apunta lo que pesa cada maleta en un estante con dos huecos. Uno de estos pasos obliga al estante a mudarse:"
+enunciado_facil = "El mozo apunta lo que pesa cada maleta en un estante con 2 huecos. Uno de estos pasos obliga al estante a mudarse:"
 codigo = '''
 fn main() {
     let mut maletas = Vec::with_capacity(2);
@@ -20,6 +21,16 @@ libro = "8.1"
 explicacion = """
 La [[capacidad]] dice cuántas cosas caben. Las dos primeras llenan los dos huecos, y nadie se mueve. Corregir el peso de la primera no
 gasta otro hueco. La tercera maleta ya no cabe: `push` busca un sitio mayor, lleva allí el estante **entero** y entonces la guarda.
+"""
+explicacion_facil = """
+La [[capacidad]] dice cuántas cosas caben. Aquí caben 2.
+
+- Las 2 primeras maletas llenan los huecos. El estante no se mueve.
+- `maletas[0] = 15` corrige un peso. No gasta otro hueco.
+- La tercera maleta ya no cabe.
+
+Entonces, `push` busca un sitio mayor y lleva allí el estante **entero**.
+Después guarda la maleta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un estante lleno puede quedarse donde está. ¿Qué lo obliga a cambiar de sitio?" },

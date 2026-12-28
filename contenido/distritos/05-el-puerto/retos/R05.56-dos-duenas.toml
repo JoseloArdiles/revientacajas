@@ -20,6 +20,16 @@ Las dos variables se usan después de la línea 3, así que cada una necesita **
 Con `let gemela = original;` la llave pasaría a `gemela` y la línea 4 no compilaría (E0382).
 `original.clone()` encarga una taquilla gemela: dos taquillas, dos llaves.
 """
+explicacion_facil = """
+Las 2 variables se usan después de la línea 3.
+Cada una necesita **su propia llave**: el permiso para usar su texto.
+
+Con `let gemela = original;`, la llave pasa a `gemela`.
+Entonces, la línea 4 no compila. Es el artículo E0382.
+
+`original.clone()` encarga una taquilla gemela.
+Así hay 2 taquillas y 2 llaves.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos variables se usan después de la línea 3: ¿cuántas taquillas hacen falta?" },
     { herramienta = "rayos_x", texto = "Mira las líneas 4 y 5: las dos variables tienen que seguir siendo dueñas.", lineas = [4, 5] },

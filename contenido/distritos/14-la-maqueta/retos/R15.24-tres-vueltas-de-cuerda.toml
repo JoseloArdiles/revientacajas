@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.6"]
 estado = "borrador"
 enunciado = "Con cada vuelta se gastan dos metros de cuerda. En estos bastidores no hay ningún `use`. ¿Cómo se llama a `cuerda` desde la prueba?"
+enunciado_facil = "Cada vuelta gasta 2 metros de cuerda. En este módulo de pruebas no hay ningún `use`. ¿Cómo se llama a `cuerda` desde la prueba?"
 codigo = '''
 fn cuerda(vueltas: u32) -> u32 {
     vueltas * 2
@@ -25,6 +26,15 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 `use` sirve para no repetir de dónde sale cada cosa, pero no es obligatorio: `super::cuerda(3)` lo dice en la misma llamada. Para una sola prueba, basta. Con cinco, sale más
 corto un `use super::*;` al principio. Y `cuerda` no necesita `pub`: desde dentro se prueba todo.
+"""
+explicacion_facil = """
+`use` sirve para no repetir de dónde sale cada cosa. No es obligatorio.
+`super::cuerda(3)` lo dice en la misma llamada: `super` es lo de fuera.
+
+- Para una sola prueba, basta con eso.
+- Con 5 pruebas, es más corto un `use super::*;` al principio.
+
+`cuerda` no necesita `pub`. Desde dentro se prueba todo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Sin `use`, a secas no se conoce nada de fuera. ¿Cómo se dice «la de la sala de al lado»?" },

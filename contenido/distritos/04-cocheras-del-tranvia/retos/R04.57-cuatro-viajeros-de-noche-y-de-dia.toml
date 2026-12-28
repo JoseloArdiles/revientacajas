@@ -7,6 +7,7 @@ conceptos = ["C04.3", "C03.4"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Suben cuatro viajeros. De noche, el billete vale 3 monedas, y de día, 2. ¿Qué imprime?"
+enunciado_facil = "Suben 4 viajeros. De noche, el billete vale 3 monedas. De día vale 2. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let viajeros = 4;
@@ -20,6 +21,16 @@ libro = "3.5"
 explicacion = """
 Un `if` con su `else` vale un número, y con ese número se puede seguir echando cuentas. El `* viajeros` está fuera de las llaves, así que
 multiplica lo que entregue la [[rama]] que toque: 3 por 4 y 2 por 4. Aunque vaya pegado al `else`, no es solo suyo.
+"""
+explicacion_facil = """
+Un `if` con su `else` vale un número.
+Con ese número se puede seguir la cuenta.
+
+`* viajeros` está fuera de las llaves.
+Por eso multiplica lo que entrega la [[rama]] que toca, sea cual sea:
+
+- De noche, 3 por 4 son 12.
+- De día, 2 por 4 son 8.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué número entrega el `if` en cada vuelta? ¿Qué se hace después con él?" },

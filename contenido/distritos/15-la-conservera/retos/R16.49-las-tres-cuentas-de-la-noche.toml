@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C16.5", "C16.9", "C16.6"]
 estado = "borrador"
 enunciado = "Las tres cuentas van ya por la cinta transportadora. El único `for` que queda es el de `main`, y ahora es quien recoge. ¿Qué imprime este programa?"
+enunciado_facil = "Las 3 cuentas van ya por la cinta transportadora. El único `for` que queda es el de `main`. Ahora es quien recoge. ¿Qué imprime este programa?"
 codigo = '''
 fn abiertas(cajas: &[(String, bool)]) -> usize {
     cajas.iter().filter(|c| c.1).count()
@@ -48,6 +49,14 @@ libro = "13.3"
 explicacion = """
 La Conservera sigue cerrada, y `filter` la retira: quedan dos. Los botines suman 210. En la lista manda el botín, y no el orden en que se apuntó: se ordena en la
 línea 10, y los puestos se ponen después, en la 13. Que los 120 de Ferro sean tornillos, el programa no lo sabe.
+"""
+explicacion_facil = """
+- La Conservera sigue cerrada, y `filter` la retira. Quedan 2 abiertas.
+- Los botines son 90 y 120. Suman 210.
+- En la lista manda el botín, y no el orden en que se apuntó.
+
+La lista se ordena en la línea 10. Los puestos se ponen después, en la 13.
+Por eso el puesto 1 es para quien tiene más botín.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué caja no llega al final de la cinta? ¿Y a quién deja delante la navaja de `sort_by`?" },

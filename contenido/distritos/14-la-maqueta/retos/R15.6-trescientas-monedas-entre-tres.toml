@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.5", "C12.4"]
 estado = "borrador"
 enunciado = "Tres sacos con cien monedas, y tres ladrones. ¿Qué dice `cargo test`?"
+enunciado_facil = "Hay 300 monedas, 100 en cada uno de los 3 sacos. También hay 3 ladrones. ¿Qué dice `cargo test`?"
 codigo = '''
 fn parte(botin: u32, ladrones: u32) -> Result<u32, String> {
     if ladrones == 0 {
@@ -25,6 +26,17 @@ libro = "11.1"
 explicacion = """
 Una prueba puede devolver un `Result`: si llega a `Ok(())`, sale verde. Si un [[interrogacion|`?`]] se encuentra un `Err`, sale roja y enseña el motivo: con
 `parte(300, 0)` diría `Error: "no hay ladrones"`. Lo tercero de `assert_eq!` es un mensaje propio, que solo se ve cuando los dos valores no coinciden.
+"""
+explicacion_facil = """
+Una prueba puede devolver un `Result`:
+
+- Si llega a `Ok(())`, sale verde.
+- Si un [[interrogacion|`?`]] encuentra un `Err`, sale roja y enseña el motivo.
+
+Aquí llega al final. Con `parte(300, 0)` diría `Error: "no hay ladrones"`.
+
+Lo tercero de `assert_eq!` es un mensaje propio.
+Solo se ve cuando los 2 valores no coinciden.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué telegrama llega de `parte(300, 3)`: un `Ok` o un `Err`?" },

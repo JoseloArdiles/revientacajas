@@ -11,6 +11,14 @@ explicacion = """
 El Escribano señala la [[firma]], y no la línea que hay que tocar: es ahí donde se promete un `u32`, y lo que ha recibido es
 `()`, el [[valor-vacio|valor vacío]]. La causa está más abajo, en el `help:`: hay un `;` que tira el resultado.
 """
+explicacion_facil = """
+El Escribano (el compilador) señala la [[firma]], porque ahí se promete un `u32`.
+Pero recibe `()`, el [[valor-vacio|valor vacío]].
+
+La línea que hay que cambiar es otra.
+Está más abajo.
+La línea `help:` dice cuál es: hay un `;` que tira el resultado.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "La ficha dice dos cosas distintas: dónde se nota el problema y qué se puede cambiar." },
     { herramienta = "rayos_x", texto = "La línea principal es la de las `^^^`, la misma que sale detrás de la flecha `-->`." },

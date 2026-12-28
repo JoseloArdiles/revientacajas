@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.4"]
 estado = "borrador"
 enunciado = "Cien monedas sobre la mesa, y al reparto no ha venido nadie. ¿Qué dice `cargo test`?"
+enunciado_facil = "Hay 100 monedas sobre la mesa, y al reparto no ha venido nadie. ¿Qué dice `cargo test`?"
 codigo = '''
 fn repartir(botin: u32, ladrones: u32) -> u32 {
     if ladrones == 0 {
@@ -32,6 +33,15 @@ explicacion = """
 A [[should-panic|`expected`]] le basta con un trozo del mensaje, pero tiene que estar tal cual. «cero ladrones» está: verde. «cero ladrón», no, porque «ladrones»
 va sin tilde: hay pánico, y aun así sale roja, con `panic did not contain expected string`. Así una prueba no da por bueno cualquier pánico, solo el que
 se esperaba.
+"""
+explicacion_facil = """
+[[should-panic|`expected`]] es un trozo del mensaje del pánico. Tiene que estar tal cual:
+
+- «cero ladrones» está en el mensaje. Sale verde.
+- «cero ladrón» no está, porque «ladrones» va sin tilde. Sale roja, con `panic did not contain expected string`.
+
+En las 2 pruebas hay un pánico.
+Pero la prueba no acepta cualquiera: solo el que se espera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`expected` es el mensaje entero o un trozo? ¿Y qué pasa si no aparece?" },

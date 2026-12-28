@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.8", "C08.6"]
 estado = "borrador"
 enunciado = "El sobre pequeño tiene que ir dentro del grande, y se comprueba antes de cerrar. Tendría que salir `Cabe: true`, pero sale `Cabe: false`. Toca la línea culpable y arréglala:"
+enunciado_facil = "El sobre pequeño tiene que ir dentro del grande. El programa mira si cabe. Tendría que salir `Cabe: true`, pero sale `Cabe: false`. Toca la línea culpable y arréglala:"
 codigo = '''
 struct Sobre {
     ancho: u32,
@@ -32,6 +33,16 @@ explicacion = """
 La llamada pregunta si el grande cabe en el pequeño, y la respuesta es buena: no cabe. Lo que va delante del punto es [[self|self]], el
 sobre que se quiere meter. Entre los paréntesis va el otro, el que lo recibe. Como los dos son del mismo tipo, darles la vuelta compila y
 no avisa nadie. Ayuda leerlo de corrido: `pequeno.cabe_en(&grande)`.
+"""
+explicacion_facil = """
+La llamada pregunta si el sobre grande cabe en el pequeño.
+La respuesta es buena: no cabe. Lo que está mal es la pregunta.
+
+- Delante del punto va [[self|self]]: el sobre que quieres meter.
+- Entre los paréntesis va el otro: el que lo recibe.
+
+Los 2 son del mismo tipo. Si los cambias de sitio, compila y nadie te avisa.
+Ayuda leerlo como una frase: `pequeno.cabe_en(&grande)`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se ha preguntado exactamente? Lee la llamada en voz alta, como si fuera una frase." },

@@ -24,6 +24,14 @@ explicacion = """
 está escrito en el propio programa. En `precio` no ha escrito nadie. Para cambiar su número haría falta un pase
 de obra y seguir la flecha: `*pase = 50`.
 """
+explicacion_facil = """
+El programa compila.
+`pase` lleva `mut`. Por eso, en la línea 5 guarda otra flecha, que lleva a un 50.
+Ese 50 no está en una variable, pero se puede prestar: está escrito en el programa.
+
+`precio` sigue valiendo 30.
+Para cambiarlo haría falta un pase de obra y seguir la flecha: `*pase = 50`.
+"""
 guion = "G06-un-precio-en-el-mostrador"
 pistas = [
     { herramienta = "estetoscopio", texto = "En la línea 5 cambia una sola cosa. ¿Es el número que se miraba o la flecha que lo mira?" },

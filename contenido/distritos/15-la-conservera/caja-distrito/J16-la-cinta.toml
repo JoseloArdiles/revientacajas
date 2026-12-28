@@ -12,10 +12,23 @@ conceptos = ["C16.10", "C16.5", "C16.9"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe las tres cuentas del capataz sin ningún bucle: no puede salir `for`, ni `while`, ni `loop`. Que trabaje la cinta transportadora. Lo que da cada función está apuntado encima de su firma:"
+enunciado_facil = "Escribe las 3 cuentas del capataz sin ningún bucle: no puede salir `for`, ni `while`, ni `loop`. Usa la cinta transportadora (los iteradores). Lo que da cada función está apuntado encima de su firma:"
 libro = "13.3"
 explicacion = """
 Un `if` con un contador es `filter` y `count`; una suma, `sum`, y un `push` en cada vuelta, `map` y `collect`. La lista vacía no necesita un caso aparte: si no llega
 nada, `sum` y `count` dan 0. Y [[sort-by|`sort_by`]] deja los empates como estaban. Si se ordena al revés y se le da la vuelta a la lista, salen cambiados.
+"""
+explicacion_facil = """
+Cada parte de un bucle tiene su estación:
+
+- Un `if` con un contador es `filter` y `count`.
+- Una suma es `sum`.
+- Un `push` en cada vuelta es `map` y `collect`.
+
+La lista vacía no es un caso aparte. Si no llega nada, `sum` y `count` dan 0.
+
+[[sort-by|`sort_by`]] deja los empates como estaban.
+Si ordenas al revés y das la vuelta a la lista, los empates salen cambiados.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada función: ¿por qué estaciones pasa lo que va en la cinta? ¿Y quién recoge al final?" },

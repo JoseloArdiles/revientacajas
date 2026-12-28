@@ -19,6 +19,16 @@ explicacion = """
 `entregar` no lee el aviso: lo devuelve entero, con su llave. La primera vez se queda sin nada que dar, y ya no se puede usar: artículo E0382. Es la insignia
 [[fn-mut|`FnOnce`]], «una sola vez». Con `|| aviso.clone()` daría una copia cada vez, y con `|| &aviso`, un pase para mirarlo.
 """
+explicacion_facil = """
+`entregar` no lee el aviso: lo devuelve entero.
+Después de la primera llamada no le queda nada que dar: artículo E0382.
+El trait de estas closures es [[fn-mut|`FnOnce`]]. Quiere decir «una sola vez».
+
+Hay 2 arreglos:
+
+- `|| aviso.clone()` da una copia cada vez.
+- `|| &aviso` da un pase para mirarlo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿La navaja enseña lo que lleva o lo entrega?" },
     { herramienta = "rayos_x", texto = "Mira qué hay detrás de las barras, y cuántas veces se usa `entregar`.", lineas = [3, 4, 5] },

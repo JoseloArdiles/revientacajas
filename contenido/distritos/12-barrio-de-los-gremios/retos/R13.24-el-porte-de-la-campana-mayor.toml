@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.4", "C13.6"]
 estado = "borrador"
 enunciado = "Un porte cuesta una moneda por kilo. Todo el barrio usa `porte`, y con los demás bultos acierta. Pero la campana mayor pesa 300 kilos, y hoy viaja gratis. Toca la línea culpable y arréglala:"
+enunciado_facil = "Un porte cuesta una moneda por kilo. Todo el barrio usa `porte`, y con los demás bultos acierta. La campana mayor pesa 300 kilos, y hoy viaja gratis. Toca la línea culpable y arréglala:"
 codigo = '''
 trait Pesar {
     fn gramos(&self) -> u32;
@@ -34,6 +35,16 @@ libro = "10.2"
 explicacion = """
 En el [[impl-for|examen]], el Escribano comprueba las firmas: que haya un `gramos`, y que devuelva un `u32`. Que sean gramos de verdad es cosa de quien lo
 escribe. La campana contestaba en kilos, y 300 entre 1000 da 0. `porte` se fía de lo que promete la insignia, y hace bien: así vale para cualquier bulto.
+"""
+explicacion_facil = """
+`gramos` tiene que devolver gramos, pero la campana devolvía kilos.
+`porte` divide ese número entre 1000. Con enteros, 300 entre 1000 da 0.
+
+En el [[impl-for|`impl`]], el Escribano (el compilador) solo comprueba la firma.
+Mira que haya un `gramos` y que devuelva un `u32`.
+No sabe si son gramos de verdad. Eso es cosa de quien lo escribe.
+
+`porte` está bien. Se fía del trait, y así vale para cualquier bulto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué promete la insignia con ese nombre? ¿Lo cumple la campana?" },

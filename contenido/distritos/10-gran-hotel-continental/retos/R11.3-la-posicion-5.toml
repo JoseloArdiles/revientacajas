@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.2"]
 estado = "borrador"
 enunciado = "La clave de la caja tiene tres dígitos, y alguien pide el de la posición 5. ¿Qué imprime este programa?"
+enunciado_facil = "La clave de la caja tiene 3 dígitos. Alguien pide el de la posición 5. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let codigo = vec![3, 8, 1];
@@ -20,6 +21,17 @@ explicacion = """
 Los huecos van del 0 al 2. [[get|`get(5)`]] pregunta por uno que no hay, contesta `None`, y el `match` baja por esa rampa. ¿Y con
 `codigo[5]`? También compila, pero al ejecutar entra en [[panico|pánico]]: `index out of bounds: the len is 3 but the index is 5`. Los
 corchetes dan por hecho que el hueco existe. Si la posición viene de fuera, usa `get`.
+"""
+explicacion_facil = """
+La lista tiene los huecos 0, 1 y 2.
+[[get|`get(5)`]] pregunta por un hueco que no existe. Contesta `None`.
+El `match` entra en el brazo de `None`.
+
+`codigo[5]` también compila, pero al ejecutar entra en [[panico|pánico]]: el programa se para.
+El mensaje es `index out of bounds: the len is 3 but the index is 5`.
+
+Los corchetes dan por hecho que el hueco existe.
+Si la posición viene de fuera, usa `get`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`get` contesta con un `Option`. ¿Qué huecos tiene un estante de tres?" },

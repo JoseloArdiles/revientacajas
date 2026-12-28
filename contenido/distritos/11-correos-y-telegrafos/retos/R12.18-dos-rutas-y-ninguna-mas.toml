@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.1"]
 estado = "borrador"
 enunciado = "Solo hay dos rutas. Si el programa pide otra, es que está mal escrito, y tiene que pararse ahí. ¿Qué va en el hueco?"
+enunciado_facil = "Solo hay 2 rutas. Si el programa pide otra, es que está mal escrito. Entonces tiene que pararse ahí. ¿Qué va en el hueco?"
 codigo = '''
 fn cartera(ruta: u32) -> char {
     match ruta {
@@ -24,6 +25,14 @@ libro = "9.1"
 explicacion = """
 Con [[panic|`panic!`]], el fallo se ve donde está, y con tu mensaje en el parte. En esa rampa no hace falta ningún `char`: de un `panic!` no se
 vuelve, y no hay nada que entregar. Con un `'?'`, el programa seguiría como si la ruta 9 existiera.
+"""
+explicacion_facil = """
+Con [[panic|`panic!`]], el fallo se ve donde está, y sale con tu mensaje.
+
+Ese brazo no tiene que dar ningún `char`.
+De un `panic!` no se vuelve, y no hay nada que entregar.
+
+Con un `'?'`, el programa seguiría como si la ruta 9 existiera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con cuál de las fichas no se vuelve a `main`?" },

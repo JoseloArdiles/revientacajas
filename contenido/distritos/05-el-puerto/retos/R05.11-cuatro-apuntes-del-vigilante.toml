@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.1", "C05.2"]
 estado = "borrador"
 enunciado = "El vigilante del muelle apunta cuatro cosas, y solo una necesita taquilla:"
+enunciado_facil = "El vigilante del muelle apunta 4 cosas. Solo una necesita una taquilla en la consigna, que es el montículo:"
 codigo = '''
 fn main() {
     let muelle = "Embarcadero del Norte";
@@ -22,6 +23,15 @@ explicacion = """
 `String::from` encarga una taquilla y copia dentro las letras, aunque solo sean tres: un `String` puede crecer, y lo que puede
 crecer va a la consigna, el [[monticulo|montículo]]. El nombre del muelle es más largo, pero es un [[literal]]: sus letras vienen
 escritas en el programa. El número y la tupla ocupan siempre lo mismo, así que van enteros en la bandeja.
+"""
+explicacion_facil = """
+`String::from` encarga una taquilla y copia dentro las letras de `sal`.
+Un `String` puede crecer. Lo que puede crecer va a la consigna, el [[monticulo|montículo]].
+
+Las otras 3 cosas no necesitan taquilla:
+
+- El nombre del muelle es un [[literal]]. Sus letras están escritas en el programa.
+- El número y la tupla ocupan siempre lo mismo. Van enteros en la bandeja de `main`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "A la consigna va lo que puede crecer. ¿A cuál de los cuatro se le podría añadir algo?" },

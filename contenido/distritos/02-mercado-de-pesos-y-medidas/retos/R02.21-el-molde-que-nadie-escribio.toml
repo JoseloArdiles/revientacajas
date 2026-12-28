@@ -16,9 +16,18 @@ fn main() {
 '''
 libro = "3.2"
 explicacion = """
-El Escribano lee el programa entero antes de decidir. `caja` solo se imprime, así que se queda con el tipo de siempre,
+El Escribano lee la función entera antes de decidir. `caja` solo se imprime, así que se queda con el tipo de siempre,
 `i32`. Pero `saco` acaba dentro de `bascula`, que es un `u8`, y para que encaje tiene que ser un `u8` también. El tipo se
 [[deducir|deduce]] del valor y de cómo se usa.
+"""
+explicacion_facil = """
+El Escribano (el compilador) lee toda la función antes de elegir los tipos.
+El tipo se [[deducir|deduce]] del valor y de cómo se usa.
+
+- `caja` solo se imprime. Se queda con el tipo de siempre: `i32`.
+- `saco` se guarda en `bascula`, que es un `u8`. Por eso `saco` también es un `u8`.
+
+La línea que lo decide es la 4.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos se crean igual. ¿En qué se diferencia lo que pasa después con cada una?" },

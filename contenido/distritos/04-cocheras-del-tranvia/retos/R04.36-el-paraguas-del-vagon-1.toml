@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.9", "C04.6"]
 estado = "borrador"
 enunciado = "Hay un paraguas perdido en un asiento 2, no se sabe de qué vagón. Aparece en el 1-2, pero el programa sigue por el vagón siguiente. Ponle al bucle de fuera la etiqueta `'vagones` y frena los dos:"
+enunciado_facil = "Hay un paraguas perdido en un asiento 2. No se sabe en qué vagón. Aparece en el 1-2, pero el programa sigue por el vagón siguiente. Ponle al bucle de fuera la etiqueta `'vagones` y frena los 2 bucles:"
 codigo = '''
 fn main() {
     @@fuera:for vagon in 1..=2@@ {
@@ -24,6 +25,18 @@ explicacion = """
 Un `break` a secas solo acaba el [[bucle]] más cercano, el de los asientos, y el de fuera pasa al vagón 2. Con `'vagones:` delante del
 `for` de fuera y `break 'vagones` dentro, se acaban los dos. La etiqueta lleva una sola comilla, y los dos puntos van únicamente donde
 se pone el nombre.
+"""
+explicacion_facil = """
+Un `break` sin etiqueta acaba solo el [[bucle]] más cercano: el de los asientos.
+El de fuera sigue con el vagón 2.
+
+Para acabar los 2 hacen falta 2 cambios:
+
+- `'vagones:` delante del `for` de fuera.
+- `break 'vagones` dentro.
+
+La etiqueta lleva una sola comilla.
+Los dos puntos van solo donde se pone el nombre.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos cambios: ponerle un nombre al bucle de fuera y decir ese nombre al frenar." },

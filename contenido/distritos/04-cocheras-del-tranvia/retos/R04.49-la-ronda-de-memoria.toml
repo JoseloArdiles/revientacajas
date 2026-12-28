@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.6", "C04.2", "C04.1"]
 estado = "borrador"
 enunciado = "De memoria, las dos líneas clave: el `for` que lleva `piso` del 1 al 15, con el 15 incluido, y la pregunta de los pisos con cámara y guardia:"
+enunciado_facil = "Escribe de memoria las 2 líneas clave. La primera es el `for` que lleva `piso` del 1 al 15, con el 15 incluido. La segunda es la pregunta de los pisos con cámara y guardia:"
 codigo = '''
 fn main() {
     @@ronda@@
@@ -25,6 +26,13 @@ libro = "3.5"
 explicacion = """
 `for piso in 1..=15 {` da quince vueltas: el `=` es el que mete el 15. `if piso % 3 == 0 && piso % 5 == 0 {` hace dos preguntas
 completas y las une con `&&`. Con esas dos líneas, el resto de la ronda va solo.
+"""
+explicacion_facil = """
+`for piso in 1..=15 {` da 15 vueltas.
+El `=` incluye el 15.
+
+`if piso % 3 == 0 && piso % 5 == 0 {` hace 2 preguntas enteras.
+`&&` las une: se tienen que cumplir las 2.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La primera dice cuántas vueltas se dan. La segunda, cuándo se cumplen dos cosas a la vez." },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C02.7", "C02.8"]
 estado = "borrador"
 enunciado = "Un recibo junta dos datos: qué se ha pesado y cuántos gramos son. Elige cómo se guardan juntos para que imprima `Reloj: 90 gramos`:"
+enunciado_facil = "Un recibo junta 2 datos: qué se ha pesado y cuántos gramos son. Elige cómo se guardan juntos para que imprima `Reloj: 90 gramos`:"
 codigo = '''
 fn main() {
     let recibo = @@juntos@@;
@@ -16,6 +17,15 @@ libro = "3.2"
 explicacion = """
 Una [[tupla]] junta valores de tipos distintos entre paréntesis y separados por comas: aquí, un texto y un número. Cada
 pieza se pide por su puesto, y se cuenta desde el 0: `recibo.0` es el nombre y `recibo.1`, los gramos.
+"""
+explicacion_facil = """
+Una [[tupla]] junta valores de tipos distintos.
+Se escribe entre paréntesis, con comas entre los valores.
+Aquí junta un texto y un número: `("Reloj", 90)`.
+
+Cada valor se lee por su número, y se cuenta desde el 0.
+`recibo.0` es el nombre.
+`recibo.1` son los gramos.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un texto y un número son tipos distintos. ¿Qué deja guardarlos juntos?" },

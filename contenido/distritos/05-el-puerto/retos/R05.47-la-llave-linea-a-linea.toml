@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C05.5", "C05.9", "C05.8"]
 estado = "borrador"
 enunciado = "La carga pasa por dos funciones. `let (carga, peso)` abre el estuche que llega y pone cada pieza en su variable. Las líneas van en el orden en que se ejecutan, y los pases son de la próxima parada. ¿Cómo está `carga` después de cada una?"
+enunciado_facil = "La carga pasa por 2 funciones. `let (carga, peso)` guarda cada pieza de la tupla en su variable. Las líneas van en el orden en que se ejecutan. Los pases son de la próxima parada: no los uses. ¿Cómo está `carga` después de cada línea?"
 codigo = '''
 fn revisar(bulto: String) -> (String, usize) {
     let peso = bulto.len();
@@ -30,6 +31,16 @@ explicacion = """
 En cada llamada, `carga` entrega su llave y se queda con el gancho vacío: se ha [[mover|movido]]. Al volver, la llave no va a la
 variable de antes, sino a un `carga` nuevo que la tapa. Por eso hay `let` en la 13 y en la 14. Imprimir solo mira. Y en la `}` de
 `main` queda un único dueño, el último `carga`: su taquilla se [[liberar|vacía]] una vez.
+"""
+explicacion_facil = """
+En cada llamada, `carga` entrega su llave y se queda sin ella. Se ha [[mover|movido]].
+La llave que vuelve la guarda otra variable `carga`, que tapa a la anterior.
+Por eso hay un `let` en la línea 13 y otro en la 14.
+
+Imprimir solo mira: la llave no se mueve.
+
+En la `}` de `main` queda un solo dueño, la última `carga`.
+Su taquilla se [[liberar|vacía]] una sola vez.
 """
 guion = "G05-el-contrabando-del-muelle"
 pistas = [

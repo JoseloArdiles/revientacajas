@@ -7,6 +7,7 @@ conceptos = ["C09.6", "C09.4"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "Con el estetoscopio se oye el primer dígito de la caja. Sin él, el apartado llega vacío. Pon la boca de cada rampa:"
+enunciado_facil = "Con el estetoscopio se oye el primer dígito de la caja. Sin él, el `Option` llega vacío. Escribe el patrón de cada brazo:"
 codigo = '''
 fn digito_revelado(estetoscopio: Option<u32>) -> String {
     match estetoscopio {
@@ -24,6 +25,12 @@ libro = "6.2"
 explicacion = """
 Un [[option|`Option`]] solo puede estar de dos maneras, y cada una tiene su rampa. `Some(d)` admite un apartado con algo dentro y llama `d` a lo
 que sale: por eso el mensaje puede usar `d`. `None` es el apartado vacío, y de ahí no sale nada.
+"""
+explicacion_facil = """
+Un [[option|`Option`]] solo puede estar de 2 maneras. Cada una tiene su brazo.
+
+- `Some(d)` admite un `Option` con algo dentro. Lo de dentro se llama `d`, y el mensaje puede usarlo.
+- `None` es el `Option` vacío. De ahí no sale nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `match` tiene que cubrir todas las formas posibles del valor. ¿Cuáles son las dos de un `Option`?" },

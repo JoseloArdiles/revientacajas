@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.1"]
 estado = "borrador"
 enunciado = "En el paquete `timbres` hay dos *crates*: uno empieza en `src/main.rs`, y el otro, en `src/lib.rs`. ¿Compila este programa?"
+enunciado_facil = "El paquete `timbres` lleva 2 crates. Uno empieza en `src/main.rs`. El otro empieza en `src/lib.rs`. ¿Compila este programa?"
 codigo = '''
 fn main() {
     println!("Ventanilla de timbres");
@@ -17,6 +18,15 @@ explicacion = """
 En este [[paquete]] hay dos edificios. `src/main.rs` es un [[binario]]: tiene `main`, la puerta a la calle, y se ejecuta. `src/lib.rs` es una
 [[biblioteca]]: no tiene `main` ni le hace falta, porque solo atiende a otros programas. Se llama como el paquete, y por eso el binario le
 pide `timbres::avisar()`.
+"""
+explicacion_facil = """
+En este [[paquete]] hay 2 crates:
+
+- `src/main.rs` es un [[binario]]. Tiene `main`, y se ejecuta.
+- `src/lib.rs` es una [[biblioteca]]. No necesita `main`, porque la usan otros programas.
+
+La biblioteca se llama igual que el paquete.
+Por eso el binario llama a `timbres::avisar()`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clase de *crate* necesita una puerta a la calle, y cuál atiende solo en ventanilla?" },

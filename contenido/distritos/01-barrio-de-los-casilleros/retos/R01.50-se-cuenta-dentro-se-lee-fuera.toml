@@ -21,7 +21,20 @@ libro = "3.1"
 explicacion = """
 `let total;` pone un casillero vacío, sin decir siquiera su tipo. El bloque le da su **primer** valor, y eso no es cambiarlo: por
 eso no hace falta `mut`. Como nació fuera, sigue ahí después de la `}`. Lo curioso es el tipo: el Escribano lo deduce de la
-línea 5, que viene más abajo, porque lee el programa entero antes de decidir.
+línea 5, que viene más abajo, porque lee la función entera antes de decidir.
+"""
+explicacion_facil = """
+`let total;` crea una variable sin valor.
+La línea 5 le da su **primer** valor.
+Dar el primer valor no es cambiarlo.
+Por eso no hace falta `mut`.
+
+`total` se crea fuera del bloque.
+Por eso sigue ahí después de la `}`.
+
+La línea 2 no dice el tipo de `total`: qué clase de valor guarda.
+El Escribano (el compilador) lo sabe por la línea 5.
+Lee toda la función antes de decidir el tipo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La línea 5 no lleva `let`. ¿Está dando a `total` su primer valor o el segundo?" },

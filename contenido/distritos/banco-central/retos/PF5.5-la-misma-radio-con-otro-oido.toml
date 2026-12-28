@@ -78,6 +78,13 @@ explicacion = """
 La variable no se lee por lo que vale, sino por si está: `is_ok()`. Con ella puesta, se comparan las dos en minúsculas, la palabra y cada línea. Pero `to_lowercase` da un texto nuevo, que solo se usa para
 comparar. Lo que pasa el filtro es la línea de siempre, tal como se oyó.
 """
+explicacion_facil = """
+`is_ok()` mira si la variable está, no lo que vale.
+Como está puesta, la palabra y cada línea se comparan en minúsculas.
+
+`to_lowercase` da un texto nuevo, que solo se usa para comparar.
+Lo que sale es la línea de siempre, tal como se oyó.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea se quedaba fuera antes y entra ahora? ¿Y cómo se escribe?" },
     { herramienta = "rayos_x", texto = "El filtro compara una copia en minúsculas, pero lo que sigue por la cinta es `l`.", lineas = [31, 34, 46] },

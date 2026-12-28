@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C11.5"]
 estado = "borrador"
 enunciado = "La habitación 12 ha pedido el desayuno y se acuerda del bollo a última hora. Así no compila. ¿Qué hay que escribir en la línea 3?"
+enunciado_facil = "La habitación 12 ha pedido el desayuno. A última hora se acuerda del bollo. Así no compila. ¿Qué hay que escribir en la línea 3?"
 codigo = '''
 fn main() {
     let mut pedido = String::from("Dos cafés");
@@ -18,6 +19,14 @@ explicacion = """
 Entre comillas simples va **un** solo carácter, y ` y un bollo` tiene once. Con las dobles ya es un texto, pero [[push|`push`]] solo pega
 caracteres. Para los textos está [[push-str|`push_str`]]. El `+` también pega, pero se queda con la cinta de `pedido` y entrega otra, que
 habría que guardar en una variable.
+"""
+explicacion_facil = """
+Entre comillas simples va **un** solo carácter. ` y un bollo` tiene 11.
+Con comillas dobles ya es un texto. Mira qué hace cada opción:
+
+- [[push|`push`]] solo pega caracteres. Un texto no le vale.
+- [[push-str|`push_str`]] pega textos. Es el que hace falta.
+- El `+` también pega, pero se queda con el texto de `pedido` y entrega otro. Habría que guardarlo en una variable.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se quiere pegar, un carácter suelto o un texto entero? Hay un método para cada cosa." },

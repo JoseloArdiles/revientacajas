@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.3"]
 estado = "borrador"
 enunciado = "Con más de 30 viajeros salen dos vagones; si no, uno. Falta decir lo segundo, y el programa no compila. Completa la línea 5 para que imprima `Vagones: 1`:"
+enunciado_facil = "Con más de 30 viajeros salen 2 vagones. Si no, sale 1. Falta escribir lo segundo, y el programa no compila. Completa la línea 5 para que imprima `Vagones: 1`:"
 codigo = '''
 fn main() {
     let viajeros = 18;
@@ -19,6 +20,17 @@ libro = "3.5"
 explicacion = """
 Un `if` que entrega un valor necesita su `else`: artículo E0317. Con 18 viajeros no se entra en la primera [[rama]], y a
 `vagones` le llegaría el [[valor-vacio|valor vacío]], `()`, en vez de un número. El `;` va al final del todo: cierra el `let`.
+"""
+explicacion_facil = """
+Un `if` que entrega un valor necesita su `else`.
+Es el artículo E0317.
+
+Con 18 viajeros, el programa no entra en la primera [[rama]].
+Sin `else`, a `vagones` le llega `()`, el [[valor-vacio|valor vacío]].
+Eso no es un número.
+
+La línea 5 queda así: `} else { 1 };`.
+El `;` va al final del todo, porque cierra el `let`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Con 18 viajeros, ¿qué valor le llega a `vagones`?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.7", "C08.8"]
 estado = "borrador"
 enunciado = "En el depósito hacen falta dos cajas. ¿Compila este programa?"
+enunciado_facil = "En el depósito hacen falta 2 cajas. ¿Compila este programa?"
 codigo = '''
 struct Caja {
     botin: u32,
@@ -28,6 +29,16 @@ explicacion = """
 `nueva` está en el `impl`, pero no lleva `self`: no trabaja sobre ninguna ficha. Es una [[funcion-asociada|función asociada]], la
 ventanilla donde se rellenan, y se le pide al tipo: `Caja::nueva(200)`. Un punto hace otra cosa: entrega al método lo que va delante,
 y `nueva` no tiene dónde recibirlo. Es el artículo E0599. La línea 12 está bien, y la 13 se arregla igual.
+"""
+explicacion_facil = """
+`nueva` está en el `impl`, pero no lleva `self`.
+No trabaja con una ficha: la crea.
+Es una [[funcion-asociada|función asociada]], y se le pide al tipo: `Caja::nueva(200)`.
+
+El punto hace otra cosa. Le da al método la ficha que va delante.
+`nueva` no tiene dónde recibirla. Es el artículo E0599.
+
+La línea 12 está bien. La 13 se arregla escribiéndola igual.
 """
 guion = "G08-con-punto-o-con-dos-puntos"
 pistas = [

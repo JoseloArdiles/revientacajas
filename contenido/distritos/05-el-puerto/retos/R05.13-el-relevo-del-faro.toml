@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.3", "C05.4"]
 estado = "borrador"
 enunciado = "El candil del faro pasa por tres variables. Cuando el programa llega a la línea 5, ¿quién ha sido dueño de su taquilla?"
+enunciado_facil = "El texto «candil» pasa por 3 variables. El dueño es quien tiene su llave. Cuando el programa llega a la línea 5, ¿quién ha sido dueño?"
 codigo = '''
 fn main() {
     let guardia = String::from("candil");
@@ -19,6 +20,15 @@ explicacion = """
 Es la segunda regla de la [[propiedad]]: solo hay un dueño a la vez. Cada `=` entrega la llave: primero la tiene `guardia`, después
 `relevo` y al final `farero`. La taquilla es siempre la misma y nadie toca las letras. Lo que cambia es quién la puede abrir, y en la
 línea 5 solo puede `farero`.
+"""
+explicacion_facil = """
+La segunda regla de la [[propiedad]] dice que solo hay un dueño a la vez.
+El dueño es la variable que tiene la llave: el permiso para usar el texto.
+Cada `=` entrega la llave: primero la tiene `guardia`, después `relevo` y al final `farero`.
+
+La taquilla es siempre la misma, y sus letras no cambian.
+Solo cambia quién la puede abrir.
+En la línea 5, solo puede `farero`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De esa taquilla hay una sola llave. ¿Por qué manos pasa?" },

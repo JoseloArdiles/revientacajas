@@ -16,11 +16,29 @@ Un [[array]] tiene los huecos contados. Un [[vec|`Vec`]] no: es un estante exten
 
 `Vec::new()` lo da vacío. [[push|`push`]] guarda algo en el siguiente hueco, siempre **al final**, y `len()` dice cuántos hay ocupados:
 
+:::facil
+Un [[array]] tiene un número fijo de huecos. No crece.
+Un [[vec|`Vec`]] sí puede crecer. Es como un estante extensible:
+
+- Sus huecos van seguidos y se numeran desde el 0.
+- Todos guardan lo mismo: o números, o textos.
+
+`Vec::new()` crea un `Vec` vacío.
+[[push|`push`]] guarda algo en el hueco siguiente, siempre **al final**.
+`len()` dice cuántos huecos están ocupados:
+:::
+
 :::visual G11-el-estante
 
 Como el estante cambia, la variable lleva `mut`.
 
 Si ya sabes qué va dentro, `vec!` lo da lleno:
+
+:::facil
+El estante cambia. Por eso la variable lleva `mut`.
+
+Si ya sabes qué va dentro, usa `vec!`:
+:::
 
 ```rust fragmento
 let pesos: Vec<i32> = vec![12, 30, 7];
@@ -28,11 +46,20 @@ let pesos: Vec<i32> = vec![12, 30, 7];
 
 En su tipo, entre `<>` va el molde de lo que guarda. Si fueran textos, sería un `Vec<String>`.
 
+:::facil
+Entre `<>` va el tipo de lo que guarda: aquí, `i32`.
+Con textos, el tipo es `Vec<String>`.
+:::
+
 :::pregunta R11.8
 
 :::pantalla Leer y recorrer
 
 Si `codigo` guarda tres números, ¿qué da `codigo[5]`? Ni «nada» ni un 0:
+
+:::facil
+`codigo` guarda 3 números. ¿Qué da `codigo[5]`? No da un 0:
+:::
 
 :::visual G11-el-hueco-que-no-existe
 
@@ -48,17 +75,50 @@ Para recorrerlo entero está `for`. Lo que cambia es qué recibe cada vuelta:
 
 Con el pase de obra, el cambio se queda en el estante:
 
+:::facil
+El Escribano (el compilador) no avisa.
+Al ejecutar, llega la inspectora: es un [[panico|pánico]], y el programa se para.
+
+[[get|`codigo.get(5)`]] pregunta sin peligro. Da un [[option|`Option`]]:
+
+- `Some`, si en ese hueco hay algo.
+- `None`, si no hay nada.
+
+`for` recorre la lista entera. Cada vuelta recibe una de estas cosas:
+
+- `&v`: un pase de visita, el permiso para mirar un hueco.
+- `&mut v`: un pase de obra, el permiso para cambiarlo con `*`.
+- `v`, a secas: el valor del hueco. La lista se entrega, y después ya no la puedes usar.
+
+Con el pase de obra, el cambio se queda en la lista:
+:::
+
 :::visual G11-cambiar-en-su-sitio
 
 :::pantalla El estante se muda
 
 Los huecos que tiene un estante, llenos o libres, son su [[capacidad]]. `Vec::with_capacity(2)` lo pide vacío y con sitio para dos. ¿Y si llega una tercera maleta?
 
+:::facil
+Los huecos de un estante, llenos o libres, son su [[capacidad]].
+`Vec::with_capacity(2)` crea un `Vec` vacío con sitio para 2 cosas.
+¿Y si llega la tercera maleta?
+:::
+
 :::visual G11-el-estante-se-muda
 
 No cabe, así que `push` busca otro sitio y **el estante entero se muda**.
 
 ¿Y si en ese momento alguien está mirando el primer hueco? Su pase de visita apuntaría a donde ya no hay nada. El Escribano lo corta antes, con el artículo E0502:
+
+:::facil
+No cabe. `push` busca otro sitio, y **el estante entero se muda**.
+Los valores pasan a otro lugar de la memoria.
+
+¿Y si alguien está mirando el hueco 0?
+Su pase de visita señalaría un lugar donde ya no hay nada.
+El Escribano no lo permite. Es el artículo E0502:
+:::
 
 :::visual G11-alguien-esta-mirando
 
@@ -72,6 +132,10 @@ No cabe, así que `push` busca otro sitio y **el estante entero se muda**.
 
 Primero se acaba de mirar, y después se guarda.
 
+:::facil
+Primero acaba de mirar. Después, guarda.
+:::
+
 :::pregunta R11.38
 
 :::pantalla Pegar textos
@@ -80,11 +144,31 @@ Un `String` es una cinta de teletipo, y también crece. [[push-str|`push_str`]] 
 
 Con `+` se pegan dos textos, pero uno de los dos no vuelve:
 
+:::facil
+Un `String` es un texto que puede crecer, como una cinta de teletipo.
+
+- [[push-str|`push_str`]] pega un texto detrás: `"bis"`.
+- `push` pega 1 sola letra: `'A'`.
+
+`+` pega 2 textos, pero uno de los 2 no vuelve:
+:::
+
 :::visual G11-el-mas-que-se-come-el-apodo
 
 `+` se **queda** con la cinta de la izquierda y le pega detrás una copia de la otra, a la que solo mira. Por eso la de la izquierda tiene que ser un `String`. En `"El " + "Gato"` no lo es ninguna de las dos: artículo E0369.
 
 [[format|`format!`]] no se queda con nada. Se escribe como `println!`, y entrega una cinta nueva:
+
+:::facil
+`+` se **queda** con el texto de la izquierda.
+Al de la derecha solo lo mira, y pega detrás una copia.
+
+El de la izquierda tiene que ser un `String`.
+En `"El " + "Gato"` no hay ninguno. Es el artículo E0369.
+
+[[format|`format!`]] no se queda con nada.
+Se escribe como `println!` y entrega un texto nuevo:
+:::
 
 ```rust salida
 fn main() {
@@ -114,9 +198,21 @@ Cada casilla de la cinta es un [[byte]]. Ya lo viste en el Archivo Municipal: en
 
 Las dos cuentas, con la misma cinta:
 
+:::facil
+Un texto ocupa casillas. Cada casilla es un [[byte]].
+Ya lo viste en el Archivo Municipal: en [[utf-8|UTF-8]], la `ñ` y las vocales con tilde ocupan 2.
+
+Aquí están las 2 cuentas del mismo texto:
+:::
+
 :::visual G11-letras-y-casillas
 
 `chars()` va letra por letra, y `count()` las cuenta. Usa `len()` para saber cuánto ocupa un texto, y `chars().count()` para saber cuántas letras se leen.
+
+:::facil
+- `len()` cuenta las casillas. Dice cuánto ocupa un texto.
+- `chars().count()` cuenta las letras. `chars()` las da una a una, y `count()` las cuenta.
+:::
 
 :::simplificado
 Lo que se cuenta son `char`, y casi siempre es lo mismo. Pero una tilde puede ir suelta, detrás de su letra, y algunos emojis están hechos de varias piezas: `👍🏽` son dos `char`.
@@ -132,6 +228,15 @@ Lo que se cuenta son `char`, y casi siempre es lo mismo. Pero una tilde puede ir
 
 Eso es un [[hashmap|`HashMap`]]. El resguardo es la [[clave]], y el abrigo, el [[valor-de-un-mapa|valor]]. No viene puesto: se trae con `use std::collections::HashMap;`. Así se usa:
 
+:::facil
+El guardarropa es un [[hashmap|`HashMap`]]:
+
+- El resguardo es la [[clave]].
+- El abrigo es el [[valor-de-un-mapa|valor]].
+
+Para usarlo, escribe antes `use std::collections::HashMap;`. Así funciona:
+:::
+
 :::visual G11-el-guardarropa
 
 - `insert(8, "abrigo")` cuelga una pareja. Si el 8 ya estaba, cambia el abrigo.
@@ -140,11 +245,28 @@ Eso es un [[hashmap|`HashMap`]]. El resguardo es la [[clave]], y el abrigo, el [
 
 Lo que guardas se queda dentro. Un `String` entrega su llave, igual aquí que en el `push` de un `Vec`:
 
+:::facil
+- `insert(8, "abrigo")` guarda una pareja. Si el 8 ya está, cambia el abrigo.
+- `get(&8)` busca la clave 8. Solo la mira, y por eso lleva `&`.
+- `contains_key(&8)` dice si la clave está: `true` o `false`.
+
+`get` da un `Option`, porque la clave puede faltar.
+Un texto entre comillas ya es un pase, y va sin `&`: `get("Gato")`.
+
+Lo que guardas se queda dentro.
+Un `String` entrega su llave, el permiso para usarlo. Igual que en el `push` de un `Vec`:
+:::
+
 :::visual G11-el-abrigo-se-queda-dentro
 
 :::pantalla Una cuenta en cada percha
 
 En el libro de huéspedes, cada uno firma con su inicial. ¿Cuántas veces sale cada una? Para contarlas está [[entry|`entry`]]:
+
+:::facil
+En el libro de huéspedes, cada persona firma con su inicial.
+¿Cuántas veces sale cada inicial? Para contarlas está [[entry|`entry`]]:
+:::
 
 :::visual G11-contar-por-apodo
 
@@ -152,9 +274,26 @@ En el libro de huéspedes, cada uno firma con su inicial. ¿Cuántas veces sale 
 
 Falta un detalle: las perchas no están en ningún orden. Estas guardan cuántas camas tiene cada habitación. Son las mismas, en dos ejecuciones:
 
+:::facil
+- `entry(inicial)` busca la percha: el sitio de esa clave.
+- `or_insert(0)` pone un 0 **solo si la clave no estaba**.
+
+`or_insert` da un pase de obra, el permiso para cambiar el número.
+Por eso la línea empieza por `*`.
+
+Un `HashMap` no tiene orden.
+Este guarda cuántas camas tiene cada habitación. Es el mismo en 2 ejecuciones:
+:::
+
 :::visual G11-sin-orden
 
 No van como se colgaron, ni de menor a mayor, ni como ayer. Si necesitas un orden, pasa las claves a un `Vec` y ordénalo con `sort()`.
+
+:::facil
+El orden puede cambiar cada vez.
+No es el de llegada, ni va de menor a mayor.
+Si necesitas un orden, pasa las claves a un `Vec` y ordénalo con `sort()`.
+:::
 
 :::dialogo palanca
 «¿Y entonces cómo encuentro lo mío?»

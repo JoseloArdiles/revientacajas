@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.3", "C13.1"]
 estado = "borrador"
 enunciado = "El maestro compara dos piezas y dice con cuál se queda. ¿Cuál de estas llamadas se puede poner en la línea 17?"
+enunciado_facil = "El maestro compara 2 piezas y dice con cuál se queda. ¿Cuál de estas llamadas puedes poner en la línea 17?"
 codigo = '''
 use std::fmt::Display;
 
@@ -31,6 +32,16 @@ explicacion = """
 Las dos piezas son del mismo tipo, porque en cada llamada `T` es uno solo. Y ese tipo lleva **las dos** insignias de
 la [[restriccion|oferta]]: `PartialOrd`, para `>`, y `Display`, para `{}`. El cerrajero [[monomorfizacion|talla dos copias]] de `elegir`:
 una para enteros y otra para `&str`.
+"""
+explicacion_facil = """
+En cada llamada, `T` es un solo tipo. Las 2 piezas tienen que ser de ese tipo.
+Además, ese tipo cumple **los 2** traits de la [[restriccion|restricción]]:
+
+- `PartialOrd`, para usar `>`.
+- `Display`, para usar `{}`.
+
+Los textos, `&str`, cumplen los 2.
+Al compilar se hacen [[monomorfizacion|2 copias]] de `elegir`: una para enteros y otra para `&str`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas insignias pide `elegir`? ¿Y cuántos tipos admite en una misma llamada?" },

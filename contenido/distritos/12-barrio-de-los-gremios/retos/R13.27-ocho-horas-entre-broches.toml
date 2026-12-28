@@ -33,6 +33,18 @@ explicacion = """
 del hueco, y detrás de los dos puntos va la [[restriccion|insignia que se le pide]]. Sin ella, dentro del molde no se podría llamar a
 `tarifa`, porque no todos los tipos la tienen: artículo E0599.
 """
+explicacion_facil = """
+Las 2 firmas piden lo mismo: un tipo que cumple el trait `Oficio`.
+
+- La corta es [[impl-trait|`quien: &impl Oficio`]].
+- La larga es `<T: Oficio>(quien: &T)`.
+
+En la larga, `T` es el nombre del hueco.
+Detrás de los 2 puntos va el [[restriccion|trait que se le pide]].
+
+Si no pides `Oficio`, dentro no puedes llamar a `tarifa`.
+No todos los tipos tienen ese método: artículo E0599.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "La forma larga dice dos cosas: cómo se llama el hueco y qué insignia se le pide. ¿En qué orden?" },
     { herramienta = "rayos_x", texto = "Dentro se llama a `tarifa`. ¿Qué tiene que prometer la firma para que se pueda?", lineas = [2, 14] },

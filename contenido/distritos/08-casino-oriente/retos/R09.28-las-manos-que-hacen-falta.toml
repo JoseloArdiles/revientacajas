@@ -31,6 +31,17 @@ explicacion = """
 Dentro del `impl`, `Self` es `Bulto`: `Self::Saca` y `Bulto::Saca` son la misma posición. `match self` mira en cuál está el bulto que va
 delante del punto, y entra por su rampa. En `Bulto::Saca.manos()`, los `::` eligen la posición, y el punto llama al método.
 """
+explicacion_facil = """
+Dentro del `impl`, `Self` es `Bulto`.
+`Self::Saca` y `Bulto::Saca` son la misma variante.
+
+`match self` mira qué bulto va delante del punto. Entra por su brazo.
+
+En `Bulto::Saca.manos()` hay 2 signos distintos:
+
+- Los `::` eligen la variante.
+- El punto llama al método.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo se nombra una posición? ¿Y qué tipo es `Self` dentro de este `impl`?" },
     { herramienta = "rayos_x", texto = "La otra rampa ya está puesta. Y en `main` se llama a la saca con su nombre entero.", lineas = [10, 17] },

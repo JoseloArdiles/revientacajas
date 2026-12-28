@@ -28,6 +28,16 @@ explicacion = """
 E0277 de la Jefatura. [[write|`write!`]] es como `println!`, pero escribe en `f`, que es el cartel, y contesta con un `fmt::Result`.
 `use std::fmt;` solo trae el nombre, para poder escribir `fmt::Display`.
 """
+explicacion_facil = """
+`{b}` necesita el trait [[display|`Display`]]. Sin él sale el artículo E0277.
+`Display` no se puede derivar: solo tú sabes cómo se presenta un botín.
+
+[[write|`write!`]] es como `println!`, pero escribe en `f`.
+`f` es el cartel, el sitio donde se prepara el texto.
+`write!` devuelve un `fmt::Result`, que es lo que pide la firma.
+
+`use std::fmt;` trae el nombre. Así puedes escribir `fmt::Display`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué insignia mira `println!` cuando el hueco es `{b}`, sin `:?`?" },
     { herramienta = "rayos_x", texto = "La firma da un sitio donde escribir, `f`, y promete un `fmt::Result`.", lineas = [6, 7] },

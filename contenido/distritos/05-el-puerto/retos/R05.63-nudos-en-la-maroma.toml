@@ -24,6 +24,16 @@ explicacion = """
 `maroma` es un `String`: nació fuera del `for`, así que conserva lo de la vuelta anterior y `push_str` escribe detrás. Son tres
 vueltas, porque `1..4` se queda en el 3.
 """
+explicacion_facil = """
+`nudo` es un [[literal]]: un texto escrito en el programa.
+Se lee en la línea 3 y en cada vuelta. Leerlo no lo gasta ni lo cambia.
+
+`maroma` es un `String` que nace fuera del `for`.
+Por eso conserva lo que tenía en la vuelta anterior.
+`push_str` añade letras detrás.
+
+El rango `1..4` da 3 vueltas: 1, 2 y 3.
+"""
 guion = "G05-nudos-en-la-maroma"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de los dos textos puede crecer? ¿Y qué queda en él al empezar otra vuelta?" },

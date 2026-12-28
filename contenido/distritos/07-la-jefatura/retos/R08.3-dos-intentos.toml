@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.7", "C08.6"]
 estado = "borrador"
 enunciado = "Llega una caja nueva a la mesa y se prueba dos veces. ¿Qué imprime este programa?"
+enunciado_facil = "El programa crea una caja y la prueba 2 veces. ¿Qué imprime?"
 codigo = '''
 struct Caja {
     intentos: u32,
@@ -38,6 +39,20 @@ explicacion = """
 `Caja::nueva(3)` es la ventanilla: entrega una ficha con 3 intentos, sin abrir. `intentos`, a secas, toma el valor del parámetro.
 Después, cada `probar` recibe un pase de obra (`&mut self`) y escribe en esa misma ficha. La resta está fuera del `if`, así que gastan
 las dos llamadas, también la que acierta: 3, 2, 1. Al volver, los cambios siguen ahí, porque nunca hubo otra ficha.
+"""
+explicacion_facil = """
+`Caja::nueva(3)` crea una ficha con 3 intentos y sin abrir.
+`intentos`, a secas, toma el valor del parámetro.
+
+`probar` pide `&mut self`: un permiso para cambiar esa misma ficha.
+
+- La primera llamada gasta 1 intento. Quedan 2.
+- La segunda gasta otro. Queda 1. Como acierta, además abre la caja.
+
+La resta está fuera del `if`.
+Por eso la llamada que acierta también gasta un intento.
+
+Los cambios siguen ahí al volver a `main`, porque solo hay una ficha.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué ficha se empieza? ¿Cuántas veces se llama a `probar`, y qué hace cada vez?" },

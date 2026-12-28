@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.3"]
 estado = "borrador"
 enunciado = "`recado` devuelve uno de los dos textos que recibe. ¿Qué dice `'a` en su firma?"
+enunciado_facil = "`recado` devuelve uno de los 2 textos que recibe. ¿Qué dice `'a` en su firma?"
 codigo = '''
 fn recado<'a>(hoy: &'a str, ayer: &'a str) -> &'a str {
     if hoy.is_empty() { ayer } else { hoy }
@@ -21,6 +22,14 @@ libro = "10.3"
 explicacion = """
 `'a` es un nombre, como la `T` de los moldes: se anuncia en `<'a>`, y ata todo lo que lo lleva. Es el **hilo de latón**. Aquí ata la salida a las dos
 entradas, y quien llama ya sabe qué tiene que seguir ahí mientras use el recado: `hoy` y también `ayer`. Las cintas miden lo mismo con el hilo que sin él.
+"""
+explicacion_facil = """
+`'a` es un nombre, como la `T` de los moldes. Se anuncia en `<'a>`.
+Es como un **hilo de latón**: ata todo lo que lo lleva.
+Aquí ata la salida a las 2 entradas.
+Mientras uses el recado, tienen que seguir ahí `hoy` y también `ayer`.
+
+El hilo no cambia cuánto dura nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una anotación, ¿cambia lo que pasa o cuenta lo que pasa?" },

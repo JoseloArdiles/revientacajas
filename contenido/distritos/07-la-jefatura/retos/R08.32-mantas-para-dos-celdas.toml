@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.7", "C08.3", "C03.2"]
 estado = "borrador"
 enunciado = "La celda 14 pide 2 mantas, y la celda 15 pide 3. Tiene que salir `Celda 14: 2 mantas` y, debajo, `Celda 15: 3 mantas`, pero el segundo pedido sale cambiado. Toca la línea culpable y arréglala:"
+enunciado_facil = "La celda 14 pide 2 mantas. La celda 15 pide 3. Tiene que salir `Celda 14: 2 mantas` y, debajo, `Celda 15: 3 mantas`. Pero el segundo pedido sale cambiado. Toca la línea culpable y arréglala:"
 codigo = '''
 struct Pedido {
     celda: u32,
@@ -30,6 +31,15 @@ explicacion = """
 En la llamada, los números se reparten por orden, y la firma pide primero las mantas. Los dos son `u32`, así que cambiarlos de sitio
 compila y no avisa nadie. Al rellenar la ficha pasa al revés: cada valor va por su nombre, y el orden da igual. Por eso la línea 8 está
 bien, aunque empiece por la celda.
+"""
+explicacion_facil = """
+En la llamada, los números se reparten por orden.
+La firma de `nuevo` pide primero las mantas y después la celda.
+La línea 14 los da al revés.
+Los 2 son `u32`. Por eso compila, y nadie te avisa.
+
+Al rellenar una ficha, cada valor va por su nombre.
+Ahí el orden da igual. Por eso la línea 8 está bien.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde cuenta el orden y dónde cuenta el nombre: en una llamada o al rellenar una ficha?" },

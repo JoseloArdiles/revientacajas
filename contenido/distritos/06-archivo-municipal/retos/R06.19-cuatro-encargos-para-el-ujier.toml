@@ -6,11 +6,21 @@ nivel = "N1"
 conceptos = ["C06.7"]
 estado = "borrador"
 enunciado = "Hay una función para cada encargo, y el ejemplo es lo que se le entrega al llamarla. ¿De qué tipo es su parámetro?"
+enunciado_facil = "Hay una función para cada encargo. El ejemplo es lo que se le entrega al llamarla. ¿De qué tipo es su parámetro?"
 libro = "4.2"
 explicacion = """
 Antes de escribir una firma se hace una pregunta: ¿qué va a hacer la función con lo que recibe? Si solo mira, un pase de visita,
 `&String`. Si lo cambia, un pase de obra: `&mut String` para un texto y `&mut u32` para un número. Y si se lo queda para siempre, el
 valor entero, con su llave: `String`. La llamada y la firma dicen lo mismo, cada una en su sitio.
+"""
+explicacion_facil = """
+Antes de escribir una firma, hazte una pregunta: ¿qué hace la función con lo que recibe?
+
+- Si solo mira, pide un pase de visita: `&String`.
+- Si lo cambia, pide un pase de obra: `&mut String` para un texto y `&mut u32` para un número.
+- Si se lo queda para siempre, pide el valor entero, con su llave: `String`.
+
+La llamada y la firma dicen lo mismo, cada una en su sitio.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada fila, la misma pregunta: ¿la función mira, cambia algo o se queda con lo que recibe?" },

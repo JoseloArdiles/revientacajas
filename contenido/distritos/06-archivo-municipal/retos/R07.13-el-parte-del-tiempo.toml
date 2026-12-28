@@ -19,6 +19,15 @@ explicacion = """
 tiene letras suyas: artículo E0308. Lo normal es quitar el `: String`, y Rust pone solo el `&str`. Si de verdad hacen falta letras
 propias, se piden: `String::from(&parte[5..])` encarga otra taquilla y las copia.
 """
+explicacion_facil = """
+`&parte[5..]` es un `&str`: mira 6 letras de la taquilla de `parte`.
+Pero `tiempo` tiene que ser un `String`, con letras suyas. Es el artículo E0308.
+
+Lo normal es quitar `: String`. Entonces, Rust pone el tipo `&str` solo.
+
+Si necesitas letras propias, pídelas con `String::from(&parte[5..])`.
+Así encargas otra taquilla y copias dentro las letras.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Tiene letras suyas un [[recorte]]? ¿Y un `String`?" },
     { herramienta = "rayos_x", texto = "Delante del `=` hay un tipo, y detrás, un valor. ¿De qué tipo es ese valor?", lineas = [3] },

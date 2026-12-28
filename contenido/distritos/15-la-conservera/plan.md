@@ -14,6 +14,12 @@ sin_chuleta = ["R16.11", "R16.14"]
 
 Eso es una [[closure|*closure*]]: una **navaja**. Una función sin nombre, que se escribe donde hace falta. Se guarda en una variable y se usa como cualquier función:
 
+:::facil
+Una [[closure|closure]] es como una **navaja**: una función sin nombre.
+Se escribe donde hace falta y se guarda en una variable.
+Se usa como cualquier función:
+:::
+
 ```rust salida
 fn main() {
     let lavar = |latas| latas * 2;
@@ -35,9 +41,24 @@ Entre las **barras** van sus parámetros. Si no tiene, se ponen juntas: `||`. De
 
 Los tipos casi nunca se escriben: el Escribano los deduce al ver cómo la usas. Pero una vez deducidos, no cambian. Después de `lavar(30)`, `lavar(0.5)` no compila.
 
+:::facil
+- Los parámetros van entre **barras**. Si no hay, van juntas: `||`.
+- Detrás va lo que hace. Vale lo que su última expresión.
+- Con más de una línea, lleva `{}`.
+
+Los tipos casi nunca se escriben. El Escribano (el compilador) los deduce por cómo la usas.
+Una vez deducidos, no cambian: después de `lavar(30)`, `lavar(0.5)` no compila.
+:::
+
 :::pantalla El bolsillo
 
 Una `fn` solo ve lo que le das. Una navaja tiene **bolsillo**: puede usar las variables de su alrededor. Es la [[captura]].
+
+:::facil
+Una `fn` solo ve lo que le das.
+Una closure puede usar las variables de su alrededor. Es la [[captura]].
+Es como una navaja con **bolsillo**:
+:::
 
 ```rust salida
 fn main() {
@@ -58,6 +79,11 @@ fn main() {
 - `neto` solo **mira** `envase`: lleva un pase de visita.
 - `llenar` **cambia** `caja`: lleva un pase de obra.
 
+:::facil
+- `neto` solo **mira** `envase`. Lleva un pase de visita (`&`).
+- `llenar` **cambia** `caja`. Lleva un pase de obra (`&mut`).
+:::
+
 :::dialogo palanca
 «La que cambia es `caja`. ¿Por qué lleva `mut` también la navaja?»
 :::
@@ -68,6 +94,11 @@ fn main() {
 
 Y mientras quede alguna llamada a `llenar`, `caja` está en obras: nadie más la mira.
 
+:::facil
+`caja` está prestada hasta la última llamada a `llenar`.
+Mientras tanto, nadie más la puede mirar.
+:::
+
 :::pantalla Se lo lleva puesto
 
 Con [[move|`move`]] delante de las barras, la navaja no pide pases: se **queda** con lo que usa.
@@ -77,6 +108,16 @@ Con [[move|`move`]] delante de las barras, la navaja no pide pases: se **queda**
 
 Hace falta cuando la navaja va a durar más que lo que tiene alrededor. Aquí hay una de cada clase, sin `move` y con él:
 
+:::facil
+Con [[move|`move`]] delante de las barras, la closure se **queda** con lo que usa:
+
+- Un `String` entrega su llave. Fuera ya no se puede usar.
+- Un número es [[copy|`Copy`]]: se copia. Hay 2, y cada uno va por su lado.
+
+Hace falta si la closure va a durar más que lo que tiene alrededor.
+Aquí hay una sin `move` y otra con él:
+:::
+
 :::visual G16-el-bolsillo
 
 Según lo que haga con su bolsillo, el Escribano le pone una [[fn-mut|insignia]]. Basta con reconocerlas:
@@ -84,6 +125,15 @@ Según lo que haga con su bolsillo, el Escribano le pone una [[fn-mut|insignia]]
 - `Fn`: solo mira. Se usa las veces que quieras, también con `move`.
 - `FnMut`: cambia algo.
 - `FnOnce`: entrega lo que lleva, y solo sirve una vez.
+
+:::facil
+El Escribano (el compilador) le pone una [[fn-mut|insignia]], que es un trait.
+Depende de lo que hace con su bolsillo. Basta con reconocerlas:
+
+- `Fn`: solo mira. Se usa las veces que quieras, también con `move`.
+- `FnMut`: cambia algo.
+- `FnOnce`: entrega lo que lleva. Solo sirve una vez.
+:::
 
 :::pregunta R16.44
 
@@ -103,6 +153,21 @@ Cada una tiene su `for`: `for lata in &latas`, `in &mut latas` e `in latas`. El 
 
 Aquí van las tres, con el mismo estante:
 
+:::facil
+Un [[iterador]] es como una **cinta transportadora**.
+Trae las latas de un estante (un `Vec`), de una en una.
+Hay 3 maneras de ponerlas:
+
+- `iter()` da pases de visita. El estante se queda como está.
+- `iter_mut()` da pases de obra, para cambiar cada lata.
+- [[into-iter|`into_iter()`]] entrega las latas. El estante ya no se puede usar.
+
+Cada una tiene su `for`: `for lata in &latas`, `in &mut latas` e `in latas`.
+El último llama por dentro a `into_iter()`.
+
+Aquí van las 3, con el mismo estante:
+:::
+
 :::visual G16-tres-maneras
 
 :::pantalla Las estaciones
@@ -111,6 +176,14 @@ Por el camino, la cinta pasa por **estaciones**. En los libros se llaman [[adapt
 
 - [[map|`map`]] **transforma** cada lata. Entran tres y salen tres.
 - [[filter|`filter`]] es una operaria que **deja pasar o retira**. No cambia ninguna.
+
+:::facil
+La cinta pasa por **estaciones**. Se llaman [[adaptador|adaptadores]].
+Reciben una cinta y dan otra:
+
+- [[map|`map`]] **transforma** cada lata. Entran 3 y salen 3.
+- [[filter|`filter`]] **deja pasar o retira**. No cambia ninguna.
+:::
 
 ```rust salida
 fn main() {
@@ -136,6 +209,18 @@ La operaria mira cada lata con un pase: por eso `*g`. Con `iter()` serían dos, 
 
 Otras cuatro: `enumerate` les pone número, desde el 0; `zip` junta dos cintas por parejas, hasta que se acaba la corta; `rev` empieza por el final, y `take(2)` deja pasar las dos primeras.
 
+:::facil
+`filter` mira cada lata con un pase: por eso `*g`.
+Con `iter()` serían 2, `**g`, porque la cinta ya trae pases.
+
+Hay otras 4:
+
+- `enumerate` les pone número, desde el 0.
+- `zip` junta 2 cintas por parejas, hasta que se acaba la corta.
+- `rev` empieza por el final.
+- `take(2)` deja pasar las 2 primeras.
+:::
+
 :::pregunta R16.45
 
 :::pantalla Quien recoge al final
@@ -145,6 +230,16 @@ Al final de la cinta hay alguien que **recoge**. Es el [[consumidor]]:
 - `sum` las suma y `count` las cuenta. `max` da la mayor, en un `Option`: puede no haber ninguna.
 - `any` dice si alguna cumple algo, y `all`, si lo cumplen todas. `find` da la primera que cumple, o `None`.
 - [[collect|`collect`]] llega con un **carro** y las guarda todas.
+
+:::facil
+Al final de la cinta alguien **recoge**. Es el [[consumidor]]:
+
+- `sum` las suma y `count` las cuenta.
+- `max` da la mayor, en un `Option`: puede no haber ninguna.
+- `any` dice si alguna cumple algo. `all`, si lo cumplen todas.
+- `find` da la primera que cumple, o `None`.
+- [[collect|`collect`]] las guarda todas en un **carro**.
+:::
 
 ```rust salida
 fn main() {
@@ -166,6 +261,12 @@ fn main() {
 
 El carro puede ser un `Vec`, un `String`, un `HashMap`… Por eso lleva un **cartel** con su tipo: `Vec<u32>`. A `sum` le pasa igual. Sin cartel, artículo E0283:
 
+:::facil
+El carro puede ser un `Vec`, un `String` o un `HashMap`.
+Por eso escribes su tipo, como en un **cartel**: `Vec<u32>`.
+A `sum` le pasa igual. Sin el tipo, artículo E0283:
+:::
+
 :::dialogo escribano
 «¿En qué lo guardo, si me permite?»
 :::
@@ -176,6 +277,11 @@ El carro puede ser un `Vec`, un `String`, un `HashMap`… Por eso lleva un **car
 
 Si nadie recoge, la cinta **no se mueve**. Da igual cuántas estaciones tenga, o que la guardes en una variable:
 
+:::facil
+Si nadie recoge, la cinta **no se mueve**.
+Da igual cuántas estaciones tenga. Da igual que la guardes en una variable:
+:::
+
 ```rust fragmento
 let pedidos = vec![3, 1];
 pedidos.iter().map(|p| p * 12);
@@ -184,6 +290,17 @@ pedidos.iter().map(|p| p * 12);
 Compila, no hace nada y sale un aviso: «unused `Map` that must be used», hay un `Map` sin usar. Y una nota: *iterators are lazy and do nothing unless consumed*. Los iteradores son perezosos: no hacen nada si nadie recoge. Es la [[pereza]].
 
 Cuando alguien recoge, no se va por tandas. Se va **lata a lata**: la primera pasa por todas las estaciones antes de que entre la segunda, y no hay que guardar nada a medias. Aquí una lava y otra etiqueta:
+
+:::facil
+Compila, pero no hace nada. Sale un aviso: «unused `Map` that must be used».
+Quiere decir que hay un `Map` sin usar.
+Los iteradores son perezosos: no hacen nada si nadie recoge. Es la [[pereza]].
+
+Cuando alguien recoge, se va **lata a lata**.
+La primera pasa por todas las estaciones. Después entra la segunda.
+No hay que guardar nada a medias.
+Aquí una estación lava y otra etiqueta:
+:::
 
 :::visual G16-lavar-y-etiquetar
 
@@ -196,6 +313,15 @@ Cuando alguien recoge, no se va por tandas. Se va **lata a lata**: la primera pa
 :::
 
 `sort_by` ordena el estante. Su navaja recibe dos latas y dice cuál va antes: con `a.cmp(b)`, la menor, y con `b.cmp(a)`, la mayor. `sort_by_key` compara un solo dato de cada una:
+
+:::facil
+`sort_by` ordena el estante. Su closure recibe 2 latas y dice cuál va antes:
+
+- Con `a.cmp(b)`, la menor.
+- Con `b.cmp(a)`, la mayor.
+
+`sort_by_key` compara un solo dato de cada una:
+:::
 
 ```rust salida
 fn main() {
@@ -215,6 +341,10 @@ fn main() {
 
 Un bucle y una cadena de estaciones pueden dar lo mismo, e igual de rápido:
 
+:::facil
+Un bucle y una cadena de estaciones pueden dar lo mismo. Van igual de rápido:
+:::
+
 ```rust salida
 fn main() {
     let cajas = [4, 10, 6];
@@ -232,6 +362,11 @@ fn main() {
 ```
 
 La cadena se lee mejor si cada paso hace una cosa. El `for`, si cada vuelta hace varias.
+
+:::facil
+Usa la cadena si cada paso hace una cosa.
+Usa el `for` si cada vuelta hace varias.
+:::
 
 :::regla
 Si nadie recoge, la cinta no se mueve.

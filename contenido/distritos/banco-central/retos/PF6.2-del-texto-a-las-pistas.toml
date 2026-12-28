@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.4", "C12.6", "C16.8"]
 estado = "borrador"
 enunciado = "Llega `409 491` y tiene que salir `#~.`, tres signos. Se parte la línea, se lee el secreto, se prueba el intento en una caja recién hecha y se juntan los signos. Monta `responder`. Sobran dos líneas:"
+enunciado_facil = "Llega `409 491` y tiene que salir `#~.`, 3 signos. Hay que partir la línea y leer el secreto. Después se prueba el intento en una caja nueva y se juntan los signos. Monta `responder`. Sobran 2 líneas:"
 codigo = '''
 use std::io;
 
@@ -35,6 +36,12 @@ libro = "9.2"
 explicacion = """
 `split_once` parte la línea por el primer espacio, y si no hay ninguno, el intento se queda vacío y lo dirá la caja. La caja es nueva y tiene un solo intento: el juego trae el secreto en cada línea, y no hay nada que
 recordar. Al final, [[collect|`collect`]] junta los signos en un texto, porque la firma pide un `String`.
+"""
+explicacion_facil = """
+1. `split_once` parte la línea por el primer espacio. Si no hay ninguno, el intento queda vacío, y lo dirá la caja.
+2. `leer_combinacion` lee el secreto.
+3. La caja es nueva y tiene un solo intento. Cada línea trae su secreto, y no hay nada que recordar.
+4. [[collect|`collect`]] junta los signos en un `String`, que es lo que pide la firma.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que tener para hacer una caja? ¿Y qué hay que tener para probarla?" },

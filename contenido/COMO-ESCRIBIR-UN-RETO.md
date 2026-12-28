@@ -340,6 +340,11 @@ cada uno: sale donde lo pongas.
 La validación mide las frases, los paréntesis y los porcentajes, y busca las palabras prohibidas; lo demás lo miras tú. En el
 código fuente, una frase por línea: se ve enseguida cuál es larga. Ajustes cuenta solo en cuántas paradas hay textos fáciles.
 
+No pesan en su distrito: van en un archivo aparte, que solo se descarga con ese ajuste puesto.
+
+Las narraciones de los guiones y las fichas de `errores-rustc.toml` no tienen versión fácil: se escriben así para todo el
+mundo. Si una frase pasa de 20 palabras, la validación avisa.
+
 ## Escribir una escena
 
 Las escenas cuentan la historia entre caja y caja: la llegada, el giro, las secretas... Cada una es un

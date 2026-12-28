@@ -21,6 +21,13 @@ explicacion = """
 Detrás de los valores cabe un mensaje propio. Aquí `vueltas(1)` da 3, que es lo que se pide, así que no hay nada que contar: en la lista solo sale `ok`. Si un
 día alguien estropea la función, el parte dirá `assertion ... failed: la rueda se ha atascado`, y se sabrá qué buscar.
 """
+explicacion_facil = """
+Detrás de los valores puedes poner un mensaje propio.
+Aquí, `vueltas(1)` da 3, que es lo que se pide. En la lista solo sale `ok`.
+
+Un día, alguien puede estropear la función.
+Entonces saldrá `assertion ... failed: la rueda se ha atascado`, y sabrás qué buscar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién necesita ese texto: alguien que ve una luz verde o alguien que ve una roja?" },
     { herramienta = "rayos_x", texto = "Son tres cosas separadas por comas. Las dos primeras se comparan.", lineas = [7] },

@@ -23,6 +23,16 @@ explicacion = """
 hasta su último uso, el primer `println!`. Más abajo, coincidirían: artículo E0502. El segundo [[recorte]] se pide cuando ya hay letras
 nuevas que mirar. Pedírselas a `antes` no vale: alargaría su visita más allá del borrado.
 """
+explicacion_facil = """
+`antes` es un pase de visita a un trozo de la noticia.
+Dura hasta su último uso, el primer `println!`.
+
+`clear()` y `push_str` cambian la noticia. Para eso piden un pase de obra, `&mut`.
+Por eso van después de ese `println!`. Si no, sale el artículo E0502.
+
+El segundo [[recorte]] va detrás de `push_str`, cuando ya hay letras nuevas.
+Se pide a `noticia`. Con `&antes[..5]`, la primera visita duraría más que el borrado.
+"""
 guion = "G07-ultima-hora"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué recortes tienen que haberse usado ya cuando se borran las letras? ¿Y cuáles aún no pueden existir?" },

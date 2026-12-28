@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.4"]
 estado = "borrador"
 enunciado = "En el segundo código postal, alguien ha escrito dos oes donde iban dos ceros. El programa imprime `true`. ¿Por dónde ha pasado el error hasta llegar a `main`?"
+enunciado_facil = "En el segundo código postal, alguien ha escrito 2 letras `O` donde iban 2 ceros. El programa imprime `true`. ¿Por dónde ha pasado el error hasta llegar a `main`?"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -28,6 +29,15 @@ libro = "9.2"
 explicacion = """
 La primera llamada va bien, y `primero` es 8001. En la segunda, el [[interrogacion|`?`]] de `postal` devuelve el error a quien la ha llamado, que es
 `tramo`. Lo recibe el `?` de la línea 10, y lo devuelve a su vez a `main`. Un error vuelve por donde se llamó, de una función en otra.
+"""
+explicacion_facil = """
+La primera llamada va bien, y `primero` es 8001.
+En la segunda, el error vuelve paso a paso:
+
+1. El [[interrogacion|`?`]] de `postal` lo devuelve a quien la ha llamado, que es `tramo`.
+2. El `?` de la línea 10 lo recibe, y lo devuelve a `main`.
+
+Un error vuelve por donde se llamó, de una función en otra.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién ha llamado a `postal`? A quien haya llamado vuelve su telegrama, y no más lejos." },

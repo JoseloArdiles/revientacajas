@@ -19,6 +19,17 @@ explicacion = """
 impreso: artículo E0308. Primero hay que abrir el telegrama: con un `match`, con `?` donde se pueda o, para empezar, con `expect`, que es lo
 que propone el `help:`.
 """
+explicacion_facil = """
+`parse::<u32>()` da siempre un [[result|`Result`]], porque con otro texto podría fallar.
+El Escribano (el compilador) mira el tipo, y no lo que pone en el impreso.
+Es el artículo E0308.
+
+Primero hay que abrir el `Result`. Puedes hacerlo así:
+
+- Con un `match`.
+- Con `?`, donde se pueda.
+- Con `expect`, para empezar. Es lo que propone el `help:`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si en el impreso pusiera «siete», ¿con qué contestaría `parse`?" },
     { herramienta = "rayos_x", texto = "Compara lo que admite `intentos` con lo que contesta `parse`.", lineas = [2], paso_guion = 2 },

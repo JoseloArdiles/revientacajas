@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.2", "C14.1"]
 estado = "borrador"
 enunciado = "Se quieren contar los dientes de una rueda, y la línea 9 da el artículo E0597. ¿Qué cambios lo arreglan, cada uno por su cuenta?"
+enunciado_facil = "Hay que contar los dientes de una rueda. La línea 9 da el artículo E0597. ¿Qué cambios lo arreglan, cada uno por su cuenta?"
 codigo = '''
 struct Rueda {
     dientes: u32,
@@ -25,6 +26,17 @@ libro = "10.3"
 explicacion = """
 `rueda` se va en la `}` de la línea 10, y `vista` se usa en la 11: su [[lifetime|cinta]] sobresale. O el dueño nace antes, fuera del bloque, o no se presta y se
 entrega la ficha entera. El tercer arreglo sería usar `vista` antes de esa `}`. Cambiar un tipo no mueve ninguna cinta.
+"""
+explicacion_facil = """
+`rueda` desaparece en la `}` de la línea 10, y `vista` se usa en la 11.
+Su [[lifetime|cinta]], que es el tiempo que vale, sobresale.
+Hay 3 arreglos:
+
+- Crear `rueda` antes, fuera del bloque.
+- No prestarla: `vista = rueda;` entrega la ficha entera.
+- Usar `vista` antes de esa `}`.
+
+Cambiar un tipo no mueve ninguna cinta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Con cada cambio, la misma pregunta: ¿qué sigue existiendo en la última línea?" },

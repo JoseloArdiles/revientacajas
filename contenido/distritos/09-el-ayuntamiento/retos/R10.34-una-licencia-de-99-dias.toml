@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.4", "C10.3"]
 estado = "borrador"
 enunciado = "El Palanca se ha rellenado él mismo una licencia de 99 días, y no se la admiten. Las de verdad son de 30. Tiene que salir `Piso 3: 30 días`. ¿Qué cambio lo arregla del todo?"
+enunciado_facil = "El Palanca se ha rellenado una licencia de 99 días, y no la admiten. Las de verdad son de 30 días. Tiene que salir `Piso 3: 30 días`. ¿Qué cambio lo arregla del todo?"
 codigo = '''
 mod licencias {
     pub struct Licencia {
@@ -36,6 +37,19 @@ explicacion = """
 `dias` va en un sobre lacrado, y desde fuera no se puede leer (E0616) ni rellenar (E0451). El Escribano se para en lo primero, y si solo se
 arregla eso, sale lo otro. Las dos cosas se piden en ventanilla: `Licencia::pedir(3)` rellena la ficha dentro del departamento, y `papel.dias()`
 dice cuántos días tiene.
+"""
+explicacion_facil = """
+El campo `dias` no lleva `pub`. Desde fuera hay 2 cosas que no puedes hacer:
+
+- Leerlo. Es el artículo E0616.
+- Rellenarlo. Es el artículo E0451.
+
+El Escribano (el compilador) solo enseña la primera. Si solo arreglas esa, sale la otra.
+
+Las 2 cosas se piden a funciones con `pub`:
+
+- `Licencia::pedir(3)` rellena la ficha dentro del módulo.
+- `papel.dias()` dice cuántos días tiene.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué no se puede hacer desde fuera con un campo sin `pub`? Leerlo, por ejemplo. ¿Hay algo más?" },

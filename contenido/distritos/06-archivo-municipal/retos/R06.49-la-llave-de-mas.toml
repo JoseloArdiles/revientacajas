@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C06.7", "C06.2"]
 estado = "borrador"
 enunciado = "En la copia del Palanca, la función pide la llave, como en El Puerto, y `equipo` ya no vuelve. ¿Con qué cambio imprime lo mismo que el plan?"
+enunciado_facil = "En la copia del Palanca, la función pide la llave, como en El Puerto. Por eso `equipo` ya no vuelve. ¿Con qué cambio imprime lo mismo que el plan?"
 codigo = '''
 fn anadir_herramienta(@@pide:mut mochila: String@@, nueva: &str) {
     if !mochila.is_empty() {
@@ -40,6 +41,17 @@ explicacion = """
 La llave sale en la línea 21, y al acabar la función se vacía la taquilla: en la 23, `equipo` no tiene nada que enseñar, E0382. En El
 Puerto había que devolver la llave. Aquí basta con no darla: un pase de obra, `&mut`, en la firma y en `main`. El aviso de la línea
 17 iba por ahí: sin ese pase, nadie cambiaba `equipo` y su `mut` sobraba.
+"""
+explicacion_facil = """
+En la línea 21, `equipo` entrega su llave.
+Al acabar la función, la taquilla se vacía.
+En la línea 23, `equipo` ya no se puede leer. Es el artículo E0382.
+
+En El Puerto había que devolver la llave.
+Aquí basta con prestar: un pase de obra, `&mut`, en la firma y en `main`.
+
+La ficha también avisaba de que el `mut` de la línea 17 sobraba.
+Sin ese pase, `equipo` no cambiaba.
 """
 guion = "G06-una-llave-de-mas"
 pistas = [

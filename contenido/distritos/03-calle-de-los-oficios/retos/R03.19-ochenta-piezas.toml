@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.5"]
 estado = "borrador"
 enunciado = "Este programa imprime `Piezas: 80`. Si alguien pone un `;` al final de la línea 2, ¿qué entrega la función?"
+enunciado_facil = "Este programa imprime `Piezas: 80`. Alguien pone un `;` al final de la línea 2. ¿Qué entrega ahora la función?"
 codigo = '''
 fn piezas(relojes: u32) -> u32 {
     relojes * 40
@@ -20,6 +21,15 @@ explicacion = """
 `relojes * 40` es una [[expresion|expresión]] y vale 80. Con un `;` detrás es una [[sentencia]]: la cuenta se hace, el
 resultado se tira y queda `()`, el [[valor-vacio|valor vacío]]. Como la firma promete un `u32`, el Escribano ni siquiera lo
 deja compilar.
+"""
+explicacion_facil = """
+`relojes * 40` es una [[expresion|expresión]] y vale 80.
+Con un `;` detrás es una [[sentencia]]: hace algo, pero no vale nada.
+La cuenta se hace y el resultado se tira.
+Queda `()`, el [[valor-vacio|valor vacío]]: es como una caja sin nada.
+
+La firma promete un `u32`.
+Por eso el programa ya no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Una línea que acaba en `;` vale algo, o solo hace algo?" },

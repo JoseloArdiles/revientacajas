@@ -30,6 +30,16 @@ Un [[match]] tiene que saber qué hacer con **todas** las posiciones, y a `Banco
 programa, antes de ejecutar nada; con una hucha en `main` diría lo mismo. Se arregla con `TipoCaja::Banco => 1000,`. Y el día que
 añadas otra [[variante]], el Escribano te dirá qué `match` tienes que cambiar.
 """
+explicacion_facil = """
+Un [[match]] tiene que decir qué hacer con **todas** las variantes.
+Aquí falta el brazo de `Banco`. Es el artículo E0004.
+
+El Escribano (el compilador) lo ve antes de ejecutar nada.
+Con una hucha en `main` diría lo mismo.
+
+El arreglo es añadir `TipoCaja::Banco => 1000,`.
+Si un día añades otra [[variante]], el error te dirá qué `match` tienes que cambiar.
+"""
 guion = "G09-falta-una-rampa"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene `TipoCaja`? ¿Y cuántas rampas pone el `match`?" },

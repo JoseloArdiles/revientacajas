@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.3", "C10.2"]
 estado = "borrador"
 enunciado = "Has pagado con 20 una póliza de 14, y el cambio se pide en Caja. No compila, porque falta un `pub`. Ponlo donde hace falta:"
+enunciado_facil = "Has pagado con 20 una póliza de 14. El cambio se pide en Caja. El programa no compila, porque falta un `pub`. Ponlo donde hace falta:"
 codigo = '''
 @@fuera:mod@@ tesoreria {
     @@dentro:mod@@ caja {
@@ -24,6 +25,16 @@ explicacion = """
 El camino pasa por tres nombres. `tesoreria` está en la entrada del edificio, como `main`, y desde ahí se ve. `cambio` ya lleva su
 letrero. Se para en la puerta del medio, `caja`: está dentro de `tesoreria`, y lo de dentro nace [[privado]], aunque sea un
 [[modulo|módulo]]. Con [[pub|`pub mod`]], se abre.
+"""
+explicacion_facil = """
+El camino pasa por 3 nombres:
+
+1. `tesoreria` está en la entrada del programa, igual que `main`. Desde ahí se ve.
+2. `caja` está dentro de `tesoreria`, y no lleva `pub`. Aquí se para el camino.
+3. `cambio` ya lleva su `pub`.
+
+Lo de dentro es [[privado]] mientras no lo abras. También un [[modulo|módulo]].
+`caja` se abre con [[pub|`pub mod`]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Dentro de un departamento, ¿qué está cerrado por defecto: solo las funciones, o también otros departamentos?" },

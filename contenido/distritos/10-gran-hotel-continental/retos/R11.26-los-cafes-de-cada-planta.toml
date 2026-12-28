@@ -20,6 +20,14 @@ explicacion = """
 Un número se fotocopia. Sin `&`, `antes` no mira el estante: tiene su propio 8. Como nadie está mirando, `push` puede mudar el estante, y
 después se puede cambiar el hueco 0. Con `let antes = &cafes[0];` sí habría un pase de visita, y el `push` sería el artículo E0502.
 """
+explicacion_facil = """
+Un número se copia. `antes` tiene su propio 8, y no mira la lista.
+Como nadie la está mirando, `push` puede cambiarla.
+Después, el hueco 0 pasa a valer 9. `antes` sigue en 8.
+
+Con `let antes = &cafes[0];` habría un pase de visita: el permiso para mirar la lista.
+Entonces, el `push` sería el artículo E0502.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué guarda `antes`: un pase para mirar el hueco 0 o el número que había allí?" },
     { herramienta = "rayos_x", texto = "Mira qué hay a la derecha del `=`. ¿Hay algún `&`?", lineas = [3] },

@@ -39,6 +39,15 @@ En un `pub struct`, cada campo decide. En un `pub enum` no hay nada que decidir:
 podría ponerles una rampa. El `use` con llaves hace dos tarjetas de visita de una vez. El aviso del Escribano es por otra cosa: en este
 programa nadie crea un `Ratero`.
 """
+explicacion_facil = """
+En un `pub struct`, cada campo decide si se ve desde fuera.
+En un `pub enum` se ven todas sus [[variante|variantes]].
+Sin verlas, nadie podría escribir un `match` con ellas.
+
+El `use` con llaves acorta 2 caminos a la vez.
+
+El Escribano (el compilador) avisa de otra cosa: este programa no crea ningún `Ratero`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si las variantes de un `pub enum` fueran privadas, ¿quién podría usarlo desde fuera?" },
     { herramienta = "rayos_x", texto = "Mira qué rango lleva la ficha y baja con él por el `match`. Lo que se imprime es `texto`.", lineas = [18, 20, 24] },

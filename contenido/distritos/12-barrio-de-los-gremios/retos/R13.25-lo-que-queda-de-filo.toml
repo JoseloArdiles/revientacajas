@@ -38,6 +38,16 @@ explicacion = """
 `jornada` no sabe que le llega una lima, sino algo con la insignia `Gastar`. Qué hace `usar` lo dice el examen de `Lima`: resta 10 al filo y contesta lo
 que queda. La primera llamada cuenta aunque no imprima nada. Y [[impl-trait|`&mut impl Gastar`]] presta la lima de `main`, no una copia.
 """
+explicacion_facil = """
+`jornada` recibe algo que cumple el trait `Gastar`. No sabe que es una lima.
+El `impl` de `Lima` dice qué hace `usar`: resta 10 al filo y devuelve lo que queda.
+
+`jornada` llama a `usar` 2 veces. El filo pasa de 100 a 90, y de 90 a 80.
+La primera llamada cuenta, aunque no imprima nada.
+
+[[impl-trait|`&mut impl Gastar`]] presta la lima de `main`. No hace una copia.
+Por eso en `main` también quedan 80.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas veces se usa la lima? ¿Y de quién es el filo que baja?" },
     { herramienta = "rayos_x", texto = "Cada `usar` pasa por la resta, imprima algo o no.", lineas = [11, 17, 18] },

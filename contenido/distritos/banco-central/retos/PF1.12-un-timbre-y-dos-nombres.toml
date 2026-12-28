@@ -20,6 +20,15 @@ explicacion = """
 En `args` hay tres textos: `timbre`, `reme` y `ferro`. El hueco 0 es para el propio programa, y los [[argumentos-de-la-orden|argumentos]] que has escrito
 empiezan en el 1. Por eso `args[1]` es `reme`.
 """
+explicacion_facil = """
+En `args` hay 3 textos:
+
+- En el hueco 0, `timbre`. Es el propio programa.
+- En el hueco 1, `reme`.
+- En el hueco 2, `ferro`.
+
+Los [[argumentos-de-la-orden|argumentos]] que has escrito empiezan en el 1. Por eso `args[1]` es `reme`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos textos hay en `args`? Uno de ellos no lo has escrito detrás del nombre." },
     { herramienta = "rayos_x", texto = "`collect` los guarda en orden, y los huecos se cuentan desde el 0. ¿Quién va en el 0?", lineas = [4, 5] },

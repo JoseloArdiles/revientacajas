@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.6"]
 estado = "borrador"
 enunciado = "En la centralita miden la clave del día de dos maneras. ¿Qué imprime este programa?"
+enunciado_facil = "La centralita mide la clave del día de 2 maneras. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let clave = String::from("año");
@@ -17,6 +18,18 @@ libro = "8.2"
 explicacion = """
 `len()` cuenta las casillas de la cinta, que son [[byte|bytes]]. La `a` y la `o` ocupan una, y la `ñ`, dos: 4. `chars().count()` va letra
 por letra: 3. Usa `len()` para saber cuánto ocupa un texto. Para comprobar que una palabra tiene tres letras, `chars().count()`.
+"""
+explicacion_facil = """
+`len()` cuenta las casillas que ocupa el texto. Cada casilla es un [[byte]].
+
+- La `a` y la `o` ocupan 1 casilla cada una.
+- La `ñ` ocupa 2.
+
+En total son 4.
+`chars().count()` cuenta las letras: 3.
+
+Usa `len()` para saber cuánto ocupa un texto.
+Usa `chars().count()` para saber cuántas letras tiene.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de las dos cuentas mide casillas, y la otra, letras. ¿Cuál es `len()`?" },

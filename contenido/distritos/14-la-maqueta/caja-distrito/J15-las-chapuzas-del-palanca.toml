@@ -17,10 +17,20 @@ conceptos = ["C15.8", "C15.4", "C15.2"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "`repartir` da lo que le toca a cada cual y lo que sobra. Si no hay nadie, para con «No se puede repartir entre cero ladrones». Está bien: escribe tres pruebas o más para comprobarlo. Con ella tienen que salir verdes, y con cada una de las tres chapuzas del Palanca, alguna roja:"
+enunciado_facil = "`repartir` da lo que le toca a cada persona y lo que sobra. Sin nadie, para con «No se puede repartir entre cero ladrones». Está bien. Escribe 3 pruebas o más. Con ella salen verdes. Con cada una de las 3 chapuzas del Palanca, alguna sale roja:"
 libro = "11.1"
 explicacion = """
 Una chapuza se descubre con un reparto en el que se note. Si no sobra nada, la que se olvida de lo que sobra acierta. Y la que no comprueba el cero también
 para, porque divide entre cero: con `#[should_panic]` a secas saldría verde. Por eso va un trozo del mensaje en [[should-panic|`expected`]].
+"""
+explicacion_facil = """
+Una chapuza se descubre con un reparto en el que se note:
+
+- Una se olvida de lo que sobra. Si no sobra nada, acierta. Prueba un reparto en el que sobre algo.
+- Otra no comprueba el cero. También para, porque divide entre cero.
+
+Con `#[should_panic]` a secas, esta última saldría verde.
+Por eso va un trozo del mensaje en [[should-panic|`expected`]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué monedas y cuántos ladrones darían algo distinto la función buena y cada chapuza?" },

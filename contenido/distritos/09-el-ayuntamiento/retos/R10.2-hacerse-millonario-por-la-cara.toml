@@ -40,6 +40,16 @@ explicacion = """
 abre, artículo E0616. No es un secreto, porque el método `dinero()` lo dice en ventanilla. Es para que nadie lo cambie por la cara: si
 El Gato cobra, lo apunta un método de `banda`. Se llama [[encapsulacion|encapsulación]].
 """
+explicacion_facil = """
+Con `pub struct`, la ficha se ve desde fuera. Pero **cada campo decide** por su cuenta.
+`dinero` no lleva `pub`. Fuera de `banda` no puedes usarlo. Es el artículo E0616.
+
+No es un secreto: el método `dinero()` dice cuánto hay.
+El campo está cerrado para que nadie lo cambie desde fuera.
+Si El Gato cobra, lo apunta un método de `banda`.
+
+A esto se le llama [[encapsulacion|encapsulación]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué campos de `Ladron` llevan `pub`? ¿Y qué métodos?" },
     { herramienta = "rayos_x", texto = "Compara cómo empiezan los dos campos. Después mira cuál de los dos se toca en `main`.", lineas = [3, 4, 23], paso_guion = 3 },

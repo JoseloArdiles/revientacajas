@@ -32,6 +32,16 @@ En la línea 12, el rótulo sale de la ficha con su llave, y ese renglón queda 
 artículo E0382. Pero la 13 escribe otro texto en ese mismo renglón, y la ficha vuelve a estar entera. El Escribano lleva la cuenta campo a
 campo, y le basta con que no falte ninguno cuando se pide todo. Eso sí: sin `mut` en `puerta`, la 13 no compilaría.
 """
+explicacion_facil = """
+- La línea 12 saca el texto de `rotulo` y se lo da a `viejo`. A la ficha le falta un campo.
+- La línea 13 escribe otro texto en ese campo. La ficha vuelve a estar entera.
+
+El Escribano (el compilador) mira cada campo por separado.
+La línea 16 pide la ficha entera, y ya están todos.
+
+Con `{puerta:?}` justo detrás de la línea 12, saldría el artículo E0382.
+Sin `mut` en `puerta`, la línea 13 no compilaría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le falta a la ficha después de la línea 12? ¿Y le sigue faltando cuando se imprime entera?" },
     { herramienta = "rayos_x", texto = "Dibuja los dos renglones y apunta qué hay en cada uno después de estas líneas.", lineas = [12, 13, 14, 16] },

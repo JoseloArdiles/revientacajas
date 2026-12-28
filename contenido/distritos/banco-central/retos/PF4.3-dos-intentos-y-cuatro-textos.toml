@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.4", "C08.6"]
 estado = "borrador"
 enunciado = "La caja tiene el secreto 4, 0, 9 y dos intentos, y llegan cuatro textos. ¿Qué imprime este programa?"
+enunciado_facil = "La caja tiene el secreto 4, 0, 9 y 2 intentos. Llegan 4 textos. ¿Qué imprime este programa?"
 codigo = '''
 mod comparador;
 mod entrada;
@@ -84,6 +85,12 @@ libro = "5.3"
 explicacion = """
 `491` gasta el primero. `4x9` no se puede leer: el `?` sale de `probar` antes de la resta, y sigue quedando uno. `904` gasta el último: el 0 está en su sitio, y las otras dos, cambiadas. Con
 `409` ya es tarde, aunque sea la buena: sin intentos, la caja ni lo lee.
+"""
+explicacion_facil = """
+- `491` gasta el primer intento. Queda 1.
+- `4x9` no se puede leer. El `?` sale de `probar` antes de la resta. Sigue quedando 1.
+- `904` gasta el último. El 0 está en su sitio, y las otras 2, cambiadas.
+- `409` es la buena, pero ya es tarde. Sin intentos, la caja ni la lee.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué líneas de `probar` se ejecutan cuando el texto no se puede leer?" },

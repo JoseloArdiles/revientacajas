@@ -19,6 +19,18 @@ Las piezas de una [[tupla]] las separan las comas que van fuera de las comillas.
 texto `"Reloj, 120"`, el carácter `'B'` y el número 2. La coma de dentro del texto es un carácter más, como la `R`. Por eso
 `lote.0` lo imprime entero y `lote.1` es el estante.
 """
+explicacion_facil = """
+Las comas que separan los valores de una [[tupla]] van fuera de las comillas.
+Esta tupla tiene 3 valores, y cada uno es de un tipo:
+
+- El texto `"Reloj, 120"`.
+- El carácter `'B'`.
+- El número 2.
+
+La coma de dentro del texto es un carácter más, como la `R`.
+Por eso `lote.0` imprime el texto entero.
+`lote.1` es el estante.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Tienen que parecerse en algo las piezas de una tupla? ¿Con qué número empiezan?" },
     { herramienta = "rayos_x", texto = "Hay tres comas en la línea 2, pero no todas hacen el mismo trabajo. Mira cuáles están dentro de las comillas.", lineas = [2] },

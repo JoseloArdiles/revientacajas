@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.5", "C07.6"]
 estado = "borrador"
 enunciado = "En el Archivo Municipal hay dos salas y un lema en la puerta. El programa pone corchetes en cuatro líneas, y el Escribano no deja pasar una:"
+enunciado_facil = "En el Archivo Municipal hay 2 salas y un lema en la puerta. El programa usa corchetes en 4 líneas, y no compila por una de ellas:"
 codigo = '''
 fn main() {
     let salas = ["Norte", "Sur"];
@@ -21,6 +22,18 @@ explicacion = """
 `salas` es una fila: `salas[1]` es su segundo elemento, `Sur`. `lema` es un texto, y `lema[1]` no dice si se quiere una letra o un
 byte: artículo E0277. Con un tramo, `&lema[..2]`, sí vale. Y la línea 7 hace las dos cosas, una detrás de otra: `salas[0]` es `Norte`,
 un elemento de la fila, y `[..1]` recorta un tramo de ese texto, la `N`.
+"""
+explicacion_facil = """
+`salas` es una fila. `salas[1]` es su segundo elemento: `Sur`.
+
+`lema` es un texto.
+`lema[1]` no dice si pides una letra o un byte. Es el artículo E0277.
+Con un tramo sí vale: `&lema[..2]`.
+
+La línea 7 hace 2 cosas, una detrás de otra:
+
+- `salas[0]` es `Norte`, un elemento de la fila.
+- `[..1]` recorta un tramo de ese texto: la `N`.
 """
 guion = "G07-dos-salas-y-un-lema"
 pistas = [

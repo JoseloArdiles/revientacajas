@@ -23,6 +23,15 @@ La firma pide un pase a un texto, y por eso las dos llamadas llevan `&`. `&parte
 `&str` del texto entero. `&parte[..6]` ya es un `&str`: el de las seis primeras letras. A `teclear` le da igual cuál le llegue. Con esa
 misma firma valdría también un [[literal]].
 """
+explicacion_facil = """
+La firma pide un pase a un texto. Por eso las 2 llamadas llevan `&`.
+
+- `&parte` es un `&String`. Rust lo convierte en un `&str` del texto entero.
+- `&parte[..6]` ya es un `&str`: mira las 6 primeras letras.
+
+`teclear` acepta los 2 igual.
+También aceptaría un [[literal]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "La función no se queda con el texto: pide un pase para mirarlo. ¿Qué signo lleva delante un pase?" },
     { herramienta = "rayos_x", texto = "Para la segunda llamada, cuenta las letras de `lluvia`. ¿Con qué número se para el recorte justo detrás?", lineas = [1, 6] },

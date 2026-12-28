@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.1"]
 estado = "borrador"
 enunciado = "El maestro prueba en el yunque lo que le traigan, una pesa o un sello, y lo devuelve. ¿Qué va en cada hueco de la firma?"
+enunciado_facil = "El maestro prueba una pieza en el yunque y la devuelve. Puede ser una pesa o un sello. ¿Qué va en cada hueco de la firma?"
 codigo = '''
 fn probar@@anuncio@@(pieza: T) -> @@vuelve@@ {
     println!("Aguanta");
@@ -22,6 +23,15 @@ libro = "10.1"
 explicacion = """
 `T` se anuncia una vez, detrás del nombre: `fn probar<T>`. Desde ahí se usa como un tipo más, en lo que entra y en lo que sale. Los tipos de
 verdad no están en la firma, porque los pone cada llamada: en la primera, `T` es un entero, y en la segunda, un `char`.
+"""
+explicacion_facil = """
+`<T>` va detrás del nombre: `fn probar<T>`. Ahí se anuncia `T`.
+Después, `T` se usa como un tipo más: en lo que entra y en lo que sale.
+
+Los tipos de verdad no están en la firma. Los pone cada llamada:
+
+- En la primera, `T` es un entero.
+- En la segunda, `T` es un `char`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función, dos llamadas. ¿Se devuelve lo mismo en las dos?" },

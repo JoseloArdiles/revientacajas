@@ -24,6 +24,15 @@ explicacion = """
 `find` pide de una en una. El 3 pasa por `map`, se escribe `Giro 3`, llega como 30 y no vale. El 8 llega como 80, y ya está: `find` lo entrega en un `Some` y no pide más.
 El 5 se queda sin entrar en la cinta transportadora, aunque también cumpliría: ni siquiera se escribe su línea.
 """
+explicacion_facil = """
+`find` pide los números de uno en uno:
+
+- El 3 pasa por `map`, y sale `Giro 3`. Llega como 30, y no vale.
+- El 8 pasa por `map`, y sale `Giro 8`. Llega como 80, y vale.
+
+`find` da `Some(80)` y no pide más.
+El 5 no llega a entrar en la cinta. Por eso no sale su línea, aunque también cumpliría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`find` deja de pedir en cuanto encuentra una. ¿Qué les pasa a las que quedan?" },
     { herramienta = "rayos_x", texto = "Sigue al 3 por las dos navajas. Después, al 8. ¿Hace falta el 5?", lineas = [6, 7, 9] },

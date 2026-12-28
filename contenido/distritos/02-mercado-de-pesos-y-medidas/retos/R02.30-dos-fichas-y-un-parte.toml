@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.3", "C02.4", "C02.6"]
 estado = "borrador"
 enunciado = "Hay **tres** errores. El Escribano enseña dos, y el tercero solo sale al ejecutar. Arréglalos todos:"
+enunciado_facil = "Hay **3** errores. El Escribano (el compilador) enseña 2. El tercero solo sale al ejecutar. Arregla los 3:"
 codigo = '''
 fn main() {
     let oro = (@@gramos:12@@, 55.5);
@@ -22,6 +23,18 @@ explicacion = """
 Los dos primeros se ven leyendo: un entero no se multiplica por un decimal, y `"T"` es un texto, no un `char`. El tercero
 espera a la línea 6: 250 más 6 son 256, uno más de lo que admite un `u8`. Como `cerrojos` lleva `mut`, el Escribano da su
 Conforme, y quien lo para es la inspectora, al ejecutar.
+"""
+explicacion_facil = """
+Hay 2 errores que se ven al leer el código:
+
+- Un entero no se multiplica por un número con decimales. El `12` pasa a `12.0`.
+- `"T"` es un texto. Un `char` lleva comillas simples: `'T'`.
+
+El tercero sale al ejecutar la línea 6.
+250 + 6 son 256, y un `u8` llega hasta 255.
+`cerrojos` lleva `mut`.
+Por eso el Escribano (el compilador) no hace la cuenta y deja pasar el programa.
+Al ejecutarlo hay un pánico: llega la inspectora.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada valor: ¿lleva punto?, ¿es una letra o un texto?, ¿hasta dónde va a llegar?" },

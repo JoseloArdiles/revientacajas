@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C02.4"]
 estado = "borrador"
 enunciado = "Siete monedas para dos ladrones, y luego otra cuenta con decimales. ¿Qué imprime?"
+enunciado_facil = "Hay 7 monedas para 2 ladrones. Después hay otra cuenta con decimales. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let botin = 7;
@@ -19,6 +20,16 @@ libro = "3.2"
 explicacion = """
 Entre enteros, `/` pierde los decimales: cada ladrón se lleva 3. Lo que sobra lo da `%`, el [[resto]]: 1. Los
 números de la última línea llevan punto, así que son `f64`, y entre ellos la división conserva los decimales.
+"""
+explicacion_facil = """
+`botin` y `ladrones` son números enteros.
+Entre enteros, `/` quita los decimales: 7 entre 2 da 3.
+`%` da lo que sobra.
+Se llama [[resto]].
+Aquí sobra 1.
+
+Los números de la línea 6 llevan punto: son `f64`.
+Entre números `f64`, la división guarda los decimales: 3.5.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo son `botin` y `ladrones`? ¿Y los dos números de la línea 6?" },

@@ -7,6 +7,7 @@ conceptos = ["C09.7", "C09.6"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "En el guardarropa quedan dos abrigos, y en uno hay una tarjeta. Ordena las líneas para que imprima `De la mesa 6`, `A su percha`, `Sin tarjeta` y `A su percha`. Sobra una:"
+enunciado_facil = "En el guardarropa quedan 2 abrigos. En uno hay una tarjeta. Ordena las líneas para que imprima `De la mesa 6`, `A su percha`, `Sin tarjeta` y `A su percha`. Sobra una línea:"
 codigo = '''
 fn mirar(abrigo: Option<u32>) {
     if let Some(mesa) = abrigo {
@@ -27,6 +28,16 @@ explicacion = """
 [[if-let|`if let`]] pregunta si `abrigo` encaja en `Some(mesa)`. El primero encaja, y `mesa` es 6. El segundo es un `None` y va al `else`, sin
 abrir nada a lo bruto. Lo que se hace con los dos abrigos va detrás de las llaves. Y el patrón va delante del `=`: es lo que estrena el
 nombre `mesa`.
+"""
+explicacion_facil = """
+[[if-let|`if let`]] pregunta si `abrigo` encaja en `Some(mesa)`.
+
+- El primero encaja, y `mesa` es 6.
+- El segundo es un `None`. Hace el `else`.
+
+Los 2 abrigos van a su percha. Por eso esa línea va detrás de todas las llaves.
+
+El patrón va a la izquierda del `=`, porque ahí nace el nombre `mesa`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea sale con los dos abrigos? ¿Y cuáles, solo con uno?" },

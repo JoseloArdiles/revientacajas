@@ -21,7 +21,7 @@ linea = 1
 ops = [
     { op = "declarar_funcion", nombre = "parte", parametros = ["botin: u32", "ladrones: u32"], retorno = "u32" },
 ]
-narracion = "Una función es un taller. Tiene una ventanilla por parámetro, con su nombre y su tipo, y un mostrador de salida con el tipo de lo que entrega. De momento, nadie la ha llamado."
+narracion = "Una función es un taller. Tiene una ventanilla por parámetro, con su nombre y su tipo. También tiene un mostrador de salida, con el tipo de lo que entrega. De momento, nadie la ha llamado."
 
 [[paso]]
 linea = 5

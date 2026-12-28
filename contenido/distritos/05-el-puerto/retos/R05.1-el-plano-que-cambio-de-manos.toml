@@ -19,6 +19,15 @@ Un `String` guarda sus letras en la consigna. `let copia = plano;` no copia las 
 valor solo tiene un dueño, así que `plano` ya no puede usarse: artículo E0382. Fíjate además en la nota al margen: Rust
 también avisa de lo que no usas, y aquí `copia` no la usa nadie. Un aviso no impide compilar.
 """
+explicacion_facil = """
+Un `String` guarda sus letras en la consigna (el montículo).
+`let copia = plano;` no copia las letras. Entrega la **llave** a `copia`.
+La llave es el permiso para usar el valor, y solo la tiene un dueño.
+En la línea 4, `plano` ya no la tiene. Es el artículo E0382.
+
+Rust también avisa de que `copia` no se usa.
+Un aviso no impide compilar.
+"""
 guion = "G05-el-plano-que-cambio-de-manos"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos dueños puede tener un valor a la vez? ¿Qué le pasa a un `String` cuando lo asignas a otra variable?" },

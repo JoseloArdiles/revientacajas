@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.5", "C12.6"]
 estado = "borrador"
 enunciado = "De noche, por cada telegrama se apunta la hora en una hoja. `ultima` lee el apunte del final, y hay noches sin ninguno. ¿Qué tiene que prometer su firma?"
+enunciado_facil = "De noche, la hora de cada telegrama se apunta en una hoja. `ultima` lee el apunte del final. Algunas noches no hay ninguno. ¿Qué tiene que prometer su firma?"
 codigo = '''
 fn ultima(hoja: &[&str]) -> @@promesa@@ {
     let hora = hoja.last().ok_or("noche tranquila")?;
@@ -23,6 +24,17 @@ explicacion = """
 `last` da un `Option`, pero [[ok-or|`ok_or`]] ya lo ha convertido en un telegrama cuando llega al `?`: hace falta un `Result`. Entre `<>` va primero
 el tipo del valor y después el del motivo. De la última línea sale un `String`, y el `&str` de la 2 lo traduce el `?`. Una firma tiene que valer para
 todas las salidas de la función.
+"""
+explicacion_facil = """
+`last` da un `Option`. Pero [[ok-or|`ok_or`]] lo convierte en un `Result` antes de llegar al `?`.
+Por eso la firma promete un `Result`.
+
+Entre `<>` va primero el tipo del valor, y después el del motivo:
+
+- El valor es un `u32`.
+- El motivo es un `String`. El de la línea 2 es un `&str`, y `?` lo cambia.
+
+Una firma tiene que valer para todas las salidas de la función.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La función puede acabar de tres maneras. ¿Qué entrega en cada una?" },

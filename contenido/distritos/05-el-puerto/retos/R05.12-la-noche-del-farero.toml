@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.1", "C05.2"]
 estado = "borrador"
 enunciado = "El farero prepara la noche. Al llegar a la línea 6, ¿cuántas taquillas hay ocupadas en la consigna?"
+enunciado_facil = "La consigna es el montículo: la memoria con taquillas. Cuando el programa llega a la línea 6, ¿cuántas taquillas hay ocupadas?"
 codigo = '''
 fn main() {
     let turnos = [6, 14, 22, 6, 14, 22];
@@ -21,6 +22,16 @@ explicacion = """
 Cada `String::from` encarga su taquilla, así que hay dos. El array guarda seis números, pero siempre serán seis: va entero en la
 bandeja, igual que el `bool`. En la bandeja están también las dos llaves, la de `faro` y la de `clave`. Solo las letras están en la
 consigna.
+"""
+explicacion_facil = """
+Cada `String::from` encarga una taquilla.
+Aquí hay 2: la de `faro` y la de `clave`.
+
+El array guarda 6 números, y siempre serán 6.
+Por eso va entero en la bandeja de `main`. El `bool` también.
+
+En la bandeja están además las 2 llaves.
+En la consigna solo están las letras.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que poder hacer un valor para necesitar una taquilla?" },

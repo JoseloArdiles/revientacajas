@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C06.5", "C06.2"]
 estado = "borrador"
 enunciado = "El carro trae 7 expedientes, y en la balda ya hay 20. La función recibe dos pases y trabaja con ellos. ¿Qué imprime este programa?"
+enunciado_facil = "El carro trae 7 expedientes, y en la balda ya hay 20. La función recibe 2 pases y trabaja con ellos. ¿Qué imprime este programa?"
 codigo = '''
 fn pasar(de: &mut u32, a: &mut u32) {
     *a += *de;
@@ -24,6 +25,17 @@ explicacion = """
 El `*` sirve para leer y para escribir. En la línea 2, `*de` lee el 7 del carro y `*a` es la balda, que pasa de 20 a 27. En la 3,
 `*de = 0` deja el carro vacío. Los números que cambian son los de `main`, porque hasta ellos llevan las flechas. Hay dos pases de
 obra a la vez, y no chocan: cada uno lleva a una variable distinta.
+"""
+explicacion_facil = """
+El `*` sigue la flecha. Sirve para leer y para escribir.
+
+- En la línea 2, `*de` lee el 7 del carro. `*a` es la balda, que pasa de 20 a 27.
+- En la línea 3, `*de = 0` deja el carro vacío.
+
+Cambian los números de `main`, porque las flechas llevan hasta ellos.
+
+Hay 2 pases de obra, `&mut`, a la vez, y no chocan.
+Cada uno lleva a una variable distinta.
 """
 guion = "G06-el-carro-de-los-expedientes"
 pistas = [

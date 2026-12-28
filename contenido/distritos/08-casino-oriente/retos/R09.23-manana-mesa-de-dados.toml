@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.3"]
 estado = "borrador"
 enunciado = "Hoy este programa compila. Mañana se estrena una mesa de dados: alguien añade `Dados,` a la lista de `Mesa` y no toca nada más. ¿Qué pasa?"
+enunciado_facil = "Hoy este programa compila. Mañana, alguien añade `Dados,` a la lista de `Mesa`. No cambia nada más. ¿Qué pasa?"
 codigo = '''
 enum Mesa {
     Ruleta,
@@ -29,6 +30,16 @@ explicacion = """
 El [[match]] de `cierre` nombra dos mesas, y la lista tendrá tres. El Escribano las compara al leer el programa, aunque en `main` no haya
 ninguna mesa de dados: artículo E0004. Y te hace un favor: falta decidir a qué hora cierra. Con un `_` al final habría compilado, y no se
 enteraría nadie.
+"""
+explicacion_facil = """
+El [[match]] de `cierre` nombra 2 mesas, y la lista tendrá 3.
+El programa no compila. Es el artículo E0004.
+
+El Escribano (el compilador) compara los brazos con la lista antes de ejecutar nada.
+Por eso no importa qué mesas usa `main`.
+
+El error te ayuda: falta decidir a qué hora cierra esa mesa.
+Con un `_` al final compilaría, y nadie te avisaría.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `match` hace algo con cada posición de la lista. ¿Qué pasa con él cuando la lista crece?" },

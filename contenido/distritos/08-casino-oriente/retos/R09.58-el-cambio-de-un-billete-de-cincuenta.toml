@@ -7,6 +7,7 @@ conceptos = ["C09.8", "C02.3", "C03.6"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "La cena del casino cuesta 30. Tiene que salir `Paga con 50`, `20` y, para quien no trae billete, `0`. Pero en la segunda llamada llega la inspectora. ¿Qué se escribe en la línea 2?"
+enunciado_facil = "La cena del casino cuesta 30. Tiene que salir `Paga con 50` y, debajo, `20`. Si no hay billete, tiene que salir `0`. Pero la segunda llamada entra en pánico. ¿Qué escribes en la línea 2?"
 codigo = '''
 fn cambio(billete: Option<u32>) -> u32 {
     @@saca:let pago = billete.unwrap();@@
@@ -24,6 +25,15 @@ explicacion = """
 Con [[let-else|`let ... else`]], o hay billete o te vas. Si lo hay, `pago` queda para el resto de la función. Si no, `return 0` sale de `cambio` antes
 de imprimir y de restar, y `main` escribe ese 0. Poner un 0 en `pago` parece lo mismo y no lo es: la función seguiría hasta 0 - 30, que no
 cabe en un `u32`.
+"""
+explicacion_facil = """
+Con [[let-else|`let ... else`]], o hay billete o sales de la función.
+
+- Si lo hay, `pago` queda para el resto de la función.
+- Si no lo hay, `return 0` sale de `cambio` antes de imprimir y de restar. `main` escribe ese 0.
+
+Poner un 0 en `pago` no es lo mismo.
+La función seguiría y haría 0 - 30. El resultado no cabe en un `u32`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Sin billete, ¿se tiene que hacer algo de lo que hay debajo de la línea 2?" },

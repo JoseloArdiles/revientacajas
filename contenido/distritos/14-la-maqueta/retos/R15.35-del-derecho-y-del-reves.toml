@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.8", "C15.3"]
 estado = "borrador"
 enunciado = "`capicua` dice si una clave se lee igual del derecho y del revés, y su prueba sale verde. El Palanca la cambia por una chapuza que solo mira si la primera cifra y la última son iguales. ¿Qué comprobación la descubre?"
+enunciado_facil = "`capicua` dice si una clave se lee igual del derecho y del revés. Su prueba sale verde. El Palanca pone una chapuza: solo mira si la primera cifra y la última son iguales. ¿Qué comprobación la descubre?"
 codigo = '''
 fn capicua(clave: &[u8]) -> bool {
     for i in 0..clave.len() {
@@ -27,6 +28,15 @@ libro = "11.1"
 explicacion = """
 `[3, 8, 5, 3]` empieza y acaba igual, pero del revés es `[3, 5, 8, 3]`. La función buena dice `false`, y la chapuza, `true`: con el `!` delante, esa línea sale roja. En las otras dos
 aciertan las dos versiones. Sin la línea 13, la prueba seguiría verde con la chapuza dentro.
+"""
+explicacion_facil = """
+`[3, 8, 5, 3]` empieza y acaba igual, pero del revés es `[3, 5, 8, 3]`.
+
+- La función buena dice `false`.
+- La chapuza dice `true`. Con el `!` delante, esa línea sale roja.
+
+En las otras 2 líneas aciertan las 2 versiones.
+Sin la línea 13, la prueba seguiría verde con la chapuza dentro.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué clave contestarían cosas distintas la función buena y la chapuza?" },

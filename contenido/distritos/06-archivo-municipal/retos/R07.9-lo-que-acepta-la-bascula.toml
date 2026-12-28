@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C07.3"]
 estado = "borrador"
 enunciado = "En la línea 8, `medir` recibe un literal. ¿Con cuál de estas llamadas, puesta en su lugar, no compilaría?"
+enunciado_facil = "En la línea 8, `medir` recibe un literal. Cambia esa llamada por una de estas. ¿Con cuál no compila el programa?"
 codigo = '''
 fn medir(texto: &str) -> usize {
     texto.len()
@@ -22,6 +23,16 @@ explicacion = """
 `medir` pide un `&str`: un pase a un texto. Le sirve un [[literal]], que ya lo es. Le sirve un [[recorte]] de un `String`. Y le
 sirve `&nota`, porque Rust convierte solo un `&String` en un `&str`. Lo que no le sirve es `nota` a secas: eso no es un pase, es
 el `String` con su llave. Artículo E0308.
+"""
+explicacion_facil = """
+`medir` pide un `&str`: un pase a un texto. Le sirven 3 cosas:
+
+- Un [[literal]], que ya es un `&str`.
+- Un [[recorte]] de un `String`, que también lo es.
+- `&nota`, porque Rust convierte el `&String` en un `&str`.
+
+`nota`, sin el `&`, no es un pase.
+Es el `String` con su llave, y no le sirve. Es el artículo E0308.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La firma pide un pase. ¿Cómo se ve en una llamada que se entrega un pase?" },

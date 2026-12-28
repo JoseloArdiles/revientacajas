@@ -21,7 +21,16 @@ fn main() {
 libro = "4.1"
 explicacion = """
 Lo último de una función, sin `;`, es lo que entrega. Aquí es `bulto`, y con él viaja la llave: la recibe el `caja` nuevo de la
-línea 8. Devolver también es [[mover]]. Con `;` no se entregaría nada, y la taquilla se vaciaría al terminar `revisar`.
+línea 8. Devolver también es [[mover]]. Con `;` no se entregaría nada, y el programa no compilaría: la firma promete un `String`.
+"""
+explicacion_facil = """
+Lo último de una función, sin `;`, es lo que entrega.
+Aquí es `bulto`, y con él va su llave: el permiso para usar el texto.
+La recibe la variable `caja` de la línea 8.
+Devolver también es [[mover]].
+
+Con `bulto;`, la función no entrega su valor.
+El programa no compila, porque la firma promete un `String`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo se llama, dentro de `revisar`, quien tiene la llave? ¿Cómo se entrega un valor?" },

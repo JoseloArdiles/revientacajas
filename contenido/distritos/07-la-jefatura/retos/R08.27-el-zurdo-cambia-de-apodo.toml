@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.3", "C05.4"]
 estado = "borrador"
 enunciado = "La ficha nueva del Zurdo se rellena con ayuda de la vieja. Si después de la línea 16 se quiere leer algo más de `vieja`, ¿qué campos se pueden pedir todavía?"
+enunciado_facil = "La ficha nueva del Zurdo sale, en parte, de la vieja. Después de la línea 16 quieres leer algo más de `vieja`. ¿Qué campos puedes pedir todavía?"
 codigo = '''
 struct Ficha {
     apodo: String,
@@ -30,6 +31,16 @@ explicacion = """
 Hay que mirar dos cosas: qué campos salen de `vieja` y de qué tipo son. El apodo no sale de ahí: la ficha nueva trae el suyo. Los otros
 dos, sí, pero los robos son un número y se fotocopian. Solo `barrio` entrega su llave, y pedírselo a `vieja` sería el artículo
 E0382.
+"""
+explicacion_facil = """
+Mira 2 cosas: qué campos salen de `vieja` y de qué tipo son.
+
+- El apodo no sale de `vieja`. La ficha nueva trae el suyo.
+- Los robos salen de `vieja`, pero son un número. Se copian.
+- El barrio sale de `vieja` y es un `String`. Se mueve a la ficha nueva.
+
+Por eso `vieja.apodo` y `vieja.robos` se pueden leer.
+Pedir `vieja.barrio` sería el artículo E0382.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué le falta por escribir a la ficha nueva? De eso, ¿qué tiene llave?" },

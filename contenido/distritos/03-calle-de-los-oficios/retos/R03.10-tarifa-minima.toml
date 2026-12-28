@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.6"]
 estado = "borrador"
 enunciado = "El cerrajero cobra 20 por hora. Si no trabaja ni una, cobra 5 por ir. ¿Qué imprime?"
+enunciado_facil = "El cerrajero cobra 20 por hora. Si trabaja 0 horas, cobra 5 por ir. ¿Qué imprime?"
 codigo = '''
 fn cobro(horas: u32) -> u32 {
     if horas == 0 {
@@ -23,6 +24,15 @@ libro = "3.3"
 explicacion = """
 Con 0 horas se entra en el `if`, y `return 5;` acaba la función ahí mismo: a la línea 5 no se llega. Con 2 horas no se
 entra, y la función acaba como casi todas: su última línea, sin `;`, entrega 40.
+"""
+explicacion_facil = """
+`cobro(0)` entra en el `if`, porque `horas` es 0.
+`return 5;` entrega un 5 y acaba la función ahí mismo.
+No llega a la línea 5.
+
+`cobro(2)` no entra en el `if`.
+Llega a la última línea, que va sin `;`.
+Entrega 2 por 20, que son 40.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué línea acaba la función con 0 horas? ¿Y con 2?" },

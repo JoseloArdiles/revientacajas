@@ -19,6 +19,13 @@ explicacion = """
 `vec![3, 1]` da un estante con dos huecos ocupados. Cada [[push|`push`]] guarda lo suyo en el siguiente, siempre **al final**: primero el 5 y
 después el 2. `len()` cuenta los huecos ocupados, y son cuatro. El último es el número 3, porque se numeran desde el 0.
 """
+explicacion_facil = """
+`vec![3, 1]` crea una lista con 2 huecos ocupados.
+Cada [[push|`push`]] guarda lo suyo **al final**: primero el 5 y después el 2.
+
+`len()` cuenta los huecos ocupados: 4.
+El último es el número 3, porque se numeran desde el 0.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde guarda `push` lo que llega: delante de lo que hay o detrás?" },
     { herramienta = "rayos_x", texto = "El estante empieza con dos pisos. Añade uno por cada `push`, en orden, y cuenta los huecos ocupados.", lineas = [2, 3, 4] },

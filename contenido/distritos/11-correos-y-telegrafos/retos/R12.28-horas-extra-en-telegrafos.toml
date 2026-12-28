@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.5", "C12.4"]
 estado = "borrador"
 enunciado = "Dos funciones para el turno de telégrafos. Cada una abre un telegrama con `?`, y el Escribano solo deja pasar una. ¿Cuál se queda fuera?"
+enunciado_facil = "Hay 2 funciones para el turno de telégrafos. Cada una abre un `Result` con `?`. El Escribano solo deja pasar una. ¿Cuál se queda fuera?"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -29,6 +30,17 @@ explicacion = """
 Las dos líneas del [[interrogacion|`?`]] hacen lo mismo, y lo que cambia es la firma. `es_de_noche` promete un `bool`, y un error no cabe en un sí o un no: el
 tubo no lleva a ninguna parte, artículo E0277. Se arregla prometiendo un `Result<bool, ParseIntError>` y acabando con `Ok(hora > 20)`, o leyendo
 el telegrama ahí mismo con un `match`.
+"""
+explicacion_facil = """
+Las 2 líneas del [[interrogacion|`?`]] hacen lo mismo. Lo que cambia es la firma.
+
+`es_de_noche` promete un `bool`: un sí o un no. Ahí no cabe un error.
+El `?` no tiene por dónde devolverlo. Es el artículo E0277.
+
+Hay 2 arreglos:
+
+- Prometer un `Result<bool, ParseIntError>` y acabar con `Ok(hora > 20)`.
+- Leer el `Result` ahí mismo, con un `match`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si el texto no fuera un número, ¿con qué contestaría cada función?" },

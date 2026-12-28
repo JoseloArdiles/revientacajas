@@ -43,4 +43,4 @@ narracion = "El pase ya no cuenta. `parte` sigue siendo dueño de su texto."
 [[paso]]
 linea = 6
 ops = [{ op = "cerrar_ambito" }]
-narracion = "Se va `parte`. La cinta de `nota`, de la 3 a la 4, cabía dentro de la suya, de la 2 a la 6: por eso compila."
+narracion = "Se va `parte`. Su cinta iba de la 2 a la 6. La de `nota`, de la 3 a la 4, cabía dentro: por eso compila."

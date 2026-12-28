@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.6"]
 estado = "borrador"
 enunciado = "La brigada lava la fachada y después la pinta. Con un solo `use` se hacen las dos tarjetas de visita. ¿Qué se escribe en el hueco?"
+enunciado_facil = "La brigada lava la fachada y después la pinta. Un solo `use` tiene que valer para las 2 funciones. ¿Qué escribes en el hueco?"
 codigo = '''
 mod fachadas {
     pub fn lavar() {
@@ -29,6 +30,14 @@ explicacion = """
 El camino que comparten va delante, una sola vez, y entre llaves, los nombres separados por comas: son dos tarjetas de una vez, y su orden da
 igual. Es lo mismo que escribir dos [[use|`use`]], `use fachadas::lavar;` y `use fachadas::pintar;`. Van sin paréntesis, porque ahí no se llama a
 nadie.
+"""
+explicacion_facil = """
+El camino común va delante, una sola vez: `fachadas::`.
+Los nombres van entre llaves, separados por comas. Su orden da igual.
+
+Es lo mismo que escribir 2 [[use|`use`]]: `use fachadas::lavar;` y `use fachadas::pintar;`.
+
+Los nombres van sin paréntesis, porque ahí no llamas a las funciones.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos nombres se dicen a secas en `main`? ¿Con qué signos se junta una lista detrás de `::`?" },

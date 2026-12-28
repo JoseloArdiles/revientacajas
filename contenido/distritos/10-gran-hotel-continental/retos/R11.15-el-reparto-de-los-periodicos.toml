@@ -27,6 +27,14 @@ explicacion = """
 Las perchas no están en ningún orden: el `for` puede empezar hoy por la 310 y mañana por la 102. Por eso las claves pasan a un
 [[vec|`Vec`]], que sí recuerda el orden en que le llegan, y `sort()` las pone de menor a mayor. Desde ahí, la lista sale siempre igual.
 """
+explicacion_facil = """
+Un `HashMap` no tiene ningún orden.
+El `for` puede empezar hoy por la 310 y mañana por la 102.
+
+Por eso las claves pasan a un [[vec|`Vec`]], que sí recuerda el orden en que llegan.
+Después, `sort()` las pone de menor a mayor.
+Desde ahí, la lista sale siempre igual.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El guardarropa no tiene orden, y el estante sí. ¿Quién pone en orden lo que hay en el estante?" },
     { herramienta = "rayos_x", texto = "Aquí las claves pasan del guardarropa al estante. ¿Se sabe ya en qué orden llegan?", lineas = [9, 10] },

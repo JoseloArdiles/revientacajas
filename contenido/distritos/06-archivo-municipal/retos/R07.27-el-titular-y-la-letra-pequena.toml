@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C07.7", "C06.3", "C07.3"]
 estado = "borrador"
 enunciado = "`resumir` entrega la primera palabra de una noticia, y la noticia crece después. El Escribano no deja pasar la línea 8. ¿Qué tiene que guardar `titular`?"
+enunciado_facil = "`resumir` entrega la primera palabra de una noticia, y la noticia crece después. El programa no compila por la línea 8. ¿Qué tiene que guardar `titular`?"
 codigo = '''
 fn resumir(noticia: &str) -> &str {
     &noticia[..4]
@@ -23,6 +24,14 @@ explicacion = """
 `resumir` no entrega una copia, sino un recorte de lo que le han prestado. Aunque salga de una función, sigue siendo un pase a `texto`,
 y dura hasta la línea 9. En medio, `push_str` pide un pase de obra: artículo E0502. `String::from` copia esas cuatro letras en otra
 taquilla, y entonces el pase acaba en la misma línea 7.
+"""
+explicacion_facil = """
+`resumir` entrega un recorte: un pase a un trozo de `texto`.
+Ese pase dura hasta la línea 9, donde se imprime `titular`.
+En la línea 8, en medio, `push_str` pide un pase de obra, `&mut`. Es el artículo E0502.
+
+`String::from` copia esas 4 letras en otra taquilla.
+Así `titular` tiene sus propias letras, y el pase acaba en la línea 7.
 """
 guion = "G07-el-titular-y-la-letra-pequena"
 pistas = [

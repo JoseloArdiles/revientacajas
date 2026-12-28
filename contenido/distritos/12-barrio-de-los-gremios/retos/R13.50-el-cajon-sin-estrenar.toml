@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.1", "C11.1"]
 estado = "borrador"
 enunciado = "En la fragua hay dos cajones: el de las limas, que se apuntan por su largo, y uno sin estrenar. ¿Compila este programa?"
+enunciado_facil = "En la fragua hay 2 cajones. Uno guarda limas, apuntadas por su largo. El otro está sin estrenar. ¿Compila este programa?"
 codigo = '''
 fn guardar<T>(mut cajon: Vec<T>, pieza: T) -> Vec<T> {
     cajon.push(pieza);
@@ -22,6 +23,17 @@ libro = "10.1"
 explicacion = """
 En cada llamada, todas las `T` de la firma son el mismo tipo: en la primera, un entero, y en la segunda, un `char`. Por eso el cajón nuevo no necesita
 decir de qué es: lo dice la pieza. Y guardar una `T` o devolverla no pide ninguna [[restriccion|insignia]], porque se puede hacer con cualquier tipo.
+"""
+explicacion_facil = """
+En cada llamada, todas las `T` de la firma son el mismo tipo:
+
+- En la primera, `T` es un entero.
+- En la segunda, `T` es un `char`.
+
+El cajón nuevo está vacío y no dice de qué tipo es. Lo dice la pieza que guardas.
+
+Guardar una `T` y devolverla se puede hacer con cualquier tipo.
+Por eso la firma no pide ningún [[restriccion|trait]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada llamada, `T` es un solo tipo. ¿Quién dice cuál es en la segunda?" },

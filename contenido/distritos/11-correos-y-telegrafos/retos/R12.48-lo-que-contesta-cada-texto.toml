@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C12.4", "C12.8", "C12.2"]
 estado = "borrador"
 enunciado = "Cada frase está ya en su rampa, y los cinco textos van pasando de uno en uno. ¿Qué imprime este programa?"
+enunciado_facil = "Cada frase está ya en su brazo. Los 5 textos pasan de uno en uno. ¿Qué imprime este programa?"
 codigo = '''
 #[derive(Debug, PartialEq)]
 enum ErrorCombinacion {
@@ -60,6 +61,16 @@ explicacion = """
 `trim` le quita el espacio a `" 409"`. En `"4a9"`, la `a` no es un dígito: [[interrogacion|`?`]] devuelve ese motivo, y el 9 ya no se mira. En
 `"449"`, el segundo 4 estaba guardado. A `"40"` no le falla ningún dígito, pero son dos. Y la `ñ` es otra letra. Después de cada
 [[err|`Err`]], el `for` pasa al texto siguiente: es una respuesta, y no un castigo.
+"""
+explicacion_facil = """
+- `" 409"`: `trim` le quita el espacio. Los 3 dígitos valen.
+- `"4a9"`: la `a` no es un dígito. [[interrogacion|`?`]] devuelve ese motivo, y el 9 ya no se mira.
+- `"449"`: el segundo 4 ya estaba guardado.
+- `"40"`: los dígitos valen, pero solo hay 2.
+- `"ñ12"`: la `ñ` es otra letra.
+
+Un [[err|`Err`]] es una respuesta, y no para el programa.
+Después de cada uno, el `for` pasa al texto siguiente.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada texto recibe una sola respuesta, y la función acaba en cuanto la tiene. ¿Cuál es el primer fallo de cada uno?" },

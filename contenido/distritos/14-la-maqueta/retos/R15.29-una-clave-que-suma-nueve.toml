@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.7"]
 estado = "borrador"
 enunciado = "Estas dos pruebas están en la carpeta `tests/`, y la biblioteca se llama `banco`. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "Estas 2 pruebas están en la carpeta `tests/`. La biblioteca se llama `banco`. ¿Compila este programa con `cargo test`?"
 codigo = '''
 use banco::abre;
 
@@ -23,6 +24,17 @@ libro = "11.3"
 explicacion = """
 Desde la calle solo se llama a `abre`, que lleva [[pub|`pub`]]. Que ella use por dentro `suma`, que no lo lleva, da igual: están las dos dentro. Así se prueba también
 `suma`, sin tocarla. Con 45 suma 9, y abre. Con 44 suma 8, y `!` pide justo eso, que no abra.
+"""
+explicacion_facil = """
+Las pruebas de `tests/` usan la biblioteca desde fuera. Solo pueden llamar a lo que lleva [[pub|`pub`]].
+
+- `abre` lo lleva, y es la única a la que llaman.
+- `suma` no lo lleva. Da igual, porque la usa `abre`, y las 2 están dentro.
+
+Así se prueba también `suma`, sin llamarla.
+
+- Con 45, `suma` da 9, y se abre.
+- Con 44, `suma` da 8, y no se abre. El `!` pide justo eso.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué funciones de la biblioteca nombra la prueba? ¿Y cuáles usa la biblioteca por su cuenta?" },

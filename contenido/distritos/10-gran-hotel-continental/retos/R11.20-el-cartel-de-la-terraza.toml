@@ -19,6 +19,14 @@ explicacion = """
 [[push-str|`push_str`]] pega un texto justo detrás del que hay, y [[push|`push`]], un solo carácter. Ninguno de los dos añade nada más, ni
 siquiera un espacio. Si hace falta, va dentro de las comillas: con `push_str(" cerrada")` saldría `Terraza cerrada!`.
 """
+explicacion_facil = """
+[[push-str|`push_str`]] pega un texto justo detrás del que hay.
+[[push|`push`]] pega 1 solo carácter.
+Ninguno de los 2 añade un espacio.
+
+Si quieres un espacio, ponlo dentro de las comillas.
+Con `push_str(" cerrada")` saldría `Terraza cerrada!`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Al pegar un trozo de cinta detrás de otro, ¿quién pone el espacio entre las palabras?" },
     { herramienta = "rayos_x", texto = "Copia lo que hay entre comillas, de arriba abajo, sin levantar el lápiz.", lineas = [2, 3, 4] },

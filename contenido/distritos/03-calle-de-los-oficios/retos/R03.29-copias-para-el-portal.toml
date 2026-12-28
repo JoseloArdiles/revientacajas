@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.8", "C03.3"]
 estado = "borrador"
 enunciado = "La cerrajera hace unas cuantas copias por cada puerta. Fíjate en dónde está escrita cada función. ¿Compila este programa?"
+enunciado_facil = "La cerrajera hace varias copias por cada puerta. Mira dónde está escrita cada función. ¿Compila este programa?"
 codigo = '''
 fn main() {
     println!("Copias: {}", copias(4));
@@ -24,6 +25,17 @@ explicacion = """
 Compila. El Escribano lee el programa entero antes de decidir, y por eso una función se puede escribir debajo de quien la
 llama. `main` llama a `copias`, `copias` llama a `por_puerta`, que entrega un 3, y 4 por 3 son 12. Cada una vuelve a la que la
 llamó.
+"""
+explicacion_facil = """
+El programa compila.
+El Escribano (el compilador) lee el programa entero antes de decidir.
+Por eso una función puede estar escrita debajo de quien la llama.
+
+- `main` llama a `copias` con un 4.
+- `copias` llama a `por_puerta`, que entrega un 3.
+- `copias` entrega 4 por 3, que son 12.
+
+Cada función vuelve a la que la llamó.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada llamada necesita que su función exista. ¿Importa en qué parte del programa?" },

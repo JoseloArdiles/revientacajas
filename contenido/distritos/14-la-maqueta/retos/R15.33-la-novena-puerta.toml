@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.4", "C12.3"]
 estado = "borrador"
 enunciado = "En el llavero de la maqueta hay ocho llaves. Con la puerta 9, `llave` contesta con un `Err`, como tiene que ser, y aun así la prueba sale roja. ¿Qué cambio la pone en verde?"
+enunciado_facil = "En el llavero de la maqueta hay 8 llaves. Con la puerta 9, `llave` contesta con un `Err`, como tiene que ser. Aun así, la prueba sale roja. ¿Qué cambio la pone en verde?"
 codigo = '''
 fn llave(puerta: u32) -> Result<u32, String> {
     if puerta > 8 {
@@ -25,6 +26,16 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 Un `Err` es una respuesta, y no un pánico. `is_err()` da `true`, el `assert!` se cumple y no llega nadie: justo lo que [[should-panic|`#[should_panic]`]] no quiere. [[unwrap|`unwrap`]] sí para con un `Err`,
 y su mensaje lleva dentro el motivo, con «no tiene llave». También valdría quitar el `#[should_panic]` y dejar el `assert!`.
+"""
+explicacion_facil = """
+Un `Err` es una respuesta, y no un pánico.
+`is_err()` da `true`, y el `assert!` se cumple. No hay ningún pánico.
+Pero [[should-panic|`#[should_panic]`]] espera uno. Por eso sale roja.
+
+[[unwrap|`unwrap`]] sí para con un `Err`.
+Su mensaje lleva dentro el motivo, con «no tiene llave».
+
+También valdría quitar el `#[should_panic]` y dejar el `assert!`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué está esperando esta prueba: que `llave` conteste algo o que se pare todo?" },

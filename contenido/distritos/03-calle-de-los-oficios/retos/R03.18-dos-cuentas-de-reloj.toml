@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.5"]
 estado = "borrador"
 enunciado = "Las dos funciones hacen casi lo mismo, pero el Escribano solo deja pasar una:"
+enunciado_facil = "Las 2 funciones hacen casi lo mismo. El Escribano (el compilador) solo acepta una:"
 codigo = '''
 fn en_minutos(horas: u32) -> u32 {
     horas * 60
@@ -25,6 +26,16 @@ explicacion = """
 La cuenta de la línea 6 se hace, y el `;` tira el resultado: queda el [[valor-vacio|valor vacío]], `()`, donde la firma
 promete un `u32`. La línea 2 hace la misma cuenta sin `;`, y por eso entrega sus minutos. En las líneas 10 y 11 el `;` está
 bien puesto: `main` no tiene nada que entregar.
+"""
+explicacion_facil = """
+La línea 6 hace la cuenta, pero el `;` tira el resultado.
+Queda `()`, el [[valor-vacio|valor vacío]], y la firma promete un `u32`.
+
+La línea 2 hace la misma cuenta sin `;`.
+Por eso entrega los minutos.
+
+En las líneas 10 y 11, el `;` está bien puesto.
+`main` no tiene nada que entregar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre las dos funciones, aparte del nombre?" },

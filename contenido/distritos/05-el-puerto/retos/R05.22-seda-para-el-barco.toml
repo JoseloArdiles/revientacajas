@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.8", "C05.5"]
 estado = "borrador"
 enunciado = "La seda sube al barco y el hierro se queda en tierra. ¿Cómo están `ancla` y `bulto` después de cada línea? «dueño» si tiene la llave, «liberado» si ya se fue y su taquilla se vació, y «—» si aún no existe. No hay que usar los demás estados:"
+enunciado_facil = "La seda sube al barco y el hierro se queda. ¿Cómo están `ancla` y `bulto` después de cada línea? «dueño»: tiene la llave. «liberado»: ya se fue y su taquilla se vació. «—»: aún no existe. No uses los demás estados:"
 codigo = '''
 fn subir(bulto: String) {
     println!("A bordo: {bulto}");
@@ -23,6 +24,16 @@ explicacion = """
 La taquilla de la seda se vacía en la línea 3, en la `}` de `subir`: ahí se va `bulto`, el último en tener su llave. La del hierro
 espera a la `}` de `main`, porque `ancla` no la ha entregado. ¿Y `carga`? Cuando se cierra su [[ambito|ámbito]] tiene
 el gancho vacío, así que no vacía nada.
+"""
+explicacion_facil = """
+`subir(carga)` entrega a `bulto` la llave de la seda.
+`subir` termina en la línea 3. Ahí `bulto` desaparece, y la taquilla de la seda se vacía.
+
+`ancla` conserva su llave.
+La taquilla del hierro se vacía en la `}` de `main`.
+
+`carga` llega al final de su [[ambito|ámbito]] sin llave.
+La taquilla de la seda ya se vació con `bulto`.
 """
 guion = "G05-seda-para-el-barco"
 pistas = [

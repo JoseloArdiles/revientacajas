@@ -19,6 +19,16 @@ Compila: un `Vec` puede crecer, y el Escribano no lleva la cuenta de cuánto gua
 inspectora: los huecos son el 0, el 1 y el 2, y `llaves[3]` es un [[panico|pánico]]. La tercera llave es `llaves[2]`. Si no se sabe cuántas
 hay, [[get|`get`]] contesta `None` en lugar de detenerse.
 """
+explicacion_facil = """
+El programa compila. Un `Vec` puede crecer, y el Escribano (el compilador) no sabe cuánto guarda.
+
+Al ejecutar, sale la primera línea.
+Después, `llaves[3]` pide un hueco que no existe. Los huecos son el 0, el 1 y el 2.
+Es un [[panico|pánico]]: el programa se para.
+
+La tercera llave es `llaves[2]`.
+Si no sabes cuántas hay, usa [[get|`get`]]. Contesta `None`, y el programa sigue.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién sabe cuántos huecos tiene un `Vec`: el que lee el código o el que lo ejecuta?" },
     { herramienta = "rayos_x", texto = "Pon el dedo en la primera llave y numera los huecos. ¿Cuál es el número de la última?", lineas = [2] },

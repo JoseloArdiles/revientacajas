@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.4", "C07.6"]
 estado = "borrador"
 enunciado = "`ultima` mira la lista de rondas de esta noche y dice a qué hora es la última. ¿Qué va en el hueco?"
+enunciado_facil = "`ultima` mira la lista de rondas de esta noche. Dice a qué hora es la última. ¿Qué va en el hueco?"
 codigo = '''
 fn ultima(horas: &[u32]) -> @@salida@@ {
     &horas[horas.len() - 1]
@@ -20,6 +21,14 @@ libro = "10.3"
 explicacion = """
 Solo entra un pase, `horas`, y el Escribano ata la salida a él: es su segundo [[elision|sello]]. Por eso basta con `&u32`. También vale con el hilo escrito,
 `fn ultima<'a>(horas: &'a [u32]) -> &'a u32`, pero dice lo mismo con más letras.
+"""
+explicacion_facil = """
+Solo entra un pase: `horas`. El Escribano (el compilador) ata la salida a él.
+Es su segundo [[elision|sello]], una regla para poner los hilos.
+Por eso basta con `&u32`.
+
+También puedes escribir el hilo: `fn ultima<'a>(horas: &'a [u32]) -> &'a u32`.
+Dice lo mismo con más letras.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos pases entran? ¿Queda alguna duda de dónde viene lo que sale?" },

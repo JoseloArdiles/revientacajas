@@ -32,6 +32,17 @@ El `if` de la segunda rampa es una [[guarda]]: un portero. La alarma encaja en `
 portero no la deja pasar. Entonces prueba la siguiente, `Sonando { .. }`, que admite cualquier alarma que suene: los `..` significan
 «lleve lo que lleve». El aviso del Escribano es por otra cosa: en este programa nadie crea una alarma `Apagada` ni `Policia`.
 """
+explicacion_facil = """
+El `if` del segundo brazo es una [[guarda]]: un portero que deja pasar o no.
+
+La alarma encaja en `Sonando { segundos }`.
+Pero 3 no es mayor que 10, y el portero no la deja pasar.
+Entonces prueba el brazo siguiente: `Sonando { .. }`.
+Los `..` significan «lleve lo que lleve». Por ahí entra.
+
+El Escribano (el compilador) avisa de otra cosa.
+Este programa no crea ninguna alarma `Apagada` ni `Policia`.
+"""
 guion = "G09-la-rampa-con-portero"
 pistas = [
     { herramienta = "estetoscopio", texto = "Una rampa con `if` pide dos cosas: que la ficha encaje y que se cumpla la condición. ¿Y si solo se cumple una?" },

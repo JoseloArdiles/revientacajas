@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.2"]
 estado = "borrador"
 enunciado = "Con la luz roja encendida no se puede entrar en el cuarto de las fotos. Ordena las líneas para que imprima `Antes: false` y, debajo, `Ahora: true`. Sobra una:"
+enunciado_facil = "Ordena las líneas para que el programa imprima `Antes: false`. Debajo tiene que salir `Ahora: true`. Sobra una línea:"
 codigo = '''
 struct Luz {
     roja: bool,
@@ -23,6 +24,20 @@ explicacion = """
 Primero se rellena la ficha, con la luz apagada. Después se lee el [[campo]], se cambia y se vuelve a leer. Para las dos cosas se escribe
 lo mismo: la ficha, un punto y el campo, `luz.roja`. Con `roja = true;`, a secas, nadie sabe de qué luz se habla. El Escribano busca una
 variable que se llame `roja` y no la encuentra: artículo E0425.
+"""
+explicacion_facil = """
+Este es el orden:
+
+1. Crea la ficha con la luz apagada.
+2. Lee el [[campo]].
+3. Cámbialo.
+4. Léelo otra vez.
+
+Para leerlo y para cambiarlo se escribe lo mismo: `luz.roja`.
+
+`roja = true;` no dice de qué luz hablas.
+El Escribano (el compilador) busca una variable llamada `roja` y no la encuentra.
+Es el artículo E0425.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada `println!` enseña lo que pone la ficha en ese momento. ¿Cuándo tiene que cambiar?" },

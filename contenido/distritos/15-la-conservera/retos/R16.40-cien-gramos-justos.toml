@@ -23,6 +23,17 @@ explicacion = """
 El `if` elige, y eso es un [[filter|`filter`]] con la misma pregunta. El `+= 1` cuenta las que pasan, y eso es `count`. Salen 2: 120 y 100. Se escribe `**p` porque
 `iter()` ya trae pases y `filter` los mira con otro. Las dos maneras van igual de rápido: la cadena dice antes qué se busca.
 """
+explicacion_facil = """
+Cada parte del bucle tiene su estación:
+
+- El `if` elige. Eso es un [[filter|`filter`]] con la misma pregunta.
+- El `+= 1` cuenta las que pasan. Eso es `count`.
+
+Salen 2: la de 120 y la de 100.
+Se escribe `**p` porque `iter()` ya trae pases, y `filter` los mira con otro.
+
+Las 2 maneras van igual de rápido. En la cadena se ve antes qué se busca.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas cuenta el bucle? Haz después la cuenta de cada cadena." },
     { herramienta = "rayos_x", texto = "En el estante hay una de 100 justos. ¿Entra o no entra?", lineas = [2, 5, 6] },

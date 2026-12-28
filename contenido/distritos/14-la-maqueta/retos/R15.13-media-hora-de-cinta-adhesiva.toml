@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.1"]
 estado = "borrador"
 enunciado = "La cinta adhesiva aguanta media hora, y hay tres ensayos escritos. Pero en la lista de `cargo test` solo salen dos:"
+enunciado_facil = "La cinta adhesiva aguanta media hora. Hay 3 ensayos escritos, pero en la lista de `cargo test` solo salen 2:"
 codigo = '''
 fn aguanta(minutos: u32) -> bool {
     minutos <= 30
@@ -28,7 +29,18 @@ fn con_una_hora_se_suelta() {
 libro = "11.1"
 explicacion = """
 Tiene nombre de [[prueba]] y su `assert!`, pero encima no lleva `#[test]`. Para `cargo test` es una función cualquiera, y nadie la llama. No falla ni sale en rojo:
-no sale. El Escribano sí deja una nota, `function is never used`. Por eso conviene contar las líneas de la lista, y no mirar solo si están en verde.
+no sale. El Escribano sí deja una nota: la función no se usa nunca (`is never used`). Por eso conviene contar las líneas de la lista, y no mirar solo si están en verde.
+"""
+explicacion_facil = """
+`justo_media_hora_aguanta` tiene nombre de [[prueba]] y un `assert!`.
+Pero encima no lleva `#[test]`.
+Para `cargo test` es una función cualquiera, y nadie la llama.
+
+No sale en rojo: no está en la lista.
+El Escribano (el compilador) sí avisa de que esa función no se usa.
+
+Por eso conviene contar las líneas de la lista.
+No basta con mirar si están en verde.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué se fija `cargo test` para saber qué funciones tiene que pasar?" },

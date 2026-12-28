@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.9"]
 estado = "borrador"
 enunciado = "En la etiqueta del paquete pone «2,5», con una coma, y `parse` busca un `f64`. ¿Qué imprime este programa?"
+enunciado_facil = "En la etiqueta del paquete pone «2,5», con una coma. `parse` busca un `f64`. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     match "2,5".parse::<f64>() {
@@ -17,7 +18,15 @@ fn main() {
 libro = "9.2"
 explicacion = """
 Es «número con decimales no válido»: en Rust, los decimales van detrás de un punto, y no de una coma. Con `"2.5"` habría salido `Pesa 2.5 kg`.
-El motivo lo escribe la biblioteca de Rust, siempre en inglés. Los del sistema, como un disco lleno, sí salen en el idioma del equipo.
+El motivo lo escribe la biblioteca de Rust, siempre en inglés. Los del sistema, como un disco lleno, en Windows sí salen en el idioma del equipo.
+"""
+explicacion_facil = """
+En Rust, los decimales van detrás de un punto, y no de una coma.
+`invalid float literal` dice eso: «número con decimales no válido».
+Con `"2.5"` saldría `Pesa 2.5 kg`.
+
+El motivo lo escribe la biblioteca de Rust, siempre en inglés.
+Los motivos del sistema, como un disco lleno, en Windows sí salen en el idioma del equipo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En Rust, ¿con qué se separan los decimales? ¿Y quién escribe el motivo cuando `parse` falla?" },

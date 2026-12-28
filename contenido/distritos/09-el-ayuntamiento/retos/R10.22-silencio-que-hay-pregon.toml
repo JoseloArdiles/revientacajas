@@ -20,6 +20,15 @@ explicacion = """
 cerrado mientras no lleve [[pub|`pub`]], artículo E0603. Da igual que el módulo se escriba entre llaves o en un `.rs` aparte. Lo que falta es
 `pub fn leer()`.
 """
+explicacion_facil = """
+[[dar-de-alta|`mod pregon;`]] da de alta el módulo.
+Lo que hay en `src/pregon.rs` pasa a ser lo de dentro.
+
+Vale la regla de siempre: sin [[pub|`pub`]], lo de dentro está cerrado. Es el artículo E0603.
+Da igual escribir el módulo entre llaves o en su propio `.rs`.
+
+El arreglo es `pub fn leer()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Al dar de alta un departamento, ¿se abren también sus puertas?" },
     { herramienta = "rayos_x", texto = "Haz este camino: primero, `pregon`, que está dado de alta en la línea 1. Después, su función.", lineas = [1, 5] },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C16.3", "C05.4"]
 estado = "borrador"
 enunciado = "Una *closure* lee en voz alta el cartel de la fábrica. ¿Compila este programa?"
+enunciado_facil = "Una closure es una función sin nombre. Esta lee en voz alta el cartel de la fábrica. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let cartel = String::from("Turno de noche");
@@ -18,6 +19,13 @@ libro = "13.1"
 explicacion = """
 [[move|`move`]] mete en el bolsillo de la navaja lo que usa, y `cartel` es un `String`: entrega su llave en la línea 3. Desde ahí es de `leer`, y la línea 5
 pide algo que ya no está: artículo E0382. Sin `move`, `leer` solo llevaría un pase de visita, y compilaría.
+"""
+explicacion_facil = """
+[[move|`move`]] mete dentro de la closure lo que ella usa.
+`cartel` es un `String`. En la línea 3 entrega su llave, y pasa a ser de `leer`.
+La línea 5 pide algo que ya no está: artículo E0382.
+
+Sin `move`, `leer` solo llevaría un pase para mirarlo, y compilaría.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué lleva `leer` en el bolsillo: un pase o una llave?" },

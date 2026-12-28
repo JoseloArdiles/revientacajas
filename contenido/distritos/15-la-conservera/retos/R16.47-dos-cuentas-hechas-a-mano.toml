@@ -10,6 +10,7 @@ nivel = "N2"
 conceptos = ["C16.10", "C16.6", "C16.5"]
 estado = "borrador"
 enunciado = "Dos bucles pasan a la cinta transportadora. Antes, `for c in cajas { if c.1 { n += 1; } }` contaba las abiertas, y `for b in botines { total += b; }`, el botín. ¿Qué va en cada hueco para que den lo mismo?"
+enunciado_facil = "Hay 2 bucles que pasan a la cinta transportadora. `for c in cajas { if c.1 { n += 1; } }` contaba las abiertas. `for b in botines { total += b; }` sumaba el botín. ¿Qué va en cada hueco para que den lo mismo?"
 codigo = '''
 fn abiertas(cajas: &[(String, bool)]) -> usize {
     cajas.iter().@@estacion@@.count()
@@ -51,6 +52,16 @@ libro = "13.3"
 explicacion = """
 Cada trozo del bucle tiene quien lo haga. El `if` es la operaria: [[filter|`filter`]] retira las cerradas. El `n += 1` es `count`, y el `total += b`, `sum`. Las
 variables que iban creciendo ya no están: de eso se encarga quien recoge. Menos cosas a la vista, y menos sitios en los que equivocarse.
+"""
+explicacion_facil = """
+Cada trozo del bucle tiene quien lo haga:
+
+- El `if` es [[filter|`filter`]]. Retira las cajas cerradas.
+- El `n += 1` es `count`.
+- El `total += b` es `sum`.
+
+Ya no hay variables que van creciendo. De eso se encarga quien recoge al final.
+Así hay menos sitios en los que equivocarse.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace el primer bucle con una caja cerrada? ¿Y qué crece en el segundo: cuántos botines van o cuánto suman?" },

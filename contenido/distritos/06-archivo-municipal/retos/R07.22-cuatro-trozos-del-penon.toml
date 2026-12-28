@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.4", "C07.1"]
 estado = "borrador"
 enunciado = "Un nombre de cinco letras se imprime en cuatro trozos. El programa compila, pero se para antes de terminar:"
+enunciado_facil = "Un nombre de 5 letras se imprime en 4 trozos. El programa compila, pero se para antes de terminar:"
 codigo = '''
 fn main() {
     let mapa = String::from("Peñón");
@@ -20,6 +21,16 @@ explicacion = """
 La `P` y la `e` están en las posiciones 0 y 1. La `ñ` ocupa la 2 y la 3, y `[2..4]` la toma entera. La `ó` ocupa la 4 y la 5: `[4..5]`
 se llevaría solo su primera mitad, y el programa entra en [[panico|pánico]]. Con `[4..6]` saldría `ó`. El Escribano no avisa, porque no
 mira qué letras hay en un texto.
+"""
+explicacion_facil = """
+- La `P` y la `e` están en las posiciones 0 y 1.
+- La `ñ` ocupa la 2 y la 3. `[2..4]` la toma entera.
+- La `ó` ocupa la 4 y la 5. `[4..5]` solo pide la primera mitad.
+
+Media letra no se puede leer. El programa entra en [[panico|pánico]]: se para con un error.
+Con `[4..6]` saldría `ó`.
+
+El Escribano no avisa, porque no mira qué letras hay en un texto.
 """
 guion = "G07-cuatro-trozos-del-penon"
 pistas = [

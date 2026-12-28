@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C06.6", "C05.8"]
 estado = "borrador"
 enunciado = "`rollo` nace dentro del bloque, y `plano` se usa fuera. El Escribano no deja pasar la línea 5. Cambia lo que se guarda en `plano` para que imprima `Plano del foso`:"
+enunciado_facil = "`rollo` nace dentro del bloque, y `plano` se usa fuera. El programa no compila por la línea 5. Cambia lo que se guarda en `plano` para que imprima `Plano del foso`:"
 codigo = '''
 fn main() {
     let plano;
@@ -21,6 +22,15 @@ explicacion = """
 `rollo` dura hasta la `}` de la línea 6: ahí se va y su taquilla se vacía. `plano` se usa en la 7, y con `&rollo` llevaría a una
 taquilla vacía: artículo E0597. Tener un pase no hace que lo prestado dure más. Con `plano = rollo` no se presta nada: la llave
 pasa a `plano`, que nació fuera del bloque y dura hasta el final de `main`.
+"""
+explicacion_facil = """
+`rollo` dura hasta la `}` de la línea 6. Ahí se vacía su taquilla.
+`plano` se usa después, en la línea 7.
+Con `&rollo`, su pase llevaría a una taquilla vacía. Es el artículo E0597.
+Un pase no hace que lo prestado dure más.
+
+Con `plano = rollo` no se presta: la llave pasa a `plano`.
+`plano` nació fuera del bloque y dura hasta el final de `main`.
 """
 guion = "G06-un-plano-fuera-de-su-rollo"
 pistas = [

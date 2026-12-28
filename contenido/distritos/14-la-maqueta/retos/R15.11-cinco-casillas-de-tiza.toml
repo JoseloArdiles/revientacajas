@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.2"]
 estado = "borrador"
 enunciado = "En el suelo hay cinco casillas de tiza, y dos turnos seguidos no pueden pisar la misma. ¿Qué comprobación va en el hueco?"
+enunciado_facil = "En el suelo hay 5 casillas de tiza. Un turno y el siguiente no pueden pisar la misma. ¿Qué comprobación va en el hueco?"
 codigo = '''
 fn casilla(turno: u32) -> u32 {
     turno % 5
@@ -21,6 +22,13 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 El turno 4 va a la casilla 4, y el 5, a la 0: son distintas, y eso es lo que pide `assert_ne!` (*not equal*). `assert_eq!` pediría que fueran la misma, y saldría
 roja. A `assert!` se le da una sola cosa, un `bool`: con él habría que escribir `casilla(4) != casilla(5)`.
+"""
+explicacion_facil = """
+El turno 4 va a la casilla 4, y el turno 5, a la casilla 0. Son distintas.
+
+- `assert_ne!` pide 2 valores distintos. Es la que hace falta.
+- `assert_eq!` pide 2 valores iguales. Saldría roja.
+- `assert!` recibe una sola cosa, un `bool`. Con él habría que escribir `casilla(4) != casilla(5)`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿La prueba quiere que las dos casillas sean la misma o que no lo sean?" },

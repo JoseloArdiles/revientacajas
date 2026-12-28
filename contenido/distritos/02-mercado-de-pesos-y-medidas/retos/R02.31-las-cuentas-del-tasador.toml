@@ -23,6 +23,15 @@ explicacion = """
 del punto, se imprime sin él. `cerrojos` toma el primer número de la fila, `cajas[0]`, y después le suma el segundo,
 `cajas[1]`: 250 y 256.
 """
+explicacion_facil = """
+`valor` multiplica los 2 números de la tupla: 12.0 por 55.5.
+El resultado es 666.
+Es un `f64` sin decimales, y se imprime sin punto.
+
+`cerrojos` toma el primer número del array, `cajas[0]`: 250.
+Después suma el segundo, `cajas[1]`, que es 6.
+El resultado es 256.
+"""
 guion = "G02-el-tasador"
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada línea cambia, como mucho, una columna. La otra repite lo de arriba." },

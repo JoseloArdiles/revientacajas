@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.8", "C03.1"]
 estado = "borrador"
 enunciado = "El Escribano dice que no encuentra la función de la línea 2, pero abajo hay una. ¿Qué cambio lo arregla?"
+enunciado_facil = "El Escribano (el compilador) dice que no encuentra la función de la línea 2. Pero más abajo hay una. ¿Qué cambio lo arregla?"
 codigo = '''
 fn main() {
     println!("Dientes: {}", diente(5));
@@ -20,6 +21,15 @@ explicacion = """
 La función existe, y su sitio es bueno: da igual que esté debajo de `main`. Lo que no coincide es el nombre. Para Rust,
 `diente` y `dientes` son dos cosas distintas, y no da por hecho que una sea la otra. El `help:` de la ficha sí te
 propone la que más se parece.
+"""
+explicacion_facil = """
+La función existe y está en buen sitio.
+Puede ir debajo de `main`.
+Lo que no coincide es el nombre.
+Para Rust, `diente` y `dientes` son 2 nombres distintos.
+
+Rust no supone que uno es el otro.
+La línea `help:` de la ficha sí propone el nombre que más se parece.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función se busca por su nombre. ¿Es el mismo en los dos sitios?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.5", "C12.4"]
 estado = "borrador"
 enunciado = "Un telegrama se paga por letras, y la firma se queda en una. ¿Compila este programa?"
+enunciado_facil = "Un telegrama se paga por letras. Para pagar menos, la firma es solo una letra. ¿Compila este programa?"
 codigo = '''
 fn firmar(nombre: &str) -> Option<String> {
     let letra = nombre.chars().next()?;
@@ -21,6 +22,17 @@ libro = "9.2"
 explicacion = """
 [[interrogacion|`?`]] también abre apartados. Detrás de un [[option|`Option`]], saca lo que hay en `Some`, o devuelve `None` y acaba la función. Solo
 pide que la firma prometa un `Option`, y esta lo promete. A `main` no le llega ningún error: imprime lo que `firmar` ha contestado.
+"""
+explicacion_facil = """
+[[interrogacion|`?`]] también vale detrás de un [[option|`Option`]]:
+
+- Si hay un `Some`, saca lo de dentro.
+- Si es `None`, lo devuelve, y la función acaba.
+
+La firma tiene que prometer un `Option`, y esta lo promete.
+
+A `main` no le llega ningún error.
+Solo imprime lo que `firmar` ha contestado.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué contesta `next()` si no queda ninguna letra? ¿Y qué puede contestar `firmar`?" },

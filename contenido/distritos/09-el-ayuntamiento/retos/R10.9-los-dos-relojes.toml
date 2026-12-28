@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.5"]
 estado = "borrador"
 enunciado = "El reloj de la Alcaldía va una hora adelantado, y `adelanto` lo compara con otro. Sigue el camino de `super::reloj()`:"
+enunciado_facil = "El reloj de la Alcaldía va 1 hora adelantado. `adelanto` lo compara con otro reloj. Sigue el camino de `super::reloj()`:"
 codigo = '''
 mod alcaldia {
     fn reloj() -> u32 {
@@ -30,6 +31,15 @@ explicacion = """
 `reloj()`, a secas, es el de este mismo departamento. [[super|`super::`]] sube al departamento padre. Aquí, el padre de `alcaldia` es la
 entrada del edificio, así que `crate::reloj()` llegaría al mismo sitio. Y no hace falta ningún `pub`: el que trabaja dentro entra en los
 despachos de sus antepasados.
+"""
+explicacion_facil = """
+`reloj()`, a secas, es el de este mismo módulo: `alcaldia`.
+[[super|`super::`]] sube al módulo padre.
+El padre de `alcaldia` es la entrada del programa. Ahí está el otro `reloj`.
+`crate::reloj()` llegaría al mismo sitio.
+
+No hace falta un `pub`.
+Un módulo puede usar lo privado de los módulos que lo contienen.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué departamento contiene a `alcaldia`? ¿O está ya arriba del todo?" },

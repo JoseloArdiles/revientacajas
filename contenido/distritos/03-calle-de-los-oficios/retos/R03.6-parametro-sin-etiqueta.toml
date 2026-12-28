@@ -21,6 +21,16 @@ Un [[parametro|parámetro]] lleva siempre su tipo: `x: u32`. En un `let`, Rust l
 [[firma]] no deduce nada, ni aunque la única llamada le dé un 4. En la ficha pone `x: TypeName`, y eso no se copia tal
 cual: es el sitio donde va el tipo que tú quieras.
 """
+explicacion_facil = """
+Un [[parametro|parámetro]] lleva siempre su tipo: `x: u32`.
+
+En un `let`, Rust deduce el tipo por el valor.
+En una [[firma]] no deduce nada, aunque la llamada entregue un 4.
+
+En la ficha pone `x: TypeName`.
+No lo copies tal cual.
+`TypeName` es el hueco para el tipo que tú quieras.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que decir una ventanilla, además de su nombre?" },
     { herramienta = "rayos_x", texto = "En la línea 1 hay un `u32`, pero es el de la salida. Busca el de la entrada.", lineas = [1] },

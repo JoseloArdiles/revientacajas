@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.7", "C05.6", "C05.5"]
 estado = "borrador"
 enunciado = "La Gaviota es tan larga que se anota en dos gradas del muelle. De los tres `.clone()` de este programa, ¿cuáles hacen falta para que compile?"
+enunciado_facil = "El barco «Gaviota» se anota en 2 gradas del muelle. El programa usa `.clone()` 3 veces. ¿Cuáles hacen falta para que compile?"
 codigo = '''
 fn anotar(barco: String, grada: u32) {
     println!("Grada {grada}: {barco}");
@@ -23,6 +24,17 @@ explicacion = """
 A cada `.clone()` se le hacen dos preguntas: ¿esto tiene llave? ¿Se vuelve a usar después? `grada` no la tiene: es un número, de los
 tipos [[copy|`Copy`]], y entra fotocopiada sin pedirlo. `barco` sí, y al llegar a la línea 8 todavía hace falta para la 9: ahí la
 gemela es necesaria. En la 9 ya no. Con `anotar(barco, grada + 1)` entregaría su llave, y habría una taquilla menos.
+"""
+explicacion_facil = """
+En cada `.clone()`, hazte 2 preguntas.
+¿Este valor tiene llave? ¿Se usa después?
+
+- `grada` es un número, de los tipos [[copy|`Copy`]]. No tiene llave: entra copiado.
+- En la línea 8, `barco` tiene llave y se usa otra vez en la 9. Hace falta clonar.
+- En la línea 9, `barco` ya no se usa más. Ese `.clone()` sobra.
+
+Con `anotar(barco, grada + 1)`, `barco` entrega su llave.
+Así hay una taquilla menos.
 """
 guion = "G05-dos-gradas-para-la-gaviota"
 pistas = [

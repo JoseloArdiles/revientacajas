@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.2"]
 estado = "borrador"
 enunciado = "En la hoja de la fragua se apunta quién le da al fuelle y cuántas horas, y el Escribano no la acepta. ¿Qué hay que cambiar en el molde para que imprima `Nati: 6 horas`?"
+enunciado_facil = "En la fragua apuntan quién mueve el fuelle y cuántas horas. El programa no compila. ¿Qué cambias en el molde `Turno` para que imprima `Nati: 6 horas`?"
 codigo = '''
 struct Turno@@huecos:<T>@@ {
     quien: T,
@@ -24,6 +25,13 @@ libro = "10.1"
 explicacion = """
 Con una sola letra, los dos campos son del mismo tipo, y el primero ya ha dicho que `T` es un texto. Hacen falta dos huecos con dos nombres,
 como en `Result<T, E>`: se anuncian entre `<>`, y cada campo usa el suyo.
+"""
+explicacion_facil = """
+Con una sola letra, los 2 campos son del mismo tipo.
+El primero es un texto. El segundo es un número, y no encaja.
+
+Hacen falta 2 huecos con 2 nombres, como en `Result<T, E>`.
+Los 2 se anuncian entre `<>`. Cada campo usa el suyo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De cuántos tipos son los datos de esta hoja? ¿Y cuántos huecos tiene el molde?" },

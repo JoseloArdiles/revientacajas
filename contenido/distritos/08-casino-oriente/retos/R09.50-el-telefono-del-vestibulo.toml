@@ -32,6 +32,14 @@ Cada [[enum]] es un selector aparte, y lo que va delante de `::` dice de cuál e
 y eso está permitido, pero no son lo mismo: en `mesa` solo cabe una `Mesa`. Por eso no compila, artículo E0308. Se arregla con
 `mesa = Mesa::Libre;`.
 """
+explicacion_facil = """
+Cada [[enum]] es un tipo distinto. Lo que va delante de `::` dice cuál es.
+`Telefono::Libre` y `Mesa::Libre` se llaman igual, y eso está permitido.
+Pero no son lo mismo.
+
+En la variable `mesa` solo cabe una `Mesa`. Es el artículo E0308.
+El arreglo es `mesa = Mesa::Libre;`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clase de valor cabe en `mesa`? ¿Quién lo decide, y cuándo?" },
     { herramienta = "rayos_x", texto = "Lee enteros los nombres de estas dos líneas, también lo que va delante de `::`.", lineas = [14, 16] },

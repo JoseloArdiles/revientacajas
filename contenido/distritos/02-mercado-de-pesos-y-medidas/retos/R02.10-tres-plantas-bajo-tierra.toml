@@ -17,6 +17,16 @@ explicacion = """
 Para bajar de cero hace falta un tipo con signo, de los que empiezan por `i`. Un `i8` ocupa 1 [[byte]] y va del
 -128 al 127: de sobra para las plantas de un edificio.
 """
+explicacion_facil = """
+El número -3 es negativo.
+Necesita un tipo con signo.
+Esos tipos empiezan por `i`.
+
+Un `i8` ocupa 1 [[byte]] y va del -128 al 127.
+El -3 cabe.
+Un `u8` no guarda negativos.
+Un `f64` es para números con punto.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene el -3 que no tienen todos los números? ¿Lleva decimales?" },
     { herramienta = "rayos_x", texto = "Fíjate en la primera letra de cada ficha y en el signo que hay detrás del `=`.", lineas = [2] },

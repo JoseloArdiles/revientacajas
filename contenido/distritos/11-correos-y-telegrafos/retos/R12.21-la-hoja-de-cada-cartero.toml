@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.3"]
 estado = "borrador"
 enunciado = "En `escrito` va lo que cada cartero pone a mano en su hoja. Hoy los tres `unwrap` abren bien. ¿Cuál no puede quedarse así?"
+enunciado_facil = "En `escrito` va lo que cada cartero pone a mano en su hoja. Hoy, los 3 `unwrap` abren bien. ¿Cuál no puede quedarse así?"
 codigo = '''
 fn revisar(escrito: &str) {
     let zonas = ["norte", "sur"];
@@ -24,6 +25,16 @@ explicacion = """
 La zona 1 y el 25 están puestos en el propio programa: si hoy valen, valen siempre. Ahí va mejor un [[expect|`expect`]], con el porqué en la nota.
 Lo de la hoja lo escribe otra persona, y un día pondrá «dieciocho»: ese telegrama se lee con `match`, o se devuelve con
 [[interrogacion|`?`]] a quien llamó.
+"""
+explicacion_facil = """
+La zona 1 y el 25 están escritos en el propio programa. Si hoy valen, valen siempre.
+Ahí va mejor un [[expect|`expect`]], con el porqué en la nota.
+
+Lo de la hoja lo escribe otra persona. Un día pondrá «dieciocho», y habrá un pánico.
+Con ese `Result` puedes hacer 2 cosas:
+
+- Leerlo con un `match`.
+- Devolverlo con [[interrogacion|`?`]] a quien llamó.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De lo que abre cada `unwrap`, ¿qué puede cambiar de un día para otro sin tocar el programa?" },

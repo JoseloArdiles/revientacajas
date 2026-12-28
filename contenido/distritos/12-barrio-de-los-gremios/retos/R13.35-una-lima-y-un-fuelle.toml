@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.8", "C13.5"]
 estado = "borrador"
 enunciado = "Un pedido lleva una lima y un fuelle. Ordena las líneas de `main` para que imprima `40 monedas` y, debajo, `15 monedas`. Sobra una:"
+enunciado_facil = "Un pedido lleva una lima y un fuelle. Ordena las líneas de `main`. Tiene que salir `40 monedas` y, debajo, `15 monedas`. Sobra una:"
 codigo = '''
 trait Venta {
     fn precio(&self) -> u32 {
@@ -38,6 +39,15 @@ explicacion = """
 `Lima` se queda con el precio que [[metodo-por-defecto|viene hecho]], 15, y `Fuelle` pone el suyo: 4 por 10. Por eso el fuelle va delante.
 El estante pide una insignia, [[dyn|`dyn Venta`]], y por eso caben los dos. Pero solo guarda llaves: cada pieza entra con su
 [[box|`Box::new`]].
+"""
+explicacion_facil = """
+`Lima` usa el precio que [[metodo-por-defecto|viene hecho]] en el trait: 15.
+`Fuelle` escribe el suyo: 4 por 10 son 40.
+El 40 sale primero. Por eso el fuelle va delante.
+
+El `Vec` acepta cualquier tipo que cumpla `Venta`. Es lo que dice [[dyn|`dyn Venta`]].
+Pero no guarda las piezas sueltas: cada una entra con su [[box|`Box::new`]].
+Por eso sobra la línea que no lo lleva.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién vale 40 monedas, y quién 15? Uno de los dos no ha escrito su precio." },

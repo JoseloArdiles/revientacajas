@@ -47,7 +47,7 @@ linea = 6
 ops = [
     { op = "modificar", variable = "lapiz_b", nuevo = { texto = "planta baja, patio norte, patio sur" } },
 ]
-narracion = "Y aquí, `lapiz_b`. Si la línea 5 fuera antes que la 4, una obra acabaría antes de empezar la otra, y el programa compilaría."
+narracion = "Y aquí, `lapiz_b`. Si la línea 5 fuera antes que la 4, una obra acabaría antes de empezar la otra. Y el programa compilaría."
 
 [[paso]]
 linea = 7

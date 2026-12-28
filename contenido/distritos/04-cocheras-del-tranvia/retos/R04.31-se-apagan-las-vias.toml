@@ -19,6 +19,14 @@ explicacion = """
 Primero se mira el [[rango]] al derecho: `4..7` son el 4, el 5 y el 6, porque se para antes del 7. Después, `.rev()` da esos
 mismos tres números en el orden contrario. No añade ninguno ni cambia cuál se queda fuera.
 """
+explicacion_facil = """
+Primero mira el [[rango]] sin el `.rev()`.
+`4..7` son el 4, el 5 y el 6, porque acaba antes del 7.
+
+Después, `.rev()` da esos mismos 3 números en el orden contrario: 6, 5 y 4.
+No añade ninguno.
+El 7 sigue fuera.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos pasos: qué números hay en el rango y en qué orden salen. ¿Cuál va primero?" },
     { herramienta = "rayos_x", texto = "Apunta los números de `4..7` como si no hubiera `.rev()`. Mira si entre los puntos y el 7 hay un `=`.", lineas = [2] },

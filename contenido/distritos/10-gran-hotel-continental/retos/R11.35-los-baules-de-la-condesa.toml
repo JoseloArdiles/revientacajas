@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.10", "C11.7"]
 estado = "borrador"
 enunciado = "La condesa no viaja con lo justo. Ordena las líneas para que imprima `Llega la condesa` y, debajo, `Trae 9 baúles`. Sobra una:"
+enunciado_facil = "La condesa viaja con mucho equipaje. Ordena las líneas para que imprima `Llega la condesa` y, debajo, `Trae 9 baúles`. Sobra una:"
 codigo = '''
 use std::collections::HashMap;
 
@@ -22,6 +23,16 @@ explicacion = """
 `insert` se queda también con la [[clave]], si es un `String`. Por eso se saluda antes de guardar: después, `duena` ya no tiene su cinta, y
 `baules[&duena]` sería el artículo E0382, aunque solo quiera mirar. Para buscar no hace falta la misma cinta. Basta con un texto igual,
 `"la condesa"`.
+"""
+explicacion_facil = """
+Si la [[clave]] es un `String`, `insert` se queda también con ella.
+Por eso el saludo va antes de guardar.
+Después, `duena` ya no tiene su texto.
+
+`baules[&duena]` solo quiere mirar, pero `duena` ya no se puede usar. Es el artículo E0382.
+
+Para buscar no hace falta el mismo `String`.
+Basta con un texto igual: `"la condesa"`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Al guardar una pareja se entregan dos cosas. ¿Cuál de ellas es un `String`?" },

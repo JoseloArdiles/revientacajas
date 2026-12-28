@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C09.2"]
 estado = "borrador"
 enunciado = "El crupier reparte dos cartas. ¿Compila este programa?"
+enunciado_facil = "El crupier reparte 2 cartas. ¿Compila este programa?"
 codigo = '''
 #[derive(Debug)]
 enum Carta {
@@ -24,6 +25,15 @@ explicacion = """
 Cada [[variante]] decide si lleva algo. `Numero(u32)` tiene un compartimento, y al crear una carta de número hay que llenarlo:
 `Carta::Numero(7)`. `As` no tiene ninguno, así que se escribe a secas: `Carta::As`. No hay dónde meter el 1. Y las dos son del mismo
 tipo, `Carta`, aunque una lleve un número y la otra no.
+"""
+explicacion_facil = """
+Cada [[variante]] decide si lleva datos.
+
+- `Numero(u32)` lleva un número. Lo pones al crear la carta: `Carta::Numero(7)`.
+- `As` no lleva datos. Se escribe a secas: `Carta::As`. Ahí no cabe el 1.
+
+Las 2 cartas son del mismo tipo, `Carta`.
+Pueden ir juntas, aunque solo una lleve un número.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Tienen todas las posiciones de este selector un compartimento para guardar algo?" },

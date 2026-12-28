@@ -24,6 +24,15 @@ explicacion = """
 `#[derive(Debug)]`: eso es [[derivar]]. Sin esa línea, Rust no sabe qué escribir, y es el artículo E0277. Con ella valen `{:?}` y
 `{:#?}`. `{}`, no: esa es la forma que ve el público, y tendrías que escribirla tú.
 """
+explicacion_facil = """
+`{:?}` escribe una copia para quien programa.
+Un [[struct]] tuyo no la trae hecha.
+Se pide justo encima, con `#[derive(Debug)]`. A eso se le llama [[derivar]].
+Sin esa línea, Rust no sabe qué escribir. Es el artículo E0277.
+
+Con esa línea funcionan `{:?}` y `{:#?}`.
+`{}` no funciona. Es la forma para el público, y esa tendrías que escribirla tú.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién le ha dicho a Rust cómo se enseña un `Retrato` entero?" },
     { herramienta = "rayos_x", texto = "La línea 9 pide la ficha entera. Mira si el formulario dice algo de cómo enseñarla.", lineas = [1, 2, 9] },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.6", "C14.4"]
 estado = "borrador"
 enunciado = "El cartel de la escalera cambia con la hora, y los tres rótulos están escritos en la función. ¿Qué tipo va en el hueco?"
+enunciado_facil = "El cartel de la escalera cambia con la hora. Los 3 rótulos están escritos en la función. ¿Qué tipo va en el hueco?"
 codigo = '''
 fn cartel(hora: u32) -> @@sale@@ {
     match hora {
@@ -24,6 +25,14 @@ libro = "10.3"
 explicacion = """
 En `cartel` no entra ningún pase, así que los [[elision|sellos]] no tienen a quién atar lo que sale. Pero los tres [[literal|literales]] están en la pared del
 programa, y ahí siguen cuando la función acaba. Eso es lo que promete [[static|`&'static str`]], y aquí es verdad.
+"""
+explicacion_facil = """
+En `cartel` no entra ningún pase.
+El Escribano (el compilador) usa sus [[elision|sellos]], que son reglas, pero no tiene a quién atar la salida.
+
+Los 3 textos son [[literal|literales]]. Van dentro del programa.
+Siguen ahí cuando la función acaba.
+Eso es lo que promete [[static|`&'static str`]], y aquí es verdad.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde están las letras de los tres rótulos? ¿Siguen ahí cuando `cartel` termina?" },

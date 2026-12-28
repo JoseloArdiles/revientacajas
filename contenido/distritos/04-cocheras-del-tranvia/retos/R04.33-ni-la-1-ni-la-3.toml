@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.2", "C04.1"]
 estado = "borrador"
 enunciado = "De las cuatro vías, la 1 y la 3 están en obras. Una vía está libre si no es ni la 1 ni la 3. Escribe esa condición:"
+enunciado_facil = "Hay 4 vías. La 1 y la 3 están en obras. Una vía está libre si no es la 1 ni la 3. Escribe esa condición:"
 codigo = '''
 fn main() {
     for via in 1..=4 {
@@ -22,6 +23,15 @@ explicacion = """
 «Ni la 1 ni la 3» son dos noes, y se tienen que cumplir los dos: `via != 1 && via != 3`. Con `||` bastaría con uno, y eso le pasa
 a cualquier vía: la 1 no es la 3, y la 3 no es la 1. También se puede negar la pregunta entera, con paréntesis:
 `!(via == 1 || via == 3)`.
+"""
+explicacion_facil = """
+Se tienen que cumplir 2 cosas: ser distinta de la 1 y ser distinta de la 3.
+Se escribe `via != 1 && via != 3`.
+
+Con `||` basta con una, y todas las vías cumplen una.
+La 1 es distinta de la 3, y la 3 es distinta de la 1.
+
+También se le puede dar la vuelta a la pregunta entera, con paréntesis: `!(via == 1 || via == 3)`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La vía 1 no es la 3. ¿Basta con eso para que esté libre, o tiene que cumplir algo más?" },

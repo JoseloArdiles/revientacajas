@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C13.7", "C05.6"]
 estado = "borrador"
 enunciado = "En la copia del Palanca, una pista solo sabe enseñarse con `{:?}`. El Escribano se queja de la comparación, y detrás hay otra queja esperando. ¿Cómo tiene que quedar la lista?"
+enunciado_facil = "En la copia del Palanca, una pista solo sabe enseñarse con `{:?}`. El Escribano se queja de la comparación. Detrás hay otra queja esperando. ¿Cómo tiene que quedar la lista?"
 codigo = '''
 use std::fmt;
 
@@ -39,7 +40,16 @@ fn main() {
 libro = "10.2"
 explicacion = """
 El `==` pide [[partial-eq|`PartialEq`]]. Con eso solo, sale la segunda queja: `let copia = primera;` se lleva la pista, y ya no se puede enseñar. Para que se copie hacen falta las dos,
-[[copy|`Copy`]] y [[clonar|`Clone`]]: la primera no se da sin la segunda. Cuatro palabras, y ningún `impl` a mano.
+[[copy|`Copy`]] y [[clonar|`Clone`]]: la primera no se da sin la segunda. Cuatro palabras, y ningún `impl` más.
+"""
+explicacion_facil = """
+El `==` pide [[partial-eq|`PartialEq`]].
+Si solo añades ese, sale la segunda queja.
+`let copia = primera;` se lleva la pista, y `primera` ya no se puede enseñar.
+
+Para que se copie hacen falta otros 2: [[copy|`Copy`]] y [[clonar|`Clone`]].
+El primero no se da sin el segundo.
+Son 4 palabras en la lista, y ningún `impl` más.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tres cosas hace `main` con una pista, además de enseñarla con llaves vacías?" },

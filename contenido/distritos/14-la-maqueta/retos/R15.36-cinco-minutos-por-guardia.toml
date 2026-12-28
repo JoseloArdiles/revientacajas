@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.8", "C15.3"]
 estado = "borrador"
 enunciado = "Por cada guardia de plomo se esperan cinco minutos, y sin guardias, ninguno. La última prueba es nueva. Se trabaja por orden: rojo, verde y mejorar. ¿Qué toca ahora?"
+enunciado_facil = "Por cada guardia de plomo se esperan 5 minutos. Sin guardias se esperan 0. La última prueba es nueva. Se trabaja por orden: rojo, verde y mejorar. ¿Qué toca ahora?"
 codigo = '''
 fn espera(guardias: u32) -> u32 {
     if guardias > 2 {
@@ -31,6 +32,15 @@ libro = "11.1"
 explicacion = """
 Hay una luz roja, y lleva razón: sin guardias da 1, y no hay nada que esperar. Toca ponerla verde con el cambio más pequeño, el de la línea 8. Los dos `if` repetidos se juntan
 **después**. Si entonces se rompe algo, avisarán las pruebas. En rojo no se sabría de qué es la culpa. Eso es el [[tdd|TDD]].
+"""
+explicacion_facil = """
+Hay una luz roja, y la prueba tiene razón: sin guardias no hay nada que esperar.
+
+1. Ahora toca ponerla verde, con el cambio más pequeño: el de la línea 8.
+2. **Después** se juntan los 2 `if` repetidos. Si algo se rompe, avisan las pruebas.
+
+Si juntas los `if` en rojo, no sabrás de qué es la culpa.
+Eso es el [[tdd|TDD]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué color está la lista? ¿Y qué viene detrás de ese color?" },

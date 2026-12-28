@@ -25,6 +25,14 @@ explicacion = """
 `Funda` tiene un solo hueco, `T`, y al usarla lo ocupa un tipo de verdad: el de `pieza`. Aquí hay una letra, así que es una `Funda<char>`. El
 campo `broches` es siempre un `u32`, sea cual sea la funda, y no se dice otra vez. Con `Vec<T>` y `Option<T>` es igual: `Vec<char>`, `Option<char>`.
 """
+explicacion_facil = """
+`Funda` tiene un solo hueco: `T`.
+`T` es el tipo de `pieza`. Aquí la pieza es una letra.
+Por eso el tipo es `Funda<char>`.
+
+El campo `broches` es siempre un `u32`. No se escribe otra vez entre `<>`.
+Con `Vec<T>` y `Option<T>` pasa lo mismo: `Vec<char>`, `Option<char>`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos huecos tiene la `Funda`? ¿Qué campo lo usa?" },
     { herramienta = "rayos_x", texto = "El mismo campo, en el formulario y en la ficha. ¿Qué se ha puesto en él?", lineas = [2, 8] },

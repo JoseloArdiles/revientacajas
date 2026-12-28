@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.5", "C12.7"]
 estado = "borrador"
 enunciado = "Del sótano a la calle se tardan cuatro minutos. A la prueba del cronómetro le falta la última línea. ¿Cuál es?"
+enunciado_facil = "Del sótano a la calle se tardan 4 minutos. A la prueba del cronómetro le falta la última línea. ¿Cuál es?"
 codigo = '''
 fn llegada(salida: u32) -> Result<u32, String> {
     if salida > 55 {
@@ -26,6 +27,15 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 La firma de la prueba promete un `Result<(), String>`: si algo va mal, un `Err` con su motivo, y si va bien, un `Ok` con `()` dentro, que quiere decir «nada más que añadir».
 De lo malo se encarga el [[interrogacion|`?`]]. Lo bueno hay que escribirlo, y es la última línea: `Ok(())`.
+"""
+explicacion_facil = """
+La firma de la prueba promete un `Result<(), String>`:
+
+- Si algo va mal, un `Err` con su motivo. De eso se encarga el [[interrogacion|`?`]].
+- Si va bien, un `Ok` con `()` dentro. Eso hay que escribirlo.
+
+`()` quiere decir que no hay nada más que añadir.
+La última línea es `Ok(())`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué promete la firma de la prueba para cuando todo sale bien?" },

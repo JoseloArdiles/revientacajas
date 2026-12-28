@@ -18,6 +18,12 @@ explicacion = """
 El [[rango]] `a..b` va desde `a` hasta **antes** de `b`: `1..4` son el 1, el 2 y el 3. Para incluir el 4 se escribe con un
 signo más: `1..=4`.
 """
+explicacion_facil = """
+El [[rango]] `1..4` empieza en el 1 y acaba **antes** del 4.
+Son el 1, el 2 y el 3.
+
+Para incluir el 4 se escribe con un signo más: `1..=4`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un rango tiene dos números. ¿Se para en los dos?" },
     { herramienta = "rayos_x", texto = "Entre los dos puntos y el último número no hay ningún `=`.", lineas = [2] },

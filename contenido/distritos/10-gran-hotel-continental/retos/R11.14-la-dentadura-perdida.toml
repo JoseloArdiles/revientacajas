@@ -25,6 +25,16 @@ explicacion = """
 Un `if` necesita un `true` o un `false`, y eso contesta `contains_key(&40)`: dice si esa [[clave]] está. [[get|`get(&40)`]] busca lo mismo,
 pero da un [[option|`Option`]] con lo que cuelga de la percha. Los dos buscan por la clave, y no por lo que hay guardado.
 """
+explicacion_facil = """
+Un `if` necesita un `true` o un `false`.
+`contains_key(&40)` contesta eso: dice si la [[clave]] está.
+
+[[get|`get(&40)`]] busca lo mismo, pero da un [[option|`Option`]] con lo guardado.
+Un `Option` no es `true` ni `false`.
+
+Los 2 buscan por la clave, que es el 40.
+Con `"dentadura"` no puedes buscar: es el valor.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El `if` solo entiende dos respuestas, sí o no. ¿Cuál de estas preguntas contesta así?" },
     { herramienta = "rayos_x", texto = "En cada `insert`, lo primero es el resguardo, y lo segundo, lo que se cuelga. ¿Por cuál de los dos se busca?", lineas = [5, 6] },

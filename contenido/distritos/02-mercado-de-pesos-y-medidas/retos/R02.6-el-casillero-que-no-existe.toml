@@ -19,6 +19,21 @@ Hay tres elementos, en las posiciones 0, 1 y 2: la 3 no existe. El Escribano no 
 `len()`, y compila. Al ejecutar, Rust comprueba la posición y llega la inspectora: `index out of bounds`. Con
 `codigo[3]` escrito tal cual, no habría compilado: ahí sí lo sabe.
 """
+explicacion_facil = """
+El array tiene 3 elementos, en las posiciones 0, 1 y 2.
+La posición 3 no existe.
+
+El programa compila.
+El Escribano (el compilador) no hace la llamada a `len()`.
+Por eso no sabe que `posicion` vale 3.
+
+Al ejecutar, Rust comprueba la posición.
+Como no existe, el programa se para con `index out of bounds`.
+Es un pánico: llega la inspectora.
+
+Si escribes `codigo[3]`, no compila.
+Ahí el Escribano sí ve el 3.
+"""
 guion = "G02-la-posicion-calculada"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuáles son las posiciones de un array de 3? ¿Puede el Escribano saber cuánto vale `posicion` sin ejecutar nada?" },

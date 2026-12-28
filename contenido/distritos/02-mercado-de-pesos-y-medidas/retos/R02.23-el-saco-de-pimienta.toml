@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.4"]
 estado = "borrador"
 enunciado = "Un saco pesa 1500 gramos y hay que partirlo en dos. Coloca las líneas para que imprima `1.5 kg, la mitad: 0.75`. Sobran dos:"
+enunciado_facil = "Un saco pesa 1500 gramos. Hay que partirlo en 2. Coloca las líneas para que imprima `1.5 kg, la mitad: 0.75`. Sobran 2 líneas:"
 codigo = '''
 fn main() {
     let gramos = 1500.0;
@@ -19,6 +20,16 @@ explicacion = """
 Cada línea usa lo que calcula la anterior: gramos, kilos y mitad. Todos los números llevan punto, así que son `f64` y
 la división conserva los decimales. Con un `1000` sin punto no compila, porque mezcla tipos. Y `%` no parte por la mitad:
 da lo que sobra.
+"""
+explicacion_facil = """
+Cada línea usa el resultado de la anterior: `gramos`, después `kilos` y después `mitad`.
+Todos los números llevan punto: son `f64`.
+Entre números `f64`, la división guarda los decimales.
+
+Sobran 2 líneas:
+
+- `gramos / 1000` no compila. El 1000 no lleva punto, y la cuenta mezcla tipos.
+- `kilos % 2.0` no da la mitad: da lo que sobra.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que saber para calcular los kilos? ¿Y para calcular la mitad?" },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.4", "C02.2"]
 estado = "borrador"
 enunciado = "Once monedas se reparten entre cuatro y se vuelven a juntar, primero con enteros y después con decimales. ¿Qué imprime?"
+enunciado_facil = "Se reparten 11 monedas entre 4 y después se juntan otra vez. La primera cuenta usa enteros. La segunda usa decimales. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let parte = 11 / 4;
@@ -20,6 +21,19 @@ explicacion = """
 Entre enteros, `11 / 4` da 2. Las 3 monedas que sobran se pierden ahí, y al juntar las partes salen 8. Con punto, cada parte es
 de 2.75, y cuatro partes vuelven a ser 11. `otra_vez` es un `f64`, pero como no le queda nada detrás del punto, se imprime 11 y
 no 11.0. Entre enteros, lo que falta lo guarda `%`: `parte * 4 + 11 % 4` sí son 11.
+"""
+explicacion_facil = """
+Entre enteros, `11 / 4` da 2.
+Las 3 monedas que sobran se pierden ahí.
+Al juntar las partes salen 8.
+
+Con punto, cada parte es 2.75.
+4 partes de 2.75 son 11.
+`otra_vez` es un `f64` sin decimales.
+Por eso se imprime 11, sin punto.
+
+Entre enteros, `%` da lo que falta.
+`parte * 4 + 11 % 4` sí son 11.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto vale `parte`? ¿Y dónde han quedado las monedas que sobraban?" },

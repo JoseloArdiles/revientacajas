@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C09.9", "C09.5", "C09.2"]
 estado = "borrador"
 enunciado = "`avanzar` hace pasar un segundo. Una alarma apagada empieza a sonar si hay ruido. La que ya suena avisa a la policía cuando lleva 2 segundos o más. Pon el portero de esas dos rampas:"
+enunciado_facil = "`avanzar` hace pasar 1 segundo. Una alarma apagada empieza a sonar si hay ruido. La que ya suena avisa a la policía cuando lleva 2 segundos o más. Escribe el `if` de esos 2 brazos:"
 codigo = '''
 // Debug deja verla con {:?}. PartialEq, compararla con ==.
 #[derive(Debug, PartialEq)]
@@ -50,6 +51,19 @@ explicacion = """
 Cada portero mira lo que importa en su posición: con la alarma apagada, el ruido; cuando ya suena, el tiempo. Lo que no dejan pasar cae en
 la rampa de debajo, que es de la misma posición y no lleva `if`. Hace falta: como un portero puede decir que no, el Escribano no lo cuenta
 al mirar si están todas. Dentro del `impl`, `Self` es `Alarma`.
+"""
+explicacion_facil = """
+Cada `if` es un portero: deja pasar o no.
+Mira lo que importa en cada caso:
+
+- Con la alarma apagada, mira el ruido.
+- Cuando ya suena, mira el tiempo.
+
+Si el portero dice que no, la alarma entra por el brazo de debajo.
+Ese brazo es de la misma variante y no lleva `if`.
+Hace falta, porque el Escribano (el compilador) no cuenta los brazos con `if`.
+
+Dentro del `impl`, `Self` es `Alarma`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace que cambie una alarma apagada? ¿Y una que ya suena? No es lo mismo." },

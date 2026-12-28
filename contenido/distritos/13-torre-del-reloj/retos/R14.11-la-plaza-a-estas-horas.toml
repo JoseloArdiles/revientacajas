@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.1", "C06.1"]
 estado = "borrador"
 enunciado = "Antes de cruzar la plaza, alguien se asoma. La cinta de `ojo` acaba en la línea 6, que es donde se lee. ¿Y dónde empieza?"
+enunciado_facil = "Alguien se asoma a la plaza antes de cruzarla. La cinta de `ojo` acaba en la línea 6, donde se lee. ¿Dónde empieza?"
 codigo = '''
 fn main() {
     let ojo;
@@ -20,6 +21,13 @@ libro = "10.3"
 explicacion = """
 Un pase nace con su `&`, y ahí empieza su [[lifetime|cinta]]: en la línea 5. `let ojo;` solo aparta un casillero con ese nombre, y todavía no mira nada. Si la
 cinta empezara en la 2, no cabría en la de `plaza`, que nace en la 3: nadie puede mirar algo que aún no existe.
+"""
+explicacion_facil = """
+Un pase nace con su `&`. Ahí empieza su [[lifetime|cinta]]: en la línea 5.
+`let ojo;` solo crea la variable. Todavía no mira nada.
+
+La cinta no puede empezar en la línea 2.
+`plaza` nace en la 3, y nadie puede mirar algo que aún no existe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Mientras `ojo` no tenga valor, ¿hay algún pase?" },

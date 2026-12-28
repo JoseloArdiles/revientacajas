@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C11.8", "C11.7"]
 estado = "borrador"
 enunciado = "Reme ha contado 13 bultos, pero en la copia del Palanca salen 4. Lo de él sí cuadra. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "Reme ha contado 13 bultos, pero la copia del Palanca dice 4. La cuenta del Palanca sí está bien. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -36,6 +37,15 @@ explicacion = """
 [[entry|`or_insert`]] da un pase de obra a lo que hay en la percha, y con él se puede hacer de todo. Con `=` se cambia por lo nuevo, igual
 que haría un `insert`, y los 9 primeros se pierden. Con `+=` se suma a lo que ya había. El fallo solo se nota en quien sale más de una vez:
 con una lista sin nombres repetidos, esta copia parecería buena.
+"""
+explicacion_facil = """
+[[entry|`or_insert`]] da un pase de obra: el permiso para cambiar el número guardado.
+
+- Con `=`, el número nuevo quita el de antes. Reme pierde sus 9 primeros.
+- Con `+=`, el número nuevo se suma al de antes.
+
+El fallo solo se nota si un nombre sale más de una vez.
+Con una lista sin nombres repetidos, esta copia parecería buena.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde han ido a parar los 9 primeros bultos de Reme cuando llegan los otros 4?" },

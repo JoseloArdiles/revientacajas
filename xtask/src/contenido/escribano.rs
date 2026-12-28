@@ -230,6 +230,7 @@ pub fn validar(
         }
         for visible in visibles {
             textos::revisar_terminos(visible, &errores.texto, terminos, ruta, &campo, problemas);
+            textos::avisar_de_las_largas(visible, ruta, &campo, problemas);
         }
         if let Some(ejemplo) = &e.ejemplo {
             let donde = (ruta.as_str(), errores.texto.as_str());
@@ -272,6 +273,7 @@ fn validar_regla(
         }
     }
     textos::en_linea(&regla.texto, 200, ruta, campo, problemas);
+    textos::avisar_de_las_largas(&regla.texto, ruta, campo, problemas);
     textos::revisar_terminos(
         &regla.texto,
         &errores.texto,

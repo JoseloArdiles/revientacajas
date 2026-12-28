@@ -20,6 +20,15 @@ explicacion = """
 «Un número demasiado grande para el tipo que se busca»: en un `u8` caben del 0 al 255, y 300 se pasa. Cada fallo tiene su motivo.
 `invalid digit found in string` es que hay un carácter que no es una cifra, y `cannot parse integer from empty string`, que no hay nada escrito.
 """
+explicacion_facil = """
+El motivo dice que el número es demasiado grande para el tipo.
+En un `u8` caben los números del 0 al 255. El 300 se pasa.
+
+Cada fallo tiene su motivo:
+
+- `invalid digit found in string`: hay un carácter que no es una cifra.
+- `cannot parse integer from empty string`: no hay nada escrito.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`large` es «grande», y `fit`, «caber». ¿Qué es lo que no cabe?" },
     { herramienta = "rayos_x", texto = "Entre `<>` va el tipo que se busca. ¿Hasta dónde llega?", lineas = [3] },

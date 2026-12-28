@@ -19,6 +19,15 @@ Cada valor tiene un dueño, y solo uno a la vez. En la línea 3, `farol` entrega
 la única que puede abrir la taquilla es `bodega`. Tampoco se llega a tiempo de clonar: para encargar una gemela también hace
 falta la llave.
 """
+explicacion_facil = """
+Cada valor tiene un solo dueño a la vez.
+El dueño es la variable que tiene la llave: el permiso para usar el valor.
+En la línea 3, `farol` entrega la llave a `bodega`. Eso es [[mover]].
+En la línea 4, solo `bodega` puede leer el texto.
+
+`farol.clone()` tampoco sirve.
+Para clonar también hace falta la llave, y `farol` ya no la tiene.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Al llegar a la última línea, ¿quién tiene la llave?" },
     { herramienta = "rayos_x", texto = "La línea 3 tiene un `String` a la derecha del `=`. ¿Qué pasa con su llave?", lineas = [3] },

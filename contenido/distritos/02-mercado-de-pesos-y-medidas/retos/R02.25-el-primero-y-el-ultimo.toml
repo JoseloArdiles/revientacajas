@@ -6,10 +6,19 @@ nivel = "N2"
 conceptos = ["C02.8", "C01.2"]
 estado = "borrador"
 enunciado = "Crea el array `precios` con 7, 12 y 30. Suma el primero y el último, sacándolos de su posición, e imprime el texto `Total: 37`:"
+enunciado_facil = "Crea el array `precios` con 7, 12 y 30. Lee el primero y el último por su posición, y súmalos. Imprime el texto `Total: 37`:"
 libro = "3.2"
 explicacion = """
 Las posiciones empiezan en el 0: el primer precio es `precios[0]` y el último, `precios[2]`. Una vez fuera de la fila son
 números corrientes, y se suman como cualquiera. En el texto, `{}` deja el sitio y la suma va detrás de la coma.
+"""
+explicacion_facil = """
+Las posiciones empiezan en el 0.
+El primer precio es `precios[0]` y el último es `precios[2]`.
+Los 2 son números normales: se suman con `+`.
+
+En el texto, `{}` deja el sitio para el resultado.
+La suma va detrás de la coma.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son tres precios. ¿Qué números tienen la primera posición y la última?" },

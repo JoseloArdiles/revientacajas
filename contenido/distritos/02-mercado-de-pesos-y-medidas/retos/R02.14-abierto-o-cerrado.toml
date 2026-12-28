@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.5", "C02.2"]
 estado = "borrador"
 enunciado = "El puesto de especias está cerrado. Escribe el tipo de `abierto`, que es un sí o no, y su valor, para que imprima `¿Abierto? false`:"
+enunciado_facil = "El puesto de especias está cerrado. `abierto` es un sí o un no. Escribe su tipo y su valor para que imprima `¿Abierto? false`:"
 codigo = '''
 fn main() {
     let abierto: @@tipo@@ = @@valor@@;
@@ -17,6 +18,14 @@ explicacion = """
 Para un sí o no está `bool`, y solo tiene dos valores: `true` y `false`. Son palabras del lenguaje, no textos, así que
 van sin comillas y en minúsculas. En la pantalla se ven igual que un texto, pero el casillero solo admite uno de los
 dos: nadie podrá guardar ahí un «quizá».
+"""
+explicacion_facil = """
+El tipo para un sí o un no es `bool`.
+Solo tiene 2 valores: `true` (sí) y `false` (no).
+Se escriben en minúsculas y sin comillas, porque no son textos.
+
+En la pantalla se ven igual que un texto.
+Pero la variable solo acepta uno de esos 2 valores.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay un tipo que solo puede valer dos cosas. Se escribe con cuatro letras." },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.5", "C01.3"]
 estado = "borrador"
 enunciado = "Las dos bolsas empiezan igual, y a las dos se les aplican los mismos números. ¿Qué imprime?"
+enunciado_facil = "Las 2 bolsas empiezan con el mismo valor. Las 2 cuentas usan los mismos números. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let mut roja = 20;
@@ -20,6 +21,18 @@ explicacion = """
 Con `-=`, primero se hace **toda** la cuenta de la derecha, 4 + 1, y ese 5 se resta de una vez: 20 - 5 son 15. En la línea
 5 no hay ningún `-=`: la cuenta va de izquierda a derecha, 20 - 4 son 16, y 16 + 1 son 17. Para que dijera lo mismo
 haría falta un paréntesis: `verde - (4 + 1)`.
+"""
+explicacion_facil = """
+`-=` calcula primero **toda** la cuenta de la derecha.
+En la línea 4, 4 + 1 son 5.
+Después, 20 - 5 son 15.
+
+La línea 5 no lleva `-=`.
+Esa cuenta va de izquierda a derecha.
+Primero, 20 - 4 son 16.
+Después, 16 + 1 son 17.
+
+Para que las 2 den 15 hace falta un paréntesis: `verde - (4 + 1)`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una de las dos líneas calcula algo antes de tocar la bolsa. ¿Cuál?" },

@@ -29,6 +29,15 @@ explicacion = """
 `len` dice cuántos bytes ocupa el texto. En la línea 2 todavía es `relojes`: 7, uno por letra. Después, `sellar` añade letras en la
 misma taquilla, y `main` las ve porque la llave ha vuelto. El 7 no cambia: `peso` guardó el número que había en ese momento.
 """
+explicacion_facil = """
+`len` dice cuántos bytes ocupa un texto.
+En la línea 2, el texto todavía es `relojes`. Ocupa 7 bytes: uno por letra.
+`peso` guarda ese 7.
+
+Después, `sellar` añade letras en la misma taquilla.
+`main` las ve, porque la llave ha vuelto.
+El texto crece, pero `peso` sigue siendo 7.
+"""
 guion = "G05-el-contrabando-del-muelle"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo se pesa la carga: antes o después de ponerle el sello?" },

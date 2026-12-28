@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C06.7", "C06.1", "C06.2"]
 estado = "borrador"
 enunciado = "`equipo` vive en `main` y `mochila`, en las funciones. Las líneas van en el orden en que se ejecutan: la 9 sale dos veces, una por cada total. ¿Cómo está cada variable después de cada línea?"
+enunciado_facil = "`equipo` vive en `main`, y `mochila`, en las funciones. Las líneas van en el orden en que se ejecutan. La 9 sale 2 veces, una por cada total. ¿Cómo está cada variable después de cada línea?"
 codigo = '''
 fn anadir_herramienta(mochila: &mut String, nueva: &str) {
     if !mochila.is_empty() {
@@ -38,6 +39,17 @@ explicacion = """
 `equipo` es el dueño en todas las filas: ninguna función se lleva su llave. `mochila` solo existe mientras se ejecuta una función, y
 guarda lo que diga la firma: un pase de visita en `cuantas_herramientas` y uno de obra en `anadir_herramienta`. En la `}` de `main`
 se va el dueño, y entonces su taquilla se [[liberar|vacía]].
+"""
+explicacion_facil = """
+`equipo` es el dueño en todas las filas. La llave no sale de `main`.
+
+`mochila` solo existe mientras se ejecuta una función.
+Guarda lo que dice la firma:
+
+- En `cuantas_herramientas`, un pase de visita: solo mira.
+- En `anadir_herramienta`, un pase de obra: puede cambiar el texto.
+
+En la `}` de `main` se va el dueño, y su taquilla se [[liberar|vacía]].
 """
 guion = "G06-una-lupa-para-el-equipo"
 pistas = [

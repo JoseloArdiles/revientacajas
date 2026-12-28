@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.3", "C13.1"]
 estado = "borrador"
 enunciado = "Al ferretero le vale el mismo pregón para lo que vende por peso y para lo que vende por marca. El programa no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "El ferretero usa el mismo pregón para todo. Vende unas cosas por peso y otras por marca. El programa no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 fn pregonar<T>(estante: &[T]) {
     println!("Quedan {}", estante.len());
@@ -22,6 +23,15 @@ libro = "10.2"
 explicacion = """
 Contar un estante o coger su primera pieza vale para cualquier tipo. Imprimirla, no: `{}` pide la insignia [[display|`Display`]], y no todos los
 tipos la llevan. Sin pedirla en la firma, es el artículo E0277. Se arregla con una [[restriccion|restricción]]: `fn pregonar<T: std::fmt::Display>`.
+"""
+explicacion_facil = """
+Contar el estante y coger su primera pieza vale para cualquier tipo.
+Imprimir la pieza, no.
+Con `{}` el tipo necesita el trait [[display|`Display`]], y no todos lo tienen.
+La firma no lo pide. Por eso sale el artículo E0277.
+
+Se arregla con una [[restriccion|restricción]]: `fn pregonar<T: std::fmt::Display>`.
+Así solo entran tipos que se pueden imprimir con `{}`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En un molde solo se puede hacer lo que sepa hacer cualquier tipo. ¿Qué se le pide aquí a la pieza?" },

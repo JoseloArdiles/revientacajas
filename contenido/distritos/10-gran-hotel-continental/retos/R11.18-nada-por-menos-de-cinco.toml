@@ -23,6 +23,15 @@ explicacion = """
 `precios`, a secas, entrega números sueltos, y el `*` no tiene ningún pase que seguir: artículo E0614. `&precios` da pases de visita, que dejan
 leer cada precio, pero no cambiarlo. Con `&mut precios`, cada vuelta recibe un pase de obra, y el 5 se queda en el estante.
 """
+explicacion_facil = """
+El `*` sigue un pase hasta el valor. Un pase es el permiso para usar algo prestado.
+
+- `precios`, a secas, entrega números sueltos. El `*` no tiene ningún pase que seguir. Es el artículo E0614.
+- `&precios` da pases de visita. Dejan leer cada precio, pero no cambiarlo.
+- `&mut precios` da pases de obra. Dejan cambiar cada precio.
+
+Con `&mut precios`, el 5 se queda en la lista.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El `*` sigue un pase. ¿Llega alguno en cada vuelta? ¿Y de qué clase tiene que ser?" },
     { herramienta = "rayos_x", texto = "Primero se lee lo que hay en el hueco, y después se escribe en él. ¿Qué pase deja hacer las dos cosas?", lineas = [5, 6] },

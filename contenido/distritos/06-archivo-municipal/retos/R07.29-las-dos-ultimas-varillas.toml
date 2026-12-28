@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.6", "C07.1"]
 estado = "borrador"
 enunciado = "Cada número dice cuántos periódicos cuelgan de una varilla, y `repasar` solo tiene que ver las dos últimas. Escribe qué tipo pide la función y qué tramo se le da, para que imprima `Por repasar: [8, 5]`:"
+enunciado_facil = "Cada número dice cuántos periódicos cuelgan de una varilla. `repasar` solo tiene que ver las 2 últimas. Escribe qué tipo pide la función y qué tramo recibe, para que imprima `Por repasar: [8, 5]`:"
 codigo = '''
 fn repasar(tramo: @@tipo@@) {
     println!("Por repasar: {tramo:?}");
@@ -21,6 +22,15 @@ explicacion = """
 Un tramo de números `u32` es un `&[u32]`: un pase a un trozo de la fila. El tipo no dice cuántos hay, y por eso la misma función sirve
 para dos varillas o para cinco. El 8 está en la posición 3, y sin segundo número se llega hasta el final: `[3..]`. Dentro de `repasar`,
 esos dos números son todo lo que hay.
+"""
+explicacion_facil = """
+Un tramo de números `u32` es un `&[u32]`: un pase a un trozo de la fila.
+El tipo no dice cuántos números hay.
+Por eso la misma función sirve para 2 varillas o para 5.
+
+El 8 está en la posición 3.
+Sin segundo número, el tramo llega hasta el final: `[3..]`.
+`repasar` solo ve esos 2 números.
 """
 guion = "G07-las-dos-ultimas-varillas"
 pistas = [

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.4", "C01.6"]
 estado = "borrador"
 enunciado = "El bloque tiene su propio `piezas`, y detrás de su `}` todavía queda algo por sumar. ¿Qué imprime?"
+enunciado_facil = "El bloque tiene su propia variable `piezas`. Detrás de su `}` todavía hay otra suma. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let piezas = 3;
@@ -20,6 +21,15 @@ libro = "3.3"
 explicacion = """
 El bloque vale su última línea: 30 + 1, que son 31. Como es una [[expresion|expresión]], se le puede sumar algo, igual que a un
 número: 31 + 2 son 33. El `piezas` de dentro desaparece al cerrar el bloque, y fuera se imprime el primero, el 3.
+"""
+explicacion_facil = """
+El bloque vale lo mismo que su última línea: 30 + 1 son 31.
+El bloque es una [[expresion|expresión]].
+Por eso se le puede sumar un número.
+31 + 2 son 33.
+
+El `piezas` de dentro desaparece al cerrar el bloque.
+Fuera se imprime el primero, que vale 3.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Primero, el bloque solo: ¿cuánto vale? Después, lo que queda en su misma línea del `}`." },

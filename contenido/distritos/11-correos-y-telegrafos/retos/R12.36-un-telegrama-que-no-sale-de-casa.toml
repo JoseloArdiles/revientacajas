@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.8", "C12.2"]
 estado = "borrador"
 enunciado = "Ayer compilaba. Hoy, Reme ha añadido un motivo, `EsAqui`, para los telegramas que van a la propia central, y ya no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "Ayer compilaba. Hoy, Reme ha añadido el motivo `EsAqui`, para los telegramas que van a la propia central. Ya no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 enum Fallo {
     Lejos(u32),
@@ -31,6 +32,16 @@ libro = "9.3"
 explicacion = """
 El `match` de `main` lee motivos, y a `EsAqui` no le ha puesto rampa: es el artículo E0004. No importa que hoy vayan 3 kilómetros, porque el
 Escribano mira el tipo. Es lo bueno de un `enum` de motivos: con un `String`, el programa compilaría, y nadie se acordaría del caso nuevo.
+"""
+explicacion_facil = """
+El `match` de `main` lee los motivos, y no tiene un brazo para `EsAqui`.
+Es el artículo E0004.
+
+Da igual que hoy sean 3 kilómetros.
+El Escribano (el compilador) mira el tipo, y no el valor.
+
+Es lo bueno de un `enum` de motivos.
+Con un `String`, el programa compilaría, y nadie se acordaría del caso nuevo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El motivo nuevo ya se crea. ¿Quién tiene que leerlo?" },

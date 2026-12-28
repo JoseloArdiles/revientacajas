@@ -37,6 +37,14 @@ explicacion = """
 `sonar` [[metodo-por-defecto|viene hecho]], y la insignia no pide nada más: por eso el examen de `Yunque` puede quedar vacío. Y las dos piezas caben
 en el mismo estante porque no van sueltas: [[box|`Box::new`]] deja cada una en su taquilla, y el estante solo guarda llaves.
 """
+explicacion_facil = """
+`sonar` [[metodo-por-defecto|viene hecho]] en el trait, y el trait no pide nada más.
+Por eso el `impl` de `Yunque` puede estar vacío.
+
+Las 2 piezas son de tipos distintos, pero caben en el mismo `Vec`.
+[[box|`Box::new`]] guarda cada una en su taquilla, que está en el montículo.
+El `Vec` solo guarda las llaves. Todas las llaves ocupan lo mismo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué es obligatorio demostrar para llevar la insignia `Sonoro`?" },
     { herramienta = "rayos_x", texto = "Mira qué pide el estante de cada pieza, y si las dos lo cumplen.", lineas = [10, 12, 19, 20] },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.1", "C07.4", "C07.2"]
 estado = "borrador"
 enunciado = "La función busca un espacio desde el final y entrega lo que hay detrás; si no hay ninguno, el texto entero. `as_bytes` da los bytes del texto, y `b' '` es el del espacio. Al empezar, `i` es el número de bytes. Completa los tres huecos:"
+enunciado_facil = "La función busca un espacio desde el final y entrega lo que hay detrás. Si no hay espacios, entrega el texto entero. `as_bytes` da los bytes del texto, y `b' '` es el del espacio. Al empezar, `i` es el número de bytes. Completa los 3 huecos:"
 codigo = '''
 fn ultima_palabra(texto: &str) -> &str {
     let bytes = texto.as_bytes();
@@ -31,6 +32,15 @@ explicacion = """
 Las posiciones empiezan en 0, así que el último byte está en `i - 1`. Si ese es el espacio, la palabra empieza justo detrás, en `i`, y
 sin número al otro lado del `..` se llega hasta el final. Si no aparece ninguno, no hay nada que recortar: se entrega `texto`, el
 mismo pase que llegó.
+"""
+explicacion_facil = """
+Las posiciones empiezan en 0. Por eso el último byte está en `i - 1`.
+
+Si ese byte es el espacio, la palabra empieza justo detrás, en `i`.
+Sin segundo número, `i..` llega hasta el final.
+
+Si el texto no tiene espacios, no hay que recortar.
+La función entrega `texto`, el mismo pase que recibió.
 """
 guion = "G07-tres-cintas"
 pistas = [

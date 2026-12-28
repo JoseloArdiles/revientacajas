@@ -22,6 +22,15 @@ Con `&mut intentos`, cada vuelta da un pase de obra a un hueco. `*i` es lo que h
 el estante. El `for` solo pidió pases, y por eso `intentos` se puede imprimir después. Con `&intentos` se podría leer, pero no cambiar. Con
 `intentos` a secas, el `for` se quedaría con el estante entero.
 """
+explicacion_facil = """
+Con `&mut intentos`, cada vuelta recibe un pase de obra: el permiso para cambiar un hueco.
+`*i` es el número de ese hueco. `*i *= 10` lo cambia allí mismo, en la lista.
+
+El `for` solo ha pedido pases. Por eso `intentos` se puede imprimir después.
+
+- Con `&intentos`, podrías leer los números, pero no cambiarlos.
+- Con `intentos` a secas, el `for` se quedaría con la lista entera.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta, ¿`i` es un número o un pase que lleva hasta el número?" },
     { herramienta = "rayos_x", texto = "El `*` sigue el pase hasta el final. ¿Qué hay allí: el hueco del estante o una copia?", lineas = [3, 4], paso_guion = 3 },

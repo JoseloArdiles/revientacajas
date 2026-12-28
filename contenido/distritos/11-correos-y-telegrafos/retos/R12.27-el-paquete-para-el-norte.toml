@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.4", "C12.3"]
 estado = "borrador"
 enunciado = "Primero se cobra, y después sale el paquete. Pero si el pago o la zona están mal escritos, ni se cobra ni sale nada, y el programa sigue. Ordena las líneas de `envio`. Sobra una:"
+enunciado_facil = "Primero se cobra, y después sale el paquete. Si el pago o la zona están mal escritos, no se cobra ni sale nada. En ese caso, el programa sigue. Ordena las líneas de `envio`. Sobra una:"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -26,6 +27,16 @@ libro = "9.2"
 explicacion = """
 [[interrogacion|`?`]] acaba la función en su línea: lo de detrás no se ejecuta, y lo de antes ya está hecho. Con «norte», si se cobra antes de mirar
 la zona, el error vuelve a `main`, y las 30 monedas no. Por eso las dos comprobaciones van delante, en el orden que sea.
+"""
+explicacion_facil = """
+Si hay un error, [[interrogacion|`?`]] acaba la función en su línea.
+Lo de detrás no se ejecuta. Lo de antes ya está hecho.
+
+Imagina que cobras antes de mirar la zona.
+Con «norte», el error vuelve a `main`, pero las 30 monedas ya están cobradas.
+
+Por eso las 2 comprobaciones van delante.
+Entre ellas, el orden da igual.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando `?` devuelve un error, ¿qué pasa con lo que ya se había hecho?" },

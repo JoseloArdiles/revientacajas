@@ -11,11 +11,21 @@ conceptos = ["C08.6", "C08.7", "C08.2"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe `nueva`, `probar` y `agotada`. Una caja nace cerrada. `probar` gasta un intento, acierte o no, y dice si la caja está abierta. Si ya lo estaba, o no le quedan intentos, no gasta ni cambia nada. `agotada` dice si le quedan 0:"
+enunciado_facil = "Escribe `nueva`, `probar` y `agotada`. Una caja empieza cerrada. `probar` gasta 1 intento, acierte o no. Después dice si la caja está abierta. Si ya estaba abierta o no le quedan intentos, no gasta ni cambia nada. `agotada` dice si quedan 0 intentos:"
 libro = "5.3"
 explicacion = """
 `nueva` no lleva `self`, porque todavía no hay ficha: rellena los tres campos y la entrega. `probar` escribe en ella y pide `&mut self`;
 `agotada` solo mira, con `&self`. El orden importa: primero se pregunta y después se gasta. En un `u32` no cabe el -1, y restar a una caja
 agotada acabaría en [[panico|pánico]].
+"""
+explicacion_facil = """
+`nueva` no lleva `self`, porque todavía no hay ficha. Rellena los 3 campos y entrega la ficha.
+`probar` cambia la ficha. Pide `&mut self`.
+`agotada` solo la mira. Le basta con `&self`.
+
+En `probar`, el orden importa: primero preguntas y después gastas.
+Un `u32` no puede guardar el -1.
+Si restas a una caja con 0 intentos, el programa entra en [[panico|pánico]]: se para.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Antes de gastar un intento, ¿en qué dos casos hay que contestar sin tocar la ficha?" },

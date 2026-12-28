@@ -18,6 +18,15 @@ explicacion = """
 Por la cinta transportadora pasan 12, 30 y 5, y cada quien recoge a su manera. `count` las cuenta: 3, pesen lo que pesen. `sum` las suma: 47. `max` se queda
 con la mayor, 30. Son [[consumidor|consumidores]]: se ponen al final, y de la cinta entera sacan un solo valor.
 """
+explicacion_facil = """
+Por la cinta pasan 12, 30 y 5. Quien recoge al final es el [[consumidor]]. Cada uno lo hace a su manera:
+
+- `count` los cuenta: 3, pesen lo que pesen.
+- `sum` los suma: 47.
+- `max` se queda con el mayor: 30.
+
+De la cinta entera sacan un solo valor.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se quiere saber: cuántos sacos hay o cuánto pesan entre todos?" },
     { herramienta = "rayos_x", texto = "¿De dónde ha salido ese 3?", lineas = [2, 3] },

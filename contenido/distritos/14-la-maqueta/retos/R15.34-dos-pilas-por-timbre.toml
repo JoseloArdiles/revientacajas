@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.8", "C15.2"]
 estado = "borrador"
 enunciado = "Cada timbre de la maqueta lleva dos pilas. `pilas` hace bien la cuenta, y `chapuza` es del Palanca. ¿Con cuántos timbres se nota el fallo?"
+enunciado_facil = "Cada timbre de la maqueta lleva 2 pilas. `pilas` hace bien la cuenta. `chapuza` es del Palanca, y la hace mal. ¿Con cuántos timbres se nota el fallo?"
 codigo = '''
 fn pilas(timbres: u32) -> u32 {
     timbres * 2
@@ -26,6 +27,16 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 Con 0 y con 2, la chapuza acierta, y cualquier prueba con esos números saldría verde con las dos. Con 3 da 9 en vez de 6: ahí se nota. Por eso `assert_eq!(pilas(3), 6)` es
 una buena prueba, y `assert_eq!(pilas(2), 4)` deja pasar el fallo. Al elegir un caso, se busca uno en el que equivocarse dé otra cosa.
+"""
+explicacion_facil = """
+- Con 0, las 2 funciones dan 0.
+- Con 2, las 2 dan 4.
+- Con 3, la buena da 6 y la chapuza da 9. Ahí se nota.
+
+Por eso `assert_eq!(pilas(3), 6)` es una buena prueba.
+En cambio, `assert_eq!(pilas(2), 4)` deja pasar el fallo.
+
+Al elegir un caso, busca uno en el que equivocarse dé otra cosa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pide `assert_ne!`? ¿Y qué tienen que dar las dos funciones para que se cumpla?" },

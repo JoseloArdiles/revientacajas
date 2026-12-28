@@ -17,6 +17,15 @@ explicacion = """
 entonces es una [[dependencia]] del programa. También lo apunta `cargo add rand`. Un `mod` es para tus propios departamentos, y un `use`
 solo es una tarjeta de visita.
 """
+explicacion_facil = """
+`rand` no viene con Rust. Es un crate de fuera, como otro edificio.
+Se apunta en `Cargo.toml`, debajo de `[dependencies]`, con su nombre y su versión.
+Desde entonces es una [[dependencia]] del programa.
+También la apunta `cargo add rand`.
+
+Un `mod` es para tus propios módulos.
+Un `use` solo acorta un camino.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Es `rand` un departamento de este edificio, o es otro edificio?" },
     { herramienta = "rayos_x", texto = "En `src/main.rs` no hay nada raro. Mira en el `Cargo.toml` qué se le ha pedido de fuera hasta ahora." },

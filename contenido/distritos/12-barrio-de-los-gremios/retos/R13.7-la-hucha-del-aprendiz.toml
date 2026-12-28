@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.7", "C05.6"]
 estado = "borrador"
 enunciado = "Un aprendiz practica con dos clases de caja. ¿Qué imprime este programa?"
+enunciado_facil = "Un aprendiz practica con 2 clases de caja. ¿Qué imprime este programa?"
 codigo = '''
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum TipoCaja {
@@ -24,6 +25,16 @@ explicacion = """
 Cada insignia del [[derivar|`derive`]] se usa en algún sitio. Con `Clone` y `Copy`, `let b = a;` hace una fotocopia, y `a` sigue valiendo. Con
 [[debug|`Debug`]], `{:?}` escribe el nombre de la variante. Y con [[partial-eq|`PartialEq`]] se puede preguntar `==`: una hucha no es un banco, y sale
 `false`. Sin `Copy`, `a` habría entregado su valor, y sería el artículo E0382.
+"""
+explicacion_facil = """
+Cada palabra del [[derivar|`derive`]] sirve para algo:
+
+- `Clone` y `Copy`: `let b = a;` hace una copia, y `a` sigue valiendo.
+- [[debug|`Debug`]]: `{:?}` escribe el nombre de la variante.
+- [[partial-eq|`PartialEq`]]: puedes comparar con `==`.
+
+Una hucha no es un banco. Por eso sale `false`.
+Sin `Copy`, `a` entregaría su valor y ya no valdría: artículo E0382.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En la línea 9, ¿`a` entrega su valor o da una fotocopia? ¿Quién lo ha decidido?" },

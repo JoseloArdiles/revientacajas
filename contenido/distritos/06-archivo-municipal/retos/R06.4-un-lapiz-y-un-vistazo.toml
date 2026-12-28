@@ -7,6 +7,7 @@ nivel = "N3"
 conceptos = ["C06.3", "C06.4"]
 estado = "borrador"
 enunciado = "Dos pases para el mismo plano: uno mira y el otro dibuja. ¿Compila este programa?"
+enunciado_facil = "El plano tiene 2 pases, uno con `&` y otro con `&mut`. Con el primero se mira, y con el segundo se dibuja. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut plano = String::from("sótano");
@@ -22,6 +23,16 @@ explicacion = """
 `vistazo` se usa en la línea 6, así que su visita va de la 3 a la 6. En la 4, en medio, se pide un pase de obra: artículo E0502.
 Si se pudiera, `vistazo` estaría leyendo un texto que otro cambia a la vez. Se arregla sin quitar nada: basta con subir el
 `println!` de `vistazo` por encima de la línea 4. Así la visita acaba antes de que empiece la obra.
+"""
+explicacion_facil = """
+`vistazo` es un pase de visita: solo mira. Dura de la línea 3 a la 6.
+En la línea 4, en medio, se pide un pase de obra: el que deja cambiar el texto.
+Los 2 coinciden. Es el artículo E0502.
+
+Si se pudiera, `vistazo` leería un texto que otro cambia a la vez.
+
+Para arreglarlo, sube el `println!` de `vistazo` por encima de la línea 4.
+Así la visita acaba antes de que empiece la obra.
 """
 guion = "G06-mirar-mientras-otro-escribe"
 pistas = [

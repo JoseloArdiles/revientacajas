@@ -32,6 +32,16 @@ explicacion = """
 número se fotocopia: `plaza` tiene el suyo. Con `furgon.plaza` en la línea 17 sí saldría el artículo E0382. Cuando un método se lleva la
 ficha, lo que haga falta después se lee antes.
 """
+explicacion_facil = """
+`retirar` pide `self`. Por eso se queda la ficha.
+Desde la línea 16 no puedes usar `furgon`. Pero ninguna línea lo usa.
+
+La línea 14 lee la plaza antes. Es un número, y se copia.
+Por eso `plaza` tiene su propio 9.
+
+Con `furgon.plaza` en la línea 17, sí saldría el artículo E0382.
+Cuando un método se queda la ficha, lee antes lo que necesites después.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se lleva `retirar`? ¿Se usa eso después de la línea 15?" },
     { herramienta = "rayos_x", texto = "Mira de qué tipo es `plaza` y en qué momento se lee.", lineas = [2, 14, 15, 17] },

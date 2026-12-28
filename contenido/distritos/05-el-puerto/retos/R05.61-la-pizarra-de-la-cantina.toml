@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.7", "C05.2"]
 estado = "borrador"
 enunciado = "La cantina del muelle copia su pizarra dos veces a lo largo de la mañana: una para la cocina y otra para la calle. ¿Qué imprime este programa?"
+enunciado_facil = "La cantina copia su pizarra 2 veces durante la mañana. Una copia es para la cocina, y la otra, para la calle. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let mut pizarra = String::from("Merluza");
@@ -23,6 +24,18 @@ explicacion = """
 Una gemela se queda con las letras que hay **en ese momento**. `cocina` se encargó con una palabra; `calle`, con dos. Después cada
 taquilla va por su lado: lo que se añade a `pizarra` no llega a las gemelas que ya se habían encargado, ni al revés. Son tres llaves y
 tres taquillas, y [[clonar]] dos veces cuesta el doble de memoria que una.
+"""
+explicacion_facil = """
+Una taquilla gemela guarda las letras que hay **en ese momento**.
+
+- `cocina` se encarga cuando `pizarra` dice `Merluza`.
+- `calle` se encarga cuando dice `Merluza fresca`.
+
+Después, cada texto va por separado.
+Lo que añades a `pizarra` no llega a las gemelas.
+
+Hay 3 llaves y 3 taquillas.
+[[clonar|Clonar]] 2 veces cuesta el doble de memoria que clonar una.
 """
 guion = "G05-la-pizarra-de-la-cantina"
 pistas = [

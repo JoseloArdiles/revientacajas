@@ -38,6 +38,13 @@ explicacion = """
 Cada [[impl-trait|`impl Peso`]] es un hueco aparte, y se ajusta a lo suyo: aquí, uno a `Yunque` y otro a `Saco`. En largo son dos letras,
 `<T: Peso, U: Peso>`. Con una sola, `<T: Peso>(delante: &T, detras: &T)`, las dos cosas tendrían que ser del mismo tipo, y esta llamada no valdría.
 """
+explicacion_facil = """
+Cada [[impl-trait|`impl Peso`]] es un hueco distinto. Aquí, uno es `Yunque` y el otro es `Saco`.
+La forma larga lleva 2 letras: `<T: Peso, U: Peso>`.
+
+Con una sola letra sería `<T: Peso>(delante: &T, detras: &T)`.
+Entonces las 2 cosas tendrían que ser del mismo tipo, y esta llamada no valdría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pide la firma de `cargar` para lo de delante? ¿Y para lo de detrás?" },
     { herramienta = "rayos_x", texto = "Escribe la firma en su forma larga. ¿Cuántas letras necesitas?", lineas = [18, 23] },

@@ -24,6 +24,16 @@ explicacion = """
 El bloque de `else` está obligado a salir, y en un bucle hay más de una salida. `continue;` deja esta [[vuelta]] y va a por la taquilla
 siguiente; `break;` deja el bucle, y `return;`, la función. Si la taquilla lleva algo, `bolsas` vale para el resto de la vuelta.
 """
+explicacion_facil = """
+El bloque de `else` tiene que salir. En un bucle hay varias salidas:
+
+- `continue;` deja esta [[vuelta]] y pasa a la taquilla siguiente.
+- `break;` deja el bucle.
+- `return;` deja la función.
+
+Aquí quieres mirar la taquilla siguiente. Por eso va `continue;`.
+Si la taquilla lleva algo, puedes usar `bolsas` hasta el final de la vuelta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Con la taquilla vacía, ¿qué hay que dejar: esta vuelta, el bucle o el programa?" },
     { herramienta = "rayos_x", texto = "Detrás de la vacía queda otra. ¿A qué línea hay que volver para mirarla?", lineas = [2, 3] },

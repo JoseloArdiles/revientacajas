@@ -26,6 +26,15 @@ El [[interrogacion|`?`]] está en `main`, y es `main` quien devuelve el error: s
 Al acabar con un `Err`, el programa escribe `Error:` y el motivo como lo haría `{:?}`, que a un texto le pone comillas. Lo que ya estaba impreso no se
 borra.
 """
+explicacion_facil = """
+El [[interrogacion|`?`]] está en `main`, y es `main` quien devuelve el error.
+Acaban el bucle, la función y el programa. No es un pánico.
+
+Al acabar con un `Err`, el programa escribe `Error:` y el motivo.
+El motivo sale como con `{:?}`, que a un texto le pone comillas.
+
+Lo que ya estaba impreso no se borra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué función acaba con ese `?`? ¿Y qué queda por hacer cuando acaba esa?" },
     { herramienta = "rayos_x", texto = "Da las vueltas de una en una. ¿Cuáles llegan a la línea 8?", lineas = [6, 7, 8, 10] },

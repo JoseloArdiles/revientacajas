@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.9", "C09.3"]
 estado = "borrador"
 enunciado = "Para abrir esta mesa hacen falta ocho personas justas. ¿Compila este programa?"
+enunciado_facil = "Para abrir esta mesa hacen falta 8 personas justas. ¿Compila este programa?"
 codigo = '''
 enum Mesa {
     Cerrada,
@@ -29,6 +30,16 @@ libro = "19.3"
 explicacion = """
 Una mesa con 8 encaja en las dos rampas de `Abierta`, pero ningún portero la deja pasar, y debajo no hay más: artículo E0004. Con `n <= 8`
 tampoco compilaría: una [[guarda]] puede decir que no, y el Escribano no cuenta esa rampa. Falta una sin `if`, como `Mesa::Abierta(_)`.
+"""
+explicacion_facil = """
+Piensa en una mesa con 8 personas.
+8 no es mayor que 8, y tampoco es menor.
+Ningún `if` la deja pasar, y debajo no hay más brazos. Es el artículo E0004.
+
+Con `n <= 8` tampoco compilaría.
+El `if` es una [[guarda]], y puede decir que no.
+El Escribano (el compilador) no cuenta los brazos con guarda.
+Falta un brazo sin `if`, como `Mesa::Abierta(_)`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lo que no deja pasar un portero prueba la rampa siguiente. ¿Siempre hay otra?" },

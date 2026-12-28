@@ -21,6 +21,17 @@ explicacion = """
 pide una rampa para cada una, y el nombre entre paréntesis es el de lo que trae dentro. El programa enseña el motivo y sigue: un `Err`
 no detiene nada.
 """
+explicacion_facil = """
+[[parse|`parse`]] contesta con un [[result|`Result`]]. Puede llegar de 2 maneras:
+
+- `Ok`, con el valor.
+- [[err|`Err`]], con el motivo.
+
+El `match` pide un brazo para cada una.
+El nombre entre paréntesis es el de lo que trae dentro. Aquí, `motivo`.
+
+El programa enseña el motivo y sigue. Un `Err` no detiene nada.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un telegrama solo puede llegar de dos maneras. ¿Cuál de las dos tiene ya su rampa?" },
     { herramienta = "rayos_x", texto = "El mensaje de esta línea usa un nombre que no se crea en ningún otro sitio.", lineas = [5] },

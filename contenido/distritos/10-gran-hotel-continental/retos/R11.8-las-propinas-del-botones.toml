@@ -21,6 +21,19 @@ explicacion = """
 el hueco 0, el 2 en el 1 y el 8 en el 2. `len()` cuenta los huecos ocupados, que son tres. Con `propinas[0] = 5;` se cambia algo que
 ya está guardado, y en un estante vacío no hay nada.
 """
+explicacion_facil = """
+`Vec::new()` crea una lista vacía. Va antes de guardar nada.
+Cada [[push|`push`]] guarda un número **al final**:
+
+- El 5 va al hueco 0.
+- El 2 va al hueco 1.
+- El 8 va al hueco 2.
+
+`len()` cuenta los huecos ocupados: 3.
+
+`propinas[0] = 5;` cambia algo que ya está guardado.
+En una lista vacía no hay nada que cambiar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Con el estante vacío, ¿qué se hace primero: guardar algo o cambiar lo que hay guardado?" },
     { herramienta = "rayos_x", texto = "Esta línea enseña el estante del primer hueco al último. Compárala con lo que tiene que salir.", lineas = [6] },

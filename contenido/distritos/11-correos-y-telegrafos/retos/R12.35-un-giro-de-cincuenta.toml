@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.8", "C12.6"]
 estado = "borrador"
 enunciado = "Las 50 monedas de un giro salen de la libreta. El Palanca se ha dejado la suya en casa, y el programa tiene que decírselo. ¿Qué va en el hueco?"
+enunciado_facil = "Las 50 monedas de un giro salen de la libreta. El Palanca se ha dejado la suya en casa. El programa tiene que decírselo. ¿Qué va en el hueco?"
 codigo = '''
 enum Fallo {
     SinLibreta,
@@ -32,6 +33,15 @@ libro = "9.3"
 explicacion = """
 A [[ok-or|`ok_or`]] se le da el motivo suelto: si el apartado está vacío, el [[err|`Err`]] lo pone él, y `?` lo devuelve. Con `return` no te ayuda nadie:
 por eso en la línea 9 el `Err` está escrito. Con un `enum`, cada fallo tiene su variante, y `main` sabe qué frase le toca.
+"""
+explicacion_facil = """
+A [[ok-or|`ok_or`]] se le da el motivo suelto.
+Si el `Option` está vacío, `ok_or` pone el [[err|`Err`]], y `?` lo devuelve.
+
+Con `return`, el `Err` lo escribes tú. Por eso está en la línea 9.
+
+En un `enum`, cada fallo tiene su variante.
+Así, `main` sabe qué frase le toca.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si `libreta` está vacía, ¿quién hace el `Err`: tú, o el método que va delante del hueco?" },

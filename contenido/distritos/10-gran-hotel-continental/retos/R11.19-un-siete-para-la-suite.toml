@@ -19,6 +19,15 @@ explicacion = """
 Las dos pegan cinta detrás de la que hay, y se distinguen por lo que piden. [[push-str|`push_str`]] quiere un texto, entre comillas
 dobles. [[push|`push`]] quiere **un** [[caracter|`char`]], entre comillas simples. También valdría `push_str("7")`, que es un texto de un solo carácter.
 """
+explicacion_facil = """
+Los 2 métodos pegan algo al final del texto. Lo que cambia es lo que piden:
+
+- [[push-str|`push_str`]] pide un texto, entre comillas dobles.
+- [[push|`push`]] pide **un** [[caracter|`char`]], entre comillas simples.
+
+El 7 es un solo carácter: `'7'`.
+También valdría `push_str("7")`, que es un texto de 1 carácter.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El 7 está escrito como un texto o como un carácter suelto? Lo dicen las comillas." },
     { herramienta = "rayos_x", texto = "Esta línea ya pega un texto. Mira qué comillas lleva.", lineas = [3] },

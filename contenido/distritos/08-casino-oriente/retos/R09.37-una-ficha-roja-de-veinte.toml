@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C09.5", "C09.4"]
 estado = "borrador"
 enunciado = "Debajo de la mesa hay tres rampas, y cada una lleva a un cajón. Sigue la ficha de la línea 15:"
+enunciado_facil = "Debajo de la mesa hay 3 rampas: son los brazos del `match`. Cada una lleva a un cajón. Sigue la ficha de la línea 15:"
 codigo = '''
 enum Ficha {
     Roja(u32),
@@ -30,6 +31,15 @@ explicacion = """
 La ficha prueba las rampas de arriba abajo. La primera pide una roja de 5, y esta es de 20: no encaja. La segunda admite cualquier roja,
 lleve lo que lleve, y por ahí cae. La última, `_`, también la habría recogido, pero ya no se prueba: gana la **primera** que encaja, y
 solo esa. Por eso el [[comodin|cajón de restos]] va al final.
+"""
+explicacion_facil = """
+La ficha prueba los brazos de arriba abajo:
+
+1. `Ficha::Roja(5)` pide una roja de 5. Esta es de 20, y no encaja.
+2. `Ficha::Roja(_)` admite cualquier roja. Esta encaja, y entra por ahí.
+
+Gana el **primero** que encaja. El último, `_`, ya no se prueba.
+`_` es el [[comodin|cajón de restos]]: lo admite todo. Por eso va al final.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué orden se prueban las rampas? ¿Y qué pasa cuando una encaja?" },

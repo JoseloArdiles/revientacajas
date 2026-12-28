@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.2"]
 estado = "borrador"
 enunciado = "Se ha gastado un intento con esta caja y hay que apuntarlo en su ficha. ¿Compila este programa?"
+enunciado_facil = "Esta caja gasta un intento. El programa lo apunta en su ficha. ¿Compila este programa?"
 codigo = '''
 struct Caja {
     intentos: u32,
@@ -22,6 +23,15 @@ explicacion = """
 Sin `mut`, la ficha está sellada con lacre: se puede leer, pero no corregir ninguno de sus renglones. La línea 7 lo intenta, y es el
 artículo E0594. La solución está en la 6: `let mut caja`. El permiso va siempre en la variable y vale para la ficha entera. Rust no
 deja marcar con `mut` un solo [[campo]], ni aquí ni en el `struct`.
+"""
+explicacion_facil = """
+Sin `mut`, la ficha está sellada: puedes leerla, pero no cambiarla.
+La línea 7 intenta cambiar un campo. Es el artículo E0594.
+
+El arreglo va en la línea 6: `let mut caja`.
+El `mut` va siempre en la variable y vale para la ficha entera.
+Rust no deja poner `mut` a un solo [[campo]].
+Tampoco puedes ponerlo dentro del `struct`.
 """
 guion = "G08-la-ficha-lacrada"
 pistas = [

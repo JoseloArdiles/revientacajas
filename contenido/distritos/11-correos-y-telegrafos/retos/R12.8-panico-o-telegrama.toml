@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.1", "C12.3"]
 estado = "borrador"
 enunciado = "Alguien teclea `4a9` como combinación, y este programa se lo explica y sigue. ¿En cuál de estos casos sería mejor un pánico?"
+enunciado_facil = "Alguien teclea `4a9` como combinación. Este programa le explica el fallo y sigue. ¿En cuál de estos casos sería mejor un pánico?"
 codigo = '''
 fn main() {
     match "4a9".parse::<u32>() {
@@ -19,6 +20,15 @@ explicacion = """
 La pregunta es de quién es el fallo. Si es de quien usa el programa, o de la red, puede pasar cualquier día: [[result|`Result`]], y se sigue.
 Si solo puede pasar porque el programa está mal escrito, [[panico|pánico]]: un `panic!`, o un `expect` con un mensaje claro. En una prueba, `unwrap`
 también está bien, porque ahí el pánico es un fallo que se ve.
+"""
+explicacion_facil = """
+Pregúntate de quién es el fallo:
+
+- Si es de quien usa el programa, o de la red, puede ocurrir cualquier día. Usa un [[result|`Result`]], y el programa sigue.
+- Si solo ocurre porque el programa está mal escrito, usa un [[panico|pánico]]. Vale un `panic!`, o un `expect` con un mensaje claro.
+
+En una prueba, `unwrap` también está bien.
+Ahí, el pánico es un fallo que se ve.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De cada caso, pregúntate si puede pasar un día cualquiera, con el programa bien hecho." },

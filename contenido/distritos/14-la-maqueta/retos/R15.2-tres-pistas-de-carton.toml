@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.9"]
 estado = "borrador"
 enunciado = "Por cada cifra que se prueba, la maqueta levanta una de tres pistas de cartón. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "La maqueta da una pista por cada cifra que se prueba. Hay 3 pistas. ¿Compila este programa con `cargo test`?"
 codigo = '''
 enum Pista {
     Exacto,
@@ -31,6 +32,16 @@ explicacion = """
 `assert_eq!` compara los dos valores y, si no coinciden, los enseña. Comparar es una insignia, [[partial-eq|`PartialEq`]] (artículo E0369), y enseñarse, otra,
 [[debug|`Debug`]] (artículo E0277). El Escribano pide las dos antes de empezar, aunque la prueba fuera a salir verde. Se ponen con
 `#[derive(Debug, PartialEq)]` encima del `enum`.
+"""
+explicacion_facil = """
+`assert_eq!` compara los 2 valores. Si no coinciden, los enseña.
+Cada cosa pide una insignia, que dice lo que sabe hacer un tipo:
+
+- Para comparar, [[partial-eq|`PartialEq`]]. Si falta, es el artículo E0369.
+- Para enseñar, [[debug|`Debug`]]. Si falta, es el artículo E0277.
+
+El Escribano (el compilador) pide las 2 antes de empezar, aunque la prueba fuera a salir verde.
+Se ponen con `#[derive(Debug, PartialEq)]` encima del `enum`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos cosas hace `assert_eq!` con los valores que recibe?" },

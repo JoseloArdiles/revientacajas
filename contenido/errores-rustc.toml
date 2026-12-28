@@ -582,7 +582,7 @@ patron = 'identifiers cannot start with a number'
 texto = "Un nombre no puede empezar por una cifra."
 
 [[error.arreglos]]
-texto = "Ve al sitio que señala la flecha `-->`, lee lo que pone junto a `^^^` y compara esa línea con otra parecida que funcione."
+texto = "Ve al sitio que señala la flecha `-->` y lee lo que pone junto a `^^^`. Luego compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -986,7 +986,7 @@ patron = 'cannot assign to this expression'
 texto = "Aquí no se puede guardar nada."
 
 [[error.arreglos]]
-texto = "Delante de `+=` va una variable que pueda cambiar o, si tienes un pase de obra, el pase con su `*`."
+texto = "Delante de `+=` va una variable que pueda cambiar. Si tienes un pase de obra, va el pase con su `*`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1065,7 +1065,7 @@ texto = "El taller promete algo prestado, y en la firma no consta si sale de `{a
 
 [[error.ayudas]]
 patron = "this function's return type contains a borrowed value, but the signature does not say (?:whether it is borrowed from|which) one of `(?P<a>[^`]+)`'s \\d+ lifetimes.*"
-texto = "Dentro de `{a}` hay más de un pase, y en la firma no consta de cuál sale lo que se devuelve."
+texto = "Dentro de `{a}` hay más de un pase. En la firma no consta de cuál sale lo que se devuelve."
 
 [[error.ayudas]]
 patron = 'consider introducing a named lifetime parameter'

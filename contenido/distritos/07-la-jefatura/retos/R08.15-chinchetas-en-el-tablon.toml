@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.2", "C01.5"]
 estado = "borrador"
 enunciado = "El tablón de la Jefatura tiene su propia ficha. De todo lo que hace `main`, solo una línea la corrige:"
+enunciado_facil = "El tablón de la Jefatura tiene su propia ficha. En `main`, solo una línea cambia esa ficha:"
 codigo = '''
 struct Tablon {
     avisos: u32,
@@ -28,6 +29,15 @@ explicacion = """
 Un [[campo]] se escribe igual para leerlo que para cambiarlo: `tablon.avisos`. Lo que cuenta es qué se hace con él. La línea 11 lee los
 dos, resta y guarda el 21 en otra variable: en la ficha siguen el 9 y el 30. La 13 guarda el resultado en el propio campo, y ahí ya
 pone 7. Las chinchetas siguen siendo 30, porque nadie ha escrito en ese renglón.
+"""
+explicacion_facil = """
+Para leer un [[campo]] y para cambiarlo se escribe lo mismo: `tablon.avisos`.
+Lo que importa es qué hace la línea con él.
+
+- La línea 11 lee los 2 campos y los resta. Guarda el 21 en otra variable. La ficha no cambia.
+- La línea 13 guarda el resultado en el propio campo. Ahora `avisos` vale 7.
+
+Las chinchetas siguen siendo 30, porque nadie cambia ese campo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre leer un dato de una ficha y corregirlo?" },

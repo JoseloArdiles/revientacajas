@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.3"]
 estado = "borrador"
 enunciado = "En Objetos Perdidos hay tres despachos, y desde `main` solo se puede entrar en uno. ¿En cuál?"
+enunciado_facil = "El módulo `perdidos` tiene 3 funciones. Son como 3 despachos. Desde `main` solo puedes entrar en uno. ¿En cuál?"
 codigo = '''
 mod perdidos {
     fn paraguas() -> u32 {
@@ -29,6 +30,13 @@ libro = "7.3"
 explicacion = """
 Dentro de un [[modulo|módulo]] todo está cerrado por defecto, aunque se vea en la misma pantalla. Solo `preguntar` lleva el letrero de «Atención al
 público», [[pub|`pub`]]. Desde dentro, `preguntar` sí entra en los otros dos, que son de su departamento, pero no los abre a la calle: artículo E0603.
+"""
+explicacion_facil = """
+Lo de dentro de un [[modulo|módulo]] está cerrado, aunque lo veas en la misma pantalla.
+Solo `preguntar` lleva [[pub|`pub`]]. Por eso `main` puede llamarla.
+
+`preguntar` está dentro del módulo, y puede usar las otras 2.
+Pero no las abre para `main`. Llamarlas desde ahí sería el artículo E0603.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`main` está fuera del departamento. ¿Qué tiene que llevar una función para atender a los de fuera?" },

@@ -23,6 +23,13 @@ explicacion = """
 `enumerate` numera lo que le llega, y desde el 0. El sitio vacío lo ha retirado antes [[filter|`filter`]], así que `sal` es la segunda en llegar y le toca el 1. Con
 `enumerate` delante del `filter`, cada lata llevaría el número de su sitio en el estante: 0, 2 y 3.
 """
+explicacion_facil = """
+`enumerate` pone número a lo que le llega, desde el 0.
+Antes, [[filter|`filter`]] ha retirado el sitio vacío.
+Por eso `sal` llega la segunda y lleva el 1.
+
+Con `enumerate` delante del `filter`, cada lata llevaría el número de su sitio: 0, 2 y 3.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué numera `enumerate`: los sitios del estante o las latas que le llegan?" },
     { herramienta = "rayos_x", texto = "Mira quién está antes en la cadena. ¿En qué número empieza a contar?", lineas = [5, 6] },

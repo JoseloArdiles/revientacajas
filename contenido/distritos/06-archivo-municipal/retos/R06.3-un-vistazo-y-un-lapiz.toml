@@ -24,6 +24,16 @@ Hay un `&` y un `&mut` sobre el mismo `String`, y aun así compila. Un préstamo
 `vistazo` se usa por última vez en la línea 4, así que su visita acaba ahí. El pase de obra se pide en la 5, cuando ya no hay
 nadie mirando. Y la obra acaba en la 6: por eso `plano` se puede leer en la 7.
 """
+explicacion_facil = """
+Hay un `&` y un `&mut` del mismo `String`, y el programa compila.
+Un préstamo dura **hasta su último uso**, y no hasta la `}`.
+
+- `vistazo` se usa por última vez en la línea 4. Ahí acaba su visita.
+- `lapiz` pide su pase de obra en la línea 5. Lo usa por última vez en la 6.
+
+Los 2 pases no coinciden.
+En la línea 7 la obra ya ha terminado, y `plano` se puede leer.
+"""
 guion = "G06-mirar-y-luego-escribir"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál es la última línea en la que se usa `vistazo`?" },

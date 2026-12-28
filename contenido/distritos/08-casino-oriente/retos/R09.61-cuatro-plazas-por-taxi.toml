@@ -7,6 +7,7 @@ conceptos = ["C09.10", "C09.6", "C09.4"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "A la salida del casino esperan tres taxis de 4 plazas. Tiene que salir `Lleno`, `Al taller` y `Caben 3`. ¿Qué se pone en la boca de cada rampa?"
+enunciado_facil = "A la salida del casino esperan 3 taxis de 4 plazas. Tiene que salir `Lleno`, `Al taller` y `Caben 3`. ¿Qué patrón va en cada brazo?"
 codigo = '''
 enum Taxi {
     Roto,
@@ -35,6 +36,15 @@ libro = "6.2"
 explicacion = """
 Por estas rampas no cae un taxi, sino lo que entrega `plazas`: un `Option<u32>` con las que quedan libres. El que lleva a 4 entrega `Some(0)`. El
 roto entrega `None`, que no es lo mismo: no es que esté lleno, es que no sale. Y `Some(n)` va la última, porque también admite el 0.
+"""
+explicacion_facil = """
+Este `match` no mira un taxi. Mira lo que entrega `plazas`: un `Option<u32>` con las plazas libres.
+
+- El taxi que lleva a 4 entrega `Some(0)`.
+- El taxi roto entrega `None`. No está lleno: es que no sale.
+- El taxi que lleva a 1 entrega `Some(3)`.
+
+`Some(n)` va el último, porque también admite el 0.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué mira el `match` de `main`: el taxi o lo que contesta el taxi?" },

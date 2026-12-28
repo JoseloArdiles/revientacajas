@@ -7,6 +7,7 @@ conceptos = ["C11.2", "C09.6"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "Alguien le pide a la gramola la 2 y la 3. Corrige la línea 4 para que imprima `Suena Bolero` y, debajo, `La 3 no está`:"
+enunciado_facil = "Alguien le pide a la gramola los discos 2 y 3. Corrige la línea 4 para que imprima `Suena Bolero` y, debajo, `La 3 no está`:"
 codigo = '''
 fn main() {
     let discos = vec!["Vals", "Tango", "Bolero"];
@@ -23,6 +24,17 @@ libro = "8.1"
 explicacion = """
 `if let Some(disco)` espera un [[option|`Option`]], y `discos[n]` da el texto a secas: artículo E0308. [[get|`discos.get(n)`]] sí contesta con un
 `Option`: `Some("Bolero")` para el 2, y `None` para el 3, que no existe. Así la gramola puede decir que no lo tiene, y seguir.
+"""
+explicacion_facil = """
+`if let Some(disco)` espera un [[option|`Option`]], un valor que puede estar vacío.
+`discos[n]` da el texto a secas. Es el artículo E0308.
+
+[[get|`discos.get(n)`]] sí da un `Option`:
+
+- Para el 2, da `Some("Bolero")`.
+- Para el 3, que no existe, da `None`.
+
+Así, la gramola dice que no lo tiene, y el programa sigue.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién contesta «aquí hay algo» o «aquí no hay nada»: los corchetes o un método?" },

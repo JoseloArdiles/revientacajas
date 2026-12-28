@@ -30,7 +30,7 @@ narracion = "Y otra, con su espacio al final."
 [[paso]]
 linea = 4
 ops = [{ op = "mover", de = "apodo", a = "completo", mas = "nombre" }]
-narracion = "El `+` se queda la cinta de la izquierda y le pega detrás una copia de la derecha, que solo mira. La llave de `apodo` es ahora de `completo`."
+narracion = "El `+` se queda la cinta de la izquierda. Detrás le pega una copia de la derecha, que solo mira. La llave de `apodo` es ahora de `completo`."
 
 [[paso]]
 linea = 5

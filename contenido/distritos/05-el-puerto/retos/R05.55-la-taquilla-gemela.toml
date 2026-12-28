@@ -20,6 +20,13 @@ explicacion = """
 `clone()` encarga una **taquilla gemela** con su propia llave y una copia de las letras. Lo que
 se añade después a `original` (línea 4) entra solo en su taquilla: `gemela` sigue con «ron».
 """
+explicacion_facil = """
+`clone()` encarga una **taquilla gemela**: otra memoria, con las mismas letras y su propia llave.
+`original` y `gemela` son 2 textos distintos.
+
+La línea 4 añade letras solo a `original`.
+`gemela` sigue diciendo «ron».
+"""
 
 # Con código en la chuleta se usa la forma [[pistas]]: también se compila y se ejecuta.
 [[pistas]]

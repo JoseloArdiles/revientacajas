@@ -22,6 +22,15 @@ explicacion = """
 `any` y `all` contestan que sí o que no: de 90 kilos pasa una, la de 95, pero no las tres. `find` trae la primera que cumple, y la primera que pasa de 70 es la de 80. De
 100 no pasa ninguna, y lo dice con un `None`. Son cuatro [[consumidor|consumidores]]: piden cestas solo hasta que saben qué contestar.
 """
+explicacion_facil = """
+- `any` pregunta si alguna pasa de 90. Pasa la de 95: `true`.
+- `all` pregunta si pasan las 3. No pasan: `false`.
+- `find` trae la primera que pasa de 70: `Some(80)`.
+- El otro `find` busca una de más de 100. No hay ninguna: `None`.
+
+Son [[consumidor|consumidores]], quienes recogen al final de la cinta.
+Piden cestas solo hasta que saben qué contestar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Dos de las preguntas se contestan con un sí o un no. ¿Con qué se contestan las otras dos?" },
     { herramienta = "rayos_x", texto = "Ve de cesta en cesta, y para en cuanto sepas la respuesta.", lineas = [3, 4, 6, 7] },

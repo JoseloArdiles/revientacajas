@@ -23,6 +23,19 @@ explicacion = """
 Escribano lo para con el artículo E0308. Hay que decir qué pasa si no está. `precios.get("silenciador").copied().unwrap_or(0)` saca una
 copia del número o, si no lo hay, un 0. Un `match` también vale.
 """
+explicacion_facil = """
+[[get|`get`]] no da el precio. Da un `Option`, porque esa clave podría no estar.
+Dentro del `Option` va un pase al número: el permiso para mirarlo.
+`p` pide un `u32`. Es el artículo E0308.
+
+Tienes que decir qué pasa si la clave no está.
+`precios.get("silenciador").copied().unwrap_or(0)` hace esto:
+
+- Si la clave está, saca una copia del número.
+- Si no está, da un 0.
+
+Un `match` también vale.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué puede contestar `get` si en la lista no está lo que se busca?" },
     { herramienta = "rayos_x", texto = "Compara el tipo que se ha escrito para `p` con lo que entrega `get`.", lineas = [7] },

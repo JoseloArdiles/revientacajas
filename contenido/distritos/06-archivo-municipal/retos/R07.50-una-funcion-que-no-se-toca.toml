@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.3", "C06.1"]
 estado = "borrador"
 enunciado = "`apuntar` es muy antigua: pide un `&String`, y su firma no se puede cambiar. El Escribano no deja pasar la línea 8. ¿Qué hay que darle para que apunte también `torre`?"
+enunciado_facil = "`apuntar` pide un `&String`, y su firma no se puede cambiar. El programa no compila por la línea 8. ¿Qué hay que darle para que apunte también `torre`?"
 codigo = '''
 fn apuntar(lugar: &String) {
     println!("Apuntado: {lugar}");
@@ -22,6 +23,17 @@ explicacion = """
 Un literal es un `&str`, y de un `&str` no sale un `&String`: artículo E0308. Para dar un pase a un `String` tiene que haber un
 `String`. Se puede encargar en la misma llamada y prestarlo, aunque no tenga nombre: su taquilla se vacía al acabar la línea. Funciona,
 pero llena una taquilla solo para que alguien la mire. Con `lugar: &str` en la firma, bastaría con `"torre"`.
+"""
+explicacion_facil = """
+`"torre"` es un literal, de tipo `&str`.
+De un `&str` no sale un `&String`. Es el artículo E0308.
+
+Primero hace falta un `String`, y después se presta con `&`.
+`&String::from("torre")` hace las 2 cosas en la misma llamada.
+Su taquilla se vacía al acabar la línea.
+
+Funciona, pero encarga una taquilla solo para mirarla.
+Con `lugar: &str` en la firma, bastaría con `"torre"`.
 """
 guion = "G07-una-funcion-que-no-se-toca"
 pistas = [

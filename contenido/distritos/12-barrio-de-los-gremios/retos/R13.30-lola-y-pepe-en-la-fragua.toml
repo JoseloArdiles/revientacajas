@@ -34,6 +34,12 @@ explicacion = """
 `{}` mira [[display|`Display`]], que está escrita a mano: sale lo que diga su `match`. `{:?}` mira [[debug|`Debug`]], que la ha hecho el Escribano
 con el [[derivar|`derive`]]: sale el nombre de la variante. Un tipo puede llevar las dos insignias, y cada hueco usa la suya.
 """
+explicacion_facil = """
+- `{}` usa [[display|`Display`]]. Está escrito a mano: sale lo que dice su `match`.
+- `{:?}` usa [[debug|`Debug`]]. Lo ha escrito el [[derivar|`derive`]]: sale el nombre de la variante.
+
+Un tipo puede tener los 2 traits. Cada hueco usa el suyo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada hueco mira una insignia. ¿Quién ha hecho el examen de cada una?" },
     { herramienta = "rayos_x", texto = "Compara lo que hay entre las llaves de los dos `println!`.", lineas = [3, 9, 19, 20] },

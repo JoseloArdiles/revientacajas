@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.6", "C14.2"]
 estado = "borrador"
 enunciado = "`colgar` solo admite rótulos pintados en la pared del programa. ¿Qué líneas se pueden poner en el sitio del comentario?"
+enunciado_facil = "`colgar` solo admite rótulos pintados en la pared: sus letras van dentro del programa. ¿Qué líneas puedes poner en el sitio del comentario?"
 codigo = '''
 fn colgar(rotulo: &'static str) {
     println!("Se lee: {rotulo}");
@@ -23,6 +24,15 @@ libro = "10.3"
 explicacion = """
 Lo que cuenta no es cómo se escribe el pase, sino dónde están las letras. Las de `lema` están en la pared, y un trozo suyo, también. Las de `parte` están en una taquilla, que se
 vacía en la `}`: pedir [[static|`'static`]] no la hace durar más, y sale el artículo E0597. Para admitir las dos cosas, en la firma basta con `&str`.
+"""
+explicacion_facil = """
+Importa dónde están las letras, no cómo escribes el pase:
+
+- Las de `lema` van dentro del programa. Las de un trozo suyo, también.
+- Las de `parte` desaparecen en la `}`, con su dueño: artículo E0597.
+
+Pedir [[static|`'static`]] no las hace durar más.
+Para admitir las 2 cosas, en la firma basta con `&str`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De cada texto que se cuelga: ¿sus letras están en la pared o en una taquilla?" },

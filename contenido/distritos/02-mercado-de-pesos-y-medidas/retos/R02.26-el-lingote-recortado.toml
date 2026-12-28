@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.9", "C01.2"]
 estado = "borrador"
 enunciado = "Hay diez lingotes iguales, y alguien ha pasado el peso a entero antes de multiplicar. ¿Qué imprime?"
+enunciado_facil = "Hay 10 lingotes iguales. Alguien convierte el peso en entero antes de multiplicar. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let peso = 9.99;
@@ -19,6 +20,15 @@ explicacion = """
 `peso as u32` corta los decimales y da un 9: ni redondea a 10 ni avisa. `peso` se queda como estaba, porque `as` crea un
 valor nuevo. Y diez veces 9 son 90, cuando los lingotes pesan casi 100 gramos. Si hay que cortar, mejor después de la
 cuenta que antes.
+"""
+explicacion_facil = """
+`peso as u32` quita los decimales de 9.99 y da 9.
+No redondea a 10 y no avisa.
+`peso` no cambia, porque `as` crea un valor nuevo.
+
+Después, 9 por 10 son 90.
+Pero los 10 lingotes pesan casi 100 gramos.
+Si hay que quitar los decimales, es mejor después de la cuenta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `as u32` con lo que hay detrás del punto? ¿Y cambia a la variable de la que sale?" },

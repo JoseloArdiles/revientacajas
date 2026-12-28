@@ -25,6 +25,16 @@ Compila. Una función puede tener varias salidas, y en cada llamada se usa una. 
 con 3, llega a la última línea, que entrega 60 sin necesidad de `return`. Las dos dan un `u32`, que es lo que promete la
 [[firma]].
 """
+explicacion_facil = """
+El programa compila.
+Una función puede tener varias salidas.
+Cada llamada usa una.
+
+- Con 1 día, sale por el `return` de la línea 3 y entrega 50.
+- Con 3 días, llega a la última línea y entrega 60. Ahí no hace falta `return`.
+
+Las 2 salidas entregan un `u32`, como promete la [[firma]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por dónde sale la función en cada llamada? ¿Entrega siempre lo que promete?" },
     { herramienta = "rayos_x", texto = "La línea 3 lleva `return` y la 5 no. Piensa si alguna de las dos cosas está prohibida.", lineas = [3, 5] },

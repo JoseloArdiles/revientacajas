@@ -26,6 +26,16 @@ Entran dos llaves, y la [[firma]] solo promete una a la vuelta. La última líne
 `vuelta`: por eso la 10 está bien. La del farol se queda en `a`, y su taquilla se vacía al acabar la función. En la 11 se pide
 `farol`, que entregó su llave en la 9: artículo E0382. Para seguir usando los dos, tendrían que volver juntos en una tupla.
 """
+explicacion_facil = """
+Entran 2 llaves, y la [[firma]] solo promete devolver una.
+
+- La última línea entrega `b`, con la llave del mapa. `main` la guarda en `vuelta`. Por eso la línea 10 está bien.
+- La llave del farol se queda en `a`. Su taquilla se vacía al acabar la función.
+
+La línea 11 pide `farol`, que entregó su llave en la 9. Es el artículo E0382.
+
+Para usar los 2 después, tendrían que volver juntos en una tupla.
+"""
 guion = "G05-dos-bultos-y-una-ventanilla"
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuenta las llaves que entran en la función y las que salen. ¿Alguien usa después la que falta?" },

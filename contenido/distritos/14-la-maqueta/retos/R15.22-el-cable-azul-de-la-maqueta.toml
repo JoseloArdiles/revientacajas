@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.9", "C09.1"]
 estado = "borrador"
 enunciado = "`Cable` lleva las dos insignias, y aun así este programa no compila con `cargo test`. Falta un `#[derive(Debug, PartialEq)]`:"
+enunciado_facil = "`Cable` lleva las 2 insignias. Aun así, este programa no compila con `cargo test`. Falta un `#[derive(Debug, PartialEq)]`:"
 codigo = '''
 enum Color {
     Rojo,
@@ -32,6 +33,14 @@ libro = "11.1"
 explicacion = """
 Para comparar dos `Cable` se comparan sus campos, uno a uno. El único que tiene es un `Color`, hecho en casa, y a ese nadie le ha puesto nada: artículos E0369 y E0277,
 en la línea 8. Las insignias no pasan de la ficha de fuera a lo que lleva dentro.
+"""
+explicacion_facil = """
+Para comparar 2 `Cable`, Rust compara sus campos uno a uno.
+El único campo es un `Color`, y a `Color` le faltan las insignias.
+Son los artículos E0369 y E0277, en la línea 8.
+
+Las insignias no pasan de un tipo a los que lleva dentro.
+Cada tipo necesita las suyas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe Rust si dos cables son iguales? ¿Qué tiene que mirar?" },

@@ -9,11 +9,19 @@ plataformas = ["escritorio"]
 estado = "borrador"
 # lint: permitir codex-archivo
 enunciado = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra; con `IGNORAR_MAYUSCULAS` puesta, da igual cómo esté escrita. Si faltan datos o no se puede leer, código 1 y un aviso por la salida de error, con el uso o el nombre del archivo:"
+enunciado_facil = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra. Con `IGNORAR_MAYUSCULAS` puesta, las mayúsculas no cuentan. Si falta un dato o no se puede leer, acaba con código 1. Avisa por la salida de error, con el uso o el nombre del archivo:"
 libro = "12.3"
 # lint: permitir codex-archivo
 explicacion = """
 Cuatro trabajos: leer el encargo, leer el archivo, buscar y contar lo que falla. Lo que puede fallar va en funciones que devuelven un `Result`, y solo `main` avisa y sale. En el taller, el motivo de un
-archivo que no está sale en inglés; si lo ejecutas con `cargo run` en Windows, en español: esa frase la pone el sistema, no Rust.
+archivo que no está sale en inglés; si lo ejecutas con `cargo run` en un Windows en español, en español: esa frase la pone el sistema, no Rust.
+"""
+explicacion_facil = """
+El programa hace 4 trabajos: lee el encargo, lee el archivo, busca y cuenta lo que falla.
+Lo que puede fallar va en funciones que devuelven un `Result`. Solo `main` avisa y sale.
+
+Si un archivo no está, el motivo lo escribe el sistema, no Rust.
+En el taller sale en inglés. Con `cargo run`, en un Windows en español, sale en español.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué puede fallar antes de buscar nada? ¿Y a quién se lo cuentas?" },

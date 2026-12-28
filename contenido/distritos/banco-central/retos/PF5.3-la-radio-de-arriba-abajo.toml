@@ -8,6 +8,7 @@ conceptos = ["C12.4", "C12.7"]
 estado = "borrador"
 # lint: permitir codex-archivo
 enunciado = "`ejecutar` lee el archivo entero, busca y escribe lo que ha encontrado. Si el archivo no se puede leer, se lo dice a `main`. Coloca las líneas. Sobran dos:"
+enunciado_facil = "`ejecutar` lee el archivo entero, busca y escribe lo que ha encontrado. Si el archivo no se puede leer, se lo dice a `main`. Coloca las líneas. Sobran 2:"
 codigo = '''
 use std::{env, fs, io, process};
 
@@ -79,6 +80,13 @@ libro = "12.3"
 explicacion = """
 `fs::read_to_string` da un `Result`, porque el archivo puede no estar. El [[interrogacion|`?`]] saca el texto o le devuelve el motivo a `main`, que decide qué hacer: aquí no se avisa ni se para nada. El
 `Ok(())` del final dice que todo ha ido bien, y que no hay nada más que contar.
+"""
+explicacion_facil = """
+`fs::read_to_string` da un `Result`, porque el archivo puede no estar.
+El [[interrogacion|`?`]] saca el texto. Si no lo hay, le devuelve el motivo a `main`.
+`main` decide qué hacer. Aquí no se avisa ni se para nada.
+
+El `Ok(())` del final dice que todo ha ido bien, y que no hay nada más que contar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace falta tener antes de buscar? ¿Y qué promete la firma cuando todo sale bien?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.4", "C09.2"]
 estado = "borrador"
 enunciado = "El Jefe da dos órdenes por radio, y cada herramienta va por su letra. ¿Qué imprime este programa?"
+enunciado_facil = "El Jefe da 2 órdenes por radio. Cada herramienta tiene su letra. ¿Qué imprime este programa?"
 codigo = '''
 enum Orden {
     Probar(u32),
@@ -32,6 +33,17 @@ explicacion = """
 Las rampas se prueban de arriba abajo. `Usar('s')` no entra por `Usar('e')`, que pide justo esa letra; por `Usar(otra)` sí, porque
 admite cualquiera y la llama `otra`. Ahí se acaba: de un [[match]] se sigue **un solo** [[brazo]]. `Probar(1234)` baja por la primera, y
 el número sale con el nombre `codigo`. Nadie manda `Huir`: el Escribano lo avisa al margen, y el programa compila igual.
+"""
+explicacion_facil = """
+El [[match]] prueba los brazos de arriba abajo.
+Solo sigue **un** [[brazo]]: el primero que encaja.
+
+- `Usar('s')` no encaja en `Usar('e')`, que pide justo esa letra.
+- Sí encaja en `Usar(otra)`, que admite cualquier letra. `otra` es la `s`.
+- `Probar(1234)` encaja en el primer brazo. El número se llama ahí `codigo`.
+
+El programa no usa `Huir`.
+El Escribano (el compilador) te avisa, pero el programa compila igual.
 """
 guion = "G09-la-primera-que-encaja"
 pistas = [

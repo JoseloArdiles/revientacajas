@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.1"]
 estado = "borrador"
 enunciado = "Cada oficio estrena su tablero con una pieza: una lima, que se apunta con su largo, o una llave, con lo que abre. Ordena las líneas para que imprima `[20] [\"fragua\"]`. Sobran dos:"
+enunciado_facil = "Cada oficio estrena un tablero con una pieza. Una lima se apunta con su largo. Una llave, con lo que abre. Ordena las líneas para que imprima `[20] [\"fragua\"]`. Sobran 2:"
 codigo = '''
 fn estrenar<T>(pieza: T) -> Vec<T> {
     let mut tablero = Vec::new();
@@ -23,6 +24,18 @@ libro = "10.1"
 explicacion = """
 Con `i32`, el tablero solo es para números. Con `T` a secas, el Escribano busca un tipo que se llame así, y no lo hay: artículo E0425. Con `<T>`
 detrás del nombre, `T` es el hueco de un [[generico|molde]]: en la primera llamada es un entero, y en la segunda, un `&str`.
+"""
+explicacion_facil = """
+La primera línea es `fn estrenar<T>(pieza: T) -> Vec<T> {`.
+Con `<T>`, la función es un [[generico|molde]]: vale para varios tipos. El tipo lo pone cada llamada:
+
+- En la primera, `T` es un entero.
+- En la segunda, `T` es un `&str`.
+
+Las líneas que sobran no valen:
+
+- Con `i32`, el tablero solo es para números.
+- Sin `<T>`, nadie sabe qué es `T`: artículo E0425.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se cuelga en cada llamada? ¿Qué firma vale para las dos?" },

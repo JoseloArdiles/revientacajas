@@ -28,6 +28,13 @@ explicacion = """
 Es lo mismo que con la `T` de los moldes. El primer `<'a>` anuncia el [[anotacion-de-lifetime|hilo]], y el segundo lo usa: el nombre entero de la ficha es `Parte<'a>`. En
 `main` no hay que escribir ninguno, ni al rellenarla ni al llamar al método.
 """
+explicacion_facil = """
+El primer `<'a>` anuncia el [[anotacion-de-lifetime|hilo]]. El segundo lo usa.
+El nombre entero de la ficha es `Parte<'a>`.
+Pasa lo mismo con la `T` de los moldes.
+
+En `main` no hay que escribir ningún hilo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Con un hilo hay que hacer dos cosas: anunciarlo y usarlo. ¿Dónde se hace cada una?" },
     { herramienta = "rayos_x", texto = "Fíjate en cómo se llama la ficha, entera.", lineas = [1, 2] },

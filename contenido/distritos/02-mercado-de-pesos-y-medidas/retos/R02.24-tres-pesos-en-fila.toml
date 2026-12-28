@@ -6,11 +6,21 @@ nivel = "N2"
 conceptos = ["C02.8", "C01.2"]
 estado = "borrador"
 enunciado = "Crea el array `pesos` con 120, 95 y 40, e imprime el texto `Último: 40`, sacando ese número de la última posición:"
+enunciado_facil = "Crea el array `pesos` con 120, 95 y 40. Lee el número de la última posición. Imprime con él el texto `Último: 40`:"
 libro = "3.2"
 explicacion = """
 `let pesos = [120, 95, 40];` crea una fila de tres casilleros, y las posiciones van del 0 al 2: el último peso es
 `pesos[2]`. En el texto se pone `{}` y el valor va detrás, separado por una coma, porque dentro de las llaves solo cabe
 el nombre de una variable.
+"""
+explicacion_facil = """
+`let pesos = [120, 95, 40];` crea un array con 3 números.
+Las posiciones son 0, 1 y 2.
+El último peso es `pesos[2]`.
+
+Dentro de las llaves del texto solo cabe el nombre de una variable.
+Por eso se escribe `{}`.
+El valor va detrás del texto, después de una coma.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay tres pesos. Si el primero está en la posición 0, ¿en cuál está el último?" },

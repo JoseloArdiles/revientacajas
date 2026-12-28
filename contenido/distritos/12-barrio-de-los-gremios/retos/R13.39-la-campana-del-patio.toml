@@ -34,6 +34,15 @@ En el [[trait]] hay dos métodos. `toque` acaba en `;`, y el examen tiene que de
 [[metodo-por-defecto|método por defecto]], viene con la insignia, y `Campana` lo tiene sin escribir nada. Para que sonara cinco veces, bastaría
 con escribir otro `veces` en el `impl`.
 """
+explicacion_facil = """
+El [[trait]] tiene 2 métodos:
+
+- `toque` acaba en `;`. Cada tipo tiene que escribirlo en su `impl`.
+- `veces` ya trae su cuerpo. Es un [[metodo-por-defecto|método por defecto]].
+
+`Campana` tiene `veces` sin escribir nada.
+Si quieres que suene 5 veces, escribe otro `veces` en su `impl`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "De los dos métodos, ¿cuál hay que demostrar en el examen?" },
     { herramienta = "rayos_x", texto = "Compara cómo acaban estas dos firmas.", lineas = [2, 4] },

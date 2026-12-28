@@ -22,6 +22,15 @@ explicacion = """
 [[collect|`collect`]] llena carros de muchos tipos: un `Vec`, un `String`, un `HashMap`… Hay que decirle cuál, y aquí no lo dice nadie: artículo E0283. El `println!`
 no ayuda, porque `{:?}` vale para casi todos. Con `let digitos: Vec<u32> =` compila, y sale `[4, 0, 9, 2]`. También vale `Vec<_>`: lo que va dentro sí se deduce.
 """
+explicacion_facil = """
+[[collect|`collect`]] puede guardar en muchos tipos.
+Por ejemplo, en un `Vec`, en un `String` o en un `HashMap`.
+Hay que decirle en cuál, y aquí no lo dice nadie: artículo E0283.
+El `println!` no ayuda, porque `{:?}` vale para casi todos.
+
+Se arregla con `let digitos: Vec<u32> =`. Entonces sale `[4, 0, 9, 2]`.
+También vale `Vec<_>`. Lo que va dentro se deduce solo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué es `digitos`: una lista, un texto, un `HashMap`…? ¿Dónde lo pone?" },
     { herramienta = "rayos_x", texto = "Busca quién recoge al final, y en qué variable acaba todo.", lineas = [3, 6], paso_guion = 3 },

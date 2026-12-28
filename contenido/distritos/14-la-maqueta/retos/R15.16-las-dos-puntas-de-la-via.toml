@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.3", "C15.2"]
 estado = "borrador"
 enunciado = "El tren de juguete para en las dos puntas de la vía y donde se juntan dos tramos: con tres tramos, cuatro paradas. ¿Qué hay que cambiar?"
+enunciado_facil = "El tren de juguete para en las 2 puntas de la vía y donde se juntan 2 tramos. Con 3 tramos hay 4 paradas. ¿Qué hay que cambiar?"
 codigo = '''
 fn paradas(tramos: u32) -> u32 {
     tramos
@@ -20,6 +21,13 @@ libro = "11.1"
 explicacion = """
 El parte señala la línea 7, que es donde se ha visto. Pero lo que dice la prueba es verdad: tres tramos, cuatro paradas. Quien se equivoca es la función, que olvida una
 punta. Aquí [[left-y-right|`left`]] es lo que se esperaba, porque el 4 va escrito delante.
+"""
+explicacion_facil = """
+El mensaje señala la línea 7, que es donde se ha visto el fallo.
+Pero lo que dice la prueba es verdad: con 3 tramos hay 4 paradas.
+Se equivoca la función, que olvida una punta.
+
+Aquí, [[left-y-right|`left`]] es lo que se esperaba, porque el 4 va escrito delante.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién lleva razón, según el enunciado: el número que pide la prueba o el que da la función?" },

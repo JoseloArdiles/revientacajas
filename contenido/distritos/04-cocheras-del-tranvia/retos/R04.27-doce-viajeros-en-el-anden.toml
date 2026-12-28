@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.5", "C04.2"]
 estado = "borrador"
 enunciado = "Esperan 12 viajeros, y en cada tranvía caben 4. Escribe la condición para que salgan tranvías mientras quede alguien esperando:"
+enunciado_facil = "Esperan 12 viajeros, y en cada tranvía caben 4. Salen tranvías mientras queda alguien esperando. Escribe esa condición:"
 codigo = '''
 fn main() {
     let mut esperan = 12;
@@ -21,6 +22,14 @@ libro = "3.5"
 explicacion = """
 Detrás de `while` va lo que tiene que ser verdad para dar otra [[vuelta]]: que quede alguien, `esperan > 0`. Se pregunta con 12,
 con 8, con 4 y con 0. Con el 0 da `false`, y el [[bucle]] acaba solo, después de tres tranvías.
+"""
+explicacion_facil = """
+Detrás de `while` va lo que se tiene que cumplir para dar otra [[vuelta]].
+Aquí tiene que quedar alguien: `esperan > 0`.
+
+El programa pregunta con 12, con 8, con 4 y con 0.
+Con 0 da `false`, y el [[bucle]] acaba solo.
+Han salido 3 tranvías.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`while` se lee «mientras». ¿Mientras qué?" },

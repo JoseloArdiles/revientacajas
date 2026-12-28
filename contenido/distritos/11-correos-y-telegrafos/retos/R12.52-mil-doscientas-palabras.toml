@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.9", "C02.1"]
 estado = "borrador"
 enunciado = "Ha llegado un telegrama larguísimo, y el programa contesta `number too large to fit in target type`. Lee el motivo. ¿Cómo tiene que quedar la línea 3 para que se cuenten las palabras?"
+enunciado_facil = "Ha llegado un telegrama muy largo. El programa contesta `number too large to fit in target type`. Lee el motivo. ¿Cómo tiene que quedar la línea 3 para que se cuenten las palabras?"
 codigo = '''
 fn main() {
     let texto = "1200";
@@ -20,6 +21,16 @@ explicacion = """
 El motivo dice «el número es demasiado grande para caber en el tipo que se busca». El texto está bien: lo pequeño es el tipo. En un `u8` caben números
 hasta el 255, y en un `u16`, hasta el 65535. Un [[err|`Err`]] no se arregla siempre en el mismo sitio, y por eso se lee: a veces falla lo que han
 escrito, y a veces, lo que has pedido.
+"""
+explicacion_facil = """
+El motivo dice que el número es demasiado grande para el tipo.
+El texto está bien. Lo pequeño es el tipo:
+
+- En un `u8` caben números hasta el 255.
+- En un `u16`, hasta el 65535.
+
+Un [[err|`Err`]] no se arregla siempre en el mismo sitio. Por eso hay que leerlo.
+A veces falla lo que han escrito. Otras veces falla lo que has pedido.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`number too large to fit` es «número demasiado grande para caber». ¿Para caber dónde?" },

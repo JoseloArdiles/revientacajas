@@ -23,6 +23,15 @@ explicacion = """
 arreglos. Con `-> &str` se entrega el recorte, y puede salir de la función porque esas letras son de `nota`, que sigue en `main`. Con
 `String::from(corto)` se copian en otra taquilla, y se entrega su llave.
 """
+explicacion_facil = """
+`corto` es un [[recorte]], de tipo `&str`: solo mira.
+La firma promete un `String`, un texto con letras suyas. Es el artículo E0308.
+
+Hay 2 arreglos:
+
+- Poner `-> &str` en la firma. El recorte puede salir de la función, porque sus letras son de `nota`, que sigue en `main`.
+- Entregar `String::from(corto)`. Las letras se copian en otra taquilla, y sale su llave.
+"""
 guion = "G07-un-titular-mas-corto"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Tiene letras suyas lo que sale de la función? ¿Y lo que promete la firma?" },

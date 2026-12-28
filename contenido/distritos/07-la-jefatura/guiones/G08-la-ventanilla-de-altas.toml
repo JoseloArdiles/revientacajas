@@ -33,7 +33,7 @@ linea = 1
 ops = [
     { op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32", "intentos: u32"] },
 ]
-narracion = "El formulario `Caja`. Las funciones de su `impl` son suyas, y una de ellas, `nueva`, es la ventanilla en la que se rellenan fichas."
+narracion = "El formulario `Caja`. Las funciones de su `impl` son suyas. Una de ellas, `nueva`, es la ventanilla en la que se rellenan fichas."
 
 [[paso]]
 linea = 12

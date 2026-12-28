@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.5", "C13.8"]
 estado = "borrador"
 enunciado = "En la mochila van dos herramientas, y cada una se presenta. ¿Qué imprime este programa?"
+enunciado_facil = "En la mochila hay 2 herramientas. Cada una se presenta. ¿Qué imprime este programa?"
 codigo = '''
 trait Herramienta {
     fn nombre(&self) -> String;
@@ -47,6 +48,16 @@ explicacion = """
 `describir` [[metodo-por-defecto|viene con la insignia]]: `Estetoscopio` no lo escribe y usa ese; `Silenciador` lo demuestra a su manera, y manda
 el suyo. [[dyn|`Box<dyn Herramienta>`]] es contratar por insignia sin saber quién vendrá: así caben tipos distintos en el mismo estante, y
 al llegar se mira en el libro del gremio cómo hace cada uno las cosas.
+"""
+explicacion_facil = """
+`describir` es un [[metodo-por-defecto|método por defecto]]: el trait ya lo trae escrito.
+
+- `Estetoscopio` no escribe el suyo. Usa el del trait.
+- `Silenciador` escribe el suyo. Usa ese.
+
+[[dyn|`Box<dyn Herramienta>`]] quiere decir «cualquier tipo que cumpla `Herramienta`».
+Por eso caben 2 tipos distintos en el mismo `Vec`.
+Al ejecutar, el programa mira cómo lo hace cada uno.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué escribe cada herramienta en su examen? ¿Y de dónde sale lo que no escribe?" },

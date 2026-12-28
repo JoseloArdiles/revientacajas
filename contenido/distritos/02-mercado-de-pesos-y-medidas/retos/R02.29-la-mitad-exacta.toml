@@ -6,11 +6,20 @@ nivel = "N3"
 conceptos = ["C02.9", "C02.4"]
 estado = "borrador"
 enunciado = "Guarda 215 en `gramos`, sin punto. Calcula la mitad con decimales, con ayuda de `as`, e imprime el texto `Mitad: 107.5`:"
+enunciado_facil = "Guarda 215 en `gramos`, sin punto. Calcula la mitad con decimales, con ayuda de `as`. Imprime el texto `Mitad: 107.5`:"
 libro = "3.2"
 explicacion = """
 `gramos` es un entero, y `215 / 2` daría 107. Con `gramos as f64` se convierte antes de dividir, y el 2 también lleva
 punto: `2.0`. Los dos lados son `f64` y el medio gramo no se pierde. `gramos` sigue siendo un entero: `as` da un valor
 nuevo.
+"""
+explicacion_facil = """
+`gramos` es un entero, y `215 / 2` da 107.
+`gramos as f64` convierte el número antes de dividir.
+El 2 también lleva punto: `2.0`.
+Así la división guarda los decimales: 107.5.
+
+`gramos` sigue siendo un entero, porque `as` crea un valor nuevo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `/` entre dos enteros? ¿En qué momento hay que convertir para que no pase?" },

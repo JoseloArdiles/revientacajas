@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.5", "C16.6"]
 estado = "borrador"
 enunciado = "La combinación es 4, 0, 9, y alguien prueba con 4, 9, 1. ¿Qué pistas imprime este programa?"
+enunciado_facil = "La combinación es 4, 0, 9. Alguien prueba con 4, 9, 1. ¿Qué pistas imprime este programa?"
 codigo = '''
 fn main() {
     let secreto = [4, 0, 9];
@@ -30,6 +31,15 @@ libro = "13.2"
 explicacion = """
 `zip` junta las dos cintas por parejas: (4, 4), (0, 9) y (9, 1). El 4 está en su sitio: `#`. El 9 está en el secreto, pero no ahí: `~`. El 1 no está, y sale un punto. Y
 [[collect|`collect`]] llena un `String` con los tres caracteres. Es la regla de las pistas del juego de terminal, en una sola cadena de estaciones.
+"""
+explicacion_facil = """
+`zip` junta las 2 cintas por parejas: (4, 4), (0, 9) y (9, 1).
+
+- El 4 está en su sitio: sale `#`.
+- El 9 está en el secreto, pero en otro sitio: sale `~`.
+- El 1 no está: sale un punto.
+
+[[collect|`collect`]] guarda los 3 caracteres en un `String`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`zip` da una pareja por posición. ¿Cuáles son las tres?" },

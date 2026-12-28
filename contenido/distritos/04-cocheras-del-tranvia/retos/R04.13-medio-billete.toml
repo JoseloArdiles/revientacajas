@@ -23,6 +23,17 @@ explicacion = """
 A la segunda pregunta solo se llega si la primera ha dado `false`. Para pagar medio billete hay que tener 4 años o más y,
 además, menos de 12. Con 2 también se cumple `edad < 12`, pero antes se cumple `edad < 4`, y se toma esa [[rama]].
 """
+explicacion_facil = """
+El programa hace la segunda pregunta solo si la primera da `false`.
+Para pagar medio billete hay que cumplir 2 cosas:
+
+- Tener 4 años o más.
+- Tener menos de 12.
+
+El 7 cumple las 2.
+El 2 también cumple `edad < 12`.
+Pero antes cumple `edad < 4`, y se toma esa [[rama]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que pasar con la primera pregunta para que se mire la segunda?" },
     { herramienta = "rayos_x", texto = "Prueba cada edad en las dos preguntas, primero en la de arriba. Ojo con los números iguales.", lineas = [3, 5] },

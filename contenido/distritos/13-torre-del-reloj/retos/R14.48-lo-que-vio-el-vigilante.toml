@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C14.3", "C14.1"]
 estado = "borrador"
 enunciado = "`lines()` da las líneas de un texto, de una en una, y `contains` dice si dentro va la palabra. ¿Qué imprime este programa?"
+enunciado_facil = "`lines()` da las líneas de un texto, de una en una. `contains` dice si dentro va la palabra. ¿Qué imprime este programa?"
 codigo = '''
 fn buscar<'a>(
     palabra: &str,
@@ -43,6 +44,13 @@ libro = "10.3"
 explicacion = """
 Para `contains`, `Banco` y `banco` son textos distintos: las mayúsculas cuentan. Las líneas que sí la llevan van a la lista en su orden, y
 enteras. `palabra` se va en la línea 26, y no pasa nada: `halladas` no mira ahí. Mira trozos de `partes`, que dura hasta el final de `main`.
+"""
+explicacion_facil = """
+Para `contains`, `Banco` y `banco` son textos distintos. Las mayúsculas cuentan.
+Las líneas que llevan `Banco` van enteras a la lista, en su orden.
+
+`palabra` desaparece en la línea 26, y no pasa nada: `halladas` no mira ahí.
+Mira trozos de `partes`, que dura hasta el final de `main`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué líneas llevan la palabra letra por letra? ¿Y qué se guarda de cada una: la palabra o la línea?" },

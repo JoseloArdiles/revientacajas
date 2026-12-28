@@ -21,6 +21,17 @@ Un número y un `char` son de los tipos [[copy|`Copy`]], y una tupla hecha solo 
 sale una fotocopia. La línea 4 cambia el número de esa fotocopia, y `grua` se queda como estaba. Con un `String` dentro de la tupla,
 la línea 3 la movería entera, y la 5 no compilaría.
 """
+explicacion_facil = """
+Un número y un `char` son de los tipos [[copy|`Copy`]].
+Una tupla hecha solo con ellos también es `Copy`.
+
+La línea 3 copia la tupla. `grua` y `otra` son 2 tuplas distintas.
+La línea 4 cambia el número de `otra`: pasa de 4 a 5.
+`grua` se queda como estaba.
+
+Una tupla con un `String` dentro se mueve entera.
+Entonces, la línea 5 no compilaría.
+"""
 guion = "G05-dos-gruas-casi-iguales"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hay alguna llave en esta tupla? Si no la hay, ¿qué hace el `=` de la línea 3?" },

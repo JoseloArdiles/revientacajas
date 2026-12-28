@@ -18,6 +18,14 @@ Un `bool` sirve para las preguntas que solo tienen dos respuestas: sí o no. «�
 alarmas tiene?», no, porque la respuesta es un número. Y si hay una tercera respuesta posible, con `true` y `false` no
 basta.
 """
+explicacion_facil = """
+Un `bool` sirve para las preguntas con solo 2 respuestas: sí o no.
+
+- «¿Tiene alarma?» se contesta con sí o no. Cabe en un `bool`.
+- «¿Está pagado?» también cabe.
+- «¿Cuántas alarmas tiene?» se contesta con un número. No cabe.
+- «¿Llega hoy, mañana o nunca?» tiene 3 respuestas. No cabe.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos valores distintos puede tener un `bool`?" },
     { herramienta = "rayos_x", texto = "Convierte cada dato en una pregunta y piensa en todas sus respuestas. ¿Cuántas salen?" },

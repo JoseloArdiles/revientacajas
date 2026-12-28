@@ -24,6 +24,13 @@ explicacion = """
 Un [[enum]] es una lista cerrada: solo existen las posiciones que tiene escritas, y `Corona` no es una de ellas. El Escribano lo ve antes de
 que el rodillo dé una sola vuelta: artículo E0599. Para que salgan coronas hay que añadir esa [[variante]] a la lista.
 """
+explicacion_facil = """
+Un [[enum]] es una lista cerrada. Solo existen las posiciones que tiene escritas.
+`Corona` no está en la lista de `Dibujo`. Es el artículo E0599.
+El Escribano (el compilador) lo ve antes de ejecutar nada.
+
+Para que salgan coronas, añade esa [[variante]] a la lista.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde se decide qué posiciones tiene un `enum`? ¿Se pueden inventar otras más abajo?" },
     { herramienta = "rayos_x", texto = "Compara los dibujos de la lista con el que se guarda en `rodillo`.", lineas = [3, 4, 5, 9] },

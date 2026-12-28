@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.7"]
 estado = "borrador"
 enunciado = "Hay que dar el cambiazo: un mapa bueno y uno falso. ¿Qué imprime?"
+enunciado_facil = "El programa hace 2 mapas: uno bueno y uno falso. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let original = String::from("mapa");
@@ -18,6 +19,15 @@ libro = "4.1"
 explicacion = """
 `clone()` encarga una **taquilla gemela** en la consigna, con las mismas letras y su propia llave. Cambiar la copia no toca el
 original. Cuesta tiempo y memoria, y por eso Rust no lo hace sin que lo pidas.
+"""
+explicacion_facil = """
+`clone()` encarga una **taquilla gemela**: otra memoria, con las mismas letras y su propia llave.
+`original` y `copia` son 2 textos distintos.
+La línea 4 cambia solo `copia`.
+`original` sigue diciendo `mapa`.
+
+Clonar cuesta tiempo y memoria.
+Por eso Rust solo clona cuando lo pides.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`clone` llena otra taquilla o comparte la misma?" },

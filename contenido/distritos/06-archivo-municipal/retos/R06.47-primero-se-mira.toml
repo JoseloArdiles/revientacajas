@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C06.4", "C06.3", "C06.2"]
 estado = "borrador"
 enunciado = "Una función cambia la mochila y la otra solo la mira. Ordena `main` para que imprima `Antes: cuerda`, `Total: 1`, `Después: cuerda, lupa` y `Total: 2`, cada cosa en su línea. Sobra una:"
+enunciado_facil = "Una función cambia la mochila y la otra solo la mira. Ordena `main` para que imprima `Antes: cuerda`, `Total: 1`, `Después: cuerda, lupa` y `Total: 2`. Cada texto va en su línea. Sobra una línea de código:"
 codigo = '''
 fn anadir_herramienta(mochila: &mut String, nueva: &str) {
     if !mochila.is_empty() {
@@ -40,6 +41,15 @@ explicacion = """
 Mirar y contar caben con el mismo pase de visita, que acaba en su último uso: el primer total. Entonces puede empezar la obra. Y
 cuando `obra` ya no se usa, `equipo` vuelve a mirar lo suyo. Los dos totales no se pueden cambiar de sitio: con `visita` en el
 último, su cinta cruzaría la de `obra`, y eso es un E0502.
+"""
+explicacion_facil = """
+Mirar y contar usan el mismo pase de visita: `visita`.
+Ese pase acaba en su último uso, el primer total.
+Entonces puede empezar la obra, con `&mut`.
+Cuando `obra` ya no se usa, `equipo` se puede leer otra vez.
+
+El último total no puede usar `visita`.
+La visita y la obra coincidirían. Sería el artículo E0502.
 """
 guion = "G06-una-lupa-para-el-equipo"
 pistas = [

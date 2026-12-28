@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.10", "C04.7"]
 estado = "borrador"
 enunciado = "Alguien prefiere leer un `for`. Ordena la función para que haga lo mismo que `precios.iter().filter(|p| **p > 10).map(|p| p * 2).sum()`:"
+enunciado_facil = "Alguien prefiere leer un `for`. Ordena la función. Tiene que hacer lo mismo que `precios.iter().filter(|p| **p > 10).map(|p| p * 2).sum()`:"
 codigo = '''
 fn total(precios: &[u32]) -> u32 {
     let mut suma = 0;
@@ -25,6 +26,17 @@ libro = "13.4"
 explicacion = """
 Cada estación tiene su sitio en el bucle: `iter` es el `for`; `filter`, el `if`, y `map`, la cuenta que se hace dentro. Quien recoge es la variable: `sum` empieza en 0,
 suma en cada vuelta y al final da el resultado. Aquí, 24 y 60: 84. Las dos maneras van igual de rápido, así que manda la que se lea mejor.
+"""
+explicacion_facil = """
+Cada estación tiene su sitio en el bucle:
+
+- `iter` es el `for`.
+- `filter` es el `if`.
+- `map` es la cuenta que se hace dentro.
+- `sum` es la variable. Empieza en 0, crece en cada vuelta y al final da el resultado.
+
+Aquí son 24 y 60: 84.
+Las 2 maneras van igual de rápido. Elige la que se lea mejor.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea hace de `filter`, y cuál de `map`? ¿Cuál tiene que ir dentro de la otra?" },

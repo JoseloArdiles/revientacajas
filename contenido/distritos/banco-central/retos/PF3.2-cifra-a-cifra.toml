@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C12.6", "C12.4", "C11.1"]
 estado = "borrador"
 enunciado = "Cada carácter pasa por el mismo control, y al salir del bucle se cuentan las cifras. Coloca las líneas que faltan. Sobran dos:"
+enunciado_facil = "Cada carácter pasa por el mismo control. Al salir del bucle se cuentan las cifras. Coloca las líneas que faltan. Sobran 2:"
 codigo = '''
 use std::fmt;
 
@@ -64,6 +65,16 @@ libro = "9.2"
 explicacion = """
 Se prepara el motivo por si hace falta, se saca la cifra, se mira si ya había salido y solo entonces se guarda: si se guardara antes, todas estarían repetidas. La longitud va fuera del
 bucle, cuando ya se sabe cuántas hay. [[ok-or|`ok_or`]] pone el motivo, y [[interrogacion|`?`]] lo devuelve.
+"""
+explicacion_facil = """
+Con cada carácter se sigue este orden:
+
+1. Se prepara el motivo, por si hace falta.
+2. Se saca la cifra. [[ok-or|`ok_or`]] pone el motivo, y [[interrogacion|`?`]] lo devuelve.
+3. Se mira si la cifra ya había salido.
+4. Se guarda. Si se guardara antes, todas estarían repetidas.
+
+La longitud va fuera del bucle, cuando ya se sabe cuántas cifras hay.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo se sabe si una cifra se repite: antes o después de guardarla?" },

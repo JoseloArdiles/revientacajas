@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C16.4", "C05.5"]
 estado = "borrador"
 enunciado = "`cargar` se queda con cada caja que le dan. Así no compila. Cambia la zona marcada para que las tres acaben en la barca:"
+enunciado_facil = "`cargar` se queda con cada caja que le dan. Así no compila. Cambia la zona marcada para que las 3 acaben en la barca:"
 codigo = '''
 fn cargar(caja: String) {
     println!("A la barca: {caja}");
@@ -26,6 +27,13 @@ libro = "13.2"
 explicacion = """
 `cargar` pide un `String`, con su llave, y `iter()` solo da pases de visita, `&String`: artículo E0308. Con [[into-iter|`into_iter()`]], cada caja llega por la cinta
 transportadora con su llave, y se puede entregar. La ayuda de la ficha también compila, pero copia cada caja para nada.
+"""
+explicacion_facil = """
+`cargar` pide un `String` entero.
+`iter()` solo da pases, `&String`: artículo E0308.
+[[into-iter|`into_iter()`]] entrega cada caja. Así se la puedes dar a `cargar`.
+
+La ayuda de la ficha también compila, pero copia cada caja para nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué quiere `cargar`: mirar la caja o quedársela?" },

@@ -23,6 +23,16 @@ La [[lifetime|cinta]] de `nota` acaba en la `}` de la línea 6. La de `pista`, q
 marca las tres líneas: dónde nace `nota`, dónde se va y dónde se usa tarde. Se arregla con el `println!` dentro del bloque, o guardando el texto entero:
 `pista = nota;`.
 """
+explicacion_facil = """
+`nota` desaparece en la `}` de la línea 6.
+`pista` es un pase (una referencia) a `nota`, y se usa en la línea 7.
+Su [[lifetime|cinta]] es el tiempo que vale. Sobresale por abajo: artículo E0597.
+
+Hay 2 arreglos:
+
+- Poner el `println!` dentro del bloque.
+- Guardar el texto entero: `pista = nota;`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hasta qué línea dura cada una de las dos variables?" },
     { herramienta = "rayos_x", texto = "Pinta junto al código la cinta del dueño y la del pase. ¿Cabe una en la otra?", lineas = [4, 5, 7], paso_guion = 3 },

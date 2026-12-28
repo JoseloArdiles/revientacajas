@@ -22,6 +22,18 @@ explicacion = """
 E0596. La ficha marca la línea 5, donde se pide el pase, pero se arregla en la 3, con `let mut cartel`. `sala` no lo necesita: a ella
 solo la mira `ojo`. Y `mano` tampoco: guarda su pase y no va a guardar otro.
 """
+explicacion_facil = """
+`mano` pide un **pase de obra** para cambiar el cartel: `&mut cartel`.
+Pero `cartel` nació sin `mut`, y su texto no puede cambiar. Es el artículo E0596.
+
+La ficha marca la línea 5, donde se pide el pase.
+Se arregla en la línea 3: `let mut cartel`.
+
+Las otras 2 variables no necesitan `mut`:
+
+- A `sala` solo la mira `ojo`.
+- `mano` guarda siempre el mismo pase.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Se prestan dos textos. ¿Cuál de los dos va a cambiar? ¿Y quién es su dueño?" },
     { herramienta = "rayos_x", texto = "Una de estas líneas pide un pase para mirar y la otra, para cambiar. ¿A quién se lo pide cada una?", lineas = [4, 5] },

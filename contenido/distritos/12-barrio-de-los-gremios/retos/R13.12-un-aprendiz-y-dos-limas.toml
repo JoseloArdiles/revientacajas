@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.2"]
 estado = "borrador"
 enunciado = "`Vec` y `Option` ya eran moldes ajustables. En este programa nadie ha escrito su tipo entero. ¿De qué tipo son `limas` y `aprendiz`?"
+enunciado_facil = "`Vec` y `Option` son moldes: tienen un hueco para un tipo. Este programa no escribe su tipo entero. ¿De qué tipo son `limas` y `aprendiz`?"
 codigo = '''
 fn main() {
     let limas = vec![2.5, 4.0];
@@ -20,6 +21,16 @@ libro = "10.1"
 explicacion = """
 `Vec<T>` y `Option<T>` tienen un solo hueco, y lo ocupa el tipo de lo que llevan dentro. Con `2.5`, el `Vec` se ajusta a `f64`; con una letra, el
 `Option` se ajusta a `char`. El Escribano lo deduce al compilar, y por eso casi nunca hay que escribirlo.
+"""
+explicacion_facil = """
+`Vec<T>` y `Option<T>` tienen un solo hueco.
+En el hueco va el tipo de lo que llevan dentro:
+
+- `limas` guarda 2.5 y 4.0. Es un `Vec<f64>`.
+- `aprendiz` guarda una letra. Es un `Option<char>`.
+
+El Escribano (el compilador) lo deduce solo.
+Por eso casi nunca hay que escribirlo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada molde tiene un hueco. ¿De qué tipo es lo que se ha metido en él?" },

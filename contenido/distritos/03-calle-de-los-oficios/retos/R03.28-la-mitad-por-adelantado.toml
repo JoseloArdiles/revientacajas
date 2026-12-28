@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.4"]
 estado = "borrador"
 enunciado = "El relojero cobra 20 por hora y 10 por la caja, y la mitad de todo se paga antes de empezar. Monta el bloque para que imprima `Adelanto: 45`. Sobran dos líneas:"
+enunciado_facil = "El relojero cobra 20 por hora y 10 por la caja. La mitad de todo se paga antes de empezar. Coloca las líneas del bloque para que imprima `Adelanto: 45`. Sobran 2 líneas:"
 codigo = '''
 fn main() {
     let adelanto = {
@@ -22,6 +23,16 @@ explicacion = """
 Cada línea usa la anterior: horas, trabajo y total. La última, `total / 2`, va sin `;` ni `let`, porque es la que da valor al
 bloque: 45. Las que sobran hacen la misma cuenta, pero una la tira y la otra la guarda en una variable que desaparece al cerrar
 el bloque.
+"""
+explicacion_facil = """
+Cada línea usa la anterior: `horas`, después `trabajo` y después `total`.
+La última es `total / 2`, sin `;` ni `let`.
+Es la que da su valor al bloque: 45.
+
+Las 2 líneas que sobran hacen la misma cuenta:
+
+- `total / 2;` lleva `;`, y el resultado se tira.
+- `let mitad = total / 2;` guarda el resultado en una variable. Esa variable desaparece al cerrar el bloque.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea tiene que quedar la última para que el bloque valga algo?" },

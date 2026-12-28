@@ -8,6 +8,7 @@ conceptos = ["C12.6", "C12.5"]
 personaje = "palanca"
 estado = "borrador"
 enunciado = "Cada zona tiene su precio por palabra, y los telegramas son de diez. La zona 5 no existe, y el Palanca abre sin mirar. ¿Qué hay que poner en la línea 2 para que la función conteste con un motivo?"
+enunciado_facil = "Cada zona tiene su precio por palabra, y los telegramas son de 10 palabras. La zona 5 no existe, y el Palanca abre sin mirar. ¿Qué hay que poner en la línea 2 para que la función conteste con un motivo?"
 codigo = '''
 fn precio(zonas: &[u32], n: usize) -> Result<u32, String> {
     let monedas = zonas.get(n)@@abrir:.unwrap()@@;
@@ -24,6 +25,15 @@ libro = "9.2"
 explicacion = """
 `get` da un apartado, y la firma promete un telegrama. A un apartado vacío le falta decir por qué, y eso lo pone [[ok-or|`ok_or`]]: el `None` pasa a
 ser un `Err` con tu motivo. Ese `Err` ya lo puede devolver [[interrogacion|`?`]], y si hay precio, lo saca.
+"""
+explicacion_facil = """
+`get` da un `Option`, y la firma promete un `Result`.
+Un `Option` vacío no dice por qué. [[ok-or|`ok_or`]] pone ese motivo: el `None` pasa a ser un `Err`.
+
+Detrás, [[interrogacion|`?`]] hace una de estas cosas:
+
+- Si hay precio, lo saca.
+- Si es un `Err`, lo devuelve.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué da `get` si no hay nada en esa posición? ¿Dice por qué?" },

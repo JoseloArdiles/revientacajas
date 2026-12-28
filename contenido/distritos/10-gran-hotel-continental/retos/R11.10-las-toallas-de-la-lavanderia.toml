@@ -28,6 +28,18 @@ Las perchas de un [[hashmap|`HashMap`]] no están en ningún orden. El `for` pas
 cambiar en cada ejecución. Aquí no se nota, porque 10, 4 y 6 suman 20 en cualquier orden. Si el orden importa, se pasan las claves a un
 [[vec|`Vec`]] y se ordena con `sort()`.
 """
+explicacion_facil = """
+Un [[hashmap|`HashMap`]] no guarda sus parejas en ningún orden.
+El `for` pasa por todas, 1 vez por cada una.
+Pero cuál va primero puede cambiar en cada ejecución.
+
+Aquí no se nota: 10, 4 y 6 suman 20 en cualquier orden.
+
+Si el orden importa, haz esto:
+
+1. Pasa las claves a un [[vec|`Vec`]].
+2. Ordénalo con `sort()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En el guardarropa se busca por el resguardo. ¿Hace falta que las perchas estén en fila y en orden?" },
     { herramienta = "rayos_x", texto = "Fíjate en qué se hace en cada vuelta. ¿Cambiaría el total si las vueltas fueran al revés?", lineas = [10, 11] },

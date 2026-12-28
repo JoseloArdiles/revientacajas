@@ -22,6 +22,18 @@ Detrás de `if let` van dos cosas con un `=` en medio: a la izquierda, el [[patr
 encaja en `Some(mesa)`». Aquí encaja, y dentro de las llaves `mesa` es 9. Con un `None` se haría lo del `else`. Es el mismo orden que en
 cualquier `let`: el nombre que se estrena va a la izquierda.
 """
+explicacion_facil = """
+Detrás de `if let` van 2 cosas, con un `=` en medio:
+
+- A la izquierda va el [[patron|patrón]]: `Some(mesa)`.
+- A la derecha va lo que miras: `aviso`.
+
+Se lee así: «si `aviso` encaja en `Some(mesa)`».
+Aquí encaja. Entre las llaves, `mesa` es 9.
+Con un `None`, el programa haría el `else`.
+
+En cualquier `let` pasa lo mismo: el nombre nuevo va a la izquierda.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En `let piso = 3;`, ¿a qué lado del `=` va el nombre nuevo? ¿Y a qué lado, lo que ya existe?" },
     { herramienta = "rayos_x", texto = "`aviso` ya existe. `mesa` no se ha creado en ninguna línea, y el mensaje la necesita.", lineas = [2, 4] },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C04.6"]
 estado = "borrador"
 enunciado = "Antes de cerrar las puertas hay que avisar tres veces. ¿Compila este programa?"
+enunciado_facil = "Antes de cerrar las puertas hay que avisar 3 veces. ¿Compila este programa?"
 codigo = '''
 fn main() {
     for aviso in 3 {
@@ -17,6 +18,15 @@ libro = "3.5"
 explicacion = """
 Un `for` pasa por varias cosas, una en cada [[vuelta]], y un 3 suelto es una sola: artículo E0277. Hace falta un [[rango]],
 que dice por qué número se empieza y en cuál se acaba. Para avisar del 1 al 3, `1..=3`.
+"""
+explicacion_facil = """
+Un `for` pasa por varias cosas, una en cada [[vuelta]].
+Un 3 es una sola cosa: no hay nada que recorrer.
+Es el artículo E0277.
+
+Hace falta un [[rango]].
+Dice en qué número se empieza y en cuál se acaba.
+Para avisar del 1 al 3 se escribe `1..=3`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué recibe un `for` para saber cuántas vueltas da y qué número toca en cada una?" },

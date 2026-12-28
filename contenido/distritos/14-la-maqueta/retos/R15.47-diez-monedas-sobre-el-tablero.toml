@@ -8,6 +8,7 @@ conceptos = ["C15.2", "C15.8", "C02.4"]
 etiquetas = ["prueba-propia"]
 estado = "borrador"
 enunciado = "`repartir` da dos números: lo que le toca a cada cual y lo que sobra. Está bien escrita, y le falta media prueba. ¿Qué tiene que dar con diez monedas y tres ladrones?"
+enunciado_facil = "`repartir` da 2 números: lo que le toca a cada persona y lo que sobra. Está bien escrita, pero a una prueba le falta el resultado. ¿Qué tiene que dar con 10 monedas y 3 ladrones?"
 codigo = '''
 fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
     if ladrones == 0 {
@@ -41,6 +42,15 @@ libro = "11.1"
 explicacion = """
 Diez entre tres son 3 para cada cual, y sobra 1. Sin esta prueba se escaparía la primera chapuza, la que **se olvida de lo que sobra**: siempre dice que
 sobran 0. `exacto` no la descubre, porque con nueve monedas es verdad. Hace falta un reparto en el que se note.
+"""
+explicacion_facil = """
+10 entre 3 son 3 para cada persona, y sobra 1.
+
+Esta prueba descubre la primera chapuza, la que **se olvida de lo que sobra**.
+Esa chapuza siempre dice que sobran 0.
+
+`exacto` no la descubre, porque con 9 monedas es verdad.
+Hace falta un reparto en el que se note.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas monedas quedan encima del tablero cuando ya no se pueden repartir más?" },

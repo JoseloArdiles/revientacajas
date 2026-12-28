@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C16.5", "C13.7"]
 estado = "borrador"
 enunciado = "El secreto es 4, 0, 9. `main` hace tres intentos y enseña la fila de pistas de cada uno. ¿Qué imprime este programa?"
+enunciado_facil = "El secreto es 4, 0, 9. `main` hace 3 intentos. De cada uno enseña su fila de pistas. ¿Qué imprime este programa?"
 codigo = '''
 mod pista;
 
@@ -42,6 +43,13 @@ libro = "13.2"
 explicacion = """
 En `4 9 1`, el 4 está en su sitio; el 9 está en el secreto, pero es el último; y el 1 no está. En `9 4 0` están las tres, y ninguna donde debe. En `4 0 9`, las tres en su sitio: `###` es la
 fila que abre. `print!` escribe sin saltar de línea, y el `println!()` vacío salta al acabar cada fila.
+"""
+explicacion_facil = """
+- `4 9 1`: el 4 está en su sitio. El 9 está en el secreto, pero en otro sitio. El 1 no está.
+- `9 4 0`: están las 3, y ninguna en su sitio.
+- `4 0 9`: las 3 están en su sitio. `###` es la fila que abre.
+
+`print!` escribe sin saltar de línea. El `println!()` vacío salta al acabar cada fila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Ve cifra a cifra. ¿Es la de esa posición? Si no, ¿está en alguna otra?" },

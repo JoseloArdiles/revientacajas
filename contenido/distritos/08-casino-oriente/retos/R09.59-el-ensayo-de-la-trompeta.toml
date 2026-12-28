@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.8", "C01.6"]
 estado = "borrador"
 enunciado = "Los ensayos duran una hora, y algunos días todavía no se sabe cuándo empiezan. ¿Compila este programa?"
+enunciado_facil = "Los ensayos duran 1 hora. Algunos días todavía no se sabe cuándo empiezan. ¿Compila este programa?"
 codigo = '''
 fn ensayo(hora: Option<u32>) {
     let Some(hora) = hora else {
@@ -26,6 +27,18 @@ explicacion = """
 El `hora` de la línea 2 es una variable nueva que tapa a la de la firma: ya no es un `Option`, sino el número de dentro, y se le puede sumar 1. En el
 `else` todavía no existe, y por eso ahí `hora` es la de antes y sale `None`. El `return` deja `ensayo`, no el programa: la tercera llamada
 se hace igual. Repetir el nombre así es muy corriente en Rust.
+"""
+explicacion_facil = """
+La línea 2 crea otra variable `hora`, que tapa a la de la firma.
+La nueva no es un `Option`: es el número de dentro. Por eso puedes sumarle 1.
+
+En el `else`, la nueva todavía no existe.
+Ahí `hora` es la de la firma, y sale `None`.
+
+El `return` sale de `ensayo`, no del programa.
+Por eso la tercera llamada también se hace.
+
+En Rust es muy corriente repetir el nombre así.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos cosas que se llaman `hora`. ¿De qué tipo es cada una?" },

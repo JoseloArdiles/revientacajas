@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C04.6"]
 estado = "borrador"
 enunciado = "El tranvía para en las cinco: empieza en la 1 y acaba en la 5. Elige el rango:"
+enunciado_facil = "El tranvía para en 5 paradas. Empieza en la 1 y acaba en la 5. Elige el rango:"
 codigo = '''
 fn main() {
     for parada in @@paradas@@ {
@@ -17,6 +18,11 @@ libro = "3.5"
 explicacion = """
 En `1..=5`, el `=` incluye el último número: 1, 2, 3, 4 y 5. Sin él, `1..5` se para en el 4, y nadie se baja en la última.
 `0..5` también da cinco vueltas, pero empieza en una parada 0 que no existe.
+"""
+explicacion_facil = """
+- `1..=5` son el 1, el 2, el 3, el 4 y el 5. El `=` incluye el último número.
+- `1..5` acaba en el 4. Falta la última parada.
+- `0..5` da 5 vueltas, pero empieza en una parada 0 que no existe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De un rango hay que saber dos cosas: por qué número empieza y si el último entra." },

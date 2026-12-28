@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.7", "C05.6", "C05.4"]
 estado = "borrador"
 enunciado = "La joyera ha hecho dos anillos gemelos y quiere mirar de cerca el sello de uno. ¿Compila este programa?"
+enunciado_facil = "La joyera ha hecho 2 anillos iguales. Quiere mirar de cerca el sello de uno. ¿Compila este programa?"
 codigo = '''
 #[derive(Clone, PartialEq)]
 struct Sello(char);
@@ -29,6 +30,13 @@ libro = "10.2"
 explicacion = """
 `let visto = uno.sello;` saca el sello del anillo y se lo lleva: `uno` ya no está entero, y no se puede comparar. Es el artículo E0382. Que el sello solo tenga
 una letra no cambia nada: `Copy` se pide. Con `#[derive(Clone, Copy, PartialEq)]` encima de `Sello`, compila y sale `true`.
+"""
+explicacion_facil = """
+`let visto = uno.sello;` saca el sello del anillo y se lo lleva.
+`uno` ya no está entero. No se puede comparar: artículo E0382.
+
+El sello solo tiene una letra, pero eso no cambia nada. `Copy` se pide.
+Con `#[derive(Clone, Copy, PartialEq)]` encima de `Sello`, compila y sale `true`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué insignias lleva `Sello`? ¿Qué se puede hacer con ellas, y qué no?" },

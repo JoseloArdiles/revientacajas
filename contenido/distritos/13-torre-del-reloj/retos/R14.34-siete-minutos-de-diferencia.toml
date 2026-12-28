@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C14.1", "C14.2"]
 estado = "borrador"
 enunciado = "`reloj` mira primero la hora de la torre, después la de la plaza, y al final otra vez la de la torre. ¿Qué pasa si se borra la línea 10?"
+enunciado_facil = "`reloj` mira la hora 3 veces: en la torre, en la plaza y otra vez en la torre. ¿Qué pasa si se borra la línea 10?"
 codigo = '''
 fn main() {
     let torre = String::from("04:00");
@@ -25,6 +26,14 @@ libro = "10.3"
 explicacion = """
 `reloj` es una variable, pero guarda tres pases, uno detrás de otro, y cada uno tiene su [[lifetime|cinta]]. La del pase a `plaza` acaba en la línea 8, y cabe. Sin la 10
 llegaría hasta la 11, y `plaza` se va en la 9: artículo E0597.
+"""
+explicacion_facil = """
+`reloj` es una variable que guarda 3 pases, uno detrás de otro.
+Cada pase tiene su [[lifetime|cinta]], que es el tiempo que vale.
+La del pase a `plaza` acaba en la línea 8, y cabe.
+
+Sin la línea 10, ese pase se usaría en la 11.
+Pero `plaza` desaparece en la 9: artículo E0597.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Sin esa línea, ¿a quién miraría `reloj` al llegar a la última?" },

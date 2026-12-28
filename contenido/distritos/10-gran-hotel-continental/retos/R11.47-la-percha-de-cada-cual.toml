@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C11.8", "C11.10", "C11.7"]
 estado = "borrador"
 enunciado = "Cada pareja de la lista dice quién ha contado maletas y cuántas. `total_por_ladron` tiene que dar lo que suma cada cual. Pon las dos fichas que faltan:"
+enunciado_facil = "Cada pareja de la lista dice quién ha contado maletas y cuántas. `total_por_ladron` tiene que dar la suma de cada nombre. Pon las 2 fichas que faltan:"
 codigo = '''
 use std::collections::HashMap;
 
@@ -36,6 +37,17 @@ explicacion = """
 La línea 6 promete un `HashMap` con claves `String`, y de la lista llega un `&str`, que solo mira un texto de otro. `to_string()` escribe una
 cinta nueva con las mismas letras, y esa sí se puede entregar: [[entry|`entry(clave)`]] se la queda para la percha. La percha nace con un 0
 porque en esa misma línea ya se suma. Así, la primera vez cuenta igual que las demás.
+"""
+explicacion_facil = """
+La línea 6 promete un `HashMap` con claves `String`.
+De la lista llega un `&str`, que solo mira el texto de otro.
+
+- `to_string()` crea un `String` nuevo, con las mismas letras.
+- [[entry|`entry(clave)`]] se lo queda como clave.
+- `or_insert(0)` pone un 0 la primera vez.
+
+El 0 es necesario porque `+=` suma en esa misma línea.
+Así, la primera vez cuenta igual que las demás.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo son las claves de lo que devuelve la función? ¿Y de qué tipo es el nombre que llega en la lista?" },

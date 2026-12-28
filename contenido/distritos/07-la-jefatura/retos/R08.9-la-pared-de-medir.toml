@@ -24,6 +24,15 @@ Las líneas 1 a 3 son el formulario en blanco: dicen qué [[campo|campos]] tiene
 `main`, cada `Sospechoso { ... }` rellena uno, y sale una ficha: una [[instancia]]. Aquí hay dos, y cada una tiene su altura. Con el
 mismo formulario se podrían rellenar cien.
 """
+explicacion_facil = """
+Las líneas 1 a 3 son el formulario en blanco.
+Dicen qué [[campo|campos]] tiene un `Sospechoso`. No guardan ninguna altura.
+
+En `main`, cada `Sospechoso { ... }` rellena un formulario.
+Sale una ficha: una [[instancia]].
+Aquí hay 2, y cada una tiene su altura.
+Con el mismo formulario podrías rellenar 100.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre un impreso en blanco y uno con los datos puestos?" },
     { herramienta = "rayos_x", texto = "Busca las líneas en las que se escribe una altura de verdad, y no solo de qué tipo es.", lineas = [2, 6, 7] },

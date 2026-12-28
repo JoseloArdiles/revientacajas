@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.7", "C04.1"]
 estado = "borrador"
 enunciado = "El programa mira las plazas libres de cinco vagones y, si son más de 5, las guarda en `elegido`. ¿Qué imprime?"
+enunciado_facil = "El programa mira las plazas libres de 5 vagones. Si son más de 5, las guarda en `elegido`. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let plazas = [6, 2, 9, 7, 1];
@@ -23,6 +24,18 @@ explicacion = """
 Encontrar un vagón que sirve no frena el `for`: se miran los cinco. Cada vez que la condición da `true`, el número nuevo ocupa el sitio
 del que había: primero el 6, después el 9 y al final el 7. Para quedarse con el primero haría falta un `break`, y para quedarse con el
 mayor, comparar cada uno con `elegido`.
+"""
+explicacion_facil = """
+El `for` no para cuando encuentra un vagón que sirve.
+Mira los 5.
+Cada vez que la condición da `true`, `elegido` cambia de valor:
+
+- Primero guarda el 6.
+- Después guarda el 9.
+- Al final guarda el 7.
+
+Para quedarse con el primero hace falta un `break`.
+Para quedarse con el mayor hay que comparar cada número con `elegido`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da el `for`? ¿Y cuántas veces cambia `elegido`?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.1"]
 estado = "borrador"
 enunciado = "Cada tren de juguete lleva cuatro vagones, y hay tres pruebas. ¿Qué dice `cargo test`?"
+enunciado_facil = "Cada tren de juguete lleva 4 vagones. Hay 3 pruebas. ¿Qué dice `cargo test`?"
 codigo = '''
 fn vagones(trenes: u32) -> u32 {
     trenes * 4
@@ -30,6 +31,13 @@ libro = "11.1"
 explicacion = """
 Tres por cuatro son 12, y la prueba de en medio espera 14: sale roja. A las otras dos no les afecta. [[cargo-test|`cargo test`]] pasa todos los ensayos, y
 cada uno enciende su luz. Así, con una sola orden se ve todo lo que falla, y no solo lo primero.
+"""
+explicacion_facil = """
+3 por 4 son 12. La prueba de en medio espera 14, y sale roja.
+Eso no cambia nada en las otras 2: salen verdes.
+
+[[cargo-test|`cargo test`]] pasa todas las pruebas, y cada una enciende su luz.
+Así, con una sola orden ves todo lo que falla, y no solo lo primero.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Le importa a una [[prueba]] lo que les pase a las demás?" },

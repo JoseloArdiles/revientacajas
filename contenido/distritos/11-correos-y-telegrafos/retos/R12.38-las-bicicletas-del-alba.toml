@@ -19,6 +19,14 @@ explicacion = """
 La firma de `main` promete un `Result`, y el [[interrogacion|`?`]] está bien puesto: si llega un `Err`, tiene salida. Pero cuando todo va bien también
 hay que contestar. Falta la última línea, `Ok(())`: ha ido bien, y no hay nada que entregar. Es el artículo E0308.
 """
+explicacion_facil = """
+La firma de `main` promete un `Result`.
+El [[interrogacion|`?`]] está bien puesto: si llega un `Err`, tiene por dónde salir.
+
+Cuando todo va bien, `main` también tiene que contestar.
+Falta la última línea, `Ok(())`. Dice que ha ido bien y que no hay nada que entregar.
+Es el artículo E0308.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué promete la firma de `main`? ¿Qué línea lo entrega cuando todo va bien?" },
     { herramienta = "rayos_x", texto = "Compara lo que hay detrás de la flecha con lo que deja la última línea del programa.", lineas = [3, 5] },

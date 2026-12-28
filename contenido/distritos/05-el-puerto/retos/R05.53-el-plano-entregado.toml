@@ -19,6 +19,14 @@ explicacion = """
 ([[mover]]). Desde la línea 3, `plano` tiene el gancho vacío, y en la línea 4 se intenta abrir
 con él: artículo E0382. Con un número sí funcionaría, porque los enteros se fotocopian.
 """
+explicacion_facil = """
+`let copia = plano;` no copia el texto. **Entrega la llave** a `copia`. Eso es [[mover]].
+La llave es el permiso para usar el valor.
+Desde la línea 3, `plano` ya no la tiene.
+La línea 4 intenta leer `plano`. Es el artículo E0382.
+
+Con un número sí funcionaría, porque los enteros se copian.
+"""
 guion = "G05-el-plano-entregado"
 pistas = [
     { herramienta = "estetoscopio", texto = "Esto va de **mover**: ¿qué le pasa a la llave de `plano` en la línea 3?" },

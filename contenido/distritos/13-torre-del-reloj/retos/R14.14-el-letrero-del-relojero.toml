@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.6", "C14.2"]
 estado = "borrador"
 enunciado = "El letrero de la puerta tiene que servir toda la noche, y su tipo lo dice: `&'static str`. ¿Qué se puede poner en el hueco?"
+enunciado_facil = "El letrero de la puerta tiene que servir toda la noche. Su tipo lo dice: `&'static str`. ¿Qué puedes poner en el hueco?"
 codigo = '''
 fn main() {
     let nota = String::from("Vuelvo a las seis");
@@ -18,6 +19,13 @@ libro = "10.3"
 explicacion = """
 [[static|`'static`]] promete letras que siguen ahí mientras dure el programa, y las de un [[literal]] lo cumplen: están pintadas en la pared. Las de `nota` están
 en una taquilla, que se vacía en la `}`. Un pase a ellas no llega tan lejos: artículo E0597. Pedir `'static` no alarga nada.
+"""
+explicacion_facil = """
+[[static|`'static`]] promete letras que duran tanto como el programa.
+Las de un [[literal]] lo cumplen, porque van dentro del programa.
+Las de `nota`, no. Desaparecen en la `}`, con su dueño: artículo E0597.
+
+Pedir `'static` no alarga nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué letras siguen ahí cuando ya no queda ninguna variable?" },

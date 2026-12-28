@@ -7,6 +7,7 @@ conceptos = ["C11.7", "C09.6"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap", "rareza"]
 enunciado = "`insert` también contesta: da un `Option` con lo que ya colgaba en esa percha. Casi nadie lo mira, pero este programa sí. ¿Qué imprime?"
+enunciado_facil = "`insert` también contesta. Da un `Option` con lo que ya había en esa percha. Casi nadie lo mira, pero este programa sí. ¿Qué imprime?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -26,6 +27,17 @@ explicacion = """
 [[hashmap|`insert`]] siempre cuelga la prenda nueva. Si la percha estaba libre, contesta `None`. Si ya había algo, lo quita y lo entrega dentro de un `Some`: por eso
 con el abrigo sale la capa. Casi siempre se escribe `insert` sin mirar lo que contesta, y esa prenda se pierde. Con un `match` se puede
 devolver a quien la dejó.
+"""
+explicacion_facil = """
+[[hashmap|`insert`]] siempre cuelga la prenda nueva. Lo que cambia es la respuesta:
+
+- Si la percha estaba libre, contesta `None`.
+- Si ya había algo, lo quita y lo entrega dentro de un `Some`.
+
+En la percha 8 estaba la capa. Llega el abrigo, y sale la capa.
+
+Muchas veces se escribe `insert` sin mirar la respuesta, y esa prenda se pierde.
+Con un `match` la puedes devolver.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta, pregúntate qué cuelga de esa percha antes del `insert`. ¿Hay algo?" },

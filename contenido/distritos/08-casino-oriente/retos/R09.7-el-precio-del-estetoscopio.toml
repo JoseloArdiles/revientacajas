@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.8", "C09.6"]
 estado = "borrador"
 enunciado = "En la ventanilla de cambio también tasan herramientas, y hay quien pregunta sin decir cuál. ¿Qué imprime este programa?"
+enunciado_facil = "En la ventanilla de cambio dicen el precio de las herramientas. Alguien pregunta sin decir cuál. ¿Qué imprime este programa?"
 codigo = '''
 fn precio(herramienta: Option<&str>) -> u32 {
     let Some(nombre) = herramienta else {
@@ -24,6 +25,15 @@ explicacion = """
 Con [[let-else|`let ... else`]], si hay algo dentro, queda en `nombre` para el resto de la función: `precio` llega al `if` y entrega 40.
 Si el apartado está vacío, se hace el bloque de `else`, que está obligado a salir: `return 0`. Ese `return` acaba `precio`, y no el
 programa: `main` recibe el 0 y lo escribe.
+"""
+explicacion_facil = """
+Con [[let-else|`let ... else`]], o hay algo dentro o sales de la función.
+
+- La primera llamada lleva un `Some`. Lo de dentro queda en `nombre`. El `if` entrega 40.
+- La segunda lleva un `None`. El programa hace el bloque de `else`: `return 0`.
+
+Ese `return` termina la función `precio`. No termina el programa.
+`main` recibe el 0 y lo escribe.
 """
 guion = "G09-o-te-vas"
 pistas = [

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.4", "C07.3"]
 estado = "borrador"
 enunciado = "`principio` devuelve un trozo de un texto, y en su firma no hay ningún hilo escrito. Aun así compila, y `trozo` va atado a alguien:"
+enunciado_facil = "`principio` devuelve un trozo de un texto. En su firma no hay ningún hilo escrito. Aun así compila, y `trozo` va atado a alguien:"
 codigo = '''
 fn principio(texto: &str, largo: usize) -> &str {
     &texto[..largo]
@@ -23,6 +24,15 @@ explicacion = """
 Entran dos cosas, pero solo una es un pase: `texto`. El número entra fotocopiado, y no tiene cinta. Como no hay duda, el Escribano pone el hilo él solo y
 ata la salida a `texto`: es su segundo sello, la [[elision|elisión]]. Por eso `trozo` vale mientras siga ahí `parte`. No ha mirado la línea 2: le ha
 bastado con la firma.
+"""
+explicacion_facil = """
+Entran 2 cosas, pero solo una es un pase: `texto`.
+El número se copia al entrar. No tiene cinta.
+
+El Escribano (el compilador) ata la salida al único pase. Es su segundo sello.
+Los sellos son sus reglas para poner los hilos: es la [[elision|elisión]].
+Por eso `trozo` vale mientras siga ahí `parte`.
+No ha mirado la línea 2. Le basta con la firma.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De lo que entra en `principio`, ¿qué es un pase y qué no?" },

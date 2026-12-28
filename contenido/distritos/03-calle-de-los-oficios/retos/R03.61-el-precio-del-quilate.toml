@@ -7,6 +7,7 @@ conceptos = ["C03.8", "C01.6"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Hay dos funciones que se llaman `quilate`: una está fuera, y la otra, al final de `main`. ¿Qué imprime el programa?"
+enunciado_facil = "Hay 2 funciones que se llaman `quilate`. Una está fuera. La otra está al final de `main`. ¿Qué imprime el programa?"
 codigo = '''
 fn quilate() -> u32 {
     90
@@ -29,6 +30,15 @@ explicacion = """
 Una función escrita dentro de un bloque vale en todo el bloque, también en las líneas de antes, y tapa a la de fuera. Por eso
 `main` usa la suya, que da 60. `cartel` no ve lo que hay entre las llaves de `main`: para ella solo existe la de fuera, que
 da 90.
+"""
+explicacion_facil = """
+Una función escrita dentro de un bloque vale en todo el bloque.
+También vale en las líneas de antes.
+Ahí tapa a la función de fuera que tiene el mismo nombre.
+Por eso `main` usa la suya, que da 60.
+
+`cartel` no ve lo que hay entre las llaves de `main`.
+Usa la función de fuera, que da 90.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una llamada busca su función empezando por las llaves en las que está. ¿Cuáles son en cada caso?" },

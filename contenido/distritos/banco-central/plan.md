@@ -20,6 +20,17 @@ Una cerradura compara su secreto con cada intento, y contesta con una marca por 
 
 Con el secreto `409`, el intento `491` da `#~.`, una marca por cifra.
 
+:::facil
+Una cerradura compara su secreto con cada intento.
+Contesta con una marca por cifra, como la taquilla de la estación:
+
+- `#`: está, y en su sitio.
+- `~`: está, pero en otro.
+- `.`: no está.
+
+Con el secreto `409`, el intento `491` da `#~.`.
+:::
+
 :::dialogo jefe
 # lint: permitir codex-archivo
 «Seis piezas, y un archivo para cada una. Lo que acabas en una ya no se toca en la siguiente.»
@@ -27,11 +38,22 @@ Con el secreto `409`, el intento `491` da `#~.`, una marca por cifra.
 
 La primera va en `src/pista.rs`, y `src/main.rs` la da de alta con `mod pista;`. Sin esa línea, el archivo está en la carpeta y nadie lo lee.
 
+:::facil
+La primera pieza va en `src/pista.rs`.
+`src/main.rs` la da de alta con `mod pista;`.
+Sin esa línea, el archivo está en la carpeta, pero nadie lo lee.
+:::
+
 :::pregunta PF1.11
 
 :::pantalla Lo que se le dice al llamarlo
 
 Hasta ahora, los programas se lanzaban a secas. También se les puede decir algo al llamarlos: `ascensor 3`. Lo que va detrás del nombre son sus [[argumentos-de-la-orden|argumentos]].
+
+:::facil
+A un programa también se le puede decir algo al llamarlo: `ascensor 3`.
+Lo que va detrás del nombre son sus [[argumentos-de-la-orden|argumentos]].
+:::
 
 ```rust salida
 use std::env;
@@ -57,11 +79,26 @@ Con `args[1]`, si no han puesto nada, viene la inspectora. `get(1)` pregunta ant
 
 Con Cargo se separan con dos rayas: `cargo run -- 3`.
 
+:::facil
+- `env::args()` es una cinta transportadora (un iterador). `collect` la guarda en un `Vec<String>`.
+- El **primero es el propio programa**. Lo que has escrito empieza en el 1.
+- Todo llega como texto. Para tener un número, `parse`.
+
+Si no han puesto nada, `args[1]` da un pánico. `get(1)` pregunta antes.
+
+Con Cargo se separan con 2 rayas: `cargo run -- 3`.
+:::
+
 :::pregunta PF1.12
 
 :::pantalla Leer un archivo
 
 `fs::read_to_string` abre un archivo y da todo su texto. O no, porque puede que no esté. Por eso contesta con un [[result|`Result`]]:
+
+:::facil
+`fs::read_to_string` abre un archivo y da todo su texto.
+Pero puede que el archivo no esté. Por eso contesta con un [[result|`Result`]]:
+:::
 
 ```rust salida
 use std::fs;
@@ -83,6 +120,16 @@ Compila aunque no haya ningún `turnos.txt`. El Escribano lee el código, y los 
 
 Para ir línea a línea está `texto.lines()`. No copia nada: da pases a trozos de ese texto.
 
+:::facil
+Compila aunque no haya ningún `turnos.txt`.
+El Escribano (el compilador) solo lee el código.
+Los archivos se buscan después, **al ejecutar**.
+Se buscan en la carpeta desde la que se lanza el programa.
+
+Para ir línea a línea está `texto.lines()`.
+No copia nada: presta trozos de ese texto.
+:::
+
 :::pregunta PF1.13
 
 :::pantalla `main` decide
@@ -100,6 +147,12 @@ Para ir línea a línea está `texto.lines()`. No copia nada: da pases a trozos 
 :::
 
 Se reparte el trabajo. Las funciones contestan con un `Result`, y no imprimen ni paran nada. `main` lee la respuesta y decide:
+
+:::facil
+Se reparte el trabajo.
+Las funciones contestan con un `Result`. No imprimen ni paran nada.
+`main` lee la respuesta y decide:
+:::
 
 ```rust salida
 fn planta(args: &[String]) -> Result<u32, String> {
@@ -122,9 +175,20 @@ No subo: ¿tres?
 
 Aquí se le han dado los argumentos a mano, sin lanzar nada desde fuera. Eso mismo puede hacer una prueba: lo que se separa se puede probar.
 
+:::facil
+Aquí los argumentos van escritos a mano. No hay que lanzar nada desde fuera.
+Una prueba puede hacer lo mismo. Lo que se separa se puede probar.
+:::
+
 :::pantalla Un papel en la puerta
 
 Hay cosas que no se dicen cada vez, como que en esta casa se hable bajo. Para eso están las [[variable-de-entorno|variables de entorno]]: un papel en la puerta, que el programa lee si quiere.
+
+:::facil
+Hay cosas que no se dicen cada vez. Por ejemplo, que en esta casa se habla bajo.
+Para eso están las [[variable-de-entorno|variables de entorno]].
+Son como un papel en la puerta. El programa lo lee si quiere.
+:::
 
 ```rust salida
 use std::env;
@@ -146,11 +210,27 @@ fn main() {
 
 El papel se pone antes de lanzar el programa. En PowerShell, `$env:SIN_RUIDO = "1"`. En Linux o en un Mac, delante y en la misma línea: `SIN_RUIDO=1 portero`.
 
+:::facil
+`env::var` da un `Result`: `Ok` con lo que pone, o `Err` si no hay papel.
+`is_ok()` solo mira **si está**.
+
+El papel se pone antes de lanzar el programa:
+
+- En PowerShell, `$env:SIN_RUIDO = "1"`.
+- En Linux o en un Mac, delante y en la misma línea: `SIN_RUIDO=1 portero`.
+:::
+
 :::pregunta PF1.14
 
 :::pantalla Dos salidas
 
 `println!` y `eprintln!` se ven en la misma pantalla, pero no van por el mismo sitio. Lo que se busca sale por una puerta, y lo que falla, por otra: la [[salida-de-error|salida de error]].
+
+:::facil
+`println!` y `eprintln!` se ven en la misma pantalla, pero salen por sitios distintos.
+Lo que se busca sale por la salida normal.
+Lo que falla sale por la [[salida-de-error|salida de error]].
+:::
 
 ```rust salida
 fn main() {
@@ -172,6 +252,15 @@ Planta 4, abierta
 
 `process::exit(1)` acaba el programa ahí mismo y deja un [[codigo-de-salida|código]]. `0` es que ha ido bien, y cualquier otro, que no.
 
+:::facil
+Las 2 salidas sirven para esto: `chivato alarma radio.txt > apuntes.txt`.
+La `>` guarda en `apuntes.txt` solo la salida normal.
+Si algo falla, se ve en la pantalla. Los apuntes quedan limpios.
+
+`process::exit(1)` acaba el programa ahí mismo y deja un [[codigo-de-salida|código]].
+Un `0` dice que ha ido bien. Cualquier otro dice que no.
+:::
+
 :::pantalla El motivo, en su idioma
 
 Cuando un archivo no está, el motivo **no lo escribe Rust**. Lo pone el sistema en el que corre el programa:
@@ -183,6 +272,18 @@ Cuando un archivo no está, el motivo **no lo escribe Rust**. Lo pone el sistema
 Los de la biblioteca de Rust, como el de `parse`, salen siempre en inglés.
 
 Por eso delante va tu frase, que dice qué se quería hacer:
+
+:::facil
+Cuando un archivo no está, el motivo **no lo escribe Rust**.
+Lo pone el sistema en el que corre el programa:
+
+- En un Windows en español: `El sistema no puede encontrar el archivo especificado. (os error 2)`.
+- En Linux: `No such file or directory (os error 2)`.
+- En el taller de este juego: `No such file or directory (os error 44)`. Es un sitio cerrado, con sus propios números.
+
+Los de la biblioteca de Rust, como el de `parse`, salen siempre en inglés.
+Por eso delante va tu frase. Dice qué querías hacer:
+:::
 
 ```rust compila
 use std::fs;
@@ -204,6 +305,12 @@ fn main() {
 - **La cerradura, las pistas, la entrada y la caja** salen de otras paradas: un `enum`, una función, un `Result` y un `struct`.
 - **El chivato** es un programa aparte, con todo lo de este plan.
 - **La última** es la cerradura entera. Le llega la línea `409 491`, contesta `#~.` y espera otra.
+
+:::facil
+- **La cerradura, las pistas, la entrada y la caja** salen de otras paradas. Son un `enum`, una función, un `Result` y un `struct`.
+- **El chivato** es un programa aparte, con todo lo de este plan.
+- **La última** es la cerradura entera. Recibe la línea `409 491`, contesta `#~.` y espera otra.
+:::
 
 :::regla
 `main` decide. Las funciones trabajan y contestan.

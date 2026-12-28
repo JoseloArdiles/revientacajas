@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.5", "C06.4"]
 estado = "borrador"
 enunciado = "De un parte se saca la hora, para leerla, y después el parte se guarda en el libro. Ordena las líneas de `main`:"
+enunciado_facil = "De un parte se saca la hora, para leerla. Después, el parte se guarda en el libro. Ordena las líneas de `main`:"
 codigo = '''
 struct Resumen<'a> {
     hora: &'a str,
@@ -26,6 +27,12 @@ libro = "10.3"
 explicacion = """
 `resumen` no tiene letras suyas: mira las de `parte`. Eso dice el `<'a>` de su `struct`. Hasta que se lee por última vez, `parte` está prestado, y entregarlo sería el
 artículo E0505. Después, sí se puede: no hace falta esperar a la `}`.
+"""
+explicacion_facil = """
+`resumen` no tiene letras suyas: mira las de `parte`. Lo dice el `<'a>` de su `struct`.
+`parte` está prestado hasta que `resumen` se lee por última vez.
+Si lo entregas antes, sale el artículo E0505.
+Después sí puedes. No hace falta esperar a la `}`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién tiene las letras? ¿Quién las necesita, y hasta cuándo?" },

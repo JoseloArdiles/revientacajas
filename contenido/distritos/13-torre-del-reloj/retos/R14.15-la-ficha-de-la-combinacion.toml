@@ -6,11 +6,23 @@ nivel = "N2"
 conceptos = ["C14.2", "C00.9"]
 estado = "borrador"
 enunciado = "Alguien mira una nota cuando ya no está. El Escribano marca tres momentos: dónde nace la nota, dónde se va y dónde se usa tarde. Lee su ficha y contesta:"
+enunciado_facil = "Alguien mira una nota cuando ya no está. El Escribano marca 3 momentos: dónde nace la nota, dónde se va y dónde se usa tarde. Lee su ficha y contesta:"
 libro = "10.3"
 explicacion = """
 La [[lifetime|cinta]] de `nota` va de «declared here», la línea 4, a «dropped here», la `}` de la 6. La de su pase llega hasta «borrow later used here», la 7: ese
 es el trozo que sobresale. La flecha señala la 5, donde se pide el pase, pero ahí no hay nada mal escrito. Se arregla
 moviendo una de las otras tres.
+"""
+explicacion_facil = """
+La ficha marca 3 sitios:
+
+- «declared here»: en la línea 4 nace `nota`.
+- «dropped here»: en la `}` de la 6 desaparece.
+- «borrow later used here»: en la 7 se usa su pase, y ya es tarde.
+
+Una [[lifetime|cinta]] es el tiempo que vale algo. La del pase es más larga que la de `nota`.
+La flecha señala la línea 5, donde se pide el pase. Pero ahí no hay nada mal escrito.
+Se arregla moviendo una de las otras 3.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son las dos puntas de la cinta del dueño y el final de la del pase. ¿En qué orden pasan?" },

@@ -32,7 +32,7 @@ narracion = "La `{` abre un bloque. Desde dentro se sigue viendo lo de fuera."
 [[paso]]
 linea = 4
 ops = [{ op = "usar", variable = "codigo" }, { op = "declarar", variable = "codigo", valor = { entero = 10 } }]
-narracion = "Se lee el 5, se multiplica por 2 y el 10 va a un casillero nuevo, con la misma etiqueta y dentro del bloque."
+narracion = "Se lee el 5 y se multiplica por 2. El 10 va a un casillero nuevo, con la misma etiqueta y dentro del bloque."
 
 [[paso]]
 linea = 5

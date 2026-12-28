@@ -7,6 +7,7 @@ conceptos = ["C08.1", "C03.3"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Para rellenar un parte hacen falta dos datos, y cada uno se pregunta con una función. ¿Qué imprime este programa?"
+enunciado_facil = "Un parte lleva 2 datos. Cada dato se pregunta con una llamada a `preguntar`. ¿Qué imprime este programa?"
 codigo = '''
 struct Parte {
     hora: u32,
@@ -28,9 +29,19 @@ fn main() {
 '''
 libro = "5.1"
 explicacion = """
-Cada valor va a su campo por el nombre, así que la última línea sale bien con cualquier orden. Pero las dos funciones hay que llamarlas, y
+Cada valor va a su campo por el nombre, así que la última línea sale bien con cualquier orden. Pero a `preguntar` hay que llamarla dos veces, y
 eso sí se hace en un orden: el que se ha escrito al rellenar la ficha, de arriba abajo. El [[struct]] pone antes la hora, y no cuenta: es
 el formulario en blanco. Casi nunca se nota, porque casi nunca hay nada que imprimir por el camino.
+"""
+explicacion_facil = """
+Cada valor va a su campo por el nombre.
+Por eso la última línea sale bien con cualquier orden.
+
+Pero cada llamada a `preguntar` imprime un texto.
+Rust hace las 2 llamadas en el orden en que has escrito la ficha: primero la sala.
+
+El [[struct]] pone antes la hora, pero ese orden no cuenta.
+Es solo el formulario en blanco.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Los campos están en dos sitios, y en distinto orden. ¿En cuál de los dos se llama a las funciones?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C04.2", "C04.1"]
 estado = "borrador"
 enunciado = "Solo se entra si hay llave y, además, no hay guardia. Elige lo que une las dos preguntas:"
+enunciado_facil = "Para entrar tiene que haber llave. Además, no puede haber guardia. Elige lo que une las 2 preguntas:"
 codigo = '''
 fn main() {
     let hay_llave = true;
@@ -21,6 +22,17 @@ libro = "3.5"
 explicacion = """
 `&&` pide que se cumplan las dos cosas. Hay llave, pero también hay guardia: `!hay_guardia` le da la vuelta y vale `false`. Con
 una de las dos en `false`, toca esperar. A `||` le basta con una, y se entraría con el guardia delante.
+"""
+explicacion_facil = """
+`&&` pide que se cumplan las 2 cosas.
+
+- Hay llave: `hay_llave` vale `true`.
+- Hay guardia. El `!` le da la vuelta, y `!hay_guardia` vale `false`.
+
+Con una de las 2 en `false`, toca esperar.
+
+Con `||` basta con una.
+Entonces se entra, aunque haya guardia.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para entrar, ¿basta con una de las dos cosas o hacen falta las dos?" },

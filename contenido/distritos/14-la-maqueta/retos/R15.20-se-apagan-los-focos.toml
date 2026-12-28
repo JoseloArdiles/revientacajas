@@ -26,6 +26,15 @@ explicacion = """
 `mod tests` es una habitación con sus paredes, y `use super::*;` baja los planos de la sala de al lado. No hace falta que `quedan` lleve [[pub|`pub`]]: desde dentro
 del mismo programa se puede probar todo. Las otras dos líneas solo dicen que hay una habitación y cuándo se monta.
 """
+explicacion_facil = """
+`mod tests` es una habitación aparte. Dentro no se conoce lo de fuera.
+`use super::*;` lo trae: `super` es lo de fuera, y `*`, todo lo que haya.
+
+`quedan` no necesita [[pub|`pub`]].
+Desde dentro del mismo programa puedes probarlo todo.
+
+Las otras 2 líneas solo dicen que hay un módulo y cuándo se compila.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué línea trae algo de otro sitio?" },
     { herramienta = "rayos_x", texto = "Una dice cuándo se monta la habitación, otra le pone nombre, y otra trae lo de fuera.", lineas = [5, 6, 7] },

@@ -22,6 +22,17 @@ explicacion = """
 `main`, que puede seguir usando el título. Como está ahora, la función se queda la llave, y la taquilla se vacía al terminar. Un
 `&mut` tampoco es lo justo: `main` tendría que dar permiso para cambiar algo que nadie va a cambiar.
 """
+explicacion_facil = """
+`leer` solo mira. Le basta un pase de visita, que se escribe en 2 sitios:
+
+- En la firma: `titulo: &String`.
+- En la llamada: `leer(&titulo)`.
+
+Así la llave se queda en `main`, que puede seguir usando el título.
+Tal como está, la función se queda con la llave. La taquilla se vacía al terminar.
+
+`&mut` también pide de más: es un permiso para cambiar algo que no va a cambiar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Lee lo que hace la función con el título. ¿Se lo tiene que quedar? ¿Lo cambia?" },
     { herramienta = "rayos_x", texto = "Todo lo que hace la función con el título está en esta línea.", lineas = [2] },

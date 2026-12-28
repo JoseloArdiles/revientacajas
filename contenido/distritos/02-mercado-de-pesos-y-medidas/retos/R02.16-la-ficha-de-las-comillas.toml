@@ -6,11 +6,25 @@ nivel = "N2"
 conceptos = ["C02.6", "C00.9"]
 estado = "borrador"
 enunciado = "Alguien ha confundido una ficha suelta con un tramo de cinta. Lee lo que dice el Escribano y contesta:"
+enunciado_facil = "Alguien ha confundido un carácter con un texto. Lee lo que dice el Escribano (el compilador) y contesta:"
 libro = "3.2"
 explicacion = """
 Las `^^^` señalan el valor que no encaja, y los `---`, el tipo que lo pide: `expected` es lo que se esperaba y `found`,
 lo que ha encontrado. El `help:` da con la causa: si querías un `char`, comillas simples. Debajo enseña el cambio en dos
 líneas, la que se quita, con `-`, y la que se pone, con `+`.
+"""
+explicacion_facil = """
+Las marcas de la ficha significan esto:
+
+- `^^^` señala el valor que no encaja.
+- `---` señala el tipo que lo pide.
+- `expected` es lo que se esperaba.
+- `found` es lo que hay.
+
+La línea `help:` dice el arreglo: un `char` lleva comillas simples.
+Debajo enseña el cambio en 2 líneas.
+La línea con `-` se quita.
+La línea con `+` se pone.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`expected` es lo que se pedía y `found`, lo que hay. ¿Qué parte de la ficha propone un cambio?" },

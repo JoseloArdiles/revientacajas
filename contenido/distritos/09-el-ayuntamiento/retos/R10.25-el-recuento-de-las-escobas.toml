@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.5", "C10.3"]
 estado = "borrador"
 enunciado = "El conserje tiene 9 escobas, y las rotas están en el trastero. Hay varios caminos, y uno se para en una puerta cerrada:"
+enunciado_facil = "El conserje tiene 9 escobas. Las rotas están en el trastero. Hay varios caminos. Uno se para en una puerta cerrada:"
 codigo = '''
 mod conserjeria {
     fn escobas() -> u32 {
@@ -35,6 +36,16 @@ explicacion = """
 Hacia fuera se ve todo: `trastero` está dentro de `conserjeria`, y `super::escobas()` llega aunque no lleve `pub`. Hacia dentro, no:
 `recuento` ve la puerta de `trastero`, que está en su mismo piso, pero de lo que hay detrás solo puede usar lo que lleva `pub`. `sanas` lo
 lleva. `ROTAS`, no: artículo E0603.
+"""
+explicacion_facil = """
+`trastero` está dentro de `conserjeria`, y puede usar todo lo que hay en ella.
+Por eso `super::escobas()` funciona sin `pub`.
+
+Al revés, no. `recuento` está fuera de `trastero`.
+De lo que hay dentro, solo puede usar lo que lleva `pub`:
+
+- `sanas` lo lleva. Funciona.
+- `ROTAS` no lo lleva. Es el artículo E0603.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién entra en los despachos de quién: el de dentro en los de fuera, o el de fuera en los de dentro?" },

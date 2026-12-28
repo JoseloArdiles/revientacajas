@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.7", "C03.2"]
 estado = "borrador"
 enunciado = "La función gasta 5 gotas de las que recibe y dice cuántas quedan, pero no compila. Arréglalo sin poner nada que sobre, para que imprima `Había 30, quedan 25`:"
+enunciado_facil = "La función recibe unas gotas, gasta 5 y dice cuántas quedan. Pero no compila. Arregla el programa sin poner nada que sobre, para que imprima `Había 30, quedan 25`:"
 codigo = '''
 fn engrasar(@@dentro:gotas@@: u32) -> u32 {
     gotas -= 5;
@@ -22,6 +23,14 @@ libro = "3.3"
 explicacion = """
 Un [[parametro|parámetro]] nace lacrado, igual que un `let`. La función cambia el suyo en la línea 2, así que el `mut` va en
 la [[firma]]: `mut gotas: u32`. El `gotas` de `main` no cambia nunca, porque lo que entra es una copia, y no necesita nada.
+"""
+explicacion_facil = """
+Un [[parametro|parámetro]] sin `mut` no puede cambiar, igual que una variable.
+La línea 2 cambia `gotas`.
+Por eso el `mut` va en la [[firma]]: `mut gotas: u32`.
+
+La función recibe una copia de `gotas`.
+El `gotas` de `main` no cambia nunca, y no necesita `mut`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos variables que se llaman `gotas`. ¿Cuál de las dos cambia?" },

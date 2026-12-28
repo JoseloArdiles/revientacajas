@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C12.6", "C12.3", "C12.4"]
 estado = "borrador"
 enunciado = "En la copia del Palanca, la `a` de `4a9` trae a la inspectora, y los tres textos que faltan se quedan sin interrogar. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "En la copia del Palanca, la `a` de `4a9` provoca un pánico. Los 3 textos que faltan se quedan sin mirar. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 #[derive(Debug, PartialEq)]
 enum ErrorCombinacion {
@@ -59,6 +60,17 @@ libro = "9.2"
 explicacion = """
 `to_digit(10)` da un `Option<u32>`: con una letra, el apartado está vacío, y [[unwrap|`unwrap()`]] para el programa entero. [[ok-or|`ok_or(motivo)`]]
 lo convierte en un telegrama, y [[interrogacion|`?`]] se lo devuelve a quien preguntó. Si hay dígito, `as u8` lo guarda en un `u8`.
+"""
+explicacion_facil = """
+`to_digit(10)` da un `Option<u32>`. Con una letra está vacío.
+Entonces, [[unwrap|`unwrap()`]] para el programa entero.
+
+El arreglo tiene 2 partes:
+
+- [[ok-or|`ok_or(motivo)`]] convierte el `Option` en un `Result`.
+- [[interrogacion|`?`]] saca el dígito, o devuelve el motivo a quien llamó.
+
+Si hay dígito, `as u8` lo guarda en un `u8`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Con una `a`, `to_digit(10)` no tiene ningún dígito que dar. ¿Quién tendría que enterarse, para poder seguir?" },

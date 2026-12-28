@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.6", "C14.2"]
 estado = "borrador"
 enunciado = "`aviso` se lee cuando `texto` ya no está, y el Escribano no deja pasar la línea 5. ¿Cómo tienen que quedar los dos trozos marcados?"
+enunciado_facil = "`aviso` se lee cuando `texto` ya no está. El Escribano no deja pasar la línea 5. ¿Cómo tienen que quedar los 2 trozos marcados?"
 codigo = '''
 fn main() {
     let aviso;
@@ -20,6 +21,14 @@ libro = "10.3"
 explicacion = """
 `String::from` copia las letras a una taquilla, que se vacía con `texto`. Con el [[literal]] a secas, las letras están en la pared, y `texto` ya es un pase hasta ellas: un
 [[static|`&'static str`]]. Ese pase es el que hay que dar. `&texto` sería un pase a la variable, y la variable se va en la `}`.
+"""
+explicacion_facil = """
+Con `String::from`, las letras son de `texto` y desaparecen con él.
+Con el [[literal]] a secas, las letras van dentro del programa.
+Entonces `texto` ya es un pase hasta ellas: un [[static|`&'static str`]].
+Ese pase es el que hay que dar, sin `&`.
+
+`&texto` sería un pase a la variable. Y la variable desaparece en la `}`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En la última línea solo quedan `aviso` y la pared. ¿A quién puede mirar `aviso`?" },

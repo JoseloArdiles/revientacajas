@@ -23,6 +23,17 @@ La firma promete un `String` como motivo, y el de `parse` es un `ParseIntError`.
 sabe hacer: artículo E0277. Se arregla cambiando antes el motivo: `texto.trim().parse().map_err(|e| format!("No vale: {e}"))?`. Con
 [[map-err|`map_err`]], `e` es el de antes, y lo de detrás de las barras, el nuevo: esa navajita se estudia en la Conservera.
 """
+explicacion_facil = """
+La firma promete un `String` como motivo. El motivo de `parse` es un `ParseIntError`.
+`?` lleva un traductor, [[from|`From`]], que cambia un tipo por otro.
+Este cambio no lo sabe hacer. Es el artículo E0277.
+
+El arreglo es cambiar antes el motivo, con [[map-err|`map_err`]]:
+`texto.trim().parse().map_err(|e| format!("No vale: {e}"))?`
+
+`e` es el motivo de antes. Detrás de las barras va el nuevo.
+Esa forma de escribir se estudia en la Conservera.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si `parse` falla, ¿de qué tipo es su motivo? ¿Y cuál espera quien llama a `leer_intentos`?" },
     { herramienta = "rayos_x", texto = "En la firma, lo que va detrás de la coma es el tipo del motivo. Compáralo con el que da la línea de debajo.", lineas = [1, 2], paso_guion = 2 },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.3", "C05.4"]
 estado = "borrador"
 enunciado = "De un cartel del tablón salen otros dos. El programa no compila: al final se pide la cara del primero, y ya no está:"
+enunciado_facil = "De un cartel del tablón salen otros 2. El programa no compila. Al final pide la cara del primero, y ya no está:"
 codigo = '''
 struct Cartel {
     cara: String,
@@ -27,6 +28,15 @@ explicacion = """
 Las líneas 10 y 11 acaban igual, pero no piden lo mismo. En la 10, la cara es la de la variable, y de `uno` solo sale el premio: un
 número, que se fotocopia. En la 11, el premio va escrito y falta la cara: un `String`, que entrega su llave. El Escribano marca la 13,
 con el artículo E0382, porque es donde se echa de menos.
+"""
+explicacion_facil = """
+Las líneas 10 y 11 acaban en `..uno`, pero no toman lo mismo.
+
+- La línea 10 ya tiene su cara. De `uno` toma el premio. Es un número y se copia.
+- La línea 11 ya tiene su premio. De `uno` toma la cara. Es un `String` y se mueve a `tres`.
+
+El Escribano (el compilador) marca la línea 13, con el artículo E0382.
+Ahí pides la cara, pero se perdió antes.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`..uno` rellena solo lo que falta. ¿Qué falta en cada cartel, y de qué tipo es?" },

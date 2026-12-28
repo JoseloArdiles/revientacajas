@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.3", "C04.6", "C02.1"]
 estado = "borrador"
 enunciado = "Las invitaciones de la gala van numeradas con un `u8`, y cada número lleva a un sitio. ¿Cuál se queda sin rampa?"
+enunciado_facil = "Las invitaciones de la gala llevan un número de tipo `u8`. Cada número lleva a un sitio. ¿Cuál se queda sin brazo?"
 codigo = '''
 fn sentar(invitacion: u8) {
     match invitacion {
@@ -25,6 +26,16 @@ explicacion = """
 Sin el `=`, un rango se queda en el número anterior: `0..50` acaba en el 49, y el 50 lo recoge la rampa siguiente. Con la última no hay siguiente.
 `150..255` llega al 254, y en un `u8` cabe también el 255: artículo E0004, aunque en `main` nadie lo use. Se arregla con
 `150..=255`.
+"""
+explicacion_facil = """
+Sin el `=`, un rango acaba en el número anterior.
+
+- `0..50` acaba en el 49. El 50 lo recoge el brazo siguiente.
+- `150..255` acaba en el 254. Detrás no hay otro brazo.
+
+En un `u8` cabe también el 255. Es el artículo E0004.
+Sale aunque `main` no use ese número.
+El arreglo es `150..=255`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué número acaba un rango que no lleva `=`? ¿Y cuál es el último que cabe en un `u8`?" },

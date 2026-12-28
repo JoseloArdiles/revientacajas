@@ -7,6 +7,7 @@ conceptos = ["C12.7", "C08.5"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "La central cierra con una campana, y hay dos motivos para que no suene. ¿Compila este programa?"
+enunciado_facil = "La central cierra con una campana. Hay 2 motivos para que no suene. ¿Compila este programa?"
 codigo = '''
 enum Fallo {
     SinHora,
@@ -32,6 +33,14 @@ explicacion = """
 Cuando `main` acaba con un `Err`, el programa enseña el motivo como lo haría `{:?}`. Y para eso hace falta que `Fallo` lleve `#[derive(Debug)]`, igual
 que un `struct` que se quiere imprimir así. Sin él, el Escribano para en la firma de `main`: artículo E0277. A `leer` no se lo pide, porque solo
 devuelve el motivo: quien tiene que enseñarlo es `main`.
+"""
+explicacion_facil = """
+Cuando `main` acaba con un `Err`, el programa enseña el motivo como lo haría `{:?}`.
+Para eso, `Fallo` tiene que llevar `#[derive(Debug)]`, igual que un `struct`.
+Aquí no lo lleva. El Escribano (el compilador) se para en la firma de `main`: artículo E0277.
+
+A `leer` no se lo pide.
+`leer` solo devuelve el motivo. Quien lo enseña es `main`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si `main` acabara con un `Err`, ¿qué se vería en la pantalla? ¿Quién lo escribiría?" },

@@ -7,6 +7,7 @@ conceptos = ["C02.4", "C02.1"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Dos socios se reparten un saldo de -7: `/` da la parte de cada uno y `%`, lo que sobra. ¿Qué imprime?"
+enunciado_facil = "Hay 2 socios y un saldo de -7. `/` da la parte de cada uno. `%` da lo que sobra. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let saldo = -7;
@@ -20,6 +21,18 @@ explicacion = """
 La división entre enteros corta lo que hay detrás del punto: de -3.5 se queda el -3. El [[resto]] es lo que falta para volver al
 principio: dos partes de -3 son -6, y hasta el -7 falta un -1. En Rust, el resto lleva el signo del número que se reparte. No es
 así en todas partes: hay lenguajes en los que esta misma cuenta da -4 y 1.
+"""
+explicacion_facil = """
+La cuenta exacta de -7 entre 2 es -3.5.
+Entre enteros, `/` quita los decimales.
+Queda -3.
+
+El [[resto]] es lo que falta para volver a -7.
+2 partes de -3 son -6.
+Falta -1.
+
+En Rust, el resto lleva el signo del número que se reparte.
+En otros lenguajes, esta cuenta puede dar -4 y 1.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `/` con los decimales: los redondea o los corta? ¿Cambia algo si el número es negativo?" },

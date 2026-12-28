@@ -21,6 +21,17 @@ En un rango caben variables y cuentas. En `[..guion]`, el 4 es donde se para, y 
 donde empieza, y sí entra: saldría `-cerrada`. Hay que empezar en la siguiente, `guion + 1`. Un 5 también vale, pero, si un día cambia
 la palabra de delante, con la cuenta solo hay que tocar la línea 3.
 """
+explicacion_facil = """
+En un rango puedes poner variables y cuentas. Aquí, `guion` vale 4.
+
+- `[..guion]` se para antes del 4. Por eso `lugar` es `sala`.
+- `[guion..]` empezaría en el 4, que es el guion. Saldría `-cerrada`.
+
+Hay que empezar en la posición siguiente: `guion + 1`.
+
+Un 5 también sirve.
+Pero si un día cambia la palabra de delante, con la cuenta solo tocas la línea 3.
+"""
 guion = "G07-detras-del-guion"
 pistas = [
     { herramienta = "estetoscopio", texto = "El primer número de un rango, ¿entra en el recorte o se queda fuera?" },

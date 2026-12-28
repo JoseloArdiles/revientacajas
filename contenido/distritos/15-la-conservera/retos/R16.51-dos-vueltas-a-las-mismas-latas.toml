@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C16.4", "C05.4"]
 estado = "borrador"
 enunciado = "Los dos bucles recorren las mismas latas. ¿De qué tipo es `lata` en cada uno?"
+enunciado_facil = "Los 2 bucles recorren las mismas latas. ¿De qué tipo es `lata` en cada uno?"
 codigo = '''
 fn main() {
     let latas = [String::from("sal"), String::from("mero")];
@@ -21,6 +22,13 @@ libro = "13.2"
 explicacion = """
 `iter()` pone en la cinta transportadora un pase por cada lata: `&String`. Un `for` a secas llama por dentro a [[into-iter|`into_iter()`]] y entrega las llaves: `String`.
 En la pantalla no se nota, porque `println!` escribe lo mismo con los dos. Se nota en el orden: con el segundo bucle delante, el otro no compilaría.
+"""
+explicacion_facil = """
+- `iter()` presta cada lata: `&String`.
+- Un `for` sin `&` llama por dentro a [[into-iter|`into_iter()`]]. Entrega cada lata: `String`.
+
+En la pantalla no se nota, porque `println!` escribe lo mismo con los 2.
+Pero el orden importa. Con el segundo bucle delante, el otro no compilaría.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada bucle, ¿las latas se prestan o se entregan?" },

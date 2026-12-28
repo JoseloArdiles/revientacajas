@@ -20,6 +20,14 @@ explicacion = """
 `for nota in notas`, a secas, se queda con el estante entero. Cuando acaba, `notas` ya no se puede usar, y la última línea lo pide otra vez:
 artículo E0382. Para leer basta con pases de visita: `for nota in &notas`. Así las notas siguen en su sitio, y `len()` da 2.
 """
+explicacion_facil = """
+`for nota in notas`, a secas, se queda con la lista entera.
+Cuando el `for` acaba, `notas` ya no se puede usar.
+La última línea la pide otra vez. Es el artículo E0382.
+
+Para leer, basta con prestar la lista: `for nota in &notas`.
+Así, las notas siguen en su sitio y `len()` da 2.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay tres maneras de recorrer un estante. ¿Con cuál se entrega?" },
     { herramienta = "rayos_x", texto = "Fíjate en lo que va detrás de `in` y en lo que se usa al final.", lineas = [3, 6] },

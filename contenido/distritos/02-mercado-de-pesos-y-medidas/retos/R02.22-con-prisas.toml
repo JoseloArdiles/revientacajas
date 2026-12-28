@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.3"]
 estado = "borrador"
 enunciado = "Alguien tiene prisa y lo ejecuta en modo optimizado, con `cargo run --release`. ¿Qué pasa?"
+enunciado_facil = "Alguien tiene prisa. Ejecuta el programa en modo optimizado, con `cargo run --release`. ¿Qué pasa?"
 codigo = '''
 fn main() {
     let mut puestos: u8 = 254;
@@ -18,6 +19,15 @@ explicacion = """
 254 y 5 son 259, y un `u8` acaba en el 255. Con un `cargo run` normal, el programa se detendría. En
 [[modo-optimizado|modo optimizado]] nadie comprueba la cuenta, y las ruedas dan la vuelta: 255, 0, 1, 2 y 3. El programa
 termina sin una queja, y el número está mal.
+"""
+explicacion_facil = """
+254 + 5 son 259, y un `u8` llega hasta 255.
+
+Con `cargo run`, el programa se para en esa cuenta.
+En [[modo-optimizado|modo optimizado]] nadie comprueba la cuenta.
+El número da la vuelta: 255, 0, 1, 2 y 3.
+
+El programa termina sin avisar, y el número está mal.
 """
 guion = "G02-con-prisas"
 pistas = [

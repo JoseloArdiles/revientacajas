@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.1"]
 estado = "borrador"
 enunciado = "Hay 50 casilleros en dos filas, y el programa no compila. El Escribano dice que una línea usa un nombre que no existe:"
+enunciado_facil = "Hay 50 casilleros en 2 filas. El programa no compila. El Escribano (el compilador) dice que una línea usa un nombre que no existe:"
 codigo = '''
 fn main() {
     let fila_alta = 12;
@@ -20,6 +21,17 @@ explicacion = """
 Para Rust, una mayúscula es otra letra: `llenos` nace en la línea 4, y a `Llenos` no lo ha creado nadie. Artículo E0425. El
 Escribano no supone que son el mismo: si adivinara, un nombre mal escrito podría usar otro casillero sin que te enteraras.
 Las variables se escriben en minúsculas, y así no hay que acordarse de cuál llevaba la mayúscula.
+"""
+explicacion_facil = """
+Para Rust, una mayúscula y una minúscula son letras distintas.
+La línea 4 crea `llenos`.
+La línea 5 usa `Llenos`, y nadie ha creado ese nombre.
+Es el artículo E0425.
+
+El Escribano (el compilador) no adivina qué querías decir.
+Así, un nombre mal escrito no usa otra variable por error.
+
+Escribe los nombres de las variables siempre en minúsculas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un nombre solo existe si antes lo ha creado un `let`, escrito igual, letra a letra." },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.5", "C13.4"]
 estado = "borrador"
 enunciado = "El afilador cobra 3 monedas por hora, y por dos horas le salen 10. ¿Qué hay que cambiar para que le salgan 6, sin tocar lo que cobran los demás oficios?"
+enunciado_facil = "El afilador cobra 3 monedas por hora, pero por 2 horas le salen 10. Tienen que salir 6. Los demás oficios tienen que cobrar lo mismo que ahora. ¿Qué hay que cambiar?"
 codigo = '''
 trait Oficio {
     fn tarifa(&self) -> u32 {
@@ -36,6 +37,17 @@ libro = "10.2"
 explicacion = """
 El `cobrar` que [[metodo-por-defecto|viene hecho]] solo conoce lo que promete la insignia: su `self.tarifa()` es la de `Oficio`. La de `impl Afilador` se
 llama igual, pero es otra, y no está en el [[impl-for|examen]]. Escrita dentro de `impl Oficio for Afilador`, ocupa el sitio de la que venía hecha, y salen 3 y 6.
+"""
+explicacion_facil = """
+Hay 2 métodos `tarifa`. Se llaman igual, pero son distintos:
+
+- El del trait `Oficio` da 5.
+- El de `impl Afilador` da 3.
+
+`cobrar` [[metodo-por-defecto|viene hecho]] en el trait, y solo conoce el del trait.
+
+Se arregla escribiendo `tarifa` dentro de [[impl-for|`impl Oficio for Afilador`]].
+Ahí ocupa el sitio del que venía hecho. Salen 3 y 6.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos métodos `tarifa`. ¿Cuál de los dos conoce la insignia?" },

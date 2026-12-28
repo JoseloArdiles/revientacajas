@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.6", "C07.1"]
 estado = "borrador"
 enunciado = "Hay cuatro montones en la mesa, y a `sumar` se le enseñan unos pocos. ¿Qué imprime este programa?"
+enunciado_facil = "Hay 4 montones en la mesa. `sumar` solo recibe unos pocos. ¿Qué imprime este programa?"
 codigo = '''
 fn sumar(montones: &[u32]) -> u32 {
     let mut total = 0;
@@ -25,6 +26,15 @@ explicacion = """
 `&botines[1..3]` es un [[recorte]] de la lista: enmarca las posiciones 1 y 2, donde están el 20 y el 30. `sumar` recibe un
 `&[u32]` y solo ve esos dos números. No sabe que antes hay un 10 y después, un 40. Con el array `[10, 20, 30, 40]` sería igual: un
 recorte vale para los dos, y por eso una función que lee números suele pedir `&[u32]`.
+"""
+explicacion_facil = """
+`&botines[1..3]` es un [[recorte]] de la lista: un pase a las posiciones 1 y 2.
+Ahí están el 20 y el 30, que suman 50.
+`sumar` solo ve esos 2 números. El 10 y el 40 quedan fuera.
+
+El tipo del recorte es `&[u32]`.
+Sirve para un trozo de una lista y para un trozo de un array.
+Por eso, una función que lee números suele pedir `&[u32]`.
 """
 guion = "G07-un-tramo-de-la-fila"
 pistas = [

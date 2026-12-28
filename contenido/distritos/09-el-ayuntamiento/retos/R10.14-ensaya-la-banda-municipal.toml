@@ -30,6 +30,13 @@ Un departamento puede tener otros dentro, y así sale el [[arbol-de-modulos|árb
 dentro: `musica::trompetas::ensayar`. Hay dos funciones `ensayar`, cada una en su sitio, y llamar a la de dentro no ejecuta la de
 fuera.
 """
+explicacion_facil = """
+Un módulo puede llevar otros dentro. Así sale el [[arbol-de-modulos|árbol de módulos]].
+El camino los nombra de fuera a dentro: `musica::trompetas::ensayar`.
+
+Hay 2 funciones `ensayar`, cada una en su módulo.
+Cuando llamas a la de dentro, la de fuera no se ejecuta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide lo que se ejecuta primero: el orden de los `mod` o las líneas de `main`?" },
     { herramienta = "rayos_x", texto = "Sigue cada camino de izquierda a derecha, hasta su función.", lineas = [14, 15] },

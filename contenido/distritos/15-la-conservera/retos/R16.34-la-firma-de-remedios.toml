@@ -20,6 +20,15 @@ explicacion = """
 `move` se lleva las dos cosas, pero ninguna tiene llave. `turno` es un número, y `nombre`, un `&str`: un pase a un texto que está escrito en el programa. Las dos son
 [[copy|`Copy`]], así que en el bolsillo van copias, y fuera se siguen usando. Con `String::from("Remedios")` no compilaría.
 """
+explicacion_facil = """
+`move` se lleva `turno` y `nombre`. Pero las 2 son [[copy|`Copy`]], y se lleva copias:
+
+- `turno` es un número.
+- `nombre` es un `&str`: un pase a un texto que va dentro del programa.
+
+Por eso fuera se pueden seguir usando.
+Con `String::from("Remedios")` no compilaría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`move` se lleva lo que usa. ¿Y si de eso puede haber dos?" },
     { herramienta = "rayos_x", texto = "¿De qué tipo es `nombre`: `String` o `&str`?", lineas = [2, 4, 6] },

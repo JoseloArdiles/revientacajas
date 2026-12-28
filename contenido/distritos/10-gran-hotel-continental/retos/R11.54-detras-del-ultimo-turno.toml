@@ -7,6 +7,7 @@ conceptos = ["C11.2", "C07.6"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Tres personas tienen turno en la peluquería del hotel, y alguien mira más allá. ¿Compila este programa?"
+enunciado_facil = "Hay 3 personas con turno en la peluquería del hotel. Alguien mira más allá del último. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let turnos = vec!["Vela", "Ríos", "Salas"];
@@ -19,6 +20,16 @@ explicacion = """
 El hueco 3 no existe, y [[get|`get(3)`]] lo dice con un `None`. Con `turnos[3]` habría un pánico. En cambio, un [[recorte]] sí puede empezar justo donde
 acaba el estante: `[3..]` toma lo que hay del 3 en adelante, que es nada, y da un tramo vacío. Es el último sitio que vale: `[4..]` ya
 entra en pánico.
+"""
+explicacion_facil = """
+Los huecos son el 0, el 1 y el 2. El hueco 3 no existe.
+
+- [[get|`get(3)`]] lo dice con un `None`.
+- `turnos[3]` sería un pánico: el programa se pararía.
+- `[3..]` es un [[recorte]]: un tramo de la lista. Toma lo que hay desde el 3, que es nada. Sale vacío, `[]`.
+
+Un recorte puede empezar justo donde acaba la lista.
+Más allá, no: `[4..]` ya entra en pánico.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "No es lo mismo pedir lo que hay en un hueco que pedir todo lo que hay desde ahí. ¿Qué se pide en cada línea?" },

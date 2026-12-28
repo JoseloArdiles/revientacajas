@@ -8,10 +8,20 @@ conceptos = ["C16.5", "C15.6", "C16.8"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "La segunda pieza, `src/comparador.rs`. `evaluar` da una pista por cifra del intento, en su orden. Ninguna fila repite cifras, y las dos miden lo mismo. Debajo hay una prueba: escribe otras tres tuyas, para tener cuatro:"
+enunciado_facil = "La segunda pieza va en `src/comparador.rs`. `evaluar` da una pista por cifra del intento, en su orden. Ninguna fila repite cifras, y las 2 miden lo mismo. Debajo hay una prueba. Escribe otras 3 tuyas, para tener 4:"
 libro = "13.2"
 explicacion = """
 La cifra y la que tendría que ser viajan juntas con `zip`, y cada pareja pasa por dos preguntas: primero si son la misma, y después si la cifra está en alguna parte. Tus pruebas valen tanto como la función: cuando cambies algo
 en la sexta pieza, serán ellas las que digan si has roto las pistas.
+"""
+explicacion_facil = """
+`zip` junta cada cifra con la que tendría que ser. Cada pareja pasa por 2 preguntas:
+
+1. ¿Son la misma cifra?
+2. Si no, ¿está la cifra en alguna parte del secreto?
+
+Tus pruebas valen tanto como la función.
+Si cambias algo en la sexta pieza, ellas te dirán si has roto las pistas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos preguntas se le hacen a cada cifra? ¿Y cuál va primero?" },

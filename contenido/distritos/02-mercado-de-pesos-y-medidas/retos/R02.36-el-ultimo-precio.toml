@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.8"]
 estado = "borrador"
 enunciado = "Hay tres precios, y este programa pide una posición que no existe. Cámbiala para que imprima `El último vale 7`:"
+enunciado_facil = "Hay 3 precios. El programa pide una posición que no existe. Cambia la posición para que imprima `El último vale 7`:"
 codigo = '''
 fn main() {
     let precios = [30, 12, 7];
@@ -17,6 +18,16 @@ explicacion = """
 Se cuenta desde el 0: los tres precios están en las posiciones 0, 1 y 2. La 3 no existe, y el Escribano lo ve sin ejecutar
 nada: norma `unconditional_panic`. La última posición es siempre la longitud menos uno, y con `precios.len() - 1` no hace
 falta ni contar.
+"""
+explicacion_facil = """
+Las posiciones se cuentan desde el 0.
+Los 3 precios están en las posiciones 0, 1 y 2.
+La posición 3 no existe.
+El Escribano (el compilador) lo ve sin ejecutar nada.
+Es la norma `unconditional_panic`.
+
+La última posición es siempre la longitud menos 1.
+También puedes escribir `precios.len() - 1`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por qué número se empieza a contar en un array?" },

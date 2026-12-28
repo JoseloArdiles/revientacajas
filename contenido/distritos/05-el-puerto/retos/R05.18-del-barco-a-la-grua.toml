@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.4", "C05.3"]
 estado = "borrador"
 enunciado = "La carga pasa del barco a la grúa, y hay que anunciar los dos sitios. El Escribano no deja pasar la línea 4. ¿Qué cambio hace que imprima `Barco: canela` y `Grúa: canela`?"
+enunciado_facil = "La carga pasa del barco a la grúa. El programa tiene que imprimir `Barco: canela` y `Grúa: canela`, pero no compila por la línea 4. ¿Qué cambio lo arregla?"
 codigo = '''
 fn main() {
     let barco = String::from("canela");
@@ -19,6 +20,17 @@ explicacion = """
 `barco` entrega su llave en la línea 3, y en la 4 ya no puede abrir: artículo E0382. Aquí basta con cambiar el orden: primero se lee y
 después se entrega ([[mover]]). No hace falta otra taquilla. Encargar una gemela con `barco.clone()` también arreglaría el programa,
 pero en la línea 3, cuando la llave todavía está.
+"""
+explicacion_facil = """
+En la línea 3, `barco` entrega su llave: el permiso para usar el texto.
+En la línea 4, `barco` ya no puede leerlo. Es el artículo E0382.
+
+Basta con cambiar el orden.
+Primero se lee `barco` y después se entrega la llave. Entregarla es [[mover]].
+Así no hace falta otra taquilla.
+
+`barco.clone()` también serviría, pero en la línea 3.
+Ahí `barco` todavía tiene la llave.
 """
 guion = "G05-del-barco-a-la-grua"
 pistas = [

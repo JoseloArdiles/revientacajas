@@ -20,6 +20,14 @@ explicacion = """
 `ojo` nace en la línea 3, y la 4 es la última que lo usa: ahí acaba su cinta. Hasta la `}` llega la de `esfera`, porque es el dueño. La del pase cabe
 dentro, y no hay nada que corregir. Nadie ha elegido esas medidas: una cinta, o [[lifetime|*lifetime*]], solo cuenta lo que ya pone en el código.
 """
+explicacion_facil = """
+`ojo` nace en la línea 3. Se usa por última vez en la 4, y ahí acaba su cinta.
+La cinta de `esfera` llega hasta la `}`, porque es el dueño.
+La del pase cabe dentro. No hay nada que corregir.
+
+Una cinta, o [[lifetime|lifetime]], dice de qué línea a qué línea vale algo.
+Nadie elige esas líneas: salen de lo que ya pone en el código.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cierra la cinta de un pase: una llave `}`, o que ya nadie lo use?" },
     { herramienta = "rayos_x", texto = "Aquí hay un dueño y un pase. Busca en qué líneas se lee cada uno.", lineas = [2, 3, 4, 5] },

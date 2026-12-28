@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.4", "C14.2"]
 estado = "borrador"
 enunciado = "Alguien sube la escalera y llama tres veces a una puerta. ¿Compila este programa?"
+enunciado_facil = "Alguien sube la escalera y llama 3 veces a una puerta. ¿Compila este programa?"
 codigo = '''
 struct Puerta {
     numero: u32,
@@ -32,6 +33,15 @@ libro = "10.3"
 explicacion = """
 `llamar` es un método, y el tercer [[elision|sello]] ata lo que sale a `self`, que aquí es `puerta`. `veces` se va en la línea 18, pero `cual` no va atado a él: solo
 necesita que siga ahí `puerta`. Todo eso está en la firma. En una función suelta, con los mismos dos pases, faltaría escribir el hilo.
+"""
+explicacion_facil = """
+`llamar` es un método. El tercer [[elision|sello]] ata la salida a `self`, que aquí es `puerta`.
+Un sello es una regla del Escribano (el compilador).
+
+`veces` desaparece en la línea 18, pero `cual` no va atado a él.
+Solo necesita que siga ahí `puerta`.
+
+En una función suelta, con los mismos 2 pases, tendrías que escribir el hilo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿A quién va atado `cual`? En los métodos, eso lo decide un sello." },

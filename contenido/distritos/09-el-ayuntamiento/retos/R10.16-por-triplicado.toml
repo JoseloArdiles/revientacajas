@@ -29,6 +29,17 @@ Un nombre a secas se busca en el departamento en el que estás, y en `instancias
 camino. Con [[crate-ruta|`crate::`]] se empieza en la entrada y se nombran todas las puertas. Con [[super|`super::copias()`]], más corto, se sube
 al padre. Y `copias` no necesita `pub`, porque se la llama desde dentro.
 """
+explicacion_facil = """
+Un nombre a secas se busca en el módulo en el que estás.
+En `instancias` no hay ninguna función `copias`. Es el artículo E0425.
+
+Tienes que decir el camino. Hay 2 maneras:
+
+- Con [[crate-ruta|`crate::`]] empiezas en la entrada y nombras todos los módulos.
+- Con [[super|`super::copias()`]] subes al módulo padre. Es más corto.
+
+`copias` no necesita `pub`, porque la llamas desde dentro de `alcaldia`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde empieza cada camino: en la entrada del edificio o en `instancias`?" },
     { herramienta = "rayos_x", texto = "`copias` está en un departamento, y se la llama desde otro que está dentro de él.", lineas = [1, 2, 6, 8] },

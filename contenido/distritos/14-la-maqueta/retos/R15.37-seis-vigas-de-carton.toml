@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.4", "C12.1"]
 estado = "borrador"
 enunciado = "La maqueta aguanta cinco vigas. Con seis se hunde, y eso es lo que se ensaya. ¿Qué va en `expected` para que la prueba salga verde?"
+enunciado_facil = "La maqueta aguanta 5 vigas. Con 6 se hunde, y eso es lo que se prueba. ¿Qué va en `expected` para que la prueba salga verde?"
 codigo = '''
 fn poner(vigas: u32) {
     if vigas > 5 {
@@ -23,6 +24,14 @@ libro = "11.1"
 explicacion = """
 `expected` se busca **dentro** del mensaje del pánico, letra por letra. `sobran vigas` está al final, y con eso basta: no hace falta copiar el mensaje
 entero. Si no lo encuentra, la prueba sale roja aunque haya llegado la inspectora, porque podría venir por otra cosa.
+"""
+explicacion_facil = """
+`expected` se busca **dentro** del mensaje del pánico, letra por letra.
+`sobran vigas` está al final del mensaje, y con eso basta.
+No hace falta copiarlo entero.
+
+Si no lo encuentra, la prueba sale roja aunque haya un pánico.
+Ese pánico podría venir de otra cosa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo sabe la prueba que el pánico es el que esperaba, y no otro?" },

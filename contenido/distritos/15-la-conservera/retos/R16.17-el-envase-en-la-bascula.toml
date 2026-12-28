@@ -20,6 +20,15 @@ explicacion = """
 Una `fn` se puede escribir dentro de otra, pero no ve sus variables: solo tiene lo que le dan. Artículo E0434. Para usar `envase` hace falta un bolsillo, y eso lo
 tiene la [[closure|*closure*]]: `let neto = |bruto: i32| bruto - envase;`. La otra manera es darle también el envase, como segundo parámetro.
 """
+explicacion_facil = """
+Puedes escribir una `fn` dentro de otra, pero no ve sus variables: artículo E0434.
+Solo tiene lo que le das.
+
+Hay 2 arreglos:
+
+- Usar una [[closure|closure]], que sí las ve: `let neto = |bruto: i32| bruto - envase;`.
+- Darle también el envase, como segundo parámetro.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`neto` recibe un solo número. ¿Cuántos usa?" },
     { herramienta = "rayos_x", texto = "`envase` es de `main`. ¿Qué es `neto`: una navaja o una `fn`?", lineas = [2, 3, 4] },

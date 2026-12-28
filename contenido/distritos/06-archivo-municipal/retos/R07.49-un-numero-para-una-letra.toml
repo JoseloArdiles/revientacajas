@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.5", "C07.4"]
 estado = "borrador"
 enunciado = "El Palanca ha copiado la función con prisas. En la línea 2 se ha dejado algo, y la 5 pide una sola posición. ¿Qué tiene que haber en `bytes` para que la búsqueda funcione?"
+enunciado_facil = "El Palanca ha copiado la función con prisas. En la línea 2 falta algo, y la 5 pide una sola posición. ¿Qué tiene que haber en `bytes` para que la búsqueda funcione?"
 codigo = '''
 fn ultima_palabra(texto: &str) -> &str {
     let bytes = @@abre:texto@@;
@@ -31,6 +32,16 @@ explicacion = """
 `bytes` se llama así, pero era un texto, y un texto no se abre con un solo número: una letra puede ocupar varios bytes, artículo
 E0277. `as_bytes` enseña lo mismo de otra manera: como una fila de bytes, y en una fila sí se puede pedir una posición. No copia nada:
 es otro pase de visita a las mismas letras.
+"""
+explicacion_facil = """
+`bytes` guarda un texto, aunque su nombre diga otra cosa.
+A un texto no se le puede pedir una sola posición. Una letra puede ocupar varios bytes. Es el artículo E0277.
+
+`as_bytes` enseña lo mismo como una fila de bytes.
+A una fila sí se le puede pedir una posición.
+
+Las letras no se copian.
+`as_bytes` da otro pase para mirar las mismas letras.
 """
 guion = "G07-un-numero-para-una-letra"
 pistas = [

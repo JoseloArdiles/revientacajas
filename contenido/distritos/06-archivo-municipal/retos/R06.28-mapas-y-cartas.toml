@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C06.5", "C06.2"]
 estado = "borrador"
 enunciado = "En el mostrador hay 4 mapas y 9 cartas, y entran más papeles. El ujier lleva las dos cuentas con una sola variable, `pase`. ¿Cuánto vale cada cuenta después de cada línea?"
+enunciado_facil = "En el mostrador hay 4 mapas y 9 cartas, y entran más papeles. El ujier lleva las 2 cuentas con una sola variable, `pase`. ¿Cuánto vale cada cuenta después de cada línea?"
 codigo = '''
 fn main() {
     let mut mapas = 4;
@@ -22,6 +23,15 @@ explicacion = """
 `pase` es la flecha y `*pase`, el número que hay al final. La línea 5 lleva `*`: suma en `mapas`. La 6 no lo lleva: cambia adónde
 apunta la flecha y no toca ningún número. Desde ahí, `*pase` es `cartas`, y por eso la 7 suma en `cartas`, aunque se escriba igual
 que la 5. Para poder guardar otra flecha en `pase` hace falta el `mut` de `let mut pase`.
+"""
+explicacion_facil = """
+`pase` es la flecha. `*pase` es el número que hay al final.
+
+- La línea 5 lleva `*`: suma 1 en `mapas`.
+- La línea 6 no lleva `*`: cambia la flecha, que ahora lleva a `cartas`. Los números siguen igual.
+- La línea 7 se escribe como la 5, pero suma 1 en `cartas`.
+
+`pase` puede guardar otra flecha porque lleva `mut`: `let mut pase`.
 """
 guion = "G06-mapas-y-cartas"
 pistas = [

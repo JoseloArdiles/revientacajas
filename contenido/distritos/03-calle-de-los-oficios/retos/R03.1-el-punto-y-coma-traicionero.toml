@@ -21,6 +21,16 @@ La última línea de una función es lo que [[devolver|devuelve]], pero solo si 
 se tira, y en el mostrador queda la caja vacía, `()`. La [[firma]] promete un `u32`: artículo E0308. La propia ficha señala
 el `;` que hay que quitar.
 """
+explicacion_facil = """
+Una función [[devolver|devuelve]] el valor de su última línea, si no lleva `;`.
+
+Con el `;`, `botin * 2` se calcula y el resultado se tira.
+La función entrega `()`: es como una caja vacía.
+Pero la [[firma]] promete un `u32`.
+Es el artículo E0308.
+
+La ficha señala el `;` que hay que quitar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué anuncia la firma que sale por el mostrador? ¿Qué sale de verdad?" },
     { herramienta = "rayos_x", texto = "La línea 2 es la última de la función. Mírala hasta el final.", lineas = [1, 2] },

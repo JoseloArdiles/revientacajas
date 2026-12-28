@@ -25,6 +25,16 @@ explicacion = """
 byte: el corte cae delante de la `s`, y la `ñ` sale entera. `Bebé` mide 5, y el corte cae en el 4, dentro de la `é`, que ocupa la 3 y la
 4. El programa entra en [[panico|pánico]], y a `Fin` no se llega.
 """
+explicacion_facil = """
+`len()` cuenta bytes.
+Con `len() - 1` se quita el último byte, y no la última letra.
+
+- `Peñas` mide 6 bytes. La `s` ocupa 1, y el corte cae justo delante. Sale `Peña`.
+- `Bebé` mide 5 bytes. La `é` ocupa 2, y el corte cae en medio de la letra.
+
+Ahí el programa entra en [[panico|pánico]]: se para con un error.
+`Fin` no se imprime.
+"""
 guion = "G07-el-teletipo-se-come-una-letra"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cuenta `len()`: letras o bytes? Entonces, ¿qué se quita al restarle 1?" },

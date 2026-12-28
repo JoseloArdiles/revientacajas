@@ -18,6 +18,15 @@ explicacion = """
 `any` recorre la cinta transportadora y da un `bool`: `true` si alguna lo cumple. La primera no pasa de 100, y la segunda sí: con eso ya lo sabe, y a la tercera ni la
 mira. Para exigirlo a todas está `all`, que aquí daría `false`.
 """
+explicacion_facil = """
+`any` pregunta si **alguna** lo cumple. Da un `bool`, `true` o `false`:
+
+- 96 no pasa de 100.
+- 104 sí pasa. Con eso ya sale `true`.
+- 99 ni se mira.
+
+Para preguntar si lo cumplen todas está `all`. Aquí daría `false`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se guarda en `sirena`: un número o un sí o no?" },
     { herramienta = "rayos_x", texto = "Haz la pregunta de la navaja a cada caldera: 96, 104 y 99.", lineas = [2, 3] },

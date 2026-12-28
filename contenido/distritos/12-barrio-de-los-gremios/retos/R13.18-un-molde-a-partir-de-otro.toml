@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.7", "C05.6"]
 estado = "borrador"
 enunciado = "El aprendiz saca un molde nuevo a partir del viejo, lo ensancha y enseña los dos. ¿Compila este programa?"
+enunciado_facil = "El aprendiz hace un molde nuevo a partir del viejo. Después lo ensancha y enseña los 2. ¿Compila este programa?"
 codigo = '''
 #[derive(Clone)]
 struct Molde {
@@ -23,6 +24,14 @@ libro = "10.2"
 explicacion = """
 `let mut nuevo = viejo;` entrega el valor, y `viejo` ya no sirve: artículo E0382. `Clone` trae `.clone()`, pero hay que llamarlo. Para que el `let` dé
 una fotocopia hace falta otra insignia, [[copy|`Copy`]]: con `#[derive(Clone, Copy)]` sale `8 y 9`. Que dentro solo haya un número no cuenta.
+"""
+explicacion_facil = """
+`let mut nuevo = viejo;` entrega el valor. Después, `viejo` ya no sirve: artículo E0382.
+`Clone` te da el método `.clone()`, pero hay que llamarlo.
+
+El `let` solo hace una copia si el tipo tiene [[copy|`Copy`]].
+Con `#[derive(Clone, Copy)]` sale `8 y 9`.
+El `struct` solo guarda un número, pero eso no cuenta. `Copy` se pide.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué trae la insignia que lleva `Molde`? ¿Se usa en algún sitio?" },

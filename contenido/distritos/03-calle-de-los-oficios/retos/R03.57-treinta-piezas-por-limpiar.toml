@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.5", "C03.6"]
 estado = "borrador"
 enunciado = "La última línea de las tres funciones acaba en `;`. ¿Cuál de ellas rechaza el Escribano?"
+enunciado_facil = "La última línea de las 3 funciones acaba en `;`. ¿Cuál de ellas rechaza el Escribano (el compilador)?"
 codigo = '''
 fn limpiar(piezas: u32) -> u32 {
     return piezas * 5;
@@ -24,6 +25,14 @@ explicacion = """
 En `limpiar`, el `;` llega tarde: `return` ya ha entregado el número. `main` no promete nada, y le basta con la caja vacía,
 `()`. `escaparate` sí promete un `u32`: recibe un 150 de `limpiar`, y el `;` lo tira en el último momento. Es el artículo
 E0308. Sin ese `;`, el programa imprime `Limpieza: 150`.
+"""
+explicacion_facil = """
+- `limpiar` está bien. `return` ya ha entregado el número antes del `;`.
+- `main` está bien. No promete ningún valor.
+- `escaparate` está mal. Promete un `u32`, y su `;` tira el 150 que recibe de `limpiar`.
+
+Es el artículo E0308.
+Sin ese `;`, el programa imprime `Limpieza: 150`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `;` al final no siempre molesta. ¿Qué promete cada firma, y qué línea lo entrega?" },

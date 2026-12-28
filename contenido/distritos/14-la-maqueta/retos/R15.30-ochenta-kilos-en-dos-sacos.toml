@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.7"]
 estado = "borrador"
 enunciado = "La biblioteca se llama `banco`, y `pesar` está en su `src/lib.rs`. Esta prueba se hace desde la calle, en `tests/`. ¿Qué falta en la primera línea?"
+enunciado_facil = "La biblioteca se llama `banco`, y `pesar` está en su `src/lib.rs`. Esta prueba se hace desde fuera, en `tests/`. ¿Qué falta en la primera línea?"
 codigo = '''
 use @@camino@@;
 
@@ -20,6 +21,15 @@ etiquetas = ["prueba-propia"]
 explicacion = """
 Cada `.rs` de `tests/` es otro programa, y usa tu biblioteca como la usaría cualquiera: por su nombre. Ese nombre es el del paquete, `banco`, y no el del `.rs` en el que está escrita.
 Y solo se puede traer lo que lleva [[pub|`pub`]], como `pesar`.
+"""
+explicacion_facil = """
+Cada `.rs` de `tests/` es otro programa.
+Usa tu biblioteca por su nombre, como la usaría cualquiera.
+
+Ese nombre es el del paquete, `banco`.
+No es el del `.rs` en el que está escrita.
+
+Solo se puede traer lo que lleva [[pub|`pub`]], como `pesar`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Desde otro programa, ¿por qué nombre se conoce una biblioteca?" },

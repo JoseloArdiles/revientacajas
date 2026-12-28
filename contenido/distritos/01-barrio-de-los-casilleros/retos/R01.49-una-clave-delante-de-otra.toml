@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.9", "C01.7", "C01.6"]
 estado = "borrador"
 enunciado = "Una etiqueta, dos casilleros y dos carteles. ¿Compila este programa?"
+enunciado_facil = "Hay 2 variables con el mismo nombre y 2 carteles. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let clave = 4;
@@ -21,6 +22,18 @@ explicacion = """
 No compila: la línea 5 lee un casillero vacío, artículo E0381. La 4 ha puesto otro `clave` delante del primero, y desde ahí
 ese nombre es el suyo, **aunque no tenga nada dentro**. Rust no mira detrás a ver si el otro tiene un valor, ni pone un 0
 en su lugar. La línea 7, en cambio, está bien: el de dentro ya no existe y el de fuera guarda su 4.
+"""
+explicacion_facil = """
+El programa no compila.
+La línea 5 lee una variable vacía.
+Es el artículo E0381.
+
+La línea 4 crea otra variable `clave`, sin ningún valor.
+Desde ahí, el nombre `clave` es el de la nueva, **aunque esté vacía**.
+Rust no busca el valor de la primera, ni pone un 0.
+
+La línea 7 está bien.
+Ahí la variable de dentro ya no existe, y la de fuera vale 4.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando dos casilleros llevan la misma etiqueta, ¿cuál se lee? ¿Qué hay dentro de ese?" },

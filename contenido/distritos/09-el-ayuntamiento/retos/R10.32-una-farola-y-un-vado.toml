@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.7", "C10.5"]
 estado = "borrador"
 enunciado = "Farolas y Vados son dos departamentos, cada uno con su `.rs`. ¿Qué imprime este programa?"
+enunciado_facil = "Farolas y Vados son 2 módulos. Cada uno tiene su `.rs`. ¿Qué imprime este programa?"
 codigo = '''
 mod farolas;
 mod vados;
@@ -21,6 +22,13 @@ explicacion = """
 `farolas` es un módulo de la entrada, igual que si lo de `src/farolas.rs` estuviera entre llaves en `src/main.rs`. Por eso `super::BASE` es la
 de `src/main.rs`: 10 por 3 son 30. En `src/vados.rs`, `crate::farolas::precio()` llega por la entrada a esos 30, y `BASE`, a secas, es la de allí,
 50. Suman 80.
+"""
+explicacion_facil = """
+Los 2 módulos están en la entrada del programa, aunque su código vaya en otro `.rs`.
+
+- En `src/farolas.rs`, `super::BASE` es la de `src/main.rs`: 10. Por 3 son 30.
+- En `src/vados.rs`, `crate::farolas::precio()` entrega esos 30.
+- También en `src/vados.rs`, `BASE` a secas es la de ese módulo: 50. Con los 30, suman 80.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién es el padre de un módulo que está en su propio `.rs`? Lo es quien lo da de alta." },

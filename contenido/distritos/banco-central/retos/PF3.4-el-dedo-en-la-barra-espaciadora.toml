@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C07.2", "C12.8"]
 estado = "borrador"
 enunciado = "En la copia del Palanca, ` 409`, con un espacio delante, se rechaza: `ERROR sobra ' '`. Los espacios de los lados no deberían contar. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "La copia del Palanca rechaza ` 409`, con un espacio delante: `ERROR sobra ' '`. Los espacios de los lados no deberían contar. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 use std::fmt;
 
@@ -64,6 +65,15 @@ libro = "9.2"
 explicacion = """
 `trim` da el mismo texto sin los espacios de los lados, y tampoco el salto de línea que deja la tecla Intro. No cambia el original: entrega un recorte. Va antes que `chars`, porque es de
 los textos: una vez que las letras van por la cinta, ya no hay lados que recortar. Los espacios de en medio siguen siendo un error.
+"""
+explicacion_facil = """
+`trim` da el mismo texto sin los espacios de los lados.
+También quita el salto de línea que deja la tecla Intro.
+No cambia el original: entrega un recorte.
+
+Va antes que `chars`, porque es de los textos.
+Después de `chars` ya no hay texto. Solo van letras por la cinta, de una en una.
+Los espacios de en medio siguen siendo un error.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hay que arreglar cada carácter, o el texto antes de empezar?" },

@@ -26,6 +26,16 @@ El `for` da cuatro vueltas, una por apartado, también con los vacíos. En cada 
 llaves y suma lo de dentro, y con un `None` se las salta. Pero la línea 9 está fuera de ellas, así que se hace siempre: 6 cartas y 4
 apartados.
 """
+explicacion_facil = """
+El `for` da 4 vueltas, una por apartado. También pasa por los vacíos.
+En cada vuelta, [[if-let|`if let`]] mira si hay algo:
+
+- Con un `Some`, entra en las llaves y suma lo de dentro.
+- Con un `None`, se salta las llaves.
+
+La línea 9 está fuera de esas llaves. Por eso se hace siempre.
+Al final hay 2 más 4 cartas, que son 6. Y los apartados mirados son 4.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se hace solo cuando hay cartas? ¿Y qué se hace en todas las vueltas?" },
     { herramienta = "rayos_x", texto = "Mira dónde se cierran las llaves del `if let`. ¿Cuál de estas dos sumas queda fuera?", lineas = [7, 9] },

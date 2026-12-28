@@ -32,6 +32,16 @@ explicacion = """
 `total` empieza en 1, y cuenta un crujido que no existe: por eso `left` es 1. Pero si se arregla, la otra prueba se pone roja: en `[7, 2, 9]` crujen dos tablas, y pide 3. Alguien
 copió lo que daba la función sin contarlas. Una prueba verde también puede estar equivocada, si se equivoca igual que el código.
 """
+explicacion_facil = """
+`total` empieza en 1, y cuenta un crujido que no existe. Por eso `left` es 1.
+
+Si arreglas la función, la otra prueba sale roja.
+En `[7, 2, 9]` crujen 2 tablas, y la prueba pide 3.
+Alguien copió lo que daba la función, sin contar las tablas.
+
+Una prueba verde también puede estar mal.
+Ocurre cuando se equivoca igual que el código.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuenta tú las que crujen en cada lista, sin mirar la función. ¿Coincide con lo que pide cada prueba?" },
     { herramienta = "rayos_x", texto = "¿Cuánto vale `total` antes de pisar la primera tabla? ¿Y cuántos números de la línea 13 pasan de 5?", lineas = [2, 13] },

@@ -22,6 +22,13 @@ explicacion = """
 El programa empieza por `main`, aunque `abrir` esté escrita antes. En la línea 7 se la [[llamar|llama]]: `main` espera,
 la [[funcion|función]] hace su trabajo y, cuando termina, `main` sigue por la línea 8.
 """
+explicacion_facil = """
+El programa empieza por `main`, aunque `abrir` esté escrita antes.
+
+1. `main` imprime «Toc, toc».
+2. La línea 7 [[llamar|llama]] a la [[funcion|función]] `abrir`. Mientras `abrir` trabaja, `main` espera.
+3. Cuando `abrir` termina, `main` sigue por la línea 8.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por qué función empieza siempre un programa?" },
     { herramienta = "rayos_x", texto = "Empieza en la línea 6. En la 7, salta a `abrir`, haz lo suyo y vuelve al mismo sitio.", lineas = [6, 7, 8] },

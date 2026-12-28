@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.7", "C01.3"]
 estado = "borrador"
 enunciado = "Una barra de latón se corta dos veces. Dentro de la función también hay una variable `barra`. ¿Cuándo cambia la de `main`?"
+enunciado_facil = "Una barra de latón se corta 2 veces. Dentro de la función también hay una variable `barra`. ¿Cuándo cambia la de `main`?"
 codigo = '''
 fn cortar(mut barra: u32) -> u32 {
     barra -= 30;
@@ -23,6 +24,14 @@ libro = "3.3"
 explicacion = """
 La línea 2 cambia el parámetro, que es una copia y desaparece al volver. La 8 guarda un 70 en `resto`, y `barra` sigue en 100.
 La única que pone otro valor en la `barra` de `main` es la 9: recibe 70, le quita 30 y guarda un 40.
+"""
+explicacion_facil = """
+- La línea 2 cambia el parámetro. Es una copia, y desaparece al volver.
+- La línea 8 guarda un 70 en `resto`. La `barra` de `main` sigue en 100.
+- La línea 9 sí pone otro valor en la `barra` de `main`.
+
+En la línea 9, la función recibe 70, quita 30 y devuelve 40.
+Ese 40 se guarda en `barra`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una variable cambia cuando se le asigna algo con `=`. ¿A cuál se le asigna en cada línea?" },

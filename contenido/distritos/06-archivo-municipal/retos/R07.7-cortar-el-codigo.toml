@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C07.1"]
 estado = "borrador"
 enunciado = "Un código de cuatro cifras, recortado de tres maneras. ¿Qué imprime este programa?"
+enunciado_facil = "Un código de 4 cifras se recorta de 3 maneras. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let codigo = "4092";
@@ -19,6 +20,14 @@ explicacion = """
 Sin número delante, se empieza por el principio: `[..2]` es `[0..2]`. Sin número detrás, se llega hasta el final. Y `[..]` lo
 toma todo. El 2 es la frontera: `[..2]` se para justo antes, y `[2..]` empieza ahí. Por eso los dos trozos encajan sin repetir
 ninguna cifra ni dejarse otra.
+"""
+explicacion_facil = """
+- `[..2]` empieza por el principio. Es lo mismo que `[0..2]`.
+- `[2..]` empieza en la posición 2 y llega hasta el final.
+- `[..]` toma el texto entero.
+
+El 2 es la frontera. `[..2]` se para justo antes, y `[2..]` empieza ahí.
+Por eso los 2 trozos encajan: cada cifra sale una sola vez.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si a un rango le falta un número, ¿dónde empieza o dónde acaba?" },

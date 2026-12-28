@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C10.5"]
 estado = "borrador"
 enunciado = "El ascensor está averiado. Licencias está en la misma planta que Obras, y tiene que salir `De la 0 a la 3`. ¿Qué se pone en el hueco?"
+enunciado_facil = "Licencias está en la misma planta que Obras. Tiene que salir `De la 0 a la 3`. ¿Qué pones en el hueco?"
 codigo = '''
 const PLANTA: u32 = 0;
 
@@ -29,6 +30,15 @@ explicacion = """
 [[super|`super::`]] sube al departamento padre: de `licencias` a `obras`, donde `PLANTA` es 3. [[crate-ruta|`crate::`]] empieza en la entrada del
 edificio, y allí hay otra, que es 0. [[self-ruta|`self::`]] mira en `licencias`, que no tiene ninguna: artículo E0425. Si un nombre no está en
 un departamento, no se sigue buscando en los de fuera.
+"""
+explicacion_facil = """
+Cada comienzo lleva a un sitio:
+
+- [[super|`super::`]] sube al módulo padre: de `licencias` a `obras`. Ahí `PLANTA` es 3.
+- [[crate-ruta|`crate::`]] empieza en la entrada del programa. Ahí `PLANTA` es 0.
+- [[self-ruta|`self::`]] mira en `licencias`, que no tiene `PLANTA`. Es el artículo E0425.
+
+Si un nombre no está en un módulo, Rust no lo busca en los de fuera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`licencias` está dentro de `obras`. ¿Dónde tiene que mirar para encontrar un 3?" },

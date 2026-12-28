@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.7", "C09.6"]
 estado = "borrador"
 enunciado = "El mozo suma lo que pesa el equipaje con una lista en la que no está todo. ¿Qué imprime este programa?"
+enunciado_facil = "El mozo suma lo que pesa el equipaje. Usa una lista de pesos en la que no está todo. ¿Qué imprime este programa?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -26,6 +27,17 @@ libro = "8.3"
 explicacion = """
 [[get|`get`]] contesta con un [[option|`Option`]], y el [[match]] tiene una rampa para cada caso. La maleta está en la lista: `Some`, y suma 12. La
 jaula, no: `None`, y suma 5. La otra maleta vuelve a sumar 12, porque `get` solo mira, y lo que hay en la percha se queda allí.
+"""
+explicacion_facil = """
+[[get|`get`]] da un [[option|`Option`]], un valor que puede estar vacío.
+El [[match]] tiene un brazo para cada caso:
+
+- La maleta está en la lista. Es `Some`, y suma 12.
+- La jaula no está. Es `None`, y suma 5.
+- La otra maleta vuelve a sumar 12.
+
+En total son 29.
+`get` solo mira. El peso de la maleta sigue en la lista, y se puede usar otra vez.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta se pregunta por un bulto. ¿Qué contesta `get` cuando no está en la lista?" },

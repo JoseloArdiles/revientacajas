@@ -20,6 +20,15 @@ explicacion = """
 La flecha `->` anuncia de qué tipo es lo que sale. Lo que sale de verdad es la última [[expresion|expresión]] de la función,
 **sin `;`**: `n * 3`, que con un 14 son 42. `return` existe para salir antes de tiempo, pero al final no hace falta.
 """
+explicacion_facil = """
+La flecha `->` dice de qué tipo es lo que sale: `-> u32`.
+La función entrega su última [[expresion|expresión]], **sin `;`**.
+Aquí es `n * 3`.
+Con 14, son 42.
+
+`return` sirve para salir antes de tiempo.
+En la última línea no hace falta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Primer hueco: ¿cómo anuncia una función lo que entrega? Segundo: va una expresión, ¿con `;` o sin él?" },
     { herramienta = "rayos_x", texto = "La línea 6 imprime lo que le den. Por la ventanilla entra un 14, y por el mostrador tiene que salir un `u32`.", lineas = [1, 6] },

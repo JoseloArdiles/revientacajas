@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.1", "C15.2"]
 estado = "borrador"
 enunciado = "La claraboya se abre con siete giros, y el Palanca ha escrito la función y su ensayo. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "La claraboya se abre con 7 giros. El Palanca ha escrito la función y su prueba. ¿Compila este programa con `cargo test`?"
 codigo = '''
 fn se_abre(giros: u32) -> bool {
     giros == 8
@@ -21,6 +22,15 @@ etiquetas = ["rareza"]
 explicacion = """
 Compila, y el ensayo sale verde con la función mal escrita. `se_abre(7)` da `false`, pero nadie lo mira. Una [[prueba]] solo falla si hay un pánico, y sin
 ninguna [[asercion|aserción]] no hay quien lo provoque. Con `assert!(se_abre(7));` habría salido roja, y el 8 estaría arreglado antes de cenar.
+"""
+explicacion_facil = """
+El programa compila, y la prueba sale verde. Pero la función está mal escrita.
+`se_abre(7)` da `false`, y nadie lo mira.
+
+Una [[prueba]] solo falla si hay un pánico.
+Sin ninguna [[asercion|aserción]], nada lo provoca.
+
+Con `assert!(se_abre(7));` saldría roja, y verías que el 8 está mal.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que pasar dentro de una prueba para que salga roja?" },

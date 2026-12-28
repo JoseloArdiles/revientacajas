@@ -21,6 +21,15 @@ explicacion = """
 `disparar` cambia `alarmas`: en el bolsillo lleva un pase de obra. Una navaja así solo se puede usar si ella también es `mut`: artículo E0596. Con
 `let mut disparar` compila, e imprime 2, porque las dos llamadas cambian la `alarmas` de fuera. Su insignia es [[fn-mut|`FnMut`]].
 """
+explicacion_facil = """
+`disparar` es una closure: una función sin nombre. Cambia `alarmas`, que está fuera.
+Para eso lleva dentro un pase de obra (`&mut`).
+Entonces la closure también tiene que ser `mut`: artículo E0596.
+
+Con `let mut disparar` compila, e imprime 2.
+Las 2 llamadas cambian la `alarmas` de fuera.
+El trait de estas closures es [[fn-mut|`FnMut`]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Esta navaja solo mira lo que tiene alrededor, o cambia algo?" },
     { herramienta = "rayos_x", texto = "Para cambiar algo hace falta permiso. Mira quién lo lleva y quién no.", lineas = [2, 3], paso_guion = 2 },

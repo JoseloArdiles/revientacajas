@@ -13,6 +13,13 @@ explicacion = """
 Un [[match|`match`]] con tres brazos, uno por variante, y [[write|`write!`]] al final. Como el `match` tiene un valor, el signo se guarda primero y se escribe una sola vez. Las otras cuatro insignias salen del
 [[derivar|`derive`]]: hacen falta para copiar una pista, compararla y verla cuando falla una prueba.
 """
+explicacion_facil = """
+Un [[match|`match`]] con 3 brazos, uno por variante, da el signo.
+Se guarda primero. Al final se escribe una sola vez, con [[write|`write!`]].
+
+Los otros 4 traits salen del [[derivar|`derive`]].
+Sirven para copiar una pista, compararla y verla cuando falla una prueba.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay tres variantes y tres signos. ¿Qué parte de Rust va de una cosa a otra sin dejarse ninguna?" },
     { herramienta = "rayos_x", texto = "La prueba que falla dice qué texto esperaba y cuál ha llegado. Un signo de más también es otro texto." },

@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C16.5", "C16.8"]
 estado = "borrador"
 enunciado = "Lo que hace la navaja con cada pareja ya está puesto. Monta la cinta que le trae las parejas y recoge las pistas. Sobran dos líneas:"
+enunciado_facil = "Lo que hace la navaja (la closure) con cada pareja ya está puesto. Monta la cinta que le trae las parejas. Después, recoge las pistas. Sobran 2 líneas:"
 codigo = '''
 mod pista;
 
@@ -42,6 +43,14 @@ libro = "13.2"
 explicacion = """
 La cinta sale del intento, y [[iterador|`zip`]] le engancha la del secreto: cada cifra viaja con la que tendría que ser. La navaja del [[map|`map`]] convierte cada pareja en una pista, y
 [[collect|`collect`]] las guarda en el `Vec<Pista>` que promete la firma. Si las filas no miden lo mismo, `zip` para en la más corta.
+"""
+explicacion_facil = """
+1. La cinta sale del intento.
+2. [[iterador|`zip`]] junta cada cifra con la del secreto en esa posición.
+3. [[map|`map`]] convierte cada pareja en una pista.
+4. [[collect|`collect`]] las guarda en el `Vec<Pista>` que promete la firma.
+
+Si las filas no miden lo mismo, `zip` para en la más corta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De dónde sale la cinta? ¿Y qué tiene que llevar cada elemento cuando llega a la navaja?" },

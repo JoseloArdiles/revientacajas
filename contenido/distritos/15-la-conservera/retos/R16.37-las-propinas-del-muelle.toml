@@ -19,6 +19,14 @@ explicacion = """
 La navaja de [[sort-by|`sort_by`]] recibe dos propinas y dice cuál va delante. `a.cmp(b)` pone delante la menor, y `b.cmp(a)`, la mayor. Cambiar la línea 4 taparía el
 fallo a medias: diría 110, pero la lista seguiría al revés.
 """
+explicacion_facil = """
+La closure de [[sort-by|`sort_by`]] recibe 2 propinas y dice cuál va delante:
+
+- `a.cmp(b)` pone delante la menor.
+- `b.cmp(a)` pone delante la mayor.
+
+Cambiar la línea 4 solo tapa el fallo. Diría 110, pero la lista seguiría al revés.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "El programa ordena bien, pero no en el sentido que se quiere. ¿Quién decide el sentido?" },
     { herramienta = "rayos_x", texto = "¿A quién se le pregunta en el `cmp`, y con quién se compara?", lineas = [3] },

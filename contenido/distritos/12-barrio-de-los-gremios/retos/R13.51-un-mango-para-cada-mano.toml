@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.1"]
 estado = "borrador"
 enunciado = "El tornero hace dos versiones de cada pieza, y `elegir` da una u otra según la mano con la que se trabaje. El programa no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "El tornero hace 2 versiones de cada pieza. `elegir` da una u otra, según la mano con la que se trabaja. El programa no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 fn elegir<T>(zurda: bool, una: T, otra: T) -> T {
     if zurda { una } else { otra }
@@ -23,6 +24,16 @@ libro = "10.1"
 explicacion = """
 `elegir` entrega una `T`, del mismo tipo que lo que recibe: `mango` es un `&str`, y `largo`, un entero. En la tercera llamada se juntan los dos, y ahí `T`
 tendría que ser dos tipos a la vez: artículo E0308. Las otras dos valen, porque cada llamada ajusta el [[generico|molde]] por su cuenta.
+"""
+explicacion_facil = """
+`elegir` es un [[generico|molde]]: vale para varios tipos.
+Pero en cada llamada, `T` es un solo tipo.
+
+- `mango` es un texto, `&str`.
+- `largo` es un entero.
+
+La tercera llamada los junta. `T` tendría que ser 2 tipos a la vez: artículo E0308.
+Las otras 2 llamadas valen. En cada una, las 2 piezas son del mismo tipo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es lo que entrega `elegir`? Depende de lo que le llegue." },

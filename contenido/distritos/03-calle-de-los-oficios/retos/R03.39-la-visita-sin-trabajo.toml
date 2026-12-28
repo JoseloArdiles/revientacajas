@@ -6,11 +6,21 @@ nivel = "N3"
 conceptos = ["C03.6", "C03.3"]
 estado = "borrador"
 enunciado = "La cerrajera cobra 10 por ir y 20 por hora. Si no trabaja ninguna hora, no cobra nada, y ahora mismo `cobro(0)` da 10. Añade a la función lo que falta para que imprima `Cuesta 0` y `Cuesta 50`:"
+enunciado_facil = "La cerrajera cobra 10 por ir y 20 por hora. Si trabaja 0 horas, no cobra nada. Pero ahora mismo `cobro(0)` da 10. Añade a la función lo que falta para que imprima `Cuesta 0` y `Cuesta 50`:"
 libro = "3.3"
 explicacion = """
 El caso distinto se resuelve lo primero: `if horas == 0 { return 0; }`. Si no hay horas, la función entrega un 0 y acaba
 ahí. Si las hay, no se entra en el `if` y se llega a la cuenta de siempre. Sin `return`, el 0 se quedaría dentro del `if` y el
 programa no compilaría.
+"""
+explicacion_facil = """
+El caso especial va primero: `if horas == 0 { return 0; }`.
+
+- Con 0 horas, la función entrega un 0 y acaba ahí.
+- Con más horas, se salta el `if` y hace la cuenta de siempre.
+
+El `return` hace falta.
+Sin él, el 0 se queda dentro del `if`, y el programa no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La cuenta de la última línea sirve para casi todo. ¿Para qué número de horas no?" },

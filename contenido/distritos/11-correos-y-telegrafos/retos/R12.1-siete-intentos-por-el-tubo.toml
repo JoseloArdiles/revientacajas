@@ -19,6 +19,17 @@ explicacion = """
 a ninguna parte: artículo E0277, aunque el 7 sea un número. Se arregla en la firma, `fn main() -> Result<(), ParseIntError>`, con
 `use std::num::ParseIntError;` arriba y `Ok(())` en la última línea.
 """
+explicacion_facil = """
+[[interrogacion|`?`]] no atrapa el error: lo devuelve a quien llamó.
+Este `main` no promete devolver nada. El error no tiene por dónde salir.
+Es el artículo E0277, aunque el 7 sea un número.
+
+Se arregla con 3 cambios:
+
+1. Arriba, `use std::num::ParseIntError;`.
+2. En la firma, `fn main() -> Result<(), ParseIntError>`.
+3. En la última línea, `Ok(())`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `?` cuando lo que llega es un `Err`?" },
     { herramienta = "rayos_x", texto = "Lee la firma. ¿Qué dice de lo que entrega `main`?", lineas = [1, 2], paso_guion = 1 },

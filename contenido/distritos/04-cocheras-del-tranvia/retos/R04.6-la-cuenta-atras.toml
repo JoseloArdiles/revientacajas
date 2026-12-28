@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.6"]
 estado = "borrador"
 enunciado = "Ordena las líneas para que la cuenta vaya del 3 al 1 y después se abra la puerta. Sobran dos:"
+enunciado_facil = "Ordena las líneas para que la cuenta vaya del 3 al 1. Después se abre la puerta. Sobran 2 líneas:"
 codigo = '''
 fn main() {
     for segundos in (1..=3).rev() {
@@ -18,6 +19,13 @@ libro = "3.5"
 explicacion = """
 Un [[rango]] solo cuenta hacia arriba. Para contar hacia atrás se escribe al derecho, `1..=3`, y se le da la vuelta con
 `.rev()`. El `=` hace falta para que entre el 3. Lo que va detrás de la llave del `for` se hace una sola vez, al final.
+"""
+explicacion_facil = """
+Un [[rango]] solo cuenta hacia arriba.
+Para contar hacia atrás se escribe `1..=3` y se le da la vuelta con `.rev()`.
+El `=` hace falta para que entre el 3.
+
+La línea que va detrás de la llave del `for` se hace una sola vez, al final.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Los rangos cuentan hacia arriba. ¿Cómo se le da la vuelta a uno?" },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C07.3", "C07.2"]
 estado = "borrador"
 enunciado = "`gritar` tiene que servir para las dos llamadas, y el Escribano no deja pasar la línea 8. Cambia lo que pide la función:"
+enunciado_facil = "`gritar` tiene que servir para las 2 llamadas. El programa no compila por la línea 8. Cambia lo que pide la función:"
 codigo = '''
 fn gritar(texto: @@tipo:&String@@) {
     println!("¡{texto}!");
@@ -23,6 +24,21 @@ Un [[literal]] es un `&str`, y donde se pide un `&String` no entra: artículo E0
 llamadas. El literal entra tal cual, y el `&String` lo convierte Rust en un [[recorte]] del texto entero. Al revés no lo hace. Por
 eso, una función que solo mira un texto pide `&str`. También compilaría dejar la firma y llamar a
 `gritar(&String::from("manos arriba"))`, pero encarga una taquilla solo para mirarla.
+"""
+explicacion_facil = """
+`"manos arriba"` es un [[literal]], de tipo `&str`.
+Un `&str` no entra donde se pide un `&String`. Es el artículo E0308.
+
+Si la función pide `&str`, sirven las 2 llamadas:
+
+- El literal entra tal cual.
+- Rust convierte el `&String` en un [[recorte]] del texto entero.
+
+Al revés no lo hace.
+Por eso, una función que solo mira un texto pide `&str`.
+
+`gritar(&String::from("manos arriba"))` también compila con la firma de antes.
+Pero encarga una taquilla solo para mirarla.
 """
 guion = "G07-gritar-ordenes"
 pistas = [

@@ -8,10 +8,18 @@ conceptos = ["C12.8", "C12.6", "C13.7"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "La tercera pieza, `src/entrada.rs`. Escribe `leer_combinacion`: sin los espacios de los lados, contesta con el primer fallo de izquierda a derecha, y al final mira la longitud. Y el `Display` de los motivos: con tus palabras, y con sus datos:"
+enunciado_facil = "La tercera pieza va en `src/entrada.rs`. Escribe `leer_combinacion`. Quita los espacios de los lados y contesta con el primer fallo, de izquierda a derecha. Al final mira la longitud. Escribe también el `Display` de los motivos, con tus palabras y con sus datos:"
 libro = "9.2"
 explicacion = """
 La lectura es la del interrogatorio de Correos. Lo nuevo son las frases: el [[display|`Display`]] del motivo hace que cualquiera pueda enseñarlo con `{}`, sin preguntar cuál es. Una frase buena dice qué ha
 pasado y con qué dato: con «sobra una a» se arregla; con «error», no.
+"""
+explicacion_facil = """
+La lectura es la misma del interrogatorio de Correos. Lo nuevo son las frases.
+Con [[display|`Display`]], cualquiera puede enseñar un motivo con `{}`, sin preguntar cuál es.
+
+Una frase buena dice qué ha pasado y con qué dato.
+Con «sobra una a» se arregla. Con «error», no.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué necesita saber quien ha tecleado mal para teclear bien?" },

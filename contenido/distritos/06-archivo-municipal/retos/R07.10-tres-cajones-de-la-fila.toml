@@ -19,6 +19,15 @@ El 5 está en la posición 1 y el 30, en la 3. El [[recorte]] empieza en la 1 y 
 fila de números, cada posición es un número entero, no un byte. El tipo de `tramo` es `&[i32]`: un pase a un trozo de la fila, que
 sigue entera.
 """
+explicacion_facil = """
+El 5 está en la posición 1, y el 30, en la 3.
+El [[recorte]] empieza en la 1 y se para **antes** de la 4: `1..4`.
+
+En una fila de números, cada posición es un número entero, y no un byte.
+
+El tipo de `tramo` es `&[i32]`: un pase a un trozo de la fila.
+La fila sigue entera.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué posición tiene el primer número de una fila? ¿Entra la última que se escribe en el rango?" },
     { herramienta = "rayos_x", texto = "Busca en qué posición está el 5 y en cuál está el 7, que es el primero que ya no entra.", lineas = [2] },

@@ -17,6 +17,14 @@ Un [[crate|*crate*]] es el edificio entero, y el que escribes tú también cuent
 se ejecuta. Una [[biblioteca]] no tendría `main`, y empezaría en `src/lib.rs`. `Cargo.toml` no es otro edificio: es el papel que
 describe el [[paquete]], con su nombre y su versión.
 """
+explicacion_facil = """
+Un [[crate|crate]] es como un edificio entero. El que escribes tú también cuenta.
+Este tiene `main`, la puerta a la calle. Es un [[binario]]: se ejecuta.
+Una [[biblioteca]] no tendría `main`, y empezaría en `src/lib.rs`.
+
+`Cargo.toml` no es otro crate.
+Es el papel que describe el [[paquete]]: su nombre y su versión.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Se puede entrar en este edificio desde la calle, o solo atiende en ventanilla a otros programas?" },
     { herramienta = "rayos_x", texto = "Esta función dice qué clase de edificio es.", lineas = [1] },

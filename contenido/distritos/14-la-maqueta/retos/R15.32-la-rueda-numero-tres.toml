@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C15.4", "C07.6"]
 estado = "borrador"
 enunciado = "Esta clave tiene las ruedas 0, 1 y 2. Se ensaya que con la 3 llegue la inspectora, y la prueba sale verde. ¿Qué ha pasado dentro?"
+enunciado_facil = "Esta clave tiene las ruedas 0, 1 y 2. La prueba espera un pánico con la rueda 3, y sale verde. ¿Qué ha pasado dentro?"
 codigo = '''
 fn cifra(clave: &[u8], rueda: usize) -> u8 {
     if rueda > clave.len() {
@@ -25,6 +26,15 @@ etiquetas = ["rareza"]
 explicacion = """
 3 no es mayor que 3, así que el aviso de la función no llega a darse. Se lee `clave[3]`, que no existe, y ese otro pánico pone la prueba en verde. Con
 [[should-panic|`expected = "no existe"`]] habría salido roja, y se habría visto el fallo: en la línea 2 tiene que ir `>=`. Un verde por casualidad no avisa de nada.
+"""
+explicacion_facil = """
+3 no es mayor que 3. Por eso no se llega al `panic!` de la función.
+Después se lee `clave[3]`, que no existe. Es otro pánico, y pone la prueba en verde.
+
+Con [[should-panic|`expected = "no existe"`]] saldría roja, y se vería el fallo.
+En la línea 2 tiene que ir `>=`.
+
+Un verde por casualidad no avisa de nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Le importa a esta prueba qué pánico llega? ¿Y cuántos sitios hay aquí donde puede haber uno?" },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.5", "C07.1"]
 estado = "borrador"
 enunciado = "La etiqueta lleva la primera letra de la sección y el número de la primera página: `S4`. El Escribano no deja pasar la línea 4. Cambia la zona marcada:"
+enunciado_facil = "La etiqueta es `S4`: la primera letra de la sección y el número de la primera página. El programa no compila por la línea 4. Cambia la zona marcada:"
 codigo = '''
 fn main() {
     let paginas = [4, 12, 9];
@@ -19,6 +20,15 @@ explicacion = """
 `paginas[0]` sí vale: en una fila, cada posición es un elemento entero. En un texto es un byte, y una letra puede ocupar más de uno. Con
 un número suelto no se sabe cuál de las dos cosas se pide: artículo E0277. Con un tramo no hay duda: `&seccion[0..1]` es el primer
 byte, y aquí ese byte es la `S`. En una sección como `Ópera` harían falta dos: `[0..2]`.
+"""
+explicacion_facil = """
+`paginas[0]` está bien. En una fila, cada posición es un elemento entero.
+En un texto, cada posición es un byte, y una letra puede ocupar más de 1.
+`seccion[0]` no dice cuál de las 2 cosas pides. Es el artículo E0277.
+
+Con un tramo no hay duda.
+`&seccion[0..1]` es el primer byte, y aquí ese byte es la `S`.
+En `Ópera` harían falta 2 bytes: `[0..2]`.
 """
 guion = "G07-una-etiqueta-para-el-periodico"
 pistas = [

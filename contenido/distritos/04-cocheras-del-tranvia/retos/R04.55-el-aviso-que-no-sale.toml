@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.1", "C04.2"]
 estado = "borrador"
 enunciado = "El cartel del tranvía tiene tres avisos. Uno de ellos no va a salir nunca, haya los viajeros que haya:"
+enunciado_facil = "El cartel del tranvía tiene 3 avisos. Uno de ellos no sale nunca, con ningún número de viajeros:"
 codigo = '''
 fn main() {
     for viajeros in [10, 40, 70] {
@@ -23,6 +24,15 @@ libro = "3.5"
 explicacion = """
 Se toma la primera [[rama]] que se cumple. Un número menor que 20 también es menor que 50, así que se queda en la primera, y a la segunda
 pregunta solo llegan números de 50 en adelante. La condición más estrecha va antes: primero `viajeros < 20` y después `viajeros < 50`.
+"""
+explicacion_facil = """
+El programa toma la primera [[rama]] que se cumple.
+Un número menor que 20 también es menor que 50.
+Se queda en la primera.
+A la segunda pregunta solo llegan números de 50 o más.
+
+La condición más estrecha va antes.
+Primero va `viajeros < 20` y después `viajeros < 50`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las preguntas se hacen de arriba abajo. ¿Qué números llegan a la segunda?" },

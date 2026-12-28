@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.6", "C05.4", "C02.7"]
 estado = "borrador"
 enunciado = "El fardo sube a bordo, y la grúa pregunta cuánto pesaba. Solo quiere un número, pero el Escribano no deja pasar la línea 5. De estos cuatro arreglos, dos funcionan. ¿Con cuál te quedas?"
+enunciado_facil = "El fardo sube a bordo, y la grúa solo quiere saber cuánto pesaba. El programa no compila por la línea 5. Hay 4 arreglos, y 2 funcionan. ¿Con cuál te quedas?"
 codigo = '''
 fn main() {
     let fardo = (String::from("lana"), 25);
@@ -19,6 +20,17 @@ explicacion = """
 Una tupla con un `String` dentro se entrega entera: al darla, se va también el número, y de `fardo` no queda nada. Pero sus piezas
 pueden salir una a una. Con `fardo.0` solo se va la llave, y el 25 se queda en `fardo.1`. Con `(fardo.0, fardo.1)` nace otra tupla, que
 se lleva la llave y una fotocopia del peso. En los dos casos hay una sola taquilla.
+"""
+explicacion_facil = """
+Una tupla con un `String` dentro se mueve entera. El número también se va.
+Después, `fardo` no se puede usar.
+
+Pero las piezas pueden salir una a una:
+
+- Con `fardo.0` solo sale la llave. El 25 se queda en `fardo.1`.
+- Con `(fardo.0, fardo.1)` nace otra tupla. Se lleva la llave y una copia del peso.
+
+En los 2 casos hay una sola taquilla.
 """
 guion = "G05-un-fardo-y-una-grua"
 pistas = [

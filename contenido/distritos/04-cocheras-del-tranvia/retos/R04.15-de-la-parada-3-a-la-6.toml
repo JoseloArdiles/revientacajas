@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C04.2", "C04.1"]
 estado = "borrador"
 enunciado = "El billete vale de la parada 3 a la 6, con las dos incluidas, pero el programa solo mira la 3. ¿Qué tiene que ir detrás del `if`?"
+enunciado_facil = "El billete vale de la parada 3 a la 6, con las 2 incluidas. Pero el programa solo mira la 3. ¿Qué tiene que ir detrás del `if`?"
 codigo = '''
 fn main() {
     let parada = 8;
@@ -20,6 +21,16 @@ libro = "3.5"
 explicacion = """
 Hay que cumplir dos cosas: `parada >= 3` y `parada <= 6`. Se unen con `&&`, y a cada lado va una pregunta entera, con su
 `parada`. El `=` de `>=` y de `<=` es lo que incluye la 3 y la 6. Con la 8 falla la segunda pregunta, e imprime `No vale`.
+"""
+explicacion_facil = """
+Hay que cumplir 2 cosas: `parada >= 3` y `parada <= 6`.
+Se unen con `&&`.
+A cada lado va una pregunta entera, con su `parada`.
+
+El `=` de `>=` y de `<=` incluye la 3 y la 6.
+
+La parada 8 no cumple la segunda pregunta.
+El programa imprime `No vale`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas cosas tiene que cumplir la parada? ¿Basta con que cumpla una?" },

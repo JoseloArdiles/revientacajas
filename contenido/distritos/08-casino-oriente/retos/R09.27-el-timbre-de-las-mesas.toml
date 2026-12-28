@@ -28,6 +28,15 @@ explicacion = """
 llaves, y `n` es 4. El segundo es `Mudo`, no encaja y se salta lo de dentro. No hay que poner nada para él: una rampa por posición solo la
 pide `match`.
 """
+explicacion_facil = """
+[[if-let|`if let`]] prueba un solo patrón. Sirve para cualquier [[enum]].
+
+- El primer timbre encaja en `Timbre::Mesa(n)`. El programa entra en las llaves, y `n` es 4.
+- El segundo es `Mudo`. No encaja, y el programa se salta lo de dentro.
+
+No hace falta escribir nada para `Mudo`.
+Solo `match` pide un brazo para cada variante.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace un `if` normal cuando no se cumple lo que pide y no lleva `else`?" },
     { herramienta = "rayos_x", texto = "El `for` da dos vueltas. Compara cada timbre con la forma que se le pide.", lineas = [7, 9] },

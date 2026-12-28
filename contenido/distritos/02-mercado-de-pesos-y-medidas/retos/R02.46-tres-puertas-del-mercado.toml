@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.5", "C02.9", "C02.8"]
 estado = "borrador"
 enunciado = "`puertas` dice si está abierta cada una de las tres puertas. ¿Compila este programa?"
+enunciado_facil = "El mercado tiene 3 puertas. `puertas` dice si cada una está abierta. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let puertas = [true, false, true];
@@ -20,6 +21,15 @@ explicacion = """
 Un `bool` no se puede sumar, pero `as` sí sabe sacar un número de él: con `true` da 1 y con `false`, 0. Así, 1, más 0, más 1 son
 2, justo las puertas que hay abiertas. El `as` hace falta en cada una: `true` no es un 1 hasta que se convierte. Y al revés no
 funciona, porque `1 as bool` no compila.
+"""
+explicacion_facil = """
+Un `bool` no se puede sumar.
+Pero `as` saca un número de un `bool`: `true` da 1 y `false` da 0.
+1 + 0 + 1 son 2: hay 2 puertas abiertas.
+
+Hace falta un `as` en cada puerta.
+`true` no es un 1 hasta que lo conviertes.
+Al revés no funciona: `1 as bool` no compila.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En las líneas 4 y 5, ¿qué se suma: un `bool` o lo que sale de convertirlo?" },

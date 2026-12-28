@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.3", "C14.2"]
 estado = "borrador"
 enunciado = "`apuntar` lee la hora en voz alta y devuelve el texto. El Escribano no deja pasar la línea 11. ¿Cómo tienen que quedar las dos entradas de la firma?"
+enunciado_facil = "`apuntar` lee la hora en voz alta y devuelve el texto. El Escribano no deja pasar la línea 11. ¿Cómo tienen que quedar las 2 entradas de la firma?"
 codigo = '''
 fn apuntar<'a>(@@entradas:texto: &'a str, hora: &'a str@@) -> &'a str {
     println!("A las {hora}:");
@@ -27,6 +28,14 @@ libro = "10.3"
 explicacion = """
 Con `'a` en las dos entradas, `nota` va atada también a `hora`, que se va en la línea 12: artículo E0597. Pero de `hora` no sale nada, y atarla es pedir de
 más. El [[anotacion-de-lifetime|hilo]] se pone en las entradas que pueden acabar saliendo. Las demás van sueltas, y se pueden ir cuando quieran.
+"""
+explicacion_facil = """
+Con `'a` en las 2 entradas, `nota` también va atada a `hora`.
+`hora` desaparece en la línea 12, y `nota` se usa después: artículo E0597.
+
+De `hora` no sale nada. No hay que atarla.
+El [[anotacion-de-lifetime|hilo]] se pone en las entradas que pueden salir.
+Las demás van sueltas, y se pueden ir cuando quieran.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de las dos entradas puede acabar en `nota`? ¿Y cuál no?" },

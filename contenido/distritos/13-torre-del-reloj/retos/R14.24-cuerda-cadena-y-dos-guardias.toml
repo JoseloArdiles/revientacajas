@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.4", "C14.3"]
 estado = "borrador"
 enunciado = "Tres funciones reciben textos prestados, y en ninguna firma hay un hilo escrito. A dos no les hace falta; con la otra, el programa no compila:"
+enunciado_facil = "Hay 3 funciones que reciben textos prestados. Ninguna firma tiene un hilo escrito. A 2 no les hace falta. Con la otra, el programa no compila:"
 codigo = '''
 fn tramo(cuerda: &str, letras: usize) -> &str {
     &cuerda[..letras]
@@ -30,6 +31,15 @@ libro = "10.3"
 explicacion = """
 En `tramo` solo entra un pase, y el segundo [[elision|sello]] ata la salida a él. De `sumar` sale un número: no hay nada que atar. En `cambiar` entran dos pases y
 sale uno, y ningún sello dice de cuál es: artículo E0106. Que siempre sale `sale` se ve en el cuerpo, y ahí el Escribano no mira.
+"""
+explicacion_facil = """
+El Escribano (el compilador) pone los hilos con unas reglas, los [[elision|sellos]]:
+
+- En `tramo` solo entra un pase. La salida se ata a él.
+- De `sumar` sale un número. No hay nada que atar.
+- En `cambiar` entran 2 pases y sale uno. Ninguna regla dice de cuál es: artículo E0106.
+
+En el cuerpo se ve que siempre sale `sale`. Pero el Escribano solo lee la firma.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "A cada firma, dos preguntas: ¿sale algún pase? ¿Cuántos entran?" },

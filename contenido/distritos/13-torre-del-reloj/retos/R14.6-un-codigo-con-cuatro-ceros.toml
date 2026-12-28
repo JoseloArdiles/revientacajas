@@ -23,6 +23,14 @@ explicacion = """
 `_real`, pero prometerlo no lo hace verdad, y tampoco alarga nada. Lo que se fabrica dentro se devuelve entero: `-> String` en la firma, y al final `falsa`,
 sin `&`.
 """
+explicacion_facil = """
+`falsa` se crea dentro de la función y desaparece en la `}` de la línea 4.
+Un pase hasta ella no llevaría a nada: artículo E0515.
+Con `'a`, la firma promete que la salida viene de `_real`. Eso no es verdad, y tampoco alarga nada.
+
+Lo que se crea dentro se devuelve entero.
+Pon `-> String` en la firma. Al final, pon `falsa`, sin `&`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién tiene la llave del texto que se quiere devolver?" },
     { herramienta = "rayos_x", texto = "Mira dónde nace lo que se devuelve, y hasta dónde dura.", lineas = [2, 3], paso_guion = 3 },

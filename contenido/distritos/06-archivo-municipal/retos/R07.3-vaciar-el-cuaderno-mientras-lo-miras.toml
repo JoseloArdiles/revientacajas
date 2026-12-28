@@ -20,6 +20,17 @@ Un [[recorte]] no copia: `primera` es un pase de visita a un tramo de `nota`, y 
 las letras, y para eso hace falta un pase de obra: artículo E0502. Con el `println!` antes que `clear()`, compilaría e imprimiría
 `cámara`. Son seis letras, pero siete bytes, del 0 al 6: la `á` ocupa dos.
 """
+explicacion_facil = """
+Un [[recorte]] no copia el texto.
+`primera` es un pase de visita a un trozo de `nota`. Dura hasta la línea 5.
+En la línea 4, `clear()` borra las letras. Para eso necesita un pase de obra, `&mut`.
+Los 2 pases coinciden. Es el artículo E0502.
+
+Con el `println!` antes que `clear()`, compilaría e imprimiría `cámara`.
+
+`cámara` tiene 6 letras y ocupa 7 bytes, del 0 al 6.
+La `á` ocupa 2.
+"""
 guion = "G07-vaciar-con-alguien-mirando"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Un recorte tiene letras suyas o mira las de otro? ¿Qué necesita `clear()` para borrar?" },

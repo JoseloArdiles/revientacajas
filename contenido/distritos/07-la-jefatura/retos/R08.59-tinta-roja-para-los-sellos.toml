@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.5", "C08.4"]
 estado = "borrador"
 enunciado = "Hay un sello de tinta roja en la mesa 3. El programa no compila, y hay que tocar lo menos posible. ¿Encima de cuáles de los tres `struct` hace falta escribir `#[derive(Debug)]`?"
+enunciado_facil = "El programa no compila. Quieres cambiar lo menos posible. ¿Encima de cuáles de los 3 `struct` hace falta escribir `#[derive(Debug)]`?"
 codigo = '''
 struct Mesa {
     numero: u32,
@@ -33,6 +34,18 @@ explicacion = """
 El Escribano solo nombra `Sello`, artículo E0277, porque es lo que se le pide en la línea 19. Pero al arreglarlo saldría otra vez, ahora
 por `Tinta`: para enseñar un sello hay que enseñar todo lo que lleva. De la mesa se pide un campo, y un `u32` ya sabe enseñarse, también
 con `{:?}`. No cuenta cuántas fichas hay, sino qué tiene que escribir cada `println!`.
+"""
+explicacion_facil = """
+Mira qué tiene que escribir cada `println!`.
+
+- La línea 18 pide un campo de la mesa: un `u32`. Rust ya sabe escribirlo, también con `{:?}`.
+- La línea 19 pide un sello entero. `Sello` necesita su `#[derive(Debug)]`.
+
+Un sello lleva dentro una `Tinta`, y también hay que escribirla.
+Por eso `Tinta` necesita el suyo.
+
+Al principio, el artículo E0277 solo nombra `Sello`.
+Cuando lo arreglas, sale otra vez por `Tinta`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se le pide a cada `println!`: una ficha entera o un campo? Y si es una ficha, ¿qué lleva dentro?" },

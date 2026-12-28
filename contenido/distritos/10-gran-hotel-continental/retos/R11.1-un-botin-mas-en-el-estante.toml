@@ -21,6 +21,17 @@ explicacion = """
 si no cupiera nada más, el estante se mudaría, y `primero` apuntaría a donde ya no hay nada. Se arregla sin gastar nada, con el `println!`
 antes del `push`: la visita acaba, y entonces empieza la obra.
 """
+explicacion_facil = """
+`primero` es un pase de visita al hueco 0: el permiso para mirarlo.
+`push` pide un pase de obra para el estante **entero**: el permiso para cambiarlo.
+Los 2 pases no pueden coincidir. Es el artículo E0502.
+
+Hay un motivo. Si no queda sitio, el estante se muda.
+Entonces, `primero` señalaría un lugar donde ya no hay nada.
+
+El arreglo es poner el `println!` antes del `push`.
+Así acaba la visita, y después empieza la obra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si el estante está lleno, ¿qué tiene que hacer `push` para guardar uno más? ¿Y quién más usa ese estante?" },
     { herramienta = "rayos_x", texto = "Una visita dura hasta la última línea que la usa. Mira dónde empieza y dónde acaba la de `primero`.", lineas = [3, 4, 5], paso_guion = 3 },

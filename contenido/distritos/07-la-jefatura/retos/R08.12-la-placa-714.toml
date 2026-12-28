@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.4"]
 estado = "borrador"
 enunciado = "Esta ficha no tiene rótulos, y la línea 5 pide uno que no existe. Corrígela para que imprima `Placa 714`:"
+enunciado_facil = "El campo de esta ficha no tiene nombre. La línea 5 pide un nombre que no existe. Corrígela para que imprima `Placa 714`:"
 codigo = '''
 struct Placa(u32);
 
@@ -19,6 +20,15 @@ explicacion = """
 `struct Placa(u32);` dice qué lleva dentro una placa, pero no le pone nombre. Un campo sin rótulo se pide por su posición, desde el 0,
 como en una [[tupla]]: `placa.0`. ¿Y para qué sirve una ficha con un solo número? Para no confundirlo con otro: donde se pide una
 `Placa` no se puede entregar un `u32` cualquiera.
+"""
+explicacion_facil = """
+`struct Placa(u32);` dice que una placa lleva un `u32`. No le pone nombre.
+Un campo sin nombre se pide por su posición, como en una [[tupla]].
+La primera posición es el 0: `placa.0`.
+
+¿Para qué sirve una ficha con un solo número?
+Para no confundirlo con otro número.
+Si una función pide una `Placa`, no puedes darle un `u32` cualquiera.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cómo se pedían las piezas de una [[tupla]], que tampoco tienen nombre?" },

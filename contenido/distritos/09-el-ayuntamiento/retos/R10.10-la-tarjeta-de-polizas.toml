@@ -26,6 +26,13 @@ explicacion = """
 [[ruta]] entera también vale. Las dos llamadas llegan al mismo despacho, y por eso sale dos veces `Sellado`. Escribir el `use` no pone
 ningún sello.
 """
+explicacion_facil = """
+[[use|`use`]] es como una tarjeta de visita: dice dónde está la función.
+No la copia ni la llama. Solo te deja escribir `sellar()` a secas.
+
+La función sigue en `polizas`, y la [[ruta]] entera también vale.
+Las 2 llamadas llegan a la misma función. Por eso sale 2 veces `Sellado`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si te dan la tarjeta de un despacho, ¿cambia algo en el despacho?" },
     { herramienta = "rayos_x", texto = "Cuenta cuántas veces se llama a la función. Una llamada lleva paréntesis.", lineas = [1, 10, 11] },

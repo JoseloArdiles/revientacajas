@@ -8,6 +8,7 @@ estado = "borrador"
 personaje = "palanca"
 etiquetas = ["desastre-palanca"]
 enunciado = "El plan del Palanca para volver: sin monedas, a pie; con 5 como mucho, en tranvía; con más, en coche. Anoche llevaba 8 y volvió en un tranvía lleno de guardias. ¿Con qué condición en la línea 3 salen bien el 0, el 5 y el 8?"
+enunciado_facil = "El Palanca vuelve a pie si lleva 0 monedas. Si lleva de 1 a 5, vuelve en tranvía. Si lleva más de 5, vuelve en coche. Pero anoche llevaba 8 y volvió en tranvía. ¿Con qué condición en la línea 3 salen bien el 0, el 5 y el 8?"
 codigo = '''
 fn main() {
     for monedas in [0, 5, 8] {
@@ -26,6 +27,17 @@ explicacion = """
 Con 8 monedas se cumplían las dos condiciones, y gana la que está escrita primero: el coche no salía nunca. Hay que decirle a la primera
 dónde acaba, y el 5 todavía es suyo. También se podía cambiar el orden y preguntar antes por `monedas > 5`: así, al tranvía solo llegarían
 los que tienen 5 o menos.
+"""
+explicacion_facil = """
+Con 8 monedas se cumplen las 2 condiciones.
+Gana la que está escrita primero.
+Por eso el coche no sale nunca.
+
+La primera condición tiene que decir también dónde acaba.
+El 5 entra: `monedas > 0 && monedas <= 5`.
+
+También se puede cambiar el orden y preguntar antes por `monedas > 5`.
+Así, al tranvía solo llegan los que tienen 5 o menos.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Con 8 monedas se cumplen las dos condiciones. ¿Cuál gana?" },

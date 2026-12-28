@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.9", "C02.1"]
 estado = "borrador"
 enunciado = "Llegan por telégrafo tres temperaturas, y las tres son números bien escritos. Aun así, el programa imprime `invalid digit found in string`: hay un carácter que no vale como cifra. ¿Dónde?"
+enunciado_facil = "Llegan por telégrafo 3 temperaturas, y las 3 son números bien escritos. Aun así, el programa imprime `invalid digit found in string`. Hay un carácter que no vale como cifra. ¿Dónde?"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -28,6 +29,15 @@ explicacion = """
 Un `u8` no guarda números negativos, y cuando [[parse|`parse`]] busca uno, el `-` es para él un carácter como otro cualquiera: no lo reconoce. Con un
 `i8`, sí. El `+` se admite en los dos. Por eso el motivo no dice que el -4 sea demasiado pequeño, que sería `number too small to fit in target type`: ni
 siquiera ha llegado a leer un número.
+"""
+explicacion_facil = """
+Un `u8` no guarda números negativos.
+Cuando [[parse|`parse`]] busca un `u8`, el `-` es un carácter que no reconoce.
+Con un `i8` sí lo reconoce. El `+` vale en los 2.
+
+El motivo no dice que el -4 sea demasiado pequeño.
+Eso sería `number too small to fit in target type`.
+Aquí, `parse` ni siquiera ha llegado a leer un número.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Que un texto valga no depende solo del texto. ¿De qué más depende?" },

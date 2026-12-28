@@ -25,6 +25,15 @@ Un campo se rellena con su nombre y su valor: `numero: numero`. Si el valor est�
 basta con escribirlo una vez: `numero`. Es la misma ficha, con menos letras. Con `minutos` no se puede, porque no hay ninguna
 variable que se llame así: ahí van el campo, los dos puntos y el 5.
 """
+explicacion_facil = """
+Un campo se rellena con su nombre y su valor: `numero: numero`.
+Aquí la variable se llama igual que el [[campo]].
+Entonces basta con escribirlo una vez: `numero`.
+La ficha es la misma.
+
+Con `minutos` no puedes hacerlo, porque no hay una variable con ese nombre.
+Ahí escribes `minutos: 5`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Hay en `main` algo que se llame igual que el [[campo]] que parece a medias?" },
     { herramienta = "rayos_x", texto = "Compara el nombre de la variable con el del campo.", lineas = [2, 7] },

@@ -18,6 +18,16 @@ Un `u8` ocupa 8 bits, que es 1 [[byte]]: ocho compartimentos, cada uno con un 0 
 números distintos, y el primero es el 0, así que el último es el 255. La `u` dice que no hay negativos. Para pesar
 300 gramos haría falta un tipo más grande, como `u32`.
 """
+explicacion_facil = """
+Un `u8` ocupa 8 bits, que es 1 [[byte]].
+Un bit es un sitio para un 0 o un 1.
+Con 8 bits se escriben 256 números distintos.
+El primero es el 0.
+Por eso el último es el 255.
+
+La `u` dice que no hay negativos.
+Para pesar 300 gramos hace falta un tipo más grande, como `u32`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cuenta el 8 de `u8`: cifras o bits? ¿Y por qué número se empieza?" },
     { herramienta = "rayos_x", texto = "El tipo está en la línea 2. Con sus bits se escriben 256 números distintos, y el 0 es uno de ellos.", lineas = [2] },

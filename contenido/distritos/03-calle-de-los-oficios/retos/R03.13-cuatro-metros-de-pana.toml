@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.2"]
 estado = "borrador"
 enunciado = "El sastre multiplica los metros de tela por su precio, y el Escribano no pasa de la línea 1. ¿Cómo hay que escribirla?"
+enunciado_facil = "El sastre multiplica los metros de tela por su precio. El Escribano (el compilador) no acepta la línea 1. ¿Cómo hay que escribirla?"
 codigo = '''
 fn coste(metros, precio: u32) -> u32 {
     metros * precio
@@ -19,6 +20,14 @@ libro = "3.3"
 explicacion = """
 Cada [[parametro|parámetro]] es una ventanilla, y cada ventanilla lleva su rótulo entero: el nombre, dos puntos y el tipo.
 Aunque los dos sean `u32`, hay que escribirlo dos veces. Con la primera línea arreglada, imprime `Coste: 100`.
+"""
+explicacion_facil = """
+Cada [[parametro|parámetro]] lleva su nombre, dos puntos y su tipo.
+Los 2 parámetros son `u32`.
+Aun así, el tipo se escribe 2 veces.
+La línea 1 queda así: `fn coste(metros: u32, precio: u32) -> u32 {`.
+
+Con ese arreglo, el programa imprime `Coste: 100`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos parámetros hay? ¿Cuántos dicen de qué tipo son?" },

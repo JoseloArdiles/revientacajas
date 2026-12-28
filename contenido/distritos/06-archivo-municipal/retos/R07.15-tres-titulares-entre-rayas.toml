@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C07.3", "C05.2"]
 estado = "borrador"
 enunciado = "`titular` escribe un texto entre rayas. Ordena las líneas para que salgan tres: `Última hora`, después `fuga` y, por último, `fuga de gallinas`. Sobran dos:"
+enunciado_facil = "`titular` escribe un texto entre rayas. Ordena las líneas para que salgan 3: `Última hora`, después `fuga` y, por último, `fuga de gallinas`. Sobran 2:"
 codigo = '''
 fn titular(texto: &str) {
     println!("- {texto} -");
@@ -23,6 +24,18 @@ explicacion = """
 Una sola firma, `&str`, vale para tres cosas distintas. El [[literal]] ya es un `&str` y entra tal cual. `&nota[..4]` es un
 [[recorte]], que también lo es. Y `&nota` es un `&String`, que Rust convierte solo. Lo que no entra es un `String` con su llave, venga
 de `nota` o recién hecho: la función pide un pase. El primer titular no usa `nota`, y puede ir antes o después de crearla.
+"""
+explicacion_facil = """
+La firma pide un `&str`, y sirven 3 cosas distintas:
+
+- El [[literal]] ya es un `&str`.
+- `&nota[..4]` es un [[recorte]], que también lo es.
+- `&nota` es un `&String`. Rust lo convierte solo.
+
+Un `String` con su llave no sirve, porque la función pide un pase.
+
+El primer titular no usa `nota`.
+Puede ir antes o después de crearla.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La función pide un pase a un texto. ¿Qué líneas dan un pase y cuáles entregan un `String` entero, con su llave?" },

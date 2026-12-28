@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.1", "C02.5"]
 estado = "borrador"
 enunciado = "Arriba está el formulario en blanco, y dentro de `main`, la ficha rellena de un flexo. ¿Qué va en cada hueco?"
+enunciado_facil = "Arriba está el formulario en blanco: el `struct`. Dentro de `main` está la ficha rellena de un flexo. ¿Qué va en cada hueco?"
 codigo = '''
 struct Flexo {
     mesa: u32,
@@ -26,6 +27,15 @@ explicacion = """
 En el formulario, detrás del nombre de cada [[campo]] va **de qué tipo** es: `roto: bool`. En la ficha se repite el nombre, y detrás va
 ya **el valor**: `roto: true`. Se parecen mucho, pero arriba todavía no se habla de ningún flexo, y abajo sí: del de la mesa 12. Con
 ese mismo formulario se puede rellenar la ficha de otro que funcione, con `roto: false`.
+"""
+explicacion_facil = """
+En el formulario, detrás del nombre de cada [[campo]] va **su tipo**: `roto: bool`.
+En la ficha, detrás del nombre va **el valor**: `roto: true`.
+
+Se parecen mucho, pero dicen cosas distintas.
+El formulario vale para todos los flexos.
+La ficha habla de uno solo: el de la mesa 12.
+Con el mismo formulario puedes rellenar la ficha de otro flexo, con `roto: false`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En un impreso en blanco, ¿pone ya la respuesta, o qué clase de dato hay que escribir en ese renglón?" },

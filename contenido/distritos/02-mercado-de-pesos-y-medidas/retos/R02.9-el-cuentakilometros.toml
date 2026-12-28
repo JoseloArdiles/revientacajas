@@ -19,6 +19,17 @@ Compila: `cerrojos` lleva `mut`, y el Escribano no sigue la pista a un valor que
 comprueba cada cuenta al hacerla, y 260 no cabe en un `u8`: el programa se detiene en la línea 3, antes de imprimir, con
 `attempt to add with overflow`. Es un [[desbordamiento]].
 """
+explicacion_facil = """
+El programa compila.
+`cerrojos` lleva `mut`: su valor puede cambiar.
+El Escribano (el compilador) no calcula cuánto vale en cada línea.
+
+Con `cargo run`, Rust comprueba cada cuenta al hacerla.
+250 + 10 son 260, y un `u8` llega hasta 255.
+El programa se para en la línea 3, antes de imprimir.
+El mensaje es `attempt to add with overflow`.
+Es un [[desbordamiento]]: el número no cabe en su tipo.
+"""
 guion = "G02-la-bascula-se-bloquea"
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos preguntas: ¿puede el Escribano conocer el valor de `cerrojos` en la línea 3? ¿Y cabe el resultado?" },

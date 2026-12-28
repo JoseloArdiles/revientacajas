@@ -30,6 +30,15 @@ Un [[use|`use`]] dice el camino entero, y en la tarjeta de visita queda lo últi
 departamento, y no solo de una función. Desde ahí se sigue el camino que falta, `libros::abrir()`. El programa hace lo mismo que antes: solo
 deja de repetirse la [[ruta]].
 """
+explicacion_facil = """
+Un [[use|`use`]] lleva el camino entero. Después usas solo el último nombre.
+Aquí el último nombre es `libros`, que es un módulo.
+Un `use` vale para un módulo, y no solo para una función.
+
+Desde `libros` sigues el camino que falta: `libros::abrir()`.
+
+El programa hace lo mismo que antes. Solo deja de repetir la [[ruta]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué quieres la tarjeta: de una función o del departamento en el que están las dos?" },
     { herramienta = "rayos_x", texto = "Estos dos caminos empiezan igual. ¿Hasta dónde?", lineas = [14, 15] },

@@ -21,6 +21,16 @@ explicacion = """
 El Escribano no lee el texto: ve que `parse` da un [[result|`Result`]] y que hay una rampa para `Ok` y otra para `Err`. Al ejecutar llega un
 [[err|`Err`]], se imprime lo de su rampa, y el programa sigue detrás del `match`. `Err(_)` es para cuando el motivo no hace falta.
 """
+explicacion_facil = """
+El Escribano (el compilador) no lee el texto. Mira 2 cosas:
+
+- `parse` da un [[result|`Result`]].
+- El `match` tiene un brazo para `Ok` y otro para `Err`.
+
+Al ejecutar llega un [[err|`Err`]]. Se imprime lo de su brazo, y el programa sigue detrás del `match`.
+
+`Err(_)` se usa cuando el motivo no te hace falta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué mira el Escribano, lo que pone en el texto o de qué tipo es cada cosa?" },
     { herramienta = "rayos_x", texto = "¿De cuántas maneras puede llegar `sacas`? ¿Tiene cada una su rampa? ¿Y qué va detrás del `match`?", lineas = [4, 5, 7] },

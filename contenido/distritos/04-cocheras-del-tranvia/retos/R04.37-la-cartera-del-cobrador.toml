@@ -6,11 +6,22 @@ nivel = "N3"
 conceptos = ["C04.7", "C01.3"]
 estado = "borrador"
 enunciado = "En `billetes` están los que ha vendido el cobrador en cada parada. Súmalos con un `for` e imprime el resultado, `Total: 39`:"
+enunciado_facil = "`billetes` guarda los que ha vendido el cobrador en cada parada. Súmalos con un `for`. Imprime el resultado, `Total: 39`:"
 libro = "3.5"
 explicacion = """
 Antes del [[bucle]] hace falta una variable que empiece en 0 y pueda cambiar: `let mut total = 0;`. Si se creara dentro, volvería a 0
 en cada [[vuelta]]. El `for` va pieza por pieza, así que `n` ya es el número que hay que sumar. Y el `println!` va detrás de la llave
 del `for`, para que salga una sola vez.
+"""
+explicacion_facil = """
+Antes del [[bucle]] se crea una variable que empieza en 0 y puede cambiar: `let mut total = 0;`.
+Si se crea dentro, vuelve a 0 en cada [[vuelta]].
+
+El `for` va pieza por pieza.
+Con `for n in billetes`, `n` ya es el número que hay que sumar.
+
+El `println!` va detrás de la llave del `for`.
+Así sale una sola vez.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que tener apuntado antes de la primera vuelta? ¿Y qué se le hace en cada una?" },

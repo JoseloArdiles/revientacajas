@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.6"]
 estado = "borrador"
 enunciado = "En las etiquetas de las maletas caben 6 letras. `Ibáñez` tiene seis justas y tendría que dar `true`, pero da `false`. Toca la línea culpable y arréglala:"
+enunciado_facil = "En cada etiqueta caben 6 letras. `Ibáñez` tiene 6 y tendría que dar `true`, pero da `false`. Toca la línea culpable y arréglala:"
 codigo = '''
 fn cabe(nombre: &str) -> bool {
     nombre.len() <= 6
@@ -21,6 +22,16 @@ libro = "8.2"
 explicacion = """
 `len()` cuenta casillas, y en `Ibáñez` hay 8: la `á` y la `ñ` ocupan dos cada una. Con apellidos sin tildes ni eñes parecía ir bien, y por
 eso este fallo tarda en verse. Lo que se quiere saber es cuántas letras hay, y eso lo dice `chars().count()`.
+"""
+explicacion_facil = """
+`len()` cuenta casillas, que son bytes. No cuenta letras.
+En `Ibáñez` hay 8 casillas: la `á` y la `ñ` ocupan 2 cada una.
+
+Con apellidos sin tildes ni eñes, el programa parece ir bien.
+Por eso cuesta ver este fallo.
+
+Tú quieres saber cuántas letras hay.
+Eso lo dice `chars().count()`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En la etiqueta caben 6 letras. ¿Qué está contando el programa?" },

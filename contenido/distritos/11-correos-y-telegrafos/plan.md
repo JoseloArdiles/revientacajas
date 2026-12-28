@@ -19,9 +19,23 @@ En un programa también hay dos clases de fallo:
 
 Aquí, a una función le llega un paquete que no puede existir:
 
+:::facil
+Un programa tiene 2 clases de fallo:
+
+- El que puede ocurrir en un uso normal, como un número mal escrito. Se lo **cuentas** a quien llamó, y el programa sigue. Para eso está `Result`, en la pantalla siguiente.
+- El que solo ocurre porque el programa está mal escrito. Seguir sería peor. Lo **paras** con [[panic|`panic!`]], que es llamar a la inspectora.
+
+A esta función le llega un paquete que no puede existir:
+:::
+
 :::visual G12-parar-en-seco
 
 El [[panico|pánico]] no sale solo de `franqueo`, como un `return`: para el programa entero.
+
+:::facil
+Un `return` sale solo de `franqueo`.
+Un [[panico|pánico]] para el programa entero.
+:::
 
 :::pregunta R12.11
 
@@ -33,6 +47,16 @@ El [[panico|pánico]] no sale solo de `franqueo`, como un `return`: para el prog
 
 Eso es un [[result|`Result`]], un `enum` con dos variantes: [[ok|`Ok(valor)`]] y [[err|`Err(motivo)`]]. Así contesta [[parse|`parse`]], que saca un número de un texto. Entre `<>` va el tipo:
 
+:::facil
+Un telegrama es un [[result|`Result`]]: un `enum` con 2 variantes.
+
+- [[ok|`Ok(valor)`]] trae lo que pediste.
+- [[err|`Err(motivo)`]] dice por qué no puede ser.
+
+Así contesta [[parse|`parse`]], que saca un número de un texto.
+Entre `<>` va el tipo:
+:::
+
 :::visual G12-el-telegrama
 
 Un `Err` **no detiene nada**. Y un `Result` no es su valor: `"7".parse::<u32>()` no es un 7, sino un telegrama que lo trae. Usarlo como número es el artículo E0308.
@@ -42,13 +66,32 @@ El motivo viene en inglés, porque lo escribe la biblioteca de Rust:
 - `invalid digit found in string`: algún carácter no es una cifra.
 - `cannot parse integer from empty string`: no hay nada escrito.
 
-Los del sistema, como un disco lleno, salen en el idioma del equipo.
+Los del sistema (un disco lleno) salen, en Windows, en el idioma del equipo.
+
+:::facil
+Un `Err` **no detiene nada**.
+Un `Result` no es su valor. `"7".parse::<u32>()` es un telegrama con un 7 dentro.
+Usarlo como número es el artículo E0308.
+
+Rust escribe el motivo en inglés:
+
+- `invalid digit found in string`: algún carácter no es una cifra.
+- `cannot parse integer from empty string`: no hay nada escrito.
+
+Los del sistema (un disco lleno) salen, en Windows, en el idioma del equipo.
+:::
 
 :::pregunta R12.12
 
 :::pantalla Abrir a lo bruto
 
 [[unwrap|`unwrap()`]] y [[expect|`expect("nota")`]] abren sin mirar, igual un apartado que un telegrama. De un `Some` o de un `Ok` sale el valor. El Palanca no ha mirado si lo hay:
+
+:::facil
+[[unwrap|`unwrap()`]] y [[expect|`expect("nota")`]] abren sin mirar un `Option` o un `Result`.
+De un `Some` o de un `Ok` sacan el valor.
+El Palanca no ha mirado si hay algo dentro:
+:::
 
 :::visual G12-el-apartado-del-palanca
 
@@ -60,6 +103,19 @@ Los del sistema, como un disco lleno, salen en el idioma del equipo.
 
 ¿Cuándo valen? En una prueba o en un borrador. También cuando sabes que el valor está: entonces, `expect`, y en la nota, por qué. Con lo que escribe otra persona, nunca.
 
+:::facil
+`expect("falta la hora")` hace lo mismo, y pone tu nota en el mensaje del pánico: `falta la hora: ParseIntError { kind: Empty }`.
+Esa nota es para quien **programa**.
+A quien usa el programa, háblale con un `match` y un `println!`.
+
+Los 2 valen en estos casos:
+
+- En una prueba o en un borrador.
+- Cuando sabes que el valor está. Entonces, usa `expect` y di por qué en la nota.
+
+Con lo que escribe otra persona, no valen.
+:::
+
 :::pantalla El tubo neumático
 
 A veces, tu función no sabe qué hacer con un error. Entonces se lo devuelve a quien la llamó: lo [[propagar|propaga]]. Eso hace [[interrogacion|`?`]], detrás de un telegrama:
@@ -69,9 +125,26 @@ A veces, tu función no sabe qué hacer con un error. Entonces se lo devuelve a 
 
 La firma dice qué error puede volver. El de `parse` es [[parse-int-error|`ParseIntError`]], y su nombre se trae con `use std::num::ParseIntError;`. Aquí, el segundo número está mal escrito:
 
+:::facil
+A veces, tu función no sabe qué hacer con un error.
+Entonces se lo devuelve a quien la llamó: lo [[propagar|propaga]].
+Eso hace [[interrogacion|`?`]] detrás de un `Result`. Es el tubo por el que vuelve el error:
+
+- Si es un `Ok`, saca el valor, y la función sigue.
+- Si es un `Err`, lo devuelve, y la función acaba ahí, como con un `return`.
+
+La firma dice qué error puede volver.
+El de `parse` es [[parse-int-error|`ParseIntError`]], y se trae con `use std::num::ParseIntError;`.
+Aquí, el segundo número está mal escrito:
+:::
+
 :::visual G12-el-tubo
 
 `is_err()` dice si un telegrama es un `Err`.
+
+:::facil
+`is_err()` dice si un `Result` es un `Err`.
+:::
 
 :::dialogo palanca
 «Entonces `?` atrapa los errores.»
@@ -91,9 +164,25 @@ Con los apartados pasa igual. Detrás de un `Option`, `?` saca lo que hay en `So
 
 Un `main` corriente no devuelve nada, y ahí no se puede escribir `?`. Pero su firma también puede prometer un `Result`:
 
+:::facil
+`?` puede devolver un `Err`. Por eso la firma tiene que prometer un `Result`, detrás de `->`.
+En una función que no devuelve nada, **el tubo no lleva a ninguna parte**. Es el artículo E0277.
+
+Con un `Option` pasa igual. `?` saca lo que hay en `Some`, o devuelve `None`.
+Entonces, la firma tiene que prometer un `Option`.
+
+Un `main` normal no devuelve nada, y ahí no puedes escribir `?`.
+Pero su firma también puede prometer un `Result`:
+:::
+
 :::visual G12-main-tambien-contesta
 
 Si llega un `Err`, el programa acaba y enseña el error como lo haría `{:?}`: `Error: ParseIntError { kind: Empty }`.
+
+:::facil
+Si llega un `Err`, el programa acaba y enseña el error.
+Lo escribe como `{:?}`: `Error: ParseIntError { kind: Empty }`.
+:::
 
 :::pregunta R12.38
 
@@ -101,9 +190,18 @@ Si llega un `Err`, el programa acaba y enseña el error como lo haría `{:?}`: `
 
 Un apartado vacío no dice por qué. [[ok-or|`ok_or`]] lo convierte en un telegrama, con el motivo que tú le des:
 
+:::facil
+Un `Option` vacío no dice por qué.
+[[ok-or|`ok_or`]] lo convierte en un `Result`, con el motivo que tú le das:
+:::
+
 :::visual G12-del-apartado-al-telegrama
 
 [[map-err|`map_err`]] cambia el motivo de un `Err` por otro, y a un `Ok` no lo toca:
+
+:::facil
+[[map-err|`map_err`]] cambia el motivo de un `Err` por otro. A un `Ok` no lo toca:
+:::
 
 ```rust salida
 fn leer_piso(texto: &str) -> Result<u32, String> {
@@ -125,6 +223,17 @@ Lo de `|e|` es una navajita que se estudia en la Conservera. Aquí, `e` es el mo
 
 El motivo tiene que ser del tipo que promete la firma. `?` lleva un traductor, [[from|`From`]]: de un `&str` hace un `String`, pero de un `ParseIntError` no sabe, y es el artículo E0277. Primero `map_err(...)`, y detrás, `?`.
 
+:::facil
+`e` es el motivo de antes. Detrás de las barras, `|e|`, va el motivo nuevo.
+Esta forma de escribir se estudia en la Conservera.
+
+El motivo tiene que ser del tipo que promete la firma.
+`?` lleva un traductor, [[from|`From`]], que cambia un tipo por otro:
+
+- De un `&str` hace un `String`.
+- Con un `ParseIntError` no sabe. Es el artículo E0277. Pon antes `map_err(...)`, y detrás, `?`.
+:::
+
 :::pantalla Los motivos de la casa
 
 :::dialogo jefe
@@ -133,6 +242,12 @@ El motivo tiene que ser del tipo que promete la firma. `?` lleva un traductor, [
 
 Con un `String`, quien recibe el error solo puede enseñarlo. Para hacer una cosa u otra según lo que haya pasado, el motivo es un `enum` tuyo, con una variante para cada fallo:
 
+:::facil
+Con un `String`, quien recibe el error solo puede enseñarlo.
+A veces, el programa tiene que hacer una cosa distinta para cada fallo.
+Entonces, el motivo es un `enum` tuyo, con una variante para cada uno:
+:::
+
 :::visual G12-los-motivos-de-la-casa
 
 Cada variante lleva el dato que haga falta, y la frase la escribe quien habla con la gente.
@@ -140,6 +255,17 @@ Cada variante lleva el dato que haga falta, y la frase la escribe quien habla co
 El `match` pide una rampa para cada motivo. Si mañana añades otro, el Escribano te dirá dónde falta.
 
 Estos motivos también sirven con `ok_or`: `ok_or(Fallo::SinSello)?` devuelve ese si el apartado está vacío.
+
+:::facil
+Cada variante lleva el dato que haga falta.
+La frase la escribe la función que habla con la gente.
+
+El `match` pide un brazo para cada motivo.
+Si mañana añades otro, el Escribano (el compilador) te dirá dónde falta.
+
+Estos motivos también sirven con `ok_or`.
+`ok_or(Fallo::SinSello)?` devuelve ese motivo si el `Option` está vacío.
+:::
 
 :::pantalla El plan de esta noche
 

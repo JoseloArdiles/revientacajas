@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.4", "C08.6"]
 estado = "borrador"
 enunciado = "En `tocar` entran dos pases y sale uno, y nadie ha escrito ningún hilo. ¿A qué va atado lo que sale?"
+enunciado_facil = "En `tocar` entran 2 pases y sale uno. Nadie ha escrito ningún hilo. ¿A qué va atado lo que sale?"
 codigo = '''
 struct Campana {
     nombre: String,
@@ -29,6 +30,16 @@ libro = "10.3"
 explicacion = """
 Primer [[elision|sello]]: cada pase que entra recibe su hilo. El segundo no sirve aquí, porque entran dos. El tercero, sí: hay un `&self`, y lo que sale se ata a
 `self`, que es la campana de la línea 13. Mientras se use su nombre, ella tiene que seguir ahí. `motivo`, en cambio, se puede ir en cuanto acabe la llamada.
+"""
+explicacion_facil = """
+Los [[elision|sellos]] son las reglas con las que el Escribano (el compilador) pone los hilos:
+
+- El primero da un hilo a cada pase que entra.
+- El segundo no sirve aquí, porque entran 2 pases.
+- El tercero, sí. Hay un `&self`, y la salida se ata a `self`: la campana.
+
+La campana tiene que seguir ahí mientras uses su nombre.
+`motivo` se puede ir en cuanto acabe la llamada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`tocar` es una función suelta o un método? Hay un sello para cada caso." },

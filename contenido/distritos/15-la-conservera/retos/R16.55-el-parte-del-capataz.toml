@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.2", "C06.4"]
 estado = "borrador"
 enunciado = "Dos navajas escriben en el mismo parte. Ordena las líneas para que compile e imprima `Sin novedad, Reme.` con su punto al final. Sobra una:"
+enunciado_facil = "Hay 2 navajas (closures) que escriben en el mismo parte. Ordena las líneas para que compile e imprima `Sin novedad, Reme.` con su punto al final. Sobra una:"
 codigo = '''
 fn main() {
     let mut parte = String::from("Sin novedad");
@@ -20,6 +21,14 @@ libro = "13.1"
 explicacion = """
 Las dos cambian `parte`, y cada una lleva un pase de obra desde que se crea hasta que se usa por última vez. Si se crean las dos y luego se usan, los pases coinciden:
 artículo E0499. Por eso cada navaja se usa antes de crear la otra. Y el orden de las parejas también cuenta: al revés, saldría `Sin novedad., Reme`.
+"""
+explicacion_facil = """
+Las 2 closures cambian `parte`. Cada una lleva dentro un pase de obra (`&mut`).
+Ese pase dura desde que se crea la closure hasta su último uso.
+No puede haber 2 a la vez: artículo E0499.
+Por eso la primera se usa antes de crear la segunda.
+
+El orden también cuenta. Al revés saldría `Sin novedad., Reme`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos cambian `parte`. ¿Pueden estar preparadas a la vez, esperando su turno?" },

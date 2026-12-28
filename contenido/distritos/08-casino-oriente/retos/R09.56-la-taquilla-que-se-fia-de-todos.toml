@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.4", "C09.9", "C01.6"]
 estado = "borrador"
 enunciado = "Esta taquilla solo se tendría que abrir con el 14. Tiene que salir `90: nada` y, debajo, `14: se abre`, pero se abre con los dos. Toca la línea culpable y arréglala:"
+enunciado_facil = "Esta taquilla solo se tiene que abrir con el 14. Tiene que salir `90: nada` y, debajo, `14: se abre`. Pero se abre con los 2. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let clave = 14;
@@ -24,6 +25,16 @@ explicacion = """
 Un nombre en la boca de una rampa no se compara con nada: es una variable nueva, que recoge lo que venga. Este `clave` tapa al de fuera, y por ahí
 entra cualquier número. Para comparar hace falta un portero, una [[guarda]], y que el nombre nuevo sea otro: `Some(n) if n == clave`. El
 Escribano lo avisaba al margen: a la línea 6 no llegaba nadie.
+"""
+explicacion_facil = """
+En un patrón, un nombre no compara nada.
+Crea una variable nueva que recoge lo que llega.
+El `clave` de la línea 5 tapa al de fuera, y por ahí entra cualquier número.
+
+Para comparar necesitas una [[guarda]], que es un `if`.
+Y el nombre nuevo tiene que ser otro: `Some(n) if n == clave`.
+
+El Escribano (el compilador) ya te avisaba: a la línea 6 no llegaba ningún número.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un nombre suelto en un [[patron|patrón]], ¿mira si el valor es igual a algo, o lo recoge sin preguntar?" },

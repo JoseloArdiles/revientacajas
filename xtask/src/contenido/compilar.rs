@@ -93,7 +93,6 @@ pub fn compilar(
         },
         etiquetas: f.etiquetas.clone(),
         enunciado: f.enunciado.trim().to_string(),
-        enunciado_facil: f.enunciado_facil.as_ref().map(|t| t.trim().to_string()),
         codigo,
         // En un reto de escribir, los archivos llevan la solución: esos van con el taller.
         archivos: f
@@ -136,7 +135,6 @@ pub fn compilar(
             .map(|r| conocida(r.texto.clone(), r.correcta, &None, &r.malentendido))
             .collect(),
         explicacion: f.explicacion.trim().to_string(),
-        explicacion_facil: f.explicacion_facil.as_ref().map(|t| t.trim().to_string()),
         libro: f.libro.clone(),
         guion: f.guion.clone(),
         cuerpo,

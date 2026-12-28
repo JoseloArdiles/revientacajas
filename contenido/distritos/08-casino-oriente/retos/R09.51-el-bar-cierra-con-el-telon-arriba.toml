@@ -35,6 +35,14 @@ explicacion = """
 La [[firma]] pide un tipo, y el tipo es el [[enum]] entero: `Bar`. Así `pedir` sirve para cualquiera de sus posiciones. En la llamada va un valor, y
 un valor está en una sola posición: `Bar::Cerrado`. La del telón se llama igual, pero es de otro selector, y `pedir` no la acepta.
 """
+explicacion_facil = """
+La [[firma]] pide un tipo. El tipo es el [[enum]] entero: `Bar`.
+Así `pedir` sirve para todas sus variantes.
+
+En la llamada va un valor. Un valor es una sola variante: `Bar::Cerrado`.
+
+`Telon::Cerrado` se llama igual, pero es de otro `enum`. `pedir` no lo acepta.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En una firma se dice qué clase de cosa entra. En una llamada se entrega una en concreto. ¿Cuál es cuál?" },
     { herramienta = "rayos_x", texto = "Mira las bocas de las rampas y la otra llamada. ¿De qué selector son?", lineas = [12, 13, 19] },

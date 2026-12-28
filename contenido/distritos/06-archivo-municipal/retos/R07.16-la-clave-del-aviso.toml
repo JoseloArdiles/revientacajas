@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.1", "C07.2"]
 estado = "borrador"
 enunciado = "De un aviso se recorta la clave, y de la clave, el centro. ¿Qué imprime este programa?"
+enunciado_facil = "El programa recorta la clave de un aviso. Después recorta el centro de esa clave. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let aviso = String::from("clave brisa");
@@ -19,6 +20,16 @@ explicacion = """
 `clave` enmarca el aviso desde la posición 6 hasta el final: `brisa`. Para recortar `clave` se vuelve a contar desde el 0, y ahora la
 `b` es la 0 y la `r`, la 1. `[1..4]` se para antes de la 4, que es la `a`: sale `ris`. Sigue sin copiarse nada: `centro` es otra ventanilla,
 más pequeña, sobre la misma taquilla.
+"""
+explicacion_facil = """
+`clave` mira el aviso desde la posición 6 hasta el final: `brisa`.
+
+`centro` recorta `clave`, y ahí se cuenta otra vez desde el 0.
+La `b` es la 0 y la `r` es la 1.
+`[1..4]` se para antes de la 4, que es la `a`. Sale `ris`.
+
+Los recortes no copian las letras.
+`clave` y `centro` miran la misma taquilla, la de `aviso`.
 """
 guion = "G07-un-recorte-del-recorte"
 pistas = [

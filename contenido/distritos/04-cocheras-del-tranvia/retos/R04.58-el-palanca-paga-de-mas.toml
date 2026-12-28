@@ -8,6 +8,7 @@ estado = "borrador"
 personaje = "palanca"
 etiquetas = ["desastre-palanca"]
 enunciado = "Hasta las 22, el billete vale 5; después, 6 más 2 de recargo. El Palanca se apuntó así las tarifas y pagó 7 a mediodía. Toca la línea culpable y arréglala:"
+enunciado_facil = "Hasta las 22, el billete vale 5. Después vale 6, más 2 de recargo. El Palanca escribió así las tarifas y pagó 7 a mediodía. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     for hora in [12, 23] {
@@ -20,6 +21,14 @@ libro = "3.5"
 explicacion = """
 El `+ 2` va detrás de la última llave: ya no es del `else`, y se suma a lo que entregue el `if`, sea de día o de noche. Para que el recargo
 sea solo de noche tiene que estar dentro de las llaves de esa [[rama]], como parte de lo que entrega.
+"""
+explicacion_facil = """
+El `+ 2` va detrás de la última llave.
+Ya no es del `else`.
+Se suma a lo que entrega el `if`, de día y de noche.
+
+El recargo es solo de noche.
+Tiene que ir dentro de las llaves de esa [[rama]]: `else { 6 + 2 }`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De noche sale bien y de día sobran 2. ¿De quién es ese 2: de una rama o de las dos?" },

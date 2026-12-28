@@ -22,6 +22,16 @@ explicacion = """
 `sort()` ordena lo que hay en un estante, que va del primer hueco al último. En un [[hashmap|`HashMap`]] no hay primera percha ni última, y
 no tiene `sort`: artículo E0599. Para leer la carta por orden, se pasan las claves a un [[vec|`Vec`]] y se ordena ese `Vec`.
 """
+explicacion_facil = """
+`sort()` ordena una lista, que va del primer hueco al último.
+En un [[hashmap|`HashMap`]] no hay primero ni último.
+Por eso no tiene `sort`. Es el artículo E0599.
+
+Para leer la carta por orden, haz esto:
+
+1. Pasa las claves a un [[vec|`Vec`]].
+2. Ordena ese `Vec`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Para ordenar algo hace falta un primero y un último. ¿Los hay en un guardarropa?" },
     { herramienta = "rayos_x", texto = "Mira qué es `carta` y qué se le pide después.", lineas = [4, 7] },

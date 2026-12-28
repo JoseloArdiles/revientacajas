@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.8", "C04.6"]
 estado = "borrador"
 enunciado = "El recorrido tiene cuatro paradas, y en la 3 hay obras: el tranvía pasa de largo y sigue hasta la 4. Ordena las líneas para que imprima las otras tres. Sobran dos:"
+enunciado_facil = "El recorrido tiene 4 paradas. En la 3 hay obras: el tranvía pasa de largo y sigue hasta la 4. Ordena las líneas para que imprima las otras 3. Sobran 2 líneas:"
 codigo = '''
 fn main() {
     for parada in 1..=4 {
@@ -20,6 +21,13 @@ libro = "3.5"
 explicacion = """
 La pregunta va antes del `println!`: si fuera detrás, la parada 3 ya se habría impreso. Cuando la condición da `true`,
 `continue` deja esa [[vuelta]] a medias y empieza la siguiente, la de la 4. Con `break`, a la 4 no se llegaría.
+"""
+explicacion_facil = """
+La pregunta va antes del `println!`.
+Si va detrás, la parada 3 ya se ha impreso.
+
+En la parada 3, `continue` deja la [[vuelta]] a medias y empieza la siguiente, la de la 4.
+Con `break`, el bucle acaba y no llega a la 4.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que saber antes de anunciar una parada?" },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C05.7", "C05.4"]
 estado = "borrador"
 enunciado = "Al barco le toca una lista más completa que a la aduana. Ordena las líneas para que imprima `Aduana: 20 sacos` y, debajo, `Barco: 20 sacos de azúcar`. Sobran dos:"
+enunciado_facil = "La lista del barco es más completa que la de la aduana. Ordena las líneas para que imprima `Aduana: 20 sacos` y, debajo, `Barco: 20 sacos de azúcar`. Sobran 2:"
 codigo = '''
 fn main() {
     let lista = String::from("20 sacos");
@@ -19,6 +20,17 @@ libro = "4.1"
 explicacion = """
 Primero nace la lista, después se encarga su taquilla gemela ([[clonar]]) y al final se escribe en la gemela. Como cada una tiene sus
 letras, la de la aduana sigue diciendo `20 sacos`. Con `let mut copia = lista;` no habría dos listas: habría una, con otro dueño.
+"""
+explicacion_facil = """
+El programa sigue 3 pasos:
+
+1. Crea `lista`.
+2. Encarga una taquilla gemela con `.clone()`: otro texto, con sus propias letras. Eso es [[clonar]].
+3. Añade el azúcar a la gemela.
+
+La lista de la aduana sigue diciendo `20 sacos`.
+
+Con `let mut copia = lista;` solo habría una lista, con otro dueño.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Al final se imprimen dos textos distintos. ¿Cuántas taquillas hacen falta?" },

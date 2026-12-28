@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C06.2", "C06.5"]
 estado = "borrador"
 enunciado = "`main` llama dos veces a la misma función. ¿Qué imprime este programa?"
+enunciado_facil = "`main` llama 2 veces a la misma función. ¿Qué imprime este programa?"
 codigo = '''
 fn subir_botin(botin: &mut u32) {
     *botin += 100;
@@ -23,6 +24,16 @@ explicacion = """
 La función no recibe un 50: recibe un **pase de obra** hasta el `botin` de `main`. Con `*botin += 100` sigue la flecha y cambia lo
 que hay al final, que es el número de `main`. La primera llamada lo deja en 150 y la segunda parte de ahí: 250. Con
 `botin: u32` habría entrado una fotocopia, y el de `main` seguiría en 50.
+"""
+explicacion_facil = """
+La función recibe un **pase de obra**, `&mut`: una flecha hasta el `botin` de `main`.
+`*botin += 100` sigue la flecha y cambia el número de `main`.
+
+- La primera llamada lo deja en 150.
+- La segunda llamada lo deja en 250.
+
+Con `botin: u32`, la función recibiría una copia.
+El `botin` de `main` seguiría valiendo 50.
 """
 guion = "G06-subir-el-botin"
 pistas = [

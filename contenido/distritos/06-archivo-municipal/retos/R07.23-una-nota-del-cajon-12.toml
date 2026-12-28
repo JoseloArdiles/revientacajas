@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.4", "C07.1"]
 estado = "borrador"
 enunciado = "Esta nota dice en qué cajón hay que buscar. Escribe los dos números que faltan para que imprima `cajón: 12`, sin espacios de más:"
+enunciado_facil = "Esta nota dice en qué cajón hay que buscar. Escribe los 2 números que faltan para que imprima `cajón: 12`, sin espacios de más:"
 codigo = '''
 fn main() {
     let nota = String::from("cajón 12");
@@ -19,6 +20,17 @@ explicacion = """
 La `ó` ocupa las posiciones 3 y 4. Detrás van la `n`, en la 5, y el espacio, en la 6. Por eso el primer recorte se para en el 6 y el
 segundo empieza en el 7. Contando letras saldrían un 5 y un 6, y el programa imprimiría `cajó:  12`: una letra de menos y un espacio
 de más. La tilde mueve un sitio todo lo que va detrás.
+"""
+explicacion_facil = """
+En `cajón`, la `ó` ocupa 2 posiciones: la 3 y la 4.
+Detrás van la `n`, en la 5, y el espacio, en la 6.
+
+- El primer recorte se para en el 6.
+- El segundo recorte empieza en el 7.
+
+Si cuentas letras, salen un 5 y un 6.
+El programa imprimiría `cajó:  12`: una letra de menos y un espacio de más.
+La tilde mueve un sitio todo lo que va detrás.
 """
 guion = "G07-una-nota-del-cajon-12"
 pistas = [

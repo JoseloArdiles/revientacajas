@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.4"]
 estado = "borrador"
 enunciado = "En cada vuelta suben 15 viajeros. Con más de 40, el tranvía sale del circuito, y se guarda cuántos lleva. Ordena las líneas para que imprima `Salen 45`. Sobran dos:"
+enunciado_facil = "En cada vuelta suben 15 viajeros. Con más de 40, el tranvía sale del circuito y se guarda cuántos lleva. Ordena las líneas para que imprima `Salen 45`. Sobran 2 líneas:"
 codigo = '''
 fn main() {
     let mut viajeros = 0;
@@ -22,6 +23,16 @@ libro = "3.5"
 explicacion = """
 `viajeros` nace antes del [[bucle]], o empezaría de cero en cada [[vuelta]]. Dentro suben 15 y se pregunta: 15, 30, 45. En la
 tercera se frena, y `break viajeros` entrega el 45. Para que alguien lo guarde, el `loop` va detrás de `let salen =`.
+"""
+explicacion_facil = """
+`viajeros` se crea antes del [[bucle]].
+Si se crea dentro, empieza de 0 en cada [[vuelta]].
+
+En cada vuelta suben 15 y se pregunta: 15, 30 y 45.
+45 es más de 40.
+`break viajeros` sale del bucle y entrega el 45.
+
+Para guardar ese valor, el `loop` va detrás de `let salen =`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que existir antes de la primera vuelta? ¿Y qué se hace en todas?" },

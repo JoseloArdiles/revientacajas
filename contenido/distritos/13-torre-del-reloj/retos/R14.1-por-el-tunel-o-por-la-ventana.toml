@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.3", "C14.4"]
 estado = "borrador"
 enunciado = "Hay dos maneras de salir de la torre, y la banda se queda con la del nombre más largo. ¿Compila este programa?"
+enunciado_facil = "Hay 2 maneras de salir de la torre. La banda elige la del nombre más largo. ¿Compila este programa?"
 codigo = '''
 fn mas_largo(a: &str, b: &str) -> &str {
     if a.len() > b.len() { a } else { b }
@@ -21,6 +22,15 @@ explicacion = """
 Entran dos pases y sale uno. El Escribano lee solo la firma, y sus [[elision|sellos]] no saben a cuál de los dos atarlo: lo pide, artículo E0106. Se arregla
 con un [[anotacion-de-lifetime|hilo]]: `fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str`. Dice que lo que sale vale, como mucho, lo que valga la
 entrada más corta.
+"""
+explicacion_facil = """
+Entran 2 pases (referencias) y sale uno.
+El Escribano (el compilador) solo lee la firma.
+Tiene unas reglas, sus [[elision|sellos]], para saber de cuál es la salida. Aquí no le bastan: artículo E0106.
+
+Se arregla con un [[anotacion-de-lifetime|hilo]], que es la anotación `'a`:
+`fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str`.
+Dice que la salida vale mientras valgan las 2 entradas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De dónde puede venir lo que devuelve la función? ¿Está escrito en algún sitio?" },

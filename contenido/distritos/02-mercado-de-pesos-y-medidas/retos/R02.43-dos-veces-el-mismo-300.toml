@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.2", "C02.8", "C02.7"]
 estado = "borrador"
 enunciado = "El estuche y la fila guardan los mismos números, y de cada uno se saca el primero. El programa no compila:"
+enunciado_facil = "`estuche` es una tupla y `fila` es un array. Guardan los mismos números. De cada uno se lee el primero. El programa no compila:"
 codigo = '''
 fn main() {
     let estuche = (90, 300);
@@ -20,6 +21,17 @@ explicacion = """
 La línea 5 guarda `fila[0]` en un `u8`. En un [[array]] todo es del mismo tipo, así que el 300 también tendría que ser un `u8`, y
 no cabe: la marca sale en la línea 3, que es donde está escrito. En la [[tupla]], cada pieza tiene su tipo. El 90 es un `u8`; el
 300, un `i32`, y ahí cabe de sobra.
+"""
+explicacion_facil = """
+En un [[array]], todos los valores son del mismo tipo.
+La línea 5 guarda `fila[0]` en un `u8`.
+Entonces todo el array es de `u8`.
+El 300 no cabe en un `u8`.
+El error sale en la línea 3, porque ahí está escrito el 300.
+
+En una [[tupla]], cada valor tiene su tipo.
+El 90 es un `u8` y el 300 es un `i32`.
+Ahí sí cabe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de los dos obliga a que todo lo que guarda sea del mismo tipo?" },

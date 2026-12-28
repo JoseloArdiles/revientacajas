@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.4", "C13.6"]
 estado = "borrador"
 enunciado = "La máquina de grabar solo acepta lo que lleve la insignia `Grabar`, y falta un examen. ¿Qué hay que escribir en el hueco para que la última línea sea `Se graba: letra B`?"
+enunciado_facil = "La máquina de grabar solo acepta tipos con la insignia `Grabar`. Falta un examen. ¿Qué escribes en el hueco para que la última línea sea `Se graba: letra B`?"
 codigo = '''
 trait Grabar {
     fn marca(&self) -> String;
@@ -36,6 +37,16 @@ libro = "10.2"
 explicacion = """
 Una insignia tuya la puede llevar también un tipo de Rust. A `sellar` le llegan un número y una letra, y los dos tienen que llevar `Grabar`. El examen del
 número ya está; el de la letra es `impl Grabar for char`. Sin él, la última llamada sería el artículo E0277.
+"""
+explicacion_facil = """
+La insignia es un trait, y el examen es su `impl`.
+Un trait tuyo también vale para los tipos de Rust.
+`sellar` recibe un número y una letra. Los 2 tienen que cumplir `Grabar`:
+
+- El `impl` del número ya está.
+- El de la letra es `impl Grabar for char`.
+
+Sin él, la última llamada sería el artículo E0277.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que llevar lo que entra en `sellar`? ¿Y quién no lo lleva todavía?" },

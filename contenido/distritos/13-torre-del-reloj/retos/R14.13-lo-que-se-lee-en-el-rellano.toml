@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.6", "C07.2"]
 estado = "borrador"
 enunciado = "Aquí nacen cuatro variables. Tres solo miran, y una de esas tres es un `&'static str`. ¿Cuál?"
+enunciado_facil = "Aquí nacen 4 variables. Hay 3 que solo miran. Una de esas 3 es un `&'static str`. ¿Cuál?"
 codigo = '''
 fn main() {
     let parte = String::from("Todo en orden");
@@ -20,6 +21,15 @@ libro = "10.3"
 explicacion = """
 Las letras de un [[literal]] van dentro del propio programa, y `lema` las mira ahí: es un [[static|`&'static str`]]. `entero` y `trozo` también miran, pero sus
 letras son de `parte`, y su taquilla se vacía en la `}`. Un trozo del rótulo, como `&lema[..7]`, sí seguiría siendo `'static`.
+"""
+explicacion_facil = """
+Las letras de un [[literal]] van dentro del propio programa.
+`lema` las mira ahí. Por eso es un [[static|`&'static str`]].
+
+`entero` y `trozo` también miran, pero sus letras son de `parte`.
+Esas letras desaparecen en la `}`, con su dueño.
+
+Un trozo del rótulo, como `&lema[..7]`, también es `'static`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De cada texto, la misma pregunta: ¿sus letras están en una taquilla o en la pared?" },

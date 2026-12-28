@@ -23,6 +23,16 @@ La firma y la llamada tienen que decir lo mismo: si `main` entrega `&mensaje`, l
 porque contar es solo mirar. En El Puerto, para recuperar el mensaje había que devolverlo junto con la cuenta, en una tupla. Aquí
 la llave no sale de `main`, y la línea 8 puede leerlo.
 """
+explicacion_facil = """
+La firma y la llamada tienen que decir lo mismo.
+`main` entrega `&mensaje`. Por eso la función recibe un `&String`: un pase para mirar.
+Contar es solo mirar, así que con eso basta.
+
+La llave no sale de `main`. Por eso la línea 8 puede leer `mensaje`.
+
+En El Puerto había que devolver el mensaje y la cuenta en una tupla.
+Con un pase ya no hace falta.
+"""
 guion = "G06-contar-sin-quedarselo"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿La función necesita quedarse con el texto, cambiarlo o solo mirarlo?" },

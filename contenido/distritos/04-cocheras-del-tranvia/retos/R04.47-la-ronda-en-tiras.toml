@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.6", "C04.1", "C04.2"]
 estado = "borrador"
 enunciado = "La ronda pasa por los pisos del 1 al 15. En los múltiplos de 3 hay una cámara; en los de 5, un guardia; en los demás se imprime el número. Coloca las líneas que faltan. Sobran dos:"
+enunciado_facil = "La ronda pasa por los pisos del 1 al 15. En los múltiplos de 3 hay una cámara. En los de 5 hay un guardia. En los demás se imprime el número. Coloca las líneas que faltan. Sobran 2:"
 codigo = '''
 fn main() {
     for piso in 1..=15 {
@@ -25,6 +26,19 @@ libro = "3.5"
 explicacion = """
 El `for` da una [[vuelta]] por piso y en cada una se toma una sola [[rama]]. La pregunta doble va la primera: si se mirase antes la
 cámara, el piso 15 no llegaría a ella. Las dos líneas que sobran compilan y se ejecutan. La ronda acaba, pero no es la buena.
+"""
+explicacion_facil = """
+El `for` da una [[vuelta]] por piso.
+En cada una se toma una sola [[rama]].
+Un piso es múltiplo de 3 si al dividirlo entre 3 no sobra nada: `piso % 3 == 0`.
+
+La pregunta doble va la primera.
+Si va antes la de la cámara, el piso 15 no llega a la pregunta doble.
+
+Las 2 líneas que sobran compilan, pero la ronda sale mal:
+
+- `1..15` no llega al piso 15.
+- Con `||` basta con una de las 2 preguntas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas vueltas tiene que dar? ¿Y en qué piso se cumplen las dos preguntas a la vez?" },

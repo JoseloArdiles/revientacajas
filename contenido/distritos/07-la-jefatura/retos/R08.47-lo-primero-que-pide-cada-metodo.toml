@@ -61,6 +61,15 @@ explicacion = """
 queda. Por eso hay un `let` en la línea 42: la hucha renovada es otra ficha. Y `nueva` no lleva ninguno de los tres: cuando se la
 llama, todavía no hay ficha.
 """
+explicacion_facil = """
+- `probar` cambia la ficha: gasta un intento y puede abrir la caja. Pide `&mut self`.
+- `agotada` solo pregunta. Le basta con `&self`.
+- `renovar` necesita la ficha entera, porque `..self` toma de ella los demás campos. Pide `self` y se la queda.
+
+La línea 42 lleva `let` porque la hucha renovada es otra ficha.
+
+En `nueva` no hay `self`: cuando la llamas, todavía no existe la ficha.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada método, la misma pregunta: ¿escribe en un renglón, solo lee o usa la ficha entera para hacer otra?" },
     { herramienta = "rayos_x", texto = "Mira en qué líneas se cambia un campo y en cuál se rellena otra ficha. Y en `main`, a qué método se llama con una hucha que ya no lleva `mut`.", lineas = [20, 22, 32, 43] },

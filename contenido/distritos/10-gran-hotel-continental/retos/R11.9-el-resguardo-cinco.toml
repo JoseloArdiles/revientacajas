@@ -22,6 +22,17 @@ Un [[hashmap|`HashMap`]] busca por la [[clave]], que es el resguardo. Aquí hay 
 siempre un [[option|`Option`]], y cuando la clave no está, es `None`. El Escribano no puede avisar antes, porque las perchas se llenan
 al ejecutar el programa.
 """
+explicacion_facil = """
+Un [[hashmap|`HashMap`]] es como un guardarropa. Busca cada cosa por su [[clave]], que es el resguardo.
+Aquí hay un 8 y un 3. El 5 no está.
+
+Eso no es un error.
+[[get|`get`]] siempre da un [[option|`Option`]], un valor que puede estar vacío.
+Cuando la clave no está, da `None`.
+
+El Escribano (el compilador) no puede avisar antes.
+Las perchas se llenan al ejecutar el programa.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`get` contesta con un apartado de correos. ¿Cómo está el apartado cuando no hay carta?" },
     { herramienta = "rayos_x", texto = "Aquí están los dos resguardos que se han dado y el que se enseña.", lineas = [5, 6, 7] },

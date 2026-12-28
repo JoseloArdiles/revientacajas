@@ -30,6 +30,14 @@ explicacion = """
 El tercer [[elision|sello]] ata lo que sale de `leer` a `reloj`. Hasta que `vista` se lee en la línea 16, la ficha está prestada: se mira y no se cambia. La 15
 la cambia antes de tiempo, y es el artículo E0506. Con `let vista = *reloj.leer("El sereno");` se guardaría el número, y compilaría.
 """
+explicacion_facil = """
+El tercer [[elision|sello]] ata la salida de `leer` a `reloj`.
+Un sello es una regla del Escribano (el compilador).
+`vista` se lee en la línea 16. Hasta ahí, `reloj` está prestado: se mira, pero no se cambia.
+La línea 15 lo cambia antes: artículo E0506.
+
+Con `let vista = *reloj.leer("El sereno");` guardas el número, y compila.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En un método, ¿a quién va atado lo que sale? ¿Y qué se hace aquí con él?" },
     { herramienta = "rayos_x", texto = "Une la firma con la llamada, y busca dónde se usa `vista` por última vez.", lineas = [6, 14, 15, 16] },

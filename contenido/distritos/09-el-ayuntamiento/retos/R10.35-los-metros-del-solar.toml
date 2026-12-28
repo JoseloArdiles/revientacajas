@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.4", "C10.5"]
 estado = "borrador"
 enunciado = "El campo `metros` no lleva `pub`, y se nombra en varios sitios. En uno de ellos se para el Escribano, y el programa no compila:"
+enunciado_facil = "El campo `metros` no lleva `pub`. El programa lo nombra en varios sitios. En uno de ellos se para el Escribano, y no compila:"
 codigo = '''
 mod catastro {
     pub struct Solar {
@@ -36,6 +37,15 @@ explicacion = """
 El sobre se abre en todo `catastro`, y no solo en un `impl`: `medir` rellena `metros` en la línea 8. También se abre en `tasas`, que está
 dentro, porque el de dentro entra en lo de sus antepasados. `main` está fuera, y ahí se para: artículo E0616. Lo que sí puede hacer es pedirle la
 tasa a `cobrar`.
+"""
+explicacion_facil = """
+Un campo privado se puede usar en todo su módulo, y no solo en un `impl`.
+
+- `medir` está en `catastro`. Puede rellenar `metros` en la línea 8.
+- `cobrar` está en `tasas`, que está dentro de `catastro`. También puede usarlo.
+- `main` está fuera, y no puede. Es el artículo E0616.
+
+`main` sí puede pedirle la tasa a `cobrar`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Dónde se puede usar un campo sin `pub`? Piensa en su departamento y en los que hay dentro de él." },

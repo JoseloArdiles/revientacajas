@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.2", "C05.1"]
 estado = "borrador"
 enunciado = "Hay que añadirle el número al rótulo del muelle, pero el Escribano no deja pasar la línea 3. Cambia cómo nace `rotulo` para que imprima `Muelle 7`:"
+enunciado_facil = "El programa no compila por la línea 3. Cambia el valor con el que nace `rotulo`. Tiene que imprimir `Muelle 7`:"
 codigo = '''
 fn main() {
     let mut rotulo = @@texto:"Muelle"@@;
@@ -18,6 +19,16 @@ explicacion = """
 Un [[literal]] viene escrito en el programa: con un `&str` se mira, pero no se le puede añadir nada, y por eso no tiene `push_str`.
 `String::from("Muelle")` encarga una taquilla con esas letras, y en la taquilla sí caben más. El `mut` no basta: deja cambiar la
 variable, pero no convierte un `&str` en un `String`.
+"""
+explicacion_facil = """
+`"Muelle"` es un [[literal]]: un texto escrito en el programa. Su tipo es `&str`.
+Un `&str` solo mira unas letras. No puede añadir más, y por eso no tiene `push_str`.
+
+`String::from("Muelle")` encarga una taquilla y copia dentro esas letras.
+En la taquilla caben más.
+
+El `mut` no basta.
+Deja cambiar la variable, pero no convierte un `&str` en un `String`.
 """
 guion = "G05-un-rotulo-que-tiene-que-crecer"
 pistas = [

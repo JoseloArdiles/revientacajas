@@ -25,6 +25,17 @@ Un `Cajon` lleva dentro un número, pero su tipo no es `u32`. En la línea 10 ll
 E0308. Hace bien, porque son 30 fichas, y no el cajón 30. Para eso sirve una [[struct-de-tupla|estructura de tupla]] con un solo
 [[campo]]: para que nadie confunda dos números.
 """
+explicacion_facil = """
+Un `Cajon` lleva un número dentro, pero no es un `u32`.
+Son 2 tipos distintos.
+
+La línea 10 le da a `abrir` un 30, que es un número suelto.
+Pero `abrir` pide un `Cajon`. Es el artículo E0308.
+
+El error te ayuda: ese 30 son fichas, no el cajón 30.
+Para eso sirve una [[struct-de-tupla|estructura de tupla]] con un solo [[campo]].
+Así nadie confunde 2 números.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `Cajon` lleva dentro un `u32`. ¿Son por eso el mismo tipo?" },
     { herramienta = "rayos_x", texto = "Compara lo que pide la firma con lo que recibe en cada llamada.", lineas = [3, 8, 10] },

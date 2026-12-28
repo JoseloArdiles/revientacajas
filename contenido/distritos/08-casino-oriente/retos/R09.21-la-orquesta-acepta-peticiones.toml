@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.4", "C09.5"]
 estado = "borrador"
 enunciado = "La orquesta toca lo que le pidan, menos la canción 9: esa no se la sabe nadie. ¿Qué se pone en el hueco?"
+enunciado_facil = "La orquesta toca lo que le piden, menos la canción 9. ¿Qué pones en el hueco?"
 codigo = '''
 enum Peticion {
     Cancion(u32),
@@ -31,6 +32,15 @@ explicacion = """
 Entre los paréntesis de un [[patron|patrón]] cabe un valor exacto o un nombre. `Cancion(9)` solo admite la 9. `Cancion(n)` admite cualquiera
 y la llama `n`, para poder usarla detrás de `=>`. La exacta está arriba: la 9 cae por ella, y la 4, que ahí no encaja, prueba la
 siguiente.
+"""
+explicacion_facil = """
+Dentro de un [[patron|patrón]] puede ir un valor exacto o un nombre.
+
+- `Cancion(9)` solo admite la 9.
+- `Cancion(n)` admite cualquiera y la llama `n`. Detrás de `=>` puedes usar ese nombre.
+
+El valor exacto va arriba.
+La 9 entra por ahí. La 4 no encaja, y prueba el brazo siguiente.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas canciones tienen que caer por esa rampa: todas, varias o una?" },

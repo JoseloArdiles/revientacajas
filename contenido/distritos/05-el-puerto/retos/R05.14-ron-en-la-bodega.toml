@@ -18,6 +18,16 @@ explicacion = """
 Compila. En la línea 3, `cubierta` entrega su llave a `bodega` ([[mover]]), y en la 4 abre quien la tiene. Entregar la llave no es
 ningún error: lo que el Escribano no deja es usar después a quien ya la entregó, y aquí nadie vuelve a pedir `cubierta`.
 """
+explicacion_facil = """
+El programa compila.
+En la línea 3, `cubierta` entrega su llave a `bodega`. Eso es [[mover]].
+La llave es el permiso para usar el texto.
+En la línea 4 se lee `bodega`, que tiene la llave.
+
+Entregar la llave no es un error.
+El error es usar después la variable que la entregó.
+Aquí, `cubierta` no se vuelve a usar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Se puede leer una taquilla si se tiene la llave. ¿Quién la tiene al final?" },
     { herramienta = "rayos_x", texto = "En la línea 4 se pide una sola variable. Mira qué recibió en la 3.", lineas = [3, 4] },

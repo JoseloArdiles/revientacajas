@@ -33,6 +33,15 @@ Con [[as-en-use|`as`]] se cambia el nombre de la tarjeta, no adónde lleva: `alc
 piso`. La otra tarjeta no lleva `as`, y su nombre es el de la función, `atender`: es la de `alcaldia`. Sin ese `as` habría dos tarjetas iguales,
 y eso no se admite.
 """
+explicacion_facil = """
+Un `use` es como una tarjeta de visita: un nombre que dice adónde ir.
+[[as-en-use|`as`]] cambia el nombre de la tarjeta. No cambia adónde lleva.
+
+- `alcalde()` llama a la función `atender` de `conserjeria`. Sale `Tercer piso`.
+- `atender()` llama a la de `alcaldia`. Sale `Hoy no recibe`.
+
+Sin ese `as` habría 2 nombres iguales, y Rust no lo admite.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dice adónde lleva una tarjeta: el nombre que se le pone o el camino que tiene escrito?" },
     { herramienta = "rayos_x", texto = "En cada `use`, separa el camino del nombre con el que se queda la tarjeta.", lineas = [13, 14] },

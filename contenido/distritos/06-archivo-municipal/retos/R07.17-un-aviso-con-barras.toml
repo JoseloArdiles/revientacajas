@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.1"]
 estado = "borrador"
 enunciado = "El aviso trae tres datos separados por barras, y el programa tiene que imprimir `Reme: faro, ya`. Pero se come una letra. Toca la línea culpable y arréglala:"
+enunciado_facil = "El aviso trae 3 datos separados por barras. El programa tiene que imprimir `Reme: faro, ya`, pero pierde una letra. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let aviso = String::from("Reme/faro/ya");
@@ -20,6 +21,16 @@ explicacion = """
 La `f` de `faro` es la posición 5 y la `o`, la 8. Con `[5..8]` el [[recorte]] se para antes de la 8, y sale `far`. El segundo número
 tiene que ser el de la primera posición que ya no se quiere: la 9, donde está la barra. Lo mismo hace `quien`: se para antes de la 4,
 que es la otra barra, y por eso sale bien.
+"""
+explicacion_facil = """
+La `f` de `faro` es la posición 5, y la `o`, la 8.
+El [[recorte]] `[5..8]` se para antes de la 8. Por eso sale `far`.
+
+El segundo número es la primera posición que ya no quieres.
+Aquí es la 9, donde está la barra: `[5..9]`.
+
+`quien` sale bien por lo mismo.
+Se para antes de la 4, que es la otra barra.
 """
 guion = "G07-un-aviso-con-barras"
 pistas = [

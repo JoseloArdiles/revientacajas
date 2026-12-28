@@ -20,6 +20,13 @@ explicacion = """
 `iter()` pone en la cinta pases de visita: las latas no salen del estante, y después se pueden contar. [[into-iter|`into_iter()`]] entrega las llaves. El estante
 queda con el sello Movido, y la línea 6 lo necesita: sería el artículo E0382. Un `for lata in latas`, a secas, hace lo mismo que `into_iter()`.
 """
+explicacion_facil = """
+`iter()` presta las latas. El estante es el `Vec`: se queda entero, y después se puede contar.
+[[into-iter|`into_iter()`]] entrega las latas. El `Vec` ya no se puede usar.
+La línea 6 lo necesita: sería el artículo E0382.
+
+Un `for lata in latas`, sin `&`, hace lo mismo que `into_iter()`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién tiene el estante cuando acaba el bucle?" },
     { herramienta = "rayos_x", texto = "Mira si alguien necesita `latas` después de la `}` del `for`.", lineas = [3, 6] },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C15.2"]
 estado = "borrador"
 enunciado = "El guardia de plomo tarda tres minutos en cada planta. Esta prueba lleva tres comprobaciones, y sale roja:"
+enunciado_facil = "El guardia de plomo tarda 3 minutos en cada planta. Esta prueba lleva 3 comprobaciones, y sale roja:"
 codigo = '''
 fn ronda(plantas: u32) -> u32 {
     plantas * 3
@@ -22,6 +23,14 @@ libro = "11.1"
 explicacion = """
 `assert_ne!` pide dos valores **distintos**, y `ronda(3)` es 9: son iguales. Las otras dos se cumplen, porque 3 es menor que 5, y `assert_eq!` pide que sean
 iguales, 6 y 6. Con una sola [[asercion|aserción]] que no se cumpla, la prueba entera sale roja.
+"""
+explicacion_facil = """
+- `assert!(ronda(1) < 5)` se cumple, porque 3 es menor que 5.
+- `assert_eq!` pide 2 valores iguales. Son 6 y 6, y se cumple.
+- `assert_ne!` pide 2 valores **distintos**. Son 9 y 9, y no se cumple.
+
+Basta con que falle una [[asercion|aserción]].
+Entonces, la prueba entera sale roja.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pide cada una: que algo sea verdad, que dos valores sean iguales o que no lo sean?" },

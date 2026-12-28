@@ -23,6 +23,15 @@ explicacion = """
 `break vueltas * 7` hace dos cosas: sale del [[bucle]] **y** entrega un valor. En ese momento `vueltas` vale 4, así que el
 `loop` entero vale 28, y eso es lo que guarda `codigo`. Solo `loop` puede entregar un valor: un `while` o un `for`, no.
 """
+explicacion_facil = """
+`break vueltas * 7` hace 2 cosas: sale del [[bucle]] **y** entrega un valor.
+Llega cuando `vueltas` vale 4.
+4 por 7 son 28.
+Ese es el valor del `loop`, y se guarda en `codigo`.
+
+Solo `loop` puede entregar un valor.
+Un `while` y un `for` no pueden.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto vale `vueltas` cuando la aguja da `true`? ¿Y qué lleva detrás el `break`?" },
     { herramienta = "rayos_x", texto = "En cada vuelta, primero se suma y después se pregunta. A la línea 6 solo se llega una vez.", lineas = [4, 5, 6] },

@@ -7,6 +7,7 @@ conceptos = ["C12.3", "C12.4"]
 personaje = "palanca"
 estado = "borrador"
 enunciado = "Ha llegado una hoja en blanco. `main` sabe qué decir en ese caso, pero el Palanca ha tocado `leer_ruta`, y el programa se para antes. Toca la línea culpable y arréglala:"
+enunciado_facil = "Ha llegado una hoja en blanco. `main` sabe qué decir en ese caso. Pero el Palanca ha tocado `leer_ruta`, y el programa se para antes. Toca la línea culpable y arréglala:"
 codigo = '''
 use std::num::ParseIntError;
 
@@ -27,6 +28,14 @@ explicacion = """
 La firma promete un [[result|`Result`]], pero si el texto está vacío, `unwrap` no contesta: llama a la inspectora. Por eso la rampa del `Err` de
 `main` no se usa nunca. Con [[interrogacion|`?`]], el error vuelve por el tubo a `main`, que ya tiene su frase. Con `expect`, el programa
 se pararía igual.
+"""
+explicacion_facil = """
+La firma promete un [[result|`Result`]].
+Pero con un texto vacío, `unwrap` no contesta: hay un pánico, y el programa se para.
+Por eso el brazo `Err` de `main` no se usa nunca.
+
+Con [[interrogacion|`?`]], el error vuelve a `main`, que ya tiene su frase.
+Con `expect`, el programa se pararía igual.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`main` tiene una rampa para el `Err`. ¿Por qué no le llega ninguno?" },

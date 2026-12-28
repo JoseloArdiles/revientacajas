@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C12.2", "C06.1"]
 estado = "borrador"
 enunciado = "Cada telegrama se atiende en la ventanilla y después se apunta entero en el libro. Hoy ha llegado uno bueno. ¿Qué va en el hueco para que valga también el día que llegue uno malo?"
+enunciado_facil = "Cada telegrama se atiende en la ventanilla. Después se apunta entero en el libro. Hoy ha llegado uno bueno. ¿Qué va en el hueco para que valga también con uno malo?"
 codigo = '''
 fn turno(texto: &str) -> Result<u32, String> {
     texto.parse().map_err(|_| format!("no leo «{texto}»"))
@@ -25,6 +26,14 @@ explicacion = """
 `Err(motivo)` se lleva el `String` que va dentro, y al libro ya no llegaría el telegrama entero. Da igual que hoy sea un `Ok(8)`: el Escribano mira las
 dos rampas antes de ejecutar nada. Con `&aviso`, el `match` lee con un [[prestar|pase de visita]]: `hora` y `motivo` también son pases, y el telegrama
 sigue entero.
+"""
+explicacion_facil = """
+`Err(motivo)` se lleva el `String` que va dentro. Al libro ya no llegaría el telegrama entero.
+Da igual que hoy sea un `Ok(8)`.
+El Escribano (el compilador) mira los 2 brazos antes de ejecutar nada.
+
+Con `&aviso`, el `match` lee con un [[prestar|pase de visita]]: el permiso para mirar.
+`hora` y `motivo` también son pases. El telegrama sigue entero.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "El `match` tiene que ver el telegrama. ¿Tiene que quedárselo?" },

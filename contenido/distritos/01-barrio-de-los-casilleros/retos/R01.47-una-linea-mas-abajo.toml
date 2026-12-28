@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C01.7", "C01.6", "C01.5"]
 estado = "borrador"
 enunciado = "Tal como está, imprime `Fondo: 60`. Si el cartel de la línea 6 se pusiera debajo de la `}` de la línea 7, ¿qué saldría?"
+enunciado_facil = "Este programa imprime `Fondo: 60`. Imagina que el cartel de la línea 6 va debajo de la `}` de la línea 7. ¿Qué imprime entonces?"
 codigo = '''
 fn main() {
     let mut fondo = 40;
@@ -21,6 +22,19 @@ explicacion = """
 Dentro del bloque hay dos casilleros `fondo`. La línea 4 va antes del segundo `let`, así que cambia el **de fuera**: de 40
 a 30. La 5 crea otro delante, con 60, y ese se va con la `}`. Debajo de ella vuelve a verse el de fuera, con sus 30: cerrar
 un bloque se lleva lo que nació dentro, pero no deshace lo que cambió fuera.
+"""
+explicacion_facil = """
+Un bloque es lo que va entre `{` y `}`.
+Dentro de este bloque hay 2 variables con el nombre `fondo`.
+
+- La línea 4 va antes del segundo `let`. Cambia la variable **de fuera**: de 40 a 30.
+- La línea 5 crea otra variable `fondo`, que vale 60.
+
+La segunda variable desaparece con la `}`.
+Debajo de la `}` se lee la de fuera, que vale 30.
+
+Al cerrar un bloque se va lo que se creó dentro.
+Lo que cambió fuera se queda cambiado.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos casilleros `fondo` hay? ¿En qué línea nace cada uno, y qué llave se lo lleva?" },

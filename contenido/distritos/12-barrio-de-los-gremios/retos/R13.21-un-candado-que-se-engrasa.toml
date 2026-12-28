@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.4", "C08.6"]
 estado = "borrador"
 enunciado = "En el barrio, muchos tipos llevan la insignia `Abrir`. El aprendiz ha añadido `engrasar`, que solo es cosa del candado, y el Escribano no acepta el programa. ¿Dónde tiene que ir?"
+enunciado_facil = "En el barrio, muchos tipos llevan la insignia `Abrir`. El aprendiz ha añadido `engrasar`, que solo es cosa del candado. El programa no compila. ¿Dónde tiene que ir?"
 codigo = '''
 trait Abrir {
     fn vueltas(&self) -> u32;
@@ -34,6 +35,13 @@ libro = "10.2"
 explicacion = """
 `engrasar` no está en la lista de `Abrir`: artículo E0407. En un [[impl-for|examen]] no puede faltar nada, y tampoco sobrar. Lo que solo sabe hacer el
 candado va en un `impl Candado`, como los métodos de la Jefatura. Los dos bloques conviven, y `self` es el mismo candado.
+"""
+explicacion_facil = """
+`engrasar` no está en la lista del trait `Abrir`: artículo E0407.
+En el [[impl-for|`impl` de un trait]] no puede faltar nada. Tampoco puede sobrar.
+
+`engrasar` solo lo hace el candado. Va en otro bloque: `impl Candado`.
+Un tipo puede tener los 2 bloques. En los 2, `self` es el mismo candado.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide qué va en un examen: la insignia, o quien se presenta?" },

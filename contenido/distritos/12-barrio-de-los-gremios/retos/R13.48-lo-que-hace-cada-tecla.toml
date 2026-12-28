@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C13.5", "C13.8", "C13.4"]
 estado = "borrador"
 enunciado = "Los tres exámenes están completos. La mochila saca sus herramientas de una en una, y todas se usan con la misma caja. ¿Qué imprime este programa?"
+enunciado_facil = "Los 3 exámenes (los `impl`) están completos. La mochila saca sus herramientas de una en una. Todas se usan con la misma caja. ¿Qué imprime este programa?"
 codigo = '''
 struct Caja {
     codigo: Vec<u8>,
@@ -74,6 +75,18 @@ explicacion = """
 El silenciador no escribe su precio y se queda con el que [[metodo-por-defecto|viene hecho]], 50; los otros dos ponen el suyo. La caja le
 llega con 5 intentos y sale con 8. Los rayos X van del 0 al 9 y apuntan los que no están, hasta tener tres: el 0 y el 1 sí están. `main` hace lo
 mismo con las tres, y cada una responde a su manera.
+"""
+explicacion_facil = """
+El silenciador no escribe su precio. Usa el que [[metodo-por-defecto|viene hecho]] en el trait: 50.
+Las otras 2 herramientas escriben el suyo.
+
+Cada herramienta hace una cosa:
+
+- El estetoscopio dice el primer dígito: 0.
+- El silenciador suma 3 intentos. La caja pasa de 5 a 8.
+- Los rayos X miran del 0 al 9. Apuntan los 3 primeros que no están.
+
+El 0, el 1 y el 4 sí están en el código. Por eso salen 2, 3 y 5.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cada línea empieza por una tecla y un precio. ¿Quién no ha escrito el suyo?" },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.5", "C08.4"]
 estado = "borrador"
 enunciado = "En la ficha de cada guardia hay un renglón para su placa, que es otra ficha. ¿Compila este programa?"
+enunciado_facil = "La ficha de cada guardia tiene un campo para su placa. La placa es otra ficha. ¿Compila este programa?"
 codigo = '''
 struct Placa(u32);
 
@@ -28,6 +29,17 @@ explicacion = """
 Para escribir un `Guardia`, Rust escribe sus campos uno a uno. El `bool` ya sabe enseñarse. La `Placa`, no: es un tipo tuyo, y encima de
 la línea 1 nadie lo ha pedido. Es el artículo E0277, y el Escribano marca el campo, la línea 5. `#[derive(Debug)]` vale solo para el
 [[struct]] que tiene debajo. Si lleva otros dentro, hace falta uno en cada uno.
+"""
+explicacion_facil = """
+Para escribir un `Guardia`, Rust escribe sus campos uno a uno.
+
+- `de_noche` es un `bool`. Rust ya sabe escribirlo.
+- `placa` es una `Placa`, un tipo tuyo. Encima de la línea 1 falta `#[derive(Debug)]`.
+
+Es el artículo E0277. El Escribano (el compilador) marca el campo, en la línea 5.
+
+`#[derive(Debug)]` solo vale para el [[struct]] que tiene debajo.
+Si lleva otros dentro, cada uno necesita el suyo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para enseñar una ficha hay que enseñar todo lo que lleva. ¿Sabe Rust enseñar cada uno de los campos?" },

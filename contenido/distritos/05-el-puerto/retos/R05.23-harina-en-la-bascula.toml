@@ -24,6 +24,16 @@ En la línea 8, `carga` entrega su llave a `pesar`. La función la devuelve en s
 guarde: la taquilla se vacía ahí mismo. En la 9, `carga` sigue con el gancho vacío, y sale el artículo E0382. Con
 `let carga = pesar(carga);` la llave tendría dónde colgarse.
 """
+explicacion_facil = """
+En la línea 8, `carga` entrega su llave a `pesar`: el permiso para usar el texto.
+`pesar` la devuelve en su última línea, pero `main` no la guarda.
+La taquilla se vacía ahí mismo.
+
+En la línea 9, `carga` ya no tiene la llave. Es el artículo E0382.
+
+El arreglo es `let carga = pesar(carga);`.
+Así, una variable nueva guarda la llave que vuelve.
+"""
 guion = "G05-harina-en-la-bascula"
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función puede devolver una llave. ¿Qué hace falta para quedarse con ella?" },

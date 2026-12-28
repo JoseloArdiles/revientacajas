@@ -22,6 +22,16 @@ explicacion = """
 entregar nada. La [[firma]] promete un `u32`, así que no compila. Basta con quitar ese `;`. El de la línea 2 sí hace falta,
 porque ahí hay un `let`.
 """
+explicacion_facil = """
+`total` es una expresión y vale 12.
+Con un `;` detrás es una [[sentencia]]: hace algo, pero no vale nada.
+El 12 se tira, y la función no entrega ningún número.
+La [[firma]] promete un `u32`.
+Por eso no compila.
+
+El arreglo es quitar ese `;`.
+El de la línea 2 sí hace falta, porque esa línea es un `let`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "La firma promete un `u32`. ¿Qué línea lo entrega?" },
     { herramienta = "rayos_x", texto = "Compara el final de la línea 3 con lo que has visto en otras funciones que devuelven algo.", lineas = [1, 3] },

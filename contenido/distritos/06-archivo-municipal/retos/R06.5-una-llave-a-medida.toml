@@ -25,6 +25,17 @@ ninguna parte: sería una [[referencia-colgante|referencia colgante]]. Rust se p
 prestado y no recibe nada de donde prestarlo. De las dos ayudas de la ficha, aquí la buena es la segunda: devolver `String`, sin
 `&`, y en la línea 3 entregar `llave`. Así sale la llave, y no un pase.
 """
+explicacion_facil = """
+La `llave` de la línea 2 es de la función.
+En la `}` de la línea 4 desaparece, y su taquilla se vacía.
+Un pase llevaría a una taquilla vacía. Sería una [[referencia-colgante|referencia colgante]].
+
+Rust se para ya en la firma. Es el artículo E0106.
+La firma promete algo prestado, pero la función no tiene de dónde prestarlo.
+
+El arreglo es la segunda ayuda de la ficha: devolver el valor con su llave.
+La firma dice `-> String`, y la línea 3 dice `llave`, sin el `&`.
+"""
 guion = "G06-firma-sin-dueno"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién es el dueño del texto? ¿Cuándo se va ese dueño?" },

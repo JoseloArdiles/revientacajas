@@ -7,6 +7,7 @@ conceptos = ["C09.6", "C09.3"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "El pianista cobra 50 por noche y, si hay propina, se le suma. Tiene que salir `58` y, debajo, `50`, pero no compila. ¿Qué cambio lo arregla?"
+enunciado_facil = "El pianista cobra 50 por noche. Si hay propina, la suma. Tiene que salir `58` y, debajo, `50`. Pero el programa no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 fn cobrar(propina: Option<u32>) -> u32 {
     let extra: u32 = @@extra:propina@@;
@@ -23,6 +24,15 @@ explicacion = """
 `propina` es un `Option<u32>`, y `extra` pide un `u32`: artículo E0308. Hay que mirar el apartado y decidir qué se hace en los dos casos. Si hay
 propina, el [[match]] saca el número y lo llama `n`. Si no la hay, entrega un 0, y ese 0 lo eliges tú: `None` no lo lleva dentro. `unwrap()`
 no mira antes, y sin propina entra en pánico.
+"""
+explicacion_facil = """
+`propina` es un `Option<u32>`, y `extra` pide un `u32`. Es el artículo E0308.
+Tienes que mirar dentro y decidir qué haces en cada caso:
+
+- Si hay propina, el [[match]] saca el número y lo llama `n`.
+- Si no la hay, entrega un 0. Ese 0 lo eliges tú: `None` no lo lleva dentro.
+
+`unwrap()` no mira antes. Sin propina, el programa entra en pánico.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto vale `extra` una noche con propina? ¿Y una noche sin ella?" },

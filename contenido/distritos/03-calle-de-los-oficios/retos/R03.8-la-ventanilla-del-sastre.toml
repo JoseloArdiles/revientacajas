@@ -20,6 +20,14 @@ explicacion = """
 Un [[parametro|parámetro]] se escribe con el nombre delante, dos puntos y el tipo: `trajes: u32`. En un `let` el tipo se puede
 callar, porque se deduce del valor. En la [[firma]] no: quien la lee tiene que saber qué entra.
 """
+explicacion_facil = """
+Un [[parametro|parámetro]] se escribe en este orden: nombre, dos puntos y tipo.
+Aquí es `trajes: u32`.
+
+En un `let`, Rust deduce el tipo por el valor.
+En la [[firma]], el tipo se escribe siempre.
+Quien la lee tiene que saber qué entra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué dos cosas dice el rótulo de una ventanilla?" },
     { herramienta = "rayos_x", texto = "En la línea 2, el nombre del parámetro es `trajes`. Falta decir de qué tipo es, y en qué orden se escribe.", lineas = [1, 2] },

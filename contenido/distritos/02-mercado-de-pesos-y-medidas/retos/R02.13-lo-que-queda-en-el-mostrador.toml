@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C02.4"]
 estado = "borrador"
 enunciado = "Diecisiete monedas para cinco socios. Una de las tres cuentas dice cuántas quedan sin repartir:"
+enunciado_facil = "Hay 17 monedas para 5 socios. El programa hace 3 cuentas. Una de ellas dice cuántas monedas quedan sin repartir:"
 codigo = '''
 fn main() {
     let monedas = 17;
@@ -20,6 +21,15 @@ explicacion = """
 Entre enteros, `/` dice cuántas monedas le tocan a cada uno, 3, y `%`, cuántas quedan en el mostrador: se reparten 15 y
 sobran 2. Eso es el [[resto]]. La línea 5 divide números con punto y da 3.4: ahí no sobra nada, porque es como si
 las monedas también se partieran.
+"""
+explicacion_facil = """
+`/` dice cuántas monedas recibe cada socio: 3.
+`%` dice cuántas monedas sobran: 2.
+Es el [[resto]].
+Se reparten 15 monedas y quedan 2.
+
+La línea 5 divide números con punto y da 3.4.
+Ahí no sobra nada: es como partir también las monedas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Dos cuentas dicen cuánto le toca a cada uno. ¿Qué signo pregunta por lo que sobra?" },

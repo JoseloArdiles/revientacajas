@@ -27,6 +27,17 @@ Un `u32` suelto se fotocopia al asignarlo, y esta ficha no lleva otra cosa. Aun 
 sea: `let otra = caja;` entrega la ficha, y en la línea 12 a `caja` ya no se le puede leer ni un renglón. Es el artículo E0382. Rust
 no lo copia por su cuenta porque eso lo decide quien escribe el `struct`. Se pide con `#[derive(Clone, Copy)]`, y lo verás más adelante.
 """
+explicacion_facil = """
+Un `u32` suelto se copia cuando lo asignas.
+Un [[struct]] tuyo no se copia: se mueve.
+Pasa también cuando dentro solo hay números.
+
+`let otra = caja;` entrega la ficha entera a `otra`.
+En la línea 12, `caja` ya no la tiene. Es el artículo E0382.
+
+Quien escribe el `struct` decide si se puede copiar.
+Se pide con `#[derive(Clone, Copy)]`. Lo verás más adelante.
+"""
 guion = "G08-la-ficha-que-no-se-fotocopia"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué se da a `otra` en la línea 11: un número, o la ficha en la que está?" },

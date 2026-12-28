@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.6"]
 estado = "borrador"
 enunciado = "La suite Cigüeña estrena nombre. El teletipo cobra una moneda por casilla, y el pintor, una por letra. ¿Qué va en cada hueco?"
+enunciado_facil = "La suite Cigüeña estrena nombre. El teletipo cobra 1 moneda por casilla (un byte). El pintor cobra 1 moneda por letra. ¿Qué va en cada hueco?"
 codigo = '''
 fn main() {
     let suite = "Cigüeña";
@@ -17,6 +18,15 @@ libro = "8.2"
 explicacion = """
 `Cigüeña` tiene 7 letras, y `chars().count()` las cuenta una a una. `len()` cuenta casillas, que son [[byte|bytes]]: la `ü` y la `ñ` ocupan
 dos cada una, y salen 9. No hay una cuenta que pase de lo uno a lo otro, porque depende de qué letras sean.
+"""
+explicacion_facil = """
+`Cigüeña` tiene 7 letras. `chars().count()` las cuenta una a una.
+
+`len()` cuenta casillas, que son [[byte|bytes]].
+La `ü` y la `ñ` ocupan 2 cada una. En total son 9.
+
+No puedes sacar una cuenta de la otra.
+Depende de qué letras tenga el texto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién cobra por lo que ocupa el nombre, y quién, por lo que se lee?" },

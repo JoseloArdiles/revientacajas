@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C08.8", "C08.6"]
 estado = "borrador"
 enunciado = "Hay dos tampones en la mesa. En la línea 18, entre los paréntesis no hay nada. ¿Cuál de los dos gasta un uso?"
+enunciado_facil = "Hay 2 tampones en la mesa. En la línea 18, los paréntesis están vacíos. ¿Cuál de los 2 gasta un uso?"
 codigo = '''
 struct Tampon {
     usos: u32,
@@ -34,6 +35,17 @@ explicacion = """
 A una ficha se le habla con un punto, y la que va delante es la que entra en el [[metodo|método]] como [[self|self]]. Por eso no hace
 falta poner nada entre los paréntesis. El azul se queda en 39, y el rojo sigue en 90. En las líneas 16 y 17 pasa otra cosa:
 `Tampon::nuevo` se le pide al tipo, con `::`, porque el tampón todavía no existe.
+"""
+explicacion_facil = """
+La ficha que va delante del punto entra en el [[metodo|método]].
+Dentro del método se llama [[self|self]].
+Por eso los paréntesis están vacíos.
+
+`azul.gastar()` cambia el tampón azul: pasa de 40 a 39.
+El rojo sigue en 90.
+
+En las líneas 16 y 17, el tampón todavía no existe.
+Por eso `Tampon::nuevo` se le pide al tipo, con `::`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En una llamada con punto, ¿qué papel hace lo que va delante?" },

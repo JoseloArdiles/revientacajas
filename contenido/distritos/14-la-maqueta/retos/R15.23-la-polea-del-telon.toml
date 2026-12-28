@@ -32,6 +32,17 @@ explicacion = """
 `use super::subir;` baja un solo plano, el de `subir`. Dentro de `tests`, `bajar` sigue sin conocerse: artículo E0425. Se arregla con `use super::{bajar, subir};`, que trae los dos, o
 con `use super::*;`, que trae todos. Que `bajar` no lleve `pub` da igual: lo que falta es traerla.
 """
+explicacion_facil = """
+`use super::subir;` trae solo `subir`.
+Dentro de `tests`, `bajar` no se conoce. Es el artículo E0425.
+
+Hay 2 arreglos:
+
+- `use super::{bajar, subir};` trae las 2.
+- `use super::*;` trae todas.
+
+`bajar` no lleva `pub`, y da igual. Lo que falta es traerla.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas funciones de fuera usa la prueba? ¿Y cuántas se han traído?" },
     { herramienta = "rayos_x", texto = "Esta línea no acaba en `*`.", lineas = [11] },

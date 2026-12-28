@@ -22,6 +22,14 @@ explicacion = """
 Un [[modulo|módulo]] se escribe con `mod`, su nombre y unas llaves, y dentro van sus despachos. Este solo tiene uno, `saludar`. `main` está fuera,
 y tiene que decir de qué departamento es: `conserje::saludar()`. A secas, `saludar()` no se encuentra: artículo E0425.
 """
+explicacion_facil = """
+Un [[modulo|módulo]] se escribe con `mod`, su nombre y unas llaves.
+Dentro van sus funciones. Este solo tiene una: `saludar`.
+
+`main` está fuera del módulo.
+Tiene que decir de qué módulo es la función: `conserje::saludar()`.
+Con `saludar()` a secas, Rust no la encuentra. Es el artículo E0425.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué va dentro de qué: el departamento, el despacho y lo que se hace en él?" },
     { herramienta = "rayos_x", texto = "`main` ya está abierta. ¿Con cuál de las dos llamadas se sabe de qué departamento es la función?", lineas = [7] },

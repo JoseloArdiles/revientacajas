@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C09.5", "C09.9", "C09.3"]
 estado = "borrador"
 enunciado = "En la copia del Palanca, la cuenta vuelve a cero con cada ruido y la policía no llega nunca. Hay una rampa que gana cuando no le toca. ¿Qué hay que escribir en lugar del `_`?"
+enunciado_facil = "En la copia del Palanca, la cuenta vuelve a 0 con cada ruido. La policía no llega nunca. Un brazo gana cuando no le toca. ¿Qué escribes en lugar del `_`?"
 codigo = '''
 // Debug deja verla con {:?}. PartialEq, compararla con ==.
 #[derive(Debug, PartialEq)]
@@ -50,6 +51,16 @@ explicacion = """
 Gana la primera rampa que admite la ficha. En la cuarta vuelta la alarma ya suena y hay ruido: `_` admite cualquier posición, el portero dice
 que sí, y la cuenta vuelve a cero. Debajo hay una rampa mejor, pero no llega a probarse. Con `Self::Apagada`, esa boca solo es para la
 alarma apagada.
+"""
+explicacion_facil = """
+Gana el primer brazo que encaja.
+
+En la cuarta vuelta, la alarma ya suena y hay ruido.
+`_` admite cualquier variante, y el `if ruido` dice que sí.
+Por eso la cuenta vuelve a 0.
+Debajo hay un brazo mejor, pero no llega a probarse.
+
+Con `Self::Apagada`, ese brazo solo admite la alarma apagada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En la cuarta vuelta la alarma ya suena, y hay ruido. ¿Cuál es la primera rampa que la admite?" },

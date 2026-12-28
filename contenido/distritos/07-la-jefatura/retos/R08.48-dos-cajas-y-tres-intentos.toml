@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.2", "C08.3", "C08.1"]
 estado = "borrador"
 enunciado = "Las firmas ya están puestas. La hucha se abre con el 7, 1, 4, y la caja fuerte, con el 4, 0, 9. ¿Qué imprime este programa?"
+enunciado_facil = "Las firmas ya están puestas. La hucha se abre con el 7, 1, 4. La caja fuerte se abre con el 4, 0, 9. ¿Qué imprime este programa?"
 codigo = '''
 struct Caja {
     codigo: [u8; 3],
@@ -57,6 +58,17 @@ explicacion = """
 Cada ficha lleva su propia cuenta. A la hucha le quedaba un intento, y se gastó en la línea 39 con un código que no era el suyo. En la 41
 el código es el bueno, pero llega tarde: `probar` ve que está agotada y sale por la 18, sin comparar nada. A `fuerte` no le pasa nada de
 eso. Y `renovar` rellena otra ficha con 3 intentos; lo demás, el código y que sigue cerrada, sale de la vieja.
+"""
+explicacion_facil = """
+Cada ficha lleva su propia cuenta de intentos.
+
+- Línea 39: la hucha gasta su único intento con un código que no es el suyo.
+- Línea 40: la caja fuerte recibe su código y se abre.
+- Línea 41: la hucha recibe su código, pero ya no le quedan intentos. `probar` sale por la línea 18 sin comparar nada.
+
+`renovar` rellena otra ficha con 3 intentos.
+El código y `abierta` salen de la ficha vieja: sigue cerrada.
+Con 3 intentos, `agotada` contesta `false`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos fichas, con dos cuentas. ¿Cuántos intentos le quedan a cada una justo antes de cada llamada?" },

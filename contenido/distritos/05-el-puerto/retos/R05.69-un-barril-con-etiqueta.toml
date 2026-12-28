@@ -7,6 +7,7 @@ conceptos = ["C05.6", "C05.4", "C02.7"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "De un barril se apunta en una tupla lo que lleva y lo que pesa, y el programa saca las dos piezas. Compila. Después de la línea 4, ¿qué se puede seguir usando de `barril`?"
+enunciado_facil = "Una tupla guarda lo que lleva un barril y lo que pesa. El programa saca las 2 piezas y compila. Después de la línea 4, ¿qué se puede seguir usando de `barril`?"
 codigo = '''
 fn main() {
     let barril = (String::from("ron"), 40);
@@ -20,6 +21,16 @@ explicacion = """
 Cada pieza va por su cuenta. La `.0` es un `String`: entrega su llave a `licor`. La `.1` es un número, de los tipos [[copy|`Copy`]]: en
 `kilos` hay una fotocopia, y el 40 sigue en su sitio. La tupla se queda a medias, y Rust lo permite: `barril.1` se puede leer todavía.
 `barril` entero, no, porque le falta una pieza.
+"""
+explicacion_facil = """
+Cada pieza de la tupla va por su cuenta.
+
+- `barril.0` es un `String`. Entrega su llave a `licor`.
+- `barril.1` es un número, de los tipos [[copy|`Copy`]]. `kilos` recibe una copia, y el 40 sigue en la tupla.
+
+A la tupla le falta una pieza, y Rust lo permite.
+`barril.1` todavía se puede leer.
+`barril` entero ya no se puede usar.
 """
 guion = "G05-un-barril-con-etiqueta"
 pistas = [

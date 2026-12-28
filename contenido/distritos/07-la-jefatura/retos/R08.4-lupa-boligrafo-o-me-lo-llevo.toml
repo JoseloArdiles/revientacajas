@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.6"]
 estado = "borrador"
 enunciado = "`botin_visible` dice cuánto hay, `gastar_intento` descuenta un intento y `vaciar` acaba con la caja. ¿Qué le basta pedir a cada uno?"
+enunciado_facil = "`botin_visible` dice cuánto botín hay. `gastar_intento` quita un intento. `vaciar` acaba con la caja. ¿Qué le basta pedir a cada método?"
 codigo = '''
 struct Caja {
     botin: u32,
@@ -43,6 +44,18 @@ La firma de un [[metodo|método]] dice qué va a hacer con la ficha. `botin_visi
 `gastar_intento` corrige un renglón y necesita uno de obra: `&mut self`. `vaciar` se la lleva: con `self` recibe la llave, y nadie
 puede volver a abrir esa caja. Pide siempre lo justo. La línea 26 deja la ficha en una variable sin `mut`: a partir de ahí se puede mirar
 o entregar, pero no corregir.
+"""
+explicacion_facil = """
+La firma de un [[metodo|método]] dice qué hace con la ficha.
+
+- `botin_visible` solo la mira. Le basta con `&self`.
+- `gastar_intento` cambia un campo. Necesita `&mut self`.
+- `vaciar` se queda la ficha. Pide `self`, y después nadie puede usar esa caja.
+
+Pide siempre lo justo.
+
+La línea 26 guarda la ficha en una variable sin `mut`.
+Desde ahí puedes mirarla o entregarla, pero no cambiarla.
 """
 guion = "G08-mirar-corregir-o-entregar"
 pistas = [

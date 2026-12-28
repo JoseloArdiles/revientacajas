@@ -32,6 +32,15 @@ En la lista hay cuatro músicos, y en el [[match]], tres rampas: la trompeta no 
 el piano, y aun así no compila, porque el Escribano compara las rampas con la lista antes de ejecutar nada. Se arregla con otro
 [[brazo]], el de `Musico::Trompeta`.
 """
+explicacion_facil = """
+La lista tiene 4 músicos. El [[match]] tiene 3 brazos. Falta el de la trompeta.
+Es el artículo E0004.
+
+`main` solo pregunta por el piano. Aun así, el programa no compila.
+El Escribano (el compilador) compara los brazos con la lista antes de ejecutar nada.
+
+El arreglo es añadir otro [[brazo]], el de `Musico::Trompeta`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas posiciones hay en la lista? ¿Y cuántos brazos tiene el `match`?" },
     { herramienta = "rayos_x", texto = "Están en otro orden que en la lista. Búscalos uno por uno, y quédate con el que no aparezca aquí.", lineas = [10, 11, 12] },

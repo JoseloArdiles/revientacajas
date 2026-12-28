@@ -7,6 +7,7 @@ nivel = "N3"
 conceptos = ["C15.3", "C04.6"]
 estado = "borrador"
 enunciado = "El maniquí de la puerta no deja pasar claves con cifras repetidas. En `[1, 2, 3]` no hay ninguna, y su prueba sale roja. Toca la línea culpable y arréglala:"
+enunciado_facil = "El maniquí de la puerta no deja pasar claves con cifras repetidas. `[1, 2, 3]` no tiene repetidas, pero su prueba sale roja. Toca la línea culpable y arréglala:"
 codigo = '''
 fn digitos_distintos(codigo: &[u8]) -> bool {
     for i in 0..codigo.len() {
@@ -40,6 +41,18 @@ explicacion = """
 Con `i` y `j` a 0, la primera cifra se compara con ella misma, y siempre es igual: para esta función, todas las claves tienen repetidas. Si `j` empieza en
 `i + 1`, cada una se compara solo con las de detrás. Pedir `i != j` en la línea 4 también vale. Y fíjate en la otra prueba: salía verde con la función mal
 hecha. Hacen falta casos que den `true` y casos que den `false`.
+"""
+explicacion_facil = """
+`i` y `j` empiezan en 0. La primera cifra se compara con ella misma, y siempre es igual.
+Para esta función, todas las claves tienen repetidas.
+
+Hay 2 arreglos:
+
+- Empezar `j` en `i + 1`. Así, cada cifra se compara solo con las de detrás.
+- Pedir `i != j` en la línea 4.
+
+La otra prueba salía verde con la función mal escrita.
+Hacen falta casos que den `true` y casos que den `false`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clave falla? Prueba a mano la primera vuelta, con `i = 0` y `j = 0`." },

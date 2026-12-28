@@ -7,6 +7,7 @@ conceptos = ["C11.2", "C09.9"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "Cada mesa pide un plato por su número en la carta. A veces ese número no está, y a veces la mesa aún no ha pedido. ¿Qué se pone en las dos rampas?"
+enunciado_facil = "Cada mesa pide un plato por su número en la carta. A veces ese número no está. Otras veces, la mesa aún no ha pedido. ¿Qué se pone en los 2 brazos del `match`?"
 codigo = '''
 fn main() {
     let platos = vec!["sopa", "flan", "té"];
@@ -28,6 +29,16 @@ libro = "8.1"
 explicacion = """
 Aquí hay dos límites. La mesa 3 no ha pedido: ese hueco no existe, y [[get|`get`]] lo dice con un [[none|`None`]]. Y el plato 3 tampoco está: la carta tiene tres,
 en los huecos 0, 1 y 2. Por eso el portero lleva `<`. Con `<=` dejaría pasar el 3, y `platos[3]` entraría en pánico.
+"""
+explicacion_facil = """
+Pueden faltar 2 cosas:
+
+- El pedido. La mesa 3 no ha pedido, y ese hueco no existe. [[get|`get`]] da un [[none|`None`]].
+- El plato. La carta tiene 3, en los huecos 0, 1 y 2. El plato 3 no está.
+
+El `if` del primer brazo es un portero: deja pasar un número o no.
+Con `<` pasan el 0, el 1 y el 2.
+Con `<=` pasaría también el 3, y `platos[3]` entraría en pánico.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`platos[*n]` se fía de su número. ¿Qué tiene que comprobar antes el portero?" },

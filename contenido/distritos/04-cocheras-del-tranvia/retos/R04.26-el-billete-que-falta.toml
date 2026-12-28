@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.5", "C04.2"]
 estado = "borrador"
 enunciado = "La taquilla tiene que vender los billetes 1, 2 y 3 y después cerrar, pero cierra sin vender el 3. Toca la línea culpable y arréglala:"
+enunciado_facil = "La taquilla tiene que vender los billetes 1, 2 y 3. Después tiene que cerrar. Pero cierra sin vender el 3. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let mut billete = 1;
@@ -21,6 +22,16 @@ explicacion = """
 El `while` mira la [[condicion|condición]] antes de cada [[vuelta]]. Después de vender el 2, `billete` vale 3, y `3 < 3` da
 `false`: son iguales. Con `<=`, el 3 también entra. La suma de la línea 5 está bien, y hace falta: sin ella, la taquilla
 vendería el billete 1 toda la noche.
+"""
+explicacion_facil = """
+El `while` mira la [[condicion|condición]] antes de cada [[vuelta]].
+Después de vender el 2, `billete` vale 3.
+`3 < 3` da `false`, porque son iguales.
+El bucle acaba.
+Con `<=`, el 3 también entra.
+
+La suma de la línea 5 está bien y hace falta.
+Sin ella, la taquilla vende el billete 1 sin parar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Se dan dos vueltas y hacen falta tres. ¿Qué línea decide si se da otra?" },

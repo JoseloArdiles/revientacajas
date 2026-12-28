@@ -21,6 +21,16 @@ explicacion = """
 Primer [[elision|sello]]: cada pase que entra recibe su hilo. Segundo: si solo entra uno, como en `primera`, lo que sale se ata a él. Tercero: si está `&self`, lo que sale se
 ata a `self`, como en `nombre`. Después de los tres, lo que devuelven `elegir` y `crear` sigue suelto: artículo E0106. Y de `medir` no sale ningún pase.
 """
+explicacion_facil = """
+Los [[elision|sellos]] son las 3 reglas con las que el Escribano (el compilador) pone los hilos:
+
+1. Cada pase que entra recibe su hilo.
+2. Si solo entra uno, la salida se ata a él. Así va `primera`.
+3. Si entra `&self`, la salida se ata a `self`. Así va `nombre`.
+
+A `elegir` y a `crear` no les bastan esas reglas: artículo E0106.
+De `medir` sale un número. No hay nada que atar.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada firma: ¿sale algún pase? ¿A quién lo ataría el Escribano, sin mirar nada más?" },
     { herramienta = "rayos_x", texto = "Aquí solo entra un pase, y no hay duda. Cuenta los que entran en las demás.", lineas = [1] },

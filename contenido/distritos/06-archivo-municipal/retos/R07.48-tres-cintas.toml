@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C07.4", "C07.3", "C07.1"]
 estado = "borrador"
 enunciado = "La función ya está completa, y recibe tres textos: un `String` prestado y dos literales. Los corchetes enseñan dónde empieza y dónde acaba cada resultado. ¿Qué imprime?"
+enunciado_facil = "La función ya está completa. Recibe 3 textos: un `String` prestado y 2 literales. Los corchetes enseñan dónde empieza y dónde acaba cada resultado. ¿Qué imprime?"
 codigo = '''
 fn ultima_palabra(texto: &str) -> &str {
     let bytes = texto.as_bytes();
@@ -31,6 +32,14 @@ explicacion = """
 En `cámara acorazada`, `i` baja de 17 a 8: el espacio está en la posición 7, y el recorte empieza en la 8. En `botín` no hay espacios, y
 sale entero, con la tilde en su sitio. Y un texto vacío tiene 0 bytes: el bucle no da ninguna vuelta, y entre los corchetes no hay
 nada. Aunque se cuente en bytes, no se parte ninguna letra, porque un espacio ocupa uno solo.
+"""
+explicacion_facil = """
+- En `cámara acorazada`, `i` baja de 17 a 8. El espacio está en la posición 7, y el recorte empieza en la 8.
+- En `botín` no hay espacios. Sale entero, con su tilde.
+- El texto vacío tiene 0 bytes. El bucle no da vueltas, y los corchetes salen vacíos.
+
+La función cuenta bytes, y las letras salen enteras.
+El corte cae detrás de un espacio, que ocupa 1 byte.
 """
 guion = "G07-tres-cintas"
 pistas = [

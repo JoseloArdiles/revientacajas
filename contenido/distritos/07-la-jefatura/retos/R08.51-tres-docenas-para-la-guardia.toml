@@ -25,6 +25,17 @@ explicacion = """
 un número suelto, y la firma promete `Huevos`: se mete en una ficha nueva, `Huevos(36)`. Hay que sacar y volver a meter, y a cambio nadie
 puede cobrar tres docenas como si fueran tres huevos.
 """
+explicacion_facil = """
+`cesta` no es un número. Es una ficha con un número dentro.
+Para multiplicar, primero sacas el número: `cesta.0`.
+El resultado es 3 por 12: 36.
+
+La firma promete `Huevos`, y el 36 es un número suelto.
+Lo metes en una ficha nueva: `Huevos(36)`.
+
+Tienes que sacar el número y volver a meterlo.
+A cambio, nadie puede confundir 3 docenas con 3 huevos.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué se puede multiplicar: con una ficha o con lo que lleva dentro? ¿Y qué tiene que salir de la función?" },
     { herramienta = "rayos_x", texto = "La firma dice qué entra y qué sale. En `main` tienes un ejemplo de cada cosa: cómo se rellena una ficha de estas y cómo se le pide el número.", lineas = [4, 9, 10] },

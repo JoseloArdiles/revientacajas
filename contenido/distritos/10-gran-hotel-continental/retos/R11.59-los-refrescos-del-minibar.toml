@@ -7,6 +7,7 @@ conceptos = ["C11.7", "C09.7", "C09.8"]
 estado = "borrador"
 etiquetas = ["none-sin-unwrap"]
 enunciado = "Un guardarropa dice en qué habitación duerme cada cual, y el otro, los refrescos que faltan en cada habitación. En la de Ríos no falta ninguno. ¿Qué se pone en el hueco?"
+enunciado_facil = "`cuartos` dice en qué habitación duerme cada persona. `bar` dice cuántos refrescos faltan en cada habitación. En la de Ríos no falta ninguno. ¿Qué se pone en el hueco?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -34,6 +35,17 @@ explicacion = """
 El valor del primer guardarropa es la clave del segundo. `cuartos.get(quien)` da un pase al número de la habitación, y `n` ya es ese pase: se
 le da a [[get|`get`]] tal cual, sin otro `&`. Cada búsqueda contesta con su [[option|`Option`]], y cada `None` dice una cosa: que alguien no duerme aquí, o que en su
 habitación no falta nada.
+"""
+explicacion_facil = """
+El valor de `cuartos` es la clave de `bar`: el número de la habitación.
+
+`cuartos.get(quien)` da un pase a ese número: el permiso para mirarlo.
+`n` ya es ese pase. Por eso va tal cual en [[get|`get`]], sin otro `&`.
+
+Cada búsqueda da un [[option|`Option`]]. Cada `None` dice una cosa:
+
+- El de `cuartos`, que esa persona no duerme aquí.
+- El de `bar`, que en su habitación no falta nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`get` quiere un pase a la clave. ¿Qué es `n`: un número o un pase a un número?" },

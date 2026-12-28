@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.1"]
 estado = "borrador"
 enunciado = "El reloj de la central solo llega hasta las 23, y quien ha escrito el programa se ha equivocado en una hora. ¿Qué imprime?"
+enunciado_facil = "El reloj de la central solo llega hasta las 23. Quien ha escrito el programa se ha equivocado en una hora. ¿Qué imprime?"
 codigo = '''
 fn main() {
     for hora in [9, 25, 10] {
@@ -21,6 +22,14 @@ libro = "9.1"
 explicacion = """
 En la segunda vuelta, `hora` es 25, y dentro del `if` está [[panic|`panic!`]]. Ahí se acaba el programa **entero**, y no solo la vuelta o el
 bucle. Lo que se había impreso antes se queda. Ese 25 lo ha puesto quien programa: seguir sería dar una hora que no existe.
+"""
+explicacion_facil = """
+En la segunda vuelta, `hora` es 25. Dentro del `if` está [[panic|`panic!`]].
+Ahí acaba el programa **entero**, y no solo la vuelta o el bucle.
+Lo que ya estaba impreso se queda.
+
+Ese 25 es un error de quien programa.
+Seguir sería dar una hora que no existe.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué queda por hacer después de un `panic!`?" },

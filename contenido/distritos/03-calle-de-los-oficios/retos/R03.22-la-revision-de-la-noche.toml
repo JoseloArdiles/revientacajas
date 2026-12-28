@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.6", "C03.3"]
 estado = "borrador"
 enunciado = "Esta función imprime por su cuenta y además devuelve un número. Se la llama dos veces. ¿Qué sale en la pantalla?"
+enunciado_facil = "Esta función imprime una frase y además devuelve un número. El programa la llama 2 veces. ¿Qué sale en la pantalla?"
 codigo = '''
 fn revisar(piezas: u32) -> u32 {
     if piezas == 0 {
@@ -26,6 +27,16 @@ explicacion = """
 Con 0 piezas se entra en el `if`: imprime «Mesa vacía» y `return` acaba la función, así que a la línea 6 no se llega. Con 5
 no se entra: imprime «Contando» y entrega 10. En las dos, la función escribe **antes** que `main`, que espera el número
 para poder imprimirlo.
+"""
+explicacion_facil = """
+`revisar(0)` entra en el `if` e imprime «Mesa vacía».
+`return 0;` acaba la función: no llega a la línea 6.
+
+`revisar(5)` no entra en el `if`.
+Imprime «Contando» y entrega 5 por 2, que son 10.
+
+Las 2 veces, la función imprime **antes** que `main`.
+`main` tiene que esperar el número para poder imprimirlo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada llamada, dos preguntas: ¿qué líneas se ejecutan? ¿Y quién imprime primero?" },

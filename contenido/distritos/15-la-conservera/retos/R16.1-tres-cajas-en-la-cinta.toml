@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C16.7", "C16.5"]
 estado = "borrador"
 enunciado = "En la cinta transportadora hay tres cajas del botín, y una estación para abrirlas. ¿Qué imprime este programa?"
+enunciado_facil = "En la cinta transportadora (el iterador) hay 3 cajas del botín. Hay una estación para abrirlas. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let cajas = vec![1, 2, 3];
@@ -22,6 +23,14 @@ explicacion = """
 [[map|`map`]] solo monta la estación. Al final no hay nadie que recoja (`sum`, `collect`, un `for`…), y la cinta no se mueve: es la [[pereza]]. Sin el
 `let _botines =`, el Escribano avisa: «unused `Map` that must be used», hay un `Map` sin usar. Y añade una nota: los iteradores son perezosos, y no hacen nada si
 nadie recoge.
+"""
+explicacion_facil = """
+[[map|`map`]] solo prepara el trabajo. No abre ninguna caja.
+La cinta no se mueve hasta que alguien recoge al final, como `sum`, `collect` o un `for`.
+Aquí no recoge nadie. Es la [[pereza]].
+
+Sin el `let _botines =`, el Escribano (el compilador) avisa: «unused `Map` that must be used».
+Quiere decir que hay un `Map` sin usar.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una estación trabaja cuando alguien le pide algo. ¿Quién se lo pide aquí?" },

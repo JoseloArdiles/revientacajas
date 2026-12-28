@@ -6,10 +6,19 @@ nivel = "N2"
 conceptos = ["C04.1", "C04.2"]
 estado = "borrador"
 enunciado = "El revisor quiere poner estas cuatro cosas detrás de un `if`, y solo dos sirven. ¿De qué tipo es cada una?"
+enunciado_facil = "El revisor quiere poner estas 4 cosas detrás de un `if`. Solo 2 sirven. ¿De qué tipo es cada una?"
 libro = "3.5"
 explicacion = """
 La [[condicion|condición]] de un `if` tiene que ser un `bool`. Una comparación siempre lo es: contesta `true` o `false`. Una
 cuenta da un número, y con un número la aguja no sabe qué hacer. Por eso `12 % 2` no sirve y `12 % 2 == 0`, sí.
+"""
+explicacion_facil = """
+La [[condicion|condición]] de un `if` tiene que ser un `bool`.
+
+- Una comparación siempre lo es: contesta `true` o `false`.
+- Una cuenta da un número. Detrás de un `if` no sirve.
+
+Por eso `12 % 2` no sirve, y `12 % 2 == 0` sí.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lee cada ejemplo en voz alta. ¿Se contesta con un número o con un sí o un no?" },

@@ -20,6 +20,18 @@ explicacion = """
 en la línea 4, E0433. En tu equipo, Cargo propone el arreglo: `cargo add rand`, que apunta la [[dependencia]] en `Cargo.toml`. Aquí se
 compila sin Cargo, y por eso la ayuda es otra.
 """
+explicacion_facil = """
+`rand` no viene con Rust. Es un crate de fuera, como otro edificio.
+En `Cargo.toml`, debajo de `[dependencies]`, no hay nada apuntado.
+Por eso Rust no encuentra `rand`:
+
+- El `use` da el artículo E0432.
+- La línea 4 da el artículo E0433.
+
+En tu equipo, Cargo propone el arreglo: `cargo add rand`.
+Esa orden apunta la [[dependencia]] en `Cargo.toml`.
+Aquí el programa se compila sin Cargo. Por eso la ayuda que sale es otra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`rand` es de este edificio, viene con Rust o es de fuera?" },
     { herramienta = "rayos_x", texto = "Estas dos líneas piden algo a `rand`. Busca en el `Cargo.toml` dónde se dice qué es.", lineas = [1, 4] },

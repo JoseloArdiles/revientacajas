@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.3"]
 estado = "borrador"
 enunciado = "El precio del estetoscopio lo pone la tienda, y `main` se lo pregunta. ¿Compila este programa?"
+enunciado_facil = "La tienda pone el precio del estetoscopio. `main` se lo pregunta. ¿Compila este programa?"
 codigo = '''
 mod tienda {
     fn precio_estetoscopio() -> u32 {
@@ -23,6 +24,16 @@ explicacion = """
 Dentro de un [[modulo|módulo]] todo está cerrado por defecto, aunque se vea en la misma pantalla. `main` llega hasta `tienda`, porque los dos
 están en la entrada del edificio, y se para en la puerta de la función: artículo E0603. El letrero que falta es el de dentro,
 [[pub|`pub fn`]]; `mod tienda` no necesita ninguno.
+"""
+explicacion_facil = """
+Un [[modulo|módulo]] es como un departamento con las puertas cerradas.
+Lo de dentro no se puede usar desde fuera, aunque lo veas en la misma pantalla.
+
+`main` llega hasta `tienda`, porque los 2 están en la entrada del programa.
+Pero la función de dentro está cerrada. Es el artículo E0603.
+
+El arreglo es abrir la función con [[pub|`pub fn`]].
+`mod tienda` no necesita `pub`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`main` está fuera de `tienda`. ¿Qué despachos de un departamento atienden a los de fuera?" },

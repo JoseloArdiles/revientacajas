@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.9", "C16.5"]
 estado = "borrador"
 enunciado = "La lista va por orden de llegada, con los bultos de cada cual. En la barca caben dos, y suben antes quienes llevan más. ¿Qué imprime este programa?"
+enunciado_facil = "La lista va por orden de llegada, con los bultos de cada cual. En la barca caben 2. Suben antes quienes llevan más. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let mut cola = [("Nati", 5), ("Lola", 8), ("Curro", 5)];
@@ -19,6 +20,13 @@ libro = "13.1"
 explicacion = """
 [[sort-by|`sort_by`]] pone a Lola la primera. Nati y Curro empatan, y en un empate nadie se mueve: siguen en el orden en que estaban, y Nati había llegado antes. `take(2)`
 deja pasar a Lola y a Nati, y Curro se queda en tierra. Rust lo promete siempre: por eso se dice que `sort_by` es una ordenación estable.
+"""
+explicacion_facil = """
+[[sort-by|`sort_by`]] pone a Lola la primera, porque lleva 8.
+Nati y Curro empatan. En un empate nadie se mueve, y Nati había llegado antes.
+`take(2)` deja pasar a Lola y a Nati. Curro se queda en tierra.
+
+Rust siempre respeta ese orden en los empates. Se llama ordenación estable.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Dos personas llevan los mismos bultos. ¿Qué compara la navaja, además de los bultos?" },

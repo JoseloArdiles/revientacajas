@@ -11,11 +11,22 @@ conceptos = ["C04.6", "C04.1", "C04.2"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe la ronda, del piso 1 al 15, con una línea por piso: `cámara y guardia` si es múltiplo de 3 y de 5; `cámara`, si solo lo es de 3; `guardia`, si solo lo es de 5; y, si no, el número:"
+enunciado_facil = "Escribe la ronda del piso 1 al 15, con una línea por piso. Si es múltiplo de 3 y de 5, imprime `cámara y guardia`. Si solo lo es de 3, `cámara`. Si solo lo es de 5, `guardia`. En los demás pisos, imprime el número:"
 libro = "3.5"
 explicacion = """
 El orden de las preguntas importa: se toma la primera [[rama]] que se cumple. El 15 es múltiplo de los dos, así que esa pregunta
 va antes que las otras. Y el [[rango]] lleva un `=`, o la ronda se queda en el 14. Este ejercicio es famoso: se llama *FizzBuzz*, y
 con él se ha hecho más de una entrevista de trabajo.
+"""
+explicacion_facil = """
+Se toma la primera [[rama]] que se cumple.
+Por eso importa el orden de las preguntas.
+Un piso es múltiplo de 3 si al dividirlo entre 3 no sobra nada: `piso % 3 == 0`.
+El 15 es múltiplo de 3 y de 5.
+La pregunta doble va antes que las otras.
+
+El [[rango]] lleva un `=`: `1..=15`.
+Sin él, la ronda acaba en el 14.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué piso se cumplen dos cosas a la vez? Entonces, ¿qué hay que preguntar primero?" },

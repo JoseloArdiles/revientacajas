@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.3", "C10.5"]
 estado = "borrador"
 enunciado = "En la plaza hay mástiles, y en cada uno, dos banderas. La línea 14 llega a su despacho, pero la 15 se para en una puerta:"
+enunciado_facil = "En cada mástil de la plaza hay 2 banderas. La línea 14 llega a su función. La línea 15 se para en una puerta cerrada:"
 codigo = '''
 mod protocolo {
     fn mastiles() -> u32 {
@@ -29,6 +30,16 @@ explicacion = """
 `mastiles` no lleva [[pub|`pub`]], y `main` está fuera de `protocolo`: artículo E0603. `banderas` sí la usa, porque trabaja en un departamento de
 dentro, y no por eso se la abre a los demás. `mod protocolo` tampoco lleva `pub`, pero está en la entrada del edificio, igual que `main`, y
 desde ahí se ve.
+"""
+explicacion_facil = """
+`mastiles` no lleva [[pub|`pub`]], y `main` está fuera de `protocolo`.
+Es el artículo E0603.
+
+`banderas` sí puede usarla, porque está en un módulo de dentro.
+Pero eso no la abre para los de fuera.
+
+`mod protocolo` tampoco lleva `pub`, y no lo necesita.
+Está en la entrada del programa, igual que `main`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué puertas se ven desde `main` sin letrero, y cuáles lo necesitan?" },

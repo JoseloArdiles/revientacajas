@@ -23,6 +23,14 @@ explicacion = """
 Cada [[clave]] tiene una sola percha. El 204 ya tenía la suya, así que el último `insert` no cuelga otra: cambia el 7 por un 10, y el 7 se
 pierde. Por eso `len()`, que cuenta parejas, da 2. [[get|`get(&204)`]] contesta con un [[option|`Option`]], y dentro está lo último que se guardó.
 """
+explicacion_facil = """
+En un `HashMap`, cada [[clave]] tiene una sola percha: un solo sitio para su valor.
+El 204 ya tiene la suya. El último `insert` no cuelga otra.
+Cambia el 7 por un 10, y el 7 se pierde.
+
+`len()` cuenta las parejas: 2.
+[[get|`get(&204)`]] da un [[option|`Option`]] con lo último que se guardó: `Some(10)`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En un guardarropa, ¿puede haber dos perchas con el mismo resguardo?" },
     { herramienta = "rayos_x", texto = "Estas dos líneas usan la misma clave. ¿Qué pasa con lo que colgaba de esa percha?", lineas = [5, 7] },

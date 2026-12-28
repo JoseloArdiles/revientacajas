@@ -10,6 +10,7 @@ conceptos = ["C15.4", "C15.3"]
 etiquetas = ["prueba-propia"]
 estado = "borrador"
 enunciado = "El Palanca ha escrito de memoria lo que tiene que decir la función. Es la buena, y aun así `sin_nadie` sale roja. De estos cuatro cambios, dos la ponen en verde. ¿Con cuál te quedas?"
+enunciado_facil = "El Palanca ha escrito de memoria el mensaje de la función. La función es la buena, y aun así `sin_nadie` sale roja. De estos 4 cambios, 2 la ponen en verde. ¿Con cuál te quedas?"
 codigo = '''
 fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
     if ladrones == 0 {
@@ -43,6 +44,13 @@ libro = "11.1"
 explicacion = """
 La tercera chapuza **no comprueba el cero**. Entonces divide entre cero, y eso también es un pánico, pero con otro mensaje: `attempt to divide by zero`. A
 `#[should_panic]` a secas le vale cualquiera, y se le escaparía. Con un trozo del aviso en [[should-panic|`expected`]], esa chapuza sale roja.
+"""
+explicacion_facil = """
+La tercera chapuza **no comprueba el cero**, y divide entre cero.
+Eso también es un pánico, pero con otro mensaje: `attempt to divide by zero`.
+
+- A `#[should_panic]` a secas le vale cualquier pánico. La chapuza se le escaparía.
+- Con un trozo del mensaje en [[should-panic|`expected`]], la chapuza sale roja.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Está ese texto en el mensaje de la función, letra por letra?" },

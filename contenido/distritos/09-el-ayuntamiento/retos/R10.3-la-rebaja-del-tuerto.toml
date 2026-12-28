@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.5", "C10.6"]
 estado = "borrador"
 enunciado = "El mercado tiene un precio base, y el Tuerto hace su rebaja a partir de él. ¿Qué imprime este programa?"
+enunciado_facil = "El mercado tiene un precio base. El Tuerto hace su rebaja a partir de ese precio. ¿Qué imprime este programa?"
 codigo = '''
 mod mercado {
     const PRECIO_BASE: u32 = 80;
@@ -29,6 +30,15 @@ explicacion = """
 [[super|`super::`]] sube al departamento padre, `mercado`. `PRECIO_BASE` no lleva `pub`, pero el que trabaja dentro entra en los despachos de sus
 antepasados, y `tuerto` está dentro: 80 entre 2 son 40. Desde `main` no se podría: `mercado::PRECIO_BASE` da el artículo E0603. El `use`
 solo acorta el camino, `mercado::tuerto::rebaja()`.
+"""
+explicacion_facil = """
+[[super|`super::`]] sube al módulo padre. El padre de `tuerto` es `mercado`.
+`PRECIO_BASE` no lleva `pub`. Pero `tuerto` está dentro de `mercado`, y puede usarlo.
+80 entre 2 son 40.
+
+Desde `main` no se podría: `mercado::PRECIO_BASE` sería el artículo E0603.
+
+El `use` solo acorta el camino. Entero es `mercado::tuerto::rebaja()`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿`tuerto` está dentro o fuera de `mercado`? ¿Cambia eso las puertas que puede abrir?" },

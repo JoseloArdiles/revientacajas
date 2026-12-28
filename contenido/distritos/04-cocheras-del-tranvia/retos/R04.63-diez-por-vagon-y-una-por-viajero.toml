@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.8", "C04.3"]
 estado = "borrador"
 enunciado = "Un vagón con gente paga 10 monedas, y una más por viajero. ¿Compila este programa?"
+enunciado_facil = "Un vagón con gente paga 10 monedas, y 1 más por cada viajero. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut total = 0;
@@ -26,6 +27,19 @@ explicacion = """
 `continue` se va a la [[vuelta]] siguiente: esa [[rama]] no llega a entregar nada, y el Escribano no le pide un número. Con 4 y con 6
 viajeros entrega la otra, 14 y 16. El vagón vacío solo deja su aviso, porque en esa vuelta no se llega a la suma. Con una rama que acabe en
 `break` o en `return` pasa lo mismo.
+"""
+explicacion_facil = """
+El programa compila.
+`continue` pasa a la [[vuelta]] siguiente.
+Esa [[rama]] no entrega ningún valor.
+El Escribano (el compilador) tampoco se lo pide.
+
+- Con 4 viajeros, la otra rama entrega 14.
+- Con 0 viajeros se imprime el aviso. Esa vuelta no llega a la suma.
+- Con 6 viajeros, la otra rama entrega 16.
+
+14 + 16 son 30.
+Con una rama que acaba en `break` o en `return` pasa lo mismo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por dónde sigue el programa después de `continue`? ¿Qué líneas de esa vuelta no se hacen?" },

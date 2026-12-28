@@ -22,6 +22,18 @@ Este `for` va por posiciones, y las de un [[array]] empiezan en **0**: `1..3` re
 falta `0..3`, o mejor `0..botines.len()`, que sigue valiendo si mañana hay cuatro. Si no se necesitan las posiciones,
 `for botin in botines` va pieza por pieza y no se deja ninguna.
 """
+explicacion_facil = """
+Este `for` va por posiciones.
+Las posiciones de un [[array]] empiezan en **0**.
+`1..3` recorre la 1 y la 2.
+Se salta el primer botín.
+
+Hace falta `0..3`.
+Es mejor `0..botines.len()`, que también vale con 4 botines.
+
+Si no necesitas las posiciones, escribe `for botin in botines`.
+Va pieza por pieza y pasa por todas.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Faltan exactamente 100. ¿Qué botín no se está sumando?" },
     { herramienta = "rayos_x", texto = "Apunta qué valores toma `i` en cada vuelta del bucle.", lineas = [4] },

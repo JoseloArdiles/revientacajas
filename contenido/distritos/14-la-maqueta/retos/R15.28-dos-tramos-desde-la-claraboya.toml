@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.5", "C12.4"]
 estado = "borrador"
 enunciado = "Desde la claraboya se baja en dos tramos, a tres segundos por metro. El ensayo sale rojo, y el parte no dice en qué línea:"
+enunciado_facil = "Desde la claraboya se baja en 2 tramos, a 3 segundos por metro. La prueba sale roja, y el mensaje no dice en qué línea:"
 codigo = '''
 fn bajar(metros: u32) -> Result<u32, String> {
     if metros > 20 {
@@ -26,6 +27,15 @@ libro = "11.1"
 explicacion = """
 Con 8 metros llega la cuerda, y con 25, no: `bajar(25)` da un `Err`. El [[interrogacion|`?`]] lo devuelve, la prueba acaba ahí y sale roja. No ha llegado ninguna inspectora, así que el
 parte no trae ni línea, ni `left`, ni `right`. Solo enseña el motivo, detrás de `Error:`, y con él se busca el `?` del que ha salido.
+"""
+explicacion_facil = """
+Con 8 metros llega la cuerda. Con 25 no llega, y `bajar(25)` da un `Err`.
+El [[interrogacion|`?`]] lo devuelve. La prueba acaba ahí y sale roja.
+
+Esta vez no hay un pánico.
+Por eso el mensaje no trae la línea, ni `left`, ni `right`.
+Solo enseña el motivo, detrás de `Error:`.
+Con él puedes buscar el `?` del que ha salido.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si hubiera fallado el `assert_eq!`, ¿qué dos palabras saldrían en el parte?" },

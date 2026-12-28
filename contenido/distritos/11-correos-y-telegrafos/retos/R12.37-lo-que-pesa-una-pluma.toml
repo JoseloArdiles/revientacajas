@@ -26,6 +26,15 @@ De «pluma» no sale un número, y `parse` contesta con un `Err`. [[interrogacio
 línea 5 no se llega. Con `"50"` habría abierto el `Ok`: `gramos` sería 50, y la función seguiría hasta el final. El programa no se para, y
 por eso imprime `true`.
 """
+explicacion_facil = """
+De «pluma» no sale un número, y `parse` contesta con un `Err`.
+[[interrogacion|`?`]] lo devuelve a quien llamó, que es `main`. A la línea 5 no se llega.
+
+Con `"50"`, `?` abriría el `Ok`.
+`gramos` sería 50, y la función seguiría hasta el final.
+
+El programa no se para. Por eso imprime `true`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué telegrama llega de `parse`, un `Ok` o un `Err`? ¿Quién espera el de `franqueo`?" },
     { herramienta = "rayos_x", texto = "El programa imprime `true`, y nada más. ¿Se ha pasado por la línea 5?", lineas = [5, 11] },

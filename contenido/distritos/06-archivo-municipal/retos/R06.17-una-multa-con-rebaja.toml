@@ -20,6 +20,14 @@ En `pase` hay una flecha, y el 30 sigue en su sitio, en `multa`. Por eso, para r
 flecha y la resta se hace en el número de `multa`, que baja a 20. Sin el `*` se estaría restando 10 a la propia flecha, y eso no
 compila. Así son todos los pases: dicen dónde está el valor.
 """
+explicacion_facil = """
+`pase` guarda una flecha. El 30 sigue en su sitio, en `multa`.
+`*pase -= 10` sigue la flecha y resta en el número de `multa`, que baja a 20.
+
+Sin el `*`, restarías 10 a la flecha, y eso no compila.
+
+Todos los pases son así: dicen dónde está el valor.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El `&mut` saca el número de su sitio o dice cómo llegar a él?" },
     { herramienta = "rayos_x", texto = "En la línea 4 hace falta un `*` para tocar el número. ¿Haría falta si `pase` ya fuera un número?", lineas = [4] },

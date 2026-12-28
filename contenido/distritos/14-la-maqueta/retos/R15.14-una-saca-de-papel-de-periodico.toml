@@ -30,6 +30,17 @@ explicacion = """
 Cada ensayo tiene su propia `saca`, y empieza vacía. En el segundo entran 5, y pide 15: sale rojo. Los 10 del otro no están, y no solo porque sean dos variables:
 se pasan a la vez, y no se sabe cuál acaba antes. Un ensayo tiene que preparar él todo lo que necesita.
 """
+explicacion_facil = """
+Cada prueba tiene su propia `saca`, y empieza vacía:
+
+- En `primero_entran_diez` entran 10, y pide 10. Sale verde.
+- En `luego_entran_cinco` entran 5, y pide 15. Sale roja.
+
+Los 10 de la otra prueba no están, porque son 2 variables distintas.
+Además, las pruebas se pasan a la vez. No se sabe cuál acaba antes.
+
+Cada prueba tiene que preparar todo lo que necesita.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas sacas hay en este programa? ¿Con cuánto empieza cada una?" },
     { herramienta = "rayos_x", texto = "Sigue solo el segundo ensayo, como si el primero no estuviera.", lineas = [14, 15, 16] },

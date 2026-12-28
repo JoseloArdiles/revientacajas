@@ -21,6 +21,17 @@ El `;` tira el resultado de la línea 2. Sin él, la cuenta es la última expres
 promete la [[firma]]. Guardarla en una variable no la saca de la función, imprimirla no la entrega, y quitar la promesa de la
 firma deja a `main` sin número.
 """
+explicacion_facil = """
+El `;` de la línea 2 tira el resultado.
+Sin él, la cuenta es la última expresión, y la función la entrega.
+Así cumple lo que promete la [[firma]].
+
+Otros cambios no sirven:
+
+- Guardar el resultado en una variable no lo saca de la función.
+- Imprimir el resultado no lo entrega.
+- Quitar `-> u32` de la firma deja a `main` sin número.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`main` necesita un número. ¿Quién se lo da, y cómo sale de la función?" },
     { herramienta = "rayos_x", texto = "La firma está bien: promete un `u32`. Mira cómo acaba la línea 2.", lineas = [1, 2] },

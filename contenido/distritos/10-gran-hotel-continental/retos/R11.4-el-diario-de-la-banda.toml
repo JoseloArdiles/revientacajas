@@ -25,6 +25,17 @@ explicacion = """
 pase de obra para el número: el `*` lo sigue, y `+= 1` suma en la misma percha. Al final se lee por la [[clave]], y da igual en qué orden
 estén. Con una que no esté, `cuenta["Tuerto"]` entraría en pánico.
 """
+explicacion_facil = """
+El `HashMap` es como un guardarropa. Cada apodo tiene una percha, y en ella hay un número.
+
+- [[entry|`entry(apodo)`]] busca la percha de ese apodo.
+- `or_insert(0)` cuelga un 0 **solo si la percha no estaba**.
+- El `*` llega hasta el número, y `+= 1` le suma 1.
+
+Al final, cada número se lee por su [[clave]], que es el apodo.
+Da igual en qué orden estén.
+Si pides uno que no está, como `cuenta["Tuerto"]`, el programa entra en pánico.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `or_insert(0)` cuando el apodo ya tiene su percha?" },
     { herramienta = "rayos_x", texto = "Haz una columna por apodo y pon una marca en cada vuelta. ¿Alguna vuelta borra lo que había?", lineas = [4, 7] },

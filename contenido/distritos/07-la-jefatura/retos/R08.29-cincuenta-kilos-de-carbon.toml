@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.7", "C08.6"]
 estado = "borrador"
 enunciado = "Llega al depósito el primer saco de carbón y hay que darlo de alta. El programa no compila: según el Escribano, a la llamada de la línea 12 le falta un `&Saco`. ¿Qué cambio lo arregla?"
+enunciado_facil = "Llega al depósito el primer saco de carbón. El programa no compila. El Escribano dice que en la llamada de la línea 12 falta un `&Saco`. ¿Qué cambio lo arregla?"
 codigo = '''
 struct Saco {
     kilos: u32,
@@ -26,6 +27,15 @@ libro = "5.3"
 explicacion = """
 Con `&self`, `nuevo` es un método: trabaja sobre un saco que ya existe. Y este es el primero. Una ventanilla de altas no lleva `self`:
 pide los datos, rellena la ficha y la entrega. `Self` es otra cosa: el tipo del `impl`, que aquí es `Saco`.
+"""
+explicacion_facil = """
+Con `&self`, `nuevo` es un método: necesita un saco que ya exista.
+Pero este es el primer saco. Todavía no hay otro.
+
+Una función que crea fichas no lleva `self`.
+Pide los datos, rellena la ficha y la entrega.
+
+`Self`, con mayúscula, es otra cosa. Es el tipo del `impl`: aquí, `Saco`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos sacos hay antes de la línea 12? ¿Puede `nuevo` pedir que le enseñen uno?" },

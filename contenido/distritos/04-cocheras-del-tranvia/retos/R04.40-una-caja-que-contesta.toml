@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.10", "C04.2"]
 estado = "borrador"
 enunciado = "La caja se abre con el 37. Si el número se queda corto, tiene que pedir más; si se pasa, menos. Contesta al revés. Toca la línea culpable y arréglala:"
+enunciado_facil = "La caja se abre con el 37. Con un número más bajo tiene que pedir más. Con uno más alto tiene que pedir menos. Pero contesta al revés. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
     let secreto = 37;
@@ -27,6 +28,17 @@ explicacion = """
 Con el 50, `n > secreto` da `true`, y se pide más cuando ya sobra. Quedarse corto es ser menor: `n < secreto`. Los dos mensajes están
 bien; lo que falla es la pregunta que elige entre ellos. Y no hay que preocuparse por si son iguales: ese caso ha salido antes, con el
 `break`.
+"""
+explicacion_facil = """
+Con el 50, `n > secreto` da `true`.
+El programa pide más, y el 50 ya es demasiado alto.
+Tiene que pedir más cuando el número es menor: `n < secreto`.
+
+Los 2 mensajes están bien.
+Falla la pregunta que elige entre ellos.
+
+Si los 2 números son iguales, el programa no llega ahí.
+Ese caso ya ha salido antes, con el `break`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Prueba con el 50. ¿Se queda corto o se pasa? ¿Por qué rama entra?" },

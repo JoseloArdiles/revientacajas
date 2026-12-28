@@ -21,6 +21,16 @@ De ida no hay dudas: `true as u8` es 1 y `false as u8`, 0. De vuelta, sí: ¿qu�
 convierte ningún número en `bool`, ni siquiera el 1: artículo E0054. Aunque salga de un `true`, `numero` ya es un `u8` como
 cualquier otro.
 """
+explicacion_facil = """
+De `bool` a número sí se puede: `true as u8` es 1 y `false as u8` es 0.
+
+De número a `bool` no se puede, ni siquiera con un 1.
+Es el artículo E0054.
+Un número también puede ser 2 o 200.
+Rust no decide si eso es sí o no.
+
+`numero` sale de un `true`, pero ya es un `u8` como cualquier otro.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `bool` tiene dos valores y un `u8`, 256. ¿En qué sentido está siempre claro qué valor toca?" },
     { herramienta = "rayos_x", texto = "Hay dos `as`, uno en cada sentido. Prueba cada uno con los demás valores que podría recibir.", lineas = [3, 5] },

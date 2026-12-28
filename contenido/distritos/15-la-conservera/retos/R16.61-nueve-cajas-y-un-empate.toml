@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.9"]
 estado = "borrador"
 enunciado = "La lista del turno se ordena dos veces. Reme y Berta han cargado las mismas cajas, y al final Berta sale delante de Reme:"
+enunciado_facil = "La lista del turno se ordena 2 veces. Reme y Berta han cargado las mismas cajas. Al final, Berta sale delante de Reme:"
 codigo = '''
 fn main() {
     let mut turno = [("Reme", 4), ("Eva", 9), ("Berta", 4)];
@@ -20,6 +21,13 @@ libro = "13.1"
 explicacion = """
 La línea 3 ordena por el nombre: Berta, Eva y Reme. La 4 ordena por las cajas: Eva sube con 9, y las otras dos empatan. En un empate, [[sort-by|`sort_by`]] no
 mueve a nadie, y siguen por orden alfabético. Por eso, para ordenar por dos cosas, se empieza por la que menos importa.
+"""
+explicacion_facil = """
+- La línea 3 ordena por el nombre: Berta, Eva y Reme.
+- La línea 4 ordena por las cajas. Eva sube con 9. Berta y Reme empatan.
+
+En un empate, [[sort-by|`sort_by`]] no mueve a nadie. Siguen por orden alfabético.
+Para ordenar por 2 cosas, empieza por la que menos importa.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué orden está ya la lista cuando se ordena por segunda vez?" },

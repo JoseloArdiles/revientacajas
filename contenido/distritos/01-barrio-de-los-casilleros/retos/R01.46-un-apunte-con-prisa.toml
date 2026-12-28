@@ -21,6 +21,23 @@ Compila, y hace otra cosa. `=-` no es un símbolo: son dos, un `=` que guarda y 
 `saldo = -5;`, y los 20 que había se pierden. Con `=+` el Escribano sí protesta, porque ningún número se escribe con
 un `+` delante; con `=-` no dice nada. En la forma corta, el signo de la cuenta va antes: `-=`.
 """
+explicacion_facil = """
+El programa compila, pero no resta 5.
+
+`=-` no es un símbolo.
+Son 2 símbolos juntos:
+
+- `=` guarda un valor.
+- `-` es el signo del número.
+
+Rust lee `saldo = -5;`.
+El 20 que había se pierde.
+
+La forma corta de restar es `-=`: el signo de la cuenta va antes.
+
+Con `=+`, el Escribano (el compilador) sí da un error.
+En Rust ningún número lleva `+` delante.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Los espacios no cuentan para el Escribano. ¿A qué puede ir pegado cada símbolo de la línea 4?" },
     { herramienta = "rayos_x", texto = "Compara el orden de los dos símbolos de la línea 4 con el de las restas cortas que ya conoces.", lineas = [4] },

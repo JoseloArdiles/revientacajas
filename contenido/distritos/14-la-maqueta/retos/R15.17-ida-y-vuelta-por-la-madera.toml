@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.3"]
 estado = "borrador"
 enunciado = "Por el pasillo de madera, a la ida se dan dos pasos de más, y a la vuelta se quitan. Con 5 a la ida, a la vuelta tienen que quedar 5 otra vez:"
+enunciado_facil = "En el pasillo de madera, a la ida se dan 2 pasos de más. A la vuelta hay que quitarlos. Con 5 a la ida, a la vuelta tienen que quedar 5 otra vez:"
 codigo = '''
 fn ida(pasos: u32) -> u32 {
     pasos + 2
@@ -26,6 +27,16 @@ libro = "11.1"
 explicacion = """
 El parte dice `13:5`: la línea 13. La 12, entonces, se ha cumplido, y `ida` está bien. `left` es 14, lo que da `vuelta(7)`: 7 por 2. En la línea 6 había que quitar dos
 pasos, `pasos - 2`, y se multiplican. El parte dice dónde se ha visto, y desde ahí se busca de dónde viene.
+"""
+explicacion_facil = """
+El mensaje dice `13:5`: la línea 13.
+La línea 12 se ha cumplido. Entonces, `ida` está bien.
+
+`left` es 14, lo que da `vuelta(7)`: 7 por 2.
+La línea 6 tiene que quitar 2 pasos, `pasos - 2`, y los multiplica.
+
+El mensaje dice dónde se ha visto el fallo.
+Desde ahí buscas de dónde viene.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿En qué línea dice el parte que ha fallado? ¿Y qué función se llama ahí?" },

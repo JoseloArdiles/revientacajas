@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C06.3", "C06.7"]
 estado = "borrador"
 enunciado = "Las dos funciones piden dos pases cada una, y `main` se los da siempre del mismo plano. El Escribano no deja pasar una de estas líneas:"
+enunciado_facil = "Cada función pide 2 pases. `main` le da los 2 del mismo plano. El programa no compila por una de estas líneas:"
 codigo = '''
 fn comparar(a: &String, b: &String) {
     println!("¿Iguales? {}", a == b);
@@ -27,6 +28,15 @@ explicacion = """
 En la línea 11 se dan dos pases de visita, y visitas puede haber muchas. En la 12, uno es de obra y el otro, de visita. Aunque se
 escriban uno detrás de otro, a la función le llegan juntos, y los dos duran hasta que acaba de usarlos: artículo E0502. Si se
 pudiera, `pegar` leería un texto que está creciendo. Para duplicar el plano, primero se clona, y después se pega la copia.
+"""
+explicacion_facil = """
+- En la línea 11 se dan 2 pases de visita, `&`. Puede haber muchos a la vez.
+- En la línea 12 se dan un pase de obra, `&mut`, y uno de visita. La función los recibe juntos, y coinciden. Es el artículo E0502.
+
+Si se pudiera, `pegar` leería un texto mientras crece.
+
+Para duplicar el plano, primero se clona.
+Después se pega la copia.
 """
 guion = "G06-el-mismo-plano-dos-veces"
 pistas = [

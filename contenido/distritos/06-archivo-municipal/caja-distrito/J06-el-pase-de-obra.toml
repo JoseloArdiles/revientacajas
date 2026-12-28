@@ -11,10 +11,21 @@ conceptos = ["C06.7", "C06.2", "C06.1"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe las dos funciones. `anadir_herramienta` pone `nueva` al final de la mochila y, si ya había algo, separa con una coma y un espacio. `cuantas_herramientas` dice cuántas hay. Para contar las comas sirve `mochila.matches(\", \").count()`:"
+enunciado_facil = "Escribe las 2 funciones. `anadir_herramienta` pone `nueva` al final de la mochila. Si ya había algo, separa con una coma y un espacio. `cuantas_herramientas` dice cuántas hay. Para contar las comas sirve `mochila.matches(\", \").count()`:"
 libro = "4.2"
 explicacion = """
 La que cambia la mochila pide un pase de obra, `&mut String`. A la que solo mira le basta uno de visita, `&String`. Ninguna devuelve
 nada que no fuera suyo. Y entre dos herramientas hay una coma: hay una herramienta más que comas, menos en la mochila vacía.
+"""
+explicacion_facil = """
+- `anadir_herramienta` cambia la mochila. Pide un pase de obra: `&mut String`.
+- `cuantas_herramientas` solo mira. Le basta un pase de visita: `&String`.
+
+La mochila sigue siendo de quien llama. Por eso las funciones no tienen que devolverla.
+
+Entre 2 herramientas hay una coma.
+Por eso hay una herramienta más que comas.
+La mochila vacía es distinta: tiene 0 herramientas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace cada función con la mochila: la cambia o la mira? ¿Y cuántas comas hay si solo lleva una herramienta?" },

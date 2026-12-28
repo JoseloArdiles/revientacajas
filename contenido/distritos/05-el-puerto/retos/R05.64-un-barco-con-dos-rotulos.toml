@@ -28,6 +28,17 @@ explicacion = """
 mismas, y `String::from` las copia en una taquilla para `pintar`. Ahí se añade el «II», y `barco` sigue igual. `carga` sí tiene
 llave, y la entrega en la línea 11, pero después solo se pide `bodega`. Compila.
 """
+explicacion_facil = """
+El programa compila.
+`barco` es un `&str`: solo mira unas letras del programa. No tiene llave que entregar.
+
+- En la línea 9, `popa` mira las mismas letras.
+- En la línea 10, `String::from` las copia en una taquilla para `pintar`. Ahí se añade el «II».
+- En la línea 13, `barco` sigue igual.
+
+`carga` sí tiene llave, y la entrega en la línea 11.
+Después solo se usa `bodega`, que es quien la tiene.
+"""
 guion = "G05-un-barco-con-dos-rotulos"
 pistas = [
     { herramienta = "estetoscopio", texto = "Mira cómo nace cada texto. ¿Cuál tiene una llave que entregar y cuál no?" },

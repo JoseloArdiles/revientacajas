@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.3", "C05.4", "C05.8"]
 estado = "borrador"
 enunciado = "Una perla de contrabando cambia dos veces de escondite. ¿Cómo están `guante` y `maletin` después de cada línea? «dueño» si tiene la llave, «movido» si ya la entregó, «liberado» si se fue con ella, y «—» si aún no existe. No hay que usar los demás estados:"
+enunciado_facil = "Una perla cambia 2 veces de escondite. ¿Cómo están `guante` y `maletin` después de cada línea? «dueño»: tiene la llave. «movido»: ya la entregó. «liberado»: se fue con ella. «—»: aún no existe. No uses los demás estados:"
 codigo = '''
 fn main() {
     let ostra = String::from("perla");
@@ -20,6 +21,16 @@ explicacion = """
 Es dueño quien tiene la llave en ese momento, y nunca hay dos. `guante` la recibe en la línea 3 y la entrega en la 5. En la 4 sigue
 siendo dueño, porque imprimir solo mira. En la `}` se vacía la taquilla de `maletin`, el último que la tuvo. `guante` también se va,
 pero con el gancho vacío: no hay nada que [[liberar]], y se queda en «movido».
+"""
+explicacion_facil = """
+El dueño es quien tiene la llave en ese momento. Solo hay uno a la vez.
+
+- En la línea 3, `guante` recibe la llave.
+- En la línea 4 la conserva, porque imprimir solo mira.
+- En la línea 5 la entrega a `maletin`.
+
+En la `}` se vacía la taquilla de `maletin`, el último dueño.
+`guante` ya entregó su llave: no queda nada que [[liberar]]. Se queda en «movido».
 """
 guion = "G05-una-perla-y-dos-escondites"
 pistas = [

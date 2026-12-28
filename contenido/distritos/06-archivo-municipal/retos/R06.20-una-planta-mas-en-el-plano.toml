@@ -27,6 +27,16 @@ explicacion = """
 `&mut String`. Ninguna de las dos pide `String`, porque ninguna tiene que quedarse con la llave. Y cada llamada da lo que su firma
 pide. Por eso, leyendo solo `main`, ya se sabe cuál de las dos cambia el plano.
 """
+explicacion_facil = """
+- `mirar` solo lee. Le basta un pase de visita: `&String`.
+- `ampliar` cambia el plano de `main`. Necesita un pase de obra: `&mut String`.
+
+Las 2 usan el plano, y la llave se queda en `main`.
+Por eso ninguna pide `String`.
+
+Cada llamada da lo que pide su firma.
+Así, leyendo solo `main`, ya sabes qué función cambia el plano.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace cada función con el plano: lo mira, lo cambia o se lo queda?" },
     { herramienta = "rayos_x", texto = "Las llamadas ya dicen qué se da en cada caso. Busca cuál va con cada función.", lineas = [11, 12] },

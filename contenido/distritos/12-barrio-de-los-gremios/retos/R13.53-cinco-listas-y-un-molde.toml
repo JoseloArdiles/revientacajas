@@ -6,10 +6,20 @@ nivel = "N2"
 conceptos = ["C13.9", "C13.2"]
 estado = "borrador"
 enunciado = "`Vec<T>` es un molde, y en el taller se usa para cinco listas. ¿Qué copia, de las que talla el cerrajero, usa cada una?"
+enunciado_facil = "`Vec<T>` es un molde. En el taller se usa para 5 listas. El cerrajero (el compilador) talla las copias de ese molde. ¿Qué copia usa cada lista?"
 libro = "10.1"
 explicacion = """
 `Vec` está escrito una sola vez, con un hueco. Al compilar, el cerrajero talla una copia por cada tipo con el que se usa. Aquí hay cinco listas y cuatro
-copias, porque la de las limas y la de las horas guardan enteros, y comparten la suya. No importa cuántas listas haya, ni lo que guarde cada una: es la [[monomorfizacion|monomorfización]].
+copias, porque la de las limas y la de las horas guardan enteros, y comparten la suya. No importa cuántas listas haya, ni cuánto guarde cada una: es la [[monomorfizacion|monomorfización]].
+"""
+explicacion_facil = """
+`Vec` está escrito una sola vez, con un hueco.
+Al compilar, el cerrajero hace una copia por cada tipo que usas.
+
+Aquí hay 5 listas y 4 copias.
+Las limas y las horas son enteros. Sus 2 listas usan la misma copia.
+No importa cuántas listas hay ni cuántos datos llevan. Importa el tipo de esos datos.
+Esto se llama [[monomorfizacion|monomorfización]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un `Vec<T>` tiene un solo hueco. ¿Con qué tipo se rellena en cada fila?" },

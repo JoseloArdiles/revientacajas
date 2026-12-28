@@ -7,6 +7,7 @@ nivel = "N1"
 conceptos = ["C12.2"]
 estado = "borrador"
 enunciado = "En la carpeta hay un `partes.txt` de tres líneas. ¿Compila este programa?"
+enunciado_facil = "En la carpeta hay un `partes.txt` de 3 líneas. ¿Compila este programa?"
 codigo = '''
 use std::fs;
 
@@ -20,6 +21,13 @@ libro = "12.2"
 explicacion = """
 `read_to_string` no da un texto, sino un [[result|`Result`]]: puede haber leído el archivo o no. `partes` todavía está cerrado, y un `Result` no tiene
 `lines`: artículo E0599. Aunque `partes.txt` esté en su sitio, el Escribano no lo mira. Primero hay que abrirlo, con un `match` o con `?`.
+"""
+explicacion_facil = """
+`read_to_string` no da un texto. Da un [[result|`Result`]], porque puede no leer el archivo.
+Un `Result` no tiene `lines`: artículo E0599.
+
+Da igual que `partes.txt` esté en su sitio. El Escribano (el compilador) no lo mira.
+Primero hay que abrir el `Result`, con un `match` o con `?`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Leer puede salir mal. ¿Con qué contesta una función a la que le pasa eso?" },

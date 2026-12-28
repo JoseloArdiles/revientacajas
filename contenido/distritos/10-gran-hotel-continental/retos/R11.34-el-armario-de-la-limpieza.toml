@@ -23,6 +23,15 @@ explicacion = """
 E0382. Hay que pedírselo al armario, y para leer basta con un pase de visita: `&armario[1]`. Sin el `&`, querría sacarlo del hueco, y eso
 tampoco se puede.
 """
+explicacion_facil = """
+[[push|`push`]] se queda con el `String`. Ahora el texto es del armario.
+La variable `cubo` ya no se puede usar. Es el artículo E0382.
+
+Hay que pedirle el texto al armario.
+Para leer basta con un pase de visita, el permiso para mirar: `&armario[1]`.
+
+Sin el `&`, el programa querría sacar el texto del hueco. Eso tampoco se puede.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Después del `push`, ¿de quién es el cubo? ¿A quién hay que pedírselo?" },
     { herramienta = "rayos_x", texto = "Al final tiene que seguir habiendo dos cosas. ¿Se puede sacar una para leerla?", lineas = [5, 8] },

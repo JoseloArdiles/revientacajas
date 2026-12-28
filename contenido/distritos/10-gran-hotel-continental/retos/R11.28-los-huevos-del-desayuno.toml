@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.8"]
 estado = "borrador"
 enunciado = "En la cocina han pedido tres huevos fritos y uno duro, pero el programa dice que son cuatro y dos. Toca la línea culpable y arréglala:"
+enunciado_facil = "En la cocina han pedido 3 huevos fritos y 1 duro. El programa dice que son 4 y 2. Toca la línea culpable y arréglala:"
 codigo = '''
 use std::collections::HashMap;
 
@@ -23,6 +24,15 @@ explicacion = """
 La primera vez, `or_insert(1)` cuelga la percha con un 1, y en esa misma línea `+= 1` le suma otro: la cuenta empieza en 2. Las demás veces
 la percha ya está, y [[entry|`or_insert`]] no la toca. Por eso sobra uno justo, se pida lo que se pida. Con `or_insert(0)`, la primera vez
 deja un 1.
+"""
+explicacion_facil = """
+La primera vez que sale una clave, `or_insert(1)` guarda un 1.
+En esa misma línea, `+= 1` suma otro. La cuenta empieza en 2.
+
+Las demás veces la clave ya está, y [[entry|`or_insert`]] no la toca.
+Por eso sobra justo 1, en las 2 cuentas.
+
+Con `or_insert(0)`, la primera vez queda en 1.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Sobra uno en cada cuenta, aunque unos se pidan más que otros. ¿Cuándo se cuela: la primera vez o todas?" },

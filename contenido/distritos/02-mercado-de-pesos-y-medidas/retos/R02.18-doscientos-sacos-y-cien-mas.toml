@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.3", "C02.1"]
 estado = "borrador"
 enunciado = "Llegan cien sacos más, y el Escribano no deja pasar la cuenta. Cambia el tipo para que imprima `Hay 300 sacos`:"
+enunciado_facil = "Hay 200 sacos y llegan 100 más. El Escribano (el compilador) no acepta la cuenta. Cambia el tipo para que imprima `Hay 300 sacos`:"
 codigo = '''
 fn main() {
     let sacos: @@molde:u8@@ = 200;
@@ -18,6 +19,17 @@ explicacion = """
 El 200 cabe en un `u8`; el 300, no. Y `total` es del mismo tipo que `sacos`, porque sale de él. El Escribano conoce los
 dos números, hace la cuenta y no deja compilar: norma `arithmetic_overflow`. Al elegir un tipo, cuenta también adónde
 va a llegar el número, no solo por dónde empieza.
+"""
+explicacion_facil = """
+Un `u8` llega hasta 255.
+El 200 cabe, pero el 300 no.
+`total` tiene el mismo tipo que `sacos`, porque sale de esa variable.
+
+El Escribano (el compilador) conoce los 2 números y hace la cuenta.
+Ve que 300 no cabe y no deja compilar.
+Es la norma `arithmetic_overflow`.
+
+Al elegir un tipo, piensa hasta qué número puede llegar el dato.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es `total`? ¿Hasta dónde llega ese tipo?" },

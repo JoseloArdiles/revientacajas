@@ -8,10 +8,23 @@ conceptos = ["C09.9", "C09.10", "C09.3"]
 plataformas = ["escritorio"]
 estado = "borrador"
 enunciado = "Escribe `avanzar`: pasa un segundo. Sin ruido, una alarma apagada sigue igual; con ruido, suena con 0 segundos. Si ya suena, el ruido da igual: con 2 segundos o más pasa a `Policia` y, con menos, suma 1. La policía no se va, haya ruido o no:"
+enunciado_facil = "Escribe `avanzar`: pasa 1 segundo. Sin ruido, una alarma apagada sigue igual. Con ruido, suena con 0 segundos. Si ya suena, el ruido da igual. Con 2 segundos o más, pasa a `Policia`. Con menos, suma 1. La policía se queda siempre, con ruido o sin él:"
 libro = "19.3"
 explicacion = """
 Una rampa por posición, y dos en las que además hay que mirar algo: si hay ruido o cuántos segundos lleva. En esas, la del portero va
 encima y la otra recoge lo que él no deja pasar. `self`, sin `&`, se queda la alarma vieja y entrega la nueva: así no quedan dos a la vez.
+"""
+explicacion_facil = """
+Cada variante necesita su brazo.
+En 2 de ellas hay que mirar algo más: si hay ruido, o cuántos segundos lleva.
+
+En esas 2 pones 2 brazos:
+
+- Arriba, el que lleva el `if`.
+- Debajo, el que recoge lo que el `if` rechaza.
+
+`self`, sin `&`, se queda la alarma vieja. El método entrega la nueva.
+Así no hay 2 alarmas a la vez.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene la alarma? ¿En cuáles no basta con saber la posición para decidir lo que pasa?" },

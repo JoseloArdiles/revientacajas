@@ -6,11 +6,23 @@ nivel = "N3"
 conceptos = ["C04.10", "C04.4"]
 estado = "borrador"
 enunciado = "La caja de la garita se abre con el 37. El programa prueba cuatro números, pero no cuenta los intentos ni se para al acertar. Escribe lo que falta dentro del `for` para que imprima `Intentos: 3`:"
+enunciado_facil = "La caja de la garita se abre con el 37. El programa prueba 4 números. No cuenta los intentos y no se para al acertar. Escribe lo que falta dentro del `for` para que imprima `Intentos: 3`:"
 libro = "2"
 explicacion = """
 Cada [[vuelta]] es un intento, así que lo primero es sumarlo: `intentos += 1;`. Después se pregunta, `if numero == 37`, y dentro va el
 `break`, que frena sin probar el 40. El orden importa: si la suma fuera detrás del `if`, el intento que acierta se quedaría sin contar y
 saldrían 2.
+"""
+explicacion_facil = """
+Cada [[vuelta]] es un intento.
+
+1. Primero se suma: `intentos += 1;`.
+2. Después se pregunta: `if numero == 37`.
+3. Dentro del `if` va el `break`. Así el programa no prueba el 40.
+
+El orden importa.
+Con la suma detrás del `if`, el intento que acierta no se cuenta.
+Salen 2.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta pasan dos cosas: se gasta un intento y se mira si se ha acertado. ¿En qué orden, para que el último también cuente?" },

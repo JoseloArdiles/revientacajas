@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.2", "C04.1"]
 estado = "borrador"
 enunciado = "Por la vía 1 y por la 2 se va al centro; por las demás, al puerto. ¿Compila este programa?"
+enunciado_facil = "Por las vías 1 y 2 se va al centro. Por las demás se va al puerto. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let via = 3;
@@ -20,6 +21,14 @@ libro = "3.5"
 explicacion = """
 Al hablar se dice «la 1 o la 2», y se entiende. En Rust, a cada lado de `||` va una [[condicion|condición]] entera, que dé
 `true` o `false`, y un 2 suelto no pregunta nada: artículo E0308. Hay que repetir la variable: `via == 1 || via == 2`.
+"""
+explicacion_facil = """
+Al hablar se dice «la 1 o la 2», y se entiende.
+En Rust, a cada lado de `||` va una [[condicion|condición]] entera, que da `true` o `false`.
+Un 2 suelto no pregunta nada.
+Es el artículo E0308.
+
+Hay que repetir la variable: `via == 1 || via == 2`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué une `||`: dos números o dos respuestas de sí o no?" },

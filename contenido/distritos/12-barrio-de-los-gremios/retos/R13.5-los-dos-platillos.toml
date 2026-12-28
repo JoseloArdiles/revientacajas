@@ -27,6 +27,16 @@ explicacion = """
 cabe: artículo E0308. Hay dos arreglos: escribir `4.0`, y los dos llevan decimales, o un molde con dos huecos,
 `struct Par<T, U> { izquierda: T, derecha: U }`.
 """
+explicacion_facil = """
+[[parametro-de-tipo|`T`]] puede ser cualquier tipo, pero **uno solo** en cada `Par`.
+El 4 dice que `T` es un entero.
+El 2.5 tiene decimales y ya no cabe: artículo E0308.
+
+Hay 2 arreglos:
+
+- Escribir `4.0`. Así los 2 valores llevan decimales.
+- Usar 2 huecos: `struct Par<T, U> { izquierda: T, derecha: U }`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas letras hay entre `<` y `>`? ¿A cuántos tipos se ajusta cada `Par`?" },
     { herramienta = "rayos_x", texto = "Mira los dos campos del formulario y, después, lo que se pone en cada uno.", lineas = [2, 3, 8, 9], paso_guion = 1 },

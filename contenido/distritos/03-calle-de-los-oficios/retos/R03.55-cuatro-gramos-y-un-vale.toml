@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.2", "C03.1"]
 estado = "borrador"
 enunciado = "El gramo de oro cuesta 30, y con un vale se paga menos. ¿Qué cambio hace que imprima `100, con un vale de 20`?"
+enunciado_facil = "El gramo de oro cuesta 30. Con un vale se paga menos. ¿Qué cambio hace que imprima `100, con un vale de 20`?"
 codigo = '''
 fn cobrar(@@firma:oro: u32@@) -> u32 {
     oro * 30 - vale
@@ -23,6 +24,17 @@ explicacion = """
 `vale` es una variable de `main`, y la función no la ve. Tiene que entrar igual que el oro: con su
 [[parametro|parámetro]] y su tipo en la firma, y con su [[argumento]] en la llamada. Se reparten por orden. Al revés también
 compila, porque los dos son `u32`, pero la cuenta sale disparatada.
+"""
+explicacion_facil = """
+`vale` es una variable de `main`, y la función no la ve.
+Tiene que entrar en la función igual que `oro`:
+
+- En la firma, con su [[parametro|parámetro]] y su tipo: `vale: u32`.
+- En la llamada, con su [[argumento]]: `vale`.
+
+Los argumentos se reparten por orden.
+Al revés también compila, porque los 2 son `u32`.
+Pero la cuenta sale mal.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por dónde entra un dato en una función? Hay que tocar dos sitios." },

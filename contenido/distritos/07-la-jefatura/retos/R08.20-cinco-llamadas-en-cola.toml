@@ -28,6 +28,14 @@ La línea 8 guarda en `antes` el número que hay en `cola`, un 5. Después la co
 no un trozo de la ficha. La línea 10 lee cada [[campo]] como está en ese momento: 5 menos 1 son 4 llamadas atendidas, que se suman a
 las 2 notas que ya había. Y cada línea cambia solo el campo que nombra.
 """
+explicacion_facil = """
+- La línea 8 guarda en `antes` el número de `cola`: 5.
+- La línea 9 cambia `cola` a 1. `antes` sigue en 5, porque es un número aparte.
+- La línea 10 resta 5 menos 1. Son 4 llamadas atendidas. Las suma a las 2 notas que había: 6.
+
+Cada línea lee el [[campo]] como está en ese momento.
+Y solo cambia el campo que nombra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un número que se ha sacado de un campo, ¿cambia si después cambia la ficha?" },
     { herramienta = "rayos_x", texto = "Apunta en un papel cuánto valen los dos campos y `antes` después de cada una de estas líneas.", lineas = [7, 8, 9, 10] },

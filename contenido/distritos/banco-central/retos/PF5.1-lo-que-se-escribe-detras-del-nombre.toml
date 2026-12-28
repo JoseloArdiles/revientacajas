@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C11.2", "C08.7"]
 estado = "borrador"
 enunciado = "Se ejecuta `chivato alarma radio.txt`. `env::args()` da los tres textos de esa línea, y `collect` los guarda en `args`. ¿En qué posición está cada uno?"
+enunciado_facil = "Se ejecuta `chivato alarma radio.txt`. `env::args()` da los 3 textos de esa línea. `collect` los guarda en `args`. ¿En qué posición está cada uno?"
 codigo = '''
 use std::{env, fs, io, process};
 
@@ -77,6 +78,13 @@ libro = "12.1"
 explicacion = """
 El primer texto, el de la posición 0, es el del propio programa. Lo que se le pide empieza en la 1. Por eso el control de arriba mira si hay tres, y no dos. Se mira antes de usar los corchetes: con
 menos textos, `args[2]` traería a la inspectora en vez de una explicación.
+"""
+explicacion_facil = """
+En la posición 0 va el nombre del propio programa. Lo que le pides empieza en la 1.
+Por eso el control de arriba mira si hay 3 textos, y no 2.
+
+Ese control va antes de usar los corchetes.
+Con menos textos, `args[2]` traería a la inspectora: sería un pánico, y no una explicación.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos textos hay en la línea que se ha escrito, contando el nombre del programa?" },

@@ -22,6 +22,13 @@ explicacion = """
 Un campo que guarda un pase lleva su hilo, y el hilo se anuncia arriba, en `<'a>`. Así queda escrito que `ficha` no puede durar más que `libro`. En un
 `struct` no hay sellos que lo pongan solo.
 """
+explicacion_facil = """
+Un campo que guarda un pase lleva su hilo.
+El hilo se anuncia arriba, en `<'a>`.
+Así queda escrito que `ficha` no puede durar más que `libro`.
+
+En un `struct`, el Escribano (el compilador) no pone el hilo por ti.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El texto es de la ficha, o la ficha solo lo mira?" },
     { herramienta = "rayos_x", texto = "Arriba se ha anunciado un hilo. Abajo se ve qué se guarda.", lineas = [1, 7] },

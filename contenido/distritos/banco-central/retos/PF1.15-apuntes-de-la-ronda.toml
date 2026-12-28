@@ -19,6 +19,13 @@ explicacion = """
 `>` guarda solo lo que sale por la salida normal, la de `println!`. Lo de `eprintln!` va por la [[salida-de-error|salida de error]]: se ve en la pantalla,
 y no se mezcla con los apuntes. La planta 2 no se pierde. Sale donde alguien la va a leer.
 """
+explicacion_facil = """
+`>` guarda solo la salida normal, la de `println!`.
+`eprintln!` escribe en la [[salida-de-error|salida de error]].
+Se ve en la pantalla y no se mezcla con los apuntes.
+
+El aviso de la planta 2 no se pierde. Sale donde alguien lo va a leer.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Salen las tres líneas por la misma puerta?" },
     { herramienta = "rayos_x", texto = "Mira cómo empieza cada una. Una letra lo cambia todo.", lineas = [2, 3, 4] },

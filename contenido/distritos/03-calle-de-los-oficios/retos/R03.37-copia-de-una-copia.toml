@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.3", "C03.1"]
 estado = "borrador"
 enunciado = "La función imprime y además devuelve, y `main` la llama dos veces en la misma línea. ¿Qué sale en la pantalla?"
+enunciado_facil = "La función imprime una frase y además devuelve un número. `main` la llama 2 veces en la misma línea. ¿Qué sale en la pantalla?"
 codigo = '''
 fn copiar(llaves: u32) -> u32 {
     println!("Copio {llaves}");
@@ -21,6 +22,14 @@ libro = "3.3"
 explicacion = """
 Para llamar a la de fuera hace falta saber qué se le entrega, así que primero trabaja la de dentro: recibe 3, lo imprime y
 devuelve 6. La de fuera recibe ese 6, lo imprime y devuelve 12. La llamada entera vale 12, y con el 1 son 13.
+"""
+explicacion_facil = """
+La llamada de fuera necesita el resultado de la de dentro.
+Por eso trabaja primero la de dentro.
+
+1. La de dentro recibe 3, imprime «Copio 3» y devuelve 6.
+2. La de fuera recibe 6, imprime «Copio 6» y devuelve 12.
+3. `main` suma 1 al 12. Son 13.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay una llamada dentro de otra. ¿Cuál se puede hacer ya, y cuál tiene que esperar?" },

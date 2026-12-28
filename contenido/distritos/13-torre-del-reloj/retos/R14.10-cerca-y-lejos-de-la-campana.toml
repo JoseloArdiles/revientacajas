@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C14.1", "C06.4"]
 estado = "borrador"
 enunciado = "Dos pases miran el mismo toque: uno desde arriba y otro desde la plaza. ¿Cuál de los dos tiene la cinta más corta?"
+enunciado_facil = "Hay 2 pases que miran el mismo toque. Uno mira desde arriba, y el otro, desde la plaza. ¿Cuál de los 2 tiene la cinta más corta?"
 codigo = '''
 fn main() {
     let toque = String::from("nueve campanadas");
@@ -20,6 +21,15 @@ libro = "10.3"
 explicacion = """
 `cerca` se lee por última vez en la línea 4, y `lejos`, en la 7. La [[lifetime|cinta]] de `toque`, que es el dueño, va de la 2 a la `}` de la 8, y las otras
 dos tienen que caber en ella. Pero caber no es medir lo mismo: cada pase dura desde que nace hasta que se deja de usar.
+"""
+explicacion_facil = """
+La [[lifetime|cinta]] de un pase va de donde nace a su último uso:
+
+- `cerca` nace en la línea 3 y se lee por última vez en la 4.
+- `lejos` nace en la línea 5 y se lee por última vez en la 7.
+
+La de `toque`, que es el dueño, va de la línea 2 a la `}` de la 8.
+Las otras 2 caben dentro, pero no miden lo mismo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hay que buscar en el código para saber dónde acaba la cinta de un pase?" },

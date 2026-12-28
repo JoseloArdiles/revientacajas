@@ -31,6 +31,13 @@ explicacion = """
 Los hilos se escriben cuando los [[elision|sellos]] no bastan. En `inicio` solo entra un pase: `fn inicio(rotulo: &str, letras: usize) -> &str` dice lo mismo, y el
 Escribano pone el hilo. En `corto` y en `colgar` entran dos. Sin hilos, la firma ya no diría de cuál es lo que sale: artículo E0106.
 """
+explicacion_facil = """
+Los hilos se escriben cuando no bastan los [[elision|sellos]].
+Los sellos son las reglas con las que el Escribano (el compilador) los pone por ti.
+
+- En `inicio` solo entra un pase. Vale `fn inicio(rotulo: &str, letras: usize) -> &str`.
+- En `corto` y en `colgar` entran 2 pases. Sin hilos, la firma no dice de cuál es la salida: artículo E0106.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Sin los hilos, ¿en qué firma seguiría estando claro de quién es lo que sale?" },
     { herramienta = "rayos_x", texto = "Cuenta los pases que entran en cada firma. Un número no es un pase.", lineas = [1, 5, 9] },

@@ -23,6 +23,14 @@ explicacion = """
 llevar a `norte` y lleva a `sur`. Los dos textos se quedan como estaban, cada uno con su dueño. Para cambiar lo que pone en `norte`
 haría falta un pase de obra, `&mut norte`, y en este programa solo se mira.
 """
+explicacion_facil = """
+`ojo` guarda un pase de visita: una flecha para mirar. Lleva `mut` para poder guardar otra más tarde.
+En la línea 6, la flecha deja de llevar a `norte` y lleva a `sur`.
+Los 2 textos se quedan como estaban, cada uno con su dueño.
+
+Para cambiar el texto de `norte` haría falta un pase de obra, `&mut norte`.
+Este programa solo mira.
+"""
 guion = "G06-dos-puertas-y-un-solo-vigilante"
 pistas = [
     { herramienta = "estetoscopio", texto = "En la línea 6 cambia algo. ¿Es lo que pone en una puerta o es hacia dónde mira `ojo`?" },

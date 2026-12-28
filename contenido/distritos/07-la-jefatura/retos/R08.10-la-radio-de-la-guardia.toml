@@ -28,6 +28,16 @@ explicacion = """
 puede porque `radio` lleva `mut`; sin él, la ficha entera estaría sellada. Para leer un campo se escribe lo mismo que para
 cambiarlo: el nombre de la variable, un punto y el nombre del campo.
 """
+explicacion_facil = """
+`radio.volumen` es un solo dato de la ficha: un [[campo]].
+La línea 11 guarda un 2 en ese campo.
+El canal no cambia: sigue en 4.
+
+Puedes cambiarlo porque `radio` lleva `mut`.
+Sin `mut`, la ficha entera estaría cerrada a los cambios.
+
+Para leer un campo y para cambiarlo se escribe lo mismo: la variable, un punto y el campo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Si en una ficha se corrige un renglón, ¿qué pasa con los demás?" },
     { herramienta = "rayos_x", texto = "Mira qué campo se nombra en esta línea, y cuál no.", lineas = [11] },

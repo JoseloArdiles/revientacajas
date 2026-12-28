@@ -12,10 +12,10 @@ use nucleo::Parada;
 use serde_json::Value;
 
 use super::Problemas;
-use super::catalogos::buscar_ciclo;
+use super::catalogos::{MalentendidoFuente, buscar_ciclo};
 use super::codigo::{fichas_significativas, sin_pruebas};
 use super::compilar::tabla_de_la_traza;
-use super::distrito::Aspecto;
+use super::distrito::{Aspecto, ClaseFuente};
 use super::escribano;
 use super::fuente::*;
 use super::glosario;
@@ -105,16 +105,59 @@ fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
         }
     }
     for m in &catalogos.malentendidos.fuente.malentendido {
-        for id in &m.contraste {
-            if contenido.buscar(id).is_none() {
-                problemas.error(
-                    &catalogos.malentendidos.ruta,
-                    format!("[[malentendido]] {}", m.id),
-                    format!("`contraste` cita el reto {id}, que no existe"),
-                );
-            }
+        if let Err(mensaje) = comprobar_contraste(contenido, m) {
+            let campo = format!("[[malentendido]] {}", m.id);
+            problemas.error(&catalogos.malentendidos.ruta, campo, mensaje);
         }
     }
+}
+
+/// El repaso busca los dos retos de `contraste` entre los de la llave de la idea: los que se corrigen sin el taller,
+/// en la primera parada que la practica. Uno de fuera no saldría nunca. Los de la caja blindada tampoco valen: es
+/// opcional, y puede que nadie la haya abierto.
+fn comprobar_contraste(contenido: &Contenido, m: &MalentendidoFuente) -> Result<(), String> {
+    for id in &m.contraste {
+        let Some(reto) = contenido.buscar(id) else {
+            return Err(format!("`contraste` cita el reto {id}, que no existe"));
+        };
+        if matches!(
+            reto.fuente.tipo,
+            TipoReto::Escribir | TipoReto::Encargo | TipoReto::Montaje
+        ) {
+            return Err(format!(
+                "`contraste` cita el reto {id}, que es de los que no salen al repasar"
+            ));
+        }
+        if !variantes_del_repaso(contenido, &m.concepto).contains(&id) {
+            return Err(format!(
+                "`contraste` cita el reto {id}, que no está en las ruedas de {}",
+                m.concepto
+            ));
+        }
+    }
+    match m.contraste.as_slice() {
+        [uno, otro] if uno == otro => Err(format!("`contraste` cita dos veces el reto {uno}")),
+        _ => Ok(()),
+    }
+}
+
+/// Los retos de las ruedas de una llave en la primera parada que la practica, sin la caja blindada.
+fn variantes_del_repaso<'a>(contenido: &'a Contenido, concepto: &str) -> Vec<&'a String> {
+    let ruedas = || {
+        let cajas = contenido.distritos.iter().flat_map(|d| {
+            let cajas = d.fuente.cajas.iter();
+            cajas.map(move |caja| ((&d.carpeta, caja.sala), caja))
+        });
+        cajas
+            .filter(|(_, caja)| caja.clase == ClaseFuente::Obligatoria)
+            .flat_map(|(parada, caja)| caja.ranuras.iter().map(move |r| (parada, r)))
+            .filter(|(_, ranura)| ranura.concepto == concepto)
+    };
+    let primera = ruedas().next().map(|(parada, _)| parada);
+    ruedas()
+        .filter(|(parada, _)| Some(*parada) == primera)
+        .flat_map(|(_, ranura)| &ranura.variantes)
+        .collect()
 }
 
 fn falta_seccion(id: &str) -> String {

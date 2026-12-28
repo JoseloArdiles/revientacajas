@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C06.2"]
 estado = "borrador"
 enunciado = "`mano` tiene que añadir algo a lo que pone en `lampara`. Ordena las líneas para que imprima `Lámpara: verde y apagada`. Sobran dos:"
+enunciado_facil = "`mano` tiene que añadir algo al texto de `lampara`. Ordena las líneas para que imprima `Lámpara: verde y apagada`. Sobran 2:"
 codigo = '''
 fn main() {
     let mut lampara = String::from("verde");
@@ -19,6 +20,17 @@ explicacion = """
 `lampara` nace con `mut`, porque su texto va a cambiar. Después `mano` pide el **pase de obra**, escribe con él y ya no se vuelve a
 usar: la obra ha terminado, y `lampara` puede leer lo suyo. Lo que ha escrito `mano` está ahí, porque solo hay una taquilla. A las
 dos líneas que sobran les falta permiso: a una, el del dueño, y a la otra, el del pase.
+"""
+explicacion_facil = """
+`lampara` nace con `mut`, porque su texto va a cambiar.
+Después, `mano` pide el **pase de obra**, el permiso para cambiarlo, y escribe con él.
+Ahí termina la obra, y `lampara` puede leer su texto.
+Solo hay un texto. Por eso aparece lo que ha escrito `mano`.
+
+A las 2 líneas que sobran les falta un `mut`:
+
+- A una le falta el del dueño.
+- A la otra le falta el del pase.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`mano` va a escribir en un texto que no es suyo. ¿Cuántos permisos hacen falta para eso?" },

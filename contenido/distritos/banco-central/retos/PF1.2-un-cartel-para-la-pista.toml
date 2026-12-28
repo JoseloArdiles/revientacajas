@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C13.7", "C13.4"]
 estado = "borrador"
 enunciado = "En la línea de `{copia}{otra}{}` las pistas se enseñan con llaves vacías, y para eso hace falta una insignia. ¿Cuál demuestra este `impl`?"
+enunciado_facil = "En `main`, la línea de `{copia}{otra}{}` enseña las pistas con llaves vacías. Para eso hace falta una insignia, que es un trait. ¿Cuál demuestra este `impl`?"
 codigo = '''
 use std::fmt;
 
@@ -40,6 +41,13 @@ libro = "10.2"
 explicacion = """
 Las llaves vacías piden [[display|`Display`]], y ese no se regala: hay que escribir su `fmt` y decidir qué se enseña. `Debug` ya la tiene, por el [[derivar|`derive`]] de la línea 3, y es
 la de `{:?}`. Los dos llevan una función `fmt` con la misma firma, así que lo único que los distingue es el nombre de la insignia.
+"""
+explicacion_facil = """
+Las llaves vacías piden [[display|`Display`]].
+Tienes que escribir su `fmt` a mano y decidir qué se enseña.
+
+`Debug` es el de `{:?}`. `Pista` ya lo tiene, por el [[derivar|`derive`]] de la línea 3.
+Los 2 llevan una función `fmt` con la misma firma. Solo los distingue el nombre del trait.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay una insignia para quien programa y otra para quien mira. ¿Cuál piden las llaves vacías?" },

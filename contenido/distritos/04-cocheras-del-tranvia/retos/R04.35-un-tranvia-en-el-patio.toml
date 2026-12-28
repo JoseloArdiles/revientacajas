@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.9", "C04.2"]
 estado = "borrador"
 enunciado = "Se busca un tranvía por las vías del patio, puesto por puesto. Cuando aparece, se frena con una etiqueta. ¿Por dónde sigue el programa?"
+enunciado_facil = "El programa busca un tranvía por las vías del patio, puesto por puesto. Cuando lo encuentra, frena con una etiqueta. ¿Por dónde sigue el programa?"
 codigo = '''
 fn main() {
     'patio: for via in 1..=3 {
@@ -24,6 +25,14 @@ libro = "3.5"
 explicacion = """
 `'patio` es el nombre del [[bucle]] de fuera. `break 'patio` lo acaba, y con él el de dentro, así que se sigue por lo primero que hay
 debajo de los dos: la línea 11. La 9 es del bucle de fuera, que ya ha acabado: por eso no sale `Vía 2: nada`, y a la vía 3 no se llega.
+"""
+explicacion_facil = """
+`'patio` es el nombre del [[bucle]] de fuera.
+`break 'patio` acaba ese bucle, y con él el de dentro.
+El programa sigue debajo de los 2: en la línea 11.
+
+La línea 9 es del bucle de fuera, que ya ha acabado.
+Por eso no sale `Vía 2: nada`, y el programa no llega a la vía 3.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Después de un `break`, se sigue por debajo del bucle que se acaba. ¿Cuál es aquí?" },

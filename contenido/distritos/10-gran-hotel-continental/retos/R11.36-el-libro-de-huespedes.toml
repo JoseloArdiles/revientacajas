@@ -22,6 +22,14 @@ explicacion = """
 `insert` recibe dos cosas, y no se entregan igual. `huesped` es un `String`: da su llave, y el nombre pasa a ser del libro. `numero` se
 fotocopia, y por eso sirve después para buscar y para imprimir. El nombre se lee donde está ahora, en `libro[&numero]`.
 """
+explicacion_facil = """
+`insert` recibe 2 cosas, y no las trata igual:
+
+- `huesped` es un `String`. Entrega su llave, el permiso para usarlo. Ahora el nombre es del libro.
+- `numero` es un número, y se copia. Después sirve para buscar y para imprimir.
+
+El nombre se lee donde está ahora: en `libro[&numero]`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`insert` recibe dos cosas. ¿Cuál entrega su llave y cuál se fotocopia?" },
     { herramienta = "rayos_x", texto = "¿Qué variables vuelven a salir después de guardarlas? Mira de qué tipo es cada una.", lineas = [7, 8] },

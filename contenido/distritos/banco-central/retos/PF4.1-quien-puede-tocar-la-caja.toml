@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C08.6", "C06.7"]
 estado = "borrador"
 enunciado = "`probar` gasta un intento y apunta lo probado, y la misma caja se prueba cuatro veces. ¿Qué recibe el método?"
+enunciado_facil = "`probar` gasta un intento y apunta lo probado. La misma caja se prueba 4 veces. ¿Qué recibe el método?"
 codigo = '''
 mod comparador;
 mod entrada;
@@ -84,6 +85,12 @@ libro = "5.3"
 explicacion = """
 Hace falta un pase de obra, `&mut self`: la caja cambia por dentro y sigue siendo de `main`. Con `&self` se podría mirar, pero no gastar. Con `self`, la caja entraría en el método y no volvería a
 salir: el segundo intento ya no tendría caja.
+"""
+explicacion_facil = """
+Hace falta un pase de obra, `&mut self`. La caja cambia por dentro y sigue siendo de `main`.
+
+- Con `&self` se podría mirar, pero no gastar un intento.
+- Con `self`, la caja entraría en el método y no volvería a salir. El segundo intento ya no tendría caja.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿El método cambia la caja? ¿Y la caja se vuelve a usar después?" },

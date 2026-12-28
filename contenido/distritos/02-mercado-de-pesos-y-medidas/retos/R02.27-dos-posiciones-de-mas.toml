@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C02.8", "C00.8"]
 estado = "borrador"
 enunciado = "Las líneas 5 y 6 piden una posición que no existe, pero el Escribano solo puede verlo en una:"
+enunciado_facil = "Las líneas 5 y 6 piden una posición que no existe. El Escribano (el compilador) solo puede verlo en una:"
 codigo = '''
 fn main() {
     let codigo = [4, 0, 9];
@@ -20,6 +21,19 @@ explicacion = """
 Las dos piden la posición 3 de un array de 3. `1 + 2` es una cuenta entre números fijos: el Escribano la hace, ve un 3 y
 no deja compilar, norma `unconditional_panic`. `len()` es una llamada, y él no la ejecuta: si estuviera sola, el programa
 compilaría y llegaría la inspectora.
+"""
+explicacion_facil = """
+El array tiene 3 números, en las posiciones 0, 1 y 2.
+Las 2 líneas piden la posición 3.
+
+`1 + 2` es una cuenta con números escritos.
+El Escribano (el compilador) la hace, ve un 3 y no deja compilar.
+Es la norma `unconditional_panic`.
+
+`len()` es una llamada, y el Escribano no la ejecuta.
+Con la línea 5 sola, el programa compila.
+Al ejecutarlo, se para ahí.
+Es un pánico: llega la inspectora.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuál de las dos posiciones se puede calcular con lápiz y papel, sin ejecutar nada?" },

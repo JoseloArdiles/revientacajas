@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C08.1", "C05.4"]
 estado = "borrador"
 enunciado = "El perchero de la entrada pasa al pasillo, y alguien cuelga otra gorra. Ordena las líneas para que imprima `Entrada: 4` y, debajo, `Pasillo: 5`. Sobra una:"
+enunciado_facil = "El perchero de la entrada pasa al pasillo. Alguien cuelga otra gorra. Ordena las líneas para que imprima `Entrada: 4` y, debajo, `Pasillo: 5`. Sobra una línea:"
 codigo = '''
 struct Perchero {
     gorras: u32,
@@ -23,6 +24,14 @@ libro = "5.1"
 explicacion = """
 `let mut pasillo = entrada;` entrega la ficha entera, aunque dentro solo haya un número. Desde ahí la tiene `pasillo`, y a `entrada`
 ya no se le puede leer nada: sería el artículo E0382. Por eso sus gorras se cuentan antes.
+"""
+explicacion_facil = """
+`let mut pasillo = entrada;` entrega la ficha entera.
+Pasa también cuando dentro solo hay un número.
+
+Desde ahí, la ficha es de `pasillo`.
+Leer algo de `entrada` sería el artículo E0382.
+Por eso primero imprimes las gorras de `entrada`. Después entregas la ficha.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando una ficha se da a otra variable, ¿cuál de las dos la puede leer después?" },

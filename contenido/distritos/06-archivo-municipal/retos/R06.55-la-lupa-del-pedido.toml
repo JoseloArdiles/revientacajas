@@ -29,6 +29,16 @@ explicacion = """
 como nadie guarda su llave, se vacía al acabar la línea. `pedido` ya es un pase de obra, el que llega de `main`. Se da tal cual, sin
 otro `&mut` delante, y cuando la función termina se puede volver a usar.
 """
+explicacion_facil = """
+`anadir` escribe en el texto al que lleva el pase.
+`&mut pedido.clone()` es un pase a una taquilla gemela, es decir, a una copia.
+La lupa se apunta en esa copia.
+La copia no tiene dueño, y su taquilla se vacía al acabar la línea.
+
+`pedido` ya es un pase de obra, el que llega de `main`.
+Se da tal cual, sin otro `&mut` delante.
+Cuando la función termina, `pedido` se puede volver a usar.
+"""
 guion = "G06-la-lupa-del-pedido"
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos veces se escribe con un pase de obra. ¿Hasta qué texto lleva cada uno?" },

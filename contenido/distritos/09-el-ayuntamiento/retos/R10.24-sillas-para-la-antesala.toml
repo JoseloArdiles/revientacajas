@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C10.5", "C10.3"]
 estado = "borrador"
 enunciado = "Para las visitas del alcalde hay sillas en Alcaldía y más en el sótano, y la antesala las cuenta. ¿Compila este programa?"
+enunciado_facil = "Hay sillas en Alcaldía, y hay más en el sótano. La antesala las cuenta. ¿Compila este programa?"
 codigo = '''
 mod alcaldia {
     const SILLAS: u32 = 3;
@@ -30,6 +31,15 @@ explicacion = """
 Los dos caminos suben con [[super|`super::`]] a `alcaldia`, el padre. Allí, `antesala` entra en todo, lleve letrero o no: en `SILLAS` y en la
 puerta de `sotano`. Pero no trabaja en el sótano, y para la constante de dentro sí hace falta su [[pub|`pub`]]. Desde `main`, en cambio,
 `alcaldia::sotano` está cerrado.
+"""
+explicacion_facil = """
+Los 2 caminos suben con [[super|`super::`]] al módulo padre, `alcaldia`.
+`antesala` está dentro de `alcaldia`. Por eso llega a `SILLAS` y a `sotano`, aunque no lleven `pub`.
+
+Pero `antesala` no está dentro de `sotano`.
+La constante de ahí sí necesita su [[pub|`pub`]], y lo lleva.
+
+Desde `main`, `alcaldia::sotano` está cerrado.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Al subir de `antesala` a `alcaldia`, ¿qué puertas de ese piso se abren?" },

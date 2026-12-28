@@ -18,6 +18,14 @@ explicacion = """
 `parse` sabe convertir un texto en muchos tipos: `u8`, `i32`, `f64`… Aquí nadie le dice cuál, y el Escribano no tiene de
 dónde deducirlo: artículo E0284. Basta con anotarlo en la variable: `let puesto: u32`.
 """
+explicacion_facil = """
+`parse` puede convertir un texto en muchos tipos: `u8`, `i32`, `f64`…
+Aquí nadie dice en cuál.
+El Escribano (el compilador) no puede deducirlo.
+Es el artículo E0284.
+
+El arreglo es escribir el tipo de la variable: `let puesto: u32`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo es `puesto`? ¿Hay algo en el programa que lo diga?" },
     { herramienta = "rayos_x", texto = "En la línea 2, el `42` va entre comillas: es un texto, y `parse` tiene que convertirlo en otra cosa.", lineas = [2] },

@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.4", "C09.3"]
 estado = "borrador"
 enunciado = "En esta mesa, el as es el número 1 y vale 11 puntos. Las figuras valen 10, y los demás números, lo que marcan. Tiene que salir `11`, `7` y `10`, pero el as solo suma 1. Toca la línea culpable y arréglala:"
+enunciado_facil = "En esta mesa, el as es el número 1 y vale 11 puntos. Las figuras valen 10. Los demás números valen lo que marcan. Tiene que salir `11`, `7` y `10`. Pero el as solo suma 1. Toca la línea culpable y arréglala:"
 codigo = '''
 enum Naipe {
     Numero(u32),
@@ -31,6 +32,15 @@ explicacion = """
 El número de dentro de un [[patron|patrón]] es el que llega, y lo que hay detrás de `=>`, lo que se entrega. En la línea 8 estaban cambiados:
 esa rampa espera un naipe con un 11, que nunca viene. El as pasa de largo, cae por `Numero(n)` y vale 1. Con `Naipe::Numero(1) => 11` entra por
 la suya.
+"""
+explicacion_facil = """
+Dentro del [[patron|patrón]] va el número que llega.
+Detrás de `=>` va lo que entrega el brazo.
+
+En la línea 8 están al revés. Ese brazo espera un 11, y nunca llega.
+El as es un 1. No encaja ahí, entra por `Numero(n)` y vale 1.
+
+Con `Naipe::Numero(1) => 11`, el as entra por su brazo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En una rampa, ¿a qué lado de la flecha se dice qué naipe entra? ¿Y a qué lado, cuánto vale?" },

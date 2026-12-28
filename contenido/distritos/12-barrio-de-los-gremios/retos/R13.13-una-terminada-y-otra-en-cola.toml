@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C13.2", "C09.6"]
 estado = "borrador"
 enunciado = "Junto al yunque hay una pieza terminada, con su marca, y otra que espera turno. `T` vale para cualquier marca, pero en este programa es un `char`. ¿Dónde se decide?"
+enunciado_facil = "Una pieza está terminada y lleva su marca. Otra espera turno. `T` vale para cualquier marca, pero en este programa es un `char`. ¿Dónde se decide?"
 codigo = '''
 enum Pieza<T> {
     EnCola(u32),
@@ -27,6 +28,14 @@ libro = "10.1"
 explicacion = """
 Un `enum` también puede ser un molde, como `Option<T>`. Donde se define, el hueco está libre. Lo ocupa `Pieza::Lista('R')`, que es una
 `Pieza<char>`. Y como en una lista todo es del mismo tipo, la de la cola es otra `Pieza<char>`, aunque no lleve marca.
+"""
+explicacion_facil = """
+Un `enum` también puede tener un hueco, como `Option<T>`.
+En la definición, el hueco está libre.
+En `Pieza::Lista('R')` va una letra. Ahí `T` pasa a ser `char`.
+
+Todas las piezas de una lista son del mismo tipo.
+Por eso la pieza de la cola también es una `Pieza<char>`, aunque no lleve marca.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un hueco se ajusta donde alguien mete algo en él. ¿Qué variante lo usa?" },

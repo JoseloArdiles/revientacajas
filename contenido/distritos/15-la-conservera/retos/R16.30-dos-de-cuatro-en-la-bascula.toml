@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.7", "C16.5"]
 estado = "borrador"
 enunciado = "Hay cuatro latas, y solo hacen falta dos. ¿Qué cambia si `take(2)` se pone delante del `map`, entre las líneas 4 y 5?"
+enunciado_facil = "Hay 4 latas, y solo hacen falta 2. ¿Qué cambia si `take(2)` se pone delante del `map`, entre las líneas 4 y 5?"
 codigo = '''
 fn main() {
     let latas = [40, 90, 60, 75];
@@ -24,6 +25,14 @@ libro = "13.4"
 explicacion = """
 Tal como está, `sum` pide una lata, y entra una; pide otra, y entra otra. A la tercera, `take` dice que ya no hay más. Se pesan dos: 40 y 90. Con `take` delante pasa
 lo mismo, y el total es 260 en los dos casos. Con un `filter` sí importaría el orden: no es igual retirar algunas y tomar dos que tomar dos y retirar algunas.
+"""
+explicacion_facil = """
+`sum` pide las latas de una en una. A la tercera, `take` dice que ya no hay más.
+Por eso solo se pesan 2: 40 y 90. El total es 260.
+Con `take` delante pasa lo mismo.
+
+Con un `filter` sí importaría el orden.
+No es igual retirar algunas y tomar 2 que tomar 2 y retirar algunas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Antes de cambiar nada: ¿cuántas veces se escribe `Peso`?" },

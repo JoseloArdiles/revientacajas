@@ -31,6 +31,14 @@ explicacion = """
 Un [[trait]] es la lista de lo que hay que saber hacer. Esta tiene una sola línea, y acaba en `;` porque es una promesa: no dice cómo se hace. Eso
 lo dice cada tipo en su examen, el `impl`. La insignia no le da nada al cuchillo: el `largo` ya era suyo, y la cuenta la pone él.
 """
+explicacion_facil = """
+La insignia es el [[trait]]: una lista de lo que hay que saber hacer.
+Esta lista tiene una sola línea. Acaba en `;` porque no dice cómo se hace.
+Eso lo dice cada tipo en su `impl`.
+
+La insignia no le da nada al cuchillo.
+El campo `largo` ya era suyo, y la cuenta la escribe él.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Una insignia promete, y un examen demuestra. ¿Cuál de las dos cosas se pregunta?" },
     { herramienta = "rayos_x", texto = "La misma firma sale dos veces. Una acaba en `;`, y la otra abre una llave.", lineas = [2, 10] },

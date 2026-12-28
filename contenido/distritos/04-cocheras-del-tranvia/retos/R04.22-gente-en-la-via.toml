@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C04.1", "C04.2"]
 estado = "borrador"
 enunciado = "Si hay peatones en la vía, el tranvía toca la campana y después sigue. El Escribano no deja pasar la línea 3. Arréglala para que se impriman las dos frases:"
+enunciado_facil = "Si hay peatones en la vía, el tranvía toca la campana. Después sigue. El Escribano (el compilador) no acepta la línea 3. Arréglala para que se impriman las 2 frases:"
 codigo = '''
 fn main() {
     let peatones = 2;
@@ -19,6 +20,15 @@ libro = "3.5"
 explicacion = """
 Detrás de un `if` va un `bool`, y `peatones` es un número: artículo E0308. En otros lenguajes, un 2 vale como un sí. En Rust
 hay que hacer la pregunta: `peatones > 0`. Una comparación sí da `true` o `false`, y con eso la aguja ya sabe qué hacer.
+"""
+explicacion_facil = """
+Detrás de un `if` va un `bool`, y `peatones` es un número.
+Es el artículo E0308.
+
+En otros lenguajes, un 2 vale como un sí.
+En Rust hay que escribir la pregunta: `peatones > 0`.
+Una comparación da `true` o `false`.
+Con eso, el `if` ya sabe qué hacer.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "«Peatones» no es una pregunta. ¿Cómo se pregunta si hay alguno?" },

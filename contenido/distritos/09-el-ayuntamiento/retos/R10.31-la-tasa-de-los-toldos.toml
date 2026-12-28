@@ -20,6 +20,15 @@ explicacion = """
 metido en otro. `tasa` queda un piso más abajo, y donde se la busca no hay nada: artículo E0425. Al de dentro tampoco se llega desde `main`,
 porque es [[privado]].
 """
+explicacion_facil = """
+[[dar-de-alta|`mod toldos;`]] ya dice que todo lo de `src/toldos.rs` es del módulo `toldos`.
+Pero ahí dentro hay otro `mod toldos { }`.
+Sale un módulo `toldos` dentro de otro `toldos`.
+
+La función `tasa` está en el de dentro.
+`main` la busca en el de fuera, y ahí no está. Es el artículo E0425.
+`main` tampoco puede entrar en el de dentro, porque es [[privado]].
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos departamentos hay en total? Dibuja el organigrama, con cada `mod` en su sitio." },
     { herramienta = "rayos_x", texto = "Esta línea ya crea un `toldos`, y mete dentro todo lo que hay en `src/toldos.rs`.", lineas = [1] },

@@ -19,6 +19,13 @@ explicacion = """
 Un `for` recorre el [[array]] tal cual, y en cada [[vuelta]] `parada` es la pieza que toca: un nombre. Con `0..3` tocaría un
 número, y habría que pedir la pieza con corchetes. `paradas.len()` es un 3: un solo número, que no se puede recorrer.
 """
+explicacion_facil = """
+Un `for` recorre el [[array]] entero.
+En cada [[vuelta]], `parada` es la pieza que toca: un nombre.
+
+- Con `0..3`, `parada` es un número. Hay que pedir el nombre con corchetes.
+- `paradas.len()` es un 3. Un solo número no se puede recorrer.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada vuelta, `parada` tiene que ser un nombre. ¿Dónde están los nombres?" },
     { herramienta = "rayos_x", texto = "Pregúntate qué da cada ficha: nombres, números seguidos o un solo número.", lineas = [2] },

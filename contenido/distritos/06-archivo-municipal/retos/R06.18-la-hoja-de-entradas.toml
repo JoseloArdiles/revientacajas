@@ -23,6 +23,18 @@ La firma pide un **pase de obra** y la llamada da uno de visita: artículo E0308
 `hoja` nació sin `mut` y no puede dar ese pase: sería el E0596. Son dos `mut` y dicen cosas distintas. El de `let mut hoja`, que la
 hoja puede cambiar. El de `&mut hoja`, que se presta para cambiarla.
 """
+explicacion_facil = """
+La firma pide un **pase de obra**, pero la llamada da uno de visita. Es el artículo E0308.
+La llamada tiene que decir `&mut hoja`.
+
+Con eso no basta.
+`hoja` nació sin `mut`, y no puede dar ese pase. Sería el artículo E0596.
+
+Hacen falta 2 `mut`, y cada uno dice una cosa:
+
+- `let mut hoja` dice que la hoja puede cambiar.
+- `&mut hoja` dice que se presta para cambiarla.
+"""
 guion = "G06-la-hoja-de-entradas"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué clase de pase pide la función? ¿Y puede darlo una hoja que nació sin permiso para cambiar?" },

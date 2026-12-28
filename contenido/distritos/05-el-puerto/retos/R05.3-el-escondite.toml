@@ -23,6 +23,15 @@ Con un `String`, entrar en una función es **entregar la llave** a su bandeja. A
 En la línea 8, el `botin` de `main` ya no tiene con qué abrir: artículo E0382. La nota del final de la ficha adelanta la
 próxima parada: prestar en vez de dar.
 """
+explicacion_facil = """
+`esconder(botin)` **entrega la llave** del `String` a la función.
+La llave es el permiso para usar el valor.
+Cuando la función termina, la memoria del texto se libera.
+En la línea 8, el `botin` de `main` ya no tiene la llave. Es el artículo E0382.
+
+La ficha del Escribano termina con una nota sobre prestar un valor en vez de darlo.
+Lo verás en la próxima parada.
+"""
 guion = "G05-el-escondite"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tipo pide el parámetro? ¿Es de los que se fotocopian?" },

@@ -1497,16 +1497,9 @@ fn el_plan_del_jefe_llega_en_piezas() {
 
 const PLAN_FACIL: &str = ":::facil\nUna función es una herramienta. Le das algo y te devuelve algo.\n:::\n\n:::dialogo jefe";
 
-/// Con «Lectura fácil» se leen unos párrafos y sin ella, otros: viajan los dos y la interfaz enseña unos.
+/// Con «Lectura fácil» se leen unos párrafos y sin ella, otros.
 #[test]
 fn una_pagina_del_plan_puede_llevar_sus_textos_faciles() {
-    let con_facil = Mini::completo().cambia(PLAN, ":::dialogo jefe", PLAN_FACIL);
-    let plan = plan_de(con_facil);
-    assert!(matches!(
-        &plan.pantallas[0].bloques[..2],
-        [BloquePlan::Texto { .. }, BloquePlan::Facil { texto }] if texto.ends_with("te devuelve algo.")
-    ));
-
     // Donde no hay párrafos, no sustituye a nada.
     Mini::completo()
         .cambia(PLAN, ":::pregunta R03.2", ":::facil\nUna frase.\n:::")
@@ -1528,19 +1521,48 @@ fn una_pagina_del_plan_puede_llevar_sus_textos_faciles() {
         .dice("Esta noche", "pártela en dos");
 }
 
-/// Ajustes dice hasta dónde llegan los textos fáciles sin descargar ningún distrito.
+/// Los textos fáciles van en su propio archivo, que solo se descarga con el ajuste. El índice dice dónde está.
 #[test]
-fn el_indice_dice_cuantos_textos_faciles_hay() {
-    let indice = |mini: Mini| mini.validado().json(Perfil::Publicacion)[0].texto.clone();
-    assert!(!indice(Mini::completo()).contains("textos_faciles"));
+fn los_textos_faciles_viajan_aparte() {
+    let sin_ninguno = Mini::completo().validado().json(Perfil::Desarrollo);
+    assert!(!sin_ninguno[0].texto.contains("textos_faciles"));
+
+    let explicacion = "explicacion_facil = \"Una frase.\"\nexplicacion = ";
     let mini = Mini::completo()
         .cambia(PLAN, ":::dialogo jefe", PLAN_FACIL)
-        .cambia(
-            &reto("R03.41"),
-            "explicacion = ",
-            "explicacion_facil = \"Una frase.\"\nexplicacion = ",
-        );
-    assert!(indice(mini).contains(r#""textos_faciles":{"03-calle-de-prueba":2}"#));
+        .cambia(&reto("R03.41"), "explicacion = ", explicacion)
+        .cambia(&reto("R03.1"), "explicacion = ", explicacion);
+    let archivos = mini.validado().json(Perfil::Desarrollo);
+    let [indice, distrito, faciles] = &archivos[..] else {
+        panic!("{archivos:#?}");
+    };
+    assert_eq!(distrito.texto, sin_ninguno[1].texto);
+    assert!(
+        faciles
+            .ruta
+            .starts_with("distritos/03-calle-de-prueba.facil.")
+    );
+    let del_indice = format!(
+        r#""textos_faciles":{{"03-calle-de-prueba":["{}"]}}"#,
+        faciles.ruta
+    );
+    assert!(indice.texto.contains(&del_indice), "{}", indice.texto);
+    // El del plan va detrás del primer bloque de su página, que es el párrafo al que sustituye.
+    let del_plan = r#""plan":{"0":[{"puesto":1,"texto":"Una función es una herramienta. Le das algo y te devuelve algo."}]}"#;
+    let de_los_retos =
+        r#""retos":{"R03.1":{"explicacion":"Una frase."},"R03.41":{"explicacion":"Una frase."}}"#;
+    assert!(faciles.texto.contains(del_plan), "{}", faciles.texto);
+    assert!(faciles.texto.contains(de_los_retos), "{}", faciles.texto);
+
+    // De lo que no está publicado no sale nada: ni un reto a medias, ni un distrito.
+    let a_medias = mini.cambia(&reto("R03.41"), "\"publicado\"", "\"borrador\"");
+    let publicado = a_medias.validado().json(Perfil::Publicacion);
+    let faciles = &publicado[2].texto;
+    assert!(faciles.contains("R03.1") && !faciles.contains("R03.41"));
+    let sin_publicar = a_medias.cambia(DISTRITO, "publicado = true", "publicado = false");
+    let archivos = sin_publicar.validado().json(Perfil::Publicacion);
+    assert_eq!(archivos.len(), 1, "solo el índice");
+    assert!(!archivos[0].texto.contains("textos_faciles"));
 }
 
 /// La pista 2 del giro está en un plan, no en una escena.
@@ -2873,6 +2895,24 @@ fn los_catalogos() {
             "cita el reto R03.99",
         ),
         (
+            malentendidos,
+            "[\"R03.1\", \"R03.3\"]",
+            "[\"R03.1\", \"R03.1\"]",
+            "cita dos veces el reto R03.1",
+        ),
+        (
+            malentendidos,
+            "[\"R03.1\", \"R03.3\"]",
+            "[\"R03.1\", \"J03m\"]",
+            "J03m, que es de los que no salen al repasar",
+        ),
+        (
+            malentendidos,
+            "cuaderno = \"Ningún reto lo cita.\"",
+            "cuaderno = \"Ningún reto lo cita.\"\ncontraste = [\"R03.1\", \"R03.3\"]",
+            "R03.1, que no está en las ruedas de C03.2",
+        ),
+        (
             libro,
             "https://book.rustlang-es.org/",
             "https://ejemplo.test/",
@@ -2887,6 +2927,10 @@ fn los_catalogos() {
     ] {
         Mini::completo().cambia(ruta, de, a).dice(ruta, mensaje);
     }
+    // La blindada es opcional: el contraste no puede depender de haberla abierto.
+    Mini::completo()
+        .cambia(DISTRITO, "clase = \"obligatoria\"", "clase = \"blindada\"")
+        .dice(malentendidos, "R03.1, que no está en las ruedas de C03.1");
     Mini::completo()
         .sin(malentendidos)
         .dice(malentendidos, "falta este catálogo");
@@ -2991,6 +3035,29 @@ fn los_textos_de_las_laminas() {
     Mini::completo()
         .cambia(GUION, "Empieza `main`.", "Empieza *main*.")
         .dice("G03-mover.toml", "ni cursivas");
+}
+
+/// Con «Lectura fácil», las narraciones y las fichas del Escribano salen tal cual: sus frases ya son cortas.
+#[test]
+fn las_narraciones_y_las_fichas_no_tienen_frases_largas() {
+    let largo = format!("{}.", ["pa"; 21].join(" "));
+    // El código cuenta como una palabra.
+    let justo = format!("{} `let mut a = 1 + 2;`.", ["pa"; 19].join(" "));
+    let con = |ruta: &str, de: &str, texto: &str| {
+        let mini = Mini::completo().con(ERRORES, ERRORES_RUSTC);
+        mini.cambia(ruta, de, texto)
+    };
+    for (ruta, de, donde) in [
+        (GUION, "Empieza `main`.", "narracion"),
+        (ERRORES, "No se cambia dos veces.", "[[error]] E0384"),
+        (ERRORES, "Aquí se fue la llave.", "[[error]] E0382"),
+        (ERRORES, "Escribe `mut`.", "[[error]] E0384"),
+        (ERRORES, "Haz una copia.", "[comunes]"),
+    ] {
+        con(ruta, de, &largo).dice(donde, "tiene 21 palabras (máximo 20)");
+        let lista = con(ruta, de, &justo).validado().mensajes();
+        assert!(!lista.iter().any(|m| m.contains("pártela")), "{lista:#?}");
+    }
 }
 
 #[test]

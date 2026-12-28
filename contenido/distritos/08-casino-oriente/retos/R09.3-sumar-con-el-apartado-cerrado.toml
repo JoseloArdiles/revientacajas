@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C09.6"]
 estado = "borrador"
 enunciado = "Reme ha recibido una pista por correo, y la siguiente es un número más. ¿Compila este programa?"
+enunciado_facil = "Reme ha recibido una pista por correo. La pista siguiente es ese número más 1. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let pista: Option<u32> = Some(7);
@@ -18,6 +19,17 @@ explicacion = """
 `pista` no es un 7: es un [[option|`Option`]], un apartado que hoy lleva un 7. Otro día podría ser `None`, y a eso no hay nada que sumarle.
 Por eso es un error, el artículo E0369, aunque esta vez sí haya carta. Primero se mira: `if let Some(n) = pista { ... }`, y dentro ya
 se puede sumar con `n`. `pista.unwrap() + 1` también compila, pero con un `None` el programa entraría en pánico.
+"""
+explicacion_facil = """
+`pista` no es un 7. Es un [[option|`Option`]] que hoy lleva un 7 dentro.
+Otro día podría ser `None`, que está vacío.
+Por eso Rust no deja sumarle un número. Es el artículo E0369.
+
+Primero miras lo de dentro: `if let Some(n) = pista { ... }`.
+Entre las llaves, `n` es un número y ya puedes sumar.
+
+`pista.unwrap() + 1` también compila.
+Pero con un `None`, el programa entraría en pánico.
 """
 guion = "G09-el-apartado-cerrado"
 pistas = [

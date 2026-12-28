@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.3", "C05.9", "C05.7"]
 estado = "borrador"
 enunciado = "Se sella un pase dos veces: primero una gemela, para probar, y después el de verdad. Cuando el programa llega a la línea 10, ¿cuántas taquillas hay ocupadas?"
+enunciado_facil = "El programa sella un pase 2 veces. Primero sella una copia de prueba, y después, el pase de verdad. Cuando llega a la línea 10, ¿cuántas taquillas hay ocupadas?"
 codigo = '''
 fn sellar(mut hoja: String) -> String {
     hoja.push_str(" [sellado]");
@@ -24,6 +25,15 @@ explicacion = """
 Se han encargado dos taquillas. La gemela entra en `sellar`, se sella y vuelve a la línea 8, donde nadie la guarda: se queda sin dueño y
 se vacía allí mismo. La otra es siempre la misma: su llave va de `pase` a `hoja` y vuelve al `pase` nuevo, ya con el sello. Cambian los
 dueños y el nombre se repite, pero la taquilla es una.
+"""
+explicacion_facil = """
+El programa encarga 2 taquillas: la del pase y la de su gemela.
+
+- La gemela entra en `sellar` y vuelve a la línea 8. Ahí se queda sin dueño, y su taquilla se vacía.
+- El pase entra en `sellar` y vuelve a la línea 9, ya sellado. Lo guarda otra variable `pase`.
+
+Cambia el dueño y se repite el nombre.
+Pero la taquilla del pase es siempre la misma.
 """
 guion = "G05-un-sello-de-mas"
 pistas = [

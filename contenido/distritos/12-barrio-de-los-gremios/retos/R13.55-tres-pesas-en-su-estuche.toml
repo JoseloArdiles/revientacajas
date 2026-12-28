@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.2", "C11.1"]
 estado = "borrador"
 enunciado = "La relojera guarda tres pesas en un estuche, y apunta también la tara: lo que pesa el estuche vacío. ¿Qué va en el hueco para decir el tipo entero?"
+enunciado_facil = "La relojera guarda 3 pesas en un estuche. También apunta la tara: lo que pesa el estuche vacío. ¿Qué va en el hueco para decir el tipo entero?"
 codigo = '''
 struct Estuche<T, U> {
     pesas: Vec<T>,
@@ -25,6 +26,15 @@ libro = "10.1"
 explicacion = """
 Entre `<>` va un tipo por cada hueco, y `Estuche` tiene dos: `T` y `U`. El `Vec` del primer campo ya está puesto en el molde: `T` es solo lo que lleva dentro, un
 `f64`, haya tres pesas o cien. La tara también es un `f64`. Dos letras permiten dos tipos distintos, pero no los exigen.
+"""
+explicacion_facil = """
+Entre `<>` va un tipo por cada hueco. `Estuche` tiene 2: `T` y `U`.
+
+- `T` es el tipo de cada pesa: `f64`. El `Vec` ya está escrito en el molde.
+- `U` es el tipo de la tara: también `f64`.
+
+Se escribe un solo `f64` para todas las pesas, aunque haya 100.
+Con 2 letras puedes usar 2 tipos distintos, pero no es obligatorio.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos huecos tiene el molde? ¿Y qué parte de cada campo es el hueco?" },

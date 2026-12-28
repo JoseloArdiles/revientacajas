@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.7", "C08.6"]
 estado = "borrador"
 enunciado = "Cada turno de guardia dura 8 horas. `siguiente` mira un turno y da de alta el que viene después. ¿Qué va en cada hueco, `Self` o `self`?"
+enunciado_facil = "Cada turno de guardia dura 8 horas. `siguiente` mira un turno y crea el que viene después. ¿Qué va en cada hueco, `Self` o `self`?"
 codigo = '''
 struct Turno {
     hora: u32,
@@ -32,6 +33,15 @@ explicacion = """
 Cambia una letra, y son dos cosas distintas. `Self` es el tipo del `impl`: vale donde iría `Turno`, en la firma y delante de `::`. `self`
 es la ficha que va delante del punto, aquí `antes`, y de ella sale la hora. `siguiente` solo la mira: la que entrega es otra, recién
 salida de la ventanilla.
+"""
+explicacion_facil = """
+Solo cambia una letra, pero son 2 cosas distintas:
+
+- `Self` es el tipo del `impl`. Aquí es `Turno`. Va en la firma y delante de `::`.
+- `self` es la ficha que va delante del punto. Aquí es `antes`. De ella sale la hora.
+
+`siguiente` solo mira esa ficha.
+La ficha que entrega es otra: la acaba de crear `nuevo`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En cada hueco, ¿hace falta el nombre de un tipo o una ficha con su hora ya puesta?" },

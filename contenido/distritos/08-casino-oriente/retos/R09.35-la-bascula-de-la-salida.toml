@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C09.9", "C09.6"]
 estado = "borrador"
 enunciado = "Del casino no sale ninguna saca de más de 20 kilos. Las demás pasan. ¿Qué se pone en la boca de cada rampa?"
+enunciado_facil = "El casino para las sacas de más de 20 kilos. Las demás pasan. ¿Qué patrón va en cada brazo?"
 codigo = '''
 fn pesar(saca: Option<u32>) {
     match saca {
@@ -25,6 +26,16 @@ libro = "19.3"
 explicacion = """
 La saca de 9 kilos encaja en `Some(kilos)`, pero el portero no la deja pasar. Entonces prueba la rampa siguiente, y `Some(_)` la admite, lleve
 lo que lleve. Como una [[guarda]] puede decir que no, debajo tiene que haber otra que recoja lo que rechaza. Sin saca es `None`.
+"""
+explicacion_facil = """
+La saca de 9 kilos encaja en `Some(kilos)`, pero el `if` no la deja pasar.
+Ese `if` es una [[guarda]]: un portero que deja pasar o no.
+Entonces prueba el brazo siguiente. `Some(_)` la admite, lleve lo que lleve.
+
+Una guarda puede decir que no.
+Por eso necesitas otro brazo debajo que recoja lo que ella rechaza.
+
+Quien no lleva saca es `None`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Si el portero no deja pasar una saca, ¿a dónde va?" },

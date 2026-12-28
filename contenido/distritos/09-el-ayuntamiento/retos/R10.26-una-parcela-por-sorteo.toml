@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C10.8", "C10.2"]
 estado = "borrador"
 enunciado = "Urbanismo reparte parcelas por sorteo, y el programa no compila. Y el arreglo no está en `src/main.rs`:"
+enunciado_facil = "Urbanismo reparte parcelas por sorteo. El programa no compila. El arreglo no está en `src/main.rs`:"
 codigo = '''
 mod parcelas {
     pub fn cuantas() -> u32 {
@@ -25,6 +26,15 @@ explicacion = """
 Mira siempre qué hay delante de `::`. `parcelas` es un departamento de este edificio: su `mod` está en la línea 1. `String` viene con
 Rust. `rand` no es ninguna de las dos cosas: es otro edificio, y hay que apuntarlo en `[dependencies]` como [[dependencia]]. Hasta entonces no se
 encuentra: artículo E0433.
+"""
+explicacion_facil = """
+Mira siempre qué hay delante de `::`.
+
+- `parcelas` es un módulo de este programa. Su `mod` está en la línea 1.
+- `String` viene con Rust.
+- `rand` es un crate de fuera, como otro edificio. Se apunta en `[dependencies]` como [[dependencia]].
+
+Mientras no lo apuntes, Rust no lo encuentra. Es el artículo E0433.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Un nombre puede ser de este programa, venir con Rust o estar en otro *crate*. ¿Cuál de los tres casos necesita `Cargo.toml`?" },

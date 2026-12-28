@@ -19,6 +19,13 @@ explicacion = """
 La navaja se llevó en el bolsillo un pase a la `precio` que había al crearla, la de la línea 2. La de la 4 es otra variable con el mismo nombre: la tapa para lo que
 venga después, pero no la cambia. Por eso `cobrar(10)` sigue dando 20, y la cuenta de al lado, 50.
 """
+explicacion_facil = """
+La closure usa la `precio` que había al crearla: la de la línea 2.
+La línea 4 crea otra variable con el mismo nombre. Tapa a la primera, pero no la cambia.
+
+- `cobrar(10)` usa la primera: 10 por 2 son 20.
+- La cuenta de al lado usa la nueva: 10 por 5 son 50.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas variables se llaman `precio`? ¿Cuál lleva la navaja en el bolsillo?" },
     { herramienta = "rayos_x", texto = "Cuando se crea `cobrar`, la línea 4 todavía no ha pasado.", lineas = [2, 3, 4] },

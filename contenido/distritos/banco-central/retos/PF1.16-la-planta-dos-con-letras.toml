@@ -24,6 +24,13 @@ explicacion = """
 `planta` recibe un texto y contesta con un [[result|`Result`]]. No imprime ni para nada, así que una [[prueba]] puede llamarla y mirar qué da, con `"dos"` y
 con `"2"`. Lo que se hace con esa respuesta lo decide `main`. Si todo estuviera ahí, habría que lanzar el programa y leer la pantalla.
 """
+explicacion_facil = """
+`planta` recibe un texto y contesta con un [[result|`Result`]]. No imprime ni para nada.
+Por eso una [[prueba]] puede llamarla y mirar qué da, con `"dos"` y con `"2"`.
+Qué se hace con esa respuesta lo decide `main`.
+
+Si todo estuviera en `main`, tendrías que lanzar el programa y leer la pantalla.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién podría llamar a `planta`, además de `main`?" },
     { herramienta = "rayos_x", texto = "Aquí se ve qué entra y qué sale. No hay ningún `println!` por medio.", lineas = [1, 2] },

@@ -28,6 +28,15 @@ explicacion = """
 9 entre 3 no deja resto, pero entre 5 sobran 4: solo hay cámara. Con el 10 pasa al revés: solo guardia. El 15 cumple las dos, y como
 esa pregunta es la primera, sale `cámara y guardia` en una línea y ya no se mira nada más. En cada [[vuelta]] se imprime una vez.
 """
+explicacion_facil = """
+- Piso 9: entre 3 no sobra nada, y entre 5 sobran 4. Solo hay cámara.
+- Piso 10: entre 5 no sobra nada, y entre 3 sobra 1. Solo hay guardia.
+- Piso 15: entre 3 y entre 5 no sobra nada. Sale `cámara y guardia` en una línea.
+
+La pregunta doble es la primera.
+Con el 15, el programa ya no mira las demás.
+En cada [[vuelta]] se imprime una sola vez.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Son quince vueltas. ¿Cuántas líneas se imprimen en cada una?" },
     { herramienta = "rayos_x", texto = "Pasa el 9, el 10 y el 15 por las tres preguntas, en orden, y párate en el primer sí.", lineas = [3, 5, 7] },

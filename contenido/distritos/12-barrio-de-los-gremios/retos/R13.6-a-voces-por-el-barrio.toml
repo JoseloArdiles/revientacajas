@@ -39,6 +39,14 @@ explicacion = """
 La firma es una oferta: solo con la insignia `Herramienta`. Un 42 no ha pasado ese examen: artículo E0277, y sin la última llamada compila.
 Las otras dos valen: [[impl-trait|`h: &impl Herramienta`]] es la forma corta de `<T: Herramienta>(h: &T)`, y las dos firmas piden lo mismo.
 """
+explicacion_facil = """
+Las 2 funciones piden lo mismo: un tipo con la insignia `Herramienta`.
+La insignia es el trait.
+El número 42 no la lleva, porque no tiene un `impl Herramienta`.
+La última llamada da el artículo E0277. Sin esa línea, el programa compila.
+
+[[impl-trait|`h: &impl Herramienta`]] es la forma corta de `<T: Herramienta>(h: &T)`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos funciones exigen algo a lo que reciben. ¿Qué es?" },
     { herramienta = "rayos_x", texto = "Mira qué se entrega en cada llamada, y si puede enseñar lo que pide la firma.", lineas = [13, 22, 23, 24], paso_guion = 3 },

@@ -20,6 +20,14 @@ explicacion = """
 `mut`. Lo que se escribe con el pase queda en la taquilla de `aviso`: no hay otra. En la línea 5 la obra ha terminado, y su dueño
 lee el texto completo.
 """
+explicacion_facil = """
+`push_str` cambia el texto. Por eso `pase` tiene que ser un **pase de obra**: `&mut aviso`.
+`aviso` puede darlo, porque nació con `mut`.
+
+Solo hay un texto, el de `aviso`.
+Lo que escribes con `pase` queda ahí.
+En la línea 5, la obra ha terminado, y `aviso` lee el texto completo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué quiere hacer `pase` con el texto: mirarlo o cambiarlo?" },
     { herramienta = "rayos_x", texto = "La línea 4 escribe con `pase`, y la 5 todavía necesita `aviso`.", lineas = [4, 5] },

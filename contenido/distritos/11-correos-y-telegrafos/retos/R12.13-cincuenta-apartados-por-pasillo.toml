@@ -24,6 +24,15 @@ explicacion = """
 La firma promete un [[result|`Result`]], y hay que entregar una de sus dos variantes: [[ok|`Ok`]], con el valor, o [[err|`Err`]], con el motivo.
 Un 2 a secas no vale: iría sin telegrama. Y un `None` diría que no hay pasillo, pero no por qué.
 """
+explicacion_facil = """
+La firma promete un [[result|`Result`]]. Hay que entregar una de sus 2 variantes:
+
+- [[ok|`Ok`]], con el valor.
+- [[err|`Err`]], con el motivo.
+
+Un 2 a secas no vale, porque no es un `Result`.
+Un `None` diría que no hay pasillo, pero no por qué.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un telegrama trae lo que se pidió, o el motivo de que no pueda ser. ¿Qué hay entre los paréntesis de cada hueco?" },
     { herramienta = "rayos_x", texto = "La firma dice qué se entrega. Entre `<>` van dos tipos: primero el del valor, y después el del motivo.", lineas = [1] },

@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C05.7", "C05.5"]
 estado = "borrador"
 enunciado = "La aduana pide la lista de la carga dos veces, y aquí se encargan tres gemelas. Compila, pero una sobra: sin su `.clone()`, y sin tocar nada más, el programa haría lo mismo:"
+enunciado_facil = "La aduana pide la lista 2 veces. El programa encarga 3 gemelas y compila, pero una sobra. Sin su `.clone()`, y sin tocar nada más, haría lo mismo:"
 codigo = '''
 fn entregar(papel: String) {
     println!("Entregado: {papel}");
@@ -24,6 +25,15 @@ explicacion = """
 Una gemela hace falta cuando el original se va a usar después. `lista` se imprime en la línea 10, así que ni la 7 ni la 8 pueden
 llevarse su llave: esas dos se quedan. Pero a `copia` nadie la vuelve a pedir después de la 9. Con `entregar(copia)` daría su llave,
 que ya no le sirve para nada, y se encargaría una taquilla menos.
+"""
+explicacion_facil = """
+Clonar hace falta cuando el original se va a usar después.
+
+- `lista` se imprime en la línea 10. Por eso hacen falta los `.clone()` de las líneas 7 y 8.
+- `copia` no se usa después de la línea 9. Ese `.clone()` sobra.
+
+Con `entregar(copia)`, `copia` entrega su llave, que ya no necesita.
+Así se encarga una taquilla menos.
 """
 guion = "G05-papeles-para-la-aduana"
 pistas = [

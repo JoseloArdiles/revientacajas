@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.5"]
 estado = "borrador"
 enunciado = "En Recepción pegan dos cintas para el libro de huéspedes. ¿Compila este programa?"
+enunciado_facil = "En Recepción pegan 2 textos para el libro de huéspedes. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let nombre = String::from("Gato");
@@ -20,6 +21,19 @@ explicacion = """
 `+` se queda la cinta de la **izquierda** y le pega detrás una copia de la otra, que solo mira. La llave de `apodo` pasa a `completo`, y
 después ya no se puede leer: artículo E0382. El `help:` propone `.clone()`, y compila. Mejor [[format|`format!`]], que no se queda con nada:
 con `let completo = format!("{apodo}{nombre}");` sale `El Gato (El )`.
+"""
+explicacion_facil = """
+El `+` no trata igual a los 2 textos:
+
+- Se queda con el de la **izquierda**, `apodo`.
+- Al de la derecha, `nombre`, solo lo mira. Pega detrás una copia.
+
+`apodo` entrega su llave, el permiso para usar el texto. Ahora la tiene `completo`.
+La línea 5 quiere leer `apodo`, y ya no puede. Es el artículo E0382.
+
+El `help:` propone `.clone()`, y compila.
+Es mejor [[format|`format!`]], que no se queda con nada.
+Con `let completo = format!("{apodo}{nombre}");` sale `El Gato (El )`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En `apodo + &nombre`, ¿qué lado se presta y cuál se entrega?" },

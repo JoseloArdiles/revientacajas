@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C14.1", "C14.3"]
 estado = "borrador"
 enunciado = "Las mismas dos pistas, otra noche. ¿Compila este programa?"
+enunciado_facil = "Es otra noche, con las mismas 2 pistas. ¿Compila este programa?"
 codigo = '''
 fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
     if a.len() > b.len() { a } else { b }
@@ -28,6 +29,15 @@ explicacion = """
 Al ejecutar saldría `plano`, y no pasaría nada. Pero el Escribano no ejecuta: lee la firma, y según ella `elegido` puede ser cualquiera de los dos. Solo vale
 mientras estén los dos. `rumor` se va en la línea 11, y `elegido` se usa en la 12: artículo E0597. El [[anotacion-de-lifetime|hilo]] no alarga ninguna cinta, solo dice
 qué va atado a qué. Se arregla declarando `rumor` junto a `plano`.
+"""
+explicacion_facil = """
+Al ejecutar saldría `plano`, y no pasaría nada.
+Pero el Escribano (el compilador) no ejecuta. Solo lee la firma.
+La firma dice que `elegido` puede ser cualquiera de los 2 textos. Solo vale mientras estén los 2.
+
+`rumor` se va en la línea 11, y `elegido` se usa en la 12: artículo E0597.
+El [[anotacion-de-lifetime|hilo `'a`]] no alarga nada. Solo dice qué va atado a qué.
+Se arregla creando `rumor` junto a `plano`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿A quién va atado `elegido`? La respuesta está en la firma, y no en el `if`." },

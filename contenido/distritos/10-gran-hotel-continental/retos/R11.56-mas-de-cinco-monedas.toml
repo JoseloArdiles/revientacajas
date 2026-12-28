@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C11.3", "C06.5"]
 estado = "borrador"
 enunciado = "Con las propinas de la suite se hacen dos cuentas: cuánto suman y cuántas pasan de 5 monedas. No compila, y es por una sola línea:"
+enunciado_facil = "El programa hace 2 cuentas con las propinas: cuánto suman y cuántas pasan de 5 monedas. No compila por una sola línea:"
 codigo = '''
 fn main() {
     let propinas = vec![4, 12, 7];
@@ -25,6 +26,16 @@ explicacion = """
 El `for` recorre `&propinas`: en cada vuelta llega un pase, y no un número. A un número se le puede sumar con `+=` otro número o un pase a un
 número. Pero `>` pide lo mismo a los dos lados, y aquí hay un pase y un 5: artículo E0308. Con `*propina > 5` se sigue el pase, y ya se
 comparan dos números.
+"""
+explicacion_facil = """
+El `for` recorre `&propinas`. En cada vuelta llega un pase, y no un número.
+Un pase es una flecha que lleva hasta el número.
+
+- `+=` acepta un número o un pase a un número.
+- `>` pide lo mismo a los 2 lados. Aquí hay un pase y un 5. Es el artículo E0308.
+
+El arreglo es `*propina > 5`. El `*` sigue la flecha hasta el número.
+Entonces se comparan 2 números.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué recibe `propina` en cada vuelta: un número o un pase a un número? No todos los signos admiten las dos cosas." },

@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.1"]
 estado = "borrador"
 enunciado = "El cliente no se va hasta que le cosan el botón. Elige la línea que hace trabajar a `coser`:"
+enunciado_facil = "El cliente espera a que le cosan el botón. Elige la línea que hace trabajar a `coser`:"
 codigo = '''
 fn coser() {
     println!("Botón cosido");
@@ -21,6 +22,16 @@ libro = "3.3"
 explicacion = """
 Para [[llamar]] a una función se escribe su nombre y unos paréntesis, aunque vayan vacíos: `coser();`. El `fn` solo se pone
 al definirla, y eso ya está hecho en la línea 1. Sin los paréntesis, Rust ve un nombre suelto y no hace nada con él.
+"""
+explicacion_facil = """
+Para [[llamar]] a una función se escriben su nombre y unos paréntesis: `coser();`.
+Los paréntesis van siempre, aunque estén vacíos.
+
+`fn` solo se pone al definir la función.
+Eso ya está hecho en la línea 1.
+
+Sin paréntesis, `coser;` es solo un nombre.
+Rust no hace nada con él.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La función ya está escrita. ¿Qué hace falta para pedirle que trabaje?" },

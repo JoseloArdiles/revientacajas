@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.4"]
 estado = "borrador"
 enunciado = "Detrás del primer `=` hay un bloque, y detrás del segundo, un `let`. ¿Compila este programa?"
+enunciado_facil = "Detrás del primer `=` hay un bloque. Detrás del segundo hay un `let`. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let ruedas = {
@@ -21,6 +22,15 @@ explicacion = """
 Detrás de un `=` va algo que valga algo: una [[expresion|expresión]]. El bloque lo es, y vale 8, lo de su última línea. Un
 `let`, no: guarda un valor, pero él no vale nada, y no hay nada que meter en `tapa`. Se arregla quitando lo que sobra:
 `let tapa = 6;`.
+"""
+explicacion_facil = """
+Detrás de un `=` va una [[expresion|expresión]]: algo que vale algo.
+
+- El bloque es una expresión. Vale lo mismo que su última línea, 8.
+- Un `let` guarda un valor, pero él no vale nada. No hay nada que guardar en `tapa`.
+
+El arreglo es quitar `let tornillos =`.
+La línea queda así: `let tapa = 6;`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cosas valen algo y qué cosas solo hacen algo?" },

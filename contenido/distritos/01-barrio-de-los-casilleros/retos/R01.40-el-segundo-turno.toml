@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.1"]
 estado = "borrador"
 enunciado = "El segundo turno necesita una etiqueta que Rust admita. ¿Qué cambio hace que imprima `Se abren 14 cajas`?"
+enunciado_facil = "La segunda variable necesita un nombre que Rust admita. ¿Qué cambio hace que imprima `Se abren 14 cajas`?"
 codigo = '''
 fn main() {
     let turno = 8;
@@ -19,6 +20,19 @@ explicacion = """
 Un nombre puede llevar cifras, pero no empezar por una: ahí el Escribano espera un número. `turno_2` cumple todo: empieza
 por una letra, es una sola palabra y sus partes van unidas con `_`. La variable se crea con `let`, y después se la llama
 con el mismo nombre, letra a letra.
+"""
+explicacion_facil = """
+Un nombre puede llevar cifras, pero no puede empezar por una cifra.
+Por eso Rust no admite `2turno`.
+
+`turno_2` sí vale:
+
+- Empieza por una letra.
+- Es una sola palabra.
+- Sus partes se unen con `_`.
+
+`let` crea la variable.
+Después se usa el mismo nombre, letra a letra.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos preguntas: con qué palabra se crea una variable y qué símbolos caben en su nombre." },

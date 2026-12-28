@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.9", "C13.1"]
 estado = "borrador"
 enunciado = "Cada día del mes se funden dos piezas, marcadas con su fecha, y además se cuentan las que ya tenían nombre. ¿Cuántas copias del molde `contar` talla el cerrajero?"
+enunciado_facil = "Cada día del mes se funden 2 piezas, marcadas con su fecha. También se cuentan las que ya tenían nombre. El cerrajero (el compilador) talla copias del molde `contar`. ¿Cuántas talla?"
 codigo = '''
 fn contar<T>(cajon: &[T]) -> usize {
     cajon.len()
@@ -24,6 +25,16 @@ libro = "10.1"
 explicacion = """
 El bucle llama a `contar` 30 veces, pero siempre le llegan enteros. Y los textos salen dos veces, antes y después. Son dos tipos, y por tanto dos copias, por
 muchas llamadas que haya. Es la [[monomorfizacion|monomorfización]]: se tallan al [[compilar]], antes de que el bucle dé su primera vuelta.
+"""
+explicacion_facil = """
+El cerrajero hace una copia por cada tipo. No importa cuántas llamadas haya.
+
+- El bucle llama a `contar` 30 veces, siempre con enteros.
+- Las otras 2 llamadas llevan textos.
+
+Son 2 tipos. Por eso hay 2 copias.
+Esto se llama [[monomorfizacion|monomorfización]].
+Las copias se hacen al [[compilar]], antes de que empiece el bucle.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace falta para que el cerrajero talle una copia más?" },

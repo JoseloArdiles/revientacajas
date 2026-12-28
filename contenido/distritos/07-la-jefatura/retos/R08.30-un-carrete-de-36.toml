@@ -29,6 +29,15 @@ explicacion = """
 Las líneas 7 y 13 escriben en el mismo [[campo]], y solo una puede. `main` es dueño de la ficha y la tiene abierta con `mut`. `disparar`
 la recibe con un pase, y lo que puede hacer lo dice su firma: `&self` es mirar. Artículo E0594. Con `&mut self` quedarían 35.
 """
+explicacion_facil = """
+Las líneas 7 y 13 cambian el mismo [[campo]], y solo una puede hacerlo.
+
+- La línea 13 sí puede. `main` es dueño de la ficha, y `carrete` lleva `mut`.
+- La línea 7 no puede. `disparar` pide `&self`, y así solo puede mirar.
+
+Es el artículo E0594.
+Con `&mut self`, el programa compila y quedan 35 fotos.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién quiere cambiar la ficha, y qué permiso tiene cada uno?" },
     { herramienta = "rayos_x", texto = "En dos líneas se cambia `fotos`. Una está en `main` y la otra, dentro de un método: mira su firma.", lineas = [6, 7, 13] },

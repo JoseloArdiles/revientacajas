@@ -20,6 +20,14 @@ explicacion = """
 La firma promete un `u32`, y lo entrega la última línea si no lleva `;`. Con `;` la cuenta se hace y se tira: lo que
 queda es la caja vacía, `()`, el [[valor-vacio|valor vacío]].
 """
+explicacion_facil = """
+La firma promete un `u32`.
+La función entrega su última línea, si no lleva `;`.
+Por eso sirve `dias * 24`.
+
+Con `;`, la cuenta se hace y el resultado se tira.
+La función entrega `()`, el [[valor-vacio|valor vacío]]: es como una caja sin nada.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué promete la firma? ¿Qué tiene que quedar en el mostrador de salida?" },
     { herramienta = "rayos_x", texto = "Las tres fichas hacen la misma cuenta. Fíjate en cómo acaba cada una.", lineas = [1, 2] },

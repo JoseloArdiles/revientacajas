@@ -22,6 +22,13 @@ explicacion = """
 `iter()` no pone números en la cinta transportadora, sino pases de visita: `n` es un `&i32`. Y el Escribano no compara un pase con un número: artículo E0277. Se arregla
 siguiendo el pase, con `*n == 7`. En el `println!` no hace falta el `*`, porque `{n}` ya enseña lo que hay al final.
 """
+explicacion_facil = """
+`iter()` no pone números en la cinta, sino pases para mirarlos. `n` es un `&i32`.
+El Escribano (el compilador) no compara un pase con un número: artículo E0277.
+
+Se arregla con `*n == 7`. El `*` sigue el pase hasta el número.
+En el `println!` no hace falta: `{n}` ya enseña el número.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué pone `iter()` en la cinta transportadora: los números, o algo para mirarlos?" },
     { herramienta = "rayos_x", texto = "Di de qué tipo es lo que hay a cada lado del `==`.", lineas = [3, 4] },

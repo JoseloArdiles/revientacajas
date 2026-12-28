@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C08.6", "C04.1"]
 estado = "borrador"
 enunciado = "En la Jefatura se atiende por número, y `arrancar` saca uno del rollo. El último fue el 40, y hoy se llega hasta el 50. Tendrían que salir `Pase el 41` y `Detrás, el 42`, pero salen el 42 y el 43. ¿Qué cambio lo arregla?"
+enunciado_facil = "`arrancar` saca un número del rollo. El último fue el 40. Hoy se llega hasta el 50. Tendrían que salir `Pase el 41` y `Detrás, el 42`. Pero salen el 42 y el 43. ¿Qué cambio lo arregla?"
 codigo = '''
 struct Rollo {
     ultimo: u32,
@@ -31,6 +32,18 @@ explicacion = """
 `arrancar` hace dos cosas: gasta un número y dice cuál es. En la línea 14 parece que solo se pregunta, pero ahí ya ha salido el 41. La 15
 arranca otro, el 42, y el 41 no lo ve nadie. Un método que cambia la ficha la cambia en cada llamada, también dentro de una condición
 o de un `println!`. Para volver a ver lo que dejó se lee el campo, y eso no gasta nada.
+"""
+explicacion_facil = """
+`arrancar` hace 2 cosas: gasta un número y dice cuál es.
+
+- La línea 14 parece una pregunta, pero ya saca el 41.
+- La línea 15 saca otro, el 42. El 41 no lo ve nadie.
+
+Un método que cambia la ficha la cambia en cada llamada.
+Pasa también dentro de una condición o de un `println!`.
+
+Para ver otra vez el último número, lee el campo: `rollo.ultimo`.
+Leer un campo no gasta nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos números se arrancan en total? ¿Y cuántos tendrían que salir del rollo?" },

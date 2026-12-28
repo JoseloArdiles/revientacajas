@@ -8,6 +8,7 @@ conceptos = ["C12.7", "C12.2"]
 estado = "borrador"
 # lint: permitir codex-archivo
 enunciado = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla, y no acabar en `apuntes.txt`. ¿Qué va en el hueco?"
+enunciado_facil = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla. No debe acabar en `apuntes.txt`. ¿Qué va en el hueco?"
 codigo = '''
 use std::{env, fs, io, process};
 
@@ -79,6 +80,15 @@ libro = "12.6"
 explicacion = """
 Un programa tiene dos salidas. `println!` escribe en la normal, que es la que `>` manda a un archivo. `eprintln!` escribe en la de errores, que se sigue viendo en la pantalla. Y `process::exit(1)`
 acaba el programa con un 1: cualquier número que no sea el 0 dice que algo ha fallado.
+"""
+explicacion_facil = """
+Un programa tiene 2 salidas:
+
+- `println!` escribe en la normal. Es la que `>` manda a un archivo.
+- `eprintln!` escribe en la de errores. Se sigue viendo en la pantalla.
+
+`process::exit(1)` acaba el programa con un 1.
+El 0 dice que todo ha ido bien. Cualquier otro número dice que algo ha fallado.
 """
 pistas = [
     # lint: permitir codex-archivo

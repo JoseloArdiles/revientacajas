@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C03.1", "C03.2"]
 estado = "borrador"
 enunciado = "El collar lleva dos piedras, y se limpia entre una y otra. Monta `main` para que lo último que se lea sea `Collar terminado`. Sobran dos líneas:"
+enunciado_facil = "El collar lleva 2 piedras, y se limpia entre una y otra. Coloca las líneas de `main` para que la última frase sea `Collar terminado`. Sobran 2 líneas:"
 codigo = '''
 fn engarzar(piedra: u32) {
     println!("Piedra {piedra} en su sitio");
@@ -27,6 +28,16 @@ explicacion = """
 Una función se puede [[llamar]] las veces que haga falta, y cada vez con otro dato: `engarzar` recibe primero un 1 y después
 un 2. `limpiar` no recibe nada, y aun así lleva sus paréntesis. Sin ellos no trabaja nadie; y con un `fn` delante, Rust
 entiende que se quiere definir otra función.
+"""
+explicacion_facil = """
+Una función se puede [[llamar]] varias veces, y cada vez con otro dato.
+`engarzar` recibe primero un 1 y después un 2.
+`limpiar` no recibe nada, pero también lleva sus paréntesis.
+
+Sobran 2 líneas:
+
+- `limpiar;` no lleva paréntesis. No llama a la función.
+- `fn engarzar(2);` empieza por `fn`. Rust entiende que quieres definir otra función.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tres cosas tienen que haber pasado ya cuando sale la última frase?" },

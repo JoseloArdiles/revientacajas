@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C06.1"]
 estado = "borrador"
 enunciado = "Cuando el programa llega a la línea 4, ¿quién tiene la llave de la taquilla?"
+enunciado_facil = "La llave la tiene el dueño del texto. Cuando el programa llega a la línea 4, ¿quién tiene la llave de la taquilla?"
 codigo = '''
 fn main() {
     let ficha = String::from("sala 4");
@@ -19,6 +20,15 @@ explicacion = """
 `&ficha` da un **pase de visita**: con él, `ojo` llega hasta el texto y lo lee. La llave no se ha movido: la tiene `ficha`, igual
 que en la línea 2. Por eso las dos variables sirven después, y se imprime lo mismo dos veces. Con `let ojo = ficha;`, sin el `&`,
 la llave habría pasado a `ojo` y la línea 5 no compilaría.
+"""
+explicacion_facil = """
+`&ficha` da un **pase de visita**: un permiso para mirar.
+Con él, `ojo` llega hasta el texto y lo lee.
+La llave la tiene `ficha`, igual que en la línea 2.
+Por eso las 2 variables se pueden usar después.
+
+Con `let ojo = ficha;`, sin el `&`, la llave pasaría a `ojo`.
+Entonces, la línea 5 no compilaría.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Es lo mismo entregar algo que dejar que lo miren?" },

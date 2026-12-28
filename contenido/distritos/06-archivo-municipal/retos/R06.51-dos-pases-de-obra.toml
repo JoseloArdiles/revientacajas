@@ -23,6 +23,17 @@ El primer pase de obra está bien: en la línea 3 nadie más usa el plano. El se
 escribir en la 5. Serían dos obras a la vez: artículo E0499. La ficha marca la línea donde se pide el pase que sobra, y al lado
 señala las otras dos: dónde empezó el primero y dónde se vuelve a usar.
 """
+explicacion_facil = """
+El primer pase de obra, `&mut`, está bien. En la línea 3, nadie más usa el plano.
+El segundo se pide en la línea 4, pero `pase_a` todavía escribe en la línea 5.
+Son 2 obras a la vez, y solo cabe una. Es el artículo E0499.
+
+La ficha marca 3 líneas:
+
+- La 4, donde se pide el pase que sobra.
+- La 3, donde empezó el primero.
+- La 5, donde se vuelve a usar.
+"""
 guion = "G06-dos-pases-de-obra"
 pistas = [
     { herramienta = "estetoscopio", texto = "Mientras alguien tiene un pase de obra, ¿quién más puede pedir otro?" },

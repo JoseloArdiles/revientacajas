@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.9", "C04.2"]
 estado = "borrador"
 enunciado = "El hotel vota el postre de la semana, y hay un empate a 5. Si mañana se ejecuta otra vez, ¿qué guardará `mejor` al acabar el bucle?"
+enunciado_facil = "El hotel vota el postre de la semana, y hay un empate a 5. Mañana se ejecuta el programa otra vez. ¿Qué guardará `mejor` al acabar el bucle?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -31,6 +32,19 @@ explicacion = """
 Con `>`, un empate no quita a quien ya estaba: gana el primero de los dos que pasa por el `for`. Y en un [[hashmap|`HashMap`]] no se sabe quién
 pasa primero. `record` sí acaba siempre en 5, y la fruta no gana nunca. Para que el empate salga siempre igual, se pasan las claves a un
 [[vec|`Vec`]], se ordenan con `sort()` y se recorre ese `Vec`.
+"""
+explicacion_facil = """
+El programa compara con `>`. Un empate no quita al postre que ya estaba.
+Entre la tarta y el flan, gana el primero que pasa por el `for`.
+En un [[hashmap|`HashMap`]] no se sabe quién pasa primero.
+
+Hay 2 cosas seguras: `record` acaba en 5, y la fruta no gana nunca.
+
+Para que el empate salga siempre igual, haz esto:
+
+1. Pasa las claves a un [[vec|`Vec`]].
+2. Ordénalo con `sort()`.
+3. Recorre ese `Vec`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Cuando llega el segundo postre con 5 votos, ¿se cumple el `if`? Entonces, ¿cuál de los dos se queda?" },

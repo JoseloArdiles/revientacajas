@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C05.9", "C02.7"]
 estado = "borrador"
 enunciado = "La aduana abre la caja, le pone una tasa y devuelve las dos cosas en una tupla:"
+enunciado_facil = "La función `tasar` recibe una caja. Devuelve la caja y su tasa, las 2 en una tupla:"
 codigo = '''
 fn tasar(caja: String) -> (String, u32) {
     println!("Se abre: {caja}");
@@ -24,6 +25,17 @@ explicacion = """
 Lo último de una función, sin `;`, es lo que entrega. Aquí es una [[tupla]] con dos piezas: la llave, que se
 [[mover|mueve]], y el 30, que se copia. En `main`, la tupla se guarda en `nota`, y desde entonces la taquilla se abre con
 `nota.0`. Sin la llave en la tupla, la taquilla se habría vaciado al acabar `tasar`.
+"""
+explicacion_facil = """
+Lo último de una función, sin `;`, es lo que entrega.
+En la línea 4 entrega una [[tupla]] con 2 piezas:
+
+- La llave de la caja, que se [[mover|mueve]].
+- El número 30, que se copia.
+
+`main` guarda la tupla en `nota`. Ahora el texto se lee con `nota.0`.
+
+Sin la llave en la tupla, la taquilla se vaciaría al acabar `tasar`.
 """
 guion = "G05-la-tasa-de-los-mapas"
 pistas = [

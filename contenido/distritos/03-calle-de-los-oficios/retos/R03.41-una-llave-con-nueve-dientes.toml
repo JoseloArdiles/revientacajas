@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.7", "C03.3"]
 estado = "borrador"
 enunciado = "La función quita dos dientes, y se la llama dos veces. Lo que devuelve se guarda solo la segunda vez. ¿Qué imprime?"
+enunciado_facil = "La función quita 2 dientes. El programa la llama 2 veces. Solo guarda el resultado la segunda vez. ¿Qué imprime?"
 codigo = '''
 fn limar(dientes: u32) -> u32 {
     dientes - 2
@@ -22,6 +23,15 @@ libro = "3.3"
 explicacion = """
 En la línea 7 entra una copia del 9, sale un 7 y nadie lo guarda: se pierde. `dientes` sigue en 9, así que la segunda llamada
 también recibe un 9, y su 7 sí se queda en `nueva`. Ninguna de las dos llamadas toca la variable de `main`.
+"""
+explicacion_facil = """
+La función recibe una copia.
+La variable `dientes` de `main` no cambia.
+
+- Línea 7: entra un 9 y sale un 7. Nadie lo guarda, y se pierde.
+- Línea 8: entra otro 9 y sale otro 7. Este se guarda en `nueva`.
+
+Al final, `dientes` sigue en 9.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función trabaja con una copia. ¿Dónde se queda lo que devuelve la primera llamada?" },

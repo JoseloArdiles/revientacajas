@@ -21,6 +21,17 @@ Compila. `muelle` es un [[literal]], un `&str`: mira unas letras que vienen en e
 `String::from` encarga una taquilla y copia dentro esas letras. A partir de ahí van por separado: `cartel` crece con `push_str`, y
 `muelle` sigue diciendo lo mismo.
 """
+explicacion_facil = """
+El programa compila.
+`muelle` es un [[literal]], de tipo `&str`.
+Mira unas letras que están en el programa. No tiene llave que entregar.
+`String::from` encarga una taquilla y copia dentro esas letras.
+
+Desde ese momento, los 2 textos van por separado:
+
+- `cartel` crece con `push_str`.
+- `muelle` sigue diciendo lo mismo.
+"""
 guion = "G05-del-muelle-al-cartel"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Tiene `muelle` una llave que entregar?" },

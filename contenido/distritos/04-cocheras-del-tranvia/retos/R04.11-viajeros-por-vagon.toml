@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C04.7", "C02.8"]
 estado = "borrador"
 enunciado = "Tres vagones, y en cada uno suben unos cuantos viajeros. ¿Qué imprime?"
+enunciado_facil = "Hay 3 vagones. En cada uno suben algunos viajeros. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let viajeros = [5, 12, 7];
@@ -18,6 +19,13 @@ libro = "3.5"
 explicacion = """
 Un `for` sobre un [[array]] da una [[vuelta]] por cada pieza, en orden, y en cada una `n` **es** la pieza: 5, 12 y 7. No hace
 falta pedir ninguna posición, así que tampoco hay forma de salirse del array.
+"""
+explicacion_facil = """
+Un `for` sobre un [[array]] da una [[vuelta]] por cada pieza, en orden.
+En cada vuelta, `n` **es** la pieza: 5, después 12 y después 7.
+
+No se pide ninguna posición.
+Por eso no se puede salir del array.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da? ¿Qué guarda `n` en cada una?" },

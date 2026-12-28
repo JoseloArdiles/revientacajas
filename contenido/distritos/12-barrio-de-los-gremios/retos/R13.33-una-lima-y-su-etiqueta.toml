@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C13.3", "C13.1"]
 estado = "borrador"
 enunciado = "Llega una lima de 20: se guarda en el cajón y se le pone su etiqueta. Solo hay números, y aun así no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "Llega una lima de 20. Se guarda en el cajón y se le pone su etiqueta. Solo hay números, pero el programa no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 use std::fmt::Display;
 
@@ -29,6 +30,14 @@ explicacion = """
 `guardar` pide `Clone`, y con eso le basta para la línea 8. Pero en la 9 llama a otro molde, y `rotular` solo acepta lo que lleve
 [[display|`Display`]]. De una `T` no se sabe: artículo E0277. Un molde tiene que pedir también lo que exijan los moldes a los que llama:
 `<T: Clone + Display>`. Que hoy solo haya números no cuenta.
+"""
+explicacion_facil = """
+`guardar` pide `Clone`. Con eso le basta para la línea 8.
+En la línea 9 llama a `rotular`, que solo acepta tipos con [[display|`Display`]].
+`guardar` no ha pedido `Display` para su `T`: artículo E0277.
+
+Se arregla pidiendo los 2 traits: `<T: Clone + Display>`.
+Da igual que hoy solo haya números. El Escribano (el compilador) piensa en cualquier `T`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Son dos moldes, y uno llama al otro. ¿Piden lo mismo?" },

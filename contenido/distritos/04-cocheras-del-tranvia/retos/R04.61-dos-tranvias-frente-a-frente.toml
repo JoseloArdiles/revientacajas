@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C04.5", "C01.5"]
 estado = "borrador"
 enunciado = "Por la misma vía van dos tranvías, uno hacia el otro. Cada variable dice por qué kilómetro va el suyo. ¿Cuánto valen al acabar el bucle?"
+enunciado_facil = "Por la misma vía van 2 tranvías, uno hacia el otro. Cada variable dice en qué kilómetro está el suyo. ¿Cuánto valen al acabar el bucle?"
 codigo = '''
 fn main() {
     let mut rojo = 1;
@@ -22,6 +23,17 @@ explicacion = """
 Con 5 y 8, la [[condicion|condición]] todavía da `true`, y empieza otra [[vuelta]]. En la línea 5, `rojo` pasa a 9 y ya se han cruzado, pero
 el `while` no mira en mitad de una vuelta: la línea 6 también se hace. Solo entonces pregunta si 9 es menor que 6. Por eso, al salir de un
 `while`, su condición ya no se cumple.
+"""
+explicacion_facil = """
+- Primera [[vuelta]]: `rojo` pasa a 5 y `verde` pasa a 8.
+- 5 es menor que 8. La [[condicion|condición]] da `true`, y empieza otra vuelta.
+- Segunda vuelta: `rojo` pasa a 9 y `verde` pasa a 6.
+- 9 no es menor que 6. El bucle acaba.
+
+El `while` no mira la condición en mitad de una vuelta.
+Cuando `rojo` vale 9 ya se han cruzado, pero la línea 6 también se hace.
+
+Al salir de un `while`, su condición ya da `false`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuándo se mira la condición de un `while`: todo el rato o en un momento concreto?" },

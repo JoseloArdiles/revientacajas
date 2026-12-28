@@ -21,6 +21,19 @@ explicacion = """
 tener una llave, y la vuelta siguiente puede empezar. Sin ese `aviso =`, sería el artículo E0382. `aviso += palabra;` y
 [[push-str|`aviso.push_str(palabra);`]] hacen lo mismo.
 """
+explicacion_facil = """
+En cada vuelta, el `+` hace 3 cosas:
+
+1. Se queda con el texto de `aviso`.
+2. Le pega detrás la palabra.
+3. Entrega el texto más largo.
+
+En esa misma línea, `aviso =` guarda ese texto.
+Así, `aviso` ya tiene texto para la vuelta siguiente.
+Sin `aviso =`, sería el artículo E0382.
+
+`aviso += palabra;` y [[push-str|`aviso.push_str(palabra);`]] hacen lo mismo.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`+` se queda con una cinta y entrega otra. ¿Quién recoge la que entrega?" },
     { herramienta = "rayos_x", texto = "Lee primero lo de la derecha del `=` y después lo de la izquierda. ¿Cómo está `aviso` al acabar la línea?", lineas = [4] },

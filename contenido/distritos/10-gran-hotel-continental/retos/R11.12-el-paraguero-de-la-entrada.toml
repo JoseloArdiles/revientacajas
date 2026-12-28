@@ -20,6 +20,16 @@ explicacion = """
 `Vec::new()` da un estante vacío, y en cada [[vuelta]] llega un color. [[push|`push(color)`]] lo guarda en el siguiente hueco: `"negro"` en el 0,
 `"rojo"` en el 1 y `"verde"` en el 2. El estante cambia, y por eso lleva `mut`.
 """
+explicacion_facil = """
+`Vec::new()` crea una lista vacía.
+En cada [[vuelta]] llega un color. [[push|`push(color)`]] lo guarda en el hueco siguiente:
+
+- `"negro"` va al hueco 0.
+- `"rojo"` va al 1.
+- `"verde"` va al 2.
+
+La lista cambia. Por eso lleva `mut`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Un estante crece por el final. ¿Con qué se guarda algo en el siguiente hueco?" },
     { herramienta = "rayos_x", texto = "El estante empieza vacío, y cada vuelta trae un color. En el hueco se guarda el de esa vuelta.", lineas = [2, 3] },

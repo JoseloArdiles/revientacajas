@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C13.3", "C13.1"]
 estado = "borrador"
 enunciado = "En la fragua han pesado tres piezas y buscan la mayor. ¿Compila este programa?"
+enunciado_facil = "En la fragua hay 3 piezas. Buscan la que más pesa. ¿Compila este programa?"
 codigo = '''
 fn mayor<T>(lista: &[T]) -> &T {
     let mut mayor = &lista[0];
@@ -27,6 +28,16 @@ explicacion = """
 El Escribano revisa el [[generico|molde]] **en general**, y no solo con los tipos de hoy. No todo se puede comparar: artículo E0369. Se
 arregla en la firma, con una oferta «solo con la insignia»: `fn mayor<T: PartialOrd>(lista: &[T]) -> &T`. Entonces vale igual para números y
 para letras: `mayor(&['g', 'a', 't', 'o'])` da la `t`.
+"""
+explicacion_facil = """
+La función es un [[generico|molde]]: vale para cualquier tipo `T`.
+Pero no todos los tipos se pueden comparar con `>`.
+El Escribano (el compilador) revisa el molde para cualquier tipo, no solo para los de hoy.
+Por eso sale el artículo E0369.
+
+Se arregla en la firma: `fn mayor<T: PartialOrd>(lista: &[T]) -> &T`.
+`PartialOrd` es la insignia de los tipos que se pueden comparar.
+Así vale para números y también para letras.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Todos los tipos se pueden comparar con `>`? ¿Qué se sabe de `T`?" },

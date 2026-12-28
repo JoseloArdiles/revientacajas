@@ -9,6 +9,7 @@ nivel = "N2"
 conceptos = ["C12.8", "C12.2"]
 estado = "borrador"
 enunciado = "`leer_combinacion` pide tres dígitos distintos y, si algo falla, contesta con un motivo. `main` lo cuenta con una frase. ¿Qué va en las dos rampas que faltan?"
+enunciado_facil = "`leer_combinacion` pide 3 dígitos distintos. Si algo falla, contesta con un motivo. `main` lo cuenta con una frase. ¿Qué va en los 2 brazos que faltan?"
 codigo = '''
 #[derive(Debug, PartialEq)]
 enum ErrorCombinacion {
@@ -60,6 +61,16 @@ libro = "9.2"
 explicacion = """
 Un [[err|`Err`]] dice que algo no vale, y su variante, qué. La función solo contesta: las frases las pone `main`. `Longitud { .. }` vale para
 cualquier longitud mala, sin mirar sus campos. Si mañana añades otro motivo al `enum`, el Escribano te dirá que le falta su rampa.
+"""
+explicacion_facil = """
+Un [[err|`Err`]] dice que algo no vale. Su variante dice qué.
+Con el nombre entre paréntesis, `dato`, sacas lo que lleva dentro.
+
+La función solo contesta. Las frases las pone `main`.
+
+`Longitud { .. }` vale para cualquier longitud mala. Los `..` quieren decir que no miras sus campos.
+
+Si mañana añades otro motivo al `enum`, el Escribano (el compilador) te dirá que le falta su brazo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lee primero las tres frases. ¿Qué le ha pasado al texto en cada una?" },

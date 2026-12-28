@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C14.7", "C14.3"]
 estado = "borrador"
 enunciado = "Para no tocar los partes, el Palanca busca en una copia. La firma está bien, y aun así la lista no puede salir. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "El Palanca busca en una copia, para no tocar los partes. La firma está bien, pero la lista no puede salir. ¿Cómo tiene que quedar la zona marcada?"
 codigo = '''
 fn buscar<'a>(
     palabra: &str,
@@ -45,6 +46,13 @@ explicacion = """
 `to_string()` fabrica un texto nuevo, y es de `buscar`: se va en su `}`. Las líneas serían trozos de algo que ya no está: artículo E0515, y
 ningún hilo lo arregla. De `contenido` sí pueden salir, porque su dueño está en `main`. Y la copia sobraba: con un `&` solo se mira, así que los
 partes se quedan como estaban.
+"""
+explicacion_facil = """
+`to_string()` crea un texto nuevo dentro de `buscar`. Desaparece en su `}`.
+Las líneas serían trozos de algo que ya no está: artículo E0515. Ningún hilo lo arregla.
+
+De `contenido` sí pueden salir, porque su dueño está en `main`.
+La copia sobraba. Con un `&` solo miras, y los partes se quedan como estaban.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las líneas salen de la función. ¿De quién es el texto del que son un trozo?" },

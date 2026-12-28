@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.7", "C03.3"]
 estado = "borrador"
 enunciado = "Hay dos cadenas iguales, de 50 centímetros, y a cada una se le quitan 8. ¿Compila este programa?"
+enunciado_facil = "Hay 2 cadenas iguales, de 50 centímetros. A cada una se le quitan 8. ¿Compila este programa?"
 codigo = '''
 fn recortar(mut cadena: u32) -> u32 {
     cadena -= 8;
@@ -22,6 +23,15 @@ libro = "3.3"
 explicacion = """
 Compila. Cada llamada recibe su propia copia del 50, le quita 8 y devuelve 42: en total, 84. El `mut` de la [[firma]] es
 para esa copia, que desaparece al volver. En `main`, ninguna línea cambia `cadena`: sigue en 50 y no necesita `mut`.
+"""
+explicacion_facil = """
+El programa compila.
+Cada llamada recibe su propia copia del 50, quita 8 y devuelve 42.
+42 + 42 son 84.
+
+El `mut` de la [[firma]] es para esa copia, que desaparece al volver.
+En `main`, ninguna línea cambia `cadena`.
+Sigue en 50 y no necesita `mut`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Con qué número empieza a trabajar la función en cada una de las dos llamadas?" },

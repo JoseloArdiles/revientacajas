@@ -24,6 +24,15 @@ La llave se mueve a `marcar` **y vuelve**: la función la devuelve en su última
 nueva con el mismo nombre, que tapa a la anterior. Por eso compila. Sin el `let paquete =` de la línea 8, la llave no la
 recogería nadie. En la próxima parada verás una forma más cómoda.
 """
+explicacion_facil = """
+La llave de un `String` es el permiso para usarlo.
+`marcar(paquete)` entrega la llave a la función.
+`marcar` añade un espacio y `[revisado]`. En su última línea **devuelve la llave**.
+`main` la guarda en otra variable `paquete`, que tapa a la primera. Por eso compila.
+
+Sin el `let paquete =` de la línea 8, la llave se perdería.
+En la próxima parada verás una forma más cómoda.
+"""
 guion = "G05-devuelvemelo-sellado"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué devuelve `marcar`? ¿Quién guarda lo devuelto?" },

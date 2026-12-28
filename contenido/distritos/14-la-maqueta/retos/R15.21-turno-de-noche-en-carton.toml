@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.9", "C08.5"]
 estado = "borrador"
 enunciado = "La prueba compara dos fichas `Turno` con `assert_eq!`. ¿Qué insignias hay que ponerle?"
+enunciado_facil = "La prueba compara 2 fichas `Turno` con `assert_eq!`. Una insignia dice lo que sabe hacer un tipo. ¿Qué insignias hay que ponerle?"
 codigo = '''
 #[derive(@@insignias@@)]
 struct Turno {
@@ -26,6 +27,15 @@ libro = "11.1"
 explicacion = """
 `assert_eq!` hace dos cosas con cada ficha: la compara, y para eso pide [[partial-eq|`PartialEq`]], y la enseña si no coinciden, y para eso pide [[debug|`Debug`]]. Las
 pide las dos antes de empezar, porque el Escribano no sabe si la prueba va a salir roja.
+"""
+explicacion_facil = """
+`assert_eq!` hace 2 cosas con cada ficha:
+
+- La compara. Para eso pide [[partial-eq|`PartialEq`]].
+- La enseña, si no coinciden. Para eso pide [[debug|`Debug`]].
+
+Pide las 2 antes de empezar.
+El Escribano (el compilador) no sabe si la prueba va a salir roja.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué hace `assert_eq!` cuando los dos valores coinciden? ¿Y cuando no?" },

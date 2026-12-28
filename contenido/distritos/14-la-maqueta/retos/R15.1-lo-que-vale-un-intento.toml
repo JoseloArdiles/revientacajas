@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C15.3", "C15.1", "C15.2"]
 estado = "borrador"
 enunciado = "En la maqueta, cada intento que sobra se paga con diez monedas. ¿Qué dice `cargo test`?"
+enunciado_facil = "En la maqueta, cada intento que sobra se paga con 10 monedas. ¿Qué dice `cargo test`?"
 codigo = '''
 fn bonus(intentos_sobrantes: u32) -> u32 {
     intentos_sobrantes * 10
@@ -31,6 +32,16 @@ libro = "11.1"
 explicacion = """
 `bonus(0)` da 0, y la segunda prueba pide 10. [[left-y-right|`left`]] enseña lo primero que hay escrito en el `assert_eq!`, y `right`, lo segundo. ¿Y quién se
 equivoca? Aquí, la prueba: 0 intentos por 10 son 0. Una luz roja dice que la función y la prueba no están de acuerdo, y no cuál de las dos está mal.
+"""
+explicacion_facil = """
+- La primera prueba sale verde: `bonus(3)` da 30.
+- La segunda sale roja: `bonus(0)` da 0, y la prueba pide 10.
+
+[[left-y-right|`left`]] enseña lo primero que hay escrito en el `assert_eq!`: 0.
+`right` enseña lo segundo: 10.
+
+Aquí se equivoca la prueba, porque 0 por 10 son 0.
+Una luz roja solo dice que la función y la prueba no están de acuerdo. No dice cuál está mal.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto da `bonus(0)`? ¿Y qué valor va escrito delante en su prueba?" },

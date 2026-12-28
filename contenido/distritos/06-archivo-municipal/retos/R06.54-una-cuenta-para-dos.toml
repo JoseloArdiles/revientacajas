@@ -28,6 +28,16 @@ Un número se fotocopia al asignarlo, y un pase de visita, también. Uno de obra
 haber uno. Por eso `let jefe = reme;` lo entrega, como si fuera la llave de un `String`, y en la línea 6 `reme` ya no tiene nada:
 artículo E0382. Para que Reme vuelva a sumar, cuando acabe el Jefe se pide otro pase: `let reme = &mut planos;`.
 """
+explicacion_facil = """
+Un número se copia con un `=`. Un pase de visita, `&`, también.
+Un pase de obra, `&mut`, no se copia, porque de un valor solo puede haber uno.
+
+`let jefe = reme;` entrega el pase a `jefe`, como si fuera la llave de un `String`.
+En la línea 6, `reme` ya no lo tiene. Es el artículo E0382.
+
+Reme puede volver a sumar cuando acabe el Jefe.
+Para eso pide otro pase: `let reme = &mut planos;`.
+"""
 guion = "G06-una-cuenta-para-dos"
 pistas = [
     { herramienta = "estetoscopio", texto = "Un pase de obra es único. Entonces, ¿qué puede pasar cuando se guarda en otra variable?" },

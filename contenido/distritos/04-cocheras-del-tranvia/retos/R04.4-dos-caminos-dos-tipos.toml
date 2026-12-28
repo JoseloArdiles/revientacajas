@@ -23,6 +23,17 @@ Las dos [[rama|ramas]] de un `if` que entrega un valor tienen que dar el mismo t
 sin ejecutar ninguno: `mensaje` no puede ser un texto unas noches y un número otras. Y el `else` no se puede quitar: sin
 él, a `mensaje` podría no llegarle nada.
 """
+explicacion_facil = """
+Este `if` entrega un valor.
+Sus 2 [[rama|ramas]] tienen que dar el mismo tipo.
+Aquí, una da un texto y la otra da un número.
+
+El Escribano (el compilador) revisa **todos** los caminos sin ejecutar ninguno.
+`mensaje` no puede ser un texto unas veces y un número otras.
+
+El `else` no se puede quitar.
+Sin él, `mensaje` puede quedarse sin valor.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De qué tipo sería `mensaje` si se toma una vía? ¿Y si se toma la otra?" },
     { herramienta = "rayos_x", texto = "Compara lo que hay entre las primeras llaves con lo que hay entre las segundas.", lineas = [4, 6] },

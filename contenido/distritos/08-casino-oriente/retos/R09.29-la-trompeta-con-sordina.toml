@@ -33,6 +33,15 @@ explicacion = """
 `self` es lo que va delante del punto, y el método contesta según su posición. Un toque largo dura 4 segundos, también cuando quien lo pregunta
 es `repetido`: el doble, 8. Uno corto entra por la otra rampa del mismo [[match]]: 1.
 """
+explicacion_facil = """
+`self` es lo que va delante del punto.
+
+- `Toque::Largo.repetido()` pregunta los segundos de un toque largo: 4. El doble son 8.
+- `Toque::Corto.segundos()` entra por el otro brazo del [[match]]: 1.
+
+Dentro de `repetido`, `self` sigue siendo el toque largo.
+Por eso `self.segundos()` da 4.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué toque va delante del punto en cada llamada de `main`?" },
     { herramienta = "rayos_x", texto = "`repetido` llama a otro método con el mismo toque. ¿Por qué rampa cae?", lineas = [8, 9, 13, 18] },

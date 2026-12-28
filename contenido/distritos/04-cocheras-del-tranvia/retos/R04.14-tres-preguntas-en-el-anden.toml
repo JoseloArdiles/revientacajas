@@ -20,6 +20,11 @@ explicacion = """
 `&&` es «y»: pide las dos cosas, y como falta el sitio da `false`. `||` es «o»: le basta con una, y el billete ya da `true`.
 El `!` le da la vuelta a lo que tiene detrás: `sitio` vale `false`, así que `!sitio` vale `true`.
 """
+explicacion_facil = """
+- `&&` es «y»: pide las 2 cosas. Falta el sitio, y da `false`.
+- `||` es «o»: basta con una. Hay billete, y da `true`.
+- `!` le da la vuelta a lo que tiene detrás. `sitio` vale `false`, y `!sitio` vale `true`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Lee cada línea en voz alta, con «y», con «o» y con «no». ¿Es verdad lo que dice?" },
     { herramienta = "rayos_x", texto = "Pon `true` donde pone `billete` y `false` donde pone `sitio`. Lo que queda es una pregunta por línea.", lineas = [4, 5, 6] },

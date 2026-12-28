@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C16.10", "C16.5"]
 estado = "borrador"
 enunciado = "Cada número son las horas de una noche, y una de ellas nadie trabajó. Las dos funciones se parecen. ¿Qué imprime este programa?"
+enunciado_facil = "Cada número son las horas de una noche. Hay una noche en la que nadie trabajó. Las 2 funciones se parecen. ¿Qué imprime este programa?"
 codigo = '''
 fn bucle(noches: &[u32]) -> u32 {
     let mut horas = 0;
@@ -31,6 +32,13 @@ libro = "13.4"
 explicacion = """
 El `break` acaba el bucle en el 0, y el 7 no se llega a sumar: 14. [[filter|`filter`]] retira el 0 y sigue con lo que queda: 21. Para que fueran iguales, el bucle tendría
 que llevar `continue`. Antes de cambiar un bucle por una cadena, mira si para antes de tiempo.
+"""
+explicacion_facil = """
+- En `bucle`, el `break` acaba el bucle en el 0. El 7 no se suma: 14.
+- En `cinta`, [[filter|`filter`]] retira el 0 y sigue con lo que queda: 21.
+
+Para que dieran lo mismo, el bucle tendría que llevar `continue`.
+Antes de cambiar un bucle por una cadena, mira si para antes de tiempo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos se encuentran con el 0. ¿Qué hace cada una con lo que viene después?" },

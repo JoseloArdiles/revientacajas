@@ -6,6 +6,7 @@ nivel = "N3"
 conceptos = ["C03.8", "C01.7"]
 estado = "borrador"
 enunciado = "Una de las funciones está escrita dentro de otra. En este programa, todas las llamadas encuentran su función menos una:"
+enunciado_facil = "Una de las funciones está escrita dentro de otra. Todas las llamadas encuentran su función, menos una:"
 codigo = '''
 fn main() {
     println!("Collar: {}", collar(3));
@@ -24,6 +25,16 @@ explicacion = """
 El orden no importa: `main` va la primera y encuentra `collar`, que está más abajo. Las llaves, sí. Lo que se crea dentro de
 un bloque solo existe ahí, y con las funciones pasa lo mismo que con las variables: `perla` está entre las llaves de
 `collar`, y desde `main` no se ve. Es el artículo E0425.
+"""
+explicacion_facil = """
+El orden no importa.
+`main` está la primera y encuentra `collar`, que está más abajo.
+
+Las llaves sí importan.
+Lo que se crea dentro de un bloque solo existe ahí.
+`perla` está entre las llaves de `collar`.
+Desde `main` no se ve.
+Es el artículo E0425.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lo que se crea entre unas llaves se queda en ellas. ¿Dónde está escrita cada función?" },

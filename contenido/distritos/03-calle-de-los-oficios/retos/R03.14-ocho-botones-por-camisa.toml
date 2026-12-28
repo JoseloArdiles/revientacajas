@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C03.2"]
 estado = "borrador"
 enunciado = "Al parámetro de esta función le falta algo, y el Escribano no la deja pasar. Complétalo para que imprima `Botones: 40`:"
+enunciado_facil = "Al parámetro de esta función le falta algo. El Escribano (el compilador) no acepta la función. Completa el parámetro para que imprima `Botones: 40`:"
 codigo = '''
 fn botones(@@dato:camisas@@) -> u32 {
     camisas * 8
@@ -19,6 +20,14 @@ libro = "3.3"
 explicacion = """
 Un [[parametro|parámetro]] sin tipo no pasa de la primera línea, aunque en la llamada se vea un 5. Se escribe `camisas: u32`:
 nombre, dos puntos y tipo. Tiene que ser un `u32` porque de él sale la cuenta, y eso es lo que promete la [[firma]].
+"""
+explicacion_facil = """
+Un [[parametro|parámetro]] lleva siempre su tipo.
+Rust no lo deduce, aunque la llamada entregue un 5.
+Se escribe `camisas: u32`: nombre, dos puntos y tipo.
+
+Tiene que ser un `u32`, porque la función devuelve `camisas * 8`.
+La [[firma]] promete que ese resultado es un `u32`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "En una firma, ¿basta con decir cómo se llama lo que entra?" },

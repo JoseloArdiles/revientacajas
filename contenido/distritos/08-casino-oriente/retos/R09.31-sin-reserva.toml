@@ -24,6 +24,14 @@ explicacion = """
 Con [[let-else|`let ... else`]], o hay mesa o te vas. Este bloque avisa, pero no se va: después se seguiría por la línea 5, sin ningún número
 para `mesa`. El Escribano lo ve antes de ejecutar nada: artículo E0308. Se arregla con un `return;` debajo del `println!`.
 """
+explicacion_facil = """
+Con [[let-else|`let ... else`]], el bloque de `else` tiene que salir de la función.
+Este bloque imprime un aviso, pero no sale.
+El programa seguiría por la línea 5, y `mesa` no tendría ningún número.
+
+El Escribano (el compilador) lo ve antes de ejecutar nada. Es el artículo E0308.
+El arreglo es poner un `return;` debajo del `println!`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Sin reserva, ¿qué se hace después del bloque de `else`? ¿Con qué mesa?" },
     { herramienta = "rayos_x", texto = "Busca la línea que se va de la función si el apartado está vacío.", lineas = [2, 3, 4] },

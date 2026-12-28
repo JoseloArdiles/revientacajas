@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C01.2", "C01.1"]
 estado = "borrador"
 enunciado = "Hay nombres con llaves, nombres sin llaves y dos huecos pegados. ¿Qué imprime?"
+enunciado_facil = "Hay nombres con llaves y nombres sin llaves. También hay 2 huecos pegados. ¿Qué imprime?"
 codigo = '''
 fn main() {
     let llave = 7;
@@ -19,6 +20,16 @@ explicacion = """
 Rust no lee la frase: solo cambia cada `{nombre}` por su valor, en el sitio exacto donde está. Por eso el primer cartel
 dice que la llave es 3, aunque la variable `llave` valga 7. Con dos huecos pegados, los valores salen pegados: ni se suman
 ni aparece un espacio. Y sin las llaves, `caja` es una palabra más.
+"""
+explicacion_facil = """
+Rust no lee la frase del cartel.
+Solo cambia cada `{nombre}` por el valor de esa variable.
+
+- En el primer cartel, `{caja}` va detrás de «llave». Por eso sale «llave 3».
+- En el segundo, `{caja}{llave}` van pegados. Los valores salen pegados: 37.
+
+Rust no suma los valores ni pone un espacio.
+Sin llaves, `caja` es solo una palabra del texto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué cambia Rust dentro de un texto, y qué deja tal como está?" },

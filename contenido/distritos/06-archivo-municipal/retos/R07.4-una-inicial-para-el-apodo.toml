@@ -20,6 +20,17 @@ Compila: el Escribano comprueba los tipos, y no qué letras hay en el texto. Per
 `[0..1]` pide solo el primero. Al ejecutar, el corte cae en medio de la letra, y el programa entra en [[panico|pánico]]. Con
 `&apodo[0..2]` sale la `Ñ`. La primera letra, ocupe lo que ocupe, la da `apodo.chars().next()`.
 """
+explicacion_facil = """
+El programa compila.
+El Escribano comprueba los tipos, y no qué letras hay en el texto.
+
+En [[utf-8|UTF-8]], la `Ñ` ocupa 2 bytes.
+`[0..1]` pide solo el primero, y el corte cae en medio de la letra.
+Al ejecutarse, el programa entra en [[panico|pánico]]: se para con un error.
+
+Con `&apodo[0..2]` sale la `Ñ`.
+`apodo.chars().next()` da la primera letra, ocupe lo que ocupe.
+"""
 guion = "G07-una-inicial-para-el-apodo"
 pistas = [
     { herramienta = "estetoscopio", texto = "En un texto, ¿las posiciones cuentan letras o cuentan bytes?" },

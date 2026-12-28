@@ -25,6 +25,15 @@ Las dos fichas llevan dentro un `u32`, y por fuera son dos tipos distintos. En l
 suman sin problema. En la 9 va la ficha entera, y donde se espera una `Fianza` no cabe una `Multa`: artículo E0308. Para eso se hacen dos
 [[struct-de-tupla|estructuras de tupla]] en vez de dos `u32`: para que nadie cobre una cosa por otra.
 """
+explicacion_facil = """
+Las 2 fichas llevan dentro un `u32`, pero son 2 tipos distintos.
+
+- La línea 7 pide los números, con `.0`. Los números se pueden sumar.
+- La línea 9 da la ficha entera. Donde va una `Fianza` no cabe una `Multa`. Es el artículo E0308.
+
+Para eso sirven las [[struct-de-tupla|estructuras de tupla]].
+Con 2 `u32` sueltos, alguien podría cobrar una cosa por otra.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "Dos fichas que llevan dentro lo mismo, ¿son por eso del mismo tipo?" },
     { herramienta = "rayos_x", texto = "En una de estas líneas pasa un número de una variable a otra. En la otra, ¿qué pasa?", lineas = [7, 9] },

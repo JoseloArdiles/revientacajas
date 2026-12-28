@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C10.3", "C10.4"]
 estado = "borrador"
 enunciado = "Cada departamento abre solo lo que se usa desde fuera, y nada más. En el primer hueco va `dinero` o `pub dinero`; en los otros dos, `fn` o `pub fn`. ¿Qué pones en cada uno?"
+enunciado_facil = "Cada módulo abre solo lo que se usa desde fuera. En el primer hueco va `dinero` o `pub dinero`. En los otros 2 va `fn` o `pub fn`. ¿Qué pones en cada uno?"
 codigo = '''
 mod ajustes {
     pub const DINERO_INICIAL: u32 = 60;
@@ -70,6 +71,18 @@ explicacion = """
 `tienda` llama a `pagar`, y `main`, a `comprar`: las dos se usan desde otro departamento y llevan [[pub|`pub`]]. El `pub` de `pub struct` no
 se lo pone a los métodos: cada uno lleva el suyo. El dinero solo se toca dentro de `banda`, y ahí nadie resta sin mirar antes si llega. Con el
 campo abierto, cualquiera podría saltarse esa cuenta.
+"""
+explicacion_facil = """
+Mira quién usa cada cosa:
+
+- `tienda` llama a `pagar`, y está fuera de `banda`. `pagar` necesita [[pub|`pub`]].
+- `main` llama a `comprar`, y está fuera de `tienda`. `comprar` necesita `pub`.
+- El campo `dinero` solo se usa dentro de `banda`. Va sin `pub`.
+
+El `pub` de `pub struct` no vale para los métodos. Cada uno lleva el suyo.
+
+`pagar` mira si llega el dinero antes de restar.
+Con el campo abierto, cualquiera podría saltarse esa cuenta.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De cada uno, la misma pregunta: ¿lo usa alguien de otro departamento, o solo los de dentro del suyo?" },

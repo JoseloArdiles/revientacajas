@@ -410,7 +410,6 @@ mod pruebas {
             personaje: nucleo::contenido::Personaje::Jefe,
             etiquetas: Vec::new(),
             enunciado: "¿Qué pasa aquí?".into(),
-            enunciado_facil: None,
             codigo: Some(CodigoMarcado {
                 texto: "fn main() {\n    let a = 1;\n    a = 2;\n}\n".into(),
                 marcas: Vec::new(),
@@ -422,7 +421,6 @@ mod pruebas {
             pistas: vec![pista("Escucha.", vec![]), pista("Mira.", vec![2, 3])],
             porque: vec![conocida("Porque está lacrada".into(), true, "Eso es.")],
             explicacion: "Falta `mut`.".into(),
-            explicacion_facil: None,
             libro: "3.1".into(),
             guion: None,
             cuerpo,

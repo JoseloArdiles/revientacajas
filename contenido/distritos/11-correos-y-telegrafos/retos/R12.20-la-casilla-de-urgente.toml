@@ -6,6 +6,7 @@ nivel = "N1"
 conceptos = ["C12.9"]
 estado = "borrador"
 enunciado = "En la casilla de urgente han escrito «sí», y el programa imprime el motivo que está copiado en la línea 6. Léelo. ¿Qué había que escribir para que la carta saliera esta noche?"
+enunciado_facil = "En la casilla de urgente han escrito «sí». El programa imprime el motivo que está copiado en la línea 6. Léelo. ¿Qué hay que escribir para que la carta salga esta noche?"
 codigo = '''
 fn main() {
     let urgente = @@casilla:"sí"@@.parse::<bool>();
@@ -21,6 +22,15 @@ libro = "9.2"
 explicacion = """
 «El texto recibido no era `true` ni `false`»: el motivo no dice solo que algo ha fallado, sino también qué se esperaba. De los dos, `true` es el
 de la rampa de esta noche. Un [[err|`Err`]] se lee entero, aunque esté en inglés: muchas veces trae ya el arreglo.
+"""
+explicacion_facil = """
+El motivo dice que el texto no es `true` ni `false`.
+Así te cuenta 2 cosas: que algo ha fallado y qué esperaba.
+
+De los 2, `true` es el del brazo de esta noche.
+
+Lee entero cada [[err|`Err`]], aunque esté en inglés.
+Muchas veces ya trae el arreglo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "`provided string` es «el texto recibido», y `was not`, «no era». ¿Qué esperaba el programa?" },

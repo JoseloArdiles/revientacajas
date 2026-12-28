@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C02.1"]
 estado = "borrador"
 enunciado = "El -128 y el 256 están justo en el borde de algún tipo, por dentro o por fuera. Elige los dos tipos para que imprima `Saldo -128, cajón 256`:"
+enunciado_facil = "El -128 y el 256 están justo en el borde de algún tipo. Por muy poco caben, o por muy poco no caben. Elige los 2 tipos para que imprima `Saldo -128, cajón 256`:"
 codigo = '''
 fn main() {
     let saldo: @@uno@@ = -128;
@@ -17,6 +18,15 @@ libro = "3.2"
 explicacion = """
 Con 8 bits salen 256 valores. Un `i8` los reparte a los dos lados del cero, del -128 al 127: el -128 es el último que le cabe
 por abajo. Un `u8` los pone todos del cero hacia arriba, y como el 0 ya es uno, acaba en el 255: el 256 se queda fuera por uno.
+Para el cajón hace falta un `u32`.
+"""
+explicacion_facil = """
+Con 8 bits se escriben 256 números distintos.
+
+- Un `i8` va del -128 al 127. El -128 es el número más bajo que cabe.
+- Un `u8` va del 0 al 255. El 256 se pasa por 1.
+
+Para el saldo sirve un `i8`.
 Para el cajón hace falta un `u32`.
 """
 pistas = [

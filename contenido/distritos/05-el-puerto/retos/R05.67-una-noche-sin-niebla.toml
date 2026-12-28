@@ -23,6 +23,16 @@ Con `niebla` en `false`, la línea 5 no se haría nunca. Pero el Escribano no ej
 uno de ellos `carga` ya le ha dado su llave a `bodega`, y la línea 8 la pide en los dos. Basta un camino malo para que no firme:
 artículo E0382.
 """
+explicacion_facil = """
+El Escribano es el compilador. No ejecuta el programa: lo lee y mira todos los caminos.
+
+- Si `niebla` es `true`, la línea 5 entrega a `bodega` la llave de `carga`: el permiso para usarla.
+- Si `niebla` es `false`, la línea 5 no se ejecuta.
+
+La línea 8 pide `carga` en los 2 caminos.
+En el primero, `carga` ya no tiene la llave.
+Un solo camino malo basta para que no compile. Es el artículo E0382.
+"""
 guion = "G05-una-noche-sin-niebla"
 pistas = [
     { herramienta = "estetoscopio", texto = "Hay dos maneras de llegar a la última línea del programa. ¿Quién tiene la llave en cada una?" },

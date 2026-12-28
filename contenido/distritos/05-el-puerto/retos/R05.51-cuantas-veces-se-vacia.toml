@@ -19,6 +19,14 @@ La taquilla tiene **una sola llave**. En la línea 3 pasa de `botin` a `maleta` 
 llegar a la `}`, Rust vacía las taquillas de quien **todavía tiene llave**: una sola liberación,
 en un punto exacto que decide el compilador.
 """
+explicacion_facil = """
+La taquilla de «lingotes» tiene **una sola llave**.
+En la línea 3, la llave pasa de `botin` a `maleta`. Eso es [[mover]].
+
+En la `}`, Rust vacía las taquillas de quien **todavía tiene llave**.
+Solo la tiene `maleta`. Por eso la memoria se libera una sola vez.
+El compilador decide el punto exacto.
+"""
 guion = "G05-cuantas-veces-se-vacia"
 pistas = [
     { herramienta = "estetoscopio", texto = "Esto va de **quién tiene la llave** cuando se cierra la `}`." },

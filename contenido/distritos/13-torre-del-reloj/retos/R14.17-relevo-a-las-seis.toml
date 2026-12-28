@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C14.7", "C14.6"]
 estado = "borrador"
 enunciado = "`relevo` prepara el aviso para el cambio de guardia, y el Escribano no deja pasar la línea 3. ¿Qué cambio hace falta para que imprima `Relevo a las seis`?"
+enunciado_facil = "`relevo` prepara el aviso para el cambio de guardia. El Escribano no deja pasar la línea 3. ¿Qué cambio hace falta para que imprima `Relevo a las seis`?"
 codigo = '''
 fn relevo(hora: &str) -> @@sale:&str@@ {
     let texto = format!("Relevo a las {hora}");
@@ -20,6 +21,13 @@ libro = "10.3"
 explicacion = """
 [[format|`format!`]] fabrica un `String` dentro de la función, y `texto` se va en la `}`. `as_str()` da un pase, igual que `&`: no llevaría a nada, artículo E0515. Se
 entrega el texto entero, con su llave, y la firma lo dice: `-> String`. Ningún hilo lo evita, tampoco [[static|`'static`]].
+"""
+explicacion_facil = """
+[[format|`format!`]] crea un `String` dentro de la función. `texto` desaparece en la `}`.
+`as_str()` da un pase, igual que `&`. No llevaría a nada: artículo E0515.
+
+Se arregla entregando el texto entero. La firma lo dice: `-> String`.
+Ningún hilo lo evita. Tampoco [[static|`'static`]].
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿De quién son las letras del aviso? ¿Siguen ahí cuando `relevo` termina?" },

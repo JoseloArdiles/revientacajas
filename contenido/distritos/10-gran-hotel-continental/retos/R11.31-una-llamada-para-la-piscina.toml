@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C11.7", "C09.6"]
 estado = "borrador"
 enunciado = "En la centralita, lo que no está en la lista se pasa a Recepción, que es la línea 9. Tiene que salir `bar: 15` y, debajo, `piscina: 9`, pero no compila. ¿Qué cambio lo arregla?"
+enunciado_facil = "Si un sitio no está en la lista, la llamada pasa a Recepción, que es la línea 9. Tiene que salir `bar: 15` y, debajo, `piscina: 9`, pero no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 use std::collections::HashMap;
 
@@ -23,6 +24,18 @@ libro = "8.3"
 explicacion = """
 [[get|`get`]] da un [[option|`Option`]], y `numero` pide un `u32`: artículo E0308. `copied()` cambia el pase que hay dentro por una copia del número.
 `unwrap_or(9)` abre el apartado: da lo que haya o, si está vacío, un 9. Nunca entra en pánico. Un `match` con sus dos rampas haría lo mismo.
+"""
+explicacion_facil = """
+[[get|`get`]] da un [[option|`Option`]], un valor que puede estar vacío.
+`numero` pide un `u32`. Es el artículo E0308.
+
+El `Option` lleva dentro un pase: el permiso para mirar el número.
+
+- `copied()` cambia ese pase por una copia del número.
+- `unwrap_or(9)` da el número que haya. Si está vacío, da un 9.
+
+Así nunca hay un pánico.
+Un `match` con 2 brazos haría lo mismo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuánto tiene que valer `numero` cuando `get` contesta `None`?" },

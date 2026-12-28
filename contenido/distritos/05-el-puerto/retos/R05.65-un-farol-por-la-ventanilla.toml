@@ -7,6 +7,7 @@ conceptos = ["C05.3", "C05.9"]
 estado = "borrador"
 etiquetas = ["rareza"]
 enunciado = "Un farol y una brújula pasan por la misma ventanilla, que devuelve lo que recibe. Cada uno tiene su taquilla, y no se vacían a la vez:"
+enunciado_facil = "Un farol y una brújula pasan por la función `revisar`, que devuelve lo que recibe. Cada uno tiene su taquilla, y no se vacían a la vez:"
 codigo = '''
 fn revisar(bulto: String) -> String {
     println!("Revisado: {bulto}");
@@ -27,6 +28,16 @@ explicacion = """
 `revisar` devuelve las dos llaves. La de la brújula la recoge el `let` de la línea 10. La del farol vuelve a la 9, y ahí nadie la
 guarda: ni la función, que ya la ha dado, ni `farol`, que la entregó. Un valor sin dueño no espera a ninguna `}`: su taquilla se vacía
 en esa misma línea, al llegar al `;`. Compila sin una sola queja.
+"""
+explicacion_facil = """
+`revisar` devuelve las 2 llaves.
+
+- La de la brújula la guarda el `let` de la línea 10.
+- La del farol vuelve a la línea 9, y ahí se queda sin dueño.
+
+Un valor sin dueño no espera a la `}`.
+Su taquilla se vacía en esa misma línea, al llegar al `;`.
+El programa compila sin avisos.
 """
 guion = "G05-un-farol-por-la-ventanilla"
 pistas = [

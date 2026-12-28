@@ -8,6 +8,7 @@ nivel = "N2"
 conceptos = ["C08.8", "C08.6"]
 estado = "borrador"
 enunciado = "El Palanca ha copiado la ficha con prisas. Salen `Hucha: false` y `Fuerte: true`, y llega la inspectora a la línea 20: `attempt to subtract with overflow`. ¿Qué tiene que preguntar la 17 para que salga lo mismo que en el plan?"
+enunciado_facil = "El Palanca ha copiado la ficha con prisas. Salen `Hucha: false` y `Fuerte: true`. Después, el programa se para en la línea 20: `attempt to subtract with overflow`. ¿Qué tiene que preguntar la línea 17 para que salga lo mismo que en el plan?"
 codigo = '''
 struct Caja {
     codigo: [u8; 3],
@@ -59,6 +60,17 @@ explicacion = """
 A la hucha le quedaban 0 intentos y la línea 20 le quitaba otro. En un `u32` no cabe el -1, y el programa entra en [[panico|pánico]]. Antes
 de gastar hay que preguntar, y de eso sabe `agotada`. Desde dentro se la llama igual que desde fuera, con una ficha delante del punto: en
 `main` es `hucha`, y aquí, [[self]]. Con `||`, basta con que pase una de las dos cosas para salir sin gastar nada.
+"""
+explicacion_facil = """
+A la hucha le quedaban 0 intentos, y la línea 20 le quitaba otro.
+Un `u32` no puede guardar el -1. El programa entra en [[panico|pánico]]: se para.
+
+Antes de gastar un intento, pregunta si quedan. De eso se ocupa `agotada`.
+También aquí hace falta una ficha delante del punto.
+En `main` es `hucha`. Dentro del método es [[self]].
+
+El signo `||` significa «o».
+Basta con una de las 2 condiciones para salir sin gastar nada.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántos intentos le quedan a la hucha cuando se la prueba por segunda vez? ¿Y qué hace `probar` con ellos?" },

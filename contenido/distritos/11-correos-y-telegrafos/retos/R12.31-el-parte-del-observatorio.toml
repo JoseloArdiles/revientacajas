@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C12.6", "C12.9"]
 estado = "borrador"
 enunciado = "Del observatorio llega la temperatura. Completa el hueco para que lo que no valga salga con su texto delante: `Err(\"-200: number too small to fit in target type\")`:"
+enunciado_facil = "Del observatorio llega la temperatura. Si un texto no vale, tiene que salir delante del motivo: `Err(\"-200: number too small to fit in target type\")`. ¿Qué va en el hueco?"
 codigo = '''
 fn grados(texto: &str) -> Result<i8, String> {
     let leido = texto.parse::<i8>();
@@ -21,6 +22,14 @@ libro = "9.2"
 explicacion = """
 `leido` ya es un telegrama. [[map-err|`map_err`]] cambia el motivo: `e` es el de antes, y lo de detrás de las barras, el nuevo. A un `Ok` no lo toca, y
 `-12` sale igual. El motivo dice «demasiado pequeño»: un `i8` empieza en -128. Lo que no decía es qué texto había fallado, y ahora sí.
+"""
+explicacion_facil = """
+`leido` ya es un `Result`. [[map-err|`map_err`]] le cambia el motivo.
+`e` es el motivo de antes. Detrás de las barras va el nuevo.
+A un `Ok` no lo toca: `-12` sale igual.
+
+El motivo dice que el número es demasiado pequeño. Un `i8` empieza en -128.
+Pero no decía qué texto había fallado. Ahora sí.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Lo que da `parse`, ¿trae ya un motivo, o hay que ponérselo?" },

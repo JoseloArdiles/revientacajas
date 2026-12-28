@@ -18,6 +18,13 @@ explicacion = """
 `find` pide las latas de una en una y se queda con la primera que cumple: 12 no, 48 sí. A 36 y a 60 ya no llega. Lo da en un `Option`, porque podría no haber ninguna, y
 por eso se imprime `Some(48)`. Con `|p| *p > 90` saldría `None`.
 """
+explicacion_facil = """
+`find` pide los pedidos de uno en uno. Se queda con el primero que cumple.
+12 no pasa de 30, y 48 sí. A 36 y a 60 ya no llega.
+
+Puede que no cumpla ninguno. Por eso `find` da un `Option`, y se imprime `Some(48)`.
+Con `|p| *p > 90` saldría `None`.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "`find` busca una sola lata. ¿Qué pasa si no la hay? ¿Qué tipo sirve para eso?" },
     { herramienta = "rayos_x", texto = "Ve de izquierda a derecha, y para en cuanto uno cumpla la pregunta.", lineas = [2, 3] },

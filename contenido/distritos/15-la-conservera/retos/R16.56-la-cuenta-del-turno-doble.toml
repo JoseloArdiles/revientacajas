@@ -26,6 +26,14 @@ explicacion = """
 Con [[move|`move`]], la cuenta va dentro del bolsillo. Y como ahí solo hay un número, la navaja entera es [[copy|`Copy`]]: la línea 8 saca otra igual, con un 1 dentro.
 Desde ese momento cada una cuenta por su lado: `contar` llega a 3, y `otra`, a 2. Con un `String` en el bolsillo no se copiaría: se entregaría.
 """
+explicacion_facil = """
+Con [[move|`move`]], la cuenta va dentro de la closure.
+Ahí solo hay un número. Por eso la closure entera es [[copy|`Copy`]].
+La línea 8 saca otra igual, con un 1 dentro.
+
+Desde ahí, cada una cuenta por su lado: `contar` llega a 3, y `otra`, a 2.
+Con un `String` dentro no se copiaría: se entregaría.
+"""
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Cuántas cuentas hay al final: una o dos? ¿Y cuántas latas se habían contado al llegar a la línea 8?" },
     { herramienta = "rayos_x", texto = "¿Qué lleva `contar` en el bolsillo? Piensa qué hace un `=` con algo así.", lineas = [2, 3, 8] },

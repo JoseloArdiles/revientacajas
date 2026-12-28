@@ -6,6 +6,7 @@ nivel = "N2"
 conceptos = ["C16.4", "C06.2"]
 estado = "borrador"
 enunciado = "Dos personas cuidan la caldera, y esta noche se quedan un rato más. ¿Qué imprime este programa?"
+enunciado_facil = "Hay 2 personas que cuidan la caldera. Esta noche se quedan un rato más. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {
     let mut turnos = vec![6, 8];
@@ -23,6 +24,13 @@ libro = "13.2"
 explicacion = """
 `iter_mut()` da pases de obra, y el estante pasa a `[8, 10]`. `iter()` los da de visita: en la línea 7 se lee cada número para hacer una cuenta, y el resultado va a
 otra variable. Por eso salen 80 y 100, y el estante sigue en `[8, 10]`.
+"""
+explicacion_facil = """
+`iter_mut()` da pases para cambiar los números. La lista pasa a `[8, 10]`.
+
+`iter()` da pases para mirarlos.
+El bucle lee cada número y hace una cuenta. El resultado va a otra variable, `monedas`.
+Por eso salen 80 y 100, y la lista sigue en `[8, 10]`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "De los dos bucles, ¿cuál cambia el estante y cuál solo lo mira?" },

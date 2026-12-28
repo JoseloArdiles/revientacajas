@@ -7,6 +7,7 @@ nivel = "N2"
 conceptos = ["C06.7", "C05.5"]
 estado = "borrador"
 enunciado = "El Escribano no deja compilar. Cambia solo las zonas marcadas para que `main` pueda seguir usando `botin`:"
+enunciado_facil = "El programa no compila. Cambia solo las zonas marcadas para que `main` pueda seguir usando `botin`:"
 codigo = '''
 fn guardar(maletin: @@firma:String@@) {
     println!("Guardado: {maletin}");
@@ -23,6 +24,17 @@ explicacion = """
 `guardar` pide un `String`: al llamarla, `botin` **entrega su llave**, y en la línea 8 ya no puede abrir la taquilla (E0382). Pero
 `guardar` solo mira. Le basta con un pase de visita, y eso se escribe en dos sitios: en la firma, que lo pide, y en la llamada, que
 lo entrega con `&botin`. Un `.clone()` también compila, pero gasta una taquilla nueva.
+"""
+explicacion_facil = """
+`guardar` pide un `String`. Al llamarla, `botin` **entrega su llave**.
+En la línea 8, `botin` ya no puede leer el texto. Es el artículo E0382.
+
+`guardar` solo mira. Le basta un pase de visita, que se escribe en 2 sitios:
+
+- En la firma, que lo pide.
+- En la llamada, que lo entrega con `&botin`.
+
+Con `.clone()` también compila, pero gasta otra taquilla: una copia entera del texto.
 """
 guion = "G06-guardar-sin-perder-el-botin"
 pistas = [
