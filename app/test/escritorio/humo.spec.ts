@@ -187,6 +187,10 @@ async function interceptarOpener(pagina: Page): Promise<string[]> {
 			});
 		}
 	);
+	// Si se empieza a interceptar con una llamada a medias, esa falla, y Tauri hace las demás sin `fetch` hasta que
+	// se recarga la página: se escapaban una de cada cinco o de cada quince veces.
+	await pagina.reload();
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la intercepción no
 	// funcionara, esta llamada llegaría al backend, que la rechaza (no está en la capacidad), y
 	// la prueba pararía aquí sin abrir ningún navegador.
