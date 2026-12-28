@@ -163,6 +163,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.activa .cifra {
+		border: var(--borde-elegido, 0);
 		box-shadow:
 			var(--grabado),
 			inset 0 0 0 2px var(--laton);

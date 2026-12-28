@@ -186,6 +186,24 @@ test('un artículo del Escribano dice cuántas veces se ha visto, con un program
 	await expect(page.getByText('botin = 65;')).toBeVisible();
 });
 
+test('una idea a revisar lleva a su reto de contraste, también sin nada descargado', async ({ page }) => {
+	const guardada = JSON.parse(partida());
+	const idea = { retos: ['R01.2', 'R01.20'], veces: 2, ultimo_dia: guardada.reloj.dia_actual };
+	guardada.malentendidos = { 'cambiar-sin-mut': idea };
+	await entrarCon(page, JSON.stringify(guardada), '/expediente');
+	await expect(page.getByRole('link', { name: /^Ver el reto de contraste\s*: / })).toHaveAttribute('href', '/practica/C01.4');
+
+	await page.getByRole('link', { name: 'Ver las ideas en el Cuaderno' }).click();
+	await page.locator('a[href="/cuaderno/ideas/cambiar-sin-mut"]').click();
+	await page.getByRole('link', { name: 'Ver el reto de contraste' }).click();
+	await expect(titulo(page, 'La mesa de trabajo')).toBeVisible();
+	await expect(page.locator('#titulo-reto')).toBeVisible();
+
+	// Al abrir la página ahí mismo, el motor empieza sin ningún distrito: lo pide él.
+	await page.reload();
+	await expect(page.locator('#titulo-reto')).toBeVisible();
+});
+
 test('el estuche dice dónde se consiguió cada una y, tras el final, da una pista de las secretas', async ({ page }) => {
 	const guardada = JSON.parse(partida());
 	const { historia } = guardada;

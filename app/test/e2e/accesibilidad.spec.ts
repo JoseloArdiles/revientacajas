@@ -195,44 +195,47 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 	expect(violations).toEqual([]);
 });
 
+/** En esa pestaña, pone o quita «Lectura fácil». Se guarda para las dos. */
+async function cambiarLaLecturaFacil(pestana: Page) {
+	await pestana.goto('/ajustes/accesibilidad');
+	const ajuste = pestana.getByRole('switch', { name: 'Lectura fácil' });
+	await expect(ajuste).toHaveAccessibleDescription(/ Hay textos fáciles en (\d+ de )?las 17 paradas\.$/);
+	await ajuste.click();
+	// Ajustes abre la partida, y solo puede estar abierta en una pestaña: se suelta.
+	await pestana.goto('about:blank');
+}
+
+/** El enunciado de `R01.12`, que tiene las dos versiones. */
+const SALDO = { normal: /^\s*Tres líneas nombran saldo/, facil: /^\s*Las líneas 3, 4 y 5 nombran saldo\. Solo una lo cambia:\s*$/ };
+
 test('con la lectura fácil salen los textos fáciles donde los hay, y nunca los dos', async ({ page, context }) => {
 	const dicho = await conVoz(page);
 	const jugador = new Jugador(page, 1);
+	const otra = await context.newPage();
+	/** Los textos fáciles van en su propio archivo: sin el ajuste no se pide ninguno. */
+	const pedidos: string[] = [];
+	page.on('request', (r) => {
+		if (r.url().includes('.facil.') && r.url().endsWith('.json')) pedidos.push(new URL(r.url()).pathname);
+	});
 	const enElPlan = {
 		normal: page.getByText(/un nombre que guarda un valor/),
-		facil: page.getByText(/El casillero es una variable, y la etiqueta es su nombre\./)
+		// Desde la coma: «variable» es un término, y lleva dentro su definición.
+		facil: page.getByText(/, y la etiqueta es su nombre\./)
 	};
 	const enunciado = page.locator('.enunciado');
 	const porque = page.locator('section.resultado h3', { hasText: /^Por qué$/ }).locator('+ *');
-	const abrirElReto = async () => {
-		await page.goto('/dev/reto/R01.12');
-		await expect(enunciado).toBeVisible();
-	};
-	const cambiarElAjuste = async (pestana: Page) => {
-		await pestana.goto('/ajustes/accesibilidad');
-		const lecturaFacil = pestana.getByRole('switch', { name: 'Lectura fácil' });
-		await expect(lecturaFacil).toHaveAccessibleDescription(/ Hay textos fáciles en 2 de las 17 paradas\.$/);
-		await lecturaFacil.click();
-	};
 
 	await entrarCon(page, partidaEnLaParada(1, 'Rosa', { haceDias: 5 }), '/distrito/1/plan');
 	await expect(enElPlan.normal).toBeVisible();
 	await expect(enElPlan.facil).toHaveCount(0);
-	await abrirElReto();
-	await expect(enunciado).toContainText('Tres líneas nombran');
+	await page.goto('/dev/reto/R01.12');
+	await expect(enunciado).toHaveText(SALDO.normal);
+	expect(pedidos).toEqual([]);
 
-	await cambiarElAjuste(page);
-	await expect(page.locator('html')).toHaveAttribute('data-lectura', 'facil');
-	await page.goto('/distrito/1/plan');
-	await expect(enElPlan.facil).toBeVisible();
-	await expect(enElPlan.normal).toHaveCount(0);
-	// Lo demás de la página se queda, como el programa.
-	await expect(page.getByRole('region', { name: 'Ejemplo, 4 líneas' })).toContainText('Llevo {botin} monedas');
-	await quieta(page);
-	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-
-	await abrirElReto();
-	await expect(enunciado).toHaveText(/^\s*Las líneas 3, 4 y 5 nombran saldo\. Solo una lo cambia:\s*$/);
+	// A mitad del reto y sin recargar: se cambia en otra pestaña.
+	await cambiarLaLecturaFacil(otra);
+	await expect(enunciado).toHaveText(SALDO.facil);
+	expect(pedidos).toEqual([expect.stringContaining('/01-barrio-de-los-casilleros.facil.')]);
 	await page.getByRole('button', { name: 'Leer en voz alta: el enunciado' }).click();
 	expect(await dicho()).toEqual([deCorrido(await enunciado.innerText())]);
 	await jugador.contestar(true);
@@ -242,10 +245,31 @@ test('con la lectura fácil salen los textos fáciles donde los hay, y nunca los
 	await quieta(page);
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-	// Al quitarlo vuelven los de siempre en el momento: aquí, desde otra pestaña y sin recargar esta.
-	await cambiarElAjuste(await context.newPage());
-	await expect(enunciado).toContainText('Tres líneas nombran');
-	await expect(porque).toContainText('se fotocopia');
+	await page.goto('/distrito/1/plan');
+	await expect(enElPlan.facil).toBeVisible();
+	await expect(enElPlan.normal).toHaveCount(0);
+	// Lo demás de la página se queda, como el programa.
+	await expect(page.getByRole('region', { name: 'Ejemplo, 4 líneas' })).toContainText('Llevo {botin} monedas');
+	await quieta(page);
+	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+	await cambiarLaLecturaFacil(otra);
+	await expect(enElPlan.normal).toBeVisible();
+	await expect(enElPlan.facil).toHaveCount(0);
+});
+
+test('si los textos fáciles no llegan se ven los de siempre, y se vuelven a pedir', async ({ page }) => {
+	await cambiarLaLecturaFacil(page);
+	await page.route('**/*.facil.*.json', (ruta) => ruta.abort());
+	const falla = page.waitForEvent('requestfailed', (r) => r.url().includes('.facil.'));
+	await page.goto('/dev/reto/R01.12');
+	await falla;
+	await expect(page.locator('.enunciado')).toHaveText(SALDO.normal);
+	await expect(page.getByRole('alert').filter({ hasText: /\S/ })).toHaveCount(0);
+
+	await page.unroute('**/*.facil.*.json');
+	await page.reload();
+	await expect(page.locator('.enunciado')).toHaveText(SALDO.facil);
 });
 
 test('lo primero con el tabulador es saltar al contenido', async ({ page, browserName }) => {

@@ -105,8 +105,10 @@ export class Jugador {
 		} else if (respuesta.tipo === 'Texto') {
 			await page.locator('.respuesta textarea').fill(respuesta.texto.replace(/\n$/, ''));
 			if (respuesta.panico) await page.locator('.respuesta input[type="checkbox"]').check();
-			if (respuesta.mensaje !== undefined) {
-				await page.locator('.respuesta .mensajes input').nth(respuesta.mensaje).check();
+			// Por su texto: en pantalla van en otro orden que aquí.
+			if (respuesta.mensaje !== undefined && cuerpo.tipo === 'PredecirSalida') {
+				const cual = cuerpo.mensajes[respuesta.mensaje]!;
+				await page.getByRole('group', { name: '¿Con qué mensaje?' }).getByRole('radio', { name: cual, exact: true }).check();
 			}
 		} else if (respuesta.tipo === 'Compila' && cuerpo.tipo === 'Compila') {
 			await this.elegirSalida(cuerpo.salidas[respuesta.salida]!);

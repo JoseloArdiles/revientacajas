@@ -81,6 +81,9 @@ export const loDelRepaso = (hoy: Pick<VistaPartida['hoy'], 'llaves_por_repasar' 
 	)}.`;
 export const PUESTA_AL_DIA = 'Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.';
 export const GOLPE_DEL_DIA = '5 ruedas mezcladas, unos 8 minutos.';
+/** El golpe del día siguiente sale cuando empieza el día de juego, a la hora elegida en Ajustes. */
+export const elDeManana = (hora = 4): string =>
+	`El de mañana estará a partir de ${hora === 1 ? 'la' : 'las'} ${hora}:00.`;
 export const TALLER = 'Para escribir y compilar código de verdad.';
 
 // --- La caja ----------------------------------------------------------------------------------------

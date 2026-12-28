@@ -16,7 +16,7 @@ import {
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
 import { arranqueListo } from '#lib/diario/arranque.ts';
 import { almacen } from '#lib/partidas/almacen.ts';
-import { abrirPartida, nuevaPartida, type PartidaAbierta } from '#lib/partidas/partida.ts';
+import { abrirPartida, nuevaPartida, type Cierre, type PartidaAbierta } from '#lib/partidas/partida.ts';
 import { cuandoHayaUnRato } from '#lib/rato.ts';
 import { ajustes } from './ajustes.svelte.ts';
 
@@ -58,8 +58,10 @@ class Juego {
 	}
 
 	async abrir(id: string): Promise<void> {
-		if (this.abierta?.motor.id === id) return;
-		await this.abrirCon(() => abrirPartida(id));
+		await this.abrirCon(
+			() => abrirPartida(id),
+			() => this.abierta?.motor.id === id
+		);
 	}
 
 	/** Abre la última que se jugó, si no hay ya una abierta. Devuelve `false` si no hay ninguna guardada. */
@@ -68,22 +70,28 @@ class Juego {
 		if (this.abierta) return true;
 		const id = await ultimaPartida();
 		if (id === undefined) return false;
-		await this.abrir(id);
+		await this.abrirCon(
+			() => abrirPartida(id),
+			() => this.abierta !== undefined
+		);
 		arranqueListo(this);
 		return true;
 	}
 
 	async jugar(accion: Accion): Promise<Resultado> {
-		if (!this.abierta) throw new Error('No hay ninguna partida abierta.');
+		const { abierta } = this;
+		if (!abierta) throw new Error('No hay ninguna partida abierta.');
 		const puesta = this.vista?.en_juego;
-		const resultado = await this.abierta.jugar(accion);
+		const resultado = await abierta.jugar(accion);
+		// Si ha faltado descargar algo, mientras tanto se puede haber cambiado de partida: esto no es de la que se ve.
+		if (this.abierta !== abierta) return resultado;
 		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él. Volver a una que está a
 		// medias no es empezarla.
 		const sigue = accion.tipo === 'EmpezarCaja' && puesta?.caja?.id === accion.caja && !puesta.abierta;
 		if (!sigue && (accion.tipo === 'EmpezarCaja' || accion.tipo === 'EmpezarRonda')) this.rangoNuevo = undefined;
 		// Empezar la primera caja de fuera de la estación sin haber contestado cuenta como «Ahora no» (4.11.8).
 		if (accion.tipo === 'EmpezarCaja' && accion.parada !== 0) {
-			const { datosDeUso } = this.abierta;
+			const { datosDeUso } = abierta;
 			if (datosDeUso?.estado.preguntar) datosDeUso.ahoraNo(false);
 		}
 		for (const e of resultado.eventos) if (e.tipo === 'RangoNuevo') this.rangoNuevo = e.rango;
@@ -102,10 +110,13 @@ class Juego {
 		// La taquilla no tiene retos y no pide nada: se pregunta por todas sus cajas.
 		const cajas =
 			this.vista?.cajas.filter((c) => c.parada === parada && (todo || c.clase !== 'CajaBlindada')) ?? [];
-		const rutas = new Set(cajas.flatMap((c) => this.motor.por_cargar(c.id) ?? []));
+		const motor = this.abierta?.motor;
+		if (!motor) return;
+		const rutas = new Set(cajas.flatMap((c) => motor.por_cargar(c.id) ?? []));
 		if (rutas.size === 0) return;
-		for (const ruta of rutas) await cargarDistrito(this.motor, ruta);
-		this.vista = this.motor.vista();
+		for (const ruta of rutas) await cargarDistrito(motor, ruta);
+		// Puede que ya se esté con otra partida.
+		if (this.abierta?.motor === motor) this.vista = motor.vista();
 	}
 
 	/** La escena que toca ahora en una parada. Solo se sabe con su distrito cargado. */
@@ -118,21 +129,32 @@ class Juego {
 		return this.vista?.paradas.find((p) => p.parada === parada)?.escena_escondida ?? undefined;
 	}
 
-	/** Guarda y suelta la partida. */
-	async cerrar(): Promise<void> {
-		const abierta = this.abierta;
+	/** Guarda y suelta la partida. Si no se puede guardar, sigue abierta: soltarla sería perder lo que falta. */
+	async cerrar(como?: Cierre): Promise<void> {
+		const { abierta, conColeccion } = this;
 		this.abierta = undefined;
 		this.vista = undefined;
 		this.conColeccion = false;
-		await abierta?.cerrar();
+		try {
+			await abierta?.cerrar(como);
+		} catch (e) {
+			this.vista = abierta?.motor.vista();
+			this.conColeccion = conColeccion;
+			this.abierta = abierta;
+			throw e;
+		}
 	}
 
-	private async abrirCon(abrir: () => Promise<PartidaAbierta>): Promise<void> {
-		await this.abriendo?.catch(() => {});
+	/** `yaEsta` se mira al llegarle el turno: puede que otra pantalla la haya abierto mientras se esperaba. */
+	private async abrirCon(abrir: () => Promise<PartidaAbierta>, yaEsta = () => false): Promise<void> {
+		const antes = this.abriendo;
 		const trabajo = (async () => {
+			await antes?.catch(() => {});
+			if (yaEsta()) return;
 			await this.cerrar();
-			const [abierta, indice] = await Promise.all([abrir(), leerIndice()]);
-			this.indice = indice;
+			// Antes que la partida: si no se puede descargar, no queda una abierta a medias.
+			this.indice = await leerIndice();
+			const abierta = await abrir();
 			this.guardadaEl = undefined;
 			this.sinGuardar = undefined;
 			abierta.guardado.alCambiar = () => {

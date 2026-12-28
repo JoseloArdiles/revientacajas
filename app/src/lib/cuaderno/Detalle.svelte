@@ -139,7 +139,11 @@
 	</p>
 	{#if hoja.concepto}
 		{#if sePractica}
-			<p><a class="boton boton--secundario" href="/practica/{hoja.concepto}">Practicar esta llave</a></p>
+			<p>
+				<a class="boton boton--secundario" href="/practica/{hoja.concepto}">
+					{hoja.idea.contraste ? 'Ver el reto de contraste' : 'Practicar esta llave'}
+				</a>
+			</p>
 		{/if}
 		<p><a href="/cuaderno/apuntes/{hoja.concepto}">Ver el apunte</a></p>
 	{/if}

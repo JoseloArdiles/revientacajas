@@ -44,7 +44,8 @@
 			etapa = suya;
 			trabajo = nuevo;
 		} catch (e) {
-			error = mensaje(e);
+			// La de una etapa que ya se ha dejado no se cuenta en la siguiente.
+			if (numero === data.numero) error = mensaje(e);
 		}
 	}
 

@@ -46,6 +46,8 @@ export class Trabajo {
 	);
 
 	private fuera = false;
+	/** Lo de aquí es más nuevo que lo del disco. */
+	private falta = false;
 	private paraGuardar: ReturnType<typeof setTimeout> | undefined;
 	private paraComprobar: ReturnType<typeof setTimeout> | undefined;
 
@@ -72,6 +74,7 @@ export class Trabajo {
 		if (this.archivo?.codigo === texto) return;
 		this.archivos = this.archivos.map((a, i) => (i === this.cual ? { ...a, codigo: texto } : a));
 		this.aviso = '';
+		this.falta = true;
 		clearTimeout(this.paraGuardar);
 		this.paraGuardar = setTimeout(() => void this.guardar(), GUARDAR_A_LOS);
 		this.comprobarLuego();
@@ -80,8 +83,10 @@ export class Trabajo {
 	async guardar(): Promise<void> {
 		clearTimeout(this.paraGuardar);
 		this.paraGuardar = undefined;
+		const { archivos } = this;
 		try {
-			await guardarTrabajo(this.id, [...this.archivos]);
+			await guardarTrabajo(this.id, [...archivos]);
+			if (this.archivos === archivos) this.falta = false;
 			this.problema = '';
 		} catch (e) {
 			this.problema = mensaje(e);
@@ -94,6 +99,7 @@ export class Trabajo {
 		this.paraGuardar = undefined;
 		try {
 			await olvidarTrabajo(this.id);
+			this.falta = false;
 			this.poner(this.original);
 			this.aviso = 'Es el código del principio.';
 		} catch (e) {
@@ -126,8 +132,7 @@ export class Trabajo {
 
 	/** Se vuelve al juego: trae lo que se haya cambiado en el otro editor. */
 	async volver(): Promise<void> {
-		// Lo que se acaba de teclear aquí es más nuevo que lo que hay en el disco.
-		if (!this.fuera || this.paraGuardar) return;
+		if (!this.fuera || this.falta) return;
 		try {
 			const guardados = await this.guardados();
 			if (!guardados || iguales(guardados, this.archivos)) return;
@@ -145,7 +150,7 @@ export class Trabajo {
 		diagnosticosDe: (informe: T) => readonly Diagnostico[]
 	): Promise<T | undefined> {
 		clearTimeout(this.paraComprobar);
-		if (this.paraGuardar) await this.guardar();
+		await this.guardarLoQueFalte();
 		const { archivos } = this;
 		const informe = await taller.hacer(() => con([...archivos]));
 		if (informe) limiteVisto(informe);
@@ -154,10 +159,18 @@ export class Trabajo {
 		return informe;
 	}
 
-	/** Al irse de la pantalla: guarda lo que falte. */
+	/**
+	 * Al taparse la ventana. Solo si falta algo: con el código abierto en otro editor, guardar lo de aquí borraría lo que se
+	 * haya cambiado allí.
+	 */
+	async guardarLoQueFalte(): Promise<void> {
+		if (this.falta) await this.guardar();
+	}
+
+	/** Al irse de la pantalla. */
 	soltar(): void {
 		clearTimeout(this.paraComprobar);
-		if (this.paraGuardar) void this.guardar();
+		void this.guardarLoQueFalte();
 	}
 
 	/**

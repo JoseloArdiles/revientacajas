@@ -31,7 +31,12 @@ export interface PartidaAbierta {
 	/** Hace una acción y guarda si hace falta. */
 	jugar(accion: Accion): Promise<Resultado>;
 	/** Guarda lo pendiente y la suelta: otra pestaña ya puede abrirla. */
-	cerrar(): Promise<void>;
+	cerrar(como?: Cierre): Promise<void>;
+}
+
+export interface Cierre {
+	/** Se cierra igual si no se puede guardar. Si no se pide, falla y la partida sigue abierta. */
+	aunqueNoSeGuarde?: boolean;
 }
 
 /**
@@ -40,17 +45,21 @@ export interface PartidaAbierta {
  */
 export async function abrirPartida(id: string): Promise<PartidaAbierta> {
 	const soltar = await reservar(id);
+	let abierta: PartidaAbierta | undefined;
 	try {
 		const guardada = await (await almacen()).cargar(id);
 		if (guardada === null) throw new Error('No encontramos tu partida en este equipo.');
 		const indice = await descargarContenido('indice.json');
 		const { motor, version } = await cargarMotor(indice, guardada);
-		const abierta = await enJuego(motor, await equipo(version, indice), soltar);
+		abierta = await enJuego(motor, await equipo(version, indice), soltar);
 		// En el formato nuevo desde ya: el almacén aparta antes la que había.
 		if (motor.migrada) await abierta.guardado.entera();
 		return abierta;
 	} catch (e) {
-		soltar();
+		// Del todo: si quedara a medio abrir, al ocultarse la pestaña guardaría lo de ahora encima de lo que se juegue
+		// después.
+		await abierta?.cerrar({ aunqueNoSeGuarde: true });
+		await soltar();
 		throw e;
 	}
 }
@@ -68,7 +77,7 @@ export async function nuevaPartida(): Promise<PartidaAbierta> {
 async function enJuego(
 	motor: Motor,
 	equipo: Equipo,
-	soltar: () => void
+	soltar: () => Promise<void>
 ): Promise<PartidaAbierta> {
 	const casa = await almacen();
 	const guardado = new Guardado(motor, (id, partida) => casa.guardar(id, partida));
@@ -88,8 +97,7 @@ async function enJuego(
 	const parar = [
 		guardado.vigilar(),
 		alOcultarse(irse),
-		await antesDeCerrar(() => Promise.all([guardado.ya(), cerrarDiario()])),
-		soltar
+		await antesDeCerrar(() => Promise.all([guardado.ya(), cerrarDiario()]))
 	];
 	return {
 		motor,
@@ -107,10 +115,15 @@ async function enJuego(
 				throw e;
 			}
 		},
-		async cerrar() {
-			await guardado.ya();
+		async cerrar({ aunqueNoSeGuarde = false } = {}) {
+			try {
+				await guardado.ya();
+			} catch (e) {
+				if (!aunqueNoSeGuarde) throw e;
+			}
 			await cerrarDiario();
 			for (const fin of parar) fin();
+			await soltar();
 		}
 	};
 }
@@ -156,22 +169,40 @@ async function limpiar(casa: Almacen, abierta: string, datosDeUso?: DatosDeUso):
 
 /**
  * Reserva una partida para esta pestaña: con dos a la vez, la última en guardar borraría lo que hizo la
- * otra. El navegador la suelta solo si se cierra la pestaña.
+ * otra. El navegador la suelta solo si se cierra la pestaña. Devuelve cómo soltarla, que termina cuando ya está libre.
  */
-async function reservar(id: string): Promise<() => void> {
-	if (!navigator.locks) return () => {};
+async function reservar(id: string): Promise<() => Promise<void>> {
+	if (!navigator.locks) return async () => {};
 	return new Promise((listo, falla) => {
-		const reserva = navigator.locks.request(
+		const reserva: Promise<void> = navigator.locks.request(
 			`revientacajas/${id}`,
 			{ ifAvailable: true },
 			(cerrojo) => {
 				if (!cerrojo) throw new Error('Esta partida ya está abierta en otra pestaña.');
 				// Se tiene mientras esta promesa no termine.
-				return new Promise<void>((soltar) => listo(soltar));
+				return new Promise<void>((soltar) =>
+					listo(() => {
+						soltar();
+						return reserva;
+					})
+				);
 			}
 		);
 		reserva.catch(falla);
 	});
+}
+
+/**
+ * Hace algo con una partida guardada que aquí no está abierta: borrarla, o volver a una copia. Falla si lo está en otra
+ * pestaña, que la guardaría otra vez como la tiene ella.
+ */
+export async function conLaPartida<T>(id: string, trabajo: () => Promise<T>): Promise<T> {
+	const soltar = await reservar(id);
+	try {
+		return await trabajo();
+	} finally {
+		await soltar();
+	}
 }
 
 /** «Crear una partida nueva con él». Devuelve su identificador. */

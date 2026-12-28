@@ -113,6 +113,9 @@
 					<button class="boton boton--principal" onclick={() => void abrir()}>
 						Volver a intentarlo
 					</button>
+					<!-- Con la última estropeada o abierta en otra pestaña, volver a intentarlo no basta: allí se arregla, se importa o se
+					elige otra. -->
+					<a class="boton boton--secundario" href="/partidas">Ver las partidas guardadas</a>
 				{/snippet}
 			</Problema>
 		{:else if !lista}
@@ -147,7 +150,7 @@
 						{/if}
 						{#if hoy?.golpe_del_dia === 'hecho'}
 							<p class="hecho">
-								<Icono nombre="exito" />Golpe del día: hecho. El de mañana estará a partir de las 4:00.
+								<Icono nombre="exito" />Golpe del día: hecho. {textos.elDeManana(vista.ajustes.inicio_dia)}
 							</p>
 						{/if}
 					</section>

@@ -165,7 +165,8 @@ export class ControlDeCerradura {
 
 	async probar(respuesta: Respuesta, seguridad: Seguridad | null): Promise<void> {
 		const reto = this.foto.reto;
-		if (!reto || this.fase !== 'pregunta') return;
+		// Compilar lo escrito tarda: lo que se pulse mientras no puede cambiar lo que ya se está probando.
+		if (!reto || this.fase !== 'pregunta' || this.ocupado) return;
 		this.respuesta = respuesta;
 		const tiempo_ms = Math.round(performance.now() - this.desde);
 		await this.hacer(() =>
@@ -175,7 +176,7 @@ export class ControlDeCerradura {
 
 	async noLoSe(): Promise<void> {
 		const reto = this.foto.reto;
-		if (!reto || this.fase !== 'pregunta') return;
+		if (!reto || this.fase !== 'pregunta' || this.ocupado) return;
 		this.respuesta = null;
 		await this.hacer({ tipo: 'NoLoSe', reto: reto.id });
 	}

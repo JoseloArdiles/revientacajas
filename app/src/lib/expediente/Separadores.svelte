@@ -61,6 +61,7 @@
 		text-underline-offset: 5px;
 	}
 	a[aria-current] {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow: inset 0 3px 0 var(--laton);
 		color: var(--texto);

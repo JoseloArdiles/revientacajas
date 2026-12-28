@@ -19,10 +19,11 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
-	import { elQueToca } from '#lib/texto/facil.ts';
+	import { facilesDe } from '#lib/texto/facil.svelte.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import { cuantos } from '#lib/textos.ts';
 	import { esTexto, lineasDe, vanPlegados } from './archivos.ts';
+	import { lineasDadas, ponContestado } from './contestado.ts';
 	import Dial from './Dial.svelte';
 	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco, paraCopiar } from './huecos.ts';
 	import { textoDe } from './orden.ts';
@@ -41,6 +42,8 @@
 		pistas?: VistaPista[];
 		/** Aún no se enseña con qué contestar: primero, la corazonada. */
 		corazonada?: boolean;
+		/** Ya se ha contestado y falta decir por qué: se ve lo que se eligió, pero no se cambia. */
+		quieta?: boolean;
 		/** La lámina que se puede mirar antes de contestar. */
 		paraPensar?: LaminaParaPensar | null;
 		/** De dónde viene la rueda, si la ronda mezcla de varias paradas: «Del Puerto». */
@@ -61,6 +64,7 @@
 		resuelto,
 		pistas = [],
 		corazonada = false,
+		quieta = false,
 		paraPensar,
 		origen,
 		ayuda,
@@ -68,6 +72,8 @@
 		mecanismo,
 		resultado
 	}: Props = $props();
+
+	ponContestado(() => ({ dada: quieta, enBlanco: resuelto?.respuesta === null }));
 
 	/** Con más líneas que estas, el código ocupa todo el alto y la respuesta pasa a su lado. */
 	const LINEAS_QUE_CABEN = 8;
@@ -78,7 +84,7 @@
 	let huecoActivo = $state<string>();
 	let respuesta = $state<Reto>();
 	let enunciado = $state<HTMLElement>();
-	const queSePide = $derived(elQueToca(reto.enunciado, reto.enunciado_facil));
+	const queSePide = $derived(facilesDe(reto.id)?.enunciado ?? reto.enunciado);
 	let zona = $state<HTMLElement>();
 
 	const losHuecos = $derived(huecosDe(reto.cuerpo));
@@ -128,6 +134,7 @@
 			? {
 					varias: borrador.pideLineas === 'varias',
 					elegidas: lineas,
+					quieta,
 					alElegir: (nuevas: number[]) => (lineas = nuevas)
 				}
 			: undefined
@@ -146,8 +153,9 @@
 	});
 
 	/** Una marca por línea: primero dónde está el problema, después lo que se señaló. */
-	function lasDelResultado({ explicacion }: Resuelto): Marca[] {
+	function lasDelResultado({ explicacion, respuesta: dada }: Resuelto): Marca[] {
 		const { soluciones } = explicacion;
+		const tocadas = lineasDadas(dada);
 		const dictamen = loQuePasa(reto.cuerpo, explicacion);
 		const todas: Marca[] = [];
 		if (dictamen?.tipo === 'NoCompila') {
@@ -165,19 +173,19 @@
 			// Un fallo puede arreglarse en varias líneas. La que falla es una: la que acertó quien juega o, si no, la de «La
 			// respuesta». Las demás salen en «Otros arreglos que valen», y aquí, solo si se señalaron.
 			const bug = reto.cuerpo.tipo === 'EncontrarBug';
-			const acertada = abre(explicacion) ? lineas[0] : undefined;
+			const acertada = abre(explicacion) ? tocadas[0] : undefined;
 			const suyas = bug ? [acertada ?? buenas[0]].filter((l) => l !== undefined) : buenas;
 			for (const linea of suyas) {
 				todas.unshift({ linea, clase: 'buena', texto: bug ? 'la línea que falla' : 'la respuesta' });
 			}
-			for (const linea of lineas.filter((l) => buenas.includes(l) && !suyas.includes(l))) {
+			for (const linea of tocadas.filter((l) => buenas.includes(l) && !suyas.includes(l))) {
 				todas.unshift({ linea, clase: 'buena', texto: 'tu respuesta: aquí también se puede arreglar' });
 			}
-			for (const linea of lineas.filter((l) => !buenas.includes(l))) {
+			for (const linea of tocadas.filter((l) => !buenas.includes(l))) {
 				todas.unshift({ linea, clase: 'mala', texto: 'tu respuesta, que no era' });
 			}
-		} else if (lineas[0] !== undefined && !todas.some((m) => m.linea === lineas[0])) {
-			todas.push({ linea: lineas[0], clase: 'mala', texto: 'la línea que elegiste' });
+		} else if (tocadas[0] !== undefined && !todas.some((m) => m.linea === tocadas[0])) {
+			todas.push({ linea: tocadas[0], clase: 'mala', texto: 'la línea que elegiste' });
 		}
 		return todas.filter((m, i) => todas.findIndex((otra) => otra.linea === m.linea) === i);
 	}
@@ -419,7 +427,7 @@
 							<Dial
 								dial={borrador.dial}
 								resultado={resultadoDelDial}
-								alElegir={resuelto || corazonada ? undefined : (cual) => respuesta?.elegir(cual)}
+								alElegir={resuelto || corazonada || quieta ? undefined : (cual) => respuesta?.elegir(cual)}
 							/>
 						</div>
 					{:else}

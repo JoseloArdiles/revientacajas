@@ -36,4 +36,13 @@
 		background: var(--laton);
 		transition: width var(--dur-media) var(--curva-salida);
 	}
+	/* Con colores forzados no se pintan ni el fondo ni las sombras. */
+	@media (forced-colors: active) {
+		.rail {
+			outline: 1px solid CanvasText;
+		}
+		span {
+			background: Highlight;
+		}
+	}
 </style>

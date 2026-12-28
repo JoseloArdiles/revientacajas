@@ -1,6 +1,6 @@
 // Los textos y las reglas de las rondas que no necesitan pantalla.
 import { expect, test } from '@playwright/test';
-import { cuandoVuelve, deLaParada, origenDeLaRueda } from '../../src/lib/ronda/rondas.ts';
+import { cuandoVuelve, deLaParada, origenDeLaRueda, repasoDeLaRuta } from '../../src/lib/ronda/rondas.ts';
 
 type Cerradura = Parameters<typeof origenDeLaRueda>[1];
 type Indice = NonNullable<Parameters<typeof origenDeLaRueda>[2]>;
@@ -45,4 +45,22 @@ test('cuándo vuelve una llave', () => {
 	expect(cuandoVuelve(9, 10)).toBe('hoy');
 	expect(cuandoVuelve(11, 10)).toBe('mañana');
 	expect(cuandoVuelve(19, 10)).toBe('dentro de 9 días');
+});
+
+test('el día de la semana sale del día de juego, empiece a la hora que empiece', () => {
+	// El 363 es el miércoles 30 de diciembre de 2026 (ver `reloj.ts`).
+	expect(cuandoVuelve(365, 363)).toBe('el viernes');
+	expect(cuandoVuelve(369, 363)).toBe('el martes');
+});
+
+test('qué repaso pide una dirección: lo que no se entiende es el de siempre', () => {
+	const pide = (busqueda: string) => repasoDeLaRuta(new URLSearchParams(busqueda));
+	const deLaParadaNumero = (parada: number) => ({ tipo: 'Repaso', filtro: { tipo: 'Parada', parada } });
+	expect(pide('parada=0')).toEqual(deLaParadaNumero(0));
+	expect(pide('parada=5')).toEqual(deLaParadaNumero(5));
+	expect(pide('llave=C01.2')).toEqual({ tipo: 'Repaso', filtro: { tipo: 'Llave', concepto: 'C01.2' } });
+	expect(pide('puesta=si')).toEqual({ tipo: 'PuestaAlDia' });
+	for (const rara of ['', 'parada=', 'parada=%20', 'parada=x', 'parada=1.5', 'llave=']) {
+		expect(pide(rara), rara).toEqual({ tipo: 'Repaso', filtro: { tipo: 'Todo' } });
+	}
 });

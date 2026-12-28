@@ -43,8 +43,8 @@ export interface Indice {
 	rarezas?: string[];
 	/** Dónde se descarga lo que solo se lee en el Cuaderno. */
 	cuaderno?: string;
-	/** Cuántos textos de «Lectura fácil» hay en cada distrito, por su `id`. Los que no tienen ninguno no están. */
-	textos_faciles?: Record<string, number>;
+	/** Dónde se descargan los textos de «Lectura fácil» de cada distrito, por su `id`. Los que no tienen no están. */
+	textos_faciles?: Record<string, string[]>;
 }
 
 /** Se descarga una vez. */

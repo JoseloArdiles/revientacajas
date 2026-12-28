@@ -73,6 +73,15 @@
 			opacity: 0;
 		}
 	}
+	/* Reducidas: aparece en su sitio (5.7.5). */
+	:global(:root[data-movimiento='reducido']) .panel {
+		animation-name: aparecer;
+	}
+	@keyframes aparecer {
+		from {
+			opacity: 0;
+		}
+	}
 	header {
 		display: flex;
 		align-items: center;

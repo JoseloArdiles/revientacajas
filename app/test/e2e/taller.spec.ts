@@ -11,8 +11,8 @@ import type {
 	PruebaHecha
 } from '../../src/lib/nucleo/generado/taller.d.ts';
 import { ConAvisos, Escritorio } from './escritorio.ts';
-import { partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta, sinConsejos } from './recorrido.ts';
+import { Jugador, partidaEnLaParada } from './jugador.ts';
+import { entrarCon, quieta, seExplica, sinConsejos } from './recorrido.ts';
 
 const RUSTC = { ruta: 'C:/rustc.exe', rustup: 'C:/', version: 'rustc 1.100.0 (4b1a6d5e2 2026-11-05)' };
 
@@ -212,6 +212,47 @@ test('lo que se cambia en otro editor vuelve al volver', async ({ page }) => {
 	await expect(page.getByText('Aquí está lo que has cambiado en tu editor.')).toBeVisible();
 });
 
+test('desde el repaso de una parada se va al taller y se vuelve al mismo repaso', async ({ page }) => {
+	await Escritorio.en(page, { etapas_del_taller: () => [] }, partidaEnLaParada(3, 'Rosa', { haceDias: 40 }));
+	await sinConsejos(page);
+	await page.goto('/repaso?parada=1');
+	const jugador = new Jugador(page, 1);
+	const alTaller = page.getByRole('button', { name: 'Probarlo en el taller' });
+	const donde = page.getByText(/Rueda \d+ de \d+\./).first();
+	for (let i = 0; i < 8; i++) {
+		await jugador.contestar(true);
+		await seExplica(page);
+		if (await alTaller.isVisible()) break;
+		await jugador.boton('Siguiente rueda').click();
+	}
+	const total = /de (\d+)\./.exec(await donde.innerText())?.[1];
+	await alTaller.click();
+	await page.getByRole('link', { name: 'Volver a la caja' }).click();
+	await expect(page).toHaveURL(/\/repaso\?parada=1$/);
+	await expect(donde).toContainText(`de ${total}.`);
+});
+
+test('taparse la ventana no pisa lo que se ha guardado en el otro editor', async ({ page }) => {
+	const app = await Escritorio.en(page, { etapas_del_taller: () => [] });
+	await page.goto('/taller');
+	await page.getByRole('button', { name: 'Abrir en mi editor' }).click();
+	await expect(page.getByText('Abierto en Visual Studio Code.')).toBeVisible();
+	const fuera = 'fn main() {}\n// Desde fuera.\n';
+	app.trabajos.set('libre', [{ ruta: 'src/main.rs', codigo: fuera }]);
+	// Se minimiza (o se cierra) sin haber vuelto antes a ella.
+	const visibilidad = (como: string) =>
+		page.evaluate((v) => {
+			Object.defineProperty(document, 'visibilityState', { value: v, configurable: true });
+			document.dispatchEvent(new Event('visibilitychange'));
+		}, como);
+	await visibilidad('hidden');
+	await page.waitForTimeout(300);
+	expect(app.trabajos.get('libre')?.[0]?.codigo).toBe(fuera);
+	await visibilidad('visible');
+	await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+	await expect(page.getByRole('textbox', { name: 'Tu código' })).toContainText('Desde fuera.');
+});
+
 test('una etapa se ejecuta, pasa sus pruebas y cuenta para el expediente', async ({ page }) => {
 	const etapa = 'etapa11_pruebas';
 	const apunte = { tipo: 'Etapa', etapa };
@@ -251,6 +292,27 @@ test('una etapa se ejecuta, pasa sus pruebas y cuenta para el expediente', async
 	expect(app.de('probar_etapa')).toEqual([{ etapa, codigo: 'fn main() {}\n' }]);
 	await page.goto('/taller/etapa/15');
 	await expect(page.getByRole('heading', { name: 'Esta página no existe en Herrumbre' })).toBeVisible();
+});
+
+test('el fallo de una etapa que ya se ha dejado no sale en la siguiente', async ({ page }) => {
+	const una = (numero: number) => ({ id: `etapa${numero}`, numero, titulo: `La ${numero}`, con_azar: false, con_pruebas: false });
+	let fallar = () => {};
+	await Escritorio.en(page, {
+		etapas_del_taller: () => [una(1), una(2)],
+		copia_de_etapa: ({ etapa }: { etapa: string }) =>
+			etapa === 'etapa1' ? 'fn main() {}\n' : new Promise((_, no) => (fallar = () => no('No se puede leer.')))
+	});
+	await page.goto('/taller/etapa/1');
+	await page.getByRole('link', { name: 'Etapa 2' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Etapa 2' })).toBeVisible();
+	await expect(page.getByText('Abriendo la etapa…')).toBeVisible();
+	await page.waitForTimeout(300);
+	await page.goBack();
+	await expect(page.getByRole('textbox', { name: 'Tu código' })).toBeVisible();
+	fallar();
+	await page.waitForTimeout(300);
+	await expect(page.getByRole('textbox', { name: 'Tu código' })).toBeVisible();
+	await expect(page.getByText('No se ha podido abrir esta etapa')).toHaveCount(0);
 });
 
 test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ page, browserName }) => {
@@ -310,7 +372,7 @@ test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ pag
 	const conEscenas = await sinEscenas(page);
 	// Con el taller listo, seguir lleva a escribirla. Antes sale lo que toque de la historia.
 	await page.goto('/distrito/3');
-	await page.getByRole('link', { name: 'Seguir en Calle de los Oficios' }).click();
+	await page.getByRole('link', { name: 'Empezar la caja del distrito' }).click();
 	await page.waitForURL('**/caja/J03/taller');
 	await expect(page.getByRole('heading', { name: 'Las herramientas del cerrajero' })).toBeVisible();
 	await expect(page.getByText('son 2 en total')).toBeVisible();
@@ -350,6 +412,6 @@ test('si falta preparar el taller, la caja se monta por piezas', async ({ page }
 	await sinConsejos(page);
 	await sinEscenas(page);
 	await page.goto('/distrito/3');
-	await page.getByRole('link', { name: 'Seguir en Calle de los Oficios' }).click();
+	await page.getByRole('link', { name: 'Empezar la caja del distrito' }).click();
 	await page.waitForURL('**/caja/J03/rueda/*');
 });

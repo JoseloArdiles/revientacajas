@@ -35,8 +35,9 @@
 		lista = false;
 		error = '';
 		const puesta = juego.vista?.en_juego;
+		// Una caja que no existe (una dirección mal copiada) lleva a la parada sin decir que se abre después.
 		if (!caja || caja.acceso === 'Bloqueada') {
-			await goto(`${rutaDeParada(data.parada)}?aviso=bloqueada`, { replace: true });
+			await goto(`${rutaDeParada(data.parada)}${caja ? '?aviso=bloqueada' : ''}`, { replace: true });
 			return;
 		}
 		// Ya se abrió: entrar otra vez la empezaría de nuevo, y eso se pide con el botón de su resumen (`repetir.ts`).

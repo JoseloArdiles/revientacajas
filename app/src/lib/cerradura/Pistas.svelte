@@ -61,7 +61,8 @@
 
 <svelte:window
 	onkeydown={(e) => {
-		if (e.key !== 'Escape' || e.defaultPrevented) return;
+		// Con un diálogo delante, Escape lo cierra a él.
+		if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
 		e.preventDefault();
 		alCerrar();
 	}}

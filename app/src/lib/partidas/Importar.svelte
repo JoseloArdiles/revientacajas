@@ -19,6 +19,8 @@
 	let abierto = $state(false);
 	let problema = $state('');
 	let ocupado = $state(false);
+	/** La que ya está guardada, si después no se ha podido abrir: al repetirlo no se guarda otra vez. */
+	let guardada: string | undefined;
 
 	const actual = $derived(juego.vista?.perfil.alias);
 
@@ -45,6 +47,7 @@
 			const elegida = await (await almacen()).importar();
 			if (!elegida) return;
 			importada = elegida;
+			guardada = undefined;
 			como = 'nueva';
 			abierto = true;
 		});
@@ -53,14 +56,18 @@
 		hacer(async () => {
 			const antes = juego.abierta?.motor.id;
 			if (!importada) return;
-			let nueva: string;
-			if (como === 'sustituir' && antes) {
+			if (!guardada && como === 'sustituir' && antes) {
 				await juego.cerrar();
-				nueva = await sustituir(antes, importada);
-			} else {
-				nueva = await crearImportada(importada);
+				try {
+					guardada = await sustituir(antes, importada);
+				} catch (e) {
+					// Sigue siendo la de ahora: así se puede repetir.
+					await juego.abrir(antes);
+					throw e;
+				}
 			}
-			await juego.abrir(nueva);
+			guardada ??= await crearImportada(importada);
+			await juego.abrir(guardada);
 			abierto = false;
 			alImportar();
 		});

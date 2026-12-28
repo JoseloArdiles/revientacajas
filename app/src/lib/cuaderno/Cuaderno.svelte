@@ -262,6 +262,7 @@
 		background: var(--esmalte-alto);
 	}
 	ul a[aria-current] {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow:
 			var(--relieve-1),

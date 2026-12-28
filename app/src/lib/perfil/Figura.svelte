@@ -88,6 +88,7 @@
 		color: var(--texto-tenue);
 	}
 	.silueta:has(input:checked) {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow: inset 0 0 0 2px var(--laton);
 	}

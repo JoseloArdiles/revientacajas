@@ -1,5 +1,5 @@
-// Hasta dónde llegan los textos de «Lectura fácil» (plan 3.12.10). Los cuenta `cargo xtask contenido` y van en el índice:
-// aquí no se descarga ningún distrito.
+// Hasta dónde llegan los textos de «Lectura fácil» (plan 3.12.10). El índice dice qué paradas los tienen: aquí no se
+// descarga ninguno.
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
 
 let indice = $state.raw<Indice>();
@@ -15,5 +15,7 @@ export function hastaDondeLlegan(): string {
 		return '';
 	}
 	const cuantas = Object.keys(indice.textos_faciles ?? {}).length;
-	return cuantas > 0 ? ` Hay textos fáciles en ${cuantas} de las ${indice.distritos.length} paradas.` : '';
+	const todas = indice.distritos.length;
+	if (cuantas === 0) return '';
+	return ` Hay textos fáciles en ${cuantas === todas ? '' : `${cuantas} de `}las ${todas} paradas.`;
 }

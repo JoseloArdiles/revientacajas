@@ -36,6 +36,27 @@ export function escribirDocumento(documento: Documento): boolean {
 	}
 }
 
+/** Dónde recuerda cada pestaña su partida. También lo lee `static/tema-inicial.js`. */
+const DE_LA_PESTANA = 'rc.partida';
+
+/** La partida de esta pestaña, también al recargarla. En una recién abierta no hay ninguna. */
+export function laDeEstaPestana(): string | null {
+	try {
+		return sessionStorage.getItem(DE_LA_PESTANA);
+	} catch {
+		return null;
+	}
+}
+
+export function recordarEnEstaPestana(partida: string | null): void {
+	try {
+		if (partida) sessionStorage.setItem(DE_LA_PESTANA, partida);
+		else sessionStorage.removeItem(DE_LA_PESTANA);
+	} catch {
+		// Sin almacenamiento, al recargar se abre la última de cualquier pestaña.
+	}
+}
+
 /** Una sección de los ajustes de una partida, tal como está guardada. */
 export function seccion(partida: string, nombre: string): Record<string, unknown> {
 	return leerDocumento().partidas?.[partida]?.[nombre] ?? {};

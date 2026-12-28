@@ -10,8 +10,9 @@
  * Por qué es un archivo aparte y no un <script> en línea: así la política de seguridad de
  * contenidos (CSP) no tiene que permitir scripts en línea.
  *
- * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa, o el bloque
- * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
+ * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa (la de esta
+ * pestaña, si ya ha abierto una), o el bloque «equipo» si no hay ninguna (3.12.13); resuelve
+ * «Como el sistema» y «Según la hora», y pone en
  * <html> los atributos que usan tokens.css y base.css: data-tema, data-esmalte, data-movimiento,
  * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado,
  * data-enlaces, data-lectura, data-paralaje y data-pilotos, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
@@ -33,7 +34,8 @@
 		try {
 			var todo = JSON.parse(localStorage.getItem(CLAVE) || 'null');
 			if (!todo || typeof todo !== 'object') return {};
-			var partida = todo.activa && todo.partidas ? todo.partidas[todo.activa] : null;
+			var activa = sessionStorage.getItem('rc.partida') || todo.activa;
+			var partida = activa && todo.partidas ? todo.partidas[activa] : null;
 			return (partida && typeof partida === 'object' ? partida : todo.equipo) || {};
 		} catch (e) {
 			// JSON roto o localStorage bloqueado (modo privado estricto): valores por defecto.

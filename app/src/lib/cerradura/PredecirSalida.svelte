@@ -97,7 +97,7 @@
 			<legend>¿Con qué mensaje?</legend>
 			{#each cuerpo.mensajes as texto, cual (cual)}
 				{@const bien = resuelto && cual === bueno}
-				{@const mal = resuelto && cual === mensaje && !bien}
+				{@const mal = resuelto?.respuesta && cual === mensaje && !bien}
 				<label class={['casilla', { bien, mal }]}>
 					<input type="radio" name="{id}-mensaje" value={cual} bind:group={mensaje} disabled={!!resuelto} />
 					<code lang="en" translate="no">{texto}</code>

@@ -7,7 +7,7 @@
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
-	import type { Asunto } from '#lib/nucleo/motor.ts';
+	import { Rechazo, type Asunto } from '#lib/nucleo/motor.ts';
 	import ResumenDeRonda, { type Hecha } from './ResumenDeRonda.svelte';
 	import * as rondas from './rondas.ts';
 
@@ -42,7 +42,10 @@
 			await juego.jugar({ tipo: 'EmpezarRonda', asunto });
 			lista = true;
 		} catch (e) {
-			console.error(e);
+			// Una prueba o un examen ya terminado hoy no se repite, pero al recargar se puede volver a ver.
+			const deAcceso = asunto.tipo === 'PruebaDeAcceso' || asunto.tipo === 'ExamenDeAcceso';
+			if (deAcceso && suya && enJuego?.abierta) return resumir();
+			if (!(e instanceof Rechazo)) console.error(e);
 			error = e instanceof Error ? e.message : String(e);
 		}
 	}

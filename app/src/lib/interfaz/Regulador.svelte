@@ -178,4 +178,22 @@
 			transparent 2px calc((100% - 2px) / var(--pasos))
 		);
 	}
+	/* Con colores forzados no se pintan los degradados ni las sombras: el raíl con su cerco y el mando liso. */
+	@media (forced-colors: active) {
+		input::-webkit-slider-runnable-track {
+			outline: 1px solid CanvasText;
+		}
+		input::-moz-range-track {
+			outline: 1px solid CanvasText;
+		}
+		input::-moz-range-progress {
+			background: Highlight;
+		}
+		input::-webkit-slider-thumb {
+			background: Highlight;
+		}
+		input::-moz-range-thumb {
+			background: Highlight;
+		}
+	}
 </style>

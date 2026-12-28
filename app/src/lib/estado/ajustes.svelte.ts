@@ -29,7 +29,9 @@ import {
 import {
 	CLAVE,
 	escribirDocumento,
+	laDeEstaPestana,
 	leerDocumento,
+	recordarEnEstaPestana,
 	type Bloque,
 	type Documento
 } from './documento.ts';
@@ -61,8 +63,8 @@ function rcTema(): RcTema | undefined {
  * El bloque que manda: el de la partida activa o, si no hay, el del equipo. Es la misma regla que
  * `leer()` de `tema-inicial.js`; si cambia allí, tiene que cambiar aquí.
  */
-function bloqueActivo(documento: Documento): Bloque {
-	const partida = documento.activa ? documento.partidas?.[documento.activa] : undefined;
+function bloqueDe(activa: string | null, documento: Documento): Bloque {
+	const partida = activa ? documento.partidas?.[activa] : undefined;
 	return partida ?? documento.equipo ?? {};
 }
 
@@ -80,9 +82,12 @@ class Ajustes {
 	/** `true` si el navegador no deja guardar (modo privado estricto): se avisa en Ajustes. */
 	sinGuardar = $state(false);
 
+	/** Con dos pestañas, cada una puede tener su partida: lo que cambie en una no es de la otra. */
+	private deLaPestana = laDeEstaPestana();
+
 	/** La partida abierta, o la última que se abrió: con la que se entra al volver. */
 	get activa(): string | null {
-		return leerDocumento().activa ?? null;
+		return this.deLaPestana ?? leerDocumento().activa ?? null;
 	}
 
 	/**
@@ -90,6 +95,8 @@ class Ajustes {
 	 * empieza con los del equipo: es lo que se estaba viendo.
 	 */
 	activar(id: string | null) {
+		this.deLaPestana = id;
+		recordarEnEstaPestana(id);
 		const documento = leerDocumento();
 		documento.version = 1;
 		documento.activa = id;
@@ -104,7 +111,7 @@ class Ajustes {
 
 	/** Lee lo guardado y lo pone en las variables. No toca el documento. */
 	cargar() {
-		const bloque = bloqueActivo(leerDocumento());
+		const bloque = bloqueDe(this.activa, leerDocumento());
 		this.valores = desdeBloque(bloque);
 		this.sonido = sonidoDesdeBloque(bloque);
 		this.resuelto = this.leerResuelto();
@@ -131,9 +138,10 @@ class Ajustes {
 	private guardar(cambio: (bloque: Bloque) => Bloque) {
 		const documento = leerDocumento();
 		documento.version = 1;
-		const partida = documento.activa ? documento.partidas?.[documento.activa] : undefined;
-		if (documento.activa && documento.partidas && partida) {
-			documento.partidas[documento.activa] = cambio(partida);
+		const { activa } = this;
+		const partida = activa ? documento.partidas?.[activa] : undefined;
+		if (activa && documento.partidas && partida) {
+			documento.partidas[activa] = cambio(partida);
 		} else {
 			documento.equipo = cambio(documento.equipo ?? {});
 		}

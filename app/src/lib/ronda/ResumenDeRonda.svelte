@@ -98,7 +98,7 @@
 					<SelloNuevo numero={hecha.sello} segunda={expediente.sellos.length > 40} />
 				{/if}
 				<p>Golpes del día: {textos.numero(expediente.golpes_del_dia)}.</p>
-				<p class="tenue">El de mañana estará a partir de las 4:00.</p>
+				<p class="tenue">{textos.elDeManana(vista?.ajustes.inicio_dia)}</p>
 			{:else if asunto.tipo === 'Repaso' || asunto.tipo === 'PuestaAlDia'}
 				<p>Noches trabajadas: {textos.numero(expediente.noches_trabajadas)}.</p>
 			{:else if deAcceso}

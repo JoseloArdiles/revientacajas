@@ -35,6 +35,7 @@ import type {
 	Evento,
 	Explicacion,
 	Ficha,
+	Respuesta,
 	Veredicto,
 	VistaCaja,
 	VistaCuerpo,
@@ -438,6 +439,10 @@ test.describe('las rutas', () => {
 		const aMedias = caja('revisor', 'AMedias');
 		expect(dondeSeguir(vista(cantina, aMedias))?.ruta).toBe(rutaDeRueda(aMedias));
 		expect(dondeSeguir(vista(taquilla))?.ruta).toBe('/plano');
+		// La blindada es opcional: va detrás de las demás, aunque esté antes en la lista.
+		const blindada = { ...caja('camara', 'Disponible'), clase: 'CajaBlindada' } as VistaCaja;
+		expect(dondeSeguir(vista(taquilla, blindada, cantina))?.ruta).toBe(rutaDeRueda(cantina));
+		expect(dondeSeguir(vista(taquilla, blindada))?.ruta).toBe(rutaDeRueda(blindada));
 	});
 });
 
@@ -508,6 +513,17 @@ test.describe('lo que se cuenta al probar', () => {
 		expect(cuenta('Alarma', eventos, aprendiz).frases).toContain(
 			'En Aprendiz no cuesta nada: es solo un aviso.'
 		);
+	});
+
+	test('casi: si el motivo es el bueno, lo que falla es la línea', () => {
+		const respuesta = { tipo: 'NoCompila', motivo: 0, linea: 3 } as unknown as Respuesta;
+		const partes = (...bien: boolean[]) =>
+			({ veredicto: 'Casi', partes: bien.map((b) => ({ estado: b ? 'Bien' : 'Mal' })) }) as unknown as Explicacion;
+		const dice = (...bien: boolean[]) =>
+			cuenta('Casi', [], { respuesta, explicacion: partes(...bien) }).frases[0];
+		expect(dice(true, false)).toBe('Has visto que no compila, pero el motivo es otro.');
+		expect(dice(true, false, true)).toBe('Has visto que no compila, pero el motivo es otro.');
+		expect(dice(true, true, false)).toBe('Has visto que no compila y por qué, pero la línea es otra.');
 	});
 
 	test('«No lo sé todavía» y una respuesta sin prever no riñen', () => {

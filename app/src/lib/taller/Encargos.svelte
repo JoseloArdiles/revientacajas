@@ -357,6 +357,7 @@
 		background: var(--esmalte);
 	}
 	.encargos [aria-current] {
+		border: var(--borde-elegido, 0);
 		box-shadow:
 			inset 5px 0 0 var(--laton),
 			var(--relieve-1);

@@ -5,6 +5,7 @@
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import { almacen, type EnLista } from './almacen.ts';
 	import { exportarPartida } from './exportar.ts';
+	import { conLaPartida } from './partida.ts';
 	import { loQueTiene } from './textos.ts';
 
 	interface Props {
@@ -33,10 +34,13 @@
 			if (juego.abierta?.motor.id === partida.id) {
 				// Apagado, lo que esperaba para salir ya no sale al cerrarla.
 				await juego.abierta.datosDeUso?.apagar();
-				await juego.cerrar();
+				// Tiene que poderse borrar también cuando no queda sitio: es una manera de hacerlo.
+				await juego.cerrar({ aunqueNoSeGuarde: true });
 			}
-			await tambien?.borrar();
-			await (await almacen()).borrar(partida.id);
+			await conLaPartida(partida.id, async () => {
+				await tambien?.borrar();
+				await (await almacen()).borrar(partida.id);
+			});
 			abierto = false;
 			await alBorrar();
 		} catch (e) {

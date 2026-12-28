@@ -18,7 +18,7 @@
 	import Bloque from '#lib/plan/Bloque.svelte';
 	import { fueraDelJuego } from '#lib/resumen/fuera.ts';
 	import { rutaDelPlan, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
-	import { bloquesQueTocan } from '#lib/texto/facil.ts';
+	import { bloquesQueTocan } from '#lib/texto/facil.svelte.ts';
 	import Decorado from './Decorado.svelte';
 
 	let { data }: { data: { parada: Parada } } = $props();
@@ -30,10 +30,8 @@
 	let acertadas = $state.raw<ReadonlySet<string>>(new Set());
 
 	const parada = $derived(juego.vista?.paradas.find((p) => p.parada === data.parada));
-	const plan = $derived.by(() => {
-		const distrito = juego.indice?.distritos.find((d) => d.parada === data.parada);
-		return distrito && juego.motor.plan_del_jefe(distrito.id);
-	});
+	const distrito = $derived(juego.indice?.distritos.find((d) => d.parada === data.parada));
+	const plan = $derived(distrito && juego.motor.plan_del_jefe(distrito.id));
 	const total = $derived(plan ? plan.pantallas.length + plan.sin_chuleta.length : 0);
 	/** La página va en la dirección: al recargar se sigue donde se estaba. */
 	const cual = $derived(
@@ -41,6 +39,7 @@
 	);
 	const enElDiario = planEnElDiario(() => ({ parada: data.parada, plan, pagina: cual }));
 	const pantalla = $derived(plan?.pantallas[cual - 1]);
+	const bloques = $derived(distrito && pantalla ? bloquesQueTocan(pantalla.bloques, distrito.id, cual - 1) : []);
 	const sinChuleta = $derived(plan?.sin_chuleta[cual - 1 - plan.pantallas.length]);
 	const ultima = $derived(cual === total);
 	/** Las preguntas y las láminas ponen dos cosas a la vez, una al lado de otra. */
@@ -146,7 +145,7 @@
 			<div class={['pagina', { ancha }]}>
 				<h2 bind:this={titulo} tabindex="-1">{pantalla?.titulo ?? 'Sin chuleta'}</h2>
 				{#if pantalla}
-					{#each bloquesQueTocan(pantalla.bloques) as { bloque, puesto } (puesto)}
+					{#each bloques as { bloque, clave } (clave)}
 						<Bloque {bloque} alContestar={enElDiario.contestada} />
 					{/each}
 				{:else if sinChuleta}

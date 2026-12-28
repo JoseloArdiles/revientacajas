@@ -9,6 +9,7 @@ import iniciar, {
 	version_partida
 } from './generado/nucleo.js';
 import type { Accion, Resultado } from './generado/nucleo.js';
+import { SvelteSet } from 'svelte/reactivity';
 import { conRed, unaVez } from '#lib/descargas.ts';
 import { minutosAhora } from './reloj.ts';
 import urlWasm from './generado/nucleo_bg.wasm?url';
@@ -113,6 +114,21 @@ export async function cargarMotor(
 }
 
 /**
+ * El núcleo ha contestado que no: «Solo se practica con llaves talladas.». Se enseña a quien juega y no es un fallo del
+ * programa, así que no va a la consola. Un pánico del núcleo o una descarga que no llega son errores de los de siempre.
+ */
+export class Rechazo extends Error {}
+
+function despachar(motor: Motor, accion: Accion, minuto: number): Resultado {
+	try {
+		return motor.despachar(accion, minuto);
+	} catch (e) {
+		if (e instanceof WebAssembly.RuntimeError || !(e instanceof Error)) throw e;
+		throw new Rechazo(e.message, { cause: e });
+	}
+}
+
+/**
  * Manda una acción al núcleo. Si le faltan distritos, los descarga antes: el repaso, el golpe del día y,
  * desde la parada 6, las cajas mezclan ruedas de varios.
  */
@@ -123,14 +139,14 @@ export async function jugar(
 ): Promise<Resultado> {
 	for (;;) {
 		const falta = motor.falta_para(accion, minuto);
-		if (!falta) return motor.despachar(accion, minuto);
+		if (!falta) return despachar(motor, accion, minuto);
 		try {
 			await cargarDistrito(motor, falta);
 		} catch (e) {
 			// Una caja se puede empezar sin las ruedas de otras paradas. Si lo que falta es lo suyo, lo dirá el núcleo.
 			if (accion.tipo !== 'EmpezarCaja') throw e;
 			console.warn('Sin las ruedas de otra parada:', e);
-			return motor.despachar(accion, minuto);
+			return despachar(motor, accion, minuto);
 		}
 	}
 }
@@ -141,8 +157,12 @@ export async function jugar(
  */
 export const distritosDescargados = new Map<string, string>();
 
+/** Los que se han pedido, por su ruta: con «Lectura fácil», sus textos se piden a la vez (ver `texto/facil.svelte.ts`). */
+export const distritosPedidos = new SvelteSet<string>();
+
 /** Descarga un distrito y se lo da al motor: el que diga `motor.por_cargar(caja)`. */
 export async function cargarDistrito(motor: Motor, ruta: string): Promise<void> {
+	distritosPedidos.add(ruta);
 	const texto = await descargarContenido(ruta);
 	motor.cargar_distrito(texto);
 	distritosDescargados.set(ruta, texto);

@@ -165,6 +165,7 @@
 	});
 
 	function noLoSe() {
+		if (control.ocupado) return;
 		aviso = '';
 		conPistas = false;
 		void control.noLoSe();
@@ -190,6 +191,7 @@
 		const fija = esAtajo(e) ? e.key : undefined;
 		const atajo = atajoDe(e);
 		if (fija === 'Escape' && conCuaderno) conCuaderno = false;
+		else if (fija === 'Escape' && conPistas) void cerrarPistas();
 		else if (fija === 'Escape') enPausa = true;
 		else if (atajo === 'cuaderno' && conCuadernoAbierto) conCuaderno = !conCuaderno;
 		else if (!contestando) return;
@@ -333,6 +335,7 @@
 				{reto}
 				{resuelto}
 				{corazonada}
+				quieta={control.fase === 'porque'}
 				paraPensar={contestando ? foto.turno.lamina : undefined}
 				{origen}
 				pistas={abiertas}
@@ -408,7 +411,12 @@
 								>
 									{control.ocupado ? 'Lo estoy probando…' : 'Probar combinación'}
 								</button>
-								<button class="boton boton--secundario" aria-keyshortcuts={teclaDe('noLoSe')} onclick={noLoSe}>
+								<button
+									class="boton boton--secundario"
+									aria-disabled={control.ocupado}
+									aria-keyshortcuts={teclaDe('noLoSe')}
+									onclick={noLoSe}
+								>
 									No lo sé todavía
 								</button>
 								{#if foto.tuerto}

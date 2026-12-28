@@ -431,6 +431,7 @@
 		box-shadow: inset 0 0 0 2px var(--borde);
 	}
 	label:has(input:checked) {
+		border: var(--borde-elegido, 0);
 		box-shadow: inset 0 0 0 2px var(--laton);
 	}
 	label:has(input:checked) .bola {

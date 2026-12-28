@@ -175,6 +175,7 @@
 		background: var(--esmalte-alto);
 	}
 	nav a[aria-current='page'] {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow:
 			var(--relieve-1),

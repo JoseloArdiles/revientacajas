@@ -85,6 +85,12 @@ test('sin red, después de una sola visita, se empieza el golpe y se juega una r
 		// Las hay siempre, vacías, para lo que se anuncie: ninguna dice nada.
 		await expect(page.getByRole('alert').filter({ hasText: /\S/ })).toHaveCount(0);
 
+		// Los textos de «Lectura fácil» también están guardados, aunque hasta ahora no se hayan pedido.
+		await page.goto('/ajustes/accesibilidad');
+		await page.getByRole('switch', { name: 'Lectura fácil' }).click();
+		await page.goto('/distrito/0/plan');
+		await expect(page.getByText('Es una lista de instrucciones.')).toBeVisible();
+
 		const faltan = await sinGuardar();
 		apuntar('sin guardar', `${faltan.length} archivos (${faltan.join(', ') || 'nada'})`);
 		// Los dibujos y los sonidos no se guardan hasta que se usan, y sin ellos se juega. Sin lo demás, no.

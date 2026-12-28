@@ -306,6 +306,10 @@ async function vigilar(page: Page) {
 			).split(' ')
 		);
 		const dichos = new Set<string>();
+		function seHunde(transform: string) {
+			const { a, b, c, d, e, f, is2D } = new DOMMatrix(transform);
+			return is2D && a === 1 && b === 0 && c === 0 && d === 1 && e === 0 && f >= 0 && f <= 1;
+		}
 		function mirar(una: Animation) {
 			const efecto = una.effect;
 			if (una.playState !== 'running' || !(efecto instanceof KeyframeEffect)) return;
@@ -313,10 +317,16 @@ async function vigilar(page: Page) {
 			if (!(dura > 0)) return;
 			const pieza = efecto.target;
 			const transicion = una instanceof CSSTransition ? una.transitionProperty : undefined;
-			// Lo único que puede moverse: un botón se hunde un píxel al pulsarlo (`base.css`, `.boton`; plan 5.7.2). Es la
-			// respuesta al dedo, no un desplazamiento, y con «Mínimas» tampoco está.
-			if (transicion === 'transform' && dura <= 80 && pieza?.matches('.boton')) return;
 			const marcos = efecto.getKeyframes();
+			// Lo único que puede moverse: un botón o una entrada del menú se hunde un píxel al pulsarlo, en 80 ms (plan
+			// 5.7.2). Es la respuesta al dedo, no un desplazamiento. Se mide lo que baja: un píxel de más ya cuenta.
+			if (
+				transicion === 'transform' &&
+				dura <= 80 &&
+				pieza?.matches('a, button') &&
+				marcos.every((m) => seHunde(String(m.transform)))
+			)
+				return;
 			for (const que of new Set(marcos.flatMap((m) => Object.keys(m)))) {
 				if (!MUEVEN.has(que) && !que.startsWith('--')) continue;
 				const valores = marcos.map((m) => m[que]).filter((v) => v !== undefined);
@@ -447,10 +457,6 @@ test.describe('con el movimiento reducido', () => {
 				expect([...vistos].filter((v) => v.includes('class="panel"'))).not.toEqual([]);
 				return;
 			}
-			// FALLO DEL JUEGO, sin arreglar: a `src/lib/cuaderno/Panel.svelte` le falta su regla para
-			// `data-movimiento='reducido'` (la tienen `Dialogo.svelte` y `Escena.svelte`), y su animación `entrar` lo trae
-			// 2 rem desde la derecha en 200 ms. El plan (5.7.5) solo deja un fundido. Con «Mínimas» sí está bien.
-			test.fail(modo.vale === 'reducido', 'El panel del Cuaderno se desliza con las animaciones reducidas');
 			expect([...vistos]).toEqual([]);
 		});
 	}

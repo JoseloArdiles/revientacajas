@@ -3,11 +3,13 @@
 	// molde. Cada fila se corrige aparte. Con poco sitio (o con el texto muy grande) las filas pasan a bloques.
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { contestado } from './contestado.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
 	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'ElegirTipo'> = $props();
 
 	const id = $props.id();
+	const estado = contestado();
 
 	/** Lo elegido en cada fila. Vacío: todavía nada. */
 	let elegidos = $state<string[]>([]);
@@ -58,6 +60,7 @@
 								class="campo"
 								aria-labelledby="{id}-columna {id}-{i}"
 								bind:value={() => elegidos[i] ?? '', (tipo) => (elegidos[i] = tipo)}
+								disabled={estado().dada}
 								translate="no"
 							>
 								<option value="" disabled>Elige…</option>

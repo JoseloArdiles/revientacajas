@@ -41,7 +41,7 @@
 			.join(' y ')
 	);
 
-	$effect(() => alOcultarse(() => trabajo.guardar()));
+	$effect(() => alOcultarse(() => trabajo.guardarLoQueFalte()));
 	onDestroy(() => trabajo.soltar());
 </script>
 
@@ -142,6 +142,7 @@
 		gap: var(--esp-3);
 	}
 	.archivos [aria-pressed='true'] {
+		border: var(--borde-elegido, 0);
 		box-shadow: inset 0 -3px 0 var(--laton);
 	}
 	.margen {

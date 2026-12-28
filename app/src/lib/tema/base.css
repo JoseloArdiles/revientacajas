@@ -496,8 +496,14 @@ select.campo {
 	cursor: pointer;
 }
 
-/* Con los colores forzados del sistema no hay sombras ni fondos: que se vean los bordes. */
+/*
+ * Con los colores forzados del sistema no hay sombras ni fondos: que se vean los bordes. Lo elegido lleva en cada pieza
+ * `border: var(--borde-elegido, 0)`, y no un contorno: el contorno es del foco, y las dos cosas se ven a la vez.
+ */
 @media (forced-colors: active) {
+	:root {
+		--borde-elegido: 3px solid Highlight;
+	}
 	.boton:not(.boton--texto),
 	.campo,
 	.teclas label:has(input:checked) {

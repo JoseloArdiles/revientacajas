@@ -2,6 +2,7 @@
 // llaves se arman y lo que se cobra lo decide el núcleo; aquí están sus direcciones y sus palabras.
 import type { Indice } from '#lib/nucleo/indice.ts';
 import type { Asunto, FiltroRepaso, Parada, VistaCerradura } from '#lib/nucleo/motor.ts';
+import { fechaDelDia } from '#lib/nucleo/reloj.ts';
 import { rutaDeParada } from '#lib/rutas.ts';
 
 /** Cómo se llama en la placa. */
@@ -73,7 +74,8 @@ function enLaRuta(filtro: FiltroRepaso): string {
 /** Lo contrario: qué repaso pide una dirección. Lo que no se entienda es el repaso de siempre. */
 export function repasoDeLaRuta(busqueda: Pick<URLSearchParams, 'get'>): Asunto {
 	const llave = busqueda.get('llave');
-	const parada = Number(busqueda.get('parada') ?? NaN);
+	// Vacía (`?parada=`) no es la 0, aunque para `Number` lo sea.
+	const parada = Number(busqueda.get('parada')?.trim() || NaN);
 	if (busqueda.get('puesta') === 'si') return { tipo: 'PuestaAlDia' };
 	if (llave) return { tipo: 'Repaso', filtro: { tipo: 'Llave', concepto: llave } };
 	if (Number.isInteger(parada)) return { tipo: 'Repaso', filtro: { tipo: 'Parada', parada } };
@@ -118,16 +120,12 @@ export function origenDeLaRueda(
 const DIAS = new Intl.DateTimeFormat('es-ES', { weekday: 'long' });
 
 /** Cuándo vuelve una llave: «hoy», «mañana», «el jueves», «dentro de 9 días». `hoy` es el día de juego. */
-export function cuandoVuelve(dia: number, hoy: number, ahora = new Date()): string {
+export function cuandoVuelve(dia: number, hoy: number): string {
 	const faltan = dia - hoy;
 	if (faltan <= 0) return 'hoy';
 	if (faltan === 1) return 'mañana';
 	if (faltan >= 7) return `dentro de ${faltan} días`;
-	// El día de juego empieza a las 4:00: antes de esa hora todavía es el de ayer.
-	const fecha = new Date(ahora);
-	fecha.setHours(fecha.getHours() - 4);
-	fecha.setDate(fecha.getDate() + faltan);
-	return `el ${DIAS.format(fecha)}`;
+	return `el ${DIAS.format(fechaDelDia(dia))}`;
 }
 
 export const paradaEnTexto = (parada: Parada): string =>

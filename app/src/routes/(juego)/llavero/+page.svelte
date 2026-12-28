@@ -365,6 +365,7 @@
 		background: var(--esmalte-alto);
 	}
 	details button[aria-pressed='true'] {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow:
 			var(--relieve-1),

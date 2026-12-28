@@ -434,11 +434,7 @@ test.describe('una partida dañada', () => {
 			await page.goto(ruta);
 			await expect(page.getByRole('heading', { name: /^No se ha podido abrir (el juego|tu partida)$/ })).toBeVisible();
 
-			// FALLO DEL JUEGO, sin arreglar: el plan (4.11.6, P28-4) pide aquí «Importar progreso» y «Empezar de cero», y solo
-			// hay «Volver a intentarlo», que vuelve a fallar. La portada (`src/routes/+page.svelte`, el `{:else if error}`) no
-			// pinta su menú con un error, y es el que lleva a `/partidas`; las demás pantallas (`src/routes/(juego)/+layout.svelte`)
-			// solo mandan a la portada. A `/partidas`, donde sí se arregla, no se llega sin escribir la dirección.
-			test.fail(true, 'Con la última partida dañada, la portada no deja salir');
+			// «Volver a intentarlo» vuelve a fallar: donde se arregla, se importa otra o se empieza de cero es en `/partidas`.
 			const salida = page
 				.getByRole('button', { name: 'Importar progreso' })
 				.or(page.locator('main a[href="/partidas"]'));

@@ -118,8 +118,9 @@
 		medido = undefined;
 		diagnosticos = [];
 		pistas = 0;
+		// Una caja que no existe (una dirección mal copiada) lleva a la parada sin decir que se abre después.
 		if (!caja || caja.acceso === 'Bloqueada') {
-			await goto(`${rutaDeParada(data.parada)}?aviso=bloqueada`, { replace: true });
+			await goto(`${rutaDeParada(data.parada)}${caja ? '?aviso=bloqueada' : ''}`, { replace: true });
 			return;
 		}
 		// En la web, y en las cajas que solo se montan, se va a la cerradura de siempre.

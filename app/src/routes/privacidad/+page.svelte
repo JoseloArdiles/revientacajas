@@ -6,7 +6,10 @@
 	// BORRADOR: falta la dirección de contacto (`enlaces.ts`) y la revisión de DO07. Sin las dos cosas no se compila con
 	// `PUBLIC_DATOS_USO`.
 	import { CONSENTIMIENTO } from '#lib/datos-uso/consentimiento.ts';
+	import { PRIVACIDAD_FACIL } from '#lib/datos-uso/privacidad-facil.ts';
 	import { CONTACTO_PRIVACIDAD, REPOSITORIO } from '#lib/enlaces.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 
 	const FECHA = '27 de diciembre de 2026';
@@ -83,16 +86,44 @@
 		{/if}
 	</section>
 
+	{#if ajustes.valores.lecturaFacil}
+		{@render facil()}
+		<details>
+			<summary>Ver el texto completo, con las tablas</summary>
+			<div class="completo">{@render completo()}</div>
+		</details>
+	{:else}
+		{@render completo()}
+	{/if}
+</main>
+
+{#snippet contacto()}
+	{#if CONTACTO_PRIVACIDAD}
+		Para cualquier cosa de esta página, escribe a
+		<a href="mailto:{CONTACTO_PRIVACIDAD}">{CONTACTO_PRIVACIDAD}</a>.
+	{:else}
+		La dirección de contacto se publicará aquí antes de encender los datos de uso.
+	{/if}
+{/snippet}
+
+{#snippet facil()}
+	{#each PRIVACIDAD_FACIL as { id, titulo, texto } (id)}
+		<!-- Sin nombre: con el texto completo abierto habría dos regiones que se llaman igual. -->
+		<section>
+			<h2>{titulo}</h2>
+			{#each texto as parrafo (parrafo)}<p>{parrafo}</p>{/each}
+			{#if id === 'quien'}<p>{@render contacto()}</p>{/if}
+			<EnVozAlta texto={texto.join(' ')} que={titulo} />
+		</section>
+	{/each}
+{/snippet}
+
+{#snippet completo()}
 	<section aria-labelledby="t-quien">
 		<h2 id="t-quien">Quién es responsable</h2>
 		<p>
 			JoseloArdiles, que hace Revientacajas desde Perú.
-			{#if CONTACTO_PRIVACIDAD}
-				Para cualquier cosa de esta página, escribe a
-				<a href="mailto:{CONTACTO_PRIVACIDAD}">{CONTACTO_PRIVACIDAD}</a>.
-			{:else}
-				La dirección de contacto se publicará aquí antes de encender los datos de uso.
-			{/if}
+			{@render contacto()}
 		</p>
 	</section>
 
@@ -213,7 +244,7 @@
 			antes, y mientras no contestes no saldrá nada.
 		</p>
 	</section>
-</main>
+{/snippet}
 
 <style>
 	header {
@@ -229,6 +260,17 @@
 		align-items: center;
 		min-height: var(--zona-pulsable);
 		font-weight: 600;
+	}
+	summary {
+		min-height: var(--zona-pulsable);
+		align-content: center;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.completo {
+		display: grid;
+		gap: var(--esp-6);
+		padding-top: var(--esp-4);
 	}
 	main {
 		display: grid;

@@ -52,7 +52,7 @@ export function relato(pasado: LoQueHaPasado): Relato {
 	const frases: (string | null | undefined)[] = [];
 
 	if (veredicto === 'NoLoSe') frases.push('Mejor decirlo que adivinar. Vamos a mirarlo juntos');
-	if (veredicto === 'Casi') frases.push(porQueCasi(respuesta));
+	if (veredicto === 'Casi') frases.push(porQueCasi(respuesta, explicacion));
 	if (veredicto === 'Desconocida') {
 		frases.push('Mira las que sí valen', 'Esto no cuenta como un fallo');
 	}
@@ -88,10 +88,14 @@ export function relato(pasado: LoQueHaPasado): Relato {
 	};
 }
 
-/** En «¿Compila?» hay dos números: se ha acertado el primero y no el segundo. */
-function porQueCasi(respuesta: Respuesta | null): string {
+/** En «¿Compila?» hay dos números: se ha acertado el primero y no el segundo. Si se pide la línea, hay un tercero. */
+function porQueCasi(respuesta: Respuesta | null, { partes }: Explicacion): string {
 	if (respuesta?.tipo === 'Compila') return 'Has visto que compila, pero no imprime eso';
-	if (respuesta?.tipo === 'NoCompila') return 'Has visto que no compila, pero el motivo es otro';
+	if (respuesta?.tipo === 'NoCompila') {
+		return partes[1]?.estado.startsWith('Bien')
+			? 'Has visto que no compila y por qué, pero la línea es otra'
+			: 'Has visto que no compila, pero el motivo es otro';
+	}
 	if (respuesta?.tipo === 'Bug') return 'De la línea y el arreglo, uno está bien y el otro no';
 	return 'Una parte está bien, pero falta la otra';
 }

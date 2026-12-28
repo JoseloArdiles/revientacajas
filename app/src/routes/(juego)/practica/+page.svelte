@@ -233,6 +233,7 @@
 		background: color-mix(in srgb, var(--esmalte-alto) 60%, transparent);
 	}
 	label:has(input:checked) {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow: inset 0 0 0 2px var(--laton);
 	}

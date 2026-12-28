@@ -4,6 +4,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { avisos } from '#lib/interfaz/avisos.svelte.ts';
 	import { almacen, type Copia } from './almacen.ts';
+	import { conLaPartida } from './partida.ts';
 	import { cuando, loQueTiene } from './textos.ts';
 
 	let { id, alRestaurar }: { id: string; alRestaurar?: () => unknown } = $props();
@@ -34,7 +35,7 @@
 			// Se cierra antes: si no, al guardar la de ahora se perdería lo restaurado.
 			if (abierta) await juego.cerrar();
 			try {
-				await (await almacen()).restaurar(id, copia.numero);
+				await conLaPartida(id, async () => (await almacen()).restaurar(id, copia.numero));
 			} finally {
 				if (abierta) await juego.abrir(id);
 			}

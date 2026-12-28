@@ -16,7 +16,7 @@
 	import Escribano from '#lib/personajes/Escribano.svelte';
 	import { esEscritorio } from '#lib/plataforma.ts';
 	import { llevar } from '#lib/taller/llevar.ts';
-	import { elQueToca } from '#lib/texto/facil.ts';
+	import { facilesDe } from '#lib/texto/facil.svelte.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 	import { porArticulo } from './articulos.ts';
@@ -65,7 +65,7 @@
 	const bien = $derived(relato.tono === 'bien');
 	const dictamen = $derived(loQuePasa(reto.cuerpo, explicacion));
 	const comparada = $derived(explicacion.diferencias.length > 0);
-	const elPorque = $derived(elQueToca(explicacion.explicacion, explicacion.explicacion_facil));
+	const elPorque = $derived(facilesDe(reto.id)?.explicacion ?? explicacion.explicacion);
 	/** Se ha escrito la salida: se compara línea a línea en vez de repetirla. */
 	const solucion = $derived(explicacion.soluciones[0]);
 	const programa = $derived(programaDe(reto, respuesta, solucion?.respuesta));
@@ -136,7 +136,7 @@
 	/** «Probarlo en el taller»: allí espera en la práctica libre, y se vuelve a esta caja. */
 	function alTaller() {
 		if (!programa) return;
-		llevar({ codigo: programa, titulo: reto.titulo, volver: page.url.pathname });
+		llevar({ codigo: programa, titulo: reto.titulo, volver: page.url.pathname + page.url.search });
 		void goto('/taller');
 	}
 

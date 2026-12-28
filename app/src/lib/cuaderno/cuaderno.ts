@@ -22,7 +22,7 @@ export const SECCIONES = {
 	sellos: 'Sellos'
 } as const;
 export type Seccion = keyof typeof SECCIONES;
-export const esSeccion = (texto: string): texto is Seccion => texto in SECCIONES;
+export const esSeccion = (texto: string): texto is Seccion => Object.hasOwn(SECCIONES, texto);
 
 /** Lo que se usa del archivo de un distrito. */
 export interface DistritoLeido {

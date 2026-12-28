@@ -356,6 +356,7 @@
 	}
 	/* La elegida está entreabierta: se ve el fondo del casillero por la derecha. */
 	.casillero:has(input:checked) .puerta {
+		border: var(--borde-elegido, 0);
 		box-shadow:
 			var(--relieve-1),
 			inset 0 0 0 2px var(--laton);

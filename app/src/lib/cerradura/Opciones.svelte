@@ -5,6 +5,7 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Salida } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { contestado } from './contestado.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 	import { atajoDe } from './teclas.ts';
 
@@ -38,6 +39,11 @@
 		atajos = true
 	}: Props = $props();
 
+	const estado = contestado();
+	const suyas = $derived(estado().enBlanco ? [] : elegidas);
+	/** Ya no se cambian. */
+	const quietas = $derived(!!buenas || estado().dada);
+
 	const nombre = $props.id();
 	let grupo: HTMLElement;
 
@@ -55,7 +61,7 @@
 
 	function tecla(e: KeyboardEvent) {
 		const cual = Number(/^opcion(\d)$/.exec(atajoDe(e) ?? '')?.[1]) - 1;
-		if (!atajos || buenas || !(cual >= 0 && cual < total)) return;
+		if (!atajos || quietas || !(cual >= 0 && cual < total)) return;
 		e.preventDefault();
 		elegir(cual);
 		grupo.querySelectorAll('input')[cual]?.focus();
@@ -67,12 +73,12 @@
 <div bind:this={grupo} class="opciones" role={varias ? 'group' : 'radiogroup'} aria-label={etiqueta}>
 	{#each grupos as { titulo, opciones }, g (g)}
 		{@const primero = desde[g] ?? 0}
-		{@const seVe = (i: number) => !buenas || buenas.includes(i) || elegidas.includes(i)}
+		{@const seVe = (i: number) => !buenas || buenas.includes(i) || suyas.includes(i)}
 		{#if opciones.some((_, i) => seVe(primero + i))}
 			{#if titulo}<h3 id="{nombre}-{g}">{titulo}</h3>{/if}
 			{#each opciones as opcion, k (k)}
 				{@const i = primero + k}
-				{@const elegida = elegidas.includes(i)}
+				{@const elegida = suyas.includes(i)}
 				{@const buena = buenas?.includes(i)}
 				{#if seVe(i)}
 					<label class={{ elegida, buena, mala: buenas && elegida && !buena }}>
@@ -80,7 +86,7 @@
 							type={varias ? 'checkbox' : 'radio'}
 							name={nombre}
 							checked={elegida}
-							disabled={!!buenas}
+							disabled={quietas}
 							aria-describedby={titulo ? `${nombre}-${g}` : undefined}
 							onchange={() => elegir(i)}
 						/>
@@ -155,6 +161,7 @@
 		background: color-mix(in srgb, var(--esmalte-alto) 70%, transparent);
 	}
 	.elegida {
+		border: var(--borde-elegido, 0);
 		background: var(--esmalte-alto);
 		box-shadow: inset 0 0 0 2px var(--laton);
 	}

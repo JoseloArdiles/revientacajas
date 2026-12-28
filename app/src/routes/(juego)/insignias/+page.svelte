@@ -301,6 +301,7 @@
 		background: rgb(255 255 255 / 0.06);
 	}
 	.estuche button[aria-pressed='true'] {
+		border: var(--borde-elegido, 0);
 		background: rgb(255 255 255 / 0.09);
 		box-shadow: inset 0 0 0 2px var(--pan-de-oro);
 	}

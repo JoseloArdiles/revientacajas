@@ -279,6 +279,8 @@
 	}
 	a:hover .letrero,
 	.elegida .letrero {
+		/* Con contorno el letrero no cambia de tamaño, y no pisa al vecino. El foco va en el enlace. */
+		outline: var(--borde-elegido, none);
 		box-shadow: 0 0 0 3px var(--laton), 0 2px 4px var(--sombra-caida);
 	}
 	/* La obra recién pagada: un cerco de luz de sodio que se apaga solo. */

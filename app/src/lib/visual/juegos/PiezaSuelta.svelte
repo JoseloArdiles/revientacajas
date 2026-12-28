@@ -108,6 +108,7 @@
 			var(--ficha);
 	}
 	.cogida {
+		border: var(--borde-elegido, 0);
 		box-shadow:
 			inset 0 0 0 3px var(--laton),
 			var(--ficha);

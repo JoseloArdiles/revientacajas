@@ -10,6 +10,7 @@
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import { leerIndice } from '#lib/nucleo/indice.ts';
 	import { cargarDistrito, cargarMotor, descargarContenido, type Motor } from '#lib/nucleo/motor.ts';
+	import { seguirLosTextosFaciles } from '#lib/texto/facil.svelte.ts';
 
 	let motor = $state.raw<Motor>();
 	let retos = $state.raw<string[]>([]);
@@ -39,6 +40,8 @@
 		enteros = true;
 		retos = (await leer(distritos)).suyos;
 	}
+
+	seguirLosTextosFaciles();
 
 	onMount(async () => {
 		try {

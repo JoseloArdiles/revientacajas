@@ -12,7 +12,8 @@ import { conPartida } from './en-el-taller.ts';
 import { resolver } from './soluciones.ts';
 
 const distritos = new URL('../../static/contenido/distritos/', import.meta.url);
-const encargos = porEtapa(readdirSync(distritos).map((n) => readFileSync(new URL(n, distritos), 'utf8')));
+const archivos = readdirSync(distritos).filter((n) => !n.includes('.facil.'));
+const encargos = porEtapa(archivos.map((n) => readFileSync(new URL(n, distritos), 'utf8')));
 
 test('cada encargo se puede hacer, y con la etapa sin tocar no pasa ninguno', async ({ app }, info) => {
 	test.skip(info.repeatEachIndex > 0, 'Es larga: con una vez basta');

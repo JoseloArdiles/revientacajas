@@ -11,6 +11,7 @@
 	import { vigilarDescanso } from '#lib/interfaz/descanso.ts';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
+	import { seguirLosTextosFaciles } from '#lib/texto/facil.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -18,6 +19,7 @@
 
 	onMount(abrir);
 	onMount(vigilarDescanso);
+	seguirLosTextosFaciles();
 
 	// Hay una insignia por abrir cajas de noche y de día, y el núcleo no sabe qué se ve en la pantalla.
 	const tema = $derived(juego.abierta && ajustes.resuelto?.tema);
@@ -49,6 +51,7 @@
 			<p>{error}</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={abrir}>Volver a intentarlo</button>
+				<a class="boton boton--secundario" href="/partidas">Ver las partidas guardadas</a>
 				<a class="boton boton--secundario" href="/">Volver a la portada</a>
 			{/snippet}
 		</Problema>

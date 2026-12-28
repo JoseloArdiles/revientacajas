@@ -114,6 +114,7 @@
 	}
 
 	function noLoSe() {
+		if (control.ocupado) return;
 		aviso = '';
 		void control.noLoSe();
 	}

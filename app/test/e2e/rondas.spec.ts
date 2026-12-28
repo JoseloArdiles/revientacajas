@@ -69,6 +69,28 @@ test('el repaso: enseña las llaves, sin alarmas ni manivela, y dice cuándo vue
 	await expect(page.getByText(/^Noches trabajadas: \d+\.$/)).toBeVisible();
 });
 
+test('una prueba de acceso se sigue si se deja a medias; terminada, se vuelve a ver y hoy no se repite', async ({ page }) => {
+	test.setTimeout(90_000);
+	await entrarCon(page, partida(), '/distrito/2/prueba');
+	const jugador = new Jugador(page, 0, 1, 2);
+	await expect(titulo(page, 'Prueba de acceso')).toBeVisible();
+	await jugador.contestar(false);
+	await seExplica(page);
+	await descansar(page);
+
+	await page.reload();
+	await expect(page.getByText(/^\s*Rueda 2 de 8\./)).toBeVisible();
+	// Una respuesta que el juego no conoce no es un fallo: la rueda vuelve al final (K41), pero ya no cuenta a la primera.
+	await jugarHasta(jugador, 'Ver el resumen', 7);
+	const veredicto = page.getByText('Esta vez no. Sigues donde estabas');
+	await expect(veredicto).toBeVisible();
+	await descansar(page);
+
+	await page.reload();
+	await expect(veredicto).toBeVisible();
+	await expect(page.getByText('Ahora no se puede empezar')).toHaveCount(0);
+});
+
 test('la mesa de trabajo: ruedas de una llave hasta que se deja', async ({ page }) => {
 	await entrarCon(page, partida(), '/practica/C01.1');
 	const jugador = new Jugador(page, 0, 1);
@@ -165,8 +187,12 @@ test('de una llave se vuelve a su lámina, con su manivela y su tabla', async ({
 test('lo que aún no se puede empezar dice por qué', async ({ page }) => {
 	await entrarCon(page, partidaEnLaParada(1, 'Rosa'), '/golpe-del-dia');
 	await expect(page.getByText('El golpe del día se abre al terminar el Barrio')).toBeVisible();
+	// Se cuenta en la pantalla: no es un error del programa, y la consola se queda limpia.
+	const enLaConsola: string[] = [];
+	page.on('console', (m) => m.type() === 'error' && enLaConsola.push(m.text()));
 	await page.goto('/practica/C09.1');
 	await expect(page.getByText('Solo se practica con llaves talladas.')).toBeVisible();
+	expect(enLaConsola).toEqual([]);
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
 	await expect(page.getByRole('link', { name: /golpe del día/ })).toHaveCount(0);

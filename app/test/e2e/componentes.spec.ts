@@ -16,6 +16,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { angulos } from '../../src/lib/cerradura/dial.ts';
 import { type GuionResuelto, initSync, MotorLaminas } from '../../src/lib/nucleo/generado/laminas.js';
+import { Escritorio } from './escritorio.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
 import { abrirCaja, entrarCon, quieta, repetirCaja, seExplica } from './recorrido.ts';
 
@@ -30,7 +31,7 @@ const contenido = new URL('../../static/contenido/distritos/', import.meta.url);
 /** Los textos de los distritos, como los descarga el juego. */
 const distritos = () =>
 	readdirSync(contenido)
-		.filter((archivo) => archivo.endsWith('.json'))
+		.filter((archivo) => archivo.endsWith('.json') && !archivo.includes('.facil.'))
 		.map((archivo) => readFileSync(new URL(archivo, contenido), 'utf8'));
 
 interface RetoDelContenido {
@@ -550,6 +551,8 @@ test.describe('el escenario de la lámina', () => {
 			const { pasos } = guion(id);
 			await page.goto(`/dev/lamina?guion=${id}&movimiento=ninguno`);
 			const escenario = page.locator('svg.escenario');
+			// El banco descarga antes los distritos de todo el juego: con el equipo ocupado pasa de 5 s.
+			await expect(escenario).toBeVisible({ timeout: 20_000 });
 			const comprobar = async (cual: number) => {
 				const { numero, linea, disposicion, narracion, despues_del_error } = pasos[cual]!;
 				await expect(escenario).toHaveAttribute('data-paso', String(numero));
@@ -803,49 +806,163 @@ async function soltar(page: Page) {
 }
 
 test.describe('con colores forzados', { tag: '@forzados' }, () => {
-	// Los `test.fail` son fallos del juego que siguen ahí: cuando se arregle uno, su prueba avisará de que ya sobra. Van justo
-	// antes de lo que falla, para que no tapen otra cosa.
-	const SOLO_FONDO = 'solo cambia de fondo y de sombra, y con colores forzados no se pinta ninguna de las dos cosas';
+	interface SeElige {
+		/** La dirección, o cómo se llega. */
+		llegar: string | ((page: Page) => Promise<unknown>);
+		pieza: (page: Page) => Locator;
+		/** La que se elige antes, si al elegir la primera cambia el sitio de las demás. */
+		otra?: (page: Page) => Locator;
+		/** Lo que se pulsa, si no es la pieza entera. */
+		mando?: string;
+	}
+	const conPartida = (parada: number, ruta: string) => (page: Page) => entrarCon(page, partidaEnLaParada(parada, 'Rosa'), ruta);
+	const deLaLista = (page: Page) => page.getByRole('region', { name: 'Encargos', exact: true }).getByRole('listitem').getByRole('button');
 
-	/** Lo que se puede elegir: dónde está, qué se pulsa y, si no se ve, por qué. */
-	const SE_ELIGE: Record<string, { ruta: string; pieza: (page: Page) => Locator; falla?: string }> = {
+	const SE_ELIGE: Record<string, SeElige> = {
 		'qué opción de la cerradura está elegida': {
-			ruta: '/dev/reto/R00.8',
-			pieza: (page) => page.locator('.opciones label').first(),
-			falla: `Opciones.svelte: .elegida ${SOLO_FONDO}`
+			llegar: '/dev/reto/R00.8',
+			pieza: (page) => page.locator('.opciones label').first()
 		},
 		'qué casillas de la cerradura están marcadas': {
-			ruta: '/dev/reto/R02.19',
-			pieza: (page) => page.locator('.opciones label').first(),
-			falla: `Opciones.svelte: .elegida ${SOLO_FONDO}`
+			llegar: '/dev/reto/R02.19',
+			pieza: (page) => page.locator('.opciones label').first()
 		},
 		'qué línea del código se ha tocado': {
-			ruta: '/dev/reto/R00.12',
-			pieza: (page) => page.locator('.codigo li').nth(1),
-			falla: `CodigoLeible.svelte: li.elegida ${SOLO_FONDO}`
+			llegar: '/dev/reto/R00.12',
+			pieza: (page) => page.locator('.codigo li').nth(1)
 		},
 		'qué tecla está elegida': {
-			ruta: '/dev/galeria',
+			llegar: '/dev/galeria',
 			pieza: (page) => page.locator('.teclas label', { hasText: 'Lo dudo' })
 		},
 		'si un interruptor está puesto': {
-			ruta: '/dev/galeria',
+			llegar: '/dev/galeria',
 			pieza: (page) => page.getByRole('switch', { name: 'Modo calma' })
+		},
+		'qué rueda de la taquilla se gira': {
+			llegar: async (page) => {
+				await entrarCon(page, partidaEnLaParada(1, 'Rosa'), '/clasico');
+				await page.getByRole('button', { name: 'Ir a la caja 1: hucha' }).click();
+			},
+			pieza: (page) => page.getByRole('spinbutton', { name: 'Rueda 2 de 3' }),
+			otra: (page) => page.getByRole('spinbutton', { name: 'Rueda 1 de 3' })
+		},
+		'qué llave del llavero está elegida': {
+			llegar: conPartida(2, '/llavero'),
+			pieza: (page) => page.locator('details[open] li button').nth(1),
+			otra: (page) => page.locator('details[open] li button').first()
+		},
+		'qué llave se va a practicar': {
+			llegar: conPartida(2, '/practica'),
+			pieza: (page) => page.locator('details[open] label').nth(1),
+			otra: (page) => page.locator('details[open] label').first()
+		},
+		'qué letrero de la ciudad tiene su ficha al lado': {
+			llegar: conPartida(3, '/plano?vista=ciudad'),
+			pieza: (page) => page.locator('.ciudad .letrero').nth(1),
+			otra: (page) => page.locator('.ciudad .letrero').first()
+		},
+		'en qué paso está la lámina como tabla': {
+			llegar: async (page) => {
+				await page.goto('/dev/lamina?guion=G05-mover-string&movimiento=ninguno');
+				await expect(page.locator('svg.escenario')).toBeVisible({ timeout: 20_000 });
+				await page.getByRole('button', { name: 'Ver como tabla' }).click();
+			},
+			pieza: (page) => page.locator('tbody tr').nth(3),
+			mando: 'button'
+		},
+		'qué pieza de un minijuego se ha cogido': {
+			llegar: '/dev/minijuego?cual=M1-carga-del-furgon',
+			pieza: (page) => page.locator('[data-pieza="0"]')
+		},
+		'qué se contesta en una escena': {
+			llegar: async (page) => {
+				await entrarCon(page, partidaEnLaParada(1, 'Rosa'), '/distrito/1');
+				const respuestas = page.getByRole('group', { name: '¿Qué contestas?' });
+				const siguiente = page.getByRole('dialog').getByRole('button', { name: 'Siguiente' });
+				await expect(async () => {
+					if (!(await respuestas.isVisible())) await siguiente.click({ timeout: 1000 });
+					await expect(respuestas).toBeVisible({ timeout: 200 });
+				}).toPass({ timeout: 15_000 });
+			},
+			pieza: (page) => page.getByRole('group', { name: '¿Qué contestas?' }).locator('label').first()
+		},
+		'qué silueta se lleva': {
+			llegar: '/bienvenida',
+			pieza: (page) => page.locator('.silueta').last(),
+			otra: (page) => page.locator('.silueta').first()
+		},
+		'qué encargo está en la mesa': {
+			llegar: async (page) => {
+				const etapa = { id: 'etapa01_hola', numero: 1, titulo: 'Hola', con_azar: false, con_pruebas: false };
+				const comandos = { etapas_del_taller: () => [etapa], copia_de_etapa: () => 'fn main() {}\n' };
+				await Escritorio.en(page, comandos, partidaEnLaParada(1, 'Rosa'));
+				await page.goto('/taller/etapa/1');
+			},
+			pieza: (page) => deLaLista(page).nth(1),
+			otra: (page) => deLaLista(page).first()
+		},
+		'qué archivo del taller se está viendo': {
+			llegar: async (page) => {
+				const app = await Escritorio.en(page, { etapas_del_taller: () => [], cuantas_propuestas: () => 0 });
+				app.trabajos.set('libre', [
+					{ ruta: 'src/main.rs', codigo: 'mod caja;\nfn main() {}\n' },
+					{ ruta: 'src/caja.rs', codigo: 'pub fn abrir() {}\n' }
+				]);
+				await page.goto('/taller');
+			},
+			pieza: (page) => page.getByRole('group', { name: 'Archivos' }).getByRole('button').nth(1)
 		}
 	};
-	for (const [que, { ruta, pieza, falla }] of Object.entries(SE_ELIGE)) {
+	for (const [que, { llegar, pieza, otra, mando }] of Object.entries(SE_ELIGE)) {
 		test(`se ve ${que}`, async ({ page }) => {
-			await page.goto(ruta);
+			await (typeof llegar === 'string' ? page.goto(llegar) : llegar(page));
 			const suya = pieza(page);
 			await expect(suya).toBeVisible();
+			if (otra) await otra(page).click();
 			await soltar(page);
 			const antes = await foto(suya);
-			await suya.click();
+			await (mando ? suya.locator(mando) : suya).click();
 			await soltar(page);
-			test.fail(!!falla, falla);
 			expect(await cambian(page, antes, await foto(suya))).toBeGreaterThan(SE_NOTA);
 		});
 	}
+
+	test('con el foco encima también se ve si una casilla se marca', async ({ page }) => {
+		await abrirReto(page, 'R02.19');
+		const opcion = page.locator('.opciones label').first();
+		await soltar(page);
+		await page.keyboard.press('Shift');
+		await opcion.getByRole('checkbox').focus();
+		const antes = await foto(opcion);
+		await page.keyboard.press('Space');
+		await expect(opcion.getByRole('checkbox')).toBeChecked();
+		expect(await cambian(page, antes, await foto(opcion))).toBeGreaterThan(SE_NOTA);
+	});
+
+	test('se ve de qué línea habla una nota del mensaje', async ({ page }) => {
+		await abrirReto(page, 'R05.1');
+		await new Jugador(page, 5).contestar(false);
+		await seExplica(page);
+		const nota = page.locator('button[data-nota]').first();
+		await nota.focus();
+		const cual = await page.locator('.codigo li.senalada').first().getAttribute('data-linea');
+		const linea = page.locator(`.codigo li[data-linea="${cual}"]`).first();
+		await soltar(page);
+		const antes = await foto(linea);
+		await nota.focus();
+		await expect(linea).toHaveClass(/senalada/);
+		expect(await cambian(page, antes, await foto(linea))).toBeGreaterThan(SE_NOTA);
+	});
+
+	// Estos además cambian de letra o de forma: una foto no diría si llevan el borde.
+	test('llevan borde el separador, la hoja del Cuaderno y la partida elegida', async ({ page }) => {
+		await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/cuaderno/glosario/mutable');
+		await expect(page.locator('nav a[aria-current="page"]', { hasText: 'Glosario' })).toHaveCSS('border-top-width', '3px');
+		await expect(page.locator('ul a[aria-current="true"]')).toHaveCSS('border-top-width', '3px');
+		await page.goto('/partidas');
+		await expect(page.locator('.casillero:has(input:checked) .puerta')).toHaveCSS('border-top-width', '3px');
+	});
 
 	test('se ve qué insignia está elegida', async ({ page }) => {
 		await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/insignias');
@@ -859,7 +976,6 @@ test.describe('con colores forzados', { tag: '@forzados' }, () => {
 		await banda.click();
 		await soltar(page);
 		await expect(banda).toHaveAttribute('aria-pressed', 'true');
-		test.fail(true, `insignias/+page.svelte: button[aria-pressed='true'] ${SOLO_FONDO}`);
 		expect(await cambian(page, antes, await foto(banda))).toBeGreaterThan(SE_NOTA);
 	});
 
@@ -871,7 +987,6 @@ test.describe('con colores forzados', { tag: '@forzados' }, () => {
 		await enlace.click();
 		await expect(enlace).toHaveAttribute('aria-current', 'page');
 		await soltar(page);
-		test.fail(true, `ajustes/[seccion]/+page.svelte: a[aria-current='page'] ${SOLO_FONDO}`);
 		expect(await cambian(page, antes, await foto(enlace))).toBeGreaterThan(SE_NOTA);
 	});
 
@@ -976,7 +1091,6 @@ test.describe('con colores forzados', { tag: '@forzados' }, () => {
 			await soltar(page);
 			fotos.push(await foto(mando, 0));
 		}
-		test.fail(true, 'Regulador.svelte: el raíl y el mando son solo degradados y sombras, y desaparecen los dos');
 		expect(await cambian(page, fotos[0]!, fotos[1]!)).toBeGreaterThan(SE_NOTA);
 	});
 
@@ -984,7 +1098,6 @@ test.describe('con colores forzados', { tag: '@forzados' }, () => {
 		await abrirGaleria(page);
 		const barras = page.locator('main').getByRole('progressbar');
 		const [pocas, bastantes] = [await foto(barras.first(), 0), await foto(barras.nth(1), 0)];
-		test.fail(true, 'Rail.svelte: el raíl y lo lleno son solo fondo y sombra. Queda la cifra, que va escrita al lado');
 		expect(await cambian(page, pocas, bastantes)).toBeGreaterThan(SE_NOTA);
 	});
 

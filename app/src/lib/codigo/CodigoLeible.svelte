@@ -76,7 +76,13 @@
 		/** Aunque no haya ninguna, deja su sitio en el margen: así el código no se mueve al ponerlas. */
 		marcas?: Marca[];
 		/** Las líneas se pueden tocar. */
-		seleccion?: { varias: boolean; elegidas: number[]; alElegir: (lineas: number[]) => void };
+		seleccion?: {
+			varias: boolean;
+			elegidas: number[];
+			/** Se ve lo elegido, pero ya no se cambia. */
+			quieta?: boolean;
+			alElegir: (lineas: number[]) => void;
+		};
 		cintas?: readonly CintaDeTiempo[];
 		/** La línea de la que habla lo que se está leyendo al lado: una nota del mensaje de `rustc`. */
 		senalada?: number;
@@ -352,6 +358,7 @@
 						type={seleccion.varias ? 'checkbox' : 'radio'}
 						name={grupo}
 						checked={elegida}
+						disabled={seleccion.quieta}
 						onchange={() => tocar(linea.numero)}
 						aria-label="Línea {linea.numero}"
 					/>
@@ -539,6 +546,9 @@
 	/* La línea de la que habla una nota del mensaje: un cerco, para que no se confunda con la del paso ni con las marcas. */
 	/* La que lleva el foco es a la que se ha ido desde el mensaje de `rustc`: con el ratón, el navegador no pone cerco. */
 	li:is(.senalada, :focus) {
+		/* Aquí, contorno: va y viene con el ratón, y un borde movería el código. */
+		outline: var(--borde-elegido, none);
+		outline-offset: -3px;
 		background: var(--linea-actual);
 		box-shadow:
 			inset 4px 0 0 var(--laton),
@@ -720,10 +730,14 @@
 		min-height: 2.75rem;
 		padding-block: 0.4rem;
 	}
-	li:has(.tocar:hover) {
+	.tocar:disabled {
+		cursor: default;
+	}
+	li:has(.tocar:enabled:hover) {
 		background: var(--linea-actual);
 	}
 	li.elegida {
+		border: var(--borde-elegido, 0);
 		background: var(--linea-actual);
 		box-shadow: inset 0 0 0 2px var(--laton);
 	}

@@ -39,7 +39,7 @@
 	}
 </script>
 
-{#if bloque.tipo === 'Texto' || bloque.tipo === 'Facil'}
+{#if bloque.tipo === 'Texto'}
 	<div class="prosa"><Texto texto={bloque.texto} largo glosario /></div>
 	<EnVozAlta texto={bloque.texto} que={bloque.texto.slice(0, 40)} />
 {:else if bloque.tipo === 'Dialogo'}

@@ -101,6 +101,7 @@
 	}
 	/* El paso de la manivela, como la línea actual del código. */
 	[aria-current] {
+		border: var(--borde-elegido, 0);
 		background: var(--linea-actual);
 		box-shadow: inset 4px 0 0 var(--laton);
 	}

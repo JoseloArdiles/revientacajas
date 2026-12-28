@@ -26,6 +26,12 @@ test('las barras del juego, con las palabras del plan', () => {
 	expect([1, 2, 3].map(textos.pista)).toEqual(['Estetoscopio', 'Rayos X', 'Chuleta']);
 });
 
+test('el golpe del día siguiente sale a la hora elegida en Ajustes', () => {
+	expect(textos.elDeManana()).toBe('El de mañana estará a partir de las 4:00.');
+	expect(textos.elDeManana(0)).toBe('El de mañana estará a partir de las 0:00.');
+	expect(textos.elDeManana(1)).toBe('El de mañana estará a partir de la 1:00.');
+});
+
 test('en el Archivo, cada sala cuenta sus cajas', () => {
 	type Caja = Parameters<typeof textos.nombreDeCaja>[0];
 	const sala = (nombre: string, ...accesos: Caja['acceso'][]) =>
