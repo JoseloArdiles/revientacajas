@@ -124,152 +124,158 @@
 </Barra>
 
 <main id="contenido">
-	<div class="tuerto">
-		<Bocadillo
-			quien="Tuerto"
-			gesto="contento"
-			texto="Psst. Género fino. Las pistas te las cobro en la caja; aquí, solo caprichos."
-		/>
-	</div>
-
-	<div class="secciones">
-		<Carteles nombre="El género" partes={CARTELES} actual={secciones.rutaDeSeccion(seccion)} />
-	</div>
-
-	<div class="puesto">
-		<Toldo />
-		<div class="pared">
-			{#if elegida}
-				<p class="papel que"><strong>{seccion.nombre}.</strong> {seccion.que}</p>
-				<Percha
-					rotulo={seccion.nombre}
-					que={seccion.categoria}
-					cosas={cosas.map((c) => ({
-						id: c.cosmetico.id,
-						nombre: c.cosmetico.nombre,
-						precio: c.cosmetico.precio,
-						estado: secciones.enLaEtiqueta(c, seccion, { tiene: monedas, puesto: loLleva(c) }),
-						tuya: c.tuyo
-					}))}
-					elegidas={[elegida.cosmetico.id]}
-					alElegir={(id) => {
-						probado[seccion.categoria] = id;
-						tratos.error = '';
-					}}
-				/>
-			{:else}
-				<p class="papel" role="status">Montando el puesto…</p>
-			{/if}
+	{#if vista && !genero.hayMercado(vista)}
+		<!-- Ni la portada ni el plano traen aquí hasta entonces, pero con la dirección se llega. -->
+		<p>El mercado se abre al terminar el prólogo. Hasta entonces, guarda las monedas.</p>
+		<p><a class="boton boton--principal" href="/plano">Ir al plano</a></p>
+	{:else}
+		<div class="tuerto">
+			<Bocadillo
+				quien="Tuerto"
+				gesto="contento"
+				texto="Psst. Género fino. Las pistas te las cobro en la caja; aquí, solo caprichos."
+			/>
 		</div>
-	</div>
 
-	{#if elegida}
-		{@const { cosmetico, insignia, tuyo } = elegida}
-		{@const loLlevo = loLleva(elegida)}
-		{@const falta = genero.loQueFalta(cosmetico.precio ?? 0, monedas)}
-		<section
-			class={['probador', { pegado: ajustes.valores.tamano < 1.5 }]}
-			aria-labelledby="titulo-probador"
-		>
-			<VistaPrevia
-				que={seccion.categoria}
-				cual={cosmetico.id}
-				descripcion={seccion.vistaPrevia(cosmetico.nombre)}
+		<div class="secciones">
+			<Carteles nombre="El género" partes={CARTELES} actual={secciones.rutaDeSeccion(seccion)} />
+		</div>
+
+		<div class="puesto">
+			<Toldo />
+			<div class="pared">
+				{#if elegida}
+					<p class="papel que"><strong>{seccion.nombre}.</strong> {seccion.que}</p>
+					<Percha
+						rotulo={seccion.nombre}
+						que={seccion.categoria}
+						cosas={cosas.map((c) => ({
+							id: c.cosmetico.id,
+							nombre: c.cosmetico.nombre,
+							precio: c.cosmetico.precio,
+							estado: secciones.enLaEtiqueta(c, seccion, { tiene: monedas, puesto: loLleva(c) }),
+							tuya: c.tuyo
+						}))}
+						elegidas={[elegida.cosmetico.id]}
+						alElegir={(id) => {
+							probado[seccion.categoria] = id;
+							tratos.error = '';
+						}}
+					/>
+				{:else}
+					<p class="papel" role="status">Montando el puesto…</p>
+				{/if}
+			</div>
+		</div>
+
+		{#if elegida}
+			{@const { cosmetico, insignia, tuyo } = elegida}
+			{@const loLlevo = loLleva(elegida)}
+			{@const falta = genero.loQueFalta(cosmetico.precio ?? 0, monedas)}
+			<section
+				class={['probador', { pegado: ajustes.valores.tamano < 1.5 }]}
+				aria-labelledby="titulo-probador"
 			>
-				<h2 id="titulo-probador">{cosmetico.nombre}</h2>
-				<div class="trato" bind:this={elTrato}>
-					{#if tuyo}
-						<p class="tuyo">
-							<Icono nombre="exito" tam={20} />
-							{loLlevo
-								? secciones.segun(seccion, 'Es tuyo y está puesto.', 'Es tuya y está puesta.')
-								: secciones.segun(seccion, 'Es tuyo.', 'Es tuya.')}
-						</p>
-						<div class="botones">
-							<button
-								class={['boton', loLlevo ? 'boton--secundario' : 'boton--principal']}
-								aria-disabled={tratos.ocupado}
-								onclick={() => void ponerOQuitar(elegida)}
-							>
-								{loLlevo ? seccion.quitar : seccion.poner}
-							</button>
-							{#if puesto.trastienda?.se_puede_devolver.includes(cosmetico.id)}
+				<VistaPrevia
+					que={seccion.categoria}
+					cual={cosmetico.id}
+					descripcion={seccion.vistaPrevia(cosmetico.nombre)}
+				>
+					<h2 id="titulo-probador">{cosmetico.nombre}</h2>
+					<div class="trato" bind:this={elTrato}>
+						{#if tuyo}
+							<p class="tuyo">
+								<Icono nombre="exito" tam={20} />
+								{loLlevo
+									? secciones.segun(seccion, 'Es tuyo y está puesto.', 'Es tuya y está puesta.')
+									: secciones.segun(seccion, 'Es tuyo.', 'Es tuya.')}
+							</p>
+							<div class="botones">
 								<button
-									class="boton boton--secundario"
+									class={['boton', loLlevo ? 'boton--secundario' : 'boton--principal']}
 									aria-disabled={tratos.ocupado}
-									onclick={() => void devolver(elegida)}
+									onclick={() => void ponerOQuitar(elegida)}
 								>
-									Devolver al Tuerto
+									{loLlevo ? seccion.quitar : seccion.poner}
+								</button>
+								{#if puesto.trastienda?.se_puede_devolver.includes(cosmetico.id)}
+									<button
+										class="boton boton--secundario"
+										aria-disabled={tratos.ocupado}
+										onclick={() => void devolver(elegida)}
+									>
+										Devolver al Tuerto
+									</button>
+								{/if}
+							</div>
+						{:else if secciones.seGana(elegida)}
+							{@const nombre = nombreDeInsignia(insignia)}
+							<p>No se vende. {secciones.comoSeGana(elegida, nombre, trato)}.</p>
+							{#if nombre}
+								<a class="boton boton--texto" href="/insignias?ver={insignia}">
+									<Icono nombre="insignia" tam={20} />Ver la insignia
+								</a>
+							{/if}
+						{:else}
+							<p class="precio"><Icono nombre="moneda" tam={22} />{textos.monedas(cosmetico.precio ?? 0)}</p>
+							{#if falta}
+								<p class="no-se-fia"><span class="solo-lector">El Tuerto: </span>«Aquí no se fía, colega.»</p>
+								<p>{falta}. {genero.comoSeJunta(vista!)}.</p>
+							{:else}
+								<button
+									class="boton boton--principal"
+									aria-disabled={tratos.ocupado}
+									onclick={() => comprar('pieza')}
+								>
+									Comprar {secciones.conArticulo(seccion)}
 								</button>
 							{/if}
-						</div>
-					{:else if secciones.seGana(elegida)}
-						{@const nombre = nombreDeInsignia(insignia)}
-						<p>No se vende. {secciones.comoSeGana(elegida, nombre, trato)}.</p>
-						{#if nombre}
-							<a class="boton boton--texto" href="/insignias?ver={insignia}">
-								<Icono nombre="insignia" tam={20} />Ver la insignia
-							</a>
 						{/if}
-					{:else}
-						<p class="precio"><Icono nombre="moneda" tam={22} />{textos.monedas(cosmetico.precio ?? 0)}</p>
-						{#if falta}
-							<p class="no-se-fia"><span class="solo-lector">El Tuerto: </span>«Aquí no se fía, colega.»</p>
-							<p>{falta}. {genero.comoSeJunta(vista!)}.</p>
-						{:else}
-							<button
-								class="boton boton--principal"
-								aria-disabled={tratos.ocupado}
-								onclick={() => comprar('pieza')}
-							>
-								Comprar {secciones.conArticulo(seccion)}
-							</button>
-						{/if}
+					</div>
+					{#if tratos.error}
+						<p class="problema" role="alert"><Icono nombre="error" tam={20} />{tratos.error}</p>
+					{/if}
+				</VistaPrevia>
+			</section>
+		{/if}
+
+		{#if vista}
+			{@const lleva = vista.silenciadores}
+			{@const falta = genero.loQueFalta(PRECIO_SILENCIADOR, monedas)}
+			<section class="mostrador" aria-labelledby="titulo-silenciador">
+				<div class="bolsillo" aria-hidden="true">
+					{#each { length: MAX_SILENCIADORES }, i (i)}<Silenciador hueco={i >= lleva} />{/each}
+				</div>
+				<div class="silenciador" bind:this={elSilenciador} tabindex="-1">
+					<h2 id="titulo-silenciador">El silenciador</h2>
+					<p>
+						Se pone en la cerradura antes de probar: si esa combinación falla, no se enciende el piloto. Se gasta al
+						probar.
+					</p>
+					<p>
+						<strong>{genero.silenciadores(lleva)}.</strong>
+						{#if lleva >= MAX_SILENCIADORES}No caben más.{/if}
+					</p>
+					{#if vista.ajustes.dificultad === 'aprendiz'}
+						<p>Con la dificultad Aprendiz no hace falta: las alarmas no cuestan nada.</p>
+					{:else if lleva < MAX_SILENCIADORES && falta}
+						<p>Cuesta {textos.monedas(PRECIO_SILENCIADOR)}. {falta}.</p>
+					{:else if lleva < MAX_SILENCIADORES}
+						<button
+							class="boton boton--secundario"
+							aria-disabled={tratos.ocupado}
+							onclick={() => comprar('silenciador')}
+						>
+							Comprar un silenciador por {PRECIO_SILENCIADOR}
+						</button>
 					{/if}
 				</div>
-				{#if tratos.error}
-					<p class="problema" role="alert"><Icono nombre="error" tam={20} />{tratos.error}</p>
-				{/if}
-			</VistaPrevia>
-		</section>
-	{/if}
-
-	{#if vista}
-		{@const lleva = vista.silenciadores}
-		{@const falta = genero.loQueFalta(PRECIO_SILENCIADOR, monedas)}
-		<section class="mostrador" aria-labelledby="titulo-silenciador">
-			<div class="bolsillo" aria-hidden="true">
-				{#each { length: MAX_SILENCIADORES }, i (i)}<Silenciador hueco={i >= lleva} />{/each}
-			</div>
-			<div class="silenciador" bind:this={elSilenciador} tabindex="-1">
-				<h2 id="titulo-silenciador">El silenciador</h2>
-				<p>
-					Se pone en la cerradura antes de probar: si esa combinación falla, no se enciende el piloto. Se gasta al
-					probar.
+				<p class="regla">
+					Aquí no se vende nada que enseñe: ni pistas, ni láminas, ni distritos, ni llaves. Las obras de Herrumbre se
+					pagan <a href="/plano?vista=ciudad">en la vista Ciudad del plano</a>.
 				</p>
-				<p>
-					<strong>{genero.silenciadores(lleva)}.</strong>
-					{#if lleva >= MAX_SILENCIADORES}No caben más.{/if}
-				</p>
-				{#if vista.ajustes.dificultad === 'aprendiz'}
-					<p>Con la dificultad Aprendiz no hace falta: las alarmas no cuestan nada.</p>
-				{:else if lleva < MAX_SILENCIADORES && falta}
-					<p>Cuesta {textos.monedas(PRECIO_SILENCIADOR)}. {falta}.</p>
-				{:else if lleva < MAX_SILENCIADORES}
-					<button
-						class="boton boton--secundario"
-						aria-disabled={tratos.ocupado}
-						onclick={() => comprar('silenciador')}
-					>
-						Comprar un silenciador por {PRECIO_SILENCIADOR}
-					</button>
-				{/if}
-			</div>
-			<p class="regla">
-				Aquí no se vende nada que enseñe: ni pistas, ni láminas, ni distritos, ni llaves. Las obras de Herrumbre se
-				pagan <a href="/plano?vista=ciudad">en la vista Ciudad del plano</a>.
-			</p>
-		</section>
+			</section>
+		{/if}
 	{/if}
 </main>
 

@@ -7,6 +7,7 @@ import { anunciador } from '#lib/director/anunciador.ts';
 import { Director } from '#lib/director/director.ts';
 import { hayQueLeerLaPuerta, momentoDe, puesta, type Paso } from '#lib/director/puesta.ts';
 import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+import { cambiarSeccion, seccion } from '#lib/estado/documento.ts';
 import { juego } from '#lib/estado/juego.svelte.ts';
 import { sonido } from '#lib/estado/sonido.svelte.ts';
 import {
@@ -83,12 +84,13 @@ export class ControlDeCerradura {
 
 	/** Lo que valía la rueda sin pistas: el núcleo solo dice lo que vale ahora. */
 	valia: number | undefined;
+	/** Lo último que se ha contestado. Si una rueda se retoma en «Dígame por qué», ya está desde el principio. */
+	respuesta: Respuesta | null = null;
 
 	private director: Director;
 	private sonido = sonido.deUnaCaja();
 	private alAbrirse: () => void;
 	private alCambiarDeRueda: () => void;
-	private respuesta: Respuesta | null = null;
 	/** Los fallos en cada puesto, para saber cuándo ofrecer una pista. */
 	private fallos = new Map<number, number>();
 	private reloj: ReturnType<typeof setTimeout> | undefined;
@@ -145,7 +147,7 @@ export class ControlDeCerradura {
 		this.foto = foto;
 		this.caja = vista.en_juego;
 		this.golpe = undefined;
-		this.respuesta = null;
+		this.respuesta = foto.turno.porque && foto.reto ? loContestado(foto.reto.id) : null;
 		this.error = '';
 		this.razones = foto.turno.porque ?? [];
 		this.fase = foto.turno.porque ? 'porque' : 'pregunta';
@@ -303,6 +305,7 @@ export class ControlDeCerradura {
 		} else if (porque) {
 			this.razones = porque.razones;
 			this.fase = 'porque';
+			recordarLoContestado(porque.reto, this.respuesta);
 		} else if (this.fase === 'pregunta' && this.actual) {
 			// Una pista: la rueda es la misma, con algo más que enseñar.
 			this.foto = this.actual;
@@ -372,6 +375,22 @@ export class ControlDeCerradura {
 			this.reloj = setTimeout(() => (this.ofrecePista = true), Math.max(0, segundos * 1000 - lleva));
 		}
 	}
+}
+
+// --- «Dígame por qué», al recargar --------------------------------------------------------------------
+
+// El núcleo guarda que falta decir por qué, pero no cuenta a la pantalla qué se eligió. Se apunta aquí para que siga
+// marcado si se recarga o se sale y se vuelve.
+const CONTESTADO = 'contestado_sin_porque';
+
+function recordarLoContestado(reto: string, respuesta: Respuesta | null): void {
+	if (ajustes.activa) cambiarSeccion(ajustes.activa, 'juego', { [CONTESTADO]: { reto, respuesta } });
+}
+
+function loContestado(reto: string): Respuesta | null {
+	if (!ajustes.activa) return null;
+	const ultimo = seccion(ajustes.activa, 'juego')[CONTESTADO] as { reto: string; respuesta: Respuesta | null } | undefined;
+	return ultimo?.reto === reto ? ultimo.respuesta : null;
 }
 
 /** ¿Sale gratis la pista siguiente? El estetoscopio, tras un rato pensando. */

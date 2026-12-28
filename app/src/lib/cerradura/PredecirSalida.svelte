@@ -1,6 +1,7 @@
 <script lang="ts">
 	// T02, predecir la salida. En el nivel 1 se elige entre varias; en los demás, se escribe tal cual y, si se detiene,
 	// se dice con qué mensaje.
+	import { contestado, opcionesDadas } from './contestado.ts';
 	import { conEnsayo } from './ensayo.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Opciones from './Opciones.svelte';
@@ -9,7 +10,7 @@
 	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'PredecirSalida'> = $props();
 
 	const esEnsayo = conEnsayo();
-	let elegida = $state<number | undefined>();
+	let elegida = $state(opcionesDadas(contestado()().antes)[0]);
 	let texto = $state('');
 	let panico = $state(false);
 	let mensaje = $state<number>();

@@ -20,7 +20,8 @@ import {
 	conHuecos,
 	conZonas,
 	enOrden,
-	lineaDeFicha
+	lineaDeFicha,
+	loProbado
 } from '../../src/lib/cerradura/huecos.ts';
 import { montar, mover, plegables, siguiente, textoDe } from '../../src/lib/cerradura/orden.ts';
 import { otrasOpciones } from '../../src/lib/cerradura/otras.ts';
@@ -224,6 +225,15 @@ test('los huecos van delante de su ficha, también al final', () => {
 	const huecos = [0, codigo.length].map((antes_de) => ({ antes_de, ancho: 4 }));
 	expect(conHuecos(codigo, huecos)).toBe('@@h0@@let x;@@h1@@');
 	expect(enOrden(huecos, { h1: 'dos' })).toEqual(['', 'dos']);
+});
+
+test('ya corregido, en cada hueco va lo que se probó', () => {
+	expect(loProbado({ tipo: 'Huecos', valores: ['mut', '3'] })).toEqual({ h0: 'mut', h1: '3' });
+	expect(loProbado({ tipo: 'Zonas', valores: ['let y'] })).toEqual({ h0: 'let y' });
+	expect(loProbado({ tipo: 'Brazos', patrones: ['_'] })).toEqual({ h0: '_' });
+	// Lo que no se contesta en el código, y «No lo sé todavía», no cambian lo que hay puesto.
+	expect(loProbado({ tipo: 'Opcion', indice: 1 })).toBeUndefined();
+	expect(loProbado(null)).toBeUndefined();
 });
 
 test('una línea mide lo que ocupan sus huecos, y no sus marcas', () => {

@@ -1,6 +1,6 @@
 // Los huecos (T04 y, en los brazos de un `match`, T09) y las zonas que se pueden cambiar (T06) de un programa. El
 // núcleo dice entre qué fichas va cada uno, y `CodigoLeible` los pinta donde encuentra `@@h0@@`, `@@h1@@`...
-import type { Ficha, VistaCuerpo, VistaHueco } from '#lib/nucleo/motor.ts';
+import type { Ficha, Respuesta, VistaCuerpo, VistaHueco } from '#lib/nucleo/motor.ts';
 
 type CuerpoArreglar = Extract<VistaCuerpo, { tipo: 'Arreglar' }>;
 type VistaZona = CuerpoArreglar['zonas'][number];
@@ -86,6 +86,13 @@ export const arreglosEnPalabras = (
 export function alEmpezar(cuerpo: VistaCuerpo): Record<string, string> {
 	if (cuerpo.tipo !== 'Arreglar') return {};
 	return Object.fromEntries(cuerpo.zonas.map((zona, i) => [idDeHueco(i), zona.texto]));
+}
+
+/** Lo que iba en cada campo de una respuesta, o nada si no se contestó en el código. */
+export function loProbado(respuesta: Respuesta | null | undefined): Record<string, string> | undefined {
+	if (respuesta?.tipo !== 'Huecos' && respuesta?.tipo !== 'Zonas' && respuesta?.tipo !== 'Brazos') return undefined;
+	const valores = respuesta.tipo === 'Brazos' ? respuesta.patrones : respuesta.valores;
+	return Object.fromEntries(valores.map((valor, i) => [idDeHueco(i), valor]));
 }
 
 /** Los valores en el orden de los huecos. Los que faltan, vacíos. */

@@ -333,6 +333,15 @@
 		border-radius: 3px;
 		background: var(--placa);
 	}
+	/* Con colores forzados no se pintan los fondos. */
+	@media (forced-colors: active) {
+		.barra {
+			outline: 1px solid ButtonText;
+		}
+		.barra span {
+			background: Highlight;
+		}
+	}
 	.grande {
 		display: flex;
 		justify-content: center;

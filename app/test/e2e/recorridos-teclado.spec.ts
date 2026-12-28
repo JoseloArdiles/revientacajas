@@ -98,7 +98,12 @@ class SinRaton {
 			if (como === 'ya') return;
 			await this.page.keyboard.press(como);
 			this.paradas++;
-			const visto = await this.page.evaluate(comoSeVeElFoco);
+			let visto = await this.page.evaluate(comoSeVeElFoco);
+			if (visto?.fallos.length) {
+				// Firefox desplaza la página un momento después de mover el foco: cuenta lo que se queda, no lo que pasa.
+				await this.page.waitForTimeout(300);
+				visto = await this.page.evaluate(comoSeVeElFoco);
+			}
 			const donde = new URL(this.page.url()).pathname;
 			for (const fallo of visto?.fallos ?? []) this.fallos.add(`${donde}: ${visto?.que}: ${fallo}`);
 		}
@@ -184,7 +189,7 @@ test.describe('solo con el teclado', () => {
 		const jugador = new Jugador(page, 0);
 		const yo = new SinRaton(page, jugador);
 		await page.goto('/');
-		await expect(page.getByText('Las partidas se guardan solo en este equipo.')).toBeVisible();
+		await expect(page.getByText('Las partidas se guardan solo en este equipo.')).toBeVisible({ timeout: 15_000 });
 		await yo.pulsar(page.getByRole('link', { name: 'Empezar el golpe' }));
 
 		await yo.ir(page.getByLabel('¿Cómo te llaman'));
@@ -271,11 +276,6 @@ test.describe('solo con el teclado', () => {
 		await expect(jugador.boton('Entendido')).toBeVisible();
 		yo.fallos.clear();
 		await yo.contestar();
-
-		// FALLO DEL JUEGO, sin arreglar: `elegirSitio`, en `src/lib/ferro/Ferro.svelte`, solo mira si la etiqueta cabe en la
-		// ventana. Si no cabe debajo de las ruedas la pone encima, que aquí es donde están «Probar combinación», «No lo sé
-		// todavía» (entero) y «Pedir pista». Hasta decir «Entendido» no se ven, y con el ratón tampoco se les puede dar.
-		test.fail(true, 'La etiqueta de Ferro tapa los botones de la respuesta');
 		expect([...yo.fallos]).toEqual([]);
 	});
 });

@@ -979,6 +979,21 @@ test.describe('con colores forzados', { tag: '@forzados' }, () => {
 		expect(await cambian(page, antes, await foto(banda))).toBeGreaterThan(SE_NOTA);
 	});
 
+	test('se ve cuánto se lleva de una insignia, y dónde está el tope', async ({ page }) => {
+		await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/insignias');
+		const barra = page.locator('.estuche .barra').first();
+		await expect(barra).toBeVisible();
+		await soltar(page);
+		const conCuanto = async (ancho: string) => {
+			await barra.locator('span').evaluate((lleno, ancho) => (lleno as HTMLElement).style.setProperty('width', ancho), ancho);
+			return foto(barra);
+		};
+		const vacia = await conCuanto('0');
+		expect(await cambian(page, vacia, await conCuanto('100%'))).toBeGreaterThan(SE_NOTA);
+		await barra.evaluate((ella) => (ella as HTMLElement).style.setProperty('visibility', 'hidden'));
+		expect(await cambian(page, vacia, await conCuanto('0'))).toBeGreaterThan(SE_NOTA);
+	});
+
 	test('se ve en qué sección de Ajustes se está', async ({ page }) => {
 		await page.goto('/ajustes/lectura');
 		const enlace = page.getByRole('navigation').getByRole('link', { name: 'Aspecto' });

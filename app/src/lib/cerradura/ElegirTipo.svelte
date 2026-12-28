@@ -10,9 +10,10 @@
 
 	const id = $props.id();
 	const estado = contestado();
+	const { antes } = estado();
 
 	/** Lo elegido en cada fila. Vacío: todavía nada. */
-	let elegidos = $state<string[]>([]);
+	let elegidos = $state(antes?.tipo === 'Tipos' ? antes.por_fila : []);
 	const todos = $derived(cuerpo.filas.map((_, i) => elegidos[i] ?? ''));
 	const faltan = $derived(todos.filter((tipo) => !tipo).length);
 	/** En capítulos avanzados se elige la firma: `&self`, `&mut self` o `self`. */

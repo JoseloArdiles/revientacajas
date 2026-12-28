@@ -316,6 +316,8 @@ test('los sonidos se escuchan antes de comprarlos, aunque el juego esté en sile
 	await boton(page, 'Escuchar').click();
 	// Quien pide oírlo quiere oírlo: vuelve el sonido.
 	await expect(boton(page, 'Silenciar')).toBeVisible();
+	// El WebKit de Playwright para Windows no trae Web Audio: ahí no hay nada que descargar.
+	if (await page.evaluate(() => typeof AudioContext === 'undefined')) return;
 	await expect.poll(() => pedidos.length).toBeGreaterThan(0);
 	await tener(page, 5000);
 });
@@ -492,6 +494,16 @@ test('sin terminar el prólogo no hay mercado ni trastienda a la vista', async (
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
 	await expect(page.getByRole('link', { name: /^La trastienda/ })).toHaveCount(0);
+
+	// Con la dirección se llega, pero no se vende nada: se dice cuándo abre.
+	await page.goto('/mercado');
+	await expect(page.getByText('El mercado se abre al terminar el prólogo.')).toBeVisible();
+	await expect(boton(page, /^Comprar/)).toHaveCount(0);
+	await expect(page.getByRole('radio')).toHaveCount(0);
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations).toEqual([]);
+	await page.getByRole('link', { name: 'Ir al plano' }).click();
+	await expect(page).toHaveURL('/plano');
 });
 
 test('con contraste alto, el dial no lleva color y se avisa', async ({ page }) => {

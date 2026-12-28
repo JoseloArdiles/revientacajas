@@ -25,9 +25,10 @@
 </script>
 
 {#if resuelto}
-	{#if resuelto.respuesta}
+	{#if resuelto.respuesta?.tipo === 'Programa'}
 		<h3>Tu programa</h3>
-		<CodigoLeible codigo={programa} etiqueta="Tu programa" />
+		<!-- El que se probó: mientras se compilaba se podía seguir escribiendo. -->
+		<CodigoLeible codigo={resuelto.respuesta.texto} etiqueta="Tu programa" />
 	{/if}
 {:else}
 	{#if cuerpo.nombres.length > 0}

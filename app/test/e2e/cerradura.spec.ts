@@ -199,6 +199,56 @@ test('mientras el Escribano pregunta por qué, lo contestado ya no se cambia', a
 	await expect(page.getByText('Tu respuesta, y es la buena')).toBeVisible();
 });
 
+test('al recargar mientras se pregunta por qué, lo contestado sigue marcado', async ({ page }) => {
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/distrito/2/caja/especias/rueda/1');
+	const jugador = new Jugador(page, 2);
+	const porque = page.getByRole('heading', { name: 'Dígame por qué' });
+	const elegida = page.locator('.respuesta .opciones label:has(input:checked) .num');
+	await buscarRueda(jugador, async () => {
+		await jugador.contestar(true);
+		await expect(porque.or(page.locator('#titulo-resultado'))).toBeVisible();
+		return (await porque.isVisible()) && (await elegida.count()) === 1;
+	});
+	const suya = await elegida.innerText();
+	await descansar(page);
+	await page.reload();
+	await expect(porque).toBeVisible();
+	await expect(elegida).toHaveText(suya);
+	// En el dial, también.
+	const marcas = page.getByTestId('dial').locator('.marca');
+	if (await marcas.first().isVisible()) await expect(marcas.nth(Number(suya) - 1)).toHaveClass(/elegida/);
+
+	await page.locator('.razones button').first().click();
+	expect(await seExplica(page)).toMatch(/^La rueda encaja/);
+	await expect(page.locator('.respuesta .opciones label')).toHaveCount(1);
+	await expect(page.getByText('Tu respuesta, y es la buena')).toBeVisible();
+});
+
+test('durante la corazonada, las teclas no hacen lo que todavía no se ve', async ({ page }) => {
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/distrito/2/caja/especias/rueda/1');
+	const jugador = new Jugador(page, 2);
+	const idea = jugador.boton('Ya tengo una idea');
+	// Tras varios fallos muy rápidos, Reme pide pensar antes de ver las opciones.
+	await buscarRueda(jugador, async () => {
+		if (await idea.isVisible()) return true;
+		await jugador.contestar(false);
+		return false;
+	});
+	const pistas = page.getByRole('complementary', { name: 'Pistas' });
+	const resultado = page.locator('#titulo-resultado');
+	await expect(jugador.boton('No lo sé todavía')).toHaveCount(0);
+	for (const tecla of ['p', 'n']) await page.keyboard.press(tecla);
+	await page.waitForTimeout(300);
+	await expect(pistas).toHaveCount(0);
+	await expect(resultado).toHaveCount(0);
+	await expect(idea).toBeVisible();
+
+	// Con los botones a la vista, sí.
+	await idea.click();
+	await page.keyboard.press('n');
+	await expect(resultado).toBeVisible();
+});
+
 test('Escape cierra las pistas, y solo sin nada abierto pone la pausa', async ({ page }) => {
 	await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/distrito/2/caja/especias/rueda/1');
 	const jugador = new Jugador(page, 2);
@@ -220,7 +270,7 @@ test('Escape cierra las pistas, y solo sin nada abierto pone la pausa', async ({
 	await expect(pausa).toBeVisible();
 });
 
-test('mientras se compila lo escrito, «No lo sé todavía» no lo borra', async ({ page, browserName }) => {
+test('mientras se compila lo escrito, ni «No lo sé todavía» ni seguir escribiendo cambian lo que se prueba', async ({ page, browserName }) => {
 	test.skip(browserName === 'firefox', 'El taller no se abre nunca en Firefox, y ahí no se puede pegar el código entero');
 	let contestar = (_: { vale: boolean }) => {};
 	const app = await Escritorio.en(
@@ -250,10 +300,14 @@ test('mientras se compila lo escrito, «No lo sé todavía» no lo borra', async
 	await expect.poll(() => app.de('probar_respuesta').length).toBe(1);
 	await jugador.boton('No lo sé todavía').click({ force: true });
 	await page.keyboard.press('n');
+	// Mientras tanto se puede seguir escribiendo, pero lo que se corrige es lo que se probó.
+	await editor.fill(suyo.replace('(2, 65)', '(7, 99)'));
 	contestar({ vale: true });
 	await expect(page.locator('#titulo-resultado')).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Tu programa' })).toBeVisible();
-	await expect(page.getByRole('region', { name: /^Tu programa/ })).toContainText('let (intentos, botin) = (2, 65);');
+	const programa = page.getByRole('region', { name: /^Tu programa/ });
+	await expect(programa).toContainText('let (intentos, botin) = (2, 65);');
+	await expect(programa).not.toContainText('(7, 99)');
 	await expect(page.getByRole('link', { name: /^Abrir tu programa en el Playground/ })).toBeVisible();
 });
 

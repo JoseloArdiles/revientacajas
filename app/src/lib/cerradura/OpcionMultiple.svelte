@@ -1,11 +1,12 @@
 <script lang="ts">
 	// T01, opción múltiple: una pregunta y de 2 a 6 opciones. Con varias buenas, casillas.
+	import { contestado, opcionesDadas } from './contestado.ts';
 	import Opciones from './Opciones.svelte';
 	import type { PropsDeReto } from './tipos.ts';
 
 	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'OpcionMultiple'> = $props();
 
-	let elegidas = $state<number[]>([]);
+	let elegidas = $state(opcionesDadas(contestado()().antes));
 	const buenas = $derived(
 		resuelto?.explicacion.soluciones.flatMap(({ respuesta: r }) =>
 			r.tipo === 'Opcion' ? [r.indice] : r.tipo === 'Opciones' ? r.indices : []

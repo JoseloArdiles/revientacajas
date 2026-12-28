@@ -194,7 +194,8 @@
 		else if (fija === 'Escape' && conPistas) void cerrarPistas();
 		else if (fija === 'Escape') enPausa = true;
 		else if (atajo === 'cuaderno' && conCuadernoAbierto) conCuaderno = !conCuaderno;
-		else if (!contestando) return;
+		// Durante la corazonada, ni las opciones ni los botones se ven todavía.
+		else if (!contestando || corazonada) return;
 		// En un botón o un enlace, Intro es pulsarlo.
 		else if (fija === 'Enter' && !(e.target as Element).closest('button, a, summary')) void probar();
 		else if (atajo === 'noLoSe') noLoSe();
@@ -336,6 +337,7 @@
 				{resuelto}
 				{corazonada}
 				quieta={control.fase === 'porque'}
+				dada={control.respuesta}
 				paraPensar={contestando ? foto.turno.lamina : undefined}
 				{origen}
 				pistas={abiertas}

@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Ferro señala algo (CMP-27): llega andando de lado, levanta la pinza y deja al lado una etiqueta con el consejo.
-	// No se lleva el foco ni tapa lo que señala, y se va con «Entendido» o al usarlo. Al irse, el foco vuelve a donde estaba. Con las animaciones reducidas
-	// aparece sin andar; con las mínimas, o si se le pide que no ande, lo señala un marco de latón.
+	// No se lleva el foco ni tapa lo que señala ni, si hay otro sitio, un botón. Se va con «Entendido» o al usarlo, y el foco
+	// vuelve a donde estaba. Con las animaciones reducidas aparece sin andar; con las mínimas, o si se le pide que no ande,
+	// lo señala un marco de latón.
 	//
 	// Va una sola vez, en el marco del juego. Qué se puede señalar lo dice cada pantalla: `consejos.svelte.ts`.
 	import { tick } from 'svelte';
@@ -16,6 +17,10 @@
 	const TAM = 64;
 	const AIRE = 10;
 	const CAMINO = 600;
+	/** Lo que se pulsa o se rellena. De una opción cuenta su etiqueta entera: el círculo solo es una parte. */
+	const MANDOS = 'a[href], button, input, select, textarea, summary, label, [contenteditable="true"]';
+
+	type Lado = 'derecha' | 'debajo' | 'encima';
 
 	const actual = $derived(consejos.actual);
 	const donde = $derived(actual?.donde);
@@ -25,33 +30,61 @@
 	let y = $state(0);
 	let ancho = $state(0);
 	let alto = $state(0);
-	let lado = $state<'derecha' | 'debajo' | 'encima'>('derecha');
+	let lado = $state<Lado>('derecha');
 	let andando = $state(false);
 	let grupo = $state<HTMLElement>();
 	let cangrejo = $state<HTMLElement>();
 
-	/** A la derecha de lo que señala, si cabe; si no, debajo; y si ahí no se vería, encima. */
+	/** Su esquina en la ventana, si se pone en ese lado de lo que señala. */
+	function esquina(cual: Lado, t: DOMRect) {
+		const { clientWidth } = document.documentElement;
+		const desde = t.left + Math.min(t.width / 3, 96);
+		return {
+			x: cual === 'derecha' ? t.right + AIRE : Math.max(AIRE, Math.min(desde, clientWidth - ancho - AIRE)),
+			y: {
+				derecha: t.top + Math.min(t.height / 2, 48) - 16,
+				debajo: t.bottom + AIRE,
+				encima: t.top - alto - AIRE
+			}[cual]
+		};
+	}
+
+	/**
+	 * A la derecha de lo que señala, si cabe; si no, debajo; y si ahí no se vería, encima. De esos sitios, el primero que
+	 * no tape ningún botón: debajo puede ir siempre, aunque para leerla entera haya que bajar. Si todos tapan algo, como
+	 * en una pantalla estrecha, el primero.
+	 */
 	function elegirSitio() {
 		if (!donde) return;
-		const t = donde.getBoundingClientRect();
+		const suyo = donde;
+		const t = suyo.getBoundingClientRect();
 		const { clientWidth, clientHeight } = document.documentElement;
-		if (t.right + ancho + 2 * AIRE <= clientWidth) lado = 'derecha';
-		else lado = t.bottom + alto + 2 * AIRE > clientHeight && t.top > alto + 2 * AIRE ? 'encima' : 'debajo';
+		const cabe = {
+			derecha: t.right + ancho + 2 * AIRE <= clientWidth,
+			debajo: t.bottom + alto + 2 * AIRE <= clientHeight,
+			encima: t.top > alto + 2 * AIRE
+		};
+		const mandos = [...document.querySelectorAll(MANDOS)]
+			.filter((m) => !grupo?.contains(m) && !suyo.contains(m))
+			.map((m) => m.getBoundingClientRect());
+		/** Rozar un borde no es taparlo. */
+		const roce = AIRE / 2;
+		const libre = (cual: Lado) => {
+			const { x, y } = esquina(cual, t);
+			return !mandos.some(
+				(m) =>
+					m.right > x + roce && m.left < x + ancho - roce && m.bottom > y + roce && m.top < y + alto - roce
+			);
+		};
+		const lados = (['derecha', 'debajo', 'encima'] as const).filter((cual) => cabe[cual]);
+		lado = [...lados, 'debajo' as const].find(libre) ?? lados[0] ?? 'debajo';
 		colocar();
 	}
 	function colocar() {
 		if (!donde) return;
-		const t = donde.getBoundingClientRect();
-		const { clientWidth } = document.documentElement;
-		const desde = t.left + Math.min(t.width / 3, 96);
-		x = lado === 'derecha' ? t.right + AIRE : Math.max(AIRE, Math.min(desde, clientWidth - ancho - AIRE));
-		y =
-			scrollY +
-			{
-				derecha: t.top + Math.min(t.height / 2, 48) - 16,
-				debajo: t.bottom + AIRE,
-				encima: t.top - alto - AIRE
-			}[lado];
+		const suya = esquina(lado, donde.getBoundingClientRect());
+		x = suya.x;
+		y = scrollY + suya.y;
 	}
 
 	$effect(() => {

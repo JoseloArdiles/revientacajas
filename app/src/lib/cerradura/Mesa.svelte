@@ -17,7 +17,7 @@
 	import ConsejoLector from '#lib/interfaz/ConsejoLector.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
-	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
+	import type { LaminaParaPensar, Respuesta, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
 	import { facilesDe } from '#lib/texto/facil.svelte.ts';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -25,7 +25,7 @@
 	import { esTexto, lineasDe, vanPlegados } from './archivos.ts';
 	import { lineasDadas, ponContestado } from './contestado.ts';
 	import Dial from './Dial.svelte';
-	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco, paraCopiar } from './huecos.ts';
+	import { alEmpezar, comoSeVe, conHuecos, conZonas, huecosDe, idDeHueco, loProbado, paraCopiar } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
@@ -44,6 +44,8 @@
 		corazonada?: boolean;
 		/** Ya se ha contestado y falta decir por qué: se ve lo que se eligió, pero no se cambia. */
 		quieta?: boolean;
+		/** Lo que ya estaba contestado: se ha recargado con la rueda quieta. Solo cuenta al empezar. */
+		dada?: Respuesta | null;
 		/** La lámina que se puede mirar antes de contestar. */
 		paraPensar?: LaminaParaPensar | null;
 		/** De dónde viene la rueda, si la ronda mezcla de varias paradas: «Del Puerto». */
@@ -65,6 +67,7 @@
 		pistas = [],
 		corazonada = false,
 		quieta = false,
+		dada,
 		paraPensar,
 		origen,
 		ayuda,
@@ -73,14 +76,16 @@
 		resultado
 	}: Props = $props();
 
-	ponContestado(() => ({ dada: quieta, enBlanco: resuelto?.respuesta === null }));
+	ponContestado(() => ({ dada: quieta, enBlanco: resuelto?.respuesta === null, antes: dada }));
 
 	/** Con más líneas que estas, el código ocupa todo el alto y la respuesta pasa a su lado. */
 	const LINEAS_QUE_CABEN = 8;
 
-	let lineas = $state<number[]>([]);
+	let lineas = $state(untrack(() => lineasDadas(dada)));
 	/** Lo puesto en los huecos del código, si los tiene. */
-	let valores = $state.raw(untrack(() => alEmpezar(reto.cuerpo)));
+	let escritos = $state.raw(untrack(() => alEmpezar(reto.cuerpo)));
+	/** Ya corregido, lo que se probó: mientras se compilaba se podía seguir escribiendo. */
+	const valores = $derived(loProbado(resuelto?.respuesta) ?? escritos);
 	let huecoActivo = $state<string>();
 	let respuesta = $state<Reto>();
 	let enunciado = $state<HTMLElement>();
@@ -373,7 +378,7 @@
 					{marcas}
 					{seleccion}
 					{huecos}
-					bind:valores
+					bind:valores={() => valores, (nuevos) => (escritos = nuevos)}
 					senalada={senaladaEn(principal)}
 					copia={() => paraCopiar(codigo, valores)}
 				/>
@@ -399,7 +404,7 @@
 						valores,
 						activo: huecoActivo,
 						conFichas,
-						poner: (id, texto) => (valores = { ...valores, [id]: texto })
+						poner: (id, texto) => (escritos = { ...escritos, [id]: texto })
 					}}
 					alCambiar={(nuevo) => (borrador = nuevo)}
 				/>
