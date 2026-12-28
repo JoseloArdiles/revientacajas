@@ -4,8 +4,12 @@
 // Abre cada página tres veces y mira la mediana, porque una medida suelta depende de lo ocupado que esté
 // el equipo. La web se sirve con `wrangler dev`, que la comprime como Cloudflare.
 //
-// Necesita la web compilada en `app/build` (`npm run build` en app/), el wrangler de deploy/cloudflare y
-// Chrome. Desde esta carpeta, una vez `npm ci --ignore-scripts`, y luego:
+// Antes de medir compila la web tal como se publica (`npm run build` en app/). No vale la que haya en
+// `app/build`: las pruebas de Playwright dejan ahí la suya, con las cabeceras de seguridad sin terminar. El
+// navegador no la deja arrancar, y se mediría una página en blanco.
+//
+// Necesita el WASM (`cargo xtask wasm`), el wrangler de deploy/cloudflare y Chrome. Desde esta carpeta, una
+// vez `npm ci --ignore-scripts`, y luego:
 //
 //   npx --no-install lhci autorun
 //
@@ -19,16 +23,20 @@ module.exports = {
 	ci: {
 		collect: {
 			startServerCommand:
+				'npm run build --prefix ../../app && ' +
 				`node ${DESPLIEGUE}/node_modules/wrangler/bin/wrangler.js dev ` +
 				`--config ${DESPLIEGUE}/wrangler.jsonc --ip 127.0.0.1 --port 8789`,
 			startServerReadyPattern: 'Ready on',
-			startServerReadyTimeout: 60_000,
+			startServerReadyTimeout: 240_000,
 			url: ['/', '/ajustes/aspecto', '/taller'].map((ruta) => DIRECCION + ruta),
 			numberOfRuns: 3,
 			settings: { onlyCategories: ['performance', 'accessibility'] }
 		},
 		assert: {
 			assertions: {
+				// ¿Ha arrancado el juego? Todas sus pantallas llevan un <main>, y una página en blanco no. Sin él,
+				// lo demás no mide nada: una página vacía carga rapidísimo.
+				'landmark-one-main': ['error', { minScore: 1, aggregationMethod: 'pessimistic' }],
 				// Cuándo se ve lo más grande de la página: es como se mide «la primera pantalla en 4 s».
 				'largest-contentful-paint': mediana({ maxNumericValue: 4000 }),
 				// Cuánto se mueve el contenido mientras carga.

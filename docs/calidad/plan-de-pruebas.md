@@ -95,7 +95,8 @@ principio de `app/playwright.escritorio.config.ts`. La versión que se publica n
 | Lo que tarda en verse, en un móvil medio | 4 s | Lighthouse, en el trabajo `web` (`herramientas/lighthouse/`) |
 | Instalador | 60 MB | Al publicarlo |
 
-`cargo xtask presupuesto` mide `app/build`, y también el arte y el sonido: antes hay que hacer `npm run build`.
+`cargo xtask presupuesto` mide `app/build`, y también el arte y el sonido: antes hay que hacer `npm run build`. Lighthouse lo hace
+solo, porque las pruebas de la web dejan ahí otra compilación que, servida como en Cloudflare, no arranca.
 
 ### A mano
 
