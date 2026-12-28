@@ -14,9 +14,7 @@ import {
 	type VistaPartida
 } from '#lib/nucleo/motor.ts';
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
-import { page } from '$app/state';
 import { arranqueListo } from '#lib/diario/arranque.ts';
-import { pantallaDe } from '#lib/diario/donde.ts';
 import { avisos } from '#lib/interfaz/avisos.svelte.ts';
 import { almacen } from '#lib/partidas/almacen.ts';
 import { abrirPartida, nuevaPartida, type Cierre, type PartidaAbierta } from '#lib/partidas/partida.ts';
@@ -149,8 +147,11 @@ class Juego {
 	}
 
 	/** P28-6. Con un botón, el aviso se queda hasta que se cierre: quien siga jugando sin verlo lo perdería todo. */
-	private avisarDeQueNoSeGuarda({ diario, motor }: PartidaAbierta, problema = ''): void {
-		diario.apuntar({ que: 'error', error: 'P28-6', pantalla: pantallaDe(page.route.id) });
+	private avisarDeQueNoSeGuarda({ motor }: PartidaAbierta, problema = ''): void {
+		import('#lib/diario/errores.ts').then(({ errorVisto }) => errorVisto('P28-6')).catch(() => {});
+		// Ya, y no al pulsar el botón: si entretanto se va la red, tiene que funcionar.
+		const exportar = import('#lib/partidas/exportar.ts');
+		exportar.catch(() => {});
 		avisos.poner({
 			tipo: 'aviso',
 			titulo: 'No se ha podido guardar tu progreso.',
@@ -159,7 +160,7 @@ class Juego {
 				texto: 'Exportar progreso',
 				hacer: () => {
 					const alias = this.vista?.perfil.alias ?? '';
-					void import('#lib/partidas/exportar.ts').then((m) => m.exportarPartida(motor.id, alias));
+					void exportar.then((m) => m.exportarPartida(motor.id, alias));
 				}
 			}
 		});

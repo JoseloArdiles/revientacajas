@@ -3,15 +3,10 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import Ajuste from '#lib/ajustes/Ajuste.svelte';
-	import CambiarAtajos from '#lib/ajustes/CambiarAtajos.svelte';
 	import { cambios } from '#lib/ajustes/cambios.svelte.ts';
-	import ElTaller from '#lib/ajustes/ElTaller.svelte';
 	import { FICHAS } from '#lib/ajustes/fichas.ts';
-	import Informacion from '#lib/ajustes/Informacion.svelte';
 	import Muestra from '#lib/ajustes/Muestra.svelte';
 	import { SECCIONES } from '#lib/ajustes/secciones.ts';
-	import TuPerfil from '#lib/ajustes/TuPerfil.svelte';
-	import TusDatos from '#lib/ajustes/TusDatos.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
@@ -19,6 +14,7 @@
 	let { data } = $props();
 
 	const seccion = $derived(data.seccion);
+	const { TuPerfil, TusDatos, ElTaller, Informacion, CambiarAtajos } = $derived(data);
 	const grupos = $derived(FICHAS[seccion.id] ?? []);
 	const fichas = $derived(grupos.flatMap((g) => g.fichas));
 	/** Lo que se guarda dentro de la partida. */
@@ -78,13 +74,13 @@
 				<p>Estos ajustes van dentro de la partida, y todavía no has empezado ninguna.</p>
 				<p><a class="boton boton--principal" href="/bienvenida">Empezar el golpe</a></p>
 			{/if}
-		{:else if seccion.id === 'perfil' && juego.vista}
+		{:else if TuPerfil && juego.vista}
 			<TuPerfil guardado={juego.vista.perfil} />
-		{:else if seccion.id === 'datos'}
+		{:else if TusDatos}
 			{#if !abriendo}<TusDatos />{/if}
-		{:else if seccion.id === 'taller'}
+		{:else if ElTaller}
 			<ElTaller />
-		{:else if seccion.id === 'informacion'}
+		{:else if Informacion}
 			<Informacion />
 		{:else}
 			{#each grupos as { titulo, fichas }, i (i)}
@@ -96,7 +92,7 @@
 			{#if seccion.id === 'aspecto' || seccion.id === 'lectura'}<Muestra />{/if}
 		{/if}
 
-		{#if seccion.id === 'accesibilidad'}<CambiarAtajos />{/if}
+		{#if CambiarAtajos}<CambiarAtajos />{/if}
 
 		<div class="pie">
 			{#if fichas.length > 0 && (!pidePartida || juego.vista)}
