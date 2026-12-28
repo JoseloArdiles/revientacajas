@@ -177,13 +177,14 @@ test('una partida de otra versión que no se pudo guardar al abrirla no pisa lo 
 
 test('dos pantallas que la piden a la vez la abren una sola vez', async ({ page }) => {
 	await page.addInitScript(() => {
-		const pedir = navigator.locks.request.bind(navigator.locks) as (...lo: unknown[]) => unknown;
+		// En el prototipo: WebKit puede volver a crear `navigator.locks`, y lo que se le ponga se pierde.
+		const pedir = LockManager.prototype.request as (...lo: unknown[]) => unknown;
 		const pedidas: string[] = [];
 		Object.assign(window, { pedidas });
-		navigator.locks.request = ((nombre: string, ...lo: unknown[]) => {
+		LockManager.prototype.request = function (this: LockManager, nombre: string, ...lo: unknown[]) {
 			pedidas.push(nombre);
-			return pedir(nombre, ...lo);
-		}) as typeof navigator.locks.request;
+			return pedir.call(this, nombre, ...lo);
+		} as typeof LockManager.prototype.request;
 	});
 	const [id] = await conPartidas(page, 'Lince');
 	await page.goto('/');

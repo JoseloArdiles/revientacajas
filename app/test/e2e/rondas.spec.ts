@@ -171,7 +171,7 @@ test('de una llave se vuelve a su lámina, con su manivela y su tabla', async ({
 	await entrarCon(page, partida(), '/llavero?llave=C01.2');
 	await page.getByRole('link', { name: 'Ver la lámina paso a paso' }).click();
 	await page.waitForURL('**/cuaderno/laminas/G01-lo-que-dice-el-cartel');
-	const lamina = page.locator('.lamina');
+	const lamina = page.getByRole('region', { name: /^Lámina: / });
 	await expect(lamina).toBeVisible();
 	await expect(lamina.getByRole('group', { name: 'Manivela: controles de la lámina' })).toBeVisible();
 	await lamina.getByRole('button', { name: 'Ver como tabla' }).click();
