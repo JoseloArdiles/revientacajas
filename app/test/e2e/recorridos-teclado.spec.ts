@@ -2,7 +2,7 @@
 // `tema.spec.ts`, y la apertura con cada ajuste de movimiento, en `apertura.spec.ts`: aquí se juega de verdad.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta, seExplica } from './recorrido.ts';
+import { entrarCon, quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 // ---------------------------------------------------------------------------------------------
 // E2E-09. Solo con el teclado
@@ -177,9 +177,7 @@ test.describe('solo con el teclado', () => {
 			'WebKit en Windows no pasa con Tab por los enlaces ni por los botones'
 		);
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		page.on('pageerror', (e) => {
-			throw e;
-		});
+		sinExcepciones(page);
 		await page.addInitScript(() => {
 			addEventListener('pointerdown', () => sessionStorage.setItem('raton', 'sí'), true);
 		});

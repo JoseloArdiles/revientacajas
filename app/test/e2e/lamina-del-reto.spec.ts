@@ -1,13 +1,11 @@
 // La lámina de un reto (plan 4.6 y 6.9.7): antes de contestar, solo hasta lo que decide; después, entera.
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, repetirCaja, seExplica } from './recorrido.ts';
+import { entrarCon, repetirCaja, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const laLamina = (page: Page) => page.getByRole('region', { name: 'Lámina del reto' });

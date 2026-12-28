@@ -6,6 +6,19 @@ import type { Jugador } from './jugador.ts';
 export type Como = 'bien' | 'fallando';
 
 /**
+ * Safari cuenta como excepción un aviso: que algo ha vuelto a cambiar de tamaño mientras se medía. No es un fallo, porque
+ * se mide otra vez en el fotograma siguiente.
+ */
+export const esAvisoDeMedida = (e: Error) => e.message.includes('ResizeObserver loop');
+
+/** Una excepción que nadie recoge en la página hace fallar la prueba. */
+export function sinExcepciones(page: Page) {
+	page.on('pageerror', (e) => {
+		if (!esAvisoDeMedida(e)) throw e;
+	});
+}
+
+/**
  * Jugando seguido se guarda cada medio segundo (ver `guardado.ts`), y las pruebas van más deprisa que nadie:
  * antes de salir de la página hay que darle ese tiempo.
  */
@@ -56,8 +69,10 @@ export async function seExplica(page: Page): Promise<string> {
  * Espera a que acaben las transiciones: a mitad de un fundido, los colores todavía no son los buenos. Una puede empezar un
  * fotograma después de que salga lo que la pone en marcha, o al acabar otra: por eso se mira hasta que no queda ninguna.
  */
-export const quieta = (page: Page) =>
-	page.evaluate(async () => {
+export async function quieta(page: Page) {
+	// Axe abre otra pestaña para sus cuentas, y después esta se puede quedar detrás: ahí no corren los fotogramas.
+	await page.bringToFront();
+	await page.evaluate(async () => {
 		const fotograma = () => new Promise((listo) => requestAnimationFrame(listo));
 		for (let veces = 0; veces < 20; veces++) {
 			await fotograma();
@@ -69,6 +84,7 @@ export const quieta = (page: Page) =>
 			await Promise.allSettled(enMarcha.map((a) => a.finished));
 		}
 	});
+}
 
 /** Lee el plan del Jefe entero, con sus preguntas. */
 export async function leerElPlan(jugador: Jugador, como: Como, paginas: number, conPreguntas: number) {

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, descansar, entrarCon, quieta } from './recorrido.ts';
+import { abrirCaja, descansar, entrarCon, quieta, sinExcepciones } from './recorrido.ts';
 
 const BARRIO = '01-barrio-de-los-casilleros';
 const indice = JSON.parse(
@@ -13,9 +13,7 @@ const indice = JSON.parse(
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 /** Las partidas de las pruebas no han visto ninguna escena: se saltan según salen. */

@@ -18,13 +18,11 @@ import { angulos } from '../../src/lib/cerradura/dial.ts';
 import { type GuionResuelto, initSync, MotorLaminas } from '../../src/lib/nucleo/generado/laminas.js';
 import { Escritorio } from './escritorio.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, entrarCon, quieta, repetirCaja, seExplica } from './recorrido.ts';
+import { abrirCaja, entrarCon, quieta, repetirCaja, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const contenido = new URL('../../static/contenido/distritos/', import.meta.url);

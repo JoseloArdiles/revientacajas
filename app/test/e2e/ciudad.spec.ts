@@ -3,13 +3,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon, quieta } from './recorrido.ts';
+import { descansar, entrarCon, quieta, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const linea = (page: Page) => page.getByRole('list', { name: 'Paradas de la Línea 1' });

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Escritorio } from './escritorio.ts';
 import { Jugador } from './jugador.ts';
-import { quieta, seExplica } from './recorrido.ts';
+import { quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 const SIN_FIREFOX = 'El taller no se abre nunca en Firefox, y ahí las pruebas no pueden pegar el código entero';
 const COMANDOS = { etapas_del_taller: () => [], cuantas_propuestas: () => 0 };
@@ -12,9 +12,7 @@ const COMANDOS = { etapas_del_taller: () => [], cuantas_propuestas: () => 0 };
 test.beforeEach(async ({ page, browserName }) => {
 	test.skip(browserName === 'firefox', SIN_FIREFOX);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const editor = (page: Page) => page.getByRole('textbox', { name: 'Tu código' });

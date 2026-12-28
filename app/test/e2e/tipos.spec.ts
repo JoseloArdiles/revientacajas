@@ -3,13 +3,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador } from './jugador.ts';
-import { quieta, seExplica } from './recorrido.ts';
+import { quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 async function abrirReto(page: Page, reto: string) {

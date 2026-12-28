@@ -3,13 +3,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon, quieta, repetirCaja, seExplica } from './recorrido.ts';
+import { descansar, entrarCon, quieta, repetirCaja, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 /** Con las dos primeras paradas hechas hay de sobra para un esmalte. */

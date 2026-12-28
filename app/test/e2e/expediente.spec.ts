@@ -3,13 +3,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, entrarCon, quieta } from './recorrido.ts';
+import { abrirCaja, entrarCon, quieta, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const partida = () => partidaEnLaParada(2, 'Rosa', { haceDias: 5 });

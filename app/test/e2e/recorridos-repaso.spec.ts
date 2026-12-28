@@ -9,7 +9,7 @@ import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
 import type { Almacen } from '../../src/lib/partidas/almacen.ts';
 import { sinMarcas } from '../../src/lib/textos.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon } from './recorrido.ts';
+import { descansar, entrarCon, sinExcepciones } from './recorrido.ts';
 
 declare const partidas: { almacen: Almacen };
 
@@ -122,9 +122,7 @@ async function repasarla(page: Page, llave: string) {
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 test('una llave vuelve al día siguiente, a los 3 días y a los 7, y ni un minuto antes', async ({ page }) => {

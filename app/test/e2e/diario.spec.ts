@@ -4,15 +4,13 @@ import { expect, test, type Page } from '@playwright/test';
 import { Proyeccion } from '../../src/lib/datos-uso/proyeccion.ts';
 import type { Entrada } from '../../src/lib/diario/apuntes.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, repetirCaja, seExplica } from './recorrido.ts';
+import { entrarCon, repetirCaja, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page, browserName }) => {
 	test.skip(browserName !== 'chromium', 'Hay que jugar varias paradas para llegar: basta con uno');
 	test.setTimeout(90_000);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 /** Entra con esa partida y enciende «Guardar el diario», que viene apagado. */

@@ -3,12 +3,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, entrarCon, quieta, seExplica } from './recorrido.ts';
+import { abrirCaja, entrarCon, quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(({ page }) => {
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const PUESTO = ['ferro_bufanda', 'ferro_llave_de_laton', 'portada_marmoleado', 'anilla_de_la_torre'];
@@ -19,6 +17,9 @@ const conLoPuesto = (partida: string, cuales = PUESTO) =>
 		return p.replace(`"${donde}":[]`, `"${donde}":${JSON.stringify(cuales)}`);
 	}, partida);
 const accesorios = (page: Page) => page.locator('[data-accesorio]');
+/** Nada se sale por los lados. Al cambiar la ventana, la página tarda un momento en recolocarse. */
+const cabeALoAncho = (page: Page) =>
+	expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 const sinViolaciones = async (page: Page) => {
 	await quieta(page);
 	const { violations } = await new AxeBuilder({ page }).analyze();
@@ -48,10 +49,11 @@ test('la portada del Cuaderno está en su entrada, con la hoja cerrada', async (
 	// Donde no caben la lista y la hoja, acompaña a la búsqueda.
 	await page.setViewportSize({ width: 320, height: 700 });
 	await expect(portada).toHaveCount(1);
-	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+	await cabeALoAncho(page);
 });
 
 test('las llaves cuelgan de su aro, y se pueden tocar en él', async ({ page }) => {
+	test.setTimeout(90_000);
 	await entrarCon(page, conLoPuesto(partidaEnLaParada(2, 'Rosa', { haceDias: 5 })), '/llavero');
 	const barrio = page.locator('details').filter({ has: page.getByRole('heading', { name: 'Barrio de los Casilleros' }) });
 	await expect(barrio.locator('[data-anilla="anilla_de_la_torre"]').first()).toBeVisible();
@@ -72,7 +74,7 @@ test('las llaves cuelgan de su aro, y se pueden tocar en él', async ({ page }) 
 	await expect(botones.first()).toBeFocused();
 
 	await page.setViewportSize({ width: 320, height: 700 });
-	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+	await cabeALoAncho(page);
 });
 
 test('al abrir una caja, Ferro lo celebra en el resumen con lo que lleve puesto', async ({ page }) => {

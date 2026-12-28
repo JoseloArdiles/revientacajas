@@ -2,15 +2,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta } from './recorrido.ts';
+import { entrarCon, quieta, sinExcepciones } from './recorrido.ts';
 
 const TODOS = ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', 'M4-turno-de-guardia'];
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 async function abrir(page: Page, cual: string) {

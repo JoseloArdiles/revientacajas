@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon, quieta, seExplica } from './recorrido.ts';
+import { descansar, entrarCon, quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 const DE_LA_PARTIDA = [
 	'/',
@@ -107,9 +107,7 @@ for (const [grupo, rutas] of Object.entries({ 'de la partida': DE_LA_PARTIDA, 'd
 			test.skip(browserName !== 'chromium', 'Son muchas: lo que cambia entre navegadores se mira en cada pantalla');
 			test.setTimeout(180_000);
 			await page.emulateMedia({ reducedMotion: 'reduce' });
-			page.on('pageerror', (e) => {
-				throw e;
-			});
+			sinExcepciones(page);
 			await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 5 }));
 		});
 

@@ -12,7 +12,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { SECCIONES as DE_AJUSTES } from '../../src/lib/ajustes/secciones.ts';
 import { SECCIONES as DEL_CUADERNO } from '../../src/lib/cuaderno/cuaderno.ts';
 import { partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon } from './recorrido.ts';
+import { descansar, entrarCon, esAvisoDeMedida } from './recorrido.ts';
 
 interface Visita {
 	ruta: string;
@@ -151,7 +151,9 @@ async function vigilar(page: Page, origen: string): Promise<string[]> {
 	page.on('console', (m) => {
 		if (m.type() === 'error') apuntar(`en la consola, ${m.text()}`);
 	});
-	page.on('pageerror', (e) => apuntar(`excepción, ${e.message}`));
+	page.on('pageerror', (e) => {
+		if (!esAvisoDeMedida(e)) apuntar(`excepción, ${e.message}`);
+	});
 	page.on('request', (r) => {
 		if (!deCasa(r.url())) apuntar(`petición a otro origen, ${r.url()}`);
 	});

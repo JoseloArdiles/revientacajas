@@ -11,7 +11,7 @@ import {
 	type VistaPartida
 } from '../../src/lib/nucleo/generado/nucleo.js';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, seExplica, sinConsejos } from './recorrido.ts';
+import { entrarCon, seExplica, sinConsejos, sinExcepciones } from './recorrido.ts';
 
 const CAJA = { parada: 2, id: '02-mercado-de-pesos-y-medidas/especias', ruta: '/distrito/2/caja/especias' } as const;
 
@@ -140,9 +140,7 @@ const enPantalla = (page: Page) =>
 test.describe('a mitad de una caja', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		page.on('pageerror', (e) => {
-			throw e;
-		});
+		sinExcepciones(page);
 	});
 
 	/** Entra en la hucha del Mercado, sin empezar: cuatro ruedas, tres alarmas y con el Tuerto delante. */
@@ -469,21 +467,24 @@ test.describe('sin destello', () => {
 			await modos.getByRole('radio', { name: elegido }).check();
 			await expect(page.locator('html')).toHaveAttribute('data-tema', tema);
 
-			// A partir de aquí la app no llega nunca: si el color está bien, no lo ha puesto ella.
-			await page.route('**/_app/**/*.js', (ruta) => ruta.abort());
-			await page.addInitScript(() => {
+			// En otra pestaña, la app no llega nunca: si el color está bien, no lo ha puesto ella. En la misma no vale,
+			// porque Safari guarda en la memoria lo que ya ha descargado y no lo vuelve a pedir.
+			const otra = await page.context().newPage();
+			await otra.emulateMedia({ colorScheme: sistema });
+			await otra.route('**/_app/**/*.js', (ruta) => ruta.abort());
+			await otra.addInitScript(() => {
 				document.addEventListener('DOMContentLoaded', () => {
 					const raiz = document.documentElement;
 					const alPintar = { tema: raiz.dataset.tema, fondo: getComputedStyle(raiz).backgroundColor };
 					Object.assign(window, { alPintar });
 				});
 			});
-			await page.goto('/');
-			expect(await page.evaluate(() => Reflect.get(window, 'alPintar') as unknown)).toEqual({
+			await otra.goto('/');
+			expect(await otra.evaluate(() => Reflect.get(window, 'alPintar') as unknown)).toEqual({
 				tema,
 				fondo: FONDO[tema]
 			});
-			await expect(page.locator('main')).toHaveCount(0);
+			await expect(otra.locator('main')).toHaveCount(0);
 		});
 	}
 });

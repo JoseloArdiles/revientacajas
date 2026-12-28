@@ -5,7 +5,7 @@ import type { Lote } from '../../src/lib/nucleo/generado/hechos.d.ts';
 import type { Archivo, Diagnostico, InformeReto } from '../../src/lib/nucleo/generado/taller.d.ts';
 import { Escritorio } from '../e2e/escritorio.ts';
 import { partidaEnLaParada } from '../e2e/jugador.ts';
-import { sinConsejos } from '../e2e/recorrido.ts';
+import { sinConsejos, sinExcepciones } from '../e2e/recorrido.ts';
 
 /** En el código, en un nombre, en un texto y en el mensaje de un pánico. */
 const PROGRAMA = `struct ZzMarcaDelNombre;
@@ -66,9 +66,7 @@ test('de un programa del taller solo salen los códigos de sus errores y cuánta
 	page
 }) => {
 	test.setTimeout(90_000);
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 	const app = await Escritorio.en(
 		page,
 		{

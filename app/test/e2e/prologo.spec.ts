@@ -3,13 +3,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador } from './jugador.ts';
-import { abrirCaja, descansar, leerElPlan, quieta, seExplica, sinConsejos } from './recorrido.ts';
+import { abrirCaja, descansar, leerElPlan, quieta, seExplica, sinConsejos, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 /** De la portada al principio de la primera escena. */

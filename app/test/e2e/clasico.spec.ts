@@ -1,13 +1,11 @@
 // La máquina del Tuerto (P36): una noche del juego de terminal, con su propio monedero y sin tocar la partida.
 import { expect, test, type Page } from '@playwright/test';
 import { laQueMasDice, loQueDiria, partidaEnLaParada, todasLasCombinaciones } from './jugador.ts';
-import { descansar, entrarCon } from './recorrido.ts';
+import { descansar, entrarCon, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 const boton = (page: Page, nombre: string | RegExp) => page.getByRole('button', { name: nombre });

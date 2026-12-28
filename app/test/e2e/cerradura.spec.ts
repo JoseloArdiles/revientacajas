@@ -4,13 +4,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Escritorio } from './escritorio.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { descansar, entrarCon, quieta, seExplica, sinConsejos } from './recorrido.ts';
+import { descansar, entrarCon, quieta, seExplica, sinConsejos, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 async function sinFallosDeAxe(page: Page) {

@@ -87,15 +87,14 @@ test('se dice que el navegador puede borrar la partida, y nada sin partida', asy
 	await expect(page.getByText('Tu navegador puede borrar esta partida.')).toHaveCount(0);
 
 	await page.addInitScript(() => {
-		navigator.storage.persisted = () => Promise.resolve(false);
+		// En el prototipo: lo que se cambia en `navigator.storage`, Safari lo pierde al limpiar la memoria.
+		StorageManager.prototype.persisted = () => Promise.resolve(sessionStorage.getItem('segura') === 'sí');
 	});
 	await entrarCon(page, partida(), '/');
 	await expect(page.getByText('Tu navegador puede borrar esta partida.')).toBeVisible();
 	await page.getByRole('link', { name: 'Guarda una copia desde Ajustes' }).click();
 	await expect(page.getByRole('button', { name: 'Exportar progreso' })).toBeVisible();
-	await page.addInitScript(() => {
-		navigator.storage.persisted = () => Promise.resolve(true);
-	});
+	await page.evaluate(() => sessionStorage.setItem('segura', 'sí'));
 	await page.goto('/');
 	await viva(page);
 	await expect(page.getByText('Tu navegador puede borrar esta partida.')).toHaveCount(0);

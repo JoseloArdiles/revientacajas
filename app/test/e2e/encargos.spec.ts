@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { archivo_de_partida, initSync, Motor } from '../../src/lib/nucleo/generado/nucleo.js';
 import type { Diagnostico, InformeEtapa } from '../../src/lib/nucleo/generado/taller.d.ts';
 import { Escritorio } from './escritorio.ts';
-import { quieta } from './recorrido.ts';
+import { quieta, sinExcepciones } from './recorrido.ts';
 
 const ETAPA = 'etapa01_hola';
 /** Los de la etapa 1, en el orden en que salen. */
@@ -92,9 +92,7 @@ async function sinFallosDeAxe(page: Page) {
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 test('se elige un encargo, se piden pistas, se comprueba y se cobra', async ({ page }) => {
@@ -156,10 +154,11 @@ test('se elige un encargo, se piden pistas, se comprueba y se cobra', async ({ p
 	await page.getByRole('button', { name: 'Dejar el encargo' }).click();
 	await expect(lista(page).getByRole('heading', { name: 'Encargos' })).toBeFocused();
 	await expect(comprobar).toHaveCount(0);
-	await expect.poll(async () => {
+	await expect(async () => {
 		await page.reload();
-		return botones.first().innerText();
-	}).toMatch(/Hecho$/);
+		// Nada más recargar dice «Por hacer», hasta que se abre la partida.
+		await expect(botones.first()).toHaveText(/Hecho$/, { timeout: 5000 });
+	}).toPass({ timeout: 20_000 });
 });
 
 test('romper la etapa a propósito también es un encargo', async ({ page }) => {

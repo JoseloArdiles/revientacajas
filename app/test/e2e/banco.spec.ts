@@ -2,13 +2,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, leerElPlan, quieta, seExplica, type Como } from './recorrido.ts';
+import { type Como, entrarCon, leerElPlan, quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 /** Juega los pasos de una fase hasta girar la manivela. Fallando, cada paso se repite. Devuelve cuántos tiene. */

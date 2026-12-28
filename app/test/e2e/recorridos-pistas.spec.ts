@@ -3,7 +3,7 @@
 // dificultad se prueba en el núcleo.
 import { expect, test } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, seExplica } from './recorrido.ts';
+import { entrarCon, seExplica, sinExcepciones } from './recorrido.ts';
 
 const PISTAS = [
 	{ nombre: 'Estetoscopio', boton: 'Usar el estetoscopio' },
@@ -13,9 +13,7 @@ const PISTAS = [
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 	const escena = page.getByRole('button', { name: 'Saltar la escena' });
 	await page.addLocatorHandler(escena, () => escena.click(), { noWaitAfter: true });
 });

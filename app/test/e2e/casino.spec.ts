@@ -3,15 +3,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, entrarCon, leerElPlan, quieta, seExplica } from './recorrido.ts';
+import { abrirCaja, entrarCon, leerElPlan, quieta, seExplica, sinExcepciones } from './recorrido.ts';
 
 const HASTA_AQUI = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 for (const como of ['bien', 'fallando'] as const) {

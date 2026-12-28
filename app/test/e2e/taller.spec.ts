@@ -12,7 +12,7 @@ import type {
 } from '../../src/lib/nucleo/generado/taller.d.ts';
 import { ConAvisos, Escritorio } from './escritorio.ts';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta, seExplica, sinConsejos } from './recorrido.ts';
+import { entrarCon, quieta, seExplica, sinConsejos, sinExcepciones } from './recorrido.ts';
 
 const RUSTC = { ruta: 'C:/rustc.exe', rustup: 'C:/', version: 'rustc 1.100.0 (4b1a6d5e2 2026-11-05)' };
 
@@ -83,9 +83,7 @@ async function sinFallosDeAxe(page: Page) {
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	page.on('pageerror', (e) => {
-		throw e;
-	});
+	sinExcepciones(page);
 });
 
 test('en la web se dice dónde está, y la caja del distrito se monta por piezas', async ({ page }) => {
