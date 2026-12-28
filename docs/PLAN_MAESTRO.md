@@ -22758,7 +22758,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 37. **Rutas que cambian respecto a 4.2:** el resumen del repaso no tiene la suya (`/repaso` lo enseña al terminar), la
     puesta al día es `/repaso?puesta=si`, y la revisión y los exámenes son `/distrito/[id]/revision`, `prueba` y
     `examen`.
-38. **La política de privacidad** es una página de la web con listas, sin versión de lectura fácil. Falta la dirección de
+38. **La política de privacidad** es una página de la web con listas, y tiene versión de lectura fácil (punto 164). Falta la dirección de
     contacto (`CONTACTO_PRIVACIDAD`, en `app/src/lib/enlaces.ts`) y tu revisión (DO07) antes de encender nada.
 39. **«Ver cómo actualizar» (P28-1)** no está: no hay una página de confianza y en español a la que mandar.
 40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
@@ -22766,8 +22766,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     prisa.
 42. **La lectura fácil** cambia la presentación (4.15.6): letra normal en vez de cursiva, más aire, 56 caracteres, menos
     adorno, iconos con su palabra, una instrucción debajo de cada pregunta, sin el selector de seguridad y «Leer en voz
-    alta» si el sistema tiene una voz en español. Faltan su fuente (Atkinson, que hay que descargar) y los textos
-    `facil` del contenido: todavía no hay ninguno, y por eso Ajustes no habla de cobertura.
+    alta» si el sistema tiene una voz en español. Los textos fáciles llegaron con el punto 164. Falta su fuente
+    (Atkinson), que hay que descargar.
 43. **El mercado y la trastienda (AP23)** están en su versión mínima. Por decidir: desde qué parada se vende cada esmalte
     (ninguno tiene `desde`, así que salen todos), y si el golpe del día da «unas 80» monedas (3.4.8) o «unas 90» (P34).
     El mercado se abre al acabar el prólogo, pero el Tuerto se presenta en la parada 1. Los esmaltes de la interfaz
@@ -23193,6 +23193,18 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     operaciones del tablero se tratan una a una: una nueva no compila hasta decir qué hace.
 163. **Pruebas de componentes y de perfiles.** `componentes.spec.ts` prueba cada pieza sola. Cinco proyectos más de Playwright recorren el juego en dos móviles, con colores forzados, de día y con el texto al 200 %. En la CI
     todavía no se ejecutan: les falta un paso con `PERFILES=1`. La ficha del Escribano no es una región `aria-live`, como dice 7.6.3: la anuncia `director/anunciador.ts` y el foco va al titular.
+164. **Los textos de Lectura fácil** están en las 16 paradas y en el Banco: el plan del Jefe, los enunciados que lo necesitaban y todas las explicaciones de las ruedas. Son `enunciado_facil`, `explicacion_facil` y `:::facil`, y no un
+    campo `facil` único. Van en un archivo aparte por parada (`distritos/<parada>.facil.<huella>.json`, de 3 a 9 KB, tope de 12), porque dentro siete paradas pasaban de 40 KB, y solo se descargan con el ajuste. El validador mide las
+    20 palabras por frase, los paréntesis y los porcentajes. Las fichas del Escribano y las narraciones de las láminas ya cumplían casi todas, y no llevan segunda versión. La política de privacidad también tiene la suya, en
+    borrador. **Nadie de fuera los ha leído:** sigue sin poderse decir que sean Lectura Fácil.
+165. **Los pares de contraste.** De las 732 ideas equivocadas, 300 llevan a un reto que las pone frente a la buena. Las otras 432 no tienen par a propósito: a su llave le faltan retos sobre esa idea, y ofrecen «Practicar esta llave». Ese reto no
+    siempre sale el primero, porque `elegir_variante` prefiere antes lo que no se ha respondido en 14 días. El ejemplo de 6.6.5 (`mover-borra-datos`) no vale: sus dos retos son de otras llaves.
+166. **La hucha y la caja del distrito, en 3D,** de noche y de día, con los topes de 5.10. Los fotogramas traen solo la zona que cambia. La hucha mide 960 × 880, y no 720 × 900. **No se han hecho en 3D** la blindada (se abre como la caja fuerte), el
+    estuche (el dibujo se tiñe con el forro), el botín (el resumen no enseña objetos) ni la cerradura de cristal (el SVG se adapta al número de ruedas y pesa diez veces menos). Falta la cámara del Banco.
+167. **Los recorridos que faltaban.** Los 24 de 7.6.4 están escritos, y el 24 espera a que haya una web publicada. Con ellos y con una búsqueda de errores a propósito se corrigieron fallos del motor y del guardado: acertar con «Dígame por
+    qué» corta la racha de fallos, el examen de acceso es un intento al día y se sigue si se deja a medias, sin sitio para guardar no se pierde lo jugado, y dos pestañas no se pisan. Cada pestaña recuerda su partida en
+    `sessionStorage` (`rc.partida`), que manda sobre la de `rc.ajustes.v1`. En las pruebas de acceso, una rueda con una respuesta desconocida vuelve al final (K41), pero ya no cuenta a la primera.
+168. **«Guardar el juego en este equipo»** (6.11.1) no está. El *service worker* guarda lo que se va visitando, pero nadie ofrece descargarlo todo, ni se borra lo que ya no nombra ningún manifiesto. Va con el resto del *service worker*, apagado hasta H2.
 
 ---
 

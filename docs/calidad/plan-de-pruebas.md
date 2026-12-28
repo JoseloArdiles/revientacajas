@@ -119,13 +119,13 @@ El plan maestro pide 24 recorridos de principio a fin, `E2E-01` a `E2E-24` (apar
 | 01 Primera vez | Sí | `portada.spec.ts`, «la primera visita no pide nada» |
 | 02 Prólogo con aciertos | Sí | `prologo.spec.ts`, «el prólogo de principio a fin». Cada distrito tiene el suyo |
 | 03 Prólogo fallando cada reto una vez | Sí | La misma prueba, en su variante con fallos |
-| 04 Pistas | Sí, repartido | Pedirlas: `prologo.spec.ts` y `lamina-del-reto.spec.ts`. El orden y el precio: `crates/nucleo/tests/reglas.rs` |
-| 05 Guardado | Sí | `prologo.spec.ts`, «recargar en cualquier punto»; `partidas.spec.ts` |
-| 06 Exportar e importar | Sí | `portada.spec.ts` y `partidas.spec.ts`, entre dos navegadores |
-| 07 Partida dañada | En parte | `partidas.spec.ts`, «una partida estropeada»; `portada.spec.ts`, el archivo que no es una partida. Falta recorrer la pantalla que ofrece importar una copia |
-| 08 Tema sin destello | Sí | `tema.spec.ts`, «el primer fotograma ya es de…» |
-| 09 Solo teclado | En parte | Trozos en `prologo.spec.ts`, `casilleros.spec.ts` y `minijuegos.spec.ts`; el foco, en `tema.spec.ts`. No hay un recorrido entero sin ratón |
-| 10 Movimiento reducido | En parte | `lamina.spec.ts`, `apertura.spec.ts` y `tema.spec.ts`. No se mira pantalla por pantalla |
+| 04 Pistas | Sí | `recorridos-pistas.spec.ts`: van en orden y, con la bolsa vacía, las paga la rueda |
+| 05 Guardado | Sí | `recorridos-guardado.spec.ts`, recargando en puntos al azar; `partidas.spec.ts` |
+| 06 Exportar e importar | Sí | `recorridos-guardado.spec.ts`: una caja a medias se exporta en Chromium y se sigue en Firefox |
+| 07 Partida dañada | Sí | `recorridos-guardado.spec.ts`, «una partida dañada» |
+| 08 Tema sin destello | Sí | `recorridos-guardado.spec.ts`, «sin destello», y `tema.spec.ts` |
+| 09 Solo teclado | Sí | `recorridos-teclado.spec.ts`. En WebKit se salta: en Windows el tabulador no pasa por los enlaces |
+| 10 Movimiento reducido | Sí | `recorridos-teclado.spec.ts`: apunta todo lo que se mueve de sitio, pantalla por pantalla |
 | 11 Lámina paso a paso | Sí | `lamina.spec.ts` |
 | 12 La apertura se salta | Sí | `apertura.spec.ts`, «se salta con cualquier tecla» |
 | 13 Sin conexión | Sí | `app/test/despliegue/sin-conexion.spec.ts`: con una sola visita y sin red, se empieza el golpe y se juega una rueda. Con el service worker encendido, que hoy solo lleva la vista previa |
@@ -160,8 +160,6 @@ una idea.
 
 | Qué | Por qué importa |
 |---|---|
-| Un distrito entero solo con el teclado (09) | Hoy se prueba por trozos, y entre dos trozos se puede perder el foco |
-| La pantalla de partida dañada (07) | Es el peor momento para que algo no funcione |
 | Capturas de más pantallas | Hoy solo se comparan la portada, un ajuste, las letras y una lámina |
 | Medir cuánto código prueban las pruebas de Rust | El plan pide un 85 % en `nucleo` y `memoria`. No está puesto |
 | Un iPhone de verdad | WebKit en Windows no se comporta igual que Safari |
