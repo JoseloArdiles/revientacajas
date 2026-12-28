@@ -6,6 +6,9 @@ import { COLA, ENVIADOS, type Cajon, type Enviada } from './cajon.ts';
 import type { Destino } from './destino.ts';
 import { LIMITES } from './proyeccion.ts';
 
+/** De un destino, aquí solo hace falta esto. */
+export type AdondeSeBorra = Pick<Destino, 'borrar'>;
+
 const DIA = 24 * 60 * 60_000;
 /** Los mismos que en el servidor: después ya no hay nada allí. */
 const DIAS_GUARDADO = 180;
@@ -37,7 +40,7 @@ export function archivoDeLoEnviado(enviadas: readonly Enviada[]): string {
  */
 export async function borrarLoEnviado(
 	cajon: Cajon,
-	destino: Destino,
+	destino: AdondeSeBorra,
 	partida: string
 ): Promise<number | null> {
 	const prefijo = `${ENVIADOS}${partida}/`;
@@ -57,7 +60,7 @@ export async function borrarLoEnviado(
 /** Al abrir el juego: lo que se pidió borrar y no se pudo, y las copias que ya han caducado. */
 export async function borrarPendientes(
 	cajon: Cajon,
-	destino: Destino,
+	destino: AdondeSeBorra,
 	ahora = Date.now()
 ): Promise<void> {
 	const caducan = new Date(ahora - DIAS_GUARDADO * DIA).toISOString();
@@ -72,7 +75,7 @@ export async function borrarPendientes(
 /** Cada clave acaba con el número de la sesión. `false` si se queda alguna sin borrar. */
 async function pedirQueSeBorren(
 	cajon: Cajon,
-	destino: Destino,
+	destino: AdondeSeBorra,
 	claves: readonly string[]
 ): Promise<boolean> {
 	for (let i = 0; i < claves.length; i += LIMITES.sesiones_por_borrado) {

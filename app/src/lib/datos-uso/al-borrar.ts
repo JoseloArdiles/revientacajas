@@ -1,7 +1,14 @@
 // Lo que hay que hacer con lo enviado cuando se borra una partida entera, aunque no esté abierta (P27-1 y P27-10).
 import { COLA, enElEquipo } from './cajon.ts';
-import { destino } from './destino.ts';
-import { borrarLoEnviado, loEnviado } from './enviado.ts';
+import { borrarLoEnviado, loEnviado, type AdondeSeBorra } from './enviado.ts';
+
+/**
+ * La dirección del servidor solo está en `compartir.ts`, y `cargo xtask presupuesto` lo comprueba: aquí se pide al
+ * borrar, no antes. Si no se puede descargar, es como no tener conexión.
+ */
+const servidor: AdondeSeBorra = {
+	borrar: async (peticion) => (await import('./compartir.ts')).destino().borrar(peticion)
+};
 
 /** Las sesiones de esas partidas que siguen en el servidor. */
 export async function sesionesEnviadas(partidas: readonly string[]): Promise<number> {
@@ -18,6 +25,6 @@ export const olvidarPendientes = (partida: string): Promise<void> => enElEquipo.
  */
 export async function borrarEnviadoDe(partidas: readonly string[]): Promise<boolean> {
 	let todo = true;
-	for (const id of partidas) todo = (await borrarLoEnviado(enElEquipo, destino(), id)) !== null && todo;
+	for (const id of partidas) todo = (await borrarLoEnviado(enElEquipo, servidor, id)) !== null && todo;
 	return todo;
 }

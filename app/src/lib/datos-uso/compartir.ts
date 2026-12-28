@@ -11,6 +11,9 @@ import { destino, type Destino } from './destino.ts';
 import * as enviado from './enviado.ts';
 import { Envio } from './envio.ts';
 
+/** Para `al-borrar.ts`: así la dirección no sale en ningún otro archivo de la web. */
+export { destino };
+
 export interface EstadoDatosDeUso extends Consentimiento {
 	/** Los hechos que esperan para salir. */
 	pendientes: number;
