@@ -3,7 +3,6 @@
 	// espera como está.
 	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { errorVisto } from '#lib/diario/errores.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { avisos } from './avisos.svelte.ts';
@@ -52,11 +51,6 @@
 		return segundos < 60
 			? `Guardado ${cuando.format(-segundos, 'second')}.`
 			: `Guardado ${cuando.format(-Math.round(segundos / 60), 'minute')}.`;
-	});
-
-	const sinGuardar = $derived(abierta && !!juego.sinGuardar);
-	$effect(() => {
-		if (sinGuardar) errorVisto('P28-6');
 	});
 
 	function ir(ruta: '/' | '/plano' | '/insignias' | '/ajustes/aspecto') {

@@ -22,6 +22,8 @@
 	function mirarFoco() {
 		const activo = document.activeElement;
 		if (!activo || activo === document.body || region.contains(activo)) return;
+		// Con el ratón no hay foco que tapar: en Safari se lo queda todo el grupo donde se ha pulsado.
+		if (!activo.matches(':focus-visible')) return;
 		const a = activo.getBoundingClientRect();
 		const r = region.getBoundingClientRect();
 		// Algo tan grande como la página, que tiene el foco al «Saltar al contenido» y, en Safari, al pulsar un botón

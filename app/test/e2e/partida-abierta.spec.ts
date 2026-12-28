@@ -1,5 +1,6 @@
 // La partida que se está jugando, cuando algo va mal alrededor: el navegador se queda sin sitio, hay dos pestañas o
 // dos pantallas la piden a la vez. Nada de eso puede perder lo jugado ni dejarla cerrada con llave.
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import type { Almacen } from '../../src/lib/partidas/almacen.ts';
 import type * as Partida from '../../src/lib/partidas/partida.ts';
@@ -107,6 +108,27 @@ test('sin sitio para guardar no se cambia de partida, y se sigue con la que hab�
 	await expect(page.getByText('ahora juega Rosa')).toBeVisible();
 	await banco(page);
 	expect((await nombres(page)).sort()).toEqual(['Gata', 'Rosa']);
+});
+
+test('si jugando no se puede guardar, se dice, y la copia que se exporta lleva lo último', async ({ page }) => {
+	await quePuedaLlenarse(page);
+	await conPartidas(page, 'Lince');
+	await entrarComo(page, 'Lince');
+	const aviso = page.getByRole('status').filter({ hasText: 'No se ha podido guardar tu progreso.' });
+	await page.getByRole('link', { name: /Cambiar de partida/ }).click();
+	await lleno(page, true);
+	await page.getByRole('button', { name: 'Cambiar el alias' }).click();
+	const nombrar = page.getByRole('dialog');
+	await nombrar.getByRole('textbox').fill('Gata');
+	await nombrar.getByRole('button', { name: 'Cambiar el alias' }).click();
+	await nombrar.getByRole('button', { name: 'Dejarlo como está' }).click();
+	await expect(aviso).toContainText('No queda sitio');
+
+	const descarga = page.waitForEvent('download');
+	await aviso.getByRole('button', { name: 'Exportar progreso' }).click();
+	const archivo = await readFile(await (await descarga).path(), 'utf8');
+	expect(archivo).toContain('"Gata"');
+	await expect(page.getByRole('status').filter({ hasText: 'Progreso exportado' })).toBeVisible();
 });
 
 test('si no cabe la que sustituye a otra, al repetirlo la sustituye', async ({ page }) => {

@@ -14,7 +14,10 @@ import {
 	type VistaPartida
 } from '#lib/nucleo/motor.ts';
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
+import { page } from '$app/state';
 import { arranqueListo } from '#lib/diario/arranque.ts';
+import { pantallaDe } from '#lib/diario/donde.ts';
+import { avisos } from '#lib/interfaz/avisos.svelte.ts';
 import { almacen } from '#lib/partidas/almacen.ts';
 import { abrirPartida, nuevaPartida, type Cierre, type PartidaAbierta } from '#lib/partidas/partida.ts';
 import { cuandoHayaUnRato } from '#lib/rato.ts';
@@ -145,6 +148,23 @@ class Juego {
 		}
 	}
 
+	/** P28-6. Con un botón, el aviso se queda hasta que se cierre: quien siga jugando sin verlo lo perdería todo. */
+	private avisarDeQueNoSeGuarda({ diario, motor }: PartidaAbierta, problema = ''): void {
+		diario.apuntar({ que: 'error', error: 'P28-6', pantalla: pantallaDe(page.route.id) });
+		avisos.poner({
+			tipo: 'aviso',
+			titulo: 'No se ha podido guardar tu progreso.',
+			texto: `${problema} Llévate una copia antes de cerrar el juego.`.trim(),
+			accion: {
+				texto: 'Exportar progreso',
+				hacer: () => {
+					const alias = this.vista?.perfil.alias ?? '';
+					void import('#lib/partidas/exportar.ts').then((m) => m.exportarPartida(motor.id, alias));
+				}
+			}
+		});
+	}
+
 	/** `yaEsta` se mira al llegarle el turno: puede que otra pantalla la haya abierto mientras se esperaba. */
 	private async abrirCon(abrir: () => Promise<PartidaAbierta>, yaEsta = () => false): Promise<void> {
 		const antes = this.abriendo;
@@ -159,8 +179,14 @@ class Juego {
 			this.sinGuardar = undefined;
 			abierta.guardado.alCambiar = () => {
 				const { estado, problema } = abierta.guardado;
-				if (estado === 'guardado') this.guardadaEl = Date.now();
-				this.sinGuardar = estado === 'error' ? problema : undefined;
+				if (estado === 'guardado') {
+					this.guardadaEl = Date.now();
+					this.sinGuardar = undefined;
+				}
+				// Cada intento pasa por «pendiente»: lo que no se ha guardado sigue sin guardarse, y se dice una vez.
+				if (estado !== 'error') return;
+				if (this.sinGuardar === undefined) this.avisarDeQueNoSeGuarda(abierta, problema);
+				this.sinGuardar = problema;
 			};
 			// Abrir el juego también es una acción: el núcleo no tiene reloj, y así sabe qué día es.
 			const { vista } = await abierta.jugar({ tipo: 'Entrar' });

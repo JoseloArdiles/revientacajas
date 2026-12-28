@@ -23207,6 +23207,9 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 168. **«Guardar el juego en este equipo»** (6.11.1 y 5.14.2) está en Ajustes, «Tus datos», detrás de la misma bandera que el *service worker*: apagado hasta H2. Baja de cuatro en cuatro solo lo que va a pedir ese navegador: **13,3 MB** (14,2 en
     pantallas de densidad doble), y no los 29 que se calculaban. Dice cuánto falta, se puede parar y seguir otro día, avisa si no hay red o no cabe, y la copia se borra sin tocar las partidas. Al activarse una versión nueva se borra de la caché
     lo que esa versión ya no nombra. Si cambian los sonidos, `node arte/audio/generar.mjs pesos` vuelve a apuntar lo que pesan. Sin probar en un Safari de verdad.
+169. **Otra búsqueda de errores.** La etiqueta de Ferro elige un sitio que no tape ningún botón, si lo hay; en una pantalla estrecha aún puede taparlos, y se va con «Entendido». Durante la corazonada no funcionan las teclas de los botones que no se ven. Lo contestado
+    sigue marcado si se recarga en «Dígame por qué», y tras compilar se enseña el programa que se probó, no lo que se escribió después. El mercado, antes de acabar el prólogo, dice cuándo abre. Y P28-6 («No se ha podido guardar tu progreso») sale en cuanto pasa, y no
+    solo al abrir la pausa: su botón exporta lo que se está jugando, aunque no se haya podido guardar.
 
 ---
 

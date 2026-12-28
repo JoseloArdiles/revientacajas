@@ -1,12 +1,10 @@
 // Guardar y abrir archivos.
+import type { Exportado } from './partidas/almacen.ts';
 import { esEscritorio, llamar } from './plataforma.ts';
 
 /** Guarda un texto con ese nombre: en la web, una descarga; en el escritorio se pregunta dónde. */
-export async function descargar(nombre: string, texto: string): Promise<void> {
-	if (esEscritorio()) {
-		await llamar('guardar_archivo', { nombre, texto });
-		return;
-	}
+export async function descargar(nombre: string, texto: string): Promise<Exportado> {
+	if (esEscritorio()) return llamar('guardar_archivo', { nombre, texto });
 	const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
 	const enlace = document.createElement('a');
 	enlace.href = url;
@@ -14,6 +12,7 @@ export async function descargar(nombre: string, texto: string): Promise<void> {
 	enlace.click();
 	// Safari empieza la descarga un poco después del clic: si la dirección ya no existe, no baja nada.
 	setTimeout(() => URL.revokeObjectURL(url), 60_000);
+	return 'guardado';
 }
 
 /** Pide un archivo `.json`. `null` si se cierra la ventana sin elegir. */
