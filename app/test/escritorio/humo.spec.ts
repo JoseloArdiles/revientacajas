@@ -170,34 +170,35 @@ test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', 
 async function interceptarOpener(pagina: Page): Promise<string[]> {
 	const pedidas: string[] = [];
 	// La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`.
-	await pagina.route(
-		(url) => url.hostname === 'ipc.localhost' && decodeURIComponent(url.pathname) === '/plugin:opener|open_url',
-		async (ruta: Route) => {
-			pedidas.push((ruta.request().postDataJSON() as { url: string }).url);
-			await ruta.fulfill({
-				status: 200,
-				contentType: 'application/json',
-				headers: {
-					'Tauri-Response': 'ok',
-					// Es otra «web» (ipc.localhost): sin esto la página no ve la cabecera.
-					'Access-Control-Allow-Origin': '*',
-					'Access-Control-Expose-Headers': 'Tauri-Response'
-				},
-				body: 'null'
-			});
-		}
-	);
-	// Si se empieza a interceptar con una llamada a medias, esa falla, y Tauri hace las demás sin `fetch` hasta que
-	// se recarga la página: se escapaban una de cada cinco o de cada quince veces.
-	await pagina.reload();
-	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
-	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la intercepción no
-	// funcionara, esta llamada llegaría al backend, que la rechaza (no está en la capacidad), y
-	// la prueba pararía aquí sin abrir ningún navegador.
-	expect(await invocar(pagina, 'plugin:opener|open_url', { url: 'https://example.com/sonda' })).toBe(
-		'bien'
-	);
-	expect(pedidas).toEqual(['https://example.com/sonda']);
+	const esAbrir = (url: URL) =>
+		url.hostname === 'ipc.localhost' && decodeURIComponent(url.pathname) === '/plugin:opener|open_url';
+	const responder = async (ruta: Route) => {
+		pedidas.push((ruta.request().postDataJSON() as { url: string }).url);
+		await ruta.fulfill({
+			status: 200,
+			contentType: 'application/json',
+			headers: {
+				'Tauri-Response': 'ok',
+				// Es otra «web» (ipc.localhost): sin esto la página no ve la cabecera.
+				'Access-Control-Allow-Origin': '*',
+				'Access-Control-Expose-Headers': 'Tauri-Response'
+			},
+			body: 'null'
+		});
+	};
+	// Antes de pulsar el enlace de verdad se comprueba que se intercepta. Alguna vez no se consigue: si había una llamada
+	// a medias, Tauri hace las demás sin `fetch` hasta que se recarga la página, y en la CI Playwright ha llegado a no
+	// ver la red de la página recargada. Entonces se pone otra vez y se recarga. No se abre ningún navegador: si la
+	// llamada se escapa, llega al backend, que la rechaza (no está en la capacidad).
+	const sonda = 'https://example.com/sonda';
+	await expect(async () => {
+		await pagina.unroute(esAbrir);
+		await pagina.route(esAbrir, responder);
+		await pagina.reload();
+		await expect(empezar(pagina)).toBeVisible({ timeout: 15_000 });
+		expect(await invocar(pagina, 'plugin:opener|open_url', { url: sonda })).toBe('bien');
+	}).toPass({ timeout: 60_000 });
+	expect(pedidas).toEqual([sonda]);
 	pedidas.length = 0;
 	return pedidas;
 }
