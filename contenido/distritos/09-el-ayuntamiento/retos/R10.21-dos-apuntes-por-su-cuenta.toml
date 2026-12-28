@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Dos apuntes por su cuenta"
 nivel = "N2"
 conceptos = ["C10.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Palanca ha apuntado 2 cosas en el libro del Registro por su cuenta. Tiene que salir `Van 40` y, debajo, `Van 42`, pero no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 mod registro {

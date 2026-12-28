@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El buzón de sugerencias"
 nivel = "N2"
 conceptos = ["C11.3", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien lee las notas del buzón y, al final, dice cuántas había. ¿Compila este programa?"
 codigo = '''
 fn main() {

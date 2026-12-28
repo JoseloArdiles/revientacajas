@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un aviso por teletipo"
 nivel = "N3"
 conceptos = ["C11.5", "C05.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien manda un aviso al hotel, palabra por palabra. ¿Compila este programa?"
 codigo = '''
 fn main() {

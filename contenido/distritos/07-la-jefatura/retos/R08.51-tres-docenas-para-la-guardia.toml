@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Tres docenas para la guardia"
 nivel = "N2"
 conceptos = ["C08.4", "C03.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La cesta trae 3 docenas para la guardia de noche. `contar` recibe docenas y entrega huevos. ¿Qué falta en la línea 5 para que imprima `36 huevos`?"
 codigo = '''
 struct Docenas(u32);

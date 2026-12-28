@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Un retrato con bigote"
 nivel = "N2"
 conceptos = ["C08.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un testigo ha descrito a alguien con bigote. El programa tendría que enseñar la ficha entera, pero no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 @@arriba:// Retrato robot@@

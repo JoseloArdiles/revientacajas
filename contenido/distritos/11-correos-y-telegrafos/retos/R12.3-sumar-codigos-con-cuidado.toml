@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Sumar códigos con cuidado"
 nivel = "N2"
 conceptos = ["C12.2", "C12.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Si en un texto hay letras, el motivo de `parse` es `invalid digit found in string`. ¿Qué imprime este programa?"
 codigo = '''
 use std::num::ParseIntError;

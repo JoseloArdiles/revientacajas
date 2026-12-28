@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Se abre el taller"
 nivel = "N1"
 conceptos = ["C03.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien llama a la puerta de un taller. ¿Qué imprime?"
 codigo = '''
 fn abrir() {

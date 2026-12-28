@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Tres copias del plano"
 nivel = "N3"
 conceptos = ["C10.7", "C10.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El código de Planos está en su propio `.rs`, y `main` necesita lo que hay dentro. ¿Qué se pone en cada hueco?"
 codigo = '''
 mod @@alta@@;

@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres cestas y cuatro preguntas"
 nivel = "N2"
 conceptos = ["C16.6", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada número son los kilos de una cesta de mejillones. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La ficha que no se fotocopia"
 nivel = "N2"
 conceptos = ["C08.1", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Esta ficha solo guarda números. ¿Compila este programa?"
 codigo = '''
 struct Caja {

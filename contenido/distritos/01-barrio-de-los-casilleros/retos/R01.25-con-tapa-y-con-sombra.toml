@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Con tapa y con sombra"
 nivel = "N3"
 conceptos = ["C01.6", "C01.5", "C01.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Tres `let dial`, un `+=` y una fotocopia. Sigue el programa línea a línea. ¿Qué imprime?"
 enunciado_facil = "Hay 3 `let dial`, un `+=` y una copia. Sigue el programa línea a línea. ¿Qué imprime?"
 codigo = '''

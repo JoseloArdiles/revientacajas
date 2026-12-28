@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La cerradura de 8 casillas"
 nivel = "N2"
 conceptos = ["C02.3", "C02.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El número de la llave se guarda en un `u8`, como el de los dientes. ¿Compila este programa?"
 codigo = '''
 fn main() {

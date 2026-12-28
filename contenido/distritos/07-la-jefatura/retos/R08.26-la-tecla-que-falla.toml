@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La tecla que falla"
 nivel = "N2"
 conceptos = ["C08.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "A una máquina de escribir le falla una tecla. Primero tiene que salir esa letra, sin comillas. Debajo, la ficha entera, con un renglón por campo. ¿Qué va en cada hueco?"
 codigo = '''
 #[derive(Debug)]

@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La cuenta de los bultos"
 nivel = "N2"
 conceptos = ["C11.1", "C02.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El mozo apunta lo que pesa cada bulto. En el hueco 0 pone otra cosa: cuántos huecos tiene ya la lista. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

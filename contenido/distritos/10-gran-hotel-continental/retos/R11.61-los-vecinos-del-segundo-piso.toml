@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Los vecinos del segundo piso"
 nivel = "N3"
 conceptos = ["C11.8", "C11.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que juntar a quienes duermen en el mismo piso. ¿Qué se pone en el hueco para que imprima `Piso 2: [\"Vela\", \"Salas\"]`?"
 codigo = '''
 use std::collections::HashMap;

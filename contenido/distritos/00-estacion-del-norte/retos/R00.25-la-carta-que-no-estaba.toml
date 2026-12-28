@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "La carta que no estaba"
 nivel = "N1"
 conceptos = ["C00.8", "C00.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa compila, empieza a funcionar y se detiene con un error:"
 codigo = '''
 fn main() {

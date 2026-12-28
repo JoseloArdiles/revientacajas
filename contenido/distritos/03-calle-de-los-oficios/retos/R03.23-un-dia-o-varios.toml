@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un día o varios"
 nivel = "N2"
 conceptos = ["C03.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El relojero cobra 50 si solo trabaja un día. Si no, 20 por día. ¿Compila este programa?"
 codigo = '''
 fn cobro(dias: u32) -> u32 {

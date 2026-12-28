@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El rango de La Sombra"
 nivel = "N2"
 conceptos = ["C10.4", "C10.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Los campos de `Ficha` llevan `pub`. Las variantes de `Rango`, no. ¿Qué imprime este programa?"
 codigo = '''
 mod banda {

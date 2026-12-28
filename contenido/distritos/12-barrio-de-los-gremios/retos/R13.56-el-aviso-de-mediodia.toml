@@ -5,7 +5,7 @@ titulo = "El aviso de mediodía"
 nivel = "N3"
 conceptos = ["C13.5", "C13.6", "C13.4"]
 etiquetas = ["rareza"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "A mediodía, la fragua avisa a quien trabaja dentro y también a la calle. ¿Qué imprime este programa?"
 codigo = '''
 trait Avisar {

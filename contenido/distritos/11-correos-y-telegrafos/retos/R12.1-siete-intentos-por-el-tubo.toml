@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Siete intentos por el tubo"
 nivel = "N2"
 conceptos = ["C12.5", "C12.4", "C12.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el impreso pone cuántos intentos quedan para abrir la caja. ¿Compila este programa?"
 codigo = '''
 fn main() {

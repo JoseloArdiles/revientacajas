@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Nudos en la maroma"
 nivel = "N3"
 conceptos = ["C05.2", "C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un marinero va atando nudos a una maroma, uno por metro. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

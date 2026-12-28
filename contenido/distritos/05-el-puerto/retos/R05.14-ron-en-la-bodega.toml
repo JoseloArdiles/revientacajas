@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Ron en la bodega"
 nivel = "N1"
 conceptos = ["C05.3", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un barril de ron baja de la cubierta a la bodega. ¿Compila este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un botín más en el estante"
 nivel = "N3"
 conceptos = ["C11.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que apuntar otro botín y decir cuál fue el primero. ¿Compila este programa?"
 codigo = '''
 fn main() {

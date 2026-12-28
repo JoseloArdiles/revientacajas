@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Lo que cabe en la funda"
 nivel = "N1"
 conceptos = ["C13.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Las fundas del taller se hacen a medida: hay para limas, para llaves y para marcas. ¿De qué tipo es esta?"
 codigo = '''
 struct Funda<T> {

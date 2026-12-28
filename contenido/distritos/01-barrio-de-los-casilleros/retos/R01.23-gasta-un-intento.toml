@@ -4,7 +4,7 @@ tipo = "escribir"
 titulo = "Gasta un intento"
 nivel = "N2"
 conceptos = ["C01.5", "C01.4", "C01.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Empiezas con 3 `intentos`. Resta uno con `-=` e imprime el texto `Quedan 2 intentos`, con la variable dentro:"
 enunciado_facil = "Crea `intentos` con un 3. Resta 1 con `-=`. Imprime el texto `Quedan 2 intentos`, con la variable dentro:"
 libro = "3.1"

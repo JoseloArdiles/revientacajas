@@ -6,7 +6,7 @@ tipo = "compila"
 titulo = "Un precio en el mostrador"
 nivel = "N2"
 conceptos = ["C06.1", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Con `pase` se mira cuánto cuesta copiar un plano. ¿Compila este programa?"
 codigo = '''
 fn main() {

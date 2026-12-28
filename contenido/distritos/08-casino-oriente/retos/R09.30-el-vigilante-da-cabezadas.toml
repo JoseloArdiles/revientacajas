@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El vigilante da cabezadas"
 nivel = "N2"
 conceptos = ["C09.10", "C08.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Lo que dice el vigilante depende de si está dormido o despierto. ¿Qué se escribe en el hueco para mirar cómo está?"
 codigo = '''
 enum Vigilante {

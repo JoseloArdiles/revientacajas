@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Hacerse millonario por la cara"
 nivel = "N2"
 conceptos = ["C10.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Gato quiere un millón sin abrir ninguna caja. ¿Compila este programa?"
 codigo = '''
 mod banda {

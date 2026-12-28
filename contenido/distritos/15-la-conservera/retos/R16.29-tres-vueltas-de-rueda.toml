@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres vueltas de rueda"
 nivel = "N3"
 conceptos = ["C16.7", "C16.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Fermín busca el número que abre el candado de la nave. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un símbolo lo cambia todo"
 nivel = "N2"
 conceptos = ["C00.9", "C00.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "¿Compila este programa?"
 codigo = '''
 fn main() {

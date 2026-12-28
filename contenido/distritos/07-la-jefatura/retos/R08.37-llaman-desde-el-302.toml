@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Llaman desde el 302"
 nivel = "N1"
 conceptos = ["C08.3", "C08.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La centralita apunta una llamada en su ficha. ¿Compila este programa?"
 codigo = '''
 struct Llamada {

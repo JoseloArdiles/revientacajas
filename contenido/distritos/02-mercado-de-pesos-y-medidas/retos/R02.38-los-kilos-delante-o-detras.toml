@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Los kilos, delante o detrás"
 nivel = "N2"
 conceptos = ["C02.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un puesto apunta primero los kilos y después el precio. El otro lo hace al revés. ¿Qué imprime el programa, tal como está?"
 codigo = '''
 fn main() {

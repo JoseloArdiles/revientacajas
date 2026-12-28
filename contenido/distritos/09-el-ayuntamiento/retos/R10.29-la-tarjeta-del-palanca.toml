@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La tarjeta del Palanca"
 nivel = "N2"
 conceptos = ["C10.6", "C10.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Palanca se ha hecho una tarjeta de visita que pone `alcalde`. ¿Qué imprime este programa?"
 codigo = '''
 mod alcaldia {

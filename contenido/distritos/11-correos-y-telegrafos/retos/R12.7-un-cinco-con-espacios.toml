@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un cinco con espacios"
 nivel = "N3"
 conceptos = ["C12.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Han escrito el número con un espacio a cada lado, y `trim` los quita. ¿Compila este programa?"
 codigo = '''
 fn leer_intentos(texto: &str) -> Result<u32, String> {

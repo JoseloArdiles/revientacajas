@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Dos llamadas de la 204"
 nivel = "N1"
 conceptos = ["C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la centralita apuntan a qué hora hay que despertar a cada habitación. ¿Qué imprime este programa?"
 codigo = '''
 use std::collections::HashMap;

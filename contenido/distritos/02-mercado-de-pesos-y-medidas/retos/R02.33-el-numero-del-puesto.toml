@@ -5,7 +5,7 @@ tipo = "compila"
 titulo = "El número del puesto"
 nivel = "N2"
 conceptos = ["C02.2", "C02.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`parse` saca un número de un texto. ¿Compila este programa?"
 codigo = '''
 fn main() {

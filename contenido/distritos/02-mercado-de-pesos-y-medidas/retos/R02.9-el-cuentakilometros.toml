@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El cuentakilómetros"
 nivel = "N3"
 conceptos = ["C02.3", "C00.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "¿Compila? Si no, toca la línea que señala el Escribano. Si compila, di cómo acaba con `cargo run`:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Harina en la báscula"
 nivel = "N2"
 conceptos = ["C05.9", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La carga pasa por la báscula de la aduana y después se anuncia. ¿Compila este programa?"
 codigo = '''
 fn pesar(saco: String) -> String {

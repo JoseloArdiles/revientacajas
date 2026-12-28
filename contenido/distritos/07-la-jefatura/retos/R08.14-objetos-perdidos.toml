@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Objetos perdidos"
 nivel = "N1"
 conceptos = ["C08.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un paraguas lleva 30 días en el estante 4. Su ficha está a medias, y el programa no compila. ¿Qué hay que poner entre las llaves?"
 codigo = '''
 struct Objeto {

@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Un siete para la suite"
 nivel = "N1"
 conceptos = ["C11.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al rótulo de la puerta le falta el 7 del final. ¿Con qué se pega?"
 codigo = '''
 fn main() {

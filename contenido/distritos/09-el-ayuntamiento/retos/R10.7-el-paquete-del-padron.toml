@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "El paquete del padrón"
 nivel = "N1"
 conceptos = ["C10.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este paquete solo tiene lo que ves: su programa y su `Cargo.toml`. ¿Qué *crate* hay dentro?"
 codigo = '''
 fn main() {

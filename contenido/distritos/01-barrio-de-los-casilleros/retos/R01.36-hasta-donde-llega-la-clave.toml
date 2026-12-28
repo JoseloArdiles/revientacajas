@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Hasta dónde llega la clave"
 nivel = "N2"
 conceptos = ["C01.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La línea 4 crea `clave`. Desde ahí se puede usar, pero no hasta el final del programa:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Un papel para la tienda"
 nivel = "N2"
 conceptos = ["C10.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La tienda ya tiene su propio `src/tienda.rs`, pero el programa no compila. ¿Qué hay que hacer?"
 codigo = '''
 use tienda::precio;

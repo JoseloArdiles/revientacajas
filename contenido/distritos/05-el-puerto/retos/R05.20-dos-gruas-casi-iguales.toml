@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Dos grúas casi iguales"
 nivel = "N2"
 conceptos = ["C05.6", "C02.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "De cada grúa se apunta el número y la letra de su muelle. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

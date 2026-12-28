@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Lola y Pepe en la fragua"
 nivel = "N2"
 conceptos = ["C13.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la fragua se apunta qué hace cada cual. ¿Qué imprime este programa?"
 codigo = '''
 use std::fmt;

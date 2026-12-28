@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Cinco llamadas en cola"
 nivel = "N2"
 conceptos = ["C08.2", "C01.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la centralita se apunta una nota por cada llamada que se atiende. ¿Qué imprime este programa?"
 codigo = '''
 struct Linea {

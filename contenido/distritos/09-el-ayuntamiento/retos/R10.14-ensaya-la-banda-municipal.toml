@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Ensaya la banda municipal"
 nivel = "N1"
 conceptos = ["C10.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El departamento de Música tiene otro dentro, el de las trompetas. ¿Compila este programa?"
 codigo = '''
 mod musica {

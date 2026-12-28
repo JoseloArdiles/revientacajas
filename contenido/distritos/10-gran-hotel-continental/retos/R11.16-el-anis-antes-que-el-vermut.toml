@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El anís, antes que el vermut"
 nivel = "N1"
 conceptos = ["C11.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el bar de la terraza quieren la carta por orden alfabético. ¿Compila este programa?"
 codigo = '''
 use std::collections::HashMap;

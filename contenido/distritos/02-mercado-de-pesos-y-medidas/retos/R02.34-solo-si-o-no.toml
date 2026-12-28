@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Solo sí o no"
 nivel = "N2"
 conceptos = ["C02.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El tasador guarda en un `bool` si la caja está abierta. ¿Qué otros datos se pueden guardar en un `bool`?"
 codigo = '''
 fn main() {

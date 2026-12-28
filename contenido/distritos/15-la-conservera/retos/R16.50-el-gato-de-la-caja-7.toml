@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El gato de la caja 7"
 nivel = "N2"
 conceptos = ["C16.4", "C06.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada número es el de una caja, y en la 7 se ha dormido el gato de la fábrica. ¿Compila este programa?"
 codigo = '''
 fn main() {

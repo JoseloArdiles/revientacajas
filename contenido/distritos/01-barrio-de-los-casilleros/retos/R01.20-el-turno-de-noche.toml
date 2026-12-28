@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "El turno de noche"
 nivel = "N3"
 conceptos = ["C01.4", "C01.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El programa tiene que imprimir `Turno 1` y después `Turno 2`. ¿Qué cambio lo consigue?"
 codigo = '''
 fn main() {

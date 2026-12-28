@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Lo que cabe en un byte"
 nivel = "N2"
 conceptos = ["C02.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El tasador guarda la hora de cierre en un `u8`, que ocupa muy poco. ¿Para qué otros datos le sirve?"
 codigo = '''
 fn main() {

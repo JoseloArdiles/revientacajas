@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Tres plantas bajo tierra"
 nivel = "N1"
 conceptos = ["C02.1", "C02.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La cámara del tasador está en la planta -3. Elige un tipo en el que quepa:"
 codigo = '''
 fn main() {

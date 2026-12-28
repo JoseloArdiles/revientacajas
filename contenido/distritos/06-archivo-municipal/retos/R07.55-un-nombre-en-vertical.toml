@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Un nombre en vertical"
 nivel = "N3"
 conceptos = ["C07.5", "C07.4", "C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Como `nombre[i]` no vale, este programa pide un trozo en cada vuelta. ¿Qué imprime? Si se detiene antes de acabar, escribe lo que haya salido y márcalo:"
 codigo = '''
 fn main() {

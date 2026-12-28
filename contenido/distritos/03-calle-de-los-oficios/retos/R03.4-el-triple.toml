@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El triple"
 nivel = "N2"
 conceptos = ["C03.3", "C03.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "A esta función le faltan la salida y la cuenta. Complétala para que el programa imprima `42`:"
 codigo = '''
 fn triple(n: u32) @@salida@@ {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La propina se queda dentro"
 nivel = "N2"
 conceptos = ["C01.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La propina se cuenta aparte, dentro de un bloque. ¿Compila este programa?"
 codigo = '''
 fn main() {

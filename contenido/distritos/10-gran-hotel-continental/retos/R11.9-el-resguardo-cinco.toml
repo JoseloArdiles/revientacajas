@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El resguardo número cinco"
 nivel = "N1"
 conceptos = ["C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien baja al guardarropa y enseña un 5. ¿Compila este programa?"
 codigo = '''
 use std::collections::HashMap;

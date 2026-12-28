@@ -5,7 +5,7 @@ tipo = "senalar"
 titulo = "Un farol en otro cajón"
 nivel = "N1"
 conceptos = ["C10.7", "C10.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Esto es `src/main.rs`, y `encender` está en `src/farol.rs`:"
 codigo = '''
 mod farol;

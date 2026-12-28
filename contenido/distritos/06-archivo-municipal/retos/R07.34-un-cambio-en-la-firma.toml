@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Un cambio en la firma"
 nivel = "N3"
 conceptos = ["C07.3", "C06.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Jefe quiere que las funciones admitan también recortes y literales. ¿En qué firma se puede poner `&str`, sin tocar nada más?"
 codigo = '''
 fn medir(aviso: &String) -> usize {

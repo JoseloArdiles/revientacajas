@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La lámpara de araña"
 nivel = "N1"
 conceptos = ["C09.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La lámpara del vestíbulo del casino tiene su selector. ¿Qué puede valer una variable de tipo `Lampara`?"
 codigo = '''
 #[derive(Debug)]

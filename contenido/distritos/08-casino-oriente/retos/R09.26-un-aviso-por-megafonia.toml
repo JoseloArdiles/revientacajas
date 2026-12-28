@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Un aviso por megafonía"
 nivel = "N1"
 conceptos = ["C09.7", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Por megafonía a veces llaman a alguien de una mesa, y a veces no. ¿Qué se pone detrás de `if let` para mirar el aviso?"
 codigo = '''
 fn main() {

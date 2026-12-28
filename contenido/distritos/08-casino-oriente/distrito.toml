@@ -5,12 +5,10 @@
 # paradas anteriores: una en la hucha y dos en cada una de las demás. La tragaperras va de posiciones, de rampas y de lo que llevan
 # dentro; la ruleta, del apartado que puede estar vacío y de no dejarse ninguna rampa ni ponerlas en mal orden; la banca, de mirar un
 # apartado sin `match`, de los métodos de un selector y de las rampas con portero.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "08-casino-oriente"
 parada = 8
 nombre = "Casino Oriente"
-publicado = false
+publicado = true
 capitulos_libro = ["6.1", "6.2", "6.3", "19.3"]
 capitulos_temario = [9]
 conceptos = [

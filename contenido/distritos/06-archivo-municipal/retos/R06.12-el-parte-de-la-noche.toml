@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El parte de la noche"
 nivel = "N1"
 conceptos = ["C06.1", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Una función lee el parte del vigilante, y `main` lo vuelve a usar después. ¿Qué imprime este programa?"
 codigo = '''
 fn leer(parte: &String) {

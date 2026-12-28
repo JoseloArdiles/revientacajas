@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La clave de las tres salas"
 nivel = "N3"
 conceptos = ["C07.5", "C07.4", "C07.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La clave de hoy son las letras por las que empiezan estas salas. Escribe qué se añade en cada vuelta para que imprima `ÁÍÓ`:"
 codigo = '''
 fn main() {

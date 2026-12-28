@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Un paquete en el buzón"
 nivel = "N1"
 conceptos = ["C09.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ayer, el buzón del casino estaba vacío. Hoy ha llegado un paquete de 2 kilos, pero así no compila. ¿Qué hay que entregar en la línea 15?"
 codigo = '''
 enum Buzon {

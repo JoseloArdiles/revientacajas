@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "El cartel de hoy"
 nivel = "N1"
 conceptos = ["C04.1", "C04.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El cartel del tranvía cambia según los viajeros que lleve. Hoy lleva 35:"
 codigo = '''
 fn main() {

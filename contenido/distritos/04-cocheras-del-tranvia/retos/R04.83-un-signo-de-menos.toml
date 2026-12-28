@@ -5,7 +5,7 @@ titulo = "Un signo de menos"
 nivel = "N2"
 conceptos = ["C04.1"]
 plataformas = ["escritorio"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Con un `=` se guarda y con dos se compara, y es muy normal confundirlos. ¿Consigues el artículo E0308 quitándole uno al `if` que mira si has acertado?"
 libro = "3.5"
 explicacion = """

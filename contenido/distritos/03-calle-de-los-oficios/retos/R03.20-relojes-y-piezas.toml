@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Relojes y piezas"
 nivel = "N2"
 conceptos = ["C03.2", "C03.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El relojero apunta lo que tiene en la mesa. Compara la llamada con la firma. ¿Qué imprime?"
 codigo = '''
 fn apuntar(relojes: u32, piezas: u32) {

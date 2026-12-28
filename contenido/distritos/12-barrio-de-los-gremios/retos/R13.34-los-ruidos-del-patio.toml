@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Los ruidos del patio"
 nivel = "N3"
 conceptos = ["C13.8", "C13.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el patio del gremio hay un yunque y una campana. ¿Compila este programa?"
 codigo = '''
 trait Sonoro {

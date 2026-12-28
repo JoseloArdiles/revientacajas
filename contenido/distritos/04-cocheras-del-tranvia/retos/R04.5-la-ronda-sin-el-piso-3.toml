@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La ronda sin el piso 3"
 nivel = "N2"
 conceptos = ["C04.8", "C04.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El vigilante hace su ronda, pero hay un piso que no revisa. ¿Qué imprime?"
 codigo = '''
 fn main() {

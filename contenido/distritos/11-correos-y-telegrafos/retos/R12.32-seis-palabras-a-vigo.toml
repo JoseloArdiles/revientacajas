@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Seis palabras a Vigo"
 nivel = "N3"
 conceptos = ["C12.6", "C12.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el segundo telegrama, el número de palabras va escrito con letras. ¿Qué imprime este programa?"
 codigo = '''
 fn contar(texto: &str) -> Result<u32, String> {

@@ -7,12 +7,10 @@
 # y aprovechar lo que ya viene hecho; los maestros, de las dos cosas a la vez: quién puede entrar por cada puerta.
 #
 # Y una blindada opcional, con seis ruedas propias y dos mezcladas: los huecos y las insignias, donde más engañan.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "12-barrio-de-los-gremios"
 parada = 12
 nombre = "Barrio de los Gremios"
-publicado = false
+publicado = true
 capitulos_libro = ["10.1", "10.2", "18.2"]
 capitulos_temario = [13]
 conceptos = ["C13.1", "C13.2", "C13.3", "C13.4", "C13.5", "C13.6", "C13.7", "C13.8", "C13.9"]

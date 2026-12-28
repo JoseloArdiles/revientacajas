@@ -9,12 +9,10 @@
 #
 # «Sala de recortes» empieza con textos sin tildes (`teletipo`), sigue con lo que ocupa una eñe y con las filas (`recortes`) y acaba
 # con lo mismo dentro de una función (`hemeroteca`).
-#
-# `publicado = false` hasta que se juegue.
 id = "06-archivo-municipal"
 parada = 6
 nombre = "El Archivo Municipal"
-publicado = false
+publicado = true
 capitulos_libro = ["4.2", "4.3"]
 capitulos_temario = [6, 7]
 conceptos = [

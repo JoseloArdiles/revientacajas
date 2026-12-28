@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "El reparto de los periódicos"
 nivel = "N1"
 conceptos = ["C11.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El botones quiere la lista de puertas con periódico siempre igual: `[102, 204, 310]`. Una sola línea se encarga de eso:"
 codigo = '''
 use std::collections::HashMap;

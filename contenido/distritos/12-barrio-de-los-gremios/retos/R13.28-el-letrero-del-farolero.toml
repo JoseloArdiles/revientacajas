@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "El letrero del farolero"
 nivel = "N2"
 conceptos = ["C13.6", "C13.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El farolero ya tiene su letrero, y quiere colgarlo en la calle del gremio. El programa no compila. ¿Qué línea señala el Escribano?"
 codigo = '''
 trait Oficio {

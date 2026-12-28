@@ -5,7 +5,7 @@ tipo = "compila"
 titulo = "Una inicial para el apodo"
 nivel = "N3"
 conceptos = ["C07.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que bordar la inicial del apodo en un pañuelo. ¿Compila este programa?"
 codigo = '''
 fn main() {

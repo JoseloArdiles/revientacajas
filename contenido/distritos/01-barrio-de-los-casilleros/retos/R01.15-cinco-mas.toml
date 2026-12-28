@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Cinco más"
 nivel = "N1"
 conceptos = ["C01.5", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Suma 5 a lo que ya hay en `botin`, para que imprima `Botín: 15`:"
 codigo = '''
 fn main() {

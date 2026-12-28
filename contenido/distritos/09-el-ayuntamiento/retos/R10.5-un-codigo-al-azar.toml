@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un código al azar"
 nivel = "N2"
 conceptos = ["C10.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un proyecto nuevo, con su programa y su `Cargo.toml`. ¿Compila este programa?"
 codigo = '''
 use rand::Rng;

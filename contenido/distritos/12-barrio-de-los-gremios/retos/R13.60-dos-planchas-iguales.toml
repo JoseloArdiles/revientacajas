@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Dos planchas iguales"
 nivel = "N3"
 conceptos = ["C13.7", "C05.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El chapista saca una plancha igual que otra y comprueba que miden lo mismo. ¿Qué insignias hay que pedirle al Escribano en el hueco?"
 codigo = '''
 use std::fmt;

@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "¿Cuántas veces se vacía la taquilla?"
 nivel = "N2"
 conceptos = ["C05.8", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al terminar `main`, ¿cuántas veces se libera la memoria de las letras «lingotes»?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Lo que pesan los relojes"
 nivel = "N2"
 conceptos = ["C05.9", "C05.2", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ya sabes quién tiene la llave en cada línea. Ahora, lo que se ve: ¿qué imprime?"
 codigo = '''
 fn revisar(bulto: String) -> (String, usize) {

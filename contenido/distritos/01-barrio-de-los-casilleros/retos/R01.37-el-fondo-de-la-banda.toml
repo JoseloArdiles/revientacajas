@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "El fondo de la banda"
 nivel = "N2"
 conceptos = ["C01.5", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Coloca las líneas para que imprima `Antes: 15` y después `Después: 40`. Sobra una:"
 codigo = '''
 fn main() {

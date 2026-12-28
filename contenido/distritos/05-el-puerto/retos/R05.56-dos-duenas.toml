@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Dos dueñas, dos taquillas"
 nivel = "N1"
 conceptos = ["C05.7", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Completa la línea 3 para que `original` y `gemela` sean dueñas cada una de su propio texto:"
 codigo = '''
 fn main() {

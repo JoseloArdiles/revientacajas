@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Por triplicado"
 nivel = "N1"
 conceptos = ["C10.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Una instancia tiene 2 hojas, y Alcaldía pide 3 copias. Tiene que salir `6 hojas`, pero no compila. ¿Cómo se llega a `copias` desde `instancias`?"
 codigo = '''
 mod alcaldia {

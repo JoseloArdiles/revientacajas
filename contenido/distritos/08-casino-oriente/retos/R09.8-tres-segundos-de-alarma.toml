@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres segundos de alarma"
 nivel = "N3"
 conceptos = ["C09.9", "C09.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Suena el timbre de la alarma del casino. ¿Qué imprime este programa?"
 codigo = '''
 enum Alarma {

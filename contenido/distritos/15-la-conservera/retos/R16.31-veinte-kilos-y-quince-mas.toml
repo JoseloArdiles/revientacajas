@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Veinte kilos y quince más"
 nivel = "N2"
 conceptos = ["C16.2", "C06.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`cargar` suma kilos cada vez que se usa. ¿Qué pasa si el `println!` se pone entre las líneas 4 y 5?"
 codigo = '''
 fn main() {

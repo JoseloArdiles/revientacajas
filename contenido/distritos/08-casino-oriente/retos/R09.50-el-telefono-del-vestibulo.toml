@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El teléfono del vestíbulo"
 nivel = "N2"
 conceptos = ["C09.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el casino hay un letrero luminoso encima del teléfono y otro encima de cada mesa. ¿Compila este programa?"
 codigo = '''
 #[derive(Debug)]

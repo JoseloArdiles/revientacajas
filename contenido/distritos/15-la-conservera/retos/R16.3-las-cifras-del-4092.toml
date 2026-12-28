@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Las cifras del 4092"
 nivel = "N2"
 conceptos = ["C16.8", "C16.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La banda quiere las cifras del código por separado, para probarlas de una en una. ¿Compila este programa?"
 codigo = '''
 fn main() {

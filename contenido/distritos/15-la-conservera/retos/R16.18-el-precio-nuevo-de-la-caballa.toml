@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El precio nuevo de la caballa"
 nivel = "N2"
 conceptos = ["C16.1", "C01.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "A media noche cambia el precio de la lata. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

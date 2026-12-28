@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El teletipo teclea dos veces"
 nivel = "N1"
 conceptos = ["C07.3", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`teclear` pide un `&str`. Elige qué darle en cada llamada para que escriba primero `lluvia y viento` y después, solo `lluvia`:"
 codigo = '''
 fn teclear(texto: &str) {

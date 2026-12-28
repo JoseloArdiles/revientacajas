@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Las ruedas y los tornillos"
 nivel = "N3"
 conceptos = ["C03.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Detrás del primer `=` hay un bloque, y detrás del segundo, un `let`. ¿Compila este programa?"
 enunciado_facil = "Detrás del primer `=` hay un bloque. Detrás del segundo hay un `let`. ¿Compila este programa?"
 codigo = '''

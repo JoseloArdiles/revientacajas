@@ -8,7 +8,7 @@
 id = "00-estacion-del-norte"
 parada = 0
 nombre = "Estación del Norte"
-publicado = false
+publicado = true
 capitulos_libro = ["1.2", "1.3", "3.4"]
 capitulos_temario = [0]
 conceptos = [

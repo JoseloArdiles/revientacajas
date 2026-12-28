@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Los libros del Registro"
 nivel = "N1"
 conceptos = ["C10.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El programa funciona, pero `main` repite el camino. ¿Qué línea hay que añadir para que baste con `libros::abrir()` y `libros::cerrar()`?"
 codigo = '''
 mod registro {

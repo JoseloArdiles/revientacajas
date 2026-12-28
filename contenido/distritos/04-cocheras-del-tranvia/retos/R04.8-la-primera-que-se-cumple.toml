@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La primera que se cumple"
 nivel = "N1"
 conceptos = ["C04.1", "C04.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Por dónde se entra depende de cuántos guardias haya. ¿Qué imprime?"
 codigo = '''
 fn main() {

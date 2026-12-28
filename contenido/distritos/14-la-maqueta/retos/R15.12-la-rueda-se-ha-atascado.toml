@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La rueda se ha atascado"
 nivel = "N1"
 conceptos = ["C15.2", "C15.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al final de la línea 7 hay un texto entre comillas. ¿Cuándo se lee?"
 codigo = '''
 fn vueltas(ruedas: u32) -> u32 {

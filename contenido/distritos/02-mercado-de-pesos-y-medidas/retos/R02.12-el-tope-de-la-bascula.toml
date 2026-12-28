@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "El tope de la báscula"
 nivel = "N1"
 conceptos = ["C02.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La báscula de las especias guarda el peso en un `u8`. ¿Cuál es el número más alto que puede marcar?"
 codigo = '''
 fn main() {

@@ -12,7 +12,7 @@
 id = "02-mercado-de-pesos-y-medidas"
 parada = 2
 nombre = "Mercado de Pesos y Medidas"
-publicado = false
+publicado = true
 capitulos_libro = ["3.2"]
 capitulos_temario = [2]
 conceptos = [

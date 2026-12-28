@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "La polea del telón"
 nivel = "N2"
 conceptos = ["C15.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El telón de la maqueta sube y baja con una polea. Al pasar `cargo test`, el Escribano no deja pasar una línea:"
 codigo = '''
 fn subir(altura: u32) -> u32 {

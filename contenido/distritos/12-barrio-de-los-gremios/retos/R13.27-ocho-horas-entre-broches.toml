@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Ocho horas entre broches"
 nivel = "N2"
 conceptos = ["C13.6", "C13.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El taller de bisutería cobra por horas. La firma de `cobrar` está en la forma corta. ¿Cuál es la larga que pide lo mismo?"
 codigo = '''
 trait Oficio {

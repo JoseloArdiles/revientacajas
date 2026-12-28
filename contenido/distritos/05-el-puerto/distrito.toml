@@ -12,7 +12,7 @@
 id = "05-el-puerto"
 parada = 5
 nombre = "El Puerto"
-publicado = false
+publicado = true
 capitulos_libro = ["4.1"]
 capitulos_temario = [5]
 conceptos = [

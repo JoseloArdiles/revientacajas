@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Dos puertas y un solo vigilante"
 nivel = "N2"
 conceptos = ["C06.1", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El vigilante mira una puerta y después la otra. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

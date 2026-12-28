@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "De quién son las letras"
 nivel = "N1"
 conceptos = ["C07.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cuando se imprime `recorte`, ¿de dónde salen sus letras?"
 codigo = '''
 fn main() {

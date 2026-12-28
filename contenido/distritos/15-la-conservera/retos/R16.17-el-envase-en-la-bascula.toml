@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El envase en la báscula"
 nivel = "N2"
 conceptos = ["C16.1", "C03.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La báscula tiene que descontar lo que pesa el envase. ¿Compila este programa?"
 codigo = '''
 fn main() {

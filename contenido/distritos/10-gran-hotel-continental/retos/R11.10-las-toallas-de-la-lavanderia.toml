@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Las toallas de la lavandería"
 nivel = "N1"
 conceptos = ["C11.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la lavandería suman las toallas de cada sitio. ¿Qué se sabe seguro de las vueltas de este `for`?"
 codigo = '''
 use std::collections::HashMap;

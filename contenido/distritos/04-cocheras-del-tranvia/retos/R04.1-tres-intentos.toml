@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres intentos"
 nivel = "N1"
 conceptos = ["C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un `for` recorre un rango de números. ¿Qué imprime?"
 codigo = '''
 fn main() {

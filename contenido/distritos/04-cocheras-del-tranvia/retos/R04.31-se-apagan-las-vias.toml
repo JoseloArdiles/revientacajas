@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Se apagan las vías"
 nivel = "N2"
 conceptos = ["C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al cerrar las cocheras, el vigilante apaga las luces vía por vía. ¿Qué imprime?"
 codigo = '''
 fn main() {

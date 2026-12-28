@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "El tren de las ocho"
 nivel = "N3"
 conceptos = ["C12.7", "C12.4", "C08.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La segunda hora está escrita con letras. ¿Qué se ve en la pantalla al ejecutar este programa?"
 codigo = '''
 fn leer(texto: &str) -> Result<u32, String> {

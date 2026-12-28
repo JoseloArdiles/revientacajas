@@ -6,7 +6,7 @@ tipo = "predecir_salida"
 titulo = "Los pisos 9, 10 y 15"
 nivel = "N1"
 conceptos = ["C04.1", "C04.2", "C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La ronda ya está montada. Calcula qué sale en los pisos 9, 10 y 15. ¿Cuál es la ronda entera?"
 codigo = '''
 fn main() {

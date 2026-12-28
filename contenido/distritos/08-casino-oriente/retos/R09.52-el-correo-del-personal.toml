@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El correo del personal"
 nivel = "N2"
 conceptos = ["C09.7", "C04.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El botones del casino recorre los apartados del personal y va apuntando lo que encuentra. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

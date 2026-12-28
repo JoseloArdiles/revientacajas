@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Arriba el telón"
 nivel = "N1"
 conceptos = ["C09.1", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La orquesta empieza a tocar y sube el telón. ¿Qué se escribe en el hueco para que la última línea sea `Subido`?"
 codigo = '''
 #[derive(Debug)]

@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Se apagan los focos"
 nivel = "N1"
 conceptos = ["C15.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La función `quedan` está fuera de `tests`, y aun así la prueba la puede llamar en la línea 11:"
 codigo = '''
 fn quedan(focos: u32) -> u32 {

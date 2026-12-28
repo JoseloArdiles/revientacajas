@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un vals de treinta notas"
 nivel = "N2"
 conceptos = ["C13.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la mesa de la relojera hay una caja de música abierta. ¿Compila este programa?"
 codigo = '''
 enum Melodia {

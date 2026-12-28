@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Los viajes del ascensor"
 nivel = "N1"
 conceptos = ["C11.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El ascensorista apunta los pisos que le van pidiendo. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

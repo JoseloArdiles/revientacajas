@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Lo que hay detrás del guion"
 nivel = "N2"
 conceptos = ["C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La línea 3 guarda la posición del guion. Escribe dónde tiene que empezar el segundo recorte para que imprima `sala: cerrada`:"
 codigo = '''
 fn main() {

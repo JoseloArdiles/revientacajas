@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "El armario de la limpieza"
 nivel = "N3"
 conceptos = ["C11.10", "C06.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que leer lo último que se guardó en el armario. Así no compila. Cambia la zona marcada para que imprima `Lo último: cubo` y, debajo, `Hay 2 cosas`:"
 codigo = '''
 fn main() {

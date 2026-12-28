@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Nada por menos de cinco"
 nivel = "N2"
 conceptos = ["C11.3", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el carrito de los desayunos, lo que cueste menos de 5 pasa a costar 5. Así no compila. Cambia la zona marcada para que imprima `[5, 12, 5]`:"
 codigo = '''
 fn main() {

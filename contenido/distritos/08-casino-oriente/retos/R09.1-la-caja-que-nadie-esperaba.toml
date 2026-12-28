@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La caja que nadie esperaba"
 nivel = "N2"
 conceptos = ["C09.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`botin` dice cuánto se puede sacar de cada caja. ¿Compila este programa?"
 codigo = '''
 enum TipoCaja {

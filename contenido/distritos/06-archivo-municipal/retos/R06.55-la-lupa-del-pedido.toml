@@ -4,7 +4,7 @@ tipo = "encontrar_bug"
 titulo = "La lupa del pedido"
 nivel = "N3"
 conceptos = ["C06.2", "C05.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El pedido tiene que acabar en `mapa, lupa, lacre`. El programa compila, pero la lupa no aparece. Toca la línea culpable y arréglala:"
 codigo = '''
 fn anadir(hoja: &mut String, cosa: &str) {

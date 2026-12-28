@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La segunda vuelta"
 nivel = "N1"
 conceptos = ["C04.7", "C02.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La taquilla enseña sus precios uno a uno. ¿Cuánto vale `precio` en la segunda vuelta?"
 codigo = '''
 fn main() {

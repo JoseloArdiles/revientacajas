@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La fotocopia"
 nivel = "N1"
 conceptos = ["C01.3", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Fíjate en cuándo se guarda cada cosa. ¿Qué imprime?"
 codigo = '''
 fn main() {

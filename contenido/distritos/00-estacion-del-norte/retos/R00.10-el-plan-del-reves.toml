@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El plan del revés"
 nivel = "N2"
 conceptos = ["C00.1", "C00.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien ha copiado el plan con prisas. ¿Qué aparece en la pantalla al ejecutarlo?"
 codigo = '''
 fn main() {

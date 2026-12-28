@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Cuidado con las agujas"
 nivel = "N1"
 conceptos = ["C14.6", "C07.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la escalera de la torre hay un aviso para quien sube. ¿Compila este programa?"
 codigo = '''
 fn main() {

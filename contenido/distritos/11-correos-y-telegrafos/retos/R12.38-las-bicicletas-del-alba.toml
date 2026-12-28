@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Las bicicletas del alba"
 nivel = "N1"
 conceptos = ["C12.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al alba salen las bicicletas de los carteros. ¿Compila este programa?"
 codigo = '''
 use std::num::ParseIntError;

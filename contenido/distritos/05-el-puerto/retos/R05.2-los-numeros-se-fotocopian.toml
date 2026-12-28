@@ -5,7 +5,7 @@ tipo = "compila"
 titulo = "Los números se fotocopian"
 nivel = "N2"
 conceptos = ["C05.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Aquí lo que pasa de una variable a otra es un número, y después se usan las dos. ¿Compila?"
 codigo = '''
 fn main() {

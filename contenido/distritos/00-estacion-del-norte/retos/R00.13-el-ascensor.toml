@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Las plantas del ascensor"
 nivel = "N1"
 conceptos = ["C00.6", "C00.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "¿Qué aparece en la pantalla?"
 codigo = '''
 fn main() {

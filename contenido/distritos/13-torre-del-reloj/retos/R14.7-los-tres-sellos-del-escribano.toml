@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Los tres sellos del Escribano"
 nivel = "N3"
 conceptos = ["C14.4", "C14.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`primera` no lleva ningún hilo escrito, y compila. ¿Qué otras firmas valen también tal como están?"
 codigo = '''
 fn primera(s: &str) -> &str {

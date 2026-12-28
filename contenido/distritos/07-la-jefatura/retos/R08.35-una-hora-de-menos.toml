@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "Una hora de menos"
 nivel = "N3"
 conceptos = ["C08.6", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un reloj requisado va atrasado. Se pone en hora y se guarda. Ordena las líneas para que imprima `De las 4 a las 5` y, debajo, `Se guarda a las 5`. Sobra una:"
 codigo = '''
 struct Reloj {

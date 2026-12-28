@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Una multa y una fianza"
 nivel = "N2"
 conceptos = ["C08.4", "C02.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el mostrador de la Jefatura se cobran una multa y una fianza. ¿Compila este programa?"
 codigo = '''
 struct Multa(u32);

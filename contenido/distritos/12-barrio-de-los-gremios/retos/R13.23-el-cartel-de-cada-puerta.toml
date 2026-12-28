@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El cartel de cada puerta"
 nivel = "N2"
 conceptos = ["C13.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el patio, cada taller cuelga en la puerta su hora de abrir. ¿Compila este programa?"
 codigo = '''
 trait Taller {

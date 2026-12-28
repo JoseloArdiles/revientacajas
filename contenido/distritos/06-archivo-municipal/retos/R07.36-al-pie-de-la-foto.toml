@@ -4,7 +4,7 @@ tipo = "encontrar_bug"
 titulo = "Al pie de la foto"
 nivel = "N3"
 conceptos = ["C07.4", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al pie de una foto tiene que salir `Foto de Peña`. Para sacar el apellido se cuenta desde el final, pero se pierde una letra. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {

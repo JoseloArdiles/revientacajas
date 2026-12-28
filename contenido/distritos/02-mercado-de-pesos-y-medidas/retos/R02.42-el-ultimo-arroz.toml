@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El último arroz"
 nivel = "N3"
 conceptos = ["C02.2", "C02.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Quedan 30 kilos de arroz y alguien pide 40. ¿Compila este programa?"
 codigo = '''
 fn main() {

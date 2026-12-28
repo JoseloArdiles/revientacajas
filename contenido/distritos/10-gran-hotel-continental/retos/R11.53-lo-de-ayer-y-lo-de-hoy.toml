@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Lo de ayer y lo de hoy"
 nivel = "N2"
 conceptos = ["C11.9", "C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la cocina comparan lo que se ha pedido ayer y hoy. ¿Compila este programa?"
 codigo = '''
 use std::collections::HashMap;

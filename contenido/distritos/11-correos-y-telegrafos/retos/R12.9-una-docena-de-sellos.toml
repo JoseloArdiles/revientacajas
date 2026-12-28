@@ -4,7 +4,7 @@ tipo = "completar_match"
 titulo = "Una docena de sellos"
 nivel = "N1"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la ventanilla de sellos, alguien ha escrito «docena» donde iba un número. ¿Qué se pone en el hueco para enseñar el motivo?"
 codigo = '''
 fn main() {

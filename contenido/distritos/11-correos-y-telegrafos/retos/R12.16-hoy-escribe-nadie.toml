@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Hoy escribe nadie"
 nivel = "N1"
 conceptos = ["C12.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El programa se para en el apartado vacío. ¿Qué hay que poner en la línea 4 para que ahí imprima `Escribe nadie` y siga con el último?"
 codigo = '''
 fn main() {

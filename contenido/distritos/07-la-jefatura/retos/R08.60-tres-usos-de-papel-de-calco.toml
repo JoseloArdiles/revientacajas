@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres usos de papel de calco"
 nivel = "N3"
 conceptos = ["C08.6", "C04.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "A una hoja de papel de calco le quedan 3 usos. `gastar` quita uno y contesta si queda alguno. ¿Qué imprime este programa?"
 codigo = '''
 struct Calco {

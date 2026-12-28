@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Una silla libre"
 nivel = "N1"
 conceptos = ["C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la mesa 3 queda libre la silla 4. En las demás no queda ninguna. ¿Qué entrega la función en cada caso?"
 codigo = '''
 fn silla_libre(mesa: u32) -> Option<u32> {

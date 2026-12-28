@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La primera cifra, en una nota"
 nivel = "N2"
 conceptos = ["C14.2", "C14.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien ha apuntado en una nota por dónde empieza la combinación. ¿Compila este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La etiqueta con comas"
 nivel = "N2"
 conceptos = ["C02.7", "C02.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El tasador guarda los datos de un reloj. ¿Compila este programa?"
 codigo = '''
 fn main() {

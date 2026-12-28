@@ -5,7 +5,7 @@ tipo = "opcion_multiple"
 titulo = "La planta «dos», con letras"
 nivel = "N1"
 conceptos = ["C12.2", "C15.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Todo esto cabría dentro de `main`. ¿Qué se gana con `planta` aparte?"
 codigo = '''
 fn planta(texto: &str) -> Result<u32, String> {

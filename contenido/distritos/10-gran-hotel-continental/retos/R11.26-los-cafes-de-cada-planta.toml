@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Los cafés de cada planta"
 nivel = "N3"
 conceptos = ["C11.4", "C05.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la cocina apuntan los cafés de cada planta. ¿Compila este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La tómbola del 27"
 nivel = "N1"
 conceptos = ["C10.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la tómbola municipal sale siempre el 27. Quieren usar `rand`, un *crate* que da números al azar. ¿Qué hay que hacer primero?"
 codigo = '''
 fn main() {

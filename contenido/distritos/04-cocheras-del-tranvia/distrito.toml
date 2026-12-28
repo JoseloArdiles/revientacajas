@@ -12,7 +12,7 @@
 id = "04-cocheras-del-tranvia"
 parada = 4
 nombre = "Cocheras del Tranvía"
-publicado = false
+publicado = true
 capitulos_libro = ["3.5", "2"]
 capitulos_temario = [4]
 conceptos = [

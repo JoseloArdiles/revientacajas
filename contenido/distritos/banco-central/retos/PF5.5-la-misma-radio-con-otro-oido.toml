@@ -5,7 +5,7 @@ tipo = "predecir_salida"
 titulo = "La misma radio, con otro oído"
 nivel = "N2"
 conceptos = ["C16.5", "C07.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ahora se ejecuta `chivato alarma radio.txt` con la variable `IGNORAR_MAYUSCULAS=1` puesta. ¿Qué imprime?"
 codigo = '''
 use std::{env, fs, io, process};

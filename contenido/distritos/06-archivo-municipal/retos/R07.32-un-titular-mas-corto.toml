@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un titular más corto"
 nivel = "N2"
 conceptos = ["C07.2", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`abreviar` recibe un titular y entrega solo el principio. ¿Compila este programa?"
 codigo = '''
 fn abreviar(titular: &str) -> String {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Silencio, que hay pregón"
 nivel = "N2"
 conceptos = ["C10.7", "C10.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El pregón está en su propio `src/pregon.rs`, y `main` lo manda leer. ¿Compila este programa?"
 codigo = '''
 mod pregon;

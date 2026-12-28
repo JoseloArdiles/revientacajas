@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Las horas del relojero"
 nivel = "N1"
 conceptos = ["C03.5", "C03.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El relojero cobra por horas y cuenta en días. Elige la última línea, la que entrega el resultado:"
 codigo = '''
 fn horas(dias: u32) -> u32 {

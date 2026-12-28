@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El escondite"
 nivel = "N2"
 conceptos = ["C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`main` guarda un diamante y se lo pasa a una función. ¿Compila este programa?"
 codigo = '''
 fn esconder(botin: String) {

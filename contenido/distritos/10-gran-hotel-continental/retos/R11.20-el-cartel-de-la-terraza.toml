@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El cartel de la terraza"
 nivel = "N1"
 conceptos = ["C11.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hoy hace viento y alguien completa el cartel de la terraza. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

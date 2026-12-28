@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La báscula contesta en inglés"
 nivel = "N1"
 conceptos = ["C12.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La báscula ha contestado `number too large to fit in target type`. ¿Qué ponía en el impreso?"
 codigo = '''
 fn main() {

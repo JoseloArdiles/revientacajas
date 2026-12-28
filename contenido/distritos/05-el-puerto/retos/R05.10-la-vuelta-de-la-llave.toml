@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La vuelta de la llave"
 nivel = "N1"
 conceptos = ["C05.9", "C03.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La caja tiene que volver a `main` después de la revisión. Elige la última línea de `revisar`:"
 codigo = '''
 fn revisar(bulto: String) -> String {

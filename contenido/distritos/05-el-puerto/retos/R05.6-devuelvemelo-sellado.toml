@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Devuélvemelo sellado"
 nivel = "N2"
 conceptos = ["C05.5", "C05.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un paquete pasa por la aduana. ¿Qué imprime?"
 codigo = '''
 fn marcar(mut paquete: String) -> String {

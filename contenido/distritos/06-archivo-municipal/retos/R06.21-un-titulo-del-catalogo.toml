@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Un título del catálogo"
 nivel = "N1"
 conceptos = ["C06.7", "C06.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa compila y funciona, pero `leer` pide más de lo que necesita. ¿Qué tipo tendría que llevar su parámetro?"
 codigo = '''
 fn leer(titulo: String) {

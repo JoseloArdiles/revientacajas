@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Lo que mide el plano"
 nivel = "N3"
 conceptos = ["C06.4", "C05.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Jefe mira el plano, alguien lo mide y al final se le añade un patio. El programa compila:"
 codigo = '''
 fn main() {

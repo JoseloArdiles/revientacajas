@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La ficha de las averías"
 nivel = "N1"
 conceptos = ["C14.5", "C14.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Esta ficha mira un texto del libro de averías, sin copiarlo. ¿De qué tipo es su campo?"
 codigo = '''
 struct Averia<'a> {

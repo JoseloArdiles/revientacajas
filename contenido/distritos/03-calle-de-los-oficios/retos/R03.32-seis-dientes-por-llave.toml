@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Seis dientes por llave"
 nivel = "N2"
 conceptos = ["C03.5", "C03.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La función guarda la cuenta en `total`, y en la línea siguiente solo está `total`. ¿Compila este programa?"
 codigo = '''
 fn dientes(llaves: u32) -> u32 {

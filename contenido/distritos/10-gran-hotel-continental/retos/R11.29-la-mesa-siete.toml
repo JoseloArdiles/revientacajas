@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La mesa siete"
 nivel = "N2"
 conceptos = ["C11.8", "C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el comedor, una mesa es de quien la pide primero. ¿Qué se hace en cada vuelta para que la 7 sea de Salas?"
 codigo = '''
 use std::collections::HashMap;

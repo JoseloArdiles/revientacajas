@@ -4,7 +4,7 @@ tipo = "escribir"
 titulo = "Dos bolsas"
 nivel = "N2"
 conceptos = ["C01.5", "C01.4", "C01.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Guarda 40 en `botin`, súmale 25 con `+=` e imprime el texto `Botín: 65`, con la variable dentro:"
 enunciado_facil = "Guarda 40 en `botin`. Súmale 25 con `+=`. Imprime el texto `Botín: 65`, con la variable dentro:"
 libro = "3.1"

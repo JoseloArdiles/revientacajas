@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Las letras del mensaje"
 nivel = "N2"
 conceptos = ["C06.7", "C06.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`contar_letras` tiene que contar sin quedarse con el mensaje. Completa el tipo de su parámetro:"
 codigo = '''
 fn contar_letras(texto: @@tipo@@) -> usize {

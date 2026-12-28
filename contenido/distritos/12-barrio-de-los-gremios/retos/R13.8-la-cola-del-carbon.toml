@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La cola del carbón"
 nivel = "N1"
 conceptos = ["C13.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la cola del carbón se cuentan los sacos, y también las iniciales de quien espera. ¿Compila este programa?"
 codigo = '''
 fn cuantos(cola: &[T]) -> usize {

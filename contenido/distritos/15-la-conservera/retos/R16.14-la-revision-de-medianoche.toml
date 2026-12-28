@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La revisión de medianoche"
 nivel = "N1"
 conceptos = ["C16.4", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Las latas se ponen en la cinta transportadora con `iter()`. ¿Qué pasa si en la línea 3 se escribe `into_iter()`?"
 codigo = '''
 fn main() {

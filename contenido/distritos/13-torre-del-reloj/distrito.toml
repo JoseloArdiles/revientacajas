@@ -5,12 +5,10 @@
 # Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
 # en cada caja fuerte. La hucha va de cuánto dura cada cosa; los engranajes, de qué va atado a qué; y el campanario, de las dos a
 # la vez, con las fichas que guardan un pase. Es la tercera parada con más riesgo de atasco: no lleva caja blindada.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "13-torre-del-reloj"
 parada = 13
 nombre = "La Torre del Reloj"
-publicado = false
+publicado = true
 capitulos_libro = ["10.3"]
 capitulos_temario = [14]
 conceptos = ["C14.1", "C14.2", "C14.3", "C14.4", "C14.5", "C14.6", "C14.7"]

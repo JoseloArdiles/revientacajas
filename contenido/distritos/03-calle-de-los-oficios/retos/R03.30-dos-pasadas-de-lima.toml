@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Dos pasadas de lima"
 nivel = "N2"
 conceptos = ["C03.8", "C03.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La cerrajera ajusta una llave. ¿Qué sale en la pantalla, línea a línea?"
 codigo = '''
 fn probar() {

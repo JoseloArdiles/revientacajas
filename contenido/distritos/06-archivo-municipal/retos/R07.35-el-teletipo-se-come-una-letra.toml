@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El teletipo se come una letra"
 nivel = "N3"
 conceptos = ["C07.4", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El teletipo está roto y se come el final de cada apodo. ¿Qué imprime este programa? Si se detiene antes de acabar, escribe lo que haya salido y márcalo:"
 codigo = '''
 fn sin_final(apodo: &str) -> &str {

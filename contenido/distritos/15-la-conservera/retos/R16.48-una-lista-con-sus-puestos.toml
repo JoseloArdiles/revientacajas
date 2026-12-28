@@ -8,7 +8,7 @@ tipo = "ordenar"
 titulo = "Una lista con sus puestos"
 nivel = "N2"
 conceptos = ["C16.10", "C16.9", "C16.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Queda el tercer bucle. Con la banda ya ordenada de más a menos botín, era `for p in &banda { n += 1; lista.push(…); }`. Monta la cadena de estaciones que hace lo mismo. Sobran dos líneas:"
 enunciado_facil = "Queda el tercer bucle. La banda ya está ordenada de más a menos botín. El bucle era `for p in &banda { n += 1; lista.push(…); }`. Monta la cadena de estaciones que hace lo mismo. Sobran 2 líneas:"
 codigo = '''

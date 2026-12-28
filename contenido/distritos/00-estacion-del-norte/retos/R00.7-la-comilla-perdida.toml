@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La comilla perdida"
 nivel = "N1"
 conceptos = ["C00.5", "C00.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "¿Compila este programa?"
 codigo = '''
 fn main() {

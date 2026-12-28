@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Quién se llevó la caja"
 nivel = "N2"
 conceptos = ["C08.6", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa no compila. Hacia el final se le pide el botín a una caja que ya no está:"
 codigo = '''
 struct Caja {

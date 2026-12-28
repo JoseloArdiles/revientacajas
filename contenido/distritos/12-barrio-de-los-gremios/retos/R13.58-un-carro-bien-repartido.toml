@@ -5,7 +5,7 @@ titulo = "Un carro bien repartido"
 nivel = "N3"
 conceptos = ["C13.6", "C13.5"]
 etiquetas = ["rareza"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el carro va un yunque delante y un saco de carbón detrás. ¿Compila este programa?"
 codigo = '''
 trait Peso {

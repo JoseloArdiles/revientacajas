@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La radio de la guardia"
 nivel = "N1"
 conceptos = ["C08.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Es de madrugada y alguien se acerca a la radio. ¿Qué imprime este programa?"
 codigo = '''
 struct Radio {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Los dos platillos"
 nivel = "N2"
 conceptos = ["C13.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la balanza del latón, cada platillo lleva su peso. ¿Compila este programa?"
 codigo = '''
 struct Par<T> {

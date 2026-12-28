@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El diario de la banda"
 nivel = "N2"
 conceptos = ["C11.8", "C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el diario de la banda, el Jefe apunta quién ha fregado cada día. ¿Qué imprime este programa?"
 codigo = '''
 use std::collections::HashMap;

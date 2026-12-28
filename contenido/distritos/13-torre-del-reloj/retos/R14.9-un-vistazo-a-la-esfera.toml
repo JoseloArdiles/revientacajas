@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Un vistazo a la esfera"
 nivel = "N1"
 conceptos = ["C14.1", "C06.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Escribano pinta una cinta de tiempo junto a cada pase. ¿Hasta dónde llega la de `ojo`?"
 codigo = '''
 fn main() {

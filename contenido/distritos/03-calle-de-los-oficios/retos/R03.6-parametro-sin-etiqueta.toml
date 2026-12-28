@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Parámetro sin etiqueta"
 nivel = "N2"
 conceptos = ["C03.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Una función muy corta, que tiene que dar el doble de un número. ¿Compila este programa?"
 codigo = '''
 fn doble(x) -> u32 {

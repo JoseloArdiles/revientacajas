@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El bloque que vale algo"
 nivel = "N1"
 conceptos = ["C03.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Detrás del `=` hay un bloque entero, con tres líneas dentro. ¿Qué imprime?"
 enunciado_facil = "Detrás del `=` hay un bloque con 3 líneas dentro. ¿Qué imprime?"
 codigo = '''

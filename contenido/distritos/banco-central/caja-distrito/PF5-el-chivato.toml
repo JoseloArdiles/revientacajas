@@ -6,7 +6,7 @@ titulo = "El chivato"
 nivel = "J"
 conceptos = ["C12.7", "C14.3", "C16.5"]
 plataformas = ["escritorio"]
-estado = "borrador"
+estado = "publicado"
 # lint: permitir codex-archivo
 enunciado = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra; con `IGNORAR_MAYUSCULAS` puesta, da igual cómo esté escrita. Si faltan datos o no se puede leer, código 1 y un aviso por la salida de error, con el uso o el nombre del archivo:"
 enunciado_facil = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra. Con `IGNORAR_MAYUSCULAS` puesta, las mayúsculas no cuentan. Si falta un dato o no se puede leer, acaba con código 1. Avisa por la salida de error, con el uso o el nombre del archivo:"

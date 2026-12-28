@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La tasa de los toldos"
 nivel = "N3"
 conceptos = ["C10.7", "C10.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Toldos ya tiene su `src/toldos.rs`, y la función lleva `pub`. Aun así, el programa no compila. ¿Qué cambio lo arregla?"
 codigo = '''
 mod toldos;

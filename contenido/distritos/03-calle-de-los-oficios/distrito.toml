@@ -13,7 +13,7 @@
 id = "03-calle-de-los-oficios"
 parada = 3
 nombre = "Calle de los Oficios"
-publicado = false
+publicado = true
 capitulos_libro = ["3.3"]
 capitulos_temario = [3]
 conceptos = [

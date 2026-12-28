@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Frenar no es bajarse"
 nivel = "N1"
 conceptos = ["C04.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El tranvía da vueltas hasta que alguien frena. ¿Qué imprime?"
 codigo = '''
 fn main() {

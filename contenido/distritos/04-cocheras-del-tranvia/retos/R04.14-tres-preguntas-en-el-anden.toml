@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Tres preguntas en el andén"
 nivel = "N1"
 conceptos = ["C04.2", "C02.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay billete, pero en el tranvía no queda sitio. ¿Qué imprime?"
 codigo = '''
 fn main() {

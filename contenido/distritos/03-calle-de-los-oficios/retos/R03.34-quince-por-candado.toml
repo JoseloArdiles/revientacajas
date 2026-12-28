@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Quince por candado"
 nivel = "N2"
 conceptos = ["C03.5", "C03.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La función hace la cuenta, pero el resultado no le llega a `main`. ¿Qué cambio hace que imprima `Cuesta 60`?"
 codigo = '''
 @@firma:fn coste(candados: u32) -> u32 {@@

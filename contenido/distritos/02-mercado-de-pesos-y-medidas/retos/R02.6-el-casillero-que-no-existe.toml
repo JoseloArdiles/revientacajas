@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El casillero que no existe"
 nivel = "N3"
 conceptos = ["C02.8", "C00.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Sobre un array, `len()` cuenta los elementos. ¿Compila? Si no, toca la línea que señala el Escribano. Si compila, di cómo acaba:"
 codigo = '''
 fn main() {

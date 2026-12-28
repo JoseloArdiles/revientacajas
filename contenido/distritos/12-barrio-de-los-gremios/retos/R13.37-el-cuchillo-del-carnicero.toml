@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "El cuchillo del carnicero"
 nivel = "N1"
 conceptos = ["C13.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El afilador solo coge piezas con la insignia `Afilar`. ¿Qué hay que saber hacer para llevarla?"
 codigo = '''
 trait Afilar {

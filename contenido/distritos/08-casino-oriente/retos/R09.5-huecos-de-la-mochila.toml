@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Huecos de la mochila"
 nivel = "N1"
 conceptos = ["C09.7", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Tuerto repasa su mochila en el guardarropa del casino. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

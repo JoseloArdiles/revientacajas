@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El peso de la postal"
 nivel = "N1"
 conceptos = ["C12.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La carta lleva apuntado su peso, y la postal no. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

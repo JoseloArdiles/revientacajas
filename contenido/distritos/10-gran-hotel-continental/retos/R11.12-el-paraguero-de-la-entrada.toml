@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El paragüero de la entrada"
 nivel = "N1"
 conceptos = ["C11.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El portero guarda cada paraguas según llega. Completa el hueco para que imprima `3 paraguas: [\"negro\", \"rojo\", \"verde\"]`:"
 codigo = '''
 fn main() {

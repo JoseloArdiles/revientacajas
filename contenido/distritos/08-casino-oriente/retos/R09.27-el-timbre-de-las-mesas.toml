@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El timbre de las mesas"
 nivel = "N1"
 conceptos = ["C09.7", "C09.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cuando una mesa quiere café, toca el timbre. ¿Compila este programa?"
 codigo = '''
 enum Timbre {

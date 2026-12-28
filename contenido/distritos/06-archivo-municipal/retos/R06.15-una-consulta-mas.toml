@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Una consulta más"
 nivel = "N1"
 conceptos = ["C06.5", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hoy se han hecho 8 consultas y acaba de entrar otra. Hay que sumarla con ayuda de `pase`. Elige lo que falta:"
 codigo = '''
 fn main() {

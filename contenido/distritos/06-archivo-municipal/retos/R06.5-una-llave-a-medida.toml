@@ -5,7 +5,7 @@ tipo = "compila"
 titulo = "Una llave a medida"
 nivel = "N3"
 conceptos = ["C06.6", "C05.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`crear_llave` hace una llave maestra y `main` la quiere usar. ¿Compila este programa?"
 codigo = '''
 fn crear_llave() -> &String {

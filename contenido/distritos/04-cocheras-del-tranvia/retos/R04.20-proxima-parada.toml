@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Próxima parada"
 nivel = "N1"
 conceptos = ["C04.7", "C02.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El altavoz anuncia las paradas de esta fila, una por una y por su nombre. Elige qué tiene que recorrer el `for`:"
 codigo = '''
 fn main() {

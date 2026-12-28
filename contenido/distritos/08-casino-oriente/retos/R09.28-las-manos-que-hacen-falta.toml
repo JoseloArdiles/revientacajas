@@ -4,7 +4,7 @@ tipo = "completar_match"
 titulo = "Las manos que hacen falta"
 nivel = "N2"
 conceptos = ["C09.10", "C09.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Para mover un piano hacen falta 8 manos, y para una saca, 2. ¿Qué se pone en el hueco?"
 codigo = '''
 enum Bulto {

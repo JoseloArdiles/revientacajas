@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Una saca de papel de periódico"
 nivel = "N2"
 conceptos = ["C15.1", "C07.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la saca de la maqueta entran fajos de papel de periódico. ¿Qué dice `cargo test`?"
 codigo = '''
 fn guardar(saca: &mut u32, fajos: u32) {

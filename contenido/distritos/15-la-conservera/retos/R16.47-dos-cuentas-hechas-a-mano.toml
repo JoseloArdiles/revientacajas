@@ -8,7 +8,7 @@ tipo = "hueco"
 titulo = "Dos cuentas hechas a mano"
 nivel = "N2"
 conceptos = ["C16.10", "C16.6", "C16.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Dos bucles pasan a la cinta transportadora. Antes, `for c in cajas { if c.1 { n += 1; } }` contaba las abiertas, y `for b in botines { total += b; }`, el botín. ¿Qué va en cada hueco para que den lo mismo?"
 enunciado_facil = "Hay 2 bucles que pasan a la cinta transportadora. `for c in cajas { if c.1 { n += 1; } }` contaba las abiertas. `for b in botines { total += b; }` sumaba el botín. ¿Qué va en cada hueco para que den lo mismo?"
 codigo = '''

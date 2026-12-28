@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Sacos por el ventanuco"
 nivel = "N1"
 conceptos = ["C15.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Por el ventanuco caben sacos de 50 kilos como mucho. Se pasan las pruebas, y salen verdes. ¿Qué se sabe seguro?"
 codigo = '''
 fn cabe(kilos: u32) -> bool {

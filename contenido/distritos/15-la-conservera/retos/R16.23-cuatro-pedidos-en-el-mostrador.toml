@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Cuatro pedidos en el mostrador"
 nivel = "N1"
 conceptos = ["C16.6", "C09.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada pedido lleva sus cajas. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

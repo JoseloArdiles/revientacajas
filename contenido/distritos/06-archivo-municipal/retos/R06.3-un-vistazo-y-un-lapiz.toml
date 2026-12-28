@@ -6,7 +6,7 @@ tipo = "compila"
 titulo = "Un vistazo y un lápiz"
 nivel = "N3"
 conceptos = ["C06.4", "C06.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien mira el plano y alguien dibuja en él. ¿Compila este programa? ¿Qué imprime?"
 codigo = '''
 fn main() {

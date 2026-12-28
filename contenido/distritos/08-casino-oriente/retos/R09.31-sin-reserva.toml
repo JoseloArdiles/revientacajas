@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Sin reserva"
 nivel = "N2"
 conceptos = ["C09.8", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el restaurante del casino, quien tiene reserva va a su mesa. ¿Compila este programa?"
 codigo = '''
 fn sentar(reserva: Option<u32>) {

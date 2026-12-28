@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "Las propinas del botones"
 nivel = "N1"
 conceptos = ["C11.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El botones guarda cada propina según llega. Ordena las líneas para que imprima `3 propinas: [5, 2, 8]`. Sobra una:"
 codigo = '''
 fn main() {

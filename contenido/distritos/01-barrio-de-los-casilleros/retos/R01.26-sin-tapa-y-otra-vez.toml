@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Sin tapa y otra vez"
 nivel = "N3"
 conceptos = ["C01.6", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`len()` cuenta las letras de un texto. ¿Compila este programa?"
 codigo = '''
 fn main() {

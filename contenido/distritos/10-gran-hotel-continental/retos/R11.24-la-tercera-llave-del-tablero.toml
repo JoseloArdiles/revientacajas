@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La tercera llave del tablero"
 nivel = "N2"
 conceptos = ["C11.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En Recepción piden la tercera llave del tablero. ¿Compila este programa?"
 codigo = '''
 fn main() {

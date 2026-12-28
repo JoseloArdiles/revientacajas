@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Doce avisos en el tablón"
 nivel = "N2"
 conceptos = ["C10.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La función `avisos` ya está escrita en `src/tablon.rs`. ¿Qué línea falta en `src/main.rs` para poder llamarla?"
 codigo = '''
 @@alta@@

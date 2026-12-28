@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La ventanilla sobre la cinta"
 nivel = "N1"
 conceptos = ["C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Los corchetes de la línea 5 se imprimen tal cual. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

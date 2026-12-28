@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Lo que pesa una pluma"
 nivel = "N1"
 conceptos = ["C12.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Donde iba el peso han escrito «pluma». ¿Qué hace el `?` de la línea 4?"
 codigo = '''
 use std::num::ParseIntError;

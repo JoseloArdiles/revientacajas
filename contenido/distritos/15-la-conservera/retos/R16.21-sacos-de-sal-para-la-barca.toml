@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "Sacos de sal para la barca"
 nivel = "N1"
 conceptos = ["C16.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada número son los kilos de un saco. El programa dice que la barca lleva 3 kilos, y lleva 47. ¿Quién tiene que recoger al final de la cinta?"
 codigo = '''
 fn main() {

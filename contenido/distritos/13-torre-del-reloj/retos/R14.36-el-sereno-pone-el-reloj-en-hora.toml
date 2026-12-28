@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El sereno pone el reloj en hora"
 nivel = "N3"
 conceptos = ["C14.4", "C06.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El sereno mira la hora y adelanta el reloj. ¿Compila este programa?"
 codigo = '''
 struct Reloj {

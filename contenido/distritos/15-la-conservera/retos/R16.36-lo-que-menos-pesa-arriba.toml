@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Lo que menos pesa, arriba"
 nivel = "N2"
 conceptos = ["C16.9", "C02.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada caja lleva su nombre y sus kilos. La lista tiene que quedar con la más ligera arriba. ¿Qué va en el hueco?"
 codigo = '''
 fn main() {

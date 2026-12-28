@@ -6,7 +6,7 @@ tipo = "hueco"
 titulo = "Lo primero que pide cada método"
 nivel = "N2"
 conceptos = ["C08.6", "C08.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`probar` apunta en la ficha lo que pasa. `agotada` contesta y la deja como estaba. `renovar` se queda la vieja y entrega otra. ¿Qué va en cada hueco: `&self`, `&mut self` o `self`?"
 codigo = '''
 struct Caja {

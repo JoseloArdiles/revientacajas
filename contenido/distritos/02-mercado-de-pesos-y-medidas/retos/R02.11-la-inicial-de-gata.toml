@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La inicial de Gata"
 nivel = "N1"
 conceptos = ["C02.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El recibo solo lleva la inicial. Elige lo que cabe en un `char`:"
 codigo = '''
 fn main() {

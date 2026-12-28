@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La campana del patio"
 nivel = "N1"
 conceptos = ["C13.5", "C13.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La campana del patio llama a comer a todo el gremio. ¿Compila este programa?"
 codigo = '''
 trait Sonar {

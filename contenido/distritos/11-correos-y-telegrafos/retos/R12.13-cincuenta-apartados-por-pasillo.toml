@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Cincuenta apartados por pasillo"
 nivel = "N1"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la oficina hay 200 apartados, con 50 en cada pasillo. ¿Con qué contesta `pasillo` en cada caso?"
 codigo = '''
 fn pasillo(apartado: u32) -> Result<u32, String> {

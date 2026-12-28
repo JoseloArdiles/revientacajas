@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Notas para humanos"
 nivel = "N1"
 conceptos = ["C00.5", "C00.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Jefe te enseña su primer plan escrito en Rust. ¿Qué aparece en la pantalla?"
 codigo = '''
 fn main() {

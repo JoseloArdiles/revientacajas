@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La grúa y las boyas"
 nivel = "N2"
 conceptos = ["C05.3", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La grúa deja las redes en el barco y vuelve al muelle a por otra carga. ¿Compila este programa?"
 codigo = '''
 fn main() {

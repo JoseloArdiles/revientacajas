@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Contar monedas con estilo"
 nivel = "N2"
 conceptos = ["C13.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al imprimir un `Botin` con `{b}` tiene que salir `300 monedas`. ¿Qué va en cada hueco?"
 codigo = '''
 use std::fmt;

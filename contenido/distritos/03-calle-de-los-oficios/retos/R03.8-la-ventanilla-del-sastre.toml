@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La ventanilla del sastre"
 nivel = "N1"
 conceptos = ["C03.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada traje lleva 3 metros de tela. Elige cómo se escribe el parámetro de esta función:"
 codigo = '''
 fn metros(@@parametro@@) -> u32 {

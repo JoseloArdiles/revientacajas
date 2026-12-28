@@ -4,7 +4,7 @@ tipo = "traza"
 titulo = "Las cuentas del tasador"
 nivel = "N2"
 conceptos = ["C02.4", "C02.7", "C02.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El plan ya funciona. ¿Cuánto valen `valor` y `cerrojos` después de cada línea? Pon los números tal como se imprimirían:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Lo que queda de filo"
 nivel = "N3"
 conceptos = ["C13.4", "C13.6", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Una lima pierde filo cada vez que se usa. ¿Qué imprime este programa?"
 codigo = '''
 trait Gastar {

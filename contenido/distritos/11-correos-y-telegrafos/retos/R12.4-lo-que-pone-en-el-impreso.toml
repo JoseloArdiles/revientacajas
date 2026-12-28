@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Lo que pone en el impreso"
 nivel = "N2"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Reme lee un 7 en el impreso, bien claro, y lo guarda. ¿Compila este programa?"
 codigo = '''
 fn main() {

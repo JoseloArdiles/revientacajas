@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "Última hora"
 nivel = "N3"
 conceptos = ["C07.7", "C06.4", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Se borra una noticia y se escribe otra en su sitio. Ordena las líneas para que imprima `Antes: Fuga` y, debajo, `Ahora: Falsa`. Sobra una:"
 codigo = '''
 fn main() {

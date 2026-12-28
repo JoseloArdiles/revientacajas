@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Una orden, dos trabajos"
 nivel = "N1"
 conceptos = ["C00.3", "C00.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ya has escrito este programa y tecleas la orden `cargo run`. ¿Qué pasa?"
 codigo = '''
 fn main() {

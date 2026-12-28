@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Los intentos, por diez"
 nivel = "N2"
 conceptos = ["C11.3", "C06.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Los intentos se apuntaron por decenas, y alguien repasa la lista. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

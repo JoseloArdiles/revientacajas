@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La trompeta con sordina"
 nivel = "N2"
 conceptos = ["C09.10", "C09.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La trompeta de la orquesta avisa a la banda con toques cortos y largos. ¿Qué imprime este programa?"
 codigo = '''
 enum Toque {

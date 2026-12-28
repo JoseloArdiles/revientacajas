@@ -5,12 +5,10 @@
 # en cada caja fuerte. La hucha va de leer y corregir una ficha; el armario, de lo que se mueve al pasarla de mano y de cómo
 # enseñarla; el depósito, de quién la consulta, quién la corrige y quién se la lleva. La blindada, opcional, lleva seis ruedas propias
 # y dos mezcladas, y no enseña nada nuevo.
-#
-# `publicado = false` hasta que se juegue.
 id = "07-la-jefatura"
 parada = 7
 nombre = "La Jefatura"
-publicado = false
+publicado = true
 capitulos_libro = ["5.1", "5.2", "5.3"]
 capitulos_temario = [8]
 conceptos = [

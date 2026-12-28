@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La tarjeta de Pólizas"
 nivel = "N1"
 conceptos = ["C10.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En Pólizas ponen el sello de goma. ¿Compila este programa?"
 codigo = '''
 use polizas::sellar;

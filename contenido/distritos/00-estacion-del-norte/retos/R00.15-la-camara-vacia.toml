@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La cámara vacía"
 nivel = "N1"
 conceptos = ["C00.8", "C00.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa compila. `panic!` detiene un programa que ya está en marcha. ¿Qué aparece en la pantalla?"
 codigo = '''
 fn main() {

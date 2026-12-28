@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un montón de sacas"
 nivel = "N1"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien tenía que contar las sacas, y ha escrito «un montón». ¿Compila este programa?"
 codigo = '''
 fn main() {

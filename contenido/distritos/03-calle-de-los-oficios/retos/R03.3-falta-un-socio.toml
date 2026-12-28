@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Falta un socio"
 nivel = "N2"
 conceptos = ["C03.2", "C03.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay 900 monedas para repartir. ¿Compila este programa?"
 codigo = '''
 fn repartir(botin: u32, ladrones: u32) -> u32 {

@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Una silla cambia de sala"
 nivel = "N2"
 conceptos = ["C08.8", "C08.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la sala de espera hay 5 sillas y en el despacho, 2. ¿Qué imprime este programa?"
 codigo = '''
 struct Sala {

@@ -7,12 +7,10 @@
 # una de las demás. La hucha va de qué es una navaja y de cómo se ponen las latas en la cinta; la de las estaciones, de quién transforma,
 # quién recoge y en qué orden; la de expedición, del bolsillo, de ordenar y de bucles que se vuelven cintas, y la blindada aprieta lo mismo.
 # Se llega con la Torre y La Maqueta hechas, quizá sin haber pasado por el Ayuntamiento: nada de módulos ni de `pub`. No lleva minijuego.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "15-la-conservera"
 parada = 15
 nombre = "La Conservera del Muelle"
-publicado = false
+publicado = true
 capitulos_libro = ["13.1", "13.2", "13.3", "13.4"]
 capitulos_temario = [16]
 conceptos = ["C16.1", "C16.2", "C16.3", "C16.4", "C16.5", "C16.6", "C16.7", "C16.8", "C16.9", "C16.10"]

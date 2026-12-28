@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La pared de medir"
 nivel = "N1"
 conceptos = ["C08.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la Jefatura miden a los sospechosos. Cuando el programa llega a la línea 8, ¿cuántas fichas rellenas hay?"
 codigo = '''
 struct Sospechoso {

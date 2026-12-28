@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Del muelle al cartel"
 nivel = "N2"
 conceptos = ["C05.2", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La línea 3 saca un `String` de un texto que ya existe. ¿Compila este programa?"
 codigo = '''
 fn main() {

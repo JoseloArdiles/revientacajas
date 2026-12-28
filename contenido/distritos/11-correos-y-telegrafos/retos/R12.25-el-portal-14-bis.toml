@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El portal 14 bis"
 nivel = "N3"
 conceptos = ["C12.4", "C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La carta va al portal «14 bis». ¿Qué imprime este programa?"
 codigo = '''
 use std::num::ParseIntError;

@@ -5,7 +5,7 @@ tipo = "predecir_salida"
 titulo = "Apuntes de la ronda"
 nivel = "N1"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Se lanza así: `ronda > apuntes.txt`. ¿Qué queda escrito en `apuntes.txt`?"
 codigo = '''
 fn main() {

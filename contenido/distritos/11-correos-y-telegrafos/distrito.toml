@@ -6,12 +6,10 @@
 # de paradas anteriores: una en la hucha y dos en cada caja fuerte. La hucha va de leer un telegrama y de lo que pasa al abrirlo a lo
 # bruto; Reparto, de entender los motivos, de cuándo conviene parar y de por dónde vuelve un error; Telégrafos, de dónde se puede poner
 # un `?` y de cambiar el motivo. La blindada lleva seis propias y dos mezcladas.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "11-correos-y-telegrafos"
 parada = 11
 nombre = "Correos y Telégrafos"
-publicado = false
+publicado = true
 capitulos_libro = ["9.1", "9.2", "9.3"]
 capitulos_temario = [12]
 conceptos = ["C12.1", "C12.2", "C12.3", "C12.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9"]

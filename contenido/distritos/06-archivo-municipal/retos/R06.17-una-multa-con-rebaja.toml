@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Una multa con rebaja"
 nivel = "N1"
 conceptos = ["C06.5", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El ujier rebaja una multa. Cuando el programa llega a la línea 4, `multa` vale 30. ¿Qué hay guardado en `pase`?"
 codigo = '''
 fn main() {

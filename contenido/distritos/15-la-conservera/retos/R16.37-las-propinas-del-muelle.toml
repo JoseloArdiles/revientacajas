@@ -4,7 +4,7 @@ tipo = "encontrar_bug"
 titulo = "Las propinas del muelle"
 nivel = "N2"
 conceptos = ["C16.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La lista de propinas tiene que ir de la mayor a la menor, y sale al revés. Toca la línea culpable y elige el arreglo:"
 codigo = '''
 fn main() {

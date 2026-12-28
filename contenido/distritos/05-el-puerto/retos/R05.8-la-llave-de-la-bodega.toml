@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La llave de la bodega"
 nivel = "N1"
 conceptos = ["C05.3", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que imprimir lo que se ha guardado. Elige lo que va en el hueco:"
 codigo = '''
 fn main() {

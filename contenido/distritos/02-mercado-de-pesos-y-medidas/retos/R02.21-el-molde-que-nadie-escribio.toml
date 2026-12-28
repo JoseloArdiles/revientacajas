@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "El molde que nadie escribió"
 nivel = "N2"
 conceptos = ["C02.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`saco` y `caja` se crean igual, con el mismo número. Pero `caja` es un `i32` y `saco`, un `u8`:"
 codigo = '''
 fn main() {

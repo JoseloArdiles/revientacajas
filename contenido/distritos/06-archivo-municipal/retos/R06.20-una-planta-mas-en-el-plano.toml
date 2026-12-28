@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Una planta más en el plano"
 nivel = "N1"
 conceptos = ["C06.7", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`mirar` lee el plano y `ampliar` le añade una planta. Elige el tipo del parámetro de cada función:"
 codigo = '''
 fn mirar(plano: @@lee@@) {

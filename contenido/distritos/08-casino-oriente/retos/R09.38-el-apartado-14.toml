@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "El apartado 14"
 nivel = "N1"
 conceptos = ["C09.7", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un crupier mira su apartado de correos antes de irse. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Medio billete"
 nivel = "N1"
 conceptos = ["C04.1", "C04.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Con 30 años se paga el billete entero. ¿Qué edad hay que poner en la línea 2 para que imprima `Medio billete`?"
 codigo = '''
 fn main() {

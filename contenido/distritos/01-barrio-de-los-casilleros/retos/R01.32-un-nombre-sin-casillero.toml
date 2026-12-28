@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un nombre sin casillero"
 nivel = "N1"
 conceptos = ["C01.1", "C01.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "¿Compila este programa?"
 codigo = '''
 fn main() {

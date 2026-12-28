@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Los rótulos del aprendiz"
 nivel = "N2"
 conceptos = ["C14.4", "C14.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un aprendiz escribe los hilos en todas las firmas, por si acaso. ¿De cuál se pueden borrar todos sin tocar nada más?"
 codigo = '''
 fn corto<'a>(uno: &'a str, otro: &'a str) -> &'a str {

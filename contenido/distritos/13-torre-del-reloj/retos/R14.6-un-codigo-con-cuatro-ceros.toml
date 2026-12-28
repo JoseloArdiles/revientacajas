@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un código con cuatro ceros"
 nivel = "N2"
 conceptos = ["C14.7", "C14.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Para despistar a la inspectora, alguien reparte un código que no es. ¿Compila este programa?"
 codigo = '''
 fn pista_falsa<'a>(_real: &'a str) -> &'a str {

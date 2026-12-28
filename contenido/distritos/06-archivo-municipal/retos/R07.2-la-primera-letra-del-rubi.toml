@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La primera letra del rubí"
 nivel = "N2"
 conceptos = ["C07.5", "C07.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La clave es una piedra, y hace falta su primera letra. ¿Compila este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Las llaves llegan después"
 nivel = "N2"
 conceptos = ["C01.9", "C01.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "La línea 2 crea `llaves` sin darle ningún valor. Escribe la línea que falta para que imprima `Tengo 6 llaves`:"
 codigo = '''
 fn main() {

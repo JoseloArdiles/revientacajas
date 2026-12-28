@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Abrir el telegrama a lo bruto"
 nivel = "N2"
 conceptos = ["C12.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien ha tecleado el código con prisas. ¿Qué pasa con este programa?"
 codigo = '''
 fn main() {

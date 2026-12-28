@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "Tablas que crujen"
 nivel = "N3"
 conceptos = ["C15.3", "C15.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`crujidos` cuenta las tablas del suelo que hacen más de 5 de ruido. Una prueba sale verde y otra roja. ¿Qué hay que cambiar para que todo diga la verdad?"
 codigo = '''
 fn crujidos(tablas: &[u32]) -> u32 {

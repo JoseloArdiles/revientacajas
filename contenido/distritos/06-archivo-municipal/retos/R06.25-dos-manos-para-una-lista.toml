@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "Dos manos para una lista"
 nivel = "N3"
 conceptos = ["C06.4", "C06.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Reme y el Jefe apuntan cosas en la misma lista. Ordena las líneas para que imprima `Reme deja: mapa, lupa` y, debajo, `Al final: mapa, lupa, lacre`. Sobra una:"
 codigo = '''
 fn main() {

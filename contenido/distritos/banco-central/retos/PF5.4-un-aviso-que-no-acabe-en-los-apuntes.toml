@@ -5,7 +5,7 @@ tipo = "hueco"
 titulo = "Un aviso que no acabe en los apuntes"
 nivel = "N2"
 conceptos = ["C12.7", "C12.2"]
-estado = "borrador"
+estado = "publicado"
 # lint: permitir codex-archivo
 enunciado = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla, y no acabar en `apuntes.txt`. ¿Qué va en el hueco?"
 enunciado_facil = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla. No debe acabar en `apuntes.txt`. ¿Qué va en el hueco?"

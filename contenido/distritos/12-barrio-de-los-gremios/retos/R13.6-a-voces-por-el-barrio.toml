@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "A voces por el barrio"
 nivel = "N2"
 conceptos = ["C13.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El Tuerto ha puesto un tenderete y anuncia lo que lleva. ¿Compila este programa?"
 codigo = '''
 trait Herramienta {

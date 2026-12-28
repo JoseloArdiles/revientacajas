@@ -5,12 +5,10 @@
 # Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
 # en cada caja fuerte. La hucha va del edificio, sus departamentos y las puertas cerradas; el Registro, de tarjetas de visita,
 # sobres lacrados y dar de alta; Urbanismo, de los edificios de al lado y de lo mismo que el Registro, encadenando dos ideas.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "09-el-ayuntamiento"
 parada = 9
 nombre = "El Ayuntamiento"
-publicado = false
+publicado = true
 capitulos_libro = ["2", "7.1", "7.2", "7.3", "7.4", "7.5"]
 capitulos_temario = [10]
 conceptos = ["C10.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C10.8"]

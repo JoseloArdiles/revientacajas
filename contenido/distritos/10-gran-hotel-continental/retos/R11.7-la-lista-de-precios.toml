@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "La lista de precios"
 nivel = "N2"
 conceptos = ["C11.7", "C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El mozo busca en la lista cuánto vale un silenciador. ¿Compila este programa?"
 codigo = '''
 use std::collections::HashMap;

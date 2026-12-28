@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El horario de la puerta"
 nivel = "N1"
 conceptos = ["C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que alargar el aviso de la puerta con ayuda de `pase`. Elige lo que falta:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El bar cierra con el telón arriba"
 nivel = "N2"
 conceptos = ["C09.1", "C03.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cuando se levanta el telón, el bar del casino cierra. La última línea tiene que ser `Vuelva luego`. ¿Qué va en cada hueco?"
 codigo = '''
 #[derive(Debug)]

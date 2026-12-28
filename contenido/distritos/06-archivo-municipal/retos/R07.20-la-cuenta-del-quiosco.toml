@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "La cuenta del quiosco"
 nivel = "N1"
 conceptos = ["C07.6", "C07.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada número dice cuántos periódicos vendió el quiosco un día. ¿Qué guarda `tramo`?"
 codigo = '''
 fn main() {

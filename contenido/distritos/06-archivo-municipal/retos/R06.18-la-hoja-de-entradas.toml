@@ -4,7 +4,7 @@ tipo = "arreglar"
 titulo = "La hoja de entradas"
 nivel = "N2"
 conceptos = ["C06.2", "C06.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`apuntar` añade un nombre a la hoja de `main`, y su firma ya está bien. Cambia las zonas marcadas para que pueda hacerlo:"
 codigo = '''
 fn apuntar(hoja: &mut String) {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un carrete de 36"
 nivel = "N2"
 conceptos = ["C08.6", "C08.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la Jefatura cargan la cámara con un carrete de 36 fotos y hacen un retrato. ¿Compila este programa?"
 codigo = '''
 struct Carrete {

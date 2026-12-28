@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Un hueco en el estante"
 nivel = "N3"
 conceptos = ["C16.5", "C16.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el estante hay un sitio sin lata: su texto está vacío. ¿Qué imprime este programa?"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Dos bultos y una ventanilla"
 nivel = "N3"
 conceptos = ["C05.9", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Un farol y un mapa pasan por la misma ventanilla. ¿Compila este programa?"
 codigo = '''
 fn pasar(a: String, b: String) -> String {

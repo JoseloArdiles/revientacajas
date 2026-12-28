@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "Primero se llena"
 nivel = "N2"
 conceptos = ["C01.9", "C01.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Coloca las líneas para que imprima `Hay 30` y después `Ahora 35`. Sobra una:"
 codigo = '''
 fn main() {

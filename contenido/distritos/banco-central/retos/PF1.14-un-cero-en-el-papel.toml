@@ -5,7 +5,7 @@ tipo = "predecir_salida"
 titulo = "Un cero en el papel"
 nivel = "N1"
 conceptos = ["C12.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Antes de lanzarlo, alguien ha puesto la variable de entorno `SIN_RUIDO` a `0`. `SIN_LUZ` no la ha puesto nadie. ¿Qué imprime?"
 codigo = '''
 use std::env;

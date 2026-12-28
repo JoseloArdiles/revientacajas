@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Tres cajones de la fila"
 nivel = "N1"
 conceptos = ["C07.6", "C07.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Cada número dice cuántos planos hay en un cajón. Elige el rango que imprime `[5, 8, 30]`:"
 codigo = '''
 fn main() {

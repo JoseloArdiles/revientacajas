@@ -4,7 +4,7 @@ tipo = "encontrar_bug"
 titulo = "El botín que no cuadra"
 nivel = "N3"
 conceptos = ["C04.7", "C04.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Debería imprimir `Total: 750`, pero imprime `Total: 650`. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {

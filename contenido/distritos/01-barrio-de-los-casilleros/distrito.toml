@@ -11,7 +11,7 @@
 id = "01-barrio-de-los-casilleros"
 parada = 1
 nombre = "Barrio de los Casilleros"
-publicado = false
+publicado = true
 capitulos_libro = ["3.1"]
 capitulos_temario = [1]
 conceptos = [

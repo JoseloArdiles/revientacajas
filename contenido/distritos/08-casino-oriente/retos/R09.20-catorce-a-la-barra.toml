@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Catorce, a la barra"
 nivel = "N1"
 conceptos = ["C09.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la barra se espera con un número. Al abrir, todavía no han llamado a nadie. ¿Compila este programa?"
 codigo = '''
 fn main() {

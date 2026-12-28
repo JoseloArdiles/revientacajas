@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El semáforo no entiende números"
 nivel = "N2"
 conceptos = ["C04.1", "C02.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ha saltado una alarma. ¿Compila este programa?"
 codigo = '''
 fn main() {

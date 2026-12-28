@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "La vía circular"
 nivel = "N2"
 conceptos = ["C04.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este `loop` entrega un código al frenar. ¿Qué imprime?"
 codigo = '''
 fn main() {

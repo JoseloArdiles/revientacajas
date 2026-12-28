@@ -4,7 +4,7 @@ tipo = "completar_match"
 titulo = "La corbata del guardarropa"
 nivel = "N2"
 conceptos = ["C09.3", "C09.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al casino se entra con corbata. A quien viene sin ella le prestan una en el guardarropa. ¿Qué se pone en el hueco?"
 codigo = '''
 enum Visita {

@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Silencio, por favor"
 nivel = "N1"
 conceptos = ["C06.2", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Alguien quiere alargar el cartel de la sala. El programa no compila, y con un solo `mut` más, compilaría:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "Un parte en voz alta"
 nivel = "N2"
 conceptos = ["C14.5", "C13.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`Parte` guarda un pase, y ahora quiere un método. ¿Cómo empieza su `impl`?"
 codigo = '''
 struct Parte<'a> {

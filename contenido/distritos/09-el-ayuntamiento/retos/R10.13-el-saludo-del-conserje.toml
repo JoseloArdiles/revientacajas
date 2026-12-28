@@ -4,7 +4,7 @@ tipo = "ordenar"
 titulo = "El saludo del conserje"
 nivel = "N1"
 conceptos = ["C10.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El conserje tiene su propio departamento, y `main` lo llama. Ordena las líneas para que se imprima `Buenas tardes`. Sobra una:"
 codigo = '''
 mod conserje {

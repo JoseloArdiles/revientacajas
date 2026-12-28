@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Una noche sin niebla"
 nivel = "N3"
 conceptos = ["C05.4", "C04.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Si hay niebla, la seda se guarda a cubierto. ¿Compila este programa?"
 codigo = '''
 fn main() {

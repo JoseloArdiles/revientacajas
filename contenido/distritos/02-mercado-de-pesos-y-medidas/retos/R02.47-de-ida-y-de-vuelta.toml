@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "De ida y de vuelta"
 nivel = "N3"
 conceptos = ["C02.5", "C02.9"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa pasa de `bool` a número y vuelve. En uno de los pasos no compila:"
 codigo = '''
 fn main() {

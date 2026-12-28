@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "El cartel de los intentos"
 nivel = "N1"
 conceptos = ["C01.2", "C01.1"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El cartel tiene que decir `Quedan 3 intentos`. Elige lo que va dentro de `println!`:"
 codigo = '''
 fn main() {

@@ -4,7 +4,7 @@ tipo = "senalar"
 titulo = "Los atriles de la orquesta"
 nivel = "N1"
 conceptos = ["C09.3"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "`atril` dice en qué sitio se sienta cada músico. Falta uno, y el programa no compila:"
 codigo = '''
 enum Musico {

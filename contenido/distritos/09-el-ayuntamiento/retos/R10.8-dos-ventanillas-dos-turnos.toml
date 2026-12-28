@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Dos ventanillas, dos turnos"
 nivel = "N1"
 conceptos = ["C10.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En el Padrón van por un número, y en Multas, por otro. ¿Qué imprime este programa?"
 codigo = '''
 mod padron {

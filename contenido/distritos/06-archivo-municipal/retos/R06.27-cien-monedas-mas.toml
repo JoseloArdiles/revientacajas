@@ -5,7 +5,7 @@ tipo = "compila"
 titulo = "Cien monedas más"
 nivel = "N2"
 conceptos = ["C06.5", "C06.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que añadir 100 monedas al botín con ayuda de `r`. ¿Compila este programa?"
 codigo = '''
 fn main() {

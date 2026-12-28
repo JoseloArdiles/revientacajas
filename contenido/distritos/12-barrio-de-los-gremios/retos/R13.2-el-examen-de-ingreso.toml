@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El examen de ingreso"
 nivel = "N2"
 conceptos = ["C13.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la casa del gremio van a leer el nombre de una herramienta. ¿Compila este programa?"
 codigo = '''
 trait Herramienta {

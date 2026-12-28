@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "El libro de huéspedes"
 nivel = "N3"
 conceptos = ["C11.10", "C05.6"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En Recepción apuntan quién duerme en cada habitación. ¿Compila este programa?"
 codigo = '''
 use std::collections::HashMap;

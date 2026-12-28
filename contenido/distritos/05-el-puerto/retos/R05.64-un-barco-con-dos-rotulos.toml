@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un barco con dos rótulos"
 nivel = "N3"
 conceptos = ["C05.2", "C05.5"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay que pintar el nombre del barco en la proa y en la popa. ¿Compila este programa?"
 codigo = '''
 fn pintar(mut rotulo: String) {

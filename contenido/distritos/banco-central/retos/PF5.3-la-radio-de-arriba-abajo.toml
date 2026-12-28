@@ -5,7 +5,7 @@ tipo = "ordenar"
 titulo = "La radio, de arriba abajo"
 nivel = "N2"
 conceptos = ["C12.4", "C12.7"]
-estado = "borrador"
+estado = "publicado"
 # lint: permitir codex-archivo
 enunciado = "`ejecutar` lee el archivo entero, busca y escribe lo que ha encontrado. Si el archivo no se puede leer, se lo dice a `main`. Coloca las líneas. Sobran dos:"
 enunciado_facil = "`ejecutar` lee el archivo entero, busca y escribe lo que ha encontrado. Si el archivo no se puede leer, se lo dice a `main`. Coloca las líneas. Sobran 2:"

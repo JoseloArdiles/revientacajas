@@ -4,7 +4,7 @@ tipo = "hueco"
 titulo = "La dentadura perdida"
 nivel = "N1"
 conceptos = ["C11.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En objetos perdidos, cada cosa lleva un resguardo. ¿Qué se pone en el `if` para saber si está el 40?"
 codigo = '''
 use std::collections::HashMap;

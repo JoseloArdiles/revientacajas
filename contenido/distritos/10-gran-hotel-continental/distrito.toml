@@ -6,12 +6,10 @@
 # en cada caja fuerte. La hucha va de llenar, buscar y recorrer; Recepción, de medir y pegar texto, y de leer un estante sin
 # llevarse un susto; Dirección, de contar con un guardarropa y de quién se queda lo que se guarda. Y al final, si se quiere, una
 # blindada de seis ruedas.
-#
-# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "10-gran-hotel-continental"
 parada = 10
 nombre = "Gran Hotel Continental"
-publicado = false
+publicado = true
 capitulos_libro = ["8.1", "8.2", "8.3"]
 capitulos_temario = [11]
 conceptos = ["C11.1", "C11.2", "C11.3", "C11.4", "C11.5", "C11.6", "C11.7", "C11.8", "C11.9", "C11.10"]

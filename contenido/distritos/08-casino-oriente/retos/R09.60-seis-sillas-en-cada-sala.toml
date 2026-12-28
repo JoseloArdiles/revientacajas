@@ -4,7 +4,7 @@ tipo = "predecir_salida"
 titulo = "Seis sillas en cada sala"
 nivel = "N3"
 conceptos = ["C09.10", "C09.6", "C09.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Las salas pequeñas del casino tienen 6 sillas, y algunas noches no se abren todas. ¿Qué imprime este programa?"
 codigo = '''
 enum Sala {

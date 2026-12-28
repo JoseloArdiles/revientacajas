@@ -5,7 +5,7 @@ tipo = "predecir_salida"
 titulo = "Un timbre y dos nombres"
 nivel = "N1"
 conceptos = ["C11.2", "C16.8"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Este programa se llama `timbre`, y se lanza así: `timbre reme ferro`. ¿Qué imprime?"
 codigo = '''
 use std::env;

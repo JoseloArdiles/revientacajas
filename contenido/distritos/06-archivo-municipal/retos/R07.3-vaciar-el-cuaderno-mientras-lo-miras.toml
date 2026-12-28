@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Vaciar el cuaderno mientras lo miras"
 nivel = "N3"
 conceptos = ["C07.7", "C07.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Se recorta la primera palabra de una nota, y la nota se borra. ¿Compila este programa?"
 codigo = '''
 fn main() {

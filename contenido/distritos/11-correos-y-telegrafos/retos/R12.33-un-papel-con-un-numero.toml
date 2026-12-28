@@ -4,7 +4,7 @@ tipo = "compila"
 titulo = "Un papel con un número"
 nivel = "N3"
 conceptos = ["C12.6", "C12.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "En la ventanilla de telegramas se da a cada persona un papel con su turno. ¿Compila este programa?"
 codigo = '''
 fn siguiente(papel: Option<&str>) -> Result<u32, String> {

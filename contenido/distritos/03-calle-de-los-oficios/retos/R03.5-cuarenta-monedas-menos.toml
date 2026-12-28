@@ -5,7 +5,7 @@ tipo = "predecir_salida"
 titulo = "Cuarenta monedas menos"
 nivel = "N2"
 conceptos = ["C03.7"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Hay una variable `dinero` en `main` y otra dentro de `gastar`. Las dos se imprimen. ¿Qué sale en la pantalla?"
 codigo = '''
 fn gastar(mut dinero: u32) {
