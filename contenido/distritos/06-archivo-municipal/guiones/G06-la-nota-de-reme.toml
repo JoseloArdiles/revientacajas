@@ -1,0 +1,79 @@
+# Guion G06-la-nota-de-reme: la lámina de R06.31, con su mismo código. Compila: una función usa el pase de obra que pide y la otra,
+# no (C06.7).
+id = "G06-la-nota-de-reme"
+titulo = "La nota de Reme"
+escena = "memoria"
+codigo = '''
+fn firmar(nota: &mut String) {
+    nota.push_str(" (Reme)");
+}
+
+fn es_corta(nota: &mut String) -> bool {
+    nota.len() < 30
+}
+
+fn main() {
+    let mut nota = String::from("a las 9");
+    firmar(&mut nota);
+    let corta = es_corta(&mut nota);
+    println!("{nota}: {corta}");
+}
+'''
+resultado = { tipo = "compila", salida = "a las 9 (Reme): true\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "nota", tipo = "String", mutable = true, valor = { texto = "a las 9" } },
+]
+narracion = "`nota` tiene la llave de la taquilla 08, y podrá cambiar lo que hay dentro."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "firmar", firma = 1, argumentos = [
+        { parametro = "nota", tipo = "&mut String", valor = { pase = { de = "nota", tipo = "obra" } } },
+    ] },
+]
+narracion = "`firmar` pide un pase de obra, y lo recibe."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "nota", nuevo = { texto = "a las 9 (Reme)" } }, { op = "volver" }]
+narracion = "Y lo usa para escribir en la taquilla. Al terminar, el pase se va con la bandeja."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "es_corta", firma = 5, argumentos = [
+        { parametro = "nota", tipo = "&mut String", valor = { pase = { de = "nota", tipo = "obra" } } },
+    ] },
+]
+narracion = "Para `es_corta`, otro pase de obra: la firma también lo pide."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "nota" },
+    { op = "volver", valor = { booleano = true }, a = "corta", tipo = "bool" },
+]
+narracion = "Aquí nadie escribe. Se cuenta lo que ocupa la nota y se devuelve un `true`. Con un pase de visita habría bastado."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "nota" },
+    { op = "usar", variable = "corta" },
+    { op = "imprimir", texto = "a las 9 (Reme): true" },
+]
+narracion = "La nota ha cambiado una sola vez, en `firmar`. `es_corta` tenía permiso para cambiarla y no lo ha usado."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `nota` y se vacía su taquilla."

@@ -1,0 +1,77 @@
+# Guion G09-el-selector: un `enum` sin datos y dos valores suyos; uno cambia de posición (C09.1). Compila.
+id = "G09-el-selector"
+titulo = "Un selector: una posición a la vez"
+escena = "rampas"
+codigo = '''
+#[derive(Debug)]
+enum TipoCaja {
+    Hucha,
+    Fuerte,
+    Banco,
+}
+
+fn main() {
+    let una = TipoCaja::Hucha;
+    let mut otra = TipoCaja::Fuerte;
+    println!("{una:?} y {otra:?}");
+    otra = TipoCaja::Banco;
+    println!("{una:?} y {otra:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "Hucha y Fuerte\nHucha y Banco\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 2" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 2" },
+    { linea = 5, motivo = "una posición del selector: se cuentan en la línea 2" },
+]
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar_selector", nombre = "TipoCaja", variantes = ["Hucha", "Fuerte", "Banco"] },
+]
+narracion = "Un selector con tres posiciones. La lista está cerrada: no hay ninguna más."
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "declarar", variable = "una", valor = { variante = { tipo = "TipoCaja", nombre = "Hucha" } } },
+]
+narracion = "`una` se queda en `Hucha`. No guarda las tres posiciones: solo en cuál está."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "otra", mutable = true, valor = { variante = { tipo = "TipoCaja", nombre = "Fuerte" } } },
+]
+narracion = "`otra` es del mismo tipo y está en otra posición. Lleva `mut`, así que podrá cambiar."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "una" },
+    { op = "usar", variable = "otra" },
+    { op = "imprimir", texto = "Hucha y Fuerte" },
+]
+narracion = "Gracias a `#[derive(Debug)]`, `{:?}` escribe el nombre de la posición."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "asignar", variable = "otra", valor = { variante = { tipo = "TipoCaja", nombre = "Banco" } } },
+]
+narracion = "La aguja de `otra` gira hasta `Banco`. Deja `Fuerte`: no puede estar en dos sitios a la vez."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "una" },
+    { op = "usar", variable = "otra" },
+    { op = "imprimir", texto = "Hucha y Banco" },
+]
+narracion = "`una` no se ha movido: cada valor tiene su propia aguja."

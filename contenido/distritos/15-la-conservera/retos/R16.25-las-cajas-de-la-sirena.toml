@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.25"
+tipo = "predecir_salida"
+titulo = "Las cajas de la sirena"
+nivel = "N2"
+conceptos = ["C16.7", "C16.6"]
+estado = "publicado"
+enunciado = "La máquina de cerrar latas está preparada, y la sirena avisa del turno. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let cajas = [5, 9];
+    let cinta = cajas.iter().map(|c| {
+        println!("Cierro {c}");
+        c * 2
+    });
+    println!("Sirena");
+    let total: i32 = cinta.sum();
+    println!("Total {total}");
+}
+'''
+libro = "13.2"
+explicacion = """
+En la línea 3 se monta la cinta transportadora y se guarda, parada. Por eso lo primero que se lee es `Sirena`. En la 8 llega `sum` y pide las cajas: ahí se cierra la de 5,
+que vale 10, y la de 9, que vale 18. Lo que hay dentro de `map` se hace cuando alguien recoge, no donde está escrito.
+"""
+explicacion_facil = """
+En la línea 3 la cinta se prepara y se guarda, parada.
+Por eso lo primero que sale es `Sirena`.
+
+En la línea 8 llega `sum` y pide las cajas.
+Entonces se cierra la de 5, que da 10, y la de 9, que da 18. Suman 28.
+
+Lo que hay dentro de `map` se hace cuando alguien recoge, no donde está escrito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién pide las cajas, y en qué línea?" },
+    { herramienta = "rayos_x", texto = "Mira qué está antes: la sirena o quien recoge.", lineas = [3, 7, 8] },
+    { herramienta = "chuleta", texto = "`let c = v.iter().map(|n| { println!(\"{n}\"); n + 1 });` no escribe nada. `c.count()`, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sirena
+Cierro 5
+Cierro 9
+Total 28
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cierro 5
+Cierro 9
+Sirena
+Total 28
+'''
+malentendido = "map-trabaja-al-escribirse"
+feedback = "Están todas las líneas, y el total es ese. Pero en la 3 todavía no recoge nadie: la cinta espera a la 8."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sirena
+Total 28
+'''
+malentendido = "dentro-de-la-cinta-no-se-imprime"
+feedback = "Para llegar a 28, la navaja se ha usado dos veces, y cada vez ha escrito su línea."

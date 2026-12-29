@@ -1,0 +1,63 @@
+# Guion G15-la-habitacion-de-al-lado: `mod tests` es otra habitación, y `use super::*;` trae lo de fuera (C15.6). Compila.
+# `rustc --test` da verde en `dos_por_gotera`.
+id = "G15-la-habitacion-de-al-lado"
+titulo = "La habitación de los ensayos"
+escena = "organigrama"
+codigo = '''
+fn cubos(goteras: u32) -> u32 {
+    goteras * 2
+}
+
+fn main() {
+    println!("{} cubos", cubos(5));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dos_por_gotera() {
+        assert_eq!(cubos(3), 6);
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "10 cubos\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "el número sale al pedirlo, en la línea 6" },
+    { linea = 5, motivo = "`main` se pone con lo que hace, en la línea 6" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "despacho", ruta = "cubos", clase = "funcion" }]
+narracion = "Es un plano como los del Ayuntamiento: un recuadro por cada cosa del programa. Aquí, una función: dos cubos por cada gotera."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "despacho", ruta = "main", clase = "funcion" },
+    { op = "visitar", ruta = "cubos" },
+    { op = "imprimir", texto = "10 cubos" },
+]
+narracion = "Con `cargo run` se monta esto y nada más. `main` llama a `cubos`, y de los ensayos ni se entera."
+
+[[paso]]
+linea = 10
+ops = [{ op = "despacho", ruta = "tests", clase = "modulo" }]
+narracion = "Con `cargo test`, `#[cfg(test)]` monta además otra habitación, los bastidores. Está dentro del mismo programa, pero aparte."
+
+[[paso]]
+linea = 14
+ops = [{ op = "despacho", ruta = "tests::dos_por_gotera", clase = "funcion" }]
+narracion = "Aquí se ensaya. Hace falta llamar a `cubos`, pero está en la sala de al lado, y desde esta habitación no se ve."
+
+[[paso]]
+linea = 11
+ops = [{ op = "tarjeta_de_visita", ruta = "super::cubos", desde = "tests" }]
+narracion = "`use super::*;` baja los planos de esa sala. `super` es lo de fuera, y `*`, todo lo que haya. La función no se ha movido de su sitio."
+
+[[paso]]
+linea = 15
+ops = [{ op = "visitar", ruta = "cubos", desde = "tests" }]
+narracion = "Ahora el ensayo sabe llegar. `cubos(3)` da 6: verde. Sin la línea del `use`, no la encontraría: artículo E0425."

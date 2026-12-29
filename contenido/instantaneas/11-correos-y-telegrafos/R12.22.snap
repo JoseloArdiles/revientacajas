@@ -1,0 +1,58 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.22-una-hoja-en-blanco.toml
+---
+{
+  "reto": "R12.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: Empty }",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let ruta: u32 = texto.parse()?;",
+      "compila": true,
+      "salida": "Falta la ruta\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let ruta = texto.parse::<u32>()?;",
+      "compila": true,
+      "salida": "Falta la ruta\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let ruta: u32 = texto.parse::<u32>()?;",
+      "compila": true,
+      "salida": "Falta la ruta\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let ruta: u32 = texto.parse().unwrap_or(0);",
+      "compila": true,
+      "salida": "Sale por la ruta 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

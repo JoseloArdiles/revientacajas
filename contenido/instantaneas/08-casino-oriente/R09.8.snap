@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.8-tres-segundos-de-alarma.toml
+---
+{
+  "reto": "R09.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "variants `Apagada` and `Policia` are never constructed",
+          "linea": 2,
+          "columna": 5,
+          "texto": "warning: variants `Apagada` and `Policia` are never constructed\n --> src/main.rs:2:5\n  |\n1 | enum Alarma {\n  |      ------ variants in this enum\n2 |     Apagada,\n  |     ^^^^^^^\n3 |     Sonando { segundos: u32 },\n4 |     Policia,\n  |     ^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "variants in this enum",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "¡corre!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

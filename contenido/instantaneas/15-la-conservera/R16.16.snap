@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.16-dos-pesos-y-tres-bucles.toml
+---
+{
+  "reto": "R16.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Neto: 115 gramos\nNeto: 80 gramos\nA la caja, la de 115\nA la caja, la de 80\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

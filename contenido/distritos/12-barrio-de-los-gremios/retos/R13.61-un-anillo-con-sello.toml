@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.61"
+tipo = "compila"
+titulo = "Un anillo con sello"
+nivel = "N3"
+conceptos = ["C13.7", "C05.6", "C05.4"]
+estado = "publicado"
+enunciado = "La joyera ha hecho dos anillos gemelos y quiere mirar de cerca el sello de uno. ¿Compila este programa?"
+enunciado_facil = "La joyera ha hecho 2 anillos iguales. Quiere mirar de cerca el sello de uno. ¿Compila este programa?"
+codigo = '''
+#[derive(Clone, PartialEq)]
+struct Sello(char);
+
+#[derive(Clone, PartialEq)]
+struct Anillo {
+    sello: Sello,
+    talla: u32,
+}
+
+fn main() {
+    let sello = Sello('R');
+    let uno = Anillo { sello, talla: 14 };
+    let otro = uno.clone();
+    let visto = uno.sello;
+    println!("Sello: {}", visto.0);
+    println!("{}", uno == otro);
+}
+'''
+libro = "10.2"
+explicacion = """
+`let visto = uno.sello;` saca el sello del anillo y se lo lleva: `uno` ya no está entero, y no se puede comparar. Es el artículo E0382. Que el sello solo tenga
+una letra no cambia nada: `Copy` se pide. Con `#[derive(Clone, Copy, PartialEq)]` encima de `Sello`, compila y sale `true`.
+"""
+explicacion_facil = """
+`let visto = uno.sello;` saca el sello del anillo y se lo lleva.
+`uno` ya no está entero. No se puede comparar: artículo E0382.
+
+El sello solo tiene una letra, pero eso no cambia nada. `Copy` se pide.
+Con `#[derive(Clone, Copy, PartialEq)]` encima de `Sello`, compila y sale `true`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué insignias lleva `Sello`? ¿Qué se puede hacer con ellas, y qué no?" },
+    { herramienta = "rayos_x", texto = "¿Qué le pasa al sello en la última de estas líneas?", lineas = [1, 6, 14] },
+    { herramienta = "chuleta", texto = "Si `struct Funda { pieza: String }`, tras `let p = funda.pieza;` la `funda` ya no se puede usar entera. Un campo `u32`, en cambio, se fotocopia." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 16 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`uno` se entregó al llamar a `.clone()`, y ya no se puede usar"
+malentendido = "clonar-mueve"
+feedback = "`.clone()` solo mira el original y encarga otro. Después de esa línea, `uno` sigue entero."
+
+[[compila.motivos]]
+texto = "A `uno` le han sacado una pieza que no se fotocopia"
+correcto = true
+
+[[compila.motivos]]
+texto = "`Sello` ya recibe las insignias de `Anillo`, y no las puede llevar dos veces"
+malentendido = "derive-vale-tambien-para-los-campos"
+feedback = "No las recibe. El `derive` de `Anillo` va campo por campo, y para clonar el sello hace falta que `Sello` lleve ya la insignia."
+
+[[compila.salidas]]
+salida = '''
+Sello: R
+true
+'''
+malentendido = "copy-viene-de-serie"
+feedback = "Saldría eso si `Sello` llevara `Copy`. Es pequeño, pero nadie se la ha pedido: el sello sale del anillo."
+
+[[compila.salidas]]
+salida = '''
+Sello: R
+false
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Al anillo le falta el sello, sí. Pero un anillo a medias no se compara con nada: el Escribano no deja usarlo."

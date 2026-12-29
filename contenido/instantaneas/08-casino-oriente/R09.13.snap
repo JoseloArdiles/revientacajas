@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.13-una-corona-en-el-rodillo.toml
+---
+{
+  "reto": "R09.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no variant, associated function, or constant named `Corona` found for enum `Dibujo` in the current scope",
+          "linea": 9,
+          "columna": 27,
+          "texto": "error[E0599]: no variant, associated function, or constant named `Corona` found for enum `Dibujo` in the current scope\n --> src/main.rs:9:27\n  |\n2 | enum Dibujo {\n  | ----------- variant, associated function, or constant `Corona` not found for this enum\n...\n9 |     let rodillo = Dibujo::Corona;\n  |                           ^^^^^^ variant, associated function, or constant not found in `Dibujo`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "variant, associated function, or constant not found in `Dibujo`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variant, associated function, or constant `Corona` not found for this enum",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

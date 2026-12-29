@@ -1,0 +1,94 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.6"
+tipo = "compila"
+titulo = "A voces por el barrio"
+nivel = "N2"
+conceptos = ["C13.6"]
+estado = "publicado"
+enunciado = "El Tuerto ha puesto un tenderete y anuncia lo que lleva. ¿Compila este programa?"
+codigo = '''
+trait Herramienta {
+    fn nombre(&self) -> String;
+}
+
+struct Linterna;
+
+impl Herramienta for Linterna {
+    fn nombre(&self) -> String {
+        String::from("linterna")
+    }
+}
+
+fn anunciar(h: &impl Herramienta) {
+    println!("El Tuerto vende: {}", h.nombre());
+}
+
+fn anunciar_generico<T: Herramienta>(h: &T) {
+    println!("El Tuerto vende: {}", h.nombre());
+}
+
+fn main() {
+    anunciar(&Linterna);
+    anunciar_generico(&Linterna);
+    anunciar(&42);
+}
+'''
+guion = "G13-sin-insignia-no-hay-venta"
+libro = "10.2"
+explicacion = """
+La firma es una oferta: solo con la insignia `Herramienta`. Un 42 no ha pasado ese examen: artículo E0277, y sin la última llamada compila.
+Las otras dos valen: [[impl-trait|`h: &impl Herramienta`]] es la forma corta de `<T: Herramienta>(h: &T)`, y las dos firmas piden lo mismo.
+"""
+explicacion_facil = """
+Las 2 funciones piden lo mismo: un tipo con la insignia `Herramienta`.
+La insignia es el trait.
+El número 42 no la lleva, porque no tiene un `impl Herramienta`.
+La última llamada da el artículo E0277. Sin esa línea, el programa compila.
+
+[[impl-trait|`h: &impl Herramienta`]] es la forma corta de `<T: Herramienta>(h: &T)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos funciones exigen algo a lo que reciben. ¿Qué es?" },
+    { herramienta = "rayos_x", texto = "Mira qué se entrega en cada llamada, y si puede enseñar lo que pide la firma.", lineas = [13, 22, 23, 24], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `struct Lima;` y su `impl Herramienta for Lima`, `anunciar(&Lima)` compila. Sin ese `impl`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 24 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En un parámetro no va `impl`: solo vale `<T: Herramienta>`"
+malentendido = "impl-no-va-en-un-parametro"
+feedback = "Las dos firmas valen, y piden lo mismo. `&impl Herramienta` es la forma corta."
+
+[[compila.motivos]]
+texto = "El 42 no lleva la insignia `Herramienta`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un número suelto no se puede prestar: `&42` no existe"
+malentendido = "solo-se-prestan-variables"
+feedback = "Sí se puede: `let n = &42;` compila. El pase está bien: mira qué más se pide."
+
+[[compila.salidas]]
+# lint: permitir linterna-pista
+salida = '''
+El Tuerto vende: linterna
+El Tuerto vende: linterna
+El Tuerto vende: 42
+'''
+malentendido = "un-generico-acepta-cualquier-cosa"
+feedback = "Con un `<T>` a secas entraría cualquiera. Aquí se pide una insignia, y al 42 nadie le ha escrito su `nombre`."
+
+[[compila.salidas]]
+salida = '''
+El Tuerto vende: linterna
+El Tuerto vende: linterna
+'''
+panico = true
+malentendido = "el-generico-decide-al-ejecutar"
+feedback = "Se mira antes, al compilar: con una sola llamada que no valga, el programa ni arranca."

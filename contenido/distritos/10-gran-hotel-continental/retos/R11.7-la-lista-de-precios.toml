@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.7"
+tipo = "compila"
+titulo = "La lista de precios"
+nivel = "N2"
+conceptos = ["C11.7", "C09.6"]
+estado = "publicado"
+enunciado = "El mozo busca en la lista cuánto vale un silenciador. ¿Compila este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut precios = HashMap::new();
+    precios.insert("estetoscopio", 40);
+    precios.insert("silenciador", 30);
+    let p: u32 = precios.get("silenciador");
+    println!("{p}");
+}
+'''
+libro = "8.3"
+explicacion = """
+[[get|`get`]] no da el precio: da un `Option`, porque esa clave podría no estar, y dentro va un pase al número. `p` pide un `u32`, y el
+Escribano lo para con el artículo E0308. Hay que decir qué pasa si no está. `precios.get("silenciador").copied().unwrap_or(0)` saca una
+copia del número o, si no lo hay, un 0. Un `match` también vale.
+"""
+explicacion_facil = """
+[[get|`get`]] no da el precio. Da un `Option`, porque esa clave podría no estar.
+Dentro del `Option` va un pase al número: el permiso para mirarlo.
+`p` pide un `u32`. Es el artículo E0308.
+
+Tienes que decir qué pasa si la clave no está.
+`precios.get("silenciador").copied().unwrap_or(0)` hace esto:
+
+- Si la clave está, saca una copia del número.
+- Si no está, da un 0.
+
+Un `match` también vale.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puede contestar `get` si en la lista no está lo que se busca?" },
+    { herramienta = "rayos_x", texto = "Compara el tipo que se ha escrito para `p` con lo que entrega `get`.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Si en `camas` está `\"suite\"` con un 2, `if let Some(n) = camas.get(\"suite\") { println!(\"{n}\"); }` imprime `2`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`get` no entrega un número suelto, y `p` es un `u32`"
+correcto = true
+
+[[compila.motivos]]
+texto = "A la clave le falta el `&`: `get(&\"silenciador\")`"
+malentendido = "la-clave-siempre-con-ampersand"
+feedback = "Un texto entre comillas ya es un pase, un `&str`, y se da tal cual. Con un número sí hace falta: `get(&8)`."
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo de `precios`: `HashMap<&str, u32>`"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Se puede escribir, pero no hace falta: con el primer `insert` ya se sabe. Si no se guardara nada, sí habría que escribirlo."
+
+[[compila.salidas]]
+salida = '''
+30
+'''
+malentendido = "get-da-el-valor"
+feedback = "30 es lo que hay guardado, pero `get` no lo da suelto: contesta con un `Option`, por si la clave no está."
+
+[[compila.salidas]]
+salida = '''
+Some(30)
+'''
+malentendido = "un-option-es-su-valor"
+feedback = "Eso es lo que contesta `get`, sí. Pero `p` está escrito como `u32`, y un apartado no cabe donde se pide un número."

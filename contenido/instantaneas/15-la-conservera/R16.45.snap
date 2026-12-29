@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.45. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.45-la-etiqueta-pequena.toml
+---
+{
+  "reto": "R16.45",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "bonito\nsardina\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta estacion=map(|l| l.len() > 5)",
+      "compila": true,
+      "salida": "true\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta estacion=take(5)",
+      "compila": true,
+      "salida": "bonito\nmero\nsardina\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas estacion=map(|l| l.len() > 5)",
+      "compila": true,
+      "salida": "true\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas estacion=take(5)",
+      "compila": true,
+      "salida": "bonito\nmero\nsardina\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas estacion=filter(|l| l.len() > 5)",
+      "compila": true,
+      "salida": "bonito\nsardina\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

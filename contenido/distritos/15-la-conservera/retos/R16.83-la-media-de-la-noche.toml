@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.83"
+tipo = "encargo"
+titulo = "La media de la noche"
+nivel = "N3"
+conceptos = ["C16.6"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "El resumen suma, pero no dice si ha merecido la pena. Añade la media de monedas por caja abierta, y que una noche sin abrir ninguna imprima, sin entrar en pánico:"
+libro = "13.2"
+explicacion = """
+`filter`, `map` y `sum` dan el total, y `count` dice entre cuántas se reparte. El caso que importa es el vacío: dividir un
+entero entre cero es un pánico, así que hay que preguntar antes. Las cuentas que solo fallan cuando no hay nada son las que
+nadie prueba.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pasa al dividir entre cero cajas abiertas?" },
+    { herramienta = "rayos_x", texto = "Suma las monedas de las abiertas y divide entre cuántas son. Si no hay ninguna, pon 0 sin dividir." },
+    { herramienta = "chuleta", texto = "`let media = if abiertas > 0 { ganado / abiertas as u32 } else { 0 };`" },
+]
+
+[encargo]
+etapa = "etapa12_iteradores"
+validacion = "salida_contiene"
+texto = "Media por caja abierta: 0 monedas"
+entrada = "h\nh\nh\nh\n"

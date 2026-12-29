@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.22"
+tipo = "traza"
+titulo = "Seda para el barco"
+nivel = "N2"
+conceptos = ["C05.8", "C05.5"]
+estado = "publicado"
+enunciado = "La seda sube al barco y el hierro se queda en tierra. ¿Cómo están `ancla` y `bulto` después de cada línea? «dueño» si tiene la llave, «liberado» si ya se fue y su taquilla se vació, y «—» si aún no existe. No hay que usar los demás estados:"
+enunciado_facil = "La seda sube al barco y el hierro se queda. ¿Cómo están `ancla` y `bulto` después de cada línea? «dueño»: tiene la llave. «liberado»: ya se fue y su taquilla se vació. «—»: aún no existe. No uses los demás estados:"
+codigo = '''
+fn subir(bulto: String) {
+    println!("A bordo: {bulto}");
+}
+
+fn main() {
+    let ancla = String::from("hierro");
+    let carga = String::from("seda");
+    subir(carga);
+    println!("En tierra: {ancla}");
+}
+'''
+libro = "4.1"
+explicacion = """
+La taquilla de la seda se vacía en la línea 3, en la `}` de `subir`: ahí se va `bulto`, el último en tener su llave. La del hierro
+espera a la `}` de `main`, porque `ancla` no la ha entregado. ¿Y `carga`? Cuando se cierra su [[ambito|ámbito]] tiene
+el gancho vacío, así que no vacía nada.
+"""
+explicacion_facil = """
+`subir(carga)` entrega a `bulto` la llave de la seda.
+`subir` termina en la línea 3. Ahí `bulto` desaparece, y la taquilla de la seda se vacía.
+
+`ancla` conserva su llave.
+La taquilla del hierro se vacía en la `}` de `main`.
+
+`carga` llega al final de su [[ambito|ámbito]] sin llave.
+La taquilla de la seda ya se vació con `bulto`.
+"""
+guion = "G05-seda-para-el-barco"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué bloque vive cada variable? Una taquilla se vacía en la `}` de quien tiene la llave en ese momento." },
+    { herramienta = "rayos_x", texto = "En la línea 8, una llave cambia de manos. En la 3 y en la 10 se cierra un bloque: ¿quién se va en cada una?", lineas = [3, 8, 10], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `fn tirar(t: String) {}` recibe `nota`, `t` es dueño mientras dura la función. En su `}` pasa a «liberado», aunque a `main` le queden líneas." },
+]
+
+# En el orden en que se ejecutan: `main` hasta la llamada, la función entera y el final de `main`. Solo las dos variables que
+# vacían una taquilla: con `carga` serían tres columnas, y en un móvil la última quedaría fuera de la vista.
+[traza]
+columnas = ["ancla", "bulto"]
+lineas = [7, 2, 3, 9, 10]
+vocabulario = "propiedad"

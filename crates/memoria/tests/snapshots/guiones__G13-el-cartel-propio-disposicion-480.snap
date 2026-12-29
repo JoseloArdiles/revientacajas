@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-el-cartel-propio a 480 de ancho, 192 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×176
+   j1             Insignia trait Display () Quieta [fmt Pide] (18, 36) 444×58 halo
+── Paso 2 · línea 5
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×176
+   j1             Insignia trait Display () Quieta [fmt Pide] (18, 36) 444×58
+   j2             Gremial Peso (lleva la insignia Display) Bien [fmt Hecha] (18, 102) 218×74 halo
+── Paso 3 · línea 13
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×176
+   j1             Insignia trait Display () Quieta [fmt Pide] (18, 36) 444×58
+   j2             Gremial Peso (lleva la insignia Display) Bien [»fmt Hecha] (18, 102) 218×74 halo

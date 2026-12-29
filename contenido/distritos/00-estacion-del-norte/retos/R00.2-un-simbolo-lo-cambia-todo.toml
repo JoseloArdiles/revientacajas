@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.2"
+tipo = "compila"
+titulo = "Un símbolo lo cambia todo"
+nivel = "N2"
+conceptos = ["C00.9", "C00.5"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    println("Hola, banda");
+}
+'''
+libro = "1.2"
+explicacion = """
+No compila: falta el `!`. `println!`, con su exclamación, es una [[macro]]; sin ella, Rust busca una función
+llamada `println` y no la encuentra (artículo E0423). Lee la última parte de la ficha: el `help:` propone
+justo el arreglo, y el `+` señala lo que hay que añadir.
+"""
+explicacion_facil = """
+No compila, porque falta el signo `!`.
+`println!`, con su `!`, es una [[macro]]: una orden de Rust.
+Sin el `!`, Rust busca una función llamada `println`.
+Esa función no existe. Es el artículo E0423.
+
+Lee el final de la ficha del Escribano.
+La línea `help:` propone el arreglo.
+El signo `+` señala lo que hay que añadir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El ordenador sigue lo escrito al pie de la letra. ¿Está aquí cada símbolo en su sitio?" },
+    { herramienta = "rayos_x", texto = "Compara la línea 2 con la de cualquier programa que hayas visto, símbolo a símbolo.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Hay órdenes que llevan su símbolo pegado al nombre: en `panic!(\"fuera\");` también." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 2 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta el `!` detrás de `println`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta el `;` al final"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "En otros programas ha sido eso, y por eso tienta. Pero mira el final de la línea 2: ahí está."
+
+[[compila.motivos]]
+texto = "El texto lleva una coma dentro"
+malentendido = "simbolos-que-molestan"
+feedback = "Entre comillas, una coma es una letra más. El Escribano solo mira que el texto empiece y acabe con su comilla."
+
+[[compila.salidas]]
+salida = '''
+Hola, banda
+'''
+malentendido = "el-ordenador-adivina"
+feedback = "Una persona lo leería sin notar que falta algo. El Escribano no da nada por supuesto: un símbolo de menos y ya no sabe a quién llamas."
+
+[[compila.salidas]]
+salida = '''
+println("Hola, banda")
+'''
+malentendido = "println-imprime-el-codigo"
+feedback = "Un programa no enseña su propio código. Si el Escribano no entiende una línea, no la imprime: entrega una ficha."

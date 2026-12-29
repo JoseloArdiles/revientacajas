@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.31"
+tipo = "arreglar"
+titulo = "La hoja se vuelve a usar"
+nivel = "N2"
+conceptos = ["C07.2", "C07.7"]
+estado = "publicado"
+enunciado = "La hoja se borra para escribir otra cosa, pero el titular tiene que seguir ahí. El Escribano no deja pasar la línea 4. ¿Qué hay que guardar en `titular` para que imprima `[viento] y []`?"
+enunciado_facil = "La hoja se borra para escribir otra cosa, pero el titular tiene que seguir ahí. El programa no compila por la línea 4. ¿Qué hay que guardar en `titular` para que imprima `[viento] y []`?"
+codigo = '''
+fn main() {
+    let mut hoja = String::from("viento sur");
+    let titular = @@guardar:&hoja[..6]@@;
+    hoja.clear();
+    println!("[{titular}] y [{hoja}]");
+}
+'''
+libro = "4.3"
+explicacion = """
+Un [[recorte]] no tiene letras suyas: mira las de `hoja`. Mientras se vaya a leer, nadie las puede borrar: artículo E0502. Para que el
+titular no dependa de la hoja hace falta otro texto. `String::from` encarga una taquilla y copia en ella solo esas seis letras. Cuesta
+algo de memoria. Si la hoja no fuera a cambiar, bastaría con el recorte.
+"""
+explicacion_facil = """
+Un [[recorte]] mira las letras de otro texto. Aquí, las de `hoja`.
+Esas letras no se pueden borrar si `titular` se va a leer después. Es el artículo E0502.
+
+El titular necesita sus propias letras.
+`String::from` encarga una taquilla y copia en ella esas 6 letras.
+Cuesta algo de memoria.
+
+Si la hoja no fuera a cambiar, bastaría con el recorte.
+"""
+guion = "G07-la-hoja-se-vuelve-a-usar"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De quién son las letras que se ven por un recorte? ¿Qué les pasa cuando se borra la hoja?" },
+    { herramienta = "rayos_x", texto = "El titular nace en la línea 3 y se lee en la 5, y la hoja se borra entre las dos. Con cada propuesta, pregúntate de quién serían las letras.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let otra = nota.clone();`, `nota` se puede borrar: `otra` tiene letras suyas. Con `let mira = &nota;`, no, mientras `mira` se use después." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 4 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+[viento] y []
+'''
+
+[[arreglar.propuestas]]
+zonas = { guardar = "&hoja" }
+malentendido = "prestar-copia"
+feedback = "Es un pase a la hoja entera, y un pase no copia nada: mira las letras que se van a borrar. Vuelve a salir el E0502."
+
+[[arreglar.propuestas]]
+zonas = { guardar = "String::from(&hoja[..6])" }
+correcta = true
+feedback = "Ahora `titular` tiene su propia taquilla, con una copia de esas seis letras. Ya no mira la hoja, y se puede borrar."
+
+[[arreglar.propuestas]]
+zonas = { guardar = "hoja" }
+malentendido = "mover-copia"
+feedback = "Así la llave pasa a `titular`, y `hoja` se queda sin nada que borrar: artículo E0382. Además, saldría el texto entero."
+
+[[arreglar.propuestas]]
+zonas = { guardar = "hoja.clone()[..6]" }
+malentendido = "str-sin-el-pase"
+feedback = "Copia la hoja, pero no guarda la copia, sino un trozo de ella, y sin `&`. Un trozo puede medir cualquier cosa y no se guarda suelto: artículo E0277."

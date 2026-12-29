@@ -1,0 +1,53 @@
+# Guion G07-una-funcion-que-no-se-toca: la lámina de R07.50, con su mismo código. No compila, E0308: se pide un `&String` y llega un
+# literal (C07.3). El motor no compara tipos: lo declara el guion y lo confirma `rustc`.
+id = "G07-una-funcion-que-no-se-toca"
+titulo = "Una función que no se toca"
+escena = "memoria"
+codigo = '''
+fn apuntar(lugar: &String) {
+    println!("Apuntado: {lugar}");
+}
+
+fn main() {
+    let sala = String::from("mapas");
+    apuntar(&sala);
+    apuntar("torre");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 8 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "sala", tipo = "String", valor = { texto = "mapas" } }]
+narracion = "`sala` es un `String`, con su llave y su taquilla."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "apuntar", firma = 1, argumentos = [
+        { parametro = "lugar", tipo = "&String", valor = { pase = { de = "sala", tipo = "visita" } } },
+    ] },
+]
+narracion = "Se pide un `&String` y llega uno: la flecha lleva hasta `sala`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "lugar" }]
+narracion = "Con ese pase se leen las letras."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `apuntar`, y el pase se va."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "rechazar", codigo = "E0308", mensaje = "`apuntar` pide un `&String`, y un texto entre comillas es un `&str`." },
+]
+narracion = "`torre` está pintado en la pared. No hay ningún `String` al que llevar la flecha: artículo E0308. Primero habría que encargar uno."

@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.26-zarpa-la-barca.toml
+---
+{
+  "reto": "R16.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Zarpa la barca\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta final=count()",
+      "compila": true,
+      "salida": "Sube a bordo: sal\nSube a bordo: bonito\nZarpa la barca\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta final=take(2)",
+      "compila": true,
+      "salida": "Zarpa la barca\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta final=rev()",
+      "compila": true,
+      "salida": "Zarpa la barca\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

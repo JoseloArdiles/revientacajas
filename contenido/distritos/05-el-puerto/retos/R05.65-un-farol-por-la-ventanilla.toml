@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.65"
+tipo = "senalar"
+titulo = "Un farol por la ventanilla"
+nivel = "N3"
+conceptos = ["C05.3", "C05.9"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "Un farol y una brújula pasan por la misma ventanilla, que devuelve lo que recibe. Cada uno tiene su taquilla, y no se vacían a la vez:"
+enunciado_facil = "Un farol y una brújula pasan por la función `revisar`, que devuelve lo que recibe. Cada uno tiene su taquilla, y no se vacían a la vez:"
+codigo = '''
+fn revisar(bulto: String) -> String {
+    println!("Revisado: {bulto}");
+    bulto
+}
+
+fn main() {
+    let farol = String::from("farol");
+    let brujula = String::from("brújula");
+    revisar(farol);
+    let brujula = revisar(brujula);
+    println!("Queda: {brujula}");
+    println!("Se cierra la ventanilla");
+}
+'''
+libro = "4.1"
+explicacion = """
+`revisar` devuelve las dos llaves. La de la brújula la recoge el `let` de la línea 10. La del farol vuelve a la 9, y ahí nadie la
+guarda: ni la función, que ya la ha dado, ni `farol`, que la entregó. Un valor sin dueño no espera a ninguna `}`: su taquilla se vacía
+en esa misma línea, al llegar al `;`. Compila sin una sola queja.
+"""
+explicacion_facil = """
+`revisar` devuelve las 2 llaves.
+
+- La de la brújula la guarda el `let` de la línea 10.
+- La del farol vuelve a la línea 9, y ahí se queda sin dueño.
+
+Un valor sin dueño no espera a la `}`.
+Su taquilla se vacía en esa misma línea, al llegar al `;`.
+El programa compila sin avisos.
+"""
+guion = "G05-un-farol-por-la-ventanilla"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sigue la llave del farol: sale de `main`, entra en la función y vuelve. ¿Quién la tiene entonces?" },
+    { herramienta = "rayos_x", texto = "Se llama dos veces a la misma función. ¿Qué hay delante de una llamada que no hay delante de la otra?", lineas = [9, 10], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `fn siete() -> u32 { 7 }`, con `let n = siete();` el 7 queda en `n`. Con `siete();` a secas, compila, y el 7 se pierde." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Revisado: farol
+Revisado: brújula
+Queda: brújula
+Se cierra la ventanilla
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que se vacía la taquilla del farol."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "Entregar una llave ya borra las letras de su taquilla", malentendido = "mover-borra-datos" },
+    { texto = "El último que leyó el farol fue la función, y ahí se vacía", malentendido = "desaparece-al-usarla" },
+    { texto = "La llave ha vuelto a esa línea, y nadie la recoge", correcta = true },
+]

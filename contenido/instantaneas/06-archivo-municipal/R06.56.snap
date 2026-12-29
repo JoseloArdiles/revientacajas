@@ -1,0 +1,151 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.56. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.56-los-planos-del-norte-y-del-sur.toml
+---
+{
+  "reto": "R06.56",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "9 y 4\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let antes = norte;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0503",
+          "mensaje": "cannot use `norte` because it was mutably borrowed",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0503]: cannot use `norte` because it was mutably borrowed\n --> src/main.rs:6:17\n  |\n4 |     let a = &mut norte;\n  |             ---------- `norte` is borrowed here\n5 |     let b = &mut sur;\n6 |     let antes = norte;\n  |                 ^^^^^ use of borrowed `norte`\n7 |     *a = *b;\n  |     ------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of borrowed `norte`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`norte` is borrowed here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa *sur = antes;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:8:5\n  |\n8 |     *sur = antes;\n  |     ^^^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": true,
+      "salida": "4 y 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": true,
+      "salida": "9 y 9\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 7,
+          "columna": 10,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:7:10\n  |\n7 |     *b = antes;\n  |          ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←6,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 10,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:10\n  |\n6 |     *b = antes;\n  |          ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 10,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:10\n  |\n6 |     *b = antes;\n  |          ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

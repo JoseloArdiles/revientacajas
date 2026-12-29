@@ -1,0 +1,109 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-proa-y-popa a 1280 de ancho, 348 de alto
+── Paso 1 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero proa Vivo                        (18, 62) 561×48 halo
+   t3             taquilla 08 «mapas» (5 casillas)           (691, 36) 92×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero proa Vivo                        (18, 62) 561×48
+   c8             casillero popa Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «mapas» (5 casillas)           (691, 36) 92×64
+   t6             taquilla 09 «cabos» (5 casillas)           (791, 36) 92×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (837, 100)
+── Paso 4 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b9             bandeja de cargar_el_barco                 (8, 36) 581×144 halo
+   c11            casillero primera Vivo                     (18, 62) 561×48 halo
+   c12            casillero segunda Vivo                     (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×144
+   c5             casillero proa Movido { linea: 12 }        (18, 214) 561×48 halo
+   c8             casillero popa Movido { linea: 12 }        (18, 270) 561×48 halo
+   t3             taquilla 08 «mapas» (5 casillas)           (691, 36) 92×64
+   t6             taquilla 09 «cabos» (5 casillas)           (791, 36) 92×64
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   l7             llave de la 09                             (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (837, 100)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b9             bandeja de cargar_el_barco                 (8, 36) 581×144
+   c11            casillero primera Vivo                     (18, 62) 561×48 halo
+   c12            casillero segunda Vivo                     (18, 118) 561×48
+   b1             bandeja de main                            (8, 188) 581×144
+   c5             casillero proa Movido { linea: 12 }        (18, 214) 561×48
+   c8             casillero popa Movido { linea: 12 }        (18, 270) 561×48
+   t3             taquilla 08 «mapas secos» (11 casillas)    (691, 36) 188×64 halo
+   t6             taquilla 09 «cabos» (5 casillas)           (887, 36) 92×64
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (933, 100)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×258
+   c5             casillero proa Movido { linea: 12 }        (18, 62) 561×48
+   c8             casillero popa Movido { linea: 12 }        (18, 118) 561×48
+   c15            casillero barco Vivo                       (18, 174) 561×106 halo
+   f13            campo 0 None                               (26, 222) 545×26
+   f14            campo 1 None                               (26, 248) 545×26
+   t3             taquilla 08 «mapas secos» (11 casillas)    (691, 36) 188×64
+   t6             taquilla 09 «cabos» (5 casillas)           (887, 36) 92×64
+   l7             llave de la 09                             (547, 225) 20×20 halo
+   l4             llave de la 08                             (547, 251) 20×20 halo
+   k-l7           Llave: (567, 235) → (933, 100)
+   k-l4           Llave: (567, 261) → (691, 69)
+── Paso 7 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×258
+   c5             casillero proa Movido { linea: 12 }        (18, 62) 561×48
+   c8             casillero popa Movido { linea: 12 }        (18, 118) 561×48
+   c15            casillero barco Vivo                       (18, 174) 561×106 halo
+   f13            campo 0 None                               (26, 222) 545×26
+   f14            campo 1 None                               (26, 248) 545×26
+   t3             taquilla 08 «mapas secos» (11 casillas)    (691, 36) 188×64
+   t6             taquilla 09 «cabos» (5 casillas)           (887, 36) 92×64
+   l7             llave de la 09                             (547, 225) 20×20
+   l4             llave de la 08                             (547, 251) 20×20
+   k-l7           Llave: (567, 235) → (933, 100)
+   k-l4           Llave: (567, 261) → (691, 69)
+── Paso 8 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   b1             bandeja de main                            (8, 36) 581×258
+   c5             casillero proa Movido { linea: 12 }        (18, 62) 561×48
+   c8             casillero popa Movido { linea: 12 }        (18, 118) 561×48
+   c15            casillero barco Vivo                       (18, 174) 561×106 halo
+   f13            campo 0 None                               (26, 222) 545×26
+   f14            campo 1 None                               (26, 248) 545×26
+   t3             taquilla 08 «mapas secos» (11 casillas)    (691, 36) 188×64
+   t6             taquilla 09 «cabos» (5 casillas)           (887, 36) 92×64
+   l7             llave de la 09                             (547, 225) 20×20
+   l4             llave de la 08                             (547, 251) 20×20
+   k-l7           Llave: (567, 235) → (933, 100)
+   k-l4           Llave: (567, 261) → (691, 69)
+── Paso 9 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×332
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×332
+   t3             taquilla 08 «» (11 casillas)               (691, 36) 188×64 halo
+   t6             taquilla 09 «» (5 casillas)                (887, 36) 92×64 halo

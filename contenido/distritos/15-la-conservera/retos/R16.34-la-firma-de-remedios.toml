@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.34"
+tipo = "compila"
+titulo = "La firma de Remedios"
+nivel = "N2"
+conceptos = ["C16.3", "C05.6"]
+estado = "publicado"
+enunciado = "Cada turno se firma al acabar. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let nombre = "Remedios";
+    let turno = 3;
+    let firma = move || println!("{nombre}, turno {turno}");
+    firma();
+    println!("Se va {nombre}");
+}
+'''
+libro = "13.1"
+explicacion = """
+`move` se lleva las dos cosas, pero ninguna tiene llave. `turno` es un número, y `nombre`, un `&str`: un pase a un texto que está escrito en el programa. Las dos son
+[[copy|`Copy`]], así que en el bolsillo van copias, y fuera se siguen usando. Con `String::from("Remedios")` no compilaría.
+"""
+explicacion_facil = """
+`move` se lleva `turno` y `nombre`. Pero las 2 son [[copy|`Copy`]], y se lleva copias:
+
+- `turno` es un número.
+- `nombre` es un `&str`: un pase a un texto que va dentro del programa.
+
+Por eso fuera se pueden seguir usando.
+Con `String::from("Remedios")` no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`move` se lleva lo que usa. ¿Y si de eso puede haber dos?" },
+    { herramienta = "rayos_x", texto = "¿De qué tipo es `nombre`: `String` o `&str`?", lineas = [2, 4, 6] },
+    { herramienta = "chuleta", texto = "Se copian solos los números, `bool`, `char` y los pases de visita. Un `String` y un `Vec`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Remedios, turno 3
+Se va Remedios
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`firma` se ha llevado `nombre`, y después se usa"
+malentendido = "string-y-str-iguales"
+feedback = "Con un `String`, sería eso. Pero `nombre` es un `&str`, un pase de visita: se copia, y hay uno en cada sitio."
+
+[[compila.motivos]]
+texto = "Falta `mut`: `firma` se lleva cosas de fuera"
+malentendido = "mut-para-mover"
+feedback = "Llevarse algo no es cambiarlo. `firma` solo lee lo que tiene en el bolsillo."
+
+[[compila.motivos]]
+texto = "No se puede hacer `move` con dos variables a la vez"
+malentendido = "move-se-lleva-una-sola"
+feedback = "`move` vale para todo lo que use la navaja, sean dos variables o diez."
+
+[[compila.salidas]]
+salida = '''
+Remedios, turno 3
+Se va Remedios
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Remedios, turno 3
+Se va
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Nada se queda vacío. Lo que se copia sigue ahí, y lo que se entrega ya no se podría leer."

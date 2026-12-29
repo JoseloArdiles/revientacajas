@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.10"
+tipo = "predecir_salida"
+titulo = "Con llaves y sin llaves"
+nivel = "N1"
+conceptos = ["C01.2"]
+estado = "publicado"
+enunciado = "Las dos líneas nombran `botin`, pero no igual. ¿Qué aparece en la pantalla?"
+enunciado_facil = "Las líneas 3 y 4 nombran `botin`, pero no igual. ¿Qué aparece en la pantalla?"
+codigo = '''
+fn main() {
+    let botin = 25;
+    println!("Dentro hay {botin}");
+    println!("Dentro hay botin");
+}
+'''
+libro = "3.1"
+explicacion = """
+Dentro de un texto, `{botin}` es un hueco: en su sitio sale **el valor** de la variable. Sin las llaves,
+`botin` es una palabra como cualquier otra, y se imprime tal cual. Las llaves no salen nunca en la pantalla.
+"""
+explicacion_facil = """
+Dentro de un texto, `{botin}` es un hueco.
+En su sitio sale **el valor** de la variable: 25.
+
+Sin las llaves, `botin` es una palabra como cualquier otra.
+Sale tal como está escrita.
+Las llaves no salen en la pantalla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo distingue el ordenador una palabra del texto del nombre de una variable?" },
+    { herramienta = "rayos_x", texto = "Compara la línea 3 con la 4. ¿Qué dos símbolos tiene una y no tiene la otra?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto:", codigo = '''
+fn main() {
+    let hora = 3;
+    println!("La hora es {hora}");
+}
+''', salida = '''
+La hora es 3
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dentro hay 25
+Dentro hay botin
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Dentro hay 25
+Dentro hay 25
+'''
+malentendido = "el-nombre-solo-ya-vale"
+feedback = "La variable existe y se llama así, de modo que parece lógico. Pero entre comillas todo es texto, salvo lo que va entre llaves."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Dentro hay {botin}
+Dentro hay botin
+'''
+malentendido = "las-llaves-se-imprimen"
+feedback = "La línea 4 la tienes. En la 3, las llaves avisan a `println!` de que ahí va un valor: se quitan y en su sitio sale el 25."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Dentro hay {25}
+Dentro hay botin
+'''
+malentendido = "las-llaves-se-imprimen"
+feedback = "Has visto que ahí va el valor, y eso es lo importante. Las llaves solo marcan el hueco: no salen en la pantalla."
+
+[porque]
+razones = [
+    { texto = "Solo las llaves cambian el nombre por su valor", correcta = true },
+    { texto = "Al imprimirse en la línea 3, `botin` se queda vacío", malentendido = "leer-tambien-cambia" },
+    { texto = "La línea 4 no sabe que `botin` existe", malentendido = "el-nombre-solo-ya-vale" },
+]

@@ -1,0 +1,32 @@
+# Guion G05-el-plano-entregado: la lámina de R05.53, con su mismo código. No compila: E0382.
+id = "G05-el-plano-entregado"
+titulo = "El plano entregado"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let plano = String::from("muelle 3");
+    let copia = plano;
+    println!("{plano} y {copia}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "muelle 3" } }]
+narracion = "El texto va a la taquilla 08, y la llave la guarda `plano`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "plano", a = "copia" }]
+narracion = "Se llama `copia`, pero no copia nada: recibe la llave. En `plano` queda el gancho vacío."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "La línea pide las dos. `copia` podría abrir, pero la primera es `plano`, y ya no tiene llave: artículo E0382."

@@ -1,0 +1,1083 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.61. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.61-cuatro-plazas-por-taxi.toml
+---
+{
+  "reto": "R09.61",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Lleno\nAl taller\nCaben 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta lleno=Some(4), roto=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             Some(4) => println!(\"Lleno\"),\n   |             ------- matches all the relevant values\n18 |             Some(4) => println!(\"Al taller\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(4), roto=Taxi::Roto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 18,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:18:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Some(4) => println!(\"Lleno\"),\n18 |             Taxi::Roto => println!(\"Al taller\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(4), roto=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(4), roto=Some(u32)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this\n   |\nnote: multiple earlier patterns match some of the same values\n  --> src/main.rs:19:13\n   |\n17 |             Some(4) => println!(\"Lleno\"),\n   |             ------- matches some of the same values\n18 |             Some(u32) => println!(\"Al taller\"),\n   |             --------- matches some of the same values\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ collectively making this unreachable\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "multiple earlier patterns match some of the same values"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "collectively making this unreachable",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 18
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(4), roto=None",
+      "compila": true,
+      "salida": "Caben 0\nAl taller\nCaben 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta lleno=Taxi::Roto, roto=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 17,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:17:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Taxi::Roto, roto=Taxi::Roto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 17,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:17:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 18,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:18:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n18 |             Taxi::Roto => println!(\"Al taller\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Taxi::Roto, roto=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 17,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:17:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Taxi::Roto, roto=Some(u32)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 17,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:17:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Taxi::Roto, roto=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 17,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:17:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Taxi::Roto => println!(\"Lleno\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(0), roto=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(0), roto=Taxi::Roto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 18,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:18:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Some(0) => println!(\"Lleno\"),\n18 |             Taxi::Roto => println!(\"Al taller\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(0), roto=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             Some(0) => println!(\"Lleno\"),\n   |             ------- matches all the relevant values\n18 |             Some(0) => println!(\"Al taller\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(0), roto=Some(u32)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this\n   |\nnote: multiple earlier patterns match some of the same values\n  --> src/main.rs:19:13\n   |\n17 |             Some(0) => println!(\"Lleno\"),\n   |             ------- matches some of the same values\n18 |             Some(u32) => println!(\"Al taller\"),\n   |             --------- matches some of the same values\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ collectively making this unreachable\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "multiple earlier patterns match some of the same values"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "collectively making this unreachable",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 18
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(u32), roto=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(4) => println!(\"Al taller\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(4) => println!(\"Al taller\"),\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(u32), roto=Taxi::Roto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 18,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:18:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             Some(u32) => println!(\"Lleno\"),\n18 |             Taxi::Roto => println!(\"Al taller\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(u32), roto=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(0) => println!(\"Al taller\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(0) => println!(\"Al taller\"),\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(u32), roto=Some(u32)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(u32) => println!(\"Al taller\"),\n   |             ^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             Some(u32) => println!(\"Al taller\"),\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 16,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n  --> src/main.rs:16:15\n   |\n16 |         match taxi.plazas() {\n   |               ^^^^^^^^^^^^^ pattern `None` not covered\n   |\nnote: `Option<u32>` defined here\n  --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n19 ~             Some(n) => println!(\"Caben {n}\"),\n20 ~             None => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=Some(u32), roto=None",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |             --------- matches all the relevant values\n18 |             None => println!(\"Al taller\"),\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `u32`",
+          "linea": 17,
+          "columna": 18,
+          "texto": "warning: unused variable: `u32`\n  --> src/main.rs:17:18\n   |\n17 |             Some(u32) => println!(\"Lleno\"),\n   |                  ^^^ help: if this is intentional, prefix it with an underscore: `_u32`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Lleno\nAl taller\nLleno\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta lleno=None, roto=Some(4)",
+      "compila": true,
+      "salida": "Caben 0\nLleno\nCaben 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta lleno=None, roto=Taxi::Roto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 18,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:18:13\n   |\n16 |         match taxi.plazas() {\n   |               ------------- this expression has type `Option<u32>`\n17 |             None => println!(\"Lleno\"),\n18 |             Taxi::Roto => println!(\"Al taller\"),\n   |             ^^^^^^^^^^ expected `Option<u32>`, found `Taxi`\n   |\n   = note: expected enum `Option<u32>`\n              found enum `Taxi`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found `Taxi`",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found enum `Taxi`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta lleno=None, roto=Some(0)",
+      "compila": true,
+      "salida": "Al taller\nLleno\nCaben 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta lleno=None, roto=Some(u32)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 19,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:19:13\n   |\n18 |             Some(u32) => println!(\"Al taller\"),\n   |             --------- matches all the relevant values\n19 |             Some(n) => println!(\"Caben {n}\"),\n   |             ^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 18
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `u32`",
+          "linea": 18,
+          "columna": 18,
+          "texto": "warning: unused variable: `u32`\n  --> src/main.rs:18:18\n   |\n18 |             Some(u32) => println!(\"Al taller\"),\n   |                  ^^^ help: if this is intentional, prefix it with an underscore: `_u32`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Al taller\nLleno\nAl taller\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta lleno=None, roto=None",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 18,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:18:13\n   |\n17 |             None => println!(\"Lleno\"),\n   |             ---- matches all the relevant values\n18 |             None => println!(\"Al taller\"),\n   |             ^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 17
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Caben 0\nLleno\nCaben 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

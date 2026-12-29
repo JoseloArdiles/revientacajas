@@ -1,0 +1,72 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `plano` (String) es dueño de la taquilla 08: «túnel bajo el banco», 20 de 20 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+── Paso 3 · línea 7
+   Línea 7: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     bloque a6 (línea 7)
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+── Paso 4 · línea 8
+   Línea 8: `rumor` (String) es dueño de la taquilla 09: «ventana», 7 de 7 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     bloque a6 (línea 7)
+     c9 rumor: String, vivo, llave l8 de t7
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), ocupada
+── Paso 5 · línea 9
+   Línea 9: Empieza `mas_largo`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `rumor`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     bloque a6 (línea 7)
+     c9 rumor: String, vivo, llave l8 de t7
+   bandeja b12 de mas_largo
+     c14 a: &str, vivo, pase p10
+     c15 b: &str, vivo, pase p11
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), ocupada
+   pase p10 Visita sobre Casillero { casillero: "c5" }, titular Some("c14"), cinta 9-9
+   pase p11 Visita sobre Casillero { casillero: "c9" }, titular Some("c15"), cinta 9-9
+── Paso 6 · línea 2
+   Línea 2: `elegido` recibe una fotocopia de `a`: las dos valen. Termina `mas_largo`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     bloque a6 (línea 7)
+     c9 rumor: String, vivo, llave l8 de t7
+     c17 elegido: &str, vivo, pase p16
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), ocupada
+   pase p16 Visita sobre Casillero { casillero: "c5" }, titular Some("c17"), cinta 9-10
+── Paso 7 · línea 10
+   Línea 10: `elegido` usa su pase de visita.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     bloque a6 (línea 7)
+     c9 rumor: String, vivo, llave l8 de t7
+     c17 elegido: &str, vivo, pase p16
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), ocupada
+   pase p16 Visita sobre Casillero { casillero: "c5" }, titular Some("c17"), cinta 9-10
+── Paso 8 · línea 11
+   Línea 11: La taquilla 09 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), vaciada en la línea 11
+── Paso 9 · línea 12
+   Línea 12: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), vaciada en la línea 12
+   taquilla t7 n.º 09: «ventana», 7 de Some(7), vaciada en la línea 11
+cinta p10 (Some("a"), Visita): líneas 9 a 9
+cinta p11 (Some("b"), Visita): líneas 9 a 9
+cinta p16 (Some("elegido"), Visita): líneas 9 a 10, atada con 'a a c5 y c9

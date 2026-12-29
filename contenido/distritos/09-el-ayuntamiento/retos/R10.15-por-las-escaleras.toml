@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.15"
+tipo = "hueco"
+titulo = "Por las escaleras"
+nivel = "N1"
+conceptos = ["C10.5"]
+estado = "publicado"
+enunciado = "El ascensor está averiado. Licencias está en la misma planta que Obras, y tiene que salir `De la 0 a la 3`. ¿Qué se pone en el hueco?"
+enunciado_facil = "Licencias está en la misma planta que Obras. Tiene que salir `De la 0 a la 3`. ¿Qué pones en el hueco?"
+codigo = '''
+const PLANTA: u32 = 0;
+
+mod obras {
+    const PLANTA: u32 = 3;
+
+    pub mod licencias {
+        pub fn subir() -> u32 {
+            @@camino@@::PLANTA
+        }
+    }
+}
+
+fn main() {
+    let destino = obras::licencias::subir();
+    println!("De la {PLANTA} a la {destino}");
+}
+'''
+libro = "7.3"
+explicacion = """
+[[super|`super::`]] sube al departamento padre: de `licencias` a `obras`, donde `PLANTA` es 3. [[crate-ruta|`crate::`]] empieza en la entrada del
+edificio, y allí hay otra, que es 0. [[self-ruta|`self::`]] mira en `licencias`, que no tiene ninguna: artículo E0425. Si un nombre no está en
+un departamento, no se sigue buscando en los de fuera.
+"""
+explicacion_facil = """
+Cada comienzo lleva a un sitio:
+
+- [[super|`super::`]] sube al módulo padre: de `licencias` a `obras`. Ahí `PLANTA` es 3.
+- [[crate-ruta|`crate::`]] empieza en la entrada del programa. Ahí `PLANTA` es 0.
+- [[self-ruta|`self::`]] mira en `licencias`, que no tiene `PLANTA`. Es el artículo E0425.
+
+Si un nombre no está en un módulo, Rust no lo busca en los de fuera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`licencias` está dentro de `obras`. ¿Dónde tiene que mirar para encontrar un 3?" },
+    { herramienta = "rayos_x", texto = "Hay dos constantes que se llaman igual. ¿En qué departamento está cada una?", lineas = [1, 4] },
+    { herramienta = "chuleta", texto = "Si `mod caja` está dentro de `mod bar`, en `caja` se llama a la `cuenta` de `bar` con `super::cuenta()`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+De la 0 a la 3
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["crate", "self", "super"]
+
+[[hueco.huecos]]
+id = "camino"
+ancho = 5
+aceptadas = [{ texto = "super" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "crate"
+malentendido = "crate-es-el-padre"
+feedback = "Compila, pero va hasta la entrada del edificio, y esa `PLANTA` es la 0. La de `obras` está más cerca."
+resultado = "compila"
+salida = '''
+De la 0 a la 0
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "el-nombre-se-busca-fuera"
+feedback = "Es este mismo departamento, `licencias`, y aquí no hay ninguna `PLANTA`. No sigue buscando en el de fuera."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 8 }]

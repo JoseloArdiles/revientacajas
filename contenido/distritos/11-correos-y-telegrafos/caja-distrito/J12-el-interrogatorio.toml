@@ -1,0 +1,539 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J12m. Retira el pestillo 11.
+#
+# El orden es el del temario: se contesta con el primer fallo de izquierda a derecha, y la longitud se mira al final. El enunciado lo dice.
+id = "J12"
+tipo = "escribir"
+titulo = "El interrogatorio"
+nivel = "J"
+conceptos = ["C12.8", "C12.6", "C12.4"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe `leer_combinacion`. Quita los espacios de los lados, mira los caracteres en orden y contesta con el primer fallo: `NoEsDigito`, con ese carácter, o `Repetido`, con ese dígito. Al final, si no hay `longitud` dígitos, `Longitud`. Si todo vale, los dígitos, en su orden:"
+enunciado_facil = "Escribe `leer_combinacion`. Quita los espacios de los lados. Mira los caracteres en orden y contesta con el primer fallo: `NoEsDigito`, con ese carácter, o `Repetido`, con ese dígito. Al final, si no hay `longitud` dígitos, `Longitud`. Si todo vale, los dígitos, en su orden:"
+libro = "9.2"
+explicacion = """
+`c.to_digit(10)` da un `Option<u32>`: [[ok-or|`ok_or`]] le pone el motivo, y [[interrogacion|`?`]] saca el dígito o devuelve el error. Es un `u32`, y
+`as u8` lo guarda en un `u8`, donde caben de sobra. Como se contesta con el primer fallo, gana el que está más a la izquierda. La longitud va
+la última: solo hay algo que contar si todo son dígitos.
+"""
+explicacion_facil = """
+`c.to_digit(10)` da un `Option<u32>`. Después:
+
+- [[ok-or|`ok_or`]] le pone el motivo.
+- [[interrogacion|`?`]] saca el dígito, o devuelve el error.
+- `as u8` guarda el dígito en un `u8`, donde cabe de sobra.
+
+La función contesta con el primer fallo.
+Por eso gana el que está más a la izquierda.
+
+La longitud va la última. Solo hay algo que contar si todo son dígitos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se puede saber mirando un solo carácter? ¿Y qué no se sabe hasta haberlos visto todos?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba y qué ha llegado. Si es un `Err` con otro motivo, mira en qué orden preguntas." },
+    { herramienta = "chuleta", texto = "En palabras: sin los espacios de los lados, carácter a carácter. Si no es un dígito, un motivo; si ya estaba, otro; si no, se guarda. Después se cuentan. Y si salen, `Ok`." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn leer_combinacion(texto: &str, longitud: usize) -> Result<Vec<u8>, ErrorCombinacion>",
+]
+plantilla = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    todo!()
+}
+'''
+solucion = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+montaje = "J12m"
+
+[[escribir.pruebas]]
+nombre = "Tres dígitos distintos, con un espacio y un Intro de más"
+visible = true
+codigo = '''
+let r = leer_combinacion(" 409\n", 3);
+comparar(r, Ok(vec![4, 0, 9]));
+'''
+
+[[escribir.pruebas]]
+nombre = "Una letra infiltrada"
+visible = true
+codigo = '''
+let r = leer_combinacion("4a9", 3);
+comparar(r, Err(ErrorCombinacion::NoEsDigito('a')));
+'''
+
+[[escribir.pruebas]]
+nombre = "Un dígito repetido"
+visible = true
+codigo = '''
+let r = leer_combinacion("449", 3);
+comparar(r, Err(ErrorCombinacion::Repetido(4)));
+'''
+
+[[escribir.pruebas]]
+nombre = "Faltan dígitos, o sobran"
+visible = false
+codigo = '''
+let corta = ErrorCombinacion::Longitud { esperada: 3, recibida: 2 };
+comparar(leer_combinacion("40", 3), Err(corta));
+let larga = ErrorCombinacion::Longitud { esperada: 3, recibida: 5 };
+comparar(leer_combinacion(" 40921 ", 3), Err(larga));
+'''
+
+[[escribir.pruebas]]
+nombre = "La eñe no es un dígito"
+visible = false
+codigo = '''
+let r = leer_combinacion("ñ12", 3);
+comparar(r, Err(ErrorCombinacion::NoEsDigito('ñ')));
+'''
+
+[[escribir.pruebas]]
+nombre = "Vacío, o solo con espacios: han llegado 0"
+visible = false
+codigo = '''
+for texto in ["", "   ", "\n"] {
+    let nada = ErrorCombinacion::Longitud { esperada: 3, recibida: 0 };
+    comparar(leer_combinacion(texto, 3), Err(nada));
+}
+'''
+
+[[escribir.pruebas]]
+nombre = "Un 0 delante también cuenta, y se pueden pedir otras longitudes"
+visible = false
+codigo = '''
+comparar(leer_combinacion("073", 3), Ok(vec![0, 7, 3]));
+comparar(leer_combinacion("8", 1), Ok(vec![8]));
+comparar(leer_combinacion(" 01234", 5), Ok(vec![0, 1, 2, 3, 4]));
+'''
+
+[[escribir.pruebas]]
+nombre = "Con dos fallos, gana el que está más a la izquierda"
+visible = false
+codigo = '''
+let r = leer_combinacion("44a", 3);
+comparar(r, Err(ErrorCombinacion::Repetido(4)));
+let r = leer_combinacion("a44", 3);
+comparar(r, Err(ErrorCombinacion::NoEsDigito('a')));
+let r = leer_combinacion("4x9y", 4);
+comparar(r, Err(ErrorCombinacion::NoEsDigito('x')));
+'''
+
+[[escribir.pruebas]]
+nombre = "La longitud se mira la última"
+visible = false
+codigo = '''
+let r = leer_combinacion("4a", 3);
+comparar(r, Err(ErrorCombinacion::NoEsDigito('a')));
+let r = leer_combinacion("5512", 3);
+comparar(r, Err(ErrorCombinacion::Repetido(5)));
+'''
+
+[[escribir.pruebas]]
+nombre = "El repetido puede no ir al lado, ni ser el primero"
+visible = false
+codigo = '''
+let r = leer_combinacion("4090", 4);
+comparar(r, Err(ErrorCombinacion::Repetido(0)));
+let r = leer_combinacion("717", 3);
+comparar(r, Err(ErrorCombinacion::Repetido(7)));
+'''
+
+[[escribir.pruebas]]
+nombre = "Un espacio en medio no se quita"
+visible = false
+codigo = '''
+let r = leer_combinacion("4 09", 3);
+comparar(r, Err(ErrorCombinacion::NoEsDigito(' ')));
+'''
+
+# Los ocho primeros pasan las pruebas que se ven. Los demás caen ya en una de ellas, y también en alguna oculta.
+
+[[escribir.impostores]]
+nombre = "Mira la longitud antes que los dígitos"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let recibida = texto.trim().chars().count();
+    if recibida != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida,
+        });
+    }
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Mide antes el texto con `len()`, que cuenta bytes"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let recibida = texto.trim().len();
+    if recibida != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida,
+        });
+    }
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Busca primero todas las letras, y después los repetidos"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        if !c.is_ascii_digit() {
+            return Err(ErrorCombinacion::NoEsDigito(c));
+        }
+    }
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo compara con el dígito anterior"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.last() == Some(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "En `Repetido` va el primer dígito, y no el que se repite"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(digitos[0]));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "`esperada` y `recibida`, cambiadas"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: digitos.len(),
+            recibida: longitud,
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo se queja si faltan dígitos, y no si sobran"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() < longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Quita también los espacios de en medio"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.chars() {
+        if c == ' ' || c == '\n' {
+            continue;
+        }
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No quita los espacios de los lados"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No mira los repetidos"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se salta lo que no es un dígito"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let Some(d) = c.to_digit(10) else {
+            continue;
+        };
+        let d = d as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Una letra cuenta como un 0"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let d = c.to_digit(10).unwrap_or(0) as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El del Palanca: abre a lo bruto"
+codigo = '''
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let d = c.to_digit(10).unwrap() as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+'''

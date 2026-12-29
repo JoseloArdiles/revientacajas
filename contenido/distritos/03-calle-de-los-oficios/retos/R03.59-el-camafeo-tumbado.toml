@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.59"
+tipo = "predecir_salida"
+titulo = "El camafeo tumbado"
+nivel = "N3"
+conceptos = ["C03.7", "C01.3"]
+estado = "publicado"
+enunciado = "El joyero quiere ver un camafeo tumbado, con el ancho y el alto cambiados. Sigue la función línea a línea. ¿Qué imprime el programa?"
+enunciado_facil = "El joyero quiere ver una joya tumbada: el ancho y el alto se cambian. Sigue la función línea a línea. ¿Qué imprime el programa?"
+codigo = '''
+fn tumbar(mut ancho: u32, mut alto: u32) {
+    println!("{ancho} x {alto}");
+    ancho = alto;
+    alto = ancho;
+    println!("{ancho} x {alto}");
+}
+
+fn main() {
+    let ancho = 30;
+    let alto = 20;
+    tumbar(ancho, alto);
+    println!("{ancho} x {alto}");
+}
+'''
+libro = "3.3"
+explicacion = """
+En la línea 3, `ancho` pasa a valer 20 y su 30 se pierde. Cuando le toca a `alto`, en la 4, solo queda un 20 que copiar: el
+cambio sale mal. Haría falta guardar antes el 30 en otra variable. En `main` no se nota nada de esto, porque la función ha
+trabajado con copias.
+"""
+explicacion_facil = """
+En la línea 3, `ancho` pasa a valer 20, y su 30 se pierde.
+En la línea 4, `alto` copia el valor de `ancho`, que ya es 20.
+Por eso la función imprime `20 x 20`: el cambio sale mal.
+Antes hay que guardar el 30 en otra variable.
+
+En `main` no cambia nada, porque la función trabaja con copias.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las líneas van de una en una. Si en una variable se guarda otro número, ¿dónde queda el que había?" },
+    { herramienta = "rayos_x", texto = "Apunta cuánto valen los dos números después de la línea 3, y otra vez después de la 4.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let mut a = 1; let b = 5; a = b;`, las dos valen 5: el 1 ya no está en ninguna parte." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+30 x 20
+20 x 20
+30 x 20
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+30 x 20
+20 x 30
+30 x 20
+'''
+malentendido = "los-valores-se-intercambian"
+feedback = "Es lo que quería el joyero. Pero al llegar a la línea 4, `ancho` ya vale 20: el 30 se ha perdido, y `alto` recibe otro 20."
+
+[[predecir_salida.conocidas]]
+salida = '''
+30 x 20
+20 x 20
+20 x 20
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "La función está bien seguida. Pero la última línea es de `main`, y allí nada ha cambiado: en la función entraron copias."
+
+[[predecir_salida.conocidas]]
+salida = '''
+30 x 20
+20 x 30
+20 x 30
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "Son dos cosas. En la línea 4, `ancho` ya vale 20, y no 30. Y lo que cambia dentro de la función no sale: `main` conserva sus números."

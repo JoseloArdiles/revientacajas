@@ -1,0 +1,45 @@
+# Guion G05-cerrado-por-niebla: la lámina de R05.30, con su mismo código. No compila: E0382 al entregar una llave que ya se dio.
+id = "G05-cerrado-por-niebla"
+titulo = "Cerrado por niebla"
+escena = "memoria"
+codigo = '''
+fn colgar(cartel: String) {
+    println!("En el tablón: {cartel}");
+}
+
+fn main() {
+    let aviso = String::from("Hay niebla");
+    let faro = aviso;
+    colgar(aviso);
+    println!("En el faro: {faro}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 8 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "El Escribano para en la llamada a `colgar`: no se llega a ejecutar." },
+    { linea = 9, motivo = "El programa no compila: hasta aquí no se llega." },
+]
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "aviso", tipo = "String", valor = { texto = "Hay niebla" } }]
+narracion = "Un texto, una taquilla y una llave, la de `aviso`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "mover", de = "aviso", a = "faro" }]
+narracion = "El faro necesita un aviso, y recibe el único que hay. En `aviso` queda el gancho vacío."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "colgar", firma = 1, argumentos = [
+        { parametro = "cartel", tipo = "String", valor = { mover = "aviso" } },
+    ] },
+]
+narracion = "`colgar` pide otro, y ya no queda: `aviso` entregó su llave una línea antes. Artículo E0382. Hacen falta dos textos y solo se encargó uno."

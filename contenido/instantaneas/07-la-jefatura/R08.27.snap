@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.27-el-zurdo-cambia-de-apodo.toml
+---
+{
+  "reto": "R08.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "El Largo: Puerto\nRobos: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

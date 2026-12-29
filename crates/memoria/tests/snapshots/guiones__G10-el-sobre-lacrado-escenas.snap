@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `banda` es privado.
+── Paso 2 · línea 2
+   Línea 2: `banda::Ladron` es para el público (`pub`).
+── Paso 3 · línea 3
+   Línea 3: `banda::Ladron::apodo` es para el público (`pub`).
+── Paso 4 · línea 4
+   Línea 4: `banda::Ladron::dinero` es privado.
+── Paso 5 · línea 8
+   Línea 8: `banda::Ladron::nuevo()` es para el público (`pub`).
+── Paso 6 · línea 15
+   Línea 15: `banda::Ladron::dinero()` es para el público (`pub`).
+── Paso 7 · línea 21
+   Línea 21: `main` es la puerta a la calle.
+── Paso 8 · línea 22
+   Línea 22: El camino `banda::Ladron::nuevo()` está abierto hasta el final.
+── Paso 9 · línea 23
+   Línea 23: Artículo E0616: `banda::Ladron::dinero` es privado: desde la raíz no se puede pasar.
+   ✕ E0616 en la línea 23, relacionadas [], culpable Some("j4"), piezas []

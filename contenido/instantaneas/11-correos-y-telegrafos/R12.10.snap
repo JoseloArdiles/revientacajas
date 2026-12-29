@@ -1,0 +1,23 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.10-el-peso-de-la-postal.toml
+---
+{
+  "reto": "R12.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Carta: 20 gramos\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "falta el peso: ParseIntError { kind: Empty }",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.14"
+tipo = "predecir_salida"
+titulo = "Tres preguntas en el andén"
+nivel = "N1"
+conceptos = ["C04.2", "C02.5"]
+estado = "publicado"
+enunciado = "Hay billete, pero en el tranvía no queda sitio. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let billete = true;
+    let sitio = false;
+    println!("{}", billete && sitio);
+    println!("{}", billete || sitio);
+    println!("{}", !sitio);
+}
+'''
+libro = "3.5"
+explicacion = """
+`&&` es «y»: pide las dos cosas, y como falta el sitio da `false`. `||` es «o»: le basta con una, y el billete ya da `true`.
+El `!` le da la vuelta a lo que tiene detrás: `sitio` vale `false`, así que `!sitio` vale `true`.
+"""
+explicacion_facil = """
+- `&&` es «y»: pide las 2 cosas. Falta el sitio, y da `false`.
+- `||` es «o»: basta con una. Hay billete, y da `true`.
+- `!` le da la vuelta a lo que tiene detrás. `sitio` vale `false`, y `!sitio` vale `true`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee cada línea en voz alta, con «y», con «o» y con «no». ¿Es verdad lo que dice?" },
+    { herramienta = "rayos_x", texto = "Pon `true` donde pone `billete` y `false` donde pone `sitio`. Lo que queda es una pregunta por línea.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con `llueve = true` y `nieva = true`: `llueve && nieva` y `llueve || nieva` dan `true`, y `!llueve` da `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+false
+true
+true
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+true
+true
+true
+'''
+malentendido = "la-y-se-conforma-con-una"
+feedback = "Las dos últimas están bien. En la primera, `&&` pide billete **y** sitio. Como el sitio falta, da `false`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+false
+false
+true
+'''
+malentendido = "la-o-pide-las-dos"
+feedback = "La primera y la última están bien. Pero `||` no pide las dos: con el billete ya le basta, y da `true`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+false
+true
+false
+'''
+malentendido = "la-exclamacion-no-cambia-nada"
+feedback = "Las dos primeras están bien. En la tercera, `sitio` vale `false`, pero lleva un `!` delante, y eso le da la vuelta."
+
+[porque]
+razones = [
+    { texto = "A `&&` le basta con una de las dos cosas", malentendido = "la-y-se-conforma-con-una" },
+    { texto = "A `||` le hacen falta las dos cosas, igual que a `&&`", malentendido = "la-o-pide-las-dos" },
+    { texto = "`&&` pide las dos cosas, y a `||` le basta con una", correcta = true },
+]

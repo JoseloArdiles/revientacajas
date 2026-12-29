@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.30"
+tipo = "hueco"
+titulo = "La fachada del mercado"
+nivel = "N2"
+conceptos = ["C10.6"]
+estado = "publicado"
+enunciado = "La brigada lava la fachada y después la pinta. Con un solo `use` se hacen las dos tarjetas de visita. ¿Qué se escribe en el hueco?"
+enunciado_facil = "La brigada lava la fachada y después la pinta. Un solo `use` tiene que valer para las 2 funciones. ¿Qué escribes en el hueco?"
+codigo = '''
+mod fachadas {
+    pub fn lavar() {
+        println!("Lavada");
+    }
+
+    pub fn pintar() {
+        println!("Pintada de azul");
+    }
+}
+
+use fachadas::@@tarjetas@@;
+
+fn main() {
+    lavar();
+    pintar();
+}
+'''
+libro = "7.4"
+explicacion = """
+El camino que comparten va delante, una sola vez, y entre llaves, los nombres separados por comas: son dos tarjetas de una vez, y su orden da
+igual. Es lo mismo que escribir dos [[use|`use`]], `use fachadas::lavar;` y `use fachadas::pintar;`. Van sin paréntesis, porque ahí no se llama a
+nadie.
+"""
+explicacion_facil = """
+El camino común va delante, una sola vez: `fachadas::`.
+Los nombres van entre llaves, separados por comas. Su orden da igual.
+
+Es lo mismo que escribir 2 [[use|`use`]]: `use fachadas::lavar;` y `use fachadas::pintar;`.
+
+Los nombres van sin paréntesis, porque ahí no llamas a las funciones.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos nombres se dicen a secas en `main`? ¿Con qué signos se junta una lista detrás de `::`?" },
+    { herramienta = "rayos_x", texto = "Estas dos líneas tienen que valer con lo que pongas en el hueco.", lineas = [14, 15] },
+    { herramienta = "chuleta", texto = "Con `use cocina::{asar, freir, hervir};`, los tres nombres se pueden decir sin `cocina::` delante." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Lavada
+Pintada de azul
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "tarjetas"
+ancho = 15
+aceptadas = [
+    { texto = "{lavar, pintar}" },
+    { texto = "{pintar, lavar}" },
+    { texto = "{lavar, pintar,}" },
+    { texto = "{pintar, lavar,}" },
+    { texto = "*", nota = "También vale, pero hace tarjetas de todo lo público. Entre llaves se ve cuáles usas." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "lavar, pintar"
+malentendido = "un-use-con-comas-sueltas"
+feedback = "Los nombres son esos. Pero sin nada que los junte, el camino acaba en `lavar`, y la coma sobra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 11 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "{lavar(), pintar()}"
+malentendido = "use-ejecuta-lo-que-nombra"
+feedback = "Las llaves y la coma están bien. Los paréntesis son para llamar a una función, y aquí solo se la nombra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 11 }]

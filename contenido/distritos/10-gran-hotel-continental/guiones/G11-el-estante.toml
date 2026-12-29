@@ -1,0 +1,43 @@
+# Guion G11-el-estante: un `Vec` empieza vacío y crece con `push` (C11.1). Compila.
+id = "G11-el-estante"
+titulo = "El estante de la consigna"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut desayunos = Vec::new();
+    desayunos.push(204);
+    desayunos.push(31);
+    println!("{}", desayunos.len());
+}
+'''
+resultado = { tipo = "compila", salida = "2\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "desayunos", tipo = "Vec<i32>", mutable = true, valor = { estante = [] } },
+]
+narracion = "`Vec::new()` da un estante sin nada. Lleva `mut` porque se le van a poner cosas."
+
+[[paso]]
+linea = 3
+ops = [{ op = "empujar", vec = "desayunos", valor = { entero = 204 } }]
+narracion = "`push` pone la 204 en el primer hueco, que es el 0. Aquí el Escribano ya sabe qué guarda el estante: números `i32`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "empujar", vec = "desayunos", valor = { entero = 31 } }]
+narracion = "El siguiente `push`, siempre al final: hueco 1."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "desayunos" },
+    { op = "imprimir", texto = "2" },
+]
+narracion = "`len()` dice cuántos hay: 2. El último está en el hueco 1, no en el 2, porque se cuenta desde el 0."

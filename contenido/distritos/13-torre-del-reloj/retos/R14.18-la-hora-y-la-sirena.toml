@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.18"
+tipo = "hueco"
+titulo = "La hora y la sirena"
+nivel = "N2"
+conceptos = ["C14.7", "C07.2"]
+estado = "publicado"
+enunciado = "Del parte de la noche, una función saca la hora, y la otra hace un aviso a gritos. ¿Qué devuelve cada una?"
+enunciado_facil = "Una función saca la hora del parte de la noche. La otra hace un aviso a gritos. ¿Qué devuelve cada una?"
+codigo = '''
+fn hora(parte: &str) -> @@una@@ {
+    let trozo = &parte[..5];
+    trozo
+}
+
+fn susto(parte: &str) -> @@otra@@ {
+    let grito = format!("¡{parte}!");
+    grito
+}
+
+fn main() {
+    let parte = String::from("06:00 sirena");
+    println!("{}", hora(&parte));
+    println!("{}", susto(&parte));
+}
+'''
+libro = "10.3"
+explicacion = """
+`trozo` nace dentro de la función, pero solo mira: sus letras son de `parte`, que sigue en `main`. Puede salir como `&str`. `grito` tiene letras nuevas, que acaba de
+fabricar `format!`, y se entrega entero: `String`. Para decidir no se mira dónde nace la variable, sino de quién son las letras.
+"""
+explicacion_facil = """
+Para decidir, mira de quién son las letras:
+
+- `trozo` mira letras de `parte`, que sigue en `main`. Puede salir como `&str`.
+- `grito` tiene letras nuevas, creadas con `format!`. Se entrega entero: `String`.
+
+Las 2 variables nacen dentro de la función, pero eso no decide nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada función: las letras que salen, ¿han entrado o se han fabricado ahí?" },
+    { herramienta = "rayos_x", texto = "Compara cómo nace lo que devuelve cada función.", lineas = [2, 7] },
+    { herramienta = "chuleta", texto = "`fn cola(v: &[u32]) -> &[u32] { &v[1..] }` mira lo que ha entrado. `fn par() -> Vec<u32> { vec![2, 4] }` entrega algo nuevo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+06:00
+¡06:00 sirena!
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["String", "&str"]
+
+[[hueco.huecos]]
+id = "una"
+ancho = 6
+aceptadas = [{ texto = "&str" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "un-pase-no-sale-de-la-funcion"
+feedback = "`trozo` es un pase a unas letras que están en `main`, y puede salir tal cual. No hay ningún texto nuevo que entregar."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[[hueco.huecos]]
+id = "otra"
+ancho = 6
+aceptadas = [{ texto = "String" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&str"
+malentendido = "devolver-un-pase-local"
+feedback = "Las letras de `grito` se van con la función. El `help:` propone `&grito`, pero con eso sale el artículo E0515."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]

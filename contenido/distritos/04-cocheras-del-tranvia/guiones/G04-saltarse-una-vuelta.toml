@@ -1,0 +1,81 @@
+# Guion G04-saltarse-una-vuelta: `continue` (C04.8). Compila.
+id = "G04-saltarse-una-vuelta"
+titulo = "Saltarse el resto de una vuelta"
+escena = "vias"
+codigo = '''
+fn main() {
+    for piso in 1..=3 {
+        if piso == 2 {
+            continue;
+        }
+        println!("Ronda en el piso {piso}");
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "Ronda en el piso 1\nRonda en el piso 3\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El tranvía sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "circuito", bucle = "for piso in 1..=3" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "`1..=3` incluye el 3: tres paradas y ninguna fuera."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "piso" },
+    { op = "decidir", condicion = "piso == 2", resultado = false },
+]
+narracion = "1 no es 2: se pasa de largo."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "piso" }, { op = "imprimir", texto = "Ronda en el piso 1" }]
+narracion = "La vuelta se hace entera."
+
+[[paso]]
+linea = 2
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Segunda parada: `piso` vale 2."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "piso" },
+    { op = "decidir", condicion = "piso == 2", resultado = true },
+]
+narracion = "Esta vez la aguja se pone en verde."
+
+[[paso]]
+linea = 4
+ops = [{ op = "saltar" }]
+narracion = "`continue` se salta el resto de la vuelta y vuelve al principio del circuito. No sale del bucle: eso lo hace `break`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "vuelta", numero = 3 }]
+narracion = "El bucle sigue con la parada 3."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "piso" },
+    { op = "decidir", condicion = "piso == 2", resultado = false },
+]
+narracion = "3 no es 2."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "piso" },
+    { op = "imprimir", texto = "Ronda en el piso 3" },
+    { op = "acabar" },
+]
+narracion = "Dos líneas en la terminal: el piso 2 se ha quedado sin ronda."

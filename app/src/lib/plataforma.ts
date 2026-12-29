@@ -5,11 +5,62 @@ export function esEscritorio(): boolean {
 	return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 }
 
+/** Llama a un comando de la app de escritorio. Si falla, el error lleva el mensaje en español. */
+export async function llamar<T>(
+	comando: string,
+	argumentos?: Record<string, unknown>
+): Promise<T> {
+	const { invoke } = await import('@tauri-apps/api/core');
+	try {
+		return await invoke<T>(comando, argumentos);
+	} catch (e) {
+		// Tauri rechaza la promesa con el texto suelto del `Err` de Rust.
+		throw e instanceof Error ? e : new Error(String(e));
+	}
+}
+
 /** Avisa a la app de escritorio de que el núcleo ya está cargado (sirve para medir el arranque). */
 export async function avisarListo(version: string): Promise<void> {
-	if (!esEscritorio()) return;
-	const { invoke } = await import('@tauri-apps/api/core');
-	await invoke('nucleo_listo', { version });
+	if (esEscritorio()) await llamar('nucleo_listo', { version });
+}
+
+/**
+ * Hace `trabajo` antes de que se cierre la ventana de la app: guardar lo pendiente, por ejemplo. Si
+ * tarda más de `maximo` milisegundos, se cierra igual: una app que no se deja cerrar es peor. Devuelve
+ * la función que deja de hacerlo. En la web no hace nada: allí está `pagehide`.
+ */
+export async function antesDeCerrar(
+	trabajo: () => Promise<unknown>,
+	maximo = 3000
+): Promise<() => void> {
+	if (!esEscritorio()) return () => {};
+	const { getCurrentWindow } = await import('@tauri-apps/api/window');
+	return getCurrentWindow().onCloseRequested(async () => {
+		const tope = new Promise((listo) => setTimeout(listo, maximo));
+		await Promise.race([trabajo().catch(() => {}), tope]);
+	});
+}
+
+/** «Salir del juego», en la app de escritorio. Es como cerrar la ventana: antes se guarda lo pendiente. */
+export async function cerrarElJuego(): Promise<void> {
+	const { getCurrentWindow } = await import('@tauri-apps/api/window');
+	await getCurrentWindow().close();
+}
+
+/**
+ * Hace `trabajo` cada vez que la página deja de verse. En el móvil es el último aviso antes de que el
+ * sistema la cierre. Devuelve la función que deja de hacerlo.
+ */
+export function alOcultarse(trabajo: () => unknown): () => void {
+	const mirar = () => {
+		if (document.visibilityState === 'hidden') void trabajo();
+	};
+	document.addEventListener('visibilitychange', mirar);
+	addEventListener('pagehide', mirar);
+	return () => {
+		document.removeEventListener('visibilitychange', mirar);
+		removeEventListener('pagehide', mirar);
+	};
 }
 
 // ---------------------------------------------------------------------------------------------

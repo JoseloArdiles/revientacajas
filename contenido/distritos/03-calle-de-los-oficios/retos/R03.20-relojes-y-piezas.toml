@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.20"
+tipo = "predecir_salida"
+titulo = "Relojes y piezas"
+nivel = "N2"
+conceptos = ["C03.2", "C03.1"]
+estado = "publicado"
+enunciado = "El relojero apunta lo que tiene en la mesa. Compara la llamada con la firma. ¿Qué imprime?"
+codigo = '''
+fn apuntar(relojes: u32, piezas: u32) {
+    println!("{relojes} relojes, {piezas} piezas");
+}
+
+fn main() {
+    let relojes = 3;
+    let piezas = 40;
+    apuntar(piezas, relojes);
+}
+'''
+libro = "3.3"
+explicacion = """
+Los [[argumento|argumentos]] se reparten por orden, y no por su nombre. El primero de la llamada, `piezas`, vale 40 y entra
+por la primera ventanilla, que dentro se llama `relojes`. Como los dos son `u32`, el Escribano no ve nada raro: aquí el
+error es de quien llama, y hay que darse cuenta.
+"""
+explicacion_facil = """
+Los [[argumento|argumentos]] se reparten por orden, no por su nombre.
+
+- El primero de la llamada es `piezas`, que vale 40. Dentro de la función se llama `relojes`.
+- El segundo es `relojes`, que vale 3. Dentro se llama `piezas`.
+
+Los 2 son `u32`.
+Por eso el Escribano (el compilador) no ve ningún error.
+El error es de quien escribe la llamada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué decide por qué ventanilla entra cada argumento: su nombre o su sitio?" },
+    { herramienta = "rayos_x", texto = "Mira cuál va primero en la línea 1 y cuál va primero en la 8.", lineas = [1, 8] },
+    { herramienta = "chuleta", texto = "Con `fn entre(a: u32, b: u32) -> u32 { a / b }`, `entre(8, 2)` da 4 y `entre(2, 8)` da 0." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40 relojes, 3 piezas
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+3 relojes, 40 piezas
+'''
+malentendido = "los-argumentos-van-por-nombre"
+feedback = "Es lo que quería el relojero. Pero los nombres de fuera no llegan a la función: solo llegan los valores, en el orden de la llamada."
+
+[[predecir_salida.conocidas]]
+salida = '''
+40 piezas, 3 relojes
+'''
+malentendido = "imprime-en-otro-orden"
+feedback = "Los números están en su orden. Las palabras `relojes` y `piezas` son texto fijo de la línea 2, y no se mueven de su sitio."

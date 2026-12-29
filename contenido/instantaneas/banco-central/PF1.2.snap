@@ -1,0 +1,169 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF1.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF1.2-un-cartel-para-la-pista.toml
+---
+{
+  "reto": "PF1.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~.\nExacto: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta insignia=fmt::Debug",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0119",
+          "mensaje": "conflicting implementations of trait `Debug` for type `Pista`",
+          "linea": 3,
+          "columna": 10,
+          "texto": "error[E0119]: conflicting implementations of trait `Debug` for type `Pista`\n  --> src/main.rs:3:10\n   |\n 3 | #[derive(Debug, Clone, Copy, PartialEq)]\n   |          ^^^^^ conflicting implementation for `Pista`\n...\n10 | impl fmt::Debug for Pista {\n   | ------------------------- first implementation here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "conflicting implementation for `Pista`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first implementation here",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Pista` doesn't implement `std::fmt::Display`",
+          "linea": 25,
+          "columna": 15,
+          "texto": "error[E0277]: `Pista` doesn't implement `std::fmt::Display`\n  --> src/main.rs:25:15\n   |\n25 |     println!(\"{copia}{otra}{}\", Pista::Ausente);\n   |               ^^^^^^^ `Pista` cannot be formatted with the default formatter\n   |\nhelp: the trait `std::fmt::Display` is not implemented for `Pista`\n  --> src/main.rs:4:1\n   |\n 4 | pub enum Pista {\n   | ^^^^^^^^^^^^^^\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Pista` cannot be formatted with the default formatter",
+              "linea": 25
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Pista`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta insignia=fmt::Formatter",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0404",
+          "mensaje": "expected trait, found struct `fmt::Formatter`",
+          "linea": 10,
+          "columna": 6,
+          "texto": "error[E0404]: expected trait, found struct `fmt::Formatter`\n  --> src/main.rs:10:6\n   |\n10 | impl fmt::Formatter for Pista {\n   |      ^^^^^^^^^^^^^^ not a trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a trait",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas insignia=fmt::Debug",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0119",
+          "mensaje": "conflicting implementations of trait `Debug` for type `Pista`",
+          "linea": 3,
+          "columna": 10,
+          "texto": "error[E0119]: conflicting implementations of trait `Debug` for type `Pista`\n  --> src/main.rs:3:10\n   |\n 3 | #[derive(Debug, Clone, Copy, PartialEq)]\n   |          ^^^^^ conflicting implementation for `Pista`\n...\n10 | impl fmt::Debug for Pista {\n   | ------------------------- first implementation here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "conflicting implementation for `Pista`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first implementation here",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Pista` doesn't implement `std::fmt::Display`",
+          "linea": 25,
+          "columna": 15,
+          "texto": "error[E0277]: `Pista` doesn't implement `std::fmt::Display`\n  --> src/main.rs:25:15\n   |\n25 |     println!(\"{copia}{otra}{}\", Pista::Ausente);\n   |               ^^^^^^^ `Pista` cannot be formatted with the default formatter\n   |\nhelp: the trait `std::fmt::Display` is not implemented for `Pista`\n  --> src/main.rs:4:1\n   |\n 4 | pub enum Pista {\n   | ^^^^^^^^^^^^^^\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Pista` cannot be formatted with the default formatter",
+              "linea": 25
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Pista`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas insignia=fmt::Display",
+      "compila": true,
+      "salida": "#~.\nExacto: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas insignia=fmt::Formatter",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0404",
+          "mensaje": "expected trait, found struct `fmt::Formatter`",
+          "linea": 10,
+          "columna": 6,
+          "texto": "error[E0404]: expected trait, found struct `fmt::Formatter`\n  --> src/main.rs:10:6\n   |\n10 | impl fmt::Formatter for Pista {\n   |      ^^^^^^^^^^^^^^ not a trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a trait",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

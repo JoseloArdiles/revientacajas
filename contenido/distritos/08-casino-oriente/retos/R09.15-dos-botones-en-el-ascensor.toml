@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.15"
+tipo = "predecir_salida"
+titulo = "Dos botones en el ascensor"
+nivel = "N1"
+conceptos = ["C09.3"]
+estado = "publicado"
+enunciado = "El ascensor del casino tiene dos botones, y cada uno lleva a un sitio. ¿Qué imprime este programa?"
+enunciado_facil = "El ascensor del casino tiene 2 botones. Cada uno lleva a un sitio. ¿Qué imprime este programa?"
+codigo = '''
+enum Boton {
+    Subir,
+    Bajar,
+}
+
+fn pulsar(boton: Boton) {
+    match boton {
+        Boton::Subir => println!("Sala de juego"),
+        Boton::Bajar => println!("Guardarropa"),
+    }
+}
+
+fn main() {
+    pulsar(Boton::Bajar);
+    pulsar(Boton::Subir);
+}
+'''
+libro = "6.2"
+explicacion = """
+El [[match]] tiene una rampa para cada botón, y en cada llamada se baja por una sola. Con `Bajar` se hace el segundo [[brazo]]; con `Subir`,
+el primero, y ahí se acaba. Que uno esté escrito encima del otro no decide qué sale antes: lo deciden las llamadas de `main`.
+"""
+explicacion_facil = """
+El [[match]] tiene un brazo para cada botón.
+Cada llamada sigue un solo [[brazo]]:
+
+- Con `Bajar`, sigue el segundo.
+- Con `Subir`, sigue el primero.
+
+El orden de los brazos no decide qué sale antes.
+Lo decide el orden de las llamadas de `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas veces se llama a `pulsar`? ¿Por cuántas rampas se baja cada vez?" },
+    { herramienta = "rayos_x", texto = "Lleva cada una de estas llamadas hasta el brazo que tiene su mismo nombre.", lineas = [8, 9, 14, 15] },
+    { herramienta = "chuleta", texto = "Con `match false { true => println!(\"sí\"), false => println!(\"no\") }` solo sale `no`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Guardarropa
+Sala de juego
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Guardarropa
+Sala de juego
+Guardarropa
+'''
+malentendido = "los-brazos-caen-al-siguiente"
+feedback = "Con `Subir` se hace solo su brazo. Al de `Bajar`, que está debajo, no se pasa después."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Sala de juego
+Guardarropa
+'''
+malentendido = "empieza-por-arriba"
+feedback = "Ese es el orden en que están escritos los brazos. Pero el programa empieza por `main`, y ahí primero se pulsa `Bajar`."
+
+[porque]
+razones = [
+    { texto = "Se hace un brazo y, después, los que tiene debajo", malentendido = "los-brazos-caen-al-siguiente" },
+    { texto = "En cada llamada se hace solo el brazo de su botón", correcta = true },
+    { texto = "Sale antes lo del brazo que está escrito más arriba", malentendido = "empieza-por-arriba" },
+]

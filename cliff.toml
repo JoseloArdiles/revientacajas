@@ -1,0 +1,35 @@
+# Las notas de cada versión, sacadas de los commits con git-cliff (plan 7.8.2). Las prepara
+# `.github/workflows/escritorio.yml` en el borrador de la versión: antes de publicarla, repásalas a mano.
+#
+# Cada commit va a un apartado según su área, que es lo que lleva delante de los dos puntos:
+# `contenido: Escribir la caja 2` sale en «Para jugar» como «Escribir la caja 2».
+#
+# Para verlas: `git cliff --unreleased` (lo que lleva la próxima) o `git cliff --latest`.
+
+[changelog]
+body = """
+{% for apartado, commits in commits | group_by(attribute="group") %}
+### {{ apartado | striptags }}
+{% for commit in commits %}
+- {{ commit.message | split(pat="\n") | first | replace_regex(from="^[a-z-]+: ", to="") | upper_first }}\
+{% if commit.message is containing("\nRUPTURA:") %}
+  **Ojo:** {{ commit.message | split(pat="\nRUPTURA:") | last | split(pat="\n\n") | first | split(pat="\n") | join(sep=" ") | trim | upper_first }}\
+{% endif %}
+{%- endfor %}
+{% endfor %}
+"""
+trim = true
+
+[git]
+# Los commits del proyecto llevan delante su área, no `feat` ni `fix`.
+conventional_commits = false
+filter_unconventional = false
+# Las versiones del juego nuevo: ni `web-v*` ni `clasico-v*`.
+tag_pattern = "^v[0-9]"
+sort_commits = "oldest"
+# Los apartados salen por orden alfabético: el número entre `<!-- -->` los ordena, y no se ve.
+commit_parsers = [
+    { message = "^(contenido|app|visual|arte|audio):", group = "<!-- 1 -->Para jugar" },
+    { message = "^(docs|plan):", group = "<!-- 3 -->Documentación" },
+    { message = ".*", group = "<!-- 2 -->Por dentro" },
+]

@@ -4,8 +4,9 @@ tipo = "ordenar"
 titulo = "La cuenta atrás de la Línea 1"
 nivel = "N2"
 conceptos = ["C04.5", "C01.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Ordena las líneas para que el tranvía anuncie 3, 2 y 1, y después el final de línea. Sobran dos:"
+enunciado_facil = "Ordena las líneas para que el tranvía anuncie 3, 2 y 1. Después anuncia el final de línea. Sobran 2:"
 codigo = '''
 fn main() {
     let linea = "Línea 1";
@@ -21,6 +22,14 @@ libro = "3.5"
 explicacion = """
 El `while` repite mientras la condición sea verdad. Dentro, primero se anuncia y después se
 descuenta: al revés, diría 2, 1 y 0. Las dos primeras líneas no dependen una de otra.
+"""
+explicacion_facil = """
+El `while` repite mientras la condición sea verdad.
+
+Dentro del bucle, primero se anuncia y después se resta.
+Al revés, el tranvía dice 2, 1 y 0.
+
+Las líneas que crean `linea` y `paradas` pueden ir en cualquier orden.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene que existir antes de que el bucle pregunte por `paradas`?" },

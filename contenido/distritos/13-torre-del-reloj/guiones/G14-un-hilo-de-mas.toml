@@ -1,0 +1,77 @@
+# Guion G14-un-hilo-de-mas: atar una entrada de la que no sale nada (C14.3). Es el programa de R14.22. E0597.
+id = "G14-un-hilo-de-mas"
+titulo = "Un hilo de más"
+escena = "memoria"
+codigo = '''
+fn apuntar<'a>(texto: &'a str, hora: &'a str) -> &'a str {
+    println!("A las {hora}:");
+    texto
+}
+
+fn main() {
+    let parte = String::from("suena el carillón");
+    let nota;
+    {
+        let hora = String::from("02:15");
+        nota = apuntar(&parte, &hora);
+    }
+    println!("{nota}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 11 }] }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "parte", tipo = "String", valor = { texto = "suena el carillón" } }]
+narracion = "`parte` llega hasta la `}` de `main`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "nota", tipo = "&str" }]
+narracion = "`nota` tiene su casillero fuera del bloque, todavía vacío."
+
+[[paso]]
+linea = 9
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "hora", tipo = "String", valor = { texto = "02:15" } }]
+narracion = "`hora` es del bloque: su cinta acaba en la línea 12."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "apuntar", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "parte", tipo = "visita" } } },
+        { parametro = "hora", tipo = "&str", valor = { pase = { de = "hora", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases, y la firma les ha puesto a los dos el mismo hilo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "hora" }]
+narracion = "La hora se lee aquí, y ya no hace falta para nada más."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { copiar = "texto" }, a = "nota", hilos = ["texto", "hora"] }]
+narracion = "Sale `texto`. Pero por la firma, `nota` queda atada también a `hora`."
+hipotesis = "¿Cuál de los dos hilos sobra?"
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `hora`."
+
+[[paso]]
+linea = 13
+ops = [{ op = "usar", variable = "nota" }]
+narracion = "`nota` se lee con uno de sus dos dueños ya fuera: artículo E0597. Si `hora` no llevara `'a`, nada la ataría aquí."

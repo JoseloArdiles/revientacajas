@@ -1,0 +1,775 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.33-maullidos-a-las-tres-y-veinte.toml
+---
+{
+  "reto": "R14.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hora: 03:20\nAl libro: 03:20 maullidos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden no declarado 12←13,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0505",
+          "mensaje": "cannot move out of `parte` because it is borrowed",
+          "linea": 12,
+          "columna": 13,
+          "texto": "error[E0505]: cannot move out of `parte` because it is borrowed\n  --> src/main.rs:12:13\n   |\n10 |     let parte = String::from(\"03:20 maullidos\");\n   |         ----- binding `parte` declared here\n11 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ----- borrow of `parte` occurs here\n12 |     guardar(parte);\n   |             ^^^^^ move out of `parte` occurs here\n13 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ------------ borrow later used here\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n11 |     let resumen = Resumen { hora: &parte.clone()[..5] };\n   |                                         ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move out of `parte` occurs here",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `parte` declared here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow of `parte` occurs here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 13
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 11←12,12←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:11:26\n   |\n11 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 11←12,12←13,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:11:26\n   |\n11 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 11←13,12←11,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `parte`",
+          "linea": 12,
+          "columna": 36,
+          "texto": "error[E0382]: borrow of moved value: `parte`\n  --> src/main.rs:12:36\n   |\n10 |     let parte = String::from(\"03:20 maullidos\");\n   |         ----- move occurs because `parte` has type `String`, which does not implement the `Copy` trait\n11 |     guardar(parte);\n   |             ----- value moved here\n12 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ value borrowed here after move\n   |\nnote: consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary\n  --> src/main.rs:5:19\n   |\n 5 | fn guardar(parte: String) {\n   |    -------        ^^^^^^ this parameter takes ownership of the value\n   |    |\n   |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n11 |     guardar(parte.clone());\n   |                  ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `parte` has type `String`, which does not implement the `Copy` trait",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter takes ownership of the value",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "in this function",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 11←13,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 12,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:12:26\n   |\n12 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10,12←13,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←12,12←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←12,12←13,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 12,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:12:13\n   |\n12 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←13,12←10,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:13\n   |\n11 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←13,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:36\n   |\n10 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:13\n   |\n11 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←10,12←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←10,12←13,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,12←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:36\n   |\n11 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,12←13,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:36\n   |\n11 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 12,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:12:13\n   |\n12 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←13,12←10,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:13\n   |\n11 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,11←13,12←11,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:10:26\n   |\n10 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:13\n   |\n11 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 12,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:12:36\n   |\n12 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←10,12←11,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←10,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 12,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:12:26\n   |\n12 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,12←10,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:36\n   |\n11 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 11,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:11:36\n   |\n11 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←12,12←10,13←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:11:26\n   |\n11 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←13,11←12,12←11,13←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     guardar(parte);\n   |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `resumen` in this scope",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `resumen` in this scope\n  --> src/main.rs:11:26\n   |\n11 |     println!(\"Hora: {}\", resumen.hora);\n   |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parte` in this scope",
+          "linea": 12,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `parte` in this scope\n  --> src/main.rs:12:36\n   |\n12 |     let resumen = Resumen { hora: &parte[..5] };\n   |                                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

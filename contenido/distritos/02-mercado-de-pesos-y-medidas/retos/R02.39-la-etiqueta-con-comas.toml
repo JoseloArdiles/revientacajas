@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.39"
+tipo = "compila"
+titulo = "La etiqueta con comas"
+nivel = "N2"
+conceptos = ["C02.7", "C02.6"]
+estado = "publicado"
+enunciado = "El tasador guarda los datos de un reloj. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let lote = ("Reloj, 120", 'B', 2);
+    println!("{}", lote.0);
+    println!("Estante {}", lote.1);
+}
+'''
+libro = "3.2"
+explicacion = """
+Las piezas de una [[tupla]] las separan las comas que van fuera de las comillas. Aquí son tres, y cada una de un tipo: el
+texto `"Reloj, 120"`, el carácter `'B'` y el número 2. La coma de dentro del texto es un carácter más, como la `R`. Por eso
+`lote.0` lo imprime entero y `lote.1` es el estante.
+"""
+explicacion_facil = """
+Las comas que separan los valores de una [[tupla]] van fuera de las comillas.
+Esta tupla tiene 3 valores, y cada uno es de un tipo:
+
+- El texto `"Reloj, 120"`.
+- El carácter `'B'`.
+- El número 2.
+
+La coma de dentro del texto es un carácter más, como la `R`.
+Por eso `lote.0` imprime el texto entero.
+`lote.1` es el estante.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Tienen que parecerse en algo las piezas de una tupla? ¿Con qué número empiezan?" },
+    { herramienta = "rayos_x", texto = "Hay tres comas en la línea 2, pero no todas hacen el mismo trabajo. Mira cuáles están dentro de las comillas.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`let cita = (\"lunes, 9\", true);` tiene dos piezas: `cita.0` es el texto entero y `cita.1` es `true`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reloj, 120
+Estante B
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Todas las piezas de una tupla tienen que ser del mismo tipo"
+malentendido = "la-tupla-es-de-un-solo-tipo"
+feedback = "Eso les pasa a los arrays. En una tupla cada pieza va por su cuenta: aquí conviven un texto, un carácter y un número."
+
+[[compila.motivos]]
+texto = "La primera pieza es la `.1`: la `.0` no existe"
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Las personas contamos así. Las piezas de una tupla empiezan en el 0, y las de esta son la `.0`, la `.1` y la `.2`."
+
+[[compila.motivos]]
+texto = "Dentro de un texto no puede ir una coma"
+malentendido = "simbolos-que-molestan"
+feedback = "Entre comillas cabe casi todo, también las comas. Las que separan piezas son las que van fuera."
+
+[[compila.salidas]]
+salida = '''
+Reloj, 120
+Estante B
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Reloj
+Estante 120
+'''
+malentendido = "las-comillas-juntan-datos"
+feedback = "Parecen dos datos, pero van dentro de las mismas comillas: son un solo texto, con su coma. La segunda pieza empieza después, en la `'B'`."
+
+[[compila.salidas]]
+salida = '''
+"Reloj, 120"
+Estante 'B'
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las piezas son esas. Las comillas, dobles o simples, solo dicen dónde empieza y dónde acaba cada una: no salen en la pantalla."

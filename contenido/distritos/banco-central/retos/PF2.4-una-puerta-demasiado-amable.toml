@@ -1,0 +1,97 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF2m: dice lo que tiene que salir. La copia compila y no avisa de nada: es el fallo que cazan las pruebas propias de la fase.
+id = "PF2.4"
+tipo = "arreglar"
+titulo = "Una puerta demasiado amable"
+nivel = "N2"
+conceptos = ["C16.5", "C07.6"]
+estado = "publicado"
+enunciado = "Con la copia del Palanca salen tres filas de `###`: la puerta se abre con cualquier cosa. ¿Con qué hay que emparejar el intento?"
+enunciado_facil = "Con la copia del Palanca salen 3 filas de `###`. La puerta se abre con cualquier cosa. ¿Con qué hay que emparejar el intento?"
+codigo = '''
+mod pista;
+
+use crate::pista::Pista;
+
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(@@con:intento@@)
+        .map(|(cifra, buena)| {
+            if cifra == buena {
+                Pista::Exacto
+            } else if secreto.contains(cifra) {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+fn main() {
+    let secreto = [4, 0, 9];
+    for intento in [[4, 9, 1], [9, 4, 0], [4, 0, 9]] {
+        for pista in evaluar(&secreto, &intento) {
+            print!("{pista}");
+        }
+        println!();
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+Si el intento se empareja consigo mismo, `cifra` y `buena` son siempre la misma, y todo está en su sitio. Compila sin una queja: las dos son filas de cifras, y el Escribano no sabe cuál es cuál.
+Esto lo descubre una prueba. Una sola con una cifra mala, y se habría puesto en rojo.
+"""
+explicacion_facil = """
+Si el intento se empareja consigo mismo, `cifra` y `buena` son siempre la misma.
+Entonces todo está en su sitio.
+
+Compila sin una queja. Las 2 son filas de cifras.
+El Escribano (el compilador) no sabe cuál es cuál.
+Esto lo descubre una prueba. Basta con una que lleve una cifra mala.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si todo sale en su sitio, ¿con qué se está comparando cada cifra?" },
+    { herramienta = "rayos_x", texto = "`buena` tiene que venir de la fila buena. ¿De dónde viene ahora?", lineas = [8, 10] },
+    { herramienta = "chuleta", texto = "Con `a` y `b`, `a.iter().zip(b)` junta la primera de `a` con la primera de `b`. Con `a.iter().zip(a)`, cada una va con ella misma." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+###
+###
+###
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+#~.
+~~~
+###
+'''
+
+[[arreglar.arreglos]]
+zonas = { con = "secreto" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { con = "secreto.iter()" }
+nota = "También vale. `zip` hace la cinta por su cuenta si le das la fila."
+
+[[arreglar.incorrectos]]
+zonas = { con = "&secreto" }
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "La fila es esa, pero `secreto` ya es un pase, `&[u8]`. Con otro `&` delante, `zip` no sabe recorrerlo."
+
+[[arreglar.incorrectos]]
+zonas = { con = "buena" }
+malentendido = "la-pareja-ya-existe"
+feedback = "`buena` nace dentro de la navaja, después del `zip`. Aquí hay que decir de qué fila sale."

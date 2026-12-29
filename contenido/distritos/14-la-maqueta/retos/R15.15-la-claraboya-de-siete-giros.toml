@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.15"
+tipo = "compila"
+titulo = "La claraboya de los siete giros"
+nivel = "N2"
+conceptos = ["C15.1", "C15.2"]
+estado = "publicado"
+enunciado = "La claraboya se abre con siete giros, y el Palanca ha escrito la función y su ensayo. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "La claraboya se abre con 7 giros. El Palanca ha escrito la función y su prueba. ¿Compila este programa con `cargo test`?"
+codigo = '''
+fn se_abre(giros: u32) -> bool {
+    giros == 8
+}
+
+#[test]
+fn con_siete_giros_se_abre() {
+    se_abre(7);
+}
+'''
+libro = "11.1"
+etiquetas = ["rareza"]
+explicacion = """
+Compila, y el ensayo sale verde con la función mal escrita. `se_abre(7)` da `false`, pero nadie lo mira. Una [[prueba]] solo falla si hay un pánico, y sin
+ninguna [[asercion|aserción]] no hay quien lo provoque. Con `assert!(se_abre(7));` habría salido roja, y el 8 estaría arreglado antes de cenar.
+"""
+explicacion_facil = """
+El programa compila, y la prueba sale verde. Pero la función está mal escrita.
+`se_abre(7)` da `false`, y nadie lo mira.
+
+Una [[prueba]] solo falla si hay un pánico.
+Sin ninguna [[asercion|aserción]], nada lo provoca.
+
+Con `assert!(se_abre(7));` saldría roja, y verías que el 8 está mal.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que pasar dentro de una prueba para que salga roja?" },
+    { herramienta = "rayos_x", texto = "La función da un `bool`. Busca qué se hace después con él.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Una prueba con las llaves vacías, `{ }`, compila, y sale verde." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test con_siete_giros_se_abre ... ok
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Una prueba sin ningún `assert` no vale"
+malentendido = "sin-assert-no-compila"
+feedback = "Le falta para servir de algo, pero no para compilar. Rust no se mete en lo que comprueba tu prueba."
+
+[[compila.motivos]]
+texto = "`se_abre` da un `bool`, y hay que guardarlo"
+malentendido = "lo-que-se-devuelve-hay-que-guardarlo"
+feedback = "Se puede llamar a una función y dejar caer lo que da. Aquí es justo el problema, pero Rust lo permite."
+
+[[compila.motivos]]
+texto = "El nombre dice que se abre, y la función da `false`"
+malentendido = "el-nombre-hace-la-prueba"
+feedback = "Lo has visto: el nombre y la función no dicen lo mismo. Pero el nombre es para quien lee, y Rust no lo comprueba."
+
+[[compila.salidas]]
+salida = '''
+test con_siete_giros_se_abre ... ok
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+test con_siete_giros_se_abre ... FAILED
+'''
+malentendido = "un-false-pone-la-prueba-roja"
+feedback = "La función sí está mal, y da `false`. Pero una prueba no se pone roja por un `false` que nadie ha mirado: hace falta un pánico."

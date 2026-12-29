@@ -1,0 +1,724 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.13-el-saludo-del-conserje.toml
+---
+{
+  "reto": "R10.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Buenas tardes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa saludar();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `saludar` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `saludar` in this scope\n --> src/main.rs:8:5\n  |\n8 |     saludar();\n  |     ^^^^^^^ not found in this scope\n  |\nhelp: consider importing this function\n  |\n1 + use crate::conserje::saludar;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←8,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `conserje` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `conserje` in this scope\n --> src/main.rs:3:5\n  |\n3 |     conserje::saludar();\n  |     ^^^^^^^^ use of unresolved module or unlinked crate `conserje`\n  |\n  = help: you might be missing a crate named `conserje`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `conserje`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `conserje`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "macro expansion ignores `{` and any tokens following",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:2:9\n  |\n2 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "caused by the macro expansion here",
+              "linea": 2,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the usage of `println!` is likely invalid in item context"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←8,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n1 | mod conserje {\n  |              - this delimiter might not be properly closed...\n...\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←8,3←2,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `(`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error: expected one of `!` or `::`, found `(`\n --> src/main.rs:2:22\n  |\n2 |     conserje::saludar();\n  |                      ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←8,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n1 | mod conserje {\n  |              - this delimiter might not be properly closed...\n...\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "macro expansion ignores `{` and any tokens following",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:3:9\n  |\n3 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "caused by the macro expansion here",
+              "linea": 3,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the usage of `println!` is likely invalid in item context"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `conserje` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `conserje` in this scope\n --> src/main.rs:8:5\n  |\n8 |     conserje::saludar();\n  |     ^^^^^^^^ use of unresolved module or unlinked crate `conserje`\n  |\n  = help: you might be missing a crate named `conserje`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `conserje`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `conserje`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1,3←8,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `(`",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error: expected one of `!` or `::`, found `(`\n --> src/main.rs:3:22\n  |\n3 |     conserje::saludar();\n  |                      ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: expected item, found `}`\n --> src/main.rs:5:1\n  |\n5 | }\n  | ^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←3,3←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `conserje` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `conserje` in this scope\n --> src/main.rs:8:5\n  |\n8 |     conserje::saludar();\n  |     ^^^^^^^^ use of unresolved module or unlinked crate `conserje`\n  |\n  = help: you might be missing a crate named `conserje`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `conserje`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `conserje`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←3,3←8,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n1 |     pub fn saludar() {\n  |                      - this opening brace...\n...\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←8,3←1,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `saludar` in module `conserje`",
+          "linea": 2,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `saludar` in module `conserje`\n --> src/main.rs:2:15\n  |\n2 |     conserje::saludar();\n  |               ^^^^^^^ not found in `conserje`\n  |\nhelp: consider importing this function\n  |\n1 +     use crate::saludar;\n  |\nhelp: if you import `saludar`, refer to it directly\n  |\n2 -     conserje::saludar();\n2 +     saludar();\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `conserje`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you import `saludar`, refer to it directly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←8,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n1 |     pub fn saludar() {\n  |                      - this opening brace...\n...\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←1,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "macro expansion ignores `{` and any tokens following",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:1:9\n  |\n1 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "caused by the macro expansion here",
+              "linea": 1,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the usage of `println!` is likely invalid in item context"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←1,3←8,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n2 | mod conserje {\n  |              - this delimiter might not be properly closed...\n3 |     conserje::saludar();\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,3←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "macro expansion ignores `{` and any tokens following",
+          "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "error: macro expansion ignores `{` and any tokens following\n --> <biblioteca estándar de Rust>/std/src/macros.rs:147:22\n  |\n ::: src/main.rs:1:9\n  |\n1 |         println!(\"Buenas tardes\");\n  |         ------------------------- caused by the macro expansion here\n  |\n  = note: the usage of `println!` is likely invalid in item context",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "caused by the macro expansion here",
+              "linea": 1,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the usage of `println!` is likely invalid in item context"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `conserje` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `conserje` in this scope\n --> src/main.rs:8:5\n  |\n8 |     conserje::saludar();\n  |     ^^^^^^^^ use of unresolved module or unlinked crate `conserje`\n  |\n  = help: you might be missing a crate named `conserje`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `conserje`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `conserje`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,3←8,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n2 |     pub fn saludar() {\n  |                      - this opening brace...\n3 |     conserje::saludar();\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←8,3←1,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n3 | mod conserje {\n  |              - this delimiter might not be properly closed...\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←8,3←2,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n3 |     pub fn saludar() {\n  |                      - this opening brace...\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,2←1,3←2,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `(`",
+          "linea": 1,
+          "columna": 22,
+          "texto": "error: expected one of `!` or `::`, found `(`\n --> src/main.rs:1:22\n  |\n1 |     conserje::saludar();\n  |                      ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,2←1,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n2 | mod conserje {\n  |              - this delimiter might not be properly closed...\n3 |         println!(\"Buenas tardes\");\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,3←1,8←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `(`",
+          "linea": 1,
+          "columna": 22,
+          "texto": "error: expected one of `!` or `::`, found `(`\n --> src/main.rs:1:22\n  |\n1 |     conserje::saludar();\n  |                      ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n2 |     pub fn saludar() {\n  |                      - this opening brace...\n3 |         println!(\"Buenas tardes\");\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,2←3,3←1,8←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n3 | mod conserje {\n  |              - this delimiter might not be properly closed...\n4 |     }\n  |     - ...as it matches this but it has different indentation\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←8,2←3,3←2,8←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:5:1\n  |\n3 |     pub fn saludar() {\n  |                      - this opening brace...\n4 |     }\n  |     - ...matches this closing brace\n5 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

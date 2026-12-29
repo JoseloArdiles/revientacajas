@@ -1,0 +1,100 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.15-seis-horas-de-fuelle.toml
+---
+{
+  "reto": "R13.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:16\n  |\n9 |         horas: 6,\n  |                ^ expected `&str`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta horas=T, huecos=<T, T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0403",
+          "mensaje": "the name `T` is already used for a generic parameter in this item's generic parameters",
+          "linea": 1,
+          "columna": 17,
+          "texto": "error[E0403]: the name `T` is already used for a generic parameter in this item's generic parameters\n --> src/main.rs:1:17\n  |\n1 | struct Turno<T, T> {\n  |              -  ^ already used\n  |              |\n  |              first use of `T`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "already used",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first use of `T`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta horas=U, huecos=<T, U>",
+      "compila": true,
+      "salida": "Nati: 6 horas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta horas=U, huecos=<T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `U` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find type `U` in this scope\n --> src/main.rs:3:12\n  |\n3 |     horas: U,\n  |            ^ not found in this scope\n  |\nnote: similarly named type parameter `T` defined here\n --> src/main.rs:1:14\n  |\n1 | struct Turno<T> {\n  |              ^\nhelp: a type parameter with a similar name exists\n  |\n3 -     horas: U,\n3 +     horas: T,\n  |\nhelp: you might be missing a type parameter\n  |\n1 | struct Turno<T, U> {\n  |               +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named type parameter `T` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a type parameter with a similar name exists"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.19"
+tipo = "hueco"
+titulo = "Registro, dígame"
+nivel = "N1"
+conceptos = ["C10.6"]
+estado = "publicado"
+enunciado = "En el Registro suena el teléfono: hay que contestar, `Dígame`, y después despedirse, `Adiós`. ¿Qué se pone en el hueco?"
+enunciado_facil = "En el Registro suena el teléfono. Primero tiene que salir `Dígame`. Después tiene que salir `Adiós`. ¿Qué pones en el hueco?"
+codigo = '''
+mod telefono {
+    pub fn descolgar() {
+        println!("Dígame");
+    }
+
+    pub fn despedirse() {
+        println!("Adiós");
+    }
+}
+
+use telefono::descolgar as contestar;
+use telefono::despedirse;
+
+fn main() {
+    @@nombre@@();
+    despedirse();
+}
+'''
+libro = "7.4"
+explicacion = """
+Cada [[use|`use`]] es una tarjeta de visita. En la primera pone `contestar`, porque [[as-en-use|`as`]] le ha cambiado el nombre. En la segunda
+pone `despedirse`, igual que en su departamento. La función sigue siendo la misma, y dentro de `telefono` se sigue llamando `descolgar`:
+el camino entero, `telefono::descolgar()`, también vale.
+"""
+explicacion_facil = """
+Cada [[use|`use`]] es como una tarjeta de visita: un nombre que dice adónde ir.
+
+- En la primera, [[as-en-use|`as`]] cambia el nombre. La tarjeta pone `contestar`.
+- En la segunda, el nombre es el de la función: `despedirse`.
+
+La función es la misma. Dentro de `telefono` se sigue llamando `descolgar`.
+El camino entero, `telefono::descolgar()`, también vale.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué nombre pone en cada tarjeta de visita?" },
+    { herramienta = "rayos_x", texto = "Una de las dos lleva algo más detrás de la ruta. ¿Para qué sirve?", lineas = [11, 12] },
+    { herramienta = "chuleta", texto = "Con `use bar::menu as cena;`, se escribe `cena()` y se llama a la función `menu` de `bar`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dígame
+Adiós
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["contestar", "descolgar", "telefono"]
+
+[[hueco.huecos]]
+id = "nombre"
+ancho = 9
+aceptadas = [{ texto = "contestar" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "descolgar"
+malentendido = "as-deja-el-nombre-de-antes"
+feedback = "Así se llama dentro de `telefono`. Aquí se la conoce por su tarjeta, y en la tarjeta pone otro nombre."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 15 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "telefono"
+malentendido = "un-mod-se-ejecuta"
+feedback = "`telefono` es el departamento, y a un departamento no se le llama. Se llama a una de sus funciones."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 15 }]

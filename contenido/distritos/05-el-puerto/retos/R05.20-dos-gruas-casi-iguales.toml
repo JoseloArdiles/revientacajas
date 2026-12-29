@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.20"
+tipo = "predecir_salida"
+titulo = "Dos grúas casi iguales"
+nivel = "N2"
+conceptos = ["C05.6", "C02.7"]
+estado = "publicado"
+enunciado = "De cada grúa se apunta el número y la letra de su muelle. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let grua = (4, 'N');
+    let mut otra = grua;
+    otra.0 += 1;
+    println!("{}{}", grua.0, grua.1);
+    println!("{}{}", otra.0, otra.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+Un número y un `char` son de los tipos [[copy|`Copy`]], y una tupla hecha solo con ellos, también. En la línea 3 no se entrega nada:
+sale una fotocopia. La línea 4 cambia el número de esa fotocopia, y `grua` se queda como estaba. Con un `String` dentro de la tupla,
+la línea 3 la movería entera, y la 5 no compilaría.
+"""
+explicacion_facil = """
+Un número y un `char` son de los tipos [[copy|`Copy`]].
+Una tupla hecha solo con ellos también es `Copy`.
+
+La línea 3 copia la tupla. `grua` y `otra` son 2 tuplas distintas.
+La línea 4 cambia el número de `otra`: pasa de 4 a 5.
+`grua` se queda como estaba.
+
+Una tupla con un `String` dentro se mueve entera.
+Entonces, la línea 5 no compilaría.
+"""
+guion = "G05-dos-gruas-casi-iguales"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hay alguna llave en esta tupla? Si no la hay, ¿qué hace el `=` de la línea 3?" },
+    { herramienta = "rayos_x", texto = "La línea 4 cambia una pieza de una tupla. ¿De cuál de las dos?", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números sueltos: tras `let a = 7;`, `let mut b = a;` y `b += 2;`, en `a` hay un 7 y en `b`, un 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+4N
+5N
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+5N
+5N
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "La de `otra` está bien. Pero no son la misma tupla: en la línea 3 salió una fotocopia, y lo que se cambia en ella no llega a `grua`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+4N
+1N
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "Lo de `grua` está bien. En la otra, `+= 1` no pone un 1: suma 1 a lo que había, y había un 4."

@@ -1,0 +1,136 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.49"
+tipo = "hueco"
+titulo = "La ronda, de memoria"
+nivel = "N2"
+conceptos = ["C04.6", "C04.2", "C04.1"]
+estado = "publicado"
+enunciado = "De memoria, las dos líneas clave: el `for` que lleva `piso` del 1 al 15, con el 15 incluido, y la pregunta de los pisos con cámara y guardia:"
+enunciado_facil = "Escribe de memoria las 2 líneas clave. La primera es el `for` que lleva `piso` del 1 al 15, con el 15 incluido. La segunda es la pregunta de los pisos con cámara y guardia:"
+codigo = '''
+fn main() {
+    @@ronda@@
+        @@doble@@
+            println!("cámara y guardia");
+        } else if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+`for piso in 1..=15 {` da quince vueltas: el `=` es el que mete el 15. `if piso % 3 == 0 && piso % 5 == 0 {` hace dos preguntas
+completas y las une con `&&`. Con esas dos líneas, el resto de la ronda va solo.
+"""
+explicacion_facil = """
+`for piso in 1..=15 {` da 15 vueltas.
+El `=` incluye el 15.
+
+`if piso % 3 == 0 && piso % 5 == 0 {` hace 2 preguntas enteras.
+`&&` las une: se tienen que cumplir las 2.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera dice cuántas vueltas se dan. La segunda, cuándo se cumplen dos cosas a la vez." },
+    { herramienta = "rayos_x", texto = "Las líneas 5 y 7 hacen las dos preguntas por separado. La que falta las junta en una.", lineas = [5, 7] },
+    { herramienta = "chuleta", texto = "Otro `for` y otra pregunta doble: `for dia in 1..=7 {` y `if dia % 2 == 0 && dia > 4 {`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "ronda"
+ancho = 22
+aceptadas = [
+    { texto = "for piso in 1..=15 {" },
+    { texto = "for piso in 1..16 {", nota = "Funciona: se para antes del 16. Pero con `1..=15` se lee el último piso tal cual." },
+    { texto = "for piso in (1..=15) {", nota = "Funciona, y el Escribano avisa: aquí sobran los paréntesis. Hacen falta para darle la vuelta, `(1..=15).rev()`." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "for piso in 1..15 {"
+malentendido = "el-rango-incluye-el-final"
+feedback = "Falta el `=`. Con `1..15`, la ronda acaba en el 14 y no llega al único piso con cámara y guardia."
+
+[[hueco.huecos.incorrectas]]
+texto = "for piso in 0..=15 {"
+malentendido = "el-rango-empieza-en-cero"
+feedback = "Empieza un piso antes. Y el 0 entre 3 y entre 5 no deja resto: la ronda empezaría con un `cámara y guardia` de más."
+
+[[hueco.huecos.incorrectas]]
+texto = "for piso in 15 {"
+malentendido = "un-numero-se-recorre"
+feedback = "Un número suelto no son quince vueltas: el `for` necesita un rango que diga dónde empieza y dónde acaba."
+
+[[hueco.huecos.incorrectas]]
+texto = "for piso in 1..=15"
+malentendido = "llaves-sin-pareja"
+feedback = "Casi: falta la `{` del final. Es la pareja de la `}` de la línea 12."
+
+[[hueco.huecos]]
+id = "doble"
+ancho = 36
+aceptadas = [
+    { texto = "if piso % 3 == 0 && piso % 5 == 0 {" },
+    { texto = "if piso % 5 == 0 && piso % 3 == 0 {" },
+    { texto = "if (piso % 3 == 0 && piso % 5 == 0) {", nota = "Funciona, y el Escribano avisa: aquí la condición va sin paréntesis alrededor." },
+    { texto = "if (piso % 5 == 0 && piso % 3 == 0) {", nota = "Funciona, y el Escribano avisa: aquí la condición va sin paréntesis alrededor." },
+    { texto = "if (piso % 3 == 0) && (piso % 5 == 0) {", nota = "Funciona. Los paréntesis no hacen falta: `==` se mira antes que `&&`." },
+    { texto = "if (piso % 5 == 0) && (piso % 3 == 0) {", nota = "Funciona. Los paréntesis no hacen falta: `==` se mira antes que `&&`." },
+    { texto = "if piso % 15 == 0 {", nota = "También vale: ser múltiplo de 3 y de 5 es serlo de 15. Quien lo lea tendrá que caer en la cuenta." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 == 0 || piso % 5 == 0 {"
+malentendido = "la-o-pide-las-dos"
+feedback = "A `||` le basta con una: en el piso 3 ya saldría `cámara y guardia`. Para pedir las dos, `&&`."
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 == 0 and piso % 5 == 0 {"
+malentendido = "los-signos-van-con-letras"
+feedback = "La pregunta es esa. Pero en Rust, «y» no se escribe con letras: son dos signos seguidos, `&&`."
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 && piso % 5 {"
+malentendido = "un-numero-es-una-condicion"
+feedback = "`piso % 3` da un número, el resto, y `&&` solo une `true` y `false`. Falta preguntar si ese resto es 0, en los dos lados."
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 == 0 && 5 == 0 {"
+malentendido = "la-pregunta-se-reparte"
+feedback = "Al hablar se dice así, «de 3 y de 5». Aquí compila, pero pregunta si 5 es igual a 0, y nunca lo es: el 15 se queda en `cámara`. A cada lado va una pregunta entera."
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 = 0 && piso % 5 = 0 {"
+malentendido = "comparar-es-guardar"
+feedback = "Un `=` solo guarda. Para preguntar si son iguales van dos: `==`."
+
+[[hueco.huecos.incorrectas]]
+texto = "if piso % 3 == 0 && piso % 5 == 0"
+malentendido = "llaves-sin-pareja"
+feedback = "La pregunta está entera. Solo falta la `{` del final, que abre lo que se hace si la respuesta es que sí."

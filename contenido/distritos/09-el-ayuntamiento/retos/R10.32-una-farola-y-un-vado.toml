@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.32"
+tipo = "predecir_salida"
+titulo = "Una farola y un vado"
+nivel = "N3"
+conceptos = ["C10.7", "C10.5"]
+estado = "publicado"
+enunciado = "Farolas y Vados son dos departamentos, cada uno con su `.rs`. ¿Qué imprime este programa?"
+enunciado_facil = "Farolas y Vados son 2 módulos. Cada uno tiene su `.rs`. ¿Qué imprime este programa?"
+codigo = '''
+mod farolas;
+mod vados;
+
+const BASE: u32 = 10;
+
+fn main() {
+    println!("{} {}", farolas::precio(), vados::precio());
+}
+'''
+libro = "7.5"
+explicacion = """
+`farolas` es un módulo de la entrada, igual que si lo de `src/farolas.rs` estuviera entre llaves en `src/main.rs`. Por eso `super::BASE` es la
+de `src/main.rs`: 10 por 3 son 30. En `src/vados.rs`, `crate::farolas::precio()` llega por la entrada a esos 30, y `BASE`, a secas, es la de allí,
+50. Suman 80.
+"""
+explicacion_facil = """
+Los 2 módulos están en la entrada del programa, aunque su código vaya en otro `.rs`.
+
+- En `src/farolas.rs`, `super::BASE` es la de `src/main.rs`: 10. Por 3 son 30.
+- En `src/vados.rs`, `crate::farolas::precio()` entrega esos 30.
+- También en `src/vados.rs`, `BASE` a secas es la de ese módulo: 50. Con los 30, suman 80.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién es el padre de un módulo que está en su propio `.rs`? Lo es quien lo da de alta." },
+    { herramienta = "rayos_x", texto = "Hay dos constantes que se llaman `BASE`. Una es esta. En cada cuenta, mira qué lleva delante.", lineas = [4] },
+    { herramienta = "chuleta", texto = "Si `src/main.rs` tiene `mod reloj;` y una `fn hora()`, en `src/reloj.rs` se la llama con `super::hora()` o con `crate::hora()`." },
+]
+
+[[archivo]]
+ruta = "src/farolas.rs"
+contenido = '''
+pub fn precio() -> u32 {
+    super::BASE * 3
+}
+'''
+
+[[archivo]]
+ruta = "src/vados.rs"
+contenido = '''
+const BASE: u32 = 50;
+
+pub fn precio() -> u32 {
+    crate::farolas::precio() + BASE
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+30 80
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+30 40
+'''
+malentendido = "toda-ruta-empieza-en-la-entrada"
+feedback = "El 30 está bien. Pero `BASE`, a secas, no es la de la entrada: es la del departamento en el que se escribe."
+
+[[predecir_salida.conocidas]]
+salida = ''
+panico = true
+malentendido = "el-hijo-no-ve-al-padre"
+feedback = "`BASE` no lleva `pub`, es verdad. Pero `farolas` está dado de alta en `src/main.rs`, y el de dentro ve lo de su padre."

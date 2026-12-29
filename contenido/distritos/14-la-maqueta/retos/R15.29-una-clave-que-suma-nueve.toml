@@ -1,0 +1,98 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.29"
+tipo = "compila"
+titulo = "Una clave que suma nueve"
+nivel = "N2"
+conceptos = ["C15.7"]
+estado = "publicado"
+enunciado = "Estas dos pruebas están en la carpeta `tests/`, y la biblioteca se llama `banco`. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "Estas 2 pruebas están en la carpeta `tests/`. La biblioteca se llama `banco`. ¿Compila este programa con `cargo test`?"
+codigo = '''
+use banco::abre;
+
+#[test]
+fn con_la_clave_45() {
+    assert!(abre(45));
+}
+
+#[test]
+fn con_la_clave_44() {
+    assert!(!abre(44));
+}
+'''
+libro = "11.3"
+explicacion = """
+Desde la calle solo se llama a `abre`, que lleva [[pub|`pub`]]. Que ella use por dentro `suma`, que no lo lleva, da igual: están las dos dentro. Así se prueba también
+`suma`, sin tocarla. Con 45 suma 9, y abre. Con 44 suma 8, y `!` pide justo eso, que no abra.
+"""
+explicacion_facil = """
+Las pruebas de `tests/` usan la biblioteca desde fuera. Solo pueden llamar a lo que lleva [[pub|`pub`]].
+
+- `abre` lo lleva, y es la única a la que llaman.
+- `suma` no lo lleva. Da igual, porque la usa `abre`, y las 2 están dentro.
+
+Así se prueba también `suma`, sin llamarla.
+
+- Con 45, `suma` da 9, y se abre.
+- Con 44, `suma` da 8, y no se abre. El `!` pide justo eso.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué funciones de la biblioteca nombra la prueba? ¿Y cuáles usa la biblioteca por su cuenta?" },
+    { herramienta = "rayos_x", texto = "Haz la cuenta de cada clave: la primera cifra más la segunda. Y mira si hay un `!` delante.", lineas = [5, 10] },
+    { herramienta = "chuleta", texto = "En la ventanilla atienden a cualquiera: `pub fn pedir() { cocinar() }`. `fn cocinar()` está en la trastienda, y para atenderte no necesita letrero." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+ruta = "tests/clave.rs"
+salida = '''
+test con_la_clave_44 ... ok
+test con_la_clave_45 ... ok
+'''
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "banco"
+contenido = '''
+pub fn abre(clave: u32) -> bool {
+    suma(clave) == 9
+}
+
+fn suma(clave: u32) -> u32 {
+    clave / 10 + clave % 10
+}
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`abre` usa `suma`, que no lleva `pub`"
+malentendido = "lo-publico-no-usa-lo-privado"
+feedback = "Has visto que `suma` es privada. Pero quien la llama es `abre`, que está dentro con ella. La prueba ni la nombra."
+
+[[compila.motivos]]
+texto = "Las pruebas no están en un `mod tests`"
+malentendido = "cfg-test-en-la-calle"
+feedback = "Los bastidores son para las que van junto al código. En `tests/` ya se sabe que solo hay pruebas, y van sueltas."
+
+[[compila.motivos]]
+texto = "No hay ningún `mod banco` del que traer nada"
+malentendido = "use-super-desde-la-calle"
+feedback = "`banco` no es una habitación: es la biblioteca entera. Desde `tests/` se pide lo suyo con ese nombre."
+
+[[compila.salidas]]
+salida = '''
+test con_la_clave_44 ... FAILED
+test con_la_clave_45 ... ok
+'''
+malentendido = "la-exclamacion-no-cambia-nada"
+feedback = "Con 44 suma 8, y no abre: has hecho bien la cuenta. Pero delante hay un `!`, y lo que pide esa prueba es que no abra."
+
+[[compila.salidas]]
+salida = '''
+test con_la_clave_44 ... ok
+test con_la_clave_45 ... ok
+'''
+correcta = true

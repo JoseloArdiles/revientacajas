@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `peso` (f64) guarda 7.8 en la bandeja. Ocupa 8 bytes.
+   bandeja b1 de main
+     c3 peso: f64, vivo, valor 7.8
+── Paso 3 · línea 3
+   Línea 3: Se lee `peso`: vale 7.8. `gramos` (u32) guarda 7 en la bandeja. Ocupa 4 bytes y caben los números del 0 al 4294967295.
+   bandeja b1 de main
+     c3 peso: f64, vivo, valor 7.8
+     c4 gramos: u32, vivo, valor 7
+── Paso 4 · línea 4
+   Línea 4: `golpes` (i32) guarda 300 en la bandeja. Ocupa 4 bytes y caben los números del -2147483648 al 2147483647.
+   bandeja b1 de main
+     c3 peso: f64, vivo, valor 7.8
+     c4 gramos: u32, vivo, valor 7
+     c5 golpes: i32, vivo, valor 300
+── Paso 5 · línea 5
+   Línea 5: Se lee `golpes`: vale 300. `marca` (u8) guarda 44 en la bandeja. Ocupa 1 byte y caben los números del 0 al 255.
+   bandeja b1 de main
+     c3 peso: f64, vivo, valor 7.8
+     c4 gramos: u32, vivo, valor 7
+     c5 golpes: i32, vivo, valor 300
+     c6 marca: u8, vivo, valor 44
+── Paso 6 · línea 6
+   Línea 6: Se lee `gramos`: vale 7. Se lee `marca`: vale 44.
+   bandeja b1 de main
+     c3 peso: f64, vivo, valor 7.8
+     c4 gramos: u32, vivo, valor 7
+     c5 golpes: i32, vivo, valor 300
+     c6 marca: u8, vivo, valor 44

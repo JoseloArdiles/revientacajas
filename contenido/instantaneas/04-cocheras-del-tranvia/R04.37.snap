@@ -1,0 +1,308 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.37-la-cartera-del-cobrador.toml
+---
+{
+  "reto": "R04.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Largos: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 2",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 3",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 4",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 5",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 6",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 7",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 8",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 9",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 10",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 11",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 12",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 13",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 14",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 15",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 16",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 17",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 18",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 19",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 20",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 21",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 22",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 23",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 24",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 25",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 26",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 27",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 28",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 29",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 30",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 31",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 32",
+      "compila": true,
+      "salida": "Total: 39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,909 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.24-el-perchero-se-muda.toml
+---
+{
+  "reto": "R08.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Entrada: 4\nPasillo: 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa println!(\"Pasillo: {}\", entrada.gorras);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 10,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n  --> src/main.rs:10:29\n   |\n 6 |     let entrada = Perchero { gorras: 4 };\n   |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n 7 |     println!(\"Entrada: {}\", entrada.gorras);\n 8 |     let mut pasillo = entrada;\n   |                       ------- value moved here\n 9 |     pasillo.gorras += 1;\n10 |     println!(\"Pasillo: {}\", entrada.gorras);\n   |                             ^^^^^^^^^^^^^^ value borrowed here after move\n   |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n  --> src/main.rs:1:1\n   |\n 1 | struct Perchero {\n   | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n 8 |     let mut pasillo = entrada;\n   |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "variable `pasillo` is assigned to, but never used",
+          "linea": 8,
+          "columna": 9,
+          "texto": "warning: variable `pasillo` is assigned to, but never used\n --> src/main.rs:8:9\n  |\n8 |     let mut pasillo = entrada;\n  |         ^^^^^^^^^^^\n  |\n  = note: consider using `_pasillo` instead\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "consider using `_pasillo` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `pasillo` is never read",
+          "linea": 9,
+          "columna": 5,
+          "texto": "warning: value assigned to `pasillo` is never read\n --> src/main.rs:9:5\n  |\n9 |     pasillo.gorras += 1;\n  |     ^^^^^^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←9",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `pasillo` is never read",
+          "linea": 10,
+          "columna": 5,
+          "texto": "warning: value assigned to `pasillo` is never read\n  --> src/main.rs:10:5\n   |\n10 |     pasillo.gorras += 1;\n   |     ^^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Entrada: 4\nPasillo: 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 8←9,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:5\n  |\n8 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←9,9←10,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:5\n  |\n8 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 9,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:9:29\n  |\n9 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←10,9←8,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:29\n  |\n8 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←10,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:29\n  |\n8 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:9:5\n  |\n9 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n --> src/main.rs:8:29\n  |\n6 |     let entrada = Perchero { gorras: 4 };\n  |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n7 |     let mut pasillo = entrada;\n  |                       ------- value moved here\n8 |     println!(\"Entrada: {}\", entrada.gorras);\n  |                             ^^^^^^^^^^^^^^ value borrowed here after move\n  |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n --> src/main.rs:1:1\n  |\n1 | struct Perchero {\n  | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n7 |     let mut pasillo = entrada;\n  |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7,9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n --> src/main.rs:8:29\n  |\n6 |     let entrada = Perchero { gorras: 4 };\n  |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n7 |     let mut pasillo = entrada;\n  |                       ------- value moved here\n8 |     println!(\"Entrada: {}\", entrada.gorras);\n  |                             ^^^^^^^^^^^^^^ value borrowed here after move\n  |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n --> src/main.rs:1:1\n  |\n1 | struct Perchero {\n  | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n7 |     let mut pasillo = entrada;\n  |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `pasillo` is never read",
+          "linea": 10,
+          "columna": 5,
+          "texto": "warning: value assigned to `pasillo` is never read\n  --> src/main.rs:10:5\n   |\n10 |     pasillo.gorras += 1;\n   |     ^^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←9,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 9,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n --> src/main.rs:9:29\n  |\n6 |     let entrada = Perchero { gorras: 4 };\n  |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n7 |     let mut pasillo = entrada;\n  |                       ------- value moved here\n8 |     pasillo.gorras += 1;\n9 |     println!(\"Entrada: {}\", entrada.gorras);\n  |                             ^^^^^^^^^^^^^^ value borrowed here after move\n  |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n --> src/main.rs:1:1\n  |\n1 | struct Perchero {\n  | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n7 |     let mut pasillo = entrada;\n  |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←9,9←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 10,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n  --> src/main.rs:10:29\n   |\n 6 |     let entrada = Perchero { gorras: 4 };\n   |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n 7 |     let mut pasillo = entrada;\n   |                       ------- value moved here\n...\n10 |     println!(\"Entrada: {}\", entrada.gorras);\n   |                             ^^^^^^^^^^^^^^ value borrowed here after move\n   |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n  --> src/main.rs:1:1\n   |\n 1 | struct Perchero {\n   | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n 7 |     let mut pasillo = entrada;\n   |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←10,9←7,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 9,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n --> src/main.rs:9:29\n  |\n6 |     let entrada = Perchero { gorras: 4 };\n  |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n7 |     let mut pasillo = entrada;\n  |                       ------- value moved here\n8 |     println!(\"Pasillo: {}\", pasillo.gorras);\n9 |     println!(\"Entrada: {}\", entrada.gorras);\n  |                             ^^^^^^^^^^^^^^ value borrowed here after move\n  |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n --> src/main.rs:1:1\n  |\n1 | struct Perchero {\n  | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n7 |     let mut pasillo = entrada;\n  |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `pasillo` is never read",
+          "linea": 10,
+          "columna": 5,
+          "texto": "warning: value assigned to `pasillo` is never read\n  --> src/main.rs:10:5\n   |\n10 |     pasillo.gorras += 1;\n   |     ^^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `entrada`",
+          "linea": 10,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `entrada`\n  --> src/main.rs:10:29\n   |\n 6 |     let entrada = Perchero { gorras: 4 };\n   |         ------- move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait\n 7 |     let mut pasillo = entrada;\n   |                       ------- value moved here\n...\n10 |     println!(\"Entrada: {}\", entrada.gorras);\n   |                             ^^^^^^^^^^^^^^ value borrowed here after move\n   |\nnote: if `Perchero` implemented `Clone`, you could clone the value\n  --> src/main.rs:1:1\n   |\n 1 | struct Perchero {\n   | ^^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n 7 |     let mut pasillo = entrada;\n   |                       ------- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `entrada` has type `Perchero`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Perchero` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `pasillo` is never read",
+          "linea": 9,
+          "columna": 5,
+          "texto": "warning: value assigned to `pasillo` is never read\n --> src/main.rs:9:5\n  |\n9 |     pasillo.gorras += 1;\n  |     ^^^^^^^^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,8←7,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,8←7,9←10,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 9,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:9:29\n  |\n9 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,9←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,8←10,9←7,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:29\n  |\n8 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,8←10,9←8,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:5\n  |\n7 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:29\n  |\n8 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,8←7,9←8,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,8←7,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:9:5\n  |\n9 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,9←7,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,8←9,9←7,10←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:5\n  |\n8 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,8←9,9←8,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:7:29\n  |\n7 |     println!(\"Pasillo: {}\", pasillo.gorras);\n  |                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pasillo` in this scope",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pasillo` in this scope\n --> src/main.rs:8:5\n  |\n8 |     pasillo.gorras += 1;\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

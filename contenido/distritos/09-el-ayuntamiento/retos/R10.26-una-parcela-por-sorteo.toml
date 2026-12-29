@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.26"
+tipo = "senalar"
+titulo = "Una parcela por sorteo"
+nivel = "N2"
+conceptos = ["C10.8", "C10.2"]
+estado = "publicado"
+enunciado = "Urbanismo reparte parcelas por sorteo, y el programa no compila. Y el arreglo no está en `src/main.rs`:"
+enunciado_facil = "Urbanismo reparte parcelas por sorteo. El programa no compila. El arreglo no está en `src/main.rs`:"
+codigo = '''
+mod parcelas {
+    pub fn cuantas() -> u32 {
+        12
+    }
+}
+
+fn main() {
+    let barrio = String::from("El Soto");
+    let ultima = parcelas::cuantas();
+    let suya = rand::random_range(1..=ultima);
+    println!("{barrio}: parcela {suya}");
+}
+'''
+libro = "2"
+explicacion = """
+Mira siempre qué hay delante de `::`. `parcelas` es un departamento de este edificio: su `mod` está en la línea 1. `String` viene con
+Rust. `rand` no es ninguna de las dos cosas: es otro edificio, y hay que apuntarlo en `[dependencies]` como [[dependencia]]. Hasta entonces no se
+encuentra: artículo E0433.
+"""
+explicacion_facil = """
+Mira siempre qué hay delante de `::`.
+
+- `parcelas` es un módulo de este programa. Su `mod` está en la línea 1.
+- `String` viene con Rust.
+- `rand` es un crate de fuera, como otro edificio. Se apunta en `[dependencies]` como [[dependencia]].
+
+Mientras no lo apuntes, Rust no lo encuentra. Es el artículo E0433.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un nombre puede ser de este programa, venir con Rust o estar en otro *crate*. ¿Cuál de los tres casos necesita `Cargo.toml`?" },
+    { herramienta = "rayos_x", texto = "Las tres líneas llevan un nombre delante de `::`. Averigua de dónde sale cada uno.", lineas = [8, 9, 10] },
+    { herramienta = "chuleta", texto = "En `chrono::Local::now()`, `chrono` es un *crate* de fuera. En `u32::MAX`, `u32` viene con Rust." },
+]
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "sorteo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 10 }]
+
+[senalar]
+pregunta = "Toca la línea que necesita algo apuntado en `Cargo.toml`."
+lineas = [10]
+
+[porque]
+razones = [
+    { texto = "Llama a un módulo que no está dado de alta con `mod`", malentendido = "mod-da-de-alta-otro-crate" },
+    { texto = "Nombra un *crate* que ni es de aquí ni viene con Rust", correcta = true },
+    { texto = "Dice una ruta entera, y arriba no hay ningún `use`", malentendido = "sin-use-no-se-llega" },
+]

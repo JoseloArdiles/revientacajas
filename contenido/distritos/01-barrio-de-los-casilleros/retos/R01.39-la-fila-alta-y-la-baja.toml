@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.39"
+tipo = "senalar"
+titulo = "La fila alta y la baja"
+nivel = "N2"
+conceptos = ["C01.1"]
+estado = "publicado"
+enunciado = "Hay 50 casilleros en dos filas, y el programa no compila. El Escribano dice que una línea usa un nombre que no existe:"
+enunciado_facil = "Hay 50 casilleros en 2 filas. El programa no compila. El Escribano (el compilador) dice que una línea usa un nombre que no existe:"
+codigo = '''
+fn main() {
+    let fila_alta = 12;
+    let fila_baja = 30;
+    let llenos = fila_alta + fila_baja;
+    let libres = 50 - Llenos;
+    println!("{llenos} llenos y {libres} libres");
+}
+'''
+libro = "3.1"
+explicacion = """
+Para Rust, una mayúscula es otra letra: `llenos` nace en la línea 4, y a `Llenos` no lo ha creado nadie. Artículo E0425. El
+Escribano no supone que son el mismo: si adivinara, un nombre mal escrito podría usar otro casillero sin que te enteraras.
+Las variables se escriben en minúsculas, y así no hay que acordarse de cuál llevaba la mayúscula.
+"""
+explicacion_facil = """
+Para Rust, una mayúscula y una minúscula son letras distintas.
+La línea 4 crea `llenos`.
+La línea 5 usa `Llenos`, y nadie ha creado ese nombre.
+Es el artículo E0425.
+
+El Escribano (el compilador) no adivina qué querías decir.
+Así, un nombre mal escrito no usa otra variable por error.
+
+Escribe los nombres de las variables siempre en minúsculas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un nombre solo existe si antes lo ha creado un `let`, escrito igual, letra a letra." },
+    { herramienta = "rayos_x", texto = "Apunta los cuatro nombres que crean los `let`. Compáralos con los que se usan a la derecha del `=` y en el cartel.", lineas = [2, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `let puerta = 3;`, la cuenta `puertas + 1` no compila: esa `s` ya es otro nombre." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 5 }]
+
+[senalar]
+pregunta = "Toca la línea donde está ese nombre."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "A `libres` le falta decir de qué tipo es", malentendido = "el-tipo-se-escribe-siempre" },
+    { texto = "Pide un valor a un nombre que ningún `let` ha creado", correcta = true },
+    { texto = "Las palabras de un nombre se unen con `-`, y no con `_`", malentendido = "el-guion-une-palabras" },
+]

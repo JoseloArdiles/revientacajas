@@ -1,0 +1,115 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.12-un-boton-suelto.toml
+---
+{
+  "reto": "R03.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Siéntese un momento\nBotón cosido\nYa puede irse\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta encargo=coser;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "path_statements",
+          "mensaje": "path statement with no effect",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: path statement with no effect\n --> src/main.rs:7:5\n  |\n7 |     coser;\n  |     ^^^^^^\n  |\n  = note: `#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Siéntese un momento\nYa puede irse\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta encargo=fn coser();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:7:5\n  |\n7 |     fn coser();\n  |     ^^^^^^^^^^-\n  |               |\n  |               help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas encargo=fn coser();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:7:5\n  |\n7 |     fn coser();\n  |     ^^^^^^^^^^-\n  |               |\n  |               help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas encargo=coser();",
+      "compila": true,
+      "salida": "Siéntese un momento\nBotón cosido\nYa puede irse\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas encargo=coser;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "path_statements",
+          "mensaje": "path statement with no effect",
+          "linea": 7,
+          "columna": 5,
+          "texto": "warning: path statement with no effect\n --> src/main.rs:7:5\n  |\n7 |     coser;\n  |     ^^^^^^\n  |\n  = note: `#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Siéntese un momento\nYa puede irse\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

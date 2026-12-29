@@ -5,6 +5,10 @@
 //! `{ codigo, linea }`, el conjunto exacto de avisos, la salida tras normalizar (6.7.2), el pánico y
 //! que la salida no cambie entre ejecuciones. Y, según el tipo, las respuestas precalculadas:
 //! aceptadas que de verdad funcionan, incorrectas que de verdad fallan, órdenes, paleta, filas...
+//!
+//! **Rust que se ve aquí:** `en_paralelo` reparte el trabajo entre varios hilos. Todos usan el
+//! mismo *closure* a la vez, así que tiene que ser `Fn`: uno que cambie algo suyo no vale
+//! (parada 15).
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
@@ -15,14 +19,20 @@ use std::time::Instant;
 use taller::{EstadoTaller, FinPrograma};
 
 use super::Problemas;
+use super::cache::Cache;
 use super::codigo;
+use super::cuaderno;
 use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
+use super::ensayos::Ensayo;
 use super::fuente::*;
 use super::instantaneas;
+use super::laminas::{self, Verificadas};
 use super::leer::{Contenido, RetoLeido};
 use super::nombres;
+use super::plan;
 use super::salida::{en_una_linea, misma_salida, normalizar_salida};
 use super::validar::codigo_canonico;
+use super::verificar_taller::{self, DelTaller};
 
 /// Qué tiene que pasar con un programa.
 #[derive(Debug, Clone)]
@@ -42,6 +52,9 @@ pub enum Espera {
     NoCompila,
 }
 
+/// El programa, si se prueba, lo que se teclea y sus argumentos: dos trabajos con lo mismo se hacen una vez.
+type LoQueSeHace<'a> = (&'a Programa, Option<&'a Ensayo>, &'a str, &'a [String]);
+
 /// Un programa que hay que compilar para comprobar un reto.
 #[derive(Debug, Clone)]
 pub struct Trabajo {
@@ -50,14 +63,48 @@ pub struct Trabajo {
     /// Dónde está en el TOML, para el mensaje.
     pub campo: String,
     pub programa: Programa,
+    /// Si el reto se prueba con `cargo test`, eso es lo que se hace, y no ejecutar `programa`.
+    pub ensayo: Option<Ensayo>,
     pub entrada: String,
     pub argumentos: Vec<String>,
+    /// El código con el que tiene que terminar el programa: casi siempre, 0.
+    pub codigo_de_salida: i32,
     pub espera: Espera,
     /// Qué hacer si una incorrecta resulta funcionar.
     pub consejo: &'static str,
+    /// Un orden al azar: se comprueba, pero no llena la instantánea.
+    pub al_azar: bool,
 }
 
 impl Trabajo {
+    fn hacer(&self, entorno: &Entorno, encargo: Encargo) -> Hecho {
+        if let Some(ensayo) = &self.ensayo {
+            return ensayo.hacer(entorno);
+        }
+        let mut hecho = ejecucion::compilar_y_ejecutar(
+            entorno,
+            &self.programa,
+            &self.entrada,
+            &self.argumentos,
+            encargo,
+        );
+        for corrida in hecho.taller.iter_mut().chain(&mut hecho.nativo) {
+            corrida.fin = self.fin_esperado(&corrida.fin);
+        }
+        hecho
+    }
+
+    /// Terminar con el código que dice el reto es terminar bien, y terminar con 0 no lo es.
+    fn fin_esperado(&self, fin: &FinPrograma) -> FinPrograma {
+        match fin {
+            FinPrograma::Codigo { codigo } if *codigo == self.codigo_de_salida => {
+                FinPrograma::Termina
+            }
+            FinPrograma::Termina if self.codigo_de_salida != 0 => FinPrograma::Codigo { codigo: 0 },
+            otro => otro.clone(),
+        }
+    }
+
     fn encargo(&self) -> Encargo {
         match &self.espera {
             Espera::Compila | Espera::NoCompila => Encargo {
@@ -106,6 +153,12 @@ pub struct Resumen {
     pub compilaciones: usize,
     /// Programas que además se compilaron y ejecutaron en nativo (3 veces cada uno).
     pub compilaciones_nativas: usize,
+    pub laminas: Verificadas,
+    pub del_taller: DelTaller,
+    /// Los planes del Jefe y los programas que enseñan.
+    pub planes: plan::Verificados,
+    /// Los ejemplos del Cuaderno.
+    pub ejemplos: usize,
     pub segundos: f64,
     pub instantaneas_nuevas_o_cambiadas: Vec<String>,
     pub rustc: String,
@@ -141,6 +194,7 @@ pub fn preparar(repo: &Path) -> Result<Entorno, String> {
         rustc,
         ejecutor,
         rustfmt,
+        cache: Cache::default(),
     })
 }
 
@@ -156,7 +210,7 @@ fn version_fijada(repo: &Path) -> Result<String, String> {
         .ok_or_else(|| "rust-toolchain.toml no dice `channel`".into())
 }
 
-/// Verifica todos los retos del contenido.
+/// Verifica todos los retos y todas las láminas del contenido.
 pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) -> Resumen {
     let inicio = Instant::now();
     let mut resumen = Resumen {
@@ -176,11 +230,12 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
 
     // 7 a 9. Compilar y ejecutar, sin repetir programas iguales.
     let mut unicos: Vec<(&Trabajo, Encargo)> = Vec::new();
-    let mut indice: HashMap<(&Programa, &str, &[String]), usize> = HashMap::new();
+    let mut indice: HashMap<LoQueSeHace, usize> = HashMap::new();
     let mut de_trabajo: Vec<usize> = Vec::new();
     for trabajo in &todos {
         let clave = (
             &trabajo.programa,
+            trabajo.ensayo.as_ref(),
             trabajo.entrada.as_str(),
             trabajo.argumentos.as_slice(),
         );
@@ -196,7 +251,9 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
         de_trabajo.push(n);
     }
     resumen.compilaciones = unicos.len();
-    let hechos = ejecutar_en_paralelo(entorno, &unicos, opciones.hilos);
+    let hechos = en_paralelo(&unicos, opciones.hilos, |(trabajo, encargo)| {
+        trabajo.hacer(entorno, *encargo)
+    });
     resumen.compilaciones_nativas = hechos.iter().filter(|h| !h.nativo.is_empty()).count();
 
     // 10. Comparar.
@@ -238,7 +295,12 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
     // 12. Instantáneas.
     if let Some(carpeta) = &opciones.instantaneas {
         for ((reto, trabajos), hechos) in retos.iter().zip(&por_reto).zip(&hechos_por_reto) {
-            let datos = instantaneas::construir(&reto.fuente.id, &resumen.rustc, trabajos, hechos);
+            let suyos: Vec<(&Trabajo, &Hecho)> = trabajos
+                .iter()
+                .zip(hechos.iter().copied())
+                .filter(|(t, _)| !t.al_azar)
+                .collect();
+            let datos = instantaneas::construir(reto, &resumen.rustc, &suyos);
             match instantaneas::comprobar(
                 &carpeta.join(&reto.distrito),
                 &opciones.repo,
@@ -253,33 +315,43 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
             }
         }
     }
+    // Las láminas: que dibujan lo que pasa de verdad.
+    resumen.laminas =
+        laminas::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
+    resumen.planes = plan::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
+    let catalogos = &contenido.catalogos;
+    resumen.ejemplos =
+        cuaderno::verificar(catalogos, entorno, opciones.hilos, &mut resumen.problemas);
+    // Lo que juzga el taller: escribir código y los encargos.
+    resumen.del_taller =
+        verificar_taller::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
     resumen.segundos = inicio.elapsed().as_secs_f64();
     resumen
 }
 
-fn ejecutar_en_paralelo(
-    entorno: &Entorno,
-    unicos: &[(&Trabajo, Encargo)],
+/// Compila y, si hace falta, ejecuta uno solo.
+pub fn hacer(entorno: &Entorno, trabajo: &Trabajo) -> Hecho {
+    trabajo.hacer(entorno, trabajo.encargo())
+}
+
+/// Hace `trabajo` con cada cosa, repartidas entre varios hilos. Los resultados salen en su orden.
+pub(super) fn en_paralelo<T: Sync, R: Send>(
+    cosas: &[T],
     hilos: usize,
-) -> Vec<Hecho> {
+    trabajo: impl Fn(&T) -> R + Sync,
+) -> Vec<R> {
     let siguiente = AtomicUsize::new(0);
-    let resultados: Vec<Mutex<Option<Hecho>>> = unicos.iter().map(|_| Mutex::new(None)).collect();
+    let resultados: Vec<Mutex<Option<R>>> = cosas.iter().map(|_| Mutex::new(None)).collect();
     std::thread::scope(|ambito| {
         for _ in 0..hilos.max(1) {
             ambito.spawn(|| {
                 loop {
                     let n = siguiente.fetch_add(1, Ordering::Relaxed);
-                    let Some((trabajo, encargo)) = unicos.get(n) else {
+                    let Some(cosa) = cosas.get(n) else {
                         break;
                     };
-                    let hecho = ejecucion::compilar_y_ejecutar(
-                        entorno,
-                        &trabajo.programa,
-                        &trabajo.entrada,
-                        &trabajo.argumentos,
-                        *encargo,
-                    );
-                    *resultados[n].lock().expect("sin hilos envenenados") = Some(hecho);
+                    let resultado = trabajo(cosa);
+                    *resultados[n].lock().expect("sin hilos envenenados") = Some(resultado);
                 }
             });
         }
@@ -307,16 +379,20 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         .as_ref()
         .map(|v| (v.entrada.clone().unwrap_or_default(), v.argumentos.clone()))
         .unwrap_or_default();
+    let codigo_de_salida = f.verificacion.as_ref().map_or(0, |v| v.codigo_de_salida);
     let nuevo =
         |nombre: String, campo: String, codigo: String, espera: Espera, consejo: &'static str| {
             Trabajo {
                 nombre,
                 campo,
+                ensayo: Ensayo::del_reto(f, &codigo),
                 programa: Programa::del_reto(f, codigo),
                 entrada: entrada.clone(),
                 argumentos: argumentos.clone(),
+                codigo_de_salida,
                 espera,
                 consejo,
+                al_azar: false,
             }
         };
     let canonico = match codigo_canonico(f) {
@@ -365,6 +441,8 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             // Es otro programa: no lleva los archivos del reto.
             lista.push(Trabajo {
                 programa: Programa::suelto(codigo.clone()),
+                codigo_de_salida: 0,
+                ensayo: trabajo.ensayo.as_ref().map(|e| e.con_otro(codigo)),
                 ..trabajo
             });
         }
@@ -469,8 +547,63 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         }
     }
 
+    // Al elegir entre fichas, la que no está entre las aceptadas está mal. Para poder decirlo hay que
+    // haber probado todas las combinaciones.
+    if let (Some(t), Some(codigo), Some(salida)) = (&f.hueco, &f.codigo, &salida_correcta)
+        && t.modo == ModoHueco::Fichas
+    {
+        for combinacion in combinaciones_de_fichas(t) {
+            let valores: Vec<&str> = combinacion.values().map(String::as_str).collect();
+            let Ok(programa) = codigo::sustituir(codigo, &combinacion) else {
+                continue;
+            };
+            let espera = if t.acepta(&combinacion) {
+                Espera::Correcta {
+                    salida: salida.clone(),
+                }
+            } else {
+                Espera::Incorrecta {
+                    salida_correcta: salida.clone(),
+                }
+            };
+            lista.push(nuevo(
+                nombres::fichas(&combinacion),
+                format!("[hueco].fichas «{}»", valores.join("», «")),
+                programa,
+                espera,
+                "esas fichas también funcionan: ponlas entre las aceptadas",
+            ));
+        }
+    }
+
     if let (Some(t), Some(codigo)) = (&f.ordenar, &canonico) {
         trabajos_ordenar(t, codigo, &salida_correcta, &nuevo, &incorrecta, &mut lista);
+    }
+
+    // «Con red»: los programas que se dan por buenos, lo son. El primero es el canónico.
+    if let (Some(t), Some(v)) = (&f.escribir, &f.verificacion)
+        && t.red
+    {
+        for (n, programa) in t.aceptados.iter().enumerate() {
+            let (nombre, espera) = match (n, &salida_correcta) {
+                (0, _) => (
+                    nombres::ORIGINAL.into(),
+                    Espera::Declarado {
+                        declarado: v.declarado(),
+                        determinista: v.determinista,
+                    },
+                ),
+                (_, Some(salida)) => (
+                    nombres::solucion(n),
+                    Espera::Correcta {
+                        salida: salida.clone(),
+                    },
+                ),
+                _ => continue,
+            };
+            let campo = format!("[escribir].aceptados[{n}]");
+            lista.push(nuevo(nombre, campo, programa.clone(), espera, ""));
+        }
     }
 
     if let (Some(t), Some(codigo)) = (&f.arreglar, &f.codigo) {
@@ -622,8 +755,14 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 .chain(fila.desaconsejados.iter().map(|d| d.tipo.as_str()))
                 .collect();
             for tipo in &t.opciones {
+                // Lo que lleva cosas dentro (`Vec<i32>`, `(i32, char)`) no se puede enseñar con `{}`.
+                let formato = if tipo.contains(['<', '(', '[']) {
+                    ":?"
+                } else {
+                    ""
+                };
                 let programa = format!(
-                    "fn main() {{\n    let {}: {tipo} = {};\n    println!(\"{{{}}}\");\n}}\n",
+                    "fn main() {{\n    let {}: {tipo} = {};\n    println!(\"{{{}{formato}}}\");\n}}\n",
                     fila.variable, fila.valor, fila.variable
                 );
                 let espera = if clasificados.contains(tipo.as_str()) {
@@ -640,6 +779,24 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 ));
             }
         }
+    }
+    lista
+}
+
+/// Todas las maneras de poner una ficha en cada hueco (como mucho, 216).
+fn combinaciones_de_fichas(t: &Hueco) -> Vec<BTreeMap<String, String>> {
+    let mut lista = vec![BTreeMap::new()];
+    for hueco in &t.huecos {
+        lista = lista
+            .iter()
+            .flat_map(|puestas: &BTreeMap<String, String>| {
+                t.fichas.iter().map(|ficha| {
+                    let mut otra = puestas.clone();
+                    otra.insert(hueco.id.clone(), ficha.clone());
+                    otra
+                })
+            })
+            .collect();
     }
     lista
 }
@@ -744,21 +901,64 @@ fn trabajos_ordenar(
         }
     }
     let mut vistos = validos.clone();
-    for orden in intercambios {
-        let programa = montar(&orden);
+    let mut no_declarado = |orden: &[usize], al_azar: bool| {
+        let programa = montar(orden);
         if !vistos.insert(programa.clone()) {
-            continue; // un orden declarado, o dos `}` intercambiadas: es el mismo programa
+            return; // un orden declarado, o dos `}` intercambiadas: es el mismo programa
         }
-        lista.push(nuevo(
-            format!("orden no declarado {}", describir_orden(&orden)),
+        let trabajo = nuevo(
+            format!("orden no declarado {}", describir_orden(orden)),
             "[ordenar]".into(),
             programa,
             Espera::Incorrecta {
                 salida_correcta: salida.clone(),
             },
             "ese orden también funciona y no está declarado: añade esas líneas a `libres`",
-        ));
+        );
+        lista.push(Trabajo { al_azar, ..trabajo });
+    };
+    for orden in &intercambios {
+        no_declarado(orden, false);
     }
+    // Y otros muchos al azar, siempre los mismos: la semilla es el propio código.
+    if !t.exhaustivo {
+        for orden in ordenes_al_azar(&identidad, &moviles, codigo) {
+            no_declarado(&orden, true);
+        }
+    }
+}
+
+/// Hasta [`ORDENES_AL_AZAR`] formas distintas de barajar las líneas que se mueven.
+fn ordenes_al_azar(identidad: &[usize], moviles: &[usize], codigo: &str) -> BTreeSet<Vec<usize>> {
+    let mut azar = codigo
+        .bytes()
+        .fold(moviles.len() as u64, |s, b| siguiente(s ^ u64::from(b)));
+    let mut ordenes = BTreeSet::new();
+    // Con pocas líneas se repiten enseguida: por eso se cuentan los intentos y no los hallados.
+    for _ in 0..ORDENES_AL_AZAR {
+        let mut barajadas = moviles.to_vec();
+        for i in (1..barajadas.len()).rev() {
+            azar = siguiente(azar);
+            barajadas.swap(i, (azar % (i as u64 + 1)) as usize);
+        }
+        let mut orden = identidad.to_vec();
+        for (destino, origen) in moviles.iter().zip(&barajadas) {
+            orden[*destino] = *origen;
+        }
+        ordenes.insert(orden);
+    }
+    ordenes
+}
+
+/// Plan 6.8.4.
+const ORDENES_AL_AZAR: usize = 200;
+
+/// Un número que parece al azar a partir del anterior (*splitmix64*).
+fn siguiente(semilla: u64) -> u64 {
+    let mut z = semilla.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    z ^ (z >> 31)
 }
 
 fn permutaciones(elementos: &[usize]) -> Vec<Vec<usize>> {
@@ -825,13 +1025,14 @@ pub fn describir(hecho: &Hecho) -> String {
 fn describir_corrida(c: &Corrida) -> String {
     match &c.fin {
         FinPrograma::Termina => format!("compila e imprime {}", en_una_linea(&c.salida)),
-        FinPrograma::Panico { mensaje, linea } => format!(
+        FinPrograma::Panico { mensaje, linea, .. } => format!(
             "entra en pánico en la línea {} («{mensaje}») tras imprimir {}",
             linea.map(|l| l.to_string()).unwrap_or("?".into()),
             en_una_linea(&c.salida)
         ),
         FinPrograma::Codigo { codigo } => format!("termina con el código {codigo}"),
         FinPrograma::SinTiempo => "no termina: se cortó a los 2 segundos".into(),
+        FinPrograma::EsperaEntrada => "se queda esperando a que se escriba algo".into(),
         FinPrograma::PilaAgotada => "agota la pila".into(),
         FinPrograma::SinMemoria => "se queda sin memoria".into(),
         FinPrograma::SalidaDemasiadoLarga => "escribe más de 64 KB".into(),
@@ -1066,7 +1267,7 @@ pub fn comparar_declarado(d: &Declarado, determinista: bool, hecho: &Hecho) -> V
         && let (
             Some(panico),
             Some(Corrida {
-                fin: FinPrograma::Panico { mensaje, linea },
+                fin: FinPrograma::Panico { mensaje, linea, .. },
                 ..
             }),
         ) = (&d.panico, &hecho.taller)
@@ -1093,7 +1294,7 @@ pub fn comparar_declarado(d: &Declarado, determinista: bool, hecho: &Hecho) -> V
 }
 
 /// En nativo, las tres ejecuciones dan lo mismo, y lo mismo que en el taller (6.8.5).
-fn determinismo(hecho: &Hecho) -> Option<String> {
+pub(super) fn determinismo(hecho: &Hecho) -> Option<String> {
     let taller = hecho.taller.as_ref()?;
     let primera = hecho.nativo.first()?;
     if hecho
@@ -1122,10 +1323,12 @@ fn mismo_fin(a: &FinPrograma, b: &FinPrograma) -> bool {
             FinPrograma::Panico {
                 mensaje: m1,
                 linea: l1,
+                ..
             },
             FinPrograma::Panico {
                 mensaje: m2,
                 linea: l2,
+                ..
             },
         ) => m1.trim() == m2.trim() && l1 == l2,
         _ => a == b,
@@ -1157,6 +1360,24 @@ fn diferencia_salida(declarada: &str, real: &str) -> String {
 // Formato y leer la ficha
 // ---------------------------------------------------------------------------------------------
 
+/// La primera línea que `rustfmt` cambiaría, y cómo la dejaría. Ninguna si está bien.
+pub(super) fn linea_sin_formato(
+    rustfmt: &Path,
+    programa: &str,
+) -> Result<Option<(usize, String)>, String> {
+    let formateado = ejecucion::formatear(rustfmt, programa)?;
+    if formateado == programa {
+        return Ok(None);
+    }
+    let original: Vec<&str> = programa.lines().collect();
+    let nuevo: Vec<&str> = formateado.lines().collect();
+    let i = (0..original.len().max(nuevo.len()))
+        .find(|i| original.get(*i) != nuevo.get(*i))
+        .unwrap_or(0);
+    let quedaria = nuevo.get(i).copied().unwrap_or_default();
+    Ok(Some((i + 1, quedaria.to_string())))
+}
+
 fn comprobar_formato(reto: &RetoLeido, entorno: &Entorno, problemas: &mut Problemas) {
     let f = &reto.fuente;
     let pide_formato = f.verificacion.as_ref().is_none_or(|v| v.rustfmt);
@@ -1180,24 +1401,15 @@ fn comprobar_formato(reto: &RetoLeido, entorno: &Entorno, problemas: &mut Proble
         }
     }
     for (campo, programa) in programas {
-        match ejecucion::formatear(rustfmt, &programa) {
-            Ok(formateado) if formateado == programa => {}
-            Ok(formateado) => {
-                let original: Vec<&str> = programa.lines().collect();
-                let nuevo: Vec<&str> = formateado.lines().collect();
-                let i = (0..original.len().max(nuevo.len()))
-                    .find(|i| original.get(*i) != nuevo.get(*i))
-                    .unwrap_or(0);
-                problemas.error(
-                    &reto.ruta,
-                    campo,
-                    format!(
-                        "no tiene el formato de rustfmt (max_width = 72): la línea {} quedaría «{}». Si el reto trata del formato, pon `rustfmt = false` y `motivo_formato` en [verificacion]",
-                        i + 1,
-                        nuevo.get(i).unwrap_or(&"")
-                    ),
-                );
-            }
+        match linea_sin_formato(rustfmt, &programa) {
+            Ok(None) => {}
+            Ok(Some((linea, quedaria))) => problemas.error(
+                &reto.ruta,
+                campo,
+                format!(
+                    "no tiene el formato de rustfmt (max_width = 72): la línea {linea} quedaría «{quedaria}». Si el reto trata del formato, pon `rustfmt = false` y `motivo_formato` en [verificacion]"
+                ),
+            ),
             Err(error) => problemas.aviso(
                 &reto.ruta,
                 campo,

@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `plano` (String) es dueño de la taquilla 08: «azotea», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «azotea», 6 de Some(6), ocupada
+── Paso 3 · línea 3
+   Línea 3: `vistazo` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c7 vistazo: &String, vivo, pase p6
+   taquilla t3 n.º 08: «azotea», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: `vistazo` usa su pase de visita.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c7 vistazo: &String, vivo, pase p6
+   taquilla t3 n.º 08: «azotea», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4
+── Paso 5 · línea 5
+   Línea 5: `plano` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c7 vistazo: &String, vivo, pase p6
+   taquilla t3 n.º 08: «azotea», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-4, caducado
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «azotea», 6 de Some(6), vaciada en la línea 6
+cinta p6 (Some("vistazo"), Visita): líneas 3 a 4

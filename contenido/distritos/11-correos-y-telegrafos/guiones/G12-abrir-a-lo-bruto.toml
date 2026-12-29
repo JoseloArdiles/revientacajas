@@ -1,0 +1,42 @@
+# Guion G12-abrir-a-lo-bruto: `unwrap()` sobre un `Err` (C12.3). Es el programa de R12.2. Compila y entra en pánico.
+id = "G12-abrir-a-lo-bruto"
+titulo = "Abrir el telegrama a lo bruto"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let texto = "12a4";
+    let codigo: u32 = texto.parse().unwrap();
+    println!("{codigo}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "el programa se ha parado en la línea 3" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "texto", tipo = "&str", valor = { literal = "12a4" } },
+]
+narracion = "Lo que ha llegado son cuatro caracteres: tres cifras y una `a`. De momento, es un texto."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "rampas", sobre = "texto.parse()", selector = "Result<u32, ParseIntError>", forma = "if_let", puertas = [] },
+]
+narracion = "`parse` lee `texto` y contesta con un telegrama. Aquí está todavía sin abrir."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "panico", mensaje = "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }", variable = "texto" },
+]
+narracion = "Era un `Err`: la `a` no es una cifra. `unwrap` no mira el motivo ni pregunta nada: llama a la inspectora, y el programa se acaba."

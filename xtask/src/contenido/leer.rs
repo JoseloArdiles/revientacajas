@@ -3,18 +3,29 @@
 //! El lector de TOML (`toml` con `serde`) da mensajes en inglés como
 //! ``unknown field `aceptada`, expected one of `texto`, `nota` ``. Aquí se convierten en
 //! «el campo «aceptada» no existe aquí. ¿Querías decir «aceptadas»?», con la línea del archivo.
+//!
+//! **Rust que se ve aquí:** [`LaminaLeida`] es genérica: la misma pieza vale para un guion y para
+//! un minijuego (parada 12). [`Contenido::retos`] devuelve un iterador, no una lista, y quien lo
+//! pide decide si lo recorre entero (parada 15).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use memoria::{Guion, Minijuego};
 use regex::Regex;
 use serde::de::DeserializeOwned;
+use taller::Escribano;
 
 use super::Problemas;
 use super::catalogos::{Catalogos, Leido};
+use super::codigo::sin_pruebas;
+use super::coleccion::Coleccion;
 use super::distrito::DistritoFuente;
+use super::escena::{self, EscenaLeida};
 use super::fuente::RetoFuente;
+use super::plan::{self, PlanLeido};
+use super::plantillas::{self, Variante};
 
 /// Todo el contenido leído de una carpeta con la forma de `contenido/`.
 #[derive(Debug)]
@@ -22,9 +33,13 @@ pub struct Contenido {
     /// La carpeta del contenido (`contenido/` o una de pruebas).
     pub raiz: PathBuf,
     pub catalogos: Catalogos,
+    /// El traductor de los mensajes de `rustc`, con las reglas de `errores-rustc.toml`.
+    pub escribano: Escribano,
+    pub coleccion: Coleccion,
     pub distritos: Vec<Distrito>,
 }
 
+/// Una carpeta de `contenido/distritos/`, leída.
 #[derive(Debug)]
 pub struct Distrito {
     /// El nombre de la carpeta: `05-el-puerto`.
@@ -36,17 +51,40 @@ pub struct Distrito {
     /// El texto de `distrito.toml` tal cual.
     pub texto: String,
     pub fuente: DistritoFuente,
-    /// Los de `retos/` y los de `caja-distrito/`.
+    /// Los de `retos/`, los de `caja-distrito/` y los que salen de `plantillas/`.
     pub retos: Vec<RetoLeido>,
-    pub guiones: Vec<GuionLeido>,
+    pub guiones: Vec<LaminaLeida<Guion>>,
+    pub minijuegos: Vec<LaminaLeida<Minijuego>>,
+    /// El plan del Jefe, si `distrito.toml` dice cuál es.
+    pub plan: Option<PlanLeido>,
+    /// Las de `escenas/`, por orden de su `id`.
+    pub escenas: Vec<EscenaLeida>,
 }
 
-/// El guion de una lámina, con la ruta para los mensajes.
+impl Distrito {
+    /// ¿Solo se sabe que existe? Así están las paradas que aún no se han empezado a escribir.
+    pub fn solo_apuntado(&self) -> bool {
+        let f = &self.fuente;
+        !f.publicado
+            && f.plan.is_none()
+            && f.cajas.is_empty()
+            && f.caja_del_distrito.is_none()
+            && f.fases.is_empty()
+            && self.retos.is_empty()
+            && self.guiones.is_empty()
+            && self.minijuegos.is_empty()
+            && self.escenas.is_empty()
+    }
+}
+
+/// Un guion o un minijuego, con lo que hace falta para los mensajes.
 #[derive(Debug, Clone)]
-pub struct GuionLeido {
+pub struct LaminaLeida<T> {
     pub ruta: String,
     pub archivo: String,
-    pub guion: memoria::Guion,
+    /// El texto del TOML tal cual (para buscar comentarios `# lint: permitir`).
+    pub texto: String,
+    pub lamina: T,
 }
 
 /// Un reto leído: su archivo, su texto tal cual y lo que significa.
@@ -58,6 +96,8 @@ pub struct RetoLeido {
     pub archivo: String,
     /// Está en `caja-distrito/` y no en `retos/`.
     pub de_la_caja: bool,
+    /// Sale de una plantilla de `plantillas/`.
+    pub variante: Option<Variante>,
     /// Es uno de los pasos de un montaje: su programa es el de la caja, más largo de lo normal.
     pub es_paso: bool,
     pub distrito: String,
@@ -67,6 +107,7 @@ pub struct RetoLeido {
 }
 
 impl Contenido {
+    /// Los de todos los distritos, también los que salen de una plantilla.
     pub fn retos(&self) -> impl Iterator<Item = &RetoLeido> {
         self.distritos.iter().flat_map(|d| d.retos.iter())
     }
@@ -75,24 +116,35 @@ impl Contenido {
         self.retos().find(|r| r.fuente.id == id)
     }
 
-    pub fn guiones(&self) -> impl Iterator<Item = &GuionLeido> {
+    pub fn guiones(&self) -> impl Iterator<Item = &LaminaLeida<Guion>> {
         self.distritos.iter().flat_map(|d| d.guiones.iter())
     }
 
-    pub fn guion(&self, id: &str) -> Option<&memoria::Guion> {
-        self.guiones().map(|g| &g.guion).find(|g| g.id == id)
+    pub fn guion(&self, id: &str) -> Option<&Guion> {
+        self.guiones().map(|g| &g.lamina).find(|g| g.id == id)
     }
 }
 
-/// Lee los catálogos, y de cada distrito su `distrito.toml`, sus retos y sus guiones. Los archivos
+/// Lee los catálogos, y de cada distrito su `distrito.toml`, sus retos y sus láminas. Los archivos
 /// que no se pueden leer se apuntan en `problemas` y se saltan; el resto sigue.
 pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
+    let catalogos = Catalogos {
+        conceptos: leer_catalogo(raiz, repo, "conceptos", problemas),
+        malentendidos: leer_catalogo(raiz, repo, "malentendidos", problemas),
+        libro: leer_catalogo(raiz, repo, "libro", problemas),
+        errores: leer_opcional(raiz, repo, "errores-rustc", problemas),
+        glosario: leer_opcional(raiz, repo, "glosario", problemas),
+    };
+    // Si un patrón no vale, lo dice la validación, con su sitio: aquí basta con seguir sin traductor.
+    let escribano = Escribano::nuevo(&catalogos.errores.fuente.articulos()).unwrap_or_default();
     let mut contenido = Contenido {
         raiz: raiz.to_path_buf(),
-        catalogos: Catalogos {
-            conceptos: leer_catalogo(raiz, repo, "conceptos", problemas),
-            malentendidos: leer_catalogo(raiz, repo, "malentendidos", problemas),
-            libro: leer_catalogo(raiz, repo, "libro", problemas),
+        catalogos,
+        escribano,
+        coleccion: Coleccion {
+            logros: leer_opcional(raiz, repo, "logros", problemas),
+            cosmeticos: leer_opcional(raiz, repo, "cosmeticos", problemas),
+            renombres: leer_opcional(raiz, repo, "renombres", problemas),
         },
         distritos: Vec::new(),
     };
@@ -124,7 +176,8 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             );
             continue;
         }
-        let Some((texto, fuente)) = leer_toml::<DistritoFuente>(&ruta_distrito, repo, problemas)
+        let Some((texto, mut fuente)) =
+            leer_toml::<DistritoFuente>(&ruta_distrito, repo, problemas)
         else {
             continue;
         };
@@ -138,13 +191,50 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             problemas,
         ));
         marcar_pasos(&mut retos);
+        copiar_archivos(&mut retos, problemas);
+        let mut de_plantilla: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for reto in leer_retos(&carpeta, "plantillas", &nombre, repo, problemas) {
+            for (fuente, variante) in plantillas::variantes(&reto.fuente, &reto.ruta, problemas) {
+                let suyas = de_plantilla.entry(variante.plantilla.clone()).or_default();
+                suyas.push(fuente.id.clone());
+                retos.push(RetoLeido {
+                    fuente,
+                    variante: Some(variante),
+                    ..reto.clone()
+                });
+            }
+        }
+        for ranura in fuente.cajas.iter_mut().flat_map(|c| &mut c.ranuras) {
+            plantillas::desplegar(&mut ranura.variantes, &de_plantilla);
+        }
+        // Si no existe, lo dice la validación del distrito.
+        let plan = fuente.plan.as_ref().map(|nombre| carpeta.join(nombre));
+        let plan = plan
+            .filter(|archivo| archivo.is_file())
+            .and_then(|archivo| {
+                let texto = leer_texto(&archivo, repo, problemas)?;
+                plan::leer(&texto, &mostrar(&archivo, repo), problemas)
+            });
         contenido.distritos.push(Distrito {
+            plan,
+            escenas: leer_escenas(&carpeta.join("escenas"), &nombre, repo, problemas),
             carpeta: nombre,
             ruta: ruta_mostrar,
             texto,
             fuente,
             retos,
-            guiones: leer_guiones(&carpeta, repo, problemas),
+            guiones: leer_laminas(
+                &carpeta.join("guiones"),
+                memoria::leer_toml,
+                repo,
+                problemas,
+            ),
+            minijuegos: leer_laminas(
+                &carpeta.join("minijuegos"),
+                memoria::leer_minijuego,
+                repo,
+                problemas,
+            ),
             disco: carpeta,
         });
     }
@@ -179,6 +269,20 @@ fn leer_catalogo<T: DeserializeOwned + Default>(
     }
 }
 
+/// Como [`leer_catalogo`], para lo que no hace falta para jugar: si no está, queda vacío.
+fn leer_opcional<T: DeserializeOwned + Default>(
+    raiz: &Path,
+    repo: &Path,
+    nombre: &str,
+    problemas: &mut Problemas,
+) -> Leido<T> {
+    if raiz.join(format!("{nombre}.toml")).is_file() {
+        leer_catalogo(raiz, repo, nombre, problemas)
+    } else {
+        Leido::default()
+    }
+}
+
 fn leer_retos(
     distrito: &Path,
     carpeta: &str,
@@ -187,13 +291,14 @@ fn leer_retos(
     problemas: &mut Problemas,
 ) -> Vec<RetoLeido> {
     let mut retos = Vec::new();
-    for archivo in archivos_toml(&distrito.join(carpeta), repo, problemas) {
+    for archivo in archivos(&distrito.join(carpeta), "toml", repo, problemas) {
         if let Some((texto, fuente)) = leer_toml::<RetoFuente>(&archivo, repo, problemas) {
             revisar_directiva(&archivo, repo, "reto.schema.json", problemas);
             retos.push(RetoLeido {
                 ruta: mostrar(&archivo, repo),
                 archivo: nombre_de(&archivo),
                 de_la_caja: carpeta == "caja-distrito",
+                variante: None,
                 es_paso: false,
                 distrito: nombre.to_string(),
                 texto,
@@ -215,44 +320,113 @@ fn marcar_pasos(retos: &mut [RetoLeido]) {
     }
 }
 
-/// Los guiones los lee y los valida su propio motor, el *crate* `memoria`: aquí no se repite su
-/// formato. Por eso tampoco tienen esquema ni llevan la directiva `#:schema`.
-fn leer_guiones(distrito: &Path, repo: &Path, problemas: &mut Problemas) -> Vec<GuionLeido> {
-    let mut guiones = Vec::new();
-    for archivo in archivos_toml(&distrito.join("guiones"), repo, problemas) {
+/// Los archivos con `de = "PF1"` son los que se escribieron en ese reto: se copian de su solución. En el taller van
+/// con sus pruebas; en los demás retos, sin ellas, que solo alargan lo que hay que leer.
+fn copiar_archivos(retos: &mut [RetoLeido], problemas: &mut Problemas) {
+    let hechos: BTreeMap<(String, String), String> = retos
+        .iter()
+        .filter(|r| r.fuente.escribir.is_some())
+        .flat_map(|r| {
+            let suyos = r.fuente.archivo.iter().filter(|a| a.de.is_none());
+            suyos.map(|a| ((r.fuente.id.clone(), a.ruta.clone()), a.contenido.clone()))
+        })
+        .collect();
+    for reto in retos {
+        let del_taller = reto.fuente.escribir.is_some();
+        for archivo in &mut reto.fuente.archivo {
+            let campo = format!("[[archivo]] {}", archivo.ruta);
+            let Some(de) = &archivo.de else {
+                if archivo.contenido.is_empty() {
+                    problemas.error(
+                        &reto.ruta,
+                        campo,
+                        "falta su `contenido`, o de qué reto es (`de`)",
+                    );
+                }
+                continue;
+            };
+            if !archivo.contenido.is_empty() || archivo.plantilla.is_some() {
+                let mensaje = "con `de` sobran `contenido` y `plantilla`: se copia de allí";
+                problemas.error(&reto.ruta, campo, mensaje);
+                continue;
+            }
+            match hechos.get(&(de.clone(), archivo.ruta.clone())) {
+                Some(contenido) if del_taller => archivo.contenido.clone_from(contenido),
+                Some(contenido) => archivo.contenido = sin_pruebas(contenido),
+                None => {
+                    let mensaje = format!("no se escribe en {de}, o no hay tal reto de escribir");
+                    problemas.error(&reto.ruta, campo, mensaje);
+                }
+            }
+        }
+    }
+}
+
+/// Los guiones o los minijuegos de una carpeta. Los lee su propio motor, el *crate* `memoria`.
+fn leer_laminas<T>(
+    carpeta: &Path,
+    leer: fn(&str) -> Result<T, String>,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<LaminaLeida<T>> {
+    let mut laminas = Vec::new();
+    for archivo in archivos(carpeta, "toml", repo, problemas) {
         let ruta = mostrar(&archivo, repo);
         let Some(texto) = leer_texto(&archivo, repo, problemas) else {
             continue;
         };
-        match memoria::leer_toml(&texto) {
-            Ok(guion) => guiones.push(GuionLeido {
+        match leer(&texto) {
+            Ok(lamina) => laminas.push(LaminaLeida {
                 ruta,
                 archivo: nombre_de(&archivo),
-                guion,
+                texto,
+                lamina,
             }),
             Err(error) => problemas.error(&ruta, "", error),
         }
     }
-    guiones
+    laminas
 }
 
-/// Los `.toml` de una carpeta, por orden de nombre. Si no existe, ninguno.
-fn archivos_toml(carpeta: &Path, repo: &Path, problemas: &mut Problemas) -> Vec<PathBuf> {
+/// Las escenas de un distrito. Cada una se llama como su archivo.
+fn leer_escenas(
+    carpeta: &Path,
+    distrito: &str,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<EscenaLeida> {
+    let archivos = archivos(carpeta, "md", repo, problemas).into_iter();
+    let escenas = archivos.filter_map(|archivo| {
+        let texto = leer_texto(&archivo, repo, problemas)?;
+        let nombre = nombre_de(&archivo);
+        let id = nombre.trim_end_matches(".md");
+        escena::leer(&texto, &mostrar(&archivo, repo), id, distrito, problemas)
+    });
+    escenas.collect()
+}
+
+/// Los archivos de una carpeta con esa extensión, por orden de nombre. Si no existe, ninguno.
+fn archivos(
+    carpeta: &Path,
+    extension: &str,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<PathBuf> {
     let Ok(entradas) = fs::read_dir(carpeta) else {
         return Vec::new();
     };
     let mut archivos: Vec<PathBuf> = entradas.filter_map(Result::ok).map(|e| e.path()).collect();
     archivos.sort();
     archivos.retain(|archivo| {
-        let es_toml = archivo.extension().is_some_and(|e| e == "toml");
-        if !es_toml {
+        let vale = archivo.extension().is_some_and(|e| e == extension);
+        if !vale {
             problemas.aviso(
                 &mostrar(archivo, repo),
                 "",
-                "aquí solo se leen archivos .toml: este se ignora",
+                format!("aquí solo se leen archivos .{extension}: este se ignora"),
             );
         }
-        es_toml
+        vale
     });
     archivos
 }

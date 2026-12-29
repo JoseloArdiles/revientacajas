@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.85"
+tipo = "encargo"
+titulo = "Con espacios también vale"
+nivel = "N2"
+conceptos = ["C04.8"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Mucha gente separa los dígitos con espacios, y la etapa lo rechaza. Haz que `leer_combinacion` se los salte, y al escribir `1 2 3 4` saldrá:"
+libro = "3.5"
+explicacion = """
+`continue` termina la vuelta y pasa a la siguiente, sin mirar lo que queda debajo. Puesto al principio, los espacios ni se
+convierten en número ni cuentan como dígito. Es una buena costumbre: mucha manga ancha con lo que llega, y ninguna con lo que
+se guarda.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función mira el texto carácter a carácter. ¿Qué tendría que hacer con un espacio?" },
+    { herramienta = "rayos_x", texto = "Lo primero dentro del `for`: un `if` que compare `caracter` con un espacio y pase a la vuelta siguiente." },
+    { herramienta = "chuleta", texto = "`if caracter == ' ' { continue; }`" },
+]
+
+[encargo]
+etapa = "etapa06_entrada_segura"
+validacion = "salida_contiene"
+texto = "1 2 3 4  ->"
+entrada = "1 2 3 4\n"

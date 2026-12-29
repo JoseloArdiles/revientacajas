@@ -1,0 +1,71 @@
+# Guion G14-elegir-fuera: el resultado se usa cuando una de las entradas ya no está (C14.1 y C14.3). Es el programa de R14.4. E0597.
+id = "G14-elegir-fuera"
+titulo = "Dos pistas, otra noche"
+escena = "memoria"
+codigo = '''
+fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    let plano = String::from("túnel bajo el banco");
+    let elegido;
+    {
+        let rumor = String::from("ventana");
+        elegido = mas_largo(&plano, &rumor);
+    }
+    println!("{elegido}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 10 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "túnel bajo el banco" } }]
+narracion = "`plano` llega hasta la `}` de `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "elegido", tipo = "&str" }]
+narracion = "`elegido` tiene su casillero fuera del bloque, todavía vacío."
+
+[[paso]]
+linea = 8
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 9
+ops = [{ op = "declarar", variable = "rumor", tipo = "String", valor = { texto = "ventana" } }]
+narracion = "`rumor` es del bloque: su cinta acaba en la línea 11."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "mas_largo", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&str", valor = { pase = { de = "plano", tipo = "visita" } } },
+        { parametro = "b", tipo = "&str", valor = { pase = { de = "rumor", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases, y los dos llevan `'a`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "a" }, a = "elegido", hilos = ["a", "b"] }]
+narracion = "Al ejecutar saldría `plano`, que es más largo. Pero el Escribano no ejecuta nada: solo lee la firma, y la firma ata `elegido` a los dos."
+hipotesis = "¿Hasta qué línea puede llegar `elegido`?"
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `rumor`. Desde aquí, uno de los dos textos que podría mirar `elegido` ya no existe."
+
+[[paso]]
+linea = 12
+ops = [{ op = "usar", variable = "elegido" }]
+narracion = "`elegido` se usa una línea después de que se vaya `rumor`. Artículo E0597, aunque el que saliera fuese `plano`. `'a` no alarga la cinta de `rumor`: solo cuenta que van juntos."

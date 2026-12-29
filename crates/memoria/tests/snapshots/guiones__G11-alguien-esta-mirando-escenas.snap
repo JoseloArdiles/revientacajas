@@ -1,0 +1,38 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `botines` (Vec<i32>) es dueño de la taquilla 08: un estante con [100, 250, 75], 3 de 3 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut botines: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [100, 250, 75], 3 de Some(3), ocupada
+── Paso 3 · línea 3
+   Línea 3: `primero` recibe un pase de visita al hueco 0 del estante de `botines`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut botines: Vec<i32>, vivo, llave l4 de t3
+     c7 primero: &i32, vivo, pase p6
+   taquilla t3 n.º 08: [100, 250, 75], 3 de Some(3), ocupada
+   pase p6 Visita sobre Elemento { taquilla: "t3", indice: 0, campo: None }, titular Some("c7"), cinta 3-5
+── Paso 4 · línea 4
+   Línea 4: La taquilla 08 se queda vacía. `botines` recibe 500 en el hueco 3. No cabía, y el estante entero se muda a la 09: ahora un estante con [100, 250, 75, 500], 4 huecos (capacidad: suficiente). Artículo E0502: no se puede dar un pase de obra sobre `botines` mientras el pase de `primero` (pase de visita, línea 3) se usa todavía en la línea 5.
+   bandeja b1 de main
+     c5 mut botines: Vec<i32>, vivo, llave l4 de t8
+     c7 primero: &i32, vivo, pase p6
+   taquilla t3 n.º 08: [—, —, —], 0 de Some(3), vaciada en la línea 4
+   taquilla t8 n.º 09: [100, 250, 75, 500], 4 de None, ocupada
+   pase p6 Visita sobre Elemento { taquilla: "t3", indice: 0, campo: None }, titular Some("c7"), cinta 3-5
+   ✕ E0502 en la línea 4, relacionadas [3, 5], culpable Some("c5"), piezas ["p6", "c7"]
+── Paso 5 · línea 5
+   (lo que vendría después)
+   Línea 5, lo que vendría después (el programa no llega a existir): `primero` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut botines: Vec<i32>, vivo, llave l4 de t8
+     c7 primero: &i32, vivo, pase p6
+   taquilla t3 n.º 08: [—, —, —], 0 de Some(3), vaciada en la línea 4
+   taquilla t8 n.º 09: [100, 250, 75, 500], 4 de None, ocupada
+   pase p6 Visita sobre Elemento { taquilla: "t3", indice: 0, campo: None }, titular Some("c7"), cinta 3-5
+cinta p6 (Some("primero"), Visita): líneas 3 a 5

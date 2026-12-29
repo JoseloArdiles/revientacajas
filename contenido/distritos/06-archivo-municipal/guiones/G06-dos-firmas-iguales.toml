@@ -1,0 +1,65 @@
+# Guion G06-dos-firmas-iguales: la lámina de R06.34, con su mismo código. No compila: E0515. Una función devuelve el pase que ha
+# recibido y la otra, un pase a lo que ha creado (C06.6).
+id = "G06-dos-firmas-iguales"
+titulo = "Dos firmas iguales"
+escena = "memoria"
+codigo = '''
+fn mostrar(hoja: &String) -> &String {
+    hoja
+}
+
+fn copiar(hoja: &String) -> &String {
+    let copia = hoja.clone();
+    &copia
+}
+
+fn main() {
+    let plano = String::from("planta 2");
+    println!("{}", mostrar(&plano));
+    println!("{}", copiar(&plano));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0515", linea = 7 }] }
+
+[[paso]]
+linea = 10
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "planta 2" } }]
+narracion = "`plano` tiene la llave de la taquilla 08. Su bandeja es la de `main`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "mostrar", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "&String", valor = { pase = { de = "plano", tipo = "visita" } } },
+    ] },
+]
+narracion = "`mostrar` recibe un pase de visita. La llave se queda en `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "hoja" } }]
+narracion = "Y lo devuelve tal cual. La bandeja de `mostrar` se retira, pero `plano` está en la de abajo: el pase sigue llevando a la 08."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "copiar", firma = 5, argumentos = [
+        { parametro = "hoja", tipo = "&String", valor = { pase = { de = "plano", tipo = "visita" } } },
+    ] },
+]
+narracion = "`copiar` recibe otro igual. Hasta aquí, lo mismo que antes."
+
+[[paso]]
+linea = 6
+ops = [{ op = "clonar", de = "hoja", a = "copia" }]
+narracion = "Pero esta encarga una taquilla gemela, y la llave la tiene `copia`, en la bandeja de `copiar`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "volver", valor = { pase = { de = "copia", tipo = "visita" } } }]
+narracion = "Al acabar, `copia` se va y su taquilla se vacía. El pase no llevaría a ninguna parte: artículo E0515."

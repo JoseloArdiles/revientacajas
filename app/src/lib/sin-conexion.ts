@@ -15,7 +15,11 @@ import { esEscritorio } from './plataforma.ts';
 /** ¿Esta compilación lleva el service worker? */
 export const conServiceWorker = import.meta.env.VITE_SERVICE_WORKER === 'si';
 
-/** Prefijo de las cachés del service worker (ver src/service-worker.ts). */
+/** ¿Puede haber aquí un service worker? En el escritorio y con `npm run dev`, no. */
+export const cabeServiceWorker = (): boolean =>
+	!import.meta.env.DEV && !esEscritorio() && 'serviceWorker' in navigator;
+
+/** Prefijo de las cachés del service worker (ver src/service-worker/index.ts). */
 const PREFIJO_CACHES = 'rc-';
 
 /**
@@ -23,7 +27,7 @@ const PREFIJO_CACHES = 'rc-';
  * evento `load`, para no competir con la primera pantalla.
  */
 export function iniciarSinConexion(): void {
-	if (import.meta.env.DEV || esEscritorio() || !('serviceWorker' in navigator)) return;
+	if (!cabeServiceWorker()) return;
 	if (conServiceWorker) {
 		const registrar = () => {
 			navigator.serviceWorker.register('/service-worker.js').catch((e: unknown) => {

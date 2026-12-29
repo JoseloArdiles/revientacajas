@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.83"
+tipo = "encargo"
+titulo = "El punto y coma que sobra"
+nivel = "N2"
+conceptos = ["C03.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Un punto y coma de más puede vaciar una función entera. ¿Al final de qué línea de `leer_linea` hay que ponerlo para que salga el artículo E0308?"
+libro = "3.3"
+explicacion = """
+La última línea sin `;` es lo que la función devuelve. Con `;` pasa a ser una orden más, y lo que queda es `()`: la firma
+prometía un `String` y no llega ninguno. El Escribano señala hasta el signo que sobra. Quítalo antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca la única línea de la función que no acaba en punto y coma." },
+    { herramienta = "rayos_x", texto = "Es la última: la que quita los espacios de los lados y devuelve el texto." },
+    { herramienta = "chuleta", texto = "`texto.trim().to_string();`, con el punto y coma al final." },
+]
+
+[encargo]
+etapa = "etapa04_pistas"
+validacion = "sabotaje"
+errores_minimos = ["E0308"]

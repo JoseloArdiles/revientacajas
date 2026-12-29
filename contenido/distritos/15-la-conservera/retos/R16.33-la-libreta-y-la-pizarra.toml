@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.33"
+tipo = "predecir_salida"
+titulo = "La libreta y la pizarra"
+nivel = "N2"
+conceptos = ["C16.3", "C05.6"]
+estado = "publicado"
+enunciado = "En la pizarra pone 10 latas, y alguien las sigue contando en su libreta. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut latas = 10;
+    let mut apuntar = move || {
+        latas += 1;
+        println!("Libreta: {latas}");
+    };
+    apuntar();
+    apuntar();
+    println!("Pizarra: {latas}");
+}
+'''
+libro = "13.1"
+explicacion = """
+Con [[move|`move`]], la navaja se lleva `latas`. Un número es [[copy|`Copy`]]: se lleva una copia, y la de fuera se queda como estaba. La copia se queda en su bolsillo de una
+llamada a otra: 11, y después 12. En la pizarra sigue el 10. Sin `move` habría una sola cuenta, y saldría 12.
+"""
+explicacion_facil = """
+Con [[move|`move`]], la closure se lleva `latas`.
+Un número es [[copy|`Copy`]]: se lleva una copia. La de fuera se queda como estaba.
+
+La closure guarda su copia de una llamada a otra: 11 y después 12.
+En la pizarra sigue el 10.
+Sin `move` habría una sola cuenta, y la pizarra diría 12.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas cuentas hay: una o dos? ¿Quién cambia cada una?" },
+    { herramienta = "rayos_x", texto = "`move` está en la línea 3. ¿Qué se lleva de un número: el número o una copia?", lineas = [2, 3, 9] },
+    { herramienta = "chuleta", texto = "Con `let mut b = a;`, si `a` es 5 y se hace `b += 1`, `a` sigue en 5." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Libreta: 11
+Libreta: 12
+Pizarra: 10
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Libreta: 11
+Libreta: 12
+Pizarra: 12
+'''
+malentendido = "move-se-lleva-la-de-verdad"
+feedback = "La libreta está bien. Pero con `move`, un número se copia: la pizarra no se entera de lo que se apunta fuera."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Libreta: 11
+Libreta: 11
+Pizarra: 10
+'''
+malentendido = "el-bolsillo-se-vacia-en-cada-llamada"
+feedback = "Has visto que son dos cuentas. La del bolsillo no vuelve a empezar: la segunda vez, ya vale 11."

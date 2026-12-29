@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-el-sello-de-la-ficha a 360 de ancho, 236 de alto
+── Paso 1 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self ] [nombre: &str ] [-> &str ] [Pendiente, Pendiente, Pendiente] (18, 36) 324×184 halo
+── Paso 2 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1] [nombre: &str '2] [-> &str ] [Puesto, Pendiente, Pendiente] (18, 36) 324×184 halo
+── Paso 3 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1] [nombre: &str '2] [-> &str ] [Puesto, NoToca, Pendiente] (18, 36) 324×184 halo
+── Paso 4 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1] [nombre: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 324×184 halo
+── Paso 5 · línea 7
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1] [nombre: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 324×184
+── Paso 6 · línea 8
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1 sale] [nombre: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 324×184 halo
+── Paso 7 · línea 16
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 344×220
+   j1             firma fn saludar Quieta [&self '1 sale] [nombre: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 324×184

@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `niebla` (bool) guarda false en la bandeja.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+── Paso 3 · línea 3
+   Línea 3: `carga` (String) es dueño de la taquilla 08: «seda», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «seda», 4 de Some(4), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se lee `niebla`: vale false. Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, vivo, llave l5 de t4
+     bloque a7 (línea 4)
+   taquilla t4 n.º 08: «seda», 4 de Some(4), ocupada
+── Paso 5 · línea 5
+   Línea 5: La llave de la taquilla 08 pasa de `carga` a `bodega`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, movido en la línea 5, gancho vacío
+     bloque a7 (línea 4)
+     c8 bodega: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «seda», 4 de Some(4), ocupada
+── Paso 6 · línea 6
+   Línea 6: `bodega` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, movido en la línea 5, gancho vacío
+     bloque a7 (línea 4)
+     c8 bodega: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «seda», 4 de Some(4), ocupada
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, movido en la línea 5, gancho vacío
+   taquilla t4 n.º 08: «seda», 4 de Some(4), vaciada en la línea 7
+── Paso 8 · línea 8
+   Línea 8: `carga` quiere mirar, pero no puede. Artículo E0382: `carga` se usa en la línea 8, pero entregó su llave en la línea 5.
+   bandeja b1 de main
+     c3 niebla: bool, vivo, valor false
+     c6 carga: String, movido en la línea 5, gancho vacío
+   taquilla t4 n.º 08: «seda», 4 de Some(4), vaciada en la línea 7
+   ✕ E0382 en la línea 8, relacionadas [3, 5], culpable Some("c6"), piezas []

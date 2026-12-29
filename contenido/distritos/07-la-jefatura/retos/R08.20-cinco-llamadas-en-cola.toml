@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.20"
+tipo = "predecir_salida"
+titulo = "Cinco llamadas en cola"
+nivel = "N2"
+conceptos = ["C08.2", "C01.5"]
+estado = "publicado"
+enunciado = "En la centralita se apunta una nota por cada llamada que se atiende. ¿Qué imprime este programa?"
+codigo = '''
+struct Linea {
+    notas: u32,
+    cola: u32,
+}
+
+fn main() {
+    let mut linea = Linea { notas: 2, cola: 5 };
+    let antes = linea.cola;
+    linea.cola = 1;
+    linea.notas += antes - linea.cola;
+    println!("Notas: {}", linea.notas);
+    println!("En cola: {}", linea.cola);
+    println!("Antes: {antes}");
+}
+'''
+libro = "5.1"
+explicacion = """
+La línea 8 guarda en `antes` el número que hay en `cola`, un 5. Después la cola baja a 1, y `antes` sigue con su 5: es un número suelto,
+no un trozo de la ficha. La línea 10 lee cada [[campo]] como está en ese momento: 5 menos 1 son 4 llamadas atendidas, que se suman a
+las 2 notas que ya había. Y cada línea cambia solo el campo que nombra.
+"""
+explicacion_facil = """
+- La línea 8 guarda en `antes` el número de `cola`: 5.
+- La línea 9 cambia `cola` a 1. `antes` sigue en 5, porque es un número aparte.
+- La línea 10 resta 5 menos 1. Son 4 llamadas atendidas. Las suma a las 2 notas que había: 6.
+
+Cada línea lee el [[campo]] como está en ese momento.
+Y solo cambia el campo que nombra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un número que se ha sacado de un campo, ¿cambia si después cambia la ficha?" },
+    { herramienta = "rayos_x", texto = "Apunta en un papel cuánto valen los dos campos y `antes` después de cada una de estas líneas.", lineas = [7, 8, 9, 10] },
+    { herramienta = "chuleta", texto = "Un reloj marca las 7. Tras `let vieja = reloj.hora;` y `reloj.hora = 9;`, `vieja` sigue siendo 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Notas: 6
+En cola: 1
+Antes: 5
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Notas: 2
+En cola: 1
+Antes: 1
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "La cuenta está bien hecha si `antes` bajara a la vez que la cola. Pero la línea 8 guardó un 5, y ese número ya no depende de la ficha."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Notas: 4
+En cola: 1
+Antes: 5
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "4 son las llamadas atendidas. Pero `+=` las suma a las notas que ya había en la ficha, que eran 2."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Notas: 2
+En cola: 1
+Antes: 5
+'''
+malentendido = "la-ficha-se-queda-como-nacio"
+feedback = "Casi. La línea 10 no lee la cola del principio, sino la de ahora: la 9 ya ha escrito un 1. Son 5 menos 1, y no 5 menos 5."

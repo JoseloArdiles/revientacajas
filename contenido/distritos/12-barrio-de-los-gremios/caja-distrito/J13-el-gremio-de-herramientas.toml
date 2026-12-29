@@ -1,0 +1,511 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J13m. Retira el pestillo 12.
+#
+# La plantilla trae las tres firmas de la insignia, porque las pruebas llaman a esos métodos y tienen que compilar desde el principio. Pero las
+# trae todas con cuerpo, un `todo!()`: qué se pide y qué viene hecho lo decide quien juega. Los tres exámenes llegan vacíos, por lo mismo. La
+# solución escribe en una línea los métodos que solo entregan un valor, igual que J13m, que la lleva dentro.
+id = "J13"
+tipo = "escribir"
+titulo = "El gremio de herramientas"
+nivel = "J"
+conceptos = ["C13.4", "C13.5", "C13.8"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Acaba la insignia `Herramienta`: `tecla` y `usar` se piden, y `precio` viene hecho, con 50. Después, escribe los tres exámenes. La tecla, el precio y la frase exacta de cada una están apuntados encima de su `struct`. Solo el silenciador cambia la caja:"
+enunciado_facil = "Acaba el trait `Herramienta`: `tecla` y `usar` se piden, y `precio` viene hecho, con 50. Después, escribe los 3 exámenes (los `impl`). Encima de cada `struct` están su tecla, su precio y su frase exacta. Solo el silenciador cambia la caja:"
+libro = "10.2"
+explicacion = """
+`tecla` y `usar` acaban en `;`: la insignia los pide. `precio` lleva cuerpo, [[metodo-por-defecto|viene hecho]], y el silenciador no lo escribe.
+`usar` recibe `&mut Caja` en las tres, aunque dos no cambien nada: la insignia pide una sola forma de hacerlo, y tiene que servirle también al
+silenciador. Con un `todo!()` en `tecla` y `usar`, las pruebas pasan igual, pero una herramienta nueva que se los olvide se para al usarla. Con
+`;`, el Escribano avisa antes.
+"""
+explicacion_facil = """
+- `tecla` y `usar` acaban en `;`. Cada herramienta tiene que escribirlos.
+- `precio` lleva cuerpo: [[metodo-por-defecto|viene hecho]]. El silenciador no lo escribe.
+
+`usar` recibe `&mut Caja` en las 3 herramientas, aunque 2 no cambien nada.
+El trait pide una sola firma. Tiene que servir también para el silenciador.
+
+Con un `todo!()` en `tecla` y `usar`, las pruebas también pasan.
+Pero una herramienta nueva que se los olvide se para al usarla.
+Con `;`, el Escribano (el compilador) avisa antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace cada herramienta a su manera, sin excepción? ¿Y qué puede venir ya escrito para casi todas?" },
+    { herramienta = "rayos_x", texto = "Lo que acaba en `;` se exige en los tres exámenes. Lo que lleva cuerpo solo lo escribe quien quiera otra cosa." },
+    { herramienta = "chuleta", texto = "Para los rayos X, en palabras: una lista vacía; del 0 al 9, si el dígito no está en el código y llevas menos de tres, lo apuntas como texto; al final, `join(\", \")`." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "trait Herramienta",
+    "fn tecla(&self) -> char",
+    "fn usar(&self, caja: &mut Caja) -> String",
+    "fn precio(&self) -> u32",
+]
+plantilla = '''
+struct Caja {
+    // Al menos un dígito. Puede haber repetidos.
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char {
+        todo!()
+    }
+    fn usar(&self, caja: &mut Caja) -> String {
+        todo!()
+    }
+    fn precio(&self) -> u32 {
+        todo!()
+    }
+}
+
+// Tecla: 'e'. Precio: 40.
+// Dice el primero del código: "El primer dígito es 0"
+struct Estetoscopio;
+
+impl Herramienta for Estetoscopio {}
+
+// Tecla: 's'. Precio: el que viene hecho.
+// Suma 3 intentos y dice los que hay después:
+// "Ahora tienes 8 intentos"
+struct Silenciador;
+
+impl Herramienta for Silenciador {}
+
+// Tecla: 'r'. Precio: 70.
+// Va del 0 al 9 y dice los tres primeros que no están en el
+// código: "No están: 2, 3, 5"
+// Si faltan menos de tres, los que haya: "No están: 9"
+struct RayosX;
+
+impl Herramienta for RayosX {}
+'''
+solucion = '''
+struct Caja {
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 50 }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+struct RayosX;
+
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+montaje = "J13m"
+
+[[escribir.pruebas]]
+nombre = "El estetoscopio dice el primer dígito"
+visible = true
+codigo = '''
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 5 };
+let dice = Estetoscopio.usar(&mut caja);
+comparar(dice, "El primer dígito es 4".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "El silenciador suma tres intentos, y los dice"
+visible = true
+codigo = '''
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 5 };
+let dice = Silenciador.usar(&mut caja);
+comparar(dice, "Ahora tienes 8 intentos".to_string());
+comparar(caja.intentos, 8);
+'''
+
+[[escribir.pruebas]]
+nombre = "Los rayos X dicen tres dígitos que no están"
+visible = true
+codigo = '''
+let mut caja = Caja { codigo: vec![0, 1, 4], intentos: 5 };
+let dice = RayosX.usar(&mut caja);
+comparar(dice, "No están: 2, 3, 5".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "Cada una tiene su tecla"
+visible = false
+codigo = '''
+let teclas = [Estetoscopio.tecla(), Silenciador.tecla(), RayosX.tecla()];
+comparar(teclas, ['e', 's', 'r']);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dos precios propios, y uno que viene hecho"
+visible = false
+codigo = '''
+comparar(Estetoscopio.precio(), 40);
+comparar(Silenciador.precio(), 50);
+comparar(RayosX.precio(), 70);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una herramienta nueva, sin precio propio, cuesta 50"
+visible = false
+codigo = '''
+struct Lima;
+impl Herramienta for Lima {
+    fn tecla(&self) -> char { 'l' }
+    fn usar(&self, _: &mut Caja) -> String { "Ris, ras".to_string() }
+}
+comparar(Lima.precio(), 50);
+'''
+
+[[escribir.pruebas]]
+nombre = "Un código con un dígito repetido"
+visible = false
+codigo = '''
+let mut caja = Caja { codigo: vec![4, 4, 0], intentos: 5 };
+let dice = Estetoscopio.usar(&mut caja);
+comparar(dice, "El primer dígito es 4".to_string());
+let dice = RayosX.usar(&mut caja);
+comparar(dice, "No están: 1, 2, 3".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "El 0 también puede faltar"
+visible = false
+codigo = '''
+let mut caja = Caja { codigo: vec![9, 8, 7], intentos: 5 };
+let dice = RayosX.usar(&mut caja);
+comparar(dice, "No están: 0, 1, 2".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "Si faltan menos de tres, los que haya"
+visible = false
+codigo = '''
+let codigo = vec![0, 1, 2, 3, 4, 5, 6, 7];
+let mut caja = Caja { codigo, intentos: 5 };
+let dice = RayosX.usar(&mut caja);
+comparar(dice, "No están: 8, 9".to_string());
+caja.codigo.push(8);
+let dice = RayosX.usar(&mut caja);
+comparar(dice, "No están: 9".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "El estetoscopio y los rayos X dejan la caja como estaba"
+visible = false
+codigo = '''
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 5 };
+Estetoscopio.usar(&mut caja);
+comparar(caja.intentos, 5);
+comparar(caja.codigo.clone(), vec![4, 0, 9]);
+RayosX.usar(&mut caja);
+comparar(caja.intentos, 5);
+comparar(caja.codigo, vec![4, 0, 9]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dos silenciadores seguidos, y uno sin ningún intento"
+visible = false
+codigo = '''
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 5 };
+Silenciador.usar(&mut caja);
+let dice = Silenciador.usar(&mut caja);
+comparar(dice, "Ahora tienes 11 intentos".to_string());
+comparar(caja.intentos, 11);
+comparar(caja.codigo, vec![4, 0, 9]);
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 0 };
+let dice = Silenciador.usar(&mut caja);
+comparar(dice, "Ahora tienes 3 intentos".to_string());
+'''
+
+[[escribir.pruebas]]
+nombre = "En la mochila, cada tecla usa la suya"
+visible = false
+codigo = '''
+let mochila: Vec<Box<dyn Herramienta>> = vec![
+    Box::new(RayosX),
+    Box::new(Estetoscopio),
+    Box::new(Silenciador),
+];
+let mut caja = Caja { codigo: vec![4, 0, 9], intentos: 2 };
+let mut dichos = Vec::new();
+for pulsada in ['s', 'e', 'r'] {
+    for h in &mochila {
+        if h.tecla() == pulsada {
+            dichos.push(h.usar(&mut caja));
+        }
+    }
+}
+let esperado = [
+    "Ahora tienes 5 intentos",
+    "El primer dígito es 4",
+    "No están: 1, 2, 3",
+];
+comparar(dichos, esperado.map(|e| e.to_string()).to_vec());
+'''
+
+# Los nueve primeros pasan las pruebas que se ven. Los demás caen ya en una de ellas, y también en alguna oculta.
+
+[[escribir.impostores]]
+nombre = "La insignia trae hecho un 40, y el silenciador escribe su 50"
+codigo = '''
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 40 }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn precio(&self) -> u32 { 50 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Las tres cuestan lo mismo"
+codigo = '''
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La tecla del silenciador es la del estetoscopio"
+codigo = '''
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 'e' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Los rayos X empiezan por el 1"
+codigo = '''
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 1..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Los rayos X no llegan al 9"
+codigo = '''
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..9 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Si faltan menos de tres, los rayos X no dicen ninguno"
+codigo = '''
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        if faltan.len() < 3 {
+            faltan.clear();
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El silenciador deja siempre 8 intentos"
+codigo = '''
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos = 8;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El estetoscopio gasta un intento"
+codigo = '''
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos -= 1;
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El estetoscopio saca el dígito del código"
+codigo = '''
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo.remove(0))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Los rayos X dicen todos los que no están"
+codigo = '''
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Los rayos X dicen los que sí están"
+codigo = '''
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El silenciador dice los intentos que había"
+codigo = '''
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let antes = caja.intentos;
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", antes)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El silenciador lo dice, pero no los suma"
+codigo = '''
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("Ahora tienes {} intentos", caja.intentos + 3)
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El estetoscopio dice el último dígito"
+codigo = '''
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[caja.codigo.len() - 1])
+    }
+}
+'''

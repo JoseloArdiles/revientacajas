@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.29"
+tipo = "compila"
+titulo = "Un vals de treinta notas"
+nivel = "N2"
+conceptos = ["C13.7"]
+estado = "publicado"
+enunciado = "En la mesa de la relojera hay una caja de música abierta. ¿Compila este programa?"
+codigo = '''
+enum Melodia {
+    Vals,
+    Polca,
+}
+
+#[derive(Debug)]
+struct CajaDeMusica {
+    melodia: Melodia,
+    notas: u32,
+}
+
+fn main() {
+    let caja = CajaDeMusica {
+        melodia: Melodia::Vals,
+        notas: 30,
+    };
+    println!("{caja:?}");
+}
+'''
+libro = "10.2"
+explicacion = """
+Con [[derivar|`derive`]], el Escribano hace el examen **campo por campo**. Un número sabe enseñarse. Una `Melodia`, no: nadie ha
+pedido [[debug|`Debug`]] para ella, y es el artículo E0277. Se arregla con otro `#[derive(Debug)]`, encima del `enum`.
+"""
+explicacion_facil = """
+Con [[derivar|`derive`]], el Escribano (el compilador) escribe el `impl` por ti.
+Para eso mira **campo por campo**:
+
+- `notas` es un número. Los números se pueden enseñar con `{:?}`.
+- `melodia` es una `Melodia`. Nadie ha pedido [[debug|`Debug`]] para ella: artículo E0277.
+
+Se arregla con otro `#[derive(Debug)]` encima del `enum`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para escribir una caja con `{:?}` hay que escribir lo que lleva dentro. ¿Qué lleva?" },
+    { herramienta = "rayos_x", texto = "Mira de qué tipo es cada campo, y qué hay encima de ese tipo.", lineas = [1, 6, 8, 9] },
+    { herramienta = "chuleta", texto = "`#[derive(Clone)]` encima de `struct Cajon { llave: Llave }` compila si `Llave` también lleva `Clone`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 8 }]
+
+[compila]
+
+[[compila.motivos]]
+texto = "Falta escribir `impl fmt::Display for CajaDeMusica`"
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Esa es la insignia de `{}`. Con `{:?}` se mira `Debug`, que sí se puede derivar."
+
+[[compila.motivos]]
+texto = "Los dos campos son de tipos distintos: un `enum` y un número"
+malentendido = "los-tipos-mezclados-no-se-imprimen"
+feedback = "Eso no estorba, porque cada campo se escribe por su cuenta. Pero los dos tienen que saber."
+
+[[compila.motivos]]
+texto = "Uno de los campos no sabe enseñarse con `{:?}`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+CajaDeMusica { melodia: Vals, notas: 30 }
+'''
+malentendido = "derive-vale-tambien-para-los-campos"
+feedback = "Saldría eso si `Melodia` llevara también `Debug`. El `derive` solo examina al tipo que tiene debajo."
+
+[[compila.salidas]]
+salida = '''
+CajaDeMusica { notas: 30 }
+'''
+malentendido = "derive-vale-tambien-para-los-campos"
+feedback = "No se salta ninguno: si un campo no sabe enseñarse, no hay insignia."

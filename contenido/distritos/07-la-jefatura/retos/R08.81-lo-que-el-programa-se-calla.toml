@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.81"
+tipo = "encargo"
+titulo = "Lo que el programa se calla"
+nivel = "N2"
+conceptos = ["C08.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Para probar un programa viene bien ver lo que normalmente esconde. Imprime el código nada más crearlo, con un aviso que empiece así:"
+libro = "5.2"
+explicacion = """
+Un `Vec` no se puede enseñar con `{}`, porque Rust no sabe cómo te gustaría verlo. `{:?}` pide la versión para quien
+programa: los valores entre corchetes y separados por comas. Es la forma de mirar por dentro, y se quita antes de enseñar el
+programa a nadie.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El código nace en `main`, al llamar a `generar_codigo`. El aviso va justo después." },
+    { herramienta = "rayos_x", texto = "`{codigo}` no sirve con un `Vec`. Hace falta `:?` dentro de las llaves." },
+    { herramienta = "chuleta", texto = "`println!(\"(chivato) {codigo:?}\");`" },
+]
+
+[encargo]
+etapa = "etapa05_azar"
+validacion = "salida_contiene"
+texto = "(chivato) ["

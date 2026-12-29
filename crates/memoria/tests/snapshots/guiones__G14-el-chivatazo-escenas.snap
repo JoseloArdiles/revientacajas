@@ -1,0 +1,7 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Chivatazo`: texto: &str. Artículo E0106: `Chivatazo` guarda un pase en `texto: &str` y no dice cuánto dura.
+   ✕ E0106 en la línea 2, relacionadas [], culpable Some("j1"), piezas []

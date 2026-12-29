@@ -1,0 +1,74 @@
+# Guion G07-el-teletipo-se-come-una-letra: la lámina de R07.35, con su mismo código. Compila y entra en pánico. `len() - 1` quita
+# un byte: si la última letra ocupa dos, el corte cae dentro (C07.4). Los apodos son `String` y no literales porque el motor no sabe
+# devolver un trozo de un rótulo.
+id = "G07-el-teletipo-se-come-una-letra"
+titulo = "El teletipo se come una letra"
+escena = "memoria"
+codigo = '''
+fn sin_final(apodo: &str) -> &str {
+    &apodo[..apodo.len() - 1]
+}
+
+fn main() {
+    let uno = String::from("Peñas");
+    let otro = String::from("Bebé");
+    println!("{}", sin_final(&uno));
+    println!("{}", sin_final(&otro));
+    println!("Fin");
+}
+'''
+resultado = { tipo = "compila", salida = "Peña\n" }
+lineas_sin_paso = [{ linea = 10, motivo = "El programa se para en la llamada de la línea 9: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "uno", tipo = "String", valor = { texto = "Peñas" } }]
+narracion = "Cinco letras. La casilla ancha es la de la `ñ`, que ocupa dos bytes."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "otro", tipo = "String", valor = { texto = "Bebé" } }]
+narracion = "Cuatro letras, y otra casilla ancha."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "sin_final", firma = 1, argumentos = [
+        { parametro = "apodo", tipo = "&str", valor = { pase = { de = "uno", tipo = "visita", tramo = [0, 6] } } },
+    ] },
+]
+narracion = "La función recibe un pase al primer apodo entero."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "apodo" },
+    { op = "volver", valor = { pase = { de = "apodo", tipo = "visita", tramo = [0, 5] } } },
+]
+narracion = "Mide 6, y el recorte se para en el 5, donde empieza la `s`. La `ñ` entra con sus dos bytes."
+
+[[paso]]
+linea = 8
+ops = [{ op = "imprimir", texto = "Peña" }]
+narracion = "Una letra de dos bytes en medio no estorba."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "sin_final", firma = 1, argumentos = [
+        { parametro = "apodo", tipo = "&str", valor = { pase = { de = "otro", tipo = "visita", tramo = [0, 5] } } },
+    ] },
+]
+narracion = "Esta vez, la letra de dos bytes es la última."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "panico", mensaje = "end byte index 4 is not a char boundary; it is inside 'é' (bytes 3..5 of string)", variable = "apodo", tramo = [3, 5] },
+]
+narracion = "Mide 5, y el corte cae en el 4. La `é` ocupa la 3 y la 4: solo se le quitaría la segunda mitad. El programa se para y llega la inspectora."

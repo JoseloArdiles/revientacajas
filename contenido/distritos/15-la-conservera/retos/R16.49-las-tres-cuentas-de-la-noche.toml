@@ -1,0 +1,97 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J16m: los otros dos ya enseñan el programa, y ninguno dice qué imprime. Son cuatro líneas cortas, porque hay que escribirlas.
+id = "R16.49"
+tipo = "predecir_salida"
+titulo = "Las tres cuentas de la noche"
+nivel = "N2"
+conceptos = ["C16.5", "C16.9", "C16.6"]
+estado = "publicado"
+enunciado = "Las tres cuentas van ya por la cinta transportadora. El único `for` que queda es el de `main`, y ahora es quien recoge. ¿Qué imprime este programa?"
+enunciado_facil = "Las 3 cuentas van ya por la cinta transportadora. El único `for` que queda es el de `main`. Ahora es quien recoge. ¿Qué imprime este programa?"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| {
+            format!("{}. {apodo} ({botin})", i + 1)
+        })
+        .collect()
+}
+
+fn main() {
+    let trabajos = [
+        (String::from("Quiosco"), true),
+        (String::from("Conservera"), false),
+        (String::from("Casino"), true),
+    ];
+    println!("Abiertas: {}", abiertas(&trabajos));
+    println!("Botín: {}", botin_total(&[90, 120]));
+    let reparto = vec![
+        (String::from("Palanca"), 90),
+        (String::from("Ferro"), 120),
+    ];
+    for puesto in ranking(reparto) {
+        println!("{puesto}");
+    }
+}
+'''
+libro = "13.3"
+explicacion = """
+La Conservera sigue cerrada, y `filter` la retira: quedan dos. Los botines suman 210. En la lista manda el botín, y no el orden en que se apuntó: se ordena en la
+línea 10, y los puestos se ponen después, en la 13. Que los 120 de Ferro sean tornillos, el programa no lo sabe.
+"""
+explicacion_facil = """
+- La Conservera sigue cerrada, y `filter` la retira. Quedan 2 abiertas.
+- Los botines son 90 y 120. Suman 210.
+- En la lista manda el botín, y no el orden en que se apuntó.
+
+La lista se ordena en la línea 10. Los puestos se ponen después, en la 13.
+Por eso el puesto 1 es para quien tiene más botín.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué caja no llega al final de la cinta? ¿Y a quién deja delante la navaja de `sort_by`?" },
+    { herramienta = "rayos_x", texto = "Sigue a la caja cerrada por la línea 2. Después, ordena las dos parejas como dice la 10, y numéralas.", lineas = [2, 10, 13, 23] },
+    { herramienta = "chuleta", texto = "Con `sal` y 4 botines, y `pan` y 9, `ranking` daría `1. pan (9)` y `2. sal (4)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abiertas: 2
+Botín: 210
+1. Ferro (120)
+2. Palanca (90)
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Abiertas: 3
+Botín: 210
+1. Ferro (120)
+2. Palanca (90)
+'''
+malentendido = "filter-no-retira-nada"
+feedback = "Cajas hay tres, y lo demás está bien. Pero la Conservera lleva un `false`: `filter` la retira de la cinta, y `count` no la ve pasar."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Abiertas: 2
+Botín: 210
+1. Palanca (90)
+2. Ferro (120)
+'''
+malentendido = "sort-by-ordena-siempre-igual"
+feedback = "Las dos cuentas están bien, y el Palanca estaría de acuerdo con la lista. Pero en la línea 10 va `b` delante: primero, quien más lleva."

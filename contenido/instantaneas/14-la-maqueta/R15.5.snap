@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.5-ensayo-a-media-luz.toml
+---
+{
+  "reto": "R15.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n --> src/lib.rs:9:20\n  |\n9 |         assert_eq!(bonus(3), 30);\n  |                    ^^^^^ not found in this scope\n  |\nhelp: consider importing this function\n  |\n7 +     use crate::bonus;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

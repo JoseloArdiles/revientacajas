@@ -1,0 +1,81 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 8 de la Línea 1 (canon c.1): los selectores (`enum`), las rampas (`match`) y el apartado de correos (`Option`).
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una, y una blindada opcional con seis. Aparte van las mezcladas de
+# paradas anteriores: una en la hucha y dos en cada una de las demás. La tragaperras va de posiciones, de rampas y de lo que llevan
+# dentro; la ruleta, del apartado que puede estar vacío y de no dejarse ninguna rampa ni ponerlas en mal orden; la banca, de mirar un
+# apartado sin `match`, de los métodos de un selector y de las rampas con portero.
+id = "08-casino-oriente"
+parada = 8
+nombre = "Casino Oriente"
+publicado = true
+capitulos_libro = ["6.1", "6.2", "6.3", "19.3"]
+capitulos_temario = [9]
+conceptos = [
+    "C09.1", "C09.2", "C09.3", "C09.4", "C09.5", "C09.6", "C09.7", "C09.8", "C09.9", "C09.10",
+]
+plan = "plan.md"
+etapa_relacionada = "etapa08_enums"
+desbloqueo = { tras = ["07-la-jefatura"] }
+pestillo = "Una rampa para cada ficha"
+insignia = "todas_las_rampas"
+
+[[cajas]]
+id = "tragaperras"
+nombre = "La tragaperras del vestíbulo"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C09.1", nivel = "N1", variantes = ["R09.9", "R09.13", "R09.14"] },
+    { concepto = "C09.3", nivel = "N1", variantes = ["R09.10", "R09.15", "R09.16"] },
+    { concepto = "C09.2", nivel = "N1", variantes = ["R09.11", "R09.17", "R09.18"] },
+    { concepto = "C09.4", nivel = "N2", variantes = ["R09.2", "R09.21", "R09.22"] },
+]
+
+[[cajas]]
+id = "ruleta"
+nombre = "La caja de la ruleta"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C09.6", nivel = "N1", variantes = ["R09.12", "R09.19", "R09.20"] },
+    { concepto = "C09.3", nivel = "N2", variantes = ["R09.1", "R09.23", "R09.24"] },
+    { concepto = "C09.6", nivel = "N2", variantes = ["R09.3", "R09.4", "R09.25"] },
+    { concepto = "C09.5", nivel = "N3", variantes = ["R09.6", "R09.33", "R09.34"] },
+]
+
+[[cajas]]
+id = "banca"
+nombre = "La cámara de la banca"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C09.7", nivel = "N1", variantes = ["R09.5", "R09.26", "R09.27"] },
+    { concepto = "C09.10", nivel = "N2", variantes = ["R09.28", "R09.29", "R09.30"] },
+    { concepto = "C09.8", nivel = "N2", variantes = ["R09.7", "R09.31", "R09.32"] },
+    { concepto = "C09.9", nivel = "N3", variantes = ["R09.8", "R09.35", "R09.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de casos que parecen el mismo y no lo son: dos posiciones con el mismo nombre, un 0 y
+# un apartado vacío, un nombre nuevo que tapa a otro.
+[[cajas]]
+id = "gerente"
+nombre = "La caja del gerente"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C09.1", nivel = "N2", variantes = ["R09.50", "R09.51"] },
+    { concepto = "C09.7", nivel = "N2", variantes = ["R09.52", "R09.53"] },
+    { concepto = "C09.3", nivel = "N3", variantes = ["R09.54", "R09.55"] },
+    { concepto = "C09.4", nivel = "N3", variantes = ["R09.56", "R09.57"] },
+    { concepto = "C09.8", nivel = "N3", variantes = ["R09.58", "R09.59"] },
+    { concepto = "C09.10", nivel = "N3", variantes = ["R09.60", "R09.61"] },
+]
+
+[caja_del_distrito]
+montaje = "J09m"
+reto = "J09"

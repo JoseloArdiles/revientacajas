@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J12: su `leer_combinacion`, con un `main` que interroga a cinco textos. Primero van las bocas de las rampas, porque los otros dos
+# pasos ya las enseñan; el arreglo va el último, porque dice lo que tiene que salir.
+id = "J12m"
+tipo = "montaje"
+titulo = "El interrogatorio"
+nivel = "J"
+conceptos = ["C12.8", "C12.6", "C12.4"]
+estado = "publicado"
+enunciado = "Han llegado cinco textos, y solo vale el que traiga tres dígitos distintos. Pon cada motivo en su rampa, di qué contesta cada uno y arregla la copia del Palanca:"
+libro = "9.2"
+explicacion = """
+Interrogar es preguntar, leer la respuesta y pasar al siguiente. `leer_combinacion` no enseña nada ni para nada: cuenta lo que ha encontrado, y
+`main` decide qué se dice. Con cinco textos o con cinco mil, uno malo no estropea a los demás.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué puede estar mal en un texto, y quién tiene que enterarse?" },
+    { herramienta = "rayos_x", texto = "La función contesta desde estas cuatro líneas. Tres llevan un motivo, y la última, los dígitos.", lineas = [15, 17, 22, 27] },
+    { herramienta = "chuleta", texto = "En la báscula, `if gramos == 0 { return Err(Fallo::Vacio); }` y, al final, `Ok(gramos)`. Quien llama lo lee con un `match`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+Sobra: a
+Se repite: 4
+Tienen que ser 3
+Sobra: ñ
+'''
+
+[montaje]
+de = "J12"
+programa = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40", "ñ12"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(ErrorCombinacion::NoEsDigito(dato)) => {
+                println!("Sobra: {dato}");
+            }
+            Err(ErrorCombinacion::Repetido(dato)) => {
+                println!("Se repite: {dato}");
+            }
+            Err(ErrorCombinacion::Longitud { .. }) => {
+                println!("Tienen que ser 3");
+            }
+        }
+    }
+}
+'''
+pasos = ["R12.47", "R12.48", "R12.49"]
+invitacion = "En el mensaje de `Longitud`, di también cuántos dígitos han llegado. Y en la versión de escritorio, escribe `leer_combinacion`: el taller la prueba con textos que no has visto."

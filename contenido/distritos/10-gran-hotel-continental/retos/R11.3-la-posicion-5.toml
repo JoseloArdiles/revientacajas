@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.3"
+tipo = "predecir_salida"
+titulo = "La posición 5"
+nivel = "N2"
+conceptos = ["C11.2"]
+estado = "publicado"
+enunciado = "La clave de la caja tiene tres dígitos, y alguien pide el de la posición 5. ¿Qué imprime este programa?"
+enunciado_facil = "La clave de la caja tiene 3 dígitos. Alguien pide el de la posición 5. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let codigo = vec![3, 8, 1];
+    match codigo.get(5) {
+        Some(d) => println!("Dígito: {d}"),
+        None => println!("No hay posición 5"),
+    }
+}
+'''
+libro = "8.1"
+explicacion = """
+Los huecos van del 0 al 2. [[get|`get(5)`]] pregunta por uno que no hay, contesta `None`, y el `match` baja por esa rampa. ¿Y con
+`codigo[5]`? También compila, pero al ejecutar entra en [[panico|pánico]]: `index out of bounds: the len is 3 but the index is 5`. Los
+corchetes dan por hecho que el hueco existe. Si la posición viene de fuera, usa `get`.
+"""
+explicacion_facil = """
+La lista tiene los huecos 0, 1 y 2.
+[[get|`get(5)`]] pregunta por un hueco que no existe. Contesta `None`.
+El `match` entra en el brazo de `None`.
+
+`codigo[5]` también compila, pero al ejecutar entra en [[panico|pánico]]: el programa se para.
+El mensaje es `index out of bounds: the len is 3 but the index is 5`.
+
+Los corchetes dan por hecho que el hueco existe.
+Si la posición viene de fuera, usa `get`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`get` contesta con un `Option`. ¿Qué huecos tiene un estante de tres?" },
+    { herramienta = "rayos_x", texto = "Hay una rampa para cada respuesta de `get`. ¿Por cuál baja esta?", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `let pisos = vec!['A', 'B'];`, `pisos.get(1)` lleva dentro la `'B'`, y `pisos.get(2)` llega vacío: se cuenta desde el 0." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+No hay posición 5
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = ''
+panico = true
+malentendido = "get-entra-en-panico"
+feedback = "Así acabaría con `codigo[5]`. `get(5)` pregunta sin arriesgar: contesta `None`, y para eso hay una rampa."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dígito: 0
+'''
+malentendido = "none-es-cero"
+feedback = "En un hueco que no existe no hay ni un 0. `get` lo dice con un `None`, y se baja por la otra rampa."
+
+[[predecir_salida.conocidas]]
+salida = '''
+None
+'''
+malentendido = "la-variante-es-un-texto"
+feedback = "`get` da un `None`, sí. Pero nadie lo imprime: solo decide por qué rampa se baja, y sale el texto de esa rampa."

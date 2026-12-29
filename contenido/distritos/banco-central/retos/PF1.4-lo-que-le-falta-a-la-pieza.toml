@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF1m: dice lo que tiene que salir. `rustc` solo enseña el E0369: el E0382 de la línea de antes sale al arreglar el primero.
+id = "PF1.4"
+tipo = "arreglar"
+titulo = "Lo que le falta a la pieza"
+nivel = "N2"
+conceptos = ["C13.7", "C05.6"]
+estado = "publicado"
+enunciado = "En la copia del Palanca, una pista solo sabe enseñarse con `{:?}`. El Escribano se queja de la comparación, y detrás hay otra queja esperando. ¿Cómo tiene que quedar la lista?"
+enunciado_facil = "En la copia del Palanca, una pista solo sabe enseñarse con `{:?}`. El Escribano se queja de la comparación. Detrás hay otra queja esperando. ¿Cómo tiene que quedar la lista?"
+codigo = '''
+use std::fmt;
+
+#[derive(@@sabe:Debug@@)]
+pub enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+impl fmt::Display for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+
+fn main() {
+    let primera = Pista::Exacto;
+    let copia = primera;
+    let otra = Pista::Desplazado;
+    println!("{copia}{otra}{}", Pista::Ausente);
+    println!("{primera:?}: {}", primera == Pista::Ausente);
+}
+'''
+libro = "10.2"
+explicacion = """
+El `==` pide [[partial-eq|`PartialEq`]]. Con eso solo, sale la segunda queja: `let copia = primera;` se lleva la pista, y ya no se puede enseñar. Para que se copie hacen falta las dos,
+[[copy|`Copy`]] y [[clonar|`Clone`]]: la primera no se da sin la segunda. Cuatro palabras, y ningún `impl` más.
+"""
+explicacion_facil = """
+El `==` pide [[partial-eq|`PartialEq`]].
+Si solo añades ese, sale la segunda queja.
+`let copia = primera;` se lleva la pista, y `primera` ya no se puede enseñar.
+
+Para que se copie hacen falta otros 2: [[copy|`Copy`]] y [[clonar|`Clone`]].
+El primero no se da sin el segundo.
+Son 4 palabras en la lista, y ningún `impl` más.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tres cosas hace `main` con una pista, además de enseñarla con llaves vacías?" },
+    { herramienta = "rayos_x", texto = "Aquí se copia, aquí se compara y aquí se usa el original después de copiarlo.", lineas = [23, 26] },
+    { herramienta = "chuleta", texto = "Un `#[derive(Clone, Copy)]` hace que `let b = a;` deje `a` en su sitio. `PartialEq` es la del `==`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 26 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+#~.
+Exacto: false
+'''
+
+[[arreglar.propuestas]]
+zonas = { sabe = "Debug, Clone, PartialEq" }
+malentendido = "clone-copia-al-asignar"
+feedback = "Ya se compara. Pero `Clone` solo copia cuando se lo pides: con `let copia = primera;`, la pista se sigue mudando."
+
+[[arreglar.propuestas]]
+zonas = { sabe = "Debug, Clone, Copy, PartialEq" }
+correcta = true
+feedback = "Se compara con `==`, y al asignarla se copia sola. `Clone` va porque `Copy` la pide."
+
+[[arreglar.propuestas]]
+zonas = { sabe = "Debug, Copy, PartialEq" }
+malentendido = "copy-va-sola"
+feedback = "Casi: `Copy` es una insignia que pide otra antes. Quien se copia solo tiene que saber copiarse cuando se lo piden."

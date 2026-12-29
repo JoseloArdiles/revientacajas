@@ -1,0 +1,187 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.35-el-recibo-del-reloj.toml
+---
+{
+  "reto": "R02.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Reloj: 90 gramos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta juntos=[\"Reloj\", 90]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let recibo = [\"Reloj\", 90];\n  |                            ^^ expected `&str`, found integer\n  |\nhelp: replace the comma with a semicolon to create an array\n  |\n2 -     let recibo = [\"Reloj\", 90];\n2 +     let recibo = [\"Reloj\"; 90];\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace the comma with a semicolon to create an array"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta juntos=(\"Reloj, 90\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_parens",
+          "mensaje": "unnecessary parentheses around assigned value",
+          "linea": 2,
+          "columna": 18,
+          "texto": "warning: unnecessary parentheses around assigned value\n --> src/main.rs:2:18\n  |\n2 |     let recibo = (\"Reloj, 90\");\n  |                  ^           ^\n  |\n  = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default\nhelp: remove these parentheses\n  |\n2 -     let recibo = (\"Reloj, 90\");\n2 +     let recibo = \"Reloj, 90\";\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove these parentheses"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `0` on type `&str`",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0609]: no field `0` on type `&str`\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{}: {} gramos\", recibo.0, recibo.1);\n  |                                      ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&str`",
+          "linea": 3,
+          "columna": 48,
+          "texto": "error[E0609]: no field `1` on type `&str`\n --> src/main.rs:3:48\n  |\n3 |     println!(\"{}: {} gramos\", recibo.0, recibo.1);\n  |                                                ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas juntos=[\"Reloj\", 90]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let recibo = [\"Reloj\", 90];\n  |                            ^^ expected `&str`, found integer\n  |\nhelp: replace the comma with a semicolon to create an array\n  |\n2 -     let recibo = [\"Reloj\", 90];\n2 +     let recibo = [\"Reloj\"; 90];\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace the comma with a semicolon to create an array"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas juntos=(\"Reloj\", 90)",
+      "compila": true,
+      "salida": "Reloj: 90 gramos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas juntos=(\"Reloj, 90\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_parens",
+          "mensaje": "unnecessary parentheses around assigned value",
+          "linea": 2,
+          "columna": 18,
+          "texto": "warning: unnecessary parentheses around assigned value\n --> src/main.rs:2:18\n  |\n2 |     let recibo = (\"Reloj, 90\");\n  |                  ^           ^\n  |\n  = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default\nhelp: remove these parentheses\n  |\n2 -     let recibo = (\"Reloj, 90\");\n2 +     let recibo = \"Reloj, 90\";\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove these parentheses"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `0` on type `&str`",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0609]: no field `0` on type `&str`\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{}: {} gramos\", recibo.0, recibo.1);\n  |                                      ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&str`",
+          "linea": 3,
+          "columna": 48,
+          "texto": "error[E0609]: no field `1` on type `&str`\n --> src/main.rs:3:48\n  |\n3 |     println!(\"{}: {} gramos\", recibo.0, recibo.1);\n  |                                                ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

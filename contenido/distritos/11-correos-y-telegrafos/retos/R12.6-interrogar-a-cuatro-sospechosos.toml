@@ -1,0 +1,97 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.6"
+tipo = "hueco"
+titulo = "Interrogar a cuatro sospechosos"
+nivel = "N2"
+conceptos = ["C12.2", "C12.9"]
+estado = "publicado"
+enunciado = "Los tres últimos han dado su motivo, por este orden: `invalid digit found in string`, `cannot parse integer from empty string` y `number too large to fit in target type`. ¿Qué pone en cada uno?"
+enunciado_facil = "Los 3 últimos fallan. Sus motivos son, por este orden: `invalid digit found in string`, `cannot parse integer from empty string` y `number too large to fit in target type`. ¿Qué pone en cada uno?"
+codigo = '''
+fn main() {
+    let codigos = ["4092", @@cifra@@, @@vacio@@, @@grande@@];
+    for c in codigos {
+        match c.parse::<u32>() {
+            Ok(n) => println!("{c:?} -> {n}"),
+            Err(e) => println!("{c:?} -> error: {e}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+El primer motivo dice que hay una cifra que no vale: en un `u32` no hay negativos, y el `-` es un carácter como otro cualquiera. El segundo, que
+no hay nada escrito. El tercero, que el número es demasiado grande: un `u32` acaba en el 4294967295. Son los tres que más verás, y el
+bucle no se para en ninguno.
+"""
+explicacion_facil = """
+- El primer motivo dice que hay una cifra que no vale. Un `u32` no tiene negativos, y el `-` es un carácter más.
+- El segundo dice que no hay nada escrito.
+- El tercero dice que el número es demasiado grande. Un `u32` acaba en el 4294967295.
+
+Son los 3 motivos que más verás.
+El bucle no se para en ninguno.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Puede un `u32` ser negativo? ¿Hasta qué número llega?" },
+    { herramienta = "rayos_x", texto = "Las tres respuestas salen por esta rampa: ninguno es un número de los que admite un `u32`. ¿Qué le falla a cada uno?", lineas = [4, 6] },
+    { herramienta = "chuleta", texto = "`digit` es «cifra»; `empty`, «vacío», y `large`, «grande». `\"256\".parse::<u8>()` da `number too large to fit in target type`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+"4092" -> 4092
+"-3" -> error: invalid digit found in string
+"" -> error: cannot parse integer from empty string
+"99999999999" -> error: number too large to fit in target type
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["\"99999999999\"", "\"-3\"", "\"\""]
+
+[[hueco.huecos]]
+id = "cifra"
+ancho = 5
+aceptadas = [{ texto = "\"-3\"" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"99999999999\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`invalid digit` es «cifra que no vale», y aquí valen todas. Lo malo es que son muchas."
+
+[[hueco.huecos.incorrectas]]
+texto = "\"\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`invalid digit` es «cifra que no vale», y aquí no hay ninguna."
+
+[[hueco.huecos]]
+id = "vacio"
+ancho = 5
+aceptadas = [{ texto = "\"\"" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"-3\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`empty` es «vacío», y aquí hay dos caracteres."
+
+[[hueco.huecos.incorrectas]]
+texto = "\"99999999999\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`empty` es «vacío», y aquí hay once cifras."
+
+[[hueco.huecos]]
+id = "grande"
+ancho = 5
+aceptadas = [{ texto = "\"99999999999\"" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"-3\""
+malentendido = "la-u-admite-negativos"
+feedback = "`too large` es «demasiado grande». El 3 cabe de sobra: lo que no se admite es el signo."
+
+[[hueco.huecos.incorrectas]]
+texto = "\"\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "`too large` es «demasiado grande», y aquí no hay nada escrito."

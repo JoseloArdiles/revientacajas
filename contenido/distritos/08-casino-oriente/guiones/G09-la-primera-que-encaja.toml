@@ -1,0 +1,99 @@
+# Guion G09-la-primera-que-encaja: el orden de las rampas de un `match` (C09.4). Es el programa de R09.2. Compila.
+id = "G09-la-primera-que-encaja"
+titulo = "Gana la primera rampa en la que encaja"
+escena = "rampas"
+codigo = '''
+enum Orden {
+    Probar(u32),
+    Usar(char),
+    Huir,
+}
+
+fn cumplir(orden: Orden) {
+    match orden {
+        Orden::Probar(codigo) => println!("Marco {codigo}"),
+        Orden::Usar('e') => println!("Uso el estetoscopio"),
+        Orden::Usar(otra) => println!("No tengo la {otra}"),
+        Orden::Huir => println!("¡Me largo!"),
+    }
+}
+
+fn main() {
+    cumplir(Orden::Usar('s'));
+    cumplir(Orden::Probar(1234));
+}
+'''
+resultado = { tipo = "compila", salida = "No tengo la s\nMarco 1234\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 10, motivo = "esta vez no llega ninguna `Usar` con la letra `e`" },
+    { linea = 12, motivo = "`main` no manda huir a nadie" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "Orden", variantes = ["Probar(u32)", "Usar(char)", "Huir"] },
+]
+narracion = "El selector `Orden` tiene tres posiciones. `Probar` y `Usar` llevan algo dentro; `Huir`, nada."
+
+[[paso]]
+linea = 16
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "entrar", funcion = "cumplir", firma = 7, argumentos = [
+        { parametro = "orden", tipo = "Orden", valor = { variante = { tipo = "Orden", nombre = "Usar", datos = [{ caracter = "s" }] } } },
+    ] },
+]
+narracion = "Se llama a `cumplir` con la aguja en `Usar` y la letra `s` en su compartimento."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "rampas", sobre = "orden", selector = "Orden", puertas = [
+        "Orden::Probar(codigo)",
+        "Orden::Usar('e')",
+        "Orden::Usar(otra)",
+        "Orden::Huir",
+    ] },
+]
+narracion = "El `match` pone una rampa por brazo. Hay dos para `Usar`: la primera solo admite la letra `e`."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "soltar_ficha", valor = "Orden::Usar('s')" },
+    { op = "imprimir", texto = "No tengo la s" },
+    { op = "volver" },
+]
+narracion = "La ficha prueba de arriba abajo. En `Usar('e')` no encaja, porque lleva una `s`. En `Usar(otra)` sí: `otra` es el nombre que recibe la letra."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "entrar", funcion = "cumplir", firma = 7, argumentos = [
+        { parametro = "orden", tipo = "Orden", valor = { variante = { tipo = "Orden", nombre = "Probar", datos = [{ entero = 1234 }] } } },
+    ] },
+    { op = "rampas", sobre = "orden", selector = "Orden", puertas = [
+        "Orden::Probar(codigo)",
+        "Orden::Usar('e')",
+        "Orden::Usar(otra)",
+        "Orden::Huir",
+    ] },
+]
+narracion = "Segunda llamada: la aguja pasa a `Probar`, con un 1234 dentro. Las rampas son las mismas."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "soltar_ficha", valor = "Orden::Probar(1234)" },
+    { op = "imprimir", texto = "Marco 1234" },
+    { op = "volver" },
+]
+narracion = "Encaja en la primera y las demás ni se miran. Cada ficha baja por una sola rampa."

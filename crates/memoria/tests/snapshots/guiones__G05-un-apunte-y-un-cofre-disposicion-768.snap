@@ -1,0 +1,103 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-apunte-y-un-cofre a 768 de ancho, 478 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×88
+   c3             casillero sacos Vivo                       (18, 62) 325×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×144
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Vivo                       (18, 118) 325×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64 halo
+   l5             llave de la 08                             (307, 128) 28×28 halo
+   k-l5           Llave: (335, 142) → (415, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×200
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Vivo                       (18, 118) 325×48
+   c7             casillero grada Vivo                       (18, 174) 325×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64
+   l5             llave de la 08                             (307, 128) 28×28
+   k-l5           Llave: (335, 142) → (415, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×256
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Vivo                       (18, 118) 325×48
+   c7             casillero grada Vivo                       (18, 174) 325×48
+   c10            casillero clave Vivo                       (18, 230) 325×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (515, 36) 76×64 halo
+   l5             llave de la 08                             (307, 128) 28×28
+   l9             llave de la 09                             (307, 240) 28×28 halo
+   k-l5           Llave: (335, 142) → (415, 69)
+   k-l9           Llave: (335, 254) → (553, 100)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×312
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Vivo                       (18, 118) 325×48
+   c7             casillero grada Vivo                       (18, 174) 325×48
+   c10            casillero clave Vivo                       (18, 230) 325×48
+   c13            casillero apunte Vivo                      (18, 286) 325×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (515, 36) 76×64
+   l5             llave de la 08                             (307, 128) 28×28
+   l9             llave de la 09                             (307, 240) 28×28
+   k-l5           Llave: (335, 142) → (415, 69)
+   k-l9           Llave: (335, 254) → (553, 100)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×426
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Movido { linea: 7 }        (18, 118) 325×48 halo
+   c7             casillero grada Vivo                       (18, 174) 325×48
+   c10            casillero clave Movido { linea: 7 }        (18, 230) 325×48 halo
+   c13            casillero apunte Vivo                      (18, 286) 325×48
+   c16            casillero cofre Vivo                       (18, 342) 325×106 halo
+   f14            campo 0 None                               (26, 390) 309×26
+   f15            campo 1 None                               (26, 416) 309×26
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (515, 36) 76×64
+   l5             llave de la 08                             (311, 393) 20×20 halo
+   l9             llave de la 09                             (311, 419) 20×20 halo
+   k-l5           Llave: (331, 403) → (415, 69)
+   k-l9           Llave: (331, 429) → (553, 100)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   b1             bandeja de main                            (8, 36) 345×426
+   c3             casillero sacos Vivo                       (18, 62) 325×48
+   c6             casillero carga Movido { linea: 7 }        (18, 118) 325×48
+   c7             casillero grada Vivo                       (18, 174) 325×48
+   c10            casillero clave Movido { linea: 7 }        (18, 230) 325×48
+   c13            casillero apunte Vivo                      (18, 286) 325×48 halo
+   c16            casillero cofre Vivo                       (18, 342) 325×106 halo
+   f14            campo 0 None                               (26, 390) 309×26
+   f15            campo 1 None                               (26, 416) 309×26
+   t4             taquilla 08 «café» (4 casillas)            (415, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (515, 36) 76×64
+   l5             llave de la 08                             (311, 393) 20×20
+   l9             llave de la 09                             (311, 419) 20×20
+   k-l5           Llave: (331, 403) → (415, 69)
+   k-l9           Llave: (331, 429) → (553, 100)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×462
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×462
+   t4             taquilla 08 «» (4 casillas)                (415, 36) 92×64 halo
+   t8             taquilla 09 «» (4 casillas)                (515, 36) 76×64 halo

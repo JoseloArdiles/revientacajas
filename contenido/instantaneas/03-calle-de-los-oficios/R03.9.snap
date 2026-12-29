@@ -1,0 +1,149 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.9-las-horas-del-relojero.toml
+---
+{
+  "reto": "R03.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Horas: 72\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta ultima=dias * 24;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:24\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |    -----               ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     dias * 24;\n  |              - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ultima=let total = dias * 24;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:24\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |    -----               ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nnote: consider returning one of these bindings\n --> src/main.rs:1:10\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |          ^^^^\n2 |     let total = dias * 24;\n  |         ^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "consider returning one of these bindings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ultima=let total = dias * 24;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:24\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |    -----               ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nnote: consider returning one of these bindings\n --> src/main.rs:1:10\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |          ^^^^\n2 |     let total = dias * 24;\n  |         ^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "consider returning one of these bindings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ultima=dias * 24",
+      "compila": true,
+      "salida": "Horas: 72\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas ultima=dias * 24;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:24\n  |\n1 | fn horas(dias: u32) -> u32 {\n  |    -----               ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     dias * 24;\n  |              - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

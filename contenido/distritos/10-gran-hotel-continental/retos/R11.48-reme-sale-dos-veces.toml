@@ -1,0 +1,92 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J11m. Se lee por clave, porque al recorrer un `HashMap` el orden cambia en cada ejecución. Lo que imprime lo dice R11.49,
+# que por eso va detrás.
+id = "R11.48"
+tipo = "predecir_salida"
+titulo = "Reme sale dos veces"
+nivel = "N2"
+conceptos = ["C11.8", "C11.7"]
+estado = "publicado"
+enunciado = "Reme ha contado dos estantes, y el Palanca, uno. Las fichas ya están puestas. ¿Qué imprime este programa?"
+enunciado_facil = "Reme ha contado 2 estantes. El Palanca ha contado 1. Las fichas ya están puestas. ¿Qué imprime este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let clave = apodo.to_string();
+        *totales.entry(clave).or_insert(0) += bultos;
+    }
+    totales
+}
+
+fn main() {
+    let golpes = [("Reme", 9), ("Palanca", 5), ("Reme", 4)];
+    let totales = total_por_ladron(&golpes);
+    println!("Reme: {}", totales["Reme"]);
+    println!("Palanca: {}", totales["Palanca"]);
+    println!("Perchas: {}", totales.len());
+}
+'''
+libro = "8.3"
+explicacion = """
+En la primera vuelta no hay percha para Reme: se cuelga con un 0 y se le suman 9. En la tercera ya está, así que solo se suman 4. `len()`
+cuenta las perchas, y no las parejas de la lista: hay una por nombre. Cada total se lee por su [[clave]], y da igual en qué orden estén.
+"""
+explicacion_facil = """
+El bucle da 3 vueltas, una por pareja:
+
+- En la primera, Reme no está. Empieza en 0 y suma 9.
+- En la segunda, el Palanca no está. Empieza en 0 y suma 5.
+- En la tercera, Reme ya está. Suma 4, y tiene 13.
+
+`len()` cuenta los nombres guardados, y no las parejas de la lista. Hay 2.
+Cada total se lee por su [[clave]]. Da igual en qué orden estén.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas perchas se cuelgan? ¿Y qué hay en la de Reme cuando su nombre vuelve a salir?" },
+    { herramienta = "rayos_x", texto = "Haz una columna para cada nombre. En cada vuelta, apunta cuánto queda en la suya después de la línea 10.", lineas = [10, 16, 20] },
+    { herramienta = "chuleta", texto = "Con `[('a', 2), ('b', 1), ('a', 5)]`, la `'a'` acaba en 7, y la `'b'`, en 1. Son tres parejas y dos perchas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme: 13
+Palanca: 5
+Perchas: 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Reme: 4
+Palanca: 5
+Perchas: 2
+'''
+malentendido = "or-insert-empieza-de-cero"
+feedback = "`or_insert(0)` solo pone el 0 si no hay percha. Cuando Reme vuelve a salir, la suya ya tiene un 9, y los 4 se suman encima."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Reme: 9
+Palanca: 5
+Perchas: 2
+'''
+malentendido = "si-ya-esta-no-se-suma"
+feedback = "Con la percha ya colgada, `or_insert(0)` no la toca, es verdad. Pero la línea sigue: da el pase igual, y `+= bultos` suma los 4."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Reme: 13
+Palanca: 5
+Perchas: 3
+'''
+malentendido = "insert-repite-la-clave"
+feedback = "Las dos sumas están bien. Pero Reme sale dos veces en la lista y tiene una sola percha: cada clave está una vez."

@@ -1,0 +1,86 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.30-la-tarifa-de-la-zona-cinco.toml
+---
+{
+  "reto": "R12.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(50)\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Option::unwrap()` on a `None` value",
+        "linea": 2,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta abrir=?",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n --> src/main.rs:2:31\n  |\n1 | fn precio(zonas: &[u32], n: usize) -> Result<u32, String> {\n  | --------------------------------------------------------- this function returns a `Result`\n2 |     let monedas = zonas.get(n)?;\n  |                               ^ use `.ok_or(...)?` to provide an error compatible with `Result<u32, String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<u32, String>`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abrir=.ok_or(\"sin tarifa\")?",
+      "compila": true,
+      "salida": "Ok(50)\nErr(\"sin tarifa\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta abrir=.map_err(|_| \"sin tarifa\")?",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `map_err` found for enum `Option<T>` in the current scope",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0599]: no method named `map_err` found for enum `Option<T>` in the current scope\n --> src/main.rs:2:32\n  |\n2 |     let monedas = zonas.get(n).map_err(|_| \"sin tarifa\")?;\n  |                                ^^^^^^^\n  |\nhelp: there is a method `map_or` with a similar name, but with different arguments\n --> <biblioteca estándar de Rust>/core/src/option.rs:1224:4",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "there is a method `map_or` with a similar name, but with different arguments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abrir=.unwrap_or(&0)",
+      "compila": true,
+      "salida": "Ok(50)\nOk(0)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

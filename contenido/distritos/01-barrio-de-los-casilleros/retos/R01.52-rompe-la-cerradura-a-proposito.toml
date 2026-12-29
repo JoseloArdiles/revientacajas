@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.52"
+tipo = "encargo"
+titulo = "Rompe la cerradura a propósito"
+nivel = "N2"
+conceptos = ["C01.4"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Un error que buscas enseña más que uno que te encuentras. ¿Qué palabra hay que quitar donde nace `dinero` para que el Escribano te dé el artículo E0384?"
+libro = "3.1"
+explicacion = """
+Sin `mut`, el casillero queda lacrado: cada línea que intenta cambiar `dinero` es un E0384. Por eso sale tres veces con una
+sola palabra de menos, y las tres se arreglan a la vez. Vuelve a poner el `mut` antes de seguir: los demás encargos necesitan
+que la etapa compile.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca la línea donde nace `dinero`. Lleva una palabra que `nombre` y `edad` no tienen." },
+    { herramienta = "rayos_x", texto = "Es la que da permiso para cambiar el valor. Quítala y comprueba el encargo." },
+    { herramienta = "chuleta", texto = "La línea queda como `let dinero: u32 = 60;`." },
+]
+
+[encargo]
+etapa = "etapa01_hola"
+validacion = "sabotaje"
+errores_minimos = ["E0384"]

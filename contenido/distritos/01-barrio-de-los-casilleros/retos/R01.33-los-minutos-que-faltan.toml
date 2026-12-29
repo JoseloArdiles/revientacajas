@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.33"
+tipo = "arreglar"
+titulo = "Los minutos que faltan"
+nivel = "N1"
+conceptos = ["C01.2", "C01.1"]
+estado = "publicado"
+enunciado = "El cartel del andén no compila: el nombre de la línea 3 está mal. Corrígelo para que imprima `Faltan 15 minutos`:"
+enunciado_facil = "El programa no compila. El nombre de la línea 3 está mal. Corrígelo para que imprima `Faltan 15 minutos`:"
+codigo = '''
+fn main() {
+    let minutos = 15;
+    println!("Faltan {@@nombre:minuto@@} minutos");
+}
+'''
+libro = "3.1"
+explicacion = """
+Entre las llaves va el nombre de una variable, letra a letra como se escribió en su `let`. `minuto` y `minutos` son dos
+nombres distintos, y el primero no existe: artículo E0425. La palabra `minutos` que va fuera de las llaves es texto, y ahí
+puedes poner lo que quieras.
+"""
+explicacion_facil = """
+Entre las llaves va el nombre de una variable.
+Se escribe igual que en su `let`, letra a letra.
+`minuto` y `minutos` son 2 nombres distintos.
+`minuto` no existe. Es el artículo E0425.
+
+La palabra `minutos` de fuera de las llaves es texto.
+Ahí puedes poner lo que quieras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De dónde saca Rust el valor que va en el sitio de las llaves?" },
+    { herramienta = "rayos_x", texto = "Compara, letra a letra, el nombre de la línea 2 con el que hay entre las llaves.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let calle = 7;`, el cartel es `println!(\"Calle {calle}\");`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Faltan 15 minutos
+'''
+
+[[arreglar.arreglos]]
+zonas = { nombre = "minutos" }
+recomendado = true
+nota = "Es el nombre de la línea 2, igual hasta la última letra."
+
+[[arreglar.incorrectos]]
+zonas = { nombre = "15" }
+malentendido = "entre-llaves-va-el-valor"
+feedback = "Es el número que tiene que salir, así que se entiende la idea. Pero entre las llaves va el nombre: el valor lo pone Rust."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+avisos = ["unused_variables"]
+
+[[arreglar.incorrectos]]
+zonas = { nombre = "Minutos" }
+malentendido = "el-ordenador-adivina"
+feedback = "Es la palabra buena, con una mayúscula de más. Para Rust, `Minutos` y `minutos` son dos nombres distintos."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { nombre = "{minutos}" }
+malentendido = "las-llaves-se-imprimen"
+feedback = "El nombre es el bueno, pero las llaves ya estaban puestas. Con dos seguidas, Rust entiende que quieres imprimir una llave de verdad."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+Faltan {minutos} minutos
+'''

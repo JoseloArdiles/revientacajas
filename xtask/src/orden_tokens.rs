@@ -1,12 +1,13 @@
-//! La orden `cargo xtask tokens`: leer `tokens.toml`, medir los contrastes y escribir (o comprobar)
-//! `tokens.css`. La lógica está en `xtask::tokens`; aquí solo se leen los argumentos y los archivos.
+//! La orden `cargo xtask tokens`: leer `tokens.toml`, medir los contrastes y lo que se parecen los
+//! colores, y escribir (o comprobar) `tokens.css`. La lógica está en `xtask::tokens`; aquí solo se leen los argumentos y los archivos.
 //!
 //! - `cargo xtask tokens`: mide, y si todo cumple, escribe `tokens.css`.
 //! - `cargo xtask tokens --comprobar`: mide y falla si `tokens.css` no es exactamente lo que
 //!   generaría el TOML. No escribe nada. Es lo que ejecuta la CI.
 //!
-//! En los dos casos, si una pareja no llega a su contraste mínimo, la orden falla y no toca el CSS:
-//! un color que no se lee no debe llegar a la interfaz.
+//! En los dos casos, si una pareja no llega a su contraste mínimo, o dos colores que significan cosas
+//! distintas se parecen demasiado, la orden falla y no toca el CSS: un color que no se lee o que se
+//! confunde con otro no debe llegar a la interfaz.
 
 use std::fs;
 use std::path::Path;
@@ -52,6 +53,20 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
     println!(
         "{} parejas medidas en noche y día: todas cumplen.",
         medidas.len() / 2
+    );
+
+    let distancias = tokens::medir_distancias(&leidos)?;
+    let errores = tokens::errores_de_distancia(&distancias);
+    if !errores.is_empty() {
+        return Err(format!(
+            "Colores de {TOML} que se confunden ({}):\n- {}",
+            errores.len(),
+            errores.join("\n- ")
+        ));
+    }
+    println!(
+        "{} distancias de color medidas, también con los tres daltonismos: todas cumplen.",
+        distancias.len()
     );
 
     let css = tokens::generar_css(&leidos, &medidas);

@@ -1,0 +1,86 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `intentos` (Vec<i32>) es dueño de la taquilla 08: un estante con [1, 2, 3], 3 de 3 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), ocupada
+── Paso 3 · línea 3
+   Línea 3: `for` recibe un pase de obra sobre `intentos`. Su cinta de tiempo empieza aquí. Vuelta 1 del `for`: `i` recibe un pase de obra al hueco 0.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a9 (línea 3)
+     c10 i: &mut i32, vivo, pase p8
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p8 Obra sobre Elemento { taquilla: "t3", indice: 0, campo: None }, titular Some("c10"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: `*i` pasa a valer 10.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a9 (línea 3)
+     c10 i: &mut i32, vivo, pase p8
+   taquilla t3 n.º 08: [10, 2, 3], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p8 Obra sobre Elemento { taquilla: "t3", indice: 0, campo: None }, titular Some("c10"), cinta 3-4
+── Paso 5 · línea 3
+   Línea 3: Se cierra el bloque. Vuelta 2 del `for`: `i` recibe un pase de obra al hueco 1.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a12 (línea 3)
+     c13 i: &mut i32, vivo, pase p11
+   taquilla t3 n.º 08: [10, 2, 3], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p11 Obra sobre Elemento { taquilla: "t3", indice: 1, campo: None }, titular Some("c13"), cinta 3-4
+── Paso 6 · línea 4
+   Línea 4: `*i` pasa a valer 20.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a12 (línea 3)
+     c13 i: &mut i32, vivo, pase p11
+   taquilla t3 n.º 08: [10, 20, 3], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p11 Obra sobre Elemento { taquilla: "t3", indice: 1, campo: None }, titular Some("c13"), cinta 3-4
+── Paso 7 · línea 3
+   Línea 3: Se cierra el bloque. Vuelta 3 del `for`: `i` recibe un pase de obra al hueco 2.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a15 (línea 3)
+     c16 i: &mut i32, vivo, pase p14
+   taquilla t3 n.º 08: [10, 20, 3], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p14 Obra sobre Elemento { taquilla: "t3", indice: 2, campo: None }, titular Some("c16"), cinta 3-4
+── Paso 8 · línea 4
+   Línea 4: `*i` pasa a valer 30.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+     c7 for: &mut Vec<i32>, vivo, pase p6
+     bloque a15 (línea 3)
+     c16 i: &mut i32, vivo, pase p14
+   taquilla t3 n.º 08: [10, 20, 30], 3 de Some(3), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+   pase p14 Obra sobre Elemento { taquilla: "t3", indice: 2, campo: None }, titular Some("c16"), cinta 3-4
+── Paso 9 · línea 3
+   Línea 3: Se cierra el bloque. En `intentos` ya no queda nada: el bucle termina.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [10, 20, 30], 3 de Some(3), ocupada
+── Paso 10 · línea 6
+   Línea 6: `intentos` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut intentos: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [10, 20, 30], 3 de Some(3), ocupada
+cinta p6 (Some("for"), Obra): líneas 3 a 3
+cinta p8 (Some("i"), Obra): líneas 3 a 4
+cinta p11 (Some("i"), Obra): líneas 3 a 4
+cinta p14 (Some("i"), Obra): líneas 3 a 4

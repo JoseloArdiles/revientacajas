@@ -1,0 +1,29 @@
+# Guion G11-la-cinta-del-ano: la lámina de R11.2, con su mismo código (C11.6). Compila.
+id = "G11-la-cinta-del-ano"
+titulo = "La cinta del año"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let clave = String::from("año");
+    println!("{} {}", clave.len(), clave.chars().count());
+}
+'''
+resultado = { tipo = "compila", salida = "4 3\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "año" } }]
+narracion = "La clave, en su cinta. Fíjate en el ancho de cada letra: ¿les basta a todas con una casilla?"
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "clave" },
+    { op = "imprimir", texto = "4 3" },
+]
+narracion = "`len()` cuenta casillas, que son bytes: 4, porque la `ñ` ocupa dos. `chars().count()` va letra por letra: 3."

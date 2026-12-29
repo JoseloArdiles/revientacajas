@@ -1,0 +1,324 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.47-dos-porteros-para-la-alarma.toml
+---
+{
+  "reto": "R09.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Sonando { segundos: 2 }\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta avisa=if !ruido, suena=if !ruido",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `segundos`",
+          "linea": 17,
+          "columna": 29,
+          "texto": "warning: unused variable: `segundos`\n  --> src/main.rs:17:29\n   |\n17 |             Self::Sonando { segundos } if !ruido => {\n   |                             ^^^^^^^^ help: try ignoring the field: `segundos: _`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try ignoring the field"
+            }
+          ]
+        }
+      ],
+      "salida": "Policia\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if segundos >= 2, suena=if !ruido",
+      "compila": true,
+      "salida": "Policia\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if ruido, suena=if !ruido",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `segundos`",
+          "linea": 17,
+          "columna": 29,
+          "texto": "warning: unused variable: `segundos`\n  --> src/main.rs:17:29\n   |\n17 |             Self::Sonando { segundos } if ruido => {\n   |                             ^^^^^^^^ help: try ignoring the field: `segundos: _`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try ignoring the field"
+            }
+          ]
+        }
+      ],
+      "salida": "Policia\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if segundos > 2, suena=if !ruido",
+      "compila": true,
+      "salida": "Sonando { segundos: 3 }\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if !ruido, suena=if segundos >= 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos >= 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if segundos >= 2, suena=if segundos >= 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos >= 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if ruido, suena=if segundos >= 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos >= 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if segundos > 2, suena=if segundos >= 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos >= 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if !ruido, suena=if ruido",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `segundos`",
+          "linea": 17,
+          "columna": 29,
+          "texto": "warning: unused variable: `segundos`\n  --> src/main.rs:17:29\n   |\n17 |             Self::Sonando { segundos } if !ruido => {\n   |                             ^^^^^^^^ help: try ignoring the field: `segundos: _`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try ignoring the field"
+            }
+          ]
+        }
+      ],
+      "salida": "Policia\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if ruido, suena=if ruido",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `segundos`",
+          "linea": 17,
+          "columna": 29,
+          "texto": "warning: unused variable: `segundos`\n  --> src/main.rs:17:29\n   |\n17 |             Self::Sonando { segundos } if ruido => {\n   |                             ^^^^^^^^ help: try ignoring the field: `segundos: _`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try ignoring the field"
+            }
+          ]
+        }
+      ],
+      "salida": "Policia\nPolicia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if segundos > 2, suena=if ruido",
+      "compila": true,
+      "salida": "Sonando { segundos: 2 }\nSonando { segundos: 3 }\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta avisa=if !ruido, suena=if segundos > 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos > 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if segundos >= 2, suena=if segundos > 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos > 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if ruido, suena=if segundos > 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos > 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta avisa=if segundos > 2, suena=if segundos > 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 12,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n  --> src/main.rs:12:30\n   |\n12 |             Self::Apagada if segundos > 2 => {\n   |                              ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

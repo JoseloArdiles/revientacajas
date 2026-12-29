@@ -1,6 +1,6 @@
 [package]
 name = "escritorio"
-version = "0.0.1"
+version.workspace = true
 description = "La app de escritorio de Revientacajas (Tauri 2). Carga la misma web que app/."
 edition.workspace = true
 rust-version.workspace = true
@@ -17,6 +17,13 @@ depuracion-remota = []
 # El recordatorio de repaso [usuario U17], solo para verificarlo (spike S9). Hasta que U17 se
 # decida al empezar H2, la app de publicación no lo lleva.
 recordatorio = ["dep:tauri-plugin-notification"]
+# Enviar los datos de uso de quien los comparte (plan 6.11.6). Apagada: sin ella no existe ni el
+# comando. Solo la llevan la compilación que se publica y la de las pruebas de la CI.
+datos-uso = ["dep:datos-uso", "dep:reqwest"]
+# Buscar versiones nuevas en GitHub e instalarlas al cerrar el juego (plan 6.11.3). Apagada: hace falta una
+# clave de firma que solo tiene quien publica (ver ACTUALIZACIONES.md). La lleva la compilación que se
+# publica y la de las pruebas.
+actualizaciones = ["dep:tauri-plugin-updater"]
 
 [build-dependencies]
 tauri-build = { version = "2.8.1", features = [] }
@@ -26,6 +33,23 @@ tauri = { version = "2.13.1", features = [] }
 # 2.7.3 es la última 2.x (pide `tauri ^2.12`); la 3.0 está en alfa, como Tauri 3.
 tauri-plugin-opener = "2.7.3"
 tauri-plugin-notification = { version = "2.8.1", optional = true }
+# Los diálogos de Windows para exportar e importar. Solo se usa desde Rust: la interfaz no tiene permiso.
+tauri-plugin-dialog = "2.9.0"
+# Abrir el juego dos veces enseña la ventana que ya había: dos a la vez se pisarían las partidas.
+tauri-plugin-single-instance = "2.5.5"
+# Abre la ventana donde se cerró. Solo se usa desde Rust: la interfaz no tiene permiso.
+tauri-plugin-window-state = "2.5.1"
+# Con el TLS de Windows, el mismo que usa `reqwest` aquí abajo. Sin `zip`: en Windows se descarga el
+# instalador tal cual.
+tauri-plugin-updater = { version = "2.14.1", optional = true, default-features = false, features = ["native-tls", "system-proxy"] }
 serde.workspace = true
 serde_json.workspace = true
+# Comprueba cada partida antes de escribirla.
+nucleo = { path = "../crates/nucleo" }
 taller = { path = "../crates/taller" }
+datos-uso = { path = "../crates/datos-uso", optional = true }
+# El mismo cliente que traerá el actualizador de Tauri, con el TLS de Windows.
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls"], optional = true }
+
+[dev-dependencies]
+tempfile = "3.27.0"

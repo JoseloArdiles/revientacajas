@@ -1,0 +1,51 @@
+# Guion G14-la-nota-del-cenicero: el dueño se va antes que el pase (C14.2). Es el programa de R14.2. E0597.
+id = "G14-la-nota-del-cenicero"
+titulo = "Una nota dentro de un bloque"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let pista;
+    {
+        let nota = String::from("empieza por 4");
+        pista = &nota;
+    }
+    println!("{pista}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "pista", tipo = "&String" }]
+narracion = "`pista` tiene su casillero, todavía vacío. Es de fuera del bloque."
+
+[[paso]]
+linea = 3
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque: lo que nazca aquí dentro se va en su `}`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "nota", tipo = "String", valor = { texto = "empieza por 4" } }]
+narracion = "Nace `nota`, dueña de su texto. Su cinta acabará en la línea 6."
+
+[[paso]]
+linea = 5
+ops = [{ op = "asignar", variable = "pista", valor = { pase = { de = "nota", tipo = "visita" } } }]
+narracion = "`pista` recibe un pase. Mira algo que es del bloque."
+hipotesis = "¿Hasta qué línea hace falta ese pase? ¿Y hasta cuál está `nota`?"
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`nota` se va, y su taquilla se vacía. El pase de `pista` todavía hace falta."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "pista" }]
+narracion = "La cinta del pase llega hasta aquí, una línea más que la de su dueña. No cabe: artículo E0597, en el préstamo de la línea 5."

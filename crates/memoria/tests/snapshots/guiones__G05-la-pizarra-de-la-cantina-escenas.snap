@@ -1,0 +1,76 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `pizarra` (String) es dueño de la taquilla 08: «Merluza», 7 de 7 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Merluza», 7 de Some(7), ocupada
+── Paso 3 · línea 3
+   Línea 3: `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `cocina`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Merluza», 7 de Some(7), ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+── Paso 4 · línea 4
+   Línea 4: Cambia la taquilla 08 a través de su dueño, `pizarra`: ahora «Merluza fresca», 14 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Merluza fresca», 14 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+── Paso 5 · línea 5
+   Línea 5: `clone()` encarga una taquilla gemela, la 10, con lo mismo que la 08 y una llave propia para `calle`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+     c11 calle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «Merluza fresca», 14 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), ocupada
+── Paso 6 · línea 6
+   Línea 6: Cambia la taquilla 08 a través de su dueño, `pizarra`: ahora «Merluza fresca de hoy», 21 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+     c11 calle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «Merluza fresca de hoy», 21 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), ocupada
+── Paso 7 · línea 7
+   Línea 7: `cocina` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+     c11 calle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «Merluza fresca de hoy», 21 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), ocupada
+── Paso 8 · línea 8
+   Línea 8: `calle` mira su taquilla, la 10: tiene la llave.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+     c11 calle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «Merluza fresca de hoy», 21 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), ocupada
+── Paso 9 · línea 9
+   Línea 9: `pizarra` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut pizarra: String, vivo, llave l4 de t3
+     c8 cocina: String, vivo, llave l7 de t6
+     c11 calle: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «Merluza fresca de hoy», 21 de None, ocupada
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), ocupada
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), ocupada
+── Paso 10 · línea 10
+   Línea 10: La taquilla 10 se vacía. La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «Merluza fresca de hoy», 21 de None, vaciada en la línea 10
+   taquilla t6 n.º 09: «Merluza», 7 de Some(7), vaciada en la línea 10
+   taquilla t9 n.º 10: «Merluza fresca», 14 de Some(14), vaciada en la línea 10

@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.28"
+tipo = "senalar"
+titulo = "El letrero del farolero"
+nivel = "N2"
+conceptos = ["C13.6", "C13.4"]
+estado = "publicado"
+enunciado = "El farolero ya tiene su letrero, y quiere colgarlo en la calle del gremio. El programa no compila. ¿Qué línea señala el Escribano?"
+codigo = '''
+trait Oficio {
+    fn letrero(&self) -> String;
+}
+
+struct Farolero;
+
+impl Farolero {
+    fn letrero(&self) -> String {
+        String::from("Se encienden farolas")
+    }
+}
+
+fn colgar(quien: &impl Oficio) {
+    println!("En la calle: {}", quien.letrero());
+}
+
+fn main() {
+    println!("En casa: {}", Farolero.letrero());
+    colgar(&Farolero);
+}
+'''
+libro = "10.2"
+explicacion = """
+`Farolero` tiene un método `letrero`, y por eso vale la línea 18. Pero `colgar` no pide un método que se llame así: pide la insignia
+`Oficio`, y esa solo se gana con su [[impl-for|examen]], `impl Oficio for Farolero`. La marca va en la llamada: artículo E0277.
+"""
+explicacion_facil = """
+`Farolero` tiene un método `letrero`. Por eso vale la línea 18.
+Pero `colgar` no pide un método con ese nombre. Pide el trait `Oficio`.
+Un tipo cumple un trait cuando tiene su [[impl-for|`impl`]]: `impl Oficio for Farolero`.
+Aquí no está.
+
+El error sale en la llamada, en la línea 19: artículo E0277.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que llevar para entrar en `colgar`? ¿Y cómo se consigue?" },
+    { herramienta = "rayos_x", texto = "¿En cuáles de estas líneas pone `Oficio`? ¿En cuál no?", lineas = [1, 7, 13] },
+    { herramienta = "chuleta", texto = "Con `impl Oficio for Fundidora` y su `letrero` dentro, `colgar(&Fundidora)` compila. Con `impl Fundidora`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 19 }]
+
+[senalar]
+pregunta = "Toca la línea en la que el Escribano pone la marca."
+lineas = [19]
+
+[porque]
+razones = [
+    { texto = "Tiene el método, pero nadie le ha hecho el examen de `Oficio`", correcta = true },
+    { texto = "En el `trait`, a `letrero` le falta el cuerpo: no hay nada que llamar", malentendido = "la-firma-del-trait-esta-a-medias" },
+    { texto = "`Farolero` no guarda ningún dato, y no hay nada que prestar", malentendido = "sin-datos-no-hay-metodos" },
+]

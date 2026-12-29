@@ -1,0 +1,66 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-el-cajon-de-restos a 480 de ancho, 508 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
+   j1             selector enum TipoCaja: Hucha · Banco      (18, 36) 444×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+── Paso 2 · línea 13
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
+   j1             selector enum TipoCaja: Hucha · Banco      (18, 36) 444×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b2             bandeja de main                            (8, 340) 213×56 halo
+── Paso 3 · línea 14
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
+   j1             selector enum TipoCaja: ▸Hucha · Banco     (18, 36) 444×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b4             bandeja de botin                           (8, 340) 213×88 halo
+   c6             casillero t Vivo [posición 1 de 2]         (18, 366) 193×48 halo
+   b2             bandeja de main                            (8, 436) 213×56
+── Paso 4 · línea 7
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×296
+   j1             selector enum TipoCaja: ▸Hucha · Banco     (18, 36) 444×86
+   boca           boca «match t» None                        (18, 130) 444×46
+   j7             rampa Quieta «_»                           (18, 180) 444×54 halo
+   j8             rampa Apagada «TipoCaja::Banco» aquí no llega ninguna ficha (18, 238) 444×54 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b4             bandeja de botin                           (8, 340) 213×88
+   c6             casillero t Vivo [posición 1 de 2]         (18, 366) 193×48
+   b2             bandeja de main                            (8, 436) 213×56
+── Paso 5 · línea 8
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×296
+   j1             selector enum TipoCaja: ▸Hucha · Banco     (18, 36) 444×86
+   boca           boca «match t» Some("TipoCaja::Hucha")     (18, 130) 444×46
+   j7             rampa Activa «_» por aquí                  (18, 180) 444×54
+   j8             rampa Apagada «TipoCaja::Banco» aquí no llega ninguna ficha (18, 238) 444×54
+   j9             ficha TipoCaja::Hucha                      (427, 199) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b2             bandeja de main                            (8, 340) 213×56
+── Paso 6 · línea 15
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×296
+   j1             selector enum TipoCaja: Hucha · ▸Banco     (18, 36) 444×86
+   boca           boca «match t» None                        (18, 130) 444×46
+   j7             rampa Quieta «_»                           (18, 180) 444×54
+   j8             rampa Apagada «TipoCaja::Banco» aquí no llega ninguna ficha (18, 238) 444×54
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b10            bandeja de botin                           (8, 340) 213×88 halo
+   c12            casillero t Vivo [posición 2 de 2]         (18, 366) 193×48 halo
+   b2             bandeja de main                            (8, 436) 213×56
+── Paso 7 · línea 8
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×296
+   j1             selector enum TipoCaja: Hucha · ▸Banco     (18, 36) 444×86
+   boca           boca «match t» Some("TipoCaja::Banco")     (18, 130) 444×46
+   j7             rampa Activa «_» por aquí                  (18, 180) 444×54
+   j8             rampa Apagada «TipoCaja::Banco» aquí no llega ninguna ficha (18, 238) 444×54
+   j13            ficha TipoCaja::Banco                      (427, 199) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
+   b2             bandeja de main                            (8, 340) 213×56

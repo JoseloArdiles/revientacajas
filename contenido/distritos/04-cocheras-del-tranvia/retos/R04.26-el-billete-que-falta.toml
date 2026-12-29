@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.26"
+tipo = "encontrar_bug"
+titulo = "El billete que falta"
+nivel = "N2"
+conceptos = ["C04.5", "C04.2"]
+estado = "publicado"
+enunciado = "La taquilla tiene que vender los billetes 1, 2 y 3 y después cerrar, pero cierra sin vender el 3. Toca la línea culpable y arréglala:"
+enunciado_facil = "La taquilla tiene que vender los billetes 1, 2 y 3. Después tiene que cerrar. Pero cierra sin vender el 3. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let mut billete = 1;
+    while billete < 3 {
+        println!("Billete {billete}");
+        billete += 1;
+    }
+    println!("Cerrado");
+}
+'''
+libro = "3.5"
+explicacion = """
+El `while` mira la [[condicion|condición]] antes de cada [[vuelta]]. Después de vender el 2, `billete` vale 3, y `3 < 3` da
+`false`: son iguales. Con `<=`, el 3 también entra. La suma de la línea 5 está bien, y hace falta: sin ella, la taquilla
+vendería el billete 1 toda la noche.
+"""
+explicacion_facil = """
+El `while` mira la [[condicion|condición]] antes de cada [[vuelta]].
+Después de vender el 2, `billete` vale 3.
+`3 < 3` da `false`, porque son iguales.
+El bucle acaba.
+Con `<=`, el 3 también entra.
+
+La suma de la línea 5 está bien y hace falta.
+Sin ella, la taquilla vende el billete 1 sin parar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Se dan dos vueltas y hacen falta tres. ¿Qué línea decide si se da otra?" },
+    { herramienta = "rayos_x", texto = "Apunta cuánto vale `billete` cada vez que se hace la pregunta. ¿Qué contesta la última vez?", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 8;` y `n += 1` dentro, `while n < 10` da vueltas con el 8 y el 9; `while n <= 10`, también con el 10." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Billete 1
+Billete 2
+Cerrado
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Billete 1
+Billete 2
+Billete 3
+Cerrado
+'''
+lineas_culpables = [3]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 3, texto = "    while billete <= 3 {" },
+    { linea = 3, texto = "    while billete < 4 {", nota = "Funciona: 3 es menor que 4. Con `<= 3` se lee en la propia línea cuál es el último billete." },
+    { linea = 3, texto = "    while billete != 4 {", nota = "Funciona porque se suma de uno en uno. Si un día se sumara de dos en dos, se saltaría el 4 y seguiría vendiendo. Con `<= 3`, no." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "    while billete > 3 {"
+malentendido = "la-condicion-dice-cuando-parar"
+feedback = "Parece que diga «para cuando pase de 3». Pero `while` es «mientras»: con el 1, la condición da `false` a la primera, y no se vende nada."
+resultado = "compila"
+salida = '''
+Cerrado
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "    while billete == 3 {"
+malentendido = "la-condicion-dice-cuando-parar"
+feedback = "El 3 es el último, sí. Pero la condición dice cuándo se sigue, no hasta dónde: empieza en 1, que no es 3, y no se vende nada."
+resultado = "compila"
+salida = '''
+Cerrado
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 5
+malentendido = "el-valor-de-antes-de-sumar"
+feedback = "La suma está bien: es la que hace que el bucle avance. Mira qué se pregunta cuando `billete` llega a 3."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Se empieza por el billete 1, y así tiene que ser. Con un 0 saldrían tres billetes, pero serían el 0, el 1 y el 2."

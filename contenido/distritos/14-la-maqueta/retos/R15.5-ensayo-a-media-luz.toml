@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.5"
+tipo = "compila"
+titulo = "Ensayo a media luz"
+nivel = "N2"
+conceptos = ["C15.6"]
+estado = "publicado"
+enunciado = "La prueba de `bonus` se guarda en `mod tests`, entre los focos y las cuerdas. ¿Compila este programa con `cargo test`?"
+enunciado_facil = "La prueba de `bonus` se guarda dentro de `mod tests`. ¿Compila este programa con `cargo test`?"
+codigo = '''
+fn bonus(intentos_sobrantes: u32) -> u32 {
+    intentos_sobrantes * 10
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn bonus_con_tres_intentos() {
+        assert_eq!(bonus(3), 30);
+    }
+}
+'''
+libro = "11.3"
+explicacion = """
+Un `mod` es una habitación aparte, aunque esté en el mismo `.rs`: dentro solo se conocen los nombres que se crean o se traen. `bonus` se quedó fuera, artículo
+E0425. En [[mod-tests|los bastidores]], lo primero es bajar los planos: `use super::*;`. `super` es lo de fuera, y `*`, todo lo que tenga. El `use crate::bonus;`
+que propone el Escribano trae solo esa función, y también vale.
+"""
+explicacion_facil = """
+Un `mod` es una habitación aparte, aunque esté en el mismo `.rs`.
+Dentro solo se conocen los nombres que se crean o se traen.
+`bonus` se ha quedado fuera. Es el artículo E0425.
+
+En [[mod-tests|los bastidores]] (el módulo de pruebas), lo primero es `use super::*;`.
+`super` es lo de fuera, y `*`, todo lo que tenga.
+
+El Escribano (el compilador) propone `use crate::bonus;`.
+Trae solo esa función, y también vale.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`mod tests` es una habitación con sus propias paredes. ¿Qué se conoce ahí dentro?" },
+    { herramienta = "rayos_x", texto = "Lee solo lo que hay entre las llaves de `tests`, como si no vieras lo de arriba.", lineas = [6, 9] },
+    { herramienta = "chuleta", texto = "Con `fn doble` fuera y `use super::doble;` al empezar `mod tests`, una prueba ya puede llamar a `doble(4)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+pruebas = "lista"
+errores = [{ codigo = "E0425", linea = 9 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Dentro de `tests`, nadie sabe quién es `bonus`"
+correcto = true
+
+[[compila.motivos]]
+texto = "`bonus` no lleva `pub`, y la prueba no puede usarla"
+malentendido = "probar-pide-pub"
+feedback = "Las pruebas de dentro entran por todas partes, también donde no hay `pub`. Lo que falta es otra cosa."
+
+[[compila.motivos]]
+texto = "No hay `main`, y sin `main` no hay programa"
+malentendido = "las-pruebas-piden-main"
+feedback = "Para `cargo run`, sí hace falta. `cargo test` llama por su cuenta a cada función con `#[test]`."
+
+[[compila.salidas]]
+salida = '''
+test tests::bonus_con_tres_intentos ... ok
+'''
+malentendido = "los-bastidores-ven-la-sala"
+feedback = "La cuenta sale, y `bonus` está ahí mismo, unas líneas más arriba. Pero en otra habitación: hay que traerla."
+
+[[compila.salidas]]
+salida = '''
+test tests::bonus_con_tres_intentos ... FAILED
+'''
+malentendido = "no-compilar-es-salir-roja"
+feedback = "Has visto que a la prueba le falta algo. Pero sin compilar no se pasa ninguna: no hay ni verde ni roja."

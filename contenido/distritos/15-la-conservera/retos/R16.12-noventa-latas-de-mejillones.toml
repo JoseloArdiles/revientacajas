@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.12"
+tipo = "hueco"
+titulo = "Noventa latas de mejillones"
+nivel = "N1"
+conceptos = ["C16.1"]
+estado = "publicado"
+enunciado = "Hay 90 latas, y `quedan` es una *closure* que dice cuántas sobran después de un pedido. ¿Qué va en el hueco?"
+enunciado_facil = "Hay 90 latas. `quedan` es una closure, que es una función sin nombre. Dice cuántas latas sobran después de un pedido. ¿Qué va en el hueco?"
+codigo = '''
+fn main() {
+    let quedan = @@entrada@@ 90 - pedidas;
+    println!("Primer camión: {}", quedan(24));
+    println!("Segundo camión: {}", quedan(60));
+}
+'''
+libro = "13.1"
+explicacion = """
+Una [[closure|*closure*]] pone sus parámetros entre barras: `|pedidas|`. Es lo mismo que los paréntesis de una `fn`, en otro sitio. En cada llamada, `pedidas` vale lo
+que se le da: primero 24, y después 60. Con `||`, sin nada dentro, la navaja no recibe nada.
+"""
+explicacion_facil = """
+Una [[closure|closure]] pone sus parámetros entre barras: `|pedidas|`.
+En una `fn` irían entre paréntesis.
+
+En cada llamada, `pedidas` vale lo que le das: primero 24 y después 60.
+Con `||`, sin nada dentro, la closure no recibe nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "A la navaja se le da un número en cada llamada. ¿Dónde se le pone nombre?" },
+    { herramienta = "rayos_x", texto = "`pedidas` sale en la cuenta, pero no se ha creado en ningún sitio.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let doble = |n| n * 2;` recibe un número y le llama `n`. `doble(4)` vale 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Primer camión: 66
+Segundo camión: 30
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["(pedidas)", "|pedidas|", "||"]
+
+[[hueco.huecos]]
+id = "entrada"
+ancho = 9
+aceptadas = [{ texto = "|pedidas|" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "(pedidas)"
+malentendido = "una-closure-lleva-parentesis"
+feedback = "Así van en una `fn`. En una navaja, los parámetros van entre barras: por ellas la reconoce el Escribano."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "||"
+malentendido = "las-barras-son-un-adorno"
+feedback = "Entre las barras no hay nada, así que no recibe nada. Y nadie sabe qué es `pedidas`."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }, { codigo = "E0057", linea = 3 }, { codigo = "E0057", linea = 4 }]

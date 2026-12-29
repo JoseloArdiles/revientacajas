@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.5"
+tipo = "predecir_salida"
+titulo = "La ronda sin el piso 3"
+nivel = "N2"
+conceptos = ["C04.8", "C04.5"]
+estado = "publicado"
+enunciado = "El vigilante hace su ronda, pero hay un piso que no revisa. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut piso = 0;
+    while piso < 5 {
+        piso += 1;
+        if piso == 3 {
+            continue;
+        }
+        println!("Piso {piso} revisado");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+`continue` se salta **el resto de esta [[vuelta]]** y vuelve a mirar la condición. Solo falta el piso 3. Como la suma va antes
+del `continue`, el bucle avanza; si fuera la última línea, `piso` se quedaría en 3 y la ronda no acabaría nunca.
+"""
+explicacion_facil = """
+`continue` se salta **el resto de esta [[vuelta]]** y vuelve a mirar la condición.
+Por eso solo falta el piso 3.
+
+La suma va antes del `continue`.
+Por eso `piso` sigue subiendo.
+Con la suma en la última línea, `piso` se queda en 3 y el bucle no acaba nunca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre salir de un bucle y saltarse una vuelta?" },
+    { herramienta = "rayos_x", texto = "Fíjate en el orden: primero se suma, después se pregunta y al final se imprime.", lineas = [4, 5, 8] },
+    { herramienta = "chuleta", texto = "En `for n in 1..=3 { if n == 1 { continue; } println!(\"{n}\"); }` salen el 2 y el 3: solo se pierde una vuelta." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Piso 1 revisado
+Piso 2 revisado
+Piso 4 revisado
+Piso 5 revisado
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Piso 1 revisado
+Piso 2 revisado
+'''
+malentendido = "continue-sale-del-bucle"
+feedback = "Eso es lo que haría `break`. `continue` no sale del bucle: deja esa vuelta a medias y empieza la siguiente."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Piso 1 revisado
+Piso 2 revisado
+Piso 3 revisado
+Piso 4 revisado
+Piso 5 revisado
+'''
+malentendido = "continue-sigue-hacia-abajo"
+feedback = "El nombre engaña: parece que diga «sigue». Lo que hace es dejar la vuelta ahí, así que al `println!` de esa vuelta no se llega."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Piso 0 revisado
+Piso 1 revisado
+Piso 2 revisado
+Piso 4 revisado
+'''
+malentendido = "el-valor-de-antes-de-sumar"
+feedback = "El que falta es el piso 3, bien visto. Pero la suma va antes que el `println!`: cuando se imprime por primera vez, `piso` ya vale 1."

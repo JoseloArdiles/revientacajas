@@ -1,0 +1,131 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 11
+   Línea 11: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 12
+   Línea 12: `pedido` (String) es dueño de la taquilla 08: «mapa», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+── Paso 3 · línea 13
+   Línea 13: Empieza `preparar`: su bandeja se pone encima del mostrador. `pedido` recibe un pase de obra sobre `pedido`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+── Paso 4 · línea 7
+   Línea 7: Empieza `anadir`: su bandeja se pone encima del mostrador. `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `hoja`. Esto cuesta: hay que copiarlo todo. `cosa` (&str) mira un rótulo pintado, "lupa": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b13 de anadir
+     c15 mut hoja: String, vivo, llave l11 de t10
+     c16 cosa: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   taquilla t10 n.º 09: «mapa», 4 de Some(4), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+── Paso 5 · línea 2
+   Línea 2: Cambia la taquilla 09 a través de su dueño, `hoja`: ahora «mapa, », 6 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b13 de anadir
+     c15 mut hoja: String, vivo, llave l11 de t10
+     c16 cosa: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   taquilla t10 n.º 09: «mapa, », 6 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+── Paso 6 · línea 3
+   Línea 3: `cosa` mira su rótulo. Cambia la taquilla 09 a través de su dueño, `hoja`: ahora «mapa, lupa», 10 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b13 de anadir
+     c15 mut hoja: String, vivo, llave l11 de t10
+     c16 cosa: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+── Paso 7 · línea 4
+   Línea 4: La taquilla 09 se vacía. Termina `anadir`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+── Paso 8 · línea 8
+   Línea 8: Empieza `anadir`: su bandeja se pone encima del mostrador. `hoja` recibe un pase de obra sobre `*pedido`. Su cinta de tiempo empieza aquí. `cosa` (&str) mira un rótulo pintado, "lacre": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b19 de anadir
+     c21 hoja: &mut String, vivo, pase p17
+     c22 cosa: &str, vivo, "lacre"
+   taquilla t3 n.º 08: «mapa», 4 de Some(4), ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13
+   pase p17 Obra sobre Casillero { casillero: "c5" }, titular Some("c21"), cinta 8-8
+── Paso 9 · línea 2
+   Línea 2: Cambia la taquilla 08 a través del pase de obra de `hoja`: ahora «mapa, », 6 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b19 de anadir
+     c21 hoja: &mut String, vivo, pase p17
+     c22 cosa: &str, vivo, "lacre"
+   taquilla t3 n.º 08: «mapa, », 6 de None, ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13, caducado
+   pase p17 Obra sobre Casillero { casillero: "c5" }, titular Some("c21"), cinta 8-8
+── Paso 10 · línea 3
+   Línea 3: `cosa` mira su rótulo. Cambia la taquilla 08 a través del pase de obra de `hoja`: ahora «mapa, lacre», 11 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   bandeja b19 de anadir
+     c21 hoja: &mut String, vivo, pase p17
+     c22 cosa: &str, vivo, "lacre"
+   taquilla t3 n.º 08: «mapa, lacre», 11 de None, ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13, caducado
+   pase p17 Obra sobre Casillero { casillero: "c5" }, titular Some("c21"), cinta 8-8
+── Paso 11 · línea 4
+   Línea 4: Termina `anadir`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   bandeja b7 de preparar
+     c9 pedido: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «mapa, lacre», 11 de None, ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 13-13, caducado
+── Paso 12 · línea 9
+   Línea 9: Termina `preparar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapa, lacre», 11 de None, ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+── Paso 13 · línea 14
+   Línea 14: `pedido` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut pedido: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapa, lacre», 11 de None, ocupada
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+── Paso 14 · línea 15
+   Línea 15: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «mapa, lacre», 11 de None, vaciada en la línea 15
+   taquilla t10 n.º 09: «mapa, lupa», 10 de None, vaciada en la línea 4
+cinta p6 (Some("pedido"), Obra): líneas 13 a 13
+cinta p17 (Some("hoja"), Obra): líneas 8 a 8

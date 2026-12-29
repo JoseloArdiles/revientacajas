@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.29"
+tipo = "predecir_salida"
+titulo = "Tres vueltas de rueda"
+nivel = "N3"
+conceptos = ["C16.7", "C16.6"]
+estado = "publicado"
+enunciado = "Fermín busca el número que abre el candado de la nave. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let vueltas = [3, 8, 5];
+    let buena = vueltas
+        .iter()
+        .map(|v| {
+            println!("Giro {v}");
+            v * 10
+        })
+        .find(|n| *n > 45);
+    println!("{buena:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+`find` pide de una en una. El 3 pasa por `map`, se escribe `Giro 3`, llega como 30 y no vale. El 8 llega como 80, y ya está: `find` lo entrega en un `Some` y no pide más.
+El 5 se queda sin entrar en la cinta transportadora, aunque también cumpliría: ni siquiera se escribe su línea.
+"""
+explicacion_facil = """
+`find` pide los números de uno en uno:
+
+- El 3 pasa por `map`, y sale `Giro 3`. Llega como 30, y no vale.
+- El 8 pasa por `map`, y sale `Giro 8`. Llega como 80, y vale.
+
+`find` da `Some(80)` y no pide más.
+El 5 no llega a entrar en la cinta. Por eso no sale su línea, aunque también cumpliría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`find` deja de pedir en cuanto encuentra una. ¿Qué les pasa a las que quedan?" },
+    { herramienta = "rayos_x", texto = "Sigue al 3 por las dos navajas. Después, al 8. ¿Hace falta el 5?", lineas = [6, 7, 9] },
+    { herramienta = "chuleta", texto = "Con 1, 6 y 7, `.map(|n| n * 2).find(|n| *n > 10)` da `Some(12)`, y el 7 no se mira." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Giro 3
+Giro 8
+Some(80)
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Giro 3
+Giro 8
+Giro 5
+Some(80)
+'''
+malentendido = "la-cinta-va-por-tandas"
+feedback = "`Some(80)` está bien. Pero `map` no pasa primero por todas: el 5 solo giraría si `find` lo pidiera."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Giro 3
+Giro 8
+Some(8)
+'''
+malentendido = "map-no-cambia-lo-que-llega"
+feedback = "Has visto dónde para, que era lo difícil. Lo que llega a `find` ya ha pasado por `map`: es 80, y no 8."

@@ -1,0 +1,91 @@
+# Guion G14-siete-minutos: un pase que cambia de dueño, y cada pase tiene su cinta (C14.1). Es el programa de R14.34. Compila.
+id = "G14-siete-minutos"
+titulo = "Tres pases en un casillero"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let torre = String::from("04:00");
+    let mut reloj = &torre;
+    println!("Arriba, las {reloj}");
+    {
+        let plaza = String::from("04:07");
+        reloj = &plaza;
+        println!("Abajo, las {reloj}");
+    }
+    reloj = &torre;
+    println!("Arriba otra vez, las {reloj}");
+}
+'''
+resultado = { tipo = "compila", salida = "Arriba, las 04:00\nAbajo, las 04:07\nArriba otra vez, las 04:00\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "torre", tipo = "String", valor = { texto = "04:00" } }]
+narracion = "`torre` llega hasta la última `}`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "reloj", tipo = "&String", mutable = true, valor = { pase = { de = "torre", tipo = "visita" } } },
+]
+narracion = "`reloj` guarda un pase a `torre`. Lleva `mut`: más tarde podrá guardar otro."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "reloj" },
+    { op = "imprimir", texto = "Arriba, las 04:00" },
+]
+narracion = "Se lee, y ese pase ya no hace falta."
+
+[[paso]]
+linea = 5
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "plaza", tipo = "String", valor = { texto = "04:07" } }]
+narracion = "`plaza` es del bloque: su cinta acaba en la línea 9."
+
+[[paso]]
+linea = 7
+ops = [{ op = "asignar", variable = "reloj", valor = { pase = { de = "plaza", tipo = "visita" } } }]
+narracion = "El casillero es el mismo, pero el pase es otro, y empieza otra cinta. Desde aquí, `torre` no tiene quien la mire."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "reloj" },
+    { op = "imprimir", texto = "Abajo, las 04:07" },
+]
+narracion = "Último uso de este pase. Cabe en la cinta de `plaza`."
+hipotesis = "¿Quién necesita a `plaza` después de esta línea?"
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `plaza`. En `reloj` queda un pase que no llevaría a nada, y se permite solo porque nadie lo usa."
+
+[[paso]]
+linea = 10
+ops = [{ op = "asignar", variable = "reloj", valor = { pase = { de = "torre", tipo = "visita" } } }]
+narracion = "Otro pase nuevo, otra vez a `torre`. Sin esta línea, en la 11 se leería el de `plaza`: sería el artículo E0597."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "reloj" },
+    { op = "imprimir", texto = "Arriba otra vez, las 04:00" },
+]
+narracion = "Se lee el tercer pase, con su dueña en su sitio."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van `reloj` y `torre`."

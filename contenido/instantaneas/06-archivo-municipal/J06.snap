@@ -1,0 +1,10 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de J06. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/caja-distrito/J06-el-pase-de-obra.toml
+---
+{
+  "reto": "J06",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": []
+}

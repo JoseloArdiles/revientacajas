@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.16-los-atriles-de-la-orquesta.toml
+---
+{
+  "reto": "R09.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Musico::Trompeta` not covered",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `Musico::Trompeta` not covered\n  --> src/main.rs:9:11\n   |\n 9 |     match musico {\n   |           ^^^^^^ pattern `Musico::Trompeta` not covered\n   |\nnote: `Musico` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Musico {\n   |      ^^^^^^\n...\n 4 |     Trompeta,\n   |     -------- not covered\n   = note: the matched value is of type `Musico`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n12 ~         Musico::Bajo => 2,\n13 ~         Musico::Trompeta => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Musico::Trompeta` not covered",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`Musico` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Musico`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

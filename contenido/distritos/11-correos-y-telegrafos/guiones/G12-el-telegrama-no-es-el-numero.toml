@@ -1,0 +1,32 @@
+# Guion G12-el-telegrama-no-es-el-numero: un `Result` no es lo que lleva dentro (C12.2). Es el programa de R12.4. E0308.
+id = "G12-el-telegrama-no-es-el-numero"
+titulo = "El telegrama no es el número"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let intentos: u32 = "7".parse::<u32>();
+    println!("{intentos}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 2 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "sin `intentos` no hay nada que escribir" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "intentos", tipo = "u32" }]
+narracion = "En `intentos` cabe un `u32`: un número, y nada más."
+hipotesis = "Si en vez de «7» pusiera «siete», ¿qué número se guardaría?"
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "rechazar", codigo = "E0308", variable = "intentos", mensaje = "se esperaba un `u32` y ha llegado un `Result<u32, ParseIntError>`: el telegrama está sin abrir." },
+]
+narracion = "`parse` contesta siempre con un telegrama, aunque esta vez el texto sea un 7. El Escribano mira el tipo, no el texto. Artículo E0308."

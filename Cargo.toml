@@ -18,6 +18,8 @@ members = ["crates/*", "xtask", "escritorio", "servicios/datos"]
 default-members = ["."]
 
 [workspace.package]
+# La versión del juego gráfico: un solo número para todo. Se cambia con `cargo xtask version X.Y.Z`.
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
@@ -34,6 +36,17 @@ lto = true
 codegen-units = 1
 opt-level = "z"
 panic = "abort"
+
+# La app de escritorio que se publica (`tauri build -- --profile escritorio`). El programa tiene un tope de
+# 25 MB (plan 6.11.3): con el perfil `release` ocupa 32 y con este, 21. Tarda más en compilar, pero el taller
+# va igual de rápido [medido, 23-12-2026]. Queda en `target/escritorio/`: en `target/release/` está el juego
+# de terminal, que en Windows se llama igual.
+[profile.escritorio]
+inherits = "release"
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
 
 # En desarrollo, las dependencias van optimizadas para que Tauri vaya fluido.
 [profile.dev.package."*"]

@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "CondicionFuente": {
+      "additionalProperties": false,
+      "description": "Una medida de la partida y hasta dónde tiene que llegar.",
+      "properties": {
+        "al_menos": {
+          "default": null,
+          "description": "Vale con llegar a este número.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "como_mucho": {
+          "default": null,
+          "description": "No puede pasar de este número. Con 0, que no falte ninguna.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "con": {
+          "default": null,
+          "description": "De qué, en las medidas que lo necesitan: la parada `\"5\"`, el capítulo `\"C06\"`...",
+          "type": "string"
+        },
+        "de": {
+          "description": "Qué se mide: `ruedas_alineadas`, `pestillos`, `exploraciones`...",
+          "type": "string"
+        }
+      },
+      "required": [
+        "de"
+      ],
+      "type": "object"
+    },
+    "LogroFuente": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiente": {
+          "default": null,
+          "description": "La frase de Herrumbre que se lee al conseguirla, hasta 80 caracteres.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "categoria": {
+          "description": "`distritos`, `habitos`, `maestria`, `perseverancia`, `exploracion`, `curiosidad`, `secretos` o\n`coleccionismo`.",
+          "type": "string"
+        },
+        "condiciones": {
+          "description": "Lo que hay que cumplir, todo a la vez.",
+          "items": {
+            "$ref": "#/definitions/CondicionFuente"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "del_contrarreloj": {
+          "default": false,
+          "description": "Solo existe con el contrarreloj encendido en los ajustes.",
+          "type": "boolean"
+        },
+        "descripcion": {
+          "description": "Qué hay que hacer, en Markdown en línea, hasta 160 caracteres.",
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "En minúsculas y con guiones bajos: `primer_clac`.",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "metal": {
+          "description": "`hierro`, `laton`, `plata` o `pan_de_oro`.",
+          "type": "string"
+        },
+        "nombre": {
+          "description": "Hasta 40 caracteres.",
+          "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+        },
+        "oculto": {
+          "default": false,
+          "description": "Es un secreto: hasta conseguirla no se ve ni su nombre.",
+          "type": "boolean"
+        },
+        "recompensas": {
+          "default": [],
+          "description": "Los cosméticos que da, por su `id` en `cosmeticos.toml`.",
+          "items": {
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "solo_escritorio": {
+          "default": false,
+          "description": "Pide la app de escritorio: en la web no cuenta en el total.",
+          "type": "boolean"
+        },
+        "titulo": {
+          "default": null,
+          "description": "El título que da, para llevarlo bajo el alias. Hasta 40 caracteres.",
+          "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "descripcion",
+        "categoria",
+        "metal",
+        "condiciones"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Las insignias del estuche, en `contenido/logros.toml`. Plan maestro 3.10.",
+  "properties": {
+    "logro": {
+      "items": {
+        "$ref": "#/definitions/LogroFuente"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Insignias de Revientacajas",
+  "type": "object"
+}

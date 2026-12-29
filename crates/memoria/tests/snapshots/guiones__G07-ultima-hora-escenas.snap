@@ -1,0 +1,63 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `noticia` (String) es dueño de la taquilla 08: «Fuga en el muelle», 17 de 17 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Fuga en el muelle», 17 de Some(17), ocupada
+── Paso 3 · línea 3
+   Línea 3: `antes` recibe un pase de visita sobre un trozo de `noticia`, «Fuga». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+   taquilla t3 n.º 08: «Fuga en el muelle», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: `antes` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+   taquilla t3 n.º 08: «Fuga en el muelle», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4
+── Paso 5 · línea 5
+   Línea 5: Cambia la taquilla 08 a través de su dueño, `noticia`: ahora «», 0 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+   taquilla t3 n.º 08: «», 0 de None, ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4, caducado
+── Paso 6 · línea 6
+   Línea 6: Cambia la taquilla 08 a través de su dueño, `noticia`: ahora «Falsa alarma», 12 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+   taquilla t3 n.º 08: «Falsa alarma», 12 de None, ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4, caducado
+── Paso 7 · línea 7
+   Línea 7: `ahora` recibe un pase de visita sobre un trozo de `noticia`, «Falsa». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+     c9 ahora: &str, vivo, pase p8
+   taquilla t3 n.º 08: «Falsa alarma», 12 de None, ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4, caducado
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 5 }, titular Some("c9"), cinta 7-8
+── Paso 8 · línea 8
+   Línea 8: `ahora` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut noticia: String, vivo, llave l4 de t3
+     c7 antes: &str, vivo, pase p6
+     c9 ahora: &str, vivo, pase p8
+   taquilla t3 n.º 08: «Falsa alarma», 12 de None, ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-4, caducado
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 5 }, titular Some("c9"), cinta 7-8
+── Paso 9 · línea 9
+   Línea 9: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «Falsa alarma», 12 de None, vaciada en la línea 9
+cinta p6 (Some("antes"), Visita): líneas 3 a 4
+cinta p8 (Some("ahora"), Visita): líneas 7 a 8

@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.32"
+tipo = "senalar"
+titulo = "Las contraseñas del faro"
+nivel = "N3"
+conceptos = ["C05.8", "C01.6", "C05.4"]
+estado = "publicado"
+enunciado = "El faro cambia de contraseña a mitad de la noche. El programa usa dos veces el mismo nombre, y encarga una taquilla para cada una. ¿Cuándo se vacían?"
+enunciado_facil = "El faro cambia de contraseña a mitad de la noche. El programa usa 2 veces el mismo nombre, y encarga una taquilla para cada contraseña. ¿Cuándo se vacían?"
+codigo = '''
+fn main() {
+    let clave = String::from("marea");
+    println!("Primer turno: {clave}");
+    let clave = String::from("ancla");
+    {
+        let nota = clave;
+        println!("Segundo turno: {nota}");
+    }
+    println!("Amanece");
+}
+'''
+libro = "4.1"
+explicacion = """
+Repetir un nombre con `let` no vacía nada. El primer `clave` queda [[sombrear|tapado]] y ya no se le puede llamar, pero conserva la
+llave de «marea» hasta la `}` de `main`, en la línea 10. El segundo entrega la suya a `nota`, que vive en el bloque de dentro: por eso
+«ancla» se vacía antes, en la 8. La última contraseña en llegar es la primera en irse.
+"""
+explicacion_facil = """
+Repetir un nombre con `let` no vacía la taquilla.
+La primera `clave` queda [[sombrear|tapada]], pero conserva la llave de «marea».
+Su taquilla se vacía en la `}` de `main`, en la línea 10.
+
+La segunda `clave` entrega su llave a `nota`, que vive en el bloque de dentro.
+Por eso la taquilla de «ancla» se vacía antes, en la línea 8.
+"""
+guion = "G05-las-contrasenas-del-faro"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos variables con el mismo nombre. Cuando nace la segunda, ¿quién se queda con la llave de la primera?" },
+    { herramienta = "rayos_x", texto = "Busca el último dueño de cada texto y la `}` de su bloque. La línea 6 cambia el dueño de uno de los dos.", lineas = [2, 4, 6], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con `let n = 1;` y `let n = 2;` hay dos casilleros: el de delante tapa al otro, y los dos duran hasta la `}` de su bloque." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Primer turno: marea
+Segundo turno: ancla
+Amanece
+'''
+
+[senalar]
+pregunta = "Toca las dos líneas en las que se vacía una taquilla: la de «marea» y la de «ancla»."
+lineas = [8, 10]
+
+[porque]
+razones = [
+    { texto = "Al repetir el nombre se vacía la taquilla de antes", malentendido = "tapar-vacia-la-antigua" },
+    { texto = "Quien tiene la llave la conserva hasta su `}`, aunque esté tapado", correcta = true },
+    { texto = "Las dos se encargaron en `main`, y se vacían a la vez", malentendido = "el-dueno-es-quien-lo-creo" },
+]

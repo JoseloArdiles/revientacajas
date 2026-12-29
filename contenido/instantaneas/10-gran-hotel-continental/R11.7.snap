@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.7-la-lista-de-precios.toml
+---
+{
+  "reto": "R11.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 18,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:18\n  |\n7 |     let p: u32 = precios.get(\"silenciador\");\n  |            ---   ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Option<&{integer}>`\n  |            |\n  |            expected due to this\n  |\n  = note: expected type `u32`\n             found enum `Option<&{integer}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Option<&{integer}>`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n   found enum `Option<&{integer}>`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

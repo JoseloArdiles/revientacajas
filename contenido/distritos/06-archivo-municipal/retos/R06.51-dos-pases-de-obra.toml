@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+# El programa del plan maestro (6.6), aquí como «Señalar la línea»: R06.2 ya pregunta lo mismo como «¿Compila?».
+id = "R06.51"
+tipo = "senalar"
+titulo = "Dos pases para las torres"
+nivel = "N2"
+conceptos = ["C06.3", "C06.2"]
+estado = "publicado"
+enunciado = "Este programa no compila. El Escribano marca una sola línea:"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let pase_a = &mut plano;
+    let pase_b = &mut plano;
+    pase_a.push_str(", torre norte");
+    pase_b.push_str(", torre sur");
+    println!("{plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+El primer pase de obra está bien: en la línea 3 nadie más usa el plano. El segundo se pide en la 4, y `pase_a` todavía tiene que
+escribir en la 5. Serían dos obras a la vez: artículo E0499. La ficha marca la línea donde se pide el pase que sobra, y al lado
+señala las otras dos: dónde empezó el primero y dónde se vuelve a usar.
+"""
+explicacion_facil = """
+El primer pase de obra, `&mut`, está bien. En la línea 3, nadie más usa el plano.
+El segundo se pide en la línea 4, pero `pase_a` todavía escribe en la línea 5.
+Son 2 obras a la vez, y solo cabe una. Es el artículo E0499.
+
+La ficha marca 3 líneas:
+
+- La 4, donde se pide el pase que sobra.
+- La 3, donde empezó el primero.
+- La 5, donde se vuelve a usar.
+"""
+guion = "G06-dos-pases-de-obra"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Mientras alguien tiene un pase de obra, ¿quién más puede pedir otro?" },
+    { herramienta = "rayos_x", texto = "Busca dónde se pide cada pase y dónde se usa el primero por última vez.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let mut caja = vec![1, 2];
+    let primero = &mut caja;
+    // El primero acaba aquí.
+    primero.push(3);
+    let segundo = &mut caja;
+    segundo.push(4);
+    println!("{caja:?}");
+}
+''', salida = '''
+[1, 2, 3, 4]
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0499", linea = 4 }]
+
+[senalar]
+pregunta = "Toca la línea en la que se pide un pase que no se puede dar."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Los pases duran hasta la `}`, así que en `main` solo cabe uno", malentendido = "el-pase-dura-hasta-el-final" },
+    { texto = "A `pase_b` le falta `mut` para poder escribir", malentendido = "mut-en-la-variable-del-pase" },
+    { texto = "`pase_a` se usa todavía más abajo, y dos obras a la vez no caben", correcta = true },
+]

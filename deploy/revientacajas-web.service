@@ -16,7 +16,7 @@ ExecStart=/usr/bin/ttyd \
     --client-option titleFixed=Revientacajas \
     --client-option fontSize=17 \
     --client-option disableLeaveAlert=true \
-    /usr/local/bin/revientacajas
+    /bin/sh /opt/revientacajas/deploy/aviso-terminal.sh
 Restart=always
 RestartSec=2
 

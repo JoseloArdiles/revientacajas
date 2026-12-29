@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.29-una-clave-que-suma-nueve.toml
+---
+{
+  "reto": "R15.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_la_clave_44 ... ok\ntest con_la_clave_45 ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

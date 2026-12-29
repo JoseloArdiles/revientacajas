@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.47"
+tipo = "ordenar"
+titulo = "Tres talleres en piezas"
+nivel = "N2"
+conceptos = ["C03.3", "C03.5", "C03.2"]
+estado = "publicado"
+enunciado = "El plan se ha desmontado. `main` y parte de los talleres ya están en su sitio: coloca las demás líneas. Sobran dos:"
+enunciado_facil = "El plan se ha desmontado. `main` y parte de los talleres (las funciones) ya están en su sitio. Coloca las demás líneas. Sobran 2:"
+codigo = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin % ladrones
+}
+
+fn bonus(intentos: u32) -> u32 {
+    intentos * 10
+}
+
+fn main() {
+    let caja = 1000;
+    let parte = parte_de_cada_uno(caja, 3);
+    let sobra = lo_que_sobra(caja, 3);
+    println!("Parte: {parte}, sobra: {sobra}");
+    println!("Con bonus: {}", parte + bonus(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+Cada función lleva su [[firma]], su cuenta y su `}`. `/` reparte y `%` dice lo que sobra. Las dos líneas que no valen se
+parecen mucho a las buenas: a una, el `;` le tira el resultado; la otra no dice de qué tipo es lo que entra.
+"""
+explicacion_facil = """
+Cada función lleva su [[firma]], su cuenta y su `}`.
+`/` reparte el botín y `%` dice lo que sobra.
+
+Las 2 líneas que no valen se parecen mucho a las buenas:
+
+- `botin % ladrones;` lleva `;`, y el resultado se tira.
+- `fn bonus(intentos) -> u32 {` no dice el tipo de `intentos`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El nombre de cada función dice qué cuenta hace. ¿Cuál reparte? ¿Cuál se queda con lo que sobra?" },
+    { herramienta = "rayos_x", texto = "Las dos que sobran tienen una pareja casi igual. En una, fíjate en cómo acaba la línea; en la otra, en lo que hay entre los paréntesis." },
+    { herramienta = "chuleta", texto = "Una función que dobla un número son tres líneas: `fn doble(n: u32) -> u32 {`, después `n * 2` y, para cerrar, `}`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parte: 333, sobra: 1
+Con bonus: 373
+'''
+
+# Las dos primeras firmas van puestas: si se movieran, valdrían más órdenes, porque las funciones se pueden escribir
+# en cualquiera, y el juego los daría por malos.
+[ordenar]
+fijas = [1, 3, 5, 7, 13, 14, 15, 16, 17, 18, 19]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "botin % ladrones;"
+sustituye = 6
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es la buena, pero el `;` tira el resultado: la firma promete un `u32` y al mostrador llega la caja vacía, `()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[ordenar.trampas]]
+texto = "fn bonus(intentos) -> u32 {"
+sustituye = 9
+malentendido = "los-parametros-no-necesitan-tipo"
+feedback = "El nombre está, pero falta su tipo. En una firma no se deduce nada: quien la lee tiene que saber qué entra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 9 }]

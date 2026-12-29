@@ -1,0 +1,46 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn parte(botin: u32, ladrones: u32) -> u32`.
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 2 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 3 · línea 6
+   Línea 6: `botin` (u32) guarda 90 en la bandeja.
+   bandeja b2 de main
+     c4 botin: u32, vivo, valor 90
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 4 · línea 7
+   Línea 7: Empieza `parte`: su bandeja se pone encima del mostrador. `botin` recibe una fotocopia de `botin`: las dos valen. `ladrones` (u32) guarda 3 en la bandeja.
+   bandeja b2 de main
+     c4 botin: u32, vivo, valor 90
+   bandeja b5 de parte
+     c7 botin: u32, vivo, valor 90
+     c8 ladrones: u32, vivo, valor 3
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [90 (fotocopia), 3], sale None
+   viaje de c4 a c7
+── Paso 5 · línea 2
+   Línea 2: Se lee `botin`: vale 90. Se lee `ladrones`: vale 3. En el mostrador de salida de `parte` queda 30.
+   bandeja b2 de main
+     c4 botin: u32, vivo, valor 90
+   bandeja b5 de parte
+     c7 botin: u32, vivo, valor 90
+     c8 ladrones: u32, vivo, valor 3
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale Some("30")
+── Paso 6 · línea 3
+   Línea 3: Termina `parte`: su bandeja se retira del mostrador. `toca` (u32) guarda 30 en la bandeja.
+   bandeja b2 de main
+     c4 botin: u32, vivo, valor 90
+     c9 toca: u32, vivo, valor 30
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale Some("30")
+   viaje de o1-2 a c9
+── Paso 7 · línea 8
+   Línea 8: Se lee `toca`: vale 30. Se lee `botin`: vale 90.
+   bandeja b2 de main
+     c4 botin: u32, vivo, valor 90
+     c9 toca: u32, vivo, valor 30
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None

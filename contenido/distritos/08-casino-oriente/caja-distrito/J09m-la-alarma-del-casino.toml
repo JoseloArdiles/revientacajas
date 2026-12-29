@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J09: su `avanzar`, con un `main` que hace pasar cinco segundos. Primero van los porteros, porque los otros dos pasos ya
+# los enseñan; el arreglo va el último, porque dice lo que tiene que salir.
+id = "J09m"
+tipo = "montaje"
+titulo = "La alarma del casino"
+nivel = "J"
+conceptos = ["C09.9", "C09.10", "C09.3"]
+estado = "publicado"
+enunciado = "La alarma del casino tiene tres posiciones y cada segundo pasa por sus rampas. Pon los dos porteros que faltan, sigue la alarma vuelta a vuelta y arregla la copia del Palanca:"
+libro = "19.3"
+explicacion = """
+Tres posiciones, cinco rampas y ninguna duda: en cada segundo, la alarma está en una sola posición y baja por una sola rampa. Las que
+llevan portero van encima de las que recogen el resto. Y si mañana el casino le añade otra posición, el Escribano no abrirá la mesa hasta
+que tenga la suya.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿en qué posición está la alarma, y cuál es la primera rampa que la admite?" },
+    { herramienta = "rayos_x", texto = "Las bocas de las rampas están en las líneas 12, 16, 17, 20 y 23. En dos posiciones hay más de una.", lineas = [12, 16, 17, 20, 23] },
+    { herramienta = "chuleta", texto = "Un grifo: `Abierto { litros } if litros >= 9 => Cerrado` y, debajo, `Abierto { litros }` para los que llevan menos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sonando { segundos: 2 }
+Policia
+'''
+
+[montaje]
+de = "J09"
+programa = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                // Empieza la cuenta.
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+
+fn main() {
+    let mut alarma = Alarma::Apagada;
+    for ruido in [false, true, false, true] {
+        alarma = alarma.avanzar(ruido);
+    }
+    println!("{alarma:?}");
+    println!("{:?}", alarma.avanzar(false));
+}
+'''
+pasos = ["R09.47", "R09.48", "R09.49"]
+invitacion = "Cambia el orden de las rampas y di qué pasaría antes de ejecutarlo. Y en la versión de escritorio, escribe `avanzar`: el taller lo prueba con alarmas que no has visto."

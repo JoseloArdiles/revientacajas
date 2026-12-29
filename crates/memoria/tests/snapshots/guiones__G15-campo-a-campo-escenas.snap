@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 8
+   Línea 8: El ensayo `donde_dice_el_plano` está en marcha. El ensayo `donde_esta_en_el_banco` está en marcha.
+── Paso 2 · línea 14
+   Línea 14: El ensayo `donde_dice_el_plano` sale verde.
+── Paso 3 · línea 20
+   Línea 20: El ensayo `donde_esta_en_el_banco` sale rojo. left: Sitio { x: 3, y: 8 }, right: Sitio { x: 3, y: 6 }.
+── Paso 4 · línea 1
+   Línea 1: El ensayo `donde_esta_en_el_banco` sale rojo. left: Sitio { x: 3, y: 8 }, right: Sitio { x: 3, y: 6 }.

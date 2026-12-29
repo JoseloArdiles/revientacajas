@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.19"
+tipo = "arreglar"
+titulo = "Bonito, sal y tomate"
+nivel = "N2"
+conceptos = ["C16.4", "C05.5"]
+estado = "publicado"
+enunciado = "`cargar` se queda con cada caja que le dan. Así no compila. Cambia la zona marcada para que las tres acaben en la barca:"
+enunciado_facil = "`cargar` se queda con cada caja que le dan. Así no compila. Cambia la zona marcada para que las 3 acaben en la barca:"
+codigo = '''
+fn cargar(caja: String) {
+    println!("A la barca: {caja}");
+}
+
+fn main() {
+    let cajas = vec![
+        String::from("bonito"),
+        String::from("sal"),
+        String::from("tomate"),
+    ];
+    for caja in @@cinta:cajas.iter()@@ {
+        cargar(caja);
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+`cargar` pide un `String`, con su llave, y `iter()` solo da pases de visita, `&String`: artículo E0308. Con [[into-iter|`into_iter()`]], cada caja llega por la cinta
+transportadora con su llave, y se puede entregar. La ayuda de la ficha también compila, pero copia cada caja para nada.
+"""
+explicacion_facil = """
+`cargar` pide un `String` entero.
+`iter()` solo da pases, `&String`: artículo E0308.
+[[into-iter|`into_iter()`]] entrega cada caja. Así se la puedes dar a `cargar`.
+
+La ayuda de la ficha también compila, pero copia cada caja para nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué quiere `cargar`: mirar la caja o quedársela?" },
+    { herramienta = "rayos_x", texto = "Compara lo que pide la firma con lo que llega por la cinta.", lineas = [1, 11, 12] },
+    { herramienta = "chuleta", texto = "Para entregar los nombres de `lista` uno a uno: `for n in lista.into_iter() { apuntar(n); }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+A la barca: bonito
+A la barca: sal
+A la barca: tomate
+'''
+
+[[arreglar.arreglos]]
+zonas = { cinta = "cajas.into_iter()" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { cinta = "cajas" }
+nota = "También vale: sin nada delante, el `for` llama por dentro a `into_iter()`."
+
+[[arreglar.incorrectos]]
+zonas = { cinta = "&cajas" }
+malentendido = "iter-e-into-iter-son-lo-mismo"
+feedback = "Es otra manera de escribir `cajas.iter()`: siguen llegando pases, y `cargar` quiere la llave."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[[arreglar.incorrectos]]
+zonas = { cinta = "cajas.iter_mut()" }
+malentendido = "into-iter-deja-cambiar"
+feedback = "Un pase de obra deja cambiar la caja, pero no quedársela. Aquí hay que entregarla."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]

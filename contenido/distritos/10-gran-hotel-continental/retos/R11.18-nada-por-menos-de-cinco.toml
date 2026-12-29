@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.18"
+tipo = "arreglar"
+titulo = "Nada por menos de cinco"
+nivel = "N2"
+conceptos = ["C11.3", "C06.2"]
+estado = "publicado"
+enunciado = "En el carrito de los desayunos, lo que cueste menos de 5 pasa a costar 5. Así no compila. Cambia la zona marcada para que imprima `[5, 12, 5]`:"
+codigo = '''
+fn main() {
+    let mut precios = vec![3, 12];
+    precios.push(4);
+    for p in @@reparto:precios@@ {
+        if *p < 5 {
+            *p = 5;
+        }
+    }
+    println!("{precios:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+`precios`, a secas, entrega números sueltos, y el `*` no tiene ningún pase que seguir: artículo E0614. `&precios` da pases de visita, que dejan
+leer cada precio, pero no cambiarlo. Con `&mut precios`, cada vuelta recibe un pase de obra, y el 5 se queda en el estante.
+"""
+explicacion_facil = """
+El `*` sigue un pase hasta el valor. Un pase es el permiso para usar algo prestado.
+
+- `precios`, a secas, entrega números sueltos. El `*` no tiene ningún pase que seguir. Es el artículo E0614.
+- `&precios` da pases de visita. Dejan leer cada precio, pero no cambiarlo.
+- `&mut precios` da pases de obra. Dejan cambiar cada precio.
+
+Con `&mut precios`, el 5 se queda en la lista.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `*` sigue un pase. ¿Llega alguno en cada vuelta? ¿Y de qué clase tiene que ser?" },
+    { herramienta = "rayos_x", texto = "Primero se lee lo que hay en el hueco, y después se escribe en él. ¿Qué pase deja hacer las dos cosas?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Para sumar 1 a todo lo que hay en `pisos`: `for n in &mut pisos { *n += 1; }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0614", linea = 5 }, { codigo = "E0614", linea = 6 }]
+
+[escribano]
+anotaciones = [
+    { linea = 5, texto = "Este `*` sigue un pase, y `p` es un número." },
+    { linea = 6, texto = "Y este, lo mismo." },
+]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+[5, 12, 5]
+'''
+
+[[arreglar.arreglos]]
+zonas = { reparto = "&mut precios" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { reparto = "precios.iter_mut()" }
+nota = "También vale: pide los mismos pases de obra."
+
+[[arreglar.incorrectos]]
+zonas = { reparto = "&precios" }
+malentendido = "con-visita-se-escribe"
+feedback = "Ahora sí llega un pase, y el `if` puede leer. Pero es de visita: con él no se escribe."
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 6 }]

@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.2"
+tipo = "compila"
+titulo = "La primera cifra, en una nota"
+nivel = "N2"
+conceptos = ["C14.2", "C14.1"]
+estado = "publicado"
+enunciado = "Alguien ha apuntado en una nota por dónde empieza la combinación. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let pista;
+    {
+        let nota = String::from("empieza por 4");
+        pista = &nota;
+    }
+    println!("{pista}");
+}
+'''
+guion = "G14-la-nota-del-cenicero"
+libro = "10.3"
+explicacion = """
+La [[lifetime|cinta]] de `nota` acaba en la `}` de la línea 6. La de `pista`, que es un pase a ella, llega hasta la 7: sobresale por abajo, artículo E0597. La ficha
+marca las tres líneas: dónde nace `nota`, dónde se va y dónde se usa tarde. Se arregla con el `println!` dentro del bloque, o guardando el texto entero:
+`pista = nota;`.
+"""
+explicacion_facil = """
+`nota` desaparece en la `}` de la línea 6.
+`pista` es un pase (una referencia) a `nota`, y se usa en la línea 7.
+Su [[lifetime|cinta]] es el tiempo que vale. Sobresale por abajo: artículo E0597.
+
+Hay 2 arreglos:
+
+- Poner el `println!` dentro del bloque.
+- Guardar el texto entero: `pista = nota;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hasta qué línea dura cada una de las dos variables?" },
+    { herramienta = "rayos_x", texto = "Pinta junto al código la cinta del dueño y la del pase. ¿Cabe una en la otra?", lineas = [4, 5, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números es igual: si `n` nace en un bloque, `v = &n;` vale, pero `v` solo se puede leer dentro de ese bloque." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 5 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`nota` se va en la línea 6, y su pase se usa después"
+correcto = true
+
+[[compila.motivos]]
+texto = "`let pista;` se queda sin ningún valor"
+malentendido = "let-siempre-con-valor"
+feedback = "Lo recibe en la línea 5, antes de que nadie lo lea. Eso está permitido."
+
+[[compila.motivos]]
+texto = "`pista` es de fuera, y dentro del bloque no se puede usar"
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Desde un bloque se usa todo lo de fuera. Es al revés: lo que nace dentro no sale de su `}`."
+
+[[compila.salidas]]
+salida = '''
+empieza por 4
+'''
+malentendido = "un-pase-alarga-la-vida"
+feedback = "Un pase no retiene a nadie: `nota` se va en la `}` de su bloque, la mire alguien o no."
+
+[[compila.salidas]]
+salida = '''
+
+'''
+malentendido = "lo-liberado-se-lee-vacio"
+feedback = "La taquilla de `nota` ya estaría vacía, es verdad. Pero Rust no deja que quede ningún pase hasta ahí."

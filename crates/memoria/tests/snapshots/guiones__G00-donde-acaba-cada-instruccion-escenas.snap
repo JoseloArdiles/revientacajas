@@ -1,0 +1,13 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: { abre main y } lo cierra.
+── Paso 2 · línea 2
+   Línea 2: Revisión: Línea 2: lleva ;
+── Paso 3 · línea 3
+   Línea 3: Revisión: Línea 3: ¿y el ;?
+── Paso 4 · línea 3
+   Línea 3: Sin artículo: falta un `;` al final. Se nota al llegar al `println` de la línea 4.
+   ✕ sintaxis en la línea 3, relacionadas [4], culpable None, piezas []

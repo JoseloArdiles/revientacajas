@@ -1,0 +1,18 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `padron` es privado. `padron::turno` es para el público (`pub`).
+── Paso 2 · línea 6
+   Línea 6: `padron::altas` es para el público (`pub`). `padron::altas::turno` es para el público (`pub`).
+── Paso 3 · línea 13
+   Línea 13: `multas` es privado. `multas::turno` es para el público (`pub`).
+── Paso 4 · línea 19
+   Línea 19: `main` es la puerta a la calle.
+── Paso 5 · línea 20
+   Línea 20: El camino `padron::turno` está abierto hasta el final.
+── Paso 6 · línea 21
+   Línea 21: El camino `padron::altas::turno` está abierto hasta el final.
+── Paso 7 · línea 22
+   Línea 22: El camino `multas::turno` está abierto hasta el final.

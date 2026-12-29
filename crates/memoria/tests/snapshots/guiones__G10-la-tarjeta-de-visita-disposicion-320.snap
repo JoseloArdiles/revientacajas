@@ -1,0 +1,72 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G10-la-tarjeta-de-visita a 320 de ancho, 424 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×144
+   j1             Modulo padron Quieta                       (26, 36) 276×102 halo
+   j2             Funcion pub turno Quieta                   (42, 66) 254×30 halo
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30 halo
+── Paso 2 · línea 11
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×216
+   j1             Modulo padron Quieta                       (26, 36) 276×102
+   j2             Funcion pub turno Quieta                   (42, 66) 254×30
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Quieta                       (26, 144) 276×66 halo
+   j5             Funcion pub turno Quieta                   (42, 174) 254×30 halo
+── Paso 3 · línea 17
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×268
+   j1             Modulo padron Quieta                       (26, 36) 276×102
+   j2             Funcion pub turno Quieta                   (42, 66) 254×30
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Activa                       (26, 144) 276×66
+   j5             Funcion pub turno Activa                   (42, 174) 254×30
+   j6             Visita turno_multas (multas::turno) Quieta (26, 216) 276×46 halo
+   camino         camino 26,151 26,151 26,181 42,181 →       (8, 8) 304×268
+── Paso 4 · línea 18
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×372
+   j1             Modulo padron Activa                       (26, 36) 276×102
+   j2             Funcion pub turno Activa                   (42, 66) 254×30
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Quieta                       (26, 144) 276×66
+   j5             Funcion pub turno Quieta                   (42, 174) 254×30
+   j6             Visita turno_multas (multas::turno) Quieta (26, 216) 276×46
+   j7             Visita mesa (padron::mesa) Quieta          (26, 268) 276×46 halo
+   j8             Visita turno (padron::turno) Quieta        (26, 320) 276×46 halo
+   camino         camino 26,43 26,43 26,73 42,73 →           (8, 8) 304×372
+── Paso 5 · línea 20
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×408
+   j1             Modulo padron Quieta                       (26, 36) 276×102
+   j2             Funcion pub turno Quieta                   (42, 66) 254×30
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Quieta                       (26, 144) 276×66
+   j5             Funcion pub turno Quieta                   (42, 174) 254×30
+   j6             Visita turno_multas (multas::turno) Quieta (26, 216) 276×46
+   j7             Visita mesa (padron::mesa) Quieta          (26, 268) 276×46
+   j8             Visita turno (padron::turno) Quieta        (26, 320) 276×46
+   j9             Funcion main Quieta                        (26, 372) 276×30 halo
+── Paso 6 · línea 21
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×408
+   j1             Modulo padron Quieta                       (26, 36) 276×102
+   j2             Funcion pub turno Activa                   (42, 66) 254×30 halo
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Quieta                       (26, 144) 276×66
+   j5             Funcion pub turno Quieta                   (42, 174) 254×30
+   j6             Visita turno_multas (multas::turno) Quieta (26, 216) 276×46
+   j7             Visita mesa (padron::mesa) Quieta          (26, 268) 276×46
+   j8             Visita turno (padron::turno) Activa        (26, 320) 276×46
+   j9             Funcion main Activa                        (26, 372) 276×30
+   camino         camino 26,379 10,379 10,327 26,327 26,327 26,73 42,73 → (8, 8) 304×408
+── Paso 7 · línea 22
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 304×408
+   j1             Modulo padron Quieta                       (26, 36) 276×102
+   j2             Funcion pub turno Quieta                   (42, 66) 254×30
+   j3             Funcion pub mesa Quieta                    (42, 102) 254×30
+   j4             Modulo multas Quieta                       (26, 144) 276×66
+   j5             Funcion pub turno Activa                   (42, 174) 254×30 halo
+   j6             Visita turno_multas (multas::turno) Activa (26, 216) 276×46
+   j7             Visita mesa (padron::mesa) Quieta          (26, 268) 276×46
+   j8             Visita turno (padron::turno) Quieta        (26, 320) 276×46
+   j9             Funcion main Activa                        (26, 372) 276×30
+   camino         camino 26,379 10,379 10,223 26,223 26,223 26,181 42,181 → (8, 8) 304×408

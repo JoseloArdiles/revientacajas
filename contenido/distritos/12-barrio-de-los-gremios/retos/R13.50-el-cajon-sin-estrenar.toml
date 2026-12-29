@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.50"
+tipo = "compila"
+titulo = "El cajón sin estrenar"
+nivel = "N2"
+conceptos = ["C13.1", "C11.1"]
+estado = "publicado"
+enunciado = "En la fragua hay dos cajones: el de las limas, que se apuntan por su largo, y uno sin estrenar. ¿Compila este programa?"
+enunciado_facil = "En la fragua hay 2 cajones. Uno guarda limas, apuntadas por su largo. El otro está sin estrenar. ¿Compila este programa?"
+codigo = '''
+fn guardar<T>(mut cajon: Vec<T>, pieza: T) -> Vec<T> {
+    cajon.push(pieza);
+    cajon
+}
+
+fn main() {
+    let limas = guardar(vec![20, 25], 30);
+    let marcas = guardar(Vec::new(), 'R');
+    println!("{limas:?} {marcas:?}");
+}
+'''
+libro = "10.1"
+explicacion = """
+En cada llamada, todas las `T` de la firma son el mismo tipo: en la primera, un entero, y en la segunda, un `char`. Por eso el cajón nuevo no necesita
+decir de qué es: lo dice la pieza. Y guardar una `T` o devolverla no pide ninguna [[restriccion|insignia]], porque se puede hacer con cualquier tipo.
+"""
+explicacion_facil = """
+En cada llamada, todas las `T` de la firma son el mismo tipo:
+
+- En la primera, `T` es un entero.
+- En la segunda, `T` es un `char`.
+
+El cajón nuevo está vacío y no dice de qué tipo es. Lo dice la pieza que guardas.
+
+Guardar una `T` y devolverla se puede hacer con cualquier tipo.
+Por eso la firma no pide ningún [[restriccion|trait]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada llamada, `T` es un solo tipo. ¿Quién dice cuál es en la segunda?" },
+    { herramienta = "rayos_x", texto = "Mira en qué sitios de la firma sale `T`, y qué llega a cada uno.", lineas = [1, 7, 8] },
+    { herramienta = "chuleta", texto = "Con `fn pareja<P>(una: P, otra: P) -> Vec<P>`, `pareja(1, 2)` es un `Vec<i32>`, y `pareja('a', 'b')`, un `Vec<char>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[20, 25, 30] ['R']
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`Vec::new()` está vacío, y no se sabe de qué tipo es"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Vacío, sí. Pero `guardar` pide un `Vec<T>` y una `T`, y la `T` que llega es un `char`: de ahí sale el tipo del cajón."
+
+[[compila.motivos]]
+texto = "En la primera llamada, `T` ya es un entero, y `'R'` no cabe"
+malentendido = "el-primer-uso-fija-la-t"
+feedback = "Lo es en esa llamada. La segunda ajusta el molde por su cuenta, y en ella todas las `T` son `char`."
+
+[[compila.motivos]]
+texto = "A `T` no se le pide ninguna insignia, y así no se puede guardar"
+malentendido = "sin-insignia-no-se-hace-nada"
+feedback = "Haría falta para compararla o escribirla. Guardarla en un `Vec` se puede hacer con cualquier tipo."
+
+[[compila.salidas]]
+salida = '''
+[30, 20, 25] ['R']
+'''
+malentendido = "push-guarda-delante"
+feedback = "`push` guarda al final: el 30 sale detrás de los que ya estaban."
+
+[[compila.salidas]]
+salida = '''
+[20, 25, 30] [R]
+'''
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Con `{:?}`, las letras salen con sus comillas, y también dentro de un `Vec`."
+
+[[compila.salidas]]
+salida = '''
+[20, 25, 30] ['R']
+'''
+correcta = true

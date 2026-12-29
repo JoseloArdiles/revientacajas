@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.56"
+tipo = "senalar"
+titulo = "Más de cinco monedas"
+nivel = "N3"
+conceptos = ["C11.3", "C06.5"]
+estado = "publicado"
+enunciado = "Con las propinas de la suite se hacen dos cuentas: cuánto suman y cuántas pasan de 5 monedas. No compila, y es por una sola línea:"
+enunciado_facil = "El programa hace 2 cuentas con las propinas: cuánto suman y cuántas pasan de 5 monedas. No compila por una sola línea:"
+codigo = '''
+fn main() {
+    let propinas = vec![4, 12, 7];
+    let mut total = 0;
+    let mut buenas = 0;
+    for propina in &propinas {
+        total += propina;
+        if propina > 5 {
+            buenas += 1;
+        }
+    }
+    println!("{total} en total, {buenas} buenas");
+}
+'''
+libro = "8.1"
+explicacion = """
+El `for` recorre `&propinas`: en cada vuelta llega un pase, y no un número. A un número se le puede sumar con `+=` otro número o un pase a un
+número. Pero `>` pide lo mismo a los dos lados, y aquí hay un pase y un 5: artículo E0308. Con `*propina > 5` se sigue el pase, y ya se
+comparan dos números.
+"""
+explicacion_facil = """
+El `for` recorre `&propinas`. En cada vuelta llega un pase, y no un número.
+Un pase es una flecha que lleva hasta el número.
+
+- `+=` acepta un número o un pase a un número.
+- `>` pide lo mismo a los 2 lados. Aquí hay un pase y un 5. Es el artículo E0308.
+
+El arreglo es `*propina > 5`. El `*` sigue la flecha hasta el número.
+Entonces se comparan 2 números.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recibe `propina` en cada vuelta: un número o un pase a un número? No todos los signos admiten las dos cosas." },
+    { herramienta = "rayos_x", texto = "Fíjate en lo que se recorre. ¿Lleva algo delante?", lineas = [5] },
+    { herramienta = "chuleta", texto = "Con `let n = 4;` y `let p = &n;`, `*p == 4` compara dos números. Sin el `*`, a un lado habría un pase." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[senalar]
+pregunta = "Toca la línea que el Escribano no deja pasar."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "`propina` es el número del hueco, y no lo que guarda", malentendido = "el-for-da-la-posicion" },
+    { texto = "Un pase se puede sumar, pero no comparar con un número", correcta = true },
+    { texto = "`total` se ha quedado con `propina` en la línea de antes", malentendido = "los-numeros-se-mueven" },
+]

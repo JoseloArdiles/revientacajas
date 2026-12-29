@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF1.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF1.15-apuntes-de-la-ronda.toml
+---
+{
+  "reto": "PF1.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Planta 1, en calma\nPlanta 3, en calma\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

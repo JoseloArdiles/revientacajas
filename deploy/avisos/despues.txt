@@ -1,0 +1,4 @@
+  Estás en el modo clásico: el Revientacajas de terminal original.
+
+  El juego nuevo, Revientacajas: el golpe del siglo, está en
+      https://revientacajas.joseardiles.online

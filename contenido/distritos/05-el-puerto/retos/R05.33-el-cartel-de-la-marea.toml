@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.33"
+tipo = "opcion_multiple"
+titulo = "El cartel de la marea"
+nivel = "N3"
+conceptos = ["C05.8", "C05.3", "C05.4"]
+estado = "publicado"
+enunciado = "El cartel del muelle cambia dos veces, y cada texto tiene su taquilla: son tres. ¿Cuáles se vacían antes de llegar a la última `}`?"
+enunciado_facil = "El cartel del muelle cambia 2 veces. En total hay 3 textos, cada uno en su taquilla. ¿Cuáles se vacían antes de llegar a la última `}`?"
+codigo = '''
+fn main() {
+    let mut cartel = String::from("bajamar");
+    println!("{cartel}");
+    cartel = String::from("pleamar");
+    let faro = cartel;
+    cartel = String::from("niebla");
+    println!("{faro} y {cartel}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Una taquilla llena tiene siempre un dueño. En la línea 4, `cartel` recibe la llave de «pleamar» en el gancho donde tenía la de
+«bajamar»: esa se queda sin nadie, y su taquilla se vacía en ese momento. La línea 6 se escribe igual y no vacía nada, porque la llave
+de «pleamar» ya la tenía `faro`. Ojo, que con `let` sería distinto: nacería otro casillero, y «bajamar» esperaría a la `}`.
+"""
+explicacion_facil = """
+Si una llave se queda sin dueño, su taquilla se vacía.
+
+- En la línea 4, `cartel` recibe la llave de «pleamar» y pierde la de «bajamar». La taquilla de «bajamar» se vacía en ese momento.
+- En la línea 6, la llave de «pleamar» ya la tiene `faro`. Esa taquilla sigue llena.
+
+Con `let` sería distinto: nacería otra variable.
+Entonces, «bajamar» esperaría a la `}`.
+"""
+guion = "G05-el-cartel-de-la-marea"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada valor tiene un dueño. Si una variable recibe otra llave, ¿de quién es la que tenía?" },
+    { herramienta = "rayos_x", texto = "Las líneas 4 y 6 se escriben igual. Antes de cada una, mira si `cartel` tiene una llave o el gancho vacío.", lineas = [4, 5, 6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números también se pierde lo de antes: tras `let mut n = 5;` y `n = 8;`, el 5 ya no está en ninguna parte." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+bajamar
+pleamar y niebla
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: las tres esperan a la `}`"
+malentendido = "liberacion-diferida"
+feedback = "Esperan las que tienen dueño. Pero en la línea 4 `cartel` recibe otra llave, y la de «bajamar» se queda sin nadie: esa no espera."
+
+[[opcion_multiple.opciones]]
+texto = "Solo la de «bajamar»"
+correcta = true
+al_acertar = "Es la única que se queda sin dueño antes de tiempo."
+
+[[opcion_multiple.opciones]]
+texto = "La de «bajamar» y la de «pleamar»"
+malentendido = "mover-copia"
+feedback = "Con «bajamar» aciertas. Pero en la línea 6 `cartel` ya no tenía la llave de «pleamar»: se la dio a `faro`, que la lee en la 7."
+
+[[opcion_multiple.opciones]]
+texto = "Las tres, cada una tras su último uso"
+malentendido = "desaparece-al-usarla"
+feedback = "Una taquilla no se vacía porque nadie la lea más: se vacía cuando se queda sin dueño. «pleamar» y «niebla» lo tienen hasta la línea 8."
+
+[porque]
+razones = [
+    { texto = "Si una llave se queda sin dueño, su taquilla se vacía", correcta = true },
+    { texto = "Un `=` vacía siempre el último texto que tuvo la variable", malentendido = "mover-copia" },
+    { texto = "Una taquilla se vacía cuando se lee por última vez", malentendido = "desaparece-al-usarla" },
+]

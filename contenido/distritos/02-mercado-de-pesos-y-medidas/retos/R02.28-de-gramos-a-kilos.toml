@@ -1,0 +1,106 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.28"
+tipo = "escribir"
+titulo = "De gramos a kilos"
+nivel = "N3"
+conceptos = ["C02.9", "C02.4"]
+estado = "publicado"
+enunciado = "Imprime `Kilos: 1`, pero en el saco hay más. Sin tocar la línea 2, usa `as` para que imprima `Kilos: 1.25`:"
+enunciado_facil = "El programa imprime `Kilos: 1`, pero en el saco hay más. No toques la línea 2. Usa `as` para que imprima `Kilos: 1.25`:"
+libro = "3.2"
+explicacion = """
+Entre enteros, `/` corta los decimales. `gramos as f64` convierte el 1250 antes de dividir, y el otro número también
+tiene que llevar punto: `1000.0`. Si se convierte después, con `(gramos / 1000) as f64`, no sirve: los decimales ya se han
+perdido, y sale un 1.
+"""
+explicacion_facil = """
+Entre enteros, `/` quita los decimales.
+`gramos as f64` convierte el 1250 antes de dividir.
+El otro número también lleva punto: `1000.0`.
+
+`(gramos / 1000) as f64` no sirve, porque convierte después de dividir.
+Los decimales ya se han perdido, y sale 1.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde se pierden los decimales? La conversión tiene que llegar antes que eso." },
+    { herramienta = "rayos_x", texto = "Todo pasa en la línea de `kilos`. Los dos lados de la división tienen que ser del mismo tipo." },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+fn main() {
+    let monedas = 7;
+    let parte = monedas as f64 / 2.0;
+    println!("{parte}");
+}
+''', salida = '''
+3.5
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Kilos: 1.25
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["gramos"]
+plantilla = '''
+fn main() {
+    let gramos = 1250;
+    let kilos = gramos / 1000;
+    println!("Kilos: {kilos}");
+}
+'''
+aceptados = [
+'''
+fn main() {
+    let gramos = 1250;
+    let kilos = gramos as f64 / 1000.0;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    let kilos = (gramos as f64) / 1000.0;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    let kilos = gramos as f64 / 1000 as f64;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    let kilos: f64 = gramos as f64 / 1000.0;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    let decimal = gramos as f64;
+    let kilos = decimal / 1000.0;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    let gramos = gramos as f64;
+    let kilos = gramos / 1000.0;
+    println!("Kilos: {kilos}");
+}
+''',
+'''
+fn main() {
+    let gramos = 1250;
+    println!("Kilos: {}", gramos as f64 / 1000.0);
+}
+''',
+]

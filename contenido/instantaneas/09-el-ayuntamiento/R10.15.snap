@@ -1,0 +1,135 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.15-por-las-escaleras.toml
+---
+{
+  "reto": "R10.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "De la 0 a la 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta camino=crate",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "constant `PLANTA` is never used",
+          "linea": 4,
+          "columna": 11,
+          "texto": "warning: constant `PLANTA` is never used\n --> src/main.rs:4:11\n  |\n4 |     const PLANTA: u32 = 3;\n  |           ^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "De la 0 a la 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta camino=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `PLANTA` in module `self`",
+          "linea": 8,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `PLANTA` in module `self`\n --> src/main.rs:8:19\n  |\n8 |             self::PLANTA\n  |                   ^^^^^^ not found in `self`\n  |\nhelp: consider importing one of these constants\n  |\n7 +         use crate::PLANTA;\n  |\n7 +         use crate::obras::PLANTA;\n  |\nhelp: if you import `PLANTA`, refer to it directly\n  |\n8 -             self::PLANTA\n8 +             PLANTA\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing one of these constants"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you import `PLANTA`, refer to it directly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas camino=crate",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "constant `PLANTA` is never used",
+          "linea": 4,
+          "columna": 11,
+          "texto": "warning: constant `PLANTA` is never used\n --> src/main.rs:4:11\n  |\n4 |     const PLANTA: u32 = 3;\n  |           ^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "De la 0 a la 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas camino=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `PLANTA` in module `self`",
+          "linea": 8,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `PLANTA` in module `self`\n --> src/main.rs:8:19\n  |\n8 |             self::PLANTA\n  |                   ^^^^^^ not found in `self`\n  |\nhelp: consider importing one of these constants\n  |\n7 +         use crate::PLANTA;\n  |\n7 +         use crate::obras::PLANTA;\n  |\nhelp: if you import `PLANTA`, refer to it directly\n  |\n8 -             self::PLANTA\n8 +             PLANTA\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing one of these constants"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you import `PLANTA`, refer to it directly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas camino=super",
+      "compila": true,
+      "salida": "De la 0 a la 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

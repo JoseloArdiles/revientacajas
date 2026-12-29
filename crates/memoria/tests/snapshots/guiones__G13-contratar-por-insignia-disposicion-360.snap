@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-contratar-por-insignia a 360 de ancho, 378 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58 halo
+── Paso 2 · línea 8
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 102) 324×74 halo
+── Paso 3 · línea 14
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 102) 324×74
+   j3             Gremial Sastre (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 184) 324×74 halo
+── Paso 4 · línea 21
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 102) 324×74
+   j3             Gremial Sastre (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 184) 324×74
+   j4             Oferta turno: Vec<Box<dyn Oficio>> (solo con la insignia Oficio) Quieta (18, 266) 324×46 halo
+── Paso 5 · línea 22
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 102) 324×74
+   j3             Gremial Sastre (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 184) 324×74
+   j4             Oferta turno: Vec<Box<dyn Oficio>> (solo con la insignia Oficio) Quieta [»Relojera Hecha] [»Sastre Hecha] (18, 266) 324×96 halo
+── Paso 6 · línea 24
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [»trabajar Hecha] (18, 102) 324×74 halo
+   j3             Gremial Sastre (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 184) 324×74
+   j4             Oferta turno: Vec<Box<dyn Oficio>> (solo con la insignia Oficio) Quieta [Relojera Hecha] [Sastre Hecha] (18, 266) 324×96
+── Paso 7 · línea 24
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×362
+   j1             Insignia trait Oficio () Quieta [trabajar Pide] (18, 36) 324×58
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [trabajar Hecha] (18, 102) 324×74
+   j3             Gremial Sastre (lleva la insignia Oficio) Bien [»trabajar Hecha] (18, 184) 324×74 halo
+   j4             Oferta turno: Vec<Box<dyn Oficio>> (solo con la insignia Oficio) Quieta [Relojera Hecha] [Sastre Hecha] (18, 266) 324×96

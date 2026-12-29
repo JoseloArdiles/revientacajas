@@ -1,0 +1,78 @@
+# Guion G04-mirar-antes-de-cada-vuelta: `while` (C04.5). Compila.
+id = "G04-mirar-antes-de-cada-vuelta"
+titulo = "Mirar la aguja antes de cada vuelta"
+escena = "vias"
+codigo = '''
+fn main() {
+    let mut velocidad = 40;
+    while velocidad > 0 {
+        println!("Vamos a {velocidad}");
+        velocidad -= 20;
+    }
+    println!("Parados");
+}
+'''
+resultado = { tipo = "compila", salida = "Vamos a 40\nVamos a 20\nParados\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El tranvía sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "velocidad", mutable = true, valor = { entero = 40 } }]
+narracion = "`velocidad` empieza en 40 y va a cambiar: lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "velocidad" },
+    { op = "circuito", bucle = "while velocidad > 0" },
+    { op = "decidir", condicion = "velocidad > 0", resultado = true },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "`while` es un circuito con la aguja en la entrada. Se mira antes de cada vuelta, también de la primera. 40 es mayor que 0: se entra."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "velocidad" }, { op = "imprimir", texto = "Vamos a 40" }]
+narracion = "Dentro del circuito, las líneas van en orden, como siempre."
+
+[[paso]]
+linea = 5
+ops = [{ op = "calcular", variable = "velocidad", operador = "resta", numero = 20 }]
+narracion = "`velocidad` baja a 20. Sin esta línea, la aguja daría siempre `true` y el tranvía no pararía nunca."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "velocidad" },
+    { op = "decidir", condicion = "velocidad > 0", resultado = true },
+    { op = "vuelta", numero = 2 },
+]
+narracion = "Se vuelve a la aguja: 20 es mayor que 0. Otra vuelta."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "velocidad" }, { op = "imprimir", texto = "Vamos a 20" }]
+narracion = "Las mismas líneas, con otro valor."
+
+[[paso]]
+linea = 5
+ops = [{ op = "calcular", variable = "velocidad", operador = "resta", numero = 20 }]
+narracion = "`velocidad` llega a 0. El tranvía no sale todavía: la aguja no se mira en mitad de la vuelta."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "velocidad" },
+    { op = "decidir", condicion = "velocidad > 0", resultado = false },
+    { op = "acabar" },
+]
+narracion = "Ahora sí se mira: 0 no es mayor que 0. La aguja da `false` y el bucle acaba solo, sin `break`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "imprimir", texto = "Parados" }]
+narracion = "El tranvía sigue por la vía principal."

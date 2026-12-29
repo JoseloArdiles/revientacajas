@@ -1,0 +1,42 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-ficha-y-cinta a 1280 de ancho, 430 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 1264×336
+   b1             bandeja de main                            (8, 36) 1264×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 1264×336
+   b1             bandeja de main                            (8, 36) 1264×136
+   c3             casillero letra Vivo [4 bytes]             (18, 62) 1244×96 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 1264×336
+   b1             bandeja de main                            (8, 36) 1264×218
+   c3             casillero letra Vivo [4 bytes]             (18, 62) 1244×96
+   c5             casillero texto Vivo [16 bytes]            (18, 166) 1244×74 halo
+   zona-rotulos   zona «Textos en cinta»                     (8, 360) 1264×62
+   r4             cinta «G» (1)                              (1174, 388) 32×26 halo
+   k-r4-c5        Rotulo: (1190, 190) → (1190, 388)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 1264×336
+   b1             bandeja de main                            (8, 36) 1264×300
+   c3             casillero letra Vivo [4 bytes]             (18, 62) 1244×96
+   c5             casillero texto Vivo [16 bytes]            (18, 166) 1244×74
+   c7             casillero apodo Vivo [16 bytes]            (18, 248) 1244×74 halo
+   zona-rotulos   zona «Textos en cinta»                     (8, 360) 1264×62
+   r4             cinta «G» (1)                              (1174, 388) 32×26
+   r6             cinta «Gata» (4)                           (1086, 388) 80×26 halo
+   k-r4-c5        Rotulo: (1190, 190) → (1190, 388)
+   k-r6-c7        Rotulo: (1126, 272) → (1126, 388)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 1264×336
+   b1             bandeja de main                            (8, 36) 1264×300
+   c3             casillero letra Vivo [4 bytes]             (18, 62) 1244×96 halo
+   c5             casillero texto Vivo [16 bytes]            (18, 166) 1244×74 halo
+   c7             casillero apodo Vivo [16 bytes]            (18, 248) 1244×74 halo
+   zona-rotulos   zona «Textos en cinta»                     (8, 360) 1264×62
+   r4             cinta «G» (1)                              (1174, 388) 32×26
+   r6             cinta «Gata» (4)                           (1086, 388) 80×26
+   k-r4-c5        Rotulo: (1190, 190) → (1190, 388)
+   k-r6-c7        Rotulo: (1126, 272) → (1126, 388)

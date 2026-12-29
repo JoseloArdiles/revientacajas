@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.7-los-trenes-de-la-maqueta.toml
+---
+{
+  "reto": "R15.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_dos_trenes ... ok\ntest con_tres_trenes ... FAILED\ntest sin_trenes ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

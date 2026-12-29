@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.51"
+tipo = "arreglar"
+titulo = "Una carta sin código"
+nivel = "N2"
+conceptos = ["C12.1", "C04.8"]
+estado = "publicado"
+enunciado = "Un 0 es una carta sin código postal. Llega alguna casi a diario, y hoy ha parado la central entera. ¿Qué va en la línea 5 para que esa se salte, se sellen las demás y al final se guarde la tinta?"
+enunciado_facil = "Un 0 es una carta sin código postal. Hoy ha llegado una, y ha parado la central entera. Hay que saltarla, sellar las demás y guardar la tinta al final. ¿Qué va en la línea 5?"
+codigo = '''
+fn sellar(codigos: [u32; 4]) -> u32 {
+    let mut selladas = 0;
+    for codigo in codigos {
+        if codigo == 0 {
+            @@falta:panic!("sin código")@@;
+        }
+        println!("Sellada: {codigo}");
+        selladas += 1;
+    }
+    println!("Tinta guardada");
+    selladas
+}
+
+fn main() {
+    let total = sellar([8001, 0, 28013, 46020]);
+    println!("Total: {total}");
+}
+'''
+libro = "9.3"
+explicacion = """
+Una carta sin código no es un fallo de quien ha escrito el programa: pasa cualquier día, y [[panic|`panic!`]] es demasiado. Hay cuatro maneras de no
+seguir, y cada una llega más lejos: `continue` deja una vuelta; `break`, el bucle; `return`, la función; y `panic!`, el programa entero. Se elige la que
+deja sin hacer solo lo que no se puede hacer.
+"""
+explicacion_facil = """
+Una carta sin código no es un error del programa.
+Ocurre cualquier día, y [[panic|`panic!`]] es demasiado.
+
+Hay 4 maneras de no seguir. Cada una deja más cosas sin hacer:
+
+- `continue` deja una vuelta.
+- `break` deja el bucle.
+- `return` deja la función.
+- `panic!` deja el programa entero.
+
+Elige la que deja menos sin hacer. Aquí basta con una vuelta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que quedarse sin hacer: una vuelta, el bucle, la función o el programa?" },
+    { herramienta = "rayos_x", texto = "Detrás de esa carta quedan otras dos, y debajo del bucle, la tinta. Tiene que llegarse a todo eso.", lineas = [7, 8, 10, 15] },
+    { herramienta = "chuleta", texto = "Si en una lista de compra falta el pan en la tienda, se tacha y se mira lo siguiente. Ni se tira la lista ni se vuelve a casa." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Sellada: 8001
+'''
+panico = { linea = 5, mensaje = "sin código" }
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Sellada: 8001
+Sellada: 28013
+Sellada: 46020
+Tinta guardada
+Total: 3
+'''
+
+[[arreglar.propuestas]]
+zonas = { falta = "break" }
+malentendido = "break-solo-salta-una-vuelta"
+feedback = "Nada se para, y la tinta se guarda. Pero `break` sale del bucle: las dos cartas de detrás se quedan sin sello."
+
+[[arreglar.propuestas]]
+zonas = { falta = "return selladas" }
+malentendido = "return-sale-del-bucle"
+feedback = "`return` acaba la función entera: ni se sellan las de detrás ni se guarda la tinta."
+
+[[arreglar.propuestas]]
+zonas = { falta = "continue" }
+correcta = true
+feedback = "Solo se salta esa vuelta. El bucle sigue con las demás cartas, y después se guarda la tinta."

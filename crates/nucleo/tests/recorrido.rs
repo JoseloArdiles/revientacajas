@@ -11,8 +11,8 @@ const DOS: Parada = Parada::Numero(2);
 const SEIS: Parada = Parada::Numero(6);
 
 /// La parada 2 (una caja y la del distrito) y, detrás, la 6 con dos salas: en la primera, una caja,
-/// una blindada y la de sala; en la segunda, una caja y la del distrito.
-fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 3]) {
+/// una blindada y la de sala; en la segunda, una caja y la del distrito. La blindada tiene su archivo.
+fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 4]) {
     let mut fabrica = Fabrica::default();
     let mut caja = |id: &str, clase, parada, sala: Option<&str>| {
         let caja = fabrica.caja(id, clase, 1, 1);
@@ -29,18 +29,21 @@ fn dos_paradas() -> (Catalogo, [ArchivoDistrito<()>; 3]) {
     caja("J07", Distrito, SEIS, Some("p06b"));
 
     let mut archivo_municipal = distrito("06-archivo", SEIS, &[DOS]);
-    archivo_municipal.archivos = ["p06a", "p06b"]
+    archivo_municipal.archivos = ["p06a", "p06b", LA_BLINDADA]
         .map(|sala| ArchivoIndice {
             ruta: sala.into(),
             sala: Some(sala.into()),
         })
         .to_vec();
     let distritos = vec![distrito("02-metro", DOS, &[]), archivo_municipal];
-    let mut retos = fabrica.retos.into_iter();
+    let mut retos = fabrica.retos;
+    let de_la_blindada = retos.remove(3);
+    let mut retos = retos.into_iter();
     let archivos = [
         archivo("02-metro", None, retos.by_ref().take(2).collect()),
-        archivo("06-archivo", Some("p06a"), retos.by_ref().take(3).collect()),
+        archivo("06-archivo", Some("p06a"), retos.by_ref().take(2).collect()),
         archivo("06-archivo", Some("p06b"), retos.collect()),
+        archivo("06-archivo", Some(LA_BLINDADA), vec![de_la_blindada]),
     ];
     (solo_indice(distritos, fabrica.cajas), archivos)
 }
@@ -61,8 +64,8 @@ fn abrir(partida: &mut Partida, catalogo: &Catalogo, caja: &str) -> Vec<Evento> 
         parada: caja.parada,
         caja: caja.id.clone(),
     };
-    let vista = partida.despachar(catalogo, empezar, 600).unwrap().vista;
-    let accion = contestar(catalogo, &vista, true);
+    partida.despachar(catalogo, empezar, 600).unwrap();
+    let accion = contestar(catalogo, partida, true);
     partida.despachar(catalogo, accion, 600).unwrap().eventos
 }
 
@@ -88,10 +91,14 @@ fn una_parada_se_abre_al_terminar_la_anterior_y_la_blindada_no_cierra_el_paso() 
     abrir(&mut partida, &catalogo, "a");
     assert_eq!(acceso(&partida, "b"), Bloqueada);
     let eventos = abrir(&mut partida, &catalogo, "J02");
-    assert_eq!(
-        eventos.last(),
-        Some(&Evento::CajaDistritoAbierta { parada: DOS })
-    );
+    // El pestillo sale en cuanto se abre su caja, y con él se abre la parada siguiente.
+    assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: DOS }));
+    let retirado = Evento::PestilloRetirado {
+        parada: DOS,
+        dorado: false,
+    };
+    assert!(eventos.contains(&retirado));
+    assert!(eventos.contains(&Evento::ParadaAbierta { parada: SEIS }));
     assert_eq!(acceso(&partida, "b"), Disponible);
     assert_eq!(acceso(&partida, "extra"), Bloqueada);
 
@@ -99,18 +106,45 @@ fn una_parada_se_abre_al_terminar_la_anterior_y_la_blindada_no_cierra_el_paso() 
     abrir(&mut partida, &catalogo, "b");
     assert_eq!(acceso(&partida, "extra"), Disponible);
     let eventos = abrir(&mut partida, &catalogo, "J06");
-    assert!(matches!(eventos.last(), Some(Evento::CajaAbierta { .. })));
+    assert!(
+        eventos
+            .iter()
+            .any(|e| matches!(e, Evento::CajaAbierta { .. }))
+    );
     abrir(&mut partida, &catalogo, "c");
     let eventos = abrir(&mut partida, &catalogo, "J07");
-    assert_eq!(
-        eventos.last(),
-        Some(&Evento::CajaDistritoAbierta { parada: SEIS })
-    );
+    assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: SEIS }));
     assert_eq!(acceso(&partida, "extra"), Disponible);
 
     // La partida guardada recuerda las dos paradas.
     let cargada = Partida::cargar(&partida.exportar(), &catalogo).unwrap();
-    assert_eq!(cargada, partida);
+    assert_eq!(cargada.partida, partida);
+}
+
+/// La caja blindada es opcional: sus retos solo se descargan para abrirla.
+#[test]
+fn la_blindada_se_descarga_aparte() {
+    let (mut catalogo, [metro, primera, segunda, blindada]) = dos_paradas();
+    for archivo in [metro, primera, segunda] {
+        catalogo.cargar(archivo).unwrap();
+    }
+    let mut partida = Partida::nueva(1);
+    for caja in ["a", "J02", "b"] {
+        abrir(&mut partida, &catalogo, caja);
+    }
+    let empezar = Accion::EmpezarCaja {
+        parada: SEIS,
+        caja: CajaId("extra".into()),
+    };
+    let falta = ErrorNucleo::SinCargar {
+        archivo: LA_BLINDADA.into(),
+    };
+    let error = partida.despachar(&catalogo, empezar, 600).unwrap_err();
+    assert_eq!(error, falta);
+    // Lo demás de la parada se juega sin ella.
+    abrir(&mut partida, &catalogo, "J06");
+    catalogo.cargar(blindada).unwrap();
+    abrir(&mut partida, &catalogo, "extra");
 }
 
 #[test]
@@ -171,14 +205,16 @@ fn una_partida_a_medias_se_carga_solo_con_el_indice() {
         .unwrap();
     guardada.despachar(&entero, empezar(HUCHA_1), 600).unwrap();
 
-    let mut partida = Partida::cargar(&guardada.exportar(), &catalogo).unwrap();
+    let mut partida = Partida::cargar(&guardada.exportar(), &catalogo)
+        .unwrap()
+        .partida;
     let vista = partida.vista(&catalogo);
     let VistaCerradura::Ruedas { rueda, reto, .. } = vista.en_juego.unwrap().cerradura else {
         panic!("la hucha tiene ruedas");
     };
     assert_eq!((rueda, reto), (Some(1), None));
     // Contestar sin el reto delante no se puede, y dice qué falta.
-    let accion = contestar(&entero, &guardada.vista(&entero), true);
+    let accion = contestar(&entero, &guardada, true);
     let error = partida
         .despachar(&catalogo, accion.clone(), 600)
         .unwrap_err();
@@ -193,9 +229,9 @@ fn una_partida_a_medias_se_carga_solo_con_el_indice() {
 fn los_tipos_de_reto_que_faltan_por_corregir_lo_dicen() {
     let (mut catalogo, mut archivo) = prologo_por_partes();
     for reto in &mut archivo.retos {
-        reto.cuerpo = Cuerpo::Senalar {
-            pregunta: "Toca la línea".into(),
-            lineas: vec![1],
+        reto.cuerpo = Cuerpo::Encargo {
+            etapa: "01".into(),
+            texto: None,
         };
     }
     catalogo.cargar(archivo).unwrap();

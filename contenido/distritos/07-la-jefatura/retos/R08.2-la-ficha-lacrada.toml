@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.2"
+tipo = "compila"
+titulo = "La ficha lacrada"
+nivel = "N2"
+conceptos = ["C08.2"]
+estado = "publicado"
+enunciado = "Se ha gastado un intento con esta caja y hay que apuntarlo en su ficha. ¿Compila este programa?"
+enunciado_facil = "Esta caja gasta un intento. El programa lo apunta en su ficha. ¿Compila este programa?"
+codigo = '''
+struct Caja {
+    intentos: u32,
+}
+
+fn main() {
+    let caja = Caja { intentos: 5 };
+    caja.intentos -= 1;
+    println!("{}", caja.intentos);
+}
+'''
+libro = "5.1"
+explicacion = """
+Sin `mut`, la ficha está sellada con lacre: se puede leer, pero no corregir ninguno de sus renglones. La línea 7 lo intenta, y es el
+artículo E0594. La solución está en la 6: `let mut caja`. El permiso va siempre en la variable y vale para la ficha entera. Rust no
+deja marcar con `mut` un solo [[campo]], ni aquí ni en el `struct`.
+"""
+explicacion_facil = """
+Sin `mut`, la ficha está sellada: puedes leerla, pero no cambiarla.
+La línea 7 intenta cambiar un campo. Es el artículo E0594.
+
+El arreglo va en la línea 6: `let mut caja`.
+El `mut` va siempre en la variable y vale para la ficha entera.
+Rust no deja poner `mut` a un solo [[campo]].
+Tampoco puedes ponerlo dentro del `struct`.
+"""
+guion = "G08-la-ficha-lacrada"
+pistas = [
+    { herramienta = "estetoscopio", texto = "La línea 7 quiere cambiar algo. ¿Quién da permiso para cambiar en Rust, y dónde se escribe?" },
+    { herramienta = "rayos_x", texto = "Compara cómo nace la ficha y qué se le pide después.", lineas = [6, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+struct Turno {
+    horas: u32,
+}
+
+fn main() {
+    // Con `mut`, se podrá corregir.
+    let mut turno = Turno { horas: 8 };
+    turno.horas += 2;
+    println!("{}", turno.horas);
+}
+''', salida = '''
+10
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`caja` nació sin `mut`, y no se puede cambiar nada de su ficha"
+correcto = true
+
+[[compila.motivos]]
+texto = "En el `struct` falta un `mut` delante de `intentos`"
+malentendido = "mut-en-un-solo-campo"
+feedback = "Falta un `mut`, pero no ahí. El formulario dice qué renglones hay. El permiso para corregirlos lo tiene cada variable: `let mut caja`."
+
+[[compila.motivos]]
+texto = "A un campo no se le puede restar: hay que rellenar otra ficha"
+malentendido = "la-ficha-se-queda-como-nacio"
+feedback = "Un campo se cambia como cualquier variable, con `=`, `+=` o `-=`. Lo que falta aquí es el permiso."
+
+[[compila.salidas]]
+salida = '''
+4
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "La cuenta está bien, y con `let mut caja` saldría justo eso. Sin ese `mut`, la línea 7 no puede escribir en la ficha."
+
+[[compila.salidas]]
+salida = '''
+5
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Has visto que la resta no puede hacerse. Pero Rust no se salta una línea para seguir con las demás: no hay programa."

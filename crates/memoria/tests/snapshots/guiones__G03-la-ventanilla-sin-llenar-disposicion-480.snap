@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G03-la-ventanilla-sin-llenar a 480 de ancho, 220 de alto
+── Paso 1 · línea 1
+   o1             zona «Taller de total»                     (8, 8) 464×104 halo
+   o1-0           entrada «horas: u32» None                  (18, 36) 100×66
+   o1-1           entrada «precio: u32» None                 (126, 36) 108×66
+   o1-2           salida «-> u32» None                       (378, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 464×92
+── Paso 2 · línea 5
+   o1             zona «Taller de total»                     (8, 8) 464×104
+   o1-0           entrada «horas: u32» None                  (18, 36) 100×66
+   o1-1           entrada «precio: u32» None                 (126, 36) 108×66
+   o1-2           salida «-> u32» None                       (378, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 464×92
+   b2             bandeja de main                            (8, 148) 464×56 halo
+── Paso 3 · línea 6
+   o1             zona «Taller de total»                     (8, 8) 464×104
+   o1-0           entrada «horas: u32» Some("5")             (18, 36) 100×66 halo
+   o1-1           entrada «precio: u32» None                 (126, 36) 108×66 ✕
+   o1-2           salida «-> u32» None                       (378, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 464×92
+   b2             bandeja de main                            (8, 148) 464×56

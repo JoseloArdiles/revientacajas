@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.16"
+tipo = "senalar"
+titulo = "El pregón del ferretero"
+nivel = "N2"
+conceptos = ["C13.3", "C13.1"]
+estado = "publicado"
+enunciado = "Al ferretero le vale el mismo pregón para lo que vende por peso y para lo que vende por marca. El programa no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "El ferretero usa el mismo pregón para todo. Vende unas cosas por peso y otras por marca. El programa no compila. ¿Qué línea señala el Escribano?"
+codigo = '''
+fn pregonar<T>(estante: &[T]) {
+    println!("Quedan {}", estante.len());
+    let primera = &estante[0];
+    println!("Hoy, de oferta: {primera}");
+}
+
+fn main() {
+    pregonar(&[250, 400]);
+    pregonar(&['R', 'N', 'B']);
+}
+'''
+libro = "10.2"
+explicacion = """
+Contar un estante o coger su primera pieza vale para cualquier tipo. Imprimirla, no: `{}` pide la insignia [[display|`Display`]], y no todos los
+tipos la llevan. Sin pedirla en la firma, es el artículo E0277. Se arregla con una [[restriccion|restricción]]: `fn pregonar<T: std::fmt::Display>`.
+"""
+explicacion_facil = """
+Contar el estante y coger su primera pieza vale para cualquier tipo.
+Imprimir la pieza, no.
+Con `{}` el tipo necesita el trait [[display|`Display`]], y no todos lo tienen.
+La firma no lo pide. Por eso sale el artículo E0277.
+
+Se arregla con una [[restriccion|restricción]]: `fn pregonar<T: std::fmt::Display>`.
+Así solo entran tipos que se pueden imprimir con `{}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un molde solo se puede hacer lo que sepa hacer cualquier tipo. ¿Qué se le pide aquí a la pieza?" },
+    { herramienta = "rayos_x", texto = "Hay dos `println!`. Mira de qué tipo es lo que imprime cada uno.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "`fn copia<P: Clone>(pieza: &P) -> P { pieza.clone() }` compila. Sin `: Clone`, no: hay tipos que no se dejan clonar." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[senalar]
+pregunta = "Toca la línea en la que el Escribano pone la marca."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Si el estante está vacío, no hay ninguna pieza que enseñar", malentendido = "el-compilador-lo-ve-todo" },
+    { texto = "Se imprime una `T`, y la firma no pide que sepa enseñarse", correcta = true },
+    { texto = "La primera llamada lleva números, y `T` ya no puede ser otra cosa", malentendido = "el-primer-uso-fija-la-t" },
+]

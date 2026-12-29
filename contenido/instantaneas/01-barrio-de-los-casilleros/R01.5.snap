@@ -1,0 +1,175 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.5-la-constante-del-jefe.toml
+---
+{
+  "reto": "R01.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=: i32",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=: u8",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=: u64",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=: i64",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=: usize",
+      "compila": true,
+      "salida": "Alarmas permitidas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `ALARMAS_MAXIMAS` in this scope",
+          "linea": 4,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `ALARMAS_MAXIMAS` in this scope\n --> src/main.rs:4:36\n  |\n4 |     println!(\"Alarmas permitidas: {ALARMAS_MAXIMAS}\");\n  |                                    ^^^^^^^^^^^^^^^ not found in this scope\n  |\nnote: similarly named constant `ALARMAS_MAXIMASu32` defined here\n --> src/main.rs:1:1\n  |\n1 | const ALARMAS_MAXIMASu32 = 2;\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a constant with a similar name exists\n  |\n4 |     println!(\"Alarmas permitidas: {ALARMAS_MAXIMASu32}\");\n  |                                                   +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named constant `ALARMAS_MAXIMASu32` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a constant with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "missing type for `const` item",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error: missing type for `const` item\n --> src/main.rs:1:25\n  |\n1 | const ALARMAS_MAXIMASu32 = 2;\n  |                         ^ help: provide a type for the constant: `: i32`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a type for the constant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo== u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 1,
+          "columna": 24,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:1:24\n  |\n1 | const ALARMAS_MAXIMAS= u32 = 2;\n  |                        ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "missing type for `const` item",
+          "linea": 1,
+          "columna": 22,
+          "texto": "error: missing type for `const` item\n --> src/main.rs:1:22\n  |\n1 | const ALARMAS_MAXIMAS= u32 = 2;\n  |                      ^\n  |\nhelp: provide a type for the item\n  |\n1 | const ALARMAS_MAXIMAS: <type>= u32 = 2;\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a type for the item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=: f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:30\n  |\n1 | const ALARMAS_MAXIMAS: f64 = 2;\n  |                        ---   ^ expected `f64`, found integer\n  |                        |\n  |                        expected because of the type of the constant\n  |\nhelp: use a float literal\n  |\n1 | const ALARMAS_MAXIMAS: f64 = 2.0;\n  |                               ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of the type of the constant",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

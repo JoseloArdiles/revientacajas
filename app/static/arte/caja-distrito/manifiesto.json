@@ -1,0 +1,507 @@
+{
+ "receta": "arte/recetas/caja-distrito.toml",
+ "blender": "5.2.3",
+ "nota": "Generado por arte/scripts/convertir.py: no se edita a mano.",
+ "recursos": {
+  "comun_caja-distrito-frontal": {
+   "tipo": "fijo",
+   "tam_2x": [
+    960,
+    1200
+   ],
+   "tam_1x": [
+    480,
+    600
+   ],
+   "modos": {
+    "noche": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-frontal_noche_2x.862afa09.avif"
+       ],
+       "bytes": 30584
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-frontal_noche_2x.8ed73a22.webp"
+       ],
+       "bytes": 43166
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-frontal_noche_1x.81e1ddba.avif"
+       ],
+       "bytes": 14107
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-frontal_noche_1x.3af66cc2.webp"
+       ],
+       "bytes": 19394
+      }
+     }
+    },
+    "dia": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-frontal_dia_2x.27cdd834.avif"
+       ],
+       "bytes": 28827
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-frontal_dia_2x.0f208493.webp"
+       ],
+       "bytes": 43622
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-frontal_dia_1x.c7d77d88.avif"
+       ],
+       "bytes": 13813
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-frontal_dia_1x.35c745aa.webp"
+       ],
+       "bytes": 19996
+      }
+     }
+    }
+   },
+   "anclajes": {
+    "dial": {
+     "x": 517.4,
+     "y": 557.5,
+     "r": 116.0,
+     "fondo": 3710.4
+    },
+    "manivela": {
+     "x": 517.4,
+     "y": 798.9,
+     "r": 105.8,
+     "fondo": 3722.7
+    },
+    "placa": {
+     "x": 517.4,
+     "y": 396.4,
+     "r": 144.9,
+     "fondo": 3716.0
+    },
+    "suelo": {
+     "x": 527.2,
+     "y": 1152.8,
+     "r": 341.1,
+     "fondo": 4044.9
+    },
+    "junta": {
+     "x": 794.5,
+     "y": 630.3,
+     "r": 12.5,
+     "fondo": 3726.8
+    },
+    "pestillo_1": {
+     "x": 794.5,
+     "y": 401.1,
+     "r": 22.2,
+     "fondo": 3726.7
+    },
+    "pestillo_2": {
+     "x": 794.5,
+     "y": 630.3,
+     "r": 22.2,
+     "fondo": 3726.7
+    },
+    "pestillo_3": {
+     "x": 794.5,
+     "y": 859.6,
+     "r": 22.2,
+     "fondo": 3726.7
+    }
+   },
+   "anclajes_base": [
+    960,
+    1200
+   ],
+   "control_color": [
+    {
+     "modo": "noche",
+     "zona": [
+      440,
+      545,
+      465,
+      555
+     ],
+     "objetivo": "#3F5739",
+     "medido": "#3B5438",
+     "de2000": 1.3
+    },
+    {
+     "modo": "dia",
+     "zona": [
+      440,
+      545,
+      465,
+      555
+     ],
+     "objetivo": "#3A6C5E",
+     "medido": "#376A5B",
+     "de2000": 0.9
+    }
+   ]
+  },
+  "comun_caja-distrito-apertura": {
+   "tipo": "secuencia",
+   "tam_2x": [
+    844,
+    760
+   ],
+   "tam_1x": [
+    422,
+    380
+   ],
+   "modos": {
+    "noche": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-apertura_noche_2x_01.025b95a9.avif",
+        "comun_caja-distrito-apertura_noche_2x_02.094649cd.avif",
+        "comun_caja-distrito-apertura_noche_2x_03.6475b3b0.avif",
+        "comun_caja-distrito-apertura_noche_2x_04.d65da390.avif",
+        "comun_caja-distrito-apertura_noche_2x_05.080d8ce7.avif",
+        "comun_caja-distrito-apertura_noche_2x_06.a17cc1d8.avif",
+        "comun_caja-distrito-apertura_noche_2x_07.6819fe04.avif",
+        "comun_caja-distrito-apertura_noche_2x_08.fc7f1e6c.avif",
+        "comun_caja-distrito-apertura_noche_2x_09.a7ae3737.avif",
+        "comun_caja-distrito-apertura_noche_2x_10.de9bf028.avif",
+        "comun_caja-distrito-apertura_noche_2x_11.cfa28c1a.avif",
+        "comun_caja-distrito-apertura_noche_2x_12.4bfb5c04.avif",
+        "comun_caja-distrito-apertura_noche_2x_13.fe29efd3.avif",
+        "comun_caja-distrito-apertura_noche_2x_14.5d832bf0.avif",
+        "comun_caja-distrito-apertura_noche_2x_15.0015ea62.avif",
+        "comun_caja-distrito-apertura_noche_2x_16.fc37fe24.avif",
+        "comun_caja-distrito-apertura_noche_2x_17.8821a00a.avif",
+        "comun_caja-distrito-apertura_noche_2x_18.6976acfb.avif",
+        "comun_caja-distrito-apertura_noche_2x_19.7a8f4366.avif",
+        "comun_caja-distrito-apertura_noche_2x_20.9faaa147.avif",
+        "comun_caja-distrito-apertura_noche_2x_21.47c5670c.avif",
+        "comun_caja-distrito-apertura_noche_2x_22.2d0fd25d.avif",
+        "comun_caja-distrito-apertura_noche_2x_23.4fd0b991.avif",
+        "comun_caja-distrito-apertura_noche_2x_24.25d2e2ea.avif"
+       ],
+       "bytes": 412209
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-apertura_noche_2x_01.9bc46cfd.webp",
+        "comun_caja-distrito-apertura_noche_2x_02.6caf40f5.webp",
+        "comun_caja-distrito-apertura_noche_2x_03.16a64b03.webp",
+        "comun_caja-distrito-apertura_noche_2x_04.991a1037.webp",
+        "comun_caja-distrito-apertura_noche_2x_05.f1acf700.webp",
+        "comun_caja-distrito-apertura_noche_2x_06.d8e1209f.webp",
+        "comun_caja-distrito-apertura_noche_2x_07.7a282c11.webp",
+        "comun_caja-distrito-apertura_noche_2x_08.94376539.webp",
+        "comun_caja-distrito-apertura_noche_2x_09.b33fb8aa.webp",
+        "comun_caja-distrito-apertura_noche_2x_10.ea703a05.webp",
+        "comun_caja-distrito-apertura_noche_2x_11.77ac1156.webp",
+        "comun_caja-distrito-apertura_noche_2x_12.195c7707.webp",
+        "comun_caja-distrito-apertura_noche_2x_13.f10b8a23.webp",
+        "comun_caja-distrito-apertura_noche_2x_14.2dcb33f5.webp",
+        "comun_caja-distrito-apertura_noche_2x_15.a6e7a1f1.webp",
+        "comun_caja-distrito-apertura_noche_2x_16.6e5a5e3e.webp",
+        "comun_caja-distrito-apertura_noche_2x_17.f2557b5a.webp",
+        "comun_caja-distrito-apertura_noche_2x_18.a4eda87c.webp",
+        "comun_caja-distrito-apertura_noche_2x_19.5840e2ce.webp",
+        "comun_caja-distrito-apertura_noche_2x_20.16598e80.webp",
+        "comun_caja-distrito-apertura_noche_2x_21.96d6d9fa.webp",
+        "comun_caja-distrito-apertura_noche_2x_22.eaa26554.webp",
+        "comun_caja-distrito-apertura_noche_2x_23.498d248b.webp",
+        "comun_caja-distrito-apertura_noche_2x_24.138d0d43.webp"
+       ],
+       "bytes": 705520
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-apertura_noche_1x_01.ffe65856.avif",
+        "comun_caja-distrito-apertura_noche_1x_02.c5b6c57e.avif",
+        "comun_caja-distrito-apertura_noche_1x_03.3d45dd4e.avif",
+        "comun_caja-distrito-apertura_noche_1x_04.f43891f3.avif",
+        "comun_caja-distrito-apertura_noche_1x_05.6690d609.avif",
+        "comun_caja-distrito-apertura_noche_1x_06.cf11073a.avif",
+        "comun_caja-distrito-apertura_noche_1x_07.ae0a1bbc.avif",
+        "comun_caja-distrito-apertura_noche_1x_08.91e9fc06.avif",
+        "comun_caja-distrito-apertura_noche_1x_09.c89020d4.avif",
+        "comun_caja-distrito-apertura_noche_1x_10.596c055a.avif",
+        "comun_caja-distrito-apertura_noche_1x_11.96db320c.avif",
+        "comun_caja-distrito-apertura_noche_1x_12.0129fc4c.avif",
+        "comun_caja-distrito-apertura_noche_1x_13.2b950c0d.avif",
+        "comun_caja-distrito-apertura_noche_1x_14.3a84bb5c.avif",
+        "comun_caja-distrito-apertura_noche_1x_15.440fa809.avif",
+        "comun_caja-distrito-apertura_noche_1x_16.19178dc7.avif",
+        "comun_caja-distrito-apertura_noche_1x_17.542699cd.avif",
+        "comun_caja-distrito-apertura_noche_1x_18.bf73070a.avif",
+        "comun_caja-distrito-apertura_noche_1x_19.e96932d4.avif",
+        "comun_caja-distrito-apertura_noche_1x_20.5a616e10.avif",
+        "comun_caja-distrito-apertura_noche_1x_21.6ad72715.avif",
+        "comun_caja-distrito-apertura_noche_1x_22.68f84529.avif",
+        "comun_caja-distrito-apertura_noche_1x_23.3ddac8a8.avif",
+        "comun_caja-distrito-apertura_noche_1x_24.909b00ff.avif"
+       ],
+       "bytes": 177499
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-apertura_noche_1x_01.d49e41c9.webp",
+        "comun_caja-distrito-apertura_noche_1x_02.414dd0a3.webp",
+        "comun_caja-distrito-apertura_noche_1x_03.daa29512.webp",
+        "comun_caja-distrito-apertura_noche_1x_04.de82a839.webp",
+        "comun_caja-distrito-apertura_noche_1x_05.170ca7ef.webp",
+        "comun_caja-distrito-apertura_noche_1x_06.2722ba5e.webp",
+        "comun_caja-distrito-apertura_noche_1x_07.0444655b.webp",
+        "comun_caja-distrito-apertura_noche_1x_08.35c1825c.webp",
+        "comun_caja-distrito-apertura_noche_1x_09.f528dd2e.webp",
+        "comun_caja-distrito-apertura_noche_1x_10.a22988ff.webp",
+        "comun_caja-distrito-apertura_noche_1x_11.3b7bdfb7.webp",
+        "comun_caja-distrito-apertura_noche_1x_12.429cec8c.webp",
+        "comun_caja-distrito-apertura_noche_1x_13.f6e5c0d7.webp",
+        "comun_caja-distrito-apertura_noche_1x_14.35cdc45d.webp",
+        "comun_caja-distrito-apertura_noche_1x_15.c5375a38.webp",
+        "comun_caja-distrito-apertura_noche_1x_16.fdd356a3.webp",
+        "comun_caja-distrito-apertura_noche_1x_17.a94b62f4.webp",
+        "comun_caja-distrito-apertura_noche_1x_18.b59d86c1.webp",
+        "comun_caja-distrito-apertura_noche_1x_19.51b5d62a.webp",
+        "comun_caja-distrito-apertura_noche_1x_20.246267b4.webp",
+        "comun_caja-distrito-apertura_noche_1x_21.2ded6823.webp",
+        "comun_caja-distrito-apertura_noche_1x_22.cc028494.webp",
+        "comun_caja-distrito-apertura_noche_1x_23.8937ef59.webp",
+        "comun_caja-distrito-apertura_noche_1x_24.efa10e89.webp"
+       ],
+       "bytes": 299738
+      }
+     }
+    },
+    "dia": {
+     "2x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-apertura_dia_2x_01.56354082.avif",
+        "comun_caja-distrito-apertura_dia_2x_02.5f58d919.avif",
+        "comun_caja-distrito-apertura_dia_2x_03.75df2117.avif",
+        "comun_caja-distrito-apertura_dia_2x_04.7fddb07c.avif",
+        "comun_caja-distrito-apertura_dia_2x_05.841a715d.avif",
+        "comun_caja-distrito-apertura_dia_2x_06.ac67a928.avif",
+        "comun_caja-distrito-apertura_dia_2x_07.8170958a.avif",
+        "comun_caja-distrito-apertura_dia_2x_08.1828ffe4.avif",
+        "comun_caja-distrito-apertura_dia_2x_09.0af5f747.avif",
+        "comun_caja-distrito-apertura_dia_2x_10.e240392c.avif",
+        "comun_caja-distrito-apertura_dia_2x_11.6aeb3a3c.avif",
+        "comun_caja-distrito-apertura_dia_2x_12.ff17a992.avif",
+        "comun_caja-distrito-apertura_dia_2x_13.fcfe2831.avif",
+        "comun_caja-distrito-apertura_dia_2x_14.eadad6fb.avif",
+        "comun_caja-distrito-apertura_dia_2x_15.af21d540.avif",
+        "comun_caja-distrito-apertura_dia_2x_16.04d3d3c1.avif",
+        "comun_caja-distrito-apertura_dia_2x_17.9f8cae0b.avif",
+        "comun_caja-distrito-apertura_dia_2x_18.84011f54.avif",
+        "comun_caja-distrito-apertura_dia_2x_19.b74432f1.avif",
+        "comun_caja-distrito-apertura_dia_2x_20.ed14e3be.avif",
+        "comun_caja-distrito-apertura_dia_2x_21.b8649684.avif",
+        "comun_caja-distrito-apertura_dia_2x_22.0cbe09ae.avif",
+        "comun_caja-distrito-apertura_dia_2x_23.04b9338f.avif",
+        "comun_caja-distrito-apertura_dia_2x_24.b160510f.avif"
+       ],
+       "bytes": 392983
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-apertura_dia_2x_01.07dd1bbb.webp",
+        "comun_caja-distrito-apertura_dia_2x_02.fc780e44.webp",
+        "comun_caja-distrito-apertura_dia_2x_03.59d2ae03.webp",
+        "comun_caja-distrito-apertura_dia_2x_04.4a70040c.webp",
+        "comun_caja-distrito-apertura_dia_2x_05.8dd7bb00.webp",
+        "comun_caja-distrito-apertura_dia_2x_06.462d3eb3.webp",
+        "comun_caja-distrito-apertura_dia_2x_07.118ab89b.webp",
+        "comun_caja-distrito-apertura_dia_2x_08.d40f3ec3.webp",
+        "comun_caja-distrito-apertura_dia_2x_09.61b788e8.webp",
+        "comun_caja-distrito-apertura_dia_2x_10.3f2d5fc2.webp",
+        "comun_caja-distrito-apertura_dia_2x_11.71b70db6.webp",
+        "comun_caja-distrito-apertura_dia_2x_12.39a6f1f2.webp",
+        "comun_caja-distrito-apertura_dia_2x_13.a59d1c8f.webp",
+        "comun_caja-distrito-apertura_dia_2x_14.999e086e.webp",
+        "comun_caja-distrito-apertura_dia_2x_15.38391234.webp",
+        "comun_caja-distrito-apertura_dia_2x_16.5581f4fb.webp",
+        "comun_caja-distrito-apertura_dia_2x_17.06f60d7f.webp",
+        "comun_caja-distrito-apertura_dia_2x_18.417d6f91.webp",
+        "comun_caja-distrito-apertura_dia_2x_19.183acd4c.webp",
+        "comun_caja-distrito-apertura_dia_2x_20.60b179b8.webp",
+        "comun_caja-distrito-apertura_dia_2x_21.024581c1.webp",
+        "comun_caja-distrito-apertura_dia_2x_22.b0adfb1b.webp",
+        "comun_caja-distrito-apertura_dia_2x_23.2ba5dd3b.webp",
+        "comun_caja-distrito-apertura_dia_2x_24.f997aa09.webp"
+       ],
+       "bytes": 722308
+      }
+     },
+     "1x": {
+      "avif": {
+       "archivos": [
+        "comun_caja-distrito-apertura_dia_1x_01.9f13bf46.avif",
+        "comun_caja-distrito-apertura_dia_1x_02.8bb2e898.avif",
+        "comun_caja-distrito-apertura_dia_1x_03.dd086856.avif",
+        "comun_caja-distrito-apertura_dia_1x_04.484e254a.avif",
+        "comun_caja-distrito-apertura_dia_1x_05.5d81cebb.avif",
+        "comun_caja-distrito-apertura_dia_1x_06.e0f39835.avif",
+        "comun_caja-distrito-apertura_dia_1x_07.070506b6.avif",
+        "comun_caja-distrito-apertura_dia_1x_08.0635a825.avif",
+        "comun_caja-distrito-apertura_dia_1x_09.06b52481.avif",
+        "comun_caja-distrito-apertura_dia_1x_10.3189b023.avif",
+        "comun_caja-distrito-apertura_dia_1x_11.7922f4ea.avif",
+        "comun_caja-distrito-apertura_dia_1x_12.fa1496ea.avif",
+        "comun_caja-distrito-apertura_dia_1x_13.66e391fc.avif",
+        "comun_caja-distrito-apertura_dia_1x_14.517a8937.avif",
+        "comun_caja-distrito-apertura_dia_1x_15.622adc44.avif",
+        "comun_caja-distrito-apertura_dia_1x_16.bf9a9e73.avif",
+        "comun_caja-distrito-apertura_dia_1x_17.b550223a.avif",
+        "comun_caja-distrito-apertura_dia_1x_18.ee4359cc.avif",
+        "comun_caja-distrito-apertura_dia_1x_19.c91b1cf0.avif",
+        "comun_caja-distrito-apertura_dia_1x_20.dffca5c2.avif",
+        "comun_caja-distrito-apertura_dia_1x_21.c7c4365c.avif",
+        "comun_caja-distrito-apertura_dia_1x_22.42d617c5.avif",
+        "comun_caja-distrito-apertura_dia_1x_23.b6aa059d.avif",
+        "comun_caja-distrito-apertura_dia_1x_24.8eb56bad.avif"
+       ],
+       "bytes": 174040
+      },
+      "webp": {
+       "archivos": [
+        "comun_caja-distrito-apertura_dia_1x_01.a3eba4b1.webp",
+        "comun_caja-distrito-apertura_dia_1x_02.c311cd1d.webp",
+        "comun_caja-distrito-apertura_dia_1x_03.40c5dea9.webp",
+        "comun_caja-distrito-apertura_dia_1x_04.bde691fd.webp",
+        "comun_caja-distrito-apertura_dia_1x_05.3370d682.webp",
+        "comun_caja-distrito-apertura_dia_1x_06.7adaf037.webp",
+        "comun_caja-distrito-apertura_dia_1x_07.fe5df4d7.webp",
+        "comun_caja-distrito-apertura_dia_1x_08.d687b4f9.webp",
+        "comun_caja-distrito-apertura_dia_1x_09.06a06272.webp",
+        "comun_caja-distrito-apertura_dia_1x_10.a6ede52f.webp",
+        "comun_caja-distrito-apertura_dia_1x_11.9f9b2992.webp",
+        "comun_caja-distrito-apertura_dia_1x_12.d84c3d21.webp",
+        "comun_caja-distrito-apertura_dia_1x_13.a4926af8.webp",
+        "comun_caja-distrito-apertura_dia_1x_14.0af0fb00.webp",
+        "comun_caja-distrito-apertura_dia_1x_15.6e201767.webp",
+        "comun_caja-distrito-apertura_dia_1x_16.9f1e01a4.webp",
+        "comun_caja-distrito-apertura_dia_1x_17.17a100ab.webp",
+        "comun_caja-distrito-apertura_dia_1x_18.2b9eb0be.webp",
+        "comun_caja-distrito-apertura_dia_1x_19.365c8d29.webp",
+        "comun_caja-distrito-apertura_dia_1x_20.3e5e18f2.webp",
+        "comun_caja-distrito-apertura_dia_1x_21.39bbb6de.webp",
+        "comun_caja-distrito-apertura_dia_1x_22.65a72062.webp",
+        "comun_caja-distrito-apertura_dia_1x_23.b4c6daa0.webp",
+        "comun_caja-distrito-apertura_dia_1x_24.d5790620.webp"
+       ],
+       "bytes": 306450
+      }
+     }
+    }
+   },
+   "fotogramas": 24,
+   "fps": 30,
+   "anclajes": {
+    "dial": {
+     "x": 517.4,
+     "y": 557.5,
+     "r": 116.0,
+     "fondo": 3710.4
+    },
+    "dial_esfera": {
+     "x": 517.4,
+     "y": 557.5,
+     "r": 96.2,
+     "fondo": 3691.9
+    },
+    "dial_pomo": {
+     "x": 517.4,
+     "y": 557.5,
+     "r": 39.5,
+     "fondo": 3660.7
+    },
+    "bisagra": {
+     "x": 238.0,
+     "y": 630.3,
+     "r": 17.5,
+     "fondo": 3726.7
+    }
+   },
+   "anclajes_base": [
+    960,
+    1200
+   ],
+   "grados": [
+    0.0,
+    0.3,
+    1.3,
+    3.2,
+    6.6,
+    12.1,
+    21.2,
+    35.3,
+    51.7,
+    65.1,
+    74.7,
+    81.9,
+    87.3,
+    91.5,
+    94.8,
+    97.4,
+    99.5,
+    101.2,
+    102.5,
+    103.5,
+    104.2,
+    104.6,
+    104.9,
+    105.0
+   ],
+   "recorte": [
+    16,
+    250,
+    860,
+    1010
+   ],
+   "control_color": [
+    {
+     "modo": "noche",
+     "zona": [
+      482,
+      522,
+      488,
+      528
+     ],
+     "objetivo": "#EFE0BF",
+     "medido": "#F5DDC3",
+     "de2000": 5.4
+    },
+    {
+     "modo": "dia",
+     "zona": [
+      482,
+      522,
+      488,
+      528
+     ],
+     "objetivo": "#F1E8CF",
+     "medido": "#EBE5CD",
+     "de2000": 1.5
+    }
+   ]
+  }
+ }
+}

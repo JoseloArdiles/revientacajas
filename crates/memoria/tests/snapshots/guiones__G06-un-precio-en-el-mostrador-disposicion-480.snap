@@ -1,0 +1,62 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-un-precio-en-el-mostrador a 480 de ancho, 274 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero precio Vivo                      (18, 62) 193×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero precio Vivo                      (18, 62) 193×48
+   c5             casillero pase Vivo                        (18, 118) 193×48 halo
+   p4             pase Visita                                (175, 128) 28×28 halo
+   k-p4           Visita: (203, 142) → (211, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero precio Vivo                      (18, 62) 193×48
+   c5             casillero pase Vivo                        (18, 118) 193×48 halo
+   p4             pase Visita                                (175, 128) 28×28
+   k-p4           Visita: (203, 142) → (211, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero precio Vivo                      (18, 62) 193×48
+   c5             casillero pase Vivo                        (18, 118) 193×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 204) 464×62
+   r6             rótulo «50»                                (18, 232) 40×26 halo
+   k-r6-c5        Rotulo: (203, 142) → (38, 232)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero precio Vivo                      (18, 62) 193×48
+   c5             casillero pase Vivo                        (18, 118) 193×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 204) 464×62
+   r6             rótulo «50»                                (18, 232) 40×26
+   k-r6-c5        Rotulo: (203, 142) → (38, 232)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero precio Vivo                      (18, 62) 193×48 halo
+   c5             casillero pase Vivo                        (18, 118) 193×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 204) 464×62
+   r6             rótulo «50»                                (18, 232) 40×26
+   k-r6-c5        Rotulo: (203, 142) → (38, 232)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×180
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 204) 464×62
+   r6             rótulo «50»                                (18, 232) 40×26

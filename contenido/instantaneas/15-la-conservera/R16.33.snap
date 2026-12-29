@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.33-la-libreta-y-la-pizarra.toml
+---
+{
+  "reto": "R16.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Libreta: 11\nLibreta: 12\nPizarra: 10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

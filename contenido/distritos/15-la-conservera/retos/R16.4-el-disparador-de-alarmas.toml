@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.4"
+tipo = "compila"
+titulo = "El disparador de alarmas"
+nivel = "N2"
+conceptos = ["C16.2", "C16.1"]
+estado = "publicado"
+enunciado = "El Palanca ha hecho un aparato que apunta cada alarma que salta. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut alarmas = 0;
+    let disparar = || alarmas += 1;
+    disparar();
+    disparar();
+    println!("{alarmas}");
+}
+'''
+guion = "G16-el-disparador"
+libro = "13.1"
+explicacion = """
+`disparar` cambia `alarmas`: en el bolsillo lleva un pase de obra. Una navaja así solo se puede usar si ella también es `mut`: artículo E0596. Con
+`let mut disparar` compila, e imprime 2, porque las dos llamadas cambian la `alarmas` de fuera. Su insignia es [[fn-mut|`FnMut`]].
+"""
+explicacion_facil = """
+`disparar` es una closure: una función sin nombre. Cambia `alarmas`, que está fuera.
+Para eso lleva dentro un pase de obra (`&mut`).
+Entonces la closure también tiene que ser `mut`: artículo E0596.
+
+Con `let mut disparar` compila, e imprime 2.
+Las 2 llamadas cambian la `alarmas` de fuera.
+El trait de estas closures es [[fn-mut|`FnMut`]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Esta navaja solo mira lo que tiene alrededor, o cambia algo?" },
+    { herramienta = "rayos_x", texto = "Para cambiar algo hace falta permiso. Mira quién lo lleva y quién no.", lineas = [2, 3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let mut kilos = 0;` y `let mut cargar = |k| kilos += k;`, se puede llamar a `cargar(12)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Una *closure* no puede cambiar una variable de fuera"
+malentendido = "una-closure-no-ve-lo-de-fuera"
+feedback = "Sí puede, y para eso lleva un pase de obra. Lo que falta es otro permiso: el suyo."
+
+[[compila.motivos]]
+texto = "`alarmas` sigue prestada cuando se quiere imprimir"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "El pase de la navaja acaba en su último uso, que es la línea 5. En la 6 ya no hay ninguna obra."
+
+[[compila.motivos]]
+texto = "`disparar` cambia `alarmas`, y no se ha creado con `mut`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+2
+'''
+malentendido = "la-closure-cambia-sin-mut"
+feedback = "La cuenta es buena, y saldría eso con un `mut` más. `alarmas` lo lleva, pero `disparar` también cambia al usarse."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "la-closure-cambia-una-copia"
+feedback = "No lleva una copia: sin `move`, cambia la `alarmas` de fuera. Para eso le falta un permiso, y no lo tiene."

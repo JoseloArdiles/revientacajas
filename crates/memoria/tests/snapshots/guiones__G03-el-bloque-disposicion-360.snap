@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G03-el-bloque a 360 de ancho, 283 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×119
+   c3             casillero precio SinValor                  (18, 62) 324×48 halo
+   a4             bloque de la línea 2                       (18, 118) 324×27 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×175
+   c3             casillero precio SinValor                  (18, 62) 324×48
+   a4             bloque de la línea 2                       (18, 118) 324×83
+   c5             casillero horas Vivo                       (28, 140) 304×48 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×231
+   c3             casillero precio SinValor                  (18, 62) 324×48
+   a4             bloque de la línea 2                       (18, 118) 324×139
+   c5             casillero horas Vivo                       (28, 140) 304×48
+   c6             casillero hora Vivo                        (28, 196) 304×48 halo
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×231
+   c3             casillero precio Vivo                      (18, 62) 324×48 halo
+   a4             bloque de la línea 2                       (18, 118) 324×139
+   c5             casillero horas Vivo                       (28, 140) 304×48 halo
+   c6             casillero hora Vivo                        (28, 196) 304×48 halo
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×88
+   c3             casillero precio Vivo                      (18, 62) 324×48
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 344×267
+   b1             bandeja de main                            (8, 36) 344×88
+   c3             casillero precio Vivo                      (18, 62) 324×48 halo

@@ -1,0 +1,130 @@
+#:schema ../../../esquema/reto.schema.json
+# Cuarto paso de PF5m: se ejecuta con un argumento de menos. No imprime nada en la salida normal, y acaba con un 1.
+id = "PF5.4"
+tipo = "hueco"
+titulo = "Un aviso que no acabe en los apuntes"
+nivel = "N2"
+conceptos = ["C12.7", "C12.2"]
+estado = "publicado"
+# lint: permitir codex-archivo
+enunciado = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla, y no acabar en `apuntes.txt`. ¿Qué va en el hueco?"
+enunciado_facil = "Alguien escribe `chivato alarma > apuntes.txt` y se olvida del archivo de la radio. El aviso tiene que verse en la pantalla. No debe acabar en `apuntes.txt`. ¿Qué va en el hueco?"
+codigo = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            @@aviso@@;
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+libro = "12.6"
+# lint: permitir codex-archivo
+explicacion = """
+Un programa tiene dos salidas. `println!` escribe en la normal, que es la que `>` manda a un archivo. `eprintln!` escribe en la de errores, que se sigue viendo en la pantalla. Y `process::exit(1)`
+acaba el programa con un 1: cualquier número que no sea el 0 dice que algo ha fallado.
+"""
+explicacion_facil = """
+Un programa tiene 2 salidas:
+
+- `println!` escribe en la normal. Es la que `>` manda a un archivo.
+- `eprintln!` escribe en la de errores. Se sigue viendo en la pantalla.
+
+`process::exit(1)` acaba el programa con un 1.
+El 0 dice que todo ha ido bien. Cualquier otro número dice que algo ha fallado.
+"""
+pistas = [
+    # lint: permitir codex-archivo
+    { herramienta = "estetoscopio", texto = "El `>` se lleva a un archivo una de las dos salidas del programa. ¿Cuál?" },
+    { herramienta = "rayos_x", texto = "Mira cómo se queja `main` cuando lo que falla es la lectura.", lineas = [61] },
+    { herramienta = "chuleta", texto = "En una ventanilla, los recibos salen por la ranura y las quejas se dicen en voz alta. Si guardas los recibos, las quejas se oyen igual." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "compila"
+argumentos = ["alarma"]
+codigo_de_salida = 1
+salida = ''
+
+[hueco]
+modo = "fichas"
+fichas = ["println!(\"{uso}\")", "eprintln!(\"{uso}\")", "return Err(uso)"]
+
+[[hueco.huecos]]
+id = "aviso"
+aceptadas = [{ texto = "eprintln!(\"{uso}\")" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "println!(\"{uso}\")"
+malentendido = "hay-una-sola-salida"
+feedback = "Se escribiría en la salida normal, que ahora va a `apuntes.txt`. En la pantalla no se vería nada, y en los apuntes habría una queja."
+
+[[hueco.huecos.incorrectas]]
+texto = "return Err(uso)"
+malentendido = "main-devuelve-lo-que-sea"
+feedback = "`main` no promete ningún `Result`: su firma no lleva `->`. Aquí se acaba el camino, y hay que contarlo."

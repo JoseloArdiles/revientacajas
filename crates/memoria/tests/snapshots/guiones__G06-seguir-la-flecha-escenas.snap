@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `monedas` (i32) guarda 50 en la bandeja.
+   bandeja b1 de main
+     c3 mut monedas: i32, vivo, valor 50
+── Paso 3 · línea 3
+   Línea 3: `pase` recibe un pase de obra sobre `monedas`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut monedas: i32, vivo, valor 50
+     c5 pase: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: 50 + 20 = 70: cabe en un `i32`. `*pase` pasa a valer 70.
+   bandeja b1 de main
+     c3 mut monedas: i32, vivo, valor 70
+     c5 pase: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-4
+── Paso 5 · línea 5
+   Línea 5: Se lee `monedas`: vale 70.
+   bandeja b1 de main
+     c3 mut monedas: i32, vivo, valor 70
+     c5 pase: &mut i32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-4, caducado
+── Paso 6 · línea 6
+   Línea 6: Termina `main`: su bandeja se retira del mostrador.
+cinta p4 (Some("pase"), Obra): líneas 3 a 4

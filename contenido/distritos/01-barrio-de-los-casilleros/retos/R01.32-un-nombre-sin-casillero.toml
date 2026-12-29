@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.32"
+tipo = "compila"
+titulo = "Un nombre sin casillero"
+nivel = "N1"
+conceptos = ["C01.1", "C01.2"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    cajas = 3;
+    println!("Hay {cajas} cajas");
+}
+'''
+libro = "3.1"
+explicacion = """
+No compila: nadie ha creado `cajas`. Una variable nace con `let`, y hasta entonces su nombre no significa nada para el
+Escribano. Por eso señala las dos líneas que la usan, con el mismo artículo: E0425. Con un `let` al principio de la
+línea 2 se arreglan las dos.
+"""
+explicacion_facil = """
+No compila, porque nadie ha creado la variable `cajas`.
+Una variable se crea con `let`.
+Sin `let`, el Escribano (el compilador) no conoce ese nombre.
+
+Las líneas 2 y 3 usan `cajas`.
+La ficha señala las dos, con el mismo artículo: E0425.
+Con un `let` al principio de la línea 2 se arreglan las dos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién crea la variable: su nombre, el signo `=` o alguna palabra que va delante?" },
+    { herramienta = "rayos_x", texto = "Lee la línea 2 desde el principio. ¿Empieza como las demás variables que has visto?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Para pedir otra variable se escribe `let puerta = 7;`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }, { codigo = "E0425", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Nadie ha creado `cajas`: falta `let`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo de `cajas`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Se puede escribir, pero casi nunca hace falta: al ver un 3, Rust sabe que es un número entero. Lo que falta es algo anterior."
+
+[[compila.motivos]]
+texto = "Falta `mut` para poder darle un valor"
+malentendido = "mut-para-el-primer-valor"
+feedback = "`mut` hace falta para cambiar un valor que ya estaba. Este sería el primero, y para eso basta con crear la variable."
+
+[[compila.salidas]]
+salida = '''
+Hay 3 cajas
+'''
+malentendido = "las-variables-se-crean-solas"
+feedback = "En algunos lenguajes basta con escribir un nombre y un `=`. Rust pide que lo digas: así, un nombre mal escrito no crea otra variable sin querer."
+
+[[compila.salidas]]
+salida = '''
+Hay {cajas} cajas
+'''
+malentendido = "las-llaves-se-imprimen"
+feedback = "Las llaves nunca salen tal cual: Rust busca una variable con ese nombre. Aquí no la encuentra, y el programa no llega a existir."

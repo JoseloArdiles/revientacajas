@@ -1,0 +1,84 @@
+# Guion G05-el-cartel-de-la-marea: la lámina de R05.33, con su mismo código. Dar otra llave a una variable vacía la taquilla que
+# tenía, si todavía la tenía (C05.8). Compila.
+#
+# La lámina llama a cada taquilla por la variable que la encargó, y aquí las tres son de `cartel`. Con los tres textos en la
+# sonda se ve el orden: «bajamar» en la línea 4 y, en la `}`, «pleamar» (la tiene `faro`, que nació después) y «niebla».
+id = "G05-el-cartel-de-la-marea"
+titulo = "El cartel de la marea"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut cartel = String::from("bajamar");
+    println!("{cartel}");
+    cartel = String::from("pleamar");
+    let faro = cartel;
+    cartel = String::from("niebla");
+    println!("{faro} y {cartel}");
+}
+'''
+resultado = { tipo = "compila", salida = "bajamar\npleamar y niebla\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let mut cartel = Taquilla("cartel");
+    println!("{}", cartel.0);
+    cartel = Taquilla("cartel");
+    let faro = cartel;
+    cartel = Taquilla("cartel");
+    println!("{} {}", faro.0, cartel.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "cartel", tipo = "String", mutable = true, valor = { texto = "bajamar" } }]
+narracion = "El cartel dice «bajamar», y su llave cuelga del gancho de `cartel`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "cartel" },
+    { op = "imprimir", texto = "bajamar" },
+]
+narracion = "Se lee. La llave sigue en su gancho."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "cartel", valor = { texto = "pleamar" } }]
+narracion = "Llega otra llave, y en el gancho solo cabe una. La de «bajamar» se queda sin dueño, y su taquilla se vacía aquí mismo, sin esperar a la `}`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "cartel", a = "faro" }]
+narracion = "`cartel` entrega la llave de «pleamar» a `faro`. Ahora el gancho está vacío."
+
+[[paso]]
+linea = 6
+ops = [{ op = "asignar", variable = "cartel", valor = { texto = "niebla" } }]
+narracion = "Se escribe como la línea 4, pero el gancho estaba libre: nadie se queda sin dueño, y no se vacía nada."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "faro" },
+    { op = "usar", variable = "cartel" },
+    { op = "imprimir", texto = "pleamar y niebla" },
+]
+narracion = "Dos taquillas llenas, cada una con su dueño."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y en la `}` se vacían esas dos: la de `faro` y la de `cartel`."

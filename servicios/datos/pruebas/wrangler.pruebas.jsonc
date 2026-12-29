@@ -23,6 +23,6 @@
   "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
   "vars": {
     "RECOGIDA": "abierta",
-    "ORIGENES": "http://localhost:8799,https://revientacajas-ensayo.joseardiles.online"
+    "ORIGENES": "http://localhost:8799,http://localhost:4177,https://revientacajas-ensayo.joseardiles.online"
   }
 }

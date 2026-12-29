@@ -81,6 +81,20 @@ tokens = [
   { nombre = "marfil-esfera", valor = "#F1E8CF", nota = "esfera del dial" },
   { nombre = "tinta-esfera", valor = "#16332C", nota = "marcas y números del dial" },
   { nombre = "baquelita", valor = "#2B231E", nota = "interruptores" },
+  { nombre = "baquelita-luz", valor = "#54453B", nota = "el canto de la baquelita que mira a la luz" },
+]
+
+[[grupo]]
+titulo = "Metal y papel trabajados (plan 5.5.2 a 5.5.4): la misma pieza donde le da la luz y donde no"
+tokens = [
+  { nombre = "laton-luz", dia = "#896819", noche = "#EFD28A", nota = "arriba de un botón de latón" },
+  { nombre = "laton-sombra", dia = "#6B4E0C", noche = "#CFA648", nota = "abajo de un botón de latón" },
+  { nombre = "laton-canto", dia = "#463305", noche = "#80611B", nota = "el grueso de la tecla" },
+  { nombre = "placa-luz", valor = "#F1D691" },
+  { nombre = "placa-sombra", valor = "#C99F45" },
+  { nombre = "placa-canto", valor = "#80611B", nota = "el grueso de la chapa y la ranura de los tornillos" },
+  { nombre = "granate-canto", dia = "#5A1720", noche = "#4A0F18", nota = "el grueso de la tecla de peligro" },
+  { nombre = "papel", dia = "#FAFCF7", noche = "#22483E", nota = "fichas, telegramas y etiquetas: esmalte claro, no crema" },
 ]
 
 [[grupo]]
@@ -95,6 +109,7 @@ tokens = [
   { nombre = "relieve-1", valor = "inset 0 1px 0 var(--luz-canto), 0 2px 0 var(--sombra-chapa), 0 8px 16px -8px var(--sombra-caida)" },
   { nombre = "grabado", valor = "inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave)" },
   { nombre = "puerta", valor = "inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta)" },
+  { nombre = "ficha", valor = "inset 0 1px 0 var(--luz-canto), 0 1px 0 var(--sombra-chapa), 0 14px 28px -16px var(--sombra-puerta)", nota = "papel encima de todo" },
 ]
 
 [[grupo]]
@@ -163,6 +178,7 @@ tokens = [
   { nombre = "esmalte", dia = "#D8E4DC", noche = "#172C3D" },
   { nombre = "esmalte-alto", dia = "#EEF4EF", noche = "#203A50" },
   { nombre = "pizarra", dia = "#F6F9F4", noche = "#0F2130" },
+  { nombre = "papel", dia = "#FAFCF7", noche = "#233F57" },
 ]
 
 [[variante]]
@@ -173,6 +189,7 @@ tokens = [
   { nombre = "esmalte", dia = "#DCE2E4", noche = "#16332C" },
   { nombre = "esmalte-alto", dia = "#F0F3F4", noche = "#1F433A" },
   { nombre = "pizarra", dia = "#F7F9FA", noche = "#0F2621" },
+  { nombre = "papel", dia = "#FBFCFD", noche = "#22483E" },
 ]
 
 [[variante]]
@@ -183,6 +200,28 @@ tokens = [
   { nombre = "exito", valor = "var(--texto)" },
   { nombre = "error", dia = "#A4470F", noche = "#F4975A" },
   { nombre = "aviso", dia = "#6E5A00", noche = "#F2D35B" },
+  { nombre = "info", valor = "var(--texto)" },
+]
+
+[[variante]]
+nombre = "daltonismo-azul-amarillo"
+selector = ":root[data-daltonismo='azul-amarillo']"
+nota = "Colores para daltonismo azul y amarillo (K64): con tritanopía, el verde y el azul se separan por lo claros que son, y el rojo y el amarillo, también"
+tokens = [
+  { nombre = "exito", dia = "#06452A", noche = "#CFFCE1" },
+  { nombre = "error", dia = "#C2122B", noche = "#FF9190" },
+  { nombre = "aviso", dia = "#533300", noche = "#D6CF52" },
+  { nombre = "info", dia = "#0F50DC", noche = "#52B6FA" },
+]
+
+[[variante]]
+nombre = "laminas-con-daltonismo"
+selector = ":root:is([data-daltonismo='rojo-verde'], [data-daltonismo='azul-amarillo']) :is(.lamina, .minijuego .tablero)"
+nota = "Con colores para daltonismo, dentro de una lámina solo tienen color los estados de la memoria (K88): lo demás se distingue por su forma"
+tokens = [
+  { nombre = "exito", valor = "var(--texto)" },
+  { nombre = "error", valor = "var(--texto)" },
+  { nombre = "aviso", valor = "var(--texto)" },
   { nombre = "info", valor = "var(--texto)" },
 ]
 
@@ -199,10 +238,16 @@ tokens = [
   { nombre = "laton", dia = "#5A3E00", noche = "#FFD866" },
   { nombre = "sobre-laton", dia = "#FFFFFF", noche = "#0C221C" },
   { nombre = "borde", valor = "var(--texto)" },
+  { nombre = "laton-luz", valor = "var(--laton)" },
+  { nombre = "laton-sombra", valor = "var(--laton)" },
+  { nombre = "placa-luz", valor = "var(--placa)" },
+  { nombre = "placa-sombra", valor = "var(--placa)" },
+  { nombre = "papel", valor = "var(--esmalte)" },
   { nombre = "linea-actual", dia = "#FFF2C2", noche = "#2A3B1A" },
   { nombre = "relieve-1", valor = "0 0 0 2px var(--texto)" },
   { nombre = "grabado", valor = "inset 0 0 0 2px var(--texto)" },
   { nombre = "puerta", valor = "0 0 0 2px var(--texto)" },
+  { nombre = "ficha", valor = "0 0 0 2px var(--texto)" },
 ]
 
 [[variante]]
@@ -306,6 +351,99 @@ texto = "sobre-placa"
 fondo = "placa"
 tipo = "texto"
 canon = { noche = 7.51, dia = 8.58 }
+
+# --- El latón trabajado: las dos puntas de su brillo --------------------------------------------------
+[[contraste]]
+texto = "sobre-laton"
+fondo = "laton-luz"
+tipo = "texto"
+nota = "axe no mide el texto sobre un degradado: se mide aquí"
+
+[[contraste]]
+texto = "sobre-laton"
+fondo = "laton-sombra"
+tipo = "texto"
+
+[[contraste]]
+texto = "sobre-placa"
+fondo = "placa-luz"
+tipo = "texto"
+
+[[contraste]]
+texto = "sobre-placa"
+fondo = "placa-sombra"
+tipo = "texto"
+
+# --- Papel: fichas, telegramas y etiquetas ------------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "papel"
+tipo = "texto"
+minimo = 7.0
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "laton"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "borde"
+fondo = "papel"
+tipo = "interfaz"
+
+[[contraste]]
+texto = "exito"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "error"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "aviso"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "info"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "granate-texto"
+fondo = "papel"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "papel"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "laton"
+fondo = "papel"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "error"
+fondo = "papel"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "error"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-rojo-verde"
 
 # --- Granate ------------------------------------------------------------------------------------
 [[contraste]]
@@ -521,6 +659,103 @@ fondo = "exito-fondo"
 tipo = "texto"
 variante = "daltonismo-rojo-verde"
 
+# --- Daltonismo azul y amarillo ---------------------------------------------------------------------
+[[contraste]]
+texto = "exito"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "exito"
+fondo = "exito-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "error"
+fondo = "error-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "aviso"
+fondo = "aviso-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "esmalte"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "papel"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
+[[contraste]]
+texto = "info"
+fondo = "info-fondo"
+tipo = "texto"
+variante = "daltonismo-azul-amarillo"
+
 # --- Contraste alto ---------------------------------------------------------------------------------
 [[contraste]]
 texto = "texto"
@@ -569,3 +804,94 @@ texto = "exito"
 fondo = "esmalte"
 tipo = "texto"
 variante = "contraste-alto"
+
+# =================================================================================================
+# Distancias que se comprueban (CIEDE2000; plan 5.3.5, 5.3.6 y 6.5.8). Con «entre» se mide cada
+# color con todos los demás de la lista; con «de» y «a», uno con cada uno de los otros. `vision` dice
+# con qué ojos: "normal" y las tres simuladas con las matrices de Machado y colaboradores (2009).
+#
+# Por debajo de 10 dos colores se confunden si no están juntos; de 18 en adelante se distinguen sin
+# buscar la diferencia. Aun así, ningún estado depende solo de su color: todos llevan forma y palabra.
+# =================================================================================================
+
+# --- Lo que ha pasado: éxito, error, aviso e información -------------------------------------------------
+[[distancia]]
+entre = ["exito", "error", "aviso", "info"]
+vision = ["normal"]
+minimo = 18.0
+nota = "con daltonismo se juntan de dos en dos: para eso están las dos variantes"
+
+[[distancia]]
+entre = ["exito", "error", "aviso"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+nota = "la información lleva el mismo color que el éxito (K88)"
+
+[[distancia]]
+de = ["exito"]
+a = ["error", "aviso"]
+vision = ["normal", "protanopia", "deuteranopia"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+
+[[distancia]]
+entre = ["exito", "error", "aviso", "info"]
+vision = ["normal", "tritanopia"]
+minimo = 18.0
+variante = "daltonismo-azul-amarillo"
+
+# --- La memoria: los tres que se ven a la vez y, aparte, lo que ya no está ---------------------------------
+[[distancia]]
+entre = ["mem-dueno", "mem-compartido", "mem-mutable"]
+vision = ["normal", "protanopia", "deuteranopia", "tritanopia"]
+minimo = 19.0
+
+[[distancia]]
+de = ["mem-movido"]
+a = ["mem-dueno", "mem-compartido", "mem-mutable"]
+vision = ["normal", "protanopia", "deuteranopia", "tritanopia"]
+minimo = 16.0
+
+# --- El gris de lápiz de los comentarios no se confunde con ningún color que signifique algo -------------
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["mem-compartido", "mem-mutable", "mem-movido", "exito", "error", "aviso", "info", "laton"]
+vision = ["normal"]
+minimo = 18.0
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["protanopia", "deuteranopia", "tritanopia"]
+minimo = 15.0
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["error", "aviso"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+
+[[distancia]]
+de = ["codigo-comentario"]
+a = ["exito", "error", "aviso", "info"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-azul-amarillo"
+
+# --- Un aviso no es un préstamo: con colores para daltonismo, ninguno coincide con uno de la memoria (K88) -----
+[[distancia]]
+de = ["exito", "aviso", "info"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["normal"]
+minimo = 18.0
+variante = "daltonismo-rojo-verde"
+nota = "falta el error, que K88 pone del mismo naranja que mem-mutable: por eso no se usa dentro de las láminas"
+
+[[distancia]]
+de = ["exito", "error", "aviso", "info"]
+a = ["mem-compartido", "mem-mutable", "mem-movido"]
+vision = ["normal"]
+minimo = 6.0
+variante = "daltonismo-azul-amarillo"

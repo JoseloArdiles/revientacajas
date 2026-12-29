@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.4-el-diario-de-la-banda.toml
+---
+{
+  "reto": "R11.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Gato: 3\nSombra: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

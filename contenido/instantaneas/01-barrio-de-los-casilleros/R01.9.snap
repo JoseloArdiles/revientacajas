@@ -1,0 +1,105 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.9-pide-un-casillero.toml
+---
+{
+  "reto": "R01.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Llevo 10 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pedir=const",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "missing type for `const` item",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error: missing type for `const` item\n --> src/main.rs:2:16\n  |\n2 |     const botin = 10;\n  |                ^ help: provide a type for the constant: `: i32`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a type for the constant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pedir=var",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:2:5\n  |\n2 |     var botin = 10;\n  |     ^^^\n  |\nhelp: write `let` instead of `var` to introduce a new variable\n  |\n2 -     var botin = 10;\n2 +     let botin = 10;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "write `let` instead of `var` to introduce a new variable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pedir=const",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "missing type for `const` item",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error: missing type for `const` item\n --> src/main.rs:2:16\n  |\n2 |     const botin = 10;\n  |                ^ help: provide a type for the constant: `: i32`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a type for the constant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pedir=let",
+      "compila": true,
+      "salida": "Llevo 10 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pedir=var",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:2:5\n  |\n2 |     var botin = 10;\n  |     ^^^\n  |\nhelp: write `let` instead of `var` to introduce a new variable\n  |\n2 -     var botin = 10;\n2 +     let botin = 10;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "write `let` instead of `var` to introduce a new variable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

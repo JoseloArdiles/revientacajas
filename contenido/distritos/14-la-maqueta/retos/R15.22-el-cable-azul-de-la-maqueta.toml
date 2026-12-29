@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.22"
+tipo = "senalar"
+titulo = "El cable azul de la maqueta"
+nivel = "N2"
+conceptos = ["C15.9", "C09.1"]
+estado = "publicado"
+enunciado = "`Cable` lleva las dos insignias, y aun así este programa no compila con `cargo test`. Falta un `#[derive(Debug, PartialEq)]`:"
+enunciado_facil = "`Cable` lleva las 2 insignias. Aun así, este programa no compila con `cargo test`. Falta un `#[derive(Debug, PartialEq)]`:"
+codigo = '''
+enum Color {
+    Rojo,
+    Azul,
+}
+
+#[derive(Debug, PartialEq)]
+struct Cable {
+    color: Color,
+}
+
+fn cable(color: Color) -> Cable {
+    Cable { color }
+}
+
+#[test]
+fn no_son_el_mismo() {
+    let timbre = cable(Color::Rojo);
+    let foco = cable(Color::Azul);
+    assert_ne!(timbre, foco);
+}
+'''
+libro = "11.1"
+explicacion = """
+Para comparar dos `Cable` se comparan sus campos, uno a uno. El único que tiene es un `Color`, hecho en casa, y a ese nadie le ha puesto nada: artículos E0369 y E0277,
+en la línea 8. Las insignias no pasan de la ficha de fuera a lo que lleva dentro.
+"""
+explicacion_facil = """
+Para comparar 2 `Cable`, Rust compara sus campos uno a uno.
+El único campo es un `Color`, y a `Color` le faltan las insignias.
+Son los artículos E0369 y E0277, en la línea 8.
+
+Las insignias no pasan de un tipo a los que lleva dentro.
+Cada tipo necesita las suyas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe Rust si dos cables son iguales? ¿Qué tiene que mirar?" },
+    { herramienta = "rayos_x", texto = "Mira de qué tipo es el campo, y busca dónde está escrito ese tipo.", lineas = [8] },
+    { herramienta = "chuleta", texto = "Una `Caja` con una `Llave` dentro: si se quieren comparar cajas, la insignia va en las dos." },
+]
+
+[verificacion]
+resultado = "no_compila"
+pruebas = "lista"
+errores = [{ codigo = "E0369", linea = 8 }, { codigo = "E0277", linea = 8 }]
+
+[senalar]
+pregunta = "Toca la línea que tiene que llevarlo encima."
+lineas = [1]
+
+[porque]
+razones = [
+    { texto = "`assert_ne!` necesita otra insignia, distinta de las de `assert_eq!`", malentendido = "assert-ne-pide-iguales" },
+    { texto = "Dos cables se comparan campo a campo, y el color no sabe", correcta = true },
+    { texto = "La insignia tiene que llevarla la prueba, que es quien compara", malentendido = "la-insignia-se-pone-en-la-prueba" },
+]

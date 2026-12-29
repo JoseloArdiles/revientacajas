@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.60"
+tipo = "hueco"
+titulo = "Una avería en la línea"
+nivel = "N3"
+conceptos = ["C04.4", "C04.9"]
+estado = "publicado"
+enunciado = "El tranvía da vueltas hasta que se avería. El `loop` tiene que entregar la parada en la que pasa, para que se imprima `Averiado en la 7`. Elige cómo se frena:"
+enunciado_facil = "El tranvía da vueltas hasta que se avería. El `loop` tiene que entregar la parada en la que pasa. Así se imprime `Averiado en la 7`. Elige cómo se frena:"
+codigo = '''
+fn main() {
+    let mut vuelta = 0;
+    let averia = 'linea: loop {
+        vuelta += 1;
+        for parada in [4, 7, 9] {
+            if vuelta * parada > 20 {
+                @@freno@@;
+            }
+        }
+    };
+    println!("Averiado en la {averia}");
+}
+'''
+libro = "3.5"
+explicacion = """
+El freno tiene dos encargos: decir qué [[bucle]] se acaba y qué entrega. `break parada` frena el más cercano, el `for`, que no puede
+entregar nada: artículo E0571. `break 'linea` sí frena el `loop`, pero no le da ningún número. Van los dos, primero la etiqueta y después
+el valor. Pasa en la tercera vuelta: 3 por 7 son 21.
+"""
+explicacion_facil = """
+El freno (el `break`) dice 2 cosas: qué [[bucle]] acaba y qué entrega.
+
+- `break parada` frena el más cercano, el `for`. Un `for` no puede entregar nada. Es el artículo E0571.
+- `break 'linea` frena el `loop`, pero no le da ningún número.
+- `break 'linea parada` hace las 2 cosas. Primero va la etiqueta y después va el valor.
+
+La avería llega en la tercera vuelta: 3 por 7 son 21.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué bucle tiene que acabarse? ¿Y qué tiene que quedar guardado en `averia`?" },
+    { herramienta = "rayos_x", texto = "El hueco está dentro de un `for`, y quien guarda algo es el `loop` de la línea 3. ¿Qué hace falta para hablar con el de fuera?", lineas = [3, 5, 7] },
+    { herramienta = "chuleta", texto = "`let n = loop { break 8; };` guarda un 8. Con un `for` o un `while` en su lugar, no compila: no entregan nada." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Averiado en la 7
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["break parada", "break 'linea parada", "break 'linea"]
+
+[[hueco.huecos]]
+id = "freno"
+ancho = 14
+aceptadas = [{ texto = "break 'linea parada" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "break parada"
+malentendido = "break-frena-todos-los-bucles"
+feedback = "El valor es ese. Pero un `break` a secas solo frena el bucle más cercano, el `for`, y de un `for` no sale ningún valor."
+resultado = "no_compila"
+errores = [{ codigo = "E0571", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "break 'linea"
+malentendido = "el-loop-entrega-solo"
+feedback = "Frena el bucle que toca. Pero el `loop` no adivina que lo que interesa es `parada`: sin nada detrás, a `averia` no le llega ningún número."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 11 }]

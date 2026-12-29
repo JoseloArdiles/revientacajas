@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `plano` (String) es dueño de la taquilla 08: «Banco Central, planta 2», 23 de 23 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Banco Central, planta 2», 23 de Some(23), ocupada
+── Paso 3 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `plano` a `copia`. `plano` ya no se puede usar.
+   bandeja b1 de main
+     c5 plano: String, movido en la línea 3, gancho vacío
+     c6 copia: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Banco Central, planta 2», 23 de Some(23), ocupada
+── Paso 4 · línea 4
+   Línea 4: `plano` quiere mirar, pero no puede. Artículo E0382: `plano` se usa en la línea 4, pero entregó su llave en la línea 3.
+   bandeja b1 de main
+     c5 plano: String, movido en la línea 3, gancho vacío
+     c6 copia: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Banco Central, planta 2», 23 de Some(23), ocupada
+   ✕ E0382 en la línea 4, relacionadas [2, 3], culpable Some("c5"), piezas ["c6"]

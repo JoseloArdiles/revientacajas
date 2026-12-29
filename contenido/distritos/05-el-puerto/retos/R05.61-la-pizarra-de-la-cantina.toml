@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.61"
+tipo = "predecir_salida"
+titulo = "La pizarra de la cantina"
+nivel = "N2"
+conceptos = ["C05.7", "C05.2"]
+estado = "publicado"
+enunciado = "La cantina del muelle copia su pizarra dos veces a lo largo de la mañana: una para la cocina y otra para la calle. ¿Qué imprime este programa?"
+enunciado_facil = "La cantina copia su pizarra 2 veces durante la mañana. Una copia es para la cocina, y la otra, para la calle. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut pizarra = String::from("Merluza");
+    let cocina = pizarra.clone();
+    pizarra.push_str(" fresca");
+    let calle = pizarra.clone();
+    pizarra.push_str(" de hoy");
+    println!("{cocina}");
+    println!("{calle}");
+    println!("{pizarra}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Una gemela se queda con las letras que hay **en ese momento**. `cocina` se encargó con una palabra; `calle`, con dos. Después cada
+taquilla va por su lado: lo que se añade a `pizarra` no llega a las gemelas que ya se habían encargado, ni al revés. Son tres llaves y
+tres taquillas, y [[clonar]] dos veces cuesta el doble de memoria que una.
+"""
+explicacion_facil = """
+Una taquilla gemela guarda las letras que hay **en ese momento**.
+
+- `cocina` se encarga cuando `pizarra` dice `Merluza`.
+- `calle` se encarga cuando dice `Merluza fresca`.
+
+Después, cada texto va por separado.
+Lo que añades a `pizarra` no llega a las gemelas.
+
+Hay 3 llaves y 3 taquillas.
+[[clonar|Clonar]] 2 veces cuesta el doble de memoria que clonar una.
+"""
+guion = "G05-la-pizarra-de-la-cantina"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué había escrito en la pizarra cuando se encargó cada gemela?" },
+    { herramienta = "rayos_x", texto = "Lee solo hasta la línea 3 y apunta lo que hay en cada variable. Después, sigue hasta la 5.", lineas = [3, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números pasa igual: tras `let mut n = 1;`, `let a = n;`, `n = 2;` y `let b = n;`, en `a` hay un 1 y en `b`, un 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Merluza
+Merluza fresca
+Merluza fresca de hoy
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Merluza fresca de hoy
+Merluza fresca de hoy
+Merluza fresca de hoy
+'''
+malentendido = "clonar-comparte"
+feedback = "Eso saldría si las tres mirasen la misma taquilla. Pero `.clone()` encarga otra con lo que hay en ese momento, y lo que se añade después a `pizarra` ya no le llega."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Merluza
+Merluza
+Merluza
+'''
+malentendido = "string-inmutable"
+feedback = "La primera línea está bien. Pero un `String` sí cambia, si nació con `mut`: `push_str` añade letras a la taquilla de `pizarra`, y `calle` se encargó después de la primera vez."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Merluza
+Merluza
+Merluza fresca de hoy
+'''
+malentendido = "push-str-no-cambia"
+feedback = "La primera línea y la última están bien. Pero cuando se encarga la de `calle`, en la línea 5, la pizarra ya no dice lo mismo que en la 3: `push_str` ha escrito en ella."

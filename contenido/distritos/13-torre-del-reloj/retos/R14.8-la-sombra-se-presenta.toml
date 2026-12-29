@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+# rustc no le pone número a este error: se declara como `sintaxis`, que es como se llaman todos los que no lo llevan.
+# La primera propuesta es, letra por letra, la de su `help:`, que se ve antes de contestar.
+id = "R14.8"
+tipo = "arreglar"
+titulo = "La Sombra se presenta"
+nivel = "N3"
+conceptos = ["C14.4", "C00.9"]
+estado = "publicado"
+enunciado = "Si no le saludan, La Sombra dice su apodo; si le saludan, devuelve el saludo. El Escribano no deja pasar la línea 10. ¿Qué firma tiene que ir en la 6?"
+enunciado_facil = "Si nadie le saluda, La Sombra dice su apodo. Si le saludan, devuelve el saludo. El Escribano no deja pasar la línea 10. ¿Qué firma tiene que ir en la línea 6?"
+codigo = '''
+struct Ladron {
+    apodo: String,
+}
+
+impl Ladron {
+    fn @@firma:presentarse(&self, saludo: &str) -> &str@@ {
+        if saludo.is_empty() {
+            &self.apodo
+        } else {
+            saludo
+        }
+    }
+}
+
+fn main() {
+    let l = Ladron {
+        apodo: String::from("La Sombra"),
+    };
+    println!("{}", l.presentarse(""));
+}
+'''
+guion = "G14-dos-salidas-posibles"
+libro = "10.3"
+explicacion = """
+El tercer [[elision|sello]] ata lo que sale a `self`, y aquí a veces sale `saludo`. Hay que escribir el hilo, y en los dos pases, porque puede salir cualquiera. El `help:` solo
+ataba `saludo`: es una sugerencia, y no siempre acierta a la primera. Aun así, sirve: se aplica, se vuelve a compilar y se lee lo nuevo.
+"""
+explicacion_facil = """
+En un método, el tercer [[elision|sello]] ata la salida a `self`.
+Los sellos son reglas del Escribano (el compilador).
+Pero aquí a veces sale `saludo`.
+Tienes que escribir el hilo en los 2 pases, porque puede salir cualquiera.
+
+El `help:` solo ataba `saludo`. Es una sugerencia, y no siempre acierta a la primera.
+Aun así, sirve: la aplicas, compilas otra vez y lees lo nuevo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De cuántos sitios puede venir lo que devuelve este método?" },
+    { herramienta = "rayos_x", texto = "Mira qué devuelve cada rama, y busca en la firma de quién es.", lineas = [6, 8, 10], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "`fn turno<'a>(hoy: &'a str, ayer: &str) -> &'a str` vale si solo devuelve `hoy`. Si alguna vez devuelve `ayer`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 10 }]
+
+[escribano]
+anotaciones = [{ linea = 10, texto = "Aquí se devuelve `saludo`, que es de `'1`, y la firma promete algo de `'2`, que es `self`." }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+La Sombra
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "presentarse<'a>(&self, saludo: &'a str) -> &'a str" }
+malentendido = "la-sugerencia-siempre-basta"
+feedback = "Es lo que propone el `help:`, y probarlo es buena idea. Ahora falla el otro lado: el apodo es de `self`, que va suelto. La ficha nueva ya lo pide."
+
+[[arreglar.propuestas]]
+zonas = { firma = "presentarse<'a>(&'a self, saludo: &'a str) -> &'a str" }
+correcta = true
+feedback = "Puede salir el apodo o el saludo, y los dos van atados a lo que sale."
+
+[[arreglar.propuestas]]
+zonas = { firma = "presentarse<'a>(&'a self, saludo: &str) -> &'a str" }
+malentendido = "basta-con-atar-una-entrada"
+feedback = "Es lo mismo que ya hacía el tercer sello, pero escrito: lo que sale, atado a `self`. El saludo sigue suelto."

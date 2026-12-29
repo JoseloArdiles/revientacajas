@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.25"
+tipo = "senalar"
+titulo = "Dos salas y un lema"
+nivel = "N2"
+conceptos = ["C07.5", "C07.6"]
+estado = "publicado"
+enunciado = "En el Archivo Municipal hay dos salas y un lema en la puerta. El programa pone corchetes en cuatro líneas, y el Escribano no deja pasar una:"
+enunciado_facil = "En el Archivo Municipal hay 2 salas y un lema en la puerta. El programa usa corchetes en 4 líneas, y no compila por una de ellas:"
+codigo = '''
+fn main() {
+    let salas = ["Norte", "Sur"];
+    let lema = String::from("No tocar");
+    println!("{}", &lema[..2]);
+    println!("{}", salas[1]);
+    println!("{}", lema[1]);
+    println!("{}", &salas[0][..1]);
+}
+'''
+libro = "8.2"
+explicacion = """
+`salas` es una fila: `salas[1]` es su segundo elemento, `Sur`. `lema` es un texto, y `lema[1]` no dice si se quiere una letra o un
+byte: artículo E0277. Con un tramo, `&lema[..2]`, sí vale. Y la línea 7 hace las dos cosas, una detrás de otra: `salas[0]` es `Norte`,
+un elemento de la fila, y `[..1]` recorta un tramo de ese texto, la `N`.
+"""
+explicacion_facil = """
+`salas` es una fila. `salas[1]` es su segundo elemento: `Sur`.
+
+`lema` es un texto.
+`lema[1]` no dice si pides una letra o un byte. Es el artículo E0277.
+Con un tramo sí vale: `&lema[..2]`.
+
+La línea 7 hace 2 cosas, una detrás de otra:
+
+- `salas[0]` es `Norte`, un elemento de la fila.
+- `[..1]` recorta un tramo de ese texto: la `N`.
+"""
+guion = "G07-dos-salas-y-un-lema"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Antes de mirar los números, mira qué hay delante de los corchetes: ¿una fila o un texto?" },
+    { herramienta = "rayos_x", texto = "Apunta, para cada pareja de corchetes, dos cosas: qué se abre, y si se pide un número suelto o un tramo.", lineas = [4, 5, 6, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let v = [\"sol\", \"mar\"];`, `v[0]` es `sol` y `&v[0][..2]`, `so`. `v[0][1]` no compila: `v[0]` ya es un texto." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 6 }]
+
+[senalar]
+pregunta = "Toca la línea que no compila."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Delante de `lema` falta un `&`, como en las demás", malentendido = "el-texto-se-abre-por-posicion" },
+    { texto = "Un número suelto vale para una fila, pero no para un texto", correcta = true },
+    { texto = "Un `String` no se puede abrir con corchetes, ponga lo que ponga dentro", malentendido = "los-textos-no-se-recortan" },
+]

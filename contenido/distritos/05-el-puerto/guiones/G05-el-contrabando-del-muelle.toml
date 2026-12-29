@@ -1,0 +1,100 @@
+# Guion G05-el-contrabando-del-muelle: la lámina de R05.47, con su mismo código, que es el de J05. Compila.
+#
+# El parámetro se llama `bulto`, y no `carga`, a propósito: con el mismo nombre en `main` y en la función, la tabla de la
+# traza no sabría de cuál se pregunta. La tupla que vuelve se abre en la misma línea que la recibe: primero llega la llave
+# (paso 5) y después el número (paso 6).
+id = "G05-el-contrabando-del-muelle"
+titulo = "El contrabando del muelle"
+escena = "memoria"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let peso = bulto.len();
+    (bulto, peso)
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+
+fn main() {
+    let carga = String::from("relojes");
+    let (carga, peso) = revisar(carga);
+    let carga = sellar(carga);
+    println!("{carga} pesa {peso}");
+}
+'''
+resultado = { tipo = "compila", salida = "relojes [sellado] pesa 7\n" }
+
+[[paso]]
+linea = 11
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 12
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "relojes" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "revisar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "Primera ventanilla. `carga` entrega su llave a `bulto` y se queda con el gancho vacío. A la izquierda del `=` esperan dos variables."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "declarar", variable = "peso", tipo = "usize", valor = { entero = 7 } },
+]
+narracion = "`len` mira cuánto ocupa el texto: 7 bytes, uno por letra. Se mide ahora, mientras `bulto` tiene la llave."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "peso" },
+    { op = "volver", valor = { mover = "bulto" }, a = "carga" },
+]
+narracion = "La función entrega un estuche con la llave y el 7. La llave llega a un `carga` nuevo. La bandeja se retira sin ninguna llave dentro, así que no se vacía nada."
+
+[[paso]]
+linea = 13
+ops = [{ op = "declarar", variable = "peso", tipo = "usize", valor = { entero = 7 } }]
+narracion = "Y el 7, a `peso`. `let (carga, peso)` ha abierto el estuche: una variable por pieza, en el mismo orden."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "entrar", funcion = "sellar", firma = 6, argumentos = [
+        { parametro = "bulto", tipo = "String", mutable = true, valor = { mover = "carga" } },
+    ] },
+]
+narracion = "Segunda ventanilla, y otra vez se entrega la llave. Este `bulto` lleva `mut`: va a cambiar lo de dentro."
+
+[[paso]]
+linea = 7
+ops = [{ op = "modificar", variable = "bulto", nuevo = { texto = "relojes [sellado]" } }]
+narracion = "El sello se añade en la taquilla de siempre. `peso` ni se entera: guarda el 7 de antes."
+
+[[paso]]
+linea = 8
+ops = [{ op = "volver", valor = { mover = "bulto" }, a = "carga" }]
+narracion = "La llave vuelve por segunda vez, a otro `carga` nuevo que tapa a los de antes."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "usar", variable = "carga" },
+    { op = "usar", variable = "peso" },
+    { op = "imprimir", texto = "relojes [sellado] pesa 7" },
+]
+narracion = "Imprimir solo mira: la llave sigue en su sitio."
+
+[[paso]]
+linea = 16
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacía la 08, una sola vez. Ha habido tres `carga` y dos `bulto`, pero siempre una llave."

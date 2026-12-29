@@ -1,0 +1,54 @@
+# Guion G14-una-ficha-con-un-recorte: un `struct` que guarda un pase (C14.5). Compila.
+id = "G14-una-ficha-con-un-recorte"
+titulo = "Una ficha que mira"
+escena = "memoria"
+codigo = '''
+struct Aviso<'a> {
+    texto: &'a str,
+}
+
+fn main() {
+    let parte = String::from("02:15 ruido en el tejado");
+    let aviso = Aviso { texto: &parte[6..] };
+    println!("{}", aviso.texto);
+}
+'''
+resultado = { tipo = "compila", salida = "ruido en el tejado\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "el campo guarda un pase, con ese hilo" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_formulario", nombre = "Aviso", campos = ["texto: &'a str"] }]
+narracion = "La ficha guardará un pase, y no un texto suyo. `<'a>` anuncia el hilo, y el campo lo usa."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "parte", tipo = "String", valor = { texto = "02:15 ruido en el tejado" } }]
+narracion = "`parte` es dueño del texto. Su cinta llega hasta la línea 9."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "aviso", tipo = "Aviso", valor = { formulario = { tipo = "Aviso", campos = [["texto", { pase = { de = "parte", tipo = "visita", tramo = [6, 24] } }]] } } },
+]
+narracion = "La ficha no tiene letras suyas: mira un trozo de `parte`. El hilo de latón la ata a él, y su cinta tiene que caber en la de `parte`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "aviso.texto" },
+    { op = "imprimir", texto = "ruido en el tejado" },
+]
+narracion = "Se lee a través del pase. `parte` sigue ahí."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los dos: primero la ficha, que no tenía ninguna llave, y luego `parte`, que vacía su taquilla."

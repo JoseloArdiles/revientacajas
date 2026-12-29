@@ -1,0 +1,88 @@
+# Guion G05-tres-viajes-a-la-bodega: la lámina de R05.27, con su mismo código. Un número entra fotocopiado todas las veces, y un
+# `String` entra con su llave una sola vez (C05.5). No compila: E0382 al entregarla de nuevo.
+id = "G05-tres-viajes-a-la-bodega"
+titulo = "Tres viajes a la bodega"
+escena = "memoria"
+codigo = '''
+fn subir(bulto: String, bodega: u32) {
+    println!("Bodega {bodega}: {bulto}");
+}
+
+fn main() {
+    let bodega = 2;
+    let vino = String::from("vino");
+    let miel = String::from("miel");
+    subir(vino, bodega);
+    subir(miel, bodega);
+    subir(vino, bodega);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 11 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "bodega", tipo = "u32", valor = { entero = 2 } }]
+narracion = "Un número, en la bandeja. No tiene llave."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "vino", tipo = "String", valor = { texto = "vino" } }]
+narracion = "`vino` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "miel", tipo = "String", valor = { texto = "miel" } }]
+narracion = "Y `miel`, la de la 09."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "subir", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "vino" } },
+        { parametro = "bodega", tipo = "u32", valor = { copiar = "bodega" } },
+    ] },
+]
+narracion = "Primer viaje. Entran dos cosas de maneras distintas: del número, una fotocopia; del vino, su llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al acabar la función se vacía la taquilla del vino: nadie ha devuelto la llave. `bodega` sigue en `main`, con su 2."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "subir", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "miel" } },
+        { parametro = "bodega", tipo = "u32", valor = { copiar = "bodega" } },
+    ] },
+]
+narracion = "Segundo viaje. `bodega` sale otra vez, y no pasa nada: es otra fotocopia. La miel entrega su llave por primera vez."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bodega" },
+    { op = "usar", variable = "bulto" },
+]
+narracion = "Dentro, `bulto` puede leer: tiene la llave de la miel."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y también se vacía aquí."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "subir", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "vino" } },
+        { parametro = "bodega", tipo = "u32", valor = { copiar = "bodega" } },
+    ] },
+]
+narracion = "Tercer viaje. Con `bodega` no hay problema. Pero la llave del vino se entregó en la línea 9: no queda nada que dar. Artículo E0382."

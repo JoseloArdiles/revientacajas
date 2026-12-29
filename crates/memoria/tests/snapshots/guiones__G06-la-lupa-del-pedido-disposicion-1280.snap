@@ -1,0 +1,218 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-la-lupa-del-pedido a 1280 de ancho, 466 de alto
+── Paso 1 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero pedido Vivo                      (18, 62) 561×48 halo
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b7             bandeja de preparar                        (8, 36) 581×88 halo
+   c9             casillero pedido Vivo                      (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×88
+   c5             casillero pedido Vivo                      (18, 158) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   p6             pase Obra                                  (543, 72) 28×28 halo
+   l4             llave de la 08                             (543, 168) 28×28
+   k-p6           Obra: (571, 86) → (579, 182)
+   k-l4           Llave: (571, 182) → (691, 69)
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b13            bandeja de anadir                          (8, 36) 581×144 halo
+   c15            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c16            casillero cosa Vivo                        (18, 118) 561×48 halo
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   t10            taquilla 09 «mapa» (4 casillas)            (775, 36) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26 halo
+   l11            llave de la 09                             (543, 72) 28×28 halo
+   p6             pase Obra                                  (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-l11          Llave: (571, 86) → (813, 100)
+   k-r12-c16      Rotulo: (571, 142) → (42, 424)
+   k-p6           Obra: (571, 238) → (579, 334)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b13            bandeja de anadir                          (8, 36) 581×144
+   c15            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c16            casillero cosa Vivo                        (18, 118) 561×48
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   t10            taquilla 09 «mapa, » (6 casillas)          (775, 36) 108×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   l11            llave de la 09                             (543, 72) 28×28
+   p6             pase Obra                                  (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-l11          Llave: (571, 86) → (829, 100)
+   k-r12-c16      Rotulo: (571, 142) → (42, 424)
+   k-p6           Obra: (571, 238) → (579, 334)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b13            bandeja de anadir                          (8, 36) 581×144
+   c15            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c16            casillero cosa Vivo                        (18, 118) 561×48 halo
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   t10            taquilla 09 «mapa, lupa» (10 casillas)     (775, 36) 172×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   l11            llave de la 09                             (543, 72) 28×28
+   p6             pase Obra                                  (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-l11          Llave: (571, 86) → (861, 100)
+   k-r12-c16      Rotulo: (571, 142) → (42, 424)
+   k-p6           Obra: (571, 238) → (579, 334)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 7 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b7             bandeja de preparar                        (8, 36) 581×88
+   c9             casillero pedido Vivo                      (18, 62) 561×48
+   b1             bandeja de main                            (8, 132) 581×88
+   c5             casillero pedido Vivo                      (18, 158) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   t10            taquilla 09 «» (10 casillas)               (775, 36) 172×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   p6             pase Obra                                  (543, 72) 28×28
+   l4             llave de la 08                             (543, 168) 28×28
+   k-p6           Obra: (571, 86) → (579, 182)
+   k-l4           Llave: (571, 182) → (691, 69)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b19            bandeja de anadir                          (8, 36) 581×144 halo
+   c21            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c22            casillero cosa Vivo                        (18, 118) 561×48 halo
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa» (4 casillas)            (691, 36) 76×64
+   t10            taquilla 09 «» (10 casillas)               (775, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26 halo
+   p17            pase Obra                                  (543, 72) 28×28 halo
+   p6             pase Obra                                  (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-p17          Obra: (571, 86) → (579, 334)
+   k-r18-c22      Rotulo: (571, 142) → (102, 424)
+   k-p6           Obra: (571, 238) → (579, 334)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 9 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b19            bandeja de anadir                          (8, 36) 581×144
+   c21            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c22            casillero cosa Vivo                        (18, 118) 561×48
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa, » (6 casillas)          (691, 36) 108×64 halo
+   t10            taquilla 09 «» (10 casillas)               (807, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26
+   p17            pase Obra                                  (543, 72) 28×28
+   p6             pase Obra caducado                         (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-p17          Obra: (571, 86) → (579, 334)
+   k-r18-c22      Rotulo: (571, 142) → (102, 424)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 10 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b19            bandeja de anadir                          (8, 36) 581×144
+   c21            casillero hoja Vivo                        (18, 62) 561×48 halo
+   c22            casillero cosa Vivo                        (18, 118) 561×48 halo
+   b7             bandeja de preparar                        (8, 188) 581×88
+   c9             casillero pedido Vivo                      (18, 214) 561×48
+   b1             bandeja de main                            (8, 284) 581×88
+   c5             casillero pedido Vivo                      (18, 310) 561×48
+   t3             taquilla 08 «mapa, lacre» (11 casillas)    (691, 36) 188×64 halo
+   t10            taquilla 09 «» (10 casillas)               (887, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26
+   p17            pase Obra                                  (543, 72) 28×28
+   p6             pase Obra caducado                         (543, 224) 28×28
+   l4             llave de la 08                             (543, 320) 28×28
+   k-p17          Obra: (571, 86) → (579, 334)
+   k-r18-c22      Rotulo: (571, 142) → (102, 424)
+   k-l4           Llave: (571, 334) → (691, 69)
+── Paso 11 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b7             bandeja de preparar                        (8, 36) 581×88
+   c9             casillero pedido Vivo                      (18, 62) 561×48
+   b1             bandeja de main                            (8, 132) 581×88
+   c5             casillero pedido Vivo                      (18, 158) 561×48
+   t3             taquilla 08 «mapa, lacre» (11 casillas)    (691, 36) 188×64
+   t10            taquilla 09 «» (10 casillas)               (887, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26
+   p6             pase Obra caducado                         (543, 72) 28×28
+   l4             llave de la 08                             (543, 168) 28×28
+   k-l4           Llave: (571, 182) → (691, 69)
+── Paso 12 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero pedido Vivo                      (18, 62) 561×48
+   t3             taquilla 08 «mapa, lacre» (11 casillas)    (691, 36) 188×64
+   t10            taquilla 09 «» (10 casillas)               (887, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 13 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero pedido Vivo                      (18, 62) 561×48 halo
+   t3             taquilla 08 «mapa, lacre» (11 casillas)    (691, 36) 188×64
+   t10            taquilla 09 «» (10 casillas)               (887, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 14 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×372
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×372
+   t3             taquilla 08 «» (11 casillas)               (691, 36) 188×64 halo
+   t10            taquilla 09 «» (10 casillas)               (887, 36) 172×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 396) 1264×62
+   r12            rótulo «lupa»                              (18, 424) 48×26
+   r18            rótulo «lacre»                             (74, 424) 56×26

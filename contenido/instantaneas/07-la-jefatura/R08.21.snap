@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.21-treinta-fichas-y-un-cajon.toml
+---
+{
+  "reto": "R08.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:11\n   |\n10 |     abrir(fichas);\n   |     ----- ^^^^^^ expected `Cajon`, found integer\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:3:4\n   |\n 3 | fn abrir(cajon: Cajon) {\n   |    ^^^^^ ------------\nhelp: try wrapping the expression in `Cajon`\n   |\n10 |     abrir(Cajon(fichas));\n   |           ++++++      +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Cajon`, found integer",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Cajon`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

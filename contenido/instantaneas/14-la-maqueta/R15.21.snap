@@ -1,0 +1,155 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.21-turno-de-noche-en-carton.toml
+---
+{
+  "reto": "R15.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test son_dieciseis_horas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta insignias=PartialEq",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Turno` doesn't implement `Debug`",
+          "linea": 13,
+          "columna": 5,
+          "texto": "error[E0277]: `Turno` doesn't implement `Debug`\n  --> src/lib.rs:13:5\n   |\n13 |     assert_eq!(turno_doble(), doble);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Turno`\n   |\nhelp: consider annotating `Turno` with `#[derive(Debug)]`\n   |\n 2 + #[derive(Debug)]\n 3 | struct Turno {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Turno`",
+              "linea": 13
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Turno` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta insignias=Debug",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `Turno`",
+          "linea": 13,
+          "columna": 5,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `Turno`\n  --> src/lib.rs:13:5\n   |\n13 |     assert_eq!(turno_doble(), doble);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |     |\n   |     Turno\n   |     Turno\n   |\nnote: an implementation of `PartialEq` might be missing for `Turno`\n  --> src/lib.rs:2:1\n   |\n 2 | struct Turno {\n   | ^^^^^^^^^^^^ must implement `PartialEq`\nhelp: consider annotating `Turno` with `#[derive(PartialEq)]`\n   |\n 2 + #[derive(PartialEq)]\n 3 | struct Turno {\n   |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "Turno",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "Turno",
+              "linea": 13
+            },
+            {
+              "clase": "Nota",
+              "original": "an implementation of `PartialEq` might be missing for `Turno`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "must implement `PartialEq`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Turno` with `#[derive(PartialEq)]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas insignias=PartialEq",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Turno` doesn't implement `Debug`",
+          "linea": 13,
+          "columna": 5,
+          "texto": "error[E0277]: `Turno` doesn't implement `Debug`\n  --> src/lib.rs:13:5\n   |\n13 |     assert_eq!(turno_doble(), doble);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Turno`\n   |\nhelp: consider annotating `Turno` with `#[derive(Debug)]`\n   |\n 2 + #[derive(Debug)]\n 3 | struct Turno {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Turno`",
+              "linea": 13
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Turno` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas insignias=Debug, PartialEq",
+      "compila": true,
+      "salida": "test son_dieciseis_horas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas insignias=Debug",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `Turno`",
+          "linea": 13,
+          "columna": 5,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `Turno`\n  --> src/lib.rs:13:5\n   |\n13 |     assert_eq!(turno_doble(), doble);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |     |\n   |     Turno\n   |     Turno\n   |\nnote: an implementation of `PartialEq` might be missing for `Turno`\n  --> src/lib.rs:2:1\n   |\n 2 | struct Turno {\n   | ^^^^^^^^^^^^ must implement `PartialEq`\nhelp: consider annotating `Turno` with `#[derive(PartialEq)]`\n   |\n 2 + #[derive(PartialEq)]\n 3 | struct Turno {\n   |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "Turno",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "Turno",
+              "linea": 13
+            },
+            {
+              "clase": "Nota",
+              "original": "an implementation of `PartialEq` might be missing for `Turno`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "must implement `PartialEq`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Turno` with `#[derive(PartialEq)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

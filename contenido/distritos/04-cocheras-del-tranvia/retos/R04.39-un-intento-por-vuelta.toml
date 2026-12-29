@@ -1,0 +1,284 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.39"
+tipo = "escribir"
+titulo = "Un intento por vuelta"
+nivel = "N3"
+conceptos = ["C04.10", "C04.4"]
+estado = "publicado"
+enunciado = "La caja de la garita se abre con el 37. El programa prueba cuatro números, pero no cuenta los intentos ni se para al acertar. Escribe lo que falta dentro del `for` para que imprima `Intentos: 3`:"
+enunciado_facil = "La caja de la garita se abre con el 37. El programa prueba 4 números. No cuenta los intentos y no se para al acertar. Escribe lo que falta dentro del `for` para que imprima `Intentos: 3`:"
+libro = "2"
+explicacion = """
+Cada [[vuelta]] es un intento, así que lo primero es sumarlo: `intentos += 1;`. Después se pregunta, `if numero == 37`, y dentro va el
+`break`, que frena sin probar el 40. El orden importa: si la suma fuera detrás del `if`, el intento que acierta se quedaría sin contar y
+saldrían 2.
+"""
+explicacion_facil = """
+Cada [[vuelta]] es un intento.
+
+1. Primero se suma: `intentos += 1;`.
+2. Después se pregunta: `if numero == 37`.
+3. Dentro del `if` va el `break`. Así el programa no prueba el 40.
+
+El orden importa.
+Con la suma detrás del `if`, el intento que acierta no se cuenta.
+Salen 2.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta pasan dos cosas: se gasta un intento y se mira si se ha acertado. ¿En qué orden, para que el último también cuente?" },
+    { herramienta = "rayos_x", texto = "Hacen falta una suma sobre `intentos` y un `if` que compare `numero` con 37. En las llaves del `if` va una sola orden, la de salir." },
+    { herramienta = "chuleta", texto = "Un caso parecido: viajeros que suben hasta que una parada está vacía.", codigo = '''
+fn main() {
+    let mut suben = 0;
+    for gente in [4, 9, 0, 6] {
+        if gente == 0 {
+            break;
+        }
+        suben += gente;
+    }
+    println!("Suben {suben}");
+}
+''', salida = '''
+Suben 13
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Intentos: 3
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["intentos"]
+plantilla = '''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+
+    }
+    println!("Intentos: {intentos}");
+}
+'''
+# Las mismas pocas ideas combinadas: cómo se suma, el orden de la pregunta y cómo se imprime. Las últimas empiezan en 1 y suman
+# solo cuando se falla.
+aceptados = [
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {}", intentos);
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if 37 == numero {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if 37 == numero {
+            break;
+        }
+    }
+    println!("Intentos: {}", intentos);
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {}", intentos);
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if 37 == numero {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if 37 == numero {
+            break;
+        }
+    }
+    println!("Intentos: {}", intentos);
+}
+''',
+'''
+fn main() {
+    let mut intentos: u32 = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 1;
+    for numero in [50, 25, 37, 40] {
+        if numero == 37 {
+            break;
+        }
+        intentos += 1;
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 1;
+    for numero in [50, 25, 37, 40] {
+        if 37 == numero {
+            break;
+        }
+        intentos += 1;
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos: u32 = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if numero == 37 {
+            break;
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 1;
+    for numero in [50, 25, 37, 40] {
+        if numero == 37 {
+            break;
+        }
+        intentos = intentos + 1;
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 1;
+    for numero in [50, 25, 37, 40] {
+        if 37 == numero {
+            break;
+        }
+        intentos = intentos + 1;
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if numero == 37 {
+            break
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos += 1;
+        if 37 == numero {
+            break
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if numero == 37 {
+            break
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 0;
+    for numero in [50, 25, 37, 40] {
+        intentos = intentos + 1;
+        if 37 == numero {
+            break
+        }
+    }
+    println!("Intentos: {intentos}");
+}
+''',
+]

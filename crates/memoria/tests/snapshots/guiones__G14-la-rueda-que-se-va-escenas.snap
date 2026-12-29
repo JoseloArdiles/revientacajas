@@ -1,0 +1,42 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `vista` (&Rueda) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c3 vista: &Rueda, sin valor, gancho vacío
+── Paso 3 · línea 7
+   Línea 7: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 vista: &Rueda, sin valor, gancho vacío
+     bloque a4 (línea 7)
+── Paso 4 · línea 8
+   Línea 8: `rueda` (Rueda) guarda Rueda { dientes: 60 } en la bandeja.
+   bandeja b1 de main
+     c3 vista: &Rueda, sin valor, gancho vacío
+     bloque a4 (línea 7)
+     c6 rueda: Rueda, vivo, Rueda { dientes: 60 }
+── Paso 5 · línea 9
+   Línea 9: `vista` recibe un pase de visita sobre `rueda`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 vista: &Rueda, vivo, pase p7
+     bloque a4 (línea 7)
+     c6 rueda: Rueda, vivo, Rueda { dientes: 60 }
+   pase p7 Visita sobre Casillero { casillero: "c6" }, titular Some("c3"), cinta 9-11
+── Paso 6 · línea 10
+   Línea 10: Se cierra el bloque. Artículo E0597: `rueda` se libera al cerrar el bloque en la línea 10, pero el pase de `vista` se usa todavía en la línea 11.
+   bandeja b1 de main
+     c3 vista: &Rueda, vivo, pase p7
+   pase p7 Visita sobre Casillero { casillero: "c6" }, titular Some("c3"), cinta 9-11
+   ✕ E0597 en la línea 9, relacionadas [8, 10, 11], culpable Some("c6"), piezas ["p7", "c3"]
+── Paso 7 · línea 11
+   (lo que vendría después)
+   Línea 11, lo que vendría después (el programa no llega a existir): `vista` usa su pase de visita.
+   bandeja b1 de main
+     c3 vista: &Rueda, vivo, pase p7
+   pase p7 Visita sobre Casillero { casillero: "c6" }, titular Some("c3"), cinta 9-11
+cinta p7 (Some("vista"), Visita): líneas 9 a 11

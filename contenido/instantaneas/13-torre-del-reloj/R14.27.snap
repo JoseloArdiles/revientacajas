@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.27-ruido-y-niebla.toml
+---
+{
+  "reto": "R14.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0505",
+          "mensaje": "cannot move out of `niebla` because it is borrowed",
+          "linea": 13,
+          "columna": 14,
+          "texto": "error[E0505]: cannot move out of `niebla` because it is borrowed\n  --> src/main.rs:13:14\n   |\n11 |     let niebla = String::from(\"04:30 niebla\");\n   |         ------ binding `niebla` declared here\n12 |     let primero = antes(&ruido, &niebla);\n   |                                 ------- borrow of `niebla` occurs here\n13 |     archivar(niebla);\n   |              ^^^^^^ move out of `niebla` occurs here\n14 |     println!(\"Primero, {primero}\");\n   |                         ------- borrow later used here\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n12 |     let primero = antes(&ruido, &niebla.clone());\n   |                                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move out of `niebla` occurs here",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `niebla` declared here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow of `niebla` occurs here",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 14
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

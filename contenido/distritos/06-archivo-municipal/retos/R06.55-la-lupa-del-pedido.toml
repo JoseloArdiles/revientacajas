@@ -1,0 +1,103 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.55"
+tipo = "encontrar_bug"
+titulo = "La lupa del pedido"
+nivel = "N3"
+conceptos = ["C06.2", "C05.7"]
+estado = "publicado"
+enunciado = "El pedido tiene que acabar en `mapa, lupa, lacre`. El programa compila, pero la lupa no aparece. Toca la línea culpable y arréglala:"
+codigo = '''
+fn anadir(hoja: &mut String, cosa: &str) {
+    hoja.push_str(", ");
+    hoja.push_str(cosa);
+}
+
+fn preparar(pedido: &mut String) {
+    anadir(&mut pedido.clone(), "lupa");
+    anadir(pedido, "lacre");
+}
+
+fn main() {
+    let mut pedido = String::from("mapa");
+    preparar(&mut pedido);
+    println!("{pedido}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`anadir` escribe allí adonde lleva el pase. `&mut pedido.clone()` es un pase de obra a una taquilla gemela: la lupa se apunta en ella y,
+como nadie guarda su llave, se vacía al acabar la línea. `pedido` ya es un pase de obra, el que llega de `main`. Se da tal cual, sin
+otro `&mut` delante, y cuando la función termina se puede volver a usar.
+"""
+explicacion_facil = """
+`anadir` escribe en el texto al que lleva el pase.
+`&mut pedido.clone()` es un pase a una taquilla gemela, es decir, a una copia.
+La lupa se apunta en esa copia.
+La copia no tiene dueño, y su taquilla se vacía al acabar la línea.
+
+`pedido` ya es un pase de obra, el que llega de `main`.
+Se da tal cual, sin otro `&mut` delante.
+Cuando la función termina, `pedido` se puede volver a usar.
+"""
+guion = "G06-la-lupa-del-pedido"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos veces se escribe con un pase de obra. ¿Hasta qué texto lleva cada uno?" },
+    { herramienta = "rayos_x", texto = "Las dos llamadas a `anadir` no entregan lo mismo. En cada una, pregúntate quién tiene la llave del texto en el que se escribe.", lineas = [7, 8, 13], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con una lista: `v.clone().push(3);` compila, y `v` se queda sin el 3. Se ha puesto en una lista gemela que no guarda nadie." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+mapa, lacre
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+mapa, lupa, lacre
+'''
+lineas_culpables = [7]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 7, texto = "    anadir(pedido, \"lupa\");" },
+    { linea = 7, texto = "    anadir(&mut *pedido, \"lupa\");", nota = "También vale: sigue la flecha y pide un pase a lo que hay al final. Con `pedido` a secas, Rust lo hace solo." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 7
+texto = "    anadir(&mut pedido, \"lupa\");"
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "Fuera la copia, bien. Pero `pedido` ya es un pase de obra: con otro `&mut` se pide un pase al pase. Artículo E0596."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 7 }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 7
+texto = "    anadir(&pedido, \"lupa\");"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "La copia sobraba, sí. Pero `&` es un pase de visita, y `anadir` pide uno de obra porque va a escribir: artículo E0308."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 7
+texto = "    anadir(pedido.clone(), \"lupa\");"
+malentendido = "clonar-por-si-acaso"
+feedback = "Sigue siendo una copia, y ahora se entrega con su llave. `anadir` pide un `&mut String`: artículo E0308."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 8
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "Parece que le falta un `&mut`, pero `pedido` ya es un pase de obra. Esta llamada funciona: el lacre sí llega al pedido."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 3
+malentendido = "la-suma-esta-mal"
+feedback = "Aquí se escribe cada cosa, y se escribe bien: con el lacre funciona. Lo que falla es adónde lleva el pase una de las veces."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 14
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se nota que falta algo, pero no nace ahí. Esta línea imprime lo que hay en el pedido, y a él no ha llegado la lupa."

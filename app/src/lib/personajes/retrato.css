@@ -1,0 +1,51 @@
+/*
+ * El trazo del «retrato de rotulista» (plan 5.6.2), el mismo para los bustos, el Jefe de cuerpo entero, las posturas
+ * del Escribano y el carrito del Tuerto: formas planas, una sola línea de contorno en tinta y dos tonos de luz.
+ */
+.retrato {
+	display: block;
+	width: 100%;
+	height: 100%;
+	/* La luz sale de la farola de noche y de la ventana de día. */
+	--sombra-de-retrato: rgb(9 45 38 / 0.26);
+}
+:root[data-tema='dia'] .retrato {
+	--sombra-de-retrato: rgb(38 62 84 / 0.18);
+}
+/* Una pieza con su contorno. */
+.retrato .t {
+	stroke: #0c1f1a;
+	stroke-width: 2.8;
+	stroke-linejoin: round;
+}
+/* Una línea de dentro: un pliegue, una costura. */
+.retrato .l {
+	fill: none;
+	stroke: #0c1f1a;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+/* Una línea de su propio color. */
+.retrato .g {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.retrato .s {
+	fill: var(--sombra-de-retrato);
+}
+/* Las chapetas. */
+.retrato .c {
+	fill: #c4553f;
+	opacity: 0.28;
+}
+/* El cristal de unas gafas. */
+.retrato .v {
+	fill: rgb(255 255 255 / 0.16);
+	stroke: #d9a93f;
+	stroke-width: 3.6;
+}
+.retrato .haz {
+	fill: var(--luz-sodio);
+	opacity: 0.75;
+}

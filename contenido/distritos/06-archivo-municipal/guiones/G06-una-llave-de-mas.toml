@@ -1,0 +1,108 @@
+# Guion G06-una-llave-de-mas: la lámina de R06.49, con su mismo código. No compila: E0382 al leer algo que se quedó una función
+# (C06.7). Es lo que se arregla con un pase de obra.
+id = "G06-una-llave-de-mas"
+titulo = "Una llave de más"
+escena = "memoria"
+codigo = '''
+fn anadir_herramienta(mut mochila: String, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.push_str(", ");
+    }
+    mochila.push_str(nueva);
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() {
+        0
+    } else {
+        mochila.matches(", ").count() + 1
+    }
+}
+
+fn main() {
+    let mut equipo = String::from("cuerda");
+    let visita = &equipo;
+    println!("Antes: {visita}");
+    println!("Total: {}", cuantas_herramientas(visita));
+    let obra = equipo;
+    anadir_herramienta(obra, "lupa");
+    println!("Después: {equipo}");
+    println!("Total: {}", cuantas_herramientas(&equipo));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 23 }] }
+lineas_sin_paso = [
+    { linea = 8, motivo = "La cuenta solo mira." },
+    { linea = 9, motivo = "La cuenta solo mira." },
+    { linea = 10, motivo = "La cuenta solo mira." },
+    { linea = 12, motivo = "La cuenta solo mira." },
+    { linea = 24, motivo = "El Escribano ya ha parado en la línea 23." },
+]
+
+[[paso]]
+linea = 16
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 17
+ops = [{ op = "declarar", variable = "equipo", tipo = "String", mutable = true, valor = { texto = "cuerda" } }]
+narracion = "`equipo` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 18
+ops = [{ op = "prestar", de = "equipo", a = "visita", tipo = "visita" }]
+narracion = "Un pase de visita."
+
+[[paso]]
+linea = 19
+ops = [{ op = "usar", variable = "visita" }]
+narracion = "Se mira."
+
+[[paso]]
+linea = 20
+ops = [{ op = "usar", variable = "visita" }]
+narracion = "Y se cuenta, con el mismo pase."
+
+[[paso]]
+linea = 21
+ops = [{ op = "mover", de = "equipo", a = "obra" }]
+narracion = "Aquí falta un `&mut`. Sin él no se presta nada: `obra` se queda con la llave, y `equipo`, con el gancho vacío."
+
+[[paso]]
+linea = 22
+ops = [
+    { op = "entrar", funcion = "anadir_herramienta", firma = 1, argumentos = [
+        { parametro = "mochila", tipo = "String", mutable = true, valor = { mover = "obra" } },
+        { parametro = "nueva", tipo = "&str", valor = { literal = "lupa" } },
+    ] },
+]
+narracion = "La firma pide un `String`, así que la llave cambia de manos otra vez."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "mochila" }]
+narracion = "No está vacía."
+
+[[paso]]
+linea = 3
+ops = [{ op = "modificar", variable = "mochila", nuevo = { texto = "cuerda, " } }]
+narracion = "La coma y el espacio."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "nueva" },
+    { op = "modificar", variable = "mochila", nuevo = { texto = "cuerda, lupa" } },
+]
+narracion = "Y la lupa. La mochila está como debe. Lo que no está es donde debe."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Con la bandeja se va la llave, y la taquilla se vacía. La lupa ha durado una línea."
+
+[[paso]]
+linea = 23
+ops = [{ op = "usar", variable = "equipo" }]
+narracion = "`equipo` entregó su llave en la línea 21, y nadie se la ha devuelto: artículo E0382. Con un pase de obra no habría salido de aquí."

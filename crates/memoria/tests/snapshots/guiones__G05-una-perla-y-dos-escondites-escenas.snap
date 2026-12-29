@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `ostra` (String) es dueño de la taquilla 08: «perla», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ostra: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «perla», 5 de Some(5), ocupada
+── Paso 3 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `ostra` a `guante`. `ostra` ya no se puede usar.
+   bandeja b1 de main
+     c5 ostra: String, movido en la línea 3, gancho vacío
+     c6 guante: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «perla», 5 de Some(5), ocupada
+── Paso 4 · línea 4
+   Línea 4: `guante` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 ostra: String, movido en la línea 3, gancho vacío
+     c6 guante: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «perla», 5 de Some(5), ocupada
+── Paso 5 · línea 5
+   Línea 5: La llave de la taquilla 08 pasa de `guante` a `maletin`. `guante` ya no se puede usar.
+   bandeja b1 de main
+     c5 ostra: String, movido en la línea 3, gancho vacío
+     c6 guante: String, movido en la línea 5, gancho vacío
+     c7 maletin: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «perla», 5 de Some(5), ocupada
+── Paso 6 · línea 6
+   Línea 6: `maletin` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 ostra: String, movido en la línea 3, gancho vacío
+     c6 guante: String, movido en la línea 5, gancho vacío
+     c7 maletin: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «perla», 5 de Some(5), ocupada
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «perla», 5 de Some(5), vaciada en la línea 7

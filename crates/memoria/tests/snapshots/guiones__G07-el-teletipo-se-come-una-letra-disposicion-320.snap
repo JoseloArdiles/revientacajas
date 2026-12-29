@@ -1,0 +1,105 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-el-teletipo-se-come-una-letra a 320 de ancho, 468 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×76
+   b1             bandeja de main                            (8, 104) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b1             bandeja de main                            (8, 104) 304×88
+   c5             casillero uno Vivo                         (18, 130) 284×48 halo
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64 halo
+   l4             llave de la 08                             (266, 140) 28×28 halo
+   k-l4           Llave: (280, 168) → (92, 396)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b1             bandeja de main                            (8, 104) 304×144
+   c5             casillero uno Vivo                         (18, 130) 284×48
+   c8             casillero otro Vivo                        (18, 186) 284×48 halo
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64 halo
+   l4             llave de la 08                             (266, 140) 28×28
+   l7             llave de la 09                             (266, 196) 28×28 halo
+   k-l4           Llave: (280, 168) → (92, 396)
+   k-l7           Llave: (280, 224) → (192, 396)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b10            bandeja de sin_final                       (8, 104) 304×88 halo
+   c12            casillero apodo Vivo                       (18, 130) 284×48 halo
+   b1             bandeja de main                            (8, 200) 304×144
+   c5             casillero uno Vivo                         (18, 226) 284×48
+   c8             casillero otro Vivo                        (18, 282) 284×48
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64
+   v0-p9          ventanilla Visita                          (12, 416) 100×26
+   p9             pase Visita                                (266, 140) 28×28 halo
+   l4             llave de la 08                             (266, 236) 28×28
+   l7             llave de la 09                             (266, 292) 28×28
+   k-p9           Visita: (294, 154) → (62, 442)
+   k-l4           Llave: (280, 264) → (92, 396)
+   k-l7           Llave: (280, 320) → (192, 396)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b1             bandeja de main                            (8, 104) 304×144
+   c5             casillero uno Vivo                         (18, 130) 284×48
+   c8             casillero otro Vivo                        (18, 186) 284×48
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64
+   v0-p13         ventanilla Visita                          (12, 416) 84×26
+   l4             llave de la 08                             (266, 140) 28×28
+   l7             llave de la 09                             (266, 196) 28×28
+   p13            pase Visita                                (232, 140) 28×28 halo
+   k-l4           Llave: (280, 168) → (92, 396)
+   k-l7           Llave: (280, 224) → (192, 396)
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b1             bandeja de main                            (8, 104) 304×144
+   c5             casillero uno Vivo                         (18, 130) 284×48
+   c8             casillero otro Vivo                        (18, 186) 284×48
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64
+   l4             llave de la 08                             (266, 140) 28×28
+   l7             llave de la 09                             (266, 196) 28×28
+   k-l4           Llave: (280, 168) → (92, 396)
+   k-l7           Llave: (280, 224) → (192, 396)
+── Paso 7 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b15            bandeja de sin_final                       (8, 104) 304×88 halo
+   c17            casillero apodo Vivo                       (18, 130) 284×48 halo
+   b1             bandeja de main                            (8, 200) 304×144
+   c5             casillero uno Vivo                         (18, 226) 284×48
+   c8             casillero otro Vivo                        (18, 282) 284×48
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64
+   v0-p14         ventanilla Visita                          (128, 416) 84×26
+   p14            pase Visita                                (266, 140) 28×28 halo
+   l4             llave de la 08                             (266, 236) 28×28
+   l7             llave de la 09                             (266, 292) 28×28
+   k-p14          Visita: (294, 154) → (170, 442)
+   k-l4           Llave: (280, 264) → (92, 396)
+   k-l7           Llave: (280, 320) → (192, 396)
+── Paso 8 · línea 2
+   linterna       tarjeta Linterna «Pánico en la línea 2»    (8, 8) 304×60 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 368) 304×92
+   b15            bandeja de sin_final                       (8, 104) 304×88
+   c17            casillero apodo Vivo                       (18, 130) 284×48
+   b1             bandeja de main                            (8, 200) 304×144
+   c5             casillero uno Vivo                         (18, 226) 284×48
+   c8             casillero otro Vivo                        (18, 282) 284×48
+   t3             taquilla 08 «Peñas» (5 casillas)           (8, 396) 108×64
+   t6             taquilla 09 «Bebé» (4 casillas)            (124, 396) 92×64 linterna
+   p14            pase Visita caducado                       (266, 140) 28×28
+   l4             llave de la 08                             (266, 236) 28×28
+   l7             llave de la 09                             (266, 292) 28×28
+   k-l4           Llave: (280, 264) → (92, 396)
+   k-l7           Llave: (280, 320) → (192, 396)

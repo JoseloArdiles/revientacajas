@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.34"
+tipo = "opcion_multiple"
+titulo = "A quién le hace falta tapa"
+nivel = "N3"
+conceptos = ["C01.4", "C01.6", "C01.5"]
+estado = "publicado"
+enunciado = "Este programa no compila: alguna de estas variables tendría que haberse creado con `mut`. ¿Cuál o cuáles?"
+enunciado_facil = "Este programa no compila. Falta `mut` al crear alguna variable. Puede faltar en una o en varias. ¿En cuál o en cuáles?"
+codigo = '''
+fn main() {
+    let caja = 40;
+    let parte = caja / 4;
+    let turno = 1;
+    caja -= parte;
+    let turno = turno + 1;
+    println!("Turno {turno}: salen {parte}, quedan {caja}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Hay que buscar quién recibe un valor nuevo sin `let` delante. Solo pasa en la línea 5: `caja -= parte;` cambia `caja` y
+nada más, porque a `parte` solo la lee. La línea 6 lleva su `let`: crea otro `turno` y no toca el anterior. Con `let mut
+caja = 40;` imprime `Turno 2: salen 10, quedan 30`.
+"""
+explicacion_facil = """
+Busca qué variable recibe un valor nuevo sin `let` delante.
+Solo pasa en la línea 5: `caja -= parte;`.
+Esa línea cambia `caja`. A `parte` solo la lee.
+
+La línea 6 lleva `let`. Crea otra variable `turno` y no cambia la primera.
+
+Con `let mut caja = 40;`, el programa imprime `Turno 2: salen 10, quedan 30`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre dar otro valor a una variable y crear otra con el mismo nombre?" },
+    { herramienta = "rayos_x", texto = "En las líneas 5 y 6 parece que cambia algo. Solo una de las dos empieza por `let`.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "En `luces -= rotas;` cambia `luces`: a `rotas` solo se le mira el valor." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 5 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Solo `caja`"
+correcta = true
+al_acertar = "Es la única que recibe un valor nuevo sin crear otra variable."
+
+[[opcion_multiple.opciones]]
+texto = "Solo `turno`"
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "`turno` pasa de 1 a 2, y parece un cambio. Pero la línea 6 lleva `let`: crea otro casillero y deja el anterior como estaba."
+
+[[opcion_multiple.opciones]]
+texto = "`caja` y `turno`"
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Con `caja` aciertas. `turno` no lo necesita: la línea 6 no lo cambia, crea otro con el mismo nombre, y para eso basta el `let`."
+
+[[opcion_multiple.opciones]]
+texto = "`caja` y `parte`"
+malentendido = "leer-tambien-cambia"
+feedback = "Con `caja` aciertas. `parte` sale en la misma línea, pero solo para saber cuánto hay que quitar: su valor no cambia."
+
+[porque]
+razones = [
+    { texto = "Es la única a la que se le da otro valor sin `let`", correcta = true },
+    { texto = "Repetir el nombre con `let` cambia la de antes", malentendido = "la-sombra-cambia-la-de-fuera" },
+    { texto = "Toda variable que entra en una cuenta tiene que ser `mut`", malentendido = "leer-tambien-cambia" },
+]

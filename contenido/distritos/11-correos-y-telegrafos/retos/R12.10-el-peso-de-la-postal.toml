@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.10"
+tipo = "predecir_salida"
+titulo = "El peso de la postal"
+nivel = "N1"
+conceptos = ["C12.3"]
+estado = "publicado"
+enunciado = "La carta lleva apuntado su peso, y la postal no. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let carta: u32 = "20".parse().expect("falta el peso");
+    println!("Carta: {carta} gramos");
+    let postal: u32 = "".parse().expect("falta el peso");
+    println!("Postal: {postal} gramos");
+}
+'''
+libro = "9.2"
+explicacion = """
+[[expect|`expect`]] abre el telegrama a lo bruto. El de la carta es un `Ok`: sale el 20, y la nota no se ve. El de la postal es un `Err`, y
+llega la inspectora con tu nota en el parte: `falta el peso: ParseIntError { kind: Empty }`. Para que el programa siga, el telegrama se
+lee con `match`.
+"""
+explicacion_facil = """
+[[expect|`expect`]] abre el `Result` sin mirar:
+
+- El de la carta es un `Ok`. Sale el 20, y la nota no se ve.
+- El de la postal es un `Err`. Hay un pánico, y el programa se para.
+
+Tu nota sale en el mensaje del pánico: `falta el peso: ParseIntError { kind: Empty }`.
+Para que el programa siga, lee el `Result` con un `match`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos telegramas abiertos a lo bruto. ¿Traen los dos un número?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay entre las comillas de delante de cada `parse`.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "`\"7\".parse::<u32>().expect(\"la hora\")` da 7. Con `\"siete\"`, el programa entra en pánico: `la hora: ...`." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Carta: 20 gramos
+'''
+panico = { linea = 4, mensaje = "falta el peso: ParseIntError { kind: Empty }" }
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Carta: 20 gramos
+falta el peso
+Postal: 0 gramos
+'''
+malentendido = "expect-es-para-quien-juega"
+feedback = "La nota de `expect` no es un aviso para quien usa el programa: va en el parte del pánico, y después no hay más líneas."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Carta: 20 gramos
+Postal: 0 gramos
+'''
+malentendido = "sin-numero-sale-un-cero"
+feedback = "De un texto vacío no sale un 0: `parse` contesta con un `Err`, y `expect` no se inventa el valor."
+
+[[predecir_salida.candidatas]]
+salida = '''
+'''
+panico = true
+malentendido = "el-panico-borra-lo-de-antes"
+feedback = "Hay pánico, pero en la línea 4. Lo de antes ya se ha ejecutado, y la carta sí tenía su peso."
+
+[porque]
+razones = [
+    { texto = "`expect` enseña su nota a quien usa el programa, y sigue", malentendido = "expect-es-para-quien-juega" },
+    { texto = "`expect` saca lo de un `Ok`, y con un `Err` hay pánico", correcta = true },
+    { texto = "Un texto vacío cuenta como un 0", malentendido = "sin-numero-sale-un-cero" },
+]

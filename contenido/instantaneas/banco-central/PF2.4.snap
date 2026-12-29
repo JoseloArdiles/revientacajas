@@ -1,0 +1,111 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF2.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF2.4-una-puerta-demasiado-amable.toml
+---
+{
+  "reto": "PF2.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "###\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo con=secreto",
+      "compila": true,
+      "salida": "#~.\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo con=secreto.iter()",
+      "compila": true,
+      "salida": "#~.\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto con=&secreto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`&&[u8]` is not an iterator",
+          "linea": 8,
+          "columna": 10,
+          "texto": "error[E0277]: `&&[u8]` is not an iterator\n --> src/main.rs:8:10\n  |\n8 |         .zip(&secreto)\n  |          ^^^ `&&[u8]` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `&&[u8]`\n  = help: the following other types implement trait `IntoIterator`:\n            &[T; N]\n            &[T]\n            &mut [T; N]\n            &mut [T]\n            [T; N]\n  = note: required for `&&[u8]` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`&&[u8]` is not an iterator",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `&&[u8]`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `IntoIterator`:\n  &[T; N]\n  &[T]\n  &mut [T; N]\n  &mut [T]\n  [T; N]"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&&[u8]` to implement `IntoIterator`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`Zip<std::slice::Iter<'_, u8>, &&[u8]>` is not an iterator",
+          "linea": 9,
+          "columna": 10,
+          "texto": "error[E0599]: `Zip<std::slice::Iter<'_, u8>, &&[u8]>` is not an iterator\n --> src/main.rs:9:10\n  |\n6 |     intento\n7 |         .iter()\n8 |         .zip(&secreto)\n9 |         .map(|(cifra, buena)| {\n  |          ^^^ `Zip<std::slice::Iter<'_, u8>, &&[u8]>` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `&&[u8]: Iterator`\n          which is required by `Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`\n          `Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`\n          which is required by `&mut Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Zip<std::slice::Iter<'_, u8>, &&[u8]>` is not an iterator",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`&&[u8]: Iterator`\nwhich is required by `Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`\n`Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`\nwhich is required by `&mut Zip<std::slice::Iter<'_, u8>, &&[u8]>: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto con=buena",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `buena` in this scope",
+          "linea": 8,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `buena` in this scope\n --> src/main.rs:8:14\n  |\n8 |         .zip(buena)\n  |              ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.15-cinco-mas.toml
+---
+{
+  "reto": "R01.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Botín: 15\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta signo==",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 2,
+          "columna": 21,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:2:21\n  |\n2 |     let mut botin = 10;\n  |                     ^^ this value is reassigned later and never used\n3 |     botin = 5;\n  |     --------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Botín: 5\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta signo==+",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "leading `+` is not supported",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error: leading `+` is not supported\n --> src/main.rs:3:12\n  |\n3 |     botin =+ 5;\n  |            ^ unexpected `+`\n  |\nhelp: try removing the `+`\n  |\n3 -     botin =+ 5;\n3 +     botin = 5;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected `+`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try removing the `+`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 2,
+          "columna": 21,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:2:21\n  |\n2 |     let mut botin = 10;\n  |                     ^^ this value is reassigned later and never used\n3 |     botin =+ 5;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas signo==",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 2,
+          "columna": 21,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:2:21\n  |\n2 |     let mut botin = 10;\n  |                     ^^ this value is reassigned later and never used\n3 |     botin = 5;\n  |     --------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Botín: 5\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas signo=+=",
+      "compila": true,
+      "salida": "Botín: 15\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas signo==+",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "leading `+` is not supported",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error: leading `+` is not supported\n --> src/main.rs:3:12\n  |\n3 |     botin =+ 5;\n  |            ^ unexpected `+`\n  |\nhelp: try removing the `+`\n  |\n3 -     botin =+ 5;\n3 +     botin = 5;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected `+`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try removing the `+`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 2,
+          "columna": 21,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:2:21\n  |\n2 |     let mut botin = 10;\n  |                     ^^ this value is reassigned later and never used\n3 |     botin =+ 5;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

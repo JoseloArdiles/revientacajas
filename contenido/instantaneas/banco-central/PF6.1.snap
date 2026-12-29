@@ -1,0 +1,178 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF6.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF6.1-la-puerta-de-la-biblioteca.toml
+---
+{
+  "reto": "PF6.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `crate::caja`",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0432]: unresolved import `crate::caja`\n --> src/main.rs:3:12\n  |\n3 | use crate::caja::{Caja, ErrorCaja};\n  |            ^^^^ could not find `caja` in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "could not find `caja` in the crate root",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `crate::entrada`",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0432]: unresolved import `crate::entrada`\n --> src/main.rs:4:12\n  |\n4 | use crate::entrada::leer_combinacion;\n  |            ^^^^^^^ could not find `entrada` in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "could not find `entrada` in the crate root",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo otra=cerradura, una=cerradura",
+      "compila": true,
+      "salida": "#~.\nERROR sobra 'a'\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto otra=lib, una=lib",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `lib` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `lib` in this scope\n --> src/main.rs:3:5\n  |\n3 | use lib::caja::{Caja, ErrorCaja};\n  |     ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `lib` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0433]: cannot find module or crate `lib` in this scope\n --> src/main.rs:4:5\n  |\n4 | use lib::entrada::leer_combinacion;\n  |     ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto otra=super, una=super",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "too many leading `super` keywords within `crate`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0433]: too many leading `super` keywords within `crate`\n --> src/main.rs:3:5\n  |\n3 | use super::caja::{Caja, ErrorCaja};\n  |     ^^^^^ this `super` would go above the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this `super` would go above the crate root",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "too many leading `super` keywords within `crate`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0433]: too many leading `super` keywords within `crate`\n --> src/main.rs:4:5\n  |\n4 | use super::entrada::leer_combinacion;\n  |     ^^^^^ this `super` would go above the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this `super` would go above the crate root",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto otra=crate, una=cerradura",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `crate::entrada`",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0432]: unresolved import `crate::entrada`\n --> src/main.rs:4:12\n  |\n4 | use crate::entrada::leer_combinacion;\n  |            ^^^^^^^ could not find `entrada` in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "could not find `entrada` in the crate root",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto otra=cerradura, una=crate",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `crate::caja`",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0432]: unresolved import `crate::caja`\n --> src/main.rs:3:12\n  |\n3 | use crate::caja::{Caja, ErrorCaja};\n  |            ^^^^ could not find `caja` in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "could not find `caja` in the crate root",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

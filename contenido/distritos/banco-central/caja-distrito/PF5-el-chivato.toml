@@ -1,0 +1,290 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio. Es un programa aparte: no usa las otras piezas. El taller le da los archivos y las variables de cada prueba, y nada más del disco.
+id = "PF5"
+tipo = "escribir"
+titulo = "El chivato"
+nivel = "J"
+conceptos = ["C12.7", "C14.3", "C16.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+# lint: permitir codex-archivo
+enunciado = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra; con `IGNORAR_MAYUSCULAS` puesta, da igual cómo esté escrita. Si faltan datos o no se puede leer, código 1 y un aviso por la salida de error, con el uso o el nombre del archivo:"
+enunciado_facil = "`chivato <palabra> <archivo>` escribe las líneas que llevan la palabra. Con `IGNORAR_MAYUSCULAS` puesta, las mayúsculas no cuentan. Si falta un dato o no se puede leer, acaba con código 1. Avisa por la salida de error, con el uso o el nombre del archivo:"
+libro = "12.3"
+# lint: permitir codex-archivo
+explicacion = """
+Cuatro trabajos: leer el encargo, leer el archivo, buscar y contar lo que falla. Lo que puede fallar va en funciones que devuelven un `Result`, y solo `main` avisa y sale. En el taller, el motivo de un
+archivo que no está sale en inglés; si lo ejecutas con `cargo run` en un Windows en español, en español: esa frase la pone el sistema, no Rust.
+"""
+explicacion_facil = """
+El programa hace 4 trabajos: lee el encargo, lee el archivo, busca y cuenta lo que falla.
+Lo que puede fallar va en funciones que devuelven un `Result`. Solo `main` avisa y sale.
+
+Si un archivo no está, el motivo lo escribe el sistema, no Rust.
+En el taller sale en inglés. Con `cargo run`, en un Windows en español, sale en español.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puede fallar antes de buscar nada? ¿Y a quién se lo cuentas?" },
+    { herramienta = "rayos_x", texto = "Mira por dónde sale cada cosa y con qué código acaba. Lo encontrado, por la salida normal; las quejas, por la de error." },
+    # lint: permitir codex-archivo
+    { herramienta = "chuleta", texto = "En palabras: si no hay tres textos, el uso y un 1. Se lee el archivo; si no se puede, su nombre, el motivo y un 1. Se buscan las líneas, de una manera o de la otra, y se escriben." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "programa"
+plantilla = '''
+use std::env;
+
+fn main() {
+    // Con «chivato alarma radio.txt», aquí hay tres textos.
+    let args: Vec<String> = env::args().collect();
+    todo!("faltan {} por atender", args.len());
+}
+'''
+solucion = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[1].clone(),
+            archivo: args[2].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+montaje = "PF5m"
+
+[escribir.capacidades]
+archivos = { "radio.txt" = "Muelle: sin novedad\nCasino: ALARMA\nTorre: falsa alarma\nPuerto: MAÑANA, niebla\n" }
+
+[[escribir.pruebas]]
+nombre = "Una palabra en la radio"
+visible = true
+argumentos = ["alarma", "radio.txt"]
+salida = '''
+Torre: falsa alarma
+'''
+
+[[escribir.pruebas]]
+nombre = "Sin mirar las mayúsculas"
+visible = true
+argumentos = ["alarma", "radio.txt"]
+entorno = { IGNORAR_MAYUSCULAS = "1" }
+salida = '''
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[[escribir.pruebas]]
+nombre = "Sin argumentos, dice cómo se usa"
+visible = true
+argumentos = []
+salida = ""
+errores_contienen = ["chivato", "<palabra>", "<archivo>"]
+codigo_de_salida = 1
+
+[[escribir.pruebas]]
+# lint: permitir codex-archivo
+nombre = "Un archivo que no está"
+visible = false
+argumentos = ["alarma", "nada.txt"]
+salida = ""
+errores_contienen = ["nada.txt"]
+codigo_de_salida = 1
+
+[[escribir.pruebas]]
+# lint: permitir codex-archivo
+nombre = "Falta el archivo"
+visible = false
+argumentos = ["alarma"]
+salida = ""
+errores_contienen = ["<archivo>"]
+codigo_de_salida = 1
+
+[[escribir.pruebas]]
+nombre = "Una palabra que no sale: nada que contar, y todo bien"
+visible = false
+argumentos = ["sirena", "radio.txt"]
+salida = ""
+
+[[escribir.pruebas]]
+nombre = "Con eñes, y la palabra también en mayúsculas"
+visible = false
+argumentos = ["Mañana", "radio.txt"]
+entorno = { IGNORAR_MAYUSCULAS = "1" }
+salida = '''
+Puerto: MAÑANA, niebla
+'''
+
+[[escribir.pruebas]]
+nombre = "Con las mayúsculas en cuenta, `ALARMA` no es `alarma`"
+visible = false
+argumentos = ["ALARMA", "radio.txt"]
+salida = '''
+Casino: ALARMA
+'''
+
+[[escribir.pruebas]]
+# lint: permitir codex-archivo
+nombre = "Otro archivo, con la palabra en la primera y en la última línea"
+visible = false
+argumentos = ["tren", "vias.txt"]
+archivos = { "vias.txt" = "tren de las ocho\nnadie\nel último tren" }
+salida = '''
+tren de las ocho
+el último tren
+'''
+
+[[escribir.impostores]]
+nombre = "Pone en minúsculas la radio, pero no la palabra"
+codigo = '''
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(que))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo sabe de mayúsculas sin eñes ni tildes"
+codigo = '''
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_ascii_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_ascii_lowercase().contains(&que))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+# lint: permitir codex-archivo
+nombre = "Dice que el archivo no está, y acaba con un 0"
+codigo = '''
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(0);
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queja por la salida normal"
+codigo = '''
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        println!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queja si no encuentra nada"
+codigo = '''
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    if lineas.is_empty() {
+        println!("Nada");
+    }
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Nunca mira las mayúsculas"
+codigo = '''
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.to_lowercase().contains(&que.to_lowercase())).collect()
+}
+'''

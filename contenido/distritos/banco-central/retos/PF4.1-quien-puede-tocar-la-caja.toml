@@ -1,0 +1,138 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF4m.
+id = "PF4.1"
+tipo = "hueco"
+titulo = "Quién puede tocar la caja"
+nivel = "N2"
+conceptos = ["C08.6", "C06.7"]
+estado = "publicado"
+enunciado = "`probar` gasta un intento y apunta lo probado, y la misma caja se prueba cuatro veces. ¿Qué recibe el método?"
+enunciado_facil = "`probar` gasta un intento y apunta lo probado. La misma caja se prueba 4 veces. ¿Qué recibe el método?"
+codigo = '''
+mod comparador;
+mod entrada;
+mod pista;
+
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    SinIntentos,
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+pub struct Caja {
+    secreto: Vec<u8>,
+    pub intentos: u32,
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    pub fn probar(
+        @@pase@@,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(vec![4, 0, 9], 2);
+    for texto in ["491", "4x9", "904", "409"] {
+        match caja.probar(texto) {
+            Ok(pistas) => {
+                for pista in &pistas {
+                    print!("{pista}");
+                }
+                println!(" quedan {}", caja.intentos);
+            }
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "5.3"
+explicacion = """
+Hace falta un pase de obra, `&mut self`: la caja cambia por dentro y sigue siendo de `main`. Con `&self` se podría mirar, pero no gastar. Con `self`, la caja entraría en el método y no volvería a
+salir: el segundo intento ya no tendría caja.
+"""
+explicacion_facil = """
+Hace falta un pase de obra, `&mut self`. La caja cambia por dentro y sigue siendo de `main`.
+
+- Con `&self` se podría mirar, pero no gastar un intento.
+- Con `self`, la caja entraría en el método y no volvería a salir. El segundo intento ya no tendría caja.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El método cambia la caja? ¿Y la caja se vuelve a usar después?" },
+    { herramienta = "rayos_x", texto = "Dos líneas del método cambian un campo, y el bucle de `main` llama otra vez con la misma `caja`.", lineas = [51, 53, 61] },
+    { herramienta = "chuleta", texto = "Un método `fn sellar(&mut self)` puede escribir en su ficha. `fn leer(&self)` solo la mira, y `fn quemar(self)` se la queda." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+ERROR sin intentos
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&self", "&mut self", "self"]
+
+[[hueco.huecos]]
+id = "pase"
+aceptadas = [{ texto = "&mut self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&self"
+malentendido = "todo-metodo-puede-cambiar"
+feedback = "Con un pase de visita se mira, pero no se toca: ni se resta un intento ni se apunta nada en el historial."
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "entregar-es-mirar"
+feedback = "Así el método se queda la caja. En la segunda vuelta del bucle, `main` ya no tiene ninguna que probar."

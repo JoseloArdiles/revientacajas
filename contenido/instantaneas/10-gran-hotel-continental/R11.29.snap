@@ -1,0 +1,85 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.29-la-mesa-siete.toml
+---
+{
+  "reto": "R11.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Mesa 7: Salas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta apuntar=insert(mesa, quien)",
+      "compila": true,
+      "salida": "Mesa 7: Vela\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta apuntar=get(&mesa).or_insert(quien)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `or_insert` found for enum `Option<T>` in the current scope",
+          "linea": 7,
+          "columna": 26,
+          "texto": "error[E0599]: no method named `or_insert` found for enum `Option<T>` in the current scope\n --> src/main.rs:7:26\n  |\n7 |         mesas.get(&mesa).or_insert(quien);\n  |                          ^^^^^^^^^\n  |\nhelp: there is a method `insert` with a similar name\n  |\n7 -         mesas.get(&mesa).or_insert(quien);\n7 +         mesas.get(&mesa).insert(quien);\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "there is a method `insert` with a similar name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas apuntar=get(&mesa).or_insert(quien)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `or_insert` found for enum `Option<T>` in the current scope",
+          "linea": 7,
+          "columna": 26,
+          "texto": "error[E0599]: no method named `or_insert` found for enum `Option<T>` in the current scope\n --> src/main.rs:7:26\n  |\n7 |         mesas.get(&mesa).or_insert(quien);\n  |                          ^^^^^^^^^\n  |\nhelp: there is a method `insert` with a similar name\n  |\n7 -         mesas.get(&mesa).or_insert(quien);\n7 +         mesas.get(&mesa).insert(quien);\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "there is a method `insert` with a similar name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas apuntar=entry(mesa).or_insert(quien)",
+      "compila": true,
+      "salida": "Mesa 7: Salas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas apuntar=insert(mesa, quien)",
+      "compila": true,
+      "salida": "Mesa 7: Vela\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

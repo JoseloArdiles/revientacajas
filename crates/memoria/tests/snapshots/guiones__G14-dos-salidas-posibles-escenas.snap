@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Se declara `fn presentarse(&self, saludo: &str) -> &str`.
+── Paso 2 · línea 6
+   Línea 6: Sello 1: estrenan hilo los pases que entran: `'1` y `'2`.
+── Paso 3 · línea 6
+   Línea 6: Sello 2: no toca, porque entran 2 hilos.
+── Paso 4 · línea 6
+   Línea 6: Sello 3: la salida va atada a `self`.
+── Paso 5 · línea 8
+   Línea 8: Sale `self`, que lleva el hilo de la salida, `'1`.
+── Paso 6 · línea 10
+   Línea 10: Sale `saludo`. Sin artículo: la firma ata la salida al hilo `'1`, y lo que sale aquí es `saludo`, que lleva otro: `'2`.
+   ✕ sintaxis en la línea 10, relacionadas [6], culpable Some("j1"), piezas []

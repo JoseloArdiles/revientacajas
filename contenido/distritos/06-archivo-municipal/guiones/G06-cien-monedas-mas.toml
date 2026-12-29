@@ -1,0 +1,37 @@
+# Guion G06-cien-monedas-mas: la lámina de R06.27, con su mismo código. No compila: E0368, una suma sobre el pase y no sobre el
+# número (C06.5). El motor no sabe de tipos: lo declara el guion y lo confirma `rustc`.
+id = "G06-cien-monedas-mas"
+titulo = "Cien monedas más"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut botin = 50;
+    let r = &mut botin;
+    r += 100;
+    println!("{botin}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0368", linea = 4 }] }
+lineas_sin_paso = [{ linea = 5, motivo = "El Escribano para en la línea 4: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", mutable = true, valor = { entero = 50 } }]
+narracion = "`botin` guarda un 50 en su casillero, y lleva `mut`: podrá cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "botin", a = "r", tipo = "obra" }]
+narracion = "`r` recibe un pase de obra. Mira su casillero: ahí no hay un 50, hay una flecha que lleva hasta él."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "rechazar", codigo = "E0368", mensaje = "Quiere sumar 100 a un `&mut`. Eso es un pase, no un número, y no consta cómo se suma.", variable = "r" },
+]
+narracion = "`r += 100` suma en el casillero de `r`, y ahí solo hay una flecha. Artículo E0368. Con `*r`, la suma seguiría la flecha hasta el 50."

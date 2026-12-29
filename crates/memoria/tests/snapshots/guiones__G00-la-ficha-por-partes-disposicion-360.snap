@@ -1,0 +1,22 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G00-la-ficha-por-partes a 360 de ancho, 195 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 344×179
+   j1             tarjeta Etapa «Código»                     (18, 36) 324×45 halo
+── Paso 2 · línea 3
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 344×179
+   j1             tarjeta Etapa «Código»                     (18, 36) 324×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 324×75 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 344×179
+   j1             tarjeta Etapa «Código»                     (18, 36) 324×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 158×90
+   j3             tarjeta Etapa «Revisión»                   (184, 89) 158×75 halo
+── Paso 4 · línea 3
+   zona-tablero   zona «La máquina del Escribano»            (8, 8) 344×179
+   j1             tarjeta Etapa «Código»                     (18, 36) 324×45
+   j2             tarjeta Etapa «Revisión»                   (18, 89) 158×90
+   j3             tarjeta Etapa «Revisión»                   (184, 89) 158×75

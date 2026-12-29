@@ -1,0 +1,160 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-dos-hojas-y-una-etiqueta a 480 de ancho, 370 de alto
+── Paso 1 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero a Vivo                           (18, 62) 193×48 halo
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero a Vivo                           (18, 62) 193×48
+   c8             casillero b Vivo                           (18, 118) 193×48 halo
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   l7             llave de la 09                             (175, 128) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-l7           Llave: (203, 142) → (259, 163)
+── Paso 4 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b10            bandeja de rotular                         (8, 36) 213×88 halo
+   c12            casillero hoja Vivo                        (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×144
+   c5             casillero a Vivo                           (18, 158) 193×48
+   c8             casillero b Vivo                           (18, 214) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   v0-p9          ventanilla Visita                          (263, 56) 196×26
+   v1-p9          ventanilla Visita                          (263, 78) 52×26
+   p9             pase Visita                                (175, 72) 28×28 halo
+   l4             llave de la 08                             (175, 168) 28×28
+   l7             llave de la 09                             (175, 224) 28×28
+   k-p9           Visita: (203, 86) → (361, 82)
+   k-l4           Llave: (203, 182) → (259, 69)
+   k-l7           Llave: (203, 238) → (259, 163)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b10            bandeja de rotular                         (8, 36) 213×88
+   c12            casillero hoja Vivo                        (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×144
+   c5             casillero a Vivo                           (18, 158) 193×48
+   c8             casillero b Vivo                           (18, 214) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   v0-p9          ventanilla Visita                          (263, 56) 196×26
+   v1-p9          ventanilla Visita                          (263, 78) 52×26
+   p9             pase Visita                                (175, 72) 28×28
+   l4             llave de la 08                             (175, 168) 28×28
+   l7             llave de la 09                             (175, 224) 28×28
+   k-p9           Visita: (203, 86) → (361, 82)
+   k-l4           Llave: (203, 182) → (259, 69)
+   k-l7           Llave: (203, 238) → (259, 163)
+── Paso 6 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero a Vivo                           (18, 62) 193×48
+   c8             casillero b Vivo                           (18, 118) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   v0-p13         ventanilla Visita                          (263, 56) 68×26
+   l4             llave de la 08                             (175, 72) 28×28
+   l7             llave de la 09                             (175, 128) 28×28
+   p13            pase Visita                                (141, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-l7           Llave: (203, 142) → (259, 163)
+── Paso 7 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero a Vivo                           (18, 62) 193×48
+   c8             casillero b Vivo                           (18, 118) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   l4             llave de la 08                             (175, 72) 28×28
+   l7             llave de la 09                             (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-l7           Llave: (203, 142) → (259, 163)
+── Paso 8 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b15            bandeja de rotular                         (8, 36) 213×88 halo
+   c17            casillero hoja Vivo                        (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×144
+   c5             casillero a Vivo                           (18, 158) 193×48
+   c8             casillero b Vivo                           (18, 214) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   v0-p14         ventanilla Visita                          (263, 150) 36×26
+   p14            pase Visita                                (175, 72) 28×28 halo
+   l4             llave de la 08                             (175, 168) 28×28
+   l7             llave de la 09                             (175, 224) 28×28
+   k-p14          Visita: (203, 86) → (281, 176)
+   k-l4           Llave: (203, 182) → (259, 69)
+   k-l7           Llave: (203, 238) → (259, 163)
+── Paso 9 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b15            bandeja de rotular                         (8, 36) 213×88
+   c17            casillero hoja Vivo                        (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×144
+   c5             casillero a Vivo                           (18, 158) 193×48
+   c8             casillero b Vivo                           (18, 214) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   v0-p14         ventanilla Visita                          (263, 150) 36×26
+   p14            pase Visita                                (175, 72) 28×28
+   l4             llave de la 08                             (175, 168) 28×28
+   l7             llave de la 09                             (175, 224) 28×28
+   k-p14          Visita: (203, 86) → (281, 176)
+   k-l4           Llave: (203, 182) → (259, 69)
+   k-l7           Llave: (203, 238) → (259, 163)
+── Paso 10 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero a Vivo                           (18, 62) 193×48
+   c8             casillero b Vivo                           (18, 118) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 300) 464×62
+   r18            rótulo «sin datos»                         (18, 328) 88×26 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   l7             llave de la 09                             (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-l7           Llave: (203, 142) → (259, 163)
+── Paso 11 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero a Vivo                           (18, 62) 193×48
+   c8             casillero b Vivo                           (18, 118) 193×48
+   t3             taquilla 08 «Fuga en el faro» (15 casillas) (259, 36) 204×86
+   t6             taquilla 09 «ya» (2 casillas)              (259, 130) 76×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 300) 464×62
+   r18            rótulo «sin datos»                         (18, 328) 88×26
+   l4             llave de la 08                             (175, 72) 28×28
+   l7             llave de la 09                             (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-l7           Llave: (203, 142) → (259, 163)
+── Paso 12 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   t3             taquilla 08 «» (15 casillas)               (259, 36) 204×86 halo
+   t6             taquilla 09 «» (2 casillas)                (259, 130) 76×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 300) 464×62
+   r18            rótulo «sin datos»                         (18, 328) 88×26

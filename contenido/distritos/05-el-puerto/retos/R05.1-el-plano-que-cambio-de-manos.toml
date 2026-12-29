@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.1"
+tipo = "compila"
+titulo = "El plano que cambió de manos"
+nivel = "N2"
+conceptos = ["C05.3", "C05.4"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let plano = String::from("Banco Central, planta 2");
+    let copia = plano;
+    println!("{plano}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Un `String` guarda sus letras en la consigna. `let copia = plano;` no copia las letras: entrega la **llave** a `copia`. Un
+valor solo tiene un dueño, así que `plano` ya no puede usarse: artículo E0382. Fíjate además en la nota al margen: Rust
+también avisa de lo que no usas, y aquí `copia` no la usa nadie. Un aviso no impide compilar.
+"""
+explicacion_facil = """
+Un `String` guarda sus letras en la consigna (el montículo).
+`let copia = plano;` no copia las letras. Entrega la **llave** a `copia`.
+La llave es el permiso para usar el valor, y solo la tiene un dueño.
+En la línea 4, `plano` ya no la tiene. Es el artículo E0382.
+
+Rust también avisa de que `copia` no se usa.
+Un aviso no impide compilar.
+"""
+guion = "G05-el-plano-que-cambio-de-manos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos dueños puede tener un valor a la vez? ¿Qué le pasa a un `String` cuando lo asignas a otra variable?" },
+    { herramienta = "rayos_x", texto = "Mira el gancho de `plano` después de la línea 3.", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let lista = vec![3, 1, 4];
+    // La llave pasa a `maleta`.
+    let maleta = lista;
+    // Se usa al dueño nuevo.
+    println!("{maleta:?}");
+}
+''', salida = '''
+[3, 1, 4]
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+avisos = ["unused_variables"]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`copia` se crea y no se usa en ninguna línea"
+malentendido = "un-aviso-no-deja-compilar"
+feedback = "Es verdad, y Rust lo dice. Pero eso es un **aviso**, el del triángulo amarillo: no impide compilar. El error es otro."
+
+[[compila.motivos]]
+texto = "La línea 3 borra el texto de la consigna"
+malentendido = "mover-borra-datos"
+feedback = "Las letras siguen en su taquilla: `copia` las podría leer. Lo que ha cambiado es quién tiene la llave."
+
+[[compila.motivos]]
+texto = "La llave del texto pasó a `copia`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `String` no se puede asignar a otra variable"
+malentendido = "un-string-no-se-asigna"
+feedback = "Sí se puede: la línea 3 está bien. Lo que no se puede es seguir usando después la variable de la que salió."
+
+[[compila.salidas]]
+salida = '''
+Banco Central, planta 2
+'''
+malentendido = "asignar-copia-string"
+feedback = "Tiene sentido: con un número pasaría eso, porque los números se fotocopian. Un `String` no: entrega su llave."
+
+[[compila.salidas]]
+salida = '''
+
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "No queda un texto vacío: no queda nada que leer, y el Escribano no deja ni intentarlo."

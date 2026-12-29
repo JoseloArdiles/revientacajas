@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.32"
+tipo = "compila"
+titulo = "El aviso de la marea"
+nivel = "N2"
+conceptos = ["C16.2", "C05.4"]
+estado = "publicado"
+enunciado = "Alguien del muelle lleva un aviso en el bolsillo. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let aviso = String::from("Sube la marea");
+    let entregar = || aviso;
+    println!("Al capataz: {}", entregar());
+    println!("Al Jefe: {}", entregar());
+}
+'''
+libro = "13.1"
+explicacion = """
+`entregar` no lee el aviso: lo devuelve entero, con su llave. La primera vez se queda sin nada que dar, y ya no se puede usar: artículo E0382. Es la insignia
+[[fn-mut|`FnOnce`]], «una sola vez». Con `|| aviso.clone()` daría una copia cada vez, y con `|| &aviso`, un pase para mirarlo.
+"""
+explicacion_facil = """
+`entregar` no lee el aviso: lo devuelve entero.
+Después de la primera llamada no le queda nada que dar: artículo E0382.
+El trait de estas closures es [[fn-mut|`FnOnce`]]. Quiere decir «una sola vez».
+
+Hay 2 arreglos:
+
+- `|| aviso.clone()` da una copia cada vez.
+- `|| &aviso` da un pase para mirarlo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿La navaja enseña lo que lleva o lo entrega?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay detrás de las barras, y cuántas veces se usa `entregar`.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "`|| texto.len()` se puede usar mil veces. `|| texto`, que lo da, una." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`entregar` tiene que ser `mut`, porque cambia al usarse"
+malentendido = "mut-para-mover"
+feedback = "`mut` hace falta para cambiar lo que se lleva. Aquí no se cambia: se da, y no queda nada para la segunda."
+
+[[compila.motivos]]
+texto = "`entregar` ya ha dado el aviso la primera vez"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `move`: sin él no puede usar `aviso`"
+malentendido = "una-closure-no-ve-lo-de-fuera"
+feedback = "Lo usa sin `move`. Como lo devuelve entero, se lo queda ella sola desde la línea 3."
+
+[[compila.salidas]]
+salida = '''
+Al capataz: Sube la marea
+Al Jefe: Sube la marea
+'''
+malentendido = "mover-copia"
+feedback = "Para eso harían falta dos avisos. Hay uno, y se lo lleva el capataz."
+
+[[compila.salidas]]
+salida = '''
+Al capataz: Sube la marea
+Al Jefe:
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Entregar algo no deja un texto vacío en su sitio: no deja nada, y el Escribano no permite volver a pedirlo."

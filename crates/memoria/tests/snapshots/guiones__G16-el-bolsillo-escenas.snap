@@ -1,0 +1,61 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `clave` (String) es dueño de la taquilla 08: «4092», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+── Paso 3 · línea 3
+   Línea 3: `turno` (i32) guarda 3 en la bandeja.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+     c6 turno: i32, vivo, valor 3
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+── Paso 4 · línea 4
+   Línea 4: `mirar.clave` recibe un pase de visita sobre `clave`. Su cinta de tiempo empieza aquí. `mirar.turno` recibe un pase de visita sobre `turno`. Su cinta de tiempo empieza aquí. `mirar` (navaja) guarda navaja { clave: &clave, turno: &turno } en la bandeja.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+     c6 turno: i32, vivo, valor 3
+     c11 mirar: navaja, vivo, navaja { clave: &clave, turno: &turno }
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 4-5
+   pase p10 Visita sobre Casillero { casillero: "c6" }, titular Some("c11"), cinta 4-5
+── Paso 5 · línea 5
+   Línea 5: Se abre la navaja `mirar`, con lo que lleva en el bolsillo.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+     c6 turno: i32, vivo, valor 3
+     c11 mirar: navaja, vivo, navaja { clave: &clave, turno: &turno }
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 4-5
+   pase p10 Visita sobre Casillero { casillero: "c6" }, titular Some("c11"), cinta 4-5
+── Paso 6 · línea 6
+   Línea 6: La llave de la taquilla 08 pasa de `clave` a `llevar.clave`. `clave` ya no se puede usar. `llevar.turno` recibe una fotocopia de `turno`: las dos valen. `llevar` (navaja) guarda navaja { clave: "4092", turno: 3 } en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b1 de main
+     c5 clave: String, movido en la línea 6, gancho vacío
+     c6 turno: i32, vivo, valor 3
+     c11 mirar: navaja, vivo, navaja { clave: &clave, turno: &turno }
+     c14 llevar: navaja, vivo, navaja { clave: "4092", turno: 3 }
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 4-5, caducado
+   pase p10 Visita sobre Casillero { casillero: "c6" }, titular Some("c11"), cinta 4-5, caducado
+── Paso 7 · línea 7
+   Línea 7: Se abre la navaja `llevar`, con lo que lleva en el bolsillo.
+   bandeja b1 de main
+     c5 clave: String, movido en la línea 6, gancho vacío
+     c6 turno: i32, vivo, valor 3
+     c11 mirar: navaja, vivo, navaja { clave: &clave, turno: &turno }
+     c14 llevar: navaja, vivo, navaja { clave: "4092", turno: 3 }
+   taquilla t3 n.º 08: «4092», 4 de Some(4), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 4-5, caducado
+   pase p10 Visita sobre Casillero { casillero: "c6" }, titular Some("c11"), cinta 4-5, caducado
+── Paso 8 · línea 8
+   Línea 8: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «4092», 4 de Some(4), vaciada en la línea 8
+cinta p8 (Some("mirar"), Visita): líneas 4 a 5
+cinta p10 (Some("mirar"), Visita): líneas 4 a 5

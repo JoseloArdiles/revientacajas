@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.16"
+tipo = "arreglar"
+titulo = "Un rótulo que tiene que crecer"
+nivel = "N2"
+conceptos = ["C05.2", "C05.1"]
+estado = "publicado"
+enunciado = "Hay que añadirle el número al rótulo del muelle, pero el Escribano no deja pasar la línea 3. Cambia cómo nace `rotulo` para que imprima `Muelle 7`:"
+enunciado_facil = "El programa no compila por la línea 3. Cambia el valor con el que nace `rotulo`. Tiene que imprimir `Muelle 7`:"
+codigo = '''
+fn main() {
+    let mut rotulo = @@texto:"Muelle"@@;
+    rotulo.push_str(" 7");
+    println!("{rotulo}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Un [[literal]] viene escrito en el programa: con un `&str` se mira, pero no se le puede añadir nada, y por eso no tiene `push_str`.
+`String::from("Muelle")` encarga una taquilla con esas letras, y en la taquilla sí caben más. El `mut` no basta: deja cambiar la
+variable, pero no convierte un `&str` en un `String`.
+"""
+explicacion_facil = """
+`"Muelle"` es un [[literal]]: un texto escrito en el programa. Su tipo es `&str`.
+Un `&str` solo mira unas letras. No puede añadir más, y por eso no tiene `push_str`.
+
+`String::from("Muelle")` encarga una taquilla y copia dentro esas letras.
+En la taquilla caben más.
+
+El `mut` no basta.
+Deja cambiar la variable, pero no convierte un `&str` en un `String`.
+"""
+guion = "G05-un-rotulo-que-tiene-que-crecer"
+pistas = [
+    { herramienta = "estetoscopio", texto = "`rotulo` tiene que crecer. ¿Cuál de los dos tipos de texto puede?" },
+    { herramienta = "rayos_x", texto = "La línea 3 está bien. Lo que no puede crecer es lo que se guarda en la 2: ¿de quién son esas letras?", lineas = [2, 3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Otro texto que crece:", codigo = '''
+fn main() {
+    let mut nota = String::new();
+    nota.push_str("Marea alta");
+    nota.push_str(" a las seis");
+    println!("{nota}");
+}
+''', salida = '''
+Marea alta a las seis
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Muelle 7
+'''
+
+[[arreglar.arreglos]]
+zonas = { texto = 'String::from("Muelle")' }
+recomendado = true
+nota = "Encarga una taquilla y copia dentro las letras. Ahí ya se puede añadir."
+
+[[arreglar.arreglos]]
+zonas = { texto = '"Muelle".to_string()' }
+nota = "También vale: `to_string` hace un `String` con esas letras. Es otra forma de pedir lo mismo."
+
+[[arreglar.arreglos]]
+zonas = { texto = '"Muelle".to_owned()' }
+nota = "También vale: es otra forma de pedir un `String` con esas letras."
+
+[[arreglar.incorrectos]]
+zonas = { texto = '"Muelle 7"' }
+malentendido = "string-y-str-iguales"
+feedback = "Las letras son las que hacen falta, pero sigue siendo un literal, un `&str`, y la línea 3 todavía quiere añadirle algo. No falta texto: falta una taquilla."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { texto = 'String::from(Muelle)' }
+malentendido = "texto-sin-comillas"
+feedback = "Lo de `String::from` es justo lo que hacía falta. Pero sin comillas, Rust busca una variable que se llame `Muelle`, y no hay ninguna."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { texto = 'String::new()' }
+malentendido = "push-str-sustituye"
+feedback = "Ya es un `String`, y compila. Pero nace vacío: `push_str` solo añade lo suyo, y falta la palabra de delante."
+resultado = "compila"
+salida = '''
+ 7
+'''

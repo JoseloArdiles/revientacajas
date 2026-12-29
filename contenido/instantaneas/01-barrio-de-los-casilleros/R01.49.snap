@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.49-una-clave-delante-de-otra.toml
+---
+{
+  "reto": "R01.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `clave` isn't initialized",
+          "linea": 5,
+          "columna": 28,
+          "texto": "error[E0381]: used binding `clave` isn't initialized\n --> src/main.rs:5:28\n  |\n4 |         let clave: u32;\n  |             ----- binding declared here but left uninitialized\n5 |         println!(\"Dentro: {clave}\");\n  |                            ^^^^^ `clave` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n4 |         let clave: u32 = 42;\n  |                        ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`clave` used here but it isn't initialized",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

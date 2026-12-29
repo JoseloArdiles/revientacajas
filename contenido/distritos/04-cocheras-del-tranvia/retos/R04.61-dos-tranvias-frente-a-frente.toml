@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.61"
+tipo = "opcion_multiple"
+titulo = "Dos tranvías frente a frente"
+nivel = "N3"
+conceptos = ["C04.5", "C01.5"]
+estado = "publicado"
+enunciado = "Por la misma vía van dos tranvías, uno hacia el otro. Cada variable dice por qué kilómetro va el suyo. ¿Cuánto valen al acabar el bucle?"
+enunciado_facil = "Por la misma vía van 2 tranvías, uno hacia el otro. Cada variable dice en qué kilómetro está el suyo. ¿Cuánto valen al acabar el bucle?"
+codigo = '''
+fn main() {
+    let mut rojo = 1;
+    let mut verde = 10;
+    while rojo < verde {
+        rojo += 4;
+        verde -= 2;
+    }
+    println!("{rojo} y {verde}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Con 5 y 8, la [[condicion|condición]] todavía da `true`, y empieza otra [[vuelta]]. En la línea 5, `rojo` pasa a 9 y ya se han cruzado, pero
+el `while` no mira en mitad de una vuelta: la línea 6 también se hace. Solo entonces pregunta si 9 es menor que 6. Por eso, al salir de un
+`while`, su condición ya no se cumple.
+"""
+explicacion_facil = """
+- Primera [[vuelta]]: `rojo` pasa a 5 y `verde` pasa a 8.
+- 5 es menor que 8. La [[condicion|condición]] da `true`, y empieza otra vuelta.
+- Segunda vuelta: `rojo` pasa a 9 y `verde` pasa a 6.
+- 9 no es menor que 6. El bucle acaba.
+
+El `while` no mira la condición en mitad de una vuelta.
+Cuando `rojo` vale 9 ya se han cruzado, pero la línea 6 también se hace.
+
+Al salir de un `while`, su condición ya da `false`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuándo se mira la condición de un `while`: todo el rato o en un momento concreto?" },
+    { herramienta = "rayos_x", texto = "Apunta las dos variables al acabar cada vuelta, y solo entonces vuelve a la línea 4.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 1;`, `while n < 5 { n += 3; }` pasa por el 4 y acaba con `n` en 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+9 y 6
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`rojo` vale 9 y `verde`, 8"
+malentendido = "el-while-para-a-media-vuelta"
+feedback = "Con 9 y 8 ya se han cruzado, y eso pasa en la línea 5. Pero la condición no se vuelve a mirar hasta acabar la vuelta, y queda la línea 6."
+
+[[opcion_multiple.opciones]]
+texto = "`rojo` vale 9 y `verde`, 6"
+correcta = true
+al_acertar = "Se cruzan en mitad de la segunda vuelta, y esa vuelta se acaba entera."
+
+[[opcion_multiple.opciones]]
+texto = "`rojo` vale 5 y `verde`, 8"
+malentendido = "la-condicion-se-cumple-siempre"
+feedback = "Son los últimos con los que se cumple la condición. Justo por eso el bucle no para ahí: da otra vuelta, y en ella se pasan."
+
+[porque]
+razones = [
+    { texto = "El bucle se para en la línea 5, en cuanto `rojo` es mayor que `verde`", malentendido = "el-while-para-a-media-vuelta" },
+    { texto = "El bucle se para cuando la condición `rojo < verde` da `true`", malentendido = "la-condicion-dice-cuando-parar" },
+    { texto = "La condición se mira antes de cada vuelta, y la vuelta empezada se acaba", correcta = true },
+]

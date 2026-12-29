@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 3
+   Línea 3: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 4
+   Línea 4: `cuenta` (HashMap<char, i32>) es dueño de la taquilla 08: un guardarropa con {}, 0 perchas (capacidad: suficiente). En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut cuenta: HashMap<char, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {}, 0 de None, ocupada
+── Paso 3 · línea 6
+   Línea 6: `cuenta` guarda 0 con el resguardo 'G': ahora un guardarropa con {'G': 0}, 1 percha (capacidad: suficiente). 0 + 1 = 1: cabe en un `i32`. `cuenta[0]` pasa a valer 1.
+   bandeja b1 de main
+     c5 mut cuenta: HashMap<char, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {'G': 1}, 1 de None, ocupada
+── Paso 4 · línea 6
+   Línea 6: `cuenta` guarda 0 con el resguardo 'S': ahora un guardarropa con {'G': 1, 'S': 0}, 2 perchas (capacidad: suficiente). 0 + 1 = 1: cabe en un `i32`. `cuenta[1]` pasa a valer 1.
+   bandeja b1 de main
+     c5 mut cuenta: HashMap<char, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {'G': 1, 'S': 1}, 2 de None, ocupada
+── Paso 5 · línea 6
+   Línea 6: 1 + 1 = 2: cabe en un `i32`. `cuenta[0]` pasa a valer 2.
+   bandeja b1 de main
+     c5 mut cuenta: HashMap<char, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {'G': 2, 'S': 1}, 2 de None, ocupada
+── Paso 6 · línea 8
+   Línea 8: `cuenta` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut cuenta: HashMap<char, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {'G': 2, 'S': 1}, 2 de None, ocupada

@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.10"
+tipo = "predecir_salida"
+titulo = "Frenar no es bajarse"
+nivel = "N1"
+conceptos = ["C04.4"]
+estado = "publicado"
+enunciado = "El tranvía da vueltas hasta que alguien frena. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut vueltas = 0;
+    loop {
+        vueltas += 1;
+        println!("Vuelta {vueltas}");
+        if vueltas == 2 {
+            break;
+        }
+    }
+    println!("Fin del trayecto");
+}
+'''
+libro = "3.5"
+explicacion = """
+`loop` repite sin fin, y `break` sale del [[bucle]] en el acto. No acaba el programa: sigue por la línea que hay detrás de la
+llave del `loop`. En la segunda [[vuelta]], `vueltas` vale 2, se frena y se imprime el final.
+"""
+explicacion_facil = """
+`loop` repite sin fin.
+`break` sale del [[bucle]] en el acto.
+En la segunda [[vuelta]], `vueltas` vale 2 y llega el `break`.
+
+`break` no acaba el programa.
+El programa sigue detrás de la llave del `loop` e imprime «Fin del trayecto».
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De dónde sale el tranvía cuando alguien frena? ¿Por dónde sigue?" },
+    { herramienta = "rayos_x", texto = "Apunta cuánto vale `vueltas` cada vez que se llega a la pregunta. Después, busca la llave que cierra el `loop`.", lineas = [3, 6, 9] },
+    { herramienta = "chuleta", texto = "En `loop { println!(\"Clic\"); break; }` y debajo `println!(\"Clac\");`, salen un «Clic» y un «Clac»." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vuelta 1
+Vuelta 2
+Fin del trayecto
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Vuelta 1
+Vuelta 2
+'''
+malentendido = "break-acaba-el-programa"
+feedback = "Las dos vueltas están bien. Pero `break` solo sale del bucle: lo que hay detrás de su última llave se hace igual."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Vuelta 1
+Vuelta 2
+Vuelta 3
+Fin del trayecto
+'''
+malentendido = "break-espera-otra-vuelta"
+feedback = "Frena, y después sigue: eso está bien. Pero `break` no espera a otra vuelta. En cuanto `vueltas` vale 2, el tranvía sale."
+
+[porque]
+razones = [
+    { texto = "`break` acaba el programa en ese punto", malentendido = "break-acaba-el-programa" },
+    { texto = "`break` sale del bucle y el programa sigue", correcta = true },
+    { texto = "`break` deja dar una vuelta más antes de salir", malentendido = "break-espera-otra-vuelta" },
+]

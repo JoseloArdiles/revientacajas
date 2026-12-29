@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.1"
+tipo = "predecir_salida"
+titulo = "El reparto"
+nivel = "N1"
+conceptos = ["C02.4"]
+estado = "publicado"
+enunciado = "Siete monedas para dos ladrones, y luego otra cuenta con decimales. ¿Qué imprime?"
+enunciado_facil = "Hay 7 monedas para 2 ladrones. Después hay otra cuenta con decimales. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let botin = 7;
+    let ladrones = 2;
+    println!("{}", botin / ladrones);
+    println!("{}", botin % ladrones);
+    println!("{}", 7.0 / 2.0);
+}
+'''
+libro = "3.2"
+explicacion = """
+Entre enteros, `/` pierde los decimales: cada ladrón se lleva 3. Lo que sobra lo da `%`, el [[resto]]: 1. Los
+números de la última línea llevan punto, así que son `f64`, y entre ellos la división conserva los decimales.
+"""
+explicacion_facil = """
+`botin` y `ladrones` son números enteros.
+Entre enteros, `/` quita los decimales: 7 entre 2 da 3.
+`%` da lo que sobra.
+Se llama [[resto]].
+Aquí sobra 1.
+
+Los números de la línea 6 llevan punto: son `f64`.
+Entre números `f64`, la división guarda los decimales: 3.5.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo son `botin` y `ladrones`? ¿Y los dos números de la línea 6?" },
+    { herramienta = "rayos_x", texto = "Las líneas 4 y 6 dividen, pero no los mismos moldes. La 5 pregunta cuánto queda sin repartir.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con 9 monedas y 4 ladrones: `9 / 4` es 2, `9 % 4` es 1 y `9.0 / 4.0` es 2.25." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3
+1
+3.5
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+3.5
+1
+3.5
+'''
+malentendido = "la-division-da-decimales"
+feedback = "Es lo que diría una calculadora. Pero `botin` y `ladrones` son enteros, y entre enteros el resultado es otro entero: los decimales se pierden."
+
+[[predecir_salida.candidatas]]
+salida = '''
+3
+0.5
+3.5
+'''
+malentendido = "el-resto-es-un-porcentaje"
+feedback = "La primera línea y la última están bien. `%` no da la parte decimal: dice cuántas monedas enteras quedan sin repartir."
+
+[[predecir_salida.candidatas]]
+salida = '''
+3
+1
+3
+'''
+malentendido = "la-division-siempre-es-entera"
+feedback = "Las dos primeras están bien. En la última, los dos números llevan punto: son `f64`, y ahí la división sí conserva los decimales."
+
+[porque]
+razones = [
+    { texto = "Entre enteros se pierden los decimales; con punto, no", correcta = true },
+    { texto = "`/` pierde los decimales con cualquier número", malentendido = "la-division-siempre-es-entera" },
+    { texto = "`/` da siempre el resultado exacto", malentendido = "la-division-da-decimales" },
+]

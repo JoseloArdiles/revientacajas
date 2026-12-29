@@ -10,8 +10,7 @@
 //! solo lectura, y las variables de entorno declaradas, nada más (plan 6.10.8).
 
 use std::collections::BTreeMap;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use wasmtime::{
@@ -23,7 +22,9 @@ use wasmtime_wasi::{FsPerms, HostMonotonicClock, HostWallClock, I32Exit, WasiCtx
 
 use serde::{Deserialize, Serialize};
 
+use crate::entrada::{EntradaViva, FaltaEntrada};
 use crate::informe::ResultadoPrueba;
+use crate::turnos::Testigo;
 
 /// Límites de cada prueba (canon d.17).
 pub const SALIDA_MAXIMA: usize = 64 * 1024;
@@ -35,6 +36,10 @@ pub const MEMORIA_MAXIMA: usize = 64 * 1024 * 1024;
 const TICK: Duration = Duration::from_millis(20);
 /// Tiempo máximo de una prueba (canon d.17: 2 s), con margen para el último aviso.
 pub const TIEMPO_POR_PRUEBA: Duration = Duration::from_millis(1_800);
+/// Lo más que puede pedir un reto para cada prueba (`tiempo_por_prueba_ms`).
+pub const TIEMPO_MAXIMO_DE_RETO: Duration = Duration::from_secs(5);
+/// Lo que se descuenta al tiempo de un reto para que el corte llegue antes de que se cumpla.
+const MARGEN: Duration = Duration::from_millis(200);
 /// Combustible de reserva, por si la época fallara: de sobra para cualquier reto honrado.
 const COMBUSTIBLE: u64 = 20_000_000_000;
 
@@ -53,14 +58,22 @@ struct Corrida {
 
 /// Cómo terminó un programa ejecutado con su propio `main`, sin arnés.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum FinPrograma {
     /// `main` llegó al final (o el programa llamó a `std::process::exit(0)`).
     Termina,
     /// El programa llamó a `std::process::exit` con un código distinto de 0.
     Codigo { codigo: i32 },
-    /// Pánico: el mensaje entero (sin la línea `thread 'main' panicked at`) y su línea.
-    Panico { mensaje: String, linea: Option<u32> },
+    /// Pánico: el mensaje entero (sin la línea `thread 'main' panicked at`) y dónde.
+    Panico {
+        mensaje: String,
+        linea: Option<u32>,
+        #[serde(default)]
+        archivo: Option<String>,
+    },
+    /// Ha pedido una línea que todavía no se ha escrito ([`crate::entrada`]).
+    EsperaEntrada,
     /// Se cortó al pasar el tiempo máximo (unos 2 s).
     SinTiempo,
     /// Recursión sin fin u otra forma de agotar la pila.
@@ -75,6 +88,7 @@ pub enum FinPrograma {
 
 /// Lo que hizo un programa completo: su salida estándar, su salida de error y cómo acabó.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Ejecucion {
     pub salida: String,
     pub errores: String,
@@ -105,9 +119,21 @@ impl Capacidades {
     }
 }
 
+/// Una copia comparte el mismo motor: los módulos cargados con una valen en la otra.
+#[derive(Clone)]
 pub struct Ejecutor {
     engine: Engine,
-    parar_reloj: Arc<AtomicBool>,
+    tiempo: Duration,
+    testigo: Testigo,
+}
+
+/// Cómo se acaba la entrada de un programa.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AlAcabar {
+    /// Como con `cargo run < archivo.txt`: el programa lee «fin».
+    Fin,
+    /// Se corta: falta que alguien escriba.
+    Esperar,
 }
 
 impl Ejecutor {
@@ -116,19 +142,27 @@ impl Ejecutor {
         config.consume_fuel(true).epoch_interruption(true);
         let engine =
             Engine::new(&config).map_err(|e| format!("No se pudo preparar wasmtime: {e}"))?;
-        // Un hilo avanza la época cada 100 ms mientras exista el ejecutor.
-        let parar_reloj = Arc::new(AtomicBool::new(false));
-        let (motor, parar) = (engine.clone(), parar_reloj.clone());
-        std::thread::spawn(move || {
-            while !parar.load(Ordering::Relaxed) {
-                std::thread::sleep(TICK);
-                motor.increment_epoch();
-            }
-        });
         Ok(Ejecutor {
             engine,
-            parar_reloj,
+            tiempo: TIEMPO_POR_PRUEBA,
+            testigo: Testigo::default(),
         })
+    }
+
+    /// Con otro tiempo máximo por prueba, el que declara un reto. Nunca más de 5 s (canon d.17).
+    pub fn con_tiempo(mut self, tiempo: Duration) -> Ejecutor {
+        self.tiempo = tiempo
+            .min(TIEMPO_MAXIMO_DE_RETO)
+            .saturating_sub(MARGEN)
+            .max(MARGEN);
+        self
+    }
+
+    /// Para poder parar lo que esté corriendo. La prueba cortada sale como «sin tiempo»: quien la
+    /// lanzó mira el testigo para saber que fue a propósito.
+    pub fn con_testigo(mut self, testigo: Testigo) -> Ejecutor {
+        self.testigo = testigo;
+        self
     }
 
     pub fn cargar(&self, wasm: &[u8]) -> Result<Module, String> {
@@ -138,7 +172,7 @@ impl Ejecutor {
 
     /// Ejecuta la prueba `n` en una instancia nueva.
     pub fn ejecutar_prueba(&self, modulo: &Module, n: usize, ficha: &str) -> ResultadoPrueba {
-        match self.correr(modulo, Vec::new(), vec![n.to_string()]) {
+        match self.correr(modulo, vec![n.to_string()]) {
             Ok(corrida) => clasificar(
                 corrida.resultado,
                 &corrida.salida,
@@ -172,12 +206,25 @@ impl Ejecutor {
         argumentos: &[String],
         capacidades: &Capacidades,
     ) -> Ejecucion {
-        let resultado = self.correr_con(
-            modulo,
-            entrada.as_bytes().to_vec(),
-            argumentos.to_vec(),
-            capacidades,
-        );
+        let entrada = (entrada.as_bytes().to_vec(), AlAcabar::Fin);
+        self.contar(self.correr_con(modulo, entrada, argumentos.to_vec(), capacidades))
+    }
+
+    /// Ejecuta un programa que se juega línea a línea: si pide más de lo que hay en `escrito`, se
+    /// corta con [`FinPrograma::EsperaEntrada`] ([`crate::entrada`]).
+    pub fn ejecutar_conversando(
+        &self,
+        modulo: &Module,
+        escrito: &str,
+        argumentos: &[String],
+    ) -> Ejecucion {
+        let entrada = (escrito.as_bytes().to_vec(), AlAcabar::Esperar);
+        let nada = Capacidades::default();
+        self.contar(self.correr_con(modulo, entrada, argumentos.to_vec(), &nada))
+    }
+
+    /// Lo que se cuenta de un programa con su propio `main`.
+    fn contar(&self, resultado: Result<Corrida, String>) -> Ejecucion {
         match resultado {
             Ok(corrida) => {
                 let fin = clasificar_programa(corrida.resultado, &corrida.salida, &corrida.errores);
@@ -206,7 +253,7 @@ impl Ejecutor {
         n: usize,
         ficha: &str,
     ) -> ResultadoPrueba {
-        match self.correr(modulo, Vec::new(), vec![n.to_string()]) {
+        match self.correr(modulo, vec![n.to_string()]) {
             Ok(corrida) => {
                 // `Err(e)` de una prueba que devuelve `Result`: el arnés escribe «ficha error ...».
                 let marca = format!("{ficha} error ");
@@ -228,21 +275,17 @@ impl Ejecutor {
         }
     }
 
-    /// Crea una instancia nueva con sus límites, sin capacidades, y la ejecuta.
-    fn correr(
-        &self,
-        modulo: &Module,
-        entrada: Vec<u8>,
-        argumentos: Vec<String>,
-    ) -> Result<Corrida, String> {
-        self.correr_con(modulo, entrada, argumentos, &Capacidades::default())
+    /// Crea una instancia nueva con sus límites, sin entrada ni capacidades, y la ejecuta.
+    fn correr(&self, modulo: &Module, argumentos: Vec<String>) -> Result<Corrida, String> {
+        let nada = (Vec::new(), AlAcabar::Fin);
+        self.correr_con(modulo, nada, argumentos, &Capacidades::default())
     }
 
     /// Crea una instancia nueva con sus límites, la ejecuta y recoge lo que escribió.
     fn correr_con(
         &self,
         modulo: &Module,
-        entrada: Vec<u8>,
+        (entrada, al_acabar): (Vec<u8>, AlAcabar),
         argumentos: Vec<String>,
         capacidades: &Capacidades,
     ) -> Result<Corrida, String> {
@@ -275,6 +318,10 @@ impl Ejecutor {
                 .map_err(|e| format!("No se pudo abrir la carpeta del reto: {e}"))?;
             Some(carpeta)
         };
+        match al_acabar {
+            AlAcabar::Fin => constructor.stdin(MemoryInputPipe::new(entrada)),
+            AlAcabar::Esperar => constructor.stdin(EntradaViva::nueva(entrada)),
+        };
         let wasi = constructor
             .envs(
                 &capacidades
@@ -283,7 +330,6 @@ impl Ejecutor {
                     .map(|(k, v)| (k.as_str(), v.as_str()))
                     .collect::<Vec<_>>(),
             )
-            .stdin(MemoryInputPipe::new(entrada))
             .stdout(stdout.clone())
             .stderr(stderr.clone())
             .args(&args)
@@ -304,8 +350,9 @@ impl Ejecutor {
         store.set_fuel(COMBUSTIBLE).map_err(|e| e.to_string())?;
         // En cada aviso del reloj: ¿ha pasado ya el tiempo de la prueba? Si no, otro aviso más.
         store.set_epoch_deadline(1);
+        let (tiempo, testigo) = (self.tiempo, self.testigo.clone());
         store.epoch_deadline_callback(move |_| {
-            if inicio.elapsed() >= TIEMPO_POR_PRUEBA {
+            if inicio.elapsed() >= tiempo || testigo.parado() {
                 Ok(UpdateDeadline::Interrupt)
             } else {
                 Ok(UpdateDeadline::Continue(1))
@@ -315,10 +362,19 @@ impl Ejecutor {
         let mut linker: Linker<Estado> = Linker::new(&self.engine);
         wasmtime_wasi::p1::add_to_linker_sync(&mut linker, |estado| &mut estado.wasi)
             .map_err(|e| e.to_string())?;
+        // Un hilo avanza la época mientras corre el programa. Al soltar `seguir`, para.
+        let (seguir, parar) = mpsc::channel::<()>();
+        let motor = self.engine.clone();
+        std::thread::spawn(move || {
+            while parar.recv_timeout(TICK) == Err(RecvTimeoutError::Timeout) {
+                motor.increment_epoch();
+            }
+        });
         let resultado = linker
             .instantiate(&mut store, modulo)
             .and_then(|instancia| instancia.get_typed_func::<(), ()>(&mut store, "_start"))
             .and_then(|inicio_wasm| inicio_wasm.call(&mut store, ()));
+        drop(seguir);
         let ms = inicio.elapsed().as_millis() as u64;
 
         Ok(Corrida {
@@ -327,12 +383,6 @@ impl Ejecutor {
             errores: String::from_utf8_lossy(&stderr.contents()).into_owned(),
             ms,
         })
-    }
-}
-
-impl Drop for Ejecutor {
-    fn drop(&mut self) {
-        self.parar_reloj.store(true, Ordering::Relaxed);
     }
 }
 
@@ -414,6 +464,9 @@ fn clasificar_programa(
         Ok(()) => return FinPrograma::Termina,
         Err(error) => error,
     };
+    if error.downcast_ref::<FaltaEntrada>().is_some() {
+        return FinPrograma::EsperaEntrada;
+    }
     if let Some(salida_exit) = error.downcast_ref::<I32Exit>() {
         return match salida_exit.0 {
             0 => FinPrograma::Termina,
@@ -426,8 +479,17 @@ fn clasificar_programa(
     if errores.contains("memory allocation of") {
         return FinPrograma::SinMemoria;
     }
-    if let Some(ResultadoPrueba::Panico { mensaje, linea }) = mensaje_de_panico(errores) {
-        return FinPrograma::Panico { mensaje, linea };
+    if let Some(ResultadoPrueba::Panico {
+        mensaje,
+        linea,
+        archivo,
+    }) = mensaje_de_panico(errores)
+    {
+        return FinPrograma::Panico {
+            mensaje,
+            linea,
+            archivo,
+        };
     }
     match error.downcast_ref::<Trap>() {
         Some(Trap::StackOverflow) | Some(Trap::MemoryOutOfBounds) => FinPrograma::PilaAgotada,
@@ -438,16 +500,16 @@ fn clasificar_programa(
     }
 }
 
-/// `thread 'main' panicked at src/main.rs:3:5:\nmensaje` → el mensaje entero y la línea.
+/// `thread 'main' panicked at src/main.rs:3:5:\nmensaje` → el mensaje entero, el archivo y la línea.
+/// Un pánico de dentro de la biblioteca estándar no está en el código de quien juega: sin sitio.
 fn mensaje_de_panico(errores: &str) -> Option<ResultadoPrueba> {
     let inicio = errores.find("panicked at ")?;
     let tras = &errores[inicio + "panicked at ".len()..];
     let (lugar, mensaje) = tras.split_once('\n').unwrap_or((tras, ""));
-    let linea = lugar
-        .trim_end_matches(':')
-        .split(':')
-        .nth(1)
-        .and_then(|l| l.parse().ok());
+    let lugar = lugar.trim_end_matches(':').replace('\\', "/");
+    let mut trozos = lugar.split(':');
+    let archivo = trozos.next().filter(|a| a.starts_with("src/"));
+    let linea = archivo.and_then(|_| trozos.next()?.parse().ok());
     let mensaje = mensaje
         .lines()
         .take_while(|l| !l.starts_with("note: run with `RUST_BACKTRACE"))
@@ -456,6 +518,7 @@ fn mensaje_de_panico(errores: &str) -> Option<ResultadoPrueba> {
     Some(ResultadoPrueba::Panico {
         mensaje: mensaje.trim().into(),
         linea,
+        archivo: archivo.map(String::from),
     })
 }
 

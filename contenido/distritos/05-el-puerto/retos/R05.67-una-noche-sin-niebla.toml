@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.67"
+tipo = "compila"
+titulo = "Una noche sin niebla"
+nivel = "N3"
+conceptos = ["C05.4", "C04.1"]
+estado = "publicado"
+enunciado = "Si hay niebla, la seda se guarda a cubierto. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let niebla = false;
+    let carga = String::from("seda");
+    if niebla {
+        let bodega = carga;
+        println!("A cubierto: {bodega}");
+    }
+    println!("En el muelle: {carga}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Con `niebla` en `false`, la línea 5 no se haría nunca. Pero el Escribano no ejecuta el programa: lo lee, y mira todos los caminos. En
+uno de ellos `carga` ya le ha dado su llave a `bodega`, y la línea 8 la pide en los dos. Basta un camino malo para que no firme:
+artículo E0382.
+"""
+explicacion_facil = """
+El Escribano es el compilador. No ejecuta el programa: lo lee y mira todos los caminos.
+
+- Si `niebla` es `true`, la línea 5 entrega a `bodega` la llave de `carga`: el permiso para usarla.
+- Si `niebla` es `false`, la línea 5 no se ejecuta.
+
+La línea 8 pide `carga` en los 2 caminos.
+En el primero, `carga` ya no tiene la llave.
+Un solo camino malo basta para que no compile. Es el artículo E0382.
+"""
+guion = "G05-una-noche-sin-niebla"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos maneras de llegar a la última línea del programa. ¿Quién tiene la llave en cada una?" },
+    { herramienta = "rayos_x", texto = "Tapa la línea 2 con la mano: ¿podrías decir quién tiene la llave en la 8?", lineas = [4, 5, 8], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con tipos pasa igual: `let n: u32 = if true { 5 } else { \"cinco\" };` no compila, aunque al `else` no se llegue nunca." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Falta un `else` para las noches sin niebla"
+malentendido = "el-else-es-obligatorio"
+feedback = "Un `if` puede ir solo: si no se cumple, el programa sigue por debajo. Aquí lo que falta no es una rama. Es una llave."
+
+[[compila.motivos]]
+texto = "Dentro del `if` no se puede usar `carga`"
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Desde dentro de un bloque se ve todo lo de fuera: la línea 5 puede pedir `carga`. La duda viene después, cuando se vuelve a pedir."
+
+[[compila.motivos]]
+texto = "`carga` puede haber entregado ya su llave"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `String` no se puede dar a otra variable"
+malentendido = "un-string-no-se-asigna"
+feedback = "Sí se puede: entrega su llave, y la variable nueva la tiene. La línea 5 sola está bien. El problema es que otra vuelve a pedir `carga`."
+
+[[compila.salidas]]
+salida = '''
+En el muelle: seda
+'''
+malentendido = "lo-que-no-se-hace-no-cuenta"
+feedback = "Si llegara a ejecutarse, saldría eso: con `false`, el `if` se salta. Pero el Escribano no ejecuta nada. Si en algún camino la llave ya se ha entregado, no firma."
+
+[[compila.salidas]]
+salida = '''
+A cubierto: seda
+En el muelle: seda
+'''
+malentendido = "asignar-copia-string"
+feedback = "Para ver las dos líneas harían falta dos sedas, y `let bodega = carga;` no copia: entrega la llave. Además, con `false` el `if` se saltaría entero."

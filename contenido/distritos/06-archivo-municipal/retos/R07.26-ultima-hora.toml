@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.26"
+tipo = "ordenar"
+titulo = "Última hora"
+nivel = "N3"
+conceptos = ["C07.7", "C06.4", "C07.1"]
+estado = "publicado"
+enunciado = "Se borra una noticia y se escribe otra en su sitio. Ordena las líneas para que imprima `Antes: Fuga` y, debajo, `Ahora: Falsa`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut noticia = String::from("Fuga en el muelle");
+    let antes = &noticia[..4];
+    println!("Antes: {antes}");
+    noticia.clear();
+    noticia.push_str("Falsa alarma");
+    let ahora = &noticia[..5];
+    println!("Ahora: {ahora}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`clear()` y `push_str` cambian la noticia: piden un pase de obra. Para que quepan, la visita de `antes` tiene que haber acabado, y dura
+hasta su último uso, el primer `println!`. Más abajo, coincidirían: artículo E0502. El segundo [[recorte]] se pide cuando ya hay letras
+nuevas que mirar. Pedírselas a `antes` no vale: alargaría su visita más allá del borrado.
+"""
+explicacion_facil = """
+`antes` es un pase de visita a un trozo de la noticia.
+Dura hasta su último uso, el primer `println!`.
+
+`clear()` y `push_str` cambian la noticia. Para eso piden un pase de obra, `&mut`.
+Por eso van después de ese `println!`. Si no, sale el artículo E0502.
+
+El segundo [[recorte]] va detrás de `push_str`, cuando ya hay letras nuevas.
+Se pide a `noticia`. Con `&antes[..5]`, la primera visita duraría más que el borrado.
+"""
+guion = "G07-ultima-hora"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recortes tienen que haberse usado ya cuando se borran las letras? ¿Y cuáles aún no pueden existir?" },
+    { herramienta = "rayos_x", texto = "Al ordenar, mira las cintas del margen: el recorte de `antes` dura hasta la última línea que lo nombra." },
+    { herramienta = "chuleta", texto = "Con `let a = &t[..2];`, `println!(\"{a}\");` va antes que `t.clear();`. Después se puede pedir otro recorte de `t`, si vuelve a tener letras." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: Fuga
+Ahora: Falsa
+'''
+
+[ordenar]
+fijas = [1, 2, 8, 9]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let ahora = &antes[..5];"
+sustituye = 7
+malentendido = "el-recorte-ve-el-cambio"
+feedback = "Parece que `antes` vería la noticia nueva. Pero así su visita sigue abierta mientras se borran las letras, y eso no compila: E0502."
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 5 }, { codigo = "E0502", linea = 6 }]

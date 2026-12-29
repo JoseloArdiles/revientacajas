@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.17"
+tipo = "predecir_salida"
+titulo = "El reloj de la central"
+nivel = "N1"
+conceptos = ["C12.1"]
+estado = "publicado"
+enunciado = "El reloj de la central solo llega hasta las 23, y quien ha escrito el programa se ha equivocado en una hora. ¿Qué imprime?"
+enunciado_facil = "El reloj de la central solo llega hasta las 23. Quien ha escrito el programa se ha equivocado en una hora. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    for hora in [9, 25, 10] {
+        if hora > 23 {
+            panic!("el reloj no da las {hora}");
+        }
+        println!("Son las {hora}");
+    }
+    println!("Cierra la central");
+}
+'''
+libro = "9.1"
+explicacion = """
+En la segunda vuelta, `hora` es 25, y dentro del `if` está [[panic|`panic!`]]. Ahí se acaba el programa **entero**, y no solo la vuelta o el
+bucle. Lo que se había impreso antes se queda. Ese 25 lo ha puesto quien programa: seguir sería dar una hora que no existe.
+"""
+explicacion_facil = """
+En la segunda vuelta, `hora` es 25. Dentro del `if` está [[panic|`panic!`]].
+Ahí acaba el programa **entero**, y no solo la vuelta o el bucle.
+Lo que ya estaba impreso se queda.
+
+Ese 25 es un error de quien programa.
+Seguir sería dar una hora que no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué queda por hacer después de un `panic!`?" },
+    { herramienta = "rayos_x", texto = "Sigue las vueltas en orden. ¿En cuál se entra en el `if`?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`for n in [1, 2] { println!(\"{n}\"); panic!(\"alto\"); }` imprime `1`. A la segunda vuelta no se llega." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Son las 9
+'''
+panico = { linea = 4, mensaje = "el reloj no da las 25" }
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Son las 9
+Son las 10
+Cierra la central
+'''
+malentendido = "panic-es-otro-println"
+feedback = "Eso haría un `continue`: saltarse la vuelta del 25. Con `panic!` ya no hay más vueltas."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Son las 9
+Cierra la central
+'''
+malentendido = "panic-solo-sale-del-bucle"
+feedback = "Eso haría un `break`: salir del `for`. Con `panic!`, lo de detrás tampoco se ejecuta."
+
+[[predecir_salida.candidatas]]
+salida = '''
+'''
+panico = true
+malentendido = "el-panico-borra-lo-de-antes"
+feedback = "La inspectora llega en la segunda vuelta. En la primera, el 9 ya se ha impreso."
+
+[porque]
+razones = [
+    { texto = "`panic!` para el programa en la vuelta del 25", correcta = true },
+    { texto = "`panic!` sale del `for`, y se sigue por la línea de detrás", malentendido = "panic-solo-sale-del-bucle" },
+    { texto = "Un programa con un `panic!` dentro no llega a empezar", malentendido = "el-panico-borra-lo-de-antes" },
+]

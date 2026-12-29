@@ -1,0 +1,148 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.41. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.41-lo-que-se-teclea.toml
+---
+{
+  "reto": "R04.41",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0284",
+          "mensaje": "type annotations needed",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0284]: type annotations needed\n --> src/main.rs:4:9\n  |\n4 |     let n = dato.parse().expect(\"número\");\n  |         ^        ----- type must be known at this point\n  |\n  = note: cannot satisfy `<_ as FromStr>::Err == _`\n  = note: the type must also implement `FromStr`\nnote: required by a bound in `core::str::<impl str>::parse`\n --> <biblioteca estándar de Rust>/core/src/str/mod.rs:2776:4\nhelp: consider giving `n` an explicit type\n  |\n4 |     let n: /* Type */ = dato.parse().expect(\"número\");\n  |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "type must be known at this point",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "cannot satisfy `<_ as FromStr>::Err == _`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the type must also implement `FromStr`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `core::str::<impl str>::parse`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider giving `n` an explicit type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta linea=let mut n = dato.parse().expect(\"número\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0284",
+          "mensaje": "type annotations needed",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0284]: type annotations needed\n --> src/main.rs:4:9\n  |\n4 |     let mut n = dato.parse().expect(\"número\");\n  |         ^^^^^        ----- type must be known at this point\n  |\n  = note: cannot satisfy `<_ as FromStr>::Err == _`\n  = note: the type must also implement `FromStr`\nnote: required by a bound in `core::str::<impl str>::parse`\n --> <biblioteca estándar de Rust>/core/src/str/mod.rs:2776:4\nhelp: consider giving `n` an explicit type\n  |\n4 |     let mut n: /* Type */ = dato.parse().expect(\"número\");\n  |              ++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "type must be known at this point",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "cannot satisfy `<_ as FromStr>::Err == _`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the type must also implement `FromStr`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `core::str::<impl str>::parse`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider giving `n` an explicit type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta linea=let n: u32 = dato.parse();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:18\n  |\n4 |     let n: u32 = dato.parse();\n  |            ---   ^^^^^^^^^^^^ expected `u32`, found `Result<_, _>`\n  |            |\n  |            expected due to this\n  |\n  = note: expected type `u32`\n             found enum `Result<_, _>`\nhelp: consider using `Result::expect` to unwrap the `Result<_, _>` value, panicking if the value is a `Result::Err`\n  |\n4 |     let n: u32 = dato.parse().expect(\"REASON\");\n  |                              +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Result<_, _>`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n   found enum `Result<_, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Result::expect` to unwrap the `Result<_, _>` value, panicking if the value is a `Result::Err`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta linea=let n: u32 = dato.parse().expect(\"número\");",
+      "compila": true,
+      "salida": "El 37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta linea=let n = dato as u32;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0606",
+          "mensaje": "casting `&str` as `u32` is invalid",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0606]: casting `&str` as `u32` is invalid\n --> src/main.rs:4:13\n  |\n4 |     let n = dato as u32;\n  |             ^^^^^^^^^^^\n  |\n  = help: cast through a raw pointer first",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "cast through a raw pointer first"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

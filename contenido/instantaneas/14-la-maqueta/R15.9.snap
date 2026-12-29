@@ -1,0 +1,719 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.9-la-hora-del-ventilador.toml
+---
+{
+  "reto": "R15.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test a_y_diez_se_para ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parado` in this scope",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parado` in this scope\n --> src/lib.rs:7:13\n  |\n7 |     assert!(parado);\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item after attributes",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: expected item after attributes\n --> src/lib.rs:5:1\n  |\n5 | #[test]\n  | ^^^^^^^ expected an item after this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected an item after this",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item after attributes",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: expected item after attributes\n --> src/lib.rs:5:1\n  |\n5 | #[test]\n  | ^^^^^^^ expected an item after this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected an item after this",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←6,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 5,
+          "columna": 1,
+          "texto": "warning: the `test` attribute may only be used on a free function\n --> src/lib.rs:5:1\n  |\n5 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n6 |     assert!(parado);\n  |     ---------------- expected a non-associated function, found an item macro invocation\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n5 - #[test]\n5 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected a non-associated function, found an item macro invocation",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item macro in item position: assert",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error: non-item macro in item position: assert\n --> src/lib.rs:6:5\n  |\n6 |     assert!(parado);\n  |     ^^^^^^^^^^^^^^^"
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:7:5\n  |\n7 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0658",
+          "mensaje": "macro attributes on statements are unstable",
+          "linea": 6,
+          "columna": 1,
+          "texto": "error[E0658]: macro attributes on statements are unstable\n --> src/lib.rs:6:1\n  |\n6 | #[test]\n  | ^^^^^^^\n  |\n  = note: see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 6,
+          "columna": 1,
+          "texto": "error: the `test` attribute may only be used on a free function\n --> src/lib.rs:6:1\n  |\n6 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n6 - #[test]\n6 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5,7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0658",
+          "mensaje": "macro attributes on statements are unstable",
+          "linea": 6,
+          "columna": 1,
+          "texto": "error[E0658]: macro attributes on statements are unstable\n --> src/lib.rs:6:1\n  |\n6 | #[test]\n  | ^^^^^^^\n  |\n  = note: see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 6,
+          "columna": 1,
+          "texto": "error: the `test` attribute may only be used on a free function\n --> src/lib.rs:6:1\n  |\n6 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n6 - #[test]\n6 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parado` in this scope",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parado` in this scope\n --> src/lib.rs:7:13\n  |\n7 |     assert!(parado);\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0658",
+          "mensaje": "macro attributes on statements are unstable",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error[E0658]: macro attributes on statements are unstable\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^\n  |\n  = note: see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: the `test` attribute may only be used on a free function\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n7 - #[test]\n7 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected statement after outer attribute",
+          "linea": 8,
+          "columna": 1,
+          "texto": "error: expected statement after outer attribute\n --> src/lib.rs:8:1\n  |\n8 | #[test]\n  | ^^^^^^^"
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0601",
+          "mensaje": "`main` function not found in crate `golpe`",
+          "linea": 9,
+          "columna": 2,
+          "texto": "error[E0601]: `main` function not found in crate `golpe`\n --> src/lib.rs:9:2\n  |\n9 | }\n  |  ^ consider adding a `main` function to `src/lib.rs`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "consider adding a `main` function to `src/main.rs`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←8,7←5,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0658",
+          "mensaje": "macro attributes on statements are unstable",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error[E0658]: macro attributes on statements are unstable\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^\n  |\n  = note: see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: the `test` attribute may only be used on a free function\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n7 - #[test]\n7 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parado` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parado` in this scope\n --> src/lib.rs:6:13\n  |\n6 |     assert!(parado);\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected statement after outer attribute",
+          "linea": 8,
+          "columna": 1,
+          "texto": "error: expected statement after outer attribute\n --> src/lib.rs:8:1\n  |\n8 | #[test]\n  | ^^^^^^^"
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parado` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `parado` in this scope\n --> src/lib.rs:6:13\n  |\n6 |     assert!(parado);\n  |             ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0601",
+          "mensaje": "`main` function not found in crate `golpe`",
+          "linea": 9,
+          "columna": 2,
+          "texto": "error[E0601]: `main` function not found in crate `golpe`\n --> src/lib.rs:9:2\n  |\n9 | }\n  |  ^ consider adding a `main` function to `src/lib.rs`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "consider adding a `main` function to `src/main.rs`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←8,7←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←8,7←6,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:5:5\n  |\n5 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←5,7←6,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item macro in item position: assert",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: non-item macro in item position: assert\n --> src/lib.rs:5:5\n  |\n5 |     assert!(parado);\n  |     ^^^^^^^^^^^^^^^"
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item after attributes",
+          "linea": 6,
+          "columna": 1,
+          "texto": "error: expected item after attributes\n --> src/lib.rs:6:1\n  |\n6 | #[test]\n  | ^^^^^^^ expected an item after this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected an item after this",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,7←5,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item macro in item position: assert",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: non-item macro in item position: assert\n --> src/lib.rs:5:5\n  |\n5 |     assert!(parado);\n  |     ^^^^^^^^^^^^^^^"
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0658",
+          "mensaje": "macro attributes on statements are unstable",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error[E0658]: macro attributes on statements are unstable\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^\n  |\n  = note: see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "see issue #54727 <https://github.com/rust-lang/rust/issues/54727> for more information"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `test` attribute may only be used on a free function",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: the `test` attribute may only be used on a free function\n --> src/lib.rs:7:1\n  |\n7 | #[test]\n  | ^^^^^^^ the `test` attribute causes a function to be run as a test and has no effect on non-functions\n  |\nhelp: replace with conditional compilation to make the item only exist when tests are being run\n  |\n7 - #[test]\n7 + #[cfg(test)]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `test` attribute causes a function to be run as a test and has no effect on non-functions",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "replace with conditional compilation to make the item only exist when tests are being run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected statement after outer attribute",
+          "linea": 8,
+          "columna": 1,
+          "texto": "error: expected statement after outer attribute\n --> src/lib.rs:8:1\n  |\n8 | #[test]\n  | ^^^^^^^"
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item macro in item position: assert",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: non-item macro in item position: assert\n --> src/lib.rs:5:5\n  |\n5 |     assert!(parado);\n  |     ^^^^^^^^^^^^^^^"
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←7,7←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:6:5\n  |\n6 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←7,7←6,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/lib.rs:6:5\n  |\n6 |     let parado = se_para(10);\n  |     ^^^\n  |     |\n  |     `let` cannot be used for global variables\n  |     help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.16-hoy-escribe-nadie.toml
+---
+{
+  "reto": "R12.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Escribe Ada\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Option::unwrap()` on a `None` value",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta abrir=apartado.expect(\"nadie\")",
+      "compila": true,
+      "salida": "Escribe Ada\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "nadie",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "propuesta abrir=apartado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Option<&str>` doesn't implement `std::fmt::Display`",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0277]: `Option<&str>` doesn't implement `std::fmt::Display`\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Escribe {firma}\");\n  |                           ^^^^^^^ `Option<&str>` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `Option<&str>`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Option<&str>` cannot be formatted with the default formatter",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Option<&str>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abrir=apartado.unwrap_or(\"nadie\")",
+      "compila": true,
+      "salida": "Escribe Ada\nEscribe nadie\nEscribe Luis\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

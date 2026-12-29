@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.8"
+tipo = "hueco"
+titulo = "Doce peldaños por planta"
+nivel = "N1"
+conceptos = ["C15.1"]
+estado = "publicado"
+enunciado = "La función de abajo tiene que pasarla `cargo test`, sin que nadie la llame. ¿Qué hay que poner en la línea de encima?"
+enunciado_facil = "`cargo test` tiene que pasar la función de abajo. En el código no la llama nadie. ¿Qué hay que poner en la línea de encima?"
+codigo = '''
+fn peldanos(plantas: u32) -> u32 {
+    plantas * 12
+}
+
+@@marca@@
+fn dos_plantas_de_carton() {
+    assert_eq!(peldanos(2), 24);
+}
+'''
+libro = "11.1"
+etiquetas = ["prueba-propia"]
+explicacion = """
+`#[test]` es lo que convierte una función en una [[prueba]]. [[cargo-test|`cargo test`]] busca todas las que lo llevan y las llama él, sin que haya que escribirlo en ninguna
+parte. Por eso no reciben nada entre los paréntesis: nadie sabría qué darles.
+"""
+explicacion_facil = """
+`#[test]` convierte una función en una [[prueba]].
+[[cargo-test|`cargo test`]] busca todas las que lo llevan, y las llama.
+Tú no tienes que escribir la llamada.
+
+Por eso no reciben nada entre los paréntesis.
+Nadie sabría qué darles.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe `cargo test` cuáles son las pruebas y cuáles las demás funciones?" },
+    { herramienta = "rayos_x", texto = "Se pone encima de la función, y habla solo de ella.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Una marca entre `#[` y `]` habla de lo que tiene justo debajo: `#[derive(Debug)]` le da una insignia al `struct`, y `#[cfg(windows)]` dice cuándo se compila." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test dos_plantas_de_carton ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["#[cfg(test)]", "#[test]", "// prueba"]
+
+[[hueco.huecos]]
+id = "marca"
+ancho = 12
+aceptadas = [{ texto = "#[test]" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "#[cfg(test)]"
+malentendido = "cfg-test-hace-una-prueba"
+feedback = "Se parece mucho, pero solo dice cuándo se compila algo: para los ensayos. No dice que sea uno, y no se pasa ninguno."
+resultado = "compila"
+avisos = ["dead_code"]
+salida = ''
+
+[[hueco.huecos.incorrectas]]
+texto = "// prueba"
+malentendido = "el-nombre-hace-la-prueba"
+feedback = "Un comentario es para quien lee. `cargo test` se lo salta, y la función se queda sin pasar."
+resultado = "compila"
+avisos = ["dead_code"]
+salida = ''

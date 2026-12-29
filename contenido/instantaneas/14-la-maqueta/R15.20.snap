@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.20-se-apagan-los-focos.toml
+---
+{
+  "reto": "R15.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test tests::de_seis_quedan_cinco ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

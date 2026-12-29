@@ -1,0 +1,56 @@
+# Guion G10-dar-de-alta: `mod tienda;` da de alta el archivo `src/tienda.rs` (C10.7). Compila.
+id = "G10-dar-de-alta"
+titulo = "Dar de alta un departamento: mod tienda;"
+escena = "organigrama"
+codigo = '''
+mod tienda;
+
+use tienda::precio;
+
+fn main() {
+    println!("Una linterna: {}", precio());
+}
+'''
+resultado = { tipo = "compila", salida = "Una linterna: 18\n" }
+
+[[archivo]]
+ruta = "src/tienda.rs"
+contenido = '''
+pub fn precio() -> u32 {
+    18
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "despacho", ruta = "tienda", clase = "archivo" }]
+# lint: permitir codex-archivo
+narracion = "En la carpeta hay un archivo, `src/tienda.rs`, con una función `pub fn precio()`. De momento está fuera: nadie lo ha dado de alta."
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "despacho", ruta = "tienda", clase = "modulo" },
+    { op = "despacho", ruta = "tienda::precio", clase = "funcion", publico = true },
+]
+# lint: permitir codex-archivo
+narracion = "`mod tienda;` lo da de alta. Lo que hay en el archivo ya es el departamento `tienda`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "tarjeta_de_visita", ruta = "tienda::precio" }]
+narracion = "Ahora sí hay adónde ir, y se puede hacer una tarjeta."
+
+[[paso]]
+linea = 5
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "visitar", ruta = "precio" },
+    { op = "imprimir", texto = "Una linterna: 18" },
+]
+# lint: permitir codex-archivo
+narracion = "La tarjeta lleva hasta `precio`, que está escrito en el otro archivo."

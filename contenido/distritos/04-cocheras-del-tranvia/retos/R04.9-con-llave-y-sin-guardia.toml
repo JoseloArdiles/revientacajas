@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.9"
+tipo = "hueco"
+titulo = "Con llave y sin guardia"
+nivel = "N1"
+conceptos = ["C04.2", "C04.1"]
+estado = "publicado"
+enunciado = "Solo se entra si hay llave y, además, no hay guardia. Elige lo que une las dos preguntas:"
+enunciado_facil = "Para entrar tiene que haber llave. Además, no puede haber guardia. Elige lo que une las 2 preguntas:"
+codigo = '''
+fn main() {
+    let hay_llave = true;
+    let hay_guardia = true;
+    if hay_llave @@signo@@ !hay_guardia {
+        println!("Se entra");
+    } else {
+        println!("Se espera");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+`&&` pide que se cumplan las dos cosas. Hay llave, pero también hay guardia: `!hay_guardia` le da la vuelta y vale `false`. Con
+una de las dos en `false`, toca esperar. A `||` le basta con una, y se entraría con el guardia delante.
+"""
+explicacion_facil = """
+`&&` pide que se cumplan las 2 cosas.
+
+- Hay llave: `hay_llave` vale `true`.
+- Hay guardia. El `!` le da la vuelta, y `!hay_guardia` vale `false`.
+
+Con una de las 2 en `false`, toca esperar.
+
+Con `||` basta con una.
+Entonces se entra, aunque haya guardia.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para entrar, ¿basta con una de las dos cosas o hacen falta las dos?" },
+    { herramienta = "rayos_x", texto = "El `!` le da la vuelta a lo que tiene detrás. Con un guardia en la puerta, ¿cuánto vale la segunda parte?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "«Hay niebla o es de noche» se escribe `hay_niebla || es_de_noche`: con que se cumpla una, ya da `true`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se espera
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["||", "and", "&&"]
+
+[[hueco.huecos]]
+id = "signo"
+ancho = 3
+aceptadas = [{ texto = "&&" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "||"
+malentendido = "la-o-pide-las-dos"
+feedback = "Compila, pero a `||` le basta con una de las dos. Como hay llave, se entraría aunque el guardia esté en la puerta."
+resultado = "compila"
+salida = '''
+Se entra
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "and"
+malentendido = "los-signos-van-con-letras"
+feedback = "La idea es esa, y en Python se escribe así. En Rust, «y» son dos signos seguidos, no una palabra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 4 }]

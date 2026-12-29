@@ -1,0 +1,48 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.51-una-carta-sin-codigo.toml
+---
+{
+  "reto": "R12.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Sellada: 8001\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "sin código",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta falta=break",
+      "compila": true,
+      "salida": "Sellada: 8001\nTinta guardada\nTotal: 1\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta falta=return selladas",
+      "compila": true,
+      "salida": "Sellada: 8001\nTotal: 1\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta falta=continue",
+      "compila": true,
+      "salida": "Sellada: 8001\nSellada: 28013\nSellada: 46020\nTinta guardada\nTotal: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

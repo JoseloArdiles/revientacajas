@@ -1,0 +1,124 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.42. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.42-el-dinero-que-no-baja.toml
+---
+{
+  "reto": "R03.42",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Quedan 100\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gasto=dinero = gastar(dinero);, nace=let mut dinero = 100;",
+      "compila": true,
+      "salida": "Quedan 60\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gasto=let dinero = gastar(dinero);, nace=let dinero = 100;",
+      "compila": true,
+      "salida": "Quedan 60\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto gasto=gastar(dinero);, nace=let mut dinero = 100;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:6:9\n  |\n6 |     let mut dinero = 100;\n  |         ----^^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ],
+      "salida": "Quedan 100\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto gasto=dinero = gastar(dinero);, nace=let dinero = 100;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `dinero`",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `dinero`\n --> src/main.rs:7:5\n  |\n6 |     let dinero = 100;\n  |         ------ first assignment to `dinero`\n7 |     dinero = gastar(dinero);\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n6 |     let mut dinero = 100;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `dinero`",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gasto=let queda = gastar(dinero);, nace=let dinero = 100;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `queda`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: unused variable: `queda`\n --> src/main.rs:7:9\n  |\n7 |     let queda = gastar(dinero);\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_queda`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Quedan 100\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Guion G10-otro-edificio: `rand` es otro *crate*, y hay que apuntarlo en `Cargo.toml` (C10.8). E0433 en la línea 2.
+id = "G10-otro-edificio"
+titulo = "Otro edificio: rand no está en Cargo.toml"
+escena = "organigrama"
+codigo = '''
+fn main() {
+    let casilla: u8 = rand::random();
+    println!("Casilla {casilla}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0433", linea = 2 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "el programa no llega a compilar" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "Un programa que quiere sacar un número al azar."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "despacho", ruta = "rand", clase = "edificio" },
+    { op = "visitar", ruta = "rand::random" },
+]
+narracion = "`rand` es otro edificio, y no viene con Rust. Como no está apuntado en `Cargo.toml`, no hay camino: E0433. Con `cargo add rand` se apunta."

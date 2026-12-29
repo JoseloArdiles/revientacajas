@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.10"
+tipo = "opcion_multiple"
+titulo = "Cerca y lejos de la campana"
+nivel = "N1"
+conceptos = ["C14.1", "C06.4"]
+estado = "publicado"
+enunciado = "Dos pases miran el mismo toque: uno desde arriba y otro desde la plaza. ¿Cuál de los dos tiene la cinta más corta?"
+enunciado_facil = "Hay 2 pases que miran el mismo toque. Uno mira desde arriba, y el otro, desde la plaza. ¿Cuál de los 2 tiene la cinta más corta?"
+codigo = '''
+fn main() {
+    let toque = String::from("nueve campanadas");
+    let cerca = &toque;
+    println!("Arriba: {cerca}");
+    let lejos = &toque;
+    println!("En el parte: {toque}");
+    println!("En la plaza: {lejos}");
+}
+'''
+libro = "10.3"
+explicacion = """
+`cerca` se lee por última vez en la línea 4, y `lejos`, en la 7. La [[lifetime|cinta]] de `toque`, que es el dueño, va de la 2 a la `}` de la 8, y las otras
+dos tienen que caber en ella. Pero caber no es medir lo mismo: cada pase dura desde que nace hasta que se deja de usar.
+"""
+explicacion_facil = """
+La [[lifetime|cinta]] de un pase va de donde nace a su último uso:
+
+- `cerca` nace en la línea 3 y se lee por última vez en la 4.
+- `lejos` nace en la línea 5 y se lee por última vez en la 7.
+
+La de `toque`, que es el dueño, va de la línea 2 a la `}` de la 8.
+Las otras 2 caben dentro, pero no miden lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que buscar en el código para saber dónde acaba la cinta de un pase?" },
+    { herramienta = "rayos_x", texto = "Aquí nace cada pase, y aquí se lee. Cuenta las líneas de cada uno.", lineas = [3, 4, 5, 7] },
+    { herramienta = "chuleta", texto = "Si `v` nace en la línea 2 y se lee en la 3 y en la 9, su cinta va de la 2 a la 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Arriba: nueve campanadas
+En el parte: nueve campanadas
+En la plaza: nueve campanadas
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`cerca`: de la línea 3 a la 4"
+correcta = true
+al_acertar = "`cerca` ya no se usa más, y la de `lejos` va de la 5 a la 7."
+
+[[opcion_multiple.opciones]]
+texto = "`lejos`: de la línea 5 a la 8"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Así sería si los dos llegaran hasta la `}`. Pero un pase acaba en su último uso, y el de `cerca` está en la línea 4."
+
+[[opcion_multiple.opciones]]
+texto = "Miden lo mismo: lo que mide la de `toque`"
+malentendido = "la-cinta-del-pase-es-la-del-dueno"
+feedback = "La de `toque` solo pone el límite. Dentro de ella, cada pase tiene su medida."
+
+[porque]
+razones = [
+    { texto = "La cinta de un pase se sabe al ejecutar, según lo que tarde", malentendido = "los-hilos-existen-al-ejecutar" },
+    { texto = "El pase que nace más tarde tiene siempre la cinta más corta", malentendido = "el-pase-dura-hasta-el-final" },
+    { texto = "Se mira dónde nace cada pase y dónde se usa por última vez", correcta = true },
+]

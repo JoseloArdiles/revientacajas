@@ -1,0 +1,39 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Ladron`: apodo: String, botin: u32.
+── Paso 2 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 7
+   Línea 7: `gato` (Ladron) guarda Ladron { apodo: "El Gato", botin: 300 } en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: "El Gato", botin: 300 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+── Paso 4 · línea 11
+   Línea 11: `topo` (Ladron) guarda Ladron { apodo: "El Topo", botin: 120 } en la bandeja. Dentro va la llave de la taquilla 09.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: "El Gato", botin: 300 }
+     c13 topo: Ladron, vivo, Ladron { apodo: "El Topo", botin: 120 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+   taquilla t10 n.º 09: «El Topo», 7 de Some(7), ocupada
+── Paso 5 · línea 15
+   Línea 15: `gato.apodo` mira su taquilla, la 08: tiene la llave. Se lee `gato.botin`: vale 300.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: "El Gato", botin: 300 }
+     c13 topo: Ladron, vivo, Ladron { apodo: "El Topo", botin: 120 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+   taquilla t10 n.º 09: «El Topo», 7 de Some(7), ocupada
+── Paso 6 · línea 16
+   Línea 16: `topo.apodo` mira su taquilla, la 09: tiene la llave. Se lee `topo.botin`: vale 120.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: "El Gato", botin: 300 }
+     c13 topo: Ladron, vivo, Ladron { apodo: "El Topo", botin: 120 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+   taquilla t10 n.º 09: «El Topo», 7 de Some(7), ocupada
+── Paso 7 · línea 17
+   Línea 17: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), vaciada en la línea 17
+   taquilla t10 n.º 09: «El Topo», 7 de Some(7), vaciada en la línea 17

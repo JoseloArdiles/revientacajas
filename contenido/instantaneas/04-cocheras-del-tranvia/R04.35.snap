@@ -1,0 +1,29 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.35-un-tranvia-en-el-patio.toml
+---
+{
+  "reto": "R04.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Vía 1: nada\nAquí está\nLuces apagadas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "1-1\nPiso 1 mirado\n2-1\nPiso 2 mirado\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

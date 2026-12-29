@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.23"
+tipo = "encontrar_bug"
+titulo = "La etiqueta del señor Ibáñez"
+nivel = "N2"
+conceptos = ["C11.6"]
+estado = "publicado"
+enunciado = "En las etiquetas de las maletas caben 6 letras. `Ibáñez` tiene seis justas y tendría que dar `true`, pero da `false`. Toca la línea culpable y arréglala:"
+enunciado_facil = "En cada etiqueta caben 6 letras. `Ibáñez` tiene 6 y tendría que dar `true`, pero da `false`. Toca la línea culpable y arréglala:"
+codigo = '''
+fn cabe(nombre: &str) -> bool {
+    nombre.len() <= 6
+}
+
+fn main() {
+    for nombre in ["Ibáñez", "Valverde"] {
+        println!("{nombre}: {}", cabe(nombre));
+    }
+}
+'''
+libro = "8.2"
+explicacion = """
+`len()` cuenta casillas, y en `Ibáñez` hay 8: la `á` y la `ñ` ocupan dos cada una. Con apellidos sin tildes ni eñes parecía ir bien, y por
+eso este fallo tarda en verse. Lo que se quiere saber es cuántas letras hay, y eso lo dice `chars().count()`.
+"""
+explicacion_facil = """
+`len()` cuenta casillas, que son bytes. No cuenta letras.
+En `Ibáñez` hay 8 casillas: la `á` y la `ñ` ocupan 2 cada una.
+
+Con apellidos sin tildes ni eñes, el programa parece ir bien.
+Por eso cuesta ver este fallo.
+
+Tú quieres saber cuántas letras hay.
+Eso lo dice `chars().count()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la etiqueta caben 6 letras. ¿Qué está contando el programa?" },
+    { herramienta = "rayos_x", texto = "Cuenta las casillas de estos dos apellidos. ¿Cuál tiene más casillas que letras?", lineas = [6] },
+    { herramienta = "chuleta", texto = "Para `\"León\"`, `len()` da 5. `\"León\".chars().count()` da 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ibáñez: false
+Valverde: false
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Ibáñez: true
+Valverde: false
+'''
+lineas_culpables = [2]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 2, texto = "    nombre.chars().count() <= 6" },
+    { linea = 2, texto = "    nombre.chars().count() < 7", nota = "También vale: 6 es menor que 7." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 2
+texto = "    nombre.len() <= 8"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "`Ibáñez` ya cabe, con sus 8 casillas. Pero `Valverde` también tiene 8, y son ocho letras: no cabe."
+resultado = "compila"
+salida = '''
+Ibáñez: true
+Valverde: true
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 7
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se imprime lo que contesta `cabe`, y ya viene mal. Mira cómo lo decide."

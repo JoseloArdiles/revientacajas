@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `precio` (i32) guarda 30 en la bandeja.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+── Paso 3 · línea 3
+   Línea 3: `pase` recibe un pase de visita sobre `precio`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+     c5 mut pase: &i32, vivo, pase p4
+   pase p4 Visita sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-4
+── Paso 4 · línea 4
+   Línea 4: `pase` usa su pase de visita.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+     c5 mut pase: &i32, vivo, pase p4
+   pase p4 Visita sobre Casillero { casillero: "c3" }, titular Some("c5"), cinta 3-4
+── Paso 5 · línea 5
+   Línea 5: `pase` pasa a valer "50".
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+     c5 mut pase: &i32, vivo, "50"
+── Paso 6 · línea 6
+   Línea 6: `pase` mira su rótulo.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+     c5 mut pase: &i32, vivo, "50"
+── Paso 7 · línea 7
+   Línea 7: Se lee `precio`: vale 30.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 30
+     c5 mut pase: &i32, vivo, "50"
+── Paso 8 · línea 8
+   Línea 8: Termina `main`: su bandeja se retira del mostrador.
+cinta p4 (Some("pase"), Visita): líneas 3 a 4

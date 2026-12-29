@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.7"
+tipo = "compila"
+titulo = "La hucha, el banco y el total"
+nivel = "N2"
+conceptos = ["C16.4", "C05.4"]
+estado = "publicado"
+enunciado = "La banda lee en voz alta su lista de trabajos, y al final dice cuántos son. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let golpes_de_hoy =
+        vec![String::from("Hucha"), String::from("Banco")];
+    for g in golpes_de_hoy {
+        println!("Golpe: {g}");
+    }
+    println!("Total: {}", golpes_de_hoy.len());
+}
+'''
+guion = "G16-la-hucha-el-banco"
+libro = "13.2"
+explicacion = """
+Un `for` sobre un `Vec` a secas llama por dentro a [[into-iter|`into_iter()`]]: se lleva el estante entero, con sus llaves, y en la línea 7 ya no queda nada que
+contar. Artículo E0382. El mensaje lo dice: «implicit call to `.into_iter()`», una llamada que no se ve escrita. Se arregla con un `&` delante del estante, en la
+línea 4: así el `for` solo mira.
+"""
+explicacion_facil = """
+Un `for` sobre un `Vec`, sin `&`, llama por dentro a [[into-iter|`into_iter()`]].
+Se queda con la lista entera.
+En la línea 7 ya no hay nada que contar: artículo E0382.
+
+El mensaje habla de una llamada que no se ve escrita: «implicit call to `.into_iter()`».
+Se arregla con un `&` delante de la lista, en la línea 4. Así el `for` solo mira.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué le das al `for` en la línea 4: el estante, o un pase para mirarlo?" },
+    { herramienta = "rayos_x", texto = "El `Vec` se usa dos veces después de crearlo. ¿Quién tiene la llave en la segunda?", lineas = [4, 7], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `for k in &kilos { … }`, después se puede usar `kilos.len()`. Con `for k in kilos.into_iter()`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La lista se tiene que crear con `mut` para recorrerla"
+malentendido = "mut-para-mover"
+feedback = "Para recorrerla no hace falta: el `for` no la cambia. Lo que hace es quedársela."
+
+[[compila.motivos]]
+texto = "El `for` se queda con la lista, y después se quiere contar"
+correcto = true
+
+[[compila.motivos]]
+texto = "En el `println!` de la línea 5 hace falta `&g`"
+malentendido = "todo-se-presta-con-ampersand"
+feedback = "`println!` ya mira sin quedarse con nada. El problema es quién tiene la lista en la línea 7."
+
+[[compila.salidas]]
+salida = '''
+Golpe: Hucha
+Golpe: Banco
+Total: 2
+'''
+malentendido = "el-for-solo-mira"
+feedback = "Saldría eso con un `&` delante de la lista. Sin él, el `for` no la mira: se la lleva."
+
+[[compila.salidas]]
+salida = '''
+Golpe: Hucha
+Golpe: Banco
+Total: 0
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Has visto que el `for` se lo lleva todo. Pero no queda una lista vacía: no queda ninguna, y el Escribano no deja preguntar por ella."

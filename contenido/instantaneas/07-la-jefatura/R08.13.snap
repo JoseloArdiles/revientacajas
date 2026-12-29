@@ -1,0 +1,355 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.13-el-flexo-de-la-mesa-12.toml
+---
+{
+  "reto": "R08.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Mesa 12\nRoto: true\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta molde=true",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected type, found keyword `true`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error: expected type, found keyword `true`\n --> src/main.rs:3:11\n  |\n3 |     roto: true,\n  |           ^^^^\n  |           |\n  |           expected type\n  |           help: the type is called: `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected type",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type is called"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:15\n  |\n9 |         roto: true,\n  |               ^^^^ expected `u32`, found `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `bool`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta dato=bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `bool` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `bool` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: bool,\n  |               ^^^^ not found in this scope\n  |\n  = note: a builtin type named `bool` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `bool` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta dato=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: u32,\n  |               ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=true, molde=true",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected type, found keyword `true`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error: expected type, found keyword `true`\n --> src/main.rs:3:11\n  |\n3 |     roto: true,\n  |           ^^^^\n  |           |\n  |           expected type\n  |           help: the type is called: `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected type",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type is called"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=u32, molde=true",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected type, found keyword `true`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error: expected type, found keyword `true`\n --> src/main.rs:3:11\n  |\n3 |     roto: true,\n  |           ^^^^\n  |           |\n  |           expected type\n  |           help: the type is called: `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected type",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type is called"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: u32,\n  |               ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=bool, molde=true",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected type, found keyword `true`",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error: expected type, found keyword `true`\n --> src/main.rs:3:11\n  |\n3 |     roto: true,\n  |           ^^^^\n  |           |\n  |           expected type\n  |           help: the type is called: `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected type",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type is called"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `bool` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `bool` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: bool,\n  |               ^^^^ not found in this scope\n  |\n  = note: a builtin type named `bool` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `bool` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=true, molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:15\n  |\n9 |         roto: true,\n  |               ^^^^ expected `u32`, found `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `bool`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=u32, molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: u32,\n  |               ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=bool, molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `bool` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `bool` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: bool,\n  |               ^^^^ not found in this scope\n  |\n  = note: a builtin type named `bool` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `bool` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=true, molde=bool",
+      "compila": true,
+      "salida": "Mesa 12\nRoto: true\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas dato=u32, molde=bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: u32,\n  |               ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas dato=bool, molde=bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `bool` in this scope",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0423]: cannot find value `bool` in this scope\n --> src/main.rs:9:15\n  |\n9 |         roto: bool,\n  |               ^^^^ not found in this scope\n  |\n  = note: a builtin type named `bool` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `bool` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

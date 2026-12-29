@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.33-medir-y-archivar.toml
+---
+{
+  "reto": "R07.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 14,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:14\n   |\n12 |     archivar(&nota[..6]);\n   |     -------- ^^^^^^^^^^ expected `&String`, found `&str`\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected reference `&String`\n              found reference `&str`\nnote: function defined here\n  --> src/main.rs:5:4\n   |\n 5 | fn archivar(hoja: &String) {\n   |    ^^^^^^^^ -------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

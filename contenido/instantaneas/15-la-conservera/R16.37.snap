@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.37-las-propinas-del-muelle.toml
+---
+{
+  "reto": "R16.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "La mayor: 5\nTodas: [5, 30, 45, 110]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 3: propinas.sort_by(|a, b| b.cmp(a));",
+      "compila": true,
+      "salida": "La mayor: 110\nTodas: [110, 45, 30, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: propinas.sort_by(|b, a| b.cmp(a));",
+      "compila": true,
+      "salida": "La mayor: 5\nTodas: [5, 30, 45, 110]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: propinas.sort();",
+      "compila": true,
+      "salida": "La mayor: 5\nTodas: [5, 30, 45, 110]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

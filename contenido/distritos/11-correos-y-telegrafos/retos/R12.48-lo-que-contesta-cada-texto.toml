@@ -1,0 +1,120 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J12m: son los cinco textos del plan. Las frases son cortas y sin tildes, porque se escriben las cinco. Lo que imprime lo dice
+# R12.49, que por eso va detrás.
+id = "R12.48"
+tipo = "predecir_salida"
+titulo = "Lo que contesta cada texto"
+nivel = "N2"
+conceptos = ["C12.4", "C12.8", "C12.2"]
+estado = "publicado"
+enunciado = "Cada frase está ya en su rampa, y los cinco textos van pasando de uno en uno. ¿Qué imprime este programa?"
+enunciado_facil = "Cada frase está ya en su brazo. Los 5 textos pasan de uno en uno. ¿Qué imprime este programa?"
+codigo = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40", "ñ12"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(ErrorCombinacion::NoEsDigito(dato)) => {
+                println!("Sobra: {dato}");
+            }
+            Err(ErrorCombinacion::Repetido(dato)) => {
+                println!("Se repite: {dato}");
+            }
+            Err(ErrorCombinacion::Longitud { .. }) => {
+                println!("Tienen que ser 3");
+            }
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+`trim` le quita el espacio a `" 409"`. En `"4a9"`, la `a` no es un dígito: [[interrogacion|`?`]] devuelve ese motivo, y el 9 ya no se mira. En
+`"449"`, el segundo 4 estaba guardado. A `"40"` no le falla ningún dígito, pero son dos. Y la `ñ` es otra letra. Después de cada
+[[err|`Err`]], el `for` pasa al texto siguiente: es una respuesta, y no un castigo.
+"""
+explicacion_facil = """
+- `" 409"`: `trim` le quita el espacio. Los 3 dígitos valen.
+- `"4a9"`: la `a` no es un dígito. [[interrogacion|`?`]] devuelve ese motivo, y el 9 ya no se mira.
+- `"449"`: el segundo 4 ya estaba guardado.
+- `"40"`: los dígitos valen, pero solo hay 2.
+- `"ñ12"`: la `ñ` es otra letra.
+
+Un [[err|`Err`]] es una respuesta, y no para el programa.
+Después de cada uno, el `for` pasa al texto siguiente.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada texto recibe una sola respuesta, y la función acaba en cuanto la tiene. ¿Cuál es el primer fallo de cada uno?" },
+    { herramienta = "rayos_x", texto = "Sigue un texto cada vez, carácter a carácter. ¿Por cuál de estas líneas sale?", lineas = [15, 17, 22, 27] },
+    { herramienta = "chuleta", texto = "Con `\"7x1\"` saldría `Sobra: x`; con `\"717\"`, `Se repite: 7`, y con `\"7\"`, `Tienen que ser 3`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+Sobra: a
+Se repite: 4
+Tienen que ser 3
+Sobra: ñ
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 9]
+Sobra: a
+'''
+malentendido = "un-err-para-el-programa"
+feedback = "Las dos primeras están bien. Pero un `Err` no detiene nada: `main` escribe su frase, y el `for` pasa al texto siguiente."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 9]
+Sobra: a
+'''
+panico = true
+malentendido = "la-interrogacion-es-un-unwrap"
+feedback = "`?` acaba la función, y no el programa. El motivo vuelve a `main`, que escribe su frase y pasa al texto siguiente."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[4, 0, 9]
+Tienen que ser 3
+Se repite: 4
+Tienen que ser 3
+Tienen que ser 3
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "`?` no se salta la letra para seguir con el resto. La devuelve en el acto, con su motivo, y a la longitud no se llega."

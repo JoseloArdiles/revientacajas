@@ -1,0 +1,98 @@
+# Guion G12-los-motivos-de-la-casa: un `enum` de errores propio (C12.8). Compila.
+id = "G12-los-motivos-de-la-casa"
+titulo = "Un enum con los motivos de la casa"
+escena = "rampas"
+codigo = '''
+enum Fallo {
+    SinSello,
+    Pesa(u32),
+}
+
+fn admitir(sellos: u32, kilos: u32) -> Result<u32, Fallo> {
+    if sellos == 0 {
+        return Err(Fallo::SinSello);
+    }
+    if kilos > 20 {
+        return Err(Fallo::Pesa(kilos));
+    }
+    Ok(kilos)
+}
+
+fn main() {
+    let parte = admitir(3, 25);
+    match parte {
+        Ok(kilos) => println!("Sale con {kilos} kg"),
+        Err(Fallo::SinSello) => println!("Falta el sello"),
+        Err(Fallo::Pesa(n)) => println!("Pesa {n} kilos"),
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "Pesa 25 kilos\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 8, motivo = "este paquete lleva 3 sellos" },
+    { linea = 13, motivo = "la función ha salido en la línea 11" },
+    { linea = 19, motivo = "esta vez no llega ningún `Ok`" },
+    { linea = 20, motivo = "esta vez no falta el sello" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "Fallo", variantes = ["SinSello", "Pesa(u32)"] },
+]
+narracion = "Los dos motivos por los que esta ventanilla devuelve un paquete. `Pesa` lleva dentro los kilos."
+
+[[paso]]
+linea = 16
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "entrar", funcion = "admitir", firma = 6, argumentos = [
+        { parametro = "sellos", tipo = "u32", valor = { entero = 3 } },
+        { parametro = "kilos", tipo = "u32", valor = { entero = 25 } },
+    ] },
+]
+narracion = "Un paquete con 3 sellos y 25 kilos. La firma avisa: o un `u32` o un `Fallo`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "sellos" },
+    { op = "decidir", condicion = "sellos == 0", resultado = false },
+]
+narracion = "Sellos lleva."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "kilos" },
+    { op = "decidir", condicion = "kilos > 20", resultado = true },
+]
+narracion = "Pero pasa de 20 kilos."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "volver", a = "parte", valor = { variante = { tipo = "Result<u32, Fallo>", nombre = "Err", datos = [{ variante = { tipo = "Fallo", nombre = "Pesa", datos = [{ entero = 25 }] } }] } } },
+]
+narracion = "Vuelve un telegrama de error con el motivo y el dato: `Pesa(25)`. No es una frase: es un valor, y un `match` sabe leerlo."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "rampas", sobre = "parte", selector = "Result<u32, Fallo>", puertas = ["Ok(kilos)", "Err(Fallo::SinSello)", "Err(Fallo::Pesa(n))"] },
+]
+narracion = "`match` pone una rampa para el `Ok` y una para cada motivo. Si se olvidara alguno, el Escribano lo diría."
+
+[[paso]]
+linea = 21
+ops = [
+    { op = "soltar_ficha", valor = "Err(Fallo::Pesa(25))" },
+    { op = "imprimir", texto = "Pesa 25 kilos" },
+]
+narracion = "Cada motivo tiene su frase, y la frase la escribe `main`, que es quien habla con la gente."

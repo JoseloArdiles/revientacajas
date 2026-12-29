@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-pintado-en-la-pared a 320 de ancho, 374 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
+   zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
+   zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×76
+   b3             bandeja de turno                           (8, 36) 304×88 halo
+   c5             casillero hora Vivo                        (18, 62) 284×48 halo
+   b1             bandeja de main                            (8, 132) 304×56
+── Paso 3 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
+   zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c7             casillero rotulo Vivo                      (18, 62) 284×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 304) 304×62
+   r6             rótulo «noche»                             (18, 332) 56×26 halo
+   k-r6-c7        Rotulo: (294, 86) → (46, 332)
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
+   zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c7             casillero rotulo Vivo                      (18, 62) 284×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 304) 304×62
+   r6             rótulo «noche»                             (18, 332) 56×26
+   k-r6-c7        Rotulo: (294, 86) → (46, 332)
+── Paso 5 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
+   zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×76
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 304) 304×62
+   r6             rótulo «noche»                             (18, 332) 56×26

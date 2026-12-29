@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `rotulo` (&str) mira un rótulo pintado, "Sala 4": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c4 rotulo: &str, vivo, "Sala 4"
+── Paso 3 · línea 3
+   Línea 3: `cinta` (String) es dueño de la taquilla 08: «abierta ya», 10 de 10 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c4 rotulo: &str, vivo, "Sala 4"
+     c7 cinta: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «abierta ya», 10 de Some(10), ocupada
+── Paso 4 · línea 4
+   Línea 4: `recorte` recibe un pase de visita sobre un trozo de `cinta`, «abierta». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c4 rotulo: &str, vivo, "Sala 4"
+     c7 cinta: String, vivo, llave l6 de t5
+     c9 recorte: &str, vivo, pase p8
+   taquilla t5 n.º 08: «abierta ya», 10 de Some(10), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t5", desde: 0, hasta: 7 }, titular Some("c9"), cinta 4-5
+── Paso 5 · línea 5
+   Línea 5: `rotulo` mira su rótulo. `recorte` usa su pase de visita.
+   bandeja b1 de main
+     c4 rotulo: &str, vivo, "Sala 4"
+     c7 cinta: String, vivo, llave l6 de t5
+     c9 recorte: &str, vivo, pase p8
+   taquilla t5 n.º 08: «abierta ya», 10 de Some(10), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t5", desde: 0, hasta: 7 }, titular Some("c9"), cinta 4-5
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t5 n.º 08: «abierta ya», 10 de Some(10), vaciada en la línea 6
+cinta p8 (Some("recorte"), Visita): líneas 4 a 5

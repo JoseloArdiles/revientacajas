@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 16
+   Línea 16: El ensayo `codigo_sin_repetidos` está en marcha. El ensayo `codigo_con_repetidos` está en marcha.
+── Paso 2 · línea 23
+   Línea 23: El ensayo `codigo_con_repetidos` sale verde.
+── Paso 3 · línea 18
+   Línea 18: El ensayo `codigo_sin_repetidos` sale rojo. assertion failed: digitos_distintos(&[1, 2, 3]).
+── Paso 4 · línea 4
+   Línea 4: El ensayo `codigo_sin_repetidos` sale rojo. assertion failed: digitos_distintos(&[1, 2, 3]).
+── Paso 5 · línea 3
+   Línea 3: El ensayo `codigo_sin_repetidos` sale rojo. assertion failed: digitos_distintos(&[1, 2, 3]).

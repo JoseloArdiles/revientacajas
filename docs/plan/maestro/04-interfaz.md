@@ -256,7 +256,7 @@ cambia y se anuncia al lector de pantalla.
 | P27 | Diálogos de confirmación | Diálogo | 4.11.5 |
 | P28 | Errores del sistema | Según el error | 4.11.6 |
 | P29 | Estados vacíos | Dentro de cada pantalla | 4.11.7 |
-| P30 | El golpe del siglo (cámara, giro y epílogo) | `/banco` | 4.8.4 |
+| P30 | El golpe del siglo (cámara, giro y epílogo) | `/distrito/banco` | 4.8.4 |
 | P31 | Atajos de teclado | Diálogo | 4.11.4 |
 | P32 | Avisos recientes | Panel | 4.11.4 |
 | P33 | Versión de escritorio (solo web) [ficha nueva] | `/escritorio` | 4.10.4 |
@@ -302,7 +302,7 @@ Escape cierra **solo la capa de arriba**. Nunca saca de una pantalla de golpe.
 - **Botón atrás** del navegador, del ratón o de Android: equivale a cerrar la capa de arriba o a
   «Volver». En la cerradura, con una combinación elegida y sin probar, pregunta antes (P27-2).
 - **Enlaces profundos:** toda pantalla tiene ruta propia y se puede abrir directamente.
-- **Guardado automático** tras cada resultado (agrupado en 500 ms). No hay botón de guardar; la pausa
+- **Guardado automático** tras cada resultado, en el momento (como mucho una escritura cada 500 ms). No hay botón de guardar; la pausa
   dice «Guardado hace 3 segundos».
 - **Salir de una caja no cuesta nada** [canon K46]: «Esta caja te esperará como la dejaste». Sin
   confirmación por defecto (se puede activar en Ajustes, Juego).
@@ -2992,7 +2992,8 @@ solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, 
 ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
 la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
 pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
-hasta que lo apruebes.
+hasta que lo apruebes. Está programado entero, por dentro (`DatosDeUso`, 6.11.6) y por fuera, y sigue
+apagado: falta la revisión de la política (DO07).
 
 Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
 compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y

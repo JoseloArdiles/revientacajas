@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.23"
+tipo = "hueco"
+titulo = "Doce avisos en el tablón"
+nivel = "N2"
+conceptos = ["C10.7"]
+estado = "publicado"
+enunciado = "La función `avisos` ya está escrita en `src/tablon.rs`. ¿Qué línea falta en `src/main.rs` para poder llamarla?"
+codigo = '''
+@@alta@@
+
+fn main() {
+    println!("Avisos: {}", tablon::avisos());
+}
+'''
+libro = "7.5"
+explicacion = """
+[[dar-de-alta|`mod tablon;`]] da de alta el departamento. Lleva el nombre del `.rs`, sin la extensión, y acaba en `;`: así Rust sabe que el
+código está en `src/tablon.rs`. A partir de ahí es un [[modulo|módulo]] como los demás, y a su función se llega con `tablon::avisos()`. No hace
+falta ningún `use`.
+"""
+explicacion_facil = """
+[[dar-de-alta|`mod tablon;`]] da de alta el módulo.
+Lleva el nombre del `.rs`, sin la extensión, y acaba en `;`.
+Así Rust sabe que el código está en `src/tablon.rs`.
+
+Después es un [[modulo|módulo]] como los demás.
+A su función se llega con `tablon::avisos()`. No necesitas un `use`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El papel está en la carpeta. ¿Quién le dice a Rust que cuente con él?" },
+    { herramienta = "rayos_x", texto = "Aquí se nombra un departamento. ¿Cómo se llama su `.rs`?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Para usar lo que hay en `src/bar.rs`, en `src/main.rs` se escribe `mod bar;`." },
+]
+
+[[archivo]]
+ruta = "src/tablon.rs"
+contenido = '''
+pub fn avisos() -> u32 {
+    12
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Avisos: 12
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "alta"
+ancho = 12
+aceptadas = [
+    { texto = "mod tablon;" },
+    { texto = "pub mod tablon;", nota = "También vale, pero el `pub` sobra: desde la entrada, `tablon` ya se ve." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "use tablon;"
+malentendido = "cada-rs-es-un-modulo"
+feedback = "Un `use` es una tarjeta de visita, y todavía no hay a quién visitar: `tablon` no consta. Primero, el alta."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "import tablon;"
+malentendido = "un-modulo-se-importa"
+feedback = "Así es en otros lenguajes. En Rust no hay `import`: un módulo no se trae, se da de alta."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 1 }, { codigo = "sintaxis", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "mod tablon {}"
+malentendido = "unas-llaves-vacias-buscan-el-rs"
+feedback = "Con llaves, el departamento es lo que hay entre ellas, y ahí no hay nada. Para que mire en `src/tablon.rs`, acaba en `;`."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 4 }]

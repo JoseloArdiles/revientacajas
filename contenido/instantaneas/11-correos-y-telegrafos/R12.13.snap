@@ -1,0 +1,762 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.13-cincuenta-apartados-por-pasillo.toml
+---
+{
+  "reto": "R12.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(2)\nErr(\"no existe\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:3:16\n  |\n3 |         return None(String::from(\"no existe\"));\n  |                ^^^^---------------------------\n  |                |\n  |                call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta hay=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n...\n5 |     Some(apartado / 50)\n  |     ^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<u32>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<u32>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<u32>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<u32>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Some, no_hay=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:16\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n2 |     if apartado > 200 {\n3 |         return Some(String::from(\"no existe\"));\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<String>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<String>`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n...\n5 |     Some(apartado / 50)\n  |     ^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<u32>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<u32>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<u32>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<u32>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Err, no_hay=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:16\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n2 |     if apartado > 200 {\n3 |         return Some(String::from(\"no existe\"));\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<String>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<String>`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:9\n  |\n5 |     Err(apartado / 50)\n  |     --- ^^^^^^^^^^^^^ expected `String`, found `u32`\n  |     |\n  |     arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n --> src/main.rs:5:5\n  |\n5 |     Err(apartado / 50)\n  |     ^^^^-------------^\n  |         |\n  |         this argument influences the type of `Err`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:567:4\nhelp: try using a conversion method\n  |\n5 |     Err((apartado / 50).to_string())\n  |         +             +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Err`",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:16\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n2 |     if apartado > 200 {\n3 |         return Some(String::from(\"no existe\"));\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<String>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<String>`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:5:5\n  |\n5 |     None(apartado / 50)\n  |     ^^^^---------------\n  |     |\n  |     call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Ok, no_hay=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:16\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n2 |     if apartado > 200 {\n3 |         return Some(String::from(\"no existe\"));\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<String>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<String>`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<String>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Some, no_hay=Err",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n...\n5 |     Some(apartado / 50)\n  |     ^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<u32>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<u32>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<u32>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<u32>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Err, no_hay=Err",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:9\n  |\n5 |     Err(apartado / 50)\n  |     --- ^^^^^^^^^^^^^ expected `String`, found `u32`\n  |     |\n  |     arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n --> src/main.rs:5:5\n  |\n5 |     Err(apartado / 50)\n  |     ^^^^-------------^\n  |         |\n  |         this argument influences the type of `Err`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:567:4\nhelp: try using a conversion method\n  |\n5 |     Err((apartado / 50).to_string())\n  |         +             +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Err`",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=Err",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:5:5\n  |\n5 |     None(apartado / 50)\n  |     ^^^^---------------\n  |     |\n  |     call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Ok, no_hay=Err",
+      "compila": true,
+      "salida": "Ok(2)\nErr(\"no existe\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas hay=Some, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:3:16\n  |\n3 |         return None(String::from(\"no existe\"));\n  |                ^^^^---------------------------\n  |                |\n  |                call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n...\n5 |     Some(apartado / 50)\n  |     ^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<u32>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<u32>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<u32>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<u32>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Err, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:3:16\n  |\n3 |         return None(String::from(\"no existe\"));\n  |                ^^^^---------------------------\n  |                |\n  |                call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:9\n  |\n5 |     Err(apartado / 50)\n  |     --- ^^^^^^^^^^^^^ expected `String`, found `u32`\n  |     |\n  |     arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n --> src/main.rs:5:5\n  |\n5 |     Err(apartado / 50)\n  |     ^^^^-------------^\n  |         |\n  |         this argument influences the type of `Err`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:567:4\nhelp: try using a conversion method\n  |\n5 |     Err((apartado / 50).to_string())\n  |         +             +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Err`",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:3:16\n  |\n3 |         return None(String::from(\"no existe\"));\n  |                ^^^^---------------------------\n  |                |\n  |                call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:5:5\n  |\n5 |     None(apartado / 50)\n  |     ^^^^---------------\n  |     |\n  |     call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Ok, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:3:16\n  |\n3 |         return None(String::from(\"no existe\"));\n  |                ^^^^---------------------------\n  |                |\n  |                call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Some, no_hay=Ok",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:19\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                -- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |                |\n  |                arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `String` due to the type of the argument passed\n --> src/main.rs:3:16\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                ^^^-------------------------^\n  |                   |\n  |                   this argument influences the type of `Ok`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `String` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:5\n  |\n1 | fn pasillo(apartado: u32) -> Result<u32, String> {\n  |                              ------------------- expected `Result<u32, String>` because of return type\n...\n5 |     Some(apartado / 50)\n  |     ^^^^^^^^^^^^^^^^^^^ expected `Result<u32, String>`, found `Option<u32>`\n  |\n  = note: expected enum `Result<u32, String>`\n             found enum `Option<u32>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, String>`, found `Option<u32>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Result<u32, String>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, String>`\n   found enum `Option<u32>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Err, no_hay=Ok",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:19\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                -- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |                |\n  |                arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `String` due to the type of the argument passed\n --> src/main.rs:3:16\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                ^^^-------------------------^\n  |                   |\n  |                   this argument influences the type of `Ok`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `String` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:9\n  |\n5 |     Err(apartado / 50)\n  |     --- ^^^^^^^^^^^^^ expected `String`, found `u32`\n  |     |\n  |     arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `u32` due to the type of the argument passed\n --> src/main.rs:5:5\n  |\n5 |     Err(apartado / 50)\n  |     ^^^^-------------^\n  |         |\n  |         this argument influences the type of `Err`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:567:4\nhelp: try using a conversion method\n  |\n5 |     Err((apartado / 50).to_string())\n  |         +             +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `u32` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Err`",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=Ok",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:19\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                -- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |                |\n  |                arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `String` due to the type of the argument passed\n --> src/main.rs:3:16\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                ^^^-------------------------^\n  |                   |\n  |                   this argument influences the type of `Ok`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `String` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0618",
+          "mensaje": "expected function, found `Option<_>`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0618]: expected function, found `Option<_>`\n --> src/main.rs:5:5\n  |\n5 |     None(apartado / 50)\n  |     ^^^^---------------\n  |     |\n  |     call expression requires function",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "call expression requires function",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Ok, no_hay=Ok",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:19\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                -- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |                |\n  |                arguments to this enum variant are incorrect\n  |\nhelp: the type constructed contains `String` due to the type of the argument passed\n --> src/main.rs:3:16\n  |\n3 |         return Ok(String::from(\"no existe\"));\n  |                ^^^-------------------------^\n  |                   |\n  |                   this argument influences the type of `Ok`\nnote: tuple variant defined here\n --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `String` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

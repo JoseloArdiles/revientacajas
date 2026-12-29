@@ -1,0 +1,53 @@
+# Guion G07-senales-de-humo: la lámina de R07.21, con su mismo código. Compila. `len()` y las posiciones cuentan bytes, y una
+# eñe mueve un sitio todo lo que va detrás (C07.4).
+id = "G07-senales-de-humo"
+titulo = "Señales de humo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let titular = String::from("señal de humo");
+    println!("Mide {}", titular.len());
+    println!("[{}]", &titular[..6]);
+    println!("[{}]", &titular[7..9]);
+}
+'''
+resultado = { tipo = "compila", salida = "Mide 14\n[señal]\n[de]\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "titular", tipo = "String", valor = { texto = "señal de humo" } }]
+narracion = "Cada casilla es un byte. La `ñ` necesita dos, y por eso la suya es el doble de ancha."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "titular" },
+    { op = "imprimir", texto = "Mide 14" },
+]
+narracion = "`len()` cuenta bytes: trece letras, contando los espacios, y uno más por la `ñ`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "prestar", de = "titular", tipo = "visita", tramo = [0, 6] },
+    { op = "imprimir", texto = "[señal]" },
+]
+narracion = "Cinco letras, pero seis bytes: de la posición 0 a la 5. En la 6 está el espacio, y no entra."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "prestar", de = "titular", tipo = "visita", tramo = [7, 9] },
+    { op = "imprimir", texto = "[de]" },
+]
+narracion = "Sin la eñe, la `d` estaría en la 6. Con ella, todo lo que va detrás se mueve un sitio."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla."

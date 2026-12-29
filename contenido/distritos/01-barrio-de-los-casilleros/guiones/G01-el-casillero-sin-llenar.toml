@@ -1,0 +1,39 @@
+# Guion G01-el-casillero-sin-llenar: leer una variable que aún no tiene valor (C01.9), con otro programa que
+# R01.7. No compila: E0381.
+id = "G01-el-casillero-sin-llenar"
+titulo = "Un casillero que nadie ha llenado"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let puerta: u32;
+    let planta: u32;
+    planta = 3;
+    println!("Planta {planta}, puerta {puerta}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0381", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main` y pone su bandeja en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "puerta", tipo = "u32" }]
+narracion = "Este `let` no lleva `=`. Pone el casillero y dice qué cabrá dentro, un `u32`, pero no guarda nada: está vacío. Vacío no es lo mismo que 0."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "planta", tipo = "u32" }]
+narracion = "Otro igual, `planta`. Los dos tienen etiqueta y tipo. Les falta el valor."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "planta", valor = { entero = 3 } }]
+narracion = "El 3 entra en `planta`. No hace falta `mut`: es su primer valor, y llenar un casillero vacío no es cambiarlo. Desde ahora está lacrado."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "planta" }, { op = "usar", variable = "puerta" }]
+narracion = "El cartel lee los dos. En `planta` hay un 3. En `puerta` no hay nada, y Rust no se inventa un 0: el Escribano para aquí, artículo E0381."

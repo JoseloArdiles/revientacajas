@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Aviso`: texto: &'a str.
+── Paso 2 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 6
+   Línea 6: `parte` (String) es dueño de la taquilla 08: «02:15 ruido en el tejado», 24 de 24 bytes. En la bandeja solo queda la llave.
+   bandeja b2 de main
+     c6 parte: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «02:15 ruido en el tejado», 24 de Some(24), ocupada
+── Paso 4 · línea 7
+   Línea 7: `aviso.texto` recibe un pase de visita sobre un trozo de `parte`, «ruido en el tejado». Su cinta de tiempo empieza aquí. `aviso` (Aviso) guarda Aviso { texto: &parte[6..24] } en la bandeja.
+   bandeja b2 de main
+     c6 parte: String, vivo, llave l5 de t4
+     c9 aviso: Aviso, vivo, Aviso { texto: &parte[6..24] }
+   taquilla t4 n.º 08: «02:15 ruido en el tejado», 24 de Some(24), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t4", desde: 6, hasta: 24 }, titular Some("c9"), cinta 7-8
+── Paso 5 · línea 8
+   Línea 8: `aviso.texto` usa su pase de visita.
+   bandeja b2 de main
+     c6 parte: String, vivo, llave l5 de t4
+     c9 aviso: Aviso, vivo, Aviso { texto: &parte[6..24] }
+   taquilla t4 n.º 08: «02:15 ruido en el tejado», 24 de Some(24), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t4", desde: 6, hasta: 24 }, titular Some("c9"), cinta 7-8
+── Paso 6 · línea 9
+   Línea 9: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t4 n.º 08: «02:15 ruido en el tejado», 24 de Some(24), vaciada en la línea 9
+cinta p8 (Some("aviso"), Visita): líneas 7 a 8, atada con 'a a c6

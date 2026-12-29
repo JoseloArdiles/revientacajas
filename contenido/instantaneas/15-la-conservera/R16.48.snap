@@ -1,0 +1,177 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.48. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.48-una-lista-con-sus-puestos.toml
+---
+{
+  "reto": "R16.48",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Abiertas: 2\nBotín: 210\n1. Ferro (120)\n2. Palanca (90)\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa banda.sort_by(|a, b| a.1.cmp(&b.1));",
+      "compila": true,
+      "salida": "Abiertas: 2\nBotín: 210\n1. Palanca (90)\n2. Ferro (120)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "trampa .count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:5\n   |\n 9 |   fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {\n   |                                                ----------- expected `Vec<String>` because of return type\n10 |       banda.sort_by(|a, b| b.1.cmp(&a.1));\n11 | /     banda\n12 | |         .iter()\n13 | |         .enumerate()\n14 | |         .map(|(i, (apodo, botin))| {\n15 | |             format!(\"{}. {apodo} ({botin})\", i + 1)\n16 | |         })\n17 | |         .count()\n   | |________________^ expected `Vec<String>`, found `usize`\n   |\n   = note: expected struct `Vec<String>`\n                found type `usize`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<String>`, found `usize`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Vec<String>` because of return type",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<String>`\n     found type `usize`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←12,12←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 10,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:10:9\n   |\n10 |         .iter()\n   |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 12←13,13←12",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `enumerate` found for struct `Vec<(String, u32)>` in the current scope",
+          "linea": 12,
+          "columna": 10,
+          "texto": "error[E0599]: no method named `enumerate` found for struct `Vec<(String, u32)>` in the current scope\n  --> src/main.rs:12:10\n   |\n11 |     banda\n12 |         .enumerate()\n   |          ^^^^^^^^^ `Vec<(String, u32)>` is not an iterator\n   |\nhelp: call `.into_iter()` first\n   |\n12 |         .into_iter().enumerate()\n   |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Vec<(String, u32)>` is not an iterator",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "call `.into_iter()` first"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 13←14,14←13",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 14,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:14:9\n   |\n14 |         .enumerate()\n   |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 14
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 19,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:19\n   |\n13 |         .map(|(i, (apodo, botin))| {\n   |               ----^^^^^^^^^^^^^^-\n   |               |   |\n   |               |   expected `u32`, found `(_, _)`\n   |               expected due to this\n   |\n   = note: expected type `u32`\n             found tuple `(_, _)`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `(_, _)`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 13
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n  found tuple `(_, _)`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 14←17,17←14",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `)`",
+          "linea": 16,
+          "columna": 10,
+          "texto": "error: unexpected closing delimiter: `)`\n  --> src/main.rs:16:10\n   |\n 9 | fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {\n   |                                                          - this delimiter might not be properly closed...\n...\n16 |         })\n   |         -^ unexpected closing delimiter\n   |         |\n   |         ...as it matches this but it has different indentation",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 16
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

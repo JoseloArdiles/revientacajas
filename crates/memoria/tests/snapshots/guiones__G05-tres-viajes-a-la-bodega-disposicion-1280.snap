@@ -1,0 +1,112 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-tres-viajes-a-la-bodega a 1280 de ancho, 404 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero bodega Vivo                      (18, 62) 561×48 halo
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×144
+   c3             casillero bodega Vivo                      (18, 62) 561×48
+   c6             casillero vino Vivo                        (18, 118) 561×48 halo
+   t4             taquilla 08 «vino» (4 casillas)            (691, 36) 76×64 halo
+   l5             llave de la 08                             (543, 128) 28×28 halo
+   k-l5           Llave: (571, 142) → (691, 69)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×200
+   c3             casillero bodega Vivo                      (18, 62) 561×48
+   c6             casillero vino Vivo                        (18, 118) 561×48
+   c9             casillero miel Vivo                        (18, 174) 561×48 halo
+   t4             taquilla 08 «vino» (4 casillas)            (691, 36) 76×64
+   t7             taquilla 09 «miel» (4 casillas)            (775, 36) 76×64 halo
+   l5             llave de la 08                             (543, 128) 28×28
+   l8             llave de la 09                             (543, 184) 28×28 halo
+   k-l5           Llave: (571, 142) → (691, 69)
+   k-l8           Llave: (571, 198) → (813, 100)
+── Paso 5 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b10            bandeja de subir                           (8, 36) 581×144 halo
+   c12            casillero bulto Vivo                       (18, 62) 561×48 halo
+   c13            casillero bodega Vivo                      (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×200
+   c3             casillero bodega Vivo                      (18, 214) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 270) 561×48 halo
+   c9             casillero miel Vivo                        (18, 326) 561×48
+   t4             taquilla 08 «vino» (4 casillas)            (691, 36) 76×64
+   t7             taquilla 09 «miel» (4 casillas)            (775, 36) 76×64
+   l5             llave de la 08                             (543, 72) 28×28 halo
+   l8             llave de la 09                             (543, 336) 28×28
+   k-l5           Llave: (571, 86) → (691, 69)
+   k-l8           Llave: (571, 350) → (813, 100)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×200
+   c3             casillero bodega Vivo                      (18, 62) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 118) 561×48
+   c9             casillero miel Vivo                        (18, 174) 561×48
+   t4             taquilla 08 «» (4 casillas)                (691, 36) 76×64 halo
+   t7             taquilla 09 «miel» (4 casillas)            (775, 36) 76×64
+   l8             llave de la 09                             (543, 184) 28×28
+   k-l8           Llave: (571, 198) → (813, 100)
+── Paso 7 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b14            bandeja de subir                           (8, 36) 581×144 halo
+   c16            casillero bulto Vivo                       (18, 62) 561×48 halo
+   c17            casillero bodega Vivo                      (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×200
+   c3             casillero bodega Vivo                      (18, 214) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 270) 561×48
+   c9             casillero miel Movido { linea: 10 }        (18, 326) 561×48 halo
+   t4             taquilla 08 «» (4 casillas)                (691, 36) 76×64
+   t7             taquilla 09 «miel» (4 casillas)            (775, 36) 76×64
+   l8             llave de la 09                             (543, 72) 28×28 halo
+   k-l8           Llave: (571, 86) → (813, 100)
+── Paso 8 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b14            bandeja de subir                           (8, 36) 581×144
+   c16            casillero bulto Vivo                       (18, 62) 561×48 halo
+   c17            casillero bodega Vivo                      (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×200
+   c3             casillero bodega Vivo                      (18, 214) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 270) 561×48
+   c9             casillero miel Movido { linea: 10 }        (18, 326) 561×48
+   t4             taquilla 08 «» (4 casillas)                (691, 36) 76×64
+   t7             taquilla 09 «miel» (4 casillas)            (775, 36) 76×64
+   l8             llave de la 09                             (543, 72) 28×28
+   k-l8           Llave: (571, 86) → (813, 100)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b1             bandeja de main                            (8, 36) 581×200
+   c3             casillero bodega Vivo                      (18, 62) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 118) 561×48
+   c9             casillero miel Movido { linea: 10 }        (18, 174) 561×48
+   t4             taquilla 08 «» (4 casillas)                (691, 36) 76×64
+   t7             taquilla 09 «» (4 casillas)                (775, 36) 76×64 halo
+── Paso 10 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×388
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×388
+   b18            bandeja de subir                           (8, 36) 581×144 halo
+   c20            casillero bulto Vivo                       (18, 62) 561×48 halo
+   c21            casillero bodega Vivo                      (18, 118) 561×48 halo
+   b1             bandeja de main                            (8, 188) 581×200
+   c3             casillero bodega Vivo                      (18, 214) 561×48
+   c6             casillero vino Movido { linea: 9 }         (18, 270) 561×48 halo ✕
+   c9             casillero miel Movido { linea: 10 }        (18, 326) 561×48
+   t4             taquilla 08 «» (4 casillas)                (691, 36) 76×64
+   t7             taquilla 09 «» (4 casillas)                (775, 36) 76×64

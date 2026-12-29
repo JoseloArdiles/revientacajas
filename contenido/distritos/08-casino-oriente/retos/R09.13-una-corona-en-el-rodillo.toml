@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.13"
+tipo = "compila"
+titulo = "Una corona en el rodillo"
+nivel = "N1"
+conceptos = ["C09.1"]
+estado = "publicado"
+enunciado = "En la tragaperras del vestíbulo da vueltas un rodillo lleno de dibujos. ¿Compila este programa?"
+codigo = '''
+#[derive(Debug)]
+enum Dibujo {
+    Cereza,
+    Campana,
+    Herradura,
+}
+
+fn main() {
+    let rodillo = Dibujo::Corona;
+    println!("Sale: {rodillo:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+Un [[enum]] es una lista cerrada: solo existen las posiciones que tiene escritas, y `Corona` no es una de ellas. El Escribano lo ve antes de
+que el rodillo dé una sola vuelta: artículo E0599. Para que salgan coronas hay que añadir esa [[variante]] a la lista.
+"""
+explicacion_facil = """
+Un [[enum]] es una lista cerrada. Solo existen las posiciones que tiene escritas.
+`Corona` no está en la lista de `Dibujo`. Es el artículo E0599.
+El Escribano (el compilador) lo ve antes de ejecutar nada.
+
+Para que salgan coronas, añade esa [[variante]] a la lista.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde se decide qué posiciones tiene un `enum`? ¿Se pueden inventar otras más abajo?" },
+    { herramienta = "rayos_x", texto = "Compara los dibujos de la lista con el que se guarda en `rodillo`.", lineas = [3, 4, 5, 9] },
+    { herramienta = "chuleta", texto = "Con `enum Palo { Oros, Copas }` se puede escribir `Palo::Oros`. `Palo::Picas` no compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 9 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`Corona` no está en la lista de `Dibujo`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Faltan las comillas: `\"Corona\"`"
+malentendido = "la-variante-es-un-texto"
+feedback = "Con comillas sería un texto, y en `rodillo` va una posición del selector. Para eso, primero tiene que existir."
+
+[[compila.motivos]]
+texto = "`rodillo` tiene que llevar los tres dibujos, y solo lleva uno"
+malentendido = "un-enum-lleva-todas-a-la-vez"
+feedback = "Uno es justo lo que lleva un `enum`: está en una sola posición cada vez. El problema es cuál."
+
+[[compila.salidas]]
+salida = '''
+Sale: Corona
+'''
+malentendido = "la-variante-es-un-texto"
+feedback = "Si fuera un texto, valdría cualquier palabra. En un `enum` solo valen las de la lista, y `Corona` no está."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "primero-se-ejecuta"
+feedback = "No llega a ponerse en marcha. El Escribano compara cada nombre con la lista antes de ejecutar nada."

@@ -30,6 +30,21 @@ muelle 3 y muelle 3
 
 [compila]
 
+[[compila.motivos]]
+texto = "Un `String` no se puede imprimir dos veces en la misma línea"
+malentendido = "imprimir-consume"
+feedback = "`println!` solo mira el texto: no lo gasta."
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let plano`"
+malentendido = "mut-para-mover"
+feedback = "Mover la llave no necesita `mut`."
+
+[[compila.motivos]]
+texto = "`plano` se ha quedado vacío en la línea 3"
+malentendido = "mover-vacia-el-original"
+feedback = "Mover no vacía el texto: cambia quién tiene la llave."
+
 [[compila.salidas]]
 salida = '''
 muelle 3 y muelle 3

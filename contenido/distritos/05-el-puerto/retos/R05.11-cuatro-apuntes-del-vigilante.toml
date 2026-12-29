@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.11"
+tipo = "senalar"
+titulo = "Cuatro apuntes del vigilante"
+nivel = "N1"
+conceptos = ["C05.1", "C05.2"]
+estado = "publicado"
+enunciado = "El vigilante del muelle apunta cuatro cosas, y solo una necesita taquilla:"
+enunciado_facil = "El vigilante del muelle apunta 4 cosas. Solo una necesita una taquilla en la consigna, que es el montículo:"
+codigo = '''
+fn main() {
+    let muelle = "Embarcadero del Norte";
+    let kilos = 250000;
+    let carga = String::from("sal");
+    let grada = ('B', 7);
+    println!("{muelle}");
+    println!("{kilos} kilos de {carga}");
+    println!("Grada {}{}", grada.0, grada.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+`String::from` encarga una taquilla y copia dentro las letras, aunque solo sean tres: un `String` puede crecer, y lo que puede
+crecer va a la consigna, el [[monticulo|montículo]]. El nombre del muelle es más largo, pero es un [[literal]]: sus letras vienen
+escritas en el programa. El número y la tupla ocupan siempre lo mismo, así que van enteros en la bandeja.
+"""
+explicacion_facil = """
+`String::from` encarga una taquilla y copia dentro las letras de `sal`.
+Un `String` puede crecer. Lo que puede crecer va a la consigna, el [[monticulo|montículo]].
+
+Las otras 3 cosas no necesitan taquilla:
+
+- El nombre del muelle es un [[literal]]. Sus letras están escritas en el programa.
+- El número y la tupla ocupan siempre lo mismo. Van enteros en la bandeja de `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "A la consigna va lo que puede crecer. ¿A cuál de los cuatro se le podría añadir algo?" },
+    { herramienta = "rayos_x", texto = "No cuentes letras ni cifras. Hay dos textos: mira cómo nace cada uno.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Un array de cien números está entero en la bandeja. Un `Vec` con uno solo tiene su estante en la consigna." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Embarcadero del Norte
+250000 kilos de sal
+Grada B7
+'''
+
+[senalar]
+pregunta = "Toca la línea que encarga una taquilla en la consigna."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Todos los textos entre comillas van a la consigna", malentendido = "string-y-str-iguales" },
+    { texto = "Un texto ocupa más que un número y no cabe en la bandeja", malentendido = "a-la-consigna-lo-grande" },
+    { texto = "Un `String` puede crecer, y para eso necesita taquilla", correcta = true },
+]

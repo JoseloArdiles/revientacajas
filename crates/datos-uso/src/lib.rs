@@ -20,12 +20,17 @@
 //! assert!(Lote::desde_json(con_texto.as_bytes()).is_err());
 //! ```
 //!
-//! Spike S12: trae 8 de los 17 hechos del catálogo (ver [`hechos`]); el resto, en NR16.
+//! Las cuentas que se hacen con los hechos (cuánto se acierta cada reto, qué opciones tientan...) están
+//! en [`metricas`]: son las mismas para el diario de una sesión de prueba y para los datos de uso.
 
+pub mod dias;
 pub mod ejemplo;
 pub mod hechos;
 pub mod ids;
 mod lote;
+pub mod metricas;
+#[cfg(feature = "ts")]
+pub mod ts;
 pub mod valores;
 
 pub use hechos::{Hecho, HechoEnSesion};

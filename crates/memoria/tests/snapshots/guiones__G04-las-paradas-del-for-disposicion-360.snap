@@ -1,0 +1,111 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-las-paradas-del-for a 360 de ancho, 365 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60 halo
+   j4             tarjeta Parada «1»                         (18, 146) 52×62 halo
+   j5             tarjeta Parada «2»                         (70, 146) 52×62 halo
+   j6             tarjeta Parada «3»                         (122, 146) 52×62 halo
+   j7             tarjeta Parada «4»                         (174, 146) 52×62 halo
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 4 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62 halo
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 5 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 6 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62 halo
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (126, 146) 44×24
+── Paso 7 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   tranvia        tarjeta Tranvia «»                         (126, 146) 44×24
+── Paso 8 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60 halo
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   j14            tarjeta Circuito «for aviso in (1..=2).rev()» (18, 216) 324×63 halo
+   j15            tarjeta Parada «2»                         (18, 287) 52×62 halo
+   j16            tarjeta Parada «1»                         (70, 287) 52×62 halo
+   tranvia        tarjeta Tranvia «»                         (22, 287) 44×24
+── Paso 9 · línea 6
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   j14            tarjeta Circuito «for aviso in (1..=2).rev()» (18, 216) 324×63
+   j15            tarjeta Parada «2»                         (18, 287) 52×62
+   j16            tarjeta Parada «1»                         (70, 287) 52×62
+   tranvia        tarjeta Tranvia «»                         (22, 287) 44×24
+── Paso 10 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   j14            tarjeta Circuito «for aviso in (1..=2).rev()» (18, 216) 324×63
+   j15            tarjeta Parada «2»                         (18, 287) 52×62
+   j16            tarjeta Parada «1»                         (70, 287) 52×62 halo
+   tranvia        tarjeta Tranvia «»                         (74, 287) 44×24
+── Paso 11 · línea 6
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×349
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j3             tarjeta Circuito «for intento in 1..4»     (18, 76) 324×60
+   j4             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Parada «2»                         (70, 146) 52×62
+   j6             tarjeta Parada «3»                         (122, 146) 52×62
+   j7             tarjeta Parada «4»                         (174, 146) 52×62
+   j14            tarjeta Circuito «for aviso in (1..=2).rev()» (18, 216) 324×63 halo
+   j15            tarjeta Parada «2»                         (18, 287) 52×62
+   j16            tarjeta Parada «1»                         (70, 287) 52×62
+   tranvia        tarjeta Tranvia «»                         (292, 36) 44×24

@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.32-el-aviso-de-la-marea.toml
+---
+{
+  "reto": "R16.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `entregar`",
+          "linea": 5,
+          "columna": 29,
+          "texto": "error[E0382]: use of moved value: `entregar`\n --> src/main.rs:5:29\n  |\n4 |     println!(\"Al capataz: {}\", entregar());\n  |                                ---------- `entregar` moved due to this call\n5 |     println!(\"Al Jefe: {}\", entregar());\n  |                             ^^^^^^^^ value used here after move\n  |\nnote: closure cannot be invoked more than once because it moves the variable `aviso` out of its environment\n --> src/main.rs:3:23\n  |\n3 |     let entregar = || aviso;\n  |                       ^^^^^\nnote: this value implements `FnOnce`, which causes it to be moved when called\n --> src/main.rs:4:32\n  |\n4 |     println!(\"Al capataz: {}\", entregar());\n  |                                ^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`entregar` moved due to this call",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "closure cannot be invoked more than once because it moves the variable `aviso` out of its environment"
+            },
+            {
+              "clase": "Nota",
+              "original": "this value implements `FnOnce`, which causes it to be moved when called"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

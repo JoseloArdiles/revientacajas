@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.38"
+tipo = "arreglar"
+titulo = "La multa del retraso"
+nivel = "N3"
+conceptos = ["C01.8", "C01.4"]
+estado = "publicado"
+enunciado = "La multa son 10 monedas fijas, más una por cada día de retraso. Tiene que imprimir `A pagar: 13`. ¿Qué cambio lo consigue?"
+enunciado_facil = "La multa son 10 monedas fijas. Cada día de retraso suma 1 moneda más. El programa tiene que imprimir `A pagar: 13`. ¿Qué cambio lo consigue?"
+codigo = '''
+@@fija:const@@ MULTA: u32 = 10;
+
+fn main() {
+    let retraso = 3;
+    @@cuenta:MULTA = MULTA + retraso@@;
+    println!("A pagar: {@@cartel:MULTA@@}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Una constante no cambia nunca, ni admite `mut`: a la izquierda del `=` no hay ningún casillero donde guardar, artículo
+E0070. Pero sí se puede **leer** en una cuenta. El resultado va a una variable nueva, y esa es la que enseña el cartel.
+"""
+explicacion_facil = """
+Una constante no cambia nunca, y no admite `mut`.
+A la izquierda del `=` tiene que haber una variable. Es el artículo E0070.
+
+Pero una constante sí se puede **leer** en una cuenta.
+El resultado se guarda en una variable nueva.
+El cartel tiene que enseñar esa variable.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La multa fija no cambia. ¿Qué es lo que sale distinto cada vez?" },
+    { herramienta = "rayos_x", texto = "En cada propuesta, busca dónde se guarda el resultado de la suma y qué enseña el cartel.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Con `const PRECIO: u32 = 2;` se puede escribir `let cuenta = PRECIO * 5;`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0070", linea = 5 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+A pagar: 13
+'''
+
+[[arreglar.propuestas]]
+zonas = { fija = "const", cuenta = "let total = MULTA + retraso", cartel = "total" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { fija = "const mut", cuenta = "MULTA = MULTA + retraso", cartel = "MULTA" }
+malentendido = "la-constante-admite-mut"
+feedback = "Con una variable sería la solución. `const` y `mut` no van juntos: uno dice que no cambia nunca y el otro, que puede cambiar."
+
+[[arreglar.propuestas]]
+zonas = { fija = "let mut", cuenta = "MULTA = MULTA + retraso", cartel = "MULTA" }
+malentendido = "las-constantes-van-dentro"
+feedback = "Una variable sí podría cambiar, pero esta está fuera de `main`, y ahí no se pueden crear variables: solo constantes y funciones."
+
+[[arreglar.propuestas]]
+zonas = { fija = "const", cuenta = "let total = MULTA + retraso", cartel = "MULTA" }
+malentendido = "leer-tambien-cambia"
+feedback = "La cuenta está bien y el 13 se guarda en `total`. Pero el cartel enseña `MULTA`, que sigue valiendo 10: usarla no la cambia."

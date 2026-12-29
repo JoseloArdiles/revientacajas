@@ -1,0 +1,29 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-parar-en-seco a 360 de ancho, 257 de alto
+── Paso 1 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 158×188
+   zona-consigna  zona «Consigna (montículo)»                (194, 61) 158×188
+   b1             bandeja de main                            (8, 89) 158×56 halo
+── Paso 2 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 158×188
+   zona-consigna  zona «Consigna (montículo)»                (194, 61) 158×188
+   b3             bandeja de franqueo                        (8, 89) 158×88 halo
+   c5             casillero gramos Vivo                      (18, 115) 138×48 halo
+   b1             bandeja de main                            (8, 185) 158×56
+── Paso 3 · línea 2
+   aviso          tarjeta Aviso «¿gramos == 0? sí»           (8, 8) 344×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 158×188
+   zona-consigna  zona «Consigna (montículo)»                (194, 61) 158×188
+   b3             bandeja de franqueo                        (8, 89) 158×88
+   c5             casillero gramos Vivo                      (18, 115) 138×48 halo
+   b1             bandeja de main                            (8, 185) 158×56
+── Paso 4 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 344×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 158×188
+   zona-consigna  zona «Consigna (montículo)»                (194, 61) 158×188
+   b3             bandeja de franqueo                        (8, 89) 158×88
+   c5             casillero gramos Vivo                      (18, 115) 138×48 linterna
+   b1             bandeja de main                            (8, 185) 158×56

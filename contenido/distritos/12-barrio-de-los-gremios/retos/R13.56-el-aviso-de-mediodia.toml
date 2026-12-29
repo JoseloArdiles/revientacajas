@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.56"
+tipo = "predecir_salida"
+titulo = "El aviso de mediodía"
+nivel = "N3"
+conceptos = ["C13.5", "C13.6", "C13.4"]
+etiquetas = ["rareza"]
+estado = "publicado"
+enunciado = "A mediodía, la fragua avisa a quien trabaja dentro y también a la calle. ¿Qué imprime este programa?"
+codigo = '''
+trait Avisar {
+    fn aviso(&self) -> String {
+        String::from("talán")
+    }
+}
+
+struct Fragua;
+
+impl Avisar for Fragua {}
+
+impl Fragua {
+    fn aviso(&self) -> String {
+        String::from("clin, clin")
+    }
+}
+
+fn a_la_calle(taller: &impl Avisar) {
+    println!("Fuera: {}", taller.aviso());
+}
+
+fn main() {
+    println!("Dentro: {}", Fragua.aviso());
+    a_la_calle(&Fragua);
+}
+'''
+libro = "10.2"
+explicacion = """
+Hay dos métodos `aviso`, y no se estorban. Delante de una `Fragua`, gana el suyo, el de `impl Fragua`. Pero `a_la_calle` no sabe que le llega una fragua, solo
+que lleva la insignia `Avisar`: usa el de su [[impl-for|examen]], y como ese `impl` está vacío, es el que [[metodo-por-defecto|viene hecho]].
+"""
+explicacion_facil = """
+Hay 2 métodos `aviso`, y pueden estar juntos:
+
+- `Fragua.aviso()` usa el de la fragua, el de `impl Fragua`.
+- `a_la_calle` solo sabe que recibe algo que cumple `Avisar`. Usa el de ese [[impl-for|`impl`]].
+
+`impl Avisar for Fragua {}` está vacío.
+Por eso `a_la_calle` usa el que [[metodo-por-defecto|viene hecho]] en el trait.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos métodos `aviso` hay? ¿Qué sabe `a_la_calle` de lo que le llega?" },
+    { herramienta = "rayos_x", texto = "Compara el nombre que va delante del punto en cada llamada, y lo que se sabe de él.", lineas = [17, 18, 22] },
+    { herramienta = "chuleta", texto = "Si `trait Oficio` trae hecho `fn paga(&self) -> u32 { 5 }`, un `impl Sastre` con otra `paga` no la cambia. Un `impl Oficio for Sastre` con la suya, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dentro: clin, clin
+Fuera: talán
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: clin, clin
+Fuera: clin, clin
+'''
+malentendido = "mismo-nombre-misma-insignia"
+feedback = "La primera línea está bien. Pero el `aviso` de `impl Fragua` no está en el examen de `Avisar`, aunque se llame igual."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: talán
+Fuera: talán
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "La segunda línea está bien. En la primera se sabe que es una `Fragua`, y ella tiene su propio `aviso`: gana ese."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: talán
+Fuera: clin, clin
+'''
+malentendido = "mismo-nombre-misma-insignia"
+feedback = "Es al revés: el método de la fragua se usa cuando se sabe que es una fragua. Fuera solo se conoce la insignia."

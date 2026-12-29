@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.59"
+tipo = "hueco"
+titulo = "Los apuntes de la noche"
+nivel = "N3"
+conceptos = ["C12.5", "C12.6"]
+estado = "publicado"
+enunciado = "De noche, por cada telegrama se apunta la hora en una hoja. `ultima` lee el apunte del final, y hay noches sin ninguno. ¿Qué tiene que prometer su firma?"
+enunciado_facil = "De noche, la hora de cada telegrama se apunta en una hoja. `ultima` lee el apunte del final. Algunas noches no hay ninguno. ¿Qué tiene que prometer su firma?"
+codigo = '''
+fn ultima(hoja: &[&str]) -> @@promesa@@ {
+    let hora = hoja.last().ok_or("noche tranquila")?;
+    hora.parse().map_err(|_| format!("borroso: {hora}"))
+}
+
+fn main() {
+    println!("{:?}", ultima(&["1", "4"]));
+    println!("{:?}", ultima(&["2", "3?"]));
+    println!("{:?}", ultima(&[]));
+}
+'''
+libro = "9.2"
+explicacion = """
+`last` da un `Option`, pero [[ok-or|`ok_or`]] ya lo ha convertido en un telegrama cuando llega al `?`: hace falta un `Result`. Entre `<>` va primero
+el tipo del valor y después el del motivo. De la última línea sale un `String`, y el `&str` de la 2 lo traduce el `?`. Una firma tiene que valer para
+todas las salidas de la función.
+"""
+explicacion_facil = """
+`last` da un `Option`. Pero [[ok-or|`ok_or`]] lo convierte en un `Result` antes de llegar al `?`.
+Por eso la firma promete un `Result`.
+
+Entre `<>` va primero el tipo del valor, y después el del motivo:
+
+- El valor es un `u32`.
+- El motivo es un `String`. El de la línea 2 es un `&str`, y `?` lo cambia.
+
+Una firma tiene que valer para todas las salidas de la función.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función puede acabar de tres maneras. ¿Qué entrega en cada una?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay justo delante del `?`, y qué da la última línea si va bien y si va mal.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`fn letra(t: &str) -> Result<char, String>` promete una letra, y si no la hay, un texto que dice por qué." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ok(4)
+Err("borroso: 3?")
+Err("noche tranquila")
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Result<u32, String>", "Option<u32>", "Result<String, u32>"]
+
+[[hueco.huecos]]
+id = "promesa"
+ancho = 19
+aceptadas = [{ texto = "Result<u32, String>" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Option<u32>"
+malentendido = "el-motivo-nuevo-es-del-tipo-de-antes"
+feedback = "Con `hoja.last()?` valdría. Pero `ok_or` lo ha convertido en un `Result`, y la última línea también da uno."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 2 }, { codigo = "E0308", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Result<String, u32>"
+malentendido = "el-motivo-va-el-primero"
+feedback = "Los dos tipos son esos, pero al revés: primero va lo que se entrega si sale bien, y detrás, el motivo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 2 }, { codigo = "E0308", linea = 3 }]

@@ -1,0 +1,114 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.54"
+tipo = "hueco"
+titulo = "La clave de las tres salas"
+nivel = "N3"
+conceptos = ["C07.5", "C07.4", "C07.6"]
+estado = "publicado"
+enunciado = "La clave de hoy son las letras por las que empiezan estas salas. Escribe qué se añade en cada vuelta para que imprima `ÁÍÓ`:"
+codigo = '''
+fn main() {
+    let salas = ["Álbumes", "Índices", "Óleos"];
+    let mut clave = String::new();
+    for sala in salas {
+        clave.push_str(@@letra@@);
+    }
+    println!("{clave}");
+}
+'''
+libro = "8.2"
+explicacion = """
+A un texto no se le pide «la 0»: Rust no elige entre el primer byte y la primera letra. Se le pide un tramo, y el tramo se mide en
+bytes. `Á`, `Í` y `Ó` ocupan dos cada una, así que hay que parar en el 2. Funciona porque las tres empiezan igual de anchas. Si una sala
+se llamara `Mapas`, se colaría también la `a`: para ir letra a letra, midan lo que midan, está `chars()`.
+"""
+explicacion_facil = """
+`sala[0]` no sirve. Rust no elige entre el primer byte y la primera letra.
+Se pide un tramo, que se mide en bytes.
+`Á`, `Í` y `Ó` ocupan 2 bytes cada una. Por eso hay que parar en el 2: `&sala[..2]`.
+
+Funciona porque las 3 letras ocupan lo mismo.
+Con una sala `Mapas`, entraría también la `a`.
+Para ir letra a letra está `chars()`.
+"""
+guion = "G07-la-clave-de-las-tres-salas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta, `sala` es un texto entero. ¿Cómo se pide un trozo de un texto? ¿Y en qué se mide?" },
+    { herramienta = "rayos_x", texto = "Fíjate en la primera letra de cada sala. ¿Cuánto ocupa? ¿Dónde empieza la segunda?", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "De `let v = \"ñu\";`, la primera letra es `&v[0..2]`, y la segunda, `&v[2..3]`. De `\"nu\"`, `&v[0..1]` y `&v[1..2]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+ÁÍÓ
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "letra"
+ancho = 13
+aceptadas = [
+    { texto = "&sala[..2]" },
+    { texto = "&sala[0..2]" },
+    { texto = "&sala[..=1]", nota = "También vale: con `..=` el último número sí entra. En los recortes se usa más `..2`." },
+    { texto = "&sala[0..=1]", nota = "También vale: con `..=` el último número sí entra. En los recortes se usa más `..2`." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "sala[0]"
+malentendido = "el-texto-se-abre-por-posicion"
+feedback = "En otros lenguajes valdría. En Rust, un texto no se abre con un número suelto, porque una letra puede ocupar varios bytes: artículo E0277."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&sala[0]"
+malentendido = "la-posicion-da-el-byte"
+feedback = "Con un `&` delante sigue siendo una sola posición. ¿Sería el primer byte o la primera letra? Rust no elige: artículo E0277."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&sala[..1]"
+malentendido = "los-indices-cuentan-letras"
+feedback = "La idea del tramo es buena, pero se mide en bytes. La `Á` ocupa dos, y el corte cae en medio: compila, y se detiene en la primera vuelta."
+resultado = "panico"
+panico = { linea = 5, mensaje = "end byte index 1 is not a char boundary; it is inside 'Á' (bytes 0..2 of string)" }
+salida = ""
+
+[[hueco.huecos.incorrectas]]
+texto = "&sala[0..1]"
+malentendido = "los-indices-cuentan-letras"
+feedback = "La idea del tramo es buena, pero se mide en bytes. La `Á` ocupa dos, y el corte cae en medio: compila, y se detiene en la primera vuelta."
+resultado = "panico"
+panico = { linea = 5, mensaje = "end byte index 1 is not a char boundary; it is inside 'Á' (bytes 0..2 of string)" }
+salida = ""
+
+[[hueco.huecos.incorrectas]]
+texto = "sala[..2]"
+malentendido = "str-sin-el-pase"
+feedback = "El tramo es ese. Pero sin el `&` es un trozo suelto, un `str`, y `push_str` pide un pase: artículo E0308."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "salas[0]"
+malentendido = "la-fila-se-mide-en-letras"
+feedback = "`salas` es una fila de textos: su posición 0 es una sala entera, no una letra. Saldría `Álbumes` tres veces."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+ÁlbumesÁlbumesÁlbumes
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "sala"
+malentendido = "la-fila-se-mide-en-letras"
+feedback = "Al recorrer una fila de textos, en cada vuelta sale un texto entero, y no una letra. Falta quedarse con el principio."
+resultado = "compila"
+salida = '''
+ÁlbumesÍndicesÓleos
+'''

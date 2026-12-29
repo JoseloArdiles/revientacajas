@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.10"
+tipo = "predecir_salida"
+titulo = "La radio de la guardia"
+nivel = "N1"
+conceptos = ["C08.2"]
+estado = "publicado"
+enunciado = "Es de madrugada y alguien se acerca a la radio. ¿Qué imprime este programa?"
+codigo = '''
+struct Radio {
+    canal: u32,
+    volumen: u32,
+}
+
+fn main() {
+    let mut radio = Radio {
+        canal: 4,
+        volumen: 7,
+    };
+    radio.volumen = 2;
+    println!("Canal {}", radio.canal);
+    println!("Volumen {}", radio.volumen);
+}
+'''
+libro = "5.1"
+explicacion = """
+`radio.volumen` es un solo renglón de la ficha: un [[campo]]. La línea 11 escribe un 2 en ese renglón, y el canal sigue como estaba. Se
+puede porque `radio` lleva `mut`; sin él, la ficha entera estaría sellada. Para leer un campo se escribe lo mismo que para
+cambiarlo: el nombre de la variable, un punto y el nombre del campo.
+"""
+explicacion_facil = """
+`radio.volumen` es un solo dato de la ficha: un [[campo]].
+La línea 11 guarda un 2 en ese campo.
+El canal no cambia: sigue en 4.
+
+Puedes cambiarlo porque `radio` lleva `mut`.
+Sin `mut`, la ficha entera estaría cerrada a los cambios.
+
+Para leer un campo y para cambiarlo se escribe lo mismo: la variable, un punto y el campo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si en una ficha se corrige un renglón, ¿qué pasa con los demás?" },
+    { herramienta = "rayos_x", texto = "Mira qué campo se nombra en esta línea, y cuál no.", lineas = [11] },
+    { herramienta = "chuleta", texto = "Un reloj marca las 9 y 30. Tras `reloj.hora = 10;`, marca las 10 y 30: los minutos no se han tocado." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Canal 4
+Volumen 2
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Canal 4
+Volumen 7
+'''
+malentendido = "la-ficha-se-queda-como-nacio"
+feedback = "Con ese volumen se rellenó la ficha. Pero la línea 11 lo corrige antes de imprimir, y puede hacerlo: `radio` lleva `mut`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Canal 0
+Volumen 2
+'''
+malentendido = "cambiar-un-campo-borra-los-demas"
+feedback = "El volumen está bien. El canal no lo ha tocado nadie: la línea 11 corrige un renglón, no rellena otra ficha."
+
+[porque]
+razones = [
+    { texto = "Al cambiar un campo, los demás se vacían", malentendido = "cambiar-un-campo-borra-los-demas" },
+    { texto = "Una ficha rellena conserva sus primeros valores", malentendido = "la-ficha-se-queda-como-nacio" },
+    { texto = "Solo cambia el campo que se nombra", correcta = true },
+]

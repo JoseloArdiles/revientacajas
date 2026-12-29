@@ -1,0 +1,85 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.36"
+tipo = "compila"
+titulo = "Ocho a la mesa"
+nivel = "N3"
+conceptos = ["C09.9", "C09.3"]
+estado = "publicado"
+enunciado = "Para abrir esta mesa hacen falta ocho personas justas. ¿Compila este programa?"
+enunciado_facil = "Para abrir esta mesa hacen falta 8 personas justas. ¿Compila este programa?"
+codigo = '''
+enum Mesa {
+    Cerrada,
+    Abierta(u32),
+}
+
+fn mirar(mesa: Mesa) {
+    match mesa {
+        Mesa::Cerrada => println!("Cerrada"),
+        Mesa::Abierta(n) if n > 8 => println!("Sobran"),
+        Mesa::Abierta(n) if n < 8 => println!("Faltan"),
+    }
+}
+
+fn main() {
+    mirar(Mesa::Abierta(5));
+    mirar(Mesa::Cerrada);
+}
+'''
+libro = "19.3"
+explicacion = """
+Una mesa con 8 encaja en las dos rampas de `Abierta`, pero ningún portero la deja pasar, y debajo no hay más: artículo E0004. Con `n <= 8`
+tampoco compilaría: una [[guarda]] puede decir que no, y el Escribano no cuenta esa rampa. Falta una sin `if`, como `Mesa::Abierta(_)`.
+"""
+explicacion_facil = """
+Piensa en una mesa con 8 personas.
+8 no es mayor que 8, y tampoco es menor.
+Ningún `if` la deja pasar, y debajo no hay más brazos. Es el artículo E0004.
+
+Con `n <= 8` tampoco compilaría.
+El `if` es una [[guarda]], y puede decir que no.
+El Escribano (el compilador) no cuenta los brazos con guarda.
+Falta un brazo sin `if`, como `Mesa::Abierta(_)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lo que no deja pasar un portero prueba la rampa siguiente. ¿Siempre hay otra?" },
+    { herramienta = "rayos_x", texto = "Suelta por aquí una mesa con gente de más, otra con gente de menos y otra con la justa.", lineas = [9, 10] },
+    { herramienta = "chuleta", texto = "`match n { n if n > 5 => 'A', n if n < 5 => 'B' }` no compila: el 5 no tiene rampa. Con `_ => 'C'` debajo, sí." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0004", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`Abierta` está en dos rampas, y solo puede estar en una"
+malentendido = "una-variante-un-brazo"
+feedback = "Puede salir en varias: se prueban por orden. El problema es lo que se escapa."
+
+[[compila.motivos]]
+texto = "A cada `if` le falta su `else`"
+malentendido = "el-else-es-obligatorio"
+feedback = "Un portero no lleva `else`: si dice que no, se prueba la rampa siguiente. Y aquí puede no haberla."
+
+[[compila.motivos]]
+texto = "Una mesa `Abierta` puede quedarse sin rampa"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Faltan
+Cerrada
+'''
+malentendido = "el-match-se-mira-al-ejecutar"
+feedback = "Con estas dos mesas saldría eso. Pero el Escribano cuenta con todas, también con una de 8."
+
+[[compila.salidas]]
+salida = '''
+Sobran
+Cerrada
+'''
+malentendido = "el-portero-no-cuenta"
+feedback = "La mesa de 5 no pasa ese portero, que pide más de 8."

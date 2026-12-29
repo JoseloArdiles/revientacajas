@@ -49,8 +49,16 @@ fn instantaneas_de_las_escenas() {
         for cinta in &resuelto.cintas {
             writeln!(
                 texto,
-                "cinta {} ({:?}, {:?}): líneas {} a {}",
-                cinta.pase, cinta.variable, cinta.tipo, cinta.desde, cinta.hasta
+                "cinta {} ({:?}, {:?}): líneas {} a {}{}",
+                cinta.pase,
+                cinta.variable,
+                cinta.tipo,
+                cinta.desde,
+                cinta.hasta,
+                (cinta.hilo.as_ref()).map_or(String::new(), |hilo| format!(
+                    ", atada con {hilo} a {}",
+                    cinta.atado.join(" y ")
+                ))
             )
             .unwrap();
         }
@@ -58,10 +66,21 @@ fn instantaneas_de_las_escenas() {
     }
 }
 
+/// Los dos anchos que pide la web.
 #[test]
 fn instantaneas_de_la_disposicion_a_480_y_320() {
+    instantaneas_de_la_disposicion(&[480, 320]);
+}
+
+/// Los demás del plan (6.9.6): el primero que pone las zonas lado a lado, el de una tableta y el de un escritorio.
+#[test]
+fn instantaneas_de_la_disposicion_a_360_768_y_1280() {
+    instantaneas_de_la_disposicion(&[360, 768, 1280]);
+}
+
+fn instantaneas_de_la_disposicion(anchos: &[i32]) {
     for (nombre, guion) in guiones() {
-        for ancho in [480, 320] {
+        for &ancho in anchos {
             let lamina = preparar(&guion, ancho).unwrap();
             let mut texto = format!(
                 "{} a {} de ancho, {} de alto\n",
@@ -130,6 +149,7 @@ fn describir_escena(e: &Escena, texto: &mut String) {
                     Contenido::Valor { texto } => format!("valor {texto}"),
                     Contenido::Llave { llave, taquilla } => format!("llave {llave} de {taquilla}"),
                     Contenido::Pase { pase } => format!("pase {pase}"),
+                    otro => e.escrito(otro),
                 };
                 writeln!(
                     texto,
@@ -151,7 +171,16 @@ fn describir_escena(e: &Escena, texto: &mut String) {
         };
         let contenido = match &t.forma {
             FormaTaquilla::Texto { texto } => format!("«{texto}»"),
-            FormaTaquilla::Estante { elementos } => format!("[{}]", elementos.join(", ")),
+            FormaTaquilla::Estante { elementos } => {
+                let elementos: Vec<String> = elementos.iter().map(|c| e.escrito(c)).collect();
+                format!("[{}]", elementos.join(", "))
+            }
+            FormaTaquilla::Guardarropa { perchas } => {
+                let perchas = perchas
+                    .iter()
+                    .map(|p| format!("{}: {}", e.escrito(&p.clave), e.escrito(&p.valor)));
+                format!("{{{}}}", perchas.collect::<Vec<_>>().join(", "))
+            }
         };
         writeln!(
             texto,
@@ -174,6 +203,24 @@ fn describir_escena(e: &Escena, texto: &mut String) {
         )
         .unwrap();
     }
+    for t in &e.talleres {
+        let copia = |si: bool| if si { " (fotocopia)" } else { "" };
+        let entra = t.entra.iter().map(|(v, si)| format!("{v}{}", copia(*si)));
+        writeln!(
+            texto,
+            "   taller {} de {} ({}) -> «{}»: entra [{}], sale {:?}",
+            t.id,
+            t.nombre,
+            t.ventanillas.join(", "),
+            t.retorno,
+            entra.collect::<Vec<_>>().join(", "),
+            t.sale.as_ref().map(|c| e.escrito(c))
+        )
+        .unwrap();
+    }
+    for (de, a) in &e.viajes {
+        writeln!(texto, "   viaje de {de} a {a}").unwrap();
+    }
     if let Some(error) = &e.conflicto {
         writeln!(
             texto,
@@ -195,7 +242,25 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             Pieza::Zona { titulo, .. } => format!("zona «{titulo}»"),
             Pieza::Bandeja { funcion } => format!("bandeja de {funcion}"),
             Pieza::Ambito { linea } => format!("bloque de la línea {linea}"),
-            Pieza::Casillero { nombre, estado, .. } => format!("casillero {nombre} {estado:?}"),
+            Pieza::Casillero {
+                nombre,
+                estado,
+                molde,
+                posicion,
+                ..
+            } => {
+                let pie = molde.as_ref().map_or(String::new(), |m| {
+                    let regla = m.regla.as_ref().map_or(String::new(), |r| {
+                        let aguja = r.aguja.map_or(String::new(), |a| format!(", aguja en {a}"));
+                        format!("; regla de {} en {}{aguja}", r.ancho, r.x)
+                    });
+                    format!(" [{}{regla}]", m.renglones.join(" / "))
+                });
+                let dial = posicion.map_or(String::new(), |(cual, de)| {
+                    format!(" [posición {} de {de}]", cual + 1)
+                });
+                format!("casillero {nombre} {estado:?}{pie}{dial}")
+            }
             Pieza::Taquilla { numero, celdas, .. } => {
                 let letras: String = celdas.iter().map(|c| c.texto.as_str()).collect();
                 format!(
@@ -207,11 +272,119 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             Pieza::Pase { tipo, vivo, .. } => {
                 format!("pase {tipo:?}{}", if *vivo { "" } else { " caducado" })
             }
+            Pieza::Campo { nombre, valor, .. } => format!("campo {nombre} {valor:?}"),
+            Pieza::Ventanilla { tipo } => format!("ventanilla {tipo:?}"),
+            Pieza::Rotulo { texto, celdas } if celdas.is_empty() => format!("rótulo «{texto}»"),
+            Pieza::Rotulo { texto, celdas } => format!("cinta «{texto}» ({})", celdas.len()),
+            Pieza::Casilla {
+                etiqueta,
+                tipo,
+                valor,
+            } => {
+                let tipo = tipo.as_ref().map_or(String::new(), |t| format!(" {t}"));
+                let valor = valor.as_deref().unwrap_or("no existe");
+                format!("casilla {etiqueta}{tipo}: {valor}")
+            }
+            Pieza::Bascula {
+                ruedas, renglones, ..
+            } => format!("báscula {} «{}»", ruedas.concat(), renglones.join(" / ")),
+            Pieza::Puesto {
+                entrada,
+                rotulo,
+                valor,
+                copia,
+            } => {
+                let cual = if *entrada { "entrada" } else { "salida" };
+                let copia = if *copia { " (fotocopia)" } else { "" };
+                format!("{cual} «{rotulo}» {valor:?}{copia}")
+            }
+            Pieza::Selector {
+                titulo,
+                posiciones,
+                actual,
+                ..
+            } => {
+                let marcada = |n| if *actual == Some(n) { "▸" } else { "" };
+                let posiciones = posiciones.iter().enumerate();
+                let posiciones: Vec<String> = posiciones
+                    .map(|(n, p)| format!("{}{}", marcada(n), p.texto))
+                    .collect();
+                format!("selector {titulo}: {}", posiciones.join(" · "))
+            }
+            Pieza::Boca { rotulo, valor } => format!("boca «{rotulo}» {valor:?}"),
+            Pieza::Rampa {
+                estado,
+                titulo,
+                detalle,
+                ..
+            } => format!(
+                "rampa {estado:?} «{}» {}",
+                titulo.join(" "),
+                detalle.join(" ")
+            ),
+            Pieza::Salida { de_largo } => format!("salida del tubo ({de_largo})"),
+            Pieza::Ficha { valor } => format!("ficha {valor}"),
+            Pieza::Despacho {
+                despacho,
+                nombre,
+                nota,
+                publico,
+                estado,
+            } => {
+                let publico = if *publico { " pub" } else { "" };
+                let nota = nota.as_ref().map_or(String::new(), |n| format!(" ({n})"));
+                format!("{despacho:?}{publico} {nombre}{nota} {estado:?}")
+            }
+            Pieza::Gremio {
+                gremio,
+                titulo,
+                nota,
+                lista,
+                estado,
+            } => {
+                let lista = lista.iter().map(|h| {
+                    let activa = if h.activa { "»" } else { "" };
+                    format!(" [{activa}{} {:?}]", h.nombre, h.como)
+                });
+                format!(
+                    "{gremio:?} {titulo} ({nota}) {estado:?}{}",
+                    lista.collect::<String>()
+                )
+            }
+            Pieza::Firma {
+                titulo,
+                cabos,
+                salida,
+                sellos,
+                estado,
+            } => {
+                let cabos = cabos.iter().chain(salida).map(|c| {
+                    let sale = match c.sale {
+                        Some(true) => " sale",
+                        Some(false) => " sale ✕",
+                        None => "",
+                    };
+                    format!(" [{} {}{sale}]", c.texto, c.hilos.join(" "))
+                });
+                format!(
+                    "firma {titulo} {estado:?}{} {sellos:?}",
+                    cabos.collect::<String>()
+                )
+            }
+            Pieza::Camino { puntos, cortado } => {
+                let puntos = puntos.iter().map(|p| format!("{},{}", p.x, p.y));
+                let final_ = if *cortado { "✕" } else { "→" };
+                format!("camino {} {final_}", puntos.collect::<Vec<_>>().join(" "))
+            }
+            Pieza::Tarjeta {
+                tarjeta, titulo, ..
+            } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),
         };
         let marca = match n.marca {
             Marca::Ninguna => "",
             Marca::Culpable => " ✕",
             Marca::Relacionada => " realce",
+            Marca::Alumbrada => " linterna",
         };
         writeln!(
             texto,

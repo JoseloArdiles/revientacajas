@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.52"
+tipo = "predecir_salida"
+titulo = "Una silla cambia de sala"
+nivel = "N2"
+conceptos = ["C08.8", "C08.6"]
+estado = "publicado"
+enunciado = "En la sala de espera hay 5 sillas y en el despacho, 2. ¿Qué imprime este programa?"
+codigo = '''
+struct Sala {
+    sillas: u32,
+}
+
+impl Sala {
+    fn nueva(sillas: u32) -> Self {
+        Self { sillas }
+    }
+
+    fn mandar(&mut self, otra: &mut Sala) {
+        self.sillas -= 1;
+        otra.sillas += 1;
+    }
+}
+
+fn main() {
+    let mut espera = Sala::nueva(5);
+    let mut despacho = Sala::nueva(2);
+    espera.mandar(&mut despacho);
+    println!("Espera: {}", espera.sillas);
+    println!("Despacho: {}", despacho.sillas);
+}
+'''
+libro = "5.3"
+explicacion = """
+`mandar` trabaja con dos salas del mismo tipo, y lo único que las distingue es el sitio. La que va delante del punto, `espera`, es
+[[self|self]], y pierde una silla. La que va entre los paréntesis, `despacho`, es `otra`, y la gana. Del revés, con
+`despacho.mandar(&mut espera)`, la silla iría en sentido contrario. En `Sala::nueva(5)` no hay ninguna delante: todavía no existe.
+"""
+explicacion_facil = """
+`mandar` trabaja con 2 salas. Su sitio en la llamada dice cuál es cada una:
+
+- La que va delante del punto es [[self|self]]. Aquí es `espera`, y pierde 1 silla.
+- La que va entre los paréntesis es `otra`. Aquí es `despacho`, y gana 1 silla.
+
+Con `despacho.mandar(&mut espera)`, la silla iría al revés.
+
+En `Sala::nueva(5)` no hay una sala delante, porque todavía no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En el método hay dos salas: `self` y `otra`. ¿Cuál es cada una en la llamada?" },
+    { herramienta = "rayos_x", texto = "Compara la firma con la llamada: a qué sala le toca cada nombre, y qué se le hace.", lineas = [10, 11, 12, 19] },
+    { herramienta = "chuleta", texto = "En `jarra.verter(&mut vaso)`, si `verter` es `fn verter(&mut self, en: &mut Vaso)`, la jarra es `self` y el vaso, `en`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Espera: 4
+Despacho: 3
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Espera: 6
+Despacho: 1
+'''
+malentendido = "self-se-pasa-a-mano"
+feedback = "La silla ha ido al revés. `self` no es lo que va entre los paréntesis, sino lo que va delante del punto: `espera`, y esa la pierde."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Espera: 4
+Despacho: 1
+'''
+malentendido = "el-metodo-alcanza-a-todas"
+feedback = "La línea 11 solo toca `self`, que es una sala: `espera`. A `despacho` le toca la 12, y ahí se suma."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Espera: 5
+Despacho: 2
+'''
+malentendido = "prestar-copia"
+feedback = "Saldría así si el método trabajara con copias. Los dos `&mut` llevan hasta las salas de verdad, y las dos cambian."

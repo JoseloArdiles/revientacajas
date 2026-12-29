@@ -1,0 +1,53 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 0 de la Línea 1 (canon c.1): el prólogo. Cuatro cajas: la taquilla de la estación, dos huchas de
+# cuatro ruedas y la caja del distrito.
+#
+# Ocho ranuras para nueve llaves: C00.2 no tiene la suya porque es secundaria de C00.3 (plan maestro 2.6). Se
+# pregunta en el plan, con R00.20, y es la secundaria de todos los retos de la segunda ranura de la cantina.
+# R00.2 va en la segunda hucha, cuando ya se sabe leer una ficha.
+id = "00-estacion-del-norte"
+parada = 0
+nombre = "Estación del Norte"
+publicado = true
+capitulos_libro = ["1.2", "1.3", "3.4"]
+capitulos_temario = [0]
+conceptos = [
+    "C00.1", "C00.2", "C00.3", "C00.4", "C00.5", "C00.6", "C00.7", "C00.8", "C00.9",
+]
+etapa_relacionada = "etapa01_hola"
+plan = "plan.md"
+desbloqueo = { tras = [] }
+insignia = "ya_eres_de_la_banda"
+
+[[cajas]]
+id = "taquilla"
+nombre = "La taquilla de la estación"
+aspecto = "taquilla"
+clase = "obligatoria"
+
+[[cajas]]
+id = "cantina"
+nombre = "La hucha de la cantina"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C00.5", nivel = "N1", variantes = ["R00.1", "R00.7"] },
+    { concepto = "C00.3", nivel = "N1", variantes = ["R00.8", "R00.9", "R00.21", "R00.22"] },
+    { concepto = "C00.1", nivel = "N2", variantes = ["R00.5", "R00.10"] },
+    { concepto = "C00.4", nivel = "N2", variantes = ["R00.4", "R00.11"] },
+]
+
+[[cajas]]
+id = "revisor"
+nombre = "La hucha del revisor"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C00.6", nivel = "N1", variantes = ["R00.12", "R00.13", "R00.23"] },
+    { concepto = "C00.7", nivel = "N2", variantes = ["R00.14", "R00.3", "R00.24"] },
+    { concepto = "C00.8", nivel = "N1", variantes = ["R00.15", "R00.16", "R00.25"] },
+    { concepto = "C00.9", nivel = "N2", variantes = ["R00.2", "R00.17", "R00.26"] },
+]
+
+[caja_del_distrito]
+montaje = "J00"

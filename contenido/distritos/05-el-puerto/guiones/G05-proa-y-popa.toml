@@ -1,0 +1,104 @@
+# Guion G05-proa-y-popa: la lámina de R05.34, con su mismo código. Dos llaves entran en un orden y vuelven en otro (C05.9).
+# Compila. La sonda dice en qué orden se vacían las dos taquillas de la misma tupla: el de sus piezas.
+id = "G05-proa-y-popa"
+titulo = "Proa y popa"
+escena = "memoria"
+codigo = '''
+fn cargar_el_barco(
+    mut primera: String,
+    segunda: String,
+) -> (String, String) {
+    primera.push_str(" secos");
+    (segunda, primera)
+}
+
+fn main() {
+    let proa = String::from("mapas");
+    let popa = String::from("cabos");
+    let barco = cargar_el_barco(proa, popa);
+    println!("Proa: {}", barco.0);
+    println!("Popa: {}", barco.1);
+}
+'''
+resultado = { tipo = "compila", salida = "Proa: cabos\nPopa: mapas secos\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn cargar(a: Taquilla, b: Taquilla) -> (Taquilla, Taquilla) {
+    (b, a)
+}
+
+fn main() {
+    let proa = Taquilla("proa");
+    let popa = Taquilla("popa");
+    let barco = cargar(proa, popa);
+    println!("{} {}", barco.0.0, barco.1.0);
+}
+'''
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "proa", tipo = "String", valor = { texto = "mapas" } }]
+narracion = "Los mapas, en la taquilla 08. La llave es de `proa`."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "popa", tipo = "String", valor = { texto = "cabos" } }]
+narracion = "Los cabos, en la 09. La llave es de `popa`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "cargar_el_barco", firma = 1, argumentos = [
+        { parametro = "primera", tipo = "String", mutable = true, valor = { mover = "proa" } },
+        { parametro = "segunda", tipo = "String", valor = { mover = "popa" } },
+    ] },
+]
+narracion = "Entran las dos llaves, por orden: la de los mapas es ahora de `primera`, y la de los cabos, de `segunda`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "primera", nuevo = { texto = "mapas secos" } }]
+narracion = "`primera` tiene la llave de los mapas: lo que añade se escribe en la 08."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "volver", valor = { tupla = [
+        { mover = "segunda" },
+        { mover = "primera" },
+    ] }, a = "barco" },
+]
+narracion = "Las llaves salen al revés de como entraron: la de `segunda` va delante y la de `primera`, detrás. En `main` las recibe `barco`, en ese orden."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "barco.0" },
+    { op = "imprimir", texto = "Proa: cabos" },
+]
+narracion = "La primera pieza es la llave de los cabos. Que antes fuera de `popa` ya no cuenta."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "barco.1" },
+    { op = "imprimir", texto = "Popa: mapas secos" },
+]
+narracion = "Y la segunda, la de los mapas, con lo que se les añadió."
+
+[[paso]]
+linea = 15
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `barco`, con sus dos llaves, y se vacían las dos taquillas. `proa` y `popa` tenían el gancho vacío."

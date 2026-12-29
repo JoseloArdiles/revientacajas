@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.38"
+tipo = "opcion_multiple"
+titulo = "La tómbola del 27"
+nivel = "N1"
+conceptos = ["C10.8"]
+estado = "publicado"
+enunciado = "En la tómbola municipal sale siempre el 27. Quieren usar `rand`, un *crate* que da números al azar. ¿Qué hay que hacer primero?"
+codigo = '''
+fn main() {
+    println!("Sale el 27");
+}
+'''
+libro = "2"
+explicacion = """
+`rand` es otro edificio: no viene con Rust. Se apunta en `Cargo.toml`, debajo de `[dependencies]`, con su nombre y su versión, y desde
+entonces es una [[dependencia]] del programa. También lo apunta `cargo add rand`. Un `mod` es para tus propios departamentos, y un `use`
+solo es una tarjeta de visita.
+"""
+explicacion_facil = """
+`rand` no viene con Rust. Es un crate de fuera, como otro edificio.
+Se apunta en `Cargo.toml`, debajo de `[dependencies]`, con su nombre y su versión.
+Desde entonces es una [[dependencia]] del programa.
+También la apunta `cargo add rand`.
+
+Un `mod` es para tus propios módulos.
+Un `use` solo acorta un camino.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Es `rand` un departamento de este edificio, o es otro edificio?" },
+    { herramienta = "rayos_x", texto = "En `src/main.rs` no hay nada raro. Mira en el `Cargo.toml` qué se le ha pedido de fuera hasta ahora." },
+    { herramienta = "chuleta", texto = "El *crate* `regex` busca trozos de texto. Quien lo usa tiene en su `Cargo.toml` una línea como `regex = \"1.11\"`." },
+]
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "tombola"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sale el 27
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Poner `mod rand;` en `src/main.rs`, para darlo de alta"
+malentendido = "mod-da-de-alta-otro-crate"
+feedback = "`mod` da de alta un departamento tuyo, y buscaría un `src/rand.rs`. `rand` no es tuyo: es otro edificio."
+
+[[opcion_multiple.opciones]]
+texto = "Poner `rand = \"0.9\"` debajo de `[dependencies]`"
+correcta = true
+al_acertar = "`cargo add rand` lo apunta en el mismo sitio, con la última versión."
+
+[[opcion_multiple.opciones]]
+texto = "Poner `use rand;` en `src/main.rs`, arriba del todo"
+malentendido = "con-use-basta-para-otro-crate"
+feedback = "Una tarjeta de visita no sirve si nadie sabe dónde está el edificio. Primero hay que apuntarlo."
+
+[[opcion_multiple.opciones]]
+texto = "Nada: `rand` viene con Rust, como `println!`"
+malentendido = "el-crate-viene-con-rust"
+feedback = "Rust trae mucho, pero no números al azar. `rand` es un *crate* de fuera, y hay que apuntarlo."
+
+[porque]
+razones = [
+    { texto = "Un *crate* de fuera se usa si está apuntado en `Cargo.toml`", correcta = true },
+    { texto = "Un *crate* de fuera se añade como un módulo más del programa", malentendido = "mod-da-de-alta-otro-crate" },
+    { texto = "Los *crates* conocidos ya vienen con Rust", malentendido = "el-crate-viene-con-rust" },
+]

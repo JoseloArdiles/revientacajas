@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-quien-va-delante a 320 de ancho, 286 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×76
+   b1             bandeja de main                            (8, 74) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   b1             bandeja de main                            (8, 74) 304×88
+   c5             casillero cajas Vivo                       (18, 100) 284×48 halo
+   t3             taquilla 08 «234112» (3 casillas)          (8, 214) 132×64 halo
+   l4             llave de la 08                             (266, 110) 28×28 halo
+   k-l4           Llave: (280, 138) → (116, 214)
+── Paso 3 · línea 3
+   aviso          tarjeta Aviso «¿12 delante de 23? sí»      (8, 8) 304×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   b1             bandeja de main                            (8, 74) 304×88
+   c5             casillero cajas Vivo                       (18, 100) 284×48 halo
+   t3             taquilla 08 «122341» (3 casillas)          (8, 214) 132×64 halo
+   l4             llave de la 08                             (266, 110) 28×28
+   k-l4           Llave: (280, 138) → (116, 214)
+── Paso 4 · línea 4
+   aviso          tarjeta Aviso «¿12 delante de 23? no»      (8, 8) 304×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   b1             bandeja de main                            (8, 74) 304×88
+   c5             casillero cajas Vivo                       (18, 100) 284×48 halo
+   t3             taquilla 08 «412312» (3 casillas)          (8, 214) 132×64 halo
+   l4             llave de la 08                             (266, 110) 28×28
+   k-l4           Llave: (280, 138) → (116, 214)
+── Paso 5 · línea 5
+   aviso          tarjeta Aviso «¿41 delante de 12? sí»      (8, 8) 304×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   b1             bandeja de main                            (8, 74) 304×88
+   c5             casillero cajas Vivo                       (18, 100) 284×48 halo
+   t3             taquilla 08 «411223» (3 casillas)          (8, 214) 132×64 halo
+   l4             llave de la 08                             (266, 110) 28×28
+   k-l4           Llave: (280, 138) → (116, 214)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   b1             bandeja de main                            (8, 74) 304×88
+   c5             casillero cajas Vivo                       (18, 100) 284×48 halo
+   t3             taquilla 08 «411223» (3 casillas)          (8, 214) 132×64
+   l4             llave de la 08                             (266, 110) 28×28
+   k-l4           Llave: (280, 138) → (116, 214)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 304×124
+   zona-consigna  zona «Consigna (montículo)»                (8, 186) 304×92
+   t3             taquilla 08 «» (3 casillas)                (8, 214) 132×64 halo

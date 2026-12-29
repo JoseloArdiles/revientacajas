@@ -1,0 +1,23 @@
+[package]
+name = "laminas-web"
+version.workspace = true
+description = "El motor de las láminas para la web, en su propio WASM: se descarga con la primera lámina (plan 6.12.1)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# `confiada`: el JSON de los distritos ya lo ha validado `cargo xtask contenido`.
+json = { path = "../json", features = ["confiada"] }
+# Sin el lector de TOML: aquí los guiones llegan en JSON, con su distrito.
+memoria = { path = "../memoria", default-features = false, features = ["ts"] }
+# Los mismos que en `nucleo-web`, con las mismas versiones (plan 6.3.1).
+wasm-bindgen = "=0.2.130"
+serde.workspace = true
+tsify = { version = "0.5.8", default-features = false, features = ["json"] }
+js-sys = "0.3.107"
+console_error_panic_hook = "0.1.7"

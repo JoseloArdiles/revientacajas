@@ -1,0 +1,49 @@
+# Guion G08-la-ficha-lacrada: la lámina de R08.2, con su mismo código. No compila, E0594: sin `mut` no se cambia ningún campo
+# (C08.2).
+id = "G08-la-ficha-lacrada"
+titulo = "La ficha lacrada"
+escena = "memoria"
+codigo = '''
+struct Caja {
+    intentos: u32,
+}
+
+fn main() {
+    let caja = Caja { intentos: 5 };
+    caja.intentos -= 1;
+    println!("{}", caja.intentos);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0594", linea = 7 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_formulario", nombre = "Caja", campos = ["intentos: u32"] }]
+narracion = "El formulario `Caja` tiene un solo renglón: los intentos que quedan."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [
+        ["intentos", { entero = 5 }],
+    ] } } },
+]
+narracion = "`caja` es una ficha rellena, con un 5 en `intentos`. Mira cómo nace: `let caja`, sin `mut`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "asignar", variable = "caja.intentos", valor = { entero = 4 } }]
+narracion = "Aquí se quiere corregir un renglón, y la ficha está sellada con lacre. Artículo E0594. El lacre es de la ficha entera: se rompe en la línea 6, con `let mut caja`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "caja.intentos" }]
+narracion = "La ficha sigue con su 5. Con ese `mut`, aquí se leería un 4."

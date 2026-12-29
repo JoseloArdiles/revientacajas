@@ -1,0 +1,24 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.22-cuatro-trozos-del-penon.toml
+---
+{
+  "reto": "R07.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Pe\nñ\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 5 is not a char boundary; it is inside 'ó' (bytes 4..6 of string)",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

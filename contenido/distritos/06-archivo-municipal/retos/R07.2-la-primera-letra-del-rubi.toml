@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.2"
+tipo = "compila"
+titulo = "La primera letra del rubí"
+nivel = "N2"
+conceptos = ["C07.5", "C07.4"]
+estado = "publicado"
+enunciado = "La clave es una piedra, y hace falta su primera letra. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let clave = String::from("rubí");
+    let primera = clave[0];
+    println!("{primera}");
+}
+'''
+libro = "8.2"
+explicacion = """
+En [[utf-8|UTF-8]], una letra puede ocupar de 1 a 4 bytes: la `r` ocupa uno y la `í`, dos. Con `clave[0]` no se sabe si se pide la
+primera letra o el primer byte, y Rust no elige por ti: artículo E0277. Hay que pedir un tramo, `&clave[0..1]`, que se mide en
+bytes. La ficha propone además `.chars()`, que recorre las letras una a una, ocupen lo que ocupen. Se ve más adelante.
+"""
+explicacion_facil = """
+En [[utf-8|UTF-8]], una letra ocupa de 1 a 4 bytes. La `r` ocupa 1, y la `í`, 2.
+`clave[0]` no dice si pides la primera letra o el primer byte.
+Rust no elige por ti. Es el artículo E0277.
+
+Hay que pedir un tramo, que se mide en bytes: `&clave[0..1]`.
+
+La ficha propone también `.chars()`, que recorre las letras una a una.
+Lo verás más adelante.
+"""
+guion = "G07-una-letra-sin-numero"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos bytes ocupa una letra sin tilde? ¿Y una con tilde?" },
+    { herramienta = "rayos_x", texto = "Entre los corchetes hay un solo número. ¿Dice si se quiere una letra o un byte?", lineas = [3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let ciudad = "Ávila";
+    // La `Á` ocupa dos.
+    println!("{}", &ciudad[0..2]);
+    println!("{}", &ciudad[2..]);
+}
+''', salida = '''
+Á
+vila
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La posición 0 no existe: se empieza en la 1"
+malentendido = "posiciones-desde-uno"
+feedback = "Se empieza en la 0, y ahí está la `r`. Con `clave[1]` saldría el mismo error: el problema es pedir un número suelto."
+
+[[compila.motivos]]
+texto = "Un texto no se abre con un solo número"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta decir que `primera` es un `char`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Con `let primera: char` daría el mismo error. Escribir el tipo no cambia lo que hay detrás del `=`."
+
+[[compila.salidas]]
+salida = '''
+r
+'''
+malentendido = "el-texto-se-abre-por-posicion"
+feedback = "En Python o en JavaScript saldría la `r`. Aquí las posiciones cuentan bytes, y una letra puede ocupar varios. Por eso no se abre así."
+
+[[compila.salidas]]
+salida = '''
+114
+'''
+malentendido = "la-posicion-da-el-byte"
+feedback = "114 es el byte de la `r`: tendría su lógica. Rust no lo da a escondidas: quien quiera los bytes tiene que pedirlos por su nombre."

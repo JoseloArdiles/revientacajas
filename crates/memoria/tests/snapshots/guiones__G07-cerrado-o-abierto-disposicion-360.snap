@@ -1,0 +1,114 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-cerrado-o-abierto a 360 de ancho, 417 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×88
+   c3             casillero uno SinValor                     (18, 62) 138×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×144
+   c3             casillero uno SinValor                     (18, 62) 138×48
+   c4             casillero otro SinValor                    (18, 118) 138×48 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×175
+   c3             casillero uno SinValor                     (18, 62) 138×48
+   c4             casillero otro SinValor                    (18, 118) 138×48
+   a5             bloque de la línea 4                       (18, 174) 138×27 halo
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×231
+   c3             casillero uno SinValor                     (18, 62) 138×48
+   c4             casillero otro SinValor                    (18, 118) 138×48
+   a5             bloque de la línea 4                       (18, 174) 138×83
+   c7             casillero rotulo Vivo                      (28, 196) 118×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26 halo
+   k-r6-c7        Rotulo: (138, 220) → (54, 375)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×287
+   c3             casillero uno SinValor                     (18, 62) 138×48
+   c4             casillero otro SinValor                    (18, 118) 138×48
+   a5             bloque de la línea 4                       (18, 174) 138×139
+   c7             casillero rotulo Vivo                      (28, 196) 118×48
+   c10            casillero hoja Vivo                        (28, 252) 118×48 halo
+   t8             taquilla 08 «abierto ya» (10 casillas)     (194, 36) 156×86 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26
+   l9             llave de la 08                             (110, 262) 28×28 halo
+   k-r6-c7        Rotulo: (138, 220) → (54, 375)
+   k-l9           Llave: (138, 276) → (194, 69)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×287
+   c3             casillero uno Vivo                         (18, 62) 138×48 halo
+   c4             casillero otro SinValor                    (18, 118) 138×48
+   a5             bloque de la línea 4                       (18, 174) 138×139
+   c7             casillero rotulo Vivo                      (28, 196) 118×48
+   c10            casillero hoja Vivo                        (28, 252) 118×48
+   t8             taquilla 08 «abierto ya» (10 casillas)     (194, 36) 156×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26
+   l9             llave de la 08                             (110, 262) 28×28
+   k-r6-c3        Rotulo: (148, 86) → (54, 375)
+   k-r6-c7        Rotulo: (138, 220) → (54, 375)
+   k-l9           Llave: (138, 276) → (194, 69)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×287
+   c3             casillero uno Vivo                         (18, 62) 138×48
+   c4             casillero otro Vivo                        (18, 118) 138×48 halo
+   a5             bloque de la línea 4                       (18, 174) 138×139
+   c7             casillero rotulo Vivo                      (28, 196) 118×48
+   c10            casillero hoja Vivo                        (28, 252) 118×48
+   t8             taquilla 08 «abierto ya» (10 casillas)     (194, 36) 156×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26
+   v0-p11         ventanilla Visita                          (198, 56) 116×26
+   p11            pase Visita                                (120, 128) 28×28 halo
+   l9             llave de la 08                             (110, 262) 28×28
+   k-r6-c3        Rotulo: (148, 86) → (54, 375)
+   k-p11          Visita: (148, 142) → (256, 82)
+   k-r6-c7        Rotulo: (138, 220) → (54, 375)
+   k-l9           Llave: (138, 276) → (194, 69)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×144
+   c3             casillero uno Vivo                         (18, 62) 138×48
+   c4             casillero otro Vivo                        (18, 118) 138×48 realce
+   t8             taquilla 08 «» (10 casillas)               (194, 36) 156×86 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26
+   v0-p11         ventanilla Visita                          (198, 56) 116×26
+   p11            pase Visita                                (120, 128) 28×28 realce
+   k-r6-c3        Rotulo: (148, 86) → (54, 375)
+   k-p11          Visita: (148, 142) → (256, 82)
+── Paso 10 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×323
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×323
+   b1             bandeja de main                            (8, 36) 158×144
+   c3             casillero uno Vivo                         (18, 62) 138×48 halo
+   c4             casillero otro Vivo                        (18, 118) 138×48 halo
+   t8             taquilla 08 «» (10 casillas)               (194, 36) 156×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 347) 344×62
+   r6             rótulo «Cerrado»                           (18, 375) 72×26
+   v0-p11         ventanilla Visita                          (198, 56) 116×26
+   p11            pase Visita                                (120, 128) 28×28
+   k-r6-c3        Rotulo: (148, 86) → (54, 375)
+   k-p11          Visita: (148, 142) → (256, 82)

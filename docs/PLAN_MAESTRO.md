@@ -1667,7 +1667,7 @@ la insignia secreta **«Leer el plano»** (pan de oro).
 | # | Pista | Dónde | Cómo se ve |
 |---|---|---|---|
 | 1 | El Jefe abre la consigna de la estación **sin mirar el número** | Prólogo, Estación del Norte | En la escena de llegada |
-| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En su retrato |
+| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En el texto de la página 8, en un detalle aparte |
 | 3 | Su reloj de bolsillo lleva grabado **«F. y Cía.»**, igual que todas las cerraduras | Cualquier escena en que lo saca | En el reloj, de cerca |
 | 4 | El Escribano se dirige a él **una sola vez** como «maestro». Nadie lo comenta | La Jefatura (parada 7) | En el diálogo |
 | 5 | El **retrato del maestro desaparecido** lleva el mismo bastón con empuñadura en forma de llave | Barrio de los Gremios (parada 12) | En la casa del gremio |
@@ -1717,6 +1717,16 @@ todas sus llaves sin óxido tiene todas sus ventanas encendidas.
 | Quien juega participa | En algunos bocadillos eliges el tono de tu respuesta: prudente, chulesco o curioso. No cambia la dificultad ni el contenido |
 | Accesible | Cada frase se anuncia al lector de pantalla con el nombre del personaje. El texto aparece entero por defecto; «letra a letra» es un ajuste |
 | Sin voces por ahora | El texto, con subtítulos de sonido, cubre la accesibilidad; cada personaje tiene una firma sonora hecha con efectos [U16] |
+
+**Cómo se escriben.** Cada escena es un archivo de texto, `contenido/distritos/<distrito>/escenas/<id>.md`:
+una cabecera con su `titulo` y `cuando` sale, y dentro diálogos, elecciones de tono, acotaciones, preguntas y
+detalles en los que fijarse. `cargo xtask contenido` avisa si falta algo: hay un solo giro y un solo epílogo, y
+cada pista del giro se siembra una vez, en una escena o en un plan del Jefe.
+
+**Cuándo salen.** El núcleo ofrece como mucho una por parada, en este orden: la de llegada, la que va tras una
+caja, el giro, la de antes de la caja del distrito, la de terminarlo y el epílogo. Verla y saltarla es lo mismo:
+ninguna cierra el paso a una caja, y el tono elegido no se guarda. Quien ya iba por delante cuando se añadió una
+escena de llegada la verá al volver a esa parada.
 
 Más detalle: [dirección creativa, §2.4 Arco narrativo](plan/secciones/direccion-creativa.md#24-arco-narrativo),
 [§2.5 Pistas sembradas](plan/secciones/direccion-creativa.md#25-pistas-sembradas-del-giro),
@@ -3262,8 +3272,8 @@ para la llave como cualquier T13.
 En escritorio con el taller preparado, las cajas del distrito desde `J03` son retos T13 de código
 real; `J00` a `J02` son siempre de montaje, también en escritorio, para que nadie tenga que instalar
 Rust en el prólogo, y sin el taller preparado cualquier caja se juega con el montaje **[canon K98]**.
-El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, completar el
-`match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
+El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, rellenar la
+tabla de traza, arreglar, completar el `match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
 demostración. La CI comprueba que cada paso, con su respuesta puesta, es exactamente ese programa.
 El montaje abre la caja y retira el pestillo igual que en escritorio; la insignia «Código real» queda
 para quien la escribe en escritorio. En las paradas 0 a 4 (`J00` a `J04`), el **último paso** pide
@@ -3281,6 +3291,10 @@ Cuando una respuesta escrita (un hueco, un arreglo, un brazo) no está en ningun
 |---|---|---|
 | Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» | **Intento neutro**: sin piloto y sin perder botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como acierto con chuleta, porque ya viste las respuestas **[canon K41]** |
 | Escritorio | El taller compila el programa con tu respuesta y lo ejecuta. Si funciona: «Tu respuesta no estaba en mis planos y funciona: la apunto». Si no, la ficha real | Lo que diga la compilación |
+
+El núcleo monta el programa con la respuesta puesta (`Motor.para_el_taller`), el taller lo ejecuta y la
+interfaz le devuelve al núcleo lo que dijo (`compilada`, en la acción `Responder`). Si a la respuesta le
+falta algo que el enunciado exige, como un nombre obligatorio, no se compila: seguiría sin valer.
 
 Las respuestas nuevas válidas se guardan en `propuestas.json`; «Exportar propuestas» crea un archivo
 que puedes enviar a quien mantiene el contenido. Tu respuesta nunca se envía sola: si compartes
@@ -3438,13 +3452,19 @@ siendo 148) [usuario FP13]:
 
 - **a)** R00.2 pide leer la línea `help:` (C00.9), que se explica en la escena 0.5; por eso va en la
   **segunda hucha**, después de esa escena.
-- **b)** C00.8 no tiene todavía reto propio en el prólogo. El agente de temario elige entre un reto
-  con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones» (tarea
-  pendiente; lo mismo vale para el paso 5 de la lámina L00).
+- **b)** C00.8 se practica con dos retos que llevan un `panic!` escrito a la vista (R00.15 y R00.16).
+  Es solo para leerlo: nadie tiene que escribirlo, y el enunciado dice qué hace. El paso 5 de la lámina
+  L00 usa lo mismo [CO02].
 - **c)** Las dos huchas tienen 8 ranuras para 9 llaves: C00.2 es **concepto secundario** de C00.3, y
   un acierto sube también las llaves secundarias del reto. Un fallo, o «No lo sé todavía», no las baja
   de caja: adelanta su repaso a mañana [usuario rev. 1.4, K130].
 - **Objetivo de C00.7:** «Señala dónde falta un `;` en una ficha real».
+
+Y así quedó repartido al construirlo [CO02]: R00.2 tiene C00.9 como llave principal; R00.4 y R00.11
+van en la primera hucha, que es la que practica `main` (C00.4); R00.6 es de nivel 2. `J00` tiene
+tres ruedas, una por paso, y las dos últimas necesitan retos que solo existen para ella: R00.18 (ordenar la
+ficha de ingreso) y R00.19 (teclear el cartel). Por eso la carpeta del prólogo tiene 19 retos, y no 17:
+los 17 de K97 siguen siendo los mismos, y esos dos no ocupan ninguna ranura de las huchas.
 
 **Escenas del prólogo.**
 
@@ -3457,6 +3477,11 @@ siendo 148) [usuario FP13]:
 | 0.5 | Cuando el Escribano dice no | Error al compilar frente a error al ejecutar; cómo es una ficha | R00.2 a R00.4; clasificar situaciones |
 | 0.6 | Una caja con nombre | Avance: `let botin = 10;` y `{botin}` dentro de `println!` | Predecir qué imprime `println!("Llevo {botin} monedas");` |
 | 0.7 | Leer antes de escribir | La estrategia de lectura en 5 pasos | «Modo dedo»: mueves un marcador línea a línea y dices qué pasa |
+
+En el primer prólogo jugable, dos de estas escenas se cuentan sin su juego propio: la 0.1 muestra las
+tarjetas y la trampa en el diálogo, y la 0.7 enseña los cinco pasos en una lista. Ordenar tarjetas en
+lenguaje natural y mover el marcador necesitan una pieza que ningún reto usa todavía; se deciden después
+de tu primera sesión de juego, si se echan en falta [CO02].
 
 **La estrategia de lectura** que se enseña aquí y se repite en todo el juego: 1) busca `fn main`,
 que es donde empieza todo; 2) lee **una línea cada vez**, de arriba abajo; 3) di (o piensa) qué hace
@@ -3685,9 +3710,26 @@ día.
   comenta la diferencia con el *shadowing*.
 - **Al abrirla:** pestillo 1, la insignia «Lacre y bisagra» y el trofeo del lacre de apartados.
 
+**Cómo quedó al construirla [CO03].** Una hucha de 4 ruedas, dos cajas fuertes de 5 y `J01`: 14 ranuras
+con dos variantes cada una (28 retos) y los tres pasos de `J01` (R01.29 a R01.31). Lo que cambia
+respecto a lo escrito arriba y en el temario detallado:
+
+- **`J01`.** El montaje exige que todos los pasos lleven, resueltos, exactamente el mismo programa, y las
+  oleadas parten de uno con tres errores. Por eso el E0308 no viene de cambiarle el tipo a una variable:
+  es una constante con el número entre comillas (`const PREMIO: u32 = "50";`), que se arregla quitándolas.
+  Los tres pasos son arreglar en oleadas, la tabla de traza y teclear el `let mut` y el `+=`. Imprime lo
+  previsto: `150 1 Noche tranquila`.
+- **R01.3** pierde un casillero para caber en las 8 líneas que el temario pone de tope en los capítulos 0
+  a 2 (tenía 9). **R01.25** compara `mut` y sombra sin bloque, por lo mismo.
+- **R01.5** se escribe en vez de elegirse de una paleta: el tipo vale con cualquier entero en el que quepa el
+  número, y así `u32` no parece la única respuesta. **R01.4** enseña el valor con un `println!`. **R01.21**
+  se rehízo para que solo haya un orden que compile y dé esa salida.
+- **La escena secreta** del nombre de la ciudad no está: Reme lo explica al llegar. La insignia «Herrumbre»
+  sigue apuntada, y `cargo xtask contenido` avisa de que nadie la da todavía.
+
 #### Rueda de ejemplo: R01.2 «El casillero lacrado» (¿Compila?, N2, C01.4)
 
-¿Compila este programa? Si no compila, ¿por qué?
+¿Compila este programa?
 
 ```rust
 fn main() {
@@ -4758,7 +4800,8 @@ llama «maestro» al Jefe, la primera pista del giro final.
 | `println!("{}", ...)` sirve para cualquier `struct` | R08.1 |
 | `caja.nueva(...)` crea otra caja | R08.6 |
 | `..otro` copia todo | R08.5 |
-| Un método modifica la instancia aunque reciba `&self` | R08.4 |
+| Un método modifica la instancia aunque reciba `&self` | R08.4, R08.30 |
+| Después de llamar a un método, la instancia siempre sigue ahí | R08.8 «Quién se llevó la caja» (el R08.7 del temario): señalar la llamada que se la queda, porque su firma pide `self` |
 | Un formulario que solo tiene números se fotocopia al asignarlo (porque «vive en el mostrador» o «es pequeño») | R08.7 «La ficha que no se fotocopia» [nuevo]: ¿Compila? `let otra = caja;` y después `caja.botin`, con `struct Caja { botin: u32, intentos: u32 }`. No compila (E0382): un `struct` propio se mueve aunque solo tenga números. Contraste en la parada 12 con `#[derive(Clone, Copy)]` |
 
 **Errores de `rustc` que enseña.**
@@ -4868,6 +4911,9 @@ fn main() {
 Imprime `Se ven 500 monedas` y `Me llevo 500`. **Criterio:** solo mirar, `&self`; cambiar,
 `&mut self`; consumir (después la caja ya no debe usarse), `self`.
 
+En el juego lleva una línea más, `let caja = caja; // ya no cambia`, después de gastar el intento. Sin ella,
+`&mut self` compila también en los otros dos huecos y habría que darlo por bueno.
+
 | Elección | Resultado | Por qué tienta y qué responde el juego |
 |---|---|---|
 | `vaciar(&self)` | Acierto con nota | Compila, pero «no expresa que la caja queda vacía: con `self`, el Escribano impide usarla después». |
@@ -4975,7 +5021,7 @@ cae cada ficha. Aquí se estrena el minijuego M3 «Las puertas del `match`».
 
 | Idea equivocada | Reto |
 |---|---|
-| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe |
+| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe, R09.13 y R09.14 |
 | `Option<u32>` se puede usar como un `u32` | R09.3 |
 | `_` siempre es buena idea | R09.6 (oculta variantes y avisos) |
 | Los brazos «caen» al siguiente, como el `switch` de otros lenguajes | R09.2 |
@@ -5328,7 +5374,7 @@ En el guardarropa espera el resguardo número 8.
 - **Escritorio:** escribir `total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32>`.
 - **Al abrirla:** pestillo 10, la insignia «Resguardo en mano» y el encargo de la etapa 14.
 
-#### Rueda de ejemplo: R11.5 «El `+` que se come el apodo» (¿Compila?, N3, C11.5)
+#### Rueda de ejemplo: R11.5 «El Gato pide habitación» (¿Compila?, N3, C11.5)
 
 ```rust
 fn main() {
@@ -6249,6 +6295,10 @@ varios archivos y dos invocaciones para la biblioteca. No usa `cargo clippy`, qu
 quien quiera puede pasarlo por su cuenta. Pan de oro en todos los criterios da la insignia «Trabajo
 de orfebre». La rúbrica la calcula el núcleo; nunca bloquea nada ni compara con otras personas.
 
+Un mensaje es claro si lleva al menos tres palabras, o dos cuando enseña entre comillas lo que ha
+fallado («sobra 'a'»), y si no es un texto en inglés ni un valor pintado con `{:?}`. La cerradura que
+trae el juego como solución saca pan de oro en los cinco criterios: lo comprueba `contenido --verificar`.
+
 [Detalle: temario, «proyecto final: el golpe del siglo»](plan/secciones/pedagogia-temario.md#75-proyecto-final-el-golpe-del-siglo-banco-central)
 
 ---
@@ -6518,9 +6568,11 @@ necesitar nada más (las etapas con `rand` usan el módulo `azar` de la plantill
 
 ### 2.11.2 El taller (solo escritorio)
 
-- **Nunca toca el repositorio.** «Preparar el taller» copia el proyecto (`Cargo.toml`, `Cargo.lock`,
-  `examples/` y `src/`) a una carpeta de trabajo (en Windows, `%LOCALAPPDATA%\Revientacajas\taller\`)
-  y trabaja ahí. «Restaurar el original» vuelve a empezar.
+- **Nunca toca el repositorio.** Las 14 etapas van dentro del programa, ya con el módulo `azar` en lugar de
+  `rand`. El código a medias se guarda como un pequeño proyecto Cargo por reto o por etapa, en
+  `%LOCALAPPDATA%\online.joseardiles.revientacajas\taller\<reto>\`, para poder abrirlo en un editor.
+  No es `%LOCALAPPDATA%\Revientacajas\`: ahí se instala el juego, y una actualización podría borrarlo.
+  «Restaurar el original» quita ese proyecto.
 - **Botones:** «Compilar y probar» (`Ctrl` + `Intro`), «Abrir en mi editor» (se recomienda la
   extensión rust-analyzer) y «Restaurar el original».
 - **Encargos:** cada RETO de las etapas se convierte en un encargo T14 con validación automática
@@ -8341,7 +8393,7 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 | `cada_error_una_leccion` | Cada error, una lección | Alinea 25 ruedas que habías fallado, después de leer su ficha. | `ruedas_tras_fallo_con_ficha >= 25` | Latón | Poco común | No | Po «Lápiz de Ferrán» | Alfa |
 | `estabas_seguro` | Lo dabas por hecho | Falla marcando «Lo sé», lee la explicación y acierta la variante. | `hipercorrecciones >= 1` | Hierro | Común | No | T «Apuntado» | Alfa |
 | `todavia` | Todavía | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas. | `no_lo_se_y_luego_bien >= 1` | Hierro | Común | No | T «Todavía» | MVP |
-| `honradez_de_oficio` | Honradez de oficio | Haz lo mismo 10 veces. | `no_lo_se_y_luego_bien >= 10` | Latón | Poco común | No | T «Honradez de oficio» | Alfa |
+| `honradez_de_oficio` | Honradez de oficio | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas 10 veces. | `no_lo_se_y_luego_bien >= 10` | Latón | Poco común | No | T «Honradez de oficio» | Alfa |
 | `explicamelo_como_a_ferro` | Explícamelo como a Ferro | Acierta 10 preguntas del porqué. | `porques_acertados >= 10` | Hierro | Común | No | T «Buena explicación» | Alfa |
 | `raton_de_biblioteca` | Ratón de biblioteca | Abre el Libro desde 10 secciones distintas. | `len(libro_secciones) >= 10` | Hierro | Poco común | No | Po «Piel de archivo» | Alfa |
 | `el_libro_entero` | El Libro entero | Abre todas las secciones del Libro que enlaza el juego. | `libro_secciones` contiene la lista `secciones_enlazadas` | Plata | Rara | No | T «Del Libro» | v0.6 |
@@ -8442,7 +8494,7 @@ plano» y «Vuelta al cero». La descripción solo se ve al conseguirlas.
 |---|---|---|---|---|---|---|---|---|
 | `leer_el_plano` | Leer el plano | Encuentra las 6 pistas del giro antes del final. | Las 6 pistas del giro vistas («Mirar de cerca») antes de `FinalSuperado` | Pan de oro | Muy rara | Sí | T «Lo sabía» | v0.6 |
 | `me_debes_un_cafe` | Me debes un café | Después del final, visita la Jefatura de noche. | `EscenaSecreta("cafe_montero")` | Pan de oro | Rara | Sí | T «Del café de Montero» | v0.6 |
-| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas: tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla `0` tres veces. | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
+| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas. (Son tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla `0` tres veces.) | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
 | `un_cangrejo_conocido` | Un cangrejo conocido | Encuentra al primo de Ferro en La Conservera. | `EscenaSecreta("primo_de_ferro")` (guiño a Ferris, la mascota de Rust) | Pan de oro | Rara | Sí | T «Familia de Ferro» | v0.5 |
 | `herrumbre` | Herrumbre | Pregunta a Reme por el nombre de la ciudad. | `EscenaSecreta("nombre_ciudad")` | Pan de oro | Poco común | Sí | T «Rust, en castellano» | v0.3 |
 | `el_palanca_ensaya` | El Palanca ensaya | En La Maqueta, ayuda al Palanca a escribir su primera prueba. | `EscenaSecreta("palanca_prueba")` (escena opcional con un reto de completar una prueba) | Pan de oro | Rara | Sí | T «Profe del Palanca» | v0.5 |
@@ -8495,7 +8547,7 @@ Cada insignia conseguida enseña una frase de Herrumbre en su ficha. Ejemplos:
 | Desastre arreglado | Latón | El Palanca no te lo agradece. Todavía. |
 | Noche sin alarmas | Plata | Ni un ruido. |
 | Leer el plano | Pan de oro | Lo sabías. |
-| La siguiente caja | Pan de oro | Herrumbre tiene maestro cerrajero nuevo. |
+| La siguiente caja | Pan de oro | Herrumbre vuelve a tener quien haga cerraduras. |
 
 ### 3.10.6 Cómo se escriben en el contenido
 
@@ -8947,8 +8999,8 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 
 | | Web | Escritorio (Tauri, la aplicación de Windows) |
 |---|---|---|
-| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\perfiles\<id>\partida.json` |
-| Cuándo | Tras cada rueda, agrupando escrituras cada 500 ms | Igual |
+| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\partida.json` |
+| Cuándo | Tras cada rueda, en el momento; si hay varias jugadas seguidas, una escritura cada 500 ms como mucho | Igual |
 | Integridad | El núcleo la valida al cargar; si falla, se ofrece recuperar la última copia buena o importar una | Escritura segura (archivo temporal y cambio de nombre) y 3 copias rotativas |
 | Protección | Se pide almacenamiento persistente; aviso en modo privado | Permanente; no se borra al desinstalar salvo que lo pidas |
 | Antes de migrar | Copia de la partida original | Copia `partida.v1.respaldo.json` |
@@ -9363,7 +9415,7 @@ cambia y se anuncia al lector de pantalla.
 | P27 | Diálogos de confirmación | Diálogo | 4.11.5 |
 | P28 | Errores del sistema | Según el error | 4.11.6 |
 | P29 | Estados vacíos | Dentro de cada pantalla | 4.11.7 |
-| P30 | El golpe del siglo (cámara, giro y epílogo) | `/banco` | 4.8.4 |
+| P30 | El golpe del siglo (cámara, giro y epílogo) | `/distrito/banco` | 4.8.4 |
 | P31 | Atajos de teclado | Diálogo | 4.11.4 |
 | P32 | Avisos recientes | Panel | 4.11.4 |
 | P33 | Versión de escritorio (solo web) [ficha nueva] | `/escritorio` | 4.10.4 |
@@ -9409,7 +9461,7 @@ Escape cierra **solo la capa de arriba**. Nunca saca de una pantalla de golpe.
 - **Botón atrás** del navegador, del ratón o de Android: equivale a cerrar la capa de arriba o a
   «Volver». En la cerradura, con una combinación elegida y sin probar, pregunta antes (P27-2).
 - **Enlaces profundos:** toda pantalla tiene ruta propia y se puede abrir directamente.
-- **Guardado automático** tras cada resultado (agrupado en 500 ms). No hay botón de guardar; la pausa
+- **Guardado automático** tras cada resultado, en el momento (como mucho una escritura cada 500 ms). No hay botón de guardar; la pausa
   dice «Guardado hace 3 segundos».
 - **Salir de una caja no cuesta nada** [canon K46]: «Esta caja te esperará como la dejaste». Sin
   confirmación por defecto (se puede activar en Ajustes, Juego).
@@ -12099,7 +12151,8 @@ solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, 
 ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
 la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
 pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
-hasta que lo apruebes.
+hasta que lo apruebes. Está programado entero, por dentro (`DatosDeUso`, 6.11.6) y por fuera, y sigue
+apagado: falta la revisión de la política (DO07).
 
 Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
 compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y
@@ -15035,9 +15088,9 @@ La receta de la apertura añade una línea
 |---|---|
 | `cargo xtask arte render` | Lanza Blender por receta y **salta lo que no ha cambiado** (guarda una huella del `.blend`, la receta, los guiones y la versión de Blender) |
 | `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json`. **No vuelve a escribir** lo que viene de un maestro sin cambios (5.10.1) [S6] |
-| `cargo xtask arte svg` | Optimiza y comprueba los SVG (5.11) |
-| `cargo xtask arte audio` | Normaliza, codifica y arma los paquetes de efectos (5.13) |
-| `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP, dimensiones, créditos y presupuesto |
+| `cargo xtask arte svg` (sin hacer) | Optimiza y comprueba los SVG (5.11) |
+| `cargo xtask arte audio` (sin hacer) | Normaliza, codifica y arma los paquetes de efectos (5.13) |
+| `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP y dimensiones, sin Blender ni Python: lo pasa la CI. Los créditos los mira `cargo xtask creditos`, y el peso, `cargo xtask presupuesto` |
 
 Un Blender por tarjeta gráfica: dos procesos en paralelo no aceleran EEVEE y pueden quedarse sin
 memoria.
@@ -15319,7 +15372,7 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
 | ART-S05 | Ferro: andar, señalar, celebrar | 18 | MVP | ≤ 40 KB |
 | ART-S02 | Apertura de la hucha | 16 | 1.0 (en el MVP la hucha usa su render ART-T03 con la apertura corta de la caja fuerte) | ≤ 220 KB |
 | ART-S03 | Apertura de la cámara de banco | 24 | 1.0 | ≤ 650 KB |
-| ART-S04 | Cámara final: 15 pestillos y puerta redonda | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
+| ART-S04 | Cámara final: 15 pestillos y puerta redonda. **Hecha** en SVG, sin fotogramas (6.15, punto 137) | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
 | ART-S06 | Destello de la insignia | 8 | 1.0 | ≤ 12 KB |
 
 ### 5.12.2 Recuento y peso total
@@ -15413,9 +15466,9 @@ bucle de más de un minuto.
 | 11 Correos y Telégrafos | Clasificadoras | Morse, tubos neumáticos | Morse sintetizado (exacto y libre); Sonniss |
 | 12 Barrio de los Gremios | Fragua, fuelles | Yunque | Sonniss |
 | 13 La Torre del Reloj | Engranajes enormes, tictac grave | Palomas, campanada | Grabación propia; Sonniss |
-| 14 La Maqueta | Almacén vacío | Goteras, tiza | Grabación propia |
-| 15 La Conservera del Muelle | Cintas transportadoras | Vapor, latas | Sonniss |
-| ★ Banco Central | Silencio con presión, ventilación | Latido del gran mecanismo | Síntesis |
+| 14 La Maqueta | Almacén vacío | Goteras, tiza | Sintetizado (6.15, punto 127) |
+| 15 La Conservera del Muelle | Cintas transportadoras | Vapor, latas | Sintetizado (6.15, punto 132) |
+| ★ Banco Central | Silencio con presión, ventilación | Latido del gran mecanismo | Sintetizado (6.15, punto 138) |
 
 ### 5.13.3 Efectos de sonido
 
@@ -15542,10 +15595,14 @@ Detalles que importan:
 
 | Bus | Objetivo | Pico real máximo | Nota |
 |---|---|---|---|
-| Música | −18 LUFS integrados | −1,5 dBTP | Baja 8 dB al leer |
+| Música | −20 LUFS integrados (al hacerla, a −18 tapaba los efectos) | −1,5 dBTP | Baja 8 dB al leer |
 | Ambiente | −24 LUFS | −3 dBTP | Bucles normalizados sin fundidos |
 | Efectos | Picos de −6 dBFS como mucho | −6 dBTP | |
 | Interfaz | Picos de −12 dBFS como mucho | −12 dBTP | Discretos |
+
+**Los volúmenes de Ajustes** siguen una curva, porque el oído no es lineal: 80 baja unos 4 dB, y 50, 12. El
+limitador de los navegadores sube el conjunto 1,7 dB, y el motor los resta. Cada bus lleva además una fuente
+muda: Chromium deja de calcular los que no suenan, y sus rampas de volumen se quedaban a medias [medido].
 
 Se miden con ffmpeg (`loudnorm` en dos pasadas y `volumedetect`). En la prueba, la lluvia sintética
 salió a −17,9 LUFS (hay que bajarla 6 dB para el bus de ambiente) y el tic del dial a −15 dBFS de
@@ -15567,12 +15624,15 @@ de oído: no hay un estándar único para juegos web.
 - **Volúmenes separados** (por defecto): General 80, Música 60, Ambiente 50, Efectos 80 e Interfaz
   60 (K63).
 - **Audio en mono** para quien oye por un solo oído (No por defecto).
-- **Modo calma:** sin alarmas sonoras (se cambian por la campanilla suave) y sin música de tensión.
+- **Modo calma:** sin alarmas sonoras (se cambian por la campanilla suave) y sin música de tensión. Los dos
+  primeros pilotos no son una alarma: suena `escribano_rechaza`.
 - **Alarma de la caja del distrito:** Timbre (por defecto), Campanilla suave o Solo visual. En las
   cajas normales, siempre la campanilla suave.
 - **Sin agudos penetrantes:** nada de pitidos continuos por encima de 4 kHz en las alarmas.
 - **Bajar la música al leer** (Sí, −8 dB) y **Música que crece con las ruedas** (Sí) se pueden apagar.
-- Tecla `M`: silenciar o devolver el sonido en cualquier pantalla.
+- Tecla `M`: silenciar o devolver el sonido en cualquier pantalla. No se recuerda al volver a abrir el juego.
+- **Por decidir:** `escribano_rechaza` suena también cuando el código compila y la respuesta falla, y ahí su
+  subtítulo, «[ding: no compila]», confunde.
 - **Sin salida de sonido** (un equipo sin altavoces ni auriculares) es un caso normal: el juego sigue
   en silencio y no enseña ningún error [S7].
 
@@ -15621,16 +15681,19 @@ de oído: no hay un estándar único para juegos web.
 | «Lo encontré en internet» | **No** | Sin licencia escrita no entra |
 
 **Terceros ya identificados:** el HDRI `studio.exr` de Blender (Greg Zaal, Poly Haven, CC0
-[verificado]); los paquetes de Kenney (CC0); Freesound 678254 «Bank Vault Combination Lock Sound -
+por confirmar en su ficha); los paquetes de Kenney (CC0); Freesound 678254 «Bank Vault Combination Lock Sound -
 V6» de Pixeliota (CC0 [verificado]) y los candidatos CC0 de efectos y ambientes, que se confirman
-ficha a ficha; Sonniss; VCSL; Salamander Grand Piano; y las cuatro tipografías OFL.
+ficha a ficha; Sonniss; VCSL; Salamander Grand Piano; y las tipografías OFL (hoy, tres).
 
 **El registro `arte/CREDITOS.toml`** ([ejemplo real](plan/arte/CREDITOS.toml)) apunta cada recurso
 de terceros con título, autor, licencia, ficha de origen, fecha de consulta, cambios y dónde se usa;
 lo propio se declara aparte. La orden `cargo xtask creditos` **falla si un archivo publicado no está
 en el registro**, y genera la pantalla «Créditos» (Música, Sonido, Imagen, Tipografía y
 Herramientas, con un homenaje en ASCII al juego de terminal original al final) y el `CREDITS.md` del
-repositorio.
+repositorio. Con `--publicacion` falla también si algo tiene una tarea pendiente. Hoy quedan dos: volver a
+renderizar la caja fuerte con Besley, porque su dial lleva Georgia, que no se puede repartir, y confirmar en su
+ficha la licencia del HDRI. Hasta entonces no se puede publicar la web. No mira las imágenes que una página
+importa desde `app/src/`: hoy son dos, propias, de la prueba `/dev/despliegue`, y se irán con ella.
 
 **Licencia del arte propio** **[usuario U01]**: elegiste la opción (a) el 16-12-2026, código «MIT o
 Apache-2.0» y contenido didáctico CC BY-SA 4.0. El arte, la música y los sonidos propios van con
@@ -15651,8 +15714,8 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 
 | Recurso | Presupuesto |
 |---|---|
-| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
-| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB, fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
+| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7 y 3,7 el 23-12-2026, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
+| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB (el motor de las láminas va en otro archivo, que se descarga con la primera: 6.12.1), fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
 | Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
 | Cámara final | ≤ 1,4 MB |
@@ -15663,6 +15726,24 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Memoria total de la pestaña | ≤ 250 MB tras 1 h de juego, contando el pico de la apertura y el audio (canon d.17) |
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB con brotli; solo se carga si la compilación lo trae y la partida comparte, nunca en la primera pantalla (no cuenta en los 490 KB) [propuesta] |
 | Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes), para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
+
+**Cómo se lee JSON sin engordar el WASM** [medido, 22-12-2026]. `serde` genera el código de un lector entero
+por cada tipo, y hay más de cien: era lo que más pesaba. El paquete `crates/json` lee en dos pasos: el texto
+pasa a un `Valor`, que se compila una vez, y cada tipo coge de ahí sus campos. Lo escriben unas macros
+(`campos!`, `variantes!`, `nombres!` y `envoltura!`) a partir de la lista de campos; si falta uno, no
+compila. Sus pruebas leen con él y con `serde` miles de JSON al azar, buenos y rotos, y comparan.
+
+| Paso | Con la superficie completa |
+|---|---|
+| Al terminar NR04 | 188,4 KB |
+| La frontera va como texto JSON, sin `serde-wasm-bindgen` | 178,8 |
+| Un lector propio sobre `serde`, para el contenido, la partida y las acciones | 165,5 |
+| Los `enum` con etiqueta se leen sin copiar antes el objeto entero | 145,8 |
+| Con las reglas del juego y todos los tipos de reto | 189,3 |
+| `crates/json`, sin `serde` para leer | 160,0 |
+
+Tres consecuencias: `serde` solo **escribe** (y lee los TOML en `xtask`); un tipo nuevo que se lea en la web
+lleva debajo su macro; y un `Option` vacío llega a TypeScript como `null`, no como `undefined`.
 
 El canon sube el instalador de los 35 MB que fijaba la arquitectura a 60 MB porque la sección de
 arte midió unos 27 MB solo de recursos: así el juego funciona **sin conexión desde la instalación**,
@@ -15727,8 +15808,10 @@ sequenceDiagram
 | Audio de una parada | 340 KB | 1,2 MB por parada |
 | Todo lo publicado | 25 MiB por archivo (límite de Cloudflare Workers) | 20 000 archivos |
 
-Además, cada AVIF tiene su WebP, cada imagen declara sus dimensiones en el manifiesto, los nombres
-siguen la convención y cada archivo está en `CREDITOS.toml`.
+Además, cada AVIF tiene su WebP y los nombres siguen la convención de 5.10.10. Que cada imagen declare
+sus dimensiones en el manifiesto y que cada archivo esté en `CREDITOS.toml` lo mirará
+`cargo xtask arte comprobar` (XT04), con el arte de verdad. Los grupos se miden en AVIF, por modo y por
+escala: cada navegador descarga solo uno.
 
 [Detalle: presupuesto de tamaño y rendimiento](plan/secciones/arte-y-audio-produccion.md#6-presupuesto-de-tamaño-y-rendimiento)
 y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)
@@ -16032,18 +16115,18 @@ una propuesta y pendiente de confirmar al instalar.
 | Pieza | Versión | Dónde | Para qué | |
 |---|---|---|---|---|
 | Rust | **1.100.0** con `wasm32-unknown-unknown` y `wasm32-wasip1` | Todo | Fijado en `rust-toolchain.toml` para que los errores esperados de los retos no cambien sin querer | V |
-| `serde`, `serde_json` | 1.0.230, 1.0.157 | Todos | Partidas y contenido compilado | P |
+| `serde`, `serde_json` | 1.0.230, 1.0.157 | Todos | **Escribir** partidas y contenido compilado, y leer los TOML en `xtask`. En la web, leer es cosa de `crates/json` (5.14.1) | P |
 | `thiserror` | 2.0.21 | `nucleo` | Errores con mensajes en español | P |
 | `ra-ap-rustc_lexer` | **=0.190.0** (exacta: no promete estabilidad) | `nucleo` | El *lexer* real de `rustc` para comparar respuestas por fichas. Se importa con otro nombre: `rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }`. Ya existe la 0.191.0; se sigue en la fijada [verificado en S1] | V |
-| `similar` | 3.3.0 | `nucleo` | Diferencias entre la salida esperada y la escrita | P |
 | `wasm-bindgen` y `wasm-bindgen-cli` | **=0.2.130** (tienen que coincidir) | `nucleo-web` | Exportar el núcleo a JavaScript | V |
 | `tsify` | 0.5.8 (reserva: `ts-rs` 12.0.1) | `nucleo-web` | Tipos TypeScript generados desde Rust. En la frontera se usa `Ts<T>` y no `into_wasm_abi` ni `from_wasm_abi`, desaconsejados en la 0.5.8: si la conversión falla, pierden memoria del WASM; con `Ts<T>` el error llega como un `Result` normal [verificado en S1] | V |
-| `serde-wasm-bindgen` | 0.6.5 | `nucleo-web` | Pasar datos sin JSON intermedio | V |
+| `js-sys` | 0.3.107 | `nucleo-web` | `JSON.stringify` de lo que llega. Lo que cruza la frontera va como texto JSON, y lo lee el mismo lector que el contenido (6.12.1). Sustituye a `serde-wasm-bindgen`, que era un segundo lector entero: 10 KB menos | V |
 | `console_error_panic_hook` | 0.1.7 | `nucleo-web` | Pánicos legibles en la consola | P |
 | `toml`, `pulldown-cmark`, `schemars` | 1.2.3, 0.13.6, 1.2.3 | `xtask` | Leer el contenido, el Markdown del plan del Jefe y generar el esquema JSON (del borrador 7, el que mejor entiende Taplo; `schemars` genera el 2020-12 si no se le dice nada) [verificado en S5] | V, P, V |
 | `syn` | 3.0.10 | `taller` (nativo) | Comprobaciones de estructura del código del jugador y arnés de sus `#[test]` (6.10.4). Sin las *features* por defecto y con `features = ["full", "parsing"]`, más `proc-macro2` 1.0.107 con `span-locations` para tener bytes, líneas y columnas. Después de leer cada código hay que llamar a `proc_macro2::extra::invalidate_current_thread_spans()`: si no, guarda una copia de cada uno mientras la app esté abierta [verificado en S10] | V |
 | `tauri` | **2.13.1** (la 3.0 está en alfa desde septiembre de 2026; `3.0.0-alpha.7`, 13-12-2026). Punto de decisión al empezar H2, antes de ES02 a ES04: «Tauri 2.x o 3.0 estable», para no migrar dos veces | `escritorio` | Aplicación de escritorio. Su compañera de compilación, `tauri-build`, va por la **2.8.1** [verificado en S1] | V |
 | `tauri-plugin-updater`, `-dialog`, `-window-state`, `-single-instance` | 2.14.1, 2.9.0, 2.5.1, 2.5.5 | `escritorio` | Actualizaciones firmadas, exportar e importar, recordar la ventana, evitar dos copias pisándose la partida | P |
+| `reqwest` | 0.13.5 | `escritorio` (solo con la *feature* `datos-uso`) | Enviar los datos de uso desde el programa, con el TLS de Windows (`native-tls`): así no entra otra biblioteca de criptografía (6.11.6) | V |
 | `tauri-plugin-opener` | 2.7.3 (pide `tauri ^2.12`) [verificado en S9] | `escritorio` | Abrir enlaces externos en el navegador del sistema (el Libro, el Playground, GitHub, rustup.rs), con un permiso limitado a esas direcciones (6.10.3) | V |
 | `tauri-plugin-notification` | 2.8.1 [verificado en S9] | `escritorio` (solo si U17 lo pide) | El recordatorio de repaso. En escritorio no programa avisos: ignora `schedule` (U17, 7.12.3). Este *plugin* y el anterior tienen ya una 3.0 en alfa, como Tauri | V |
 | `wasmtime`, `wasmtime-wasi` | **`~48.0`** (hoy 48.0.11), la versión con soporte largo (LTS) | `taller` | Ejecutar aislado el programa del jugador. wasmtime saca una versión mayor cada mes y solo da parches a las dos últimas, salvo las LTS (una de cada 12, con 24 meses de soporte): con la 51, el *sandbox* se quedaría sin parches hacia febrero de 2027. Tarea con fecha: saltar a la siguiente LTS, la 60, prevista hacia agosto de 2027. Dependabot solo propone parches dentro de la LTS. Los nombres de la API de la 48 están en 6.10.5 [verificado en S2]. `wasmtime-wasi` va con la *feature* `p1`, que arrastra `component-model` y `async` de wasmtime; aun así el programa cabe | V |
@@ -16100,14 +16183,18 @@ conexión).
 
 | Orden | Qué hace |
 |---|---|
-| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`: sin él, la interfaz no se puede compilar ni probar |
+| `cargo xtask wasm` | `cargo build -p nucleo-web -p laminas-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`, y el código de «Ver cómo está hecho» (6.5.11): sin ellos, la interfaz no se puede compilar ni probar |
 | `cargo xtask contenido [--verificar] [--publicacion]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8). Por defecto salen también los borradores, que hacen falta en `/dev` y en las pruebas; con `--publicacion`, solo lo publicado (7.8.1) |
 | `cargo xtask esquema` | Genera los esquemas JSON del contenido (retos, distritos y catálogos) para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
-| `cargo xtask arte` | Lanza Blender sin ventana y empaqueta las imágenes |
-| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` (que genera el contenido con `--publicacion`) o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
-| `cargo xtask presupuesto` | Falla si algún archivo supera su presupuesto de tamaño (6.12) |
-| `cargo xtask datos informe`, `exportar` y `retencion` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio y comprobación de la retención; las lanzas tú con tu sesión de `wrangler` (6.11.6) |
+| `cargo xtask arte render`, `convertir` y `comprobar` | Lanza Blender sin ventana y prepara las imágenes, solo si algo ha cambiado (con `--simular` dice qué haría y por qué); la última mira lo ya publicado, sin Blender (5.10.9) |
+| `cargo xtask sonidos [--comprobar]` | Genera lo que lee el motor de sonido desde `contenido/sonidos.toml` (5.13.3) |
+| `cargo xtask creditos [--comprobar] [--publicacion]` | Comprueba que cada archivo que se publica tiene dueño y una licencia aceptada, y genera `CREDITS.md` y los datos de la pantalla Créditos (5.13.9) |
+| `cargo xtask web [--perfil publicacion\|desarrollo] [--con-datos-de-uso] [--escritorio]` | La web entera, y se para en lo primero que falla: licencias, WASM, contenido, interfaz y presupuesto; es el `beforeBuildCommand` de Tauri, y entonces, o con `--escritorio`, quita el audio en AAC, que solo hace falta en Safari. De serie compila lo que se publica, solo con los distritos terminados; con `--perfil desarrollo`, también los borradores y las páginas `/dev`, para las URL de versión (6.11.5) [usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
+| `cargo xtask presupuesto [--con-datos-de-uso]` | Mide la web ya compilada (`app/build`) y falla si algo supera su presupuesto (6.12.1 y 5.14.4), si alguna página carga CodeMirror nada más abrirse o si los datos de uso están donde no deben (6.11.6). Avisa desde el 80 % |
+| `cargo xtask version [X.Y.Z]` | Dice la versión del juego o la cambia (7.8.4) |
+| `cargo xtask datos informe`, `exportar`, `retencion` y `purgar` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio, comprobación de la retención y borrado de un día de basura; las lanzas tú, y la sesión de `wrangler` dura lo que la orden (6.11.6) |
+| `cargo xtask diario analizar ARCHIVO` | Las mismas métricas sobre un diario de sesión exportado (7.6.8) |
 | `bacon` o `watchexec` | Recompila el WASM al guardar un `.rs` durante el desarrollo |
 
 Preparación del equipo de desarrollo, una sola vez. Desde rustup 1.28, `rustup show` ya no instala
@@ -16158,7 +16245,9 @@ revientacajas/
 │  ├─ nucleo/                 # Rust puro: Partida, evaluar, dominio, economía, insignias,
 │  │                          # pistas, repaso, tipos de contenido, clasico (pistas #, ~, .)
 │  ├─ memoria/                # motor didáctico: Escena, Operacion, comprobador de juguete, disponer
-│  ├─ nucleo-web/             # fachada wasm-bindgen + tsify: lo ÚNICO que sabe que existe JavaScript
+│  ├─ json/                   # leer JSON ocupando poco en el WASM (5.14.1)
+│  ├─ nucleo-web/             # fachada wasm-bindgen + tsify de las reglas del juego
+│  ├─ laminas-web/            # fachada de `memoria`, en su propio WASM diferido (6.12.1)
 │  ├─ taller/                 # escritorio y CI: rustc → wasm32-wasip1 → wasmtime + arnés
 │  └─ datos-uso/              # Rust puro: lotes y hechos sin texto libre, validar, métricas [usuario U04]
 ├─ xtask/                     # wasm, contenido, esquema, tokens, arte, web, presupuesto, datos
@@ -16226,6 +16315,13 @@ inherits = "release"
 lto = true                     # lto no se puede fijar para un solo paquete: por eso, un perfil propio
 codegen-units = 1
 opt-level = "z"                # optimizado por tamaño (presupuesto de 6.12.1)
+
+[profile.escritorio]           # la app que se publica: tauri build -- --profile escritorio
+inherits = "release"
+opt-level = "s"                # el programa, 21 MB en vez de 32; el taller va igual [medido, 23-12-2026]
+lto = "thin"
+codegen-units = 1
+strip = true
 ```
 
 Más `[workspace.package]` con edición 2024 y `rust-version = "1.100"`, la misma versión que la
@@ -16291,6 +16387,9 @@ flowchart TB
   subgraph WEBC["nucleo-web (wasm-bindgen + tsify)"]
     MOT["Motor: despachar(Accion, ahora) → Resultado"]
   end
+  subgraph WEBL["laminas-web (wasm-bindgen + tsify), diferido"]
+    MOL["MotorLaminas: guion(id, ancho), jugar(id, jugada)"]
+  end
   subgraph APP["app/ (Svelte 5, TypeScript)"]
     RUT[rutas y pantallas]
     EST["estado: juego, ajustes"]
@@ -16309,7 +16408,8 @@ flowchart TB
   end
   CONT --> VAL --> GEN -->|"JSON estático"| APP
   NU --> MOT
-  ME --> MOT
+  ME --> MOL
+  MOL <-->|"tipos generados"| VIS
   NU --> TAL
   MOT <-->|"tipos generados"| EST
   RUT --> EST --> DIR --> VIS
@@ -16327,8 +16427,8 @@ flowchart TB
 
 - `nucleo` y `memoria` no dependen de `wasm-bindgen`, `web-sys`, `tauri` ni de entrada y salida. Se
   prueban con `cargo test` en segundos y no leen el reloj.
-- `nucleo-web` es la única que depende de `wasm-bindgen`. Es fina: unas 200 a 300 líneas
-  [estimación].
+- `nucleo-web` y `laminas-web` son las únicas que dependen de `wasm-bindgen`. Son finas y no se conocen
+  entre sí: una lleva la partida y la otra, las láminas, que no saben nada de la partida.
 - `taller` depende de `nucleo` (tipos de reto e informe) y de wasmtime; no de Tauri. Compila
   también en Linux, con el Job Object de Windows detrás de `cfg(windows)`, porque la CI ejecuta en
   WASM con su mismo código (6.8.3).
@@ -16365,7 +16465,7 @@ fija) desde TypeScript. Así el día de juego, el óxido y el repaso son reprodu
 ```rust
 // crates/nucleo-web/src/lib.rs (esquema)
 #[wasm_bindgen]
-pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo, guiones: Vec<memoria::Guion> }
+pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo }
 
 #[wasm_bindgen]
 impl Motor {
@@ -16379,75 +16479,118 @@ impl Motor {
         semilla: u64,
     ) -> Result<Motor, JsError>;
 
-    /// Retos, malentendidos y guiones de un distrito (se descarga al entrar en él).
+    /// Retos y malentendidos de un distrito (se descarga al entrar en él).
     pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError>;
     /// El archivo que falta por cargar para jugar esa caja, si falta alguno.
     pub fn por_cargar(&self, caja: String) -> Option<String>;
+    /// Lo mismo para cualquier acción: el repaso y el golpe del día mezclan distritos.
+    pub fn falta_para(&self, accion: Accion, ahora: u32) -> Result<Option<String>, JsError>;
+    /// Las insignias y los cosméticos, en su archivo: no hacen falta para jugar la primera rueda.
+    pub fn coleccion_por_cargar(&self) -> Option<String>;
+    pub fn cargar_coleccion(&mut self, json: &str) -> Result<(), JsError>;
 
     /// La única puerta para cambiar la partida.
     pub fn despachar(&mut self, accion: Accion, ahora: u32) -> Result<Resultado, JsError>;
-    /// Lo que la interfaz pinta, sin soluciones.
+    /// Lo que la interfaz pinta en todas partes, sin soluciones.
     pub fn vista(&self) -> VistaPartida;
-    /// Los guiones cargados, y uno ya resuelto: cada paso con su escena, su disposición y su error
-    /// si lo hay.
-    pub fn guiones(&self) -> Vec<String>;
-    pub fn guion(&self, id: &str, ancho: i32) -> Result<GuionResuelto, JsError>;
-
+    /// Lo de cada pantalla grande, que se pide al abrirla: P16, P17, P18 y P20.
+    pub fn llavero(&self) -> VistaLlavero;
+    pub fn expediente(&self) -> VistaExpediente;
+    pub fn estuche(&self) -> VistaEstuche;
+    pub fn trastienda(&self) -> VistaTrastienda;
     pub fn exportar(&self) -> String;
-    pub fn validar_importacion(json: &str) -> Result<ResumenPartida, JsError>;
+    /// Al abrir una guardada: ¿era de otra versión?, ¿qué cajas a medias hay que empezar de nuevo?
+    pub fn migrada(&self) -> bool;
+    pub fn apartadas(&self) -> Vec<String>;
 }
 ```
 
 ```rust
-// crates/nucleo/src/acciones.rs (esquema; la lista completa está en sistemas §10.5)
-#[derive(Serialize, Deserialize, Tsify)]
+// crates/laminas-web/src/lib.rs (esquema): el otro WASM, el que se descarga con la primera lámina
+#[wasm_bindgen]
+impl MotorLaminas {
+    /// El mismo JSON de distrito que se le da a `Motor`: cada uno coge lo suyo.
+    pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError>;
+    pub fn guiones(&self) -> Vec<String>;
+    /// Un guion ya resuelto: cada paso con su escena, su disposición y su error si lo hay.
+    pub fn guion(&self, id: &str, ancho: i32) -> Result<GuionResuelto, JsError>;
+    pub fn minijuegos(&self) -> Vec<String>;
+    pub fn minijuego(&self, id: &str) -> Result<FichaMinijuego, JsError>;
+    /// La jugada dice dónde está cada pieza (`null`: sin colocar). No se guarda nada.
+    pub fn jugar(&self, id: &str, jugada: Jugada) -> Result<VistaMinijuego, JsError>;
+}
+```
+
+```rust
+// crates/nucleo/src/acciones.rs (esquema; cada variante está explicada allí)
 #[serde(tag = "tipo")]
 pub enum Accion {
+    Entrar,                                                    // abrir el juego: solo pasa el tiempo
     EmpezarCaja { parada: Parada, caja: CajaId },              // de 0 a 15, o `"banco"` (K92)
+    EmpezarRonda { asunto: Asunto },                           // repaso, golpe del día, práctica...
+    Dejar,                                                     // apartar lo que hay delante
     Responder { reto: RetoId, respuesta: Respuesta, seguridad: Option<Seguridad>, tiempo_ms: u32 },
     NoLoSe { reto: RetoId },
-    ProbarCombinacion { caja: CajaId, combinacion: String },    // la taquilla de la estación
     ResponderPorque { reto: RetoId, razon: u8 },
     PedirPista { reto: RetoId },               // siempre la siguiente: estetoscopio, rayos X, chuleta
-    PonerSilenciador { caja: CajaId },
+    ComprarSilenciador, PonerSilenciador { caja: CajaId },
     BajarMarcha { caja: CajaId, aceptar: bool },
-    JugadaMinijuego { reto: RetoId, jugada: Jugada },
-    RegistrarTaller { reto: RetoId, informe: InformeTaller },   // solo escritorio
-    EmpezarRepaso { filtro: FiltroRepaso },    // Todo | Parada(Parada) | Llave(ConceptoId)
-    Comprar { cosmetico: CosmeticoId },
-    CambiarPerfil { perfil: Perfil },
-    CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
+    TerminarRefuerzo { concepto: ConceptoId },
+    ProbarCombinacion { caja: CajaId, combinacion: String },    // la taquilla de la estación
+    Maquina { jugada: JugadaMaquina },                          // la máquina del Tuerto
+    CambiarPerfil { perfil: Perfil }, CambiarAjustesDeJuego { ajustes: AjustesDeJuego },
+    Comprar { cosmetico: CosmeticoId }, Devolver { .. }, Equipar { .. }, Quitar { .. },
+    PonerTitulo { titulo: Option<LogroId> }, VerInsignias,
     RegistrarLectura { lectura: Lectura },     // ficha leída, lámina recorrida, Libro abierto...
+    RegistrarExploracion { exploracion: Exploracion },
+    RegistrarTaller { informe: InformeTaller },                 // solo escritorio
 }
 
-#[derive(Serialize, Deserialize, Tsify)]
+pub enum Asunto {
+    Repaso { filtro: FiltroRepaso }, PuestaAlDia, GolpeDelDia, Practica { concepto: ConceptoId },
+    Contrarreloj, Revision { parada: Parada }, PruebaDeAcceso { parada: Parada },
+    ExamenDeAcceso { parada: Parada },
+}
+
 #[serde(tag = "tipo")]
 pub enum Evento {
     ExplicacionLista { reto: RetoId, explicacion: Explicacion },  // SIEMPRE, aciertes o falles
+    PreguntaPorque { reto: RetoId, razones: Vec<String> },
     RuedaAlineada { rueda: u8, alineadas: u8, total: u8 },        // cuál, cuántas van y de cuántas
     PilotoEncendido { pilotos: u8 },                              // con los 3 encendidos, ya no llega
+    SilenciadorGastado { quedan: u8 },
     AlarmaGeneral { bolsa_perdida: u32 },
     RuedaEnEspera { rueda: u8, vuelve_tras: u8 },                 // no llega si vuelve en el momento
-    PreguntaPorque { reto: RetoId, razones: Vec<String> },
-    RefuerzoOfrecido { concepto: ConceptoId },                    // el refuerzo de Reme
-    BolsaCobrada { monedas: u32, prima: u32 },
-    CajaAbierta { caja: CajaId },                                 // apertura corta
-    CajaDistritoAbierta { parada: Parada, botin_total: u32 },     // la apertura completa; el botín, con NR06
+    BotinALaBolsa { monedas: u32 }, BotinCobrado { monedas: u32, prima: u32 },
+    PistaAbierta { pista: VistaPista, gratis: bool },
+    TanteoDetectado, RuedaMasGuiada,
+    RefuerzoOfrecido { concepto: ConceptoId, guion: Option<String>, .. },  // el refuerzo de Reme
+    IdeaAnotada { malentendido: String, texto: String }, IdeaCorregida { malentendido: String },
+    LlaveCambia { concepto: ConceptoId, talla: Talla, dientes: u8, oxido: Oxido },
+    AjusteCerraduras { parada: Parada, zona: Zona },
+    CajaAbierta { caja: CajaId }, CajaDistritoAbierta { parada: Parada },  // apertura corta y completa
+    PestilloRetirado { parada: Parada, dorado: bool }, PestilloDorado { parada: Parada },
+    ParadaAbierta { parada: Parada }, CamaraAbierta, FinalSuperado,
+    RondaTerminada { aciertos: u8, total: u8 }, AccesoAprobado { parada: Parada },
+    SelloPegado { sello: u8 },
     CombinacionProbada { intento: Intento, quedan: u8 },          // la taquilla: una pista por cifra
     CombinacionRechazada { motivo: String },                      // faltan cifras...: no gasta intento
-    AlarmaClasica { combinacion: Vec<u8> },                       // se acabaron los intentos de la taquilla
-    PestilloRetirado { parada: Parada, dorado: bool },
-    LlaveCambia { concepto: ConceptoId, talla: Talla, oxido: Oxido },
-    LogroDesbloqueado { logro: LogroId },                         // «insignia» en la interfaz
-    OficioSube { puntos: u32, motivo: MotivoOficio },
-    RangoNuevo { rango: u8 },
+    AlarmaClasica { combinacion: Vec<u8> },
+    NocheClasicaTerminada { monedas: u32, rango: u8, detenido: bool },
+    OficioSube { puntos: u32, motivo: MotivoOficio }, RangoNuevo { rango: u8 },
+    InsigniaConseguida { logro: LogroId },
 }
 ```
+
+Lo que se responde y lo que se recibe son otros dos tipos con nombre, `Respuesta` y `Explicacion`, y
+lo que se pinta es `VistaReto`, que lleva todo lo necesario para responder y **nada** que diga cuál es
+la respuesta (6.7.6) [NR04]. Los nombres de los tipos no se pueden repetir entre módulos de Rust: en
+TypeScript van todos al mismo archivo y uno taparía al otro. `cargo xtask wasm` lo comprueba.
 
 Los nombres siguen el canon: `CajaDistritoAbierta` y no `BovedaAbierta` (K73); `PonerSilenciador`
 y no «montar» (K55); el refuerzo es de Reme (K07). La taquilla tiene su propia acción,
 `ProbarCombinacion`, porque ahí no hay reto que responder ni explicación que dar. Cada variante lleva
-sus campos **con nombre**: con la etiqueta `tipo`, una variante como `CambiarAjusteDeJuego(AjusteDeJuego)`
+sus campos **con nombre**: con la etiqueta `tipo`, una variante como `RegistrarLectura(Lectura)`
 mezclaría en el mismo objeto dos campos `tipo`. En TypeScript, una envoltura de unas decenas de
 líneas carga el WASM en *streaming* y expone `motor`. Si alguien cambia un campo en Rust y olvida
 la interfaz, `svelte-check` falla en CI.
@@ -16457,8 +16600,10 @@ motor sin índice, y `Partida::cargar` no podría comprobar una partida guardada
 `indice.json`, crea el `Motor` con él y pinta el plano; antes de `EmpezarCaja` pregunta
 `por_cargar(caja)` y, si falta un archivo, lo descarga y lo pasa a `cargar_distrito`. Si se le
 olvida, el núcleo no se rompe: devuelve un error que dice qué archivo falta, y la partida se queda
-como estaba. Los guiones viajan sin resolver y los resuelve `guion(id, ancho)` al pedirlos, porque la
-disposición depende del ancho de la lámina.
+como estaba. Los guiones y los minijuegos van en el mismo archivo, en `laminas`; viajan sin resolver y
+los resuelve `MotorLaminas.guion(id, ancho)` al pedirlos, porque la disposición depende del ancho de la
+lámina. En TypeScript, `abrirLaminas()` descarga ese WASM la primera vez y le da los distritos que el
+núcleo ya tenía, sin volver a pedirlos [ME02].
 
 ### 6.5.3 El recorrido de una respuesta
 
@@ -16479,8 +16624,8 @@ sequenceDiagram
   E->>D: encolar(eventos)
   D->>D: PilotoEncendido → piloto que late + anuncio
   D->>D: ExplicacionLista → panel del resultado (siempre)
-  D->>D: LogroDesbloqueado → la insignia se clava + sonido + anuncio
-  E->>P: guardar(motor.exportar()), agrupando escrituras 500 ms
+  D->>D: InsigniaConseguida → la insignia se clava + sonido + anuncio
+  E->>P: guardar(motor.exportar()), una escritura cada 500 ms como mucho
 ```
 
 Tres principios:
@@ -16499,15 +16644,25 @@ se ven y se oyen, nunca **qué** pasó. Ejemplos:
 
 | Evento | Con «Completas» | Con «Mínimas» | Sonido | Anuncio (`aria-live`) |
 |---|---|---|---|---|
-| `RuedaAlineada` | La rueda gira hasta alinear la muesca (240 ms, curva mecánica) | Aparece alineada | Clic de rueda | «Rueda 3 alineada. Ruedas alineadas: 3 de 5.» |
+| `RuedaAlineada` | La rueda gira hasta alinear la muesca (240 ms, curva mecánica) | Aparece alineada | Clic de rueda | «La rueda encaja. +15 monedas a la bolsa.» |
 | `PilotoEncendido` | El piloto rojo late 2 veces (500 ms por latido, K58) | Se enciende fijo | Campanilla de máquina de escribir | «Alarmas: 1 de 3.» |
 | `AlarmaGeneral` | 3 latidos y la campana (o la versión elegida en Sonido) | Fijo | Timbre, campanilla suave o nada | «Alarma general. La bolsa pierde 20 monedas.» |
 | `CajaDistritoAbierta` | La apertura completa (2600 ms), se salta con cualquier tecla | Cambio directo al estado abierto | Secuencia de la apertura | «Caja del distrito abierta. Pestillo 5 retirado.» |
-| `LogroDesbloqueado` | Escala de 0,9 a 1 y un único destello del metal | Aparece clavada | Pin y tres notas con sordina | «Insignia nueva: Ojo de tasador.» |
+| `InsigniaConseguida` | Escala de 0,9 a 1 y un único destello del metal | Aparece clavada | Pin y tres notas con sordina | «Insignia conseguida: Ojo de tasador.» |
 
 Los subtítulos de sonido no van en `aria-live`: son una **banda visual** con `aria-hidden`; el
 lector de pantalla recibe el texto propio de cada evento (arte, desviación 6, K75). Nada parpadea
-más de 2 veces por segundo.
+más de 2 veces por segundo. Los textos de los anuncios son los de 4.15.4.
+
+| Archivo de `lib/director/` | Qué hace |
+|---|---|
+| `puesta.ts` | Convierte los eventos del núcleo en pasos: qué se enseña, cuánto dura, qué suena y qué se anuncia. Si el núcleo añade un evento, no compila hasta decidir cómo se cuenta |
+| `director.ts` | La cola: un paso detrás de otro. Saltar una animación o cambiar de pestaña no pierde ningún paso ni ningún anuncio |
+| `anunciador.ts` | Las dos regiones que leen los lectores de pantalla (4.15.4) |
+
+Una pantalla llama a `director.encolar(puesta(...))` y pinta cada paso. Tras la última rueda, la cola espera a
+«Girar la manivela». Las frases con números o nombres están en `lib/textos.ts`. Falta comprobar que SvelteKit,
+que pone su propia región de anuncios al cambiar de página, no lea nada dos veces.
 
 ### 6.5.5 Estado: quién es dueño de qué
 
@@ -16530,44 +16685,49 @@ La partida tiene versión y migraciones, y la valida Rust al cargar. Esquema rec
 completo, con sus invariantes y un JSON de ejemplo, está en sistemas §10.2 y §10.3):
 
 ```rust
-// crates/nucleo/src/partida.rs (esquema)
+// crates/nucleo/src/partida/mod.rs (esquema)
 pub const VERSION_PARTIDA: u32 = 1;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Partida {
     version: u32,
-    id: String,                                       // "p-3f9a1c2e", sale de la semilla
-    perfil: Perfil,                                   // alias, trato, silueta, pañuelo, título
-    juego: AjustesDeJuego,                            // lo que cambia reglas vive aquí, en Rust
-    reloj: Reloj,                                     // día de juego (empieza a las 4:00)
-    historia: Historia,                               // paradas, pestillos, escenas vistas
-    cajas: BTreeMap<CajaId, EstadoCaja>,              // ruedas, pilotos, bolsa: se guarda tras cada rueda
-    caja_en_juego: Option<CajaId>,                    // la que hay delante: al volver, se sigue en ella
-    retos: BTreeMap<RetoId, HistorialReto>,           // para elegir variantes (no repetir en 14 días)
-    conceptos: BTreeMap<ConceptoId, EstadoConcepto>,  // el Leitner canónico, por llave
-    malentendidos: BTreeMap<MalentendidoId, Malentendido>,
+    id: String,                                  // "p-3f9a1c2e", sale de la semilla
+    perfil: Perfil,                              // alias, trato, silueta, pañuelo
+    juego: AjustesDeJuego,                       // lo que cambia reglas vive aquí, en Rust
+    reloj: Reloj,                                // día de juego (empieza a las 4:00)
+    historia: Historia,                          // paradas, pestillos, cámara, final
+    cajas: Mapa<CajaId, EstadoCaja>,             // ruedas, pilotos, bolsa: se guarda tras cada rueda
+    rondas: Mapa<ClaseRonda, Ronda>,             // la última de cada clase: repaso, golpe del día...
+    en_juego: Option<EnJuego>,                   // la caja o la ronda de delante: al volver, se sigue
+    retos: Mapa<RetoId, HistorialReto>,          // para elegir variantes (no repetir en 14 días)
+    conceptos: Mapa<ConceptoId, Llave>,          // el Leitner canónico, por llave
+    malentendidos: Mapa<String, Idea>,
     economia: Economia,
     oficio: Oficio,
-    logros: BTreeMap<LogroId, LogroObtenido>,         // con fecha y lugar (K76)
-    contadores: Contadores,
-    coleccion: Coleccion,                             // cosméticos, sellos, obras de Herrumbre
-    diario: Vec<EntradaDiario>,
-    taller: Taller,
-    huerfanos: BTreeMap<String, serde_json::Value>,   // contenido que ya no existe
-    rng: u64,                                         // estado del generador determinista
+    sesion: Sesion,                              // cómo va la noche: para ofrecer pistas y ajustar
+    cuentas: Cuentas,                            // lo que miden las insignias
+    diario: Vec<DiaJugado>,
+    logros: Mapa<LogroId, LogroObtenido>,
+    coleccion: Coleccion,                        // cosméticos, sellos, título
+    marcas: Vec<MarcaContrarreloj>,
+    maquina: Maquina,                            // la máquina del Tuerto
+    rng: u64,                                    // estado del generador determinista
 }
 ```
+
+`Mapa` es una lista ordenada con las mismas funciones que un `BTreeMap`, que ocupa mucho menos en el WASM.
 
 Los campos son **privados**: así el compilador garantiza que solo `despachar` cambia la partida (6.5.3).
 Fuera de Rust, la partida es un **texto opaco**: se guarda y se devuelve tal cual, sin pasarla por
 `JSON.parse`. `rng` usa los 64 bits, y un número de JavaScript solo guarda enteros exactos hasta 2^53.
 
-**Migraciones.** Si cambia el formato, sube `version` y se añade una función pura
-`Value -> Value` con su prueba y con partidas reales de la versión anterior guardadas en
-`crates/nucleo/pruebas/partidas/`. Nunca se borra una migración. Antes de escribir una partida
-migrada se guarda la original. Una partida de una versión **más nueva** que el juego no se
-sobrescribe nunca: «Esta partida es de una versión más nueva del juego. Actualiza el juego para
-abrirla.» Los identificadores de contenido que cambian se declaran en `contenido/renombres.toml`.
+**Migraciones.** Si cambia el formato, sube `VERSION_PARTIDA`; el `struct` antiguo se queda en
+`partida/guardado.rs` y una función pura lo convierte en el nuevo, con partidas reales de la versión
+anterior guardadas en `crates/nucleo/pruebas/partidas/`. Nunca se borra una migración. Antes de escribir una
+partida migrada se guarda la original: el motor avisa con `migrada`. Una partida de una versión **más nueva**
+que el juego no se sobrescribe nunca: «Esta partida es de una versión más nueva del juego. Actualiza el
+juego para abrirla.» Los identificadores de contenido que cambian se declaran en
+`contenido/renombres.toml` y se cambian todos a la vez al abrir la partida. Lo que habla de contenido que ya
+no existe se conserva; solo se aparta una caja a medias cuyas preguntas ya no están (`apartadas`).
 
 **Tamaño:** como mucho 300 KB tras un año de juego diario [estimación]; hasta 6 partidas por equipo
 (K70).
@@ -16576,13 +16736,13 @@ abrirla.» Los identificadores de contenido que cambian se declaran en `contenid
 
 | | Web | Escritorio (Tauri) |
 |---|---|---|
-| Partidas | IndexedDB con `idb-keyval`: claves `partidas/<id>` y `partida-activa` (UX D8) | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>.json` |
+| Partidas | IndexedDB con `idb-keyval`: una ficha por partida, `partidas/<id>`, con su copia y sus respaldos. La partida activa va en `rc.ajustes.v1` (3.12.13), que hace falta antes de abrir IndexedDB | Una carpeta por partida, `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\`, con `partida.json` y sus copias |
 | Cuándo se guarda | Tras cada `Resultado` con `guardar: true`, agrupando 500 ms; como mínimo tras cada rueda | Igual |
-| Integridad | `Partida::validar()` en Rust al cargar; si falla, se ofrece la última copia buena o importar una | Escritura atómica (archivo temporal y renombrar), 3 copias rotativas; el *backend* valida con los tipos de `nucleo` antes de escribir |
-| Antes de migrar | Copia en `partida:<id>:v1` | `partida.v1.respaldo.json` |
+| Integridad | Se lee con el núcleo antes de guardar y al cargar; una sola transacción por cambio; la última copia buena. Una partida solo se abre en una pestaña a la vez (`navigator.locks`): con dos, la última en guardar borraría lo de la otra | Escritura atómica (archivo temporal y renombrar), 3 copias rotativas; el *backend* valida con los tipos de `nucleo` antes de escribir; una sola instancia de la app |
+| Antes de migrar | Respaldo dentro de la ficha, uno por versión | `partida.v1.respaldo.json` |
 | Protección | `navigator.storage.persist()`; aviso en modo privado: «Tu navegador puede borrar esta partida. Guarda una copia desde Ajustes.» | Permanente; no se borra al desinstalar salvo que el jugador lo pida |
-| Exportar e importar | Archivo `.json` | El mismo archivo, con el diálogo nativo |
-| Partidas borradas | Se recuperan durante 30 días | Igual |
+| Exportar e importar | Archivo `.json`: la partida guardada, con `tipo` y `version_juego` delante | El mismo archivo, con el diálogo nativo |
+| Partidas borradas | Se recuperan durante 30 días (`borradas/<id>`) | Igual, en `partidas-borradas\<id>\` |
 | Ajustes de presentación | `localStorage` | `localStorage` de WebView2 (persistente) |
 | *Service worker* | Sí, desde H2 (AP19): juego sin conexión tras la primera visita. En H1 no hay, así que una vuelta atrás del cambio de dominio no deja a nadie atrapado con una versión vieja (6.11.5) [usuario U05]. Nunca intercepta `/datos/` | No (los archivos van en el instalador) |
 | Instalar en la pantalla de inicio | `manifest.webmanifest` con nombre, iconos y colores, para añadir la web a la pantalla de inicio del móvil. **Todavía no existe:** es una tarea de la interfaz (AP14); la prueba de S7 usa uno propio, solo en `/dev/despliegue` | No aplica |
@@ -16600,6 +16760,18 @@ muestran un aviso propio («En iPhone, añade el juego a tu pantalla de inicio o
 Safari borra los datos de las webs que no abres en 7 días»); el juego recuerda exportar cada pocos
 días; y P28-14 cubre el caso «No encontramos tu partida en este navegador», con «Importar una
 copia». Justo quien vuelve tras más de 7 días es quien recibe la puesta al día del repaso.
+
+**Las copias se hacen cada 30 minutos de juego**, no en cada guardado: se guarda tras cada rueda, y tres
+copias de las tres últimas ruedas no servirían para volver atrás. Una partida que no se puede leer no
+desplaza a una copia buena, y encima de una de una versión más nueva no se escribe nunca. Al cerrar la
+app se guarda lo pendiente, con un máximo de 3 segundos; en la web, al dejar de verse la página.
+
+**Importar nunca pisa otra partida.** «Crear una partida nueva» le da otro identificador; «Sustituir esta
+partida» lleva primero la de antes a las borradas, así que también se puede deshacer.
+
+El código está en `app/src/lib/partidas/`: `almacen.ts` es lo que ve la interfaz, con una versión para el
+navegador y otra para el escritorio; `guardado.ts` decide cuándo se escribe, y `partida.ts` abre, crea,
+importa y sustituye. El banco de pruebas es `/dev/partidas`.
 
 Una partida exportada en la web se importa en el escritorio y al revés: es el mismo `struct`. La
 sincronización en la nube queda fuera de la 1.0 (sin cuentas, K79); si algún día llega, sería un
@@ -16828,8 +17000,37 @@ función real del núcleo que la evaluó, marcada en el código con `// rayos-x:
 `// rayos-x: fin`, extraída por `xtask` y con enlace al archivo en GitHub. En la interfaz nunca se
 llama «rayos X»: ese nombre es solo de la pista del Tuerto (K11).
 
+La marca de inicio dice de qué tipos de reto es el trozo (`// rayos-x: inicio completar_match`), y un tipo
+puede tener varios. `cargo xtask wasm` los junta en `como-esta-hecho.json`, que se descarga la primera
+vez que se pide, y falla si un tipo se queda sin ninguno. La interfaz los lee con
+`app/src/lib/nucleo/como-esta-hecho.ts`; el enlace apunta a la etiqueta de la versión que se juega, porque
+en `main` las líneas ya serán otras. En la cerradura va plegado, debajo de la explicación.
+
 [Detalle: diseño de alto nivel](plan/secciones/arquitectura-decision.md#4-diseño-de-alto-nivel)
 y [guardado y eventos](plan/secciones/sistemas-de-juego.md#10-modelo-de-datos-del-guardado-y-eventos)
+
+### 6.5.12 Lo que se decidió al programar las reglas [propuesta, 22-12-2026]
+
+El canon y sistemas dejaban huecos que hubo que llenar para programar las reglas. Están en el código y en
+sus pruebas; si algo no te convence, se cambia.
+
+| Tema | Cómo ha quedado |
+|---|---|
+| Repaso | Como mucho 10 ruedas, aunque el ajuste admita 15 llaves. «Nuevas» son las llaves ya vistas de la parada en curso a las que aún no les toca. El premio (20 monedas y 30 de oficio) se da una vez al día; la puesta al día da lo mismo |
+| Silenciador | No se puede poner en el golpe del día, ni con los 3 pilotos encendidos, ni con la marcha baja |
+| Pruebas y exámenes de acceso | No mueven llaves ni dan botín u oficio. Se admite 1 fallo. Al aprobar se convalidan las llaves acertadas. Un intento por parada y día |
+| Mesa de trabajo | Una sola rueda que se renueva sin fin |
+| Revisión del Jefe | Pistas gratis y reglas de práctica. «Llaves flojas» son las de la caja 0 o 1 |
+| Qué variante sale en una rueda de llave | Caja 0 y 1, N1; 2 y 3, N2; 4 y 5, N3 |
+| Insignias de «Todas las…» | No se consiguen mientras queden distritos (o el glosario) sin publicar |
+| Escribir una caja en el taller | Paga entera si no estaba abierta y el 25 % si ya se montó; 10 monedas por prueba propia (hasta 5) y 30 de oficio, más 5 por prueba (hasta 10). Repetirla no paga |
+| Abrir el juego | No cuenta como noche trabajada: hay que hacer algo |
+| Contrarreloj | Programado, pero apagado hasta que se decida U18 |
+| `contenido/logros.toml` | Cada condición es una medida con `al_menos` o `como_mucho` y, si hace falta, `con`. Más sencillo que el `enum` de sistemas §6.11, y se comprueba igual |
+| Insignias y cosméticos | Van en `coleccion.json` (7,7 KB), que se descarga después de la portada |
+
+**Lo que falta es contenido, no código:** 106 de los 118 textos de ambiente de las insignias, el glosario,
+y repasar los nombres de los cosméticos, que son una propuesta.
 
 ---
 
@@ -16861,7 +17062,7 @@ Distrito 05-el-puerto («Parada 5: El Puerto»)
 
 Desde la parada 6, 1 o 2 ruedas de cada caja son **intercaladas**: el núcleo las toma de llaves de
 paradas anteriores, con etiqueta de origen («Del Puerto»). Por eso 557 retos alcanzan para 298
-ranuras (canon d.1). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
+ranuras (canon d.1; el Archivo se ha quedado en 24 y no en 28: 6.15, punto 61). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
 `p06b` «Sala de recortes»), cada una con sus tres cajas, y un solo pestillo (K10, K21).
 
 **Árbol de carpetas:**
@@ -16894,7 +17095,8 @@ propósito, porque su *diff* es exactamente lo que hay que revisar al cambiar de
 `#:schema ../../../esquema/reto.schema.json` en un reto. Es obligatoria: la validación la exige y dice
 qué línea poner. Las reglas de `.taplo.toml` no funcionan en Windows (Taplo 0.10 compara `C:\...` con
 `/C:/...` y nunca coinciden); el archivo se queda para Linux y macOS, donde no se ha probado
-[verificado en S5].
+[verificado en S5]. `sonidos.toml` todavía no tiene esquema: lo comprueba `cargo xtask sonidos`, pero
+VS Code no ayuda a escribirlo.
 
 ### 6.6.2 Identificadores
 
@@ -16904,7 +17106,7 @@ qué línea poner. Las reglas de `.taplo.toml` no funcionan en Windows (Taplo 0.
 | Concepto (llave) | `^C[0-9]{2}\.[0-9]{1,2}$` | `C05.4` | Del temario; nunca se reutiliza un número retirado |
 | Reto | `^R[0-9]{2}\.[0-9]{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** Si un reto cambia de significado, se retira y se crea otro con número nuevo |
 | Caja del distrito | `^J[0-9]{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable |
-| Fase del Banco Central | `^PF[1-6]$` | `PF3` | Inmutable |
+| Fase del Banco Central | `^PF[1-6]m?$`; sus pasos y las preguntas de su plan, `^PF[1-6]\.[0-9]{1,2}$` | `PF3` (escribir), `PF3m` (montarla), `PF3.2` (un paso) | Inmutable |
 | Guion | `^G[0-9]{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable |
 | Plantilla | `^PL[0-9]{2}\.[0-9]{1,3}$` | `PL11.1`; variantes `PL11.1~1`, `PL11.1~2` | Estable |
 | Malentendido, término | `^[a-z0-9]+(-[a-z0-9]+)*$` | `mover-borra-datos` | Estable: el Cuaderno los cita |
@@ -17066,7 +17268,8 @@ etiqueta que filtra una insignia existe en algún reto publicado y que cada insi
 puede conseguir sin el taller.
 
 **El plan del Jefe** es Markdown con una cabecera TOML entre dos líneas `+++` (`titulo`,
-`personaje = "jefe"`, `libro`, `minutos` de 3 a 10). `xtask` lo convierte en un **árbol tipado**,
+`personaje = "jefe"`, `libro`, `minutos` de 3 a 10 y `sin_chuleta`, los dos retos del final [propuesta,
+22-12-2026]). `xtask` lo convierte en un **árbol tipado**,
 no en HTML suelto, y la interfaz pinta cada nodo con su componente:
 
 | Directiva | Qué pinta | Reglas |
@@ -17092,6 +17295,8 @@ comillas invertidas de apertura:
 | `rust salida`, seguido de un bloque `text` | Compila, se ejecuta y la salida es exactamente la del bloque `text` |
 | `rust no-compila E0382@5` | No compila y los errores son exactamente esos (varios: `E0382@5 E0505@4`) |
 | `rust panico` | Compila y entra en pánico al ejecutar |
+| `rust pruebas`, seguido de un bloque `text` | Pasa sus `#[test]`, y `cargo test` dice exactamente lo del bloque `text` (6.15, punto 122) |
+| `rust pruebas-no-compila E0425@9` | Como `no-compila`, con sus pruebas |
 | `rust fragmento` | Trozo sin `fn main`: la CI lo envuelve en `fn main() { ... }` y comprueba que compila |
 
 Un bloque sin etiqueta es un error de validación.
@@ -17114,8 +17319,8 @@ y en otro **cómo se pregunta**.
 | `etiquetas` | No | Para insignias y estadísticas |
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
-| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
-| `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
+| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. En las fases del Banco Central, `de = "PF1"` en vez de `contenido` trae el que se escribió en esa fase (6.15, punto 134). La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
+| `guion` | No, salvo en los N2 y N3 de las paradas 5 y 6, y en los de cintas de la 13 (C14.1, C14.2 y los N3 de C14.3; 6.15, punto 117), donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
 | `[verificacion]` | Sí, salvo los tipos que la heredan (6.6.8) | Lo que dirá `rustc` |
@@ -17132,8 +17337,11 @@ compilando y ejecutando el programa.
 | `avisos` | No (ninguno) | Conjunto exacto de avisos: un aviso no declarado sería una nota al margen del Escribano que nadie escribió |
 | `salida` | Si `compila` o `panico` | Salida exacta tras normalizar (6.7.2) |
 | `panico` | Si `panico` | `{ linea, mensaje }` del pánico |
-| `entrada`, `argumentos` | No | Lo que recibe el programa |
+| `entrada`, `argumentos`, `entorno` | No | Lo que recibe el programa |
+| `codigo_de_salida` | No (0) | Con qué código acaba. Si lo declara, terminar con ese código es terminar bien (6.15, punto 134) |
 | `determinista` | No (sí) | La CI lo ejecuta 3 veces y exige la misma salida |
+| `pruebas` | No | `lista` o `detalle`: el programa no se ejecuta, se prueba, y `salida` es lo que dice `cargo test` (6.15, punto 122) |
+| `se_ve` | No | Con `pruebas`, enseña esa `salida` con la pregunta |
 
 **`[[pistas]]`: la escalera del Tuerto** (canon d.5). Tres peldaños escritos a mano para cada reto,
 siempre en orden:
@@ -17337,10 +17545,17 @@ malentendido = "sombreado-modifica-original"
 feedback = "Tiene sentido si `let botin = ...` cambiara el casillero de fuera. Pero `let` siempre crea uno nuevo, que desaparece en la `}`."
 ```
 
+Si un programa imprime algo y después se detiene con un error, su salida lleva `panico = true`: dos
+programas pueden imprimir lo mismo y acabar de distinta manera, y eso también se pregunta [NR04].
+
 #### T03. ¿Compila?
 
-«Ser el Escribano». Siempre en dos pasos: «Compila» o «No compila» y, después, el motivo (si no
-compila) o la salida (si compila). En N3 se toca además la línea de la marca `^^^`.
+«Ser el Escribano». Siempre en dos pasos: «Compila» o «No compila» y, después, el motivo (si se dice
+que no compila) o la salida (si se dice que compila). En N3 se toca además la línea de la marca `^^^`.
+
+El archivo trae siempre los dos lados, compile o no: 3 o 4 motivos y 2 o 3 salidas. Si faltara uno, el
+segundo paso vacío ya diría la respuesta. En un programa que compila, ninguno de los motivos es
+`correcto` y todos llevan su `feedback` [NR04].
 
 ```toml
 # contenido/distritos/06-archivo-municipal/retos/R06.51-dos-pases-de-obra.toml
@@ -17910,6 +18125,11 @@ preguntas = [
 ]
 ```
 
+Las opciones no se escriben: salen de la ficha real [NR04]. En la pregunta de la línea, las equivocadas
+son las otras líneas que la ficha nombra, y su comentario es lo que dice de cada una («En la 7, la ficha
+dice «value moved here»»); en la del código, códigos parecidos; en la del `help:`, sus propias `note:` y
+propuestas de otras fichas.
+
 #### T12. Señalar
 
 Tocar en el código el punto exacto donde pasa algo. Lo preferente es que la respuesta salga **de un
@@ -18078,6 +18298,23 @@ primeras y **solo lo caza la cuarta, que es oculta** (cuenta 4 en vez de 3); la 
 pánico («not yet implemented») en todas [verificado en nativo]. Ese es el papel de los impostores:
 demostrar que las pruebas ocultas no son decorativas.
 
+**Las cuatro formas** de `[escribir]` sin red:
+
+| `forma` | Qué se escribe | Cómo se juzga | Ejemplo |
+|---|---|---|---|
+| `funciones` | Funciones sueltas | Cada prueba lleva `codigo`, que las llama y usa `comparar` | `J06` |
+| `programa` | Un programa con su `main` | Cada prueba lo ejecuta: `entrada`, `argumentos`, `archivos` y `entorno`; mira `salida`, `errores_contienen` y `codigo_de_salida` | `PF5` |
+| `pruebas` | Solo pruebas `#[test]`, sobre un código que ya está bien | Pasan con el código bueno y cazan a cada impostor. `pruebas_propias` dice cuántas hacen falta | `J15` |
+| `cerradura` | La cerradura del Banco Central | El juego le lanza un atraco entero y compara cada respuesta con las reglas del juego original | `PF6` |
+
+Además, en cualquiera: `[[archivo]]` con `plantilla`, para los programas en varios archivos;
+`archivos_libres = true`, si se pueden añadir módulos propios; `[escribir.capacidades]`, lo que ve el
+programa en todas sus pruebas (6.10.8); y `tiempo_por_prueba_ms`.
+
+Todo esto **no va en el JSON de la web**: la solución y las pruebas ocultas se quedan en
+`escritorio/generado/taller.json`, que escribe `cargo xtask contenido` y se mete en el programa al
+compilarlo. A la interfaz solo le llega lo que se puede ver (`reto_del_taller`).
+
 #### T14. Encargo del taller (solo escritorio)
 
 Trabajar sobre una copia de una etapa de `examples/`. La validación puede ser `sabotaje` (provocar
@@ -18112,10 +18349,15 @@ errores_minimos = ["E0384"]
 En la etapa real, quitar ese `mut` da tres E0384, en las líneas 51, 54 y 57 [verificado]: por eso
 el encargo pide «al menos» ese artículo y no un número exacto de errores.
 
+Con `salida_contiene` van `texto` y, si hace falta, `entrada` (lo que se teclea); con `pruebas`,
+`pruebas_nuevas`, cuántas hay que añadir a las de la etapa. El `manual` se da por hecho al marcarlo, sin
+compilar nada y sin contar para el llavero.
+
 #### Montaje: la caja del distrito en la web
 
 La web no compila, así que la caja del distrito se **monta**: encadena de 3 a 6 retos normales
-(`ordenar`, `hueco`, `predecir_salida`, `completar_match`) sobre **el mismo programa**, que es la
+(`ordenar`, `hueco`, `predecir_salida`, `traza`, `arreglar`, `completar_match`) sobre **el mismo
+programa** (el de `arreglar`, ya arreglado), que es la
 solución de la caja de escritorio más un `main` de demostración. Cuenta igual que la de escritorio
 (retira el pestillo si es la caja del distrito); la insignia de código real queda para quien la
 escriba. En el ejemplo, `J06` es la caja de la sala «Ventanillas de consulta» y no retira pestillo:
@@ -18220,6 +18462,9 @@ texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` 
 coste = "Ninguno."
 ```
 
+Un reto con parámetros dice cómo se juntan sus valores en la cabecera (`combinar`). Las reglas que valen para
+cualquier código de error (el `help:` de `.clone()`, por ejemplo) van una sola vez, en `[comunes]`.
+
 La traducción se aplica **al compilar el contenido**, no en el navegador: el JSON lleva la ficha ya
 traducida parte por parte (así el WASM no necesita un motor de expresiones regulares). En el taller
 de escritorio, donde el código es del jugador, la traducción en vivo la hace el *backend* nativo con
@@ -18241,9 +18486,10 @@ porque en TOML no existen [verificado en S5].
 
 ```text
 app/static/contenido/
-├─ indice.json                         # distritos, cajas, conceptos, insignias, glosario, Libro (sin retos)
+├─ indice.json                         # distritos, cajas, conceptos, Libro (sin retos)
+├─ coleccion.674083.json               # insignias, cosméticos y glosario: se descarga después de la portada
 └─ distritos/
-   ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + guiones + fichas del Escribano
+   ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + láminas (guiones y minijuegos) + fichas del Escribano
    ├─ 06-archivo-municipal-p06a.….json # el Archivo se parte por salas para no pasar de 40 KB
    └─ ...
 ```
@@ -18251,14 +18497,15 @@ app/static/contenido/
 | Archivo | Tamaño estimado (brotli) | Presupuesto del canon (d.17) |
 |---|---|---|
 | `indice.json` | 14-18 KB [estimación] | ≤ 20 KB |
+| `coleccion.json` | 7,8 KB, sin el glosario ni los textos de ambiente que faltan [medido] | ≤ 24 KB [propuesta: no está en el canon] |
 | Distrito medio (35 retos, 4 guiones) | 25-35 KB [estimación] | ≤ 40 KB |
 | Archivo Municipal entero (70 retos, 12 guiones) | 50-60 KB [estimación] | Se pasa: un archivo por sala |
 
 La estimación aguanta la primera medida: 8 retos de El Puerto y su guion pesan 5,6 KB, y el índice con
 34 conceptos, 1,8 [medido en XT02]. Pasarse del presupuesto es un error de `cargo xtask contenido`.
 Los guiones van **sin resolver**, como operaciones: resueltos dependerían del ancho de la lámina, así
-que los resuelve el WASM (6.5.2). Las insignias, el glosario y las fichas entran en estos archivos
-cuando exista su catálogo.
+que los resuelve el WASM (6.5.2). Cada distrito lleva las fichas del Escribano de los errores que salen en
+sus retos y en su plan.
 
 [Detalle: esquema formal del contenido](plan/secciones/motor-de-retos-y-contenido.md#1-esquema-formal-del-contenido)
 y [guía de autoría](plan/secciones/motor-de-retos-y-contenido.md#6-guía-de-autoría-de-retos)
@@ -18270,9 +18517,11 @@ y [guía de autoría](plan/secciones/motor-de-retos-y-contenido.md#6-guía-de-au
 ### 6.7.1 Principios
 
 1. **El núcleo decide.** Toda corrección vive en `nucleo::evaluar`, en Rust compilado a WASM. La
-   interfaz envía una `Respuesta` y recibe una `Evaluacion`; nunca compara nada por su cuenta.
+   interfaz envía una `Respuesta` y recibe una `Explicacion`; nunca compara nada por su cuenta.
 2. **Lo precalculado manda.** Si la respuesta, una vez normalizada, está en la tabla que la CI
-   calculó con `rustc`, el veredicto y la ficha del Escribano salen de esa tabla.
+   calculó con `rustc`, el veredicto y la ficha del Escribano salen de esa tabla. Y al revés: al
+   generar el contenido, `cargo xtask contenido` pasa cada solución y cada respuesta conocida por esta
+   misma corrección, así que un reto que el juego corregiría mal no llega a salir [NR04].
 3. **Desconocido no es incorrecto.** Si la respuesta no está en ninguna lista, la web lo dice con
    honradez (no puede compilar) y el escritorio la compila de verdad.
 4. **La explicación llega siempre**, con acierto o con fallo.
@@ -18353,17 +18602,18 @@ pub fn normalizar_salida(texto: &str) -> Vec<String> {
     lineas
 }
 
-/// ¿Coinciden? Y, para pintar las diferencias, qué líneas coinciden una a una.
-pub fn comparar_salidas(esperada: &str, escrita: &str) -> (bool, Vec<bool>) {
-    let (e, j) = (normalizar_salida(esperada), normalizar_salida(escrita));
-    let marcas: Vec<bool> = (0..e.len().max(j.len())).map(|i| e.get(i) == j.get(i)).collect();
-    (e == j, marcas)
+/// ¿Son la misma salida tras normalizar?
+pub fn misma_salida(a: &str, b: &str) -> bool {
+    normalizar_salida(a) == normalizar_salida(b)
 }
 ```
 
 **Diferencias en el panel.** Al fallar, el panel pone la salida real y la escrita una al lado de la
-otra. El núcleo devuelve la comparación línea a línea y, dentro de cada línea distinta, la
-diferencia por caracteres (con `similar`). La interfaz solo pinta: línea distinta con fondo de error
+otra. El núcleo (`comparar_salidas`) devuelve la comparación línea a línea y, dentro de cada línea
+distinta, la diferencia por caracteres. Las líneas iguales van juntas aunque antes falte o sobre
+alguna: olvidar la primera no marca todas las demás como malas. No hace falta el *crate* `similar`: lo
+hacen unas 60 líneas propias, que también sirven para ver qué líneas de T05 están en su sitio, y así el
+WASM no engorda [NR04]. La interfaz solo pinta: línea distinta con fondo de error
 suave, icono ✕ y la parte distinta subrayada; línea que falta o sobra con «(falta esta línea)» o
 «(sobra esta línea)». Nunca solo color.
 
@@ -18386,10 +18636,15 @@ de `rustc` (`ra-ap-rustc_lexer` =0.190.0).
 4. **Regla de las fichas pegadas.** El *lexer* de `rustc` emite los signos de uno en uno: no tiene
    fichas para `->`, `::`, `..` ni `==` [verificado: las 43 variantes de `TokenKind`]. Es el
    analizador quien junta dos signos cuando van **pegados**. Por eso se marca si un signo va pegado
-   al anterior; sin esa marca, `- >` contaría como `->`, y `- >` no compila [verificado].
+   al anterior **y forma otro con él**; sin esa marca, `- >` contaría como `->`, y `- >` no compila
+   [verificado]. Si no forman ninguno, el espacio da igual: `(&x)` y `( & x )` son lo mismo [NR04].
 5. Dos respuestas son iguales si sus listas de `(clase, texto, pegada)` son iguales.
 6. Si el *lexer* devuelve una ficha desconocida o unas comillas sin cerrar, la respuesta se trata
-   como desconocida y se dice por qué: «Hay unas comillas sin cerrar».
+   como desconocida y se dice por qué: «Hay unas comillas sin cerrar», o que en Rust las comillas son
+   rectas, porque muchos móviles las escriben curvas.
+7. **Al elegir entre fichas no hay respuestas desconocidas.** La CI compila todas las combinaciones
+   (como mucho, 216) y, si alguna funciona y no está entre las aceptadas, no deja pasar el reto. Por eso
+   lo que no está en la lista es un fallo, y no una duda [NR04].
 
 | Canónica | Escrita | ¿Igual? | Por qué |
 |---|---|---|---|
@@ -18402,9 +18657,10 @@ de `rustc` (`ra-ap-rustc_lexer` =0.190.0).
 | `1000` | `1_000` | **No** | Mismo número, otra ficha: si valen las dos, se listan las dos |
 | `Ficha::Verde(cantidad)` | `Ficha::Verde(c)` | **No** | No se renombran variables; el reto se diseña para que el nombre venga dado |
 
-En la CI, la misma función normaliza las aceptadas y las incorrectas conocidas: en el JSON viajan ya
-como listas de fichas y el núcleo solo compara listas. Que el *crate* del *lexer* quepa en el
-presupuesto de 250 KB del WASM se mide en S1.
+En el JSON, las aceptadas y las incorrectas conocidas viajan como se escribieron, porque también se
+enseñan, y las fichas se calculan al comparar: son pocas y muy cortas [NR04]. La CI usa la misma función
+para rechazar una incorrecta que sea igual, ficha a ficha, que una aceptada. El *crate* del *lexer* cabe
+en el presupuesto del WASM [medido en S1].
 
 ### 6.7.4 Ordenar líneas con varias soluciones válidas
 
@@ -18414,12 +18670,10 @@ presupuesto de 250 KB del WASM se mide en S1.
    compara el texto, así dos `}` son intercambiables); dentro de un grupo libre, el conjunto tiene
    que coincidir en cualquier orden.
 
-La función de referencia, `orden_valido(correcto, libres, propuesto)`, ordena dentro de cada grupo
-libre las fichas propuestas y las correctas y las compara; fuera de los grupos compara posición a
-posición. Está compilada y probada con dos `let` intercambiables [verificado]; el código está en
-el anexo del motor (§2.4). Las fichas bien colocadas llevan ✓;
-las demás, ✕ y, si el núcleo la conoce, la dependencia rota («Esta línea usa `paradas`, que todavía
-no existe»). La CI garantiza que **todos** los órdenes que el núcleo aceptará compilan y dan la
+Está en `evaluar/ordenar.rs`, y no se comparan ni la sangría, que se pone sola, ni las líneas vacías.
+Las fichas bien colocadas llevan ✓; las demás, ✕ y, si el núcleo la conoce, la dependencia rota
+(«Esta línea usa `paradas`, que todavía no existe»). «Bien colocada» se mide respecto a las demás, no
+por su número de línea: si falta la primera, las otras no pasan a estar mal [NR04]. La CI garantiza que **todos** los órdenes que el núcleo aceptará compilan y dan la
 salida esperada, y que no hay órdenes válidos sin declarar (6.8.4).
 
 ### 6.7.5 Errores esperados: código, línea y avisos
@@ -18445,33 +18699,66 @@ llano y, en N3, toca la línea.
 | Tipo | Lo que envía la interfaz | Acierto | Acierto con nota | Fallo |
 |---|---|---|---|---|
 | `opcion_multiple` | `Opcion { indice }` u `Opciones { indices }` | La correcta (o exactamente las correctas) | Ninguno | Cualquier otra: feedback de esa opción |
-| `predecir_salida` | `Texto { texto }` u `Opcion { indice }` | Igual a la real tras 6.7.2 | Ninguno | Feedback de la conocida si coincide; si no, diferencias línea a línea |
-| `compila` | `Compila { compila, motivo, linea, salida }` | Paso 1 y paso 2 bien (y la línea si se pide) | Ninguno | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **«casi»** (K34) |
+| `predecir_salida` | `Texto { texto, panico }` u `Opcion { indice }` | Igual a la real tras 6.7.2 y acaba igual | Ninguno | Feedback de la conocida si coincide, y diferencias línea a línea |
+| `compila` | `Compila { salida }` o `NoCompila { motivo, linea }` | Paso 1 y paso 2 bien (y la línea si se pide: vale la de cualquiera de los errores) | Ninguno | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **«casi»** (K34) |
 | `hueco` | `Huecos { valores }` | Cada valor en las aceptadas de su hueco (o la tupla en `soluciones`) | Aceptada con `nota` | Incorrecta conocida, combinación de la tabla o desconocida |
-| `ordenar` | `Orden { fichas }` | 6.7.4 | Ninguno | Trampa, ficha mal colocada, faltan o sobran |
+| `ordenar` | `Orden { lineas }` | 6.7.4 | Ninguno | Trampa, ficha mal colocada, faltan o sobran |
 | `arreglar` | `Zonas { valores }` u `Opcion { indice }` | Arreglo aceptado y sin fichas prohibidas | Aceptado no recomendado | Incorrecto conocido o desconocido |
 | `elegir_tipo` | `Tipos { por_fila }` | Todas las filas con `mejor` | Alguna en `validos` | Alguna desaconsejada o imposible |
 | `encontrar_bug` | `Bug { linea, arreglo }` | Línea culpable y arreglo aceptado | Arreglo con `nota` | Línea tentadora (con su feedback), arreglo incorrecto o desconocido |
 | `completar_match` | `Brazos { patrones }` | Fila aceptada de la tabla | Aceptada con nota (`_` con matiz) | Cualquier otra fila, con su error real |
-| `traza` | `Casillas { valores }` | ≥ 90 % de casillas | Ninguno | Menos: se marcan las casillas mal |
-| `leer_ficha` | `Opciones { por_pregunta }` | Todas | Ninguno | Alguna mal |
+| `traza` | `Casillas { valores }` | ≥ 90 % de casillas | Ninguno | Menos: se marcan las casillas mal. Se admite hasta un 10 % de despistes |
+| `leer_ficha` | `Preguntas { por_pregunta }` | Todas | Ninguno | Alguna mal |
 | `senalar` | `Lineas { lineas }` | El conjunto exacto | Ninguno | Otro conjunto |
-| `escribir` | `RegistrarTaller { informe }` | Todas las pruebas pasan | Ninguno | Alguna falla o no compila (sin piloto) |
+| `escribir` con red | `Programa { texto }` | Es uno de los programas `aceptados`, con los nombres que sean | Aceptado con `nota` | Nunca: lo que no se conoce es una respuesta desconocida |
+| `escribir` en el taller | `RegistrarTaller { informe }` | Todas las pruebas pasan | Ninguno | Alguna falla o no compila (sin piloto) |
 
 ```rust
-// crates/nucleo/src/evaluar.rs (esquema)
-pub struct Evaluacion {
-    pub veredicto: Veredicto,                  // Abierta | AbiertaConNota | Casi | Alarma | Desconocida
-    pub nota: Option<TextoRico>,               // válida pero no la ideal
-    pub malentendidos: Vec<MalentendidoId>,    // los de la opción o ficha elegida
-    pub feedback: Option<TextoRico>,           // «por qué tentaba tu opción»
-    pub marcas: Vec<MarcaElemento>,            // por hueco, por línea, por fila, por casilla
-    pub diferencias: Option<DiferenciaSalida>, // predecir la salida
-    pub ficha: Option<FichaEscribano>,         // el error real de rustc, ya traducido
-    pub explicacion: TextoRico,                // siempre
-    pub para_dominio: Resultado,               // lo que mueve la llave (6.7.7)
+// crates/nucleo/src/evaluar/mod.rs [NR04]
+pub struct Explicacion {
+    pub veredicto: Veredicto,           // Abierta | AbiertaConNota | Casi | Alarma | Desconocida | NoLoSe
+    pub partes: Vec<Parte>,             // una por cada cosa enviada: opción, hueco, línea, fila...
+    pub conjunto: Option<Parte>,        // lo que se dice de la respuesta entera: «Faltan 2 líneas»
+    pub diferencias: Vec<LineaComparada>, // al fallar una salida, la real junto a la respondida
+    pub soluciones: Vec<Solucion>,      // las que valen; la primera es la mejor
+    pub dictamen: Option<Dictamen>,     // lo que pasa de verdad con el programa del reto
+    pub explicacion: String,            // siempre
+    pub guion: Option<String>,          // su lámina
+}
+pub struct Parte {
+    pub estado: Estado,                 // Bien | BienConNota | Desconocida | Mal
+    pub comentario: Option<String>,     // por qué está bien, qué sería mejor o por qué tentaba
+    pub malentendido: Option<String>,
+    pub dictamen: Option<Dictamen>,     // lo que pasa al compilar el programa con esto
 }
 ```
+
+El veredicto sale de la **peor** de las partes. Lo que mueve la llave (6.7.7) no está aquí: depende
+también de las pistas y de los intentos, y eso lo sabe la partida.
+
+**Los tipos con varias piezas** [NR05]:
+
+- **T06, arreglar.** El primer arreglo aceptado es el recomendado y abre sin nota; los demás llevan la suya.
+  Usar algo prohibido es un fallo aunque compile. En la interfaz se envía el texto de cada zona, y no se puede
+  enviar sin haber cambiado nada: sería un error, no un fallo.
+- **T08, encontrar el error.** Son dos partes, la línea y el arreglo. Una línea que no es la culpable ni la
+  tentadora está mal, sin explicación propia.
+- **T09, completar el `match`.** Cada brazo se corrige aparte, y el error real de `rustc` de la combinación
+  entera va en `conjunto`. La primera combinación declarada es la canónica.
+- **T10, traza.** Las casillas no se escriben: `cargo xtask contenido` las saca del guion, igual que la
+  lámina. Los estados son «—», dueño, movido, pase de visita, pase de obra y liberado; un pase que se devuelve
+  queda en «—». El contenido no puede tener dos funciones a la vez con una variable del mismo nombre.
+- **T13 con red.** Se comparan programas enteros, como mucho de 8 líneas, por el **papel** de cada nombre: da
+  igual llamar `botin` o `oro` a una variable, salvo que el reto obligue a un nombre.
+
+**Las opciones se barajan, y la baraja se guarda** [NR04]. Los índices de una `Respuesta` son los puestos
+en que se **ven** las opciones. Cada rueda guarda el número con el que barajó las suyas, así que al
+recuperar una partida a medias salen en el mismo orden. No se barajan las de T01 con `orden_fijo`, los
+tipos de T07 ni las de T11.
+
+**Lo que no tiene sentido no cuenta.** Una respuesta de otro tipo, con un índice que no existe o con un
+hueco vacío no es un fallo de quien juega, sino de la interfaz: `despachar` devuelve un error y la
+partida se queda como estaba.
 
 ### 6.7.7 De la corrección al botín y a la llave
 
@@ -18550,13 +18837,13 @@ flowchart LR
 | 2. Esquema | Campos obligatorios, tipos, valores permitidos, ningún campo desconocido, una sola tabla de tipo | `R03.51: el campo «aceptada» no existe. ¿Querías decir «aceptadas»?` |
 | 3. Referencias | Conceptos, malentendidos, guiones, insignias, Libro, etapas, distritos; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas; al menos 2 variantes por ranura; sin ciclos de desbloqueo | `R06.51: el malentendido «mut-en-la-variable-del-pase» no está en malentendidos.toml` |
 | 4. Estilo y código | Longitudes, columnas, líneas por capítulo, identificadores ASCII, marcadores, tres pistas en orden, pistas sin la respuesta, chuleta distinta del reto, plan del Jefe con `:::regla` y `:::escribano`, **términos prohibidos del canon** (b.10) en `contenido/` y en los textos de `app/` | `R04.52: línea 4 del código: 74 columnas (máximo 72)` |
-| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas, y ninguna línea sin paso nombra una variable que guarde un pase (6.9.8) | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
+| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas, y ninguna línea sin paso nombra una variable que guarde un pase (6.9.8). En los minijuegos, que se pueda ganar y que no empiecen ganados (6.9.10) | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
 | 6. Trabajos | Expande cada reto en las compilaciones necesarias (6.8.4) | Ninguno |
 | 7. Caché | Clave: SHA-256 de código, opciones de `rustc`, versión y objetivo | Ninguno |
 | 8. Compilar | `rustc` en nativo con las opciones fijas (6.8.3) | Ninguno |
 | 9. Ejecutar | Tres veces en nativo y una en `wasm32-wasip1` con el *sandbox* del taller | `R11.4: la salida cambia entre ejecuciones (¿un HashMap recorrido en orden?)` |
 | 10. Comparar | Resultado, errores, avisos, salida, pánico; aceptadas equivalentes; incorrectas de verdad incorrectas; órdenes; paleta; impostores cazados | `R03.51: la incorrecta «n * 3;» da E0308 en la línea 1, pero declaras la línea 2` |
-| 11. Coherencia | Guion = comprobador = `rustc` (código, línea principal y relacionadas); salida simulada = real; sonda = orden de liberación | `G05-mover-string: rustc marca como relacionadas las líneas 2 y 3; el comprobador, solo la 3` |
+| 11. Coherencia | Guion = comprobador = `rustc` (código, línea principal y relacionadas); salida simulada = real; sonda = orden de liberación; ensayos verdes y rojos. En los minijuegos, una jugada de cada clase | `G05-mover-string: rustc marca como relacionadas las líneas 2 y 3; el comprobador, solo la 3` |
 | 12. Instantáneas | Se regeneran y se comparan con las del repositorio; cada mensaje, etiqueta y `help:` tiene traducción | `Falta traducir la etiqueta «value used here after partial move» (E0382, en R08.5)` |
 | 13. Generar | JSON por distrito con *hash*, índice, esquema; presupuesto de tamaño | `06-archivo-municipal.json pesa 58 KB con brotli (máximo 40 KB): pártelo por salas` |
 
@@ -18684,7 +18971,8 @@ apuntan a la biblioteca estándar van plegadas (6.8.5). Los avisos que acompaña
    la llave pasa a `guardar`»). Un reto puede sustituir una anotación con una tabla `[escribano]`.
 4. **Cobertura obligatoria.** Si una parte de un mensaje que llega al jugador no tiene traducción,
    la CI falla. Un mensaje sin traducir solo puede aparecer en el taller (código del propio
-   jugador); ahí se enseña el original con una guía general de lectura.
+   jugador); ahí se enseña el original con una guía general de lectura. **Mientras se escriben las 47
+   fichas (CO04; hoy hay 4), es un aviso** en los retos en borrador y un error en los publicados.
 5. **Avisos.** Usan la misma ficha en versión «nota al margen».
 6. **Un error propio del teclado español.** La tecla de la tilde seguida de espacio da `´` (U+00B4),
    que no es `'`: `rustc` responde «unknown start of token: \u{b4}» y sugiere la comilla [verificado en
@@ -18720,11 +19008,15 @@ intentarlo» pasa a «Siguiente rueda» (K55).*
       - uses: actions/cache@<sha> # v6.1.0
         with:
           path: target/contenido-cache
-          key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ github.sha }}
+          key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('contenido/**', 'crates/taller/**') }}
           restore-keys: contenido-${{ hashFiles('rust-toolchain.toml') }}-
       - run: cargo xtask contenido --verificar --jobs 4
       - run: git diff --exit-code contenido/instantaneas   # red de seguridad: con CI=true la orden anterior ya falla
 ```
+
+En la caché hay un archivo por programa y uno por reto, con el nombre de la huella de todo lo que influye
+en el resultado: el código, las opciones, `rustc`, el taller y el propio `xtask`. Lo que ya no se usa se
+borra al terminar, y `--regenerar` la ignora.
 
 ### 6.8.8 Cuando cambia la versión de Rust
 
@@ -18752,11 +19044,12 @@ cambian y un reto cuya respuesta cambia pasa a ser otro reto.
 | `cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto` | Crea el archivo con el siguiente `id` libre y la plantilla del tipo |
 | `cargo xtask reto probar R05.52` | Ejecuta los trabajos de ese reto y los resume en una tabla legible |
 | `cargo xtask reto jugar R05.52` | Juega el reto en la terminal con el mismo `nucleo::evaluar` del juego |
-| `cargo xtask reto vista R05.52` | Abre `/dev/reto/R05.52` en el navegador |
+| `cargo xtask reto vista R05.52` | Enseña el reto en la terminal como se ve en la página: la pregunta, las opciones en su orden, las pistas, lo que se dice de cada respuesta y la explicación. Acaba con la dirección de `/dev/reto/R05.52` |
+| `cargo xtask plantilla ver PL05.1` | Los retos que salen de una plantilla, con sus valores |
 | `cargo xtask guion tabla G06-estante` | Imprime la tabla de pasos con lo que dicen el comprobador y `rustc` |
 | `cargo xtask fichas faltan` | Mensajes, etiquetas y `help:` sin traducir |
 | `cargo xtask cobertura` | Conceptos con menos de 3 retos o de 2 tipos, malentendidos que ningún distractor ataca, errores sin ficha |
-| `cargo xtask estadisticas --partidas <carpeta>` | Dificultad real a partir de partidas de prueba exportadas a mano. Los diarios de tus sesiones de prueba se miden con `cargo xtask diario analizar`, y los datos de uso de quien decide compartirlos, con `cargo xtask datos informe`: las mismas métricas del *crate* `datos-uso` para las dos fuentes (6.11.6) [usuario U04] |
+| `cargo xtask diario analizar ARCHIVO` | Dificultad real en tus sesiones de prueba. No hay `estadisticas --partidas`: una partida guarda el progreso, no los tiempos ni las respuestas, y el diario trae todo eso. Los diarios se miden con esta orden, y los datos de uso de quien decide compartirlos, con `cargo xtask datos informe`: las mismas métricas del *crate* `datos-uso` para las dos fuentes (6.11.6) [usuario U04] |
 
 ```text
 R05.52 «Guardar sin perder el botín» (arreglar, N3, El Puerto)
@@ -18822,13 +19115,23 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 
 | `escena` | Paradas | Qué representa | Vocabulario visual (canon b.6) |
 |---|---|---|---|
-| `memoria` | 3, 5, 6, 7, 10, 13 | Pila, montículo, dueños, préstamos, liberación | Mostrador con bandejas (pila), consigna con taquillas (montículo), casilleros con etiqueta, llave patentada, pases de visita y de obra, cintas de tiempo |
+| `memoria` | 3, 5, 6, 7, 10, 11, 13, 15 | Pila, montículo, dueños, préstamos, liberación | Mostrador con bandejas (pila), consigna con taquillas (montículo), casilleros con etiqueta, llave patentada, pases de visita y de obra, cintas de tiempo |
 | `molde` | 1, 2 | Tipos, tamaños, mutabilidad, desbordamiento | Casillero con su molde, lacre o tapa, báscula que no marca más |
 | `rampas` | 8 | `enum` y `match` | Selector rotativo, rampas clasificadoras, cajón de restos `_` |
+| `cinta` | 15 | Iteradores perezosos | Cinta transportadora con sus estaciones y quien recoge al final |
+| `organigrama` | 9 | Módulos, `pub`, `use` | Despachos del Ayuntamiento, unos dentro de otros, con su puerta cerrada o su ventanilla (`pub`), y el camino que se sigue hasta uno |
+| `insignias` | 12 | *Traits* y genéricos | Insignias de gremio y moldes tallados para cada tipo |
+| `ensayos` | 14 | `#[test]` | Maqueta con ensayos verdes y rojos |
+| `maquina` | 0 | Del código al ejecutable | Las cuatro paradas de la máquina del Escribano |
+| `taller` | 3 | Funciones: lo que entra y lo que sale | Ventanilla (parámetros), banco de trabajo y mostrador de salida |
+| `vias` | 4 | `if` y bucles | Vía con sus paradas, aguja con semáforo, vía circular, palanca de freno y andén |
 
-El organigrama del Ayuntamiento, el apartado y el telegrama de Correos y la cinta transportadora
-de la Conservera se añaden como escenas nuevas en la fase 3, con el mismo contrato: guion de
-operaciones, motor en Rust, piel en Svelte.
+**Las diez escenas ya tienen motor** [ME01, ME03, VI03]. `rampas`, `cinta`, `organigrama`, `insignias`, `ensayos`,
+`maquina` y `vias` ponen un **tablero** encima del
+mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
+apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza de una variante de `enum`, y salen en
+cualquiera. En `rampas`, cada `enum` tiene además su dial, con la aguja en el último valor que se ha creado o soltado, y
+el `Option`, su apartado abierto o cerrado.
 
 ```rust
 // crates/memoria/src/escena.rs (esquema)
@@ -18841,16 +19144,20 @@ pub struct Escena {
     pub modo: Modo,                 // Ejecucion | Revision (no compila: lo lee el Escribano)
     pub cambios: Vec<Cambio>,       // qué cambió en este paso (halo y narración automática)
     pub conflicto: Option<ErrorPrestamo>,
+    pub tablero: Option<Tablero>,   // rampas, cinta, organigrama, insignias, ensayos o máquina
+    pub aviso: Option<Aviso>,       // solo en este paso: por qué vía sigue el `if`, qué vuelta es
+    pub linterna: Option<Linterna>, // el pánico: dónde alumbra la inspectora
 }
 pub struct Casillero {
     pub id: Id, pub nombre: String, pub tipo: String, pub mutable: bool,
     pub estado: EstadoCasillero,    // SinValor | Vivo | Movido { linea }
     pub tapado: bool,               // sombreado; campo aparte: un casillero tapado puede estar también movido
-    pub contenido: Contenido,       // Valor(Copia) | Llave(Id) | Pase(Id) | Nada
+    pub contenido: Contenido,       // Valor(Copia) | Llave(Id) | Pase(Id) | Nada, o un compuesto con
+                                    // sus campos dentro: struct, enum, tupla, array, closure
 }
 pub struct Taquilla {
     pub id: Id, pub numero: u16,    // de ejemplo: se numeran desde 08 y se avisa una vez
-    pub forma: FormaTaquilla,       // Texto { bytes } | Estante { elementos }
+    pub forma: FormaTaquilla,       // Texto { texto } | Estante { elementos } | Guardarropa { perchas }
     pub ocupado: usize, pub capacidad: usize,
     pub estado: EstadoTaquilla,     // Ocupada | Vaciada { linea }
 }
@@ -18859,35 +19166,66 @@ pub struct Pase {
     pub sobre: Destino,             // Casillero(Id) | Elemento { taquilla, indice }
     pub titular: Option<Id>,        // casillero que lo guarda; None = pase temporal de un método
     pub desde: u16, pub ultimo_uso: u16, // la cinta de tiempo (NLL)
+    pub hilo: Option<String>,       // el hilo de latón que lo ata a otros: `'a`
 }
 ```
 
 ### 6.9.3 Operaciones
 
-Cada operación es una tabla en línea con `op` y sus campos. Hay 17; cada operación nueva es el
-peldaño 5 de la escalera de contribución.
+Cada operación es una tabla en línea con `op` y sus campos. Hay 44 [ME01-ME03, VI03]: las 17 de la primera
+tabla, que son las del plan original, 21 más que piden las láminas L08 a L19 y 6 que pidieron L02, L03 y L04. Cada operación nueva es
+el peldaño 5 de la escalera de contribución.
 
 | `op` | Campos | Efecto en la escena | Errores que puede dar |
 |---|---|---|---|
-| `entrar` | `funcion`, `argumentos` (`{ parametro, de, modo }`) | Pone una bandeja encima; cada argumento se mueve, copia o presta a su parámetro | Los de mover y prestar |
-| `volver` | `valor`, `a` (opcionales) | Retira la bandeja de arriba, liberando lo suyo, y entrega el valor abajo | E0515 (devolver un pase a algo de la bandeja que se retira; verificado: ``cannot return reference to local variable``) y, antes, E0106 por `declarar_funcion` si la firma no dice de quién es el pase |
+| `entrar` | `funcion`, `argumentos` (`{ parametro, valor }`, y `tipo` si no se deduce), `firma` (su línea, si no es la del paso) | Pone una bandeja encima; cada argumento se mueve, copia o presta a su parámetro | Los de mover y prestar |
+| `volver` | `valor`, `a`, `hilos` (los parámetros atados al resultado con el mismo `'a`), `tubo` (vuelve por `?`), todos opcionales | Retira la bandeja de arriba, liberando lo suyo, y entrega el valor abajo | E0515 (devolver un pase a algo de la bandeja que se retira; verificado: ``cannot return reference to local variable``) y, antes, E0106 por `declarar_funcion` si la firma no dice de quién es el pase |
 | `abrir_ambito` | Ninguno | Abre un bloque `{` dentro de la bandeja | Ninguno |
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
-| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4) | E0384, E0506 |
-| `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
+| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4). Con E0384, un valor de los que se copian no entra: el casillero se queda como estaba | E0384, E0506 |
+| `mover` | `de`, `a`, `mas` (para `let a = de + &mas;`), `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido». Con `mas`, su texto crece con una copia del otro, que solo se mira | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
-| `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento`, `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
+| `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento` o `tramo` (`&palabra[0..3]`), `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
 | `usar` | `variable` | Mira el valor o usa el pase que guarda. No crea un pase temporal: contaría para el comprobador y lo separaría del prototipo verificado [verificado en S3] | E0382, E0381, E0502 |
 | `modificar` | `variable`, `nuevo`, `capacidad` | Cambia el contenido a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 |
-| `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, **puede** mudarse a otra taquilla | Los de prestar (obra) |
+| `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, se muda entero a otra taquilla (con la capacidad que diga la sonda) y la de antes queda vacía | Los de prestar (obra) |
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
 | `declarar_funcion` | `nombre`, `parametros`, `retorno` | Comprueba las reglas de elisión de *lifetimes* | E0106 |
-| `panico` | `mensaje` | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
-| `soltar_ficha` | `valor` | Escena `rampas`: la ficha cae por la primera rampa que encaja | E0004 si no hay rampa |
+| `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
+| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja, y se ve lo que sale de su compartimento. Sin `else`, en un `if let` puede seguir de largo | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
-**Valores iniciales:** `{ entero = 5 }`, `{ booleano = true }`, `{ caracter = "G" }`,
+Las demás:
+
+| `op` | Para qué | Errores que puede dar |
+|---|---|---|
+| `insertar`, `sacar` | `mapa.insert(clave, valor)`; `pop` y `remove`, por hueco o por clave | Los de prestar (obra); E0382 de lo que se guardó |
+| `recorrer` | Una vuelta de `for x in &v`, `&mut v` o `v`; sin `elemento`, el bucle termina | Los de prestar o mover |
+| `llamar` | Llamar a una *closure*; con `una_vez`, entrega lo que lleva | E0382, E0596 |
+| `calcular` | Cambiar un número con otro: `total += 5` | E0384; el pánico, si no cabe |
+| `entregar` | Lo que vale un bloque o una función por su última línea | Ninguno |
+| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es. Sin `resultado`, la aguja aún no se sabe hacia dónde va: es el semáforo en gris de un `if` que no recibe un `bool` | Ninguno |
+| `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
+| `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...). Con `tubo`, dibuja el de un `?` que no lleva a ninguna parte | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
+| `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
+| `rampas` | `match` con sus puertas. Con `forma = "if_let"` o `"let_else"`, una sola puerta y, si lo hay, un `"else"` | E0004, con las variantes que faltan. Una rampa a la que no llega nada sale con su aviso |
+| `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
+| `despacho`, `visitar` | Módulos, funciones, constantes, formularios, selectores, campos y variantes; un `archivo` sin dar de alta (un `modulo` encima lo da de alta) y otro `edificio` (otro *crate*). Se piden por su ruta, escrita como en el código, `desde` donde se está | E0603, E0616, E0433 |
+| `tarjeta_de_visita` | `use`, con `como` si lleva `as`. El camino se recorre una vez y queda apuntado | E0603, E0432 |
+| `insignia`, `otorgar`, `trabajar` | `trait`, `impl … for …` y usar una habilidad | E0046; dentro de un molde que no la pide, E0369, E0277 o E0599 |
+| `oferta`, `tallar`, `contratar` | Un genérico (o un estante de `Box<dyn …>`), usarlo con un tipo y meter a alguien en el estante | E0277 |
+| `ensayo` | Una prueba, verde o roja | Ninguno; `rustc` ejecuta la prueba de verdad |
+| `etapa` | Una de las cuatro paradas de la máquina del Escribano | Ninguno |
+
+**Valores.** Los mismos en todas partes: al declarar, al asignar, en un argumento, dentro de otro valor
+y en lo que devuelve `volver`. Los que salen de una variable dicen cómo: `{ mover = "botin" }`,
+`{ copiar = "n" }`, `{ clonar = "botin" }` y `{ pase = { de = "botin", tipo = "visita" } }`; por eso
+`entrar` no necesita un `modo` aparte. Los compuestos llevan valores dentro: `formulario` (un `struct`),
+`variante` (un `enum`, `Some`, `Err`...), `tupla`, `fila` (un *array*), `estante` (un `Vec` de cualquier
+cosa), `guardarropa` (un `HashMap`) y `navaja` (lo que captura una *closure*). Un sitio puede ser un
+campo, `ficha.dueno`, o lo que mira un pase, `*ficha`. Los sencillos: `{ entero = 5 }`,
+`{ decimal = "2.5" }`, `{ booleano = true }`, `{ caracter = "G" }`,
 `{ literal = "Línea 1" }` (un `&'static str`, rótulo fuera de la consigna), `{ texto = "oro" }` (un
 `String` en la consigna) y `{ lista = [100, 250] }` (un `Vec` en la consigna). Con `String::from` o
 `vec!`, la capacidad es igual a la longitud en `rustc 1.100` [verificado con una sonda], pero no es
@@ -18946,14 +19284,15 @@ pub fn ultimo_uso(usos: &[Vec<&str>], variable: &str, desde: usize) -> usize {
 }
 ```
 
-**Reglas y lo que responden**, comparadas con `rustc 1.100` en los mismos programas (las ocho
-primeras, verificadas con el prototipo; E0106, verificada con `rustc`; E0381, sin verificar):
+**Reglas y lo que responden**, comparadas con `rustc 1.100` en los mismos programas [verificado en
+ME02 con 136 programas escritos a mano y miles al azar]:
 
 | Situación | Código | Línea principal | Líneas relacionadas |
 |---|---|---|---|
 | Usar o mover algo cuya llave se entregó | E0382 | El uso | Donde se movió; donde se declaró («no es `Copy`») |
 | Dar valor dos veces a un casillero sin `mut` | E0384 | La segunda asignación | La primera |
-| Pedir un pase de obra de un casillero sin `mut` | E0596 | El préstamo | Ninguna |
+| Pedir un pase de obra de un casillero sin `mut` | E0596 | El préstamo. Si se piden en dos o más líneas, un solo error, en la **declaración** | Ninguna; o, si son varias, todas esas líneas |
+| Cambiar algo a través de un pase de visita, o un campo de algo sin `mut` | E0594 | La asignación | Ninguna |
 | Pase de obra con otro pase de obra vivo | E0499 | El segundo préstamo | El primero; su último uso |
 | Pase de obra con uno de visita vivo, o al revés | E0502 | El préstamo nuevo | El que estaba vivo; su último uso |
 | Mover algo que tiene un pase vivo | E0505 | El movimiento | La declaración; el préstamo; su último uso |
@@ -18966,6 +19305,21 @@ primeras, verificadas con el prototipo; E0106, verificada con `rustc`; E0381, si
 **E0597 se detecta en un sitio y se marca en otro:** el comprobador lo encuentra en el paso de la `}`,
 pero su línea principal es la del préstamo, como en `rustc` (6.9.7) [verificado en S3].
 
+**Los detalles que solo se ven preguntando a `rustc`** [ME02]. «Su último uso» de la tabla es, en
+realidad, el **primer uso posterior** al choque. Además:
+
+- **E0382: un solo aviso por entrega.** Si después se usan varias partes de lo entregado, señala el
+  último de los usos de otra parte. Darle valor a un campo de algo entregado (`v.a = …`) ya es el error,
+  pero desde ahí ese campo vuelve a contar como bueno.
+- **Si chocan varios pases a la vez**, elige el que se pidió antes; y entre los que lo mantienen en pie
+  (copias, re-préstamos), el más cercano al original.
+- **Asignar a una variable prestada y sin `mut`** da solo E0506, sin E0384, si hay que vaciar su valor
+  viejo.
+- **E0597 con un `Vec`:** si el pase se guardó con `push`, también señala la declaración del `Vec`; con
+  `insert` en un `HashMap`, no.
+- **Al cerrar un bloque o una función** se vacían las variables en orden inverso, después los parámetros
+  en orden inverso, y dentro de cada una sus campos y elementos en su orden.
+
 La CI compara también el **conjunto de líneas relacionadas**, que son las que la lámina ilumina en
 el paso del error: si la lámina iluminara una línea que `rustc` no menciona, enseñaría un motivo
 inventado.
@@ -18974,17 +19328,26 @@ inventado.
 
 | Caso | Por qué el juguete se equivocaría |
 |---|---|
-| Préstamos en dos fases | `rustc` acepta `botines.push(botines.len())` aunque parezca un `&mut` con un `&` vivo [verificado] |
-| Préstamos de campos separados | Prestar `caja.a` y `caja.b` a la vez es legal |
-| Re-préstamos (`&mut *p`) y préstamos que pasan por funciones | Exigen seguir *lifetimes* entre firmas |
+| Préstamos en dos fases | `rustc` acepta `botines.push(botines.len())` aunque parezca un `&mut` con un `&` vivo [verificado]. Se escribe al revés, `usar` y después `empujar`, y sale bien |
 | Bucles y ramas | Un guion es **una** ejecución; el comprobador real mira todos los caminos. Un bucle se escribe como pasos repetidos con la misma línea, y solo si `rustc` da el mismo resultado |
 | Tipos con `Drop` propio que guardan referencias | Alargan la vida del préstamo hasta la `}` |
-| *Closures* | Escena propia en la fase 3 |
+| Programas con varios errores | Un guion declara uno, y `rustc` tiene que dar solo ese |
+| Entregar un `&mut` a otra variable y usar la vieja en la línea siguiente a un `push` | `rustc` señala como entrega la línea del `push`, y no la del `let`. Es una rareza de su mensaje: 1 de cada 12 000 programas al azar |
 
-**Propiedades vigiladas con `proptest`** (guiones aleatorios de operaciones válidas): nunca hay dos
-pases de obra vivos sobre el mismo casillero; un pase que no se vuelve a usar no bloquea al dueño;
-cada taquilla tiene como mucho una llave; al cerrar un bloque, las taquillas se vacían en orden
-inverso; una taquilla vaciada no tiene pases vivos; `aplicar` es determinista.
+Los **campos separados** (`caja.a` y `caja.b` a la vez), los **re-préstamos** (`&mut *p`), los préstamos
+que **pasan por funciones** y las ***closures*** ya se modelan [ME02]: cada pase lleva la lista de los
+préstamos que mantiene en pie, y las funciones dicen cuáles devuelven con los `hilos` de `volver`.
+
+**Cómo se vigila** [ME02]. En vez de `proptest`, un generador propio y determinista, sin dependencias:
+
+- **Propiedades** (`tests/propiedades.rs`), con 2000 guiones al azar y con los 136 escritos: cada
+  taquilla tiene como mucho una llave, una vaciada no tiene pases vivos, lo movido no guarda nada, se
+  vacía en orden inverso y resolver dos veces da lo mismo. Con variables sueltas, además, nunca hay dos
+  pases de obra vivos sobre el mismo casillero.
+- **Contra `rustc`** (`tests/azar.rs`): programas al azar que respetan los tipos pero no la propiedad.
+  Si el programa tiene un error, los dos tienen que dar el mismo, con las mismas líneas. `AZAR=5000`
+  prueba más y `SEMILLA=7`, otros.
+- **Un caso por regla** (`tests/casos/*.toml`): 136 programas, cada uno con lo que dice `rustc`.
 
 ### 6.9.5 Elisión de *lifetimes*: el caso E0106
 
@@ -19010,9 +19373,12 @@ referencia, 480 (la columna de la lámina en escritorio).
 | Casilleros | Alto 48, en orden de declaración; uno movido o tapado **no se quita** hasta que se cierra su bloque (así nada salta de sitio) |
 | Taquillas | Hasta 3 por fila **si caben**, en orden de creación, numeradas desde 08; una vaciada queda como contorno punteado. A 480, la consigna mide 213 unidades: un tercio son 4 letras [medido en S3] |
 | Texto | Una casilla por carácter, de 16 unidades por byte; las letras de 2 bytes ocupan casilla doble (cinta de teletipo). Un texto largo sigue en la fila siguiente de la cinta |
-| Estante (`Vec`) | Una casilla por elemento y huecos libres hasta la capacidad |
+| Estante (`Vec`) | Una casilla por elemento y huecos libres hasta la capacidad; con más de 8 libres, se dibujan 8 y se dice cuántos faltan |
 | Llave y pase | Curva desde la llave o el icono del pase hasta lo que abre o mira; un pase temporal flota junto al dueño con su motivo |
 | Cintas de tiempo | No van en la lámina sino en el margen del código, alineadas con las líneas |
+| Compuestos (`struct`, tupla, *closure*) | Si guardan alguna llave o algún pase, un casillero más alto con una fila por campo; si no, una sola línea [ME03] |
+| Guardarropa (`HashMap`) | Una percha por pareja, con su resguardo y su abrigo |
+| Tableros | Encima de todo lo demás, en filas de tarjetas |
 | Conflicto | ✕ sobre el nodo culpable y realce de los nodos de las líneas relacionadas |
 
 **Nada baja ni sube entre pasos.** En móvil, con las zonas una encima de otra, la consigna bajaría cada
@@ -19077,14 +19443,14 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 |---|---|---|
 | 1 | El resultado declarado es el de verdad | **Triple coherencia** en CI: guion = comprobador = `rustc` (código, línea principal y relacionadas) |
 | 2 | Lo que imprime la terminal de la lámina es lo que imprime el programa | Las `imprimir` del guion, juntas, deben ser la salida real (nativa y en WASM) |
-| 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse; la CI exige el mismo orden que la lámina |
-| 4 | Las capacidades dibujadas son las reales | Solo con una sonda que las imprima |
-| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso`, una lista de `{ linea, motivo }`. Una línea sin paso **no puede nombrar una variable que guarde un pase**: saltarla acortaría la vida del pase, y la lámina daría por válido algo que `rustc` rechaza (lo cazaría la triple coherencia, pero tarde) [verificado en S3] |
+| 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse; la CI exige el mismo orden que la lámina. Es **obligatoria** si en un mismo paso se vacían dos o más taquillas [ME01] |
+| 4 | Las capacidades dibujadas son las reales | Solo con una sonda que las imprima; sin ella, `--verificar` lo da por malo [ME01] |
+| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso`, una lista de `{ linea, motivo }`. Una línea sin paso **no puede nombrar una variable que guarde un pase**: saltarla acortaría la vida del pase, y la lámina daría por válido algo que `rustc` rechaza (lo cazaría la triple coherencia, pero tarde) [verificado en S3]. Una sentencia de varias líneas la cubre el paso de cualquiera de ellas, y la firma de una función, su `entrar` [ME01] |
 | 6 | Mover y copiar no se confunden | `mover` sobre un tipo `Copy` o `copiar` sobre uno que no lo es son errores de validación |
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
 | 9 | Lo simplificado se declara | Si el guion omite algo, `simplificado` es obligatorio y la lámina lleva el sello «Simplificado» |
-| 10 | El motor no improvisa | Solo existen las 17 operaciones; un caso que no modela no se puede escribir |
+| 10 | El motor no improvisa | Solo existen las 45 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
 | 11 | Un cambio visual no pasa desapercibido | Instantáneas de la disposición |
 | 12 | Contraste externo | Antes de publicar los guiones de las paradas 5, 6 y 13, una persona compara su lectura con Aquascope |
 
@@ -19157,10 +19523,10 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 actual con `aria-current="step"`; la vista de tabla da la misma información en una `<table>` con
 columnas «Línea», «En la bandeja», «En la consigna», «Pases vivos» y «Qué pasó»; teclado completo.
 
-**Lo que S3 no hizo y queda para VI01 y ME:** las cintas de tiempo en el margen del código (los datos ya
-salen en `cintas`), «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos
-sentidos, Ferro, las sondas de liberación y de capacidad, y las operaciones `volver`, `empujar`,
-`declarar_funcion`, `panico` y `soltar_ficha`.
+**Hecho todo VI01** (lo que cambió está en 6.15, punto 34): las cintas de tiempo en el margen del código,
+«Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos salen
+del motor: `cintas` (con su dueño), `enlaces` (qué letras de cada línea son cada pieza) y `tabla` (las
+columnas de la tabla accesible) [ME01-ME03].
 
 ### 6.9.10 Minijuegos sobre el mismo motor
 
@@ -19174,6 +19540,25 @@ dependen de arrastrar.
 | M2 El reparto de llaves | 6 | `&` y `&mut` | Coloca pases en una línea de tiempo; si se solapan un `&mut` y otro préstamo vivo, salta E0499 o E0502 en el punto exacto |
 | M3 Las puertas del `match` | 8 | `enum` y `match` exhaustivo | Si queda una variante sin puerta, el vigilante no deja pasar (E0004) |
 | M4 El turno de guardia | 13 | *Lifetimes* | Estira o encoge préstamos; si uno sobrevive al dueño, E0597 |
+
+**Cómo están hechos** [ME04]. Un minijuego es un TOML en `contenido/distritos/*/minijuegos/`: qué piezas
+hay y dónde pueden ir. El motor no guarda nada: `minijuego(id)` da el tablero y la jugada inicial, y
+`jugar(id, jugada)` recibe **dónde está cada pieza** y devuelve la vista entera: las piezas con sus
+sitios válidos, el código que sale de esa jugada, el error del Escribano si lo hay, qué falta, y la frase
+que se anuncia. Coger, mover y soltar es cosa de la interfaz; deshacer es volver a pedir la jugada
+anterior.
+
+- Cada jugada se convierte en un **programa de Rust** y en un guion, y decide el mismo comprobador que
+  en las láminas. `cargo xtask contenido --verificar` compila con `rustc` una jugada de cada clase
+  (la que gana y una por cada error), y las pruebas del *crate*, muchas al azar.
+- Al validar se prueban **todas** las jugadas (hasta 10 000): tiene que haber alguna que gane, y la
+  inicial no puede ser una de ellas.
+- **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
+  Si se decide, es una acción nueva del núcleo.
+- **La pantalla vale para los cuatro** [VI05]: se coge una pieza y se elige un sitio, arrastrando, tocando o con el
+  teclado, y siempre se puede deshacer. Son `M1-carga-del-furgon` (El Puerto),
+  `M2-plano-del-archivo` (el Archivo), `M3-puertas-del-casino` (el Casino) y `M4-turno-de-guardia` (la Torre del Reloj). Un plan
+  del Jefe los pide como una lámina: `:::visual M1-carga-del-furgon`.
 
 ### 6.9.11 Tres guiones completos
 
@@ -19389,7 +19774,7 @@ narracion = "`primero` recibe un pase de visita al hueco 0. Su cinta empieza aqu
 [[paso]]
 linea = 4
 ops = [{ op = "prestar", de = "botines", tipo = "obra", motivo = "push necesita un pase de obra" }]
-narracion = "`push` necesita un pase de obra, pero el pase de visita de `primero` sigue vivo. Artículo E0502. El Escribano no mira si queda sitio: no puede saber cuándo habrá mudanza, así que no deja pedir un pase de obra mientras un pase de visita siga en uso."
+narracion = "`push` necesita un pase de obra, pero el pase de visita de `primero` sigue vivo. Artículo E0502. No mira si queda sitio: mientras alguien visite, no hay obras."
 hipotesis = "Si no quedara sitio, `push` podría tener que mudar el estante a otra taquilla más grande, y el pase de `primero` miraría un estante vacío. Por eso existe la regla, aunque hoy quedara sitio."
 
 [[paso]]
@@ -19431,7 +19816,7 @@ opcional, pero el juego promete lámina tras cada fallo, en los rayos X y en el 
 La regla de respaldo: un reto sin `guion` usa el **guion canónico de su concepto principal** (uno
 por llave, campo `guion` de `conceptos.toml`), con su propio ejemplo y no con el código del reto:
 sin sincronía de líneas y con el sello «Simplificado»; los rayos X de ese reto solo resaltan
-líneas. Los retos N2 y N3 de las paradas 5, 6 y 13 (propiedad, préstamos y *lifetimes*) llevan
+líneas. Los retos N2 y N3 de las paradas 5 y 6 (propiedad y préstamos) y los de cintas de la 13 (6.15, punto 117) llevan
 siempre guion propio, y la CI lo exige. La cifra de 69 guiones se recalcula con esta regla al
 repartir los retos (CO10), y el reparto de guiones por parada se lleva a 7.4.1 c.
 
@@ -19513,8 +19898,11 @@ es quien decide si la caja se abre.
 
 ### 6.10.3 Comandos de Tauri
 
-Son los **únicos** que la interfaz puede llamar, declarados en `capabilities/predeterminada.json`.
-Sin *plugins* `shell` ni `fs`: la interfaz no puede lanzar procesos ni leer archivos.
+Son los **únicos** que la interfaz puede llamar. Cada uno está en tres sitios: `build.rs` (con
+`AppManifest::commands`, Tauri rechaza los que no estén), su permiso en
+`capabilities/predeterminada.json` y el `generate_handler!` de `main.rs`; una prueba comprueba que
+coinciden. Sin *plugins* `shell` ni `fs`: la interfaz no puede lanzar procesos ni leer archivos. El
+*plugin* de los diálogos solo lo usa Rust, y la interfaz nunca ve una ruta.
 
 **Enlaces externos.** El escritorio abre el Libro en español, «Abrir en el Playground oficial», el
 repositorio de «Ver cómo está hecho», rustup.rs y la página de descargas con `tauri-plugin-opener`
@@ -19539,12 +19927,19 @@ Tres cosas que S9 dejó fijadas [verificado en S9]:
 | Comando | Qué hace |
 |---|---|
 | `estado_taller` | Busca Rust **sin depender del PATH heredado** (un programa de Windows se queda con el PATH que tenía al arrancar): primero en `%CARGO_HOME%\bin` o `%USERPROFILE%\.cargo\bin`, después en el PATH de usuario leído del registro (`HKCU\Environment`). Resuelve la ruta real con `rustup which rustc` (o `rustc --print sysroot`) y desde ahí llama a ese `rustc.exe` directamente, sin el proxy de `rustup`. Comprueba `rustc --version` (exige 1.85 o posterior por la edición 2024) y el objetivo con `--print target-libdir --target wasm32-wasip1`. `rustup which rustc` depende de la carpeta de trabajo: desde el repositorio elige la 1.100.0 de `rust-toolchain.toml`; desde el menú Inicio, la versión por defecto del jugador, que es lo correcto [verificado en S9] |
-| `preparar_taller` | Solo tras pulsar «Preparar el taller» y confirmar: `rustup target add wasm32-wasip1` con su salida en vivo |
+| `preparar_taller`, `parar_taller` | Solo tras pulsar «Preparar el taller» y confirmar: `rustup target add wasm32-wasip1`, con cada línea en cuanto sale, por un `Channel`. `parar_taller` corta lo que se esté compilando o ejecutando |
+| `reto_del_taller` | Con qué se empieza un reto: archivos, firmas y pruebas visibles. De las ocultas, solo el nombre |
 | `comprobar_codigo` | `rustc --emit=metadata`: tipos y préstamos sin generar código, para avisar mientras se escribe. Usa **el mismo prefiltro, el mismo entorno, la misma carpeta temporal (con `--out-dir` dentro de ella) y el mismo Job Object** que `probar_reto`, porque las macros se expanden igual. Solo puede haber un `rustc` vivo por ventana: el nuevo cierra al anterior |
-| `probar_reto` | El recorrido del diagrama. Falta que acepte los archivos de `[[archivo]]` y que el tipo TypeScript de `Diagnostico` lleve `archivo` (ES03) |
-| `probar_pruebas_propias`, `probar_programa`, `jugar_atraco` | Por añadir en ES03 [detectado en S10]: las pruebas `#[test]` del jugador (La Maqueta, `PF2` y `J15`); un programa completo con sus capacidades y sus archivos (`PF5`); y la fase 6 del Banco (`PF6`) |
-| `guardar_partida`, `cargar_partida`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7) |
-| `datos_uso_enviar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): valida el lote con `datos-uso` y lo envía con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. La CSP de la ventana no cambia (6.11.6) |
+| `probar_reto` | El recorrido del diagrama, con uno o varios archivos y en las cuatro formas de T13. Avisa por un `Channel` de por dónde va. Con `forma = "cerradura"` lanza los atracos: por eso no hay `jugar_atraco` |
+| `medir_proyecto` | Lo que mira la rúbrica del Banco Central (K38): el atraco, las pruebas propias y las chapuzas que cazan, los avisos, los nombres, las funciones largas, los comentarios y los módulos. La nota la pone el núcleo |
+| `probar_respuesta` | Una respuesta que el juego no conocía (2.4.5). Si funciona, la apunta en `propuestas.json` |
+| `probar_programa`, `probar_pruebas_propias` | El taller libre: ejecuta un programa con lo que se teclea, o pasa sus `#[test]` |
+| `etapas_del_taller`, `copia_de_etapa`, `ejecutar_etapa`, `probar_etapa`, `comprobar_encargo` | Las 14 etapas y los encargos T14 |
+| `leer_trabajo`, `guardar_trabajo`, `olvidar_trabajo`, `abrir_en_editor` | El código a medias (2.11.2). `abrir_en_editor` usa Visual Studio Code si está y, si no, abre la carpeta |
+| `cuantas_propuestas`, `exportar_propuestas` | «Exportar propuestas» |
+| `lista_de_partidas`, `cargar_partida`, `guardar_partida`, `copias_de_partida`, `restaurar_copia`, `borrar_partida`, `partidas_borradas`, `recuperar_partida`, `vaciar_borradas`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7). El identificador solo puede tener la forma `p-3f9a1c2e`: es el nombre de la carpeta |
+| `guardar_archivo` | «Guardar como» para lo que se exporta como texto: el diario de sesión y lo que se ha enviado. La interfaz pone el contenido y un nombre; la carpeta la elige quien juega en el diálogo de Windows |
+| `datos_uso_enviar`, `datos_uso_borrar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): validan con `datos-uso` y envían con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. Sale lo que entendió el validador, no el texto que llegó. La CSP de la ventana no cambia (6.11.6) |
 
 ### 6.10.4 El arnés de pruebas
 
@@ -19698,16 +20093,15 @@ por el tipo de error de wasmtime [verificado en S2].
   `rust-lld`, que viene con `rustup` [verificado: está en la *toolchain* del usuario]. Compila
   también en un Windows **sin** Build Tools [verificado en S2, en Windows Sandbox].
 - **Hasta 8 procesos, no 1:** `rustc` lanza el enlazador como proceso hijo; con un límite de un
-  proceso fallarían todas las compilaciones. `rustc` entra en el Job Object justo después de lanzarlo,
-  cuando todavía no ha lanzado el enlazador; para cerrarlo del todo habría que crearlo suspendido
-  (pendiente, TA01).
+  proceso fallarían todas las compilaciones. `rustc` se crea en pausa, entra en el Job Object y solo
+  entonces empieza a correr: no hay ningún momento en que esté fuera.
 - **La versión de Rust del jugador puede no ser la 1.100.** El taller juzga por **pruebas** (pasa o
   no pasa), no por el texto de los mensajes, así que es robusto. Si es anterior a la 1.85, pide
   `rustup update`.
 - **wasmtime o wasmi:** se empieza con wasmtime 48, la versión con soporte largo (el *sandbox* es su
   producto principal y está muy auditado; 6.3.1 explica por qué la LTS). Si el **programa** del instalador pasa de 25 MB, se cambia a wasmi 2.0.6,
-  un intérprete pequeño también con combustible (K71). Hoy cabe con poco margen: unos 23,7 MB, de los
-  que `syn` con `full` pone unos 2,1 [medido en S10]. Antes de cambiar de intérprete, buscar las
+  un intérprete pequeño también con combustible (K71). Hoy cabe: 21,0 MB con el perfil `escritorio`
+  (6.4.2) [medido, 23-12-2026], de los que `syn` con `full` ponía unos 2 [medido en S10, con el perfil de serie]. Antes de cambiar de intérprete, buscar las
   `#[test]` con las fichas de `rustc_lexer`, que ya es dependencia, ahorraría esos 2 MB.
 - **Salida demasiado larga:** cuando el programa escribe más de la capacidad de la tubería, la
   escritura falla y la instancia termina con error, **sin** ningún `panic!` [verificado en S2 con
@@ -20107,12 +20501,13 @@ Tuerto (`/clasico`) reproduce el clásico con `nucleo::clasico` y enlaza a la te
 |---|---|
 | Formato | Instalador **NSIS** (`Revientacajas_x.y.z_x64-setup.exe`) «solo para este usuario», sin permisos de administrador. MSI no en la 1.0 |
 | WebView2 | `downloadBootstrapper`: Windows 10 y 11 ya lo traen; no añade peso |
-| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Hoy, sin los recursos: ejecutable de 22,9 MB e instalador de unos 5,2 MB [medido en S9], y unos 23,7 MB con `syn` [medido en S10]; queda poco margen. Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
+| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Hoy el programa ocupa **21,0 MB** y el instalador, con los 3,7 MB de arte que ya hay, 9,2 MB [medido, 23-12-2026]. Lo consigue el perfil `escritorio` (6.4.2): con el de serie serían 32. Lo vigila `app/scripts/medir-programa.mjs` en cada publicación. Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
 | Dónde | **GitHub Releases**, creadas como **borrador**: el usuario decide cuándo publicar. La web enlaza a la última: «Descargar para Windows (necesario para el taller)» |
-| Actualizaciones | `tauri-plugin-updater` con `latest.json` firmado. La clave privada va como secreto `TAURI_SIGNING_PRIVATE_KEY`, nunca en el repositorio |
+| Actualizaciones | `tauri-plugin-updater` con `latest.json` firmado, solo con la *feature* `actualizaciones`. El juego mira GitHub cuando se pulsa «Buscar actualizaciones», descarga, comprueba la firma y **lanza el instalador al cerrarse**, con la partida ya guardada y sin volver a abrirse. La firma lleva dentro el número de versión: una versión vieja no puede anunciarse como nueva. La clave privada va como secreto `TAURI_SIGNING_PRIVATE_KEY`, nunca en el repositorio; cómo se crea, en `escritorio/ACTUALIZACIONES.md` |
 | Firma de código | Sin firma hasta la 1.0 [usuario U11]: SmartScreen avisará de «editor desconocido». La página de descarga lo explica con capturas y publica el SHA-256 |
 | Configuración | `identifier: "online.joseardiles.revientacajas"`, `frontendDist: "../app/build"`, `devUrl: "http://localhost:5173"`, `beforeBuildCommand: "cargo xtask web"`, la CSP de la web (6.11.1) con `ipc:` y `http://ipc.localhost` en `connect-src`, sin `withGlobalTauri` |
-| Nombre del ejecutable | Hoy se instala como `escritorio.exe` [verificado en S9]. Se fija `mainBinaryName` antes de la primera versión publicada (ES04): cambiarlo después obliga al instalador a limpiar el antiguo |
+| Nombre del ejecutable | `Revientacajas.exe` (`mainBinaryName`): cambiarlo después de publicar obligaría al instalador a limpiar el antiguo. El juego de terminal se llama igual, así que en Windows `cargo build --release` en la raíz pisa el de `target/release`, que es el de las pruebas. El que se publica queda aparte, en `target/escritorio/` |
+| Ventana | Se abre donde se cerró, con el mismo tamaño (`ventana.json`, en `%LOCALAPPDATA%`). Si ese sitio ya no se ve, porque se ha quitado un monitor, sale centrada |
 | Arranque | ≤ 3 s en el equipo de referencia; el núcleo está listo unos 400 ms después de lanzar el proceso [medido en S9] |
 | Otras plataformas | macOS y Linux fuera de la 1.0: Tauri lo permite, pero falta probar el equivalente del Job Object |
 
@@ -20125,13 +20520,13 @@ entorno `produccion` de GitHub exige su aprobación. Los cambios se fusionan con
 
 | Archivo | Cuándo | Trabajos |
 |---|---|---|
-| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). |
+| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `dependencias` (licencias y avisos de seguridad con `cargo-deny`, 7.6.2); Lighthouse, dentro de `web` (7.6.9); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). |
 | `sensibles.yml` | Cada *pull request*, y al poner o quitar una etiqueta | La comprobación de archivos sensibles, abajo. Va aparte para que poner la etiqueta repita solo esto y no toda la CI |
 | `escritorio-pr.yml` | En las PR que tocan `escritorio/`, `crates/` o la frontera de `app/`, y una vez por semana | `cargo tauri build --debug --no-bundle` en Windows, para que un cambio del núcleo no rompa la app sin que nadie lo vea hasta el día de publicar. De momento lo hace, con las pruebas de humo por CDP (7.6.1), un trabajo de `ci.yml` en cada PR [verificado en S9] |
 | `web.yml` | A mano o con una etiqueta `web-v*` | Dos trabajos [usuario U05]: `compilar` (como `ci.yml`, sin secretos; sube `app/build` como artefacto) y `desplegar` (entorno `produccion`, con tu aprobación: descarga el artefacto y ejecuta `wrangler deploy`). Sin cachés de Rust ni de npm: en un flujo que publica, `zizmor` las marca como envenenamiento de caché, así que compila más despacio que la CI [verificado en S7]. Lleva la bandera de los datos de uso (`PUBLIC_DATOS_USO=si`) solo desde que el Worker de datos (WE06) está desplegado y la `v0.1.0` sale con la opción (regla de 7.4.4); hasta entonces, vacía. El destino real no se compila: lo decide la web al cargar, y solo es real en el dominio principal (6.11.6) [usuario U04] |
 | `web-vista-previa.yml` [usuario U05] | Solo a mano, siempre **desde `main`** (nunca en `pull_request` ni desde un *fork*) | Compila sin secretos (`publicacion` o `desarrollo`; para una PR, la cabeza de esa PR) y deja el artefacto para descargarlo y probarlo en local; solo para una prueba técnica sin personas, sube una URL de versión con alias (`pr-N`, `candidata`) con `wrangler versions upload --preview-alias`, en el entorno `vista-previa` y con tu aprobación [usuario FP14]; el trabajo con el *token* solo toma de la PR el artefacto `app/build` (6.11.5). La candidata es la misma compilación que se publicará: fuera del dominio principal la web usa el destino simulado y nada sale del equipo [usuario U04] |
 | `datos.yml` [usuario U04] | A mano, desde `main`, con aprobación | Despliega el Worker de datos (`deploy/cloudflare/datos/wrangler.jsonc`) y aplica las migraciones de D1 (`wrangler d1 migrations apply`) en el entorno `datos`, el único con el permiso de D1 (6.11.6). Ejecuta wrangler desde `deploy/cloudflare/datos`, porque `build.cwd` es relativo a la carpeta de ejecución [verificado en S12]. Después de cada despliegue, comprueba en el panel que la ruta `/datos/*` sigue en modo de fallo **cerrado** |
-| `escritorio.yml` | Con una etiqueta `v*` | Compila el instalador en `windows-latest` con `tauri-action` y crea la versión como borrador, con aprobación. Es la única compilación con la *feature* `datos-uso` [usuario U04]. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
+| `escritorio.yml` | Con una etiqueta `v*` | Dos trabajos, como `web.yml`: `compilar`, en `windows-latest` y sin secretos, hace el instalador y las notas; `publicar`, con tu aprobación, lo firma y crea la versión como borrador. No usa `tauri-action`, que compila y firma en el mismo sitio: así la clave nunca está donde corre el código de cientos de paquetes. Falla antes de compilar si la etiqueta no es la versión del juego o falta la clave pública. Compila con el perfil `escritorio` (6.4.2) y falla si el programa o el instalador no caben (6.11.3). Es la única compilación con las *features* `datos-uso` [usuario U04] y `actualizaciones`. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
 | `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm en `app/` y en `deploy/cloudflare`, que tiene su propio `package-lock.json`, y actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte. Lo que va unido a otra cosa se sube a mano: `wasm-bindgen` (con su CLI), `worker` (con `worker-build`), `ra-ap-rustc_lexer` (con Rust), `@playwright/test` (con la imagen de la CI y sus capturas), Tauri (los *crates* y los paquetes de npm, a la misma menor) y `rand` (juego congelado) |
 
 ```yaml
@@ -20171,7 +20566,7 @@ jobs:
       - run: npm audit signatures --prefix app # firmas y procedencia de los paquetes
       - run: npm run --prefix app check        # svelte-check: tipos y accesibilidad
       - run: npm run --prefix app test         # vitest
-      - run: cargo xtask presupuesto app/build
+      - run: cargo xtask presupuesto
       - run: npm run --prefix app e2e          # Playwright + axe en noche, día y movimiento reducido
   taller-windows:                             # el Job Object y wasmtime solo se prueban en Windows
     needs: rust
@@ -20212,12 +20607,13 @@ crear la etiqueta `clasico-v0.1.0` (decisión explícita en la tarea FP4).
 **Cadena de suministro.** Quien aprueba cada PR todavía está aprendiendo a programar, así que hay
 cambios de seguridad que ninguna revisión humana puede juzgar. Por eso: cada acción de terceros se
 fija por SHA con su versión en un comentario (`actions/checkout@<sha> # v7.0.1`,
-`actions/cache@<sha> # v6.1.0`, `Swatinem/rust-cache@<sha> # v2.9.3`,
-`tauri-apps/tauri-action@<sha> # action-v1.0.0`) y Dependabot las actualiza; cada trabajo declara
+`actions/cache@<sha> # v6.1.0`, `Swatinem/rust-cache@<sha> # v2.9.3`) y Dependabot las actualiza; cada trabajo declara
 sus permisos mínimos y `checkout` lleva `persist-credentials: false`; `zizmor` analiza los flujos;
 `npm ci --ignore-scripts` es lo normal (con una lista corta de excepciones justificadas en
 `app/package.json`) y la CI ejecuta `npm audit signatures`. El trabajo `sensibles` falla si una PR
-cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json` (cuenta el archivo entero),
+cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json` (cuenta el archivo entero), lo que
+firma y comprueba las versiones nuevas (`escritorio/src/actualizaciones.rs` y
+`app/scripts/firmar-instalador.mjs`),
 `.github/workflows/*`, `.github/dependabot.yml`, los límites de `crates/taller` (cuentan todo su
 `src/` y su `Cargo.toml`), `deploy/**` (incluidos `deploy/cloudflare/wrangler.jsonc` y
 `deploy/cloudflare/datos/**`) [usuario U05], `crates/datos-uso/**`, `servicios/datos/**`,
@@ -20399,10 +20795,10 @@ esta VM; si falla, `--edge-ip-version 4`].
 #### Fase 1. El modo clásico, también en `revientacajas-terminal` (WE04; semana del 22-03-2027)
 
 **1.1 PR del agente** (antes, con la etiqueta `seguridad-revisada`, porque toca `deploy/`):
-`deploy/aviso-terminal.sh`, `deploy/aviso.txt` con el texto «antes», `revientacajas-web.service`
-apuntando al envoltorio, `instalar.sh` y `actualizar.sh` que instalan los dos archivos,
-`deploy/comprobar-dominios.sh` y el apartado nuevo de `deploy/README.md`. El contenido exacto está
-en «Archivos nuevos y cambios en `deploy/`», más abajo. La fusionas y haces *push*.
+`deploy/aviso-terminal.sh`, los textos de `deploy/avisos/`, `revientacajas-web.service` apuntando al
+envoltorio, `deploy/comprobar-dominios.sh` y el apartado nuevo de `deploy/README.md` (**escritos**, sin
+fusionar). Qué hace cada uno está en «Archivos nuevos y cambios en `deploy/`», más abajo. Fusionarlos no enseña
+ningún aviso: el día de la fase, otra PR copia `deploy/avisos/antes.txt` a `deploy/aviso.txt`.
 
 **1.2 Segundo nombre en el túnel (VM):**
 
@@ -20426,10 +20822,7 @@ systemctl is-active cloudflared
 # Crear el registro DNS del nombre nuevo (CNAME con proxy hacia el túnel)
 sudo cloudflared tunnel route dns revientacajas revientacajas-terminal.joseardiles.online
 
-# Instalar el aviso «antes» (reinicia el juego: otros segundos de corte en la terminal).
-# Primero el pull y después el guion: actualizar.sh hace su propio «git pull», y bash seguiría
-# leyendo la versión vieja del guion, que instala el servicio nuevo sin el envoltorio ni aviso.txt.
-sudo git -C /opt/revientacajas pull --ff-only
+# Poner el aviso «antes» (reinicia el juego: otros segundos de corte en la terminal)
 sudo bash /opt/revientacajas/deploy/actualizar.sh
 ```
 
@@ -20469,8 +20862,8 @@ partida empezada en `http://` no aparecería en `https://`, y el *service worker
 bash /opt/revientacajas/deploy/comprobar-dominios.sh antes
 curl -fsS https://revientacajas-terminal.joseardiles.online/token      # {"token": ""}
 curl -fsS https://revientacajas-terminal.joseardiles.online/ | grep -o '<title>[^<]*</title>'   # ttyd - Terminal
-# En la VM: el envoltorio existe y el juego arranca (/token lo responde ttyd aunque el juego no arranque)
-test -x /usr/local/bin/revientacajas-aviso && test -r /usr/local/share/revientacajas/aviso.txt && echo "Envoltorio y aviso instalados"
+# En la VM: el aviso está y el juego arranca (/token lo responde ttyd aunque el juego no arranque)
+systemctl cat revientacajas-web | grep -q aviso-terminal.sh && test -r /opt/revientacajas/deploy/aviso.txt && echo "Envoltorio y aviso puestos"
 sudo -u juego timeout 10 /usr/local/bin/revientacajas </dev/null 2>&1 | grep -q 'Bienvenido' && echo "El juego arranca"
 ```
 
@@ -20483,8 +20876,7 @@ Y en el navegador (tú): abre los dos nombres, lee el aviso, pulsa Intro y juega
 
 **1.5 Vuelta atrás:** `sudo cp -a /etc/cloudflared/config.yml.antes-de-WE04 /etc/cloudflared/config.yml`
 y `sudo systemctl restart cloudflared`; en el panel, borrar el registro `revientacajas-terminal`; una
-PR que quite `deploy/aviso.txt`, y después ejecutar `actualizar.sh` (con el `git pull` antes, como
-en 1.2). El dominio principal no se ha tocado.
+PR que quite `deploy/aviso.txt`, y después ejecutar `actualizar.sh`. El dominio principal no se ha tocado.
 
 **Corte:** ninguno en el dominio principal. Las partidas abiertas de la terminal se cortan unos
 segundos en cada reinicio (hecho 12); ttyd vuelve a conectar al recargar.
@@ -20669,68 +21061,17 @@ El criterio B7 de H2 pedía «corte ≤ 5 min, anotado». Pasa a H1 dentro de A1
 
 #### Archivos nuevos y cambios en `deploy/`
 
-**`deploy/aviso-terminal.sh`** (se instala como `/usr/local/bin/revientacajas-aviso`; `src/` no se
-toca):
+| Archivo | Qué hace |
+|---|---|
+| `aviso-terminal.sh` | Enseña `deploy/aviso.txt`, si existe, espera a que se pulse Intro y abre el juego. Sin la espera, el juego limpiaría la pantalla y nadie lo leería. `src/` no se toca |
+| `avisos/antes.txt` y `avisos/despues.txt` | Los dos textos: que el juego se muda, y que esto es ya el modo clásico. Sin fechas (regla 2 de 7.2.6). Para enseñar uno se copia a `deploy/aviso.txt`; para quitarlo, se borra |
+| `revientacajas-web.service` | Al final de `ExecStart`, `/bin/sh /opt/revientacajas/deploy/aviso-terminal.sh` en vez del binario. Mismo usuario `juego` y mismo aislamiento |
 
-```sh
-#!/bin/sh
-# Enseña el aviso del modo clásico, si existe, y abre el juego de terminal.
-# El juego (src/) no cambia: el aviso vive fuera, en deploy/aviso.txt.
-AVISO=/usr/local/share/revientacajas/aviso.txt
-if [ -r "$AVISO" ]; then
-    cat "$AVISO"
-    printf '\n  Pulsa Intro para empezar la noche. '
-    read -r _tecla || exit 0
-    printf '\n'
-fi
-exec /usr/local/bin/revientacajas
-```
-
-La espera de Intro hace falta porque el juego puede limpiar la pantalla al arrancar y el aviso
-desaparecería sin leerse. Si la persona cierra la pestaña, `read` termina y el proceso sale.
-
-**`deploy/aviso.txt`**, texto «antes» (desde WE04 hasta el cambio):
-
-```text
-  Aviso: el juego de terminal se muda
-
-  Este juego ya está también en
-      https://revientacajas-terminal.joseardiles.online
-  Guarda esa dirección: allí seguirá, igual que hoy.
-
-  Dentro de poco, revientacajas.joseardiles.online será la casa
-  del juego nuevo: Revientacajas, el golpe del siglo.
-```
-
-**`deploy/aviso.txt`**, texto «después» (desde el cambio; se quita uno o dos meses más tarde
-borrando el archivo):
-
-```text
-  Estás en el modo clásico: el Revientacajas de terminal original.
-
-  El juego nuevo, Revientacajas: el golpe del siglo, está en
-      https://revientacajas.joseardiles.online
-```
-
-Sin fechas en ninguno de los dos (regla 2 de 7.2.6).
-
-**`deploy/revientacajas-web.service`:** la última línea de `ExecStart` pasa de
-`/usr/local/bin/revientacajas` a `/usr/local/bin/revientacajas-aviso`. Nada más cambia (mismo
-usuario `juego`, mismo aislamiento; el envoltorio solo lee de `/usr/local/share`, que
-`ProtectSystem=strict` permite leer).
-
-**`deploy/actualizar.sh` y `deploy/instalar.sh`:** después de instalar el binario,
-
-```bash
-install -m 755 "$DIR_CODIGO/deploy/aviso-terminal.sh" /usr/local/bin/revientacajas-aviso
-if [ -f "$DIR_CODIGO/deploy/aviso.txt" ]; then
-    install -D -m 644 "$DIR_CODIGO/deploy/aviso.txt" /usr/local/share/revientacajas/aviso.txt
-else
-    rm -f /usr/local/share/revientacajas/aviso.txt
-fi
-```
-
-La comprobación final de `instalar.sh` sigue ejecutando el binario directamente, sin aviso.
+**Nada se copia a `/usr/local`** [corregido, 22-12-2026]. La primera versión de este plan instalaba el
+envoltorio y el aviso con `actualizar.sh`. Tenía una trampa: `actualizar.sh` se actualiza a sí mismo a mitad de
+camino, y la versión vieja habría instalado el servicio nuevo sin el envoltorio que necesita, con el juego caído
+hasta repetirlo. Al leerlos del repositorio, un `git pull` trae a la vez el servicio y lo que usa, e
+`instalar.sh` y `actualizar.sh` no cambian.
 
 **`deploy/comprobar-dominios.sh`** (lo usan las fases 1, 3 y 4 y cualquiera que quiera mirar):
 
@@ -21586,8 +21927,7 @@ Rust]. Los ids que usa salen siempre del catálogo cargado, nunca de lo que tecl
    encendida y la marca no aparece en ningún cuerpo enviado. Una marca como `zz-marca-unica` no sirve:
    tiene forma de id de malentendido y pasaría la validación en ese campo [verificado en S12]. Lo mismo
    haría cualquier palabra en minúsculas, así que lo que protege ese campo es que su valor sale del
-   catálogo cargado; que `datos-uso` lleve además la lista cerrada de malentendidos queda para NR16
-   [propuesta].
+   catálogo cargado; `datos-uso` no lleva la lista cerrada de malentendidos («Cómo ha quedado al programarlos»).
 
 **El cliente: cola, lotes y envío.**
 
@@ -21712,6 +22052,30 @@ filas reales de S12 no hace falta todavía. Qué hacer si se acerca, en orden: a
 días; muestrear (solo una de cada dos sesiones envía `rueda` y `explicacion`); repartir por
 semestres en varias bases (10 bases y 5 GB por cuenta); y solo si tú lo decides, el plan de pago
 («Coste», más abajo).
+
+#### Cómo ha quedado al programarlos [propuesta, 22-12-2026]
+
+Todo lo de arriba está programado y probado de punta a punta: la interfaz de verdad, en Chromium, contra
+el Worker de verdad con D1 en local. Falta desplegarlo y las pantallas (la pregunta, P37 y P38); lo que
+hacen por dentro está en `DatosDeUso` (`app/src/lib/datos-uso/compartir.ts`). Donde el código se aparta de
+este apartado, o lo que decía no se podía hacer tal cual, ha quedado así:
+
+| Tema | Cómo ha quedado |
+|---|---|
+| Hechos con caja (H03, H04, H07 y H09) | `caja` y `aspecto` son opcionales: el repaso, el golpe del día y la mesa de trabajo no ocurren en ninguna caja |
+| H03 `caja_empieza` | Sale también al retomar en otra sesión una caja a medias: sin él, sus ruedas no se sabría de dónde vienen |
+| H05 y H06 | Llevan el guion (`G05-mover-string`), que ya dice de qué lámina es. No va `L05` |
+| H14 `repaso` | `termina` solo si se acaba; dejarlo a medias no es terminarlo |
+| `eleccion` | También en T06 y T11 cuando se elige de una lista |
+| Malentendidos | No hay lista cerrada en `datos-uso`: cambiaría con cada reto nuevo, y habría que desplegar el Worker a la vez que el contenido. Se comprueban la forma y que el valor salga del catálogo cargado |
+| Tiempos y tanteo | Los mide el núcleo y llegan en `Resultado.medida`: la interfaz no calcula nada |
+| Consultas | Siete, por días, en vez de las doce de «Cómo se consultan los datos»: sacan los hechos sin el número de sesión, y las cuentas las hace `datos_uso::metricas` en Rust, igual que con el diario. Así no hay dos versiones de cada métrica, una en SQL y otra en Rust |
+| Exportación | Un archivo JSONL por consulta y sin el número de sesión, en vez de `wrangler d1 export`: aquel lo escribía en el disco antes de poder quitarlo |
+| Sesión de `wrangler` | `cargo xtask datos` la abre y la cierra. **No hay permiso de solo lectura para D1**: el más corto es `d1:write` |
+| Totales mensuales (WE07) | Los suma el Worker cada noche antes de borrar, en una tabla larga, `total_mensual`: por reto y revisión, una fila por cada `clase` y `valor`, con su `cuenta` |
+| Lote rechazado en el escritorio | El comando contesta `400`, como el Worker: la cola lo trata igual en los dos sitios |
+| Bandera | `PUBLIC_DATOS_USO` se lee al compilar con `define` de Vite. Sin ella el módulo ni se genera; lo comprueba `cargo xtask presupuesto`, que con la bandera exige lo contrario |
+| Diario de sesión | El de la sesión en curso está siempre en memoria y se puede exportar. **Guardarlo de una sesión a otra viene apagado** y se enciende por partida (`datos.diario`): lleva lo que se teclea |
 
 #### Privacidad y ley
 
@@ -21934,7 +22298,10 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
 | Cierre de hito | Informe de calibración para la replanificación (2.10.3); actualizar la política si cambió el esquema | Tú con un agente | 1-2 h |
 | Año | Releer el DPA de Cloudflare y los límites del plan gratuito; decidir si la recogida sigue siendo útil (R60) | Tú | 1 h |
 
-**Cómo se consultan los datos.** Consultas guardadas en `servicios/datos/consultas/` [propuesta]:
+**Cómo se consultan los datos.** Las consultas guardadas en `servicios/datos/consultas/` sacan los hechos
+por días y sin el número de sesión; las cuentas de esta tabla las hace `datos_uso::metricas`, en Rust, y
+salen todas en el informe. El nombre es el de la consulta que iba a haber («Cómo ha quedado al
+programarlos», más arriba):
 
 | Archivo | Qué saca |
 |---|---|
@@ -21951,13 +22318,13 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
 | `retencion.sql` | Filas de más de 180 días (debe dar 0) |
 | `volumen.sql` | Filas por día, para vigilar las cuotas |
 
-Órdenes de `cargo xtask datos` [propuesta]:
+Órdenes de `cargo xtask datos`:
 
 | Orden | Qué hace |
 |---|---|
 | `informe --semana` | Ejecuta contra la base remota (`wrangler d1 execute --remote`) **solo las consultas `SELECT` guardadas y revisadas** de `servicios/datos/consultas/`, todas con `WHERE dia >= ?`, y escribe un informe en Markdown **solo con agregados** de n ≥ 10. Lo guarda fuera del repositorio y del alcance de los agentes; al agente le llega solo ese Markdown |
 | `informe --hito` | Lo mismo sobre la última exportación local, sin tocar la base remota |
-| `exportar` | `wrangler d1 export` a una carpeta fuera del repositorio, a una hora sin juego (una exportación bloquea la base mientras dura), y sustituye la columna `sesion` por un número nuevo por exportación; `--limpiar` borra las exportaciones de más de 7 días |
+| `exportar` | Las mismas consultas, día a día, a un archivo JSONL en `revientacajas-datos/`, en tu carpeta personal. El número de sesión no sale de la base: en su lugar va el puesto entre las de su día. `--limpiar` borra las exportaciones de más de 7 días |
 | `purgar --dia AAAA-MM-DD [--juego X.Y.Z]` | Borra todo lo llegado un día (y, si se indica, de una versión del juego), con `WHERE dia = ?`: el procedimiento de R58 para quitar un día de basura o de abuso. Pide confirmación y lo anota en el registro de incidentes |
 | `retencion` | La comprobación mensual |
 
@@ -21970,9 +22337,8 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
   login` deja en tu perfil de Windows un *token* con permiso de escritura en D1 que cualquier
   proceso de tu usuario podría usar, también un agente que trabaje en el mismo equipo. Por eso, o
   `wrangler login` solo para la orden y `wrangler logout` al terminar (`cargo xtask datos` lo hace
-  solo), o un *token* de solo lectura de D1 en una variable de esa terminal que no se guarda en
-  disco [sin verificar: que `wrangler d1 execute --remote` funcione con un permiso de solo lectura;
-  S12 no lo probó y queda para XT07]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
+  solo), o un *token* en la variable `CLOUDFLARE_API_TOKEN` de esa terminal, que no se guarda en
+  disco. `wrangler login` no ofrece un permiso de solo lectura para D1 [verificado en XT07]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
 - **Los agentes** escriben consultas y código, y leen **solo los informes agregados**. Nunca leen la
   base ni sus exportaciones, ni tienen el *token* (regla 10 de 7.9.6). Como el código de `cargo
   xtask datos` decide qué sale de la base y con qué n mínimo, `xtask/src/datos*` está en la lista de
@@ -22083,12 +22449,13 @@ Lo que queda sin verificar está en 6.15.
 
 ### 6.12.1 Presupuestos
 
-La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los del canon (d.17):
+La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada). Son los del canon (d.17):
 
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 154,2; 161,5 con la superficie completa [medido en NR02]. Eran 116,6 y 132,4 en S3: lo que crece es sobre todo leer el contenido y la partida guardada. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 118,7, con las láminas de las paradas 1 a 15; 6.15, puntos 105, 115, 123 y 129). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -22098,8 +22465,8 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | `indice.json` / JSON de un distrito | Al abrir / al entrar en la parada | ≤ 20 KB / ≤ 40 KB |
 | Arte de una parada / audio de una parada | Al entrar / después, solo con sonido | ≤ 300 KB / ≤ 1,2 MB |
 | Por tipo de caja: capa frontal + cerradura / apertura a 2x | En la primera caja de ese tipo | ≤ 25 + 60 KB / ≤ 500 KB |
-| CodeMirror | Primer reto con edición | ≤ 160 KB (142,6 según `medir-editor.mjs`, que desde S3 cuenta también el *runtime* de Svelte; lo propio del editor sigue en 80,2 [medido en S3]) |
-| Módulo de datos de uso (`app/src/lib/datos-uso/`) [usuario U04] | Solo tras consentir, fuera de la primera pantalla | ≤ 8 KB [propuesta] |
+| CodeMirror | Primer reto con edición | ≤ 160 KB (121,7, sin contar lo que ya trae cualquier página [medido, 22-12-2026]) |
+| Módulo de datos de uso (`app/src/lib/datos-uso/`) [usuario U04] | Al abrir una partida, solo en las compilaciones que lo llevan y fuera de la primera pantalla | ≤ 8 KB [propuesta] (7,1 con lo que comparte con el diario; 3,2 lo suyo [medido, 22-12-2026]) |
 | Lote de datos de uso (sin comprimir) | Al enviarse | ≤ 100 hechos y ≤ 48 KiB [propuesta] |
 | Cámara final | Al entrar en el Banco | ≤ 1,4 MB |
 | three.js, Threlte y `.glb` (fase 2) | Primera caja del distrito en 3D | ≤ 250 KB + ≤ 1,5 MB |
@@ -22108,26 +22475,26 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Arranque del escritorio | | ≤ 3 s (el núcleo está listo a los ~400 ms [medido en S9]) |
 | Partida guardada | | ≤ 300 KB tras un año |
 
-**Cómo se protege el presupuesto del WASM.** `lto` no se puede fijar para un solo paquete, así que el
-núcleo web se compila con un perfil propio en el `Cargo.toml` raíz: `[profile.wasm]` con
+**Cómo se protege el presupuesto del WASM.** `lto` no se puede fijar para un solo paquete, así que los
+dos módulos se compilan con un perfil propio en el `Cargo.toml` raíz: `[profile.wasm]` con
 `inherits = "release"`, `lto = true`, `codegen-units = 1` y `opt-level = "z"`. El *spike* S1 midió
 además un WASM con **la superficie completa** (todos los tipos de `Accion`, `Evento` y `Partida`, el
-*lexer* y `serde` para todos ellos), porque el final lleva 14 evaluadores, `memoria` y el
-comprobador de préstamos: aprobar S1 con un solo reto no garantiza el presupuesto en H2. La CI
+*lexer* y `serde` para todos ellos), porque el final lleva 14 evaluadores: aprobar S1 con un solo reto no garantiza el presupuesto en H2. La CI
 mide el tamaño en cada PR y avisa al llegar al 80 % de cada presupuesto. Si los datos medidos dicen
 que 490 KB no caben, la alternativa es subir el total a 650 KB y el tiempo a 5 s, con la medida en
 la mano.
 
 **Lo que ya se sabe del peso** [medido en H0]:
 
-- **Los guiones en JSON cuestan 20 KB** de los 46 que añade `memoria` al WASM: los `enum` con
-  `#[serde(tag = "op")]` generan mucho código. Si aprieta en H2, `xtask contenido` puede entregar las
-  operaciones en una forma plana o las escenas ya resueltas (S3).
+- **Los guiones en JSON costaban 20 KB** de los 46 que añadía `memoria` al WASM. Ya no: los lee `crates/json`,
+  como todo lo demás (5.14.1).
 - **`CodigoLeible` con Lezer pesa 39,4 KB**, el 40 % de los 100 de la interfaz. Para la portada hay dos
   caminos: pintar el código con las fichas del *lexer* de `rustc`, que ya están en el WASM (no
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
-- **`medir-editor.mjs`** debería descontar los trozos que la entrada ya carga (S3; CI05).
+- **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
+  Lo que más se acerca a su límite es el WASM de las láminas: 118,7 de 120 KB (6.15, puntos 49, 82 y 105).
+- **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
 
@@ -22281,7 +22648,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
    para las pruebas del jugador, porque libtest ignora ahí las pruebas `should_panic` (6.10.4).
 3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas eran
    116,6 KB, con la partida y `despachar` fueron
-   160,1, y con el contenido por distritos son 154,2 (6.12.1).
+   160,1, con el contenido por distritos, 154,2, con la corrección de respuestas, 181,5, y con todas las reglas
+   y un lector de JSON propio, 160,0 (6.12.1).
 4. **Cerrado** en S5, salvo verlo en VS Code: Taplo, el motor de Even Better TOML, respeta las cláusulas
    `if`/`then` del esquema, y `insta` acepta una ruta propia de instantáneas.
 5. **Cerrado** en S5: la forma interna del campo `[porque]` de los retos de elegir (informe, S5). El
@@ -22349,6 +22717,502 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     `cloudflared` 2026.4.0 o posterior conecta en esa VM con `--edge-ip-version auto`; que «Always
     Use HTTPS» de la zona se aplique también a la ruta y al dominio personalizado del Worker; y que
     el certificado avanzado que crea el dominio personalizado no tenga coste en el plan gratuito.
+
+**Lo que dejó abierto NR04:**
+
+21. **Cerrado**: el WASM se adelgazó antes de NR05 y NR06, de 188,4 a 145,7 KB con la superficie completa
+    (6.12.1).
+22. En T02 de nivel 2, después de marcar la casilla del pánico, el diseño pide elegir también su mensaje
+    (5.6). **Hecho** (punto 152).
+
+**Lo que dejó abierto el prólogo jugable (CO02):**
+
+23. **Publicarlo.** Está marcado como `publicado = false`: se juega en el servidor de desarrollo, y la web
+    publicada todavía no lo ofrece. El estado `revisado` pide que alguien lo haya jugado, y eso es tu
+    primera sesión (7.4.1, criterio 1).
+24. **El sonido. Cerrado:** suenan los efectos, los ambientes y la música (punto 32).
+25. **Los términos del glosario. Cerrado:** abren su explicación y están en el Cuaderno.
+26. **Pantallas que faltaban alrededor. Cerrado:** el expediente (P02), el estuche, los ajustes (P15), el
+    Cuaderno (P24) y el repaso.
+
+**Lo que dejó abierto la parada 1 (CO03):**
+
+27. **Publicarla**, igual que el prólogo (punto 23): `publicado = false` y los retos en `borrador` hasta que
+    alguien la juegue.
+28. **La escena secreta** del nombre de la ciudad y su insignia (parada 1, «Cómo quedó al construirla»).
+29. **El golpe del día. Cerrado:** tiene su pantalla y la última escena lo anuncia.
+
+**Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
+
+30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson (hay que descargarla) y el recordatorio. Los demás que faltaban aquí llegaron con los puntos 152 y 156.
+32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
+    (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
+    quepan. Los 60 KB de 5.13 son «en total» en un sitio y «por archivo» en `xtask`: manda `xtask` hasta que lo decidas.
+33. **Ferro es un dibujo en SVG**, no un render en 3D (A306), y los accesorios de la trastienda se dibujan encima (punto 147).
+34. **La lámina:** el enlace entre el código y el dibujo va con el puntero; con el teclado, lo mismo está en la
+    descripción y en la tabla. Las cintas de tiempo salen enteras, así que solo se ponen en láminas con pases y después
+    de responder. La manivela no se queda fija abajo en el móvil.
+35. **Las insignias por conseguir** enseñan su dibujo hundido en el esmalte; 5.6.4 solo hablaba de la silueta.
+36. **El plano** es una misma lista en las dos formas, colocada con CSS. La vista Ciudad y la ficha al lado están en el punto 146.
+37. **Rutas que cambian respecto a 4.2:** el resumen del repaso no tiene la suya (`/repaso` lo enseña al terminar), la
+    puesta al día es `/repaso?puesta=si`, y la revisión y los exámenes son `/distrito/[id]/revision`, `prueba` y
+    `examen`.
+38. **La política de privacidad** es una página de la web con listas, y tiene versión de lectura fácil (punto 164). Falta la dirección de
+    contacto (`CONTACTO_PRIVACIDAD`, en `app/src/lib/enlaces.ts`) y tu revisión (DO07) antes de encender nada.
+39. **«Ver cómo actualizar» (P28-1)** no está: no hay una página de confianza y en español a la que mandar.
+40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
+41. **«Deshacer»** sale en la propia página, donde ha pasado, y no en un telegrama de 10 segundos (CMP-10): así no hay
+    prisa.
+42. **La lectura fácil** cambia la presentación (4.15.6): letra normal en vez de cursiva, más aire, 56 caracteres, menos
+    adorno, iconos con su palabra, una instrucción debajo de cada pregunta, sin el selector de seguridad y «Leer en voz
+    alta» si el sistema tiene una voz en español. Los textos fáciles llegaron con el punto 164. Falta su fuente
+    (Atkinson), que hay que descargar.
+43. **El mercado y la trastienda (AP23)** están en su versión mínima. Por decidir: desde qué parada se vende cada esmalte
+    (ninguno tiene `desde`, así que salen todos), y si el golpe del día da «unas 80» monedas (3.4.8) o «unas 90» (P34).
+    El mercado se abre al acabar el prólogo, pero el Tuerto se presenta en la parada 1. Los esmaltes de la interfaz
+    se venden desde el punto 150.
+44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
+    se pulsa.
+45. **La máquina del Tuerto (P36)** ya tiene su pantalla, y se entra por la trastienda. La taquilla de la estación y ella
+    comparten la combinación y las respuestas. Con cuatro y cinco cifras, las respuestas van con el signo y la leyenda
+    debajo: las palabras no caben.
+46. **El refuerzo de las paradas 0 a 2 (CO10):** 18 retos más, y cada ranura tiene dos tipos o más. El motor elige la
+    variante sin mirar la rueda de antes, así que dos seguidas pueden ser del mismo tipo.
+47. **La lámina L03** sale de una escena nueva del motor, el taller, con la operación `entregar`. El WASM de las láminas
+    queda en 118,9 de sus 120 KB: la próxima escena obliga a recortar o a subir el tope (6.12.1).
+48. **El decorado F03** está hecho en SVG con las variables del tema, como los otros tres (6,4 KB).
+49. **La lámina L04** sale de la escena `vias`. Para que cupiera, las láminas de la web ya no llevan el analizador de
+    `rustc`: los nombres que hay en una línea los busca uno propio y pequeño (`crates/memoria/src/codigo.rs`), que las
+    pruebas comparan con el de `rustc` en todos los guiones. El WASM bajó de 118,9 a 112,8 KB, y con la escena nueva va
+    por 117,1 de 120. Si hace falta más sitio, el siguiente recorte son las tablas de `{:?}` en `Valor::codigo`
+    (2 o 3 KB).
+50. **La traza de L04** es una tabla debajo del código, con una fila por vuelta, y ocupa el sitio de la terminal: con las
+    dos no cabía la manivela en la pantalla.
+51. **El diario de sesión** se enciende en Ajustes, Tus datos, con «Guardar el diario» (3.12.11). Está apagado por
+    defecto. El plan no decía cómo se encendía.
+52. **Los guiones de las sesiones de prueba (CO09)** están en `docs/sesiones/`. Los que no conviene leer antes de la
+    sesión van en `docs/sesiones/no-abrir/`. El cuestionario de después dura 10 minutos, y no 7. Para H2, las paradas 0
+    a 6 no caben en dos o tres sesiones con una partida nueva: se entra en las paradas 1 a 4 con la prueba de acceso.
+    En el escritorio, a la pregunta de los datos de uso hay que contestar «Ahora no»: irían al servidor de verdad.
+53. **La Calle de los Oficios (parada 3)** tiene su plan, 46 retos sueltos, tres cajas con 14 ranuras de tres variantes, `J03`
+    en tres pasos y cuatro escenas. Es la primera parada en la que se escriben funciones enteras con red. R03.42 parte de
+    un programa que compila y no hace lo que debe: un «arreglar» no tiene por qué empezar con un error. R03.5 se titula
+    «Cuarenta monedas menos», porque el título del temario daba la respuesta.
+54. **T08 y T09 ya tienen pantalla.** En T08 se toca la línea y, solo después, sale el arreglo: verlo antes diría cuál es
+    la línea. T09 usa los huecos de T04, y el resultado enseña el error de la combinación elegida. Falta la traza del
+    caso que falla en T08 (4.6.4), que hoy se cuenta con el parte de la inspectora o con la salida.
+55. **Las Cocheras del Tranvía (parada 4)** tienen su plan, 46 retos sueltos, tres cajas con 14 ranuras de tres variantes,
+    `J04` en tres pasos y cuatro escenas. Es la primera parada en la que la caja del distrito es un programa entero, con
+    su `main`. «Salir de dos bucles a la vez» cierra la primera caja fuerte y no la última: así las dos tienen el reparto
+    de niveles del canon. R04.7 imprime `2-3` y no «Pasillo 2, caja 3», como en el temario, para caber en 42 columnas.
+    C04.7 y C04.10 no tienen guion propio.
+56. **El decorado F04** y el ambiente y la música de la parada 4 son propios, hechos con los mismos generadores que los
+    de las paradas 0 a 3. Nada viene de Freesound.
+57. **El taller (AP16)** está entero: práctica libre, «Preparar el taller», las 14 etapas y la caja del distrito escrita.
+    Con el taller listo, entrar en la caja del distrito lleva a escribirla, y siempre se ofrece montarla por piezas; las
+    dos cosas abren lo mismo. En el taller las pistas no cuestan nada: no hay botín que perder. Los encargos de las etapas
+    (T14), el gran golpe y las chapuzas de los jefes tienen motor, pero ningún contenido los usa y por eso no tienen
+    pantalla. El comando `probar_codigo` se ha quedado sin uso.
+58. **La versión de escritorio (P33)** no tiene todavía instalador que descargar, y la página lo dice. Al publicarlo, basta
+    con poner su dirección en `INSTALADOR`, en `app/src/routes/escritorio/+page.svelte`.
+59. **El código en un móvil.** A 390 px, el número y la sangría se llevaban un tercio del ancho y las líneas con cuatro
+    niveles se partían por la mitad de una palabra. En pantallas estrechas, el margen es más corto y cada nivel entra
+    dos letras en vez de cuatro; lo que se copia lleva los cuatro espacios. De paso, en el ordenador caben 44 columnas en
+    la ventanilla de código a 1280 px, tres más que antes (después, las 60 del punto 63).
+60. **El Puerto (parada 5)** tiene su plan de 8 pantallas, sus láminas, tres cajas con 14 ranuras, `J05` en tres pasos y
+    cinco escenas. Para cumplir el reparto de niveles, C05.7 en N3 va en la aduana y el muelle lleva dos ranuras de
+    C05.8. R05.52 «Guardar sin perder el botín» se arregla con un préstamo, que se enseña una parada después: es ahora
+    **R06.30**, del Archivo, y en este documento queda como ejemplo de formato. «Las correcciones válidas son dos de
+    cuatro» (2.4) se juega eligiendo una, y valen las dos. En `J05`, las copias escondidas no se buscan por el nombre de la función: dos pruebas ocultas
+    comparan con `as_ptr()` si la taquilla es la misma. Y en la tabla de la traza, lo que una función devuelve queda
+    «movido» en su parámetro, no «liberado».
+61. **El Archivo Municipal (parada 6)** está entero en sus dos salas: un plan para las dos, tres cajas por sala, `J06` para
+    cerrar la primera, `J07` y cinco escenas. Cada caja lleva cuatro ranuras propias y 1, 2 y 2 ruedas intercaladas: son
+    24 ranuras y no 28, porque con más las cajas pasarían de 6 ruedas. `J06` no retira el pestillo. R06.27 es de «¿compila?» y no de arreglar:
+    al arreglar, la ficha del Escribano sale antes, y ahí `rustc` da la solución. R06.18 empieza por E0308 y no
+    por E0596.
+62. **El Archivo se descarga en dos archivos**, uno por sala, para no pasar de 40 KB. El plan es de las dos y va con el
+    primero, así que los retos que pregunta están en los dos: el núcleo admite el mismo reto en las dos salas de un
+    distrito si es idéntico. Las escenas van con su sala y solo pueden preguntar retos de ella. El decorado
+    lo elige también la sala (`app/src/lib/escena/salas.ts`).
+    La primera sala pesa 39,8 KB: para añadir algo ahí hay que quitar otra cosa.
+63. **La lámina de cada reto** ya se ve al jugar (4.7.4): «Ver la lámina paso a paso» en el resultado, la tecla `L`, los
+    rayos X, la dificultad Aprendiz, el ajuste «Ver el mecanismo mientras pienso» y el refuerzo de Reme. Antes de
+    contestar se para en `paso_guion`, sin terminal, sin el sello del Escribano y con las cintas abiertas; si los rayos X
+    no dicen dónde parar, no se enseña. El validador comprueba que hasta ahí la narración no da la respuesta. **P12** es un
+    diálogo a pantalla completa con dirección propia: atrás, Escape y «Volver a la rueda» lo cierran sin perder
+    lo contestado. El código de la mesa recibe el ancho de su línea más larga, y a 1280 px caben las 60 columnas de 2.4.
+    `lamina_antes` ya se apunta en los datos de uso (punto 153). Falta la lámina en el parte de la inspectora.
+64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
+    letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
+    literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
+    admite un solo error; y una función no puede devolver un trozo de un literal. De las fichas (parada 7): el formulario
+    en blanco no se dibuja, solo las rellenas; y una ficha sin rótulos sale con el renglón `0`.
+65. **El decorado, el ambiente y la música** de las paradas 5 y 6 son propios, con los generadores de siempre. El
+    Archivo tiene un decorado por sala. La tabla de 5.13.2 pide «Grabación propia» para el Archivo: de momento es
+    síntesis, como en los demás.
+66. **Las ruedas mezcladas (canon d.8) no salían en una sesión nueva**: el núcleo solo mezclaba retos de distritos ya
+    descargados, y la aplicación solo descarga el que se juega. Ahora `falta_para` dice también qué distrito conviene
+    descargar antes de empezar una caja (dos como mucho); si no se puede, la caja se empieza con las ruedas que haya. Y al
+    volver a una caja o a una ronda a medias se vuelven a pedir los distritos de las ruedas que le quedan, que antes
+    dejaban la mesa sin pregunta.
+67. **La política de privacidad (DO07)** tiene un borrador en `app/src/routes/privacidad/+page.svelte`, con el contacto
+    vacío a propósito. Hay que revisarla antes de publicar nada que recoja datos.
+68. **Lo que casi nadie abre no viaja con la portada.** La interfaz inicial llegó a 103,4 KB, con el tope en 100 (6.12.1).
+    Los atajos (P31), los avisos recientes (P32), el cajón secreto de la portada e «Importar progreso» se descargan la
+    primera vez que se piden, y vuelve a haber 2,5 KB de margen. Sin conexión siguen estando: el service worker los
+    guarda al instalarse. Lo nuevo que se ponga en el marco (`+layout.svelte`) o en la portada tiene que ganarse el sitio.
+69. **Safari no da el foco a un botón pulsado con el ratón**: se queda en la página. Lo que devuelva el foco a «donde
+    estaba» necesita un sitio de repuesto, y nada puede suponer que lo que tiene el foco es pequeño. Por eso los avisos
+    saltaban de una punta a otra sin parar cuando el foco estaba en la página entera, también al «Saltar al contenido» en
+    cualquier navegador; está arreglado. WebKit para Windows se comporta como Safari y el de Linux, que es el de la CI,
+    no siempre: conviene pasar las pruebas también en Windows.
+70. **Un solo archivo para lo que cargan todas las pantallas.** SvelteKit pone aparte cada módulo que comparten dos o más,
+    y la portada llegó a pedir 58 archivos, muchos de menos de 1 KB. En `vite.config.ts`, el grupo `marco` junta lo que
+    ya descargaban todas (el marco y la página de error): 33 archivos y unos 6 KB menos en cada pantalla. Juntar por
+    tamaño, que es lo que se suele proponer, triplicaba el peso de la portada. Lo que importa el arranque de SvelteKit va
+    en otro grupo, `arranque`: dentro del `marco`, el juego no sabía su versión y se recargaba sin parar.
+71. **La primera visita no espera al núcleo.** Saber si hay partidas guardadas ya no lo necesita (`hayAlguna` en
+    `almacen.ts`): el menú y los ajustes salen enseguida, y el núcleo se descarga después de pintarlos. Y el pie de la
+    portada, en estrecho, no se ve hasta que está el menú: antes daba un salto (0,15, con el tope en 0,1).
+72. **Curiosear espera a la lista de insignias.** Se descarga aparte, y sin ella el núcleo no da ninguna: la daba, sin
+    aviso, con lo siguiente que se hiciera. Lo que se lee y lo que se curiosea se apunta cuando ya está
+    (`juego.coleccion`, en `lecturas.ts`).
+73. **Volver a intentarlo tiene que volver a intentarlo.** Si fallaba la descarga del núcleo o la de las láminas, el fallo
+    se quedaba guardado y el botón repetía el mismo error hasta recargar la página. Lo que se descarga una sola vez pasa
+    ahora por `unaVez` (`descargas.ts`), que no recuerda los fallos, y los cortes de la red se cuentan en español.
+74. **La Jefatura (parada 7)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J08` en tres pasos y cuatro escenas,
+    con decorado, ambiente y música propios. Cada caja lleva cuatro ranuras suyas y 1, 2 y 2 mezcladas: son 12 y no 14, por
+    lo mismo que en el Archivo (con más, pasarían de 6 ruedas). R08.7 es «La ficha que no se fotocopia», y el R08.7 del
+    temario, **R08.8**. `J08` tiene un método más que el temario, `renovar(self, intentos)`: con los otros tres, `self` no
+    era la respuesta buena en ninguno. En esta parada la lámina de cada reto no es obligatoria: la llevan los que usan el
+    programa de una de las diez. Su JSON pesa 39,4 KB de los 40 que caben: lo que dice `rustc` de cada opción incorrecta
+    también va dentro, así que un reto más obligaría a quitar algo.
+75. **Lo que el Escribano prohíbe no se dibuja hecho.** Al escribir en un campo sin permiso (E0594), la lámina enseñaba el
+    valor nuevo junto a la marca del error. Ahora se queda el que había, como ya pasaba con un casillero lacrado (E0384).
+    Además, un paso puede mover `gato.apodo` en una línea que solo dice `..gato`.
+76. **Treinta líneas para elegir firmas.** El validador ya deja las 30 que pide 2.2.8 en los retos de huecos de C08.6; antes
+    se quedaba en 25. En esos retos no hay lámina mientras se piensa: `paso_guion` no se admite en los huecos, así que los
+    rayos X de R08.4 (2.7.8) señalan líneas en vez de enseñar la lámina.
+77. **Una ficha por artículo.** Cuando el mismo error salía en dos líneas, el resultado repetía la ficha del Escribano
+    entera, con los mismos arreglos. Ahora es una sola: dice en qué líneas sale y guarda dentro todos los mensajes de
+    `rustc`. Vale para los retos, el plan del Jefe y el taller (`articulos.ts`).
+78. **El Casino Oriente (parada 8)** tiene su plan de 8 pantallas con el minijuego M3, diez láminas, tres cajas, `J09` en tres
+    pasos y cuatro escenas, con decorado, ambiente y música propios. Como en la Jefatura, son 12 ranuras suyas y 1, 2 y 2
+    mezcladas, y no las 14 del canon. Las llaves no van por orden de número: C09.4 cierra la hucha, C09.5 (N3) la ruleta y
+    C09.7 (N1) abre la banca, para que cada caja siga la curva de niveles; solo la banca se aparta de ella, porque empieza con
+    un N1. R09.2, R09.6, R09.7 y R09.8 preguntan lo mismo que en el temario con otros programas. Su JSON pesa 36,5 KB de 40: en
+    un «completar el `match`», cada hueco de más multiplica las combinaciones que hay que compilar y guardar, así que casi todos
+    tienen uno.
+79. **La lámina de las rampas (L12)** es un tablero propio (`rampas`), con `match`, `if let` y `let ... else`. El motor sabe por
+    qué rampa baja la ficha, porque compara el patrón con el valor; lo que dice un portero (`if`) lo escribe el guion, que el
+    motor no hace cuentas. En un `match` no se puede soltar una ficha que no encaja en ninguna rampa: ese programa no compila, y
+    la lámina lo cuenta en pasos grises. A 390 px, los patrones largos bajan de renglón.
+80. **Al arreglar, se cuenta lo que hace el arreglo.** Cuando se elegía entre varias propuestas, el resultado enseñaba siempre
+    el error que había antes, con un «todavía no compila», aunque la elegida compilara o acabara en pánico. Ahora se lee el
+    dictamen de la propuesta (`tipos.ts`). De un cambio que nadie había previsto no se dice nada que no se sepa: se recuerda el
+    error, si lo había. Pasaba en todas las paradas.
+81. **La ayuda que `rustc` escribe junto a la marca** (`^^^ help: use this instead: ...`) se quedaba sin su traducción: no se
+    encontraba su sitio en el mensaje. Había casos en seis paradas (`colocar`, en `crates/taller`).
+82. **El motor de las láminas vuelve a caber.** Con L12 llegó a 122,8 KB y su tope son 120; ahora son 119,1. Salieron las
+    tablas de todos los alfabetos (los nombres de los programas del juego están en español), los mensajes de error de
+    `serde_json`, que nadie llegaba a ver, y el `{:?}` de los textos, que era el recorte apuntado en el punto 49 y dio menos de
+    lo previsto (0,4 KB). La próxima lámina nueva obliga a otro recorte: quedan las tablas que usa Rust para contar que un texto
+    se ha cortado a mitad de una letra (menos de 2 KB), y para quitarlas hay que cambiar todos los `texto[a..b]` por `get`.
+83. **El Ayuntamiento (parada 9)** tiene su plan de 8 pantallas, siete láminas, tres cajas, `J10` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las dos anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa
+    32,5 KB de 40. Tres detalles no son los del temario: en R10.2 el error está en la línea 23, y no en la 20, porque el formato
+    de los retos parte la línea del constructor; R10.6 da el aviso `dead_code`, y lo explica; y C10.8 enlaza con el capítulo 2
+    del Libro, que es donde se usa `rand`, y no con el 14. `J10m` es un programa de una pieza y `J10` lo reparte en cuatro
+    archivos: `xtask` comprueba que son el mismo sin mirar la sangría.
+84. **La lámina del organigrama (L13)** dibuja los módulos uno dentro de otro, porque es lo que decide quién puede pasar, y el
+    camino por los pasillos, de puerta en puerta. Una ruta se escribe en el guion **como en el código** (`crate::`, `super::`,
+    `self::` o relativa al departamento desde el que se pide), y el motor calcula hasta dónde se llega: E0603, E0616, E0432 y
+    E0433. `use` tiene su operación, `tarjeta_de_visita`, con `como` para el `as`. Un método que se llama igual que un campo se
+    escribe con paréntesis: `banda::Ladron::dinero()`. De otro *crate* solo se dibuja la fachada.
+85. **Un guion puede llevar más archivos** (`[[archivo]]`, como un reto), para que la lámina de `mod tienda;` compile de verdad. Solo
+    los usa la CI: no viajan en el JSON.
+86. **Varios archivos a la vista.** Un reto enseña `src/main.rs` y los demás, cada uno con su nombre encima. También puede
+    enseñar un `Cargo.toml`, que es lo único que se lee y no se compila: así se pregunta por las dependencias sin tener que
+    instalarlas. La regla que prohibía `rand::` en los retos (el azar cambia en cada ejecución) se quitó: aquí se compila sin
+    Cargo, así que un programa con `rand` solo puede enseñar su error. Un reto con más archivos no se puede llevar al Playground
+    oficial: allí cabe uno, y trae `rand` puesto. Y las rutas que escribe `rustc` en Windows (`src\tienda.rs`) se guardan con `/`,
+    para que la CI, que verifica en Linux, diga lo mismo.
+87. **El orden de la línea es el del mapa.** En los archivos de cada parada, el Gran Hotel seguía esperando al Ayuntamiento,
+    La Maqueta a la Torre y La Conservera solo a La Maqueta. Ahora es como en 2.5.2: tras el Casino se abren a la vez el
+    Ayuntamiento y el Gran Hotel; tras Correos, los Gremios y La Maqueta; y La Conservera pide la Torre y La Maqueta.
+88. **El motor de las láminas, en 116,0 KB de 120.** Se hizo el recorte que anunciaba el punto 82: los textos se cortan con un
+    ayudante propio (`crates/memoria/src/texto.rs`) que no puede entrar en pánico a mitad de una letra.
+89. **«¿Compila este programa?», y nada más.** En 55 retos de todas las paradas, el enunciado seguía con «Si no compila, ¿por
+    qué?» casi solo en los que no compilan, y con «Si compila, ¿qué imprime?» en los que sí: se acertaba el lado sin leer el
+    código. Se ha quitado, porque la mesa ya pide el porqué o la salida, y `xtask` no deja que vuelva.
+90. **El Gran Hotel Continental (parada 10)** tiene su plan de 8 pantallas, doce láminas, tres cajas, `J11` y cuatro escenas,
+    con decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa
+    33,3 KB de 40. Cambian cinco títulos del temario, porque daban la respuesta o una pista clara: R11.1 «Un botín más en el
+    estante», R11.2 «La cinta del año», R11.4 «El diario de la banda», R11.5 «El Gato pide habitación» y R11.6 «Los intentos, por
+    diez». Los cuatro N2 de predecir se escriben, como manda 6.6. Y un `Vec` o un `HashMap` del que no se sabe qué guarda da
+    E0282, no E0283.
+91. **La lámina del estante, la cinta y el guardarropa (L14)** es la escena de memoria de siempre con tres piezas nuevas. El estante
+    enseña los huecos libres a trazos; cuando no cabe nada más, `empujar` **se lo lleva entero a otra taquilla** y la de antes
+    queda vacía: así se ve a qué apuntaría un pase viejo. El guardarropa dibuja la clave en
+    una chapa y el valor en su percha. Y `mover` admite `mas`, que es `let a = de + &mas;`: el `+` se queda con la llave de la
+    izquierda y le pega una copia de la derecha.
+92. **«En otra ejecución».** Un paso con `otra_vez = true` dibuja lo de `supuesta` como algo que sí pasa, pero en otra ejecución del
+    mismo programa. Es como se enseña que las perchas de un `HashMap` no guardan ningún orden, sin que la lámina dependa del
+    azar de verdad.
+93. **Las líneas de las láminas no pasan por encima de otra taquilla.** La que va a la segunda taquilla de una fila llega por
+    debajo; la que sale de un estante o de una percha, por el canto más cercano; y en columna, van lo más rectas que se puede.
+    Mejora también las láminas del Puerto y del Archivo. Con todo esto, el motor de las láminas pesa 117,2 KB de 120: la
+    próxima parada con lámina nueva tendrá que recortar antes o llevar parte del dibujo a la app.
+94. **La lámina del plan no enseña la respuesta de una ventanilla.** La de contar letras y bytes usa «piñón», y la de R11.2, «año».
+    Cuando el plan sí enseña el programa de un reto base (como en las paradas 6 a 9), es porque el reto pide decir en qué línea y
+    por qué.
+95. **En los retos de arreglar, lo que dice `rustc` se ve antes de contestar**, con su ayuda, y a veces la ayuda trae escrita la
+    solución (E0507, o un `&mut` que falta). El programa roto se elige para que no pase: R11.18 parte de `precios` a secas, y R11.34, de
+    la variable que ya se entregó.
+96. **Las fichas largas, enteras en el móvil.** Una ficha de 25 letras o más no cabía en su hueco a 390 de ancho y se veía cortada.
+    Ahora ese hueco empieza donde empieza el código y su letra encoge lo justo.
+97. **`J11` compara por clave.** Las pruebas de una función que da un `HashMap` nunca lo comparan entero: si fallaran, saldría escrito cada
+    vez en un orden distinto. Su programa se aparta del temario en dos nombres y en dónde se parte la firma, para que quepa en 60
+    columnas.
+98. **Correos y Telégrafos (parada 11)** tiene su plan de 8 pantallas, once láminas, tres cajas, `J12` y cuatro escenas, con decorado,
+    ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 34,4 KB de 40.
+    Cambian los títulos de R12.1, R12.4, R12.5, R12.7 y R12.8, porque los del temario daban la respuesta. R12.6 empareja con un
+    hueco de tres fichas, porque no hay un tipo de emparejar. Y dos nombres de los programas se acortan para no pasar de 60 columnas.
+99. **La lámina del telegrama y el tubo (L15).** El `Result` es un telegrama doblado: el que trae un `Err` lleva una franja y el
+    triángulo de aviso, además del color. Cuando `?` devuelve un error, el telegrama vuelve por el tubo a la bandeja de quien
+    llamó; con `rechazar … tubo`, el tubo se dibuja punteado y no lleva a ninguna parte. El tablero de rampas, el de la L12, vale
+    también para `Result<T, E>`. Lo que pide 2.7.12 de atenuar las líneas a las que ya no se llega no está dibujado: lo dice la
+    narración del paso. Con todo esto, el motor de las láminas pesa 117,5 KB de 120: la próxima parada con lámina nueva
+    **tiene que recortar antes** o llevar parte del dibujo a la app.
+100. **`unwrap` se enseña con el telegrama cerrado.** La lámina de R12.2 se para en la línea del `unwrap`, con el telegrama sin
+    abrir: en los rayos X se ve lo que se sabe hasta ahí, y en el paso siguiente, la inspectora.
+101. **`leer_combinacion` contesta con el primer fallo de izquierda a derecha**, y la longitud se mira al final, como en el temario:
+    `"4a"` da `NoEsDigito('a')`, y no `Longitud`. El enunciado de `J12` lo dice, y hay impostores que lo hacen en otro orden.
+102. **El Escribano traduce los E0277 de `?`**: la función que no promete un `Result`, el motivo que no encaja y el `Option` donde iba
+    un `Result`. La ficha del E0277 llegaba ya a los tres arreglos que caben, así que el del trozo de texto y el de los números van juntos.
+103. **En `completar_match` con paleta viaja a la web lo que dice `rustc` de cada combinación de fichas**, y crece muy deprisa: tres
+    huecos y cinco fichas son 125. No conviene pasar de dos huecos y tres fichas.
+104. **El sonido de Correos dice algo de verdad.** El telégrafo del ambiente transmite «HERRUMBRE» en morse, y en la música un motivo
+    va en los violines y vuelve del revés en los violonchelos. Los sonidos sueltos de la tabla de ambientes van dentro del bucle, como en
+    las paradas 8 a 10.
+105. **El motor de las láminas da por validado lo que recibe.** En el WASM, el error de un guion mal escrito y el de un JSON mal
+    escrito son tipos sin ningún valor posible, y el compilador quita los caminos que solo servían para devolverlos: de 117,5 a
+    108,8 KB. Si algo llegara mal, el motor se para y la lámina dice que no se ha podido abrir; el motivo lo da `xtask contenido`.
+    La jugada de un minijuego sí se comprueba en la web, porque no sale del contenido. `wasm-opt` sigue sin usarse.
+106. **El Barrio de los Gremios (parada 12)** tiene su plan de 8 pantallas, doce láminas, tres cajas, `J13` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 37,5 KB de 40.
+    Cambian los títulos de R13.1, R13.2, R13.5 y R13.6, porque los del temario daban la respuesta.
+107. **La lámina de los gremios (L16).** Una insignia es una tarjeta con su lista de habilidades, y cada `impl`, otra con las mismas
+    casillas: demostrada, «viene con la insignia», «a su manera» o sin demostrar. Una oferta colgada es un genérico o un estante
+    de `Box<dyn …>`, y debajo va lo que se usa dentro. Las copias del molde salen al usarlo, y no todas a la vez al compilar: lo aclara la
+    narración. El motor pesa 113,2 KB de 120.
+108. **Las láminas no pintan cursivas ni negritas**: `*trait*` salía con sus asteriscos en tres. Ahora `xtask contenido` lo da por error, y el sello
+    «Simplificado» pinta el código como el resto de los textos.
+109. **Dentro de `fmt`, una ficha equivocada con `println!(f, …)` no se puede declarar**: el E0308 sale en un archivo de la biblioteca
+    estándar. Se deja sin su resultado, con su comentario. Y en los retos de «arreglar», la ficha del Escribano se lee antes de contestar:
+    con E0425 y E0046 su sugerencia es la respuesta entera, así que esos errores van en otros tipos de reto. En R13.17 se deja a
+    propósito, porque el objetivo es seguir esa sugerencia.
+110. **El decorado F12 es el primero que se mueve**: de noche, el fuego de la fragua cambia de forma tres o cuatro veces por segundo. Con el
+    movimiento reducido y de día, no. Su ambiente (fragua, martillo y lima) se sintetiza como los demás, sin la biblioteca de la tabla.
+111. **`xtask contenido` avisa si dos retos se llaman igual.** Había una pareja: R02.2 pasa a «El tasador del mercado». Quedan
+    fuera los que salen de una misma plantilla y la caja del distrito con su montaje.
+112. **`J13` pide elegir qué se exige y qué viene hecho.** Su plantilla trae las tres firmas del *trait* con un `todo!()` dentro y los tres `impl`
+    vacíos, porque las pruebas tienen que compilar desde el principio. `usar` recibe `&mut Caja` en las tres herramientas, aunque dos solo
+    miren: la insignia pide una sola forma. `J13m` tiene 59 líneas, porque un montaje lleva dentro la solución del escritorio letra por letra.
+113. **`derive` y `Copy` se preguntan con «¿Compila?».** E0382 no sirve para «arreglar» un `derive`: la ficha que se ve antes de contestar ya
+    dice que el tipo no es `Copy`. Y `elegir_tipo` no sirve con `Vec` ni con `Option`, porque la verificación escribe cada valor con `{}`.
+114. **La Torre del Reloj (parada 13)** tiene su plan de 8 pantallas con el minijuego M4, 19 láminas, tres cajas, `J14` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 36,8 KB de 40.
+    Cambian los títulos de los ocho retos del temario, porque varios daban la respuesta. En R14.3 y R14.4 se llama a `mas_largo(&plano, &rumor)`,
+    sin `as_str()`, y la nota de R14.2 es más corta: así el código cabe en 60 columnas.
+115. **La lámina del hilo y los sellos (L17).** Hay dos dibujos. En el margen del código, un hilo de latón une la cinta del resultado con las de sus
+    dueños, y una marca dice hasta qué línea puede llegar. Y en la escena `sellos`, la firma va sobre la mesa del Escribano, con una anilla por
+    pase: se ponen los tres sellos de uno en uno y se ve qué anilla queda suelta (E0106) o atada a otro hilo. El motor pesa 116,5 KB de 120.
+116. **El código de las láminas se lee entero.** Dibujo y código iban a mitades, y una firma con hilos se cortaba a 1280. Ahora la columna del
+    código crece hasta el 58 % si alguna línea lo pide, sin dejar el dibujo en menos de 440 px. Vale para todas las paradas.
+117. **Láminas propias en la 13 (cambia K96).** La regla pedía un guion propio en todos los N2 y N3 de las paradas 5, 6 y 13. En la Torre faltarían
+    dieciséis, unos 6 KB más, y no caben en los 40. Se exige donde lo que cuenta es la cinta: C14.1 y C14.2, y los N3 de C14.3. En los demás se lee
+    una firma o un tipo, y usan la lámina de su concepto. En las paradas 5 y 6 no cambia nada.
+118. **Los errores sin número.** «Lifetime may not live long enough» no lleva artículo, y sale en R14.8. En los retos se declara como `sintaxis`, que
+    es como se llaman todos los que no lo llevan. Por eso su ficha de «Para aprender más» ya no dice que sean solo faltas de escritura.
+119. **`J14`.** Su plantilla no puede llevar la firma sin hilos, porque no compila (E0106), y el taller lo exige: trae un `'static` del Palanca, que
+    hay que quitar. Una de sus pruebas lee el resultado cuando la palabra ya no está: es la que distingue atar `contenido` de atar los dos.
+    `lines()` y `contains` no salen en ningún plan, y los explica la propia plantilla.
+120. **Dos cosas para quien escriba láminas.** `xtask contenido` avisa si una línea del código de un guion pasa de 60 columnas. Y si un parámetro se
+    llama igual que una variable de fuera, cada cinta se busca por su casillero, y no por el nombre.
+121. **La Maqueta (parada 14)** tiene su plan de 8 pantallas, siete láminas, tres cajas, `J15` y cinco escenas, una de ellas secreta, con decorado,
+    ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 33,6 KB de 40. Cambian los títulos de
+    los seis retos del temario. En R15.3 las pruebas se llaman `aviso_en_plural` y `aviso_en_singular`, porque con los nombres del temario se veía la
+    respuesta. Y R15.4 da por buena también la línea 4: que un hueco se compare consigo mismo se arregla en cualquiera de las dos.
+122. **Los retos se prueban con `cargo test`.** `[verificacion]` tiene un campo más, `pruebas`: con `lista`, la salida es la lista de pruebas (`... ok` o
+    `... FAILED`, por orden alfabético); con `detalle`, también lo que dice cada una que falla. Valen los mismos tipos de reto de siempre: la lista hace
+    de salida del programa. Sin `fn main`, el código sale como `src/lib.rs`; con `ruta = "tests/robo.rs"` y la biblioteca en un `[[archivo]]`, es una
+    prueba de las de fuera. Con `se_ve = true`, la salida se enseña con la pregunta. En el plan, el bloque se llama `rust pruebas`. Lo ejecuta el arnés
+    del taller, no `libtest`, y no se escriben ni tiempos ni recuentos, que cambian de un equipo a otro.
+123. **La lámina de los ensayos (L18)** es una operación nueva, `Ensayo`: la maqueta con un letrero y una luz por prueba. Se encienden en el orden en que
+    acaban, que no es el de la lista. Una roja abre el parte de la inspectora, con `left` y `right` letra a letra; una con `should_panic` enseña el
+    trozo esperado subrayado dentro del mensaje, o que falta. El motor pesa 117,0 KB de 120.
+124. **Escenas secretas.** Una escena con `cuando = { secreta = "bastidores" }` no sale sola: después de abrir esa caja, su título aparece en la ficha del
+    distrito, sin anunciarse, y se ve si alguien lo pulsa. Y una escena puede llevar una pregunta dentro, que no gasta fichas ni baja llaves. Así está
+    la de `el_palanca_ensaya`. Las insignias que dé salen en un telegrama, como las de leer.
+125. **Un error dentro de una macro se dice en la línea que la usa.** Un `assert_eq!` con tipos sin `PartialEq` señalaba una línea de la biblioteca
+    estándar. Ahora el taller busca la del código de quien juega, y mejoran diez instantáneas antiguas. Además, cada `#[test]` se cambia por un atributo que
+    no hace nada y mide lo mismo (`#[cold]`) en vez de por espacios: así el `use` que propone `rustc` va en el sitio en que iría con `cargo test`.
+126. **`J15` no empieza vacía.** En el escritorio, la plantilla trae la primera prueba con `todo!()`: la primera vez que se compila sale una luz roja que se
+    puede leer. La tercera chapuza no comprueba el cero, y también para, porque divide entre cero: un `#[should_panic]` a secas no la descubre. En la web,
+    y sin el taller, se abre con `J15m`, un montaje como los demás, en vez de la lista de seis aserciones de 2.7.15: se completa una prueba, se dice
+    qué luces se encienden y se arregla la última. Cada explicación dice qué chapuza se escaparía sin esa prueba.
+127. **Decorado, ambiente y música de la 14.** F14 es el almacén con la maqueta bajo el flexo; de día, la luz entra por la claraboya. El ambiente (almacén
+    vacío, goteras y tiza) y la música se sintetizan como los demás, en vez de grabarse. Falta que alguien los escuche.
+128. **La Conservera del Muelle (parada 15)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J16` y cinco escenas, una de ellas secreta, con
+    decorado, ambiente y música propios. Son 14 ranuras suyas (4, 5 y 5) y 1, 2 y 2 mezcladas. No lleva la caja blindada que pide la tabla de 1.3: como
+    en las paradas 10, 11 y 12, faltaba su contenido, y llegó después (punto 144). Su JSON pesa 37,5 KB de 40. Cambian cinco títulos del temario (R16.1, R16.3, R16.5, R16.7 y R16.8),
+    que repetían el de una llave o contaban la respuesta. En R16.3 y R16.7 cambian los nombres de dos variables, para
+    que `rustfmt` parta las líneas y quepan junto al dibujo: el error de `rustc` sale en la 3 y en la 7. R16.5 se contesta escribiendo, como piden los
+    N3. En R16.8 la ficha `sum` es `len`, y con `map` no contaría 4, como dice el temario: no compila (E0614).
+129. **La lámina de la cinta (L19)** usa las operaciones que ya había, con dos campos más. `arrancar` lleva `en`, el cartel del carro de `collect`: sin él
+    (`en = "?"`) es el E0283. `pasar` lleva `sigue`, para dejar una lata a medio camino: así se ve que la primera recorre todas las estaciones antes de
+    que entre la segunda. Si nadie recoge, al final hay un hueco que lo dice. De dónde salen las latas se ve en su tarjeta: con pases de visita, con
+    pases de obra o con su llave. Y una *closure* es una ficha en forma de navaja, con lo que usa en el bolsillo. El motor pesa 118,7 KB de 120.
+130. **Un reto del Taller puede prohibir palabras.** `[escribir]` tiene un campo más, `sin_palabras = ["for", "while", "loop"]`. En `J16` hace falta: con
+    un `for` se pasan todas las pruebas, y el reto es escribirlo como una cadena. Solo se mira el código, no los comentarios ni los textos, y el
+    rechazo dice la palabra y la línea. `xtask contenido` exige que el enunciado lo diga y que la solución del Jefe lo cumpla.
+131. **`J16` y sus escenas.** Las tres funciones son las de 2.7.16. La plantilla dice además dos cosas que no se adivinan: que salen todos, también quien
+    lleva 0, y que en un empate se conserva el orden de llegada. De los ocho impostores, uno ordena al revés y le da la vuelta a la lista: solo lo caza
+    la prueba oculta de los empates. En la web, `J16m` tiene tres pasos (`R16.47` a `R16.49`): las dos cuentas cortas, la cadena larga y lo que
+    imprime. El atajo «inseguro» del Palanca (1.9.3) es un papel que pone `unsafe`, y el Escribano explica qué permite esa palabra y qué no. La escena
+    del primo de Ferro aparece con la caja de las estaciones abierta.
+132. **Decorado, ambiente y música de la 15.** F15 es la nave de azulejo, con la caldera, la cinta llena de latas y la etiquetadora bajo
+    fluorescentes verdosos; por el portón del muelle se ven la barca y el gato. De día, las naves están abiertas. De los 19 fondos
+    quedan `Fbanco` y `Fepi`. El ambiente y la música se sintetizan como los demás, y falta que alguien los escuche. `comprobar.mjs --solo p15` mira
+    los de un solo lugar en unos 20 segundos.
+133. **El Banco Central** tiene su plan de 8 pantallas con seis preguntas (`PF1.11` a `PF1.16`), las seis fases y siete escenas, dos de ellas secretas y una
+    en otra parada. En `distrito.toml`, las cinco primeras son una lista `[[fases]]`, y la sexta es la caja del distrito. Cada una se puede escribir en el
+    taller (`PF1` a `PF6`) o montar por piezas (`PF1m` a `PF6m`), y abre lo mismo. Los 24 pasos de los montajes se llaman `PF1.1` a `PF6.3`. Su JSON pesa
+    39,8 KB de 40.
+134. **Una fase usa lo que se escribió en las de antes.** Un `[[archivo]]` puede llevar `de = "PF1"` en vez de contenido: en el taller sale el que haya
+    escrito quien juega, o el del Jefe si no lo ha escrito, y el comprobador usa siempre el del Jefe. Un programa de una fase puede tener hasta 75 líneas
+    por archivo, y sus pruebas no cuentan. `[verificacion]` lleva tres campos más, `argumentos`, `entorno` y `codigo_de_salida`: acabar con el código que
+    se declara es acabar bien. En un montaje, cada paso puede ejecutarse con datos distintos, pero el programa es el mismo en todos.
+135. **La cerradura de `PF6`.** El proyecto se llama `cerradura` en las dos versiones, y `src/main.rs` la usa por ese nombre (`use cerradura::caja::Caja`). Los
+    mensajes son `sobra 'a'`, `se repite 4`, `son 3 y hay 2` y `sin intentos`. Las pruebas ocultas de `PF3` no piden la frase exacta: miran que lleve el
+    dato. En la web, el atraco final no se juega con la cerradura de referencia, como decían 1.11.5 y 2.8: es el último paso, `PF6.3`, donde se escribe lo que
+    contesta la cerradura a cuatro líneas que manda el juego. Es lo mismo visto desde dentro, y se corrige igual que los demás retos.
+136. **La cámara se abre al terminar todas las fases que están delante de ella**, y no con una caja concreta. Hay un momento más para las escenas,
+    `cuando = "secreta_tras_el_final"`: una secreta de cualquier parada que solo aparece con el Banco terminado. Una escena de una parada no puede depender
+    de la caja de otra, y por eso hacía falta.
+137. **Pantallas del final.** En el Banco no se habla de cajas, sino de fases: en la ficha, en el plano, en el resumen y en el taller. La apertura de la cámara
+    es la puerta redonda de la portada, con lo que lleva grabado cada pestillo. Dura 2,6 segundos, como las demás. Con las animaciones quitadas se queda abierta hasta
+    que se pide seguir, porque hay quince nombres que leer. Su escena es la única que pregunta antes de saltarse. Tras el epílogo salen los
+    créditos y, desde entonces, el menú de la portada es el de las noches libres. Tres cosas no son como se planeó: la puerta es un SVG de unos pocos KB y no una
+    secuencia de 36 fotogramas (`ART-S04`), la ruta es `/distrito/banco`, como en las demás paradas, y las estrellas de oficio van en el carné de la banda, en el resumen de la última fase y en el expediente (punto 143).
+138. **Decorado, ambiente y música del final.** Fbanco tiene dos vistas en un solo fondo, el vestíbulo y la cámara, y Fepi es la ciudad al amanecer. Con
+    ellos están los 19. El Banco lleva dos músicas: la del vestíbulo, «El golpe del siglo» con toda la orquesta, y la de la cámara, un piano solo a menos de la mitad de
+    velocidad. Suena mientras dura esa escena, y después vuelve la otra. Falta que alguien las escuche. El presupuesto de audio cuenta el Banco como una parada más.
+139. **El JSON lleva solo lo que se enseña.** En los retos de completar huecos y de ordenar líneas, lo que contesta el Escribano a cada respuesta mala viajaba
+    entero, y ninguna pantalla lo usaba: se dice por qué falla, no su salida. `xtask contenido` lo sigue comprobando con `rustc`, pero ya no lo escribe. Con eso, La
+    Jefatura bajó de 40,3 a 38,0 KB, y el Banco, de 42,2 a 39,8.
+140. **Ordenar un programa largo.** En T05, los programas con líneas puestas dicen dónde cae la siguiente. Las funciones de arriba y de abajo en las que no hay
+    nada que colocar empiezan plegadas si suman 8 líneas o más, y las líneas sueltas acompañan al bajar por la página. La sangría cuenta también
+    paréntesis, corchetes y las llamadas que siguen debajo (`.collect()`). Los demás archivos de una fase se pliegan si entre todos pasan de 20 líneas.
+141. **El golpe del siglo, escrito en la app de escritorio.** `app/test/escritorio/banco.spec.ts` juega las seis fases con el `rustc` del equipo, cada una primero mal y
+    luego bien, cierra el juego a mitad y sigue, mide la rúbrica y llega a los créditos. Tarda menos de un minuto. Cambió tres cosas: de un programa que falla se
+    ve lo que ha escrito al lado de lo que tenía que escribir (`PruebaHecha::distinto`); el atraco, que es la única prueba de `PF6`, se cuenta solo en su
+    cuadro; y un error de dos palabras vale si enseña lo que sobra, porque `sobra 'a'` (punto 135) dejaba en latón al propio Jefe.
+142. **Las cajas escritas, jugadas en la app de escritorio.** `app/test/escritorio/cajas.spec.ts` juega las 14 que se escriben (`J03` a `J16`): tal
+    como vienen, con un error de los de cada parada, con código que compila y no hace lo que se pide, y bien. Todas se abren. Lo que cambió es cómo se cuenta lo
+    que falla: un `todo!()`, un `assert!` o un `assert_eq!` se explican en español (`panico_en_claro`); si varias pruebas fallan por lo mismo, el motivo se dice
+    una vez, y los avisos iguales van en una sola nota con sus líneas; si se cuela una chapuza, se dice cuál; y en `J15`, un aviso ya no señala una línea que
+    quien juega no tiene. `contenido --verificar` comprueba además que los avisos con los que se empieza un reto tengan ficha y traducción.
+143. **El carné de la banda y otros arreglos de pantalla.** El carné (CMP-06) lleva la silueta y el pañuelo de quien juega, su título, el rango con su sello, la barra
+    de oficio y, después del último rango, las estrellas. Sale en el expediente, en el resumen cuando llega un rango nuevo y al terminar el Banco;
+    en la portada, no. En el rango 11 no dice cuánto falta, porque el último no se gana con puntos. Con el juego terminado, `umbrales` da lo que falta para la
+    estrella siguiente: la primera llega a los 21 000. Los subtítulos de sonido van en fila, y en una ventana estrecha tienen su propia franja abajo
+    (`--banda-sonido`), que lo que se queda pegado al borde deja libre. Al encontrar un fallo que se arregla en varias líneas, se marca en verde
+    solo la de «La respuesta» o la que acertó quien juega. `ok` y `FAILED` llevan su color también al comparar línea a línea.
+    Y un fallo de antes: pasar de rueda volvía a pedir `EmpezarCaja` y borraba el rango recién ganado, que solo se contaba si llegaba con la última.
+144. **Las doce cajas blindadas.** Las llevan las paradas 1 a 8, 10, 11, 12 y 15, como pide la tabla de 1.3: 6 ruedas con dos variantes cada una, 144 retos en total. Mezclan
+    lo de toda la parada, con dos llaves de paradas anteriores y dos rarezas de Rust. Van en un archivo aparte, de 10 a 13,5 KB, que solo se descarga al abrirlas, y así
+    el tope de 40 KB por parada no se toca. No cuentan en «Caja 2 de 4», no abren nada y nunca son «lo que toca»: «Seguir el golpe» las deja para el final.
+    El comprobador admite ya que lo elegido sea de un tipo con cosas dentro (`Vec<i32>`), que antes no se podía imprimir.
+145. **Una lámina por llave y chuletas de verdad.** Todas las llaves de las paradas 0 a 4, 14 y 15 tienen su guion canónico, y los demás ya lo tenían: son 23 más. La garantía 5 (una
+    línea que el guion se salta) mira ahora la función en la que está, porque dos funciones pueden tener una variable con el mismo nombre. Las instantáneas de disposición
+    se hacen a 320, 360, 480, 768 y 1280. Las chuletas con programa llevan un caso parecido ya resuelto, de 39 columnas como mucho.
+146. **La vista Ciudad.** Herrumbre en axonometría, dibujada en SVG y no en un render: 17 edificios que se levantan con unas pocas piezas, de noche y de día, con las obras que se
+    pagan puestas en su sitio. Los enlaces son los mismos de la vista Plano, en el mismo orden. Pesa unos 21 KB y se descarga al abrirla. Se mueve con botones además de arrastrando.
+    Desde 1200 px, elegir una parada enseña su ficha al lado, y la dirección cambia a la suya. Al llegar al plano desde otra pantalla, el foco va a la parada actual y no al título.
+147. **Lo que se compra se ve puesto.** Ferro lleva sus 8 accesorios, cada uno en su sitio porque se pueden llevar todos a la vez; el cuaderno, sus 7 portadas; y el llavero, sus 6
+    anillas. Todo es SVG, y cada familia va en su trozo. Ferro celebra al abrir una caja. Pulir una llave se ve durante 400 ms en el repaso; en el resumen de la
+    ronda no, porque el núcleo no guarda el óxido que tenía antes.
+148. **La ficha de la parada y los resúmenes.** La ficha dice lo que toca, cuántas ruedas tiene cada caja, el óxido de cada llave (con «Practicar», sin alarma) y con qué seguir fuera del
+    juego (`resumen/fuera.ts`, comprobado contra `examples/`). El resumen de caja lleva la barra del botín, lo que costó cada rueda y su explicación para releerla; el del distrito, el pestillo,
+    la insignia y lo que se abre. El núcleo da ese reparto (`VistaResumen::composicion` y `ruedas`). Repetir una caja solo empieza al pulsar su botón: su dirección, un enlace
+    copiado o volver atrás llevan a su resumen. Dos cosas no son como en 4.8.1: con la parada terminada, el botón principal es «Seguir el golpe», y la barra dice «Por
+    tropiezos» en vez de «alarmas», porque cuenta también «No lo sé» y las dudas.
+149. **Los sellos, los personajes y los adornos.** El golpe del día tiene sus 40 sellos (A210), con nombre y valor, en un álbum; pasados los 40 empieza una segunda tirada en otra tinta. El Escribano
+    lee, aprueba o rechaza cada respuesta; el carrito del Tuerto acompaña a las pistas y se vacía; y el Jefe sale de cuerpo entero en una escena del final. El plan del Jefe lleva
+    detrás, muy apagado, el decorado de las escenas: se quita con contraste alto y con «Fondos sencillos». Las esperas enseñan un dial (`Cargando.svelte`).
+150. **La tienda entera.** El mercado vende ocho clases de cosas y todas se prueban antes: marcos y placas para el carné, terciopelos, esmaltes de la interfaz, sonidos del dial y accesorios de
+    Ferro, además de lo que ya había. La trastienda tiene siete pestañas (`?ver=`), dos más de las que cita 3.11.5: «Ferro» y «La interfaz». Son rejillas con todos los carteles, y no la tira con «Más
+    pestañas» de CMP-12. El esmalte de la interfaz es un ajuste del aparato: al devolverlo se quita. El marco y la placa no salen en «¿Quién juega?», porque el resumen de una partida guardada no los lleva.
+151. **El sonido, completo.** Cuatro sonidos de dial, en un paquete que solo se descarga si se usa; la lija, al dejar una llave de estar oxidada; los ruidos sueltos de 18 sitios, al azar cada 8 a 25 segundos
+    y apagados en el modo calma; y la música por capas (base, armonía y melodía) en todas las paradas, con un remate común al abrir. Fuera de las cajas suena solo la base. «Música que crece con las ruedas»
+    la apaga. U09 sigue abierta: está hecho con lo que ya había, y **nadie lo ha oído**. El audio publicado pasa de 24 a 53 MB, dos tercios en AAC para Safari: `cargo xtask web --escritorio` lo quita, y con eso
+    el instalador cabe en su presupuesto. `escritorio.yml` tiene que llamarlo así.
+152. **Teclado, editor y cerradura.** Los atajos de una tecla se cambian en Ajustes (`estado/atajos.ts` es el único registro), con aviso si la tecla ya es de otro. La barra de teclas de Rust y las fichas en los huecos tienen
+    tres posiciones: automático, siempre y nunca. El taller puede comprobar mientras se escribe y autocompletar (apagado de serie). En la cerradura se copia el código, se lleva al taller y se salta a él, y
+    cada nota de `rustc` se enlaza con su línea. Un T02 escrito que entra en pánico pide también el mensaje, como decía el punto 22: `[[predecir_salida.mensajes]]` lleva dos o tres equivocados.
+153. **El diario apunta desde las pantallas** lo que pide 6.11.6: el plan del Jefe, las explicaciones, las láminas, la pista ofrecida, los retos del taller, los errores y el arranque. Con el diario y los datos de uso apagados no se calcula nada.
+    «Lo que se ha enviado» explica cada campo, y si se añade uno sin explicar, no compila. No se apuntan los errores que salen sin partida abierta ni el arranque de la primera visita. El borrador de
+    privacidad nombra ahora también las veces que se compila y el tiempo delante de la ficha.
+154. **Los encargos del taller (T14).** Son 42, tres por etapa: 17 de romper algo a propósito, 21 de que salga un texto y 4 de escribir pruebas. Dan 25 monedas y 20 de oficio la primera vez, y con uno en cada etapa
+    se gana «La ruta completa». Los de una etapa comparten su copia, así que los de romper dicen al final qué volver a poner. `app/test/escritorio/encargos.spec.ts` los resuelve todos con `rustc`. Provocar un
+    pánico no es un encargo, porque el motor solo mira la salida normal.
+155. **Más pruebas del motor.** Las propiedades de `memoria` pasan con 10 000 guiones y 10 000 programas al azar, y las del dibujo con otros 10 000, a varios anchos. Encontraron que las líneas hacia un rótulo cambiaban de nombre entre pasos y
+    parpadeaban; ya no. `despachar` tarda 0,3 ms de los 5 que se permiten, y una lámina, 0,13 de 20, en un equipo de mesa: falta medirlo en un móvil. Una duda del plan: 7.6.2 dice que las pistas nunca dejan la rueda a cero, y en
+    una de menos de 7 monedas el redondeo puede hacerlo.
+156. **Los ajustes de lectura y de movimiento.** El texto de los diálogos puede salir letra a letra y avanzar solo (los dos apagados de serie; el lector de pantalla recibe la frase entera de una vez). Las escenas ya vistas se
+    vuelven a ver desde el Cuaderno. Los términos llevan su nombre en inglés si se pide. El mensaje original de `rustc` sale plegado, desplegado o al lado de la traducción, con «Notas en español», y se
+    puede ocultar el código de error. También están el paralaje (solo con ratón y animaciones completas), los pilotos y, en escritorio, el zoom con Ctrl, del 80 al 200 %. Son dos claves nuevas: `juego.notas_rustc` y
+    `acceso.nivel_zoom`.
+157. **Los colores para daltonismo se comprueban.** Hay una paleta propia para azul y amarillo, y `cargo xtask tokens` mide 190 distancias con CIEDE2000. Entre dueño, préstamo compartido y préstamo mutable, la menor es de 19,3 y no de 30, como pide
+    5.3.5: el mínimo que se exige es 19. En las dos variantes, las láminas ya no usan los colores de «bien» y «mal» (K88). **Por decidir:** en la de rojo y verde, la tabla de 5.3 da al error el mismo color que al préstamo mutable,
+    y K88 lo prohíbe.
+158. **La ronda del sereno (P08.17)** está hecha y apagada, porque U18 sigue abierta: solo sale si se enciende en Ajustes. Son diez ruedas de llaves pulidas, con un farol cuya vela se gasta. Con el farol apagado se responde igual, y esa rueda
+    no cuenta. Se para, y tapa el código, al ocultar la pestaña. Si la decisión es no, `farol.ts` dice cómo se quita.
+159. **La marca.** Los iconos de escritorio salen de un solo guion (`arte/svg/icono/generar.py`), con un dibujo más sencillo hasta 32 píxeles. Hay logotipo apilado y a una tinta, e imagen para redes de 1200 × 630. Las letras de la caja fuerte van en
+    Besley, y su marfil se acerca al de la interfaz. La apertura corta es un render propio (ART-S01b): 12 fotogramas en 367 ms y 230 KB. Su tope, 260 KB, es una propuesta.
+160. **La portada, el Cuaderno y el expediente.** La aguja del dial sigue al foco y al puntero, y los pestillos abren la ficha de su parada. El Cuaderno tiene 165 términos con un ejemplo comprobado con `rustc`, casi todos con lo que la
+    metáfora no dice, y 92 artículos del Escribano con las veces que han salido. Va todo en `cuaderno.*.json`, aparte. El expediente cuenta los errores arreglados sin pistas y las ideas con sus veces. No cuenta las líneas escritas,
+    porque el núcleo no las guarda.
+161. **Practicar una parada.** `/distrito/N/practica` da vueltas de hasta diez ruedas con todas las llaves talladas de esa parada, y `/practica` deja elegir cuál. «Dejar la mesa» enseña el resumen. La lámina de una llave tallada se vuelve a ver
+    desde el llavero y desde el Cuaderno.
+162. **El código explica el Rust que usa (DO05).** 125 archivos empiezan diciendo qué Rust se ve en ellos y en qué parada se aprende, y los ejemplos de la documentación se ejecutan. Quedan fuera `taller` y `datos-uso`, por ser sensibles. Las
+    operaciones del tablero se tratan una a una: una nueva no compila hasta decir qué hace.
+163. **Pruebas de componentes y de perfiles.** `componentes.spec.ts` prueba cada pieza sola. Cinco proyectos más de Playwright recorren el juego en dos móviles, con colores forzados, de día y con el texto al 200 %. En la CI
+    todavía no se ejecutan: les falta un paso con `PERFILES=1`. La ficha del Escribano no es una región `aria-live`, como dice 7.6.3: la anuncia `director/anunciador.ts` y el foco va al titular.
+164. **Los textos de Lectura fácil** están en las 16 paradas y en el Banco: el plan del Jefe, los enunciados que lo necesitaban y todas las explicaciones de las ruedas. Son `enunciado_facil`, `explicacion_facil` y `:::facil`, y no un
+    campo `facil` único. Van en un archivo aparte por parada (`distritos/<parada>.facil.<huella>.json`, de 3 a 9 KB, tope de 12), porque dentro siete paradas pasaban de 40 KB, y solo se descargan con el ajuste. El validador mide las
+    20 palabras por frase, los paréntesis y los porcentajes. Las fichas del Escribano y las narraciones de las láminas ya cumplían casi todas, y no llevan segunda versión. La política de privacidad también tiene la suya, en
+    borrador. **Nadie de fuera los ha leído:** sigue sin poderse decir que sean Lectura Fácil.
+165. **Los pares de contraste.** De las 732 ideas equivocadas, 300 llevan a un reto que las pone frente a la buena. Las otras 432 no tienen par a propósito: a su llave le faltan retos sobre esa idea, y ofrecen «Practicar esta llave». Ese reto no
+    siempre sale el primero, porque `elegir_variante` prefiere antes lo que no se ha respondido en 14 días. El ejemplo de 6.6.5 (`mover-borra-datos`) no vale: sus dos retos son de otras llaves.
+166. **La hucha y la caja del distrito, en 3D,** de noche y de día, con los topes de 5.10. Los fotogramas traen solo la zona que cambia. La hucha mide 960 × 880, y no 720 × 900. **No se han hecho en 3D** la blindada (se abre como la caja fuerte), el
+    estuche (el dibujo se tiñe con el forro), el botín (el resumen no enseña objetos) ni la cerradura de cristal (el SVG se adapta al número de ruedas y pesa diez veces menos). Falta la cámara del Banco.
+167. **Los recorridos que faltaban.** Los 24 de 7.6.4 están escritos, y el 24 espera a que haya una web publicada. Con ellos y con una búsqueda de errores a propósito se corrigieron fallos del motor y del guardado: acertar con «Dígame por
+    qué» corta la racha de fallos, el examen de acceso es un intento al día y se sigue si se deja a medias, sin sitio para guardar no se pierde lo jugado, y dos pestañas no se pisan. Cada pestaña recuerda su partida en
+    `sessionStorage` (`rc.partida`), que manda sobre la de `rc.ajustes.v1`. En las pruebas de acceso, una rueda con una respuesta desconocida vuelve al final (K41), pero ya no cuenta a la primera.
+168. **«Guardar el juego en este equipo»** (6.11.1 y 5.14.2) está en Ajustes, «Tus datos», detrás de la misma bandera que el *service worker*: apagado hasta H2. Baja de cuatro en cuatro solo lo que va a pedir ese navegador: **13,3 MB** (14,2 en
+    pantallas de densidad doble), y no los 29 que se calculaban. Dice cuánto falta, se puede parar y seguir otro día, avisa si no hay red o no cabe, y la copia se borra sin tocar las partidas. Al activarse una versión nueva se borra de la caché
+    lo que esa versión ya no nombra. Si cambian los sonidos, `node arte/audio/generar.mjs pesos` vuelve a apuntar lo que pesan. Sin probar en un Safari de verdad.
+169. **Otra búsqueda de errores.** La etiqueta de Ferro elige un sitio que no tape ningún botón, si lo hay; en una pantalla estrecha aún puede taparlos, y se va con «Entendido». Durante la corazonada no funcionan las teclas de los botones que no se ven. Lo contestado
+    sigue marcado si se recarga en «Dígame por qué», y tras compilar se enseña el programa que se probó, no lo que se escribió después. El mercado, antes de acabar el prólogo, dice cuándo abre. Y P28-6 («No se ha podido guardar tu progreso») sale en cuanto pasa, y no
+    solo al abrir la pausa: su botón exporta lo que se está jugando, aunque no se haya podido guardar.
+170. **La ventana cabe en su pantalla.** Los 1100 × 760 de la app de escritorio no caben en pantallas pequeñas, ni en un portátil Full HD con Windows al 150 %: se abría con un borde fuera, y a veces sin la barra de título a la vista. Ahora sale más pequeña y centrada, sin bajar de 800 × 600. Lo encontró la CI, que tiene una pantalla de 1024 × 768.
+171. **El foco, también en Safari.** Al pasar con las flechas de una opción a otra, Safari marca la nueva pero deja de enseñar dónde está el foco: quien juega sin ratón lo perdía de vista en cada pregunta. Ahora, si pasa, el juego lo quita y lo vuelve a poner, y se ve. En los demás navegadores no cambia nada. Lo encontró la CI; falta probarlo en un Safari de verdad, también con VoiceOver.
+172. **La 0.1.0 sale ya, y con el juego entero** (decisión del usuario, 28-12-2026). El plan la ponía en marzo de 2027, con el prólogo y dos paradas. Salen el prólogo, las quince paradas y el Banco Central: pasan todas las comprobaciones de `rustc`, pero solo consta que alguien haya jugado el prólogo y el Barrio de los Casilleros; en las demás, lo que falle se corrige sobre la marcha. El dominio principal pasa a la web nueva con la ruta de 6.11.5, y sin el ensayo general de la fase 2. Los datos de uso siguen apagados.
 
 ---
 
@@ -22822,8 +23686,11 @@ memoria, un **guion** que valida el *crate* `memoria`.
 | L18 | La maqueta: ensayos verdes y rojos | 14 | Resultados de pruebas | Fallos de `assert_eq!` | v0.5 |
 | L19 | Cinta transportadora y navaja con bolsillo | 15 | **`Capturar`** (nueva) | Los de la parada 15 | v0.5 |
 
-Las operaciones nuevas (`Sombrear`, `PrestarTramo`, `InsertarEnMapa`, `Capturar`) entran cada una
-con su prueba de instantáneas y sus propiedades (7.6.2). Son buenas tareas del peldaño 5 de la
+**Las 20 láminas tienen ya sus operaciones** [ME01-ME03]; faltan los guiones que no están y la piel de
+las escenas nuevas (VI). La columna lleva los nombres del plan original. Los de verdad están en 6.9.3:
+`Sombrear` es `declarar` con un nombre que ya existe; `LlamarFuncion`, `entrar`; `PrestarTramo`,
+`prestar` con `tramo`; `InsertarEnMapa`, `insertar`; y `Capturar`, el valor `navaja`. Una operación más
+entra con sus casos contra `rustc` y su instantánea (7.6.2): es una buena tarea del peldaño 5 de la
 escalera de contribución.
 
 **d) Minijuegos.** Todos con alternativa completa de teclado (seleccionar, mover con flechas, Intro
@@ -23318,107 +24185,107 @@ interfaz solo pinta lo que el núcleo decide.
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
 | NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars` [S5]. El índice entra en el constructor de `Motor` y cada distrito, con `cargar_distrito` (6.5.2) | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
-| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
+| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida (sin `similar`, 6.7.2) | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
 | NR06 | Economía, alarma, botín, pistas y silenciador (reglas de la sección de sistemas, que ya existe: K78) | 3-5 | NR03 | H1a-H1 |
 | NR07 | Motor de insignias: condiciones de `logros.toml` como `enum` y `match`, con fecha y lugar | 2-4 | NR03 | H1a-H1 |
 | NR08 | Dominio: Leitner con los 3 ajustes (sistemas, apéndice A), repaso, ideas a revisar, ajuste automático, intercalado | 5-8 | NR03 (los datos se registran desde H1) | H2 |
 | NR09 | Formato de partida con versión, migraciones y archivos de referencia | 1-3 y continuo | NR03 | H1 y cada versión |
-| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
+| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» (6.5.11). **Hecho**, con su ajuste | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
-| NR12 | `nucleo-web`: fachada, tipos con `tsify`, pruebas con `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
-| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38) | 1-2 | NR11, TA05 | v0.6 |
+| NR12 | `nucleo-web`: fachada, tipos con `tsify`. **Hecho.** Sin `wasm-bindgen-test`: la frontera se prueba desde el otro lado, con el WASM de publicación en Node (`app/test/unidad/motor.spec.ts`), que es como se usa y no pide otra herramienta | 3-5 | NR03 | H0-H1 |
+| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
 | NR14 [nuevo] | Reglas finas de la cerradura: «No lo sé todavía», «casi», pregunta del porqué, seguridad, bajar una marcha, detección de tanteo, revisión del Jefe, prueba y examen de acceso, puesta al día | 4-7 | NR06 | H1a-H2 |
 | NR15 [nuevo] | Modos y cosméticos: golpe del día (semilla = fecha + partida) y sellos, mesa de trabajo, ronda del sereno, mercado, obras de Herrumbre, trastienda, monedero propio de la máquina del Tuerto, hasta 6 partidas | 5-9 | NR06, NR08 | H2-v0.6 |
-| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre» | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
+| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre». **Hecho**, con los 17 hechos | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
 
 **Motor didáctico (ME):** `crates/memoria`, el modelo que dibujan las láminas.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. Lo básico viene de S3; faltan las sondas de liberación y capacidad y las operaciones `volver`, `empujar`, `declarar_funcion`, `panico` y `soltar_ficha` | 3-5 | NR01, S3 | H0-H1 |
-| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades (`proptest`) | 8-14 | ME01 | H2 |
-| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas | 6-10 | ME02 | H2-v0.5 |
-| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4) | 3-5 | ME02 | H2-v0.5 |
+| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
+| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
+| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las operaciones y las escenas (6.9.2), que hoy son 44 y diez. La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
+| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho**, con los cuatro escritos (6.9.10) | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. La base viene de S2; faltan el texto de «firma cambiada», los tipos TypeScript generados desde Rust (hoy, copiados en `app/src/lib/taller.ts`) y crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
-| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto` | 3-5 | TA01, S10 | H2 |
-| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna, conectados al editor del taller | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. El motor viene de S10; faltan los comandos de Tauri `probar_programa` y `jugar_atraco` (6.10.3) | 3-5 | TA02, S10 | v0.6 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); `rustc` nace en pausa y no corre hasta estar dentro del *Job Object* | 5-8 | NR01, S2 | H0-H2 |
+| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
+| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
+| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho**: el motor (6.10.3), los retos `PF1` a `PF6` y sus pantallas (6.15, puntos 133 a 137) | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). Las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe, se comprueban cuando exista cada archivo | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). Faltan `traza`, `escribir`, `encargo` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
-| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
-| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
-| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
-| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/` | 1-2 | WE06, XT06 | H1 |
+| XT01 | `cargo xtask wasm` y `cargo xtask web`. **Hecho**: `web.yml` y el instalador ya solo llevan los distritos terminados | 2-3 | NR12 | H0 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). **Hecho**, también las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). **Hecho**, con todos los tipos de reto, las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y la traducción de las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP. **Hecho** `render`, `convertir` y `comprobar`; `svg` y `audio`, cuando haya originales que preparar | 2-4 | A301 | H1 |
+| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x`. **Hecho** | 2-3 | XT01 | H1-v0.3 |
+| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04]. **Hecho** | 2-4 | XT02 y el canon (hecho) | H1 |
+| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/`. **Hecho**, probado con una base local; falta la remota | 1-2 | WE06, XT06 | H1 |
 
 **Interfaz (AP):** `app/`, en Svelte 5 y TypeScript.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AP01 | Esqueleto SvelteKit en modo SPA, rutas del canon b.8, carga del WASM, estado del juego | 3-5 | NR12, S1 | H0 |
-| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello | 4-6 | AP01, S8 | H0-H1a |
-| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso | 6-10 | AP02, A202 | H1a-H1 |
-| AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
+| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello. **Hecho** | 4-6 | AP01, S8 | H0-H1a |
+| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso. **Hecho** el kit, con sus piezas en la galería | 6-10 | AP02, A202 | H1a-H1 |
+| AP04 | Dial, ruedas, pestillos, llavero. **Hechos** el dial, las ruedas, los pestillos y el llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
-| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
-| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04] | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
+| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho** | 3-5 | XT02, VI01 | H1a |
+| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** todas, y también T06 eligiendo el arreglo (parada 1) | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
-| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
-| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
-| AP13 | Expediente, estuche de insignias, llavero, Cuaderno | 6-10 | NR07, NR08 | H1-v0.3 |
-| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema | 3-5 | AP02, NR09 | H1 |
-| AP15 | El trabajito de la noche y Noches libres | 3-5 | NR08 | H2-v0.6 |
-| AP16 | Taller, «Preparar el taller» y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
+| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** todas menos T13 con el taller (6.15, punto 54) | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
+| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido. **Hecha** para las seis clases de caja; la cámara del Banco, sin probar hasta que haya cajas allí | 4-6 | AP04, A303, AU02 | H1a-H1 |
+| AP13 | Expediente, estuche de insignias, llavero, Cuaderno. **Hechos** los cuatro. El Cuaderno enseña solo las paradas a las que se ha llegado | 6-10 | NR07, NR08 | H1-v0.3 |
+| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema. **Hecho**, salvo los ajustes de cosas que aún no existen (6.15, punto 31) | 3-5 | AP02, NR09 | H1 |
+| AP15 | El trabajito de la noche y Noches libres. **Hechos** los dos (6.15, punto 137) | 3-5 | NR08 | H2-v0.6 |
+| AP16 | Taller, «Preparar el taller» y página de la versión de escritorio. **Hecho** (6.15, puntos 57 y 58) | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas encendidas) | 3-5 | A308 | v0.5 |
-| AP18 | `/dev/galeria` y `/dev/reto/[id]` | 2-4 | AP03 | H0 y continuo |
+| AP18 | `/dev/galeria` y `/dev/reto/[id]`. **Hecho**, con bancos también para las láminas, los personajes, las insignias y el sonido | 2-4 | AP03 | H0 y continuo |
 | AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto; no intercepta `/datos/` [usuario U04]. **El código ya está desde S7**, apagado: solo hay que poner la bandera `VITE_SERVICE_WORKER=si` en `web.yml` (6.5.7) [verificado en S7] | 2-3 (sin cambio) | WE01 | H2 |
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
-| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
-| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32) | 4-7 | AP03 | H1-H2 |
-| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35) | 3-5 | AP03, NR15 | H2-v0.6 |
-| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
-| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas | 1-2 | AP06, AP22, AP20 | H1 |
-| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen | 3-5 | AP08, AP14, NR16, WE06 | H1 |
+| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30). **Hecho** (6.15, punto 137) | 2-4 | CO07 | v0.6 |
+| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
+| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35). **Hechas** las dos en su versión mínima (6.15, punto 43) | 3-5 | AP03, NR15 | H2-v0.6 |
+| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36). **Hechos** todos menos la ronda del sereno, que va en la v0.6 (U18) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
+| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas. **Hecho**; la franja de las versiones de prueba sale en `*.workers.dev` y falta verla allí | 1-2 | AP06, AP22, AP20 | H1 |
+| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho**; falta la revisión de la política (DO07) y su versión de lectura fácil | 3-5 | AP08, AP14, NR16, WE06 | H1 |
 
 **Visualizaciones (VI):** `app/src/lib/visual`, las láminas y los minijuegos.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7] | 5-8 | ME01, S3 | H0-H1 |
-| VI02 | Láminas L00 a L02 | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
-| VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
-| VI05 | Minijuegos M1 a M4 con alternativa de teclado | 12-20 | ME04 | H2-v0.5 |
-| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar) | 1-2 | VI01 | H1 |
+| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
+| VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
+| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 15, con L11, L12 (6.15, punto 79), L13 (punto 84), L14 (punto 91), L15 (punto 99), L16 (punto 107), L17 (punto 115), L18 (punto 123) y L19 (punto 129), y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
+| VI04 | Láminas L11 a L19. **Hechas** de la L11 a la L18; falta la L19, la de la parada 15 | 12-20 | ME03 | v0.3-v0.5 |
+| VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecho** | 12-20 | ME04 | H2-v0.5 |
+| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
 
 **Contenido (CO):** `contenido/distritos/<distrito>/` (K74).
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
-| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción | 6-10 | CO01 | H1-v0.5 |
-| CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
+| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las quince, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98, 106, 114, 121 y 128) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 87, más de las previstas (75 de errores con número, la de los errores de escritura y 11 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO05 [canon] | Glosario: unos **120** términos. Hay ya 165 | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
-| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
-| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
-| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión) | 2-3 | Ninguna | H1 |
-| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras | 6-10 | CO03 | H1-v0.5 |
+| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca. **Hecho**, a falta de que alguien la lea seguida | 4-7 | FP3 | v0.3-v0.6 |
+| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web). **Hecho**, sin publicar todavía (6.15, puntos 133 a 135) | 8-12 | TA05, NR11 | v0.6 |
+| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión). **Hecho** (6.15, punto 52) | 2-3 | Ninguna | H1 |
+| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras. **Hecho en las paradas 0 a 2**: 101 retos, con el porqué donde el formato lo admite (6.15, punto 46) | 6-10 | CO03 | H1-v0.5 |
 
 Desglose orientativo de un distrito medio (CO03): plan del Jefe, 1-2 JP; 35 retos a 0,6-1 h cada
 uno (redacción, verificación y correcciones), 4-6 JP; guiones, 1-2 JP; caja del distrito, 1-2 JP;
@@ -23440,22 +24307,22 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| A201 | Logo (variantes) e icono de la aplicación | 3-5 | Ninguna | H1 |
-| A202 | Kit de interfaz en SVG y texturas | 4-6 | Ninguna | H1a-H1 |
-| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0) | 4-6 | Ninguna | H1 |
+| A201 | Logo (variantes) e icono de la aplicación. **Hechos** el logo (entero, reducido y a una tinta) y el icono en SVG; faltan el logo apilado y los iconos del escritorio | 3-5 | Ninguna | H1 |
+| A202 | Kit de interfaz en SVG y texturas. **Hecho**, con los colores del tema; las texturas son SVG en línea | 4-6 | Ninguna | H1a-H1 |
+| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0). **Hechos** 75 | 4-6 | Ninguna | H1 |
 | A204 | Piezas de las láminas D01 a D15 | 8-14 | Ninguna | H1-v0.5 |
-| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40 | 15-25 [cálculo] | CO06 | H1-v0.6 |
-| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador | 15-30 | U08 | H1-v0.4 |
-| A207 | Plano de la Línea 1 (SVG accesible) | 2-4 | Ninguna | H1 |
-| A208 | Fileteado: portada, estuche, marco de la apertura | 2-4 | Ninguna | H1 |
+| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40. **Hechos** la forma, los metales y los dibujos de todas las insignias que hay; quedan las de los distritos sin escribir | 15-25 [cálculo] | CO06 | H1-v0.6 |
+| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador. **Hechos** los bustos con sus gestos y las siluetas, en SVG | 15-30 | U08 | H1-v0.4 |
+| A207 | Plano de la Línea 1 (SVG accesible). **Hecho**: el plano y la lista del móvil son la misma lista de enlaces | 2-4 | Ninguna | H1 |
+| A208 | Fileteado: portada, estuche, marco de la apertura. **Hecho** el marco y puesto en la portada; faltan el estuche y la apertura | 2-4 | Ninguna | H1 |
 | A210 [nuevo] | Cosméticos y trofeos (sistemas §13): 17 trofeos, 40 sellos, 12 esmaltes, 10 placas, 8 marcos, 13 pañuelos, 6 anillas del llavero y 7 portadas del Cuaderno; llaves en 4 tallas × 3 óxidos | 10-18 | A202 | H2-v0.6 |
 | A301 | Biblioteca de materiales, montajes de luz y guion de render por lotes | 3-5 | S6 | H0 |
-| A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
+| A302 | ART-T01 puerta de la cámara con 15 pestillos. **Hecha** en SVG, y se abre (6.15, punto 137) | 3-5 | A301 | H1 |
 | A303 | ART-T02 caja fuerte y su apertura. Tras S6 faltan la secuencia propia de la versión corta (ART-S01b, 5.7.4) y bajar la exposición del marfil del dial (5.9.3) [usuario rev. 1.7] | 3-5 | A301 | H0-H1 |
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
-| A306 | ART-T09 Ferro: modelo y fotogramas | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16 | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** los 19 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -23463,10 +24330,10 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer | 3-5 | AP01 | H1a-H1 |
-| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s) | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa) | 3-6 | U09 | H1 |
+| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
+| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los 17, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 15 y la del Banco, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 
@@ -23475,38 +24342,38 @@ ritmo de producción es **una caja por semana**:
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AC01 | Lista de comprobación, plantillas de pruebas (axe, teclado), prueba de contraste de los tokens | 2-3 | AP02 | H0-H1 |
-| AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
+| AC02 | Auditoría manual de cada hito (6 hitos). **Hecha la parte automática**: 37 pantallas a 320 px, con más espaciado, con el texto al 200 % y con axe, en cada cambio (`accesibilidad.spec.ts`); la manual, con NVDA y Narrador, es tuya | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. Con ellos, la prueba de S9 pasa a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
-| ES03 | Comandos del taller (faltan `probar_pruebas_propias`, `probar_programa` y `jugar_atraco`, y el campo `archivo` en el tipo TypeScript de `Diagnostico`, 6.10.3), permisos de Tauri, CSP | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7) y probado con la app abierta (E2E-18) | 2-4 | NR09 | H2 |
+| ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos, `mainBinaryName` y `comprobar-puerto-publicacion.mjs` [S9]. **Hecho**; las actualizaciones están apagadas hasta que crees la clave de firma (`escritorio/ACTUALIZACIONES.md`), y falta la prueba en Windows Sandbox | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
-| ES07 [nuevo, usuario U04] | Escritorio: comando `datos_uso_enviar` con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
+| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` (falta: va con la pantalla del taller, que es la que apunta el hecho; hoy el hecho no tiene dónde llevar texto) | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
-| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, `deploy/aviso.txt` («antes»), cambios en `revientacajas-web.service`, `instalar.sh` y `actualizar.sh`; `deploy/comprobar-dominios.sh`; redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
+| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, los textos de `deploy/avisos/`, `revientacajas-web.service` y `deploy/comprobar-dominios.sh` (**escritos**; falta todo lo que se hace en la VM y en el panel); redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
 | WE05 [nuevo, usuario U05] | **El cambio y la limpieza** (6.11.5, fases 3 y 4): PR de `wrangler.jsonc` con la ruta y `workers_dev: false`; `web.yml` en dos trabajos; aviso «después»; antes del cambio, Bot Fight Mode apagado en la zona y una *Configuration Rule* que apague Email Address Obfuscation y Rocket Loader para el nombre del juego; el día de publicar, el cambio; entre 7 y 14 días después, de ruta a dominio personalizado y fuera el nombre viejo del túnel; registro. No toca la ruta `/datos/*` del Worker de datos | 1-2 | WE04, CI04, AP25, DO02, criterios de H1; DO07 si la `v0.1.0` sale con los datos de uso encendidos | H1 (día de publicar) y las dos semanas siguientes |
 | WE06 [nuevo, usuario U04] | Worker de datos `revientacajas-datos` en `servicios/datos/` (Rust): ruta `/datos/*` en modo cerrado (puesto en el panel y comprobado tras cada despliegue), D1 con jurisdicción UE y migraciones, `POST /datos/v1/lotes` y `/datos/v1/borrar` (hasta 100 sesiones, en dos pasos), límites por sesión, tope diario de filas y sesiones nuevas, interruptor general, Cron de retención, sin registros; la regla del WAF, documentada para que la crees tú | 2-4 | S12, NR16, WE01 | H1 |
-| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller); revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
+| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller), **hechos**; revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
 | CI01 | Flujo base: formato y `clippy` solo de los crates nuevos; `cargo build`, `cargo test` y ejemplos del clásico; `git diff` contra `clasico-v0.1.0` con `fetch-depth: 0` (6.11.4) | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
 | CI03 | Matriz de Playwright, axe y regresión visual en contenedor. La visual compila Rust dentro del contenedor: si tarda demasiado, el trabajo «Web» le pasa el WASM como artefacto; falta la etiqueta `actualizar-capturas` (7.6.5) [S11] | 2-4 | AP18, S11 | H0-H1 |
-| CI04 | Flujos de publicación web y escritorio, entornos y secretos | 1-2 | WE01, ES04 | H1-H2 |
-| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. Falta lo demás, y que `medir-editor.mjs` descuente los trozos que la entrada ya carga [S3] | 1-2 | CI01 | H1 |
-| CI06 | Notas de versión con `git-cliff` | 1 | Ninguna | H1 |
-| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`) | 1-2 | CI04, WE06 | H1 |
+| CI04 | Flujos de publicación web y escritorio, entornos y secretos. **Escritos** los dos flujos; el del escritorio espera la clave de firma (ES04) | 1-2 | WE01, ES04 | H1-H2 |
+| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. También los presupuestos (`cargo xtask presupuesto`, que sustituye a `medir-editor.mjs`), Lighthouse CI (`herramientas/lighthouse/`) y `cargo-deny` (`deny.toml`) | 1-2 | CI01 | H1 |
+| CI06 | Notas de versión con `git-cliff` (`cliff.toml`, 7.8.2). **Hecho** | 1 | Ninguna | H1 |
+| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`). **Hecho**; la comparación con P38, cuando exista esa pantalla | 1-2 | CI04, WE06 | H1 |
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | Ninguna | H0 |
 | QA02 | Recorridos de extremo a extremo | 8-14 | AP* | H1-H4, continuo |
 | QA03 | Referencias de regresión visual | 3-6 | CI03 | H1-H4, continuo |
 | QA04 | Tus sesiones de prueba de cada hito (4 sesiones: preparar, jugar con el diario, analizarlo con `cargo xtask diario analizar` y escribir el informe); en la de H1, además, la prueba de comprensión de la pregunta de los datos de uso [usuario U04]. Sin probadores externos [usuario FP9] | 6-10 (+0,5-1 por U04) (era 16,5-25 con las rondas de 3 a 5 personas; la diferencia no se resta de los totales, 7.5.2) | CO09 | H1-H4 |
 | QA05 | Rendimiento en dispositivos reales | 2-4 | Ninguna | H1, H4 |
 | QA06 | Caza de errores en cada hito | 5-10 | Ninguna | Cada hito |
-| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR | 2-3 | U01 | H1 |
+| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR. **Hecho** | 2-3 | U01 | H1 |
 | DO02 [usuario U05] | `README.md` y `deploy/README.md`: en H1, los dos nombres, el aviso y el registro de cambios de dominio (6.11.5); en H2, la versión de escritorio (cuando tú lo pidas) | 1-2 (sin cambio) | WE04, WE05 (era WE03) | H1 y H2 (era H2) |
-| DO03 | Guía de contenido (cómo escribir un reto) | 2-3 | CO01 | H1 |
+| DO03 | Guía de contenido (cómo escribir un reto). **Hecha**: `contenido/COMO-ESCRIBIR-UN-RETO.md` | 2-3 | CO01 | H1 |
 | DO04 | ADR y registro de *spikes* | 1-2 | Ninguna | Continuo |
 | DO05 | Documentación en el código (`rustdoc`) pensada para «Ver cómo está hecho» | 3-5 | Ninguna | Continuo |
 | DO06 | Notas de versión (unas 8 versiones) | 8 | CI06 | Cada versión |
@@ -23791,7 +24658,7 @@ de más de 72 columnas, término prohibido del canon). La prueba pasa solo si la
 |---|---|---|---|
 | Cobertura de líneas en `nucleo` y `memoria` | `cargo-llvm-cov` 0.9.4 | ≥ 85 % | Solo si cae más de 5 puntos en una PR |
 | Cobertura en `taller` | Igual | ≥ 70 % | No |
-| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar | Sí, desde H1 |
+| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 (`deny.toml`), en lo que se publica: Windows y web | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar. **Pendientes de tu visto bueno:** cinco piezas de dentro de Tauri con MPL-2.0, que solo obliga a publicar los cambios que se hagan en ellas, y no se hace ninguno | Sí |
 
 ### 7.6.3 Pruebas de componentes
 
@@ -23833,7 +24700,7 @@ Playwright; variantes con modo noche y día, movimiento reducido, colores forzad
 | E2E-15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
 | E2E-16 Repaso | Con el reloj simulado, las llaves vuelven a los 1, 3 y 7 días; no jugar nunca baja la caja de Leitner | H2 |
 | E2E-17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
-| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Hoy arranca y compila; cuando existan `guardar_partida` y `cargar_partida` (ES02), pasa a jugar una rueda, cerrar la app, volver a abrirla y seguir en la rueda 2, con una carpeta de datos temporal para no tocar la del equipo | H2 |
+| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Además, probar una combinación en la taquilla, matar la app de golpe, volver a abrirla y seguir donde estaba; y lo mismo con el código a medias de una etapa del juego de terminal. Cada prueba usa una carpeta de datos temporal (`REVIENTACAJAS_DATOS`, solo en la compilación de las pruebas) para no tocar la del equipo. Cuando haya cajas escritas, pasa a jugar una rueda y seguir en la 2 | H2 |
 | E2E-19 Atajos [nuevo] | Los atajos del canon d.15; los de una tecla se pueden apagar y reasignar y no actúan dentro de campos de texto | H1 |
 | E2E-20 Verbos de los botones [nuevo] | Recorre las pantallas y falla si un botón dice un verbo prohibido (Enviar, Aceptar, OK, Continuar, Reintentar...) | H1 |
 | E2E-21 Partidas [nuevo] | Hasta 6 partidas; borrar una y recuperarla dentro de 30 días | H2 |
@@ -24159,6 +25026,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 |---|---|
 | Interfaz inicial | ≤ 100 KB brotli |
 | WASM del núcleo | ≤ 200 KB brotli (perfil `wasm`, 6.12.1) |
+| WASM de las láminas, diferido | ≤ 120 KB brotli [propuesta] |
 | Fuentes de la carga inicial (Archivo y Besley) | ≤ 90 KB |
 | Índice del contenido y JSON de un distrito | ≤ 20 KB y ≤ 40 KB |
 | Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G (qué es «4G» y cómo se mide, en 6.12.1) |
@@ -24177,7 +25045,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 | Medida | Presupuesto | Cómo se mide |
 |---|---|---|
 | Respuesta visible al pulsar | ≤ 100 ms | Prueba de extremo a extremo con marcas de tiempo |
-| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | Lighthouse CI y medición manual |
+| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | A mano: hace falta alguien tocando. En la CI, lo más parecido es el tiempo que la página no contesta al cargar (TBT de Lighthouse), también ≤ 200 ms |
 | CLS (cuánto se mueve el contenido mientras carga) | ≤ 0,1 | Lighthouse CI |
 | `despachar` | ≤ 5 ms (percentil 95) en el móvil de referencia | Prueba de rendimiento en navegador |
 | Disposición de una lámina | ≤ 20 ms | Ídem |
@@ -24398,7 +25266,8 @@ contenido. **Sin líneas de coautoría ni menciones a herramientas** en *commits
 preferencia). Los *commits* los haces tú, o un agente **solo cuando tú lo pides**; el *push* y los
 despliegues, siempre tú. `git-cliff` 2.14.2 agrupa el registro en tres apartados para las notas de
 versión: «Para jugar» (contenido, interfaz, láminas, arte, audio), «Por dentro» (*crates*, CI) y
-«Documentación».
+«Documentación». Lo decide el área que va delante de los dos puntos (`cliff.toml`); lo que no la lleva cae en
+«Por dentro». Los `RUPTURA:` salen destacados.
 
 ### 7.8.3 Peticiones de cambio (PR)
 
@@ -24425,7 +25294,7 @@ revisor distinto del autor deja sus comentarios.
 | Pieza | Esquema | Detalle |
 |---|---|---|
 | Juego nuevo | `0.MENOR.PARCHE` hasta la 1.0; `-pre.N` para versiones internas | MENOR = hito o entrega beta; PARCHE = correcciones |
-| Número único | `escritorio/Cargo.toml` es la fuente | `cargo xtask version X.Y.Z` lo aplica al escritorio, a la app y al *workspace* |
+| Número único | `[workspace.package]` del `Cargo.toml` de la raíz | Los crates lo heredan, el instalador lo toma del crate `escritorio` y la interfaz se lo pregunta al núcleo: no está escrito en ningún otro sitio (lo comprueba una prueba). `cargo xtask version X.Y.Z` lo cambia, junto con `Cargo.lock`, y no deja ir hacia atrás |
 | Juego de terminal | Se queda en `0.1.0` | Etiquetas propias `clasico-vX.Y.Z` (7.8.6) |
 | Escritorio | Etiqueta `vX.Y.Z` | Lanza el flujo de escritorio: instalador y *Release* **en borrador** |
 | Web | Etiqueta `web-vX.Y.Z` | Lanza el flujo web en dos trabajos: compila sin secretos y despliega tras tu aprobación en el entorno `produccion` (6.11.4); desde H1, en el dominio principal [usuario U05] |
@@ -24446,7 +25315,7 @@ principal [usuario U05]: por eso la `candidata` se juega antes de etiquetar.
 |---|---|---|
 | Formato de partida | Campo `version` de la partida en `nucleo` | Empieza en **1** en H1. Cualquier cambio de campos sube 1 y añade una función de migración pura con su prueba y un archivo de referencia sacado de una partida real de esa versión. Las migraciones se encadenan y nunca se borran |
 | Partida más nueva que el juego | Al cargar | No se sobrescribe; mensaje: «Esta partida es de una versión más nueva del juego. Actualiza el juego para abrirla.» |
-| Copia antes de migrar | Escritorio | `partida.vN.bak.json` junto a las 3 copias rotativas |
+| Copia antes de migrar | Escritorio y web | `partida.vN.respaldo.json` junto a las 3 copias rotativas; en la web, dentro de la ficha de la partida (6.5.7) |
 | Archivo exportado | JSON | Incluye el tipo de archivo, la versión de la partida y la del juego, para diagnosticar |
 | Ajustes de presentación | `localStorage`, clave `rc.ajustes.v1`, por partida | Campos nuevos con valor por defecto; los desconocidos se ignoran. Solo un cambio incompatible pasa a `v2`, con migración |
 | Identificadores de contenido (retos, conceptos, insignias, guiones) | `contenido/` | **Inmutables una vez publicados.** Renombrar: `contenido/renombres.toml`. Retirar: `contenido/retirados.toml` (el progreso queda como historial y no cuenta) |

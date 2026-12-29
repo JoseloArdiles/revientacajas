@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.31"
+tipo = "opcion_multiple"
+titulo = "Una función que no aparece"
+nivel = "N2"
+conceptos = ["C03.8", "C03.1"]
+estado = "publicado"
+enunciado = "El Escribano dice que no encuentra la función de la línea 2, pero abajo hay una. ¿Qué cambio lo arregla?"
+enunciado_facil = "El Escribano (el compilador) dice que no encuentra la función de la línea 2. Pero más abajo hay una. ¿Qué cambio lo arregla?"
+codigo = '''
+fn main() {
+    println!("Dientes: {}", diente(5));
+}
+
+fn dientes(llaves: u32) -> u32 {
+    llaves * 6
+}
+'''
+libro = "3.3"
+explicacion = """
+La función existe, y su sitio es bueno: da igual que esté debajo de `main`. Lo que no coincide es el nombre. Para Rust,
+`diente` y `dientes` son dos cosas distintas, y no da por hecho que una sea la otra. El `help:` de la ficha sí te
+propone la que más se parece.
+"""
+explicacion_facil = """
+La función existe y está en buen sitio.
+Puede ir debajo de `main`.
+Lo que no coincide es el nombre.
+Para Rust, `diente` y `dientes` son 2 nombres distintos.
+
+Rust no supone que uno es el otro.
+La línea `help:` de la ficha sí propone el nombre que más se parece.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función se busca por su nombre. ¿Es el mismo en los dos sitios?" },
+    { herramienta = "rayos_x", texto = "Lee en voz alta el nombre en la línea 2 y en la 5.", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "`sumar(2)` llama a `fn sumar(n: u32)`, esté arriba o abajo. `suma(2)` no la llama." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Subir la función, para que esté encima de `main`"
+malentendido = "definir-antes-de-usar"
+feedback = "Seguiría sin encontrarla. El orden de las funciones no importa, porque Rust lee el programa entero antes de buscar."
+
+[[opcion_multiple.opciones]]
+texto = "Escribir `dientes(5)` en la línea 2"
+correcta = true
+al_acertar = "La llamada y la función, con el mismo nombre, letra por letra."
+
+[[opcion_multiple.opciones]]
+texto = "Escribir `fn diente(5)` en la línea 2"
+malentendido = "fn-para-llamar"
+feedback = "`fn` es para definir una función, y esta ya está definida abajo. Para llamarla basta con su nombre y los paréntesis."
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar `-> u32` por `: u32` en la línea 5"
+malentendido = "la-flecha-son-dos-puntos"
+feedback = "La flecha está bien: así se dice qué sale. Los dos puntos son para lo que entra. El fallo está en otra línea."
+
+[porque]
+razones = [
+    { texto = "El nombre de la llamada y el de la función no son iguales", correcta = true },
+    { texto = "Una función tiene que estar escrita antes de llamarla", malentendido = "definir-antes-de-usar" },
+    { texto = "Rust corrige los nombres que se parecen, si están cerca", malentendido = "el-ordenador-adivina" },
+]

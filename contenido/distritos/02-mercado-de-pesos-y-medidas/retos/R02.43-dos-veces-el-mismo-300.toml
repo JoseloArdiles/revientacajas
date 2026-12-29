@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.43"
+tipo = "senalar"
+titulo = "Dos veces el mismo 300"
+nivel = "N3"
+conceptos = ["C02.2", "C02.8", "C02.7"]
+estado = "publicado"
+enunciado = "El estuche y la fila guardan los mismos números, y de cada uno se saca el primero. El programa no compila:"
+enunciado_facil = "`estuche` es una tupla y `fila` es un array. Guardan los mismos números. De cada uno se lee el primero. El programa no compila:"
+codigo = '''
+fn main() {
+    let estuche = (90, 300);
+    let fila = [90, 300];
+    let primero: u8 = estuche.0;
+    let segundo: u8 = fila[0];
+    println!("{primero} {segundo}");
+}
+'''
+libro = "3.2"
+explicacion = """
+La línea 5 guarda `fila[0]` en un `u8`. En un [[array]] todo es del mismo tipo, así que el 300 también tendría que ser un `u8`, y
+no cabe: la marca sale en la línea 3, que es donde está escrito. En la [[tupla]], cada pieza tiene su tipo. El 90 es un `u8`; el
+300, un `i32`, y ahí cabe de sobra.
+"""
+explicacion_facil = """
+En un [[array]], todos los valores son del mismo tipo.
+La línea 5 guarda `fila[0]` en un `u8`.
+Entonces todo el array es de `u8`.
+El 300 no cabe en un `u8`.
+El error sale en la línea 3, porque ahí está escrito el 300.
+
+En una [[tupla]], cada valor tiene su tipo.
+El 90 es un `u8` y el 300 es un `i32`.
+Ahí sí cabe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de los dos obliga a que todo lo que guarda sea del mismo tipo?" },
+    { herramienta = "rayos_x", texto = "Las líneas 4 y 5 piden un `u8`. ¿Se enteran de eso los demás números? La marca sale donde está escrito el que no cabe.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [5, 6];` y `let a: u16 = pisos[0];`, el 6 también es un `u16`. Con `(5, 6)` y `.0`, el 6 sigue siendo un `i32`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "overflowing_literals", linea = 3 }]
+
+[senalar]
+pregunta = "Toca la línea que señala el Escribano."
+lineas = [3]
+
+[porque]
+razones = [
+    { texto = "Los 300 no caben en ningún sitio, y la ficha solo enseña el último", malentendido = "la-tupla-es-de-un-solo-tipo" },
+    { texto = "En un array, el tipo que se pide para uno vale para todos", correcta = true },
+    { texto = "Rust elige el tipo por el 90, que es pequeño, y el 300 ya no cabe", malentendido = "se-elige-el-mas-pequeno" },
+]

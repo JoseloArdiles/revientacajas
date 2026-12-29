@@ -1,0 +1,54 @@
+# Guion G03-el-orden-de-la-calle: una función escrita antes de `main` y otra después (C03.8). Compila.
+id = "G03-el-orden-de-la-calle"
+titulo = "El orden de los talleres da igual"
+escena = "taller"
+codigo = '''
+fn pintar() {
+    println!("Dos capas de pintura");
+}
+
+fn main() {
+    lijar();
+    pintar();
+}
+
+fn lijar() {
+    println!("Madera lisa");
+}
+'''
+resultado = { tipo = "compila", salida = "Madera lisa\nDos capas de pintura\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "pintar" }]
+narracion = "Antes de que nada se ponga en marcha, el Escribano recorre la calle entera y apunta los talleres. El primero es `pintar`. Nadie lo ha llamado todavía."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar_funcion", nombre = "lijar" }]
+narracion = "Al final de la calle, debajo de `main`, está `lijar`. También queda apuntado: ya se sabe dónde está cada uno."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Ahora sí, el programa arranca. Empieza por `main`, aunque no sea lo primero que hay escrito."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "lijar", firma = 10 }]
+narracion = "`main` llama a `lijar`, el taller escrito más abajo. No importa: ya estaba apuntado."
+
+[[paso]]
+linea = 11
+ops = [{ op = "imprimir", texto = "Madera lisa" }, { op = "volver" }]
+narracion = "El taller hace su trabajo, su bandeja se retira y se vuelve a `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "pintar", firma = 1 }]
+narracion = "Y ahora a `pintar`, el que está escrito arriba del todo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "imprimir", texto = "Dos capas de pintura" }, { op = "volver" }]
+narracion = "Primero en la calle y último en trabajar. El orden lo ponen las llamadas de `main`, no el sitio en el que está escrito cada taller."

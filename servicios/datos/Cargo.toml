@@ -1,6 +1,6 @@
 [package]
 name = "servicio-datos"
-version = "0.0.1"
+version.workspace = true
 description = "El Worker de datos de uso: recibe lotes, los valida con datos-uso y los guarda en D1 (plan 6.11.6)."
 edition.workspace = true
 rust-version.workspace = true

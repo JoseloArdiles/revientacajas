@@ -1,0 +1,90 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.25"
+tipo = "compila"
+titulo = "Tres toques en una puerta"
+nivel = "N2"
+conceptos = ["C14.4", "C14.2"]
+estado = "publicado"
+enunciado = "Alguien sube la escalera y llama tres veces a una puerta. ¿Compila este programa?"
+enunciado_facil = "Alguien sube la escalera y llama 3 veces a una puerta. ¿Compila este programa?"
+codigo = '''
+struct Puerta {
+    numero: u32,
+}
+
+impl Puerta {
+    fn llamar(&self, veces: &u32) -> &u32 {
+        println!("Llaman {veces} veces");
+        &self.numero
+    }
+}
+
+fn main() {
+    let puerta = Puerta { numero: 7 };
+    let cual;
+    {
+        let veces = 3;
+        cual = puerta.llamar(&veces);
+    }
+    println!("Abre la {cual}");
+}
+'''
+libro = "10.3"
+explicacion = """
+`llamar` es un método, y el tercer [[elision|sello]] ata lo que sale a `self`, que aquí es `puerta`. `veces` se va en la línea 18, pero `cual` no va atado a él: solo
+necesita que siga ahí `puerta`. Todo eso está en la firma. En una función suelta, con los mismos dos pases, faltaría escribir el hilo.
+"""
+explicacion_facil = """
+`llamar` es un método. El tercer [[elision|sello]] ata la salida a `self`, que aquí es `puerta`.
+Un sello es una regla del Escribano (el compilador).
+
+`veces` desaparece en la línea 18, pero `cual` no va atado a él.
+Solo necesita que siga ahí `puerta`.
+
+En una función suelta, con los mismos 2 pases, tendrías que escribir el hilo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿A quién va atado `cual`? En los métodos, eso lo decide un sello." },
+    { herramienta = "rayos_x", texto = "Lee la firma y, después, mira quién se va en la `}` del bloque.", lineas = [6, 16, 18] },
+    { herramienta = "chuleta", texto = "Con `fn leer(&self, pagina: &u32) -> &str`, el texto vale mientras siga ahí el libro. `pagina` se puede ir." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Llaman 3 veces
+Abre la 7
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Entran dos pases y sale uno: falta escribir un hilo"
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "En una función suelta, sí. Pero uno de los dos es `&self`, y para eso hay un sello."
+
+[[compila.motivos]]
+texto = "`cual` podría ser `veces`, que se va en la línea 18"
+malentendido = "la-salida-va-atada-a-todo"
+feedback = "Podría, si la firma atara los dos. Sin hilos escritos, la salida de un método va atada solo a `self`."
+
+[[compila.motivos]]
+texto = "Una función no puede devolver un pase a un número"
+malentendido = "un-pase-no-sale-de-la-funcion"
+feedback = "Puede, si el número sigue ahí al volver. Este está dentro de `puerta`."
+
+[[compila.salidas]]
+salida = '''
+Llaman 3 veces
+Abre la 3
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "El 3 entra, pero lo que se devuelve es `&self.numero`: el 7."
+
+[[compila.salidas]]
+salida = '''
+Llaman 3 veces
+Abre la 7
+'''
+correcta = true

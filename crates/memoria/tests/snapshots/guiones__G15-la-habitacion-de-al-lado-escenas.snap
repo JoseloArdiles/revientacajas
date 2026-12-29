@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `cubos` es privado.
+── Paso 2 · línea 6
+   Línea 6: `main` es la puerta a la calle. El camino `cubos` está abierto hasta el final.
+── Paso 3 · línea 10
+   Línea 10: `tests` es privado.
+── Paso 4 · línea 14
+   Línea 14: `tests::dos_por_gotera` es privado.
+── Paso 5 · línea 11
+   Línea 11: Desde aquí ya se puede decir `cubos`, sin más.
+── Paso 6 · línea 15
+   Línea 15: El camino `cubos` está abierto hasta el final.

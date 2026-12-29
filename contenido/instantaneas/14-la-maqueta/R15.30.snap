@@ -1,0 +1,119 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.30-ochenta-kilos-en-dos-sacos.toml
+---
+{
+  "reto": "R15.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test dos_sacos_pesan_ochenta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta camino=super::pesar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "too many leading `super` keywords within `crate`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0433]: too many leading `super` keywords within `crate`\n --> tests/sacos.rs:1:5\n  |\n1 | use super::pesar;\n  |     ^^^^^ this `super` would go above the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this `super` would go above the crate root",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta camino=lib::pesar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `lib`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `lib`\n --> tests/sacos.rs:1:5\n  |\n1 | use lib::pesar;\n  |     ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas camino=super::pesar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "too many leading `super` keywords within `crate`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0433]: too many leading `super` keywords within `crate`\n --> tests/sacos.rs:1:5\n  |\n1 | use super::pesar;\n  |     ^^^^^ this `super` would go above the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this `super` would go above the crate root",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas camino=banco::pesar",
+      "compila": true,
+      "salida": "test dos_sacos_pesan_ochenta ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas camino=lib::pesar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `lib`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `lib`\n --> tests/sacos.rs:1:5\n  |\n1 | use lib::pesar;\n  |     ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

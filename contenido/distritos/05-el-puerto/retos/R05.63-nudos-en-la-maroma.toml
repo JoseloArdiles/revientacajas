@@ -1,0 +1,95 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.63"
+tipo = "predecir_salida"
+titulo = "Nudos en la maroma"
+nivel = "N3"
+conceptos = ["C05.2", "C04.6"]
+estado = "publicado"
+enunciado = "Un marinero va atando nudos a una maroma, uno por metro. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let nudo = "o";
+    let mut maroma = String::from(nudo);
+    for metro in 1..4 {
+        maroma.push_str("-");
+        maroma.push_str(nudo);
+        println!("{metro}: {maroma}");
+    }
+    println!("Suelto: {nudo}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`nudo` es un [[literal]]: se lee en la línea 3 y otra vez en cada vuelta, y no se gasta ni cambia, porque no tiene llave que entregar.
+`maroma` es un `String`: nació fuera del `for`, así que conserva lo de la vuelta anterior y `push_str` escribe detrás. Son tres
+vueltas, porque `1..4` se queda en el 3.
+"""
+explicacion_facil = """
+`nudo` es un [[literal]]: un texto escrito en el programa.
+Se lee en la línea 3 y en cada vuelta. Leerlo no lo gasta ni lo cambia.
+
+`maroma` es un `String` que nace fuera del `for`.
+Por eso conserva lo que tenía en la vuelta anterior.
+`push_str` añade letras detrás.
+
+El rango `1..4` da 3 vueltas: 1, 2 y 3.
+"""
+guion = "G05-nudos-en-la-maroma"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de los dos textos puede crecer? ¿Y qué queda en él al empezar otra vuelta?" },
+    { herramienta = "rayos_x", texto = "Haz una vuelta en papel: qué hay en `maroma` antes de la línea 5 y qué hay después de la 6. La siguiente empieza con eso.", lineas = [5, 6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números: `let mut n = 0;` y `for i in 1..3 { n += 5; }` dejan un 10. `n` nació fuera, y no vuelve a 0 en cada vuelta." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1: o-o
+2: o-o-o
+3: o-o-o-o
+Suelto: o
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+1: o-o
+2: o-o
+3: o-o
+Suelto: o
+'''
+malentendido = "push-str-no-cambia"
+feedback = "La primera vuelta es esa. Pero `push_str` no hace una maroma nueva: escribe en la de siempre, que nació fuera del `for`. La segunda vuelta empieza con lo que dejó la primera."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1: o-o
+2: o-o-o
+3: o-o-o-o
+Suelto: o-o-o-o
+'''
+malentendido = "string-y-str-iguales"
+feedback = "Las tres vueltas están bien. Pero `nudo` no es la maroma: `String::from` copió su letra en una taquilla, y lo que se escribe allí no llega al rótulo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1: o-o
+2: o-o-o
+3: o-o-o-o
+4: o-o-o-o-o
+Suelto: o
+'''
+malentendido = "el-rango-incluye-el-final"
+feedback = "Los nudos crecen así, y el rótulo no cambia: lo difícil está bien. Sobra una vuelta, porque `1..4` se queda en el 3. Con `1..=4` serían cuatro."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1: o
+2: o
+3: o
+Suelto: o
+'''
+malentendido = "push-str-sustituye"
+feedback = "`push_str` no cambia lo que había por lo nuevo: lo pone detrás. En cada vuelta se añaden un guion y un nudo a lo que ya estaba atado."

@@ -1,0 +1,40 @@
+# Guion G14-de-quien-es-el-resultado: la salida puede venir de dos entradas y la firma no lo dice (C14.3). Es el programa de R14.1. E0106.
+id = "G14-de-quien-es-el-resultado"
+titulo = "Una firma con dos entradas"
+escena = "sellos"
+codigo = '''
+fn mas_largo(a: &str, b: &str) -> &str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", mas_largo("túnel", "ventana"));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0106", linea = 1 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "el Escribano no llega a mirar el cuerpo: se ha parado en la firma" },
+    { linea = 5, motivo = "el Escribano ya ha parado en la línea 1" },
+    { linea = 6, motivo = "el Escribano ya ha parado en la línea 1" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "mas_largo", parametros = ["a: &str", "b: &str"], retorno = "&str" }]
+narracion = "Entran dos pases y sale uno. Ninguno lleva su hilo escrito, así que el Escribano saca los tres sellos."
+hipotesis = "¿A cuál de los dos quedará atada la salida?"
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 1 }]
+narracion = "Primer sello: cada pase que entra estrena un hilo distinto."
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 2 }]
+narracion = "El segundo solo vale si entra un hilo, y aquí hay dos."
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 3 }]
+narracion = "El tercero busca un `&self`, y no hay ninguno. La salida sigue suelta: artículo E0106. Hay que escribir los hilos."

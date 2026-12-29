@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-la-aguja a 360 de ancho, 224 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «alarmas == 0»               (18, 76) 324×60 halo
+   tranvia        tarjeta Tranvia «»                         (292, 108) 44×24
+── Paso 4 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «alarmas == 0»               (18, 76) 324×60
+   j5             tarjeta Aguja «alarmas < 3»                (18, 146) 324×60 halo
+   tranvia        tarjeta Tranvia «»                         (292, 150) 44×24
+── Paso 5 · línea 6
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «alarmas == 0»               (18, 76) 324×60
+   j5             tarjeta Aguja «alarmas < 3»                (18, 146) 324×60
+   tranvia        tarjeta Tranvia «»                         (292, 150) 44×24
+── Paso 6 · línea 10
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×208
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «alarmas == 0»               (18, 76) 324×60
+   j5             tarjeta Aguja «alarmas < 3»                (18, 146) 324×60
+   tranvia        tarjeta Tranvia «»                         (292, 150) 44×24

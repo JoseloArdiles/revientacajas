@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `alarmas` (u32) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c3 alarmas: u32, vivo, valor 2
+── Paso 3 · línea 3
+   Línea 3: Se lee `alarmas`: vale 2. La condición `alarmas` no es ni verdadera ni falsa: el semáforo se queda en gris. Artículo E0308: la condición de un `if` tiene que ser un `bool`, y `alarmas` es un `u32`.
+   bandeja b1 de main
+     c3 alarmas: u32, vivo, valor 2
+   ✕ E0308 en la línea 3, relacionadas [], culpable Some("j4"), piezas []

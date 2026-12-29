@@ -1,0 +1,86 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.6-la-cuenta-atras.toml
+---
+{
+  "reto": "R04.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "3...\n2...\n1...\n¡BUM! La puerta está abierta.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa for segundos in 3..1 {",
+      "compila": true,
+      "salida": "¡BUM! La puerta está abierta.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "trampa for segundos in (1..3).rev() {",
+      "compila": true,
+      "salida": "2...\n1...\n¡BUM! La puerta está abierta.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n --> src/main.rs:2:20\n  |\n2 |         println!(\"{segundos}...\");\n  |                    ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `segundos` in this scope",
+          "linea": 4,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `segundos` in this scope\n --> src/main.rs:4:20\n  |\n4 |         println!(\"{segundos}...\");\n  |                    ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "3...\n¡BUM! La puerta está abierta.\n2...\n¡BUM! La puerta está abierta.\n1...\n¡BUM! La puerta está abierta.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

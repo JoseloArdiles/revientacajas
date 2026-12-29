@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.18"
+tipo = "arreglar"
+titulo = "Del barco a la grúa"
+nivel = "N2"
+conceptos = ["C05.4", "C05.3"]
+estado = "publicado"
+enunciado = "La carga pasa del barco a la grúa, y hay que anunciar los dos sitios. El Escribano no deja pasar la línea 4. ¿Qué cambio hace que imprima `Barco: canela` y `Grúa: canela`?"
+enunciado_facil = "La carga pasa del barco a la grúa. El programa tiene que imprimir `Barco: canela` y `Grúa: canela`, pero no compila por la línea 4. ¿Qué cambio lo arregla?"
+codigo = '''
+fn main() {
+    let barco = String::from("canela");
+    @@tercera:let grua = barco;@@
+    @@cuarta:println!("Barco: {barco}");@@
+    println!("Grúa: {grua}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`barco` entrega su llave en la línea 3, y en la 4 ya no puede abrir: artículo E0382. Aquí basta con cambiar el orden: primero se lee y
+después se entrega ([[mover]]). No hace falta otra taquilla. Encargar una gemela con `barco.clone()` también arreglaría el programa,
+pero en la línea 3, cuando la llave todavía está.
+"""
+explicacion_facil = """
+En la línea 3, `barco` entrega su llave: el permiso para usar el texto.
+En la línea 4, `barco` ya no puede leerlo. Es el artículo E0382.
+
+Basta con cambiar el orden.
+Primero se lee `barco` y después se entrega la llave. Entregarla es [[mover]].
+Así no hace falta otra taquilla.
+
+`barco.clone()` también serviría, pero en la línea 3.
+Ahí `barco` todavía tiene la llave.
+"""
+guion = "G05-del-barco-a-la-grua"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hasta qué momento puede `barco` abrir la taquilla?" },
+    { herramienta = "rayos_x", texto = "Las dos líneas hacen falta. Mira cuál entrega la llave y cuál la necesita todavía.", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Se puede leer y después entregar:", codigo = '''
+fn main() {
+    let aviso = String::from("Temporal");
+    println!("Se lee: {aviso}");
+    let tablon = aviso;
+    println!("Se cuelga: {tablon}");
+}
+''', salida = '''
+Se lee: Temporal
+Se cuelga: Temporal
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Barco: canela
+Grúa: canela
+'''
+
+[[arreglar.propuestas]]
+zonas = { tercera = "let mut grua = barco;", cuarta = 'println!("Barco: {barco}");' }
+malentendido = "mut-para-mover"
+feedback = "`mut` deja cambiar lo que hay en la taquilla. No devuelve la llave: `barco` se la entrega igual, y en la línea 4 tiene el gancho vacío."
+
+[[arreglar.propuestas]]
+zonas = { tercera = "let grua = barco;", cuarta = 'println!("Barco: {}", barco.clone());' }
+malentendido = "clonar-sin-llave"
+feedback = "La idea de clonar es buena, pero llega tarde. Para encargar una gemela hay que tener la llave, y se entregó una línea antes."
+
+[[arreglar.propuestas]]
+zonas = { tercera = "let grua = barco.copy();", cuarta = 'println!("Barco: {barco}");' }
+malentendido = "copy-es-un-metodo"
+feedback = "Buscas dos textos, y con dos se arreglaría. Pero `Copy` no es algo que se pida: lo son los números y pocos más. Un `String` se copia con `.clone()`."
+
+[[arreglar.propuestas]]
+zonas = { tercera = 'println!("Barco: {barco}");', cuarta = "let grua = barco;" }
+correcta = true

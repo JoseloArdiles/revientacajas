@@ -1,0 +1,80 @@
+# Guion G05-un-sello-de-mas: la lámina de R05.66, con su mismo código: una gemela que nadie recoge y una llave de ida y
+# vuelta (C05.3). Compila.
+id = "G05-un-sello-de-mas"
+titulo = "Un sello de más"
+escena = "memoria"
+codigo = '''
+fn sellar(mut hoja: String) -> String {
+    hoja.push_str(" [sellado]");
+    hoja
+}
+
+fn main() {
+    let pase = String::from("pase");
+    sellar(pase.clone());
+    let pase = sellar(pase);
+    println!("En mano: {pase}");
+}
+'''
+resultado = { tipo = "compila", salida = "En mano: pase [sellado]\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "pase", tipo = "String", valor = { texto = "pase" } }]
+narracion = "El pase, en la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "sellar", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "String", mutable = true, valor = { clonar = "pase" } },
+    ] },
+]
+narracion = "Se encarga una gemela, la 09, y es su llave la que entra en la función. `pase` conserva la suya."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "hoja", nuevo = { texto = "pase [sellado]" } }]
+narracion = "El sello se pone en la gemela. En la 08 no cambia nada."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "hoja" } }]
+narracion = "La gemela vuelve a la línea 8, y nadie la guarda. Se queda sin dueño, y la 09 se vacía allí mismo."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "sellar", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "String", mutable = true, valor = { mover = "pase" } },
+    ] },
+]
+narracion = "Ahora entra la llave de verdad. No se encarga nada: sigue siendo la 08."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "hoja", nuevo = { texto = "pase [sellado]" } }]
+narracion = "El sello se escribe en la 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "hoja" }, a = "pase" }]
+narracion = "La llave vuelve, y la recoge el nuevo `pase`. El de antes queda tapado, con el gancho vacío."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "pase" },
+    { op = "imprimir", texto = "En mano: pase [sellado]" },
+]
+narracion = "Se han encargado dos taquillas, y solo hay una ocupada."
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacía la 08, la única que quedaba."

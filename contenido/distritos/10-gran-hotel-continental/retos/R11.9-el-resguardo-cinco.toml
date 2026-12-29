@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.9"
+tipo = "compila"
+titulo = "El resguardo número cinco"
+nivel = "N1"
+conceptos = ["C11.7"]
+estado = "publicado"
+enunciado = "Alguien baja al guardarropa y enseña un 5. ¿Compila este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut perchas = HashMap::new();
+    perchas.insert(8, "abrigo");
+    perchas.insert(3, "sombrero");
+    println!("{:?}", perchas.get(&5));
+}
+'''
+libro = "8.3"
+explicacion = """
+Un [[hashmap|`HashMap`]] busca por la [[clave]], que es el resguardo. Aquí hay un 8 y un 3, y ningún 5. Eso no es un error: [[get|`get`]] da
+siempre un [[option|`Option`]], y cuando la clave no está, es `None`. El Escribano no puede avisar antes, porque las perchas se llenan
+al ejecutar el programa.
+"""
+explicacion_facil = """
+Un [[hashmap|`HashMap`]] es como un guardarropa. Busca cada cosa por su [[clave]], que es el resguardo.
+Aquí hay un 8 y un 3. El 5 no está.
+
+Eso no es un error.
+[[get|`get`]] siempre da un [[option|`Option`]], un valor que puede estar vacío.
+Cuando la clave no está, da `None`.
+
+El Escribano (el compilador) no puede avisar antes.
+Las perchas se llenan al ejecutar el programa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`get` contesta con un apartado de correos. ¿Cómo está el apartado cuando no hay carta?" },
+    { herramienta = "rayos_x", texto = "Aquí están los dos resguardos que se han dado y el que se enseña.", lineas = [5, 6, 7] },
+    { herramienta = "chuleta", texto = "Con `precios.insert(\"té\", 2)`, `precios.get(\"té\")` da `Some(2)`. Con una clave que no esté, el apartado llega vacío." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+None
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "No hay ningún resguardo 5, y el Escribano se da cuenta"
+malentendido = "el-escribano-sabe-las-claves"
+feedback = "Solo mira que la clave sea del mismo tipo que las otras, y 5 es un número. Si está o no, se sabe al ejecutar."
+
+[[compila.motivos]]
+texto = "Los resguardos se guardan en orden: el 3 va antes que el 8"
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Se pueden guardar en cualquier orden. Un `HashMap` busca por la clave, no por el sitio."
+
+[[compila.motivos]]
+texto = "Sobra el `&`: a `get` se le da el número"
+malentendido = "get-se-queda-la-clave"
+feedback = "A `get` se le enseña el resguardo, no se le entrega. Por eso la clave va con `&`."
+
+[[compila.salidas]]
+salida = '''
+Some("")
+'''
+malentendido = "la-clave-que-falta-da-un-vacio"
+feedback = "`Some` querría decir que hay una percha con el 5 y que de ella cuelga un texto vacío. No hay percha."
+
+[[compila.salidas]]
+salida = '''
+None
+'''
+correcta = true

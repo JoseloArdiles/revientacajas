@@ -1,0 +1,153 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF5.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF5.4-un-aviso-que-no-acabe-en-los-apuntes.toml
+---
+{
+  "reto": "PF5.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta aviso=println!(\"{uso}\")",
+      "compila": true,
+      "salida": "uso: chivato <palabra> <archivo>\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta aviso=return Err(uso)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 56,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:56:20\n   |\n51 | fn main() {\n   |          - expected `()` because of default return type\n...\n56 |             return Err(uso);\n   |                    ^^^^^^^^ expected `()`, found `Result<_, &str>`\n   |\n   = note: expected unit type `()`\n                   found enum `Result<_, &str>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `Result<_, &str>`",
+              "linea": 56
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `()` because of default return type",
+              "linea": 51
+            },
+            {
+              "clase": "Nota",
+              "original": "expected unit type `()`\n        found enum `Result<_, &str>`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 57,
+          "columna": 13,
+          "texto": "warning: unreachable statement\n  --> src/main.rs:57:13\n   |\n56 |             return Err(uso);\n   |             --------------- any code following this expression is unreachable\n57 |             process::exit(1);\n   |             ^^^^^^^^^^^^^^^^^ unreachable statement\n   |\n   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 57
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 56
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas aviso=println!(\"{uso}\")",
+      "compila": true,
+      "salida": "uso: chivato <palabra> <archivo>\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas aviso=eprintln!(\"{uso}\")",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas aviso=return Err(uso)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 56,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:56:20\n   |\n51 | fn main() {\n   |          - expected `()` because of default return type\n...\n56 |             return Err(uso);\n   |                    ^^^^^^^^ expected `()`, found `Result<_, &str>`\n   |\n   = note: expected unit type `()`\n                   found enum `Result<_, &str>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `Result<_, &str>`",
+              "linea": 56
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `()` because of default return type",
+              "linea": 51
+            },
+            {
+              "clase": "Nota",
+              "original": "expected unit type `()`\n        found enum `Result<_, &str>`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 57,
+          "columna": 13,
+          "texto": "warning: unreachable statement\n  --> src/main.rs:57:13\n   |\n56 |             return Err(uso);\n   |             --------------- any code following this expression is unreachable\n57 |             process::exit(1);\n   |             ^^^^^^^^^^^^^^^^^ unreachable statement\n   |\n   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 57
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 56
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.84"
+tipo = "encargo"
+titulo = "Saber retirarse"
+nivel = "N3"
+conceptos = ["C09.4", "C09.3"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Quien se rinde quiere saber al menos qué código era. Añade el comando `r`, con su variante `Rendirse`, que enseñe el código y haga saltar la alarma, con un aviso que empiece así:"
+libro = "6.2"
+explicacion = """
+Un comando nuevo son tres pasos: la variante en el `enum`, el texto que la crea en `interpretar` y la rama que dice qué hacer
+en `asaltar`. Si te saltas el último, el Escribano lo reclama. Separar **entender** lo que se escribe de **hacerlo** es lo
+que deja añadir comandos sin enredar el resto.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sigue el rastro de `Huir` por la etapa: está en tres sitios, y el tuyo también tiene que estar." },
+    { herramienta = "rayos_x", texto = "La variante en `Comando`, la tecla en `interpretar` y la rama en el `match` de `asaltar`." },
+    { herramienta = "chuleta", texto = "`Ok(Comando::Rendirse) => { println!(\"El código era {codigo:?}\"); return Resultado::Alarma; }`" },
+]
+
+[encargo]
+etapa = "etapa08_enums"
+validacion = "salida_contiene"
+texto = "El código era ["
+entrada = "r\n"

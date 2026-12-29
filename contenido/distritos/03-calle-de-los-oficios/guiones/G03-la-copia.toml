@@ -1,0 +1,69 @@
+# Guion G03-la-copia: el paso por valor (C03.7), con otro programa que R03.5. Compila.
+id = "G03-la-copia"
+titulo = "Dentro se trabaja con una copia"
+escena = "taller"
+codigo = '''
+fn apretar(mut vueltas: u32) {
+    vueltas += 5;
+    println!("En el taller: {vueltas}");
+}
+
+fn main() {
+    let vueltas = 10;
+    apretar(vueltas);
+    println!("En main: {vueltas}");
+}
+'''
+resultado = { tipo = "compila", salida = "En el taller: 15\nEn main: 10\n" }
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "apretar", parametros = ["mut vueltas: u32"] },
+]
+narracion = "Este taller no tiene `->`: hace su trabajo y no entrega ningún número. El `mut` es de su parámetro."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "vueltas", tipo = "u32", valor = { entero = 10 } }]
+narracion = "La variable de `main` también se llama `vueltas`. No lleva `mut`: vale 10 y seguirá valiendo 10."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "apretar", firma = 1, argumentos = [
+        { parametro = "vueltas", tipo = "u32", mutable = true, valor = { copiar = "vueltas" } },
+    ] },
+]
+narracion = "Por la ventanilla entra una fotocopia del 10. Ahora hay dos casilleros que se llaman `vueltas`, cada uno en su bandeja."
+
+[[paso]]
+linea = 2
+ops = [{ op = "calcular", variable = "vueltas", operador = "suma", numero = 5 }]
+narracion = "Dentro se suma 5 a la copia: 15. El casillero de `main` ni se entera."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "vueltas" },
+    { op = "imprimir", texto = "En el taller: 15" },
+]
+narracion = "Desde aquí solo se ve la bandeja de arriba: `vueltas` es la copia."
+
+[[paso]]
+linea = 4
+ops = [{ op = "volver" }]
+narracion = "Al terminar, la bandeja se retira y la copia desaparece con ella. El 15 se pierde: nadie lo ha entregado."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "vueltas" },
+    { op = "imprimir", texto = "En main: 10" },
+]
+narracion = "En `main` sigue el 10 de siempre."

@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.5-los-dos-platillos.toml
+---
+{
+  "reto": "R13.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:18\n  |\n9 |         derecha: 2.5,\n  |                  ^^^ expected integer, found floating-point number",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found floating-point number",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

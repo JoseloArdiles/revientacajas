@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G01-el-casillero-sin-llenar a 1280 de ancho, 196 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero puerta SinValor                  (18, 62) 561×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c3             casillero puerta SinValor                  (18, 62) 561×48
+   c4             casillero planta SinValor                  (18, 118) 561×48 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c3             casillero puerta SinValor                  (18, 62) 561×48
+   c4             casillero planta Vivo                      (18, 118) 561×48 halo
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c3             casillero puerta SinValor                  (18, 62) 561×48 halo ✕
+   c4             casillero planta Vivo                      (18, 118) 561×48 halo

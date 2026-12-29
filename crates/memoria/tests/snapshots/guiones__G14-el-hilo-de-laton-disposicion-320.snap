@@ -1,0 +1,83 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-el-hilo-de-laton a 320 de ancho, 528 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero aviso Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «cierra la puerta» (16 casillas) (8, 384) 268×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (252, 384)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×164
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c8             casillero recado Vivo                      (18, 118) 284×48 halo
+   t3             taquilla 08 «cierra la puerta» (16 casillas) (8, 384) 268×64
+   t6             taquilla 09 «ven ya» (6 casillas)          (8, 456) 108×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   l7             llave de la 09                             (266, 128) 28×28 halo
+   k-l4           Llave: (280, 100) → (252, 384)
+   k-l7           Llave: (280, 156) → (92, 456)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×164
+   b11            bandeja de mas_corto                       (8, 36) 304×144 halo
+   c13            casillero a Vivo                           (18, 62) 284×48 halo
+   c14            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×144
+   c5             casillero aviso Vivo                       (18, 214) 284×48
+   c8             casillero recado Vivo                      (18, 270) 284×48
+   t3             taquilla 08 «cierra la puerta» (16 casillas) (8, 384) 268×64
+   t6             taquilla 09 «ven ya» (6 casillas)          (8, 456) 108×64
+   p9             pase Visita                                (266, 72) 28×28 halo
+   p10            pase Visita                                (266, 128) 28×28 halo
+   l4             llave de la 08                             (266, 224) 28×28
+   l7             llave de la 09                             (266, 280) 28×28
+   k-p9           Visita: (294, 86) → (302, 238)
+   k-p10          Visita: (294, 142) → (302, 294)
+   k-l4           Llave: (280, 252) → (252, 384)
+   k-l7           Llave: (280, 308) → (92, 456)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×164
+   b1             bandeja de main                            (8, 36) 304×200
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c8             casillero recado Vivo                      (18, 118) 284×48
+   c16            casillero elegido Vivo                     (18, 174) 284×48 halo
+   t3             taquilla 08 «cierra la puerta» (16 casillas) (8, 384) 268×64
+   t6             taquilla 09 «ven ya» (6 casillas)          (8, 456) 108×64
+   l4             llave de la 08                             (266, 72) 28×28
+   l7             llave de la 09                             (266, 128) 28×28
+   p15            pase Visita                                (266, 184) 28×28
+   k-l4           Llave: (280, 100) → (252, 384)
+   k-l7           Llave: (280, 156) → (92, 456)
+   k-p15          Visita: (294, 198) → (302, 142)
+── Paso 6 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×164
+   b1             bandeja de main                            (8, 36) 304×200
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c8             casillero recado Vivo                      (18, 118) 284×48
+   c16            casillero elegido Vivo                     (18, 174) 284×48 halo
+   t3             taquilla 08 «cierra la puerta» (16 casillas) (8, 384) 268×64
+   t6             taquilla 09 «ven ya» (6 casillas)          (8, 456) 108×64
+   l4             llave de la 08                             (266, 72) 28×28
+   l7             llave de la 09                             (266, 128) 28×28
+   p15            pase Visita                                (266, 184) 28×28
+   k-l4           Llave: (280, 100) → (252, 384)
+   k-l7           Llave: (280, 156) → (92, 456)
+   k-p15          Visita: (294, 198) → (302, 142)
+── Paso 7 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×164
+   t3             taquilla 08 «» (16 casillas)               (8, 384) 268×64 halo
+   t6             taquilla 09 «» (6 casillas)                (8, 456) 108×64 halo

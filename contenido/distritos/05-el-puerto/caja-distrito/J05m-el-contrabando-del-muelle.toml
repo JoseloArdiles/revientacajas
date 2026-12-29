@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J05: sus dos funciones, con el `main` que las llama. Desde esta parada, el último paso ya no pide teclear de
+# memoria (plan maestro 2.4.4). El arreglo va el último: enseñado antes, descubriría lo que preguntan los otros dos.
+id = "J05m"
+tipo = "montaje"
+titulo = "El contrabando del muelle"
+nivel = "J"
+conceptos = ["C05.9", "C05.5", "C05.8"]
+estado = "publicado"
+enunciado = "La carga pasa por dos ventanillas: en una se pesa y en la otra se sella. Sigue la llave línea a línea, di qué se imprime y arregla la copia del Palanca:"
+libro = "4.1"
+explicacion = """
+Una sola llave, dos funciones y dos vueltas. Has seguido a su dueño en cada línea, sabes qué imprime y has arreglado un E0382 en el
+que la llave no volvía. Esa es la regla que distingue a Rust: cada valor tiene un dueño, y solo uno a la vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿quién tiene la llave?" },
+    { herramienta = "rayos_x", texto = "La llave se entrega en las líneas 13 y 14, y vuelve en las líneas 3 y 8.", lineas = [3, 8, 13, 14] },
+    { herramienta = "chuleta", texto = "Una función que recibe un `String` se queda con su llave. Si quien llama la necesita después, tiene que devolverla: `fn pasar(t: String) -> String { t }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+relojes [sellado] pesa 7
+'''
+
+[montaje]
+de = "J05"
+programa = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let peso = bulto.len();
+    (bulto, peso)
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+
+fn main() {
+    let carga = String::from("relojes");
+    let (carga, peso) = revisar(carga);
+    let carga = sellar(carga);
+    println!("{carga} pesa {peso}");
+}
+'''
+pasos = ["R05.47", "R05.48", "R05.49"]
+invitacion = "Sella primero y revisa después: di cuánto pesa antes de ejecutarlo. Y en la versión de escritorio, escribe las dos funciones: el taller comprueba que no encargas ninguna taquilla gemela."

@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.11"
+tipo = "senalar"
+titulo = "Un tren en el teletipo"
+nivel = "N1"
+conceptos = ["C07.1"]
+estado = "publicado"
+enunciado = "Por el teletipo llega `tren lento`, y este programa lo recorta de cuatro maneras. Los corchetes se imprimen tal cual:"
+enunciado_facil = "Por el teletipo llega `tren lento`. El programa lo recorta de 4 maneras. Los corchetes se imprimen tal cual:"
+codigo = '''
+fn main() {
+    let cinta = "tren lento";
+    println!("[{}]", &cinta[5..9]);
+    println!("[{}]", &cinta[6..]);
+    println!("[{}]", &cinta[..5]);
+    println!("[{}]", &cinta[5..]);
+}
+'''
+libro = "4.3"
+explicacion = """
+La `t` es la posición 0, el espacio es la 4 y la `l`, la 5. `[5..]` empieza ahí y, sin segundo número, llega hasta el final.
+`[5..9]` se para antes de la 9, que es la última `o`. `[6..]` empieza una letra tarde. Y `[..5]` toma lo que hay antes de la 5:
+`tren` y el espacio.
+"""
+explicacion_facil = """
+Las posiciones empiezan en 0.
+La `t` es la 0, el espacio es la 4 y la `l` es la 5.
+
+- `[5..]` empieza en la `l` y llega hasta el final.
+- `[5..9]` se para antes de la 9, que es la última `o`.
+- `[6..]` empieza una letra tarde.
+- `[..5]` toma lo que hay antes de la 5: `tren` y el espacio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos preguntas para cada rango: ¿en qué letra empieza? ¿Y dónde se para?" },
+    { herramienta = "rayos_x", texto = "Numera las letras desde el 0 y no te saltes el espacio, que también ocupa una posición. ¿Cuál es la de la `l`?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `let dato = \"a las once\";`, `&dato[6..]` es `once` y `&dato[6..9]`, solo `onc`: la `e` es la 9, y ahí se para." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[lent]
+[ento]
+[tren ]
+[lento]
+'''
+
+[senalar]
+pregunta = "Toca la línea que imprime `[lento]`."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "La última letra es la posición 9, y el segundo número también entra", malentendido = "el-recorte-incluye-el-final" },
+    { texto = "La primera letra es la posición 1, así que la `l` está en la 6", malentendido = "posiciones-desde-uno" },
+    { texto = "La `l` es la posición 5, y sin segundo número se llega al final", correcta = true },
+]

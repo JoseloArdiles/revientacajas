@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.6-a-voces-por-el-barrio.toml
+---
+{
+  "reto": "R13.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the trait bound `{integer}: Herramienta` is not satisfied",
+          "linea": 24,
+          "columna": 14,
+          "texto": "error[E0277]: the trait bound `{integer}: Herramienta` is not satisfied\n  --> src/main.rs:24:14\n   |\n24 |     anunciar(&42);\n   |     -------- ^^^ the trait `Herramienta` is not implemented for `{integer}`\n   |     |\n   |     required by a bound introduced by this call\n   |\nhelp: the trait `Herramienta` is implemented for `Linterna`\n  --> src/main.rs:7:1\n   |\n 7 | impl Herramienta for Linterna {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnote: required by a bound in `anunciar`\n  --> src/main.rs:13:22\n   |\n13 | fn anunciar(h: &impl Herramienta) {\n   |                      ^^^^^^^^^^^ required by this bound in `anunciar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Herramienta` is not implemented for `{integer}`",
+              "linea": 24
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by a bound introduced by this call",
+              "linea": 24
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Herramienta` is implemented for `Linterna`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `anunciar`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this bound in `anunciar`",
+              "linea": 13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-tubo a 320 de ancho, 560 de alto
+── Paso 1 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b1             bandeja de main                            (8, 110) 304×56 halo
+── Paso 2 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b5             bandeja de pesar                           (8, 110) 304×144 halo
+   c7             casillero a Vivo                           (18, 136) 284×48 halo
+   c8             casillero b Vivo                           (18, 192) 284×48 halo
+   b1             bandeja de main                            (8, 262) 304×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
+   r3             rótulo «300»                               (18, 518) 40×26 halo
+   r4             rótulo «poco»                              (66, 518) 48×26 halo
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
+── Paso 3 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b5             bandeja de pesar                           (8, 110) 304×200
+   c7             casillero a Vivo                           (18, 136) 284×48 halo
+   c8             casillero b Vivo                           (18, 192) 284×48
+   c9             casillero carton Vivo                      (18, 248) 284×48 halo
+   b1             bandeja de main                            (8, 318) 304×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
+   r3             rótulo «300»                               (18, 518) 40×26
+   r4             rótulo «poco»                              (66, 518) 48×26
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
+── Paso 4 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b5             bandeja de pesar                           (8, 110) 304×200
+   c7             casillero a Vivo                           (18, 136) 284×48
+   c8             casillero b Vivo                           (18, 192) 284×48 halo
+   c9             casillero carton Vivo                      (18, 248) 284×48
+   b1             bandeja de main                            (8, 318) 304×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
+   r3             rótulo «300»                               (18, 518) 40×26
+   r4             rótulo «poco»                              (66, 518) 48×26
+   k-r3-c7        Rotulo: (294, 160) → (38, 518)
+   k-r4-c8        Rotulo: (294, 216) → (90, 518)
+── Paso 5 · línea 5
+   aviso          tarjeta Tubo «vuelve por el tubo: Err(ParseIntError { kind: InvalidDigit })» (8, 8) 304×66 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b1             bandeja de main                            (8, 110) 304×146
+   c12            casillero peso Vivo [posición 2 de 2]      (18, 136) 284×106 halo
+   f10            campo 0 Some("ParseIntError")              (26, 184) 268×26
+   f11            campo kind Some("InvalidDigit")            (38, 210) 256×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
+   r3             rótulo «300»                               (18, 518) 40×26
+   r4             rótulo «poco»                              (66, 518) 48×26
+── Paso 6 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 82) 304×300
+   zona-consigna  zona «Consigna (montículo)»                (8, 398) 304×76
+   b1             bandeja de main                            (8, 110) 304×146
+   c12            casillero peso Vivo [posición 2 de 2]      (18, 136) 284×106 halo
+   f10            campo 0 Some("ParseIntError")              (26, 184) 268×26
+   f11            campo kind Some("InvalidDigit")            (38, 210) 256×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 490) 304×62
+   r3             rótulo «300»                               (18, 518) 40×26
+   r4             rótulo «poco»                              (66, 518) 48×26

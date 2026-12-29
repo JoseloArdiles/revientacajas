@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.30"
+tipo = "hueco"
+titulo = "El vigilante da cabezadas"
+nivel = "N2"
+conceptos = ["C09.10", "C08.7"]
+estado = "publicado"
+enunciado = "Lo que dice el vigilante depende de si está dormido o despierto. ¿Qué se escribe en el hueco para mirar cómo está?"
+codigo = '''
+enum Vigilante {
+    Dormido,
+    Despierto,
+}
+
+impl Vigilante {
+    fn hablar(&self) {
+        match @@mira@@ {
+            Self::Dormido => println!("Zzz"),
+            Self::Despierto => println!("¿Quién va?"),
+        }
+    }
+}
+
+fn main() {
+    let turno = Vigilante::Dormido;
+    turno.hablar();
+    Vigilante::Despierto.hablar();
+}
+'''
+libro = "6.1"
+explicacion = """
+Dentro de un método, [[self|`self`]] es el valor que va delante del punto: primero, un vigilante dormido, y después, uno despierto. `match self`
+mira en qué posición está. `Self`, con mayúscula, es el tipo, y sirve para nombrar las posiciones: un tipo no está ni dormido ni despierto.
+"""
+explicacion_facil = """
+Dentro de un método, [[self|`self`]] es el valor que va delante del punto.
+Primero es un vigilante dormido. Después es uno despierto.
+`match self` mira cómo está ese vigilante.
+
+`Self`, con mayúscula, es el tipo. Sirve para nombrar las variantes: `Self::Dormido`.
+Un tipo no está dormido ni despierto. Por eso no se puede mirar con `match`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En `turno.hablar()`, ¿cómo se llama, dentro del método, lo que va delante del punto?" },
+    { herramienta = "rayos_x", texto = "Un método solo ve lo que recibe. ¿Qué ha recibido este?", lineas = [7] },
+    { herramienta = "chuleta", texto = "Con `enum Cortina { Abierta, Echada }`, dentro de su `impl`: `match self { Self::Abierta => 'A', Self::Echada => 'E' }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Zzz
+¿Quién va?
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "mira"
+ancho = 9
+aceptadas = [{ texto = "self" }, { texto = "*self" }, { texto = "&self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Self"
+malentendido = "self-es-el-tipo"
+feedback = "Con mayúscula es el tipo. Aquí hay que mirar a un vigilante, el que habla, y ese va en minúscula."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 8 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "turno"
+malentendido = "la-funcion-ve-lo-de-fuera"
+feedback = "`turno` es de `main`, y el método no la ve. Tiene que servir para cualquier vigilante."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 8 }]

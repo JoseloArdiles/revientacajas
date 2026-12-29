@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.54"
+tipo = "compila"
+titulo = "Dos navajas y un cajón"
+nivel = "N3"
+conceptos = ["C16.2", "C06.4"]
+estado = "publicado"
+enunciado = "En el cajón hay 10 latas, y dos navajas cambian la cuenta. ¿Compila este programa?"
+enunciado_facil = "En el cajón hay 10 latas. Hay 2 navajas (closures) que cambian la cuenta. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut latas = 10;
+    let mut meter = |n| latas += n;
+    meter(6);
+    let mut doblar = || latas *= 2;
+    doblar();
+    println!("En el cajón: {latas}");
+}
+'''
+libro = "13.1"
+explicacion = """
+Cada navaja lleva en el bolsillo un pase de obra a `latas`, y dos a la vez no caben. Pero el de `meter` acaba en su último uso, la línea 4, y el de `doblar` empieza en la
+5: no se pisan. De 10 se pasa a 16, y de 16, a 32. Con otro `meter(1)` detrás de la línea 6, los dos pases coincidirían: artículo E0499.
+"""
+explicacion_facil = """
+Cada closure lleva dentro un pase de obra (`&mut`) a `latas`. No puede haber 2 a la vez.
+Aquí no coinciden:
+
+- El de `meter` acaba en su último uso, en la línea 4.
+- El de `doblar` empieza en la línea 5.
+
+De 10 se pasa a 16, y de 16, a 32.
+Con otro `meter(1)` detrás de la línea 6, los 2 coincidirían: artículo E0499.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos navajas cambian lo mismo. ¿En qué línea se usa cada una por última vez?" },
+    { herramienta = "rayos_x", texto = "Marca desde dónde y hasta dónde hace falta el pase de cada navaja. ¿Se pisan?", lineas = [3, 4, 5, 6] },
+    { herramienta = "chuleta", texto = "`let a = &mut n; *a += 1; let b = &mut n; *b += 1;` compila: cuando llega `b`, `a` ya ha terminado." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+En el cajón: 32
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Hay dos pases de obra a `latas` a la vez"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Hay dos, y a la vez no podrían ser. Pero el de `meter` acaba en la línea 4, la última en la que se usa."
+
+[[compila.motivos]]
+texto = "A `doblar` no se le ha dado `latas` entre las barras"
+malentendido = "una-closure-no-ve-lo-de-fuera"
+feedback = "Una navaja usa lo que tiene alrededor. Entre las barras va solo lo que se le da en cada llamada."
+
+[[compila.motivos]]
+texto = "Falta el tipo de la `n` de `meter`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "En una `fn` haría falta. En una navaja, el Escribano lo deduce al ver `meter(6)`."
+
+[[compila.salidas]]
+salida = '''
+En el cajón: 10
+'''
+malentendido = "la-closure-cambia-una-copia"
+feedback = "Sin `move` no hay copias: las dos navajas escriben en la `latas` de fuera."
+
+[[compila.salidas]]
+salida = '''
+En el cajón: 32
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+En el cajón: 20
+'''
+malentendido = "el-pase-guarda-una-foto"
+feedback = "Saldría 20 si `doblar` partiera de las 10 del principio. Cuando se usa, en el cajón ya hay 16."

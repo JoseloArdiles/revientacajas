@@ -1,0 +1,70 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.51-un-mango-para-cada-mano.toml
+---
+{
+  "reto": "R13.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 40,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:40\n  |\n9 |     let repuesto = elegir(true, largo, mango);\n  |                    ------       -----  ^^^^^ expected integer, found `&str`\n  |                    |            |\n  |                    |            expected some other arguments to be an integer type to match the type of this parameter\n  |                    arguments to this function are incorrect\n  |\nhelp: the return type of this call is `&str` due to the type of the argument passed\n --> src/main.rs:9:20\n  |\n9 |     let repuesto = elegir(true, largo, mango);\n  |                    ^^^^^^^^^^^^^^^^^^^^-----^\n  |                                        |\n  |                                        this argument influences the return type of `elegir`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn elegir<T>(zurda: bool, una: T, otra: T) -> T {\n  |    ^^^^^^ -               ------  ------- this parameter needs to match the integer type of `una`\n  |           |               |\n  |           |               `otra` needs to match the integer type of this parameter\n  |           `una` and `otra` both reference this parameter `T`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `&str`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected some other arguments to be an integer type to match the type of this parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the return type of this call is `&str` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the return type of `elegir`",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter needs to match the integer type of `una`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`otra` needs to match the integer type of this parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`una` and `otra` both reference this parameter `T`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

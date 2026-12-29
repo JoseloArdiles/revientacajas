@@ -1,0 +1,160 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.14-ocho-botones-por-camisa.toml
+---
+{
+  "reto": "R03.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `)`",
+          "linea": 1,
+          "columna": 19,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `)`\n --> src/main.rs:1:19\n  |\n1 | fn botones(camisas) -> u32 {\n  |                   ^ expected one of `:`, `@`, or `|`\n  |\nhelp: if this is a parameter name, give it a type\n  |\n1 | fn botones(camisas: TypeName) -> u32 {\n  |                   ++++++++++\nhelp: if this is a type, explicitly ignore the parameter name\n  |\n1 | fn botones(_: camisas) -> u32 {\n  |            ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a parameter name, give it a type"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a type, explicitly ignore the parameter name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo dato=camisas: u32",
+      "compila": true,
+      "salida": "Botones: 40\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto dato=u32 camisas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `camisas`",
+          "linea": 1,
+          "columna": 16,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `camisas`\n --> src/main.rs:1:16\n  |\n1 | fn botones(u32 camisas) -> u32 {\n  |                ^^^^^^^ expected one of `:`, `@`, or `|`\n  |\nhelp: declare the type after the parameter binding\n  |\n1 - fn botones(u32 camisas) -> u32 {\n1 + fn botones(<identifier>: <type>) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "declare the type after the parameter binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto dato=camisas u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `u32`",
+          "linea": 1,
+          "columna": 20,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `u32`\n --> src/main.rs:1:20\n  |\n1 | fn botones(camisas u32) -> u32 {\n  |                    ^^^ expected one of `:`, `@`, or `|`\n  |\nhelp: declare the type after the parameter binding\n  |\n1 - fn botones(camisas u32) -> u32 {\n1 + fn botones(<identifier>: <type>) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "declare the type after the parameter binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `camisas` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `camisas` in this scope\n --> src/main.rs:2:5\n  |\n2 |     camisas * 8\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto dato=camisas: i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n1 | fn botones(camisas: i32) -> u32 {\n  |                             --- expected `u32` because of return type\n2 |     camisas * 8\n  |     ^^^^^^^^^^^ expected `u32`, found `i32`\n  |\nhelp: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit\n  |\n2 |     (camisas * 8).try_into().unwrap()\n  |     +           +++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `i32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert an `i32` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto dato=let camisas: u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected pattern, found `let`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected pattern, found `let`\n --> src/main.rs:1:12\n  |\n1 | fn botones(let camisas: u32) -> u32 {\n  |            ^^^\n  |\nhelp: remove the unnecessary `let` keyword\n  |\n1 - fn botones(let camisas: u32) -> u32 {\n1 + fn botones(camisas: u32) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary `let` keyword"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

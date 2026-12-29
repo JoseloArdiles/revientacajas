@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "CosmeticoFuente": {
+      "additionalProperties": false,
+      "properties": {
+        "categoria": {
+          "description": "`esmalte_dial`, `placa`, `marco`, `panuelo`, `sonido_dial`, `ferro`, `terciopelo`,\n`esmalte_interfaz`, `portada`, `anilla`, `obra` o `trofeo`.",
+          "type": "string"
+        },
+        "de_serie": {
+          "default": false,
+          "description": "Se tiene desde el principio.",
+          "type": "boolean"
+        },
+        "desde": {
+          "$ref": "#/definitions/ParadaEsquema",
+          "default": null,
+          "description": "Sale a la venta al llegar a esta parada: un número o `\"banco\"`."
+        },
+        "id": {
+          "description": "En minúsculas y con guiones bajos: `esmalte_cobalto`.",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "nombre": {
+          "description": "Hasta 48 caracteres.",
+          "maxLength": 48,
+          "minLength": 1,
+          "type": "string"
+        },
+        "precio": {
+          "default": null,
+          "description": "Lo que cuesta en el mercado, en monedas.",
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rango": {
+          "default": null,
+          "description": "Se regala al llegar a este rango, del 2 al 12.",
+          "format": "uint8",
+          "maximum": 12,
+          "minimum": 2,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "categoria"
+      ],
+      "type": "object"
+    },
+    "ParadaEsquema": {
+      "anyOf": [
+        {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Una parada, solo para el esquema: un número o `\"banco\"`."
+    }
+  },
+  "description": "Lo que cambia el aspecto, en `contenido/cosmeticos.toml`. Plan maestro 3.11.",
+  "properties": {
+    "cosmetico": {
+      "items": {
+        "$ref": "#/definitions/CosmeticoFuente"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Cosméticos de Revientacajas",
+  "type": "object"
+}

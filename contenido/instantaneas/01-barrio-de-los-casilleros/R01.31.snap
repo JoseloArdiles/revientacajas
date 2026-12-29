@@ -1,0 +1,146 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.31-abre-la-hucha.toml
+---
+{
+  "reto": "R01.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "150 1 Noche tranquila\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada crear=let mut botin: u32 = 100;",
+      "compila": true,
+      "salida": "150 1 Noche tranquila\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta crear=let botin = 100;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n4 |     let botin = 100;\n  |         ----- first assignment to `botin`\n5 |     let alarmas = 0;\n6 |     botin += PREMIO;\n  |     ^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = 100;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta crear=let mut botin = 100",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 24,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:24\n  |\n4 |     let mut botin = 100\n  |                        ^ help: add `;` here\n5 |     let alarmas = 0;\n  |     --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada sumar=botin = botin + PREMIO;",
+      "compila": true,
+      "salida": "150 1 Noche tranquila\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta sumar=botin = PREMIO;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 4,
+          "columna": 21,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:4:21\n  |\n4 |     let mut botin = 100;\n  |                     ^^^ this value is reassigned later and never used\n5 |     let alarmas = 0;\n6 |     botin = PREMIO;\n  |     -------------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "50 1 Noche tranquila\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta sumar=botin =+ PREMIO;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `+`",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error: expected expression, found `+`\n --> src/main.rs:6:12\n  |\n6 |     botin =+ PREMIO;\n  |            ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

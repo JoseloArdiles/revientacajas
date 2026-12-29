@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+# El `help:` de la ficha, que se ve antes de contestar, ya enseña las líneas 1 y 2. Por eso se decide también la 7.
+id = "R14.5"
+tipo = "arreglar"
+titulo = "El chivatazo"
+nivel = "N2"
+conceptos = ["C14.5", "C14.3"]
+estado = "publicado"
+enunciado = "Un chivatazo no copia el texto: lo mira. El Escribano no deja pasar la línea 2. ¿Cómo tienen que quedar los tres trozos marcados del código?"
+enunciado_facil = "Un chivatazo no copia el texto: lo mira. El Escribano no deja pasar la línea 2. ¿Cómo tienen que quedar los 3 trozos marcados del código?"
+codigo = '''
+struct @@ficha:Chivatazo@@ {
+    texto: @@campo:&str@@,
+}
+
+fn main() {
+    let t = String::from("la caja está en el sótano");
+    let c = Chivatazo { texto: @@dato:&t@@ };
+    println!("{}", c.texto);
+}
+'''
+guion = "G14-el-chivatazo"
+libro = "10.3"
+explicacion = """
+Una ficha que guarda un pase lo dice con un [[anotacion-de-lifetime|hilo]]: se anuncia en `<'a>` y se usa en el campo. Así queda escrito que `c` no puede durar más que `t`.
+También vale `texto: String`, y entregarle `t`, sin el `&`: la ficha se queda con el texto, y no hay hilos. Para empezar, es igual de buena.
+"""
+explicacion_facil = """
+Una ficha (un `struct`) que guarda un pase necesita un [[anotacion-de-lifetime|hilo]].
+El hilo se anuncia en `<'a>` y se usa en el campo.
+Así queda escrito que `c` no puede durar más que `t`.
+
+También vale `texto: String`, y entregarle `t`, sin el `&`.
+La ficha se queda con el texto, y no hacen falta hilos.
+Para empezar, es igual de bueno.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Los hilos hablan de tipos. En estas tres líneas, ¿dónde hay un tipo y dónde hay un valor?" },
+    { herramienta = "rayos_x", texto = "El campo mira un texto que es de otra variable. Busca de cuál, y hasta dónde dura.", lineas = [2, 6, 7] },
+    { herramienta = "chuleta", texto = "Una ficha que mira un número: `struct Ronda<'a> { puerta: &'a u32 }`. Se rellena con `Ronda { puerta: &n }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 2 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+la caja está en el sótano
+'''
+
+[[arreglar.propuestas]]
+zonas = { ficha = "Chivatazo", campo = "&'a str", dato = "&t" }
+malentendido = "el-hilo-se-entiende-solo"
+feedback = "El campo ya lleva su hilo, pero nadie lo ha anunciado: va también arriba, detrás del nombre."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "Chivatazo", campo = "&'static str", dato = "&t" }
+malentendido = "static-lo-arregla-todo"
+feedback = "Así solo entran textos pintados en la pared, y el de `t` está en una taquilla."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "Chivatazo<'a>", campo = "&'a str", dato = "&t" }
+correcta = true
+feedback = "El hilo se anuncia arriba y se usa en el campo. Al prestar `t` no hace falta nada más."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "Chivatazo<'a>", campo = "&'a str", dato = "&'a t" }
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "La ficha ha quedado bien. Pero al prestar no se escribe el hilo: `'a` va en los tipos, y `&t` es un valor."

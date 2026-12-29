@@ -1,0 +1,328 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J08m. Retira el pestillo 7.
+#
+# Se escriben los tres métodos del temario. `renovar` viene hecho: en la web hace falta uno que pida `self`, y el programa del montaje
+# es esta solución más su `main`.
+id = "J08"
+tipo = "escribir"
+titulo = "La ficha de la caja"
+nivel = "J"
+conceptos = ["C08.6", "C08.7", "C08.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe `nueva`, `probar` y `agotada`. Una caja nace cerrada. `probar` gasta un intento, acierte o no, y dice si la caja está abierta. Si ya lo estaba, o no le quedan intentos, no gasta ni cambia nada. `agotada` dice si le quedan 0:"
+enunciado_facil = "Escribe `nueva`, `probar` y `agotada`. Una caja empieza cerrada. `probar` gasta 1 intento, acierte o no. Después dice si la caja está abierta. Si ya estaba abierta o no le quedan intentos, no gasta ni cambia nada. `agotada` dice si quedan 0 intentos:"
+libro = "5.3"
+explicacion = """
+`nueva` no lleva `self`, porque todavía no hay ficha: rellena los tres campos y la entrega. `probar` escribe en ella y pide `&mut self`;
+`agotada` solo mira, con `&self`. El orden importa: primero se pregunta y después se gasta. En un `u32` no cabe el -1, y restar a una caja
+agotada acabaría en [[panico|pánico]].
+"""
+explicacion_facil = """
+`nueva` no lleva `self`, porque todavía no hay ficha. Rellena los 3 campos y entrega la ficha.
+`probar` cambia la ficha. Pide `&mut self`.
+`agotada` solo la mira. Le basta con `&self`.
+
+En `probar`, el orden importa: primero preguntas y después gastas.
+Un `u32` no puede guardar el -1.
+Si restas a una caja con 0 intentos, el programa entra en [[panico|pánico]]: se para.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Antes de gastar un intento, ¿en qué dos casos hay que contestar sin tocar la ficha?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba. Si acaba con `attempt to subtract with overflow`, se ha gastado un intento que no quedaba." },
+    { herramienta = "chuleta", texto = "En palabras: si está agotada o ya abierta, contesta cómo está y no sigas. Si no, resta 1 y, si el código coincide, apunta que está abierta. Al final, contesta cómo ha quedado." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn nueva(codigo: [u8; 3], intentos: u32) -> Self",
+    "fn probar(&mut self, intento: [u8; 3]) -> bool",
+    "fn agotada(&self) -> bool",
+    "fn renovar(self, intentos: u32) -> Self",
+]
+plantilla = '''
+struct Caja {
+    codigo: [u8; 3],
+    intentos: u32,
+    abierta: bool,
+}
+
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        todo!()
+    }
+
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        todo!()
+    }
+
+    fn agotada(&self) -> bool {
+        todo!()
+    }
+
+    // Esta ya está: se queda la ficha vieja y entrega otra.
+    fn renovar(self, intentos: u32) -> Self {
+        Self { intentos, ..self }
+    }
+}
+'''
+solucion = '''
+struct Caja {
+    codigo: [u8; 3],
+    intentos: u32,
+    abierta: bool,
+}
+
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        Self {
+            codigo,
+            intentos,
+            abierta: false,
+        }
+    }
+
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() || self.abierta {
+            return self.abierta;
+        }
+        self.intentos -= 1;
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+
+    fn agotada(&self) -> bool {
+        self.intentos == 0
+    }
+
+    fn renovar(self, intentos: u32) -> Self {
+        Self { intentos, ..self }
+    }
+}
+'''
+montaje = "J08m"
+
+[[escribir.pruebas]]
+nombre = "Con su código, se abre"
+visible = true
+codigo = '''
+let mut caja = Caja::nueva([4, 0, 9], 3);
+comparar(caja.probar([4, 0, 9]), true);
+'''
+
+[[escribir.pruebas]]
+nombre = "Con otro código, no se abre y gasta un intento"
+visible = true
+codigo = '''
+let mut caja = Caja::nueva([4, 0, 9], 3);
+comparar(caja.probar([1, 2, 3]), false);
+comparar(caja.intentos, 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una caja nueva está cerrada y con todos sus intentos"
+visible = false
+codigo = '''
+let caja = Caja::nueva([7, 1, 4], 5);
+comparar(caja.abierta, false);
+comparar(caja.intentos, 5);
+comparar(caja.codigo, [7, 1, 4]);
+comparar(caja.agotada(), false);
+'''
+
+[[escribir.pruebas]]
+nombre = "Acertar también gasta un intento"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva([4, 0, 9], 3);
+comparar(caja.probar([1, 2, 3]), false);
+comparar(caja.probar([4, 0, 9]), true);
+comparar(caja.abierta, true);
+comparar(caja.intentos, 1);
+'''
+
+[[escribir.pruebas]]
+nombre = "Agotada, ya no se abre ni con su código"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva([4, 0, 9], 2);
+caja.probar([0, 0, 0]);
+comparar(caja.agotada(), false);
+caja.probar([1, 1, 1]);
+comparar(caja.agotada(), true);
+comparar(caja.probar([4, 0, 9]), false);
+comparar(caja.intentos, 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Abierta, ni se cierra ni gasta más"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva([4, 0, 9], 3);
+caja.probar([4, 0, 9]);
+comparar(caja.probar([1, 2, 3]), true);
+comparar(caja.probar([4, 0, 9]), true);
+comparar(caja.abierta, true);
+comparar(caja.intentos, 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Abierta con el último intento: agotada y abierta a la vez"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva([7, 1, 4], 1);
+comparar(caja.probar([7, 1, 4]), true);
+comparar(caja.agotada(), true);
+comparar(caja.probar([0, 0, 0]), true);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una caja sin ningún intento desde el principio"
+visible = false
+codigo = '''
+let mut caja = Caja::nueva([7, 1, 4], 0);
+comparar(caja.agotada(), true);
+comparar(caja.probar([7, 1, 4]), false);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dos cajas, cada una con su cuenta, y una renovada"
+visible = false
+codigo = '''
+let mut hucha = Caja::nueva([7, 1, 4], 1);
+let mut fuerte = Caja::nueva([4, 0, 9], 2);
+comparar(hucha.probar([4, 0, 9]), false);
+comparar(fuerte.probar([4, 0, 9]), true);
+comparar(fuerte.intentos, 1);
+let mut hucha = hucha.renovar(3);
+comparar(hucha.probar([7, 1, 4]), true);
+comparar(hucha.intentos, 2);
+'''
+
+# Los seis primeros pasan las pruebas que se ven. Las dos últimas chapuzas caen ya en una de ellas, y también en alguna oculta.
+[[escribir.impostores]]
+nombre = "Al acertar, no gasta el intento"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() || self.abierta {
+            return self.abierta;
+        }
+        if intento == self.codigo {
+            self.abierta = true;
+        } else {
+            self.intentos -= 1;
+        }
+        self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Resta por debajo de cero"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.abierta {
+            return true;
+        }
+        self.intentos -= 1;
+        self.abierta = intento == self.codigo;
+        self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Agotada, sigue probando"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if !self.agotada() && !self.abierta {
+            self.intentos -= 1;
+        }
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Abierta, sigue gastando"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() {
+            return self.abierta;
+        }
+        self.intentos -= 1;
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Abierta, se vuelve a cerrar con un código malo"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if !self.agotada() && !self.abierta {
+            self.intentos -= 1;
+            self.abierta = intento == self.codigo;
+        }
+        self.abierta && intento == self.codigo
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Una caja abierta nunca le parece agotada"
+codigo = '''
+impl Caja {
+    fn agotada(&self) -> bool {
+        self.intentos == 0 && !self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Fallar le sale gratis"
+codigo = '''
+impl Caja {
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() || self.abierta {
+            return self.abierta;
+        }
+        if intento == self.codigo {
+            self.intentos -= 1;
+            self.abierta = true;
+        }
+        self.abierta
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La caja nace abierta"
+codigo = '''
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        Self {
+            codigo,
+            intentos,
+            abierta: true,
+        }
+    }
+}
+'''

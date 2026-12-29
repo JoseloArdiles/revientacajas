@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.4"
+tipo = "compila"
+titulo = "Dos caminos, dos tipos"
+nivel = "N2"
+conceptos = ["C04.3", "C03.4"]
+estado = "publicado"
+enunciado = "Un `if` puede entregar un valor. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let alarma = true;
+    let mensaje = if alarma {
+        "¡Corre, que suena la sirena!"
+    } else {
+        0
+    };
+    println!("{mensaje}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Las dos [[rama|ramas]] de un `if` que entrega un valor tienen que dar el mismo tipo. El Escribano revisa **todos** los caminos
+sin ejecutar ninguno: `mensaje` no puede ser un texto unas noches y un número otras. Y el `else` no se puede quitar: sin
+él, a `mensaje` podría no llegarle nada.
+"""
+explicacion_facil = """
+Este `if` entrega un valor.
+Sus 2 [[rama|ramas]] tienen que dar el mismo tipo.
+Aquí, una da un texto y la otra da un número.
+
+El Escribano (el compilador) revisa **todos** los caminos sin ejecutar ninguno.
+`mensaje` no puede ser un texto unas veces y un número otras.
+
+El `else` no se puede quitar.
+Sin él, `mensaje` puede quedarse sin valor.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo sería `mensaje` si se toma una vía? ¿Y si se toma la otra?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay entre las primeras llaves con lo que hay entre las segundas.", lineas = [4, 6] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let monedas = 40;
+    let precio = if monedas > 30 {
+        25
+    } else {
+        // También es un número.
+        10
+    };
+    println!("Pagas {precio}");
+}
+''', salida = '''
+Pagas 25
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 6 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Una rama da un texto y la otra, un número"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `if` no se puede poner detrás de un `=`"
+malentendido = "un-if-no-se-guarda"
+feedback = "Sí se puede: las ramas de un `if` son bloques, y un bloque vale lo que su última línea. Lo que falla es qué entrega cada una."
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo de `mensaje` detrás de su nombre"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Lo escribas o no, `mensaje` tiene un solo tipo, y aquí hay dos valores que no se parecen. Una anotación no lo arregla."
+
+[[compila.salidas]]
+salida = '''
+¡Corre, que suena la sirena!
+'''
+malentendido = "solo-cuenta-la-rama-usada"
+feedback = "Has mirado bien: con `alarma` en `true`, nunca se usaría el `else`. Pero el Escribano no razona con el valor de esta noche: pide que todos los caminos valgan."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "el-else-se-hace-siempre"
+feedback = "Saldría un 0 si el `else` se hiciera detrás del `if`. Es una vía o la otra, nunca las dos. Y además, este programa no llega a salir."

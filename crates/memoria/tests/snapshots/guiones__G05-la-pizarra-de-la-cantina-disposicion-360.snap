@@ -1,0 +1,127 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-la-pizarra-de-la-cantina a 360 de ancho, 318 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero pizarra Vivo                     (18, 62) 138×48 halo
+   t3             taquilla 08 «Merluza» (7 casillas)         (194, 36) 124×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero pizarra Vivo                     (18, 62) 138×48
+   c8             casillero cocina Vivo                      (18, 118) 138×48 halo
+   t3             taquilla 08 «Merluza» (7 casillas)         (194, 36) 124×64
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 108) 124×64 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 141)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero pizarra Vivo                     (18, 62) 138×48 halo
+   c8             casillero cocina Vivo                      (18, 118) 138×48
+   t3             taquilla 08 «Merluza fresca» (14 casillas) (194, 36) 156×86 halo
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 130) 124×64
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 163)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero pizarra Vivo                     (18, 62) 138×48
+   c8             casillero cocina Vivo                      (18, 118) 138×48
+   c11            casillero calle Vivo                       (18, 174) 138×48 halo
+   t3             taquilla 08 «Merluza fresca» (14 casillas) (194, 36) 156×86
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 130) 124×64
+   t9             taquilla 10 «Merluza fresca» (14 casillas) (194, 202) 156×86 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   l10            llave de la 10                             (120, 184) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 163)
+   k-l10          Llave: (148, 198) → (194, 235)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero pizarra Vivo                     (18, 62) 138×48 halo
+   c8             casillero cocina Vivo                      (18, 118) 138×48
+   c11            casillero calle Vivo                       (18, 174) 138×48
+   t3             taquilla 08 «Merluza fresca de hoy» (21 casillas) (194, 36) 156×108 halo
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 152) 124×64
+   t9             taquilla 10 «Merluza fresca» (14 casillas) (194, 224) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   l10            llave de la 10                             (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 185)
+   k-l10          Llave: (148, 198) → (194, 257)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero pizarra Vivo                     (18, 62) 138×48
+   c8             casillero cocina Vivo                      (18, 118) 138×48 halo
+   c11            casillero calle Vivo                       (18, 174) 138×48
+   t3             taquilla 08 «Merluza fresca de hoy» (21 casillas) (194, 36) 156×108
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 152) 124×64
+   t9             taquilla 10 «Merluza fresca» (14 casillas) (194, 224) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   l10            llave de la 10                             (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 185)
+   k-l10          Llave: (148, 198) → (194, 257)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero pizarra Vivo                     (18, 62) 138×48
+   c8             casillero cocina Vivo                      (18, 118) 138×48
+   c11            casillero calle Vivo                       (18, 174) 138×48 halo
+   t3             taquilla 08 «Merluza fresca de hoy» (21 casillas) (194, 36) 156×108
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 152) 124×64
+   t9             taquilla 10 «Merluza fresca» (14 casillas) (194, 224) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   l10            llave de la 10                             (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 185)
+   k-l10          Llave: (148, 198) → (194, 257)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero pizarra Vivo                     (18, 62) 138×48 halo
+   c8             casillero cocina Vivo                      (18, 118) 138×48
+   c11            casillero calle Vivo                       (18, 174) 138×48
+   t3             taquilla 08 «Merluza fresca de hoy» (21 casillas) (194, 36) 156×108
+   t6             taquilla 09 «Merluza» (7 casillas)         (194, 152) 124×64
+   t9             taquilla 10 «Merluza fresca» (14 casillas) (194, 224) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   l7             llave de la 09                             (120, 128) 28×28
+   l10            llave de la 10                             (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-l7           Llave: (148, 142) → (194, 185)
+   k-l10          Llave: (148, 198) → (194, 257)
+── Paso 10 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×302
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×302
+   t3             taquilla 08 «» (21 casillas)               (194, 36) 156×108 halo
+   t6             taquilla 09 «» (7 casillas)                (194, 152) 124×64 halo
+   t9             taquilla 10 «» (14 casillas)               (194, 224) 156×86 halo

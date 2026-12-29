@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.21"
+tipo = "completar_match"
+titulo = "La orquesta acepta peticiones"
+nivel = "N2"
+conceptos = ["C09.4", "C09.5"]
+estado = "publicado"
+enunciado = "La orquesta toca lo que le pidan, menos la canción 9: esa no se la sabe nadie. ¿Qué se pone en el hueco?"
+enunciado_facil = "La orquesta toca lo que le piden, menos la canción 9. ¿Qué pones en el hueco?"
+codigo = '''
+enum Peticion {
+    Cancion(u32),
+    Descanso,
+}
+
+fn atender(peticion: Peticion) {
+    match peticion {
+        @@boca@@ => println!("Esa no"),
+        Peticion::Cancion(n) => println!("Suena la {n}"),
+        Peticion::Descanso => println!("Descanso"),
+    }
+}
+
+fn main() {
+    atender(Peticion::Cancion(9));
+    atender(Peticion::Cancion(4));
+    atender(Peticion::Descanso);
+}
+'''
+libro = "6.2"
+explicacion = """
+Entre los paréntesis de un [[patron|patrón]] cabe un valor exacto o un nombre. `Cancion(9)` solo admite la 9. `Cancion(n)` admite cualquiera
+y la llama `n`, para poder usarla detrás de `=>`. La exacta está arriba: la 9 cae por ella, y la 4, que ahí no encaja, prueba la
+siguiente.
+"""
+explicacion_facil = """
+Dentro de un [[patron|patrón]] puede ir un valor exacto o un nombre.
+
+- `Cancion(9)` solo admite la 9.
+- `Cancion(n)` admite cualquiera y la llama `n`. Detrás de `=>` puedes usar ese nombre.
+
+El valor exacto va arriba.
+La 9 entra por ahí. La 4 no encaja, y prueba el brazo siguiente.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas canciones tienen que caer por esa rampa: todas, varias o una?" },
+    { herramienta = "rayos_x", texto = "Esta otra rampa admite cualquier canción. Fíjate en lo que lleva entre los paréntesis: ¿qué pondrías para pedir solo una?", lineas = [9] },
+    { herramienta = "chuleta", texto = "Con `enum Boton { Piso(u32), Alarma }`, la rampa `Boton::Piso(0)` solo admite el piso 0, y `Boton::Piso(p)`, cualquiera." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Esa no
+Suena la 4
+Descanso
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Peticion::Cancion(n)", "Peticion::Cancion(9)", "9", "Peticion::Cancion"]
+brazos = [{ id = "boca", aceptadas = ["Peticion::Cancion(9)"] }]
+
+[[completar_match.fichas]]
+texto = "Peticion::Cancion(n)"
+malentendido = "el-orden-de-los-brazos-da-igual"
+feedback = "Un nombre admite cualquier canción, y esta rampa va la primera: se quedaría también con la 4. Aquí hay que pedir una sola."
+
+[[completar_match.fichas]]
+texto = "9"
+malentendido = "por-la-rampa-cae-solo-el-dato"
+feedback = "Es la 9, sí. Pero por la rampa no cae un número suelto, sino una `Peticion` que lo lleva dentro."
+
+[[completar_match.fichas]]
+texto = "Peticion::Cancion"
+malentendido = "el-compartimento-se-abre-solo"
+feedback = "Esa posición lleva un número, y el patrón tiene que decir algo de él: cuál es o cómo se llama."

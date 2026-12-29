@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.1"
+tipo = "compila"
+titulo = "Por el túnel o por la ventana"
+nivel = "N2"
+conceptos = ["C14.3", "C14.4"]
+estado = "publicado"
+enunciado = "Hay dos maneras de salir de la torre, y la banda se queda con la del nombre más largo. ¿Compila este programa?"
+enunciado_facil = "Hay 2 maneras de salir de la torre. La banda elige la del nombre más largo. ¿Compila este programa?"
+codigo = '''
+fn mas_largo(a: &str, b: &str) -> &str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", mas_largo("túnel", "ventana"));
+}
+'''
+guion = "G14-de-quien-es-el-resultado"
+libro = "10.3"
+explicacion = """
+Entran dos pases y sale uno. El Escribano lee solo la firma, y sus [[elision|sellos]] no saben a cuál de los dos atarlo: lo pide, artículo E0106. Se arregla
+con un [[anotacion-de-lifetime|hilo]]: `fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str`. Dice que lo que sale vale, como mucho, lo que valga la
+entrada más corta.
+"""
+explicacion_facil = """
+Entran 2 pases (referencias) y sale uno.
+El Escribano (el compilador) solo lee la firma.
+Tiene unas reglas, sus [[elision|sellos]], para saber de cuál es la salida. Aquí no le bastan: artículo E0106.
+
+Se arregla con un [[anotacion-de-lifetime|hilo]], que es la anotación `'a`:
+`fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str`.
+Dice que la salida vale mientras valgan las 2 entradas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De dónde puede venir lo que devuelve la función? ¿Está escrito en algún sitio?" },
+    { herramienta = "rayos_x", texto = "Lee la firma sola, como si el cuerpo estuviera tapado.", lineas = [1] },
+    { herramienta = "chuleta", texto = "`fn mayor<'a>(x: &'a u32, y: &'a u32) -> &'a u32 { if x > y { x } else { y } }` compila, y `mayor(&7, &3)` da 7." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Faltan los `return` delante de `a` y de `b`"
+malentendido = "return-es-obligatorio"
+feedback = "Lo último de cada rama, sin `;`, ya es lo que entrega la función. El problema está antes de llegar ahí."
+
+[[compila.motivos]]
+texto = "La firma no dice si lo que sale es de `a` o de `b`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Una función no puede devolver un pase, y esta lo hace"
+malentendido = "un-pase-no-sale-de-la-funcion"
+feedback = "Puede, si lleva a algo que sigue ahí fuera, como aquí. Lo que falta es decir a qué va atado."
+
+[[compila.salidas]]
+salida = '''
+ventana
+'''
+malentendido = "el-escribano-sabe-lo-que-saldra"
+feedback = "En esta llamada no habría peligro: los dos textos están pintados en la pared. Pero el Escribano revisa la firma, y tiene que valer para cualquier llamada."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "los-hilos-existen-al-ejecutar"
+feedback = "No se espera a ejecutar. Los hilos se miran al compilar, y con una firma a medias el programa ni arranca."

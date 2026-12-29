@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.14"
+tipo = "predecir_salida"
+titulo = "Suma y resta en el sitio"
+nivel = "N1"
+conceptos = ["C01.5"]
+estado = "publicado"
+enunciado = "El encargado apunta dos movimientos en la misma variable. ¿Qué imprime?"
+enunciado_facil = "El encargado hace 2 cuentas con la misma variable. ¿Qué imprime el programa?"
+codigo = '''
+fn main() {
+    let mut botin = 20;
+    botin += 5;
+    botin -= 10;
+    println!("{botin}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`botin += 5` es la forma corta de `botin = botin + 5`: suma sobre lo que ya había. Con `-=` pasa lo mismo, pero
+restando. Primero son 25 y después 15. Los dos necesitan que la variable sea `mut`, porque la cambian.
+"""
+explicacion_facil = """
+`botin += 5` es la forma corta de `botin = botin + 5`.
+Suma 5 a lo que ya había: 20 más 5 son 25.
+`botin -= 10` hace lo mismo, pero resta: 25 menos 10 son 15.
+
+Las 2 líneas cambian la variable. Por eso la variable lleva `mut`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`+=` ¿pone un valor nuevo o parte del que ya había?" },
+    { herramienta = "rayos_x", texto = "Apunta cuánto hay en `botin` después de la línea 3. La 4 empieza desde ahí.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Si `alarmas` vale 2, después de `alarmas += 1;` vale 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+15
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+10
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "Si `-= 10` guardara un 10, sería así. Lo que hace es quitarle 10 a lo que hubiera: el `=` está ahí porque guarda el resultado de la resta."
+
+[[predecir_salida.candidatas]]
+salida = '''
+20
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Sería lo normal si `botin` no pudiera cambiar. Pero la línea 2 lleva `mut`, y las dos siguientes lo cambian."
+
+[[predecir_salida.candidatas]]
+salida = '''
+25
+'''
+malentendido = "leer-tambien-cambia"
+feedback = "Ese es el valor después de la línea 3. Falta la 4, que quita 10."
+
+[porque]
+razones = [
+    { texto = "Cada línea parte del valor que dejó la anterior", correcta = true },
+    { texto = "`+=` y `-=` guardan el número que llevan detrás", malentendido = "el-compuesto-sustituye" },
+    { texto = "Al imprimir se vuelve al valor del principio", malentendido = "leer-tambien-cambia" },
+]

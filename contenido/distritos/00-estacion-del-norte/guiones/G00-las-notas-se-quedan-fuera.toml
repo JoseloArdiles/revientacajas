@@ -1,0 +1,46 @@
+# Guion G00-las-notas-se-quedan-fuera (C00.6): un comentario no llega al programa, ni aunque dentro haya una instrucción.
+id = "G00-las-notas-se-quedan-fuera"
+titulo = "Las notas se quedan fuera"
+escena = "maquina"
+codigo = '''
+fn main() {
+    // Ojo: el perro muerde
+    println!("Abro la verja");
+    // println!("Acaricio al perro");
+    println!("Paso de largo");
+}
+'''
+resultado = { tipo = "compila", salida = "Abro la verja\nPaso de largo\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Dos instrucciones y dos notas." }]
+narracion = "Dentro de `main` hay cuatro líneas. Dos empiezan por `//`: son notas para quien lea el código."
+
+[[paso]]
+linea = 2
+ops = [{ op = "etapa", etapa = "revision", texto = "Línea 2: una nota." }]
+narracion = "El Escribano ve las dos barras y se salta el resto de la línea. Ahí puedes escribir lo que quieras: no lo revisa."
+
+[[paso]]
+linea = 4
+ops = [{ op = "etapa", etapa = "revision", texto = "Línea 4: otra nota." }]
+narracion = "Esta parece una instrucción, con su `println!` y todo. Pero delante lleva `//`: es otra nota, y se la salta igual."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "maletin", texto = "Dos instrucciones. Ninguna nota." }]
+narracion = "En el programa que sale de aquí solo van las dos instrucciones. Las notas se han quedado en el texto."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "Una frase, y luego la otra." },
+    { op = "imprimir", texto = "Abro la verja" },
+]
+narracion = "En marcha: sale la primera frase. De la nota del perro no se entera nadie."
+
+[[paso]]
+linea = 5
+ops = [{ op = "imprimir", texto = "Paso de largo" }]
+narracion = "Y después, esta. Entre las dos no hay ningún hueco: para el programa, la línea 4 no existe."

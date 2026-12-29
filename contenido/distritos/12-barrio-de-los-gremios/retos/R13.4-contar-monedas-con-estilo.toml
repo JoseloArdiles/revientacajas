@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.4"
+tipo = "hueco"
+titulo = "Contar monedas con estilo"
+nivel = "N2"
+conceptos = ["C13.7"]
+estado = "publicado"
+enunciado = "Al imprimir un `Botin` con `{b}` tiene que salir `300 monedas`. ¿Qué va en cada hueco?"
+codigo = '''
+use std::fmt;
+
+struct Botin(u32);
+
+impl @@insignia@@ for Botin {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        @@macro@@(f, "{} monedas", self.0)
+    }
+}
+
+fn main() {
+    let b = Botin(300);
+    println!("Botín: {b}");
+}
+'''
+libro = "10.2"
+explicacion = """
+`{b}` pide la insignia [[display|`Display`]]. No se puede derivar, porque solo tú sabes cómo se presenta un botín: así se arregla, por fin, el
+E0277 de la Jefatura. [[write|`write!`]] es como `println!`, pero escribe en `f`, que es el cartel, y contesta con un `fmt::Result`.
+`use std::fmt;` solo trae el nombre, para poder escribir `fmt::Display`.
+"""
+explicacion_facil = """
+`{b}` necesita el trait [[display|`Display`]]. Sin él sale el artículo E0277.
+`Display` no se puede derivar: solo tú sabes cómo se presenta un botín.
+
+[[write|`write!`]] es como `println!`, pero escribe en `f`.
+`f` es el cartel, el sitio donde se prepara el texto.
+`write!` devuelve un `fmt::Result`, que es lo que pide la firma.
+
+`use std::fmt;` trae el nombre. Así puedes escribir `fmt::Display`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué insignia mira `println!` cuando el hueco es `{b}`, sin `:?`?" },
+    { herramienta = "rayos_x", texto = "La firma da un sitio donde escribir, `f`, y promete un `fmt::Result`.", lineas = [6, 7] },
+    { herramienta = "chuleta", texto = "Con `struct Llave(u8);`, si en `impl fmt::Display for Llave` pone `write!(f, \"llave {}\", self.0)`, `Llave(7)` sale como `llave 7`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Botín: 300 monedas
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["println!", "fmt::Debug", "write!", "fmt::Display"]
+
+[[hueco.huecos]]
+id = "insignia"
+ancho = 12
+aceptadas = [{ texto = "fmt::Display" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fmt::Debug"
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "`Debug` es la copia para el taller, la de `{b:?}`. Con `{b}`, a secas, se mira otra insignia."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 13 }]
+
+[[hueco.huecos]]
+id = "macro"
+ancho = 7
+aceptadas = [{ texto = "write!" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "println!"
+malentendido = "println-escribe-en-el-cartel"
+feedback = "`println!` escribe siempre en la pantalla, y no contesta nada. Aquí hay que escribir en `f` y devolver un `fmt::Result`."

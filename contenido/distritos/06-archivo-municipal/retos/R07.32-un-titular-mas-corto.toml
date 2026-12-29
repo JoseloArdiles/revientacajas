@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.32"
+tipo = "compila"
+titulo = "Un titular más corto"
+nivel = "N2"
+conceptos = ["C07.2", "C07.1"]
+estado = "publicado"
+enunciado = "`abreviar` recibe un titular y entrega solo el principio. ¿Compila este programa?"
+codigo = '''
+fn abreviar(titular: &str) -> String {
+    let corto = &titular[..4];
+    corto
+}
+
+fn main() {
+    let nota = String::from("Robo en el bar");
+    println!("{}...", abreviar(&nota));
+}
+'''
+libro = "4.3"
+explicacion = """
+`corto` es un [[recorte]], un `&str`: solo mira. La firma promete un `String`, un texto con letras suyas: artículo E0308. Hay dos
+arreglos. Con `-> &str` se entrega el recorte, y puede salir de la función porque esas letras son de `nota`, que sigue en `main`. Con
+`String::from(corto)` se copian en otra taquilla, y se entrega su llave.
+"""
+explicacion_facil = """
+`corto` es un [[recorte]], de tipo `&str`: solo mira.
+La firma promete un `String`, un texto con letras suyas. Es el artículo E0308.
+
+Hay 2 arreglos:
+
+- Poner `-> &str` en la firma. El recorte puede salir de la función, porque sus letras son de `nota`, que sigue en `main`.
+- Entregar `String::from(corto)`. Las letras se copian en otra taquilla, y sale su llave.
+"""
+guion = "G07-un-titular-mas-corto"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Tiene letras suyas lo que sale de la función? ¿Y lo que promete la firma?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay detrás de la flecha en la línea 1. Después, piensa de qué tipo es `corto`.", lineas = [1, 2, 3], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con otra función sí compila: `fn firmar(t: &str) -> String { String::from(t) }`. Encarga una taquilla y entrega su llave." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "El recorte se va con la función, y no puede salir de ella"
+malentendido = "un-pase-no-sale-de-la-funcion"
+feedback = "Pasaría con unas letras creadas dentro. Estas son de `nota`, que está en `main`: con `-> &str`, el recorte saldría sin problema."
+
+[[compila.motivos]]
+texto = "`&nota` no entra donde se pide un `&str`"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "Sí entra: Rust convierte solo un `&String` en un `&str`. La llamada está bien, y el problema está dentro de la función."
+
+[[compila.motivos]]
+texto = "Se promete un `String` y se entrega un recorte"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Robo...
+'''
+malentendido = "el-recorte-copia"
+feedback = "Son esas letras, sí. Pero un recorte solo las mira, y la función promete un `String`, que tiene las suyas. Rust no las copia sin que se pida."
+
+[[compila.salidas]]
+salida = '''
+Robo ...
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "La posición 4 es el espacio, y no entra. Pero aunque el recorte está bien, no es un `String`, que es lo que promete la firma."

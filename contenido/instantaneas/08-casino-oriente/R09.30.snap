@@ -1,0 +1,78 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.30-el-vigilante-da-cabezadas.toml
+---
+{
+  "reto": "R09.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Zzz\n¿Quién va?\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada mira=*self",
+      "compila": true,
+      "salida": "Zzz\n¿Quién va?\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada mira=&self",
+      "compila": true,
+      "salida": "Zzz\n¿Quién va?\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta mira=Self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 8,
+          "columna": 15,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n --> src/main.rs:8:15\n  |\n8 |         match Self {\n  |               ^^^^\n  |\nhelp: you might have meant to refer to the `self` binding of type `&Vigilante` (notice the capitalization)\n  |\n8 -         match Self {\n8 +         match self {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Vigilante`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta mira=turno",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `turno` in this scope",
+          "linea": 8,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find value `turno` in this scope\n --> src/main.rs:8:15\n  |\n8 |         match turno {\n  |               ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Caja`: botin: u32, intentos: u32.
+── Paso 2 · línea 12
+   Línea 12: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 13
+   Línea 13: Empieza `nueva`: su bandeja se pone encima del mostrador. `botin` (u32) guarda 50 en la bandeja.
+   bandeja b2 de main
+   bandeja b4 de nueva
+     c6 botin: u32, vivo, valor 50
+── Paso 4 · línea 8
+   Línea 8: `hucha.botin` recibe una fotocopia de `botin`: las dos valen. Termina `nueva`: su bandeja se retira del mostrador. `hucha` (Caja) guarda Caja { botin: 50, intentos: 3 } en la bandeja.
+   bandeja b2 de main
+     c9 hucha: Caja, vivo, Caja { botin: 50, intentos: 3 }
+── Paso 5 · línea 14
+   Línea 14: Empieza `nueva`: su bandeja se pone encima del mostrador. `botin` (u32) guarda 400 en la bandeja.
+   bandeja b2 de main
+     c9 hucha: Caja, vivo, Caja { botin: 50, intentos: 3 }
+   bandeja b10 de nueva
+     c12 botin: u32, vivo, valor 400
+── Paso 6 · línea 8
+   Línea 8: `fuerte.botin` recibe una fotocopia de `botin`: las dos valen. Termina `nueva`: su bandeja se retira del mostrador. `fuerte` (Caja) guarda Caja { botin: 400, intentos: 3 } en la bandeja.
+   bandeja b2 de main
+     c9 hucha: Caja, vivo, Caja { botin: 50, intentos: 3 }
+     c15 fuerte: Caja, vivo, Caja { botin: 400, intentos: 3 }
+── Paso 7 · línea 15
+   Línea 15: Se lee `hucha.botin`: vale 50. Se lee `fuerte.botin`: vale 400.
+   bandeja b2 de main
+     c9 hucha: Caja, vivo, Caja { botin: 50, intentos: 3 }
+     c15 fuerte: Caja, vivo, Caja { botin: 400, intentos: 3 }
+── Paso 8 · línea 16
+   Línea 16: Se lee `fuerte.intentos`: vale 3.
+   bandeja b2 de main
+     c9 hucha: Caja, vivo, Caja { botin: 50, intentos: 3 }
+     c15 fuerte: Caja, vivo, Caja { botin: 400, intentos: 3 }

@@ -1,0 +1,110 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.34. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.34-una-licencia-de-99-dias.toml
+---
+{
+  "reto": "R10.34",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0616",
+          "mensaje": "field `dias` of struct `Licencia` is private",
+          "linea": 22,
+          "columna": 52,
+          "texto": "error[E0616]: field `dias` of struct `Licencia` is private\n  --> src/main.rs:22:52\n   |\n22 |     println!(\"Piso {}: {} días\", papel.piso, papel.dias);\n   |                                                    ^^^^ private field\n   |\nhelp: a method `dias` also exists, call it with parentheses\n   |\n22 |     println!(\"Piso {}: {} días\", papel.piso, papel.dias());\n   |                                                        ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 22
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a method `dias` also exists, call it with parentheses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta dias=papel.dias(), papel=Licencia { piso: 3, dias: 30 }",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "associated function `pedir` is never used",
+          "linea": 8,
+          "columna": 16,
+          "texto": "warning: associated function `pedir` is never used\n --> src/main.rs:8:16\n  |\n7 |     impl Licencia {\n  |     ------------- associated function in this implementation\n8 |         pub fn pedir(piso: u32) -> Self {\n  |                ^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "associated function in this implementation",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0451",
+          "mensaje": "field `dias` of struct `Licencia` is private",
+          "linea": 21,
+          "columna": 37,
+          "texto": "error[E0451]: field `dias` of struct `Licencia` is private\n  --> src/main.rs:21:37\n   |\n21 |     let papel = Licencia { piso: 3, dias: 30 };\n   |                                     ^^^^ private field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta dias=papel.dias(), papel=Licencia::pedir(3)",
+      "compila": true,
+      "salida": "Piso 3: 30 días\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta dias=papel.dias, papel=Licencia::pedir(3)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0616",
+          "mensaje": "field `dias` of struct `Licencia` is private",
+          "linea": 22,
+          "columna": 52,
+          "texto": "error[E0616]: field `dias` of struct `Licencia` is private\n  --> src/main.rs:22:52\n   |\n22 |     println!(\"Piso {}: {} días\", papel.piso, papel.dias);\n   |                                                    ^^^^ private field\n   |\nhelp: a method `dias` also exists, call it with parentheses\n   |\n22 |     println!(\"Piso {}: {} días\", papel.piso, papel.dias());\n   |                                                        ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 22
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a method `dias` also exists, call it with parentheses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF3.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF3.2-cifra-a-cifra.toml
+---
+{
+  "reto": "PF3.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[4, 0, 9]\nERROR sobra 'a'\nERROR se repite 4\nERROR son 3 y hay 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let d = c.to_digit(10)? as u8;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 29,
+          "columna": 31,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n  --> src/main.rs:29:31\n   |\n22 | / pub fn leer_combinacion(\n23 | |     texto: &str,\n24 | |     longitud: usize,\n25 | | ) -> Result<Vec<u8>, ErrorCombinacion> {\n   | |______________________________________- this function returns a `Result`\n...\n29 |           let d = c.to_digit(10)? as u8;\n   |                                 ^ use `.ok_or(...)?` to provide an error compatible with `Result<Vec<u8>, ErrorCombinacion>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<Vec<u8>, ErrorCombinacion>`",
+              "linea": 29
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa digitos.push(c);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 33,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:33:22\n   |\n30 |         if digitos.contains(&d) {\n   |            -------          -- this argument has type `&u8`...\n   |            |\n   |            ... which causes `digitos` to have type `Vec<u8>`\n...\n33 |         digitos.push(c);\n   |                 ---- ^ expected `u8`, found `char`\n   |                 |\n   |                 arguments to this method are incorrect\n   |\nnote: method defined here\n  --> <biblioteca estándar de Rust>/alloc/src/vec/mod.rs:962:11",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u8`, found `char`",
+              "linea": 33
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&u8`...",
+              "linea": 30
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `digitos` to have type `Vec<u8>`",
+              "linea": 30
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 33
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 28←29,29←28",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `motivo` in this scope",
+          "linea": 28,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `motivo` in this scope\n  --> src/main.rs:28:38\n   |\n28 |         let d = c.to_digit(10).ok_or(motivo)? as u8;\n   |                                      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 29←30,30←29",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `d` in this scope",
+          "linea": 29,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `d` in this scope\n  --> src/main.rs:29:30\n   |\n29 |         if digitos.contains(&d) {\n   |                              ^ not found in this scope\n   |\nhelp: a local variable with a similar name exists\n   |\n29 -         if digitos.contains(&d) {\n29 +         if digitos.contains(&c) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 29
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `d` in this scope",
+          "linea": 33,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `d` in this scope\n  --> src/main.rs:33:22\n   |\n33 |         digitos.push(d);\n   |                      ^\n   |\nhelp: the binding `d` is available in a different scope in the same function\n  --> src/main.rs:30:13\n   |\n30 |         let d = c.to_digit(10).ok_or(motivo)? as u8;\n   |             ^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `d` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 30←33,33←30",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `d` in this scope",
+          "linea": 33,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find value `d` in this scope\n  --> src/main.rs:33:30\n   |\n33 |         if digitos.contains(&d) {\n   |                              ^\n   |\nhelp: the binding `d` is available in a different scope in the same function\n  --> src/main.rs:29:13\n   |\n29 |         let d = c.to_digit(10).ok_or(motivo)? as u8;\n   |             ^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "the binding `d` is available in a different scope in the same function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 33←35,35←33",
+      "compila": true,
+      "salida": "ERROR son 3 y hay 1\nERROR son 3 y hay 1\nERROR son 3 y hay 1\nERROR son 3 y hay 1\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

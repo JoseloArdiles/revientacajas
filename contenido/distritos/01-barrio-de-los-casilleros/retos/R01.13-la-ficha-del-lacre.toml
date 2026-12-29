@@ -1,0 +1,33 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.13"
+tipo = "leer_ficha"
+titulo = "La ficha del lacre"
+nivel = "N2"
+conceptos = ["C01.4", "C00.9"]
+estado = "publicado"
+enunciado = "Alguien ha querido cambiar un casillero sin tapa. Lee la ficha del Escribano y contesta:"
+enunciado_facil = "Un casillero sin tapa es una variable que no puede cambiar. Alguien ha querido cambiar una. Lee la ficha del Escribano y contesta:"
+libro = "3.1"
+explicacion = """
+La ficha señala dos sitios. El de las `^^^` es donde salta el problema: la línea que intenta cambiar la
+variable. El de los `---` es donde nació, sin `mut`. El `help:` propone el arreglo en ese segundo sitio: una
+tapa para el casillero, `let mut`.
+"""
+explicacion_facil = """
+La ficha señala 2 sitios:
+
+- Los signos `^^^` marcan la línea que intenta cambiar la variable.
+- Los signos `---` marcan la línea que crea la variable, sin `mut`.
+
+La línea `help:` propone el arreglo en el segundo sitio: `let mut`.
+Eso es la tapa del casillero: el permiso para cambiar la variable.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una ficha puede señalar varias líneas. ¿Qué marca lleva la principal?" },
+    { herramienta = "rayos_x", texto = "Los `+++` marcan lo que el Escribano añadiría. Busca encima de qué línea están." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:9:5`, el problema está en la línea 9. Las demás líneas ayudan a entenderlo." },
+]
+
+[leer_ficha]
+de = "R01.2"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

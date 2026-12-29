@@ -1,0 +1,52 @@
+# Guion G07-las-dos-ultimas-varillas: la lámina de R07.29, con su mismo código y los huecos ya rellenos. Compila. El tipo de un
+# tramo de una lista es `&[u32]`, mida lo que mida (C07.6).
+id = "G07-las-dos-ultimas-varillas"
+titulo = "Las dos últimas varillas"
+escena = "memoria"
+codigo = '''
+fn repasar(tramo: &[u32]) {
+    println!("Por repasar: {tramo:?}");
+}
+
+fn main() {
+    let varas: Vec<u32> = vec![9, 4, 7, 8, 5];
+    repasar(&varas[3..]);
+}
+'''
+resultado = { tipo = "compila", salida = "Por repasar: [8, 5]\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "varas", tipo = "Vec<u32>", valor = { lista = [9, 4, 7, 8, 5] } },
+]
+narracion = "Cinco números en un estante, de la posición 0 a la 4."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "repasar", firma = 1, argumentos = [
+        { parametro = "tramo", tipo = "&[u32]", valor = { pase = { de = "varas", tipo = "visita", tramo = [3, 5] } } },
+    ] },
+]
+narracion = "La ventanilla empieza en la posición 3 y llega hasta el final. Lo que recibe `repasar` es un `&[u32]`: un pase a un tramo de números."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "tramo" }, { op = "imprimir", texto = "Por repasar: [8, 5]" }]
+narracion = "Imprime todo lo que ve. Para esta función, la fila tiene dos números."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el pase."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`varas` tenía los cinco hasta el final. Ahora se va, y su taquilla se vacía."

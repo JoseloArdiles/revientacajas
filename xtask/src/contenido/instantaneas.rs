@@ -14,6 +14,7 @@ use taller::FinPrograma;
 
 use super::ejecucion::{Diag, Hecho};
 use super::leer::RetoLeido;
+use super::validar::codigo_canonico;
 use super::verificar::Trabajo;
 
 /// Lo que se guarda de un reto.
@@ -21,6 +22,10 @@ use super::verificar::Trabajo;
 pub struct Instantanea {
     pub reto: String,
     pub rustc: String,
+    /// Solo en las variantes de una plantilla: su programa. No está escrito en ningún otro sitio, y sin
+    /// él no se sabría si la instantánea sigue valiendo al cambiar los parámetros.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub programa: Option<String>,
     pub trabajos: Vec<TrabajoGuardado>,
 }
 
@@ -41,13 +46,14 @@ pub struct TrabajoGuardado {
     pub ejecuciones_nativas_iguales: Option<usize>,
 }
 
-pub fn construir(id: &str, rustc: &str, trabajos: &[Trabajo], hechos: &[&Hecho]) -> Instantanea {
+/// Junta cada programa que se pidió compilar con lo que pasó.
+pub fn construir(reto: &RetoLeido, rustc: &str, trabajos: &[(&Trabajo, &Hecho)]) -> Instantanea {
     Instantanea {
-        reto: id.to_string(),
+        reto: reto.fuente.id.clone(),
         rustc: rustc.to_string(),
+        programa: programa_de_variante(reto),
         trabajos: trabajos
             .iter()
-            .zip(hechos)
             .map(|(t, h)| TrabajoGuardado {
                 nombre: t.nombre.clone(),
                 compila: h.compila,
@@ -62,6 +68,12 @@ pub fn construir(id: &str, rustc: &str, trabajos: &[Trabajo], hechos: &[&Hecho])
             })
             .collect(),
     }
+}
+
+/// El programa de una variante, si `reto` lo es.
+pub fn programa_de_variante(reto: &RetoLeido) -> Option<String> {
+    reto.variante.as_ref()?;
+    codigo_canonico(&reto.fuente).ok()?
 }
 
 /// Una salida enorme (un bucle que no termina) no se guarda entera: con el principio basta para
@@ -85,7 +97,8 @@ pub fn comprobar(
 ) -> Result<bool, String> {
     let texto = serde_json::to_string_pretty(datos).map_err(|e| e.to_string())?;
     let id = reto.fuente.id.as_str();
-    if leer_texto(carpeta, id).is_some_and(|guardado| guardado.trim() == texto.trim()) {
+    let guardada = carpeta.join(format!("{id}.snap"));
+    if leer_texto(&guardada).is_some_and(|guardado| guardado.trim() == texto.trim()) {
         return Ok(true);
     }
     std::fs::create_dir_all(carpeta)
@@ -110,8 +123,8 @@ pub fn comprobar(
 }
 
 /// El contenido guardado de una instantánea, sin la cabecera de insta.
-fn leer_texto(carpeta: &Path, id: &str) -> Option<String> {
-    let texto = std::fs::read_to_string(carpeta.join(format!("{id}.snap"))).ok()?;
+fn leer_texto(ruta: &Path) -> Option<String> {
+    let texto = std::fs::read_to_string(ruta).ok()?;
     let texto = texto.replace("\r\n", "\n");
     // Formato de insta: «---», la cabecera YAML, «---» y después el contenido.
     let resto = texto.strip_prefix("---\n")?;
@@ -121,5 +134,10 @@ fn leer_texto(carpeta: &Path, id: &str) -> Option<String> {
 
 /// Lee una instantánea guardada (para meter los resultados precalculados en el JSON).
 pub fn leer(carpeta: &Path, id: &str) -> Option<Instantanea> {
-    serde_json::from_str(&leer_texto(carpeta, id)?).ok()
+    leer_archivo(&carpeta.join(format!("{id}.snap")))
+}
+
+/// Lo mismo, de un archivo cualquiera: también el `.snap.new` que espera a que alguien lo revise.
+pub fn leer_archivo(ruta: &Path) -> Option<Instantanea> {
+    serde_json::from_str(&leer_texto(ruta)?).ok()
 }

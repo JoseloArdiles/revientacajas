@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.52"
+tipo = "hueco"
+titulo = "Un broche de tres rubíes"
+nivel = "N2"
+conceptos = ["C03.4"]
+estado = "publicado"
+enunciado = "La plata del broche cuesta 40, y cada uno de sus tres rubíes, 20. Escribe la última línea del bloque, con sus dos variables, para que imprima `Broche: 100`:"
+enunciado_facil = "La plata del broche cuesta 40. El broche lleva 3 rubíes, y cada uno cuesta 20. Escribe la última línea del bloque, con sus 2 variables, para que imprima `Broche: 100`:"
+codigo = '''
+fn main() {
+    let broche = {
+        let plata = 40;
+        let rubies = 3;
+        @@ultima@@
+    };
+    println!("Broche: {broche}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Un bloque vale lo que valga su última línea, si no lleva `;`. `plata + rubies * 20` es una [[expresion|expresión]] y da 100,
+que es lo que se guarda en `broche`. Las dos variables de dentro desaparecen al cerrar las llaves: lo único que sale es ese
+valor.
+"""
+explicacion_facil = """
+Un bloque vale lo mismo que su última línea, si no lleva `;`.
+`plata + rubies * 20` es una [[expresion|expresión]]: 40 + 60 son 100.
+Ese 100 se guarda en `broche`.
+
+Las 2 variables de dentro desaparecen al cerrar las llaves.
+Solo sale el valor del bloque.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que quedar en la última línea de un bloque para que se pueda guardar?" },
+    { herramienta = "rayos_x", texto = "La plata se cuenta una vez, y el precio de un rubí, tres. Escribe esa cuenta con los nombres de las líneas 3 y 4.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "`let coste = { let horas = 2; horas * 15 + 5 };` guarda un 35 en `coste`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Broche: 100
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "ultima"
+ancho = 26
+aceptadas = [
+    { texto = "plata + rubies * 20" },
+    { texto = "rubies * 20 + plata" },
+    { texto = "plata + 20 * rubies" },
+    { texto = "20 * rubies + plata" },
+    { texto = "plata + (rubies * 20)", nota = "Los paréntesis no hacen falta: Rust multiplica antes de sumar." },
+    { texto = "(rubies * 20) + plata", nota = "Los paréntesis no hacen falta: Rust multiplica antes de sumar." },
+    { texto = "plata + (20 * rubies)", nota = "Los paréntesis no hacen falta: Rust multiplica antes de sumar." },
+    { texto = "(20 * rubies) + plata", nota = "Los paréntesis no hacen falta: Rust multiplica antes de sumar." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "plata + rubies * 20;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa, pero el `;` tira el resultado. El bloque se queda sin valor, y en `broche` no hay ningún número que imprimir."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "let total = plata + rubies * 20;"
+malentendido = "el-bloque-vale-su-ultimo-let"
+feedback = "El 100 se queda en `total`, y `total` desaparece con la llave de la línea 6. Para que salga, la cuenta va sola: sin `let` y sin `;`."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "return plata + rubies * 20;"
+malentendido = "return-es-obligatorio"
+feedback = "`return` no sale del bloque: sale de la función entera, que aquí es `main` y no promete ningún número. Un bloque entrega su última línea sin más."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "return plata + rubies * 20"
+malentendido = "return-es-obligatorio"
+feedback = "`return` no sale del bloque: sale de la función entera, que aquí es `main` y no promete ningún número. Un bloque entrega su última línea sin más."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]

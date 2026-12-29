@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.1-por-el-tunel-o-por-la-ventana.toml
+---
+{
+  "reto": "R14.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 1,
+          "columna": 35,
+          "texto": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:35\n  |\n1 | fn mas_largo(a: &str, b: &str) -> &str {\n  |                 ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |             ++++     ++          ++          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing a named lifetime parameter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

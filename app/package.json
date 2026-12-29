@@ -1,7 +1,6 @@
 {
   "name": "revientacajas-app",
   "private": true,
-  "version": "0.0.1",
   "type": "module",
   "imports": {
     "#lib/*": "./src/lib/*"
@@ -17,7 +16,6 @@
     "e2e:escritorio": "playwright test -c playwright.escritorio.config.ts",
     "visual": "playwright test -c playwright.visual.config.ts",
     "visual:docker": "node test/visual/en-contenedor.mjs",
-    "medir-editor": "node scripts/medir-editor.mjs",
     "e2e:despliegue": "playwright test -c playwright.despliegue.config.ts"
   },
   "devDependencies": {
@@ -39,6 +37,7 @@
     "@tauri-apps/cli": "2.13.1",
     "@tauri-apps/plugin-opener": "2.7.3",
     "@types/node": "24.19.5",
+    "idb-keyval": "6.3.0",
     "svelte": "5.61.1",
     "svelte-check": "4.8.1",
     "typescript": "6.0.3",

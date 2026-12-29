@@ -1,0 +1,33 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.25"
+tipo = "leer_ficha"
+titulo = "La ficha de los vagones"
+nivel = "N2"
+conceptos = ["C04.3", "C00.9"]
+estado = "publicado"
+enunciado = "Un `if` decide cuántos vagones salen, pero no siempre da un número. Lee lo que dice el Escribano y contesta:"
+libro = "3.5"
+explicacion = """
+El Escribano señala el `if` entero, y por eso la línea es la 3, donde empieza. Si la condición da `false`, no hay ningún
+número que guardar: llega el [[valor-vacio|valor vacío]], `()`. El `help:` propone lo que falta, un `else` que entregue un
+valor del mismo tipo que la otra [[rama]].
+"""
+explicacion_facil = """
+El Escribano (el compilador) señala el `if` entero.
+Por eso la línea es la 3, donde empieza el `if`.
+
+Si la condición da `false`, no hay ningún número que guardar.
+Llega `()`, el [[valor-vacio|valor vacío]].
+
+La línea `help:` propone lo que falta: un `else`.
+Ese `else` entrega un valor del mismo tipo que la otra [[rama]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera línea dice qué falta. El `note:` explica qué pasa sin eso, y el `help:`, cómo ponerlo." },
+    { herramienta = "rayos_x", texto = "Lo que está mal ocupa varias líneas. La que cuenta es la de la flecha `-->`: la línea en la que empieza." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:9:5`, la línea es la 9. El 5 dice a qué altura de la línea." },
+]
+
+[leer_ficha]
+de = "R04.24"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

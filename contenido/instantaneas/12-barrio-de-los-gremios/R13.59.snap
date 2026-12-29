@@ -1,0 +1,135 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.59. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.59-una-verja-entre-dos.toml
+---
+{
+  "reto": "R13.59",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 23,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:23:22\n   |\n23 |     juntos(&Herrero, &Pintora);\n   |     ------           ^^^^^^^^ expected `&Herrero`, found `&Pintora`\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected reference `&Herrero`\n              found reference `&Pintora`\nnote: function defined here\n  --> src/main.rs:18:4\n   |\n18 | fn juntos<T: Cobrar>(uno: &T, otra: &T) {\n   |    ^^^^^^                     --------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&Herrero`, found `&Pintora`",
+              "linea": 23
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 23
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&Herrero`\n   found reference `&Pintora`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta huecos=<T, U: Cobrar>, otra=&U",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `monedas` found for reference `&T` in the current scope",
+          "linea": 19,
+          "columna": 32,
+          "texto": "error[E0599]: no method named `monedas` found for reference `&T` in the current scope\n  --> src/main.rs:19:32\n   |\n19 |     println!(\"{} monedas\", uno.monedas() + otra.monedas());\n   |                                ^^^^^^^ method not found in `&T`\n   |\n   = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `monedas`, perhaps you need to restrict type parameter `T` with it:\n   |\n18 | fn juntos<T: Cobrar, U: Cobrar>(uno: &T, otra: &U) {\n   |            ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&T`",
+              "linea": 19
+            },
+            {
+              "clase": "Ayuda",
+              "original": "items from traits can only be used if the type parameter is bounded by the trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following trait defines an item `monedas`, perhaps you need to restrict type parameter `T` with it:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta huecos=<T, Cobrar>, otra=&Cobrar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `monedas` found for reference `&T` in the current scope",
+          "linea": 19,
+          "columna": 32,
+          "texto": "error[E0599]: no method named `monedas` found for reference `&T` in the current scope\n  --> src/main.rs:19:32\n   |\n19 |     println!(\"{} monedas\", uno.monedas() + otra.monedas());\n   |                                ^^^^^^^ method not found in `&T`\n   |\n   = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `monedas`, perhaps you need to restrict type parameter `T` with it:\n   |\n18 | fn juntos<T: Cobrar, Cobrar>(uno: &T, otra: &Cobrar) {\n   |            ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&T`",
+              "linea": 19
+            },
+            {
+              "clase": "Ayuda",
+              "original": "items from traits can only be used if the type parameter is bounded by the trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following trait defines an item `monedas`, perhaps you need to restrict type parameter `T` with it:"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `monedas` found for reference `&Cobrar` in the current scope",
+          "linea": 19,
+          "columna": 49,
+          "texto": "error[E0599]: no method named `monedas` found for reference `&Cobrar` in the current scope\n  --> src/main.rs:19:49\n   |\n19 |     println!(\"{} monedas\", uno.monedas() + otra.monedas());\n   |                                                 ^^^^^^^ method not found in `&Cobrar`\n   |\n   = help: items from traits can only be used if the type parameter is bounded by the trait\nhelp: the following trait defines an item `monedas`, perhaps you need to restrict type parameter `Cobrar` with it:\n   |\n18 | fn juntos<T, Cobrar: Cobrar>(uno: &T, otra: &Cobrar) {\n   |                    ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&Cobrar`",
+              "linea": 19
+            },
+            {
+              "clase": "Ayuda",
+              "original": "items from traits can only be used if the type parameter is bounded by the trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following trait defines an item `monedas`, perhaps you need to restrict type parameter `Cobrar` with it:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta huecos=<T: Cobrar>, otra=&impl Cobrar",
+      "compila": true,
+      "salida": "27 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

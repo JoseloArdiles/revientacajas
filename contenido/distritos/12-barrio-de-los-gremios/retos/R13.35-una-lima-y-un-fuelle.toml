@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.35"
+tipo = "ordenar"
+titulo = "Una lima y un fuelle"
+nivel = "N3"
+conceptos = ["C13.8", "C13.5"]
+estado = "publicado"
+enunciado = "Un pedido lleva una lima y un fuelle. Ordena las líneas de `main` para que imprima `40 monedas` y, debajo, `15 monedas`. Sobra una:"
+enunciado_facil = "Un pedido lleva una lima y un fuelle. Ordena las líneas de `main`. Tiene que salir `40 monedas` y, debajo, `15 monedas`. Sobra una:"
+codigo = '''
+trait Venta {
+    fn precio(&self) -> u32 {
+        15
+    }
+}
+
+struct Lima;
+struct Fuelle(u32);
+
+impl Venta for Lima {}
+
+impl Venta for Fuelle {
+    fn precio(&self) -> u32 {
+        self.0 * 10
+    }
+}
+
+fn main() {
+    let mut pedido: Vec<Box<dyn Venta>> = Vec::new();
+    pedido.push(Box::new(Fuelle(4)));
+    pedido.push(Box::new(Lima));
+    for pieza in &pedido {
+        println!("{} monedas", pieza.precio());
+    }
+}
+'''
+libro = "18.2"
+explicacion = """
+`Lima` se queda con el precio que [[metodo-por-defecto|viene hecho]], 15, y `Fuelle` pone el suyo: 4 por 10. Por eso el fuelle va delante.
+El estante pide una insignia, [[dyn|`dyn Venta`]], y por eso caben los dos. Pero solo guarda llaves: cada pieza entra con su
+[[box|`Box::new`]].
+"""
+explicacion_facil = """
+`Lima` usa el precio que [[metodo-por-defecto|viene hecho]] en el trait: 15.
+`Fuelle` escribe el suyo: 4 por 10 son 40.
+El 40 sale primero. Por eso el fuelle va delante.
+
+El `Vec` acepta cualquier tipo que cumpla `Venta`. Es lo que dice [[dyn|`dyn Venta`]].
+Pero no guarda las piezas sueltas: cada una entra con su [[box|`Box::new`]].
+Por eso sobra la línea que no lo lleva.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién vale 40 monedas, y quién 15? Uno de los dos no ha escrito su precio." },
+    { herramienta = "rayos_x", texto = "Mira de dónde saca cada pieza su precio.", lineas = [3, 14] },
+    { herramienta = "chuleta", texto = "En un `Vec<Box<dyn Oficio>>` se guarda así: `gremio.push(Box::new(Sastre));`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40 monedas
+15 monedas
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 18, 22, 23, 24, 25]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "pedido.push(Fuelle(4));"
+sustituye = 20
+malentendido = "sin-box-tambien-cabe"
+feedback = "El fuelle lleva la insignia, pero suelto no entra. Aquí solo se guardan llaves, y las da `Box::new`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 20 }]

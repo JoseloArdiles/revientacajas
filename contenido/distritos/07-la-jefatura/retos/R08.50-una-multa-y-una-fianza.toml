@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.50"
+tipo = "compila"
+titulo = "Una multa y una fianza"
+nivel = "N2"
+conceptos = ["C08.4", "C02.2"]
+estado = "publicado"
+enunciado = "En el mostrador de la Jefatura se cobran una multa y una fianza. ¿Compila este programa?"
+codigo = '''
+struct Multa(u32);
+struct Fianza(u32);
+
+fn main() {
+    let multa = Multa(40);
+    let mut fianza = Fianza(100);
+    fianza.0 += multa.0;
+    println!("Fianza: {}", fianza.0);
+    fianza = multa;
+    println!("Fianza: {}", fianza.0);
+}
+'''
+libro = "5.1"
+explicacion = """
+Las dos fichas llevan dentro un `u32`, y por fuera son dos tipos distintos. En la línea 7 se piden los números, con `.0`, y dos números se
+suman sin problema. En la 9 va la ficha entera, y donde se espera una `Fianza` no cabe una `Multa`: artículo E0308. Para eso se hacen dos
+[[struct-de-tupla|estructuras de tupla]] en vez de dos `u32`: para que nadie cobre una cosa por otra.
+"""
+explicacion_facil = """
+Las 2 fichas llevan dentro un `u32`, pero son 2 tipos distintos.
+
+- La línea 7 pide los números, con `.0`. Los números se pueden sumar.
+- La línea 9 da la ficha entera. Donde va una `Fianza` no cabe una `Multa`. Es el artículo E0308.
+
+Para eso sirven las [[struct-de-tupla|estructuras de tupla]].
+Con 2 `u32` sueltos, alguien podría cobrar una cosa por otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos fichas que llevan dentro lo mismo, ¿son por eso del mismo tipo?" },
+    { herramienta = "rayos_x", texto = "En una de estas líneas pasa un número de una variable a otra. En la otra, ¿qué pasa?", lineas = [7, 9] },
+    { herramienta = "chuleta", texto = "Con `struct Litros(u32);` y `struct Metros(u32);`, `let suma = agua.0 + tela.0;` compila. `let agua: Litros = Metros(3);`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "En las líneas 1 y 2 falta el nombre de los campos"
+malentendido = "todo-campo-lleva-rotulo"
+feedback = "Con llaves haría falta. Con paréntesis, un campo va sin nombre y se pide por su posición: `multa.0`."
+
+[[compila.motivos]]
+texto = "Donde va una `Fianza` se pone una `Multa`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Una ficha no se puede dar a una variable que ya existe"
+malentendido = "una-ficha-no-cambia-de-variable"
+feedback = "Sí se puede: `fianza` lleva `mut`, y con otra `Fianza` compilaría. Lo que falla es el tipo de lo que se le da."
+
+[[compila.salidas]]
+salida = '''
+Fianza: 140
+Fianza: 40
+'''
+malentendido = "la-ficha-es-su-numero"
+feedback = "Con dos `u32` sueltos saldría eso. Pero una `Multa` no es su número, y tampoco es una `Fianza`, aunque dentro lleven lo mismo."
+
+[[compila.salidas]]
+salida = '''
+Fianza: 140
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Las primeras líneas están bien. Pero con una sola que no lo esté ya no hay programa, y no se imprime nada."

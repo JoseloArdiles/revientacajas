@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.11"
+tipo = "senalar"
+titulo = "El matasellos sin cartas"
+nivel = "N1"
+conceptos = ["C12.1"]
+estado = "publicado"
+enunciado = "A `sellar` nunca hay que llamarla sin cartas, y aquí alguien lo ha hecho. ¿Qué pasa con las otras llamadas?"
+enunciado_facil = "A `sellar` hay que llamarla siempre con cartas. Aquí, alguien la ha llamado con 0. ¿Qué pasa con las otras llamadas?"
+codigo = '''
+fn sellar(cartas: u32) {
+    if cartas == 0 {
+        panic!("Matasellos sin cartas");
+    }
+    println!("Selladas: {cartas}");
+}
+
+fn main() {
+    sellar(3);
+    sellar(0);
+    sellar(5);
+}
+'''
+libro = "9.1"
+explicacion = """
+La primera sella tres. La segunda se ejecuta, y dentro se encuentra con [[panic|`panic!`]]: el programa **entero** se para ahí, y a la tercera
+no se llega. Un `return` habría salido solo de `sellar`, y `main` habría seguido.
+"""
+explicacion_facil = """
+- La primera llamada sella 3.
+- La segunda se ejecuta, y dentro encuentra [[panic|`panic!`]]. El programa **entero** se para ahí.
+- A la tercera no se llega.
+
+Un `return` saldría solo de `sellar`, y `main` seguiría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando llega la inspectora, ¿quién sigue trabajando?" },
+    { herramienta = "rayos_x", texto = "Sigue las llamadas en orden. ¿Con cuál de ellas se entra en el `if`?", lineas = [9, 10, 11] },
+    { herramienta = "chuleta", texto = "`println!(\"uno\"); panic!(\"alto\"); println!(\"dos\");` imprime `uno`, y ahí se acaba." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Selladas: 3
+'''
+panico = { linea = 3, mensaje = "Matasellos sin cartas" }
+
+[senalar]
+pregunta = "Toca la llamada que no llega a ejecutarse."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "`panic!` para el programa entero, y no solo `sellar`", correcta = true },
+    { texto = "`panic!` sale de `sellar`, y `main` pasa a la línea siguiente", malentendido = "panic-es-un-return" },
+    { texto = "`panic!` escribe un aviso, y todo sigue como estaba", malentendido = "panic-es-otro-println" },
+]

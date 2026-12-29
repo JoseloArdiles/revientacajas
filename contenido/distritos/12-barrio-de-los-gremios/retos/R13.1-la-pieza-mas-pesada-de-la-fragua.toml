@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.1"
+tipo = "compila"
+titulo = "La pieza más pesada de la fragua"
+nivel = "N2"
+conceptos = ["C13.3", "C13.1"]
+estado = "publicado"
+enunciado = "En la fragua han pesado tres piezas y buscan la mayor. ¿Compila este programa?"
+enunciado_facil = "En la fragua hay 3 piezas. Buscan la que más pesa. ¿Compila este programa?"
+codigo = '''
+fn mayor<T>(lista: &[T]) -> &T {
+    let mut mayor = &lista[0];
+    for item in lista {
+        if item > mayor {
+            mayor = item;
+        }
+    }
+    mayor
+}
+
+fn main() {
+    println!("{}", mayor(&[3, 9, 4]));
+}
+'''
+guion = "G13-el-molde-que-no-sabe-comparar"
+libro = "10.2"
+explicacion = """
+El Escribano revisa el [[generico|molde]] **en general**, y no solo con los tipos de hoy. No todo se puede comparar: artículo E0369. Se
+arregla en la firma, con una oferta «solo con la insignia»: `fn mayor<T: PartialOrd>(lista: &[T]) -> &T`. Entonces vale igual para números y
+para letras: `mayor(&['g', 'a', 't', 'o'])` da la `t`.
+"""
+explicacion_facil = """
+La función es un [[generico|molde]]: vale para cualquier tipo `T`.
+Pero no todos los tipos se pueden comparar con `>`.
+El Escribano (el compilador) revisa el molde para cualquier tipo, no solo para los de hoy.
+Por eso sale el artículo E0369.
+
+Se arregla en la firma: `fn mayor<T: PartialOrd>(lista: &[T]) -> &T`.
+`PartialOrd` es la insignia de los tipos que se pueden comparar.
+Así vale para números y también para letras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Todos los tipos se pueden comparar con `>`? ¿Qué se sabe de `T`?" },
+    { herramienta = "rayos_x", texto = "Mira la firma y, después, lo que se hace dentro con las piezas.", lineas = [1, 4], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "`fn menor<T: PartialOrd>(a: T, b: T) -> T { if a < b { a } else { b } }` compila: `menor(7, 3)` da 3, y `menor('z', 'b')`, la `b`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A la firma le falta decir qué devuelve: `&T` no es un tipo"
+malentendido = "la-t-es-un-tipo-que-falta"
+feedback = "`<T>` presenta el hueco del molde, y `&T` es un pase a lo que se ponga en él. La firma está completa."
+
+[[compila.motivos]]
+texto = "No se sabe si dos valores de tipo `T` se pueden comparar"
+correcto = true
+
+[[compila.motivos]]
+texto = "`lista[0]` puede no existir, si la lista llega vacía"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "Has visto un riesgo de verdad. Pero eso sería un pánico al ejecutar: el Escribano no lo para."
+
+[[compila.salidas]]
+salida = '''
+9
+'''
+malentendido = "con-t-se-puede-todo"
+feedback = "Hoy llegan números, sí. Pero el molde se revisa para cualquier tipo, y hay muchos que no se pueden comparar."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "el-generico-decide-al-ejecutar"
+feedback = "Se mira antes, al compilar: si algo de dentro no vale para cualquier `T`, el programa ni arranca."

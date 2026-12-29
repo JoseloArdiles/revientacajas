@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.17"
+tipo = "completar_match"
+titulo = "Una lata de caramelos"
+nivel = "N1"
+conceptos = ["C09.2", "C09.4"]
+estado = "publicado"
+enunciado = "La tragaperras del vestíbulo no da dinero, sino latas de caramelos, y algunas salen vacías. ¿Qué se pone en el hueco para contar los que hay?"
+enunciado_facil = "La tragaperras del vestíbulo da latas de caramelos. Algunas salen vacías. ¿Qué pones en el hueco para contar los caramelos?"
+codigo = '''
+enum Lata {
+    Vacia,
+    Llena(u32),
+}
+
+fn contar(lata: Lata) -> u32 {
+    match lata {
+        Lata::Vacia => 0,
+        @@llena@@ => n,
+    }
+}
+
+fn main() {
+    println!("{}", contar(Lata::Llena(6)));
+    println!("{}", contar(Lata::Vacia));
+}
+'''
+libro = "6.2"
+explicacion = """
+En la lista, `Llena(u32)` dice **qué cabe** en el compartimento: un número. En la rampa, el [[patron|patrón]] `Llena(n)` le pone
+**nombre** a lo que venga dentro, y ese nombre se usa detrás de `=>`. Esta vez, `n` es 6. `Vacia` no tiene compartimento, y por eso va a
+secas.
+"""
+explicacion_facil = """
+En la lista, `Llena(u32)` dice **qué cabe** dentro: un número.
+En el brazo, el [[patron|patrón]] `Llena(n)` le pone **nombre** a ese número.
+Detrás de `=>` usas ese nombre. En la primera llamada, `n` es 6.
+
+`Vacia` no lleva datos. Por eso va a secas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El número está dentro del compartimento. ¿Qué hay que hacer en la boca de la rampa para poder usarlo después?" },
+    { herramienta = "rayos_x", texto = "Esta rampa entrega `n`, y nadie ha creado esa variable en otro sitio. ¿De dónde tiene que salir?", lineas = [3, 9] },
+    { herramienta = "chuleta", texto = "Con `enum Tren { Parado, Vagones(u32) }`, la rampa `Tren::Vagones(v) => v` entrega cuántos vagones lleva." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+6
+0
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Lata::Llena", "Lata::Llena(n)", "Lata::Llena(u32)"]
+brazos = [{ id = "llena", aceptadas = ["Lata::Llena(n)"] }]
+
+[[completar_match.fichas]]
+texto = "Lata::Llena"
+malentendido = "el-compartimento-se-abre-solo"
+feedback = "La posición es esa, pero falta el compartimento. Hay que ponerle nombre a lo que lleva dentro: si no, ¿qué es `n`?"
+
+[[completar_match.fichas]]
+texto = "Lata::Llena(u32)"
+malentendido = "el-formulario-lleva-los-valores"
+feedback = "Así se escribe en la lista, para decir qué cabe. En la rampa ya ha llegado el dato, y lo que toca es ponerle nombre."

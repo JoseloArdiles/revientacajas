@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `huecos` ([Option<&str>; 3]) guarda [Some("ganzúa"), None, Some("linterna")] en la bandeja.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+── Paso 3 · línea 3
+   Línea 3: Vuelta 1 del bucle. Se abre un bloque dentro de la bandeja. `hueco` (Option<&str>) guarda Some("ganzúa") en la bandeja.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a11 (línea 3)
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
+── Paso 4 · línea 4
+   Línea 4: `if let` mira `hueco` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a11 (línea 3)
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
+── Paso 5 · línea 5
+   Línea 5: `Some("ganzúa")` encaja en `Some(nombre)`. Sale `nombre = "ganzúa"`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a11 (línea 3)
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
+── Paso 6 · línea 3
+   Línea 3: Se cierra el bloque. Vuelta 2 del bucle. Se abre un bloque dentro de la bandeja. `hueco` (Option<&str>) guarda None en la bandeja. `if let` mira `hueco` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a18 (línea 3)
+     c19 hueco: Option<&str>, vivo, None
+── Paso 7 · línea 7
+   Línea 7: `None` no encaja en `Some(nombre)`: va al `else`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a18 (línea 3)
+     c19 hueco: Option<&str>, vivo, None
+── Paso 8 · línea 3
+   Línea 3: Se cierra el bloque. Vuelta 3 del bucle. Se abre un bloque dentro de la bandeja. `hueco` (Option<&str>) guarda Some("linterna") en la bandeja. `if let` mira `hueco` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a21 (línea 3)
+     c23 hueco: Option<&str>, vivo, Some("linterna")
+── Paso 9 · línea 5
+   Línea 5: `Some("linterna")` encaja en `Some(nombre)`. Sale `nombre = "linterna"`.
+   bandeja b1 de main
+     c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
+     bloque a21 (línea 3)
+     c23 hueco: Option<&str>, vivo, Some("linterna")

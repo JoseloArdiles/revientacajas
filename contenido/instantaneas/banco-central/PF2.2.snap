@@ -1,0 +1,219 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF2.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF2.2-la-cinta-de-las-pistas.toml
+---
+{
+  "reto": "PF2.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~.\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa .enumerate()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:25\n   |\n10 |             if cifra == buena {\n   |                -----    ^^^^^ expected `usize`, found `&u8`\n   |                |\n   |                expected because this is `usize`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `usize`, found `&u8`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because this is `usize`",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 40,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:40\n   |\n12 |             } else if secreto.contains(cifra) {\n   |                               -------- ^^^^^ expected `&u8`, found `usize`\n   |                               |\n   |                               arguments to this method are incorrect\n   |\nnote: method defined here\n  --> <biblioteca estándar de Rust>/core/src/slice/mod.rs:2602:11",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&u8`, found `usize`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa .count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:6:5\n   |\n 5 |   pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {\n   |                                                     ---------- expected `Vec<Pista>` because of return type\n 6 | /     intento\n 7 | |         .iter()\n 8 | |         .zip(secreto)\n 9 | |         .map(|(cifra, buena)| {\n...  |\n17 | |         })\n18 | |         .count()\n   | |________________^ expected `Vec<Pista>`, found `usize`\n   |\n   = note: expected struct `Vec<Pista>`\n                found type `usize`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<Pista>`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Vec<Pista>` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<Pista>`\n     found type `usize`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `zip` found for reference `&[u8]` in the current scope",
+          "linea": 7,
+          "columna": 10,
+          "texto": "error[E0599]: no method named `zip` found for reference `&[u8]` in the current scope\n --> src/main.rs:7:10\n  |\n6 |     intento\n7 |         .zip(secreto)\n  |          ^^^ `&[u8]` is not an iterator\n  |\nhelp: call `.into_iter()` first\n  |\n7 |         .into_iter().zip(secreto)\n  |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`&[u8]` is not an iterator",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "call `.into_iter()` first"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←9,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:9:9\n  |\n9 |         .zip(secreto)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 15,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:15\n  |\n8 |         .map(|(cifra, buena)| {\n  |               ^^^^^^^^^^^^^^\n  |               |\n  |               expected `u8`, found `(_, _)`\n  |               expected due to this\n  |\n  = note: expected type `u8`\n            found tuple `(_, _)`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u8`, found `(_, _)`",
+              "linea": 8
+            },
+            {
+              "clase": "Principal",
+              "original": "expected due to this",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u8`\n  found tuple `(_, _)`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←18,18←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `)`",
+          "linea": 17,
+          "columna": 10,
+          "texto": "error: unexpected closing delimiter: `)`\n  --> src/main.rs:17:10\n   |\n 5 | pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {\n   |                                                              - this delimiter might not be properly closed...\n...\n17 |         })\n   |         -^ unexpected closing delimiter\n   |         |\n   |         ...as it matches this but it has different indentation",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 17
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

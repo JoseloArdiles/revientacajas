@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF3: su `src/entrada.rs`, con un `main` que lee cuatro textos. La función es la de J12; lo nuevo es el `Display` de los motivos.
+id = "PF3m"
+tipo = "montaje"
+titulo = "La entrada"
+nivel = "J"
+conceptos = ["C12.8", "C12.6", "C13.7"]
+estado = "publicado"
+enunciado = "Quien prueba una combinación teclea lo que quiere. La tercera pieza la lee, y dice qué falla si no vale. Escribe una frase, monta la lectura, di qué contesta a cuatro textos y arregla la copia del Palanca:"
+libro = "9.2"
+explicacion = """
+Es el interrogatorio de Correos, con algo más: los motivos ya saben contarse solos, con su `Display`. Así `main` no pregunta cuál ha sido: escribe `ERROR` y detrás el motivo, sea el que
+sea. Si mañana hay un motivo nuevo, se añade aquí, y a nadie más le importa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puede estar mal en lo que se teclea? ¿Y quién tiene que contarlo?" },
+    { herramienta = "rayos_x", texto = "La función devuelve motivos; el `Display` los convierte en frases; y `main` las enseña.", lineas = [12, 31, 48] },
+    { herramienta = "chuleta", texto = "Con un `Display` en `Fallo`, `println!(\"{fallo}\")` escribe su frase, y `println!(\"{fallo:?}\")`, el nombre de la variante." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+ERROR sobra 'a'
+ERROR se repite 4
+ERROR son 3 y hay 2
+'''
+
+[montaje]
+de = "PF3"
+programa = '''
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+impl fmt::Display for ErrorCombinacion {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::Longitud { esperada, recibida } => {
+                write!(f, "son {esperada} y hay {recibida}")
+            }
+            Self::NoEsDigito(c) => write!(f, "sobra '{c}'"),
+            Self::Repetido(d) => write!(f, "se repite {d}"),
+        }
+    }
+}
+
+pub fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+pasos = ["PF3.1", "PF3.2", "PF3.3", "PF3.4"]
+invitacion = "Cambia la frase de `Longitud` para que diga si faltan cifras o si sobran. En la versión de escritorio escribes la pieza entera, y las frases son las tuyas."

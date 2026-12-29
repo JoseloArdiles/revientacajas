@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.25"
+tipo = "ordenar"
+titulo = "Dos manos para una lista"
+nivel = "N3"
+conceptos = ["C06.4", "C06.3"]
+estado = "publicado"
+enunciado = "Reme y el Jefe apuntan cosas en la misma lista. Ordena las líneas para que imprima `Reme deja: mapa, lupa` y, debajo, `Al final: mapa, lupa, lacre`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut lista = String::from("mapa");
+    let reme = &mut lista;
+    reme.push_str(", lupa");
+    println!("Reme deja: {reme}");
+    let jefe = &mut lista;
+    jefe.push_str(", lacre");
+    println!("Al final: {lista}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Aquí hay dos pases de obra de la misma lista, y caben porque uno acaba antes de pedir el otro. El de `reme` dura hasta su último
+uso, el `println!` de `Reme deja`. Con `let jefe` una línea más arriba, coincidirían: artículo E0499. Y como cada uno añade al
+final, primero tiene que apuntar `reme` y después, `jefe`.
+"""
+explicacion_facil = """
+Aquí hay 2 pases de obra, `&mut`, de la misma lista.
+Caben, porque el primero acaba antes de pedir el segundo.
+El de `reme` dura hasta su último uso: el `println!` que dice `Reme deja`.
+
+Con `let jefe` antes de ese `println!`, los 2 pases coincidirían.
+Sería el artículo E0499.
+
+Cada uno añade su texto al final.
+Por eso primero escribe `reme` y después, `jefe`.
+"""
+guion = "G06-dos-manos-para-una-lista"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos obras en la misma lista. ¿Qué tiene que haber pasado con la primera cuando se pide la segunda?" },
+    { herramienta = "rayos_x", texto = "Al ordenar, mira las cintas del margen: cada una va desde que se pide el pase hasta la última línea que lo usa." },
+    { herramienta = "chuleta", texto = "Tras `let a = &mut n;` y `*a += 1;`, si `a` ya no se usa más, se puede escribir `let b = &mut n;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme deja: mapa, lupa
+Al final: mapa, lupa, lacre
+'''
+
+[ordenar]
+fijas = [1, 2, 8, 9]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let jefe = &lista;"
+sustituye = 6
+malentendido = "con-visita-se-escribe"
+feedback = "Ya no hay dos obras, así que parece más seguro. Pero con un pase de visita el Jefe solo mira, y tiene que apuntar algo."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 7 }]

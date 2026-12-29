@@ -1,0 +1,89 @@
+# Guion G12-el-telegrama: un `Result` se lee con `match` (C12.2). Compila.
+id = "G12-el-telegrama"
+titulo = "Un telegrama trae un valor o un motivo"
+escena = "rampas"
+codigo = '''
+fn main() {
+    for texto in ["250", "mucho"] {
+        let peso = texto.parse::<u32>();
+        match peso {
+            Ok(gramos) => println!("Pesa {gramos}"),
+            Err(motivo) => println!("No: {motivo}"),
+        }
+    }
+    println!("Cierra la ventanilla");
+}
+'''
+resultado = { tipo = "compila", salida = "Pesa 250\nNo: invalid digit found in string\nCierra la ventanilla\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "vuelta", numero = 1 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "texto", tipo = "&str", valor = { literal = "250" } },
+]
+narracion = "Primera vuelta: en el impreso pone «250». Son letras, no un número."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "declarar", variable = "peso", valor = { variante = { tipo = "Result<u32, ParseIntError>", nombre = "Ok", datos = [{ entero = 250 }] } } },
+]
+narracion = "`parse` intenta sacar un número y contesta con un telegrama. Ha podido: es un `Ok`, con el 250 dentro."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "rampas", sobre = "peso", selector = "Result<u32, ParseIntError>", puertas = ["Ok(gramos)", "Err(motivo)"] },
+]
+narracion = "Para saber qué trae hay que leerlo. Dos telegramas posibles, dos rampas."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "soltar_ficha", valor = "Ok(250)" },
+    { op = "imprimir", texto = "Pesa 250" },
+]
+narracion = "Ha salido bien: el número se saca y se llama `gramos`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "vuelta", numero = 2 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "texto", tipo = "&str", valor = { literal = "mucho" } },
+]
+narracion = "Segunda vuelta: en el siguiente impreso pone «mucho»."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "declarar", variable = "peso", valor = { variante = { tipo = "Result<u32, ParseIntError>", nombre = "Err", datos = [{ formulario = { tipo = "ParseIntError", campos = [["kind", { variante = { tipo = "IntErrorKind", nombre = "InvalidDigit" } }]] } }] } } },
+    { op = "rampas", sobre = "peso", selector = "Result<u32, ParseIntError>", puertas = ["Ok(gramos)", "Err(motivo)"] },
+]
+narracion = "De ahí no sale ningún número. El telegrama es un `Err` y dentro trae el motivo."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "soltar_ficha", valor = "Err(ParseIntError { kind: InvalidDigit })" },
+    { op = "imprimir", texto = "No: invalid digit found in string" },
+]
+narracion = "Baja por la otra rampa. El motivo lo escribió la biblioteca de Rust, y escribe en inglés."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "imprimir", texto = "Cierra la ventanilla" },
+]
+narracion = "El programa ha seguido hasta el final: un `Err` no detiene nada. Es una respuesta más."

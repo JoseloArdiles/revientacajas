@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.27"
+tipo = "ordenar"
+titulo = "El sombrero del pianista"
+nivel = "N3"
+conceptos = ["C11.4", "C11.3"]
+estado = "publicado"
+enunciado = "El pianista pasa el sombrero. Por cada billete de 10 o más, el hotel pone una moneda, y las echa todas juntas al final. Ordena las líneas para que imprima `[5, 20, 3, 15, 2]`. Sobra una:"
+enunciado_facil = "El pianista pasa el sombrero. El hotel pone 1 moneda por cada billete de 10 o más. Las echa todas juntas al final. Ordena las líneas para que imprima `[5, 20, 3, 15, 2]`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut sombrero = vec![5, 20, 3, 15];
+    let mut extra = 0;
+    for dinero in &sombrero {
+        if *dinero >= 10 {
+            extra += 1;
+        }
+    }
+    sombrero.push(extra);
+    println!("{sombrero:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+El `for` tiene un pase de visita para `sombrero` hasta la última vuelta, y `push` pide uno de obra: dentro del bucle, es el artículo E0502.
+Por eso se cuenta en `extra`, que es otra variable, y se guarda al salir, cuando ya no mira nadie.
+"""
+explicacion_facil = """
+El `for` tiene un pase de visita, el permiso para mirar `sombrero`. Dura hasta la última vuelta.
+`push` pide un pase de obra, el permiso para cambiarlo.
+Dentro del bucle, los 2 pases coinciden. Es el artículo E0502.
+
+Por eso el programa cuenta en otra variable, `extra`.
+Al salir del bucle ya no mira nadie. Entonces, `push` guarda `extra` en la lista.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Este `for` va mirando el sombrero. ¿En qué línea deja de mirarlo?" },
+    { herramienta = "rayos_x", texto = "Aquí dentro alguien está mirando. ¿Qué se puede cambiar sin tocar lo que mira?", lineas = [4, 5, 7, 8] },
+    { herramienta = "chuleta", texto = "Para guardar cuántas camas hay detrás de las camas: primero se recorren y se suman, y después del bucle, `camas.push(total);`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[5, 20, 3, 15, 2]
+'''
+
+[ordenar]
+fijas = [1, 2, 4, 5, 7, 8, 10, 11]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "sombrero.push(1);"
+sustituye = 6
+malentendido = "visita-y-obra-conviven"
+feedback = "Dentro del bucle, el `for` sigue mirando `sombrero`, y el `push` podría mudarlo a media cuenta. Aunque sobraran huecos, el Escribano diría que no."
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 6 }]

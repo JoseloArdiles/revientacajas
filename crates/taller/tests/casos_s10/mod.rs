@@ -161,29 +161,6 @@ fn main() {
 }
 "#;
 
-/// La cerradura del Jefe (la de referencia): `#` en su sitio, `~` en otro sitio, `.` no está.
-pub fn cerradura_del_jefe(secreto: &str, intento: &str) -> String {
-    if intento.chars().count() != secreto.chars().count() {
-        return "ERROR longitud".into();
-    }
-    if !intento.chars().all(|c| c.is_ascii_digit()) {
-        return "ERROR digito".into();
-    }
-    secreto
-        .chars()
-        .zip(intento.chars())
-        .map(|(s, i)| {
-            if s == i {
-                '#'
-            } else if secreto.contains(i) {
-                '~'
-            } else {
-                '.'
-            }
-        })
-        .collect()
-}
-
 /// La cerradura del jugador. `CONTAINS` cambia en el impostor.
 pub const CERRADURA: &str = r#"use std::io::BufRead;
 

@@ -3,7 +3,8 @@
 
 use std::path::{Path, PathBuf};
 
-use xtask::tokens::{self, Rgb, contraste};
+use xtask::tokens::vision::{Lab, ciede2000, distancia};
+use xtask::tokens::{self, Modo, Rgb, Vision, contraste};
 
 fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -69,6 +70,14 @@ fn los_tokens_del_repositorio_cumplen_y_el_css_esta_al_dia() {
     );
     let errores = tokens::errores(&medidas);
     assert!(errores.is_empty(), "{errores:#?}");
+    let distancias = tokens::medir_distancias(&leidos).unwrap();
+    assert!(
+        distancias.len() >= 180,
+        "se miden pocas: {}",
+        distancias.len()
+    );
+    let errores = tokens::errores_de_distancia(&distancias);
+    assert!(errores.is_empty(), "{errores:#?}");
 
     let css = tokens::generar_css(&leidos, &medidas);
     let en_disco = std::fs::read_to_string(repo.join("app/src/lib/tema/tokens.css")).unwrap();
@@ -76,6 +85,146 @@ fn los_tokens_del_repositorio_cumplen_y_el_css_esta_al_dia() {
         tokens::mismo_texto(&css, &en_disco),
         "tokens.css no está al día: ejecuta `cargo xtask tokens`"
     );
+}
+
+#[test]
+fn cada_ajuste_de_daltonismo_separa_lo_que_ese_daltonismo_junta() {
+    let repo = repo();
+    let texto = std::fs::read_to_string(repo.join("app/src/lib/tema/tokens.toml")).unwrap();
+    let mut leidos = tokens::leer(&texto).unwrap();
+    // Los colores de serie, medidos como los de las dos variantes, no pasan: por eso hacen falta.
+    for medida in &mut leidos.distancia {
+        medida.variante = None;
+    }
+    let medidas = tokens::medir_distancias(&leidos).unwrap();
+    let se_juntan = |uno: &str, otro: &str, vision: Vision| {
+        let suya = medidas.iter().find(|m| {
+            let nombres = (m.uno.as_str(), m.otro.as_str());
+            nombres == (uno, otro) && m.vision == vision && m.modo == Modo::Noche
+        });
+        !suya.expect("esa pareja se mide").cumple()
+    };
+    assert!(se_juntan("exito", "error", Vision::Deuteranopia));
+    assert!(se_juntan("exito", "info", Vision::Tritanopia));
+    assert!(se_juntan("error", "aviso", Vision::Tritanopia));
+}
+
+// ---- Lo que se parecen dos colores -----------------------------------------------------------------
+
+#[test]
+fn ciede2000_da_lo_que_dice_su_articulo() {
+    // Parejas de la tabla de comprobación de Sharma, Wu y Dalal (2005), con sus cuatro decimales. Están las que
+    // fallan si se media mal un tono a los dos lados del 0, si se olvida la corrección del azul o con los grises.
+    for (uno, otro, esperada) in [
+        ([50.0, 2.6772, -79.7751], [50.0, 0.0, -82.7485], 2.0425),
+        ([50.0, -1.3802, -84.2814], [50.0, 0.0, -82.7485], 1.0000),
+        ([50.0, 0.0, 0.0], [50.0, -1.0, 2.0], 2.3669),
+        ([50.0, 2.49, -0.001], [50.0, -2.49, 0.0009], 7.1792),
+        ([50.0, 2.49, -0.001], [50.0, -2.49, 0.0011], 7.2195),
+        ([50.0, 2.5, 0.0], [73.0, 25.0, -18.0], 27.1492),
+        (
+            [60.2574, -34.0099, 36.2677],
+            [60.4626, -34.1751, 39.4387],
+            1.2644,
+        ),
+        ([2.0776, 0.0795, -1.135], [0.9033, -0.0636, -0.5514], 0.9082),
+    ] {
+        let lab = |[l, a, b]: [f64; 3]| Lab { l, a, b };
+        for (x, y) in [(uno, otro), (otro, uno)] {
+            let sale = ciede2000(lab(x), lab(y));
+            assert!((sale - esperada).abs() < 0.0001, "{x:?} y {y:?}: {sale}");
+        }
+    }
+}
+
+#[test]
+fn cada_daltonismo_junta_los_colores_que_confunde() {
+    let (rojo, verde) = (hex("#FF9A8F"), hex("#86E0A8"));
+    assert!(distancia(rojo, verde, Vision::Normal) > 50.0);
+    assert!(distancia(rojo, verde, Vision::Deuteranopia) < 10.0);
+    assert!(distancia(rojo, verde, Vision::Protanopia) < 15.0);
+    assert!(distancia(rojo, verde, Vision::Tritanopia) > 50.0);
+    let azul = hex("#8CC8FF");
+    assert!(distancia(verde, azul, Vision::Deuteranopia) > 30.0);
+    assert!(distancia(verde, azul, Vision::Tritanopia) < 10.0);
+    // Un gris es gris para todo el mundo.
+    for vision in [Vision::Protanopia, Vision::Deuteranopia, Vision::Tritanopia] {
+        assert!(distancia(hex("#808080"), hex("#808080"), vision) < 0.01);
+        assert!(distancia(hex("#000000"), hex("#FFFFFF"), vision) > 99.0);
+    }
+}
+
+#[test]
+fn dos_colores_que_se_confunden_fallan_y_se_dice_con_que_ojos() {
+    let toml = r##"
+[[grupo]]
+titulo = "Prueba"
+tokens = [
+  { nombre = "bien", dia = "#1B6E41", noche = "#86E0A8" },
+  { nombre = "mal", dia = "#A8231B", noche = "#FF9A8F" },
+  { nombre = "dato", valor = "#8CC8FF" },
+]
+
+[[distancia]]
+de = ["bien"]
+a = ["mal"]
+vision = ["normal", "deuteranopia"]
+minimo = 18.0
+
+[[distancia]]
+entre = ["bien", "mal", "dato"]
+vision = ["normal"]
+minimo = 18.0
+"##;
+    let leidos = tokens::leer(toml).unwrap();
+    let medidas = tokens::medir_distancias(&leidos).unwrap();
+    // Una pareja con dos visiones y tres parejas con una, de noche y de día.
+    assert_eq!(medidas.len(), 10);
+    let errores = tokens::errores_de_distancia(&medidas);
+    assert_eq!(errores.len(), 2, "{errores:#?}");
+    assert!(
+        errores[0].starts_with(
+            "bien y mal (noche, deuteranopia): #86E0A8 y #FF9A8F se parecen demasiado"
+        ),
+        "{}",
+        errores[0]
+    );
+}
+
+#[test]
+fn una_distancia_mal_escrita_se_detecta_antes_de_medir() {
+    let toml = r##"
+[[grupo]]
+titulo = "Prueba"
+tokens = [
+  { nombre = "uno", valor = "#FFFFFF" },
+  { nombre = "codigo-comentario", valor = "#444444" },
+  { nombre = "codigo-tipo", valor = "#8CC8FF" },
+]
+
+[[distancia]]
+entre = ["uno"]
+vision = ["normal"]
+minimo = 10.0
+
+[[distancia]]
+entre = ["uno", "dos"]
+de = ["uno"]
+vision = ["normal"]
+minimo = 10.0
+variante = "ninguna"
+"##;
+    let error = tokens::leer(toml).unwrap_err();
+    for esperado in [
+        "la distancia 1 no mide nada",
+        "la distancia 2 usa «dos», que no existe",
+        "la distancia 2 cita la variante «ninguna»",
+        "la distancia 2 necesita `de` y `a`, los dos",
+        "«codigo-tipo» da color al código",
+    ] {
+        assert!(error.contains(esperado), "falta «{esperado}» en:\n{error}");
+    }
+    assert!(!error.contains("codigo-comentario"), "{error}");
 }
 
 // ---- El CSS generado ---------------------------------------------------------------------------

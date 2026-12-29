@@ -1,126 +1,225 @@
 // Pruebas de humo de la app de escritorio real (spike S9): las tres del plan (arranca, carga una
-// partida y compila «hola» en el taller) y las de los enlaces externos (6.10.3).
+// partida y compila «hola» en el taller), lo que se guarda en el disco y las de los enlaces externos
+// (6.10.3).
 //
 // Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
 
-import { execFileSync } from 'node:child_process';
-import type { Page, Route } from '@playwright/test';
-import { expect, invocar, ORIGEN, test } from './app.ts';
+import { readFileSync } from 'node:fs';
+import type { Page } from '@playwright/test';
+import { initSync, Motor, type Accion } from '../../src/lib/nucleo/generado/nucleo.js';
+import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
+import type { Borrada, EnLista } from '../../src/lib/partidas/almacen.ts';
+import { expect, invocar, ORIGEN, pedir, powershell, test } from './app.ts';
 
 const LIBRO = 'https://book.rustlang-es.org/';
 
-/** El título del reto de la portada: si se ve, el núcleo está cargado y ha pintado un reto. */
-const tituloDelReto = (pagina: Page) => pagina.getByRole('heading', { level: 2 });
+/** El botón de la portada sin partidas. Sale sin esperar al núcleo. */
+const empezar = (pagina: Page) => pagina.getByRole('link', { name: 'Empezar el golpe' });
 
-test('arranca: la ventana carga, el núcleo está listo y se ve el primer reto', async ({ app }) => {
+/** Espera a la marca que pone la portada cuando el núcleo está listo. */
+const nucleoListo = (pagina: Page) =>
+	expect.poll(() => pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
+
+test('arranca: la ventana carga, el núcleo está listo y se puede empezar', async ({ app }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toHaveText('Dos pases de obra sobre el mismo plano', {
-		timeout: 30_000
-	});
-	// La portada sabe que está en el escritorio (`__TAURI_INTERNALS__`) y muestra el núcleo.
-	await expect(pagina.locator('header .placa')).toContainText(/núcleo \d+\.\d+\.\d+ · escritorio/);
-	// La marca que pone la portada cuando el núcleo está listo...
-	expect(await pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
-	// ... y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
+	await nucleoListo(pagina);
+	// Y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
 	await expect.poll(app.salida).toMatch(/nucleo_listo: núcleo .* a los \d+ ms/);
 	console.log(app.salida().match(/nucleo_listo: .*/)?.[0]);
 });
 
-test('carga una partida: el estado inicial, responde un reto y pasa a la rueda siguiente', async ({
-	app
-}) => {
-	// Todavía no hay guardado (llega con `guardar_partida` y `cargar_partida`, 6.10.3): la
-	// partida que se carga es la inicial del núcleo.
-	const { pagina } = app;
-	await expect(pagina.getByText(/Rueda 1 de 2 · alineadas: 0/)).toBeVisible({ timeout: 30_000 });
+test('empieza una partida, y al volver a abrir la app se puede seguir', async ({ app }) => {
+	await empezar(app.pagina).click({ timeout: 30_000 });
+	await app.pagina.getByLabel('¿Cómo te llaman').fill('Reme');
+	await app.pagina.getByRole('button', { name: 'Subir al tren' }).click();
+	// Lo que haya después depende de si el prólogo va en esta versión: con el contenido publicado, la escena.
+	await expect(app.pagina).toHaveURL(/\/distrito\/0/);
+	const alias = async () =>
+		(await pedir<EnLista[]>(app.pagina, 'lista_de_partidas')).map((p) => p.resumen?.perfil.alias);
+	await expect.poll(alias).toEqual(['Reme']);
 
-	await pagina.getByRole('radio', { name: 'No compila' }).check();
-	await pagina.getByRole('button', { name: 'Probar combinación' }).click();
-	const veredicto = pagina.getByRole('status');
-	await expect(veredicto).toContainText('¡Clac! Rueda alineada');
-	await expect(veredicto).toContainText('E0499');
-
-	await pagina.getByRole('button', { name: 'Siguiente rueda' }).click();
-	await expect(pagina.getByText(/Rueda 2 de 2 · alineadas: 1/)).toBeVisible();
-	await expect(tituloDelReto(pagina)).toHaveText('Muchos pases de visita a la vez');
+	await app.reabrir();
+	await expect(app.pagina.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible({
+		timeout: 30_000
+	});
+	// El taller solo se ofrece aquí: la portada sabe que está en el escritorio (`__TAURI_INTERNALS__`).
+	await expect(app.pagina.getByRole('link', { name: 'Taller' })).toBeVisible();
 });
 
 test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }) => {
 	const { pagina } = app;
-	await pagina.getByRole('link', { name: 'Ir al taller' }).click();
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
+	await pagina.evaluate(() => location.assign('/taller'));
 	await expect(pagina.getByRole('heading', { name: 'El taller' })).toBeVisible();
 	// La ruta cambia dentro de la app (SvelteKit), sin salir del origen.
 	expect(new URL(pagina.url()).origin).toBe(ORIGEN);
 
 	// El taller encuentra rustc 1.100.0 con wasm32-wasip1 (`estado_taller`).
-	const codigo = pagina.getByLabel('Tu código');
+	const codigo = pagina.getByRole('textbox', { name: 'Tu código' });
 	await expect(codigo).toBeVisible({ timeout: 30_000 });
-	await codigo.fill('fn saludo(nombre: &str) -> String {\n    format!("¡Hola, {nombre}!")\n}\n');
-	await pagina.getByRole('button', { name: 'Compilar y probar' }).click();
+	await codigo.fill('fn main() {\n    let quien = "Reme";\n    println!("¡Hola, {quien}!");\n}\n');
+	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
 
-	// rustc compila a wasm32-wasip1 y wasmtime ejecuta cada prueba: las dos en verde.
-	const informe = pagina.getByRole('status');
-	await expect(informe.getByRole('listitem')).toHaveText(
-		['✓ Saluda a Reme: Pasa', '✓ Saluda al Tuerto: Pasa'],
-		{ timeout: 60_000 }
-	);
-	await expect(informe).toContainText(/Compilado en \d+ ms/);
+	// rustc compila a wasm32-wasip1 y wasmtime lo ejecuta: sale lo que escribe el programa.
+	await expect(pagina.getByText('Tu programa terminó sin errores.')).toBeVisible({ timeout: 60_000 });
+	await expect(pagina.getByText('¡Hola, Reme!', { exact: true })).toBeVisible();
+
+	// Y si no compila, lo cuenta el Escribano, con el mensaje de rustc.
+	await codigo.fill('fn main() {\n    let monedas: u32 = "tres";\n}\n');
+	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
+	await expect(pagina.getByText('Tu programa no compila: 1 error.')).toBeVisible({ timeout: 60_000 });
+	await expect(pagina.getByText('Artículo E0308', { exact: true })).toBeVisible();
 });
 
-/** Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta. */
-async function interceptarOpener(pagina: Page): Promise<string[]> {
-	const pedidas: string[] = [];
-	// La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`.
-	await pagina.route(
-		(url) => url.hostname === 'ipc.localhost' && decodeURIComponent(url.pathname) === '/plugin:opener|open_url',
-		async (ruta: Route) => {
-			pedidas.push((ruta.request().postDataJSON() as { url: string }).url);
-			await ruta.fulfill({
-				status: 200,
-				contentType: 'application/json',
-				headers: {
-					'Tauri-Response': 'ok',
-					// Es otra «web» (ipc.localhost): sin esto la página no ve la cabecera.
-					'Access-Control-Allow-Origin': '*',
-					'Access-Control-Expose-Headers': 'Tauri-Response'
-				},
-				body: 'null'
-			});
-		}
-	);
-	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la intercepción no
-	// funcionara, esta llamada llegaría al backend, que la rechaza (no está en la capacidad), y
-	// la prueba pararía aquí sin abrir ningún navegador.
-	expect(await invocar(pagina, 'plugin:opener|open_url', { url: 'https://example.com/sonda' })).toBe(
-		'bien'
-	);
-	expect(pedidas).toEqual(['https://example.com/sonda']);
-	pedidas.length = 0;
-	return pedidas;
+test('una caja escrita entera pasa sus pruebas, y con la plantilla no', async ({ app }) => {
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
+	type Reto = { archivos: { ruta: string; codigo: string }[]; ocultas: number };
+	type Informe = {
+		superado: boolean;
+		solucion: { ruta: string; codigo: string }[];
+		pruebas: { resultado: { tipo: string } }[];
+	};
+	const { archivos, ocultas } = await pedir<Reto>(app.pagina, 'reto_del_taller', { reto: 'J03' });
+	expect(ocultas).toBeGreaterThan(0);
+	// El canal por el que cuenta cómo va: aquí no lo escucha nadie.
+	const avance = '__CHANNEL__:1';
+	const probar = (archivos: Reto['archivos']) =>
+		pedir<Informe>(app.pagina, 'probar_reto', { reto: 'J03', archivos, avance });
+	const sinHacer = await probar(archivos);
+	expect(sinHacer).toMatchObject({ superado: false, solucion: [] });
+
+	const codigo = [
+		'fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n    botin / ladrones\n}\n',
+		'fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n    botin % ladrones\n}\n',
+		'fn bonus(intentos: u32) -> u32 {\n    intentos * 10\n}\n'
+	].join('\n');
+	const hecho = await probar([{ ruta: archivos[0]!.ruta, codigo }]);
+	expect(hecho.superado).toBe(true);
+	expect(hecho.solucion[0]?.codigo).not.toBe(archivos[0]!.codigo);
+	expect(hecho.pruebas.length).toBeGreaterThan(ocultas);
+});
+
+test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede borrar y recuperar', async ({
+	app
+}) => {
+	// Se juega aquí, con el mismo núcleo que lleva la app, y con un índice que solo tiene la taquilla: así no
+	// depende de qué distritos estén publicados.
+	const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta.url);
+	initSync({ module: readFileSync(wasm) });
+	const caja = '00-estacion-del-norte/taquilla';
+	const indice = JSON.stringify({
+		version: 1,
+		distritos: [
+			{ id: '00-estacion-del-norte', parada: 0, nombre: 'Estación del Norte', publicado: true }
+		],
+		cajas: [{ id: caja, parada: 0, nombre: 'La taquilla de la estación', clase: 'Taquilla' }]
+	});
+	const motor = new Motor(indice, undefined, 7n);
+	const { id } = motor;
+	// Hoy, que es el día que apunta la portada en cuanto la abre.
+	const ahora = minutosAhora();
+	const guardar = async (accion: Accion) => {
+		motor.despachar(accion, ahora);
+		await pedir(app.pagina, 'guardar_partida', { id, partida: motor.exportar() });
+	};
+	const alias = async () =>
+		(await pedir<EnLista[]>(app.pagina, 'lista_de_partidas')).map(
+			(p) => p.resumen?.perfil.alias ?? p.problema
+		);
+
+	expect(await alias()).toEqual([]);
+	await guardar({ tipo: 'CambiarPerfil', perfil: { ...motor.vista().perfil, alias: 'Reme' } });
+	await guardar({ tipo: 'EmpezarCaja', parada: 0, caja });
+	await guardar({ tipo: 'ProbarCombinacion', caja, combinacion: '1 2 3' });
+
+	await app.reabrir();
+	expect(await alias()).toEqual(['Reme']);
+	const guardada = await pedir<string>(app.pagina, 'cargar_partida', { id });
+	const recuperado = new Motor(indice, guardada, 0n);
+	expect(recuperado.vista().en_juego?.cerradura).toMatchObject({ quedan: 5 });
+	expect(recuperado.vista()).toEqual(motor.vista());
+
+	await pedir(app.pagina, 'borrar_partida', { id });
+	expect(await alias()).toEqual([]);
+	expect(await pedir<Borrada[]>(app.pagina, 'partidas_borradas')).toMatchObject([{ id, dias: 30 }]);
+	await pedir(app.pagina, 'recuperar_partida', { id });
+	expect(await alias()).toEqual(['Reme']);
+});
+
+test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', async ({ app }) => {
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
+	const etapas = await pedir<{ id: string; con_pruebas: boolean }[]>(app.pagina, 'etapas_del_taller');
+	const etapa = etapas.find((e) => e.con_pruebas)!.id;
+	const codigo = `// A medias.\n${await pedir<string>(app.pagina, 'copia_de_etapa', { etapa })}`;
+	const archivos = [{ ruta: 'src/main.rs', codigo }];
+	await pedir(app.pagina, 'guardar_trabajo', { trabajo: etapa, archivos });
+
+	await app.reabrir();
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
+	expect(await pedir(app.pagina, 'leer_trabajo', { trabajo: etapa })).toEqual(archivos);
+
+	type Informe = { propias: { resultado: { tipo: string } }[]; informe: object };
+	const { propias, informe } = await pedir<Informe>(app.pagina, 'probar_etapa', { etapa, codigo });
+	expect(informe).toMatchObject({ compila: true, error: null, rechazo: null });
+	expect(propias.length).toBeGreaterThan(0);
+	expect(propias.map((p) => p.resultado.tipo)).toEqual(propias.map(() => 'Pasa'));
+});
+
+/**
+ * Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta: devuelve cómo leerlas.
+ *
+ * La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`, y se cambia ese `fetch` dentro de la página.
+ * Con `page.route` no vale: en la CI, una de cada tantas veces que se abre la app, Playwright deja de ver sus peticiones en
+ * cuanto empieza a interceptarlas, aunque se recargue, y la llamada llega al backend.
+ */
+async function interceptarOpener(pagina: Page): Promise<() => Promise<string[]>> {
+	await pagina.evaluate(() => {
+		const pedidasAOpener: string[] = [];
+		const deVerdad = window.fetch;
+		window.fetch = (que, opciones) => {
+			const url = new URL(que instanceof Request ? que.url : que, location.href);
+			const esAbrir = decodeURIComponent(url.pathname) === '/plugin:opener|open_url';
+			if (url.hostname !== 'ipc.localhost' || !esAbrir) return deVerdad(que, opciones);
+			pedidasAOpener.push((JSON.parse(String(opciones?.body)) as { url: string }).url);
+			const headers = { 'Content-Type': 'application/json', 'Tauri-Response': 'ok' };
+			return Promise.resolve(new Response('null', { headers }));
+		};
+		Object.assign(window, { pedidasAOpener });
+	});
+	const pedidas = () => pagina.evaluate(() => Reflect.get(window, 'pedidasAOpener') as string[]);
+	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la llamada se escapara, llegaría al backend, que la
+	// rechaza (no está en la capacidad), y la prueba pararía aquí sin abrir ningún navegador.
+	const sonda = 'https://example.com/sonda';
+	expect(await invocar(pagina, 'plugin:opener|open_url', { url: sonda })).toBe('bien');
+	expect(await pedidas()).toEqual([sonda]);
+	return async () => (await pedidas()).slice(1);
 }
 
 test('el enlace del Libro se pide a opener y la ventana del juego no cambia de dirección', async ({
 	app
 }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	const pedidas = await interceptarOpener(pagina);
 	const antes = pagina.url();
 
 	await pagina.getByRole('link', { name: 'El Libro' }).click();
-	await expect.poll(() => pedidas).toEqual([LIBRO]);
+	await expect.poll(pedidas).toEqual([LIBRO]);
 
-	// Un rato después, la ventana sigue en la portada y con el reto a la vista.
+	// Un rato después, la ventana sigue en la portada.
 	await pagina.waitForTimeout(1_000);
 	expect(pagina.url()).toBe(antes);
-	await expect(tituloDelReto(pagina)).toBeVisible();
+	await expect(empezar(pagina)).toBeVisible();
 });
 
 test('on_navigation: la ventana no sale del origen de la app aunque se salte la interfaz', async ({
 	app
 }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
+	// Intentar irse corta lo que se esté descargando, aunque luego no se vaya a ningún sitio.
+	await nucleoListo(pagina);
 	const antes = pagina.url();
 	const paginasAntes = pagina.context().pages().length;
 
@@ -135,14 +234,14 @@ test('on_navigation: la ventana no sale del origen de la app aunque se salte la 
 
 	expect(pagina.url()).toBe(antes);
 	expect(pagina.context().pages().length).toBe(paginasAntes);
-	await expect(tituloDelReto(pagina)).toBeVisible();
+	await expect(empezar(pagina)).toBeVisible();
 	await expect.poll(app.salida).toContain('navegación bloqueada: https://example.com/');
 	await expect.poll(app.salida).toContain('ventana nueva bloqueada: https://example.com/otra');
 });
 
 test('el permiso de opener solo deja abrir las direcciones de 6.10.3', async ({ app }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	// Ninguna de estas debe abrirse: el backend las rechaza antes de llamar al sistema.
 	for (const [url, con] of [
 		['https://example.com/', undefined],
@@ -170,10 +269,6 @@ test('el permiso de opener solo deja abrir las direcciones de 6.10.3', async ({ 
 // abrirían una pestaña y un aviso en cada pasada.
 // ---------------------------------------------------------------------------------------------
 
-/** Una orden de PowerShell; devuelve lo que escribe. */
-const powershell = (orden: string) =>
-	execFileSync('powershell', ['-NoProfile', '-Command', orden], { encoding: 'utf8' }).trim();
-
 test.describe('efectos en el sistema', () => {
 	test.skip(
 		!process.env.REVIENTACAJAS_EFECTOS_DEL_SISTEMA,
@@ -182,7 +277,7 @@ test.describe('efectos en el sistema', () => {
 
 	test('el navegador del sistema abre el Libro', async ({ app }) => {
 		const { pagina } = app;
-		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 		const antes = pagina.url();
 
 		// Sin interceptar: si el permiso o Windows (ShellExecute) fallan, la llamada se rechaza.
@@ -201,7 +296,7 @@ test.describe('efectos en el sistema', () => {
 
 	test('U17: el aviso de prueba llega a Windows', async ({ app }) => {
 		const { pagina } = app;
-		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 		const resultado = await invocar(pagina, 'probar_recordatorio', {});
 		test.skip(/not found/i.test(resultado), 'compilada sin la feature recordatorio');
 		expect(resultado).toBe('bien');

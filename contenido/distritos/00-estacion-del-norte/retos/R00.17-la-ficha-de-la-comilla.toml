@@ -1,0 +1,31 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.17"
+tipo = "leer_ficha"
+titulo = "La ficha de la comilla"
+nivel = "N2"
+conceptos = ["C00.9", "C00.5"]
+estado = "publicado"
+enunciado = "El Escribano ha devuelto el programa de «La comilla perdida». Lee su ficha y contesta:"
+libro = "1.2"
+explicacion = """
+La primera línea dice **qué** ha pasado, con su número de artículo: E0765, un texto sin su comilla de
+cierre. La flecha `-->` dice **dónde** empieza el problema: en la línea 2. Con esos dos datos ya puedes ir al
+sitio y arreglarlo, aunque el resto esté en inglés.
+"""
+explicacion_facil = """
+La primera línea de la ficha dice **qué** pasa.
+Es el artículo E0765: un texto sin su comilla de cierre.
+La flecha `-->` dice **dónde** empieza el problema: en la línea 2.
+
+Con esos 2 datos ya puedes arreglarlo.
+No hace falta entender todo el texto en inglés.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "No hace falta entender el inglés: busca el número del artículo y la flecha." },
+    { herramienta = "rayos_x", texto = "El artículo va entre corchetes, en la primera línea. La flecha está justo debajo." },
+    { herramienta = "chuleta", texto = "En `error[E0423]`, el artículo es E0423. En `--> src/main.rs:6:3`, la línea es la 6." },
+]
+
+[leer_ficha]
+de = "R00.7"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }]

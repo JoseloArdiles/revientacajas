@@ -1,0 +1,97 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `semana` (Vec<u32>) es dueño de la taquilla 08: un estante con [12, 5, 8, 20, 6], 5 de 5 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+── Paso 3 · línea 11
+   Línea 11: Empieza `gastar`: su bandeja se pone encima del mostrador. `dias` recibe un pase de visita sobre un trozo de `semana`, [5, 8, 20]. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 4 · línea 2
+   Línea 2: `metros` (u32) guarda 50 en la bandeja.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 50
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 5 · línea 3
+   Línea 3: `dias` usa su pase de visita.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 50
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 6 · línea 4
+   Línea 4: 50 - 5 = 45: cabe en un `u32`. `metros` pasa a valer 45.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 45
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 7 · línea 3
+   Línea 3: `dias` usa su pase de visita.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 45
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 8 · línea 4
+   Línea 4: 45 - 8 = 37: cabe en un `u32`. `metros` pasa a valer 37.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 37
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 9 · línea 3
+   Línea 3: `dias` usa su pase de visita.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 37
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11
+── Paso 10 · línea 4
+   Línea 4: 37 - 20 = 17: cabe en un `u32`. `metros` pasa a valer 17.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de gastar
+     c9 dias: &[u32], vivo, pase p6
+     c10 mut metros: u32, vivo, valor 17
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 4 }, titular Some("c9"), cinta 11-11, caducado
+── Paso 11 · línea 6
+   Línea 6: `quien llamó` recibe una fotocopia de `metros`: las dos valen. Termina `gastar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+── Paso 12 · línea 11
+   Línea 11: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 semana: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), ocupada
+── Paso 13 · línea 12
+   Línea 12: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: [12, 5, 8, 20, 6], 5 de Some(5), vaciada en la línea 12
+cinta p6 (Some("dias"), Visita): líneas 11 a 11

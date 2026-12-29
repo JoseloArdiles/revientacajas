@@ -2,32 +2,47 @@
 //! guiones se escriben por separado y se nombran con identificadores; aquí se comprueba que lo que se
 //! nombra existe y encaja.
 //!
-//! También se comprueban aquí los guiones por dentro (fase 5), con el propio motor de láminas.
+//! **Rust que se ve aquí:** en `necesita_guion_propio`, un `match` mira la parada y el nivel a la
+//! vez, y `5 | 6` junta dos paradas en el mismo brazo (parada 8).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use memoria::guion::ResultadoDeclarado;
 use nucleo::Parada;
 use serde_json::Value;
 
 use super::Problemas;
-use super::catalogos::buscar_ciclo;
-use super::distrito::Aspecto;
+use super::catalogos::{MalentendidoFuente, buscar_ciclo};
+use super::codigo::{fichas_significativas, sin_pruebas};
+use super::compilar::tabla_de_la_traza;
+use super::distrito::{Aspecto, ClaseFuente};
+use super::escribano;
 use super::fuente::*;
-use super::leer::{Contenido, Distrito, GuionLeido, RetoLeido};
-use super::validar::codigo_canonico;
+use super::glosario;
+use super::leer::{Contenido, Distrito, RetoLeido};
+use super::validar::{codigo_canonico, codigo_resuelto};
 
-/// Las paradas cuyos retos N2 y N3 necesitan un guion propio (canon K96): propiedad, préstamos y
-/// tiempos de vida, donde lo que cuenta es seguir la llave línea a línea.
-const PARADAS_CON_GUION: [Parada; 3] = [Parada::Numero(5), Parada::Numero(6), Parada::Numero(13)];
+/// Los retos N2 y N3 que necesitan un guion propio (canon K96): propiedad, préstamos y tiempos de vida, donde lo que cuenta es
+/// seguir la llave línea a línea. En las paradas 5 y 6 son todos. En la 13, los que van de cintas: cuánto dura cada cosa (C14.1 y
+/// C14.2) y los difíciles de `'a` (C14.3). En los demás se lee una firma o un tipo, y basta la lámina de su concepto: con una por
+/// reto, el JSON de la Torre pasaría de los 40 KB que se descargan.
+fn necesita_guion_propio(parada: Parada, llave: &str, nivel: Nivel) -> bool {
+    match (parada, nivel) {
+        (Parada::Numero(5 | 6), Nivel::N2 | Nivel::N3) => true,
+        (Parada::Numero(13), Nivel::N2) => matches!(llave, "C14.1" | "C14.2"),
+        (Parada::Numero(13), Nivel::N3) => matches!(llave, "C14.1" | "C14.2" | "C14.3"),
+        _ => false,
+    }
+}
 
 /// La primera caja del distrito con un reto de escribir: hasta `J02` solo hay montaje (canon K98).
 const PRIMER_J_DE_ESCRIBIR: u32 = 3;
 
+/// `repo` es la raíz del repositorio: ahí están las etapas del juego de terminal que se citan.
 pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     validar_catalogos(contenido, problemas);
-    validar_guiones(contenido, problemas);
+    escribano::validar_referencias(contenido, problemas);
+    glosario::validar_referencias(contenido, problemas);
     for distrito in &contenido.distritos {
         validar_distrito(contenido, distrito, repo, problemas);
         for reto in &distrito.retos {
@@ -36,12 +51,32 @@ pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     }
     validar_orden_de_los_distritos(contenido, problemas);
     validar_ranuras(contenido, problemas);
+    avisar_de_titulos_repetidos(contenido, problemas);
 }
 
-/// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string` y `J05` son del
-/// 5.
+/// En el Archivo y en el Cuaderno, un reto se reconoce por su título. Pueden llamarse igual los que salen de una misma plantilla
+/// y la caja del distrito con su montaje, `J05` y `J05m`.
+fn avisar_de_titulos_repetidos(contenido: &Contenido, problemas: &mut Problemas) {
+    let mut vistos: BTreeMap<String, &RetoLeido> = BTreeMap::new();
+    for reto in contenido.distritos.iter().flat_map(|d| &d.retos) {
+        let clave = reto.fuente.titulo.to_lowercase();
+        let Some(otro) = vistos.get(&clave) else {
+            vistos.insert(clave, reto);
+            continue;
+        };
+        let sin_m = |r: &RetoLeido| r.fuente.id.trim_end_matches('m').to_string();
+        if otro.ruta != reto.ruta && sin_m(otro) != sin_m(reto) {
+            let mensaje = format!("«{}» ya es el de {}", reto.fuente.titulo, otro.fuente.id);
+            problemas.aviso(&reto.ruta, "titulo", mensaje);
+        }
+    }
+}
+
+/// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string`, `J05` y `PL05.1`
+/// son del 5.
 pub fn capitulo_de(id: &str) -> Option<u32> {
-    id.get(1..3)?.parse().ok()
+    let desde = id.find(|c: char| c.is_ascii_digit())?;
+    id.get(desde..desde + 2)?.parse().ok()
 }
 
 fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
@@ -70,108 +105,63 @@ fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
         }
     }
     for m in &catalogos.malentendidos.fuente.malentendido {
-        for id in &m.contraste {
-            if contenido.buscar(id).is_none() {
-                problemas.error(
-                    &catalogos.malentendidos.ruta,
-                    format!("[[malentendido]] {}", m.id),
-                    format!("`contraste` cita el reto {id}, que no existe"),
-                );
-            }
+        if let Err(mensaje) = comprobar_contraste(contenido, m) {
+            let campo = format!("[[malentendido]] {}", m.id);
+            problemas.error(&catalogos.malentendidos.ruta, campo, mensaje);
         }
     }
+}
+
+/// El repaso busca los dos retos de `contraste` entre los de la llave de la idea: los que se corrigen sin el taller,
+/// en la primera parada que la practica. Uno de fuera no saldría nunca. Los de la caja blindada tampoco valen: es
+/// opcional, y puede que nadie la haya abierto.
+fn comprobar_contraste(contenido: &Contenido, m: &MalentendidoFuente) -> Result<(), String> {
+    for id in &m.contraste {
+        let Some(reto) = contenido.buscar(id) else {
+            return Err(format!("`contraste` cita el reto {id}, que no existe"));
+        };
+        if matches!(
+            reto.fuente.tipo,
+            TipoReto::Escribir | TipoReto::Encargo | TipoReto::Montaje
+        ) {
+            return Err(format!(
+                "`contraste` cita el reto {id}, que es de los que no salen al repasar"
+            ));
+        }
+        if !variantes_del_repaso(contenido, &m.concepto).contains(&id) {
+            return Err(format!(
+                "`contraste` cita el reto {id}, que no está en las ruedas de {}",
+                m.concepto
+            ));
+        }
+    }
+    match m.contraste.as_slice() {
+        [uno, otro] if uno == otro => Err(format!("`contraste` cita dos veces el reto {uno}")),
+        _ => Ok(()),
+    }
+}
+
+/// Los retos de las ruedas de una llave en la primera parada que la practica, sin la caja blindada.
+fn variantes_del_repaso<'a>(contenido: &'a Contenido, concepto: &str) -> Vec<&'a String> {
+    let ruedas = || {
+        let cajas = contenido.distritos.iter().flat_map(|d| {
+            let cajas = d.fuente.cajas.iter();
+            cajas.map(move |caja| ((&d.carpeta, caja.sala), caja))
+        });
+        cajas
+            .filter(|(_, caja)| caja.clase == ClaseFuente::Obligatoria)
+            .flat_map(|(parada, caja)| caja.ranuras.iter().map(move |r| (parada, r)))
+            .filter(|(_, ranura)| ranura.concepto == concepto)
+    };
+    let primera = ruedas().next().map(|(parada, _)| parada);
+    ruedas()
+        .filter(|(parada, _)| Some(*parada) == primera)
+        .flat_map(|(_, ranura)| &ranura.variantes)
+        .collect()
 }
 
 fn falta_seccion(id: &str) -> String {
     format!("la sección {id} del Libro no está en libro.toml")
-}
-
-// ---------------------------------------------------------------------------------------------
-// Los guiones
-// ---------------------------------------------------------------------------------------------
-
-fn validar_guiones(contenido: &Contenido, problemas: &mut Problemas) {
-    let mut vistos: BTreeMap<&str, &str> = BTreeMap::new();
-    for distrito in &contenido.distritos {
-        for leido in &distrito.guiones {
-            let id = leido.guion.id.as_str();
-            let ruta = leido.ruta.as_str();
-            if let Some(anterior) = vistos.insert(id, ruta) {
-                problemas.error(ruta, "id", format!("el guion {id} ya está en {anterior}"));
-            }
-            if leido.archivo != format!("{id}.toml") {
-                problemas.error(
-                    ruta,
-                    "",
-                    format!("el archivo se tiene que llamar «{id}.toml»"),
-                );
-            }
-            if let Some(capitulo) = capitulo_de(id)
-                && !distrito.fuente.capitulos_temario.contains(&capitulo)
-            {
-                problemas.error(
-                    ruta,
-                    "id",
-                    format!(
-                        "es del capítulo {capitulo}, que no se da en {}",
-                        distrito.carpeta
-                    ),
-                );
-            }
-            validar_guion(leido, problemas);
-        }
-    }
-}
-
-/// El guion por dentro: bien escrito, y con el resultado que saca el comprobador de juguete. Que
-/// `rustc` diga lo mismo lo miran las pruebas de `memoria`.
-fn validar_guion(leido: &GuionLeido, problemas: &mut Problemas) {
-    let ruta = leido.ruta.as_str();
-    let mal_escrito = memoria::validar(&leido.guion);
-    for problema in &mal_escrito {
-        problemas.error(ruta, "", problema);
-    }
-    if !mal_escrito.is_empty() {
-        return;
-    }
-    let resuelto = match memoria::resolver(&leido.guion) {
-        Ok(resuelto) => resuelto,
-        Err(error) => {
-            problemas.error(ruta, "", format!("no se puede dibujar: {error}"));
-            return;
-        }
-    };
-    let declarados: Vec<(&str, u16)> = match &leido.guion.resultado {
-        ResultadoDeclarado::Compila { .. } => Vec::new(),
-        ResultadoDeclarado::NoCompila { errores } => errores
-            .iter()
-            .map(|e| (e.codigo.as_str(), e.linea))
-            .collect(),
-    };
-    let hallados: Vec<(&str, u16)> = resuelto
-        .error
-        .iter()
-        .map(|e| (e.codigo.as_str(), e.linea))
-        .collect();
-    if declarados != hallados {
-        let describir = |errores: &[(&str, u16)]| match errores {
-            [] => "compila".to_string(),
-            _ => errores
-                .iter()
-                .map(|(codigo, linea)| format!("da {codigo} en la línea {linea}"))
-                .collect::<Vec<_>>()
-                .join(" y "),
-        };
-        problemas.error(
-            ruta,
-            "resultado",
-            format!(
-                "según el guion, el programa {}; según sus pasos, {}",
-                describir(&declarados),
-                describir(&hallados)
-            ),
-        );
-    }
 }
 
 /// Las líneas del guion en las que pasa algo: `mover` con `botin` da la línea en la que `botin`
@@ -237,7 +227,9 @@ fn validar_distrito(
         );
     }
     let faltan: Vec<&str> = suyos.difference(&citados).copied().collect();
-    if !faltan.is_empty() || suyos.is_empty() {
+    // El Banco Central no estrena llaves: usa todas las de los demás.
+    let en_el_banco = f.parada == Parada::Banco;
+    if (!faltan.is_empty() || (suyos.is_empty() && !en_el_banco)) && !distrito.solo_apuntado() {
         let mensaje = if suyos.is_empty() {
             "conceptos.toml no tiene ninguno de este distrito".into()
         } else {
@@ -263,10 +255,20 @@ fn validar_distrito(
         validar_caja_montada(distrito, &cajas, problemas);
     }
 
+    for fase in &f.fases {
+        let cajas = CajaMontada {
+            campo: format!("[[fases]] {}", fase.montaje),
+            reto: Some(&fase.reto),
+            montaje: &fase.montaje,
+        };
+        validar_caja_montada(distrito, &cajas, problemas);
+    }
+
     let usados: BTreeSet<&str> = f
         .caja_del_distrito
         .iter()
         .flat_map(|c| c.reto.iter().chain([&c.montaje]))
+        .chain(f.fases.iter().flat_map(|c| [&c.reto, &c.montaje]))
         .chain(
             f.cajas_de_sala
                 .iter()
@@ -312,7 +314,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
         return;
     };
-    comprobar_publicado(distrito, montaje, &caja.campo, problemas);
+    comprobar_publicado(distrito, montaje, ruta, &caja.campo, problemas);
     if tabla.de.as_deref() != caja.reto {
         problemas.error(
             &montaje.ruta,
@@ -325,7 +327,8 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
     }
 
-    let con_escribir = capitulo_de(caja.montaje).is_some_and(|c| c >= PRIMER_J_DE_ESCRIBIR);
+    // Las fases del Banco Central no llevan capítulo, y se escriben todas.
+    let con_escribir = capitulo_de(caja.montaje).is_none_or(|c| c >= PRIMER_J_DE_ESCRIBIR);
     match caja.reto {
         None if con_escribir => distrito.fuente.falta(
             ruta,
@@ -349,7 +352,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
         return;
     };
-    comprobar_publicado(distrito, reto, &caja.campo, problemas);
+    comprobar_publicado(distrito, reto, ruta, &caja.campo, problemas);
     let Some(escribir) = &reto.fuente.escribir else {
         problemas.error(
             ruta,
@@ -359,7 +362,8 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         return;
     };
     if let Some(solucion) = &escribir.solucion
-        && !tabla.programa.contains(solucion.trim())
+        && !lleva_dentro(&tabla.programa, solucion, &reto.fuente.archivo)
+        && !lleva_lo_escrito(&montaje.fuente, &tabla.programa, &reto.fuente, escribir)
     {
         problemas.error(
             &montaje.ruta,
@@ -367,6 +371,71 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
             format!("tiene que llevar dentro la solución de {id}, letra por letra"),
         );
     }
+}
+
+/// Si el programa de un montaje lleva dentro la solución del reto de escribir. Cuando la solución está repartida en
+/// varios archivos, el montaje la tiene de una pieza: cada `mod tienda;` es allí un `mod tienda { … }` con lo de
+/// `src/tienda.rs`. Entonces cambia la sangría, y se comparan las fichas.
+fn lleva_dentro(programa: &str, solucion: &str, archivos: &[ArchivoExtra]) -> bool {
+    if archivos.is_empty() {
+        return programa.contains(solucion.trim());
+    }
+    let mut entera = solucion.to_string();
+    for archivo in archivos {
+        let modulo = archivo
+            .ruta
+            .trim_start_matches("src/")
+            .trim_end_matches(".rs");
+        entera = entera.replace(
+            &format!("mod {modulo};"),
+            &format!("mod {modulo} {{\n{}}}\n", archivo.contenido),
+        );
+    }
+    let entera = fichas_significativas(&entera);
+    fichas_significativas(programa)
+        .windows(entera.len().max(1))
+        .any(|trozo| trozo == entera)
+}
+
+/// Sin espacios, sin comentarios y sin la coma que `rustfmt` pone al final de una lista cuando la parte en
+/// varias líneas: un comentario de más o de menos la hace aparecer o desaparecer.
+fn fichas_que_cuentan(codigo: &str) -> Vec<String> {
+    let mut fichas = fichas_significativas(codigo);
+    let cierra = |f: Option<&String>| f.is_some_and(|f| matches!(f.as_str(), "}" | ")" | "]"));
+    let sobran: Vec<bool> = (0..fichas.len())
+        .map(|i| fichas[i] == "," && cierra(fichas.get(i + 1)))
+        .collect();
+    let mut sobran = sobran.into_iter();
+    fichas.retain(|_| !sobran.next().unwrap_or(false));
+    fichas
+}
+
+/// En las fases del Banco Central, el taller escribe un archivo y los demás ya vienen hechos. En el montaje, lo
+/// que se escribe está dentro del programa, ficha por ficha, o en un archivo igual. Sin sus comentarios ni sus
+/// pruebas, que alargan lo que hay que leer en un paso.
+fn lleva_lo_escrito(
+    montaje: &RetoFuente,
+    programa: &str,
+    reto: &RetoFuente,
+    escribir: &Escribir,
+) -> bool {
+    let programa = fichas_que_cuentan(programa);
+    let esta = |ruta: &str, codigo: &str| {
+        let codigo = fichas_que_cuentan(&sin_pruebas(codigo));
+        let igual = |a: &ArchivoExtra| a.ruta == ruta && fichas_que_cuentan(&a.contenido) == codigo;
+        let mut trozos = programa.windows(codigo.len().max(1));
+        trozos.any(|trozo| trozo == codigo) || montaje.archivo.iter().any(igual)
+    };
+    let escritos = reto.archivo.iter().filter(|a| a.plantilla.is_some());
+    let mut escritos: Vec<(&str, &str)> = escritos
+        .map(|a| (a.ruta.as_str(), a.contenido.as_str()))
+        .collect();
+    if let Some(solucion) = &escribir.solucion
+        && escribir.plantilla.as_ref() != Some(solucion)
+    {
+        escritos.push(("src/main.rs", solucion));
+    }
+    !escritos.is_empty() && escritos.iter().all(|(ruta, codigo)| esta(ruta, codigo))
 }
 
 fn validar_etapa(etapa: &str, repo: &Path, ruta: &str, campo: &str, problemas: &mut Problemas) {
@@ -534,7 +603,7 @@ fn validar_variante(
             format!("es {nivel:?} y {} es {:?}", f.id, f.nivel),
         );
     }
-    comprobar_publicado(distrito, reto, campo, problemas);
+    comprobar_publicado(distrito, reto, ruta, campo, problemas);
     if f.plataformas
         .as_ref()
         .is_some_and(|p| !p.contains(&Plataforma::Web))
@@ -552,14 +621,14 @@ fn validar_variante(
 
 /// Una caja no puede usar un reto retirado. Y si el distrito está publicado, tampoco uno a medias: la
 /// versión publicada solo trae los retos `publicado`.
-fn comprobar_publicado(
+pub(super) fn comprobar_publicado(
     distrito: &Distrito,
     reto: &RetoLeido,
+    ruta: &str,
     campo: &str,
     problemas: &mut Problemas,
 ) {
     let f = &reto.fuente;
-    let ruta = distrito.ruta.as_str();
     if f.estado == Estado::Retirado {
         problemas.error(ruta, campo, format!("{} está retirado", f.id));
     } else if distrito.fuente.publicado && f.estado != Estado::Publicado {
@@ -572,7 +641,7 @@ fn comprobar_publicado(
 }
 
 /// Los pasos de un montaje: retos normales del mismo distrito cuyo programa, con la respuesta buena
-/// puesta, es el que se monta.
+/// puesta (o ya arreglado), es el que se monta.
 fn validar_pasos<'a>(
     distrito: &'a Distrito,
     montaje: &'a RetoLeido,
@@ -604,18 +673,20 @@ fn validar_pasos<'a>(
                 | TipoReto::Hueco
                 | TipoReto::PredecirSalida
                 | TipoReto::CompletarMatch
+                | TipoReto::Arreglar
+                | TipoReto::Traza
         ) {
             problemas.error(
                 ruta,
                 campo,
                 format!(
-                    "{id} es de tipo «{}»; un paso es de ordenar, hueco, predecir_salida o completar_match",
+                    "{id} es de tipo «{}»; un paso es de ordenar, hueco, predecir_salida, completar_match, arreglar o traza",
                     f.tipo.nombre()
                 ),
             );
         }
         // Si el código está mal, ya se ha dicho en el propio reto.
-        if let Ok(Some(codigo)) = codigo_canonico(f)
+        if let Ok(Some(codigo)) = codigo_resuelto(f)
             && codigo != tabla.programa
         {
             problemas.error(
@@ -623,6 +694,17 @@ fn validar_pasos<'a>(
                 campo,
                 format!("{id}, resuelto, no tiene el mismo programa que el montaje"),
             );
+        }
+        let archivos = |f: &RetoFuente| -> Vec<(String, String)> {
+            let todos = f.archivo.iter();
+            todos
+                .map(|a| (a.ruta.clone(), a.contenido.clone()))
+                .collect()
+        };
+        let del_montaje = archivos(&montaje.fuente);
+        if !del_montaje.is_empty() && archivos(f) != del_montaje {
+            let mensaje = format!("{id} no lleva los mismos `[[archivo]]` que el montaje");
+            problemas.error(ruta, campo, mensaje);
         }
         let principal = f.conceptos.first().map_or("", String::as_str);
         validar_variante(distrito, paso, principal, f.nivel, campo, problemas);
@@ -710,6 +792,75 @@ pub fn malentendidos_citados(f: &RetoFuente) -> Vec<(String, String)> {
     lista
 }
 
+/// Los rayos X enseñan la lámina hasta `paso` a quien aún no ha contestado (6.9.7): ni la respuesta, ni que el
+/// Escribano vaya a decir que no, ni lo que viene más abajo.
+fn por_que_no_se_puede_ensenar(f: &RetoFuente, guion: &memoria::Guion, paso: usize) -> Vec<String> {
+    if !(1..=guion.pasos.len()).contains(&paso) {
+        return vec![format!("no hay paso {paso}: tiene {}", guion.pasos.len())];
+    }
+    if matches!(
+        f.tipo,
+        TipoReto::Hueco | TipoReto::CompletarMatch | TipoReto::Ordenar | TipoReto::Escribir
+    ) {
+        return vec![
+            "la lámina lleva el programa ya resuelto: en este tipo de reto no se enseña antes"
+                .into(),
+        ];
+    }
+    let mut motivos = Vec::new();
+    if let Ok(resuelto) = memoria::resolver(guion)
+        && let Some(del_error) = resuelto.pasos.iter().find(|p| p.error.is_some())
+        && paso >= del_error.numero
+    {
+        motivos.push(format!(
+            "el paso {paso} enseña el error: tiene que parar en el {} como mucho",
+            del_error.numero.saturating_sub(1)
+        ));
+    }
+    // Las funciones van encima de `main`: la llamada que ya ha pasado puede estar más abajo.
+    let mut la_ultima = 0;
+    for (n, visto) in guion.pasos.iter().take(paso).enumerate() {
+        la_ultima = visto.linea.max(la_ultima);
+        if let Some(que) = lo_que_adelanta(&visto.narracion, la_ultima) {
+            motivos.push(format!("la narración del paso {} {que}", n + 1));
+        }
+    }
+    motivos
+}
+
+/// ¿Cuenta esta narración algo que aún no ha pasado? `linea` es la más baja por la que se ha ido.
+fn lo_que_adelanta(narracion: &str, linea: u16) -> Option<String> {
+    if narracion.contains("Escribano") || narracion.contains("compila") {
+        return Some("dice si el programa compila".into());
+    }
+    if ["Artículo E", "artículo E"]
+        .iter()
+        .any(|a| narracion.contains(a))
+    {
+        return Some("nombra el error".into());
+    }
+    // «en la línea 3», «en la 9», «las líneas 4 y 5»: interesa el número que va detrás.
+    let mut palabras = narracion.split_whitespace().peekable();
+    while let Some(palabra) = palabras.next() {
+        if !matches!(palabra, "línea" | "líneas" | "la") {
+            continue;
+        }
+        let numero = palabras
+            .peek()
+            .map(|p| p.trim_matches(|c: char| !c.is_ascii_digit()));
+        if let Some(Ok(n)) = numero
+            .filter(|n| !n.starts_with('0'))
+            .map(str::parse::<u16>)
+            && n > linea
+        {
+            return Some(format!(
+                "habla de la línea {n}, y todavía va por la {linea}"
+            ));
+        }
+    }
+    None
+}
+
 fn validar_guion_del_reto(
     contenido: &Contenido,
     distrito: &Distrito,
@@ -719,12 +870,18 @@ fn validar_guion_del_reto(
     let f = &reto.fuente;
     let ruta = reto.ruta.as_str();
     let Some(id) = &f.guion else {
-        if matches!(f.nivel, Nivel::N2 | Nivel::N3)
-            && PARADAS_CON_GUION.contains(&distrito.fuente.parada)
-            && f.codigo.is_some()
+        if f.traza.is_some() {
+            problemas.error(
+                ruta,
+                "guion",
+                "falta: la respuesta de una traza se calcula a partir de su guion",
+            );
+        } else if f.codigo.is_some()
+            && f.conceptos
+                .first()
+                .is_some_and(|llave| necesita_guion_propio(distrito.fuente.parada, llave, f.nivel))
         {
-            let mensaje =
-                "falta: en las paradas 5, 6 y 13, los retos N2 y N3 llevan su propia lámina";
+            let mensaje = "falta: los retos N2 y N3 de propiedad, de préstamos y de cintas llevan su propia lámina";
             if f.estado == Estado::Borrador {
                 problemas.aviso(ruta, "guion", mensaje);
             } else {
@@ -746,16 +903,15 @@ fn validar_guion_del_reto(
             format!("el código de {id} tiene que ser igual que el del reto, letra por letra"),
         );
     }
-    for pista in &f.pistas {
-        if let Some(paso) = pista.paso_guion
-            && !(1..=guion.pasos.len()).contains(&(paso as usize))
-        {
-            problemas.error(
-                ruta,
-                "[[pistas]].paso_guion",
-                format!("{id} no tiene paso {paso}: tiene {}", guion.pasos.len()),
-            );
+    if let Some(paso) = f.pistas.iter().find_map(|p| p.paso_guion) {
+        for motivo in por_que_no_se_puede_ensenar(f, guion, paso as usize) {
+            problemas.error(ruta, "[[pistas]].paso_guion", format!("con {id}, {motivo}"));
         }
+    }
+    if let Some(traza) = &f.traza
+        && let Err(motivo) = tabla_de_la_traza(guion, traza)
+    {
+        problemas.error(ruta, "[traza]", format!("con {id}, {motivo}"));
     }
     if let Some(evento) = f.senalar.as_ref().and_then(|s| s.de_guion.as_ref())
         && lineas_del_evento(guion, evento).is_empty()
@@ -797,4 +953,108 @@ fn validar_ficha_leida(
         Some(_) => return,
     };
     problemas.error(&reto.ruta, "[leer_ficha].de", mensaje);
+}
+
+#[cfg(test)]
+mod pruebas {
+    use nucleo::Parada;
+
+    use super::{
+        ArchivoExtra, Nivel, RetoFuente, lleva_dentro, lo_que_adelanta, necesita_guion_propio,
+    };
+
+    #[test]
+    fn el_montaje_lleva_de_una_pieza_lo_que_la_solucion_reparte_en_archivos() {
+        let solucion = "mod caja;\nmod reloj;\n";
+        let archivo = |ruta: &str, contenido: &str| ArchivoExtra {
+            de: None,
+            ruta: ruta.into(),
+            contenido: contenido.into(),
+            plantilla: None,
+            biblioteca: None,
+        };
+        let archivos = [
+            archivo("src/caja.rs", "pub fn abrir() -> u32 {\n    3\n}\n"),
+            archivo("src/reloj.rs", "pub const HORA: u32 = 9;\n"),
+        ];
+        let montado = "mod caja {\n    pub fn abrir() -> u32 {\n        3 // monedas\n    }\n}\n\nmod reloj {\n    pub const HORA: u32 = 9;\n}\n\nfn main() {}\n";
+        assert!(lleva_dentro(montado, solucion, &archivos));
+        assert!(!lleva_dentro(
+            &montado.replace("= 9", "= 8"),
+            solucion,
+            &archivos
+        ));
+        assert!(!lleva_dentro(solucion, solucion, &archivos));
+
+        // De un solo archivo, letra por letra.
+        assert!(lleva_dentro("fn a() {}\nfn main() {}", "fn a() {}\n", &[]));
+        assert!(!lleva_dentro("fn  a() {}", "fn a() {}\n", &[]));
+    }
+
+    #[test]
+    fn el_montaje_de_una_fase_lleva_lo_que_se_escribe_en_ella() {
+        let toml = |texto: &str| -> RetoFuente { toml::from_str(texto).unwrap() };
+        let cabecera = "titulo = 'Una'\nnivel = 'J'\nconceptos = ['C09.1']\nestado = 'borrador'\nlibro = '12.1'\nenunciado = '¿?'\nexplicacion = 'Sí'\npistas = []\n";
+        let fase = toml(&format!(
+            "id = 'PF1'\ntipo = 'escribir'\n{cabecera}
+            [[archivo]]\nruta = 'src/pista.rs'\nplantilla = 'x'
+            contenido = \"/// Una.\\npub struct Pista;\\n#[cfg(test)]\\nmod tests {{}}\\n\"
+            [escribir]\nforma = 'funciones'\nplantilla = 'mod pista;'\nsolucion = 'mod pista;'\n"
+        ));
+        let montaje = |mas: &str| toml(&format!("id = 'PF1m'\ntipo = 'montaje'\n{cabecera}{mas}"));
+        let escribir = fase.escribir.as_ref().unwrap();
+        let lleva = |mas: &str, programa: &str| {
+            super::lleva_lo_escrito(&montaje(mas), programa, &fase, escribir)
+        };
+        assert!(lleva("", "pub struct Pista;\nfn main() {}\n"));
+        assert!(!lleva("", "struct Pista;\nfn main() {}\n"));
+        // La coma que `rustfmt` pone o quita al final de una lista no cuenta.
+        assert_eq!(
+            super::fichas_que_cuentan("Largo { a: u8,\n b: u8, }, X"),
+            super::fichas_que_cuentan("Largo { a: u8, b: u8 }, X")
+        );
+        let aparte = "[[archivo]]\nruta = 'src/pista.rs'\ncontenido = 'pub struct Pista;'\n";
+        assert!(lleva(aparte, "mod pista;\nfn main() {}\n"));
+        assert!(!lleva(&aparte.replace("Pista", "Otra"), "mod pista;\n"));
+    }
+
+    #[test]
+    fn en_la_torre_solo_los_retos_de_cintas_piden_su_lamina() {
+        let (archivo, torre) = (Parada::Numero(6), Parada::Numero(13));
+        assert!(necesita_guion_propio(archivo, "C06.5", Nivel::N2));
+        assert!(!necesita_guion_propio(archivo, "C06.5", Nivel::N1));
+        assert!(necesita_guion_propio(torre, "C14.2", Nivel::N2));
+        assert!(necesita_guion_propio(torre, "C14.3", Nivel::N3));
+        for (llave, nivel) in [
+            ("C14.1", Nivel::N1),
+            ("C14.3", Nivel::N2),
+            ("C14.4", Nivel::N3),
+        ] {
+            assert!(!necesita_guion_propio(torre, llave, nivel), "{llave}");
+        }
+        assert!(!necesita_guion_propio(
+            Parada::Numero(12),
+            "C13.3",
+            Nivel::N3
+        ));
+    }
+
+    #[test]
+    fn una_narracion_de_antes_de_contestar_no_cuenta_lo_que_viene() {
+        for bien in [
+            "Empieza `main`.",
+            "Se entregó en la línea 3, y en la 4 se lee.",
+            "`carga` tiene la llave de la taquilla 08, y `miel`, la de la 09.",
+        ] {
+            assert_eq!(lo_que_adelanta(bien, 4), None, "{bien}");
+        }
+        for mal in [
+            "El Escribano revisa `main` línea a línea.",
+            "Hará falta en la línea 9.",
+            "Entre la 3 y la 7, `ojo` mira.",
+            "Artículo E0382.",
+        ] {
+            assert!(lo_que_adelanta(mal, 4).is_some(), "{mal}");
+        }
+    }
 }

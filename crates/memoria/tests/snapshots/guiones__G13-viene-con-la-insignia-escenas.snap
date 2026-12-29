@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: La insignia `Oficio` exige `nombre`; regala `saludar`.
+── Paso 2 · línea 12
+   Línea 12: `Relojera` se pone la insignia `Oficio`: sabe hacer todo lo que exige.
+── Paso 3 · línea 18
+   Línea 18: `Herrero` se pone la insignia `Oficio`: sabe hacer todo lo que exige.
+── Paso 4 · línea 29
+   Línea 29: `Relojera` hace `saludar` tal como viene con la insignia.
+── Paso 5 · línea 30
+   Línea 30: `Herrero` hace `saludar` a su manera.

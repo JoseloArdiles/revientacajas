@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.1"
+tipo = "compila"
+titulo = "La caja que nadie esperaba"
+nivel = "N2"
+conceptos = ["C09.3"]
+estado = "publicado"
+enunciado = "`botin` dice cuánto se puede sacar de cada caja. ¿Compila este programa?"
+codigo = '''
+enum TipoCaja {
+    Hucha,
+    Fuerte,
+    Banco,
+}
+
+fn botin(tipo: TipoCaja) -> u32 {
+    match tipo {
+        TipoCaja::Hucha => 50,
+        TipoCaja::Fuerte => 200,
+    }
+}
+
+fn main() {
+    println!("{}", botin(TipoCaja::Banco));
+}
+'''
+libro = "6.2"
+explicacion = """
+Un [[match]] tiene que saber qué hacer con **todas** las posiciones, y a `Banco` le falta su rampa: artículo E0004. Se ve al leer el
+programa, antes de ejecutar nada; con una hucha en `main` diría lo mismo. Se arregla con `TipoCaja::Banco => 1000,`. Y el día que
+añadas otra [[variante]], el Escribano te dirá qué `match` tienes que cambiar.
+"""
+explicacion_facil = """
+Un [[match]] tiene que decir qué hacer con **todas** las variantes.
+Aquí falta el brazo de `Banco`. Es el artículo E0004.
+
+El Escribano (el compilador) lo ve antes de ejecutar nada.
+Con una hucha en `main` diría lo mismo.
+
+El arreglo es añadir `TipoCaja::Banco => 1000,`.
+Si un día añades otra [[variante]], el error te dirá qué `match` tienes que cambiar.
+"""
+guion = "G09-falta-una-rampa"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene `TipoCaja`? ¿Y cuántas rampas pone el `match`?" },
+    { herramienta = "rayos_x", texto = "Ve tachando posiciones de la lista según las encuentres debajo.", lineas = [2, 3, 4, 9, 10], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `enum Lado { Izquierda, Derecha }` hacen falta dos brazos: `match lado { Lado::Izquierda => 1, Lado::Derecha => 2 }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0004", linea = 8 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Al `match` le falta `_`: siempre tiene que ser su último brazo"
+malentendido = "todo-match-acaba-en-comodin"
+feedback = "Con `_` compilaría, pero no es obligatorio. Basta con que cada posición tenga su rampa, y aquí hay una que no la tiene."
+
+[[compila.motivos]]
+texto = "El `match` no dice qué hacer con un `Banco`"
+correcto = true
+
+[[compila.motivos]]
+texto = "A los brazos les falta `return` para entregar el número"
+malentendido = "return-es-obligatorio"
+feedback = "Un brazo entrega lo que hay detrás de `=>`. Y como el `match` es lo último de la función, sale de ella sin `return`."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "lo-que-no-encaja-vale-cero"
+feedback = "Rust no se inventa un 0 para la caja que falta. Prefiere que lo decidas tú, y hasta entonces no compila."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "el-match-se-mira-al-ejecutar"
+feedback = "Tiene su lógica: el problema es ese `Banco`. Pero no hace falta esperar a que llegue: se ve antes, al leer el `match`."

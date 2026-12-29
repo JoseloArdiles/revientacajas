@@ -8,7 +8,7 @@
 // bytes por fila) en `target/s12/medidas.json`.
 
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const BASE = process.env.DATOS_URL ?? 'http://127.0.0.1:8799';
@@ -226,6 +226,63 @@ test('retención: el Cron borra lo de hace más de 180 días y deja lo demás', 
   assert.equal((await sql('SELECT count(*) AS n FROM cupo WHERE dia = ?1', [diaHace(8)]))[0].n, 0);
   assert.equal((await sql('SELECT count(*) AS n FROM cupo WHERE dia = ?1', [diaHace(6)]))[0].n, 1);
   assert.equal(await contar('hecho', LOTES.lote_100.sesion), 139, 'lo de hoy sigue');
+});
+
+test('totales: el Cron suma los meses que han terminado, una sola vez y sin números de sesión', async () => {
+  const mes = (atras) => {
+    const d = new Date();
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - atras, 15)).toISOString().slice(0, 10);
+  };
+  const ids = ['c'.repeat(32), 'd'.repeat(32), 'e'.repeat(32)];
+  const rueda = (cambios) => JSON.stringify({ revision: 1, tipo_reto: 'T01', nivel: 'N2', resultado: 'acierto', vez: 1, pista: 0, tiempo_s: 40, ...cambios });
+  const filas = [
+    [mes(1), ids[0], 1, rueda({ eleccion: [0] })],
+    [mes(1), ids[1], 1, rueda({ resultado: 'fallo', eleccion: [2], malentendido: 'mover-borra-datos', tiempo_s: 900 })],
+    [mes(1), ids[1], 2, rueda({ resultado: 'no_lo_se', vez: 2, pista: 3 })],
+    // El de hace tres meses, que nadie sumó, y el de este mes, que no ha terminado.
+    [mes(3), ids[2], 1, rueda({})],
+    [mes(0), ids[2], 1, rueda({})],
+  ];
+  const guardar = (f) => sql("INSERT INTO hecho (dia, sesion, n, t, tipo, reto, datos) VALUES (?1, ?2, ?3, 0, 'rueda', 'R99.1', ?4)", f);
+  for (const f of filas) await guardar(f);
+  const cron = async () => assert.equal((await fetch(`${BASE}/__scheduled?cron=${encodeURIComponent('17 3 * * *')}`)).status, 200);
+  const totales = async () => (await sql("SELECT * FROM total_mensual WHERE reto = 'R99.1' ORDER BY mes DESC, clase, valor")).map((t) => `${t.mes} ${t.clase} ${t.valor} ${t.cuenta}`);
+  await cron();
+  const esperado = [
+    ...['eleccion [2] 1', 'malentendido mover-borra-datos 1', 'pista 0 2', 'pista 3 1', 'primera acierto 1', 'primera fallo 1',
+      'resultado acierto 1', 'resultado fallo 1', 'resultado no_lo_se 1', 'tiempo 30 1', 'tiempo 300 1'].map((t) => `${mes(1).slice(0, 7)} ${t}`),
+    ...['pista 0 1', 'primera acierto 1', 'resultado acierto 1', 'tiempo 30 1'].map((t) => `${mes(3).slice(0, 7)} ${t}`),
+  ];
+  assert.deepEqual(await totales(), esperado);
+  // Un mes ya sumado no cambia, y lo de hace más de tres años se borra.
+  await guardar([mes(1), ids[0], 2, rueda({})]);
+  await sql("INSERT INTO total_mensual VALUES ('2020-01', 'R99.1', 1, 'T01', 'N2', 'primera', 'acierto', 1)");
+  await cron();
+  assert.deepEqual(await totales(), esperado);
+  await sql("DELETE FROM hecho WHERE reto = 'R99.1'");
+  await sql("DELETE FROM total_mensual WHERE reto = 'R99.1'");
+});
+
+test('consultas guardadas: valen, y de ninguna sale un número de sesión', async () => {
+  const carpeta = new URL('../consultas/', import.meta.url);
+  const hoy = diaHace(0);
+  const leer = (nombre) => readFileSync(new URL(nombre, carpeta), 'utf8').replaceAll('{dia}', hoy).replaceAll('{juego}', '%');
+  const consultas = readdirSync(carpeta).filter((n) => n !== 'purgar.sql');
+  assert.ok(consultas.length >= 6);
+  const sacado = {};
+  for (const nombre of consultas) {
+    sacado[nombre] = await sql(leer(nombre));
+    assert.ok(!/[0-9a-f]{32}/.test(JSON.stringify(sacado[nombre])), `${nombre} saca un número de sesión`);
+  }
+  const [{ sesiones, hechos }] = sacado['purgar-contar.sql'];
+  assert.ok(sesiones > 0 && hechos > 0);
+  assert.equal(sacado['sesiones-del-dia.sql'].length, sesiones);
+  assert.equal(sacado['hechos-del-dia.sql'].length, hechos);
+  // Cada hecho va con su sesión: el puesto es el mismo en las dos.
+  const puestos = new Set(sacado['sesiones-del-dia.sql'].map((s) => s.orden));
+  assert.ok(sacado['hechos-del-dia.sql'].every((h) => puestos.has(h.orden)));
+  const borrar = leer('purgar.sql').replace(/--.*/g, '').split(';').map((s) => s.trim()).filter(Boolean);
+  assert.ok(borrar.length === 2 && borrar.every((s) => s.startsWith('DELETE FROM') && s.includes(`dia = '${hoy}'`)));
 });
 
 test('cabeceras: solo lee Content-Type, Content-Length y Origin, y no guarda nada de lo demás', async () => {

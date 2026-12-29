@@ -1,0 +1,35 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-del-barco-a-la-grua a 1280 de ancho, 196 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero barco Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero barco Movido { linea: 3 }        (18, 62) 561×48 halo
+   c6             casillero grua Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   l4             llave de la 08                             (543, 128) 28×28 halo
+   k-l4           Llave: (571, 142) → (691, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×180
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero barco Movido { linea: 3 }        (18, 62) 561×48 halo ✕
+   c6             casillero grua Vivo                        (18, 118) 561×48 realce
+   t3             taquilla 08 «canela» (6 casillas)          (691, 36) 108×64
+   l4             llave de la 08                             (543, 128) 28×28
+   k-l4           Llave: (571, 142) → (691, 69)

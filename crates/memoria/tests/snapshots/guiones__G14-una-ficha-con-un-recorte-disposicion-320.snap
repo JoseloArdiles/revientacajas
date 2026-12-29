@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-una-ficha-con-un-recorte a 320 de ancho, 358 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×76
+── Paso 2 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×76
+   b2             bandeja de main                            (8, 36) 304×56 halo
+── Paso 3 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×114
+   b2             bandeja de main                            (8, 36) 304×88
+   c6             casillero parte Vivo                       (18, 62) 284×48 halo
+   t4             taquilla 08 «02:15 ruido en el tejado» (24 casillas) (8, 264) 300×86 halo
+   l5             llave de la 08                             (266, 72) 28×28 halo
+   k-l5           Llave: (280, 100) → (280, 264)
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×114
+   b2             bandeja de main                            (8, 36) 304×176
+   c6             casillero parte Vivo                       (18, 62) 284×48
+   c9             casillero aviso Vivo                       (18, 118) 284×80 halo
+   f7             campo texto None                           (26, 166) 268×26
+   t4             taquilla 08 «02:15 ruido en el tejado» (24 casillas) (8, 264) 300×86
+   v0-p8          ventanilla Visita                          (108, 284) 196×26
+   v1-p8          ventanilla Visita                          (12, 306) 100×26
+   l5             llave de la 08                             (266, 72) 28×28
+   p8             pase Visita                                (270, 169) 20×20 halo
+   k-l5           Llave: (280, 100) → (280, 264)
+   k-p8           Visita: (290, 179) → (206, 310)
+── Paso 5 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×114
+   b2             bandeja de main                            (8, 36) 304×176
+   c6             casillero parte Vivo                       (18, 62) 284×48
+   c9             casillero aviso Vivo                       (18, 118) 284×80 halo
+   f7             campo texto None                           (26, 166) 268×26
+   t4             taquilla 08 «02:15 ruido en el tejado» (24 casillas) (8, 264) 300×86
+   v0-p8          ventanilla Visita                          (108, 284) 196×26
+   v1-p8          ventanilla Visita                          (12, 306) 100×26
+   l5             llave de la 08                             (266, 72) 28×28
+   p8             pase Visita                                (270, 169) 20×20
+   k-l5           Llave: (280, 100) → (280, 264)
+   k-p8           Visita: (290, 179) → (206, 310)
+── Paso 6 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 236) 304×114
+   t4             taquilla 08 «» (24 casillas)               (8, 264) 300×86 halo

@@ -1,0 +1,49 @@
+# Guion G06-pase-de-obra: `&mut` cambia lo de dentro sin quedarse la llave, y el dueño tiene que ser `mut` (C06.2).
+# Compila. Qué pasa sin ese `mut` es la pregunta de R06.6.
+id = "G06-pase-de-obra"
+titulo = "Entrar a cambiar algo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("patio");
+    let obra = &mut plano;
+    obra.push_str(" y pozo");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "compila", salida = "patio y pozo\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "patio" } },
+]
+narracion = "`plano` es dueño de la taquilla 08 y lleva `mut`. Ese permiso hace falta: un dueño que no puede cambiar lo suyo tampoco puede dejar que lo cambie otro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "obra", tipo = "obra" }]
+narracion = "`&mut plano` pide un pase de obra. La llave se queda con `plano`, pero mientras dure este pase no entra nadie más. Tampoco `plano`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "obra", nuevo = { texto = "patio y pozo" } }]
+narracion = "`obra` escribe en la taquilla 08, la de `plano`: no hay otra. No se vuelve a usar, así que el pase acaba aquí y se abre la puerta."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "plano" },
+    { op = "imprimir", texto = "patio y pozo" },
+]
+narracion = "`plano` puede volver a entrar, y encuentra el cambio hecho."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "El dueño se va y su taquilla se vacía, una sola vez."

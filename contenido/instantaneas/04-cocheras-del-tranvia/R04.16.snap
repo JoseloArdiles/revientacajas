@@ -1,0 +1,53 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.16-tres-avisos-al-anden.toml
+---
+{
+  "reto": "R04.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`{integer}` is not an iterator",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0277]: `{integer}` is not an iterator\n --> src/main.rs:2:18\n  |\n2 |     for aviso in 3 {\n  |                  ^ `{integer}` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `{integer}`\n  = note: if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`\n  = note: required for `{integer}` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`{integer}` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Nota",
+              "original": "if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `{integer}` to implement `IntoIterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Se cierran las puertas\nPuerta 7 cerrada\nPuerta 8 cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

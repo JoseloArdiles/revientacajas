@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.15"
+tipo = "arreglar"
+titulo = "La alarma del puesto"
+nivel = "N2"
+conceptos = ["C02.5"]
+estado = "publicado"
+personaje = "palanca"
+etiquetas = ["desastre-palanca"]
+enunciado = "El Palanca ha apuntado la alarma con un 1. El programa tiene que imprimir `¿Alarma? true`. ¿Qué cambio lo consigue?"
+codigo = '''
+fn main() {
+    let alarma: @@molde:bool@@ = @@valor:1@@;
+    println!("¿Alarma? {alarma}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `bool` no es un número disfrazado: vale `true` o `false`, y ningún otro valor le sirve. Cambiar el tipo por uno de
+números también compila, pero entonces `alarma` guarda un 1, y quien lea el cartel tendrá que adivinar qué significa.
+El tipo bueno dice las cosas por su nombre.
+"""
+explicacion_facil = """
+Un `bool` solo vale `true` o `false`.
+Un 1 no es un `bool`.
+Por eso el programa no compila.
+
+También compila si cambias `bool` por un tipo de números.
+Pero entonces el cartel dice 1, y nadie sabe qué significa.
+Con `true`, el cartel se entiende.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos valores admite un `bool`? ¿Llevan comillas?" },
+    { herramienta = "rayos_x", texto = "Un cambio puede compilar y aun así imprimir otra cosa. Compara cada uno con lo que hay que imprimir.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let vendido: bool = false;` imprime `false` con `{vendido}`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+¿Alarma? true
+'''
+
+[[arreglar.propuestas]]
+zonas = { molde = "bool", valor = "true" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { molde = "bool", valor = '"true"' }
+malentendido = "true-va-entre-comillas"
+feedback = "La palabra es esa. Con comillas pasa a ser un texto, y un texto no cabe en un `bool`."
+
+[[arreglar.propuestas]]
+zonas = { molde = "u8", valor = "1" }
+malentendido = "true-es-un-uno"
+feedback = "Compila, pero imprime `¿Alarma? 1`. Un 1 no quiere decir «sí» hasta que alguien lo explica."
+
+[[arreglar.propuestas]]
+zonas = { molde = "bool", valor = "1 as bool" }
+malentendido = "true-es-un-uno"
+feedback = "Un número no se convierte en un `bool` con `as`: el Escribano no lo deja. Al revés sí se puede, pero aquí no hace falta."

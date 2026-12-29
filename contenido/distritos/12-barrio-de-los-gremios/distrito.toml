@@ -1,0 +1,81 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 12 de la Línea 1 (canon c.1): un genérico es un molde ajustable, y el cerrajero talla una copia por cada tipo con el que se
+# usa. Un *trait* es una insignia de gremio: dice lo que hay que saber hacer, y cada `impl` es un examen.
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de los moldes y de lo que se les puede pedir; las insignias, de definir un *trait*, demostrarlo
+# y aprovechar lo que ya viene hecho; los maestros, de las dos cosas a la vez: quién puede entrar por cada puerta.
+#
+# Y una blindada opcional, con seis ruedas propias y dos mezcladas: los huecos y las insignias, donde más engañan.
+id = "12-barrio-de-los-gremios"
+parada = 12
+nombre = "Barrio de los Gremios"
+publicado = true
+capitulos_libro = ["10.1", "10.2", "18.2"]
+capitulos_temario = [13]
+conceptos = ["C13.1", "C13.2", "C13.3", "C13.4", "C13.5", "C13.6", "C13.7", "C13.8", "C13.9"]
+plan = "plan.md"
+etapa_relacionada = "etapa10_traits"
+desbloqueo = { tras = ["11-correos-y-telegrafos"] }
+pestillo = "El reconocimiento del gremio"
+insignia = "insignia_de_gremio"
+
+[[cajas]]
+id = "fundicion"
+nombre = "La hucha de la fundición"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C13.1", nivel = "N1", variantes = ["R13.8", "R13.10", "R13.11"] },
+    { concepto = "C13.2", nivel = "N1", variantes = ["R13.9", "R13.12", "R13.13"] },
+    { concepto = "C13.2", nivel = "N2", variantes = ["R13.5", "R13.14", "R13.15"] },
+    { concepto = "C13.3", nivel = "N2", variantes = ["R13.1", "R13.16", "R13.17"] },
+]
+
+[[cajas]]
+id = "insignias"
+nombre = "La caja de las insignias"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C13.7", nivel = "N1", variantes = ["R13.7", "R13.18", "R13.19"] },
+    { concepto = "C13.4", nivel = "N2", variantes = ["R13.2", "R13.20", "R13.21"] },
+    { concepto = "C13.5", nivel = "N2", variantes = ["R13.3", "R13.22", "R13.23"] },
+    { concepto = "C13.4", nivel = "N3", variantes = ["R13.24", "R13.25", "R13.26"] },
+]
+
+[[cajas]]
+id = "maestros"
+nombre = "La caja de los maestros"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C13.6", nivel = "N2", variantes = ["R13.6", "R13.27", "R13.28"] },
+    { concepto = "C13.7", nivel = "N2", variantes = ["R13.4", "R13.29", "R13.30"] },
+    { concepto = "C13.3", nivel = "N3", variantes = ["R13.31", "R13.32", "R13.33"] },
+    { concepto = "C13.8", nivel = "N3", variantes = ["R13.34", "R13.35", "R13.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de contar huecos (cuántos hay, a qué tipo se ajusta cada uno y cuántas copias salen) y de saber
+# qué insignia hace cada cosa: dos métodos con el mismo nombre, dos `impl` en una firma y lo que falta en un `derive`.
+[[cajas]]
+id = "arca"
+nombre = "El arca de las tres llaves"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C13.1", nivel = "N2", variantes = ["R13.50", "R13.51"] },
+    { concepto = "C13.9", nivel = "N2", variantes = ["R13.52", "R13.53"] },
+    { concepto = "C13.2", nivel = "N3", variantes = ["R13.54", "R13.55"] },
+    { concepto = "C13.5", nivel = "N3", variantes = ["R13.56", "R13.57"] },
+    { concepto = "C13.6", nivel = "N3", variantes = ["R13.58", "R13.59"] },
+    { concepto = "C13.7", nivel = "N3", variantes = ["R13.60", "R13.61"] },
+]
+
+[caja_del_distrito]
+montaje = "J13m"
+reto = "J13"

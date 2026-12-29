@@ -1,0 +1,123 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF6m, y del juego en la web: contestar lo que contesta tu cerradura. La entrada es otra, y por eso la salida no es la del montaje.
+id = "PF6.3"
+tipo = "predecir_salida"
+titulo = "El juego llama a la puerta"
+nivel = "N2"
+conceptos = ["C12.4", "C16.5"]
+estado = "publicado"
+enunciado = "Es la hora. El juego manda cuatro líneas a tu cerradura: `409 904`, `409 40`, `4816 4190` y `409 409`. ¿Qué contesta?"
+enunciado_facil = "Es la hora. El juego manda 4 líneas a tu cerradura: `409 904`, `409 40`, `4816 4190` y `409 409`. ¿Qué contesta?"
+codigo = '''
+use std::io;
+
+use cerradura::caja::{Caja, ErrorCaja};
+use cerradura::entrada::leer_combinacion;
+
+fn responder(linea: &str) -> Result<String, ErrorCaja> {
+    let (secreto, intento) =
+        linea.split_once(' ').unwrap_or((linea, ""));
+    let secreto = leer_combinacion(secreto, secreto.len())
+        .map_err(ErrorCaja::Combinacion)?;
+    let pistas = Caja::nueva(secreto, 1).probar(intento)?;
+    Ok(pistas.iter().map(|p| p.to_string()).collect())
+}
+
+fn main() {
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        match responder(&linea) {
+            Ok(pistas) => println!("{pistas}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "12.3"
+explicacion = """
+En la primera, el 0 está en su sitio, y el 9 y el 4 se han cambiado el suyo. La segunda trae dos cifras, y hacen falta tres. La tercera es otra caja, de cuatro: el 4 en su sitio, el 1 en otro, y ni el 9 ni el 0.
+La cuarta es la buena. Y la cerradura que la reconoce la has montado tú.
+"""
+explicacion_facil = """
+- `409 904`: el 0 está en su sitio. El 9 y el 4 se han cambiado el suyo.
+- `409 40`: trae 2 cifras, y hacen falta 3.
+- `4816 4190`: es otra caja, de 4 cifras. El 4 está en su sitio, y el 1, en otro. El 9 y el 0 no están.
+- `409 409`: es la buena.
+
+La cerradura que la reconoce la has montado tú.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada línea es una caja distinta: lo primero que lleva es su secreto. ¿Cuántas cifras tiene cada una?" },
+    { herramienta = "rayos_x", texto = "Si `responder` da un `Err`, la línea empieza por `ERROR`. El motivo lo escribe la pieza de la entrada.", lineas = [18, 19] },
+    { herramienta = "chuleta", texto = "`72 27` da `~~`. `72 7` da `ERROR son 2 y hay 1`, y `72 7x`, `ERROR sobra 'x'`." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "cerradura"
+contenido = '''
+pub mod caja;
+pub mod comparador;
+pub mod entrada;
+pub mod pista;
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/caja.rs"
+de = "PF4"
+
+[verificacion]
+resultado = "compila"
+entrada = '''
+409 904
+409 40
+4816 4190
+409 409
+'''
+salida = '''
+~#~
+ERROR son 3 y hay 2
+#~..
+###
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+~#~
+ERROR son 3 y hay 2
+#...
+###
+'''
+malentendido = "en-otro-sitio-es-que-no-esta"
+feedback = "Casi. En la tercera, el secreto es `4816`: el 1 está, pero es el tercero. Le toca una `~`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+~#~
+'''
+malentendido = "un-err-para-el-programa"
+feedback = "La primera está bien. Con la segunda sale un `ERROR`, y `main` sigue leyendo: el juego espera una respuesta por línea."
+
+[[predecir_salida.conocidas]]
+salida = '''
+~#~
+ERROR son 3 y hay 2
+ERROR son 3 y hay 4
+###
+'''
+malentendido = "la-caja-recuerda-la-de-antes"
+feedback = "La tercera línea trae su propio secreto, `4816`, que tiene cuatro cifras. Cada línea es una caja nueva."

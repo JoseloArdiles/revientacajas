@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.28"
+tipo = "senalar"
+titulo = "Horas extra en telégrafos"
+nivel = "N2"
+conceptos = ["C12.5", "C12.4"]
+estado = "publicado"
+enunciado = "Dos funciones para el turno de telégrafos. Cada una abre un telegrama con `?`, y el Escribano solo deja pasar una. ¿Cuál se queda fuera?"
+enunciado_facil = "Hay 2 funciones para el turno de telégrafos. Cada una abre un `Result` con `?`. El Escribano solo deja pasar una. ¿Cuál se queda fuera?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn en_minutos(texto: &str) -> Result<u32, ParseIntError> {
+    let horas: u32 = texto.parse()?;
+    Ok(horas * 60)
+}
+
+fn es_de_noche(texto: &str) -> bool {
+    let hora: u32 = texto.parse()?;
+    hora > 20
+}
+
+fn main() {
+    println!("{:?}", en_minutos("2"));
+    println!("{}", es_de_noche("22"));
+}
+'''
+libro = "9.2"
+explicacion = """
+Las dos líneas del [[interrogacion|`?`]] hacen lo mismo, y lo que cambia es la firma. `es_de_noche` promete un `bool`, y un error no cabe en un sí o un no: el
+tubo no lleva a ninguna parte, artículo E0277. Se arregla prometiendo un `Result<bool, ParseIntError>` y acabando con `Ok(hora > 20)`, o leyendo
+el telegrama ahí mismo con un `match`.
+"""
+explicacion_facil = """
+Las 2 líneas del [[interrogacion|`?`]] hacen lo mismo. Lo que cambia es la firma.
+
+`es_de_noche` promete un `bool`: un sí o un no. Ahí no cabe un error.
+El `?` no tiene por dónde devolverlo. Es el artículo E0277.
+
+Hay 2 arreglos:
+
+- Prometer un `Result<bool, ParseIntError>` y acabar con `Ok(hora > 20)`.
+- Leer el `Result` ahí mismo, con un `match`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si el texto no fuera un número, ¿con qué contestaría cada función?" },
+    { herramienta = "rayos_x", texto = "Los dos `?` son iguales. Compara lo que promete cada firma detrás de la flecha.", lineas = [3, 8] },
+    { herramienta = "chuleta", texto = "En `fn doble(t: &str) -> u32 { let n: u32 = t.parse()?; n * 2 }` tampoco se puede: en un `u32` no cabe un error." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]
+
+[senalar]
+pregunta = "Toca la línea del `?` que no tiene por dónde devolver el error."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "«22» es un número, y ahí el `?` no hace falta", malentendido = "un-result-es-su-valor" },
+    { texto = "Esa función promete un `bool`, y un error no lo es", correcta = true },
+    { texto = "Quien la llama es `main`, y `main` no devuelve nada", malentendido = "el-tubo-va-directo-a-main" },
+]

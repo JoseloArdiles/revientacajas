@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.28-horas-extra-en-telegrafos.toml
+---
+{
+  "reto": "R12.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)",
+          "linea": 9,
+          "columna": 34,
+          "texto": "error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\n --> src/main.rs:9:34\n  |\n8 | fn es_de_noche(texto: &str) -> bool {\n  | ----------------------------------- this function should return `Result` or `Option` to accept `?`\n9 |     let hora: u32 = texto.parse()?;\n  |                                  ^ cannot use the `?` operator in a function that returns `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot use the `?` operator in a function that returns `bool`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function should return `Result` or `Option` to accept `?`",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

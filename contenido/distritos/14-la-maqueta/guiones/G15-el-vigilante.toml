@@ -1,0 +1,67 @@
+# Guion G15-el-vigilante: una prueba pasa aunque la función está mal, y la otra la descubre (C15.3). Es el programa de R15.4.
+id = "G15-el-vigilante"
+titulo = "El vigilante y las claves"
+escena = "ensayos"
+codigo = '''
+fn digitos_distintos(codigo: &[u8]) -> bool {
+    for i in 0..codigo.len() {
+        for j in 0..codigo.len() {
+            if codigo[i] == codigo[j] {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn codigo_sin_repetidos() {
+        assert!(digitos_distintos(&[1, 2, 3]));
+    }
+
+    #[test]
+    fn codigo_con_repetidos() {
+        assert!(!digitos_distintos(&[1, 2, 1]));
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "ensayo", nombre = "codigo_sin_repetidos" },
+    { op = "ensayo", nombre = "codigo_con_repetidos" },
+]
+narracion = "Dos ensayos: una clave sin cifras repetidas y otra con el 1 dos veces."
+hipotesis = "En la primera vuelta, ¿cuánto valen `i` y `j`?"
+
+[[paso]]
+linea = 23
+ops = [{ op = "ensayo", nombre = "codigo_con_repetidos", pasa = true }]
+narracion = "En `[1, 2, 1]` hay un repetido, y la función dice que lo hay: verde. Parece que va bien."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "ensayo", nombre = "codigo_sin_repetidos", pasa = false, mensaje = '''assertion failed: digitos_distintos(&[1, 2, 3])''' },
+]
+narracion = "En `[1, 2, 3]` no hay ninguno, y la función también dice que lo hay: roja. `assert!` no tiene `left` ni `right`, solo enseña lo que ha comprobado."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "ensayo", nombre = "codigo_sin_repetidos", pasa = false, mensaje = '''assertion failed: digitos_distintos(&[1, 2, 3])''' },
+]
+narracion = "Con `i` a 0 y `j` a 0 se compara la primera cifra con ella misma, y siempre es igual. El vigilante se ha visto en el espejo."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "ensayo", nombre = "codigo_sin_repetidos", pasa = false, mensaje = '''assertion failed: digitos_distintos(&[1, 2, 3])''' },
+]
+narracion = "Si `j` empieza en `i + 1`, solo se compara con las que vienen detrás. Hacían falta los dos ensayos: con uno, el fallo no se veía."

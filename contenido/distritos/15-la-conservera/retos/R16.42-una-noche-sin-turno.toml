@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.42"
+tipo = "predecir_salida"
+titulo = "Una noche sin turno"
+nivel = "N3"
+conceptos = ["C16.10", "C16.5"]
+estado = "publicado"
+enunciado = "Cada número son las horas de una noche, y una de ellas nadie trabajó. Las dos funciones se parecen. ¿Qué imprime este programa?"
+enunciado_facil = "Cada número son las horas de una noche. Hay una noche en la que nadie trabajó. Las 2 funciones se parecen. ¿Qué imprime este programa?"
+codigo = '''
+fn bucle(noches: &[u32]) -> u32 {
+    let mut horas = 0;
+    for n in noches {
+        if *n == 0 {
+            break;
+        }
+        horas += n;
+    }
+    horas
+}
+
+fn cinta(noches: &[u32]) -> u32 {
+    noches.iter().filter(|n| **n != 0).sum()
+}
+
+fn main() {
+    let noches = [8, 6, 0, 7];
+    println!("{} y {}", bucle(&noches), cinta(&noches));
+}
+'''
+libro = "13.4"
+explicacion = """
+El `break` acaba el bucle en el 0, y el 7 no se llega a sumar: 14. [[filter|`filter`]] retira el 0 y sigue con lo que queda: 21. Para que fueran iguales, el bucle tendría
+que llevar `continue`. Antes de cambiar un bucle por una cadena, mira si para antes de tiempo.
+"""
+explicacion_facil = """
+- En `bucle`, el `break` acaba el bucle en el 0. El 7 no se suma: 14.
+- En `cinta`, [[filter|`filter`]] retira el 0 y sigue con lo que queda: 21.
+
+Para que dieran lo mismo, el bucle tendría que llevar `continue`.
+Antes de cambiar un bucle por una cadena, mira si para antes de tiempo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos se encuentran con el 0. ¿Qué hace cada una con lo que viene después?" },
+    { herramienta = "rayos_x", texto = "`break` acaba algo. `filter` retira algo. ¿El qué?", lineas = [5, 13] },
+    { herramienta = "chuleta", texto = "`continue` se salta una vuelta. `break` se salta todas las que quedan." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+14 y 21
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+14 y 14
+'''
+malentendido = "filter-para-la-cinta"
+feedback = "El bucle está bien. Pero `filter` no para la cinta transportadora: retira el 0, y el 7 pasa detrás."
+
+[[predecir_salida.conocidas]]
+salida = '''
+21 y 21
+'''
+malentendido = "break-solo-salta-una-vuelta"
+feedback = "La cadena está bien. En el bucle, `break` no se salta solo el 0: lo acaba, y el 7 ya no cuenta."

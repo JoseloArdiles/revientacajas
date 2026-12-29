@@ -1,0 +1,55 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: Empieza el circuito de `for intento in 1..4`: el tranvía para 3 veces. La parada 4 no está incluida. Vuelta 1 de 3: `intento` vale 1.
+   bandeja b1 de main
+     bloque a8 (línea 2)
+     c9 intento: i32, vivo, valor 1
+── Paso 3 · línea 3
+   Línea 3: Se lee `intento`: vale 1.
+   bandeja b1 de main
+     bloque a8 (línea 2)
+     c9 intento: i32, vivo, valor 1
+── Paso 4 · línea 2
+   Línea 2: Vuelta 2 de 3: `intento` vale 2.
+   bandeja b1 de main
+     bloque a10 (línea 2)
+     c11 intento: i32, vivo, valor 2
+── Paso 5 · línea 3
+   Línea 3: Se lee `intento`: vale 2.
+   bandeja b1 de main
+     bloque a10 (línea 2)
+     c11 intento: i32, vivo, valor 2
+── Paso 6 · línea 2
+   Línea 2: Vuelta 3 de 3: `intento` vale 3.
+   bandeja b1 de main
+     bloque a12 (línea 2)
+     c13 intento: i32, vivo, valor 3
+── Paso 7 · línea 3
+   Línea 3: Se lee `intento`: vale 3.
+   bandeja b1 de main
+     bloque a12 (línea 2)
+     c13 intento: i32, vivo, valor 3
+── Paso 8 · línea 5
+   Línea 5: El circuito de `for intento in 1..4` termina: no quedan más paradas. Empieza el circuito de `for aviso in (1..=2).rev()`: el tranvía para 2 veces. Vuelta 1 de 2: `aviso` vale 2.
+   bandeja b1 de main
+     bloque a17 (línea 5)
+     c18 aviso: i32, vivo, valor 2
+── Paso 9 · línea 6
+   Línea 6: Se lee `aviso`: vale 2.
+   bandeja b1 de main
+     bloque a17 (línea 5)
+     c18 aviso: i32, vivo, valor 2
+── Paso 10 · línea 5
+   Línea 5: Vuelta 2 de 2: `aviso` vale 1.
+   bandeja b1 de main
+     bloque a19 (línea 5)
+     c20 aviso: i32, vivo, valor 1
+── Paso 11 · línea 6
+   Línea 6: Se lee `aviso`: vale 1. El circuito de `for aviso in (1..=2).rev()` termina: no quedan más paradas.
+   bandeja b1 de main

@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.56"
+tipo = "compila"
+titulo = "El recibo de la tasación"
+nivel = "N3"
+conceptos = ["C03.5", "C02.5"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "El joyero tasa una piedra de dos quilates y se guarda el recibo. ¿Compila este programa?"
+enunciado_facil = "El joyero tasa una piedra de 2 quilates y guarda el recibo. ¿Compila este programa?"
+codigo = '''
+fn tasar(quilates: u32) {
+    println!("Vale {}", quilates * 90);
+}
+
+fn main() {
+    let recibo = tasar(2);
+    println!("Vacío: {}", recibo == ());
+}
+'''
+libro = "3.3"
+explicacion = """
+Compila. Una función sin flecha también entrega algo: la caja vacía, `()`, el [[valor-vacio|valor vacío]]. Es un valor como
+otro cualquiera, así que se puede guardar en `recibo` y comparar con otro `()`. Los dos son iguales, y la respuesta es
+`true`. Casi nunca hace falta escribirlo, pero Rust no hace excepciones con él.
+"""
+explicacion_facil = """
+El programa compila.
+Una función sin flecha también entrega algo: `()`, el [[valor-vacio|valor vacío]].
+Es como una caja sin nada dentro.
+
+`()` es un valor como otro cualquiera.
+Se puede guardar en `recibo` y comparar con otro `()`.
+Los 2 son iguales.
+Por eso la respuesta es `true`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La firma de `tasar` no lleva flecha. ¿Qué llega entonces a la línea que la llama?" },
+    { herramienta = "rayos_x", texto = "En la línea 7 hay un `==`. ¿Qué hay a cada lado, y qué clase de respuesta da?", lineas = [6, 7] },
+    { herramienta = "chuleta", texto = "`let igual = 3 == 3;` guarda un `true`. Con `==` se comparan dos valores del mismo tipo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vale 180
+Vacío: true
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`tasar` no entrega nada, y `recibo` se queda sin valor"
+malentendido = "la-caja-vacia-no-es-un-valor"
+feedback = "Tiene sentido, porque no hay flecha. Pero sin flecha sale la caja vacía, `()`, y una caja vacía también se puede guardar."
+
+[[compila.motivos]]
+texto = "La línea 7 cambia `recibo`, que no lleva `mut`"
+malentendido = "comparar-es-guardar"
+feedback = "Con un solo `=` lo cambiaría. Con `==` se pregunta si son iguales, y `recibo` se queda como estaba."
+
+[[compila.motivos]]
+texto = "En la firma falta `-> u32`, porque `tasar` da un 180"
+malentendido = "imprimir-es-devolver"
+feedback = "El 180 se ve en la pantalla y ahí se queda: imprimir no es devolver. La función no entrega ningún número, y su firma está bien."
+
+[[compila.salidas]]
+salida = '''
+Vale 180
+Vacío: false
+'''
+malentendido = "imprimir-es-devolver"
+feedback = "Sería así si en `recibo` estuviera el 180. Pero ese número solo se ha impreso: a `recibo` llega la caja vacía, que es igual que `()`."
+
+[[compila.salidas]]
+salida = '''
+Vale 180
+Vacío: true
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Vale 180
+Vacío: ()
+'''
+malentendido = "comparar-es-guardar"
+feedback = "En `recibo` hay un `()`, es verdad. Pero se imprime la respuesta a `recibo == ()`, y una comparación da `true` o `false`."

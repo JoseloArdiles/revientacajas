@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.8"
+tipo = "opcion_multiple"
+titulo = "¿Pánico o telegrama?"
+nivel = "N2"
+conceptos = ["C12.1", "C12.3"]
+estado = "publicado"
+enunciado = "Alguien teclea `4a9` como combinación, y este programa se lo explica y sigue. ¿En cuál de estos casos sería mejor un pánico?"
+enunciado_facil = "Alguien teclea `4a9` como combinación. Este programa le explica el fallo y sigue. ¿En cuál de estos casos sería mejor un pánico?"
+codigo = '''
+fn main() {
+    match "4a9".parse::<u32>() {
+        Ok(n) => println!("Pruebo con {n}"),
+        Err(e) => println!("Otra vez: {e}"),
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+La pregunta es de quién es el fallo. Si es de quien usa el programa, o de la red, puede pasar cualquier día: [[result|`Result`]], y se sigue.
+Si solo puede pasar porque el programa está mal escrito, [[panico|pánico]]: un `panic!`, o un `expect` con un mensaje claro. En una prueba, `unwrap`
+también está bien, porque ahí el pánico es un fallo que se ve.
+"""
+explicacion_facil = """
+Pregúntate de quién es el fallo:
+
+- Si es de quien usa el programa, o de la red, puede ocurrir cualquier día. Usa un [[result|`Result`]], y el programa sigue.
+- Si solo ocurre porque el programa está mal escrito, usa un [[panico|pánico]]. Vale un `panic!`, o un `expect` con un mensaje claro.
+
+En una prueba, `unwrap` también está bien.
+Ahí, el pánico es un fallo que se ve.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada caso, pregúntate si puede pasar un día cualquiera, con el programa bien hecho." },
+    { herramienta = "rayos_x", texto = "Esta rampa está porque alguien puede teclear mal. ¿En qué caso no habría a quién explicarle nada?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Un buzón lleno es cosa de cualquier lunes: `Result`. Un mes 13 que ha calculado el propio programa, pánico." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Otra vez: invalid digit found in string
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "No hay ningún récord guardado, porque nadie ha jugado aún"
+malentendido = "cualquier-fallo-es-panico"
+feedback = "Es lo normal en la primera partida. Con un `Result`, el programa lo sabe y empieza una lista nueva."
+
+[[opcion_multiple.opciones]]
+texto = "Se corta la red mientras se descargan unos retos"
+malentendido = "cualquier-fallo-es-panico"
+feedback = "Nadie ha programado nada mal, y al rato puede volver. Con un `Result`, se avisa y se prueba otra vez."
+
+[[opcion_multiple.opciones]]
+texto = "Una caja sale con 0 dígitos, y el programa nunca las hace así"
+correcta = true
+al_acertar = "Si pasa, el error está en el programa: mejor pararse ahí y verlo."
+
+[[opcion_multiple.opciones]]
+texto = "Quien juega pulsa Intro sin escribir nada"
+malentendido = "cualquier-fallo-es-panico"
+feedback = "Pasa todos los días. Se le dice que falta la combinación, y vuelve a probar: un `Result`."
+
+[porque]
+razones = [
+    { texto = "Un pánico le explica a quien juega qué ha hecho mal", malentendido = "expect-es-para-quien-juega" },
+    { texto = "Un fallo es un fallo, y lo más seguro es parar siempre", malentendido = "cualquier-fallo-es-panico" },
+    { texto = "Solo pasa si el programa está mal, y seguir sería peor", correcta = true },
+]

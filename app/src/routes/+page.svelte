@@ -1,241 +1,430 @@
 <script lang="ts">
-	// Portada provisional: la caja de ejemplo del núcleo, con dos retos «¿Compila?». Las pantallas del
-	// prólogo (P01, P08...) la sustituirán en H1a.
+	// La portada (P01, plan 4.4.1): volver al golpe en un clic. Abre ya la última partida, así que al pulsar
+	// «Seguir el golpe» no hay que esperar a nada.
+	//
+	// Con sitio, al lado del menú está la puerta de la cámara con sus 15 pestillos; en estrecho se queda en la tira.
+	// Del menú están las entradas de las pantallas que ya existen. Con el golpe del siglo hecho, la puerta está abierta y
+	// las noches son libres: en vez de por dónde seguir, lo que hay para esta noche.
 	import { onMount } from 'svelte';
-	import {
-		cargarMotor,
-		minutosAhora,
-		type Evento,
-		type Motor,
-		type Respuesta,
-		type VistaPartida
-	} from '#lib/nucleo/motor.ts';
-	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
+	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import { hayMercado } from '#lib/coleccion/genero.ts';
+	import { MODO_CLASICO, LIBRO } from '#lib/enlaces.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { explorado } from '#lib/estado/lecturas.ts';
+	import type CajonSecreto from '#lib/interfaz/CajonSecreto.svelte';
+	import Entrada from '#lib/interfaz/Entrada.svelte';
+	import Fileteado from '#lib/interfaz/Fileteado.svelte';
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import Logo from '#lib/interfaz/Logo.svelte';
+	import Pestillos from '#lib/interfaz/Pestillos.svelte';
+	import Plaquita from '#lib/interfaz/Plaquita.svelte';
+	import Problema from '#lib/interfaz/Problema.svelte';
+	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
+	import { cargarWasm, type Parada } from '#lib/nucleo/motor.ts';
+	import type NochesLibres from '#lib/plano/NochesLibres.svelte';
+	import type PortadaViva from '#lib/plano/PortadaViva.svelte';
+	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
+	import { avisarListo, cerrarElJuego, esEscritorio } from '#lib/plataforma.ts';
+	import { cuandoHayaUnRato } from '#lib/rato.ts';
+	import { dondeSeguir, finalSuperado } from '#lib/rutas.ts';
+	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
+	import * as textos from '#lib/textos.ts';
+	import { VERSION_TEMPRANA } from '#lib/version.ts';
 
-	let motor: Motor | undefined;
-	let version = $state('');
-	let vista = $state<VistaPartida | undefined>();
-	let elegida = $state<Respuesta | undefined>();
-	let eventos = $state<Evento[]>([]);
+	let lista = $state(false);
 	let error = $state('');
 
-	// La portada solo sabe pintar cajas con ruedas; la taquilla tendrá su propia pantalla.
-	const cerradura = $derived.by(() => {
-		const actual = vista?.en_juego?.cerradura;
-		return actual?.tipo === 'Ruedas' ? actual : undefined;
-	});
-	const explicacion = $derived(
-		eventos.find((e) => e.tipo === 'ExplicacionLista')
-	);
+	const vista = $derived(juego.vista);
+	const seguir = $derived(vista && dondeSeguir(vista));
+	const hoy = $derived(vista?.hoy);
+	const parada = $derived(vista?.paradas.findLast((p) => p.estado === 'abierta'));
+	const libres = $derived(!!vista && finalSuperado(vista));
+	let Noches = $state.raw<typeof NochesLibres>();
 
-	onMount(async () => {
+	let portada = $state<HTMLElement>();
+	/** Lo que se mueve en la portada: llega cuando ya está pintada. */
+	let Viva = $state.raw<typeof PortadaViva>();
+	let insignias = $state<string>();
+
+	/** Las veces seguidas que se ha llevado el dial al cero. A la tercera, sale de dónde viene el juego. */
+	let ceros = 0;
+	let secreto = $state(false);
+	/** El cajón secreto: se descarga al ganárselo y ya se queda, para que al cerrarlo el foco vuelva a su sitio. */
+	let Cajon = $state.raw<typeof CajonSecreto>();
+	function alDial(enElCero: boolean) {
+		ceros = enElCero ? ceros + 1 : 0;
+		if (ceros < 3) return;
+		ceros = 0;
+		secreto = true;
+		import('#lib/interfaz/CajonSecreto.svelte').then((m) => (Cajon = m.default), console.error);
+		explorado({ tipo: 'DialAlCero' });
+	}
+
+	const dondeVa = (parada: Parada) =>
+		parada === 0 ? 'el prólogo' : parada === 'banco' ? 'el Banco Central' : `la parada ${parada} de la Línea 1`;
+
+	onMount(abrir);
+
+	async function abrir() {
+		if (!hayWasm()) return;
+		error = '';
 		try {
-			const cargado = await cargarMotor();
-			motor = cargado.motor;
-			version = cargado.version;
-			empezarCaja();
+			// Quien llega por primera vez no tiene nada que abrir: ve el menú ya, y el núcleo viene después.
+			const conPartida = await juego.seguir();
+			if (juego.vista && finalSuperado(juego.vista)) {
+				Noches = (await import('#lib/plano/NochesLibres.svelte')).default;
+			}
+			lista = true;
+			cuandoHayaUnRato()
+				.then(() => import('#lib/plano/PortadaViva.svelte'))
+				.then((m) => (Viva = m.default), console.error);
+			if (!conPartida) await cuandoHayaUnRato(500);
+			const version = await cargarWasm();
 			// Marca para medir el arranque (criterios del spike S1).
 			performance.mark('nucleo-listo');
 			await avisarListo(version);
 		} catch (e) {
-			error = String(e);
-		}
-	});
-
-	function empezarCaja() {
-		const primera = motor?.vista().cajas[0];
-		if (!motor || !primera) return;
-		const { id: caja, parada } = primera;
-		eventos = [];
-		elegida = undefined;
-		vista = motor.despachar({ tipo: 'EmpezarCaja', parada, caja }, minutosAhora()).vista;
-	}
-
-	function responder(accion: 'probar' | 'no-lo-se') {
-		const reto = cerradura?.reto;
-		if (!motor || !reto) return;
-		try {
-			const resultado =
-				accion === 'probar' && elegida
-					? motor.despachar(
-							{ tipo: 'Responder', reto: reto.id, respuesta: elegida, tiempo_ms: 0 },
-							minutosAhora()
-						)
-					: motor.despachar({ tipo: 'NoLoSe', reto: reto.id }, minutosAhora());
-			eventos = resultado.eventos;
-		} catch (e) {
-			error = String(e);
+			console.error(e);
+			error = e instanceof Error ? e.message : String(e);
 		}
 	}
-
-	function siguienteRueda() {
-		if (!motor) return;
-		eventos = [];
-		elegida = undefined;
-		vista = motor.vista();
-	}
-
-	const nombreRespuesta: Record<Respuesta, string> = {
-		Compila: 'Compila',
-		NoCompila: 'No compila'
-	};
 </script>
 
-<main>
-	<header>
-		<h1>Revientacajas</h1>
-		<p class="placa">
-			Esqueleto S1 · núcleo {version || '…'} · {esEscritorio() ? 'escritorio' : 'web'}
-			{#if esEscritorio()}· <a href="/taller">Ir al taller</a>{/if}
-			· <a href="/ajustes/aspecto">Ajustes</a>
-			<!-- En el escritorio se abre en el navegador del sistema, no en esta ventana (S9). -->
-			· <a href="https://book.rustlang-es.org/" rel="external">El Libro</a>
-			<!-- Solo en desarrollo: en la app de escritorio no hay barra de direcciones para llegar. -->
-			{#if import.meta.env.DEV}
-				· <a href="/dev/editor">Banco del editor</a> · <a href="/dev/tema">Muestrario del tema</a>
-			{/if}
-		</p>
-	</header>
+<svelte:head><title>Revientacajas</title></svelte:head>
+<svelte:window onkeydown={(e) => esAtajo(e) && !e.repeat && alDial(e.key === '0')} />
 
-	{#if error}
-		<p class="error" role="alert">{error}</p>
-	{:else if !cerradura}
-		<p>Cargando el núcleo…</p>
-	{:else if !cerradura.reto}
-		<section aria-labelledby="titulo-abierta">
-			<h2 id="titulo-abierta">Caja abierta</h2>
-			<p>Has alineado las {cerradura.alineadas} ruedas.</p>
-			<button type="button" class="boton boton--principal" onclick={empezarCaja}
-				>Empezar otra vez</button
-			>
-		</section>
-	{:else}
-		<section aria-labelledby="titulo-reto">
-			<p class="contador">
-				Rueda {cerradura.rueda} de {cerradura.ruedas.length} · alineadas: {cerradura.alineadas} · pilotos:
-				{cerradura.pilotos}
-			</p>
-			<h2 id="titulo-reto">{cerradura.reto.titulo}</h2>
-			<p>{cerradura.reto.enunciado}</p>
-			<pre class="codigo"><code
-					>{#each cerradura.reto.fichas as ficha, i (i)}<span class={ficha.clase}>{ficha.texto}</span
-						>{/each}</code
-				></pre>
+<div class="pared">
+	<main id="contenido" bind:this={portada} data-listo={lista || error ? '' : undefined}>
+		<header>
+			<div class="rotulo">
+				<h1><Logo /></h1>
+				<p class="lema">{libres ? 'Noches libres' : 'El golpe del siglo'}</p>
+			</div>
+			<ConmutadorTema />
+		</header>
 
-			{#if explicacion?.tipo === 'ExplicacionLista'}
-				<div class="veredicto" role="status">
-					<p class="titular">{explicacion.correcta ? '¡Clac! Rueda alineada' : 'Esta vez no'}</p>
-					<p>
-						La respuesta era: <strong>{nombreRespuesta[explicacion.respuesta_correcta]}</strong>.
-					</p>
-					<p>{explicacion.explicacion}</p>
-					<button type="button" class="boton boton--principal" onclick={siguienteRueda}
-						>Siguiente rueda</button
-					>
-				</div>
-			{:else}
-				<fieldset>
-					<legend>Tu combinación</legend>
-					{#each ['Compila', 'NoCompila'] as const as opcion (opcion)}
-						<label>
-							<input type="radio" name="respuesta" value={opcion} bind:group={elegida} />
-							{nombreRespuesta[opcion]}
-						</label>
-					{/each}
-				</fieldset>
-				<div class="acciones">
-					<button
-						type="button"
-						class="boton boton--principal"
-						disabled={!elegida}
-						onclick={() => responder('probar')}
-					>
-						Probar combinación
+		{#if !hayWasm()}
+			<SinWasm />
+		{:else if error}
+			<Problema titulo="No se ha podido abrir el juego">
+				<p>{error}</p>
+				{#snippet botones()}
+					<button class="boton boton--principal" onclick={() => void abrir()}>
+						Volver a intentarlo
 					</button>
-					<button
-						type="button"
-						class="boton boton--secundario"
-						onclick={() => responder('no-lo-se')}
-					>
-						No lo sé todavía
-					</button>
-				</div>
+					<!-- Con la última estropeada o abierta en otra pestaña, volver a intentarlo no basta: allí se arregla, se importa o se
+					elige otra. -->
+					<a class="boton boton--secundario" href="/partidas">Ver las partidas guardadas</a>
+				{/snippet}
+			</Problema>
+		{:else if !lista}
+			<p role="status">Abriendo…</p>
+		{:else}
+			<nav aria-label="Menú principal">
+				{#if vista}
+					<section class="noche" aria-labelledby="titulo-noche">
+						<h2 id="titulo-noche">Esta noche</h2>
+						{#if Noches}
+							<Noches {vista} />
+						{:else}
+							{#if seguir}
+								<Entrada href={seguir.ruta} icono="tranvia" titulo="Seguir el golpe" nota={seguir.lugar} principal />
+								{#if seguir.ruta === '/plano'}
+									<p>Has terminado la primera noche. El tranvía seguirá en una próxima versión.</p>
+								{/if}
+							{/if}
+							{#if hoy?.ausencia && hoy.llaves_por_repasar > 0 && ajustes.valores.avisoRepaso}
+								<Entrada href="/repaso?puesta=si" icono="llave" titulo="Quitar óxido" nota={textos.PUESTA_AL_DIA} />
+							{:else if hoy && hoy.llaves_del_repaso > 0 && ajustes.valores.avisoRepaso}
+								<Entrada href="/repaso" icono="llave" titulo="Repasar ahora" nota={textos.loDelRepaso(hoy)} />
+							{/if}
+							{#if hoy?.golpe_del_dia === 'disponible'}
+								<Entrada
+									href="/golpe-del-dia"
+									icono="dial"
+									titulo="Empezar el golpe del día"
+									nota={textos.GOLPE_DEL_DIA}
+								/>
+							{/if}
+						{/if}
+						{#if hoy?.golpe_del_dia === 'hecho'}
+							<p class="hecho">
+								<Icono nombre="exito" />Golpe del día: hecho. {textos.elDeManana(vista.ajustes.inicio_dia)}
+							</p>
+						{/if}
+					</section>
+					<section class="enDos" aria-labelledby="titulo-banda">
+						<h2 id="titulo-banda">Tu banda</h2>
+						<Entrada
+							href="/plano"
+							icono="plano"
+							titulo="Plano de Herrumbre"
+							nota={parada && `Vas por ${dondeVa(parada.parada)}`}
+						/>
+						<Entrada href="/llavero" icono="llave" titulo="Expediente" nota="Tus llaves y cómo te va." />
+						<Entrada href="/insignias" icono="insignia" titulo="Insignias" nota={insignias ?? 'Las que tienes y las que te faltan.'} />
+						<Entrada
+							href="/cuaderno/apuntes"
+							icono="cuaderno"
+							titulo="Cuaderno"
+							nota="Lo que has aprendido, apuntado con su ejemplo."
+						/>
+						{#if hayMercado(vista)}
+							<Entrada
+								href="/trastienda"
+								icono="reloj"
+								titulo="La trastienda"
+								nota="Tus trofeos, tu pañuelo y el dial."
+							/>
+						{/if}
+						<!-- En la web no se compila: en el sitio del taller, dónde se puede hacer. Con las noches libres, el taller está arriba. -->
+						{#if !esEscritorio()}
+							<Entrada href="/escritorio" icono="lapiz" titulo="Versión de escritorio" nota={textos.TALLER} />
+						{:else if !Noches}
+							<Entrada href="/taller" icono="lapiz" titulo="Taller" nota={textos.TALLER} />
+						{/if}
+					</section>
+				{:else}
+					<Entrada href="/bienvenida" icono="tranvia" titulo="Empezar el golpe" principal />
+					<p>Las partidas se guardan solo en este equipo. No hace falta cuenta.</p>
+				{/if}
+
+				<ul class="pie">
+					<li>
+						<a class="boton boton--texto" href="/ajustes"><Icono nombre="engranaje" />Ajustes</a>
+					</li>
+					{#if vista}
+						<li>
+							<a class="boton boton--texto" href="/partidas">
+								<Icono nombre="casa" />Cambiar de partida (ahora juega {vista.perfil.alias})
+							</a>
+						</li>
+					{:else}
+						<!-- Quien ya tiene partida no lo ve: solo se descarga la primera vez. -->
+						{#await import('#lib/partidas/Importar.svelte')}
+							<!-- Su hueco, para que al llegar no mueva lo de debajo. -->
+							<li class="hueco"><span class="boton boton--texto"><Icono nombre="importar" />Importar progreso</span></li>
+						{:then { default: Importar }}
+							<li><Importar alImportar={() => {}} /></li>
+						{/await}
+					{/if}
+					<li>
+						<!-- En el escritorio, los de fuera se abren en el navegador del sistema, no en esta ventana (S9). -->
+						<a class="boton boton--texto" href={LIBRO} rel="external">
+							<Icono nombre="libro" />El Libro de Rust
+						</a>
+					</li>
+					<li>
+						<a class="boton boton--texto" href="/creditos"><Icono nombre="insignia" />Créditos y licencias</a>
+					</li>
+					<li>
+						{#if esEscritorio()}
+							<button class="boton boton--texto" onclick={() => void cerrarElJuego()}>
+								<Icono nombre="quitar" />Salir del juego
+							</button>
+						{:else}
+							<a class="boton boton--texto" href={MODO_CLASICO} rel="external" target="_blank">
+								<Icono nombre="teclado" />Jugar al modo clásico (terminal)
+							</a>
+						{/if}
+					</li>
+				</ul>
+				{#if portada}<Viva {portada} bind:insignias />{/if}
+			</nav>
+		{/if}
+
+		<footer class={{ abriendo: hayWasm() && !lista && !error }}>
+			<div class="puerta"><PuertaCamara {vista} abierta={libres || undefined} alTocarElDial={alDial} /></div>
+			<Pestillos {vista} />
+			{#if VERSION_TEMPRANA}
+				<p class="version">
+					<a href="/creditos#esta-version" aria-label="Versión temprana {VERSION_TEMPRANA}: qué incluye">
+						<Plaquita>Versión temprana {VERSION_TEMPRANA}</Plaquita>
+					</a>
+				</p>
 			{/if}
-		</section>
-	{/if}
-</main>
+		</footer>
+		<div class="marco"><Fileteado /><p class="lema">Las cajas no se fuerzan: se entienden</p></div>
+	</main>
+	<Cajon bind:abierto={secreto} />
+</div>
 
 <style>
-	/* Los colores salen de los tokens del tema (spike S8): nada escrito a mano. */
+	/* La caja de fuera mide el sitio que hay: en `rem`, para que cuente también el tamaño del texto. */
+	.pared {
+		container: pared / inline-size;
+		position: relative;
+		min-height: 100vh;
+	}
 	main {
+		display: grid;
+		gap: var(--esp-6);
 		max-width: 46rem;
-		margin: 0 auto;
-		padding: 2rem 1.25rem;
+		margin-inline: auto;
+		padding: var(--esp-6) var(--esp-5);
+	}
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--esp-4) var(--esp-5);
+	}
+	.rotulo {
+		flex: 1 1 18rem;
+		max-width: 30rem;
 	}
 	h1 {
-		color: var(--laton);
 		margin: 0;
 	}
-	.placa,
-	.contador {
+	/* La cinta con el lema: granate de esmalte, con los extremos en cola de golondrina. */
+	.lema {
+		width: fit-content;
+		margin: var(--esp-2) auto 0;
+		padding: 2px 2.25rem 4px;
+		background: var(--granate);
+		clip-path: polygon(0 0, 100% 0, calc(100% - 0.75rem) 50%, 100% 100%, 0 100%, 0.75rem 50%);
+		color: var(--sobre-granate);
+		font-family: var(--fuente-titulos);
+		font-size: 1.125rem;
+		text-align: center;
+	}
+	.puerta,
+	.marco {
+		display: none;
+	}
+	/* En estrecho, el pie va debajo del menú: si se viera antes de que llegue, daría un salto. */
+	.abriendo,
+	.hueco {
+		visibility: hidden;
+	}
+	nav,
+	section {
+		display: grid;
+		gap: var(--esp-3);
+	}
+	nav {
+		gap: var(--esp-5);
+	}
+	/* Si son pares, de dos en dos: así el menú entero cabe en la primera pantalla de un portátil. */
+	.enDos,
+	.noche:has(:global(.entrada + .entrada)) {
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	}
+	:is(.enDos, .noche:has(:global(.entrada + .entrada))) :global(.entrada) {
+		padding-block: var(--esp-2);
+	}
+	h2,
+	section :global(.golpe),
+	.hecho,
+	/* La que se queda sin pareja (el título es el primero de la lista). */
+	.enDos :global(.entrada:last-child:nth-child(even)),
+	.noche :global(.entrada:nth-child(odd):not(:has(~ .entrada))) {
+		grid-column: 1 / -1;
+	}
+	nav p {
+		margin: 0;
+	}
+	h2 {
+		margin: 0;
+		color: var(--texto-tenue);
+		font-size: 1.125rem;
+	}
+	.pie {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--esp-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.hecho {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
 		color: var(--texto-tenue);
 		font-size: 1rem;
 	}
-	.codigo {
-		background: var(--pizarra);
-		box-shadow: var(--grabado);
-		border-radius: var(--radio-ventanilla);
-		padding: 1rem;
-		overflow-x: auto;
-		font-size: 1rem;
+	.hecho :global(svg) {
+		flex: none;
+		color: var(--exito);
 	}
-	/* Código sobrio (canon K87): todo en el color del texto, con peso y cursiva. */
-	.PalabraClave {
-		font-weight: 600;
+	.version {
+		margin: var(--esp-4) 0 0;
 	}
-	.Macro {
-		font-weight: 500;
+	@container pared (max-width: 37.4rem) {
+		main {
+			padding: var(--esp-5) var(--esp-3);
+		}
+		header {
+			justify-content: center;
+		}
 	}
-	.Texto {
-		font-style: italic;
-	}
-	.Comentario {
-		color: var(--codigo-comentario);
-	}
-	fieldset {
-		border: 1px solid var(--borde);
-		border-radius: var(--radio-campo);
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-	}
-	fieldset label {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: var(--zona-pulsable);
-	}
-	fieldset input {
-		width: 20px;
-		height: 20px;
-		accent-color: var(--laton);
-	}
-	.acciones {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1rem;
-	}
-	.veredicto {
-		border-left: 4px solid var(--laton);
-		padding: 0.25rem 1rem;
-		margin-top: 1rem;
-	}
-	.titular {
-		font-weight: 700;
-		font-size: 1.25rem;
-	}
-	.error {
-		color: var(--error);
+	/* Con sitio: a la izquierda, el rótulo y el menú; a la derecha, la puerta de la cámara, y todo, en su marco. */
+	@container pared (min-width: 60rem) {
+		main {
+			grid-template:
+				'rotulo modo' auto
+				'rotulo puerta' auto
+				'menu puerta' 1fr / minmax(0, 6fr) minmax(0, 7fr);
+			gap: var(--esp-3) var(--esp-8);
+			max-width: 84rem;
+			min-height: 100vh;
+			padding: var(--esp-7) var(--esp-8) var(--esp-8);
+		}
+		/* El rótulo y el conmutador se colocan cada uno en su hueco. */
+		header {
+			display: contents;
+		}
+		.rotulo {
+			grid-area: rotulo;
+			max-width: none;
+			padding-bottom: var(--esp-3);
+		}
+		header > :global(:last-child) {
+			grid-area: modo;
+			justify-self: end;
+			margin-right: var(--esp-5);
+		}
+		nav,
+		main > :global(.problema),
+		main > p {
+			grid-area: menu;
+			align-self: start;
+		}
+		.abriendo {
+			visibility: visible;
+		}
+		footer {
+			grid-area: puerta;
+			align-self: center;
+			text-align: center;
+		}
+		.puerta {
+			display: block;
+			width: min(100%, max(24rem, 100vh - 15rem));
+			margin-inline: auto;
+		}
+		/* La puerta ya enseña los pestillos: de la tira queda solo lo que dice. */
+		footer > :global(.pestillos ol) {
+			display: none;
+		}
+		footer > :global(.pestillos p) {
+			margin: var(--esp-3) auto 0;
+		}
+		.marco {
+			display: block;
+			position: absolute;
+			inset: var(--esp-4);
+			pointer-events: none;
+		}
+		/* El lema de la casa (ART-A05), sobre el filete de abajo. */
+		.marco .lema {
+			position: absolute;
+			bottom: -0.75rem;
+			left: 50%;
+			translate: -50%;
+		}
 	}
 </style>

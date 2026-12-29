@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de PF6: `src/main.rs`, con la biblioteca `cerradura` al lado. La entrada son tres intentos, uno por línea.
+id = "PF6m"
+tipo = "montaje"
+titulo = "El gran golpe"
+nivel = "J"
+conceptos = ["C10.1", "C12.4", "C16.8"]
+estado = "publicado"
+enunciado = "Cinco piezas y ninguna puerta. Falta quien conteste: por cada línea que manda el juego, `409 491`, una que sale, `#~.`. Dile a `main` dónde está la biblioteca, monta la respuesta y contesta al juego:"
+libro = "12.3"
+explicacion = """
+`src/lib.rs` es la cerradura, y `src/main.rs`, quien la enseña. Separarlas sirve para lo de siempre: la biblioteca se prueba sola, y mañana puede usarla otro programa, con otra pantalla o con ninguna. Cada línea trae
+el secreto y el intento, así que no hay nada que recordar entre una y otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué llega en cada línea, y qué tiene que salir? Todo lo de en medio ya está escrito." },
+    { herramienta = "rayos_x", texto = "`main` lee y escribe. `responder` convierte una línea en una fila de pistas, o en un motivo.", lineas = [6, 17] },
+    { herramienta = "chuleta", texto = "Un intérprete: oye `hola`, llama a `traducir(\"hola\")` y dice lo que le devuelve, `Ok` o `Err`. No guarda nada." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "cerradura"
+contenido = '''
+pub mod caja;
+pub mod comparador;
+pub mod entrada;
+pub mod pista;
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/caja.rs"
+de = "PF4"
+
+[verificacion]
+resultado = "compila"
+entrada = '''
+409 491
+409 4a9
+409 409
+'''
+salida = '''
+#~.
+ERROR sobra 'a'
+###
+'''
+
+[montaje]
+de = "PF6"
+programa = '''
+use std::io;
+
+use cerradura::caja::{Caja, ErrorCaja};
+use cerradura::entrada::leer_combinacion;
+
+fn responder(linea: &str) -> Result<String, ErrorCaja> {
+    let (secreto, intento) =
+        linea.split_once(' ').unwrap_or((linea, ""));
+    let secreto = leer_combinacion(secreto, secreto.len())
+        .map_err(ErrorCaja::Combinacion)?;
+    let pistas = Caja::nueva(secreto, 1).probar(intento)?;
+    Ok(pistas.iter().map(|p| p.to_string()).collect())
+}
+
+fn main() {
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        match responder(&linea) {
+            Ok(pistas) => println!("{pistas}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+pasos = ["PF6.1", "PF6.2", "PF6.3"]
+invitacion = "En la versión de escritorio, los seis archivos son los tuyos, y el juego usa tu cerradura de verdad: le manda un atraco entero, y compara cada respuesta con la del Jefe."

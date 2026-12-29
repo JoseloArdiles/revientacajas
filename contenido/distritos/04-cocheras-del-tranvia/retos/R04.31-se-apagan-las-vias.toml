@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.31"
+tipo = "predecir_salida"
+titulo = "Se apagan las vías"
+nivel = "N2"
+conceptos = ["C04.6"]
+estado = "publicado"
+enunciado = "Al cerrar las cocheras, el vigilante apaga las luces vía por vía. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    for via in (4..7).rev() {
+        println!("Vía {via}");
+    }
+    println!("A oscuras");
+}
+'''
+libro = "3.5"
+explicacion = """
+Primero se mira el [[rango]] al derecho: `4..7` son el 4, el 5 y el 6, porque se para antes del 7. Después, `.rev()` da esos
+mismos tres números en el orden contrario. No añade ninguno ni cambia cuál se queda fuera.
+"""
+explicacion_facil = """
+Primero mira el [[rango]] sin el `.rev()`.
+`4..7` son el 4, el 5 y el 6, porque acaba antes del 7.
+
+Después, `.rev()` da esos mismos 3 números en el orden contrario: 6, 5 y 4.
+No añade ninguno.
+El 7 sigue fuera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos pasos: qué números hay en el rango y en qué orden salen. ¿Cuál va primero?" },
+    { herramienta = "rayos_x", texto = "Apunta los números de `4..7` como si no hubiera `.rev()`. Mira si entre los puntos y el 7 hay un `=`.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`1..3` son el 1 y el 2, así que `(1..3).rev()` da 2 y 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vía 6
+Vía 5
+Vía 4
+A oscuras
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Vía 7
+Vía 6
+Vía 5
+Vía 4
+A oscuras
+'''
+malentendido = "el-rango-incluye-el-final"
+feedback = "El orden es ese. Pero `4..7` se para antes del 7, también al darle la vuelta: para que entrara haría falta `4..=7`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Vía 7
+Vía 6
+Vía 5
+A oscuras
+'''
+malentendido = "rev-cambia-el-que-falta"
+feedback = "Has visto que falta uno. Pero no es el 4: los números se eligen antes, con el rango al derecho, y ahí el que se queda fuera es el 7."
+
+[[predecir_salida.conocidas]]
+salida = '''
+A oscuras
+'''
+malentendido = "el-rango-cuenta-hacia-atras"
+feedback = "Eso saldría con `7..4`, que está vacío. Este rango está escrito al derecho y tiene tres números: `.rev()` solo cambia el orden."

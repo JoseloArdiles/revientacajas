@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.44"
+tipo = "traza"
+titulo = "Tres cuentas y dos taquillas"
+nivel = "N3"
+conceptos = ["C01.3", "C01.5"]
+estado = "publicado"
+enunciado = "Tres cuentas seguidas, y cada una lee lo que dejó la anterior. ¿Cuánto valen `alta` y `baja` después de cada línea?"
+enunciado_facil = "Hay 3 cuentas seguidas. Cada cuenta usa lo que dejó la anterior. ¿Cuánto valen `alta` y `baja` después de cada línea?"
+codigo = '''
+fn main() {
+    let mut alta = 8;
+    let mut baja = 3;
+    alta += baja;
+    baja = alta - baja;
+    alta -= baja;
+    println!("{alta} {baja}");
+}
+'''
+libro = "3.1"
+explicacion = """
+La línea 4 guarda en `alta` la suma, 11. La 5 le quita a esa suma lo que había en `baja`: 11 - 3 son 8, lo que `alta`
+tenía al principio. La 6 le quita ese 8, y queda el 3. Los dos valores han cambiado de sitio **sin un tercer
+casillero**, porque la suma guardaba los dos a la vez.
+"""
+explicacion_facil = """
+Al empezar, `alta` vale 8 y `baja` vale 3.
+
+- Línea 4: `alta` guarda la suma, 8 + 3. Vale 11.
+- Línea 5: `baja` guarda 11 - 3. Vale 8.
+- Línea 6: `alta` guarda 11 - 8. Vale 3.
+
+Los 2 valores han cambiado de sitio **sin una tercera variable**.
+Es posible porque la suma, 11, lleva dentro los 2 valores.
+"""
+guion = "G01-tres-cuentas-y-dos-taquillas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada línea cambia una sola variable: la que está a la izquierda. La otra se queda como estaba." },
+    { herramienta = "rayos_x", texto = "En la línea 5, `alta` ya no vale lo del principio: usa lo que dejó la 4.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Si `te` vale 2 y `cafe` vale 5, `cafe -= te;` deja `cafe` en 3. Si después viene `te = cafe * 2;`, `te` pasa a 6." },
+]
+
+[traza]
+columnas = ["alta", "baja"]
+lineas = [2, 3, 4, 5, 6]
+vocabulario = "valores"

@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.2"
+tipo = "predecir_salida"
+titulo = "El bloque que vale algo"
+nivel = "N1"
+conceptos = ["C03.4"]
+estado = "publicado"
+enunciado = "Detrás del `=` hay un bloque entero, con tres líneas dentro. ¿Qué imprime?"
+enunciado_facil = "Detrás del `=` hay un bloque con 3 líneas dentro. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let botin = {
+        let monedas = 30;
+        let billetes = 2 * 50;
+        monedas + billetes
+    };
+    println!("Botín: {botin}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Un bloque `{ }` es una [[expresion|expresión]]: vale lo que vale su última línea sin `;`. Aquí, `monedas + billetes`, que son
+130. Es la misma regla con la que una función devuelve su resultado.
+"""
+explicacion_facil = """
+Un bloque `{ }` es una [[expresion|expresión]]: vale algo.
+Vale lo mismo que su última línea, si no lleva `;`.
+Aquí es `monedas + billetes`: 30 + 100 son 130.
+
+Una función devuelve su resultado con la misma regla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál es la última línea del bloque? ¿Lleva `;`?" },
+    { herramienta = "rayos_x", texto = "Las líneas 3 y 4 acaban en `;`: guardan un número cada una. La 5 no lleva `;`, y no guarda nada.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "En `let largo = { let a = 4; a * 2 };`, `largo` vale 8, no 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Botín: 130
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Botín: 100
+'''
+malentendido = "el-bloque-vale-su-ultimo-let"
+feedback = "100 es lo que guarda `billetes`. Pero un `let` acaba en `;` y no vale nada: detrás queda una línea más, y es la que cuenta."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Botín: 30 100
+'''
+malentendido = "el-bloque-guarda-todo"
+feedback = "`monedas` y `billetes` existen solo dentro del bloque. De ahí sale un valor y nada más: el de la última línea."
+
+[porque]
+razones = [
+    { texto = "El bloque vale lo que su última línea sin `;`", correcta = true },
+    { texto = "El bloque vale lo que guarda su último `let`", malentendido = "el-bloque-vale-su-ultimo-let" },
+    { texto = "El bloque guarda todas las variables de dentro", malentendido = "el-bloque-guarda-todo" },
+]

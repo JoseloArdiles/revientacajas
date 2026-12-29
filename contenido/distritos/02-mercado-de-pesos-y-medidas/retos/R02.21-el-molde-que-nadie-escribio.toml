@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.21"
+tipo = "senalar"
+titulo = "El molde que nadie escribió"
+nivel = "N2"
+conceptos = ["C02.2"]
+estado = "publicado"
+enunciado = "`saco` y `caja` se crean igual, con el mismo número. Pero `caja` es un `i32` y `saco`, un `u8`:"
+codigo = '''
+fn main() {
+    let saco = 200;
+    let caja = 200;
+    let bascula: u8 = saco;
+    println!("{saco} {caja} {bascula}");
+}
+'''
+libro = "3.2"
+explicacion = """
+El Escribano lee la función entera antes de decidir. `caja` solo se imprime, así que se queda con el tipo de siempre,
+`i32`. Pero `saco` acaba dentro de `bascula`, que es un `u8`, y para que encaje tiene que ser un `u8` también. El tipo se
+[[deducir|deduce]] del valor y de cómo se usa.
+"""
+explicacion_facil = """
+El Escribano (el compilador) lee toda la función antes de elegir los tipos.
+El tipo se [[deducir|deduce]] del valor y de cómo se usa.
+
+- `caja` solo se imprime. Se queda con el tipo de siempre: `i32`.
+- `saco` se guarda en `bascula`, que es un `u8`. Por eso `saco` también es un `u8`.
+
+La línea que lo decide es la 4.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos se crean igual. ¿En qué se diferencia lo que pasa después con cada una?" },
+    { herramienta = "rayos_x", texto = "Busca las líneas donde sale `saco` y las líneas donde sale `caja`. ¿Dónde está una sin la otra?" },
+    { herramienta = "chuleta", texto = "Con `let a = 5;` y después `let b: u16 = a;`, también `a` es un `u16`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+200 200 200
+'''
+
+[senalar]
+pregunta = "Toca la línea por la que `saco` es un `u8`."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "El tipo se deduce también de cómo se usa la variable", correcta = true },
+    { texto = "Rust elige el tipo más pequeño en el que cabe el 200", malentendido = "se-elige-el-mas-pequeno" },
+    { texto = "Sin un tipo escrito, `saco` cambia de tipo cuando quiere", malentendido = "sin-anotar-no-hay-tipo" },
+]

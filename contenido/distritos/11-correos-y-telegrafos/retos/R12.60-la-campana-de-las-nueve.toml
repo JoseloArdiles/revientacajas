@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.60"
+tipo = "compila"
+titulo = "La campana de las nueve"
+nivel = "N3"
+conceptos = ["C12.7", "C08.5"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "La central cierra con una campana, y hay dos motivos para que no suene. ¿Compila este programa?"
+enunciado_facil = "La central cierra con una campana. Hay 2 motivos para que no suene. ¿Compila este programa?"
+codigo = '''
+enum Fallo {
+    SinHora,
+    NoExiste,
+}
+
+fn leer(hora: Option<u32>) -> Result<u32, Fallo> {
+    let hora = hora.ok_or(Fallo::SinHora)?;
+    if hora > 23 {
+        return Err(Fallo::NoExiste);
+    }
+    Ok(hora)
+}
+
+fn main() -> Result<(), Fallo> {
+    let cierre = leer(Some(21))?;
+    println!("Suena a las {cierre}");
+    Ok(())
+}
+'''
+libro = "9.2"
+explicacion = """
+Cuando `main` acaba con un `Err`, el programa enseña el motivo como lo haría `{:?}`. Y para eso hace falta que `Fallo` lleve `#[derive(Debug)]`, igual
+que un `struct` que se quiere imprimir así. Sin él, el Escribano para en la firma de `main`: artículo E0277. A `leer` no se lo pide, porque solo
+devuelve el motivo: quien tiene que enseñarlo es `main`.
+"""
+explicacion_facil = """
+Cuando `main` acaba con un `Err`, el programa enseña el motivo como lo haría `{:?}`.
+Para eso, `Fallo` tiene que llevar `#[derive(Debug)]`, igual que un `struct`.
+Aquí no lo lleva. El Escribano (el compilador) se para en la firma de `main`: artículo E0277.
+
+A `leer` no se lo pide.
+`leer` solo devuelve el motivo. Quien lo enseña es `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si `main` acabara con un `Err`, ¿qué se vería en la pantalla? ¿Quién lo escribiría?" },
+    { herramienta = "rayos_x", texto = "Las dos firmas prometen el mismo motivo. ¿Qué hace cada función con él?", lineas = [1, 6, 14] },
+    { herramienta = "chuleta", texto = "Con `struct Sello { precio: u32 }`, `println!(\"{sello:?}\")` no compila. Con `#[derive(Debug)]` encima del `struct`, sí." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 14 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`main` no puede devolver nada: no la llama nadie"
+malentendido = "main-no-devuelve"
+feedback = "La llama el sistema, y puede prometer un `Result` en su firma. Lo que importa es qué motivo promete."
+
+[[compila.motivos]]
+texto = "Si llegara un `Fallo` a `main`, no se sabría enseñar"
+correcto = true
+
+[[compila.motivos]]
+texto = "`ok_or` pide un texto, y se le ha dado un `Fallo`"
+malentendido = "el-motivo-es-siempre-un-texto"
+feedback = "El motivo puede ser de cualquier tipo, y un `enum` va muy bien. Esa línea cumple lo que promete `leer`."
+
+[[compila.salidas]]
+salida = '''
+Suena a las 21
+'''
+malentendido = "main-ensena-cualquier-motivo"
+feedback = "Las 21 es una hora buena, y no habría ningún motivo que enseñar. Pero el Escribano quiere saber antes qué haría si lo hubiera."
+
+[[compila.salidas]]
+salida = '''
+Suena a las Ok(21)
+'''
+malentendido = "la-interrogacion-no-abre"
+feedback = "El `?` abre el telegrama, y en `cierre` queda el 21. Lo que falla está en otra parte: en el motivo que se promete."

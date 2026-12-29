@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.7"
+tipo = "compila"
+titulo = "Un cinco con espacios"
+nivel = "N3"
+conceptos = ["C12.6"]
+estado = "publicado"
+enunciado = "Han escrito el número con un espacio a cada lado, y `trim` los quita. ¿Compila este programa?"
+codigo = '''
+fn leer_intentos(texto: &str) -> Result<u32, String> {
+    let n: u32 = texto.trim().parse()?;
+    Ok(n)
+}
+
+fn main() {
+    println!("{:?}", leer_intentos(" 5 "));
+}
+'''
+guion = "G12-el-motivo-que-no-encaja"
+libro = "9.2"
+explicacion = """
+La firma promete un `String` como motivo, y el de `parse` es un `ParseIntError`. `?` lleva un traductor, [[from|`From`]], y este cambio no lo
+sabe hacer: artículo E0277. Se arregla cambiando antes el motivo: `texto.trim().parse().map_err(|e| format!("No vale: {e}"))?`. Con
+[[map-err|`map_err`]], `e` es el de antes, y lo de detrás de las barras, el nuevo: esa navajita se estudia en la Conservera.
+"""
+explicacion_facil = """
+La firma promete un `String` como motivo. El motivo de `parse` es un `ParseIntError`.
+`?` lleva un traductor, [[from|`From`]], que cambia un tipo por otro.
+Este cambio no lo sabe hacer. Es el artículo E0277.
+
+El arreglo es cambiar antes el motivo, con [[map-err|`map_err`]]:
+`texto.trim().parse().map_err(|e| format!("No vale: {e}"))?`
+
+`e` es el motivo de antes. Detrás de las barras va el nuevo.
+Esa forma de escribir se estudia en la Conservera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si `parse` falla, ¿de qué tipo es su motivo? ¿Y cuál espera quien llama a `leer_intentos`?" },
+    { herramienta = "rayos_x", texto = "En la firma, lo que va detrás de la coma es el tipo del motivo. Compáralo con el que da la línea de debajo.", lineas = [1, 2], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "`fn hora(t: &str) -> Result<u32, ParseIntError> { let h: u32 = t.parse()?; Ok(h) }` compila: `parse` da justo ese motivo." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 2 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El motivo de `parse` no es un `String`, que es lo prometido"
+correcto = true
+
+[[compila.motivos]]
+texto = "No se sabe qué tipo tiene que sacar `parse` del texto"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Se sabe por `let n: u32`. Con `parse::<u32>()` diría lo mismo dos veces, y seguiría sin compilar."
+
+[[compila.motivos]]
+texto = "`trim` no cambia `texto`: los espacios siguen ahí"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "`trim` entrega el texto sin espacios, y eso es lo que lee `parse`. Y si quedaran, se vería al ejecutar: sería un `Err`."
+
+[[compila.salidas]]
+salida = '''
+Ok(5)
+'''
+malentendido = "un-motivo-vale-por-otro"
+feedback = "Con un 5 no hay error que devolver. Pero el Escribano mira también el otro camino, y ahí los motivos no son del mismo tipo."
+
+[[compila.salidas]]
+salida = '''
+5
+'''
+malentendido = "un-result-es-su-valor"
+feedback = "`leer_intentos` entrega el telegrama entero, y con `{:?}` saldría `Ok(5)`. Tampoco llega a eso: mira los motivos."

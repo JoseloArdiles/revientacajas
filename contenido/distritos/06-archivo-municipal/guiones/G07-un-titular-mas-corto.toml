@@ -1,0 +1,48 @@
+# Guion G07-un-titular-mas-corto: la lámina de R07.32, con su mismo código. No compila, E0308: la firma promete un `String` y sale
+# un `&str` (C07.2). El motor no compara tipos: lo declara el guion y lo confirma `rustc`.
+id = "G07-un-titular-mas-corto"
+titulo = "Un titular más corto"
+escena = "memoria"
+codigo = '''
+fn abreviar(titular: &str) -> String {
+    let corto = &titular[..4];
+    corto
+}
+
+fn main() {
+    let nota = String::from("Robo en el bar");
+    println!("{}...", abreviar(&nota));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 3 }] }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "nota", tipo = "String", valor = { texto = "Robo en el bar" } }]
+narracion = "`nota` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "abreviar", firma = 1, argumentos = [
+        { parametro = "titular", tipo = "&str", valor = { pase = { de = "nota", tipo = "visita", tramo = [0, 14] } } },
+    ] },
+]
+narracion = "La función pide un `&str`, y recibe un pase a la cinta entera."
+
+[[paso]]
+linea = 2
+ops = [{ op = "prestar", de = "titular", a = "corto", tipo = "visita", tramo = [0, 4] }]
+narracion = "`corto` es otra ventanilla, más pequeña, sobre la misma cinta. Sigue habiendo una sola taquilla."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "E0308", relacionadas = [1], mensaje = "la firma promete un `String`, y `corto` es un `&str`.", variable = "corto" },
+]
+narracion = "Un `String` tendría su propia taquilla, y aquí no se ha encargado ninguna. Artículo E0308. Se puede prometer un `&str` o copiar las letras con `String::from(corto)`."

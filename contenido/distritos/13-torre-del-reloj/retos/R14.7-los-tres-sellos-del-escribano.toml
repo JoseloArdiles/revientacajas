@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.7"
+tipo = "opcion_multiple"
+titulo = "Los tres sellos del Escribano"
+nivel = "N3"
+conceptos = ["C14.4", "C14.3"]
+estado = "publicado"
+enunciado = "`primera` no lleva ningún hilo escrito, y compila. ¿Qué otras firmas valen también tal como están?"
+codigo = '''
+fn primera(s: &str) -> &str {
+    &s[..1]
+}
+
+fn main() {
+    let codigo = String::from("4092");
+    println!("{}", primera(&codigo));
+}
+'''
+libro = "10.3"
+explicacion = """
+Primer [[elision|sello]]: cada pase que entra recibe su hilo. Segundo: si solo entra uno, como en `primera`, lo que sale se ata a él. Tercero: si está `&self`, lo que sale se
+ata a `self`, como en `nombre`. Después de los tres, lo que devuelven `elegir` y `crear` sigue suelto: artículo E0106. Y de `medir` no sale ningún pase.
+"""
+explicacion_facil = """
+Los [[elision|sellos]] son las 3 reglas con las que el Escribano (el compilador) pone los hilos:
+
+1. Cada pase que entra recibe su hilo.
+2. Si solo entra uno, la salida se ata a él. Así va `primera`.
+3. Si entra `&self`, la salida se ata a `self`. Así va `nombre`.
+
+A `elegir` y a `crear` no les bastan esas reglas: artículo E0106.
+De `medir` sale un número. No hay nada que atar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada firma: ¿sale algún pase? ¿A quién lo ataría el Escribano, sin mirar nada más?" },
+    { herramienta = "rayos_x", texto = "Aquí solo entra un pase, y no hay duda. Cuenta los que entran en las demás.", lineas = [1] },
+    { herramienta = "chuleta", texto = "`fn cola(v: &[u32], n: usize) -> &[u32]` vale sin hilos: `n` no es un pase, así que solo entra uno." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+4
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "`fn elegir(a: &str, b: &str) -> &str`"
+malentendido = "el-escribano-mira-el-cuerpo"
+feedback = "Entran dos pases, y ningún sello dice a cuál atar lo que sale. El Escribano no entra a mirarlo: hay que escribirlo."
+
+[[opcion_multiple.opciones]]
+texto = "`fn nombre(&self, otro: &str) -> &str`"
+correcta = true
+al_acertar = "Es el tercer sello: lo que sale va atado a `self`."
+
+[[opcion_multiple.opciones]]
+texto = "`fn crear() -> &str`"
+malentendido = "sin-hilo-escrito-no-hay-atadura"
+feedback = "No entra ningún pase al que atar lo que sale. Si fuera un rótulo de la pared, habría que decirlo: `-> &'static str`."
+
+[[opcion_multiple.opciones]]
+texto = "`fn medir(a: &str, b: &str) -> usize`"
+correcta = true
+al_acertar = "Entran dos pases, pero sale un número: no hay nada que atar."
+
+[porque]
+razones = [
+    { texto = "El Escribano lee el cuerpo, y ve qué pase se devuelve", malentendido = "el-escribano-mira-el-cuerpo" },
+    { texto = "Si entran dos pases, hay que escribir los hilos a mano", malentendido = "hay-que-escribir-todos-los-hilos" },
+    { texto = "No sale ningún pase, o un sello dice a cuál va atado", correcta = true },
+]

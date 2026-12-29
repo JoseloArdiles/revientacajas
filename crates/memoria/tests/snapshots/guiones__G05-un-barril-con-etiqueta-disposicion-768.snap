@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-barril-con-etiqueta a 768 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×146
+   c7             casillero barril Vivo                      (18, 62) 325×106 halo
+   f3             campo 0 None                               (26, 110) 309×26
+   f6             campo 1 Some("40")                         (26, 136) 309×26
+   t4             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64 halo
+   l5             llave de la 08                             (311, 113) 20×20 halo
+   k-l5           Llave: (331, 123) → (415, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×144
+   c7             casillero barril Vivo                      (18, 62) 325×48 halo
+   c8             casillero licor Vivo                       (18, 118) 325×48 halo
+   t4             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   l5             llave de la 08                             (307, 128) 28×28 halo
+   k-l5           Llave: (335, 142) → (415, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c7             casillero barril Vivo                      (18, 62) 325×48
+   c8             casillero licor Vivo                       (18, 118) 325×48
+   c9             casillero kilos Vivo                       (18, 174) 325×48 halo
+   t4             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   l5             llave de la 08                             (307, 128) 28×28
+   k-l5           Llave: (335, 142) → (415, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   b1             bandeja de main                            (8, 36) 345×200
+   c7             casillero barril Vivo                      (18, 62) 325×48
+   c8             casillero licor Vivo                       (18, 118) 325×48 halo
+   c9             casillero kilos Vivo                       (18, 174) 325×48 halo
+   t4             taquilla 08 «ron» (3 casillas)             (415, 36) 76×64
+   l5             llave de la 08                             (307, 128) 28×28
+   k-l5           Llave: (335, 142) → (415, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×236
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×236
+   t4             taquilla 08 «» (3 casillas)                (415, 36) 76×64 halo

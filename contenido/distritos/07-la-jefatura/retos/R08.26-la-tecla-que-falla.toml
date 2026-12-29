@@ -1,0 +1,102 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.26"
+tipo = "hueco"
+titulo = "La tecla que falla"
+nivel = "N2"
+conceptos = ["C08.5"]
+estado = "publicado"
+enunciado = "A una máquina de escribir le falla una tecla. Primero tiene que salir esa letra, sin comillas. Debajo, la ficha entera, con un renglón por campo. ¿Qué va en cada hueco?"
+codigo = '''
+#[derive(Debug)]
+struct Maquina {
+    falla: char,
+}
+
+fn main() {
+    let maquina = Maquina { falla: 'Ñ' };
+    println!(@@letra@@, maquina.falla);
+    println!(@@ficha@@, maquina);
+}
+'''
+libro = "5.2"
+explicacion = """
+`{}` escribe para el público, y pone la letra tal cual. `{:?}` y `{:#?}` escriben para el taller, con el nombre del tipo, los campos y
+las comillas: así se ve que `'Ñ'` es un `char`. Los dos dicen lo mismo: `{:?}`, en una línea, y `{:#?}`, con un renglón por [[campo]].
+"""
+explicacion_facil = """
+- `{}` escribe para el público. Pone la letra tal cual.
+- `{:?}` escribe para quien programa, en una línea.
+- `{:#?}` escribe para quien programa, con un renglón por [[campo]].
+
+Las 2 últimas ponen el nombre del tipo, los campos y las comillas.
+Con las comillas ves que `'Ñ'` es un `char`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Para quién es cada línea: para el público o para el taller?" },
+    { herramienta = "rayos_x", texto = "Mira qué recibe cada `println!`: un campo o la ficha entera.", lineas = [8, 9] },
+    { herramienta = "chuleta", texto = "Donde `{:?}` escribe `Reloj { hora: 7 }`, `{:#?}` ocupa tres líneas: `Reloj {`, `hora: 7,` y `}`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ñ
+Maquina {
+    falla: 'Ñ',
+}
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ['"{:?}"', '"{}"', '"{:#?}"']
+
+[[hueco.huecos]]
+id = "letra"
+ancho = 7
+aceptadas = [{ texto = '"{}"' }]
+
+[[hueco.huecos.incorrectas]]
+texto = '"{:?}"'
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Sale la letra, pero con comillas: `'Ñ'`. Así se escribe en el código, y aquí se quiere como la vería el público."
+resultado = "compila"
+salida = '''
+'Ñ'
+Maquina {
+    falla: 'Ñ',
+}
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = '"{:#?}"'
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Una letra no tiene renglones que repartir: sale igual que con `{:?}`, entre comillas."
+resultado = "compila"
+salida = '''
+'Ñ'
+Maquina {
+    falla: 'Ñ',
+}
+'''
+
+[[hueco.huecos]]
+id = "ficha"
+ancho = 7
+aceptadas = [{ texto = '"{:#?}"' }]
+
+[[hueco.huecos.incorrectas]]
+texto = '"{:?}"'
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Sale la ficha entera, y dice lo mismo, pero en una sola línea."
+resultado = "compila"
+salida = '''
+Ñ
+Maquina { falla: 'Ñ' }
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = '"{}"'
+malentendido = "derivar-vale-para-todo"
+feedback = "Con `#[derive(Debug)]` hay copia para el taller, no para el público. La ficha entera no sale con `{}`: artículo E0277."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]

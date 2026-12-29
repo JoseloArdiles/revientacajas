@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+# La pregunta el plan del Jefe, en «Seis piezas».
+id = "PF1.11"
+tipo = "senalar"
+titulo = "Un farol en otro cajón"
+nivel = "N1"
+conceptos = ["C10.7", "C10.6"]
+estado = "publicado"
+enunciado = "Esto es `src/main.rs`, y `encender` está en `src/farol.rs`:"
+codigo = '''
+mod farol;
+
+use farol::encender;
+
+fn main() {
+    println!("{}", encender(3));
+}
+'''
+libro = "7.5"
+explicacion = """
+`mod farol;` da de alta el [[modulo|módulo]]: el Escribano busca `src/farol.rs` y lo lee. El `use` solo acorta el camino hasta `encender`, y sin él se
+escribiría `farol::encender(3)`. Si falta el `mod`, da igual que el `.rs` esté en la carpeta: nadie lo abre.
+"""
+explicacion_facil = """
+`mod farol;` da de alta el [[modulo|módulo]].
+El Escribano (el compilador) busca `src/farol.rs` y lo lee.
+El `use` solo acorta el camino. Sin él escribirías `farol::encender(3)`.
+
+Si falta el `mod`, nadie abre el `.rs`, aunque esté en la carpeta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace falta para que un `.rs` de la carpeta cuente como parte del programa?" },
+    { herramienta = "rayos_x", texto = "Las dos nombran a `farol`. Una lo da de alta, y la otra ya cuenta con que está.", lineas = [1, 3] },
+    { herramienta = "chuleta", texto = "Con `src/reloj.rs`, se escribe `mod reloj;` una vez, y después `reloj::hora()` las que haga falta." },
+]
+
+[[archivo]]
+ruta = "src/farol.rs"
+contenido = '''
+pub fn encender(minutos: u32) -> String {
+    format!("Luz para {minutos} minutos")
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Luz para 3 minutos
+'''
+
+[senalar]
+pregunta = "Toca la línea que hace que se lea `src/farol.rs`."
+lineas = [1]
+
+[porque]
+razones = [
+    { texto = "`use` trae lo que hay en el otro `.rs`", malentendido = "use-copia-el-codigo" },
+    { texto = "`mod` da de alta el `.rs`, y `use` acorta su camino", correcta = true },
+    { texto = "Se lee por estar en `src`; ninguna línea hace falta", malentendido = "cada-rs-es-un-modulo" },
+]

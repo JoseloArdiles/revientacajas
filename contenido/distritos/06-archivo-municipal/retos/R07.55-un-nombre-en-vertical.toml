@@ -1,0 +1,91 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.55"
+tipo = "predecir_salida"
+titulo = "Un nombre en vertical"
+nivel = "N3"
+conceptos = ["C07.5", "C07.4", "C04.6"]
+estado = "publicado"
+enunciado = "Como `nombre[i]` no vale, este programa pide un trozo en cada vuelta. ¿Qué imprime? Si se detiene antes de acabar, escribe lo que haya salido y márcalo:"
+codigo = '''
+fn main() {
+    let nombre = String::from("León");
+    for i in 0..nombre.len() {
+        println!("{}", &nombre[i..i + 1]);
+    }
+    println!("Fin");
+}
+'''
+libro = "8.2"
+explicacion = """
+`nombre` tiene cuatro letras, pero `len()` da 5: la `ó` ocupa dos bytes, el 2 y el 3. Los tramos de la `L` y de la `e` caen entre dos
+letras y salen bien. El tercero, `[2..3]`, se quedaría con media `ó`: el programa entra en [[panico|pánico]] y no llega a `Fin`. Para ir
+letra a letra está `for letra in nombre.chars()`, que sabe cuánto ocupa cada una.
+"""
+explicacion_facil = """
+`nombre` tiene 4 letras, pero `len()` da 5.
+La `ó` ocupa 2 bytes: el 2 y el 3.
+
+- `[0..1]` es la `L`.
+- `[1..2]` es la `e`.
+- `[2..3]` es solo media `ó`.
+
+Ahí el programa entra en [[panico|pánico]]: se para con un error.
+`Fin` no se imprime.
+
+Para ir letra a letra está `for letra in nombre.chars()`.
+`chars` sabe cuánto ocupa cada letra.
+"""
+guion = "G07-un-nombre-en-vertical"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada trozo mide lo mismo: un byte. ¿Todas las letras caben en un byte?" },
+    { herramienta = "rayos_x", texto = "Escribe las letras en fila y pon debajo los bytes que ocupa cada una, desde el 0. Después, haz una vuelta detrás de otra.", lineas = [2, 3, 4], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "`\"año\"` mide 4: la `a` es la 0; la `ñ`, la 1 y la 2, y la `o`, la 3. `[0..1]` da `a`, y `[1..2]` cae dentro de la `ñ`." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 4, mensaje = "end byte index 3 is not a char boundary; it is inside 'ó' (bytes 2..4 of string)" }
+salida = '''
+L
+e
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+L
+e
+ó
+n
+Fin
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "Saldría así si cada posición fuera una letra. Son bytes, y la `ó` ocupa dos: el tramo `[2..3]` la corta por la mitad."
+
+[[predecir_salida.conocidas]]
+salida = '''
+L
+e
+ó
+'''
+panico = true
+malentendido = "los-indices-cuentan-letras"
+feedback = "Se detiene por culpa de la `ó`, sí, pero antes de imprimirla: el tramo `[2..3]` solo tiene su primera mitad, y Rust no enseña media letra."
+
+[[predecir_salida.conocidas]]
+salida = ""
+panico = true
+malentendido = "los-textos-no-se-recortan"
+feedback = "Se detiene, pero no tan pronto. La `L` y la `e` ocupan un byte cada una, y sus dos vueltas salen bien."
+
+[[predecir_salida.mensajes]]
+texto = "index out of bounds: the len is 4 but the index is 4"
+malentendido = "los-indices-cuentan-letras"
+feedback = "Ese sale al pedir un puesto que no existe. Aquí el bucle no se pasa del final: mucho antes, un corte cae dentro de una letra."
+
+[[predecir_salida.mensajes]]
+texto = "start byte index 3 is not a char boundary; it is inside 'ó' (bytes 2..4 of string)"
+malentendido = "media-letra-sale-rara"
+feedback = "Sería el de la vuelta siguiente, la del 3, y no llega a darse. En la del 2, el tramo ya acaba dentro de la `ó`, y Rust no imprime media letra."

@@ -1,0 +1,106 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.23"
+tipo = "hueco"
+titulo = "Una nota del cajón 12"
+nivel = "N2"
+conceptos = ["C07.4", "C07.1"]
+estado = "publicado"
+enunciado = "Esta nota dice en qué cajón hay que buscar. Escribe los dos números que faltan para que imprima `cajón: 12`, sin espacios de más:"
+enunciado_facil = "Esta nota dice en qué cajón hay que buscar. Escribe los 2 números que faltan para que imprima `cajón: 12`, sin espacios de más:"
+codigo = '''
+fn main() {
+    let nota = String::from("cajón 12");
+    let mueble = &nota[..@@fin@@];
+    let numero = &nota[@@desde@@..];
+    println!("{mueble}: {numero}");
+}
+'''
+libro = "8.2"
+explicacion = """
+La `ó` ocupa las posiciones 3 y 4. Detrás van la `n`, en la 5, y el espacio, en la 6. Por eso el primer recorte se para en el 6 y el
+segundo empieza en el 7. Contando letras saldrían un 5 y un 6, y el programa imprimiría `cajó:  12`: una letra de menos y un espacio
+de más. La tilde mueve un sitio todo lo que va detrás.
+"""
+explicacion_facil = """
+En `cajón`, la `ó` ocupa 2 posiciones: la 3 y la 4.
+Detrás van la `n`, en la 5, y el espacio, en la 6.
+
+- El primer recorte se para en el 6.
+- El segundo recorte empieza en el 7.
+
+Si cuentas letras, salen un 5 y un 6.
+El programa imprimiría `cajó:  12`: una letra de menos y un espacio de más.
+La tilde mueve un sitio todo lo que va detrás.
+"""
+guion = "G07-una-nota-del-cajon-12"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos bytes ocupa una vocal con tilde? ¿Y qué les pasa a las posiciones de lo que va detrás?" },
+    { herramienta = "rayos_x", texto = "Numera los bytes de la nota, empezando por el 0 y sin saltarte el espacio. ¿En cuál está la `n`? ¿Y el `1`?", lineas = [2] },
+    { herramienta = "chuleta", texto = "En `let t = \"té frío\";`, la `é` ocupa la 1 y la 2, y el espacio, la 3. `&t[..3]` es `té` y `&t[4..]`, `frío`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+cajón: 12
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "fin"
+ancho = 4
+aceptadas = [{ texto = "6" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "5"
+malentendido = "los-indices-cuentan-letras"
+feedback = "Son cinco letras, pero seis bytes: la `ó` ocupa dos. Con un 5 se queda fuera la `n`, y saldría `cajó`."
+resultado = "compila"
+salida = '''
+cajó: 12
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "4"
+malentendido = "los-indices-cuentan-letras"
+feedback = "La `ó` ocupa las posiciones 3 y 4, y el corte caería en medio. Compila, pero al ejecutarlo el programa se para."
+resultado = "panico"
+panico = { linea = 3, mensaje = "end byte index 4 is not a char boundary; it is inside 'ó' (bytes 3..5 of string)" }
+salida = ""
+
+[[hueco.huecos.incorrectas]]
+texto = "7"
+malentendido = "posiciones-desde-uno"
+feedback = "Una de más: la posición 6 es el espacio, y entraría en el recorte. Recuerda que se empieza a contar por el 0."
+resultado = "compila"
+salida = '''
+cajón : 12
+'''
+
+[[hueco.huecos]]
+id = "desde"
+ancho = 4
+aceptadas = [
+    { texto = "7" },
+    { texto = "mueble.len() + 1", nota = "Vale, y así no hay que contar: `mueble` mide 6 bytes, y con uno más se salta el espacio." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "6"
+malentendido = "los-indices-cuentan-letras"
+feedback = "Contando letras, el `1` sería la 6. Pero la `ó` ocupa dos bytes y mueve lo que va detrás: en la 6 está el espacio, que saldría impreso."
+resultado = "compila"
+salida = '''
+cajón:  12
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "8"
+malentendido = "posiciones-desde-uno"
+feedback = "Ahí está el `2`: el `1` se quedaría fuera. Se empieza a contar por el 0, no por el 1."
+resultado = "compila"
+salida = '''
+cajón: 2
+'''

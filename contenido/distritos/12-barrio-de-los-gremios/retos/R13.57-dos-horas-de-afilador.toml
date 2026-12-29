@@ -1,0 +1,92 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.57"
+tipo = "opcion_multiple"
+titulo = "Dos horas de afilador"
+nivel = "N3"
+conceptos = ["C13.5", "C13.4"]
+estado = "publicado"
+enunciado = "El afilador cobra 3 monedas por hora, y por dos horas le salen 10. ¿Qué hay que cambiar para que le salgan 6, sin tocar lo que cobran los demás oficios?"
+enunciado_facil = "El afilador cobra 3 monedas por hora, pero por 2 horas le salen 10. Tienen que salir 6. Los demás oficios tienen que cobrar lo mismo que ahora. ¿Qué hay que cambiar?"
+codigo = '''
+trait Oficio {
+    fn tarifa(&self) -> u32 {
+        5
+    }
+
+    fn cobrar(&self, horas: u32) -> u32 {
+        self.tarifa() * horas
+    }
+}
+
+struct Afilador;
+
+impl Oficio for Afilador {}
+
+impl Afilador {
+    fn tarifa(&self) -> u32 {
+        3
+    }
+}
+
+fn main() {
+    println!("Una hora: {}", Afilador.tarifa());
+    println!("Dos horas: {}", Afilador.cobrar(2));
+}
+'''
+libro = "10.2"
+explicacion = """
+El `cobrar` que [[metodo-por-defecto|viene hecho]] solo conoce lo que promete la insignia: su `self.tarifa()` es la de `Oficio`. La de `impl Afilador` se
+llama igual, pero es otra, y no está en el [[impl-for|examen]]. Escrita dentro de `impl Oficio for Afilador`, ocupa el sitio de la que venía hecha, y salen 3 y 6.
+"""
+explicacion_facil = """
+Hay 2 métodos `tarifa`. Se llaman igual, pero son distintos:
+
+- El del trait `Oficio` da 5.
+- El de `impl Afilador` da 3.
+
+`cobrar` [[metodo-por-defecto|viene hecho]] en el trait, y solo conoce el del trait.
+
+Se arregla escribiendo `tarifa` dentro de [[impl-for|`impl Oficio for Afilador`]].
+Ahí ocupa el sitio del que venía hecho. Salen 3 y 6.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos métodos `tarifa`. ¿Cuál de los dos conoce la insignia?" },
+    { herramienta = "rayos_x", texto = "¿De dónde sale el 10? Sigue la cuenta desde `cobrar`.", lineas = [3, 7, 23] },
+    { herramienta = "chuleta", texto = "Con `impl Taller for Forja { fn abre(&self) -> u32 { 6 } }`, todo lo que viene hecho en `Taller` y pregunta `self.abre()` recibe un 6." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Una hora: 3
+Dos horas: 10
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "En el `trait`, poner un 3 donde pone un 5"
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "Al afilador le saldrían 6. Pero también cambiaría la tarifa de todos los que se quedan con la que viene hecha."
+
+[[opcion_multiple.opciones]]
+texto = "Mover su `tarifa` a `impl Oficio for Afilador`"
+correcta = true
+al_acertar = "Ahí sustituye a la que venía hecha, y `cobrar` ya pregunta por esa."
+
+[[opcion_multiple.opciones]]
+texto = "Quitar `impl Oficio for Afilador {}`, que está vacío"
+malentendido = "un-solo-impl-por-tipo"
+feedback = "Vacío y todo, es el que le da la insignia, y con ella `cobrar`. Un tipo puede tener los dos `impl`."
+
+[[opcion_multiple.opciones]]
+texto = "En `cobrar`, llamar a `tarifa()` sin el `self.`"
+malentendido = "un-metodo-va-solo"
+feedback = "A secas, el Escribano busca una función suelta que se llame `tarifa`, y no la hay."
+
+[porque]
+razones = [
+    { texto = "Un tipo solo puede tener un `impl`, y aquí hay dos", malentendido = "un-solo-impl-por-tipo" },
+    { texto = "Con llamarse igual ya cuenta para la insignia", malentendido = "mismo-nombre-misma-insignia" },
+    { texto = "`cobrar` solo conoce la `tarifa` de la insignia", correcta = true },
+]

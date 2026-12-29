@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.29"
+tipo = "hueco"
+titulo = "Según la hora que sea"
+nivel = "N2"
+conceptos = ["C14.6", "C14.4"]
+estado = "publicado"
+enunciado = "El cartel de la escalera cambia con la hora, y los tres rótulos están escritos en la función. ¿Qué tipo va en el hueco?"
+enunciado_facil = "El cartel de la escalera cambia con la hora. Los 3 rótulos están escritos en la función. ¿Qué tipo va en el hueco?"
+codigo = '''
+fn cartel(hora: u32) -> @@sale@@ {
+    match hora {
+        6 => "Sale el tranvía",
+        22 => "Se cierra la plaza",
+        _ => "Ronda de guardia",
+    }
+}
+
+fn main() {
+    println!("A las 6: {}", cartel(6));
+    println!("A las 22: {}", cartel(22));
+}
+'''
+libro = "10.3"
+explicacion = """
+En `cartel` no entra ningún pase, así que los [[elision|sellos]] no tienen a quién atar lo que sale. Pero los tres [[literal|literales]] están en la pared del
+programa, y ahí siguen cuando la función acaba. Eso es lo que promete [[static|`&'static str`]], y aquí es verdad.
+"""
+explicacion_facil = """
+En `cartel` no entra ningún pase.
+El Escribano (el compilador) usa sus [[elision|sellos]], que son reglas, pero no tiene a quién atar la salida.
+
+Los 3 textos son [[literal|literales]]. Van dentro del programa.
+Siguen ahí cuando la función acaba.
+Eso es lo que promete [[static|`&'static str`]], y aquí es verdad.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde están las letras de los tres rótulos? ¿Siguen ahí cuando `cartel` termina?" },
+    { herramienta = "rayos_x", texto = "Mira lo que entra y lo que sale. ¿Hay algún pase de entrada?", lineas = [1, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "`fn nota() -> &'static [u32] { &[6, 22] }` compila: esos números también van escritos en el programa." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+A las 6: Sale el tranvía
+A las 22: Se cierra la plaza
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&str", "String", "&'static str"]
+
+[[hueco.huecos]]
+id = "sale"
+ancho = 12
+aceptadas = [{ texto = "&'static str" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&str"
+malentendido = "sin-hilo-escrito-no-hay-atadura"
+feedback = "Son rótulos de la pared, sí, pero la firma se lo calla. No entra ningún pase, y el Escribano pide saber de dónde sale este."
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "string-y-str-iguales"
+feedback = "Un `String` tiene letras suyas, en una taquilla. Estas están en la pared: habría que copiarlas con `String::from`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]

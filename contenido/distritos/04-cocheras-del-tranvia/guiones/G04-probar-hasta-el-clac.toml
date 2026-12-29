@@ -1,0 +1,68 @@
+# Guion G04-probar-hasta-el-clac: el juego de adivinar, en pequeño (C04.10): un texto que pasa a número, una
+# comparación y un bucle que se para al acertar. Compila.
+id = "G04-probar-hasta-el-clac"
+titulo = "Probar hasta que suene el clac"
+escena = "vias"
+codigo = '''
+fn main() {
+    let secreto = 7;
+    let mut intento: u32 = "6".parse().expect("número");
+    while intento != secreto {
+        println!("{intento}: pide más");
+        intento += 1;
+    }
+    println!("{intento}: clac");
+}
+'''
+resultado = { tipo = "compila", salida = "6: pide más\n7: clac\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Un juego de adivinar tiene tres piezas: un número secreto, un intento y un bucle que los compara."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "secreto", tipo = "u32", valor = { entero = 7 } }]
+narracion = "El secreto es un 7. No cambia en toda la partida: no lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "intento", tipo = "u32", mutable = true, valor = { entero = 6 } }]
+narracion = "Lo que se teclea llega como texto, `\"6\"`. `parse` saca el número y `: u32` dice de qué tipo. Lleva `mut`: habrá que probar otros."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "intento" },
+    { op = "usar", variable = "secreto" },
+    { op = "circuito", bucle = "while intento != secreto" },
+    { op = "decidir", condicion = "intento != secreto", resultado = true },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "`!=` pregunta si son distintos. 6 y 7 lo son: la aguja da `true` y se entra. Mientras no se acierte, el tranvía da vueltas."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "intento" }, { op = "imprimir", texto = "6: pide más" }]
+narracion = "La caja da la pista. Como se empieza por debajo y se sube de uno en uno, siempre pide más."
+
+[[paso]]
+linea = 6
+ops = [{ op = "calcular", variable = "intento", operador = "suma", numero = 1 }]
+narracion = "El intento siguiente: 7. Todavía no se sabe si es bueno. Eso lo dice la aguja, no esta línea."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "intento" },
+    { op = "usar", variable = "secreto" },
+    { op = "decidir", condicion = "intento != secreto", resultado = false },
+    { op = "acabar" },
+]
+narracion = "De vuelta a la aguja: 7 y 7 no son distintos. Da `false`, y el bucle acaba solo."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "intento" }, { op = "imprimir", texto = "7: clac" }]
+narracion = "Aquí solo se llega acertando. Ese es el juego entero: probar, comparar y repetir hasta el clac."

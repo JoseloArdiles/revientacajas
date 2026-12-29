@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.12"
+tipo = "opcion_multiple"
+titulo = "La noche del farero"
+nivel = "N1"
+conceptos = ["C05.1", "C05.2"]
+estado = "publicado"
+enunciado = "El farero prepara la noche. Al llegar a la línea 6, ¿cuántas taquillas hay ocupadas en la consigna?"
+enunciado_facil = "La consigna es el montículo: la memoria con taquillas. Cuando el programa llega a la línea 6, ¿cuántas taquillas hay ocupadas?"
+codigo = '''
+fn main() {
+    let turnos = [6, 14, 22, 6, 14, 22];
+    let luz = true;
+    let faro = String::from("Norte");
+    let clave = String::from("sol");
+    println!("{luz} {}", turnos[0]);
+    println!("{faro} {clave}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Cada `String::from` encarga su taquilla, así que hay dos. El array guarda seis números, pero siempre serán seis: va entero en la
+bandeja, igual que el `bool`. En la bandeja están también las dos llaves, la de `faro` y la de `clave`. Solo las letras están en la
+consigna.
+"""
+explicacion_facil = """
+Cada `String::from` encarga una taquilla.
+Aquí hay 2: la de `faro` y la de `clave`.
+
+El array guarda 6 números, y siempre serán 6.
+Por eso va entero en la bandeja de `main`. El `bool` también.
+
+En la bandeja están además las 2 llaves.
+En la consigna solo están las letras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que poder hacer un valor para necesitar una taquilla?" },
+    { herramienta = "rayos_x", texto = "Pasa por las cuatro variables y pregunta en cada una: ¿esto podría crecer?", lineas = [2, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `let edad = 40;` y `let mote = String::from(\"Palanca\");` hay una taquilla ocupada: la de `mote`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true 6
+Norte sol
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Cuatro: cada variable tiene la suya"
+malentendido = "todo-va-a-la-consigna"
+feedback = "Cada variable tiene su sitio, pero en la bandeja de `main`. A la consigna solo van las letras de los `String`."
+
+[[opcion_multiple.opciones]]
+texto = "Una: la de `turnos`, que es lo que más ocupa"
+malentendido = "a-la-consigna-lo-grande"
+feedback = "Son seis números, sí. Pero un array ni crece ni encoge: va entero en la bandeja, aunque guarde mil. Los `String` sí tienen taquilla."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: sin `mut`, aquí no crece nada"
+malentendido = "sin-mut-no-hay-taquilla"
+feedback = "Es verdad que no crecen, porque falta `mut`. Pero un `String` guarda siempre sus letras en una taquilla, se vaya a cambiar o no."
+
+[[opcion_multiple.opciones]]
+texto = "Dos: la de `faro` y la de `clave`"
+correcta = true
+al_acertar = "Una por cada `String`, y las dos llaves en la bandeja."
+
+[porque]
+razones = [
+    { texto = "Cada `String` encarga una taquilla para sus letras", correcta = true },
+    { texto = "Cada variable se guarda en una taquilla", malentendido = "todo-va-a-la-consigna" },
+    { texto = "Lo que lleva varios valores dentro va a la consigna", malentendido = "a-la-consigna-lo-grande" },
+]

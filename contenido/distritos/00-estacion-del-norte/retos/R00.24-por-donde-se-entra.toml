@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.24"
+tipo = "arreglar"
+titulo = "Por dónde se entra"
+nivel = "N2"
+conceptos = ["C00.7", "C00.4"]
+estado = "publicado"
+enunciado = "A quien copió este programa se le olvidó un símbolo. ¿Qué cambio hace que imprima las dos frases?"
+enunciado_facil = "A este programa le falta un símbolo. ¿Qué cambio hace que imprima las 2 frases?"
+codigo = '''
+@@puerta:fn main()@@
+    println!("Subo al vagón");
+    println!("Bajo en la última parada");
+@@final:}@@
+'''
+libro = "1.2"
+explicacion = """
+Las llaves van por parejas: `{` dice dónde empieza lo que hay dentro de `main`, y `}`, dónde acaba. Aquí estaba la
+segunda, pero no la primera, y el Escribano se queja de una llave que cierra sin que nadie haya abierto. El `;` es para
+las instrucciones: ni la puerta ni la llave final lo llevan.
+"""
+explicacion_facil = """
+Las llaves van por parejas.
+La llave `{` dice dónde empieza lo que hay dentro de `main`.
+La llave `}` dice dónde acaba.
+
+Aquí faltaba la primera.
+La ficha del Escribano se queja de una llave que cierra y no tiene pareja.
+
+El `;` es para las instrucciones.
+La puerta y la llave final no lo llevan.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué símbolos van siempre de dos en dos?" },
+    { herramienta = "rayos_x", texto = "Mira la última línea: ahí se cierra algo. Busca más arriba dónde se abre.", lineas = [1, 4] },
+    { herramienta = "chuleta", texto = "Entre `{` y `}` van las instrucciones, y cada una acaba en `;`. Detrás de las llaves no se pone nada." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 4 }]
+rustfmt = false
+motivo_formato = "Falta la llave que abre `main`: rustfmt no puede leerlo."
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Subo al vagón
+Bajo en la última parada
+'''
+
+[[arreglar.propuestas]]
+zonas = { puerta = "fn main() {", final = "}" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { puerta = "fn main();", final = "}" }
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Falta algo justo ahí, sí. Pero el `;` cierra la frase, y lo que hace falta es abrir: la llave del final sigue sin pareja."
+
+[[arreglar.propuestas]]
+zonas = { puerta = "fn main() {", final = "};" }
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "La llave que faltaba está bien puesta. El `;` de la última línea sobra: va detrás de cada instrucción, no detrás de la función."
+
+[[arreglar.propuestas]]
+zonas = { puerta = "fn main() (", final = ")" }
+malentendido = "llaves-y-parentesis"
+feedback = "Van de dos en dos, y eso está bien. Pero lo que hay dentro de una función se encierra entre llaves: los paréntesis ya están, detrás del nombre."

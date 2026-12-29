@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `mochila` (String) es dueño de la taquilla 08: «ganzúa», 7 de 7 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mochila: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «ganzúa», 7 de Some(7), ocupada
+── Paso 3 · línea 3
+   Línea 3: `r` recibe un pase de obra sobre `mochila`. Su cinta de tiempo empieza aquí. Artículo E0596: `mochila` no es `mut`: su casillero está lacrado y no da pases de obra.
+   bandeja b1 de main
+     c5 mochila: String, vivo, llave l4 de t3
+     c7 r: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «ganzúa», 7 de Some(7), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+   ✕ E0596 en la línea 3, relacionadas [], culpable Some("c5"), piezas []
+── Paso 4 · línea 4
+   (lo que vendría después)
+   Línea 4, lo que vendría después (el programa no llega a existir): Cambia la taquilla 08 a través del pase de obra de `r`: ahora «ganzúa, linterna», 17 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mochila: String, vivo, llave l4 de t3
+     c7 r: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «ganzúa, linterna», 17 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+── Paso 5 · línea 5
+   (lo que vendría después)
+   Línea 5, lo que vendría después (el programa no llega a existir): `r` usa su pase de obra.
+   bandeja b1 de main
+     c5 mochila: String, vivo, llave l4 de t3
+     c7 r: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «ganzúa, linterna», 17 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+cinta p6 (Some("r"), Obra): líneas 3 a 5

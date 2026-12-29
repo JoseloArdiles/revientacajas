@@ -1,18 +1,139 @@
 #:schema ../../esquema/distrito.schema.json
 # Parada 6 de la Línea 1 (canon c.1): dos salas y un solo pestillo.
 #
-# A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
-# Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
-# Existe ya porque su guion G06 lo usan la lámina de prueba y sus pruebas.
+# Cada sala tiene su hucha y sus dos cajas fuertes, y aquí empiezan las ruedas mezcladas: una llave de paradas anteriores en la
+# hucha y dos en cada caja fuerte. La primera sala la cierra J06, que no retira el pestillo; la segunda, la caja del distrito.
+#
+# «Ventanillas de consulta» va de un pase (la hucha) a dos a la vez: primero el choque se señala (`fichero`) y después hay que
+# saber por qué uno choca y el otro no, y qué pase no puede salir de su función (`planos`).
+#
+# «Sala de recortes» empieza con textos sin tildes (`teletipo`), sigue con lo que ocupa una eñe y con las filas (`recortes`) y acaba
+# con lo mismo dentro de una función (`hemeroteca`).
 id = "06-archivo-municipal"
 parada = 6
 nombre = "El Archivo Municipal"
-publicado = false
+publicado = true
 capitulos_libro = ["4.2", "4.3"]
 capitulos_temario = [6, 7]
 conceptos = [
     "C06.1", "C06.2", "C06.3", "C06.4", "C06.5", "C06.6", "C06.7",
     "C07.1", "C07.2", "C07.3", "C07.4", "C07.5", "C07.6", "C07.7",
 ]
+plan = "plan.md"
+etapa_relacionada = "etapa07_struct_caja"
 desbloqueo = { tras = ["05-el-puerto"] }
+pestillo = "Muchas visitas o una obra"
 insignia = "pase_de_visita"
+
+[[cajas]]
+id = "ujier"
+nombre = "La hucha del ujier"
+aspecto = "hucha"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 1
+ranuras = [
+    { concepto = "C06.1", nivel = "N1", variantes = ["R06.9", "R06.11", "R06.12"] },
+    { concepto = "C06.2", nivel = "N1", variantes = ["R06.10", "R06.13", "R06.14"] },
+    { concepto = "C06.5", nivel = "N1", variantes = ["R06.15", "R06.16", "R06.17"] },
+    { concepto = "C06.2", nivel = "N2", variantes = ["R06.6", "R06.8", "R06.18"] },
+]
+
+[[cajas]]
+id = "fichero"
+nombre = "El fichero de los pases"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 2
+ranuras = [
+    { concepto = "C06.7", nivel = "N1", variantes = ["R06.19", "R06.20", "R06.21"] },
+    { concepto = "C06.1", nivel = "N2", variantes = ["R06.1", "R06.22", "R06.23"] },
+    { concepto = "C06.3", nivel = "N2", variantes = ["R06.2", "R06.51", "R06.24"] },
+    { concepto = "C06.4", nivel = "N3", variantes = ["R06.3", "R06.25", "R06.26"] },
+]
+
+[[cajas]]
+id = "planos"
+nombre = "La caja de los planos"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 2
+ranuras = [
+    { concepto = "C06.5", nivel = "N2", variantes = ["R06.27", "R06.28", "R06.29"] },
+    { concepto = "C06.7", nivel = "N2", variantes = ["R06.7", "R06.30", "R06.31"] },
+    { concepto = "C06.3", nivel = "N3", variantes = ["R06.4", "R06.32", "R06.33"] },
+    { concepto = "C06.6", nivel = "N3", variantes = ["R06.5", "R06.34", "R06.35"] },
+]
+
+[[cajas]]
+id = "teletipo"
+nombre = "La hucha del teletipo"
+aspecto = "hucha"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 1
+ranuras = [
+    { concepto = "C07.1", nivel = "N1", variantes = ["R07.1", "R07.7", "R07.11"] },
+    { concepto = "C07.2", nivel = "N1", variantes = ["R07.8", "R07.12", "R07.13"] },
+    { concepto = "C07.3", nivel = "N1", variantes = ["R07.9", "R07.14", "R07.15"] },
+    { concepto = "C07.1", nivel = "N2", variantes = ["R07.16", "R07.17", "R07.18"] },
+]
+
+[[cajas]]
+id = "recortes"
+nombre = "La mesa de recortes"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 2
+ranuras = [
+    { concepto = "C07.6", nivel = "N1", variantes = ["R07.10", "R07.19", "R07.20"] },
+    { concepto = "C07.4", nivel = "N2", variantes = ["R07.21", "R07.22", "R07.23"] },
+    { concepto = "C07.5", nivel = "N2", variantes = ["R07.2", "R07.24", "R07.25"] },
+    { concepto = "C07.7", nivel = "N3", variantes = ["R07.3", "R07.26", "R07.27"] },
+]
+
+[[cajas]]
+id = "hemeroteca"
+nombre = "La caja de la hemeroteca"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 2
+ranuras = [
+    { concepto = "C07.6", nivel = "N2", variantes = ["R07.6", "R07.28", "R07.29"] },
+    { concepto = "C07.2", nivel = "N2", variantes = ["R07.30", "R07.31", "R07.32"] },
+    { concepto = "C07.3", nivel = "N3", variantes = ["R07.5", "R07.33", "R07.34"] },
+    { concepto = "C07.4", nivel = "N3", variantes = ["R07.4", "R07.35", "R07.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Es de las dos salas: pases que cambian de manos, y textos que están en la pared, en una
+# taquilla o partidos por la mitad.
+[[cajas]]
+id = "cronista"
+nombre = "La caja del cronista"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+sala = "p06b"
+ranuras = [
+    { concepto = "C06.1", nivel = "N2", variantes = ["R06.52", "R06.53"] },
+    { concepto = "C07.3", nivel = "N2", variantes = ["R07.50", "R07.51"] },
+    { concepto = "C06.2", nivel = "N3", variantes = ["R06.54", "R06.55"] },
+    { concepto = "C06.5", nivel = "N3", variantes = ["R06.56", "R06.57"] },
+    { concepto = "C07.2", nivel = "N3", variantes = ["R07.52", "R07.53"] },
+    { concepto = "C07.5", nivel = "N3", variantes = ["R07.54", "R07.55"] },
+]
+
+# La primera sala: no retira el pestillo.
+[[cajas_de_sala]]
+sala = "p06a"
+montaje = "J06m"
+reto = "J06"
+retira_pestillo = false
+
+[caja_del_distrito]
+montaje = "J07m"
+reto = "J07"

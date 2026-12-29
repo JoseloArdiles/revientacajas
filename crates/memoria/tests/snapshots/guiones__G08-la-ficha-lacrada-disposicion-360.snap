@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G08-la-ficha-lacrada a 360 de ancho, 172 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×156
+── Paso 2 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×156
+   b2             bandeja de main                            (8, 36) 158×56 halo
+── Paso 3 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×156
+   b2             bandeja de main                            (8, 36) 158×120
+   c5             casillero caja Vivo                        (18, 62) 138×80 halo
+   f4             campo intentos Some("5")                   (26, 110) 122×26
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×156
+   b2             bandeja de main                            (8, 36) 158×120
+   c5             casillero caja Vivo                        (18, 62) 138×80 halo ✕
+   f4             campo intentos Some("5")                   (26, 110) 122×26
+── Paso 5 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×156
+   b2             bandeja de main                            (8, 36) 158×120
+   c5             casillero caja Vivo                        (18, 62) 138×80 halo
+   f4             campo intentos Some("5")                   (26, 110) 122×26

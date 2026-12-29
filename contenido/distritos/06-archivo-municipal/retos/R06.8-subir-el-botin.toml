@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.8"
+tipo = "predecir_salida"
+titulo = "Subir el botín"
+nivel = "N2"
+conceptos = ["C06.2", "C06.5"]
+estado = "publicado"
+enunciado = "`main` llama dos veces a la misma función. ¿Qué imprime este programa?"
+enunciado_facil = "`main` llama 2 veces a la misma función. ¿Qué imprime este programa?"
+codigo = '''
+fn subir_botin(botin: &mut u32) {
+    *botin += 100;
+}
+
+fn main() {
+    let mut botin = 50;
+    subir_botin(&mut botin);
+    subir_botin(&mut botin);
+    println!("{botin}");
+}
+'''
+libro = "4.2"
+explicacion = """
+La función no recibe un 50: recibe un **pase de obra** hasta el `botin` de `main`. Con `*botin += 100` sigue la flecha y cambia lo
+que hay al final, que es el número de `main`. La primera llamada lo deja en 150 y la segunda parte de ahí: 250. Con
+`botin: u32` habría entrado una fotocopia, y el de `main` seguiría en 50.
+"""
+explicacion_facil = """
+La función recibe un **pase de obra**, `&mut`: una flecha hasta el `botin` de `main`.
+`*botin += 100` sigue la flecha y cambia el número de `main`.
+
+- La primera llamada lo deja en 150.
+- La segunda llamada lo deja en 250.
+
+Con `botin: u32`, la función recibiría una copia.
+El `botin` de `main` seguiría valiendo 50.
+"""
+guion = "G06-subir-el-botin"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recibe la función: una fotocopia del número o un pase hasta él?" },
+    { herramienta = "rayos_x", texto = "Mira qué se entrega en cada llamada y qué cambia la línea 2.", lineas = [2, 7, 8], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `fn quitar(n: &mut u32)` hace `*n -= 1;`, tras `let mut luces = 9;` y `quitar(&mut luces);`, en `luces` hay 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+250
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+50
+'''
+malentendido = "prestar-copia"
+feedback = "Sería así con `botin: u32`: entraría una fotocopia. Con `&mut u32` entra un pase, y lo que cambia es el número de `main`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+150
+'''
+malentendido = "cada-llamada-empieza-de-cero"
+feedback = "Eso es lo que hay después de la primera llamada. La segunda se encuentra ese 150, no el 50 del principio."

@@ -1,0 +1,160 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.49-a-la-primera-letra-la-inspectora.toml
+---
+{
+  "reto": "R12.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `motivo`",
+          "linea": 14,
+          "columna": 13,
+          "texto": "warning: unused variable: `motivo`\n  --> src/main.rs:14:13\n   |\n14 |         let motivo = ErrorCombinacion::NoEsDigito(c);\n   |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_motivo`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "[4, 0, 9]\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Option::unwrap()` on a `None` value",
+        "linea": 15,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo abrir=.ok_or(motivo)?",
+      "compila": true,
+      "salida": "[4, 0, 9]\nSobra: a\nSe repite: 4\nTienen que ser 3\nSobra: ñ\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo abrir=.ok_or(ErrorCombinacion::NoEsDigito(c))?",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `motivo`",
+          "linea": 14,
+          "columna": 13,
+          "texto": "warning: unused variable: `motivo`\n  --> src/main.rs:14:13\n   |\n14 |         let motivo = ErrorCombinacion::NoEsDigito(c);\n   |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_motivo`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "[4, 0, 9]\nSobra: a\nSe repite: 4\nTienen que ser 3\nSobra: ñ\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto abrir=?",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 15,
+          "columna": 31,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n  --> src/main.rs:15:31\n   |\n 8 | / fn leer_combinacion(\n 9 | |     texto: &str,\n10 | |     longitud: usize,\n11 | | ) -> Result<Vec<u8>, ErrorCombinacion> {\n   | |______________________________________- this function returns a `Result`\n...\n15 |           let d = c.to_digit(10)? as u8;\n   |                                 ^ use `.ok_or(...)?` to provide an error compatible with `Result<Vec<u8>, ErrorCombinacion>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<Vec<u8>, ErrorCombinacion>`",
+              "linea": 15
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto abrir=.ok_or(motivo)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0605",
+          "mensaje": "non-primitive cast: `Result<u32, ErrorCombinacion>` as `u8`",
+          "linea": 15,
+          "columna": 17,
+          "texto": "error[E0605]: non-primitive cast: `Result<u32, ErrorCombinacion>` as `u8`\n  --> src/main.rs:15:17\n   |\n15 |         let d = c.to_digit(10).ok_or(motivo) as u8;\n   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can be used to convert enum types to numeric types only if the enum type is unit-only or field-less\n   |\n   = note: see https://doc.rust-lang.org/reference/items/enumerations.html#casting for more information",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "an `as` expression can be used to convert enum types to numeric types only if the enum type is unit-only or field-less",
+              "linea": 15
+            },
+            {
+              "clase": "Nota",
+              "original": "see https://doc.rust-lang.org/reference/items/enumerations.html#casting for more information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto abrir=.unwrap_or(0)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `motivo`",
+          "linea": 14,
+          "columna": 13,
+          "texto": "warning: unused variable: `motivo`\n  --> src/main.rs:14:13\n   |\n14 |         let motivo = ErrorCombinacion::NoEsDigito(c);\n   |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_motivo`\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "[4, 0, 9]\n[4, 0, 9]\nSe repite: 4\nTienen que ser 3\n[0, 1, 2]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

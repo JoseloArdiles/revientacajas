@@ -1,0 +1,11 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Lo que has escrito.
+── Paso 2 · línea 2
+   Línea 2: Revisión: Línea 2: bien escrita.
+── Paso 3 · línea 3
+   Línea 3: Revisión: Línea 3: ¿qué es silbar? Artículo E0425: no hay ninguna función que se llame `silbar`.
+   ✕ E0425 en la línea 3, relacionadas [], culpable None, piezas []

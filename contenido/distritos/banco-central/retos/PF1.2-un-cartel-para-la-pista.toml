@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF1m. No lleva `resultado` en las fichas: lo que dice `rustc` ya se cuenta en cada una.
+id = "PF1.2"
+tipo = "hueco"
+titulo = "Un cartel para la pista"
+nivel = "N2"
+conceptos = ["C13.7", "C13.4"]
+estado = "publicado"
+enunciado = "En la línea de `{copia}{otra}{}` las pistas se enseñan con llaves vacías, y para eso hace falta una insignia. ¿Cuál demuestra este `impl`?"
+enunciado_facil = "En `main`, la línea de `{copia}{otra}{}` enseña las pistas con llaves vacías. Para eso hace falta una insignia, que es un trait. ¿Cuál demuestra este `impl`?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Pista {
+    Exacto,
+    Desplazado,
+    Ausente,
+}
+
+impl @@insignia@@ for Pista {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let simbolo = match self {
+            Pista::Exacto => '#',
+            Pista::Desplazado => '~',
+            Pista::Ausente => '.',
+        };
+        write!(f, "{simbolo}")
+    }
+}
+
+fn main() {
+    let primera = Pista::Exacto;
+    let copia = primera;
+    let otra = Pista::Desplazado;
+    println!("{copia}{otra}{}", Pista::Ausente);
+    println!("{primera:?}: {}", primera == Pista::Ausente);
+}
+'''
+libro = "10.2"
+explicacion = """
+Las llaves vacías piden [[display|`Display`]], y ese no se regala: hay que escribir su `fmt` y decidir qué se enseña. `Debug` ya la tiene, por el [[derivar|`derive`]] de la línea 3, y es
+la de `{:?}`. Los dos llevan una función `fmt` con la misma firma, así que lo único que los distingue es el nombre de la insignia.
+"""
+explicacion_facil = """
+Las llaves vacías piden [[display|`Display`]].
+Tienes que escribir su `fmt` a mano y decidir qué se enseña.
+
+`Debug` es el de `{:?}`. `Pista` ya lo tiene, por el [[derivar|`derive`]] de la línea 3.
+Los 2 llevan una función `fmt` con la misma firma. Solo los distingue el nombre del trait.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay una insignia para quien programa y otra para quien mira. ¿Cuál piden las llaves vacías?" },
+    { herramienta = "rayos_x", texto = "La línea 3 ya trae una de las dos. ¿Qué formato usa cada `println!`?", lineas = [3, 25, 26] },
+    { herramienta = "chuleta", texto = "`{:?}` usa `Debug`, y se deriva. `{}` usa la otra, y su `fmt` se escribe a mano." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+Exacto: false
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["fmt::Debug", "fmt::Display", "fmt::Formatter"]
+
+[[hueco.huecos]]
+id = "insignia"
+aceptadas = [{ texto = "fmt::Display" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fmt::Debug"
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Esa es la de `{:?}`, y ya la da el `derive`: habría dos exámenes para la misma insignia. Las llaves vacías seguirían sin la suya."
+
+[[hueco.huecos.incorrectas]]
+texto = "fmt::Formatter"
+malentendido = "el-cartel-es-la-insignia"
+feedback = "`Formatter` es el cartel en el que se escribe: lo recibe `fmt`, y es un `struct`. Lo que va detrás de `impl` es una insignia."

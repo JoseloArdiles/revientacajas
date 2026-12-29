@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.26-tablas-que-crujen.toml
+---
+{
+  "reto": "R15.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test con_dos_calladas ... FAILED\ntest con_tres_tablas ... ok\n\n---- con_dos_calladas stdout ----\npanicked at src/lib.rs:18:5:\nassertion `left == right` failed\n  left: 1\n right: 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

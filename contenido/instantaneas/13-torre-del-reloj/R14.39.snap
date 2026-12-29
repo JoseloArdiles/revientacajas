@@ -1,0 +1,167 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.39. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.39-la-ficha-de-las-averias.toml
+---
+{
+  "reto": "R14.39",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Avería: Rueda sin aceite\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0106]: missing lifetime specifier\n --> src/main.rs:2:12\n  |\n2 |     texto: &str,\n  |            ^ expected named lifetime parameter\n  |\nhelp: consider using the `'a` lifetime\n  |\n2 |     texto: &'a str,\n  |             ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the `'a` lifetime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0392",
+          "mensaje": "lifetime parameter `'a` is never used",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error[E0392]: lifetime parameter `'a` is never used\n --> src/main.rs:1:15\n  |\n1 | struct Averia<'a> {\n  |               ^^ unused lifetime parameter\n  |\n  = help: consider removing `'a`, referring to it in a field, or using a marker such as `PhantomData`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unused lifetime parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing `'a`, referring to it in a field, or using a marker such as `PhantomData`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:33\n  |\n7 |     let ficha = Averia { texto: &libro };\n  |                                 ^^^^^^ expected `String`, found `&String`\n  |\nhelp: consider removing the borrow\n  |\n7 -     let ficha = Averia { texto: &libro };\n7 +     let ficha = Averia { texto: libro };\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipo=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0106]: missing lifetime specifier\n --> src/main.rs:2:12\n  |\n2 |     texto: &str,\n  |            ^ expected named lifetime parameter\n  |\nhelp: consider using the `'a` lifetime\n  |\n2 |     texto: &'a str,\n  |             ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the `'a` lifetime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipo=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0392",
+          "mensaje": "lifetime parameter `'a` is never used",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error[E0392]: lifetime parameter `'a` is never used\n --> src/main.rs:1:15\n  |\n1 | struct Averia<'a> {\n  |               ^^ unused lifetime parameter\n  |\n  = help: consider removing `'a`, referring to it in a field, or using a marker such as `PhantomData`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unused lifetime parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing `'a`, referring to it in a field, or using a marker such as `PhantomData`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:33\n  |\n7 |     let ficha = Averia { texto: &libro };\n  |                                 ^^^^^^ expected `String`, found `&String`\n  |\nhelp: consider removing the borrow\n  |\n7 -     let ficha = Averia { texto: &libro };\n7 +     let ficha = Averia { texto: libro };\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipo=&'a str",
+      "compila": true,
+      "salida": "Avería: Rueda sin aceite\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

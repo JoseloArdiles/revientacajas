@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.83"
+tipo = "encargo"
+titulo = "Primero, la prueba"
+nivel = "N3"
+conceptos = ["C15.8", "C15.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Abrir la caja a la primera merece 100 monedas más que el bonus de siempre. ¿Escribes antes tres pruebas de `calcular_bonus_total`, y después la función que las hace pasar?"
+libro = "11.1"
+explicacion = """
+Escribir la prueba antes obliga a decidir **qué** quieres sin pensar todavía en cómo: qué recibe la función, qué devuelve y
+qué pasa en los extremos. Verla fallar también cuenta, porque una prueba que nunca ha fallado no ha demostrado nada. Y la
+función nueva se apoya en `calcular_bonus`, que ya tiene las suyas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Decide primero los números: con 7 intentos, ¿cuánto se gana al abrir a la primera, a la segunda y a la última?" },
+    { herramienta = "rayos_x", texto = "Que reciba los intentos que quedan y los que había. A la primera es cuando solo se ha gastado uno." },
+    { herramienta = "chuleta", texto = "`let bonus = calcular_bonus(quedan);` y después `if quedan + 1 == habia { bonus + 100 } else { bonus }`." },
+]
+
+[encargo]
+etapa = "etapa11_pruebas"
+validacion = "pruebas"
+pruebas_nuevas = 3

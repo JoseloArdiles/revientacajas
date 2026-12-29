@@ -1,0 +1,110 @@
+# Guion G08-el-formulario-y-la-ficha: un `struct` y dos instancias, cada una dueña de sus campos (C08.1). Compila.
+id = "G08-el-formulario-y-la-ficha"
+titulo = "Un formulario, dos fichas"
+escena = "memoria"
+codigo = '''
+struct Ladron {
+    apodo: String,
+    botin: u32,
+}
+
+fn main() {
+    let gato = Ladron {
+        apodo: String::from("El Gato"),
+        botin: 300,
+    };
+    let topo = Ladron {
+        apodo: String::from("El Topo"),
+        botin: 120,
+    };
+    println!("{}: {}", gato.apodo, gato.botin);
+    println!("{}: {}", topo.apodo, topo.botin);
+}
+'''
+resultado = { tipo = "compila", salida = "El Gato: 300\nEl Topo: 120\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 3, motivo = "es un renglón del formulario: sale con la línea 1" },
+]
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+struct Ladron {
+    apodo: Taquilla,
+    botin: u32,
+}
+
+fn main() {
+    let gato = Ladron {
+        apodo: Taquilla("gato.apodo"),
+        botin: 300,
+    };
+    let topo = Ladron {
+        apodo: Taquilla("topo.apodo"),
+        botin: 120,
+    };
+    println!("{}: {}", gato.apodo.0, gato.botin);
+    println!("{}: {}", topo.apodo.0, topo.botin);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_formulario", nombre = "Ladron", campos = ["apodo: String", "botin: u32"] },
+]
+narracion = "`struct Ladron` es un formulario en blanco: dice qué renglones hay y qué va en cada uno. Ladrones, de momento, ninguno."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. En su bandeja todavía no hay nada: un formulario en blanco no guarda ningún dato."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "gato", valor = { formulario = { tipo = "Ladron", campos = [
+        ["apodo", { texto = "El Gato" }],
+        ["botin", { entero = 300 }],
+    ] } } },
+]
+narracion = "`gato` es una ficha rellena, con un renglón por campo. En `apodo` cuelga la llave de la taquilla 08. En `botin` está el 300."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "declarar", variable = "topo", valor = { formulario = { tipo = "Ladron", campos = [
+        ["apodo", { texto = "El Topo" }],
+        ["botin", { entero = 120 }],
+    ] } } },
+]
+narracion = "Otra ficha del mismo formulario. Los renglones se llaman igual, pero los datos son suyos: su apodo está en otra taquilla, la 09."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "usar", variable = "gato.apodo" },
+    { op = "usar", variable = "gato.botin" },
+    { op = "imprimir", texto = "El Gato: 300" },
+]
+narracion = "Un renglón se pide con un punto: primero la ficha y después el campo, `gato.apodo`."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "usar", variable = "topo.apodo" },
+    { op = "usar", variable = "topo.botin" },
+    { op = "imprimir", texto = "El Topo: 120" },
+]
+narracion = "Delante del punto está ahora la otra ficha, y salen sus datos."
+
+[[paso]]
+linea = 17
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van las dos fichas, la última primero. Cada una es dueña de sus campos, así que vacía la taquilla de su apodo."

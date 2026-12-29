@@ -1,0 +1,81 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.22-las-cuentas-del-crupier.toml
+---
+{
+  "reto": "R09.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "1\n7\n10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: Naipe::Numero(1) => 11,",
+      "compila": true,
+      "salida": "11\n7\n10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 8: Naipe::Numero(n) => 11,",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 9,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:9:9\n  |\n8 |         Naipe::Numero(n) => 11,\n  |         ---------------- matches all the relevant values\n9 |         Naipe::Numero(n) => n,\n  |         ^^^^^^^^^^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `n`",
+          "linea": 8,
+          "columna": 23,
+          "texto": "warning: unused variable: `n`\n --> src/main.rs:8:23\n  |\n8 |         Naipe::Numero(n) => 11,\n  |                       ^ help: if this is intentional, prefix it with an underscore: `_n`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "11\n11\n10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.16-un-rotulo-que-tiene-que-crecer.toml
+---
+{
+  "reto": "R05.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `push_str` found for reference `&str` in the current scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0599]: no method named `push_str` found for reference `&str` in the current scope\n --> src/main.rs:3:12\n  |\n3 |     rotulo.push_str(\" 7\");\n  |            ^^^^^^^^ method not found in `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&str`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Marea alta a las seis\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo texto=String::from(\"Muelle\")",
+      "compila": true,
+      "salida": "Muelle 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo texto=\"Muelle\".to_string()",
+      "compila": true,
+      "salida": "Muelle 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo texto=\"Muelle\".to_owned()",
+      "compila": true,
+      "salida": "Muelle 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto texto=\"Muelle 7\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `push_str` found for reference `&str` in the current scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0599]: no method named `push_str` found for reference `&str` in the current scope\n --> src/main.rs:3:12\n  |\n3 |     rotulo.push_str(\" 7\");\n  |            ^^^^^^^^ method not found in `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `&str`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto texto=String::from(Muelle)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `Muelle` in this scope",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `Muelle` in this scope\n --> src/main.rs:2:35\n  |\n2 |     let mut rotulo = String::from(Muelle);\n  |                                   ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto texto=String::new()",
+      "compila": true,
+      "salida": " 7\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

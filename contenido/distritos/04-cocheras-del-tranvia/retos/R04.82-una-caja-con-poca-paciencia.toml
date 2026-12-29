@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.82"
+tipo = "encargo"
+titulo = "Una caja con poca paciencia"
+nivel = "N1"
+conceptos = ["C04.4"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Esta caja aguanta menos de lo que parece: a los tres intentos, alarma. Cambia el contador para que el programa avise:"
+libro = "3.5"
+explicacion = """
+El contador nace antes del `loop` y baja uno en cada vuelta. Cuando llega a cero, `break` saca del bucle. Con cambiar el
+valor del principio cambia todo lo demás, porque los mensajes leen la variable en vez de llevar el número escrito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El número de intentos está escrito en un solo sitio, antes del `loop`." },
+    { herramienta = "rayos_x", texto = "Es la variable `intentos_restantes`, al principio de `main`." },
+    { herramienta = "chuleta", texto = "`let mut intentos_restantes: u32 = 3;`" },
+]
+
+[encargo]
+etapa = "etapa03_alarma"
+validacion = "salida_contiene"
+texto = "Tienes 3 intentos antes de que salte la alarma."

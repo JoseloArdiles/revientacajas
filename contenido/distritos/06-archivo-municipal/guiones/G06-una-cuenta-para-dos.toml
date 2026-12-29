@@ -1,0 +1,47 @@
+# Guion G06-una-cuenta-para-dos: la lámina de R06.54, con su mismo código. No compila, E0382: un pase de obra no se fotocopia, y al
+# guardarlo en otra variable cambia de manos (C06.2, C05.6).
+id = "G06-una-cuenta-para-dos"
+titulo = "Una cuenta para dos"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut planos = 4;
+    let reme = &mut planos;
+    let jefe = reme;
+    *jefe += 2;
+    *reme += 3;
+    println!("Hay {planos} planos");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 6 }] }
+lineas_sin_paso = [{ linea = 7, motivo = "El Escribano para en la línea 6: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "planos", mutable = true, valor = { entero = 4 } }]
+narracion = "Una cuenta que empieza en 4 y puede cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "planos", a = "reme", tipo = "obra" }]
+narracion = "`reme` recibe un pase de obra. De momento, es el único que puede escribir en la cuenta."
+
+[[paso]]
+linea = 4
+ops = [{ op = "mover", de = "reme", a = "jefe" }]
+narracion = "Aquí no se pide otro pase: `jefe` se queda con el de `reme`. Uno de obra no se fotocopia, porque serían dos."
+
+[[paso]]
+linea = 5
+ops = [{ op = "calcular", variable = "*jefe", operador = "suma", numero = 2 }]
+narracion = "`jefe` tiene el pase: sigue la flecha y suma."
+
+[[paso]]
+linea = 6
+ops = [{ op = "calcular", variable = "*reme", operador = "suma", numero = 3 }]
+narracion = "`reme` quiere usar el suyo, pero ya lo entregó. No es que haya dos obras: es que le falta el pase. Artículo E0382."

@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.41"
+tipo = "predecir_salida"
+titulo = "Una llave con nueve dientes"
+nivel = "N3"
+conceptos = ["C03.7", "C03.3"]
+estado = "publicado"
+enunciado = "La función quita dos dientes, y se la llama dos veces. Lo que devuelve se guarda solo la segunda vez. ¿Qué imprime?"
+enunciado_facil = "La función quita 2 dientes. El programa la llama 2 veces. Solo guarda el resultado la segunda vez. ¿Qué imprime?"
+codigo = '''
+fn limar(dientes: u32) -> u32 {
+    dientes - 2
+}
+
+fn main() {
+    let dientes = 9;
+    limar(dientes);
+    let nueva = limar(dientes);
+    println!("{dientes} {nueva}");
+}
+'''
+libro = "3.3"
+explicacion = """
+En la línea 7 entra una copia del 9, sale un 7 y nadie lo guarda: se pierde. `dientes` sigue en 9, así que la segunda llamada
+también recibe un 9, y su 7 sí se queda en `nueva`. Ninguna de las dos llamadas toca la variable de `main`.
+"""
+explicacion_facil = """
+La función recibe una copia.
+La variable `dientes` de `main` no cambia.
+
+- Línea 7: entra un 9 y sale un 7. Nadie lo guarda, y se pierde.
+- Línea 8: entra otro 9 y sale otro 7. Este se guarda en `nueva`.
+
+Al final, `dientes` sigue en 9.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función trabaja con una copia. ¿Dónde se queda lo que devuelve la primera llamada?" },
+    { herramienta = "rayos_x", texto = "¿Qué línea de `main` cambia `dientes`? Búscala antes de hacer la segunda cuenta.", lineas = [6, 7, 8] },
+    { herramienta = "chuleta", texto = "Si `n` vale 3, después de `doble(n);` sigue valiendo 3. Con `let m = doble(n);`, el 6 queda en `m`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+9 7
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+7 5
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "Las cuentas están bien hechas, pero sobre la variable equivocada: lo que se lima es una copia. `dientes` no baja de 9."
+
+[[predecir_salida.conocidas]]
+salida = '''
+9 5
+'''
+malentendido = "lo-devuelto-se-guarda-solo"
+feedback = "El 9 está bien. El 5 sería limar dos veces la misma llave, y el 7 de la primera llamada se perdió: la segunda empieza otra vez en 9."
+
+[[predecir_salida.conocidas]]
+salida = '''
+7 7
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "`nueva` sí vale 7. Pero `dientes` es de `main`, y ninguna de sus líneas la cambia: a la función le llegó una copia."

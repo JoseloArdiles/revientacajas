@@ -34,10 +34,12 @@ export default defineConfig({
 	testDir: 'test/despliegue',
 	outputDir: 'test-results/despliegue',
 	fullyParallel: true,
-	workers: 3,
+	workers: enCI ? 2 : 3,
 	forbidOnly: enCI,
 	retries: 0,
-	timeout: 60_000,
+	// El recorrido con la CSP tarda aquí 42 s en WebKit, y las máquinas de la CI van a veces a la mitad de velocidad.
+	timeout: enCI ? 150_000 : 60_000,
+	expect: { timeout: enCI ? 15_000 : 5000 },
 	reporter: enCI ? [['list'], ['github']] : 'list',
 	use: {
 		baseURL: urlBase ?? `http://127.0.0.1:${PUERTO}`,

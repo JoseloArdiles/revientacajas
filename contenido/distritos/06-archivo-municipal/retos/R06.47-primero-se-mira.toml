@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+# Las ocho líneas de `main`. Solo vale un orden: `visita` tiene que acabar antes de `let obra`, y la salida coloca lo demás. Los
+# dos totales se parecen a propósito: cambiados de sitio, la cinta de `visita` cruza la de `obra` y es un E0502.
+id = "R06.47"
+tipo = "ordenar"
+titulo = "Primero se mira"
+nivel = "N2"
+conceptos = ["C06.4", "C06.3", "C06.2"]
+estado = "publicado"
+enunciado = "Una función cambia la mochila y la otra solo la mira. Ordena `main` para que imprima `Antes: cuerda`, `Total: 1`, `Después: cuerda, lupa` y `Total: 2`, cada cosa en su línea. Sobra una:"
+enunciado_facil = "Una función cambia la mochila y la otra solo la mira. Ordena `main` para que imprima `Antes: cuerda`, `Total: 1`, `Después: cuerda, lupa` y `Total: 2`. Cada texto va en su línea. Sobra una línea de código:"
+codigo = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.push_str(", ");
+    }
+    mochila.push_str(nueva);
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() {
+        0
+    } else {
+        mochila.matches(", ").count() + 1
+    }
+}
+
+fn main() {
+    let mut equipo = String::from("cuerda");
+    let visita = &equipo;
+    println!("Antes: {visita}");
+    println!("Total: {}", cuantas_herramientas(visita));
+    let obra = &mut equipo;
+    anadir_herramienta(obra, "lupa");
+    println!("Después: {equipo}");
+    println!("Total: {}", cuantas_herramientas(&equipo));
+}
+'''
+libro = "4.2"
+explicacion = """
+Mirar y contar caben con el mismo pase de visita, que acaba en su último uso: el primer total. Entonces puede empezar la obra. Y
+cuando `obra` ya no se usa, `equipo` vuelve a mirar lo suyo. Los dos totales no se pueden cambiar de sitio: con `visita` en el
+último, su cinta cruzaría la de `obra`, y eso es un E0502.
+"""
+explicacion_facil = """
+Mirar y contar usan el mismo pase de visita: `visita`.
+Ese pase acaba en su último uso, el primer total.
+Entonces puede empezar la obra, con `&mut`.
+Cuando `obra` ya no se usa, `equipo` se puede leer otra vez.
+
+El último total no puede usar `visita`.
+La visita y la obra coincidirían. Sería el artículo E0502.
+"""
+guion = "G06-una-lupa-para-el-equipo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos totales. ¿Cuál se cuenta con el pase de `visita` y cuál, cuando la obra ya ha terminado?" },
+    { herramienta = "rayos_x", texto = "Mira las cintas al ordenar. Si la de `visita` llega más abajo que `let obra`, busca la línea que la alarga." },
+    { herramienta = "chuleta", texto = "Tras `let v = &n;` y `println!(\"{v}\");`, si `v` ya no se usa más, se puede escribir `let o = &mut n;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: cuerda
+Total: 1
+Después: cuerda, lupa
+Total: 2
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 25]
+
+[[ordenar.trampas]]
+texto = "let obra = &equipo;"
+sustituye = 21
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "También es un pase, y dos visitas no chocan. Pero la firma de `anadir_herramienta` pide uno de obra, porque va a escribir: E0308."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 22 }]

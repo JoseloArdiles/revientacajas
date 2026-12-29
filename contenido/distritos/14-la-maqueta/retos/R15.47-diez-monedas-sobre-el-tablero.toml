@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J15m: va el primero porque los otros dos ya enseñan este número. `(3, 0)` es lo que da la chapuza que se olvida de lo que sobra.
+id = "R15.47"
+tipo = "hueco"
+titulo = "Diez monedas sobre el tablero"
+nivel = "N2"
+conceptos = ["C15.2", "C15.8", "C02.4"]
+etiquetas = ["prueba-propia"]
+estado = "publicado"
+enunciado = "`repartir` da dos números: lo que le toca a cada cual y lo que sobra. Está bien escrita, y le falta media prueba. ¿Qué tiene que dar con diez monedas y tres ladrones?"
+enunciado_facil = "`repartir` da 2 números: lo que le toca a cada persona y lo que sobra. Está bien escrita, pero a una prueba le falta el resultado. ¿Qué tiene que dar con 10 monedas y 3 ladrones?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), @@reparto@@);
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+libro = "11.1"
+explicacion = """
+Diez entre tres son 3 para cada cual, y sobra 1. Sin esta prueba se escaparía la primera chapuza, la que **se olvida de lo que sobra**: siempre dice que
+sobran 0. `exacto` no la descubre, porque con nueve monedas es verdad. Hace falta un reparto en el que se note.
+"""
+explicacion_facil = """
+10 entre 3 son 3 para cada persona, y sobra 1.
+
+Esta prueba descubre la primera chapuza, la que **se olvida de lo que sobra**.
+Esa chapuza siempre dice que sobran 0.
+
+`exacto` no la descubre, porque con 9 monedas es verdad.
+Hace falta un reparto en el que se note.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas monedas quedan encima del tablero cuando ya no se pueden repartir más?" },
+    { herramienta = "rayos_x", texto = "`/` da el primer número, y `%`, el segundo. Mira en qué orden salen.", lineas = [5, 14] },
+    { herramienta = "chuleta", texto = "Con 17 monedas y 5 ladrones serían `(3, 2)`: tres para cada cual, y sobran dos." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["(3, 0)", "(1, 3)", "(3, 1)"]
+
+[[hueco.huecos]]
+id = "reparto"
+ancho = 8
+aceptadas = [{ texto = "(3, 1)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "(3, 0)"
+malentendido = "lo-que-sobra-da-igual"
+feedback = "La parte está bien. Pero tres por tres son nueve, y queda una moneda en el tablero. Es justo lo que daría la chapuza que se olvida de lo que sobra."
+resultado = "compila"
+salida = '''
+test tests::con_resto ... FAILED
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "(1, 3)"
+malentendido = "las-piezas-de-una-tupla-se-cambian"
+feedback = "Los dos números son esos, pero cada uno tiene su sitio: primero, lo que le toca a cada cual, y después, lo que sobra."
+resultado = "compila"
+salida = '''
+test tests::con_resto ... FAILED
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''

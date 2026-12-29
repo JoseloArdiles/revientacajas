@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.20"
+tipo = "opcion_multiple"
+titulo = "Los libros del Registro"
+nivel = "N1"
+conceptos = ["C10.6"]
+estado = "publicado"
+enunciado = "El programa funciona, pero `main` repite el camino. ¿Qué línea hay que añadir para que baste con `libros::abrir()` y `libros::cerrar()`?"
+codigo = '''
+mod registro {
+    pub mod libros {
+        pub fn abrir() {
+            println!("Ñiiiic");
+        }
+
+        pub fn cerrar() {
+            println!("¡Plaf!");
+        }
+    }
+}
+
+fn main() {
+    registro::libros::abrir();
+    registro::libros::cerrar();
+}
+'''
+libro = "7.4"
+explicacion = """
+Un [[use|`use`]] dice el camino entero, y en la tarjeta de visita queda lo último: aquí, `libros`. También se hacen tarjetas de un
+departamento, y no solo de una función. Desde ahí se sigue el camino que falta, `libros::abrir()`. El programa hace lo mismo que antes: solo
+deja de repetirse la [[ruta]].
+"""
+explicacion_facil = """
+Un [[use|`use`]] lleva el camino entero. Después usas solo el último nombre.
+Aquí el último nombre es `libros`, que es un módulo.
+Un `use` vale para un módulo, y no solo para una función.
+
+Desde `libros` sigues el camino que falta: `libros::abrir()`.
+
+El programa hace lo mismo que antes. Solo deja de repetir la [[ruta]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué quieres la tarjeta: de una función o del departamento en el que están las dos?" },
+    { herramienta = "rayos_x", texto = "Estos dos caminos empiezan igual. ¿Hasta dónde?", lineas = [14, 15] },
+    { herramienta = "chuleta", texto = "Con `use bar::cocina;`, en lugar de `bar::cocina::freir()` se escribe `cocina::freir()`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ñiiiic
+¡Plaf!
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`use libros;`"
+malentendido = "el-use-se-salta-el-camino"
+feedback = "`main` está en la entrada del edificio, y desde allí no se ve ningún `libros`. Está dentro de `registro`, y hay que decirlo."
+
+[[opcion_multiple.opciones]]
+texto = "`use registro::libros;`"
+correcta = true
+al_acertar = "Es una tarjeta del departamento, y sirve para sus dos funciones."
+
+[[opcion_multiple.opciones]]
+texto = "`use registro::libros::abrir;`"
+malentendido = "el-use-de-uno-vale-para-todos"
+feedback = "Esa tarjeta es solo de una función: se escribiría `abrir()`, y `cerrar` se quedaría sin la suya."
+
+[porque]
+razones = [
+    { texto = "En la tarjeta queda el último nombre del camino", correcta = true },
+    { texto = "Basta con el último nombre: solo hay un `libros`", malentendido = "el-use-se-salta-el-camino" },
+    { texto = "Un `use` trae el código, y con el de `abrir` ya viene todo", malentendido = "use-copia-el-codigo" },
+]

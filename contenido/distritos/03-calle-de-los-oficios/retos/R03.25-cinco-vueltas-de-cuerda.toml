@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.25"
+tipo = "traza"
+titulo = "Cinco vueltas de cuerda"
+nivel = "N2"
+conceptos = ["C03.7", "C03.5"]
+estado = "publicado"
+enunciado = "El programa empieza en `main`, entra en la función y vuelve. ¿Cuánto vale cada variable en cada momento? El guion también vale para una que ya ha desaparecido:"
+enunciado_facil = "El programa empieza en `main`, entra en la función y vuelve. ¿Cuánto vale cada variable en cada momento? Pon un guion si la variable no existe todavía o si ya ha desaparecido:"
+codigo = '''
+fn dar_cuerda(mut vueltas: u32) -> u32 {
+    vueltas += 5;
+    vueltas
+}
+
+fn main() {
+    let antes = 10;
+    let despues = dar_cuerda(antes);
+    println!("De {antes} a {despues}");
+}
+'''
+libro = "3.3"
+explicacion = """
+`vueltas` solo existe mientras la función trabaja: nace con una copia del 10, sube a 15 y desaparece al volver. Lo que llega a
+`main` es el resultado, que se guarda en `despues`. `antes` sigue en 10 de principio a fin, porque nadie ha tocado el original.
+"""
+explicacion_facil = """
+`vueltas` solo existe mientras la función trabaja.
+Empieza con una copia del 10, sube a 15 y desaparece al volver.
+
+A `main` llega el resultado, 15.
+Se guarda en `despues`.
+`antes` vale 10 todo el tiempo, porque la función solo cambia su copia.
+"""
+guion = "G03-la-cuerda"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de las tres variables es de la función? Antes de entrar en ella y después de salir, esa no existe." },
+    { herramienta = "rayos_x", texto = "La línea 2 suma 5 a la copia. El original está en la 7, y ninguna línea lo cambia.", lineas = [2, 7] },
+    { herramienta = "chuleta", texto = "Con `fn mas(mut n: u32) -> u32 { n += 1; n }`, si `a` vale 4, después de `let b = mas(a);` hay un 4 en `a` y un 5 en `b`." },
+]
+
+# En el orden en que se ejecutan: primero `main`, luego la función y al final la vuelta.
+[traza]
+columnas = ["antes", "vueltas", "despues"]
+lineas = [7, 2, 9]
+vocabulario = "valores"

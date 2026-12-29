@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.28-se-busca.toml
+---
+{
+  "reto": "R08.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `uno.cara`",
+          "linea": 13,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `uno.cara`\n  --> src/main.rs:13:26\n   |\n11 |     let tres = Cartel { premio: 90, ..uno };\n   |                ---------------------------- value moved here\n12 |     println!(\"{} y {}\", dos.premio, tres.premio);\n13 |     println!(\"Queda {}\", uno.cara);\n   |                          ^^^^^^^^ value borrowed here after move\n   |\n   = note: move occurs because `uno.cara` has type `String`, which does not implement the `Copy` trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "move occurs because `uno.cara` has type `String`, which does not implement the `Copy` trait"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

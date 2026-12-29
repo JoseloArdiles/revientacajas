@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `nota` (String) es dueño de la taquilla 08: «hay ronda», 9 de 9 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+── Paso 3 · línea 7
+   Línea 7: Empieza `anunciar`: su bandeja se pone encima del mostrador. `texto` recibe un pase de visita sobre un trozo de `nota`, «hay ronda». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   bandeja b7 de anunciar
+     c9 texto: &str, vivo, pase p6
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 9 }, titular Some("c9"), cinta 7-7
+── Paso 4 · línea 2
+   Línea 2: `texto` usa su pase de visita.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   bandeja b7 de anunciar
+     c9 texto: &str, vivo, pase p6
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 9 }, titular Some("c9"), cinta 7-7
+── Paso 5 · línea 3
+   Línea 3: Termina `anunciar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+── Paso 6 · línea 8
+   Línea 8: Empieza `anunciar`: su bandeja se pone encima del mostrador. `texto` (&str) mira un rótulo pintado, "todo libre": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   bandeja b11 de anunciar
+     c13 texto: &str, vivo, "todo libre"
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+── Paso 7 · línea 2
+   Línea 2: `texto` mira su rótulo.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   bandeja b11 de anunciar
+     c13 texto: &str, vivo, "todo libre"
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+── Paso 8 · línea 3
+   Línea 3: Termina `anunciar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 nota: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hay ronda», 9 de Some(9), ocupada
+cinta p6 (Some("texto"), Visita): líneas 7 a 7

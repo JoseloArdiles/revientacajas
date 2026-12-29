@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.13-silencio-por-favor.toml
+---
+{
+  "reto": "R06.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `cartel` as mutable, as it is not declared as mutable",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0596]: cannot borrow `cartel` as mutable, as it is not declared as mutable\n --> src/main.rs:5:16\n  |\n5 |     let mano = &mut cartel;\n  |                ^^^^^^^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n3 |     let mut cartel = String::from(\"Silencio\");\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

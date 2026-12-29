@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.8"
+tipo = "opcion_multiple"
+titulo = "De quién son las letras"
+nivel = "N1"
+conceptos = ["C07.2"]
+estado = "publicado"
+enunciado = "Cuando se imprime `recorte`, ¿de dónde salen sus letras?"
+codigo = '''
+fn main() {
+    let aviso = String::from("no tocar");
+    let recorte = &aviso[3..];
+    println!("{recorte}");
+    println!("{aviso}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`recorte` es un `&str`: no tiene letras suyas, solo mira unas que ya están. Aquí mira cinco de la taquilla de `aviso`. No se ha
+encargado otra taquilla ni se ha cortado nada, y por eso la línea 5 imprime el aviso entero. Un [[literal]] también es un `&str`:
+la diferencia es que sus letras están en la pared.
+"""
+explicacion_facil = """
+`recorte` es un `&str`: mira unas letras que ya están en otro sitio.
+Aquí mira 5 letras de la taquilla de `aviso`.
+Las letras no se copian, y `aviso` sigue entero.
+Por eso la línea 5 imprime el aviso completo.
+
+Un [[literal]] también es un `&str`.
+Sus letras están en la pared, es decir, escritas en el propio programa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se hace con un `&`: copiar, quitar o mirar?" },
+    { herramienta = "rayos_x", texto = "Busca dónde se encarga una taquilla. ¿Cuántas veces pasa en este programa?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let mapa = String::from(\"isla\");`, `&mapa[..2]` es `is`, y en `mapa` sigue estando `isla`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+tocar
+no tocar
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "De otra taquilla, donde se han copiado"
+malentendido = "el-recorte-copia"
+feedback = "Copiar letras cuesta memoria, y Rust no lo hace sin que se pida: haría falta un `String::from` o un `.clone()`. Aquí solo hay un `&`."
+
+[[opcion_multiple.opciones]]
+texto = "De la pared: por ser un `&str`, es un rótulo"
+malentendido = "todo-str-es-un-rotulo"
+feedback = "Los literales son `&str`, es verdad. Pero no todos los `&str` son literales: este mira letras que están en la taquilla de `aviso`."
+
+[[opcion_multiple.opciones]]
+texto = "De la taquilla de `aviso`, sin copiarlas"
+correcta = true
+al_acertar = "Una sola taquilla y una ventanilla encima."
+
+[[opcion_multiple.opciones]]
+texto = "De `aviso`, que se queda sin ellas"
+malentendido = "el-recorte-quita-el-trozo"
+feedback = "Un recorte de periódico deja un agujero. Este, no: la línea 5 imprime `no tocar`, entero."
+
+[porque]
+razones = [
+    { texto = "Recortar un texto lo deja más corto", malentendido = "el-recorte-quita-el-trozo" },
+    { texto = "Un recorte guarda las letras que se le piden", malentendido = "el-recorte-copia" },
+    { texto = "Un recorte es un pase a un trozo del texto", correcta = true },
+]

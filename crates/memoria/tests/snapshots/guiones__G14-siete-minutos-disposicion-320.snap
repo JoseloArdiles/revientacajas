@@ -1,0 +1,137 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-siete-minutos a 320 de ancho, 391 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero torre Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (76, 319)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28 halo
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p6           Visita: (294, 142) → (302, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p6           Visita: (294, 142) → (302, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×175
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48
+   a8             bloque de la línea 5                       (18, 174) 284×27 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita caducado                       (266, 128) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×231
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48
+   a8             bloque de la línea 5                       (18, 174) 284×83
+   c11            casillero plaza Vivo                       (28, 196) 264×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «04:07» (5 casillas)           (108, 319) 92×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita caducado                       (266, 128) 28×28
+   l10            llave de la 09                             (256, 206) 28×28 halo
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-l10          Llave: (270, 234) → (176, 319)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×231
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   a8             bloque de la línea 5                       (18, 174) 284×83
+   c11            casillero plaza Vivo                       (28, 196) 264×48
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «04:07» (5 casillas)           (108, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p12            pase Visita                                (266, 128) 28×28 halo
+   l10            llave de la 09                             (256, 206) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p12          Visita: (294, 142) → (292, 220)
+   k-l10          Llave: (270, 234) → (176, 319)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×231
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   a8             bloque de la línea 5                       (18, 174) 284×83
+   c11            casillero plaza Vivo                       (28, 196) 264×48
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «04:07» (5 casillas)           (108, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p12            pase Visita                                (266, 128) 28×28
+   l10            llave de la 09                             (256, 206) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p12          Visita: (294, 142) → (292, 220)
+   k-l10          Llave: (270, 234) → (176, 319)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «» (5 casillas)                (108, 319) 92×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   p12            pase Visita caducado                       (266, 128) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+── Paso 10 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «» (5 casillas)                (108, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p13            pase Visita                                (266, 128) 28×28 halo
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p13          Visita: (294, 142) → (302, 86)
+── Paso 11 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero torre Vivo                       (18, 62) 284×48
+   c7             casillero reloj Vivo                       (18, 118) 284×48 halo
+   t3             taquilla 08 «04:00» (5 casillas)           (8, 319) 92×64
+   t9             taquilla 09 «» (5 casillas)                (108, 319) 92×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p13            pase Visita                                (266, 128) 28×28
+   k-l4           Llave: (280, 100) → (76, 319)
+   k-p13          Visita: (294, 142) → (302, 86)
+── Paso 12 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
+   zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
+   t3             taquilla 08 «» (5 casillas)                (8, 319) 92×64 halo
+   t9             taquilla 09 «» (5 casillas)                (108, 319) 92×64

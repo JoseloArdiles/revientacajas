@@ -1,0 +1,30 @@
+# Guion G11-el-hueco-que-no-existe: `[5]` en un estante de tres (C11.2). Compila y entra en pánico. Es la segunda parte de R11.3.
+id = "G11-el-hueco-que-no-existe"
+titulo = "El hueco que no existe"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let codigo = vec![3, 8, 1];
+    let d = codigo[5];
+    println!("Dígito: {d}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [{ linea = 4, motivo = "El programa se para en la línea 3." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "codigo", tipo = "Vec<i32>", valor = { lista = [3, 8, 1] } }]
+narracion = "`vec![3, 8, 1]` da el estante ya lleno: huecos 0, 1 y 2."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "panico", mensaje = "index out of bounds: the len is 3 but the index is 5", variable = "codigo", elemento = 5 },
+]
+narracion = "Con `[5]` le aseguras al programa que hay hueco 5. No lo hay: se para aquí y llega la inspectora. Con `get(5)` tendrías un `None`, y el programa seguiría."

@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.9"
+tipo = "hueco"
+titulo = "Pide un casillero"
+nivel = "N1"
+conceptos = ["C01.1", "C01.2"]
+estado = "publicado"
+enunciado = "Falta la palabra que pide un casillero nuevo con la etiqueta `botin`:"
+enunciado_facil = "Un casillero es una variable, y su etiqueta es el nombre. Falta la palabra que crea la variable `botin`:"
+codigo = '''
+fn main() {
+    @@pedir@@ botin = 10;
+    println!("Llevo {botin} monedas");
+}
+'''
+libro = "3.1"
+explicacion = """
+`let` crea una [[variable]]: un casillero con su etiqueta y un valor dentro. Aquí la etiqueta es `botin` y el
+valor, 10. Después, `{botin}` enseña en la pantalla lo que hay guardado.
+"""
+explicacion_facil = """
+`let` crea una [[variable]].
+Una variable es como un casillero: tiene una etiqueta y guarda un valor.
+Aquí la etiqueta es `botin` y el valor es 10.
+Dentro del texto, `{botin}` enseña ese valor en la pantalla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se está creando en la línea 2: un valor grabado para todo el programa o una variable?" },
+    { herramienta = "rayos_x", texto = "En la línea 2 no hay un tipo escrito. A una de las fichas le haría falta.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Así se guarda la hora de una cita: `let hora = 3;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Llevo 10 monedas
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["const", "let", "var"]
+
+[[hueco.huecos]]
+id = "pedir"
+ancho = 5
+aceptadas = [{ texto = "let" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "const"
+malentendido = "inmutable-es-constante"
+feedback = "Va por buen camino: `const` también guarda un valor con nombre. Pero es para valores fijos de todo el programa y exige escribir el tipo, que aquí no está."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "var"
+malentendido = "var-crea-variables"
+feedback = "Viene de «variable», y hay lenguajes que la usan. Rust no: para él, `var` no significa nada."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]

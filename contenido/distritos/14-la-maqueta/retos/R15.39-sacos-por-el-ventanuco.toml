@@ -1,0 +1,83 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.39"
+tipo = "opcion_multiple"
+titulo = "Sacos por el ventanuco"
+nivel = "N1"
+conceptos = ["C15.8"]
+estado = "publicado"
+enunciado = "Por el ventanuco caben sacos de 50 kilos como mucho. Se pasan las pruebas, y salen verdes. ¿Qué se sabe seguro?"
+codigo = '''
+fn cabe(kilos: u32) -> bool {
+    kilos < 50
+}
+
+#[test]
+fn uno_de_veinte_cabe() {
+    assert!(cabe(20));
+}
+
+#[test]
+fn uno_de_ochenta_no_cabe() {
+    assert!(!cabe(80));
+}
+'''
+libro = "11.1"
+explicacion = """
+Verde quiere decir que pasa lo que se ha probado, y nada más. Con 50 hay un fallo: `<` tendría que ser `<=`. Se arregla por orden. Primero, una prueba
+nueva, `assert!(cabe(50))`, que sale roja. Después se cambia `cabe`, y sale verde. Es el [[tdd|TDD]], y ese borde ya queda vigilado.
+"""
+explicacion_facil = """
+Verde quiere decir que pasa lo que has probado, y nada más.
+Con 50 hay un fallo: `<` tendría que ser `<=`.
+
+Se arregla por orden:
+
+1. Escribe una prueba nueva, `assert!(cabe(50))`. Sale roja.
+2. Cambia `cabe`. Sale verde.
+
+Es el [[tdd|TDD]].
+Desde ahora, una prueba vigila los 50 kilos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué ha mirado cada prueba, y qué no ha mirado ninguna?" },
+    { herramienta = "rayos_x", texto = "Prueba a mano con el saco que está justo en el límite.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Si se prueba una llave en dos puertas y abre las dos, de la tercera no se sabe nada." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+se_ve = true
+salida = '''
+test uno_de_ochenta_no_cabe ... ok
+test uno_de_veinte_cabe ... ok
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Que `cabe` no tiene ningún fallo"
+malentendido = "verde-es-sin-errores"
+feedback = "Hay uno: `50 < 50` es `false`, y ese saco tendría que caber. Ninguna de las dos pruebas lo mira."
+
+[[opcion_multiple.opciones]]
+texto = "Que acierta con todo lo que hay entre 20 y 80"
+malentendido = "probar-dos-es-probar-lo-de-en-medio"
+feedback = "En medio está el 50, y ahí se equivoca. Lo que más falla es el borde."
+
+[[opcion_multiple.opciones]]
+texto = "Que las dos pruebas están bien escritas"
+malentendido = "verde-dice-que-la-prueba-esta-bien"
+feedback = "Estas lo están, pero no lo dice su luz. Una prueba que no comprueba nada también sale verde."
+
+[[opcion_multiple.opciones]]
+texto = "Que acierta con 20 y con 80"
+correcta = true
+al_acertar = "Y con nada más. Con 50 se equivoca, y estas pruebas no lo ven."
+
+[porque]
+razones = [
+    { texto = "Si hubiera un fallo, alguna habría salido roja", malentendido = "verde-es-sin-errores" },
+    { texto = "Una prueba solo mira lo que lleva escrito", correcta = true },
+    { texto = "Lo que vale para dos números vale para los de en medio", malentendido = "probar-dos-es-probar-lo-de-en-medio" },
+]

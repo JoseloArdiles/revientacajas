@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.10"
+tipo = "hueco"
+titulo = "La vuelta de la llave"
+nivel = "N1"
+conceptos = ["C05.9", "C03.5"]
+estado = "publicado"
+enunciado = "La caja tiene que volver a `main` después de la revisión. Elige la última línea de `revisar`:"
+codigo = '''
+fn revisar(bulto: String) -> String {
+    println!("Revisado: {bulto}");
+    @@vuelta@@
+}
+
+fn main() {
+    let caja = String::from("faroles");
+    let caja = revisar(caja);
+    println!("De vuelta: {caja}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Lo último de una función, sin `;`, es lo que entrega. Aquí es `bulto`, y con él viaja la llave: la recibe el `caja` nuevo de la
+línea 8. Devolver también es [[mover]]. Con `;` no se entregaría nada, y el programa no compilaría: la firma promete un `String`.
+"""
+explicacion_facil = """
+Lo último de una función, sin `;`, es lo que entrega.
+Aquí es `bulto`, y con él va su llave: el permiso para usar el texto.
+La recibe la variable `caja` de la línea 8.
+Devolver también es [[mover]].
+
+Con `bulto;`, la función no entrega su valor.
+El programa no compila, porque la firma promete un `String`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo se llama, dentro de `revisar`, quien tiene la llave? ¿Cómo se entrega un valor?" },
+    { herramienta = "rayos_x", texto = "La flecha de la línea 1 promete un `String`. Una función solo ve sus parámetros y lo que crea ella.", lineas = [1] },
+    { herramienta = "chuleta", texto = "`fn pasar(t: String) -> String { t }` recibe una llave y la devuelve tal cual." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Revisado: faroles
+De vuelta: faroles
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["bulto;", "bulto", "caja"]
+
+[[hueco.huecos]]
+id = "vuelta"
+ancho = 6
+aceptadas = [{ texto = "bulto" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "bulto;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "Es la variable buena, pero el `;` tira lo que valía: la función entregaría la caja vacía, `()`, y ha prometido un `String`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "caja"
+malentendido = "la-funcion-ve-lo-de-fuera"
+feedback = "Así se llama en `main`. En la bandeja de `revisar` no hay ningún `caja`: la llave está en el parámetro."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 3 }]

@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+# Rareza: `collect` también llena un `Option<Vec<_>>`, y en cuanto llega un `None` deja de pedir.
+id = "R16.58"
+tipo = "predecir_salida"
+titulo = "Una letra en la clave"
+nivel = "N3"
+conceptos = ["C16.8", "C16.7", "C09.6"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "En la clave se ha colado una letra, y el cartel del carro no es el de siempre. ¿Qué imprime este programa?"
+enunciado_facil = "En la clave se ha colado una letra. `collect` guarda las cifras en un tipo que no es el de siempre. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let clave = "4x92";
+    let cifras: Option<Vec<u32>> = clave
+        .chars()
+        .map(|c| {
+            println!("Leo {c}");
+            c.to_digit(10)
+        })
+        .collect();
+    println!("{cifras:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+El cartel pide un solo apartado con la lista entera dentro: o están todas las cifras, o no hay lista. [[collect|`collect`]] las guarda mientras llegan `Some`. Con la `x`,
+`to_digit` da un `None`: la lista entera ya no puede ser, así que da `None` y no pide más. El 9 y el 2 ni se leen. Con un `Result` hace lo mismo, y da el primer `Err`.
+"""
+explicacion_facil = """
+El tipo es `Option<Vec<u32>>`: o están todas las cifras, o no hay lista.
+[[collect|`collect`]] guarda cifras mientras llegan `Some`.
+Con la `x`, `to_digit` da un `None`. Entonces `collect` da `None` y no pide más.
+Por eso el 9 y el 2 ni se leen.
+
+Con un `Result` hace lo mismo, y da el primer `Err`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee el cartel de fuera adentro. ¿Qué hay dentro del `Option`: una cifra o la lista?" },
+    { herramienta = "rayos_x", texto = "¿Qué da `to_digit` con la `x`? ¿Puede haber ya una lista entera?", lineas = [3, 7] },
+    { herramienta = "chuleta", texto = "Con `[Some(2), Some(5)]`, un carro `Option<Vec<i32>>` da `Some([2, 5])`: un solo apartado, y la lista dentro." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Leo 4
+Leo x
+None
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Leo 4
+Leo x
+Leo 9
+Leo 2
+None
+'''
+malentendido = "la-cinta-va-por-tandas"
+feedback = "El `None` está bien. Pero `collect` pide de una en una, y con la `x` ya sabe que la lista entera no puede ser: el 9 no entra en la cinta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Leo 4
+Leo x
+Leo 9
+Leo 2
+Some([4, 9, 2])
+'''
+malentendido = "collect-se-salta-los-none"
+feedback = "`collect` no aparta lo que falla y sigue. Con este cartel, o están todas las cifras o no hay lista."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Leo 4
+Leo x
+Leo 9
+Leo 2
+[Some(4), None, Some(9), Some(2)]
+'''
+malentendido = "un-apartado-por-cada-cosa"
+feedback = "Eso saldría con `Vec<Option<u32>>`: una lista de apartados. Este cartel va al revés: un solo apartado, y dentro, la lista."

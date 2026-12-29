@@ -1030,7 +1030,7 @@ la insignia secreta **«Leer el plano»** (pan de oro).
 | # | Pista | Dónde | Cómo se ve |
 |---|---|---|---|
 | 1 | El Jefe abre la consigna de la estación **sin mirar el número** | Prólogo, Estación del Norte | En la escena de llegada |
-| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En su retrato |
+| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En el texto de la página 8, en un detalle aparte |
 | 3 | Su reloj de bolsillo lleva grabado **«F. y Cía.»**, igual que todas las cerraduras | Cualquier escena en que lo saca | En el reloj, de cerca |
 | 4 | El Escribano se dirige a él **una sola vez** como «maestro». Nadie lo comenta | La Jefatura (parada 7) | En el diálogo |
 | 5 | El **retrato del maestro desaparecido** lleva el mismo bastón con empuñadura en forma de llave | Barrio de los Gremios (parada 12) | En la casa del gremio |
@@ -1080,6 +1080,16 @@ todas sus llaves sin óxido tiene todas sus ventanas encendidas.
 | Quien juega participa | En algunos bocadillos eliges el tono de tu respuesta: prudente, chulesco o curioso. No cambia la dificultad ni el contenido |
 | Accesible | Cada frase se anuncia al lector de pantalla con el nombre del personaje. El texto aparece entero por defecto; «letra a letra» es un ajuste |
 | Sin voces por ahora | El texto, con subtítulos de sonido, cubre la accesibilidad; cada personaje tiene una firma sonora hecha con efectos [U16] |
+
+**Cómo se escriben.** Cada escena es un archivo de texto, `contenido/distritos/<distrito>/escenas/<id>.md`:
+una cabecera con su `titulo` y `cuando` sale, y dentro diálogos, elecciones de tono, acotaciones, preguntas y
+detalles en los que fijarse. `cargo xtask contenido` avisa si falta algo: hay un solo giro y un solo epílogo, y
+cada pista del giro se siembra una vez, en una escena o en un plan del Jefe.
+
+**Cuándo salen.** El núcleo ofrece como mucho una por parada, en este orden: la de llegada, la que va tras una
+caja, el giro, la de antes de la caja del distrito, la de terminarlo y el epílogo. Verla y saltarla es lo mismo:
+ninguna cierra el paso a una caja, y el tono elegido no se guarda. Quien ya iba por delante cuando se añadió una
+escena de llegada la verá al volver a esa parada.
 
 Más detalle: [dirección creativa, §2.4 Arco narrativo](plan/secciones/direccion-creativa.md#24-arco-narrativo),
 [§2.5 Pistas sembradas](plan/secciones/direccion-creativa.md#25-pistas-sembradas-del-giro),

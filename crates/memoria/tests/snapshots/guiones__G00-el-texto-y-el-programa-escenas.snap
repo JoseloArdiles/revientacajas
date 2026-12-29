@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Un texto. Lo lees tú.
+── Paso 2 · línea 1
+   Línea 1: Revisión: El Escribano lo revisa y lo traduce.
+── Paso 3 · línea 1
+   Línea 1: Maletín: Un programa. Lo entiende el ordenador.
+── Paso 4 · línea 2
+   Línea 2: Ejecución: Se abre el maletín, no el texto.

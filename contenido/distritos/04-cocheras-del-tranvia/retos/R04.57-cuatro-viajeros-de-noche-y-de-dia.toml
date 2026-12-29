@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.57"
+tipo = "predecir_salida"
+titulo = "Cuatro viajeros, de noche y de día"
+nivel = "N3"
+conceptos = ["C04.3", "C03.4"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "Suben cuatro viajeros. De noche, el billete vale 3 monedas, y de día, 2. ¿Qué imprime?"
+enunciado_facil = "Suben 4 viajeros. De noche, el billete vale 3 monedas. De día vale 2. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let viajeros = 4;
+    for noche in [true, false] {
+        let precio = if noche { 3 } else { 2 } * viajeros;
+        println!("Pagan {precio}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Un `if` con su `else` vale un número, y con ese número se puede seguir echando cuentas. El `* viajeros` está fuera de las llaves, así que
+multiplica lo que entregue la [[rama]] que toque: 3 por 4 y 2 por 4. Aunque vaya pegado al `else`, no es solo suyo.
+"""
+explicacion_facil = """
+Un `if` con su `else` vale un número.
+Con ese número se puede seguir la cuenta.
+
+`* viajeros` está fuera de las llaves.
+Por eso multiplica lo que entrega la [[rama]] que toca, sea cual sea:
+
+- De noche, 3 por 4 son 12.
+- De día, 2 por 4 son 8.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué número entrega el `if` en cada vuelta? ¿Qué se hace después con él?" },
+    { herramienta = "rayos_x", texto = "Busca la última llave de la línea 4. ¿Lo que va detrás está dentro de alguna rama?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Con un bloque se puede hacer lo mismo: `let x = { let a = 5; a } + 1;` guarda un 6." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pagan 12
+Pagan 8
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Pagan 3
+Pagan 8
+'''
+malentendido = "lo-de-detras-es-el-else"
+feedback = "Parece que `* viajeros` sea del `else`, porque va detrás. Pero su llave ya se ha cerrado: se multiplica lo que entregue el `if`, sea cual sea la rama."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Pagan 3
+Pagan 2
+'''
+malentendido = "la-rama-guarda-el-valor"
+feedback = "Eso es lo que entrega cada rama, pero la rama no guarda nada en `precio`. Antes de guardar queda una cuenta por hacer, la de detrás de la última llave."

@@ -1,0 +1,85 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.6"
+tipo = "compila"
+titulo = "Parámetro sin etiqueta"
+nivel = "N2"
+conceptos = ["C03.2"]
+estado = "publicado"
+enunciado = "Una función muy corta, que tiene que dar el doble de un número. ¿Compila este programa?"
+codigo = '''
+fn doble(x) -> u32 {
+    x * 2
+}
+
+fn main() {
+    println!("{}", doble(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+Un [[parametro|parámetro]] lleva siempre su tipo: `x: u32`. En un `let`, Rust lo deduce del valor que hay al lado; en una
+[[firma]] no deduce nada, ni aunque la única llamada le dé un 4. En la ficha pone `x: TypeName`, y eso no se copia tal
+cual: es el sitio donde va el tipo que tú quieras.
+"""
+explicacion_facil = """
+Un [[parametro|parámetro]] lleva siempre su tipo: `x: u32`.
+
+En un `let`, Rust deduce el tipo por el valor.
+En una [[firma]] no deduce nada, aunque la llamada entregue un 4.
+
+En la ficha pone `x: TypeName`.
+No lo copies tal cual.
+`TypeName` es el hueco para el tipo que tú quieras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que decir una ventanilla, además de su nombre?" },
+    { herramienta = "rayos_x", texto = "En la línea 1 hay un `u32`, pero es el de la salida. Busca el de la entrada.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn pasos(metros: u32) -> u32 {
+    metros * 3 / 2
+}
+
+fn main() {
+    println!("Son {} pasos", pasos(10));
+}
+''', salida = '''
+Son 15 pasos
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+rustfmt = false
+motivo_formato = "Al parámetro le falta el tipo: rustfmt no puede leerlo."
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`x` no dice de qué tipo es"
+correcto = true
+
+[[compila.motivos]]
+texto = "`x` no se ha creado con `let`"
+malentendido = "el-parametro-se-crea-con-let"
+feedback = "Un parámetro no lo necesita: se crea al escribirlo en la firma, y su valor llega con la llamada. Lo que le falta es otra cosa."
+
+[[compila.motivos]]
+texto = "`x * 2` no lleva `return` delante"
+malentendido = "return-es-obligatorio"
+feedback = "La línea 2 está bien como está: es la última, no lleva `;` y entrega su valor. El problema está más arriba."
+
+[[compila.salidas]]
+salida = '''
+8
+'''
+malentendido = "los-parametros-no-necesitan-tipo"
+feedback = "Tiene sentido: en `let x = 4;` Rust lo habría deducido. En una firma no, porque quien la lee tiene que saber qué entra sin buscar las llamadas."
+
+[[compila.salidas]]
+salida = '''
+4
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Has visto que la función tiene algo mal. Pero Rust no se la salta para seguir con lo demás: con un solo error, no se ejecuta nada."

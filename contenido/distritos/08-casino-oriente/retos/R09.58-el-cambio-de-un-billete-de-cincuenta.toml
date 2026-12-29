@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.58"
+tipo = "arreglar"
+titulo = "El cambio de un billete de cincuenta"
+nivel = "N3"
+conceptos = ["C09.8", "C02.3", "C03.6"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "La cena del casino cuesta 30. Tiene que salir `Paga con 50`, `20` y, para quien no trae billete, `0`. Pero en la segunda llamada llega la inspectora. ¿Qué se escribe en la línea 2?"
+enunciado_facil = "La cena del casino cuesta 30. Tiene que salir `Paga con 50` y, debajo, `20`. Si no hay billete, tiene que salir `0`. Pero la segunda llamada entra en pánico. ¿Qué escribes en la línea 2?"
+codigo = '''
+fn cambio(billete: Option<u32>) -> u32 {
+    @@saca:let pago = billete.unwrap();@@
+    println!("Paga con {pago}");
+    pago - 30
+}
+
+fn main() {
+    println!("{}", cambio(Some(50)));
+    println!("{}", cambio(None));
+}
+'''
+libro = "6.3"
+explicacion = """
+Con [[let-else|`let ... else`]], o hay billete o te vas. Si lo hay, `pago` queda para el resto de la función. Si no, `return 0` sale de `cambio` antes
+de imprimir y de restar, y `main` escribe ese 0. Poner un 0 en `pago` parece lo mismo y no lo es: la función seguiría hasta 0 - 30, que no
+cabe en un `u32`.
+"""
+explicacion_facil = """
+Con [[let-else|`let ... else`]], o hay billete o sales de la función.
+
+- Si lo hay, `pago` queda para el resto de la función.
+- Si no lo hay, `return 0` sale de `cambio` antes de imprimir y de restar. `main` escribe ese 0.
+
+Poner un 0 en `pago` no es lo mismo.
+La función seguiría y haría 0 - 30. El resultado no cabe en un `u32`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sin billete, ¿se tiene que hacer algo de lo que hay debajo de la línea 2?" },
+    { herramienta = "rayos_x", texto = "Prueba cada cambio con la segunda llamada, y llega hasta el final de la función. ¿Cuánto vale la resta?", lineas = [3, 4, 9] },
+    { herramienta = "chuleta", texto = "Si una función entrega un `char` y empieza con `let Some(c) = letra else { return '?' };`, con un `None` entrega `'?'` y ahí se acaba." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Paga con 50
+20
+'''
+panico = { linea = 2, mensaje = "called `Option::unwrap()` on a `None` value" }
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Paga con 50
+20
+0
+'''
+
+[[arreglar.propuestas]]
+zonas = { saca = "let pago = match billete { Some(n) => n, None => 0 };" }
+malentendido = "none-es-cero"
+feedback = "Compila, y mira antes de abrir. Pero la función sigue: escribe `Paga con 0`, y al restar 30 vuelve la inspectora."
+
+[[arreglar.propuestas]]
+zonas = { saca = "let Some(pago) = billete else { println!(\"0\") };" }
+malentendido = "el-else-sale-solo"
+feedback = "Imprime el 0, sí, pero no se va: después seguiría por la línea 3 sin ningún `pago`. Artículo E0308."
+
+[[arreglar.propuestas]]
+zonas = { saca = "let Some(pago) = billete else { return 0 };" }
+correcta = true
+feedback = "Con billete, sigue y hace la cuenta. Sin él, entrega un 0 y no llega a la resta."
+
+[[arreglar.propuestas]]
+zonas = { saca = "let pago = if let Some(n) = billete { n };" }
+malentendido = "un-if-sin-else-da-cero"
+feedback = "¿Y cuánto vale `pago` si no hay billete? Un `if` sin `else` no pone un 0 por su cuenta. Artículo E0317."

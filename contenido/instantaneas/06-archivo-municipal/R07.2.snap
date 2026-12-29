@@ -1,0 +1,70 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.2-la-primera-letra-del-rubi.toml
+---
+{
+  "reto": "R07.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the type `str` cannot be indexed by `{integer}`",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0277]: the type `str` cannot be indexed by `{integer}`\n --> src/main.rs:3:25\n  |\n3 |     let primera = clave[0];\n  |                         ^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `{integer}`\n  = note: you can use `.chars().nth()` or `.bytes().nth()`\n          for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>\nhelp: `usize` implements trait `SliceIndex<T>`\n --> <biblioteca estándar de Rust>/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> <biblioteca estándar de Rust>/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `String` to implement `Index<{integer}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "string indices are ranges of `usize`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `SliceIndex<str>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Nota",
+              "original": "you can use `.chars().nth()` or `.bytes().nth()`\nfor more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`usize` implements trait `SliceIndex<T>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<ByteStr>`",
+              "linea": 201,
+              "archivo": "<biblioteca estándar de Rust>/core/src/bstr/traits.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<[T]>`",
+              "linea": 179,
+              "archivo": "<biblioteca estándar de Rust>/core/src/slice/index.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `String` to implement `Index<{integer}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Á\nvila\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

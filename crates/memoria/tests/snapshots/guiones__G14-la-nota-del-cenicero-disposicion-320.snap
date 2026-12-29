@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-la-nota-del-cenicero a 320 de ancho, 335 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c3             casillero pista SinValor                   (18, 62) 284×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×76
+   b1             bandeja de main                            (8, 36) 304×119
+   c3             casillero pista SinValor                   (18, 62) 284×48
+   a4             bloque de la línea 3                       (18, 118) 284×27 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92
+   b1             bandeja de main                            (8, 36) 304×175
+   c3             casillero pista SinValor                   (18, 62) 284×48
+   a4             bloque de la línea 3                       (18, 118) 284×83
+   c7             casillero nota Vivo                        (28, 140) 264×48 halo
+   t5             taquilla 08 «empieza por 4» (13 casillas)  (8, 263) 220×64 halo
+   l6             llave de la 08                             (256, 150) 28×28 halo
+   k-l6           Llave: (270, 178) → (204, 263)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92
+   b1             bandeja de main                            (8, 36) 304×175
+   c3             casillero pista Vivo                       (18, 62) 284×48 halo
+   a4             bloque de la línea 3                       (18, 118) 284×83
+   c7             casillero nota Vivo                        (28, 140) 264×48
+   t5             taquilla 08 «empieza por 4» (13 casillas)  (8, 263) 220×64
+   p8             pase Visita                                (266, 72) 28×28 halo
+   l6             llave de la 08                             (256, 150) 28×28
+   k-p8           Visita: (294, 86) → (292, 164)
+   k-l6           Llave: (270, 178) → (204, 263)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c3             casillero pista Vivo                       (18, 62) 284×48 realce
+   t5             taquilla 08 «» (13 casillas)               (8, 263) 220×64 halo
+   p8             pase Visita                                (266, 72) 28×28 realce
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
+   zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c3             casillero pista Vivo                       (18, 62) 284×48 halo
+   t5             taquilla 08 «» (13 casillas)               (8, 263) 220×64
+   p8             pase Visita                                (266, 72) 28×28

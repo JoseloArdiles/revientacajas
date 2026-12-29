@@ -24,6 +24,7 @@ pub const MAX_SESIONES_BORRAR: usize = 100;
 
 /// Un lote de hechos de una sesión.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(deny_unknown_fields)]
 pub struct Lote {
     pub esquema: u16,
@@ -159,6 +160,11 @@ fn coherente(h: &HechoEnSesion) -> Result<(), &'static str> {
         Hecho::Rueda(r) if r.posicion > r.total => Err("posicion"),
         Hecho::Explicacion(e) if e.rueda == 0 || e.rueda >= h.n => Err("rueda"),
         Hecho::Explicacion(e) if e.pasos_vistos > e.pasos_total => Err("pasos_vistos"),
+        Hecho::PlanDelJefe(p) if p.pantallas_vistas > p.pantallas_total => Err("pantallas_vistas"),
+        Hecho::PlanDelJefe(p) if p.micro_acertadas > p.micro_total => Err("micro_acertadas"),
+        Hecho::Lamina(l) if l.pasos_vistos > l.pasos_total => Err("pasos_vistos"),
+        Hecho::Repaso(r) if r.aciertos > r.ruedas => Err("aciertos"),
+        Hecho::Taller(t) if t.pruebas_pasan > t.pruebas_total => Err("pruebas_pasan"),
         Hecho::CajaTermina(c) if c.alineadas.valor() > c.total.valor() => Err("alineadas"),
         Hecho::CajaTermina(c) if c.ruedas_con_pista.valor() > c.total.valor() => {
             Err("ruedas_con_pista")
@@ -169,6 +175,7 @@ fn coherente(h: &HechoEnSesion) -> Result<(), &'static str> {
 
 /// `POST /datos/v1/borrar`: los números de sesión cuyos hechos hay que borrar.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(deny_unknown_fields)]
 pub struct PeticionBorrar {
     /// De 1 a [`MAX_SESIONES_BORRAR`], sin repetir.

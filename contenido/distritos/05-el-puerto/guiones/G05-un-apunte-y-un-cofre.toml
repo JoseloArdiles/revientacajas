@@ -1,0 +1,95 @@
+# Guion G05-un-apunte-y-un-cofre: la lámina de R05.21, con su mismo código. Dos tuplas: una se lleva fotocopias y la otra,
+# llaves (C05.6). Compila. La sonda dice en qué orden se vacían las dos taquillas de la misma tupla: el de sus piezas.
+id = "G05-un-apunte-y-un-cofre"
+titulo = "Un apunte y un cofre"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let sacos = 40;
+    let carga = String::from("café");
+    let grada = 'C';
+    let clave = String::from("luna");
+    let apunte = (sacos, grada);
+    let cofre = (carga, clave);
+    println!("{} {}", apunte.0, cofre.0);
+}
+'''
+resultado = { tipo = "compila", salida = "40 café\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let sacos = 40;
+    let carga = Taquilla("carga");
+    let grada = 'C';
+    let clave = Taquilla("clave");
+    let apunte = (sacos, grada);
+    let cofre = (carga, clave);
+    println!("{} {} {}", apunte.0, cofre.0.0, cofre.1.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "sacos", valor = { entero = 40 } }]
+narracion = "Un número, en la bandeja."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "café" } }]
+narracion = "Un `String`: las letras van a la taquilla 08 y la llave se queda en la bandeja."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "grada", valor = { caracter = "C" } }]
+narracion = "Una letra suelta, un `char`: en la bandeja, como el número."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "luna" } }]
+narracion = "Otro `String`, y otra llave: la de la taquilla 09."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "apunte", valor = { tupla = [
+        { copiar = "sacos" },
+        { copiar = "grada" },
+    ] } },
+]
+narracion = "En el apunte entran dos fotocopias. `sacos` y `grada` se quedan con lo suyo."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "cofre", valor = { tupla = [
+        { mover = "carga" },
+        { mover = "clave" },
+    ] } },
+]
+narracion = "En el cofre entran dos llaves, y de cada una solo había una. `carga` y `clave` se quedan con el gancho vacío."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "apunte.0" },
+    { op = "usar", variable = "cofre.0" },
+    { op = "imprimir", texto = "40 café" },
+]
+narracion = "El café se lee desde `cofre.0`, que es quien tiene ahora su llave."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar la `}`, se va el cofre, y con él las dos llaves: se vacían las dos taquillas. `carga` y `clave` no vacían nada."

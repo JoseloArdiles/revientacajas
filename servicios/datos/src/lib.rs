@@ -7,7 +7,7 @@
 //! |---|---|
 //! | `POST /datos/v1/lotes` | Valida el lote y lo guarda en una transacción (un `batch`) |
 //! | `POST /datos/v1/borrar` | Borra hasta 100 sesiones en dos pasos |
-//! | Cron diario | Borra lo que tiene más de 180 días |
+//! | Cron diario | Suma los totales de los meses que han terminado y borra lo que tiene más de 180 días |
 //!
 //! Reglas que cumple el código: solo lee `Content-Type`, `Content-Length` y `Origin`
 //! ([`cabeceras`]); no escribe registros (ni `console_log!` ni nada parecido); no ejecuta nada de lo
@@ -18,6 +18,7 @@ pub mod consultas;
 
 use cabeceras::{Cabecera, leer};
 use consultas::*;
+use datos_uso::dias::dia_utc;
 use datos_uso::{Hecho, Lote, MAX_BYTES, MAX_LOTES, PeticionBorrar};
 use serde::Deserialize;
 use serde_json::json;
@@ -65,7 +66,9 @@ async fn atender(mut peticion: Request, env: Env, _ctx: Context) -> Result<Respo
 
 #[event(scheduled)]
 async fn retencion(_evento: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
-    // Sin registros: si falla, el Cron de mañana lo vuelve a intentar.
+    // Sin registros: si algo falla, el Cron de mañana lo vuelve a intentar. Van aparte porque lo que
+    // caduca se borra aunque no se haya podido sumar.
+    let _ = sumar_los_meses(&env).await;
     let _ = borrar_lo_antiguo(&env).await;
 }
 
@@ -217,12 +220,30 @@ async fn borrar(base: &D1Database, cuerpo: &[u8]) -> Result<Response> {
     responder(200, json!({ "borradas": encontradas.len() }), &[])
 }
 
-/// El Cron: hechos y sesiones de hace más de 180 días; el cupo, de hace más de 7.
+/// El Cron: los totales de los últimos meses completos que falten (WE07).
+async fn sumar_los_meses(env: &Env) -> Result<()> {
+    let base = env.d1(BASE)?;
+    let hoy = dia_utc(Date::now().as_millis() as i64);
+    for atras in 1..=MESES_POR_SUMAR {
+        let mes = mes_de_hace(&hoy, atras);
+        let desde = format!("{mes}-01");
+        let hasta = format!("{}-01", mes_de_hace(&hoy, atras - 1));
+        base.prepare(SUMAR_MES)
+            .bind(&[mes.into(), desde.into(), hasta.into()])?
+            .run()
+            .await?;
+    }
+    Ok(())
+}
+
+/// El Cron: hechos y sesiones de hace más de 180 días; el cupo, de hace más de 7; los totales, de hace
+/// más de 3 años.
 async fn borrar_lo_antiguo(env: &Env) -> Result<()> {
     let base = env.d1(BASE)?;
     let ahora = Date::now().as_millis() as i64;
     let limite = dia_utc(ahora - DIAS_RETENCION * 86_400_000);
     let limite_cupo = dia_utc(ahora - DIAS_CUPO * 86_400_000);
+    let primer_mes = mes_de_hace(&dia_utc(ahora), MESES_DE_TOTALES);
     let mut sentencias = RETENCION
         .iter()
         .map(|sql| base.prepare(*sql).bind(&[limite.as_str().into()]))
@@ -230,6 +251,10 @@ async fn borrar_lo_antiguo(env: &Env) -> Result<()> {
     sentencias.push(
         base.prepare(RETENCION_CUPO)
             .bind(&[limite_cupo.as_str().into()])?,
+    );
+    sentencias.push(
+        base.prepare(RETENCION_TOTALES)
+            .bind(&[primer_mes.as_str().into()])?,
     );
     base.batch(sentencias).await?;
     Ok(())

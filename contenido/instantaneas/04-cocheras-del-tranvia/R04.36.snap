@@ -1,0 +1,279 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.36-el-paraguas-del-vagon-1.toml
+---
+{
+  "reto": "R04.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "1-1\n1-2\n2-1\n2-2\nAquí está\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo freno=break 'vagones, fuera='vagones: for vagon in 1..=2",
+      "compila": true,
+      "salida": "1-1\n1-2\nAquí está\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto freno=break, fuera='vagones: for vagon in 1..=2",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_labels",
+          "mensaje": "unused label",
+          "linea": 2,
+          "columna": 5,
+          "texto": "warning: unused label\n --> src/main.rs:2:5\n  |\n2 |     'vagones: for vagon in 1..=2 {\n  |     ^^^^^^^^\n  |\n  = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "1-1\n1-2\n2-1\n2-2\nAquí está\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto freno=break 'vagones, fuera=for vagon in 1..=2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0426",
+          "mensaje": "use of undeclared label `'vagones`",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0426]: use of undeclared label `'vagones`\n --> src/main.rs:6:23\n  |\n6 |                 break 'vagones;\n  |                       ^^^^^^^^ undeclared label `'vagones`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared label `'vagones`",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto freno=break 'vagones, fuera='vagones for vagon in 1..=2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "labeled expression must be followed by `:`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: labeled expression must be followed by `:`\n --> src/main.rs:2:5\n  |\n2 |       'vagones for vagon in 1..=2 {\n  |       ^-------\n  |       |\n  |  _____the label\n  | |\n3 | |         for asiento in 1..=3 {\n4 | |             println!(\"{vagon}-{asiento}\");\n5 | |             if asiento == 2 {\n... |\n9 | |     }\n  | |_____^\n  |\n  = note: labels are used before loops and blocks, allowing e.g., `break 'label` to them\nhelp: add `:` after the label\n  |\n2 |     'vagones: for vagon in 1..=2 {\n  |             +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "the label",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "labels are used before loops and blocks, allowing e.g., `break 'label` to them"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `:` after the label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto freno=break 'vagones:, fuera='vagones: for vagon in 1..=2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `while`, `for`, `loop` or `{` after a label",
+          "linea": 6,
+          "columna": 32,
+          "texto": "error: expected `while`, `for`, `loop` or `{` after a label\n --> src/main.rs:6:32\n  |\n6 |                 break 'vagones:;\n  |                                ^ expected `while`, `for`, `loop` or `{` after a label",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `while`, `for`, `loop` or `{` after a label",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `;`",
+          "linea": 6,
+          "columna": 32,
+          "texto": "error: expected expression, found `;`\n --> src/main.rs:6:32\n  |\n6 |                 break 'vagones:;\n  |                                ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_labels",
+          "mensaje": "unused label",
+          "linea": 2,
+          "columna": 5,
+          "texto": "warning: unused label\n --> src/main.rs:2:5\n  |\n2 |     'vagones: for vagon in 1..=2 {\n  |     ^^^^^^^^\n  |\n  = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto freno=break vagones, fuera='vagones: for vagon in 1..=2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `vagones` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `vagones` in this scope\n --> src/main.rs:6:23\n  |\n2 |     'vagones: for vagon in 1..=2 {\n  |     -------- a label with a similar name exists\n...\n6 |                 break vagones;\n  |                       ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n6 -                 break vagones;\n6 +                 break vagon;\n  |\nhelp: use the similarly named label\n  |\n6 |                 break 'vagones;\n  |                       +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "a label with a similar name exists",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the similarly named label"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0571",
+          "mensaje": "`break` with value from a `for` loop",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0571]: `break` with value from a `for` loop\n --> src/main.rs:6:17\n  |\n3 |         for asiento in 1..=3 {\n  |         -------------------- you can't `break` with a value in a `for` loop\n...\n6 |                 break vagones;\n  |                 ^^^^^^^^^^^^^ can only break with a value inside `loop` or breakable block\n  |\nhelp: use `break` on its own without a value inside this `for` loop\n  |\n6 -                 break vagones;\n6 +                 break;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can only break with a value inside `loop` or breakable block",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you can't `break` with a value in a `for` loop",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `break` on its own without a value inside this `for` loop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto freno=break vagones, fuera=vagones: for vagon in 1..=2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "malformed loop label",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: malformed loop label\n --> src/main.rs:2:5\n  |\n2 |     vagones: for vagon in 1..=2 {\n  |     ^^^^^^^\n  |\nhelp: use the correct loop label format\n  |\n2 |     'vagones: for vagon in 1..=2 {\n  |     +",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "use the correct loop label format"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `vagones` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `vagones` in this scope\n --> src/main.rs:6:23\n  |\n2 |     vagones: for vagon in 1..=2 {\n  |     ------- a label with a similar name exists\n...\n6 |                 break vagones;\n  |                       ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n6 -                 break vagones;\n6 +                 break vagon;\n  |\nhelp: use the similarly named label\n  |\n6 |                 break 'vagones;\n  |                       +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "a label with a similar name exists",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the similarly named label"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0571",
+          "mensaje": "`break` with value from a `for` loop",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0571]: `break` with value from a `for` loop\n --> src/main.rs:6:17\n  |\n3 |         for asiento in 1..=3 {\n  |         -------------------- you can't `break` with a value in a `for` loop\n...\n6 |                 break vagones;\n  |                 ^^^^^^^^^^^^^ can only break with a value inside `loop` or breakable block\n  |\nhelp: use `break` on its own without a value inside this `for` loop\n  |\n6 -                 break vagones;\n6 +                 break;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can only break with a value inside `loop` or breakable block",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you can't `break` with a value in a `for` loop",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `break` on its own without a value inside this `for` loop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.34"
+tipo = "arreglar"
+titulo = "Quince por candado"
+nivel = "N2"
+conceptos = ["C03.5", "C03.3"]
+estado = "publicado"
+enunciado = "La función hace la cuenta, pero el resultado no le llega a `main`. ¿Qué cambio hace que imprima `Cuesta 60`?"
+codigo = '''
+@@firma:fn coste(candados: u32) -> u32 {@@
+    @@cuenta:candados * 15;@@
+}
+
+fn main() {
+    println!("Cuesta {}", coste(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+El `;` tira el resultado de la línea 2. Sin él, la cuenta es la última expresión de la función, y sale por la puerta que
+promete la [[firma]]. Guardarla en una variable no la saca de la función, imprimirla no la entrega, y quitar la promesa de la
+firma deja a `main` sin número.
+"""
+explicacion_facil = """
+El `;` de la línea 2 tira el resultado.
+Sin él, la cuenta es la última expresión, y la función la entrega.
+Así cumple lo que promete la [[firma]].
+
+Otros cambios no sirven:
+
+- Guardar el resultado en una variable no lo saca de la función.
+- Imprimir el resultado no lo entrega.
+- Quitar `-> u32` de la firma deja a `main` sin número.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`main` necesita un número. ¿Quién se lo da, y cómo sale de la función?" },
+    { herramienta = "rayos_x", texto = "La firma está bien: promete un `u32`. Mira cómo acaba la línea 2.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "`fn cubos(n: u32) -> u32 { n * 9 }` entrega un número. Con `n * 9;` no entregaría nada." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Cuesta 60
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "fn coste(candados: u32) {", cuenta = "candados * 15;" }
+malentendido = "el-retorno-se-deduce"
+feedback = "La función ya compila, porque no promete nada. Pero entonces tampoco entrega nada, y `main` no tiene qué imprimir."
+
+[[arreglar.propuestas]]
+zonas = { firma = "fn coste(candados: u32) -> u32 {", cuenta = "candados * 15" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { firma = "fn coste(candados: u32) -> u32 {", cuenta = "let total = candados * 15;" }
+malentendido = "guardar-es-devolver"
+feedback = "El 60 queda guardado en `total`, y `total` desaparece al acabar la función. Hay que dejarlo en la última línea, sin `;`."
+
+[[arreglar.propuestas]]
+zonas = { firma = "fn coste(candados: u32) -> u32 {", cuenta = 'println!("{}", candados * 15);' }
+malentendido = "imprimir-es-devolver"
+feedback = "Imprimirlo lo enseña en la pantalla, pero no se lo da a `main`. La firma sigue prometiendo un número que no sale."

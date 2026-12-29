@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.52"
+tipo = "opcion_multiple"
+titulo = "El postre más votado"
+nivel = "N2"
+conceptos = ["C11.9", "C04.2"]
+estado = "publicado"
+enunciado = "El hotel vota el postre de la semana, y hay un empate a 5. Si mañana se ejecuta otra vez, ¿qué guardará `mejor` al acabar el bucle?"
+enunciado_facil = "El hotel vota el postre de la semana, y hay un empate a 5. Mañana se ejecuta el programa otra vez. ¿Qué guardará `mejor` al acabar el bucle?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut votos = HashMap::new();
+    votos.insert("tarta", 5);
+    votos.insert("flan", 5);
+    votos.insert("fruta", 2);
+
+    let mut mejor = "";
+    let mut record = 0;
+    for (postre, cuantos) in &votos {
+        if *cuantos > record {
+            record = *cuantos;
+            mejor = postre;
+        }
+    }
+    println!("¿Gana la fruta? {}", mejor == "fruta");
+}
+'''
+libro = "8.3"
+explicacion = """
+Con `>`, un empate no quita a quien ya estaba: gana el primero de los dos que pasa por el `for`. Y en un [[hashmap|`HashMap`]] no se sabe quién
+pasa primero. `record` sí acaba siempre en 5, y la fruta no gana nunca. Para que el empate salga siempre igual, se pasan las claves a un
+[[vec|`Vec`]], se ordenan con `sort()` y se recorre ese `Vec`.
+"""
+explicacion_facil = """
+El programa compara con `>`. Un empate no quita al postre que ya estaba.
+Entre la tarta y el flan, gana el primero que pasa por el `for`.
+En un [[hashmap|`HashMap`]] no se sabe quién pasa primero.
+
+Hay 2 cosas seguras: `record` acaba en 5, y la fruta no gana nunca.
+
+Para que el empate salga siempre igual, haz esto:
+
+1. Pasa las claves a un [[vec|`Vec`]].
+2. Ordénalo con `sort()`.
+3. Recorre ese `Vec`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando llega el segundo postre con 5 votos, ¿se cumple el `if`? Entonces, ¿cuál de los dos se queda?" },
+    { herramienta = "rayos_x", texto = "¿Qué promete este `for` sobre el orden de las vueltas?", lineas = [11] },
+    { herramienta = "chuleta", texto = "En un `Vec` con `4`, `9` y `9`, buscar el mayor con `>` se queda siempre con el primer 9: ahí las vueltas sí tienen orden." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¿Gana la fruta? false
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "La tarta: se guardó antes que el flan"
+malentendido = "el-mapa-guarda-el-orden"
+feedback = "En un empate gana quien pasa primero, sí. Pero el guardarropa no recuerda quién se guardó antes."
+
+[[opcion_multiple.opciones]]
+texto = "El flan: va antes por orden alfabético"
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Nadie ha ordenado las claves. Para eso habría que pasarlas a un `Vec` y llamar a `sort()`."
+
+[[opcion_multiple.opciones]]
+texto = "La tarta o el flan: no se puede saber"
+correcta = true
+al_acertar = "Gana quien pasa primero, y ese orden no se promete."
+
+[[opcion_multiple.opciones]]
+texto = "Lo mismo que hoy, sea lo que sea"
+malentendido = "el-orden-del-mapa-se-repite"
+feedback = "El programa es el mismo, y las perchas también. Pero el orden en que se recorren puede cambiar en cada ejecución."
+
+[porque]
+razones = [
+    { texto = "El empate lo gana quien pasa primero, y eso puede cambiar", correcta = true },
+    { texto = "El `for` empieza siempre por lo primero que se guardó", malentendido = "el-mapa-guarda-el-orden" },
+    { texto = "El orden es raro, pero con las mismas claves se repite", malentendido = "el-orden-del-mapa-se-repite" },
+]

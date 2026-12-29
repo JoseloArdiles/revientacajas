@@ -1,0 +1,72 @@
+# Guion G14-los-dos-siguen-prestados: entregar uno de los dos dueños atados (C14.3). Es el programa de R14.27. E0505.
+id = "G14-los-dos-siguen-prestados"
+titulo = "Atado también al que no ha salido"
+escena = "memoria"
+codigo = '''
+fn antes<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a < b { a } else { b }
+}
+
+fn archivar(parte: String) {
+    println!("Al cajón: {parte}");
+}
+
+fn main() {
+    let ruido = String::from("02:15 ruido");
+    let niebla = String::from("04:30 niebla");
+    let primero = antes(&ruido, &niebla);
+    archivar(niebla);
+    println!("Primero, {primero}");
+    archivar(ruido);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0505", linea = 13 }] }
+lineas_sin_paso = [
+    { linea = 5, motivo = "el Escribano ya ha parado en la línea 13" },
+    { linea = 6, motivo = "el Escribano ya ha parado en la línea 13" },
+    { linea = 15, motivo = "el Escribano ya ha parado en la línea 13" },
+]
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "ruido", tipo = "String", valor = { texto = "02:15 ruido" } }]
+narracion = "Un parte, con su dueño."
+
+[[paso]]
+linea = 11
+ops = [{ op = "declarar", variable = "niebla", tipo = "String", valor = { texto = "04:30 niebla" } }]
+narracion = "Y otro, con el suyo."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "antes", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&str", valor = { pase = { de = "ruido", tipo = "visita" } } },
+        { parametro = "b", tipo = "&str", valor = { pase = { de = "niebla", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases con el mismo hilo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "a" }, a = "primero", tipo = "&str", hilos = ["a", "b"] }]
+narracion = "Sale el de `ruido`. El hilo ata `primero` a los dos partes, y los dos siguen prestados mientras `primero` se use."
+hipotesis = "¿Qué se puede hacer ahora con `niebla`?"
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "archivar", firma = 5, argumentos = [{ parametro = "parte", tipo = "String", valor = { mover = "niebla" } }] },
+    { op = "volver" },
+]
+narracion = "Se quiere entregar `niebla` con su llave, y todavía está prestado: artículo E0505. Da igual que el que saliera fuese `ruido`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "usar", variable = "primero" }]
+narracion = "Aquí se lee `primero` por última vez. Desde la línea siguiente, los dos partes se podrían entregar."

@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.28"
+tipo = "senalar"
+titulo = "Se busca"
+nivel = "N3"
+conceptos = ["C08.3", "C05.4"]
+estado = "publicado"
+enunciado = "De un cartel del tablón salen otros dos. El programa no compila: al final se pide la cara del primero, y ya no está:"
+enunciado_facil = "De un cartel del tablón salen otros 2. El programa no compila. Al final pide la cara del primero, y ya no está:"
+codigo = '''
+struct Cartel {
+    cara: String,
+    premio: u32,
+}
+
+fn main() {
+    let cara = String::from("El Gato");
+    let uno = Cartel { cara, premio: 50 };
+    let cara = String::from("Reme");
+    let dos = Cartel { cara, ..uno };
+    let tres = Cartel { premio: 90, ..uno };
+    println!("{} y {}", dos.premio, tres.premio);
+    println!("Queda {}", uno.cara);
+}
+'''
+libro = "5.1"
+explicacion = """
+Las líneas 10 y 11 acaban igual, pero no piden lo mismo. En la 10, la cara es la de la variable, y de `uno` solo sale el premio: un
+número, que se fotocopia. En la 11, el premio va escrito y falta la cara: un `String`, que entrega su llave. El Escribano marca la 13,
+con el artículo E0382, porque es donde se echa de menos.
+"""
+explicacion_facil = """
+Las líneas 10 y 11 acaban en `..uno`, pero no toman lo mismo.
+
+- La línea 10 ya tiene su cara. De `uno` toma el premio. Es un número y se copia.
+- La línea 11 ya tiene su premio. De `uno` toma la cara. Es un `String` y se mueve a `tres`.
+
+El Escribano (el compilador) marca la línea 13, con el artículo E0382.
+Ahí pides la cara, pero se perdió antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`..uno` rellena solo lo que falta. ¿Qué falta en cada cartel, y de qué tipo es?" },
+    { herramienta = "rayos_x", texto = "Hay dos `..uno`. Mira qué campo va ya puesto en cada línea y cuál queda.", lineas = [10, 11] },
+    { herramienta = "chuleta", texto = "Si `Taza` tiene un `rotulo: String` y un `azucar: u32`, con `Taza { azucar: 2, ..mia }` el rótulo de `mia` se va a la nueva." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 13 }]
+
+[senalar]
+pregunta = "Toca la línea en la que `uno` se queda sin su `cara`."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "Con el primer `..uno`, la ficha ya se va entera", malentendido = "lo-demas-se-lleva-la-ficha-entera" },
+    { texto = "Ahí falta la cara, y un `String` no se copia", correcta = true },
+    { texto = "Es la que marca el Escribano: el campo se pierde al pedirlo", malentendido = "la-marca-es-la-causa" },
+]

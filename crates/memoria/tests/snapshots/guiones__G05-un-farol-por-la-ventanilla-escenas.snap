@@ -1,0 +1,90 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `farol` (String) es dueño de la taquilla 08: «farol», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 farol: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+── Paso 3 · línea 8
+   Línea 8: `brujula` (String) es dueño de la taquilla 09: «brújula», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 farol: String, vivo, llave l4 de t3
+     c8 brujula: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 4 · línea 9
+   Línea 9: Empieza `revisar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `farol` a `bulto`. `farol` ya no se puede usar.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String, vivo, llave l7 de t6
+   bandeja b9 de revisar
+     c11 bulto: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 5 · línea 2
+   Línea 2: `bulto` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String, vivo, llave l7 de t6
+   bandeja b9 de revisar
+     c11 bulto: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 6 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `bulto` a `quien llamó`. `bulto` ya no se puede usar. Termina `revisar`: su bandeja se retira del mostrador. La taquilla 08 se vacía.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 7 · línea 10
+   Línea 10: Empieza `revisar`: su bandeja se pone encima del mostrador. La llave de la taquilla 09 pasa de `brujula` a `bulto`. `brujula` ya no se puede usar.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String, movido en la línea 10, gancho vacío
+   bandeja b12 de revisar
+     c14 bulto: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 8 · línea 2
+   Línea 2: `bulto` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String, movido en la línea 10, gancho vacío
+   bandeja b12 de revisar
+     c14 bulto: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 9 · línea 3
+   Línea 3: La llave de la taquilla 09 pasa de `bulto` a `brujula`. `bulto` ya no se puede usar. Termina `revisar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String (tapado), movido en la línea 10, gancho vacío
+     c15 brujula: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 10 · línea 11
+   Línea 11: `brujula` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String (tapado), movido en la línea 10, gancho vacío
+     c15 brujula: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 11 · línea 12
+   Línea 12: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 brujula: String (tapado), movido en la línea 10, gancho vacío
+     c15 brujula: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), ocupada
+── Paso 12 · línea 13
+   Línea 13: La taquilla 09 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «brújula», 8 de Some(8), vaciada en la línea 13

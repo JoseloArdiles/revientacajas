@@ -1,0 +1,31 @@
+# Guion G00-leer-no-es-hacer (C00.3): el error de compilar llega antes de que empiece `main`, y por eso no sale ni lo que
+# estaba bien. No compila: E0425.
+id = "G00-leer-no-es-hacer"
+titulo = "Leer no es hacer"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Llego a la ventanilla");
+    silbar();
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0425", linea = 3 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Lo que has escrito." }]
+narracion = "Tecleas `cargo run`. Son dos encargos seguidos: compilar y, solo si todo está en regla, ejecutar. Empieza el primero."
+
+[[paso]]
+linea = 2
+ops = [{ op = "etapa", etapa = "revision", texto = "Línea 2: bien escrita." }]
+narracion = "Compilar es revisar y traducir. El Escribano lee la línea 2 y la da por buena. Pero leer una instrucción no es hacerla: en la pantalla no sale nada."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "etapa", etapa = "revision", texto = "Línea 3: ¿qué es silbar?" },
+    { op = "rechazar", codigo = "E0425", mensaje = "no hay ninguna función que se llame `silbar`." },
+]
+narracion = "En la línea 3 no sabe qué es `silbar`, y para. Sin conforme no hay programa, y sin programa no se ejecuta nada: ni la línea 2, que estaba bien."
+hipotesis = "Con todo en regla, `cargo run` pasaría al segundo encargo, y entonces sí saldría la frase."

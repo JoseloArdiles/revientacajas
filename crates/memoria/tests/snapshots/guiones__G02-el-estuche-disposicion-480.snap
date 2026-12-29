@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-el-estuche a 480 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×236
+   b1             bandeja de main                            (8, 36) 464×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×236
+   b1             bandeja de main                            (8, 36) 464×200
+   c5             casillero placa Vivo [8 bytes]             (18, 62) 444×160 halo
+   f3             casilla .0 i32: 314                        (28, 118) 64×48
+   f4             casilla .1 char: 'R'                       (98, 118) 72×48
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×236
+   b1             bandeja de main                            (8, 36) 464×200
+   c5             casillero placa Vivo [8 bytes]             (18, 62) 444×160
+   f3             casilla .0 i32: 314                        (28, 118) 64×48 halo
+   f4             casilla .1 char: 'R'                       (98, 118) 72×48
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×236
+   b1             bandeja de main                            (8, 36) 464×200
+   c5             casillero placa Vivo [8 bytes]             (18, 62) 444×160
+   f3             casilla .0 i32: 314                        (28, 118) 64×48
+   f4             casilla .1 char: 'R'                       (98, 118) 72×48 halo

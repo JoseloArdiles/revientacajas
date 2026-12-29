@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-el-hueco-que-no-existe a 1280 de ancho, 193 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 61) 581×124
+   b1             bandeja de main                            (8, 89) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 61) 581×124
+   b1             bandeja de main                            (8, 89) 581×88
+   c5             casillero codigo Vivo                      (18, 115) 561×48 halo
+   t3             taquilla 08 «381» (3 casillas)             (691, 89) 132×64 halo
+   l4             llave de la 08                             (543, 125) 28×28 halo
+   k-l4           Llave: (571, 139) → (691, 122)
+── Paso 3 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 1264×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 61) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 61) 581×124
+   b1             bandeja de main                            (8, 89) 581×88
+   c5             casillero codigo Vivo                      (18, 115) 561×48
+   t3             taquilla 08 «381» (3 casillas)             (691, 89) 132×64 linterna
+   l4             llave de la 08                             (543, 125) 28×28
+   k-l4           Llave: (571, 139) → (691, 122)

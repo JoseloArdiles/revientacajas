@@ -1,0 +1,46 @@
+# Guion G14-dos-cintas: un dueño y un pase que cabe en su cinta (C14.1). Compila.
+id = "G14-dos-cintas"
+titulo = "Dos cintas en el margen"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let parte = String::from("todo tranquilo");
+    let nota = &parte;
+    println!("{nota}");
+    println!("Fin del turno");
+}
+'''
+resultado = { tipo = "compila", salida = "todo tranquilo\nFin del turno\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "parte", tipo = "String", valor = { texto = "todo tranquilo" } }]
+narracion = "Nace `parte`, y con él empieza su cinta en el margen. Llega hasta la `}` de su bloque, la línea 6."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "parte", a = "nota", tipo = "visita" }]
+narracion = "`nota` es un pase para mirar ese texto. Aquí empieza otra cinta, la del pase."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "nota" },
+    { op = "imprimir", texto = "todo tranquilo" },
+]
+narracion = "Es la última vez que se usa `nota`: su cinta acaba en esta línea, y no en la `}`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "imprimir", texto = "Fin del turno" }]
+narracion = "El pase ya no cuenta. `parte` sigue siendo dueño de su texto."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `parte`. Su cinta iba de la 2 a la 6. La de `nota`, de la 3 a la 4, cabía dentro: por eso compila."

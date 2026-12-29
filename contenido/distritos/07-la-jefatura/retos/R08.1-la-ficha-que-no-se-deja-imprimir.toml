@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.1"
+tipo = "compila"
+titulo = "La ficha que no se deja imprimir"
+nivel = "N2"
+conceptos = ["C08.5"]
+estado = "publicado"
+enunciado = "En la Jefatura quieren ver en pantalla la ficha del Gato. ¿Compila este programa?"
+codigo = '''
+struct Ladron {
+    apodo: String,
+    botin: u32,
+}
+
+fn main() {
+    let gato = Ladron {
+        apodo: String::from("El Gato"),
+        botin: 300,
+    };
+    println!("{gato}");
+}
+'''
+libro = "5.2"
+explicacion = """
+`{}` escribe un valor tal y como lo leería una persona, y eso hay que haberlo decidido antes. Con los números y los textos ya está
+hecho. Con un [[struct]] tuyo, no: Rust no sabe si quieres el apodo, el botín o los dos. Es el artículo E0277. Lo que sí puede hacer
+por ti es una versión para el taller: con `#[derive(Debug)]` encima del `struct` y `{gato:?}` en el `println!`, sale
+`Ladron { apodo: "El Gato", botin: 300 }`. La forma bonita, la de `{}`, la escribirás tú más adelante.
+"""
+explicacion_facil = """
+`{}` escribe un valor para el público.
+Rust ya sabe hacerlo con los números y los textos.
+Con un [[struct]] tuyo no sabe: ¿pone el apodo, el botín o los 2?
+Es el artículo E0277.
+
+Rust sí puede preparar una versión para quien programa:
+
+1. Pon `#[derive(Debug)]` encima del `struct`.
+2. Escribe `{gato:?}` en el `println!`.
+
+Sale `Ladron { apodo: "El Gato", botin: 300 }`.
+La forma para el público, la de `{}`, la escribirás tú más adelante.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si te dieran una ficha con dos renglones y te dijeran «escríbela», ¿sabrías qué poner? ¿Lo sabe Rust?" },
+    { herramienta = "rayos_x", texto = "Lee otra vez el hueco de la línea 11: ahí entra la ficha entera, y no uno de sus campos.", lineas = [1, 11] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+#[derive(Debug)]
+struct Sala {
+    puertas: u32,
+}
+
+fn main() {
+    let sala = Sala { puertas: 2 };
+    // Un campo.
+    println!("{}", sala.puertas);
+    // La ficha entera.
+    println!("{sala:?}");
+}
+''', salida = '''
+2
+Sala { puertas: 2 }
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 11 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta decir qué campo se quiere: una ficha entera no se puede imprimir nunca"
+malentendido = "la-ficha-entera-nunca-sale"
+feedback = "Pedir un campo funcionaría: `gato.apodo`. Pero la ficha entera también puede salir, con `#[derive(Debug)]` y `{gato:?}`."
+
+[[compila.motivos]]
+texto = "Rust no sabe cómo presentar un `Ladron` con `{}`"
+correcto = true
+
+[[compila.motivos]]
+texto = "`apodo` y `botin` son de tipos distintos y no caben en un solo `{}`"
+malentendido = "los-tipos-mezclados-no-se-imprimen"
+feedback = "Con dos números pasaría lo mismo. A `{}` no le llegan los campos: le llega la ficha, y nadie ha dicho cómo se escribe."
+
+[[compila.salidas]]
+salida = '''
+Ladron { apodo: "El Gato", botin: 300 }
+'''
+malentendido = "toda-ficha-se-imprime"
+feedback = "Eso sale con `{gato:?}` y con `#[derive(Debug)]` encima del `struct`. Aquí no está ninguna de las dos cosas."
+
+[[compila.salidas]]
+salida = '''
+El Gato 300
+'''
+malentendido = "toda-ficha-se-imprime"
+feedback = "Rust no junta los campos por su cuenta: no sabe cuáles quieres enseñar ni qué poner entre ellos."

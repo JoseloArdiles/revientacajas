@@ -1,0 +1,65 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G03-la-copia a 360 de ancho, 348 de alto
+── Paso 1 · línea 1
+   o1             zona «Taller de apretar»                   (8, 8) 344×104 halo
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+── Paso 2 · línea 6
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b2             bandeja de main                            (8, 148) 344×56 halo
+── Paso 3 · línea 7
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b2             bandeja de main                            (8, 148) 344×88
+   c4             casillero vueltas Vivo                     (18, 174) 324×48 halo
+── Paso 4 · línea 8
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» Some("10") (fotocopia) (18, 36) 148×66 halo
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b5             bandeja de apretar                         (8, 148) 344×88 halo
+   c7             casillero vueltas Vivo                     (18, 174) 324×48 halo
+   b2             bandeja de main                            (8, 244) 344×88
+   c4             casillero vueltas Vivo                     (18, 270) 324×48
+   k-c7           Viaje: (342, 294) → (342, 198)
+── Paso 5 · línea 2
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b5             bandeja de apretar                         (8, 148) 344×88
+   c7             casillero vueltas Vivo                     (18, 174) 324×48 halo
+   b2             bandeja de main                            (8, 244) 344×88
+   c4             casillero vueltas Vivo                     (18, 270) 324×48
+── Paso 6 · línea 3
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b5             bandeja de apretar                         (8, 148) 344×88
+   c7             casillero vueltas Vivo                     (18, 174) 324×48 halo
+   b2             bandeja de main                            (8, 244) 344×88
+   c4             casillero vueltas Vivo                     (18, 270) 324×48
+── Paso 7 · línea 4
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b2             bandeja de main                            (8, 148) 344×88
+   c4             casillero vueltas Vivo                     (18, 174) 324×48
+── Paso 8 · línea 9
+   o1             zona «Taller de apretar»                   (8, 8) 344×104
+   o1-0           entrada «mut vueltas: u32» None            (18, 36) 148×66
+   o1-1           salida «sin ->» None                       (258, 36) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 344×220
+   b2             bandeja de main                            (8, 148) 344×88
+   c4             casillero vueltas Vivo                     (18, 174) 324×48 halo

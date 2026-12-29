@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.10"
+tipo = "senalar"
+titulo = "Un guardia de plomo"
+nivel = "N1"
+conceptos = ["C15.2"]
+estado = "publicado"
+enunciado = "El guardia de plomo tarda tres minutos en cada planta. Esta prueba lleva tres comprobaciones, y sale roja:"
+enunciado_facil = "El guardia de plomo tarda 3 minutos en cada planta. Esta prueba lleva 3 comprobaciones, y sale roja:"
+codigo = '''
+fn ronda(plantas: u32) -> u32 {
+    plantas * 3
+}
+
+#[test]
+fn los_minutos_de_la_ronda() {
+    assert!(ronda(1) < 5);
+    assert_eq!(ronda(2), 6);
+    assert_ne!(ronda(3), 9);
+}
+'''
+libro = "11.1"
+explicacion = """
+`assert_ne!` pide dos valores **distintos**, y `ronda(3)` es 9: son iguales. Las otras dos se cumplen, porque 3 es menor que 5, y `assert_eq!` pide que sean
+iguales, 6 y 6. Con una sola [[asercion|aserción]] que no se cumpla, la prueba entera sale roja.
+"""
+explicacion_facil = """
+- `assert!(ronda(1) < 5)` se cumple, porque 3 es menor que 5.
+- `assert_eq!` pide 2 valores iguales. Son 6 y 6, y se cumple.
+- `assert_ne!` pide 2 valores **distintos**. Son 9 y 9, y no se cumple.
+
+Basta con que falle una [[asercion|aserción]].
+Entonces, la prueba entera sale roja.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pide cada una: que algo sea verdad, que dos valores sean iguales o que no lo sean?" },
+    { herramienta = "rayos_x", texto = "Primero haz la cuenta de cada línea. Después, lee qué se le pide.", lineas = [7, 8, 9] },
+    { herramienta = "chuleta", texto = "`assert_eq!(4, 4)` se cumple, y `assert_eq!(4, 5)`, no. Con `assert_ne!` es al revés." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test los_minutos_de_la_ronda ... FAILED
+'''
+
+[senalar]
+pregunta = "Toca la comprobación que no se cumple."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "Pide dos valores distintos, y son iguales", correcta = true },
+    { texto = "Pide dos valores iguales, y son distintos", malentendido = "assert-ne-pide-iguales" },
+    { texto = "Le falta un `==` para poder comparar", malentendido = "assert-pide-una-comparacion" },
+]

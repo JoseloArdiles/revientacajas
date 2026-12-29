@@ -1,0 +1,18 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Se declara `fn saludar(&self, nombre: &str) -> &str`.
+── Paso 2 · línea 6
+   Línea 6: Sello 1: estrenan hilo los pases que entran: `'1` y `'2`.
+── Paso 3 · línea 6
+   Línea 6: Sello 2: no toca, porque entran 2 hilos.
+── Paso 4 · línea 6
+   Línea 6: Sello 3: la salida va atada a `self`.
+── Paso 5 · línea 7
+   Línea 7: No cambia nada en la memoria.
+── Paso 6 · línea 8
+   Línea 8: Sale `self`, que lleva el hilo de la salida, `'1`.
+── Paso 7 · línea 16
+   Línea 16: No cambia nada en la memoria.

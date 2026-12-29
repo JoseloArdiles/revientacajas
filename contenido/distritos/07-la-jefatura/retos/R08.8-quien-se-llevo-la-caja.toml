@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.8"
+tipo = "senalar"
+titulo = "Quién se llevó la caja"
+nivel = "N2"
+conceptos = ["C08.6", "C05.5"]
+estado = "publicado"
+enunciado = "Este programa no compila. Hacia el final se le pide el botín a una caja que ya no está:"
+codigo = '''
+struct Caja {
+    botin: u32,
+}
+
+impl Caja {
+    fn vaciar(self) -> u32 {
+        self.botin
+    }
+}
+
+fn main() {
+    let caja = Caja { botin: 100 };
+    let llevo = caja.vaciar();
+    println!("{llevo} {}", caja.botin);
+}
+'''
+libro = "5.3"
+explicacion = """
+`vaciar` pide `self`, sin `&`. Es lo mismo que una función que pide un `String`: al llamarla se entrega la llave. `caja` se queda
+sin su ficha en la línea 13, y la 14 es donde se nota: artículo E0382. En esa llamada no se ve nada raro, porque quien lo dice es la
+firma, en la línea 6. Si `vaciar` solo tuviera que mirar, pediría `&self` y la línea 14 funcionaría.
+"""
+explicacion_facil = """
+`vaciar` pide `self`, sin `&`. Por eso se queda la ficha.
+Pasa lo mismo con una función que pide un `String`.
+
+La línea 13 llama a `vaciar`, y `caja` se queda sin su ficha.
+El error sale después, en la línea 14, que intenta leerla.
+Es el artículo E0382.
+
+En la llamada no se ve nada raro.
+Quien lo dice es la firma, en la línea 6.
+Con `&self`, `vaciar` solo miraría, y la línea 14 funcionaría.
+"""
+guion = "G08-quien-se-llevo-la-caja"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué línea se usa `caja` por última vez sin que haya ningún problema? ¿Qué se hace ahí con ella?" },
+    { herramienta = "rayos_x", texto = "Mira la firma de la línea 6: ¿pide un pase o pide la ficha? Después busca quién llama a ese método.", lineas = [6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si la firma es `fn quemar(self)`, después de `carta.quemar();` ya no hay `carta`. Con `fn leer(&self)`, después de `carta.leer();` sigue ahí." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 14 }]
+
+[senalar]
+pregunta = "Toca la línea en la que `caja` se queda sin su ficha."
+lineas = [13]
+
+[porque]
+razones = [
+    { texto = "El Escribano marca el error justo donde se pierde la ficha", malentendido = "la-marca-es-la-causa" },
+    { texto = "`vaciar` pide `self`, sin `&`, y se queda con lo que recibe", correcta = true },
+    { texto = "Al leer `self.botin`, el número sale de la ficha y no vuelve", malentendido = "leer-un-campo-lo-saca" },
+]

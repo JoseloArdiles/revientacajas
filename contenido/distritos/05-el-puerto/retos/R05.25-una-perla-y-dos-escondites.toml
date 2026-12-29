@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.25"
+tipo = "traza"
+titulo = "Una perla y dos escondites"
+nivel = "N2"
+conceptos = ["C05.3", "C05.4", "C05.8"]
+estado = "publicado"
+enunciado = "Una perla de contrabando cambia dos veces de escondite. ¿Cómo están `guante` y `maletin` después de cada línea? «dueño» si tiene la llave, «movido» si ya la entregó, «liberado» si se fue con ella, y «—» si aún no existe. No hay que usar los demás estados:"
+enunciado_facil = "Una perla cambia 2 veces de escondite. ¿Cómo están `guante` y `maletin` después de cada línea? «dueño»: tiene la llave. «movido»: ya la entregó. «liberado»: se fue con ella. «—»: aún no existe. No uses los demás estados:"
+codigo = '''
+fn main() {
+    let ostra = String::from("perla");
+    let guante = ostra;
+    println!("En el guante: {guante}");
+    let maletin = guante;
+    println!("En el maletín: {maletin}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Es dueño quien tiene la llave en ese momento, y nunca hay dos. `guante` la recibe en la línea 3 y la entrega en la 5. En la 4 sigue
+siendo dueño, porque imprimir solo mira. En la `}` se vacía la taquilla de `maletin`, el último que la tuvo. `guante` también se va,
+pero con el gancho vacío: no hay nada que [[liberar]], y se queda en «movido».
+"""
+explicacion_facil = """
+El dueño es quien tiene la llave en ese momento. Solo hay uno a la vez.
+
+- En la línea 3, `guante` recibe la llave.
+- En la línea 4 la conserva, porque imprimir solo mira.
+- En la línea 5 la entrega a `maletin`.
+
+En la `}` se vacía la taquilla de `maletin`, el último dueño.
+`guante` ya entregó su llave: no queda nada que [[liberar]]. Se queda en «movido».
+"""
+guion = "G05-una-perla-y-dos-escondites"
+pistas = [
+    { herramienta = "estetoscopio", texto = "De esa taquilla hay una sola llave. En cada línea, la misma pregunta: ¿quién la tiene ahora?" },
+    { herramienta = "rayos_x", texto = "En las líneas 3 y 5 hay un `=`: entrega quien está a la derecha y recibe quien está a la izquierda. En la 4 no hay ninguno.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Tras `let b = a;`, `b` es dueña y `a` está movida. En la `}`, `b` pasa a «liberado». `a` se queda en «movido»: no tenía llave." },
+]
+
+# Sin `ostra`: con tres columnas, en un móvil la última quedaría fuera de la vista.
+[traza]
+columnas = ["guante", "maletin"]
+lineas = [2, 3, 4, 5, 7]
+vocabulario = "propiedad"

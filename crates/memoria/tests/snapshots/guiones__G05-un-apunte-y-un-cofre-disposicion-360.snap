@@ -1,0 +1,109 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-apunte-y-un-cofre a 360 de ancho, 536 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×88
+   c3             casillero sacos Vivo                       (18, 62) 138×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×144
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Vivo                       (18, 118) 138×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64 halo
+   l5             llave de la 08                             (120, 128) 28×28 halo
+   k-l5           Llave: (148, 142) → (194, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×200
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Vivo                       (18, 118) 138×48
+   c7             casillero grada Vivo                       (18, 174) 138×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64
+   l5             llave de la 08                             (120, 128) 28×28
+   k-l5           Llave: (148, 142) → (194, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×256
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Vivo                       (18, 118) 138×48
+   c7             casillero grada Vivo                       (18, 174) 138×48
+   c10            casillero clave Vivo                       (18, 230) 138×48 halo
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (194, 108) 76×64 halo
+   l5             llave de la 08                             (120, 128) 28×28
+   l9             llave de la 09                             (120, 240) 28×28 halo
+   k-l5           Llave: (148, 142) → (194, 69)
+   k-l9           Llave: (148, 254) → (194, 141)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×370
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Vivo                       (18, 118) 138×48
+   c7             casillero grada Vivo                       (18, 174) 138×48
+   c10            casillero clave Vivo                       (18, 230) 138×48
+   c13            casillero apunte Vivo                      (18, 286) 138×106 halo
+   f11            campo 0 Some("40")                         (26, 334) 122×26
+   f12            campo 1 Some("'C'")                        (26, 360) 122×26
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (194, 108) 76×64
+   l5             llave de la 08                             (120, 128) 28×28
+   l9             llave de la 09                             (120, 240) 28×28
+   k-l5           Llave: (148, 142) → (194, 69)
+   k-l9           Llave: (148, 254) → (194, 141)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×484
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Movido { linea: 7 }        (18, 118) 138×48 halo
+   c7             casillero grada Vivo                       (18, 174) 138×48
+   c10            casillero clave Movido { linea: 7 }        (18, 230) 138×48 halo
+   c13            casillero apunte Vivo                      (18, 286) 138×106
+   f11            campo 0 Some("40")                         (26, 334) 122×26
+   f12            campo 1 Some("'C'")                        (26, 360) 122×26
+   c16            casillero cofre Vivo                       (18, 400) 138×106 halo
+   f14            campo 0 None                               (26, 448) 122×26
+   f15            campo 1 None                               (26, 474) 122×26
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (194, 108) 76×64
+   l5             llave de la 08                             (124, 451) 20×20 halo
+   l9             llave de la 09                             (124, 477) 20×20 halo
+   k-l5           Llave: (144, 461) → (194, 69)
+   k-l9           Llave: (144, 487) → (194, 141)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   b1             bandeja de main                            (8, 36) 158×484
+   c3             casillero sacos Vivo                       (18, 62) 138×48
+   c6             casillero carga Movido { linea: 7 }        (18, 118) 138×48
+   c7             casillero grada Vivo                       (18, 174) 138×48
+   c10            casillero clave Movido { linea: 7 }        (18, 230) 138×48
+   c13            casillero apunte Vivo                      (18, 286) 138×106 halo
+   f11            campo 0 Some("40")                         (26, 334) 122×26
+   f12            campo 1 Some("'C'")                        (26, 360) 122×26
+   c16            casillero cofre Vivo                       (18, 400) 138×106 halo
+   f14            campo 0 None                               (26, 448) 122×26
+   f15            campo 1 None                               (26, 474) 122×26
+   t4             taquilla 08 «café» (4 casillas)            (194, 36) 92×64
+   t8             taquilla 09 «luna» (4 casillas)            (194, 108) 76×64
+   l5             llave de la 08                             (124, 451) 20×20
+   l9             llave de la 09                             (124, 477) 20×20
+   k-l5           Llave: (144, 461) → (194, 69)
+   k-l9           Llave: (144, 487) → (194, 141)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×520
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×520
+   t4             taquilla 08 «» (4 casillas)                (194, 36) 92×64 halo
+   t8             taquilla 09 «» (4 casillas)                (194, 108) 76×64 halo

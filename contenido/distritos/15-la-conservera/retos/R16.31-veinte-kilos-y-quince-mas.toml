@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.31"
+tipo = "opcion_multiple"
+titulo = "Veinte kilos y quince más"
+nivel = "N2"
+conceptos = ["C16.2", "C06.4"]
+estado = "publicado"
+enunciado = "`cargar` suma kilos cada vez que se usa. ¿Qué pasa si el `println!` se pone entre las líneas 4 y 5?"
+codigo = '''
+fn main() {
+    let mut kilos = 0;
+    let mut cargar = |k| kilos += k;
+    cargar(20);
+    cargar(15);
+    println!("En la barca: {kilos}");
+}
+'''
+libro = "13.1"
+explicacion = """
+`cargar` lleva en el bolsillo un pase de obra a `kilos`, y lo necesita hasta la última vez que se usa. Mientras tanto nadie más puede mirar `kilos`: sería el artículo
+E0502. Detrás de la línea 5 la obra ha terminado, y se imprime 35.
+"""
+explicacion_facil = """
+`cargar` es una closure que cambia `kilos`. Lleva dentro un pase de obra (`&mut`).
+Lo necesita hasta su último uso, en la línea 5.
+Mientras tanto, nadie más puede mirar `kilos`: sería el artículo E0502.
+
+Detrás de la línea 5 ya se puede, y se imprime 35.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pase lleva la navaja en el bolsillo? ¿Hasta cuándo le hace falta?" },
+    { herramienta = "rayos_x", texto = "Entre la 4 y la 5, a `cargar` todavía le queda trabajo.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `let r = &mut n;`, no se puede leer `n` si `r` se usa más abajo. Con una navaja, igual." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+En la barca: 35
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Compila, y en ese momento imprime 20"
+malentendido = "visita-y-obra-conviven"
+feedback = "Es lo que habría en ese momento. Pero mirar `kilos` pide un pase, y el de obra sigue ocupado."
+
+[[opcion_multiple.opciones]]
+texto = "Compila, y en ese momento imprime 0"
+malentendido = "la-closure-cambia-una-copia"
+feedback = "Sin `move` no hay copia: la navaja escribe en la `kilos` de fuera."
+
+[[opcion_multiple.opciones]]
+texto = "No compila: `kilos` está en obras"
+correcta = true
+al_acertar = "Hasta que `cargar` acaba, nadie más la mira."
+
+[porque]
+razones = [
+    { texto = "La navaja guarda su propia suma, aparte de `kilos`", malentendido = "la-closure-cambia-una-copia" },
+    { texto = "Entre una llamada y otra, `kilos` queda libre", malentendido = "visita-y-obra-conviven" },
+    { texto = "El pase de la navaja dura hasta que se usa por última vez", correcta = true },
+]

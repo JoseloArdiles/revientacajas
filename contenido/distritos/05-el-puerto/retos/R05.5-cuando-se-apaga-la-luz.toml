@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.5"
+tipo = "senalar"
+titulo = "¿Cuándo se apaga la luz?"
+nivel = "N2"
+conceptos = ["C05.8"]
+estado = "publicado"
+enunciado = "Este programa tiene un bloque dentro de `main` y encarga dos taquillas:"
+enunciado_facil = "Dentro de `main` hay un bloque. El programa guarda 2 textos, cada uno en su taquilla de memoria:"
+codigo = '''
+fn main() {
+    let a = String::from("lingote");
+    {
+        let b = String::from("perla");
+        println!("{a} {b}");
+    }
+    println!("{a}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Es la tercera regla: cuando el dueño sale de su [[ambito|ámbito]], el valor se [[liberar|libera]]. `b` nació en el bloque de
+dentro, así que se va en la `}` de la línea 6. `a` es de `main` y dura hasta la línea 8. Si después de la 6 alguien pidiera
+`b`, el Escribano diría que ahí no hay nadie con ese nombre: artículo E0425.
+"""
+explicacion_facil = """
+Cuando una variable sale de su [[ambito|ámbito]], su valor se [[liberar|libera]]: su taquilla se vacía.
+
+- `b` nace en el bloque de dentro. Su taquilla se vacía en la `}` de la línea 6.
+- `a` nace en `main`. Su taquilla se vacía en la `}` de la línea 8.
+
+Después de la línea 6, `b` ya no existe.
+Si alguien la pide ahí, sale el artículo E0425.
+"""
+guion = "G05-cuando-se-apaga-la-luz"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde termina el bloque en el que nació cada variable?" },
+    { herramienta = "rayos_x", texto = "Mira en la lámina dónde está cada casillero: uno de los dos va dentro de un recuadro.", lineas = [2, 4], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "En una función, un `String` creado en la primera línea se libera en la `}` de la función, aunque solo se use en la segunda." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+lingote perla
+lingote
+'''
+
+[senalar]
+pregunta = "Toca las dos líneas en las que se vacía una taquilla: la de `b` y la de `a`."
+lineas = [6, 8]
+
+[porque]
+razones = [
+    { texto = "Una taquilla se vacía tras el último uso de su variable", malentendido = "desaparece-al-usarla" },
+    { texto = "Cada dueña se va en la `}` del bloque donde nació", correcta = true },
+    { texto = "Todas se vacían juntas, al acabar el programa", malentendido = "liberacion-diferida" },
+]

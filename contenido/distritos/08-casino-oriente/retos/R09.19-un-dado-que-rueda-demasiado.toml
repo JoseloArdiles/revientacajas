@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.19"
+tipo = "completar_match"
+titulo = "Un dado que rueda demasiado"
+nivel = "N1"
+conceptos = ["C09.6", "C09.3"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "Si un dado se cae de la mesa, la tirada no vale: no hay número. ¿Qué se pone en el hueco?"
+enunciado_facil = "Un dado se cae de la mesa. La tirada no vale: no hay número. ¿Qué pones en el hueco?"
+codigo = '''
+fn cantar(dado: Option<u32>) {
+    match dado {
+        Some(n) => println!("Ha salido un {n}"),
+        @@suelo@@ => println!("¡Al suelo!"),
+    }
+}
+
+fn main() {
+    cantar(Some(5));
+    cantar(None);
+}
+'''
+libro = "6.2"
+explicacion = """
+Un [[option|`Option`]] es un `enum` que ya trae Rust, con dos posiciones, y el [[match]] pide una rampa para cada una. Por `Some(n)` baja el dado que
+enseña un número. `None` es el apartado vacío, y va a secas porque no lleva nada dentro. No es un 0: un 0 sería un número, y aquí no hay
+ninguno.
+"""
+explicacion_facil = """
+Un [[option|`Option`]] es un `enum` que ya trae Rust. Tiene 2 posiciones.
+El [[match]] necesita un brazo para cada una.
+
+- `Some(n)` es un dado que enseña un número.
+- `None` es el `Option` vacío. Va a secas, porque no lleva nada dentro.
+
+`None` no es un 0. Un 0 es un número, y aquí no hay número.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `Option` solo puede estar de dos maneras. ¿Cuál de las dos tiene ya su rampa?" },
+    { herramienta = "rayos_x", texto = "Por esta rampa bajan todos los dados que enseñan un número, sea el que sea. ¿Quién falta?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Una carta que puede no llegar: `match carta { Some(sello) => sello, None => 'x' }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ha salido un 5
+¡Al suelo!
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["None", "Some(0)", "0", "Some"]
+brazos = [{ id = "suelo", aceptadas = ["None"] }]
+
+[[completar_match.fichas]]
+texto = "0"
+malentendido = "un-option-es-su-valor"
+feedback = "Un 0 es un número, y por aquí no caen números, sino apartados: un `Option<u32>`, que puede estar vacío."
+
+[[completar_match.fichas]]
+texto = "Some(0)"
+malentendido = "none-es-cero"
+feedback = "Eso es un dado que enseña un 0, y ya bajaría por la rampa de arriba. El que se ha caído sigue sin la suya."
+
+[[completar_match.fichas]]
+texto = "Some"
+malentendido = "some-va-sin-nombre"
+feedback = "`Some` es la posición que lleva algo dentro, y esa ya tiene rampa. Falta la otra."

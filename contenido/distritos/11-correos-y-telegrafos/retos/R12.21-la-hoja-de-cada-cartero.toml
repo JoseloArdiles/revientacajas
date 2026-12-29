@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.21"
+tipo = "senalar"
+titulo = "La hoja de cada cartero"
+nivel = "N2"
+conceptos = ["C12.3"]
+estado = "publicado"
+enunciado = "En `escrito` va lo que cada cartero pone a mano en su hoja. Hoy los tres `unwrap` abren bien. ¿Cuál no puede quedarse así?"
+enunciado_facil = "En `escrito` va lo que cada cartero pone a mano en su hoja. Hoy, los 3 `unwrap` abren bien. ¿Cuál no puede quedarse así?"
+codigo = '''
+fn revisar(escrito: &str) {
+    let zonas = ["norte", "sur"];
+    let zona = zonas.get(1).unwrap();
+    let tope: u32 = "25".parse().unwrap();
+    let cartas: u32 = escrito.parse().unwrap();
+    println!("Zona {zona}: {}", cartas <= tope);
+}
+
+fn main() {
+    revisar("18");
+}
+'''
+libro = "9.3"
+explicacion = """
+La zona 1 y el 25 están puestos en el propio programa: si hoy valen, valen siempre. Ahí va mejor un [[expect|`expect`]], con el porqué en la nota.
+Lo de la hoja lo escribe otra persona, y un día pondrá «dieciocho»: ese telegrama se lee con `match`, o se devuelve con
+[[interrogacion|`?`]] a quien llamó.
+"""
+explicacion_facil = """
+La zona 1 y el 25 están escritos en el propio programa. Si hoy valen, valen siempre.
+Ahí va mejor un [[expect|`expect`]], con el porqué en la nota.
+
+Lo de la hoja lo escribe otra persona. Un día pondrá «dieciocho», y habrá un pánico.
+Con ese `Result` puedes hacer 2 cosas:
+
+- Leerlo con un `match`.
+- Devolverlo con [[interrogacion|`?`]] a quien llamó.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De lo que abre cada `unwrap`, ¿qué puede cambiar de un día para otro sin tocar el programa?" },
+    { herramienta = "rayos_x", texto = "Busca de dónde sale cada valor: ¿está escrito aquí mismo, o llega de fuera?", lineas = [1, 2, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "`\"7\".parse::<u32>().unwrap()` da 7 todas las veces. Si el texto lo teclea alguien, un día pondrá «siete», y habrá pánico." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Zona sur: true
+'''
+
+[senalar]
+pregunta = "Toca la línea que cualquier día puede traer a la inspectora."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "Los otros dos los ha comprobado el Escribano al compilar", malentendido = "el-compilador-lo-ve-todo" },
+    { texto = "Otra persona puede escribir algo que no sea un número", correcta = true },
+    { texto = "Si el texto no es un número, `unwrap` da un 0, y se admite de más", malentendido = "sin-numero-sale-un-cero" },
+]

@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.22-ni-una-sola-frase.toml
+---
+{
+  "reto": "R00.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find function `println` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0423]: cannot find function `println` in this scope\n --> src/main.rs:4:5\n  |\n4 |     println(\"Me siento al fondo\");\n  |     ^^^^^^^ not found in this scope\n  |\n  = note: a macro named `println` exists in another namespace\nhelp: use `!` to invoke the macro\n  |\n4 |     println!(\"Me siento al fondo\");\n  |            +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "a macro named `println` exists in another namespace"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `!` to invoke the macro"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

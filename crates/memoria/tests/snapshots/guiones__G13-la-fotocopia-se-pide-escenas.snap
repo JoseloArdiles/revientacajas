@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 2
+   Línea 2: Se declara el formulario `Caja`: botin: u32, intentos: u32.
+── Paso 2 · línea 7
+   Línea 7: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 8
+   Línea 8: `caja` (Caja) guarda Caja { botin: 100, intentos: 3 } en la bandeja.
+   bandeja b2 de main
+     c6 caja: Caja, vivo, Caja { botin: 100, intentos: 3 }
+── Paso 4 · línea 12
+   Línea 12: `otra` recibe una fotocopia de `caja`: las dos valen.
+   bandeja b2 de main
+     c6 caja: Caja, vivo, Caja { botin: 100, intentos: 3 }
+     c9 otra: Caja, vivo, Caja { botin: 100, intentos: 3 }
+── Paso 5 · línea 13
+   Línea 13: Se lee `caja.botin`: vale 100. Se lee `otra.intentos`: vale 3.
+   bandeja b2 de main
+     c6 caja: Caja, vivo, Caja { botin: 100, intentos: 3 }
+     c9 otra: Caja, vivo, Caja { botin: 100, intentos: 3 }

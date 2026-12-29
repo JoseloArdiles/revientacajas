@@ -1,0 +1,103 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF2m: los demás ya enseñan las dos preguntas.
+id = "PF2.1"
+tipo = "hueco"
+titulo = "Dos preguntas por cifra"
+nivel = "N2"
+conceptos = ["C16.5", "C09.1"]
+estado = "publicado"
+enunciado = "De cada cifra del intento hay que saber si está en su sitio y, si no, si está en otro. `buena` es la del secreto en esa misma posición. ¿Qué pregunta va en cada hueco?"
+enunciado_facil = "De cada cifra del intento hay que saber si está en su sitio. Si no, hay que saber si está en otro. `buena` es la cifra del secreto en esa misma posición. ¿Qué pregunta va en cada hueco?"
+codigo = '''
+mod pista;
+
+use crate::pista::Pista;
+
+pub fn evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista> {
+    intento
+        .iter()
+        .zip(secreto)
+        .map(|(cifra, buena)| {
+            if @@primero@@ {
+                Pista::Exacto
+            } else if @@despues@@ {
+                Pista::Desplazado
+            } else {
+                Pista::Ausente
+            }
+        })
+        .collect()
+}
+
+fn main() {
+    let secreto = [4, 0, 9];
+    for intento in [[4, 9, 1], [9, 4, 0], [4, 0, 9]] {
+        for pista in evaluar(&secreto, &intento) {
+            print!("{pista}");
+        }
+        println!();
+    }
+}
+'''
+libro = "13.2"
+explicacion = """
+Primero lo más concreto: si es la misma cifra que la del secreto en esa posición, está en su sitio. Si no, se busca en todo el secreto. Al revés, `contains` diría que sí también a las que están
+en su sitio, y la segunda pregunta no se haría nunca. `contains` contesta si está, no dónde.
+"""
+explicacion_facil = """
+Primero va lo más concreto. Si es la misma cifra que la del secreto en esa posición, está en su sitio.
+Si no, se busca en todo el secreto.
+
+Al revés no funciona. `contains` contesta si está, no dónde.
+También diría que sí a las que están en su sitio.
+La segunda pregunta no se haría nunca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una cifra que está en su sitio también está en el secreto. ¿Qué hay que preguntar antes?" },
+    { herramienta = "rayos_x", texto = "Mira qué variante sale de cada rama: la primera pregunta tiene que ser la del sitio.", lineas = [11, 13] },
+    { herramienta = "chuleta", texto = "En `[7, 2]`, `contains(&2)` es `true`, y no dice que sea la segunda. Para el sitio se comparan las dos cifras de la pareja." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~.
+~~~
+###
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["secreto.contains(cifra)", "cifra == buena", "intento.contains(cifra)"]
+
+[[hueco.huecos]]
+id = "primero"
+aceptadas = [{ texto = "cifra == buena" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "secreto.contains(cifra)"
+malentendido = "contains-dice-el-sitio"
+feedback = "Con esa delante, cualquier cifra que esté en el secreto saldría como `Exacto`, aunque estuviera en otro sitio."
+
+[[hueco.huecos.incorrectas]]
+texto = "intento.contains(cifra)"
+malentendido = "contains-dice-el-sitio"
+feedback = "La cifra ha salido del intento, así que ahí está siempre: todo sería `Exacto`, y la puerta se abriría con cualquier cosa."
+
+[[hueco.huecos]]
+id = "despues"
+aceptadas = [{ texto = "secreto.contains(cifra)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "cifra == buena"
+malentendido = "en-otro-sitio-es-que-no-esta"
+feedback = "Esa ya se ha hecho en la primera, y era que no. Falta mirar si la cifra está en otra parte del secreto."
+
+[[hueco.huecos.incorrectas]]
+texto = "intento.contains(cifra)"
+malentendido = "contains-dice-el-sitio"
+feedback = "La cifra ha salido del intento, así que ahí está siempre. Donde hay que buscarla es en el secreto."

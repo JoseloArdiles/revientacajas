@@ -19,15 +19,22 @@ use serde::{Deserialize, Serialize};
 /// y no con `\d`, que en Rust y en JavaScript con la bandera `u` admite cifras de cualquier alfabeto.
 ///
 /// Un reto es `R05.51` (va en `retos/`) o `J05` y `J05m`: el de escribir y el montaje de la caja del
-/// distrito (van en `caja-distrito/`).
-pub const PATRON_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$";
+/// distrito (van en `caja-distrito/`). En el Banco Central, `PF1` y `PF1m` son los de una fase, y `PF1.2`,
+/// uno de sus pasos. `PL05.1` es una plantilla (va en `plantillas/`) y `PL05.1~2`, la segunda de sus
+/// variantes.
+pub const PATRON_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\.[0-9]{1,2})?|PL[0-9]{2}\.[0-9]{1,3}(~[0-9]{1,2})?)$";
 pub const PATRON_CONCEPTO: &str = r"^C[0-9]{2}\.[0-9]{1,2}$";
 pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
 pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
-/// Un archivo más del programa: `src/tienda.rs`.
-pub const PATRON_ARCHIVO: &str = r"^src/[a-z][a-z0-9_]*\.rs$";
+/// Un archivo más del programa: `src/tienda.rs`. O uno que el programa lee, `radio.txt`. O el `Cargo.toml`
+/// del paquete, que solo se enseña.
+pub const PATRON_ARCHIVO: &str = r"^(src/[a-z][a-z0-9_]*\.rs|[a-z][a-z0-9_]*\.txt|Cargo\.toml)$";
+/// El archivo de un reto que se prueba con `cargo test`: el programa, la biblioteca o uno de `tests/`.
+pub const PATRON_RUTA_DE_PRUEBAS: &str = r"^(src/(main|lib)|tests/[a-z][a-z0-9_]*)\.rs$";
+/// Lo que describe el paquete. `rustc` no lo lee: aquí se compila sin Cargo.
+pub const MANIFIESTO: &str = "Cargo.toml";
 /// La insignia de terminar un distrito: `una_llave_un_dueno`.
 pub const PATRON_INSIGNIA: &str = r"^[a-z0-9]+(_[a-z0-9]+)*$";
 /// Una etapa del juego de terminal, un archivo de `examples/`: `etapa07_struct_caja`.
@@ -39,6 +46,14 @@ pub const PATRON_MARCADOR: &str = r"^[a-z][a-z0-9_]*$";
 
 fn si() -> bool {
     true
+}
+
+fn es_falso(valor: &bool) -> bool {
+    !valor
+}
+
+fn es_cero(valor: &i32) -> bool {
+    *valor == 0
 }
 
 fn uno() -> u32 {
@@ -56,7 +71,7 @@ fn uno() -> u32 {
 #[schemars(title = "Reto de Revientacajas")]
 pub struct RetoFuente {
     /// Identificador inmutable: `R` + capítulo del temario + número (`R05.51`), o `J05` y `J05m` en
-    /// la caja del distrito. Si el reto cambia de significado, se retira y se crea otro con número
+    /// la caja del distrito (`PF1`, `PF1m` y `PF1.2` en el Banco Central). Si el reto cambia de significado, se retira y se crea otro con número
     /// nuevo.
     #[schemars(regex(pattern = PATRON_RETO))]
     pub id: String,
@@ -83,13 +98,19 @@ pub struct RetoFuente {
     /// Quién plantea el reto. `palanca` marca un «desastre del Palanca». Por defecto, `jefe`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub personaje: Option<Personaje>,
-    /// Para insignias y estadísticas, en minúsculas y con guiones: `option-sin-unwrap`.
+    /// En minúsculas y con guiones. El juego mira cuatro: `none-sin-unwrap`, `desastre-palanca` y
+    /// `prueba-propia` cuentan para sus insignias, y `rareza` lo mete en los golpes del día.
     #[serde(default)]
     #[schemars(inner(regex(pattern = PATRON_SLUG)))]
     pub etiquetas: Vec<String>,
     /// La pregunta, en Markdown en línea, de hasta 280 caracteres. Termina en `?` o en `:`.
     #[schemars(length(min = 1, max = 280))]
     pub enunciado: String,
+    /// La misma pregunta para «Lectura fácil»: frases de 20 palabras como mucho, una idea en cada una, y todo el
+    /// `código` de la normal. Solo si la normal no lo cumple ya.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 280))]
+    pub enunciado_facil: Option<String>,
     /// El programa completo (`src/main.rs`) entre `'''`. Marcadores `@@id@@` solo en los tipos
     /// que los usan.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -107,6 +128,10 @@ pub struct RetoFuente {
     /// El porqué, en Markdown, de hasta 900 caracteres. Se enseña siempre, con acierto o fallo.
     #[schemars(length(min = 1, max = 900))]
     pub explicacion: String,
+    /// El mismo porqué para «Lectura fácil», con las reglas de `enunciado_facil`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 900))]
+    pub explicacion_facil: Option<String>,
     /// Segundos que se calcula que tarda. Lo usan las estadísticas.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tiempo_estimado: Option<u32>,
@@ -119,6 +144,21 @@ pub struct RetoFuente {
     /// La pregunta del porqué tras acertar un reto de elegir: tres razones, una correcta.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub porque: Option<Porque>,
+    /// Lo que dice el Escribano de este programa, si la traducción general se queda corta.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub escribano: Option<NotasDelEscribano>,
+
+    // Solo en `plantillas/`.
+    /// Los valores de cada `{{parametro}}`: `palabra = ["año", "ganzúa"]`. Sale una variante por
+    /// posición, así que las listas miden lo mismo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parametros: Option<BTreeMap<String, Vec<String>>>,
+    /// `true`: una variante por cada combinación de valores, 24 como mucho.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub combinar: bool,
+    /// `ejecucion`: lo que imprime cada variante lo dice `rustc`, y no quien la escribe.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub salida_de: Option<SalidaDe>,
 
     // Las tablas de cada tipo. Exactamente una, la que dice `tipo`.
     /// Lo propio de `tipo = "opcion_multiple"`.
@@ -255,14 +295,6 @@ impl TipoReto {
         }
     }
 
-    /// ¿Comprueba ya `--verificar` lo que afirma? Los demás llegan con XT03.
-    pub fn se_verifica(self) -> bool {
-        !matches!(
-            self,
-            TipoReto::Traza | TipoReto::Escribir | TipoReto::Encargo
-        )
-    }
-
     /// ¿Es un reto «de elegir», con pregunta del porqué? (sistemas §3.8 y canon d.4). Para
     /// `predecir_salida`, solo en modo `elegir`.
     pub fn es_de_elegir(self) -> bool {
@@ -307,21 +339,69 @@ pub enum Personaje {
     Montero,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SalidaDe {
+    Ejecucion,
+}
+
+/// Anotaciones propias de un reto. Cada una sustituye a la que `rustc` pone en esa línea.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct NotasDelEscribano {
+    #[schemars(length(min = 1))]
+    pub anotaciones: Vec<Anotacion>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Anotacion {
+    /// Una línea en la que `rustc` pone una marca.
+    #[schemars(range(min = 1))]
+    pub linea: u32,
+    /// Lo que se lee al margen, en Markdown en línea, hasta 120 caracteres: «Aquí `botin` entrega la llave
+    /// al taller `guardar`.»
+    #[schemars(length(min = 1, max = 120))]
+    pub texto: String,
+}
+
 /// Un archivo más del programa, junto a `src/main.rs`.
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ArchivoExtra {
     /// Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una
-    /// biblioteca y un binario, como hace Cargo.
+    /// biblioteca y un binario, como hace Cargo. `radio.txt` lo lee el programa al ejecutarse.
+    /// `Cargo.toml` solo se enseña: no se compila.
     #[schemars(regex(pattern = PATRON_ARCHIVO))]
     pub ruta: String,
-    /// El contenido del archivo, entre `'''`.
+    /// El contenido del archivo, entre `'''`. En un reto de escribir, como lo hizo el Jefe.
+    #[serde(default)]
     pub contenido: String,
+    /// En vez de `contenido`: el reto de escribir del mismo distrito en el que se hizo este archivo
+    /// (`PF1`). Se copia de allí, y así no hay dos versiones.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub de: Option<String>,
+    /// Solo en los retos de escribir: con qué se empieza. Si no se escribe, el archivo ya viene hecho.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plantilla: Option<String>,
     /// Solo en `src/lib.rs`: el nombre con el que se usa (`banco` para `use banco::Caja;`). Si no se
     /// escribe, `golpe`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[schemars(regex(pattern = PATRON_MARCADOR))]
     pub biblioteca: Option<String>,
+}
+
+impl ArchivoExtra {
+    /// ¿Se compila? `Cargo.toml` y los `.txt`, no.
+    pub fn es_codigo(&self) -> bool {
+        self.ruta.ends_with(".rs")
+    }
+
+    /// ¿Lo lee el programa al ejecutarse?
+    pub fn es_de_datos(&self) -> bool {
+        self.ruta.ends_with(".txt")
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -353,6 +433,25 @@ pub struct Verificacion {
     /// Argumentos de la línea de órdenes.
     #[serde(default)]
     pub argumentos: Vec<String>,
+    /// Las variables de entorno con las que se ejecuta: `{ IGNORAR_MAYUSCULAS = "1" }`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub entorno: BTreeMap<String, String>,
+    /// Con qué código termina, si no es 0: el de `process::exit(1)`.
+    #[serde(default, skip_serializing_if = "es_cero")]
+    pub codigo_de_salida: i32,
+    /// El programa se prueba con `cargo test` en vez de ejecutarse. `salida` es lo que dice: una línea
+    /// `test pruebas::suma ... ok` (o `FAILED`) por prueba, por orden alfabético, y con `detalle` también
+    /// el mensaje de cada una que falla.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pruebas: Option<Pruebas>,
+    /// Con `pruebas`: dónde está el `codigo`. Si no se dice, `src/main.rs` si tiene `main` y, si no,
+    /// `src/lib.rs`. Para las de integración, `tests/robo.rs` y un `[[archivo]]` con `src/lib.rs`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_RUTA_DE_PRUEBAS))]
+    pub ruta: Option<String>,
+    /// Con `pruebas`: lo que dice `cargo test` se enseña ya con la pregunta, debajo del código.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub se_ve: bool,
     /// Si es `true` (lo normal), se ejecuta 3 veces y la salida tiene que ser la misma.
     #[serde(default = "si")]
     pub determinista: bool,
@@ -362,6 +461,16 @@ pub struct Verificacion {
     /// Si `rustfmt = false`: por qué. «El reto trata del punto y coma que falta».
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub motivo_formato: Option<String>,
+}
+
+/// Cuánto se cuenta de lo que dice `cargo test`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Pruebas {
+    /// Solo qué pruebas pasan y cuáles no.
+    Lista,
+    /// También el mensaje de las que fallan, con su `left` y su `right`.
+    Detalle,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -598,6 +707,10 @@ pub struct PredecirSalida {
     /// `true` cuando importan los espacios (formato con `{:>5}`).
     #[serde(default)]
     pub mostrar_espacios: bool,
+    /// En `escribir`, si el programa entra en pánico: 2 o 3 mensajes equivocados. Quien marca que se detiene
+    /// elige con cuál, entre estos y el de `verificacion.panico`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mensajes: Vec<MensajeEquivocado>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -607,11 +720,25 @@ pub enum ModoSalida {
     Elegir,
 }
 
+/// Un mensaje de pánico que tienta, y no es el del programa.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct MensajeEquivocado {
+    /// Tal como saldría en la terminal, sin el «panicked at».
+    pub texto: String,
+    #[schemars(regex(pattern = PATRON_SLUG))]
+    pub malentendido: String,
+    pub feedback: String,
+}
+
 /// Una salida equivocada conocida.
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SalidaConocida {
     pub salida: String,
+    /// `true`: después de imprimir eso, el programa se detiene con un error.
+    #[serde(default)]
+    pub panico: bool,
     #[schemars(regex(pattern = PATRON_SLUG))]
     pub malentendido: String,
     pub feedback: String,
@@ -621,14 +748,19 @@ pub struct SalidaConocida {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Compila {
-    /// En N3: el jugador toca además la línea de la marca `^^^`.
+    /// En N3: el jugador toca además la línea de la marca `^^^`. Ponlo también en los que compilan:
+    /// si no, la pregunta delataría la respuesta.
     #[serde(default)]
     pub pide_linea: bool,
-    /// Si no compila: 3 o 4 motivos en lenguaje llano, uno `correcto`.
+    /// Lo que se ofrece a quien dice «No compila»: 3 o 4 motivos en lenguaje llano. Uno es `correcto`
+    /// si no compila; si compila, ninguno.
     #[serde(default)]
+    #[schemars(length(min = 3, max = 4))]
     pub motivos: Vec<Motivo>,
-    /// Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas.
+    /// Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas. Una es `correcta` si compila; si no
+    /// compila, ninguna.
     #[serde(default)]
+    #[schemars(length(min = 2, max = 3))]
     pub salidas: Vec<SalidaOfrecida>,
 }
 
@@ -649,6 +781,9 @@ pub struct Motivo {
 #[serde(deny_unknown_fields)]
 pub struct SalidaOfrecida {
     pub salida: String,
+    /// `true`: después de imprimir eso, el programa se detiene con un error.
+    #[serde(default)]
+    pub panico: bool,
     /// Solo si el programa compila: la salida real.
     #[serde(default)]
     pub correcta: bool,
@@ -678,6 +813,23 @@ pub struct Hueco {
     pub soluciones: Vec<Solucion>,
     #[serde(default)]
     pub combinaciones_incorrectas: Vec<CombinacionIncorrecta>,
+}
+
+impl Hueco {
+    /// ¿Dice el reto que esta respuesta vale? `valores` lleva un texto por hueco.
+    pub fn acepta(&self, valores: &BTreeMap<String, String>) -> bool {
+        let en = |id: &str| valores.get(id).map(String::as_str);
+        if self.enlazados {
+            self.soluciones.iter().any(|s| {
+                let mut pares = self.huecos.iter().zip(&s.valores);
+                pares.all(|(h, valor)| en(&h.id) == Some(valor))
+            })
+        } else {
+            self.huecos
+                .iter()
+                .all(|h| h.aceptadas.iter().any(|a| en(&h.id) == Some(&a.texto)))
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -1066,7 +1218,6 @@ pub struct EventoGuion {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Escribir {
-    /// `funciones` (el arnés trae `main`) o `programa`.
     pub forma: FormaEscribir,
     /// «Con red» (paradas 0 a 4): se juzga contra `aceptados`.
     #[serde(default)]
@@ -1081,6 +1232,20 @@ pub struct Escribir {
     pub tiempo_por_prueba_ms: Option<u32>,
     #[serde(default)]
     pub pruebas: Vec<PruebaEscribir>,
+    /// Cuántas pruebas `#[test]` tiene que escribir quien juega, como poco.
+    #[serde(default)]
+    pub pruebas_propias: u8,
+    /// Palabras de Rust que la solución no puede llevar: `["for", "while", "loop"]`. El enunciado tiene que decirlo.
+    #[serde(default)]
+    pub sin_palabras: Vec<String>,
+    /// Se pueden añadir archivos propios (`mod pistas;`), como en el proyecto final.
+    #[serde(default)]
+    pub archivos_libres: bool,
+    /// Lo que ve el programa en todas sus pruebas: archivos y variables de entorno.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capacidades: Option<CapacidadesFuente>,
+    /// Versiones con un fallo sutil. Con `funciones` y `programa`, las cazan las pruebas del reto; con
+    /// `pruebas` y `cerradura`, las de quien juega.
     #[serde(default)]
     pub impostores: Vec<Impostor>,
     /// «Con red»: programas completos aceptados.
@@ -1096,16 +1261,55 @@ pub struct Escribir {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FormaEscribir {
+    /// Funciones sueltas: el `main` lo pone el arnés, con las pruebas.
     Funciones,
+    /// Un programa con su `main`: se juzga por lo que escribe y por cómo termina.
     Programa,
+    /// Solo las pruebas `#[test]`: el código ya está bien (`J15`).
+    Pruebas,
+    /// La cerradura del Banco Central: contesta a cada intento que le manda el juego (`PF6`).
+    Cerradura,
+}
+
+/// Los archivos y las variables que ve un programa. Salen del reto, nunca del disco de quien juega.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CapacidadesFuente {
+    /// Nombre del archivo, sin carpetas, y su contenido.
+    #[serde(default)]
+    pub archivos: BTreeMap<String, String>,
+    #[serde(default)]
+    pub entorno: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct PruebaEscribir {
+    /// Lo que se ve, también de las ocultas: «Una mochila vacía no tiene herramientas».
     pub nombre: String,
     pub visible: bool,
-    pub codigo: String,
+    /// Con `funciones`: las llama y usa `comparar(obtenido, esperado)`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codigo: Option<String>,
+    /// Con `programa`: lo que se teclea.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entrada: Option<String>,
+    #[serde(default)]
+    pub argumentos: Vec<String>,
+    /// Archivos de esta prueba, además de los de `[escribir.capacidades]`.
+    #[serde(default)]
+    pub archivos: BTreeMap<String, String>,
+    /// Variables de entorno de esta prueba, además de las de `[escribir.capacidades]`.
+    #[serde(default)]
+    pub entorno: BTreeMap<String, String>,
+    /// Con `programa`: lo que tiene que escribir. Sin ella, da igual.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub salida: Option<String>,
+    /// Con `programa`: trozos que tienen que salir por la salida de error.
+    #[serde(default)]
+    pub errores_contienen: Vec<String>,
+    #[serde(default)]
+    pub codigo_de_salida: i32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -1126,6 +1330,13 @@ pub struct Encargo {
     pub errores_minimos: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub texto: Option<String>,
+    /// Con `salida_contiene`: lo que se teclea al comprobarlo. Si no se escribe, lo que haya tecleado
+    /// quien juega.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entrada: Option<String>,
+    /// Con `pruebas`: cuántas hay que escribir, además de las que trae la etapa.
+    #[serde(default)]
+    pub pruebas_nuevas: u8,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

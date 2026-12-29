@@ -1,0 +1,75 @@
+# Guion G05-la-grua-y-las-boyas: la lámina de R05.26, con su mismo código. Quien entregó su llave puede recibir otra, si lleva
+# `mut` (C05.3). Compila.
+#
+# La lámina llama a cada taquilla por la variable que la encargó, y aquí las dos son de `grua`. Con «redes» y «boyas» en la
+# sonda se ve el orden: primero la que tiene `barco`, que nació después.
+id = "G05-la-grua-y-las-boyas"
+titulo = "La grúa y las boyas"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut grua = String::from("redes");
+    let barco = grua;
+    grua = String::from("boyas");
+    println!("Barco: {barco}");
+    println!("Grúa: {grua}");
+}
+'''
+resultado = { tipo = "compila", salida = "Barco: redes\nGrúa: boyas\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let mut grua = Taquilla("grua");
+    let barco = grua;
+    grua = Taquilla("grua");
+    println!("{} {}", barco.0, grua.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "grua", tipo = "String", mutable = true, valor = { texto = "redes" } }]
+narracion = "Las redes van a la taquilla 08, y la llave es de `grua`. Lleva `mut`: más adelante podrá guardar otra cosa."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "grua", a = "barco" }]
+narracion = "`grua` entrega la llave de las redes. Justo ahora, con `grua` no se puede leer nada."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "grua", valor = { texto = "boyas" } }]
+narracion = "Se encarga otra taquilla, la 09, y su llave se cuelga en el gancho que estaba vacío. `grua` vuelve a ser dueña, pero de las boyas."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "barco" },
+    { op = "imprimir", texto = "Barco: redes" },
+]
+narracion = "Las redes siguen en su taquilla, y las abre `barco`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "grua" },
+    { op = "imprimir", texto = "Grúa: boyas" },
+]
+narracion = "Y `grua` abre la suya. Dos taquillas, dos llaves, dos dueños."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "En la `}` cada dueño vacía lo suyo, del último en nacer al primero: `barco` y después `grua`."

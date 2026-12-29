@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `aviso` (String) es dueño de la taquilla 08: «cierra la puerta», 16 de 16 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), ocupada
+── Paso 3 · línea 7
+   Línea 7: `recado` (String) es dueño de la taquilla 09: «ven ya», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c8 recado: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), ocupada
+   taquilla t6 n.º 09: «ven ya», 6 de Some(6), ocupada
+── Paso 4 · línea 8
+   Línea 8: Empieza `mas_corto`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `aviso`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `recado`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c8 recado: String, vivo, llave l7 de t6
+   bandeja b11 de mas_corto
+     c13 a: &str, vivo, pase p9
+     c14 b: &str, vivo, pase p10
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), ocupada
+   taquilla t6 n.º 09: «ven ya», 6 de Some(6), ocupada
+   pase p9 Visita sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 8-8
+   pase p10 Visita sobre Casillero { casillero: "c8" }, titular Some("c14"), cinta 8-8
+── Paso 5 · línea 2
+   Línea 2: `elegido` recibe una fotocopia de `b`: las dos valen. Termina `mas_corto`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c8 recado: String, vivo, llave l7 de t6
+     c16 elegido: &str, vivo, pase p15
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), ocupada
+   taquilla t6 n.º 09: «ven ya», 6 de Some(6), ocupada
+   pase p15 Visita sobre Casillero { casillero: "c8" }, titular Some("c16"), cinta 8-9
+── Paso 6 · línea 9
+   Línea 9: `elegido` usa su pase de visita.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c8 recado: String, vivo, llave l7 de t6
+     c16 elegido: &str, vivo, pase p15
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), ocupada
+   taquilla t6 n.º 09: «ven ya», 6 de Some(6), ocupada
+   pase p15 Visita sobre Casillero { casillero: "c8" }, titular Some("c16"), cinta 8-9
+── Paso 7 · línea 10
+   Línea 10: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «cierra la puerta», 16 de Some(16), vaciada en la línea 10
+   taquilla t6 n.º 09: «ven ya», 6 de Some(6), vaciada en la línea 10
+cinta p9 (Some("a"), Visita): líneas 8 a 8
+cinta p10 (Some("b"), Visita): líneas 8 a 8
+cinta p15 (Some("elegido"), Visita): líneas 8 a 9, atada con 'a a c8 y c5

@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J14m: va el primero porque los otros dos ya enseñan la firma. Con `'a` en las dos entradas, que es lo que propone el `help:` de
+# E0106, `buscar` compila y falla `main`. Es la idea de R14.8 vista desde quien llama: allí la sugerencia ataba de menos, y aquí ata de más.
+id = "R14.47"
+tipo = "hueco"
+titulo = "Una palabra entre los partes"
+nivel = "N2"
+conceptos = ["C14.3", "C14.1"]
+estado = "publicado"
+enunciado = "`buscar` mira los partes, línea a línea, y devuelve las que llevan la palabra. `main` las lee cuando la palabra ya se ha ido. ¿De qué tipo es cada entrada?"
+enunciado_facil = "`buscar` mira los partes, línea a línea. Devuelve las líneas que llevan la palabra. `main` las lee cuando la palabra ya se ha ido. ¿De qué tipo es cada entrada?"
+codigo = '''
+fn buscar<'a>(
+    palabra: @@palabra@@,
+    contenido: @@contenido@@,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+
+fn main() {
+    let partes = [
+        "01:15 Engraso la rueda",
+        "02:30 El Banco abre",
+        "02:50 Cojea el banco",
+        "04:10 El Banco cierra",
+    ]
+    .join("\n");
+    let halladas;
+    {
+        let palabra = String::from("Banco");
+        halladas = buscar(&palabra, &partes);
+    }
+    for linea in halladas {
+        println!("{linea}");
+    }
+}
+'''
+libro = "10.3"
+explicacion = """
+Las líneas halladas son trozos de `contenido`: a él va atada la salida. De `palabra` no sale nada, y por eso puede irse antes. Sin ningún
+[[anotacion-de-lifetime|hilo]], el `help:` del Escribano propone atar las dos. Con eso `buscar` compila, pero `main` ya no: para él, la lista
+también dependería de la palabra. Un `help:` es una sugerencia, y no siempre acierta.
+"""
+explicacion_facil = """
+Las líneas que salen son trozos de `contenido`. La salida va atada a él.
+De `palabra` no sale nada. Por eso puede irse antes.
+
+Sin ningún [[anotacion-de-lifetime|hilo]], el Escribano (el compilador) propone en su `help:` atar las 2.
+Con eso `buscar` compila, pero `main` no: la lista también dependería de la palabra.
+Un `help:` es una sugerencia, y no siempre acierta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De cuál de los dos textos son las letras que hay en cada línea hallada?" },
+    { herramienta = "rayos_x", texto = "De aquí sale cada línea, aquí se va la palabra y aquí se leen las halladas.", lineas = [6, 26, 27] },
+    { herramienta = "chuleta", texto = "`fn desde<'a>(minimo: &u32, horas: &'a [u32]) -> &'a [u32]` da un trozo de `horas`. `minimo` solo sirve para elegirlo." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Cada entrada va en su línea para que los hilos se lean bien en un móvil: rustfmt pondría la firma en una sola."
+salida = '''
+02:30 El Banco abre
+04:10 El Banco cierra
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&'a str", "&str"]
+
+[[hueco.huecos]]
+id = "palabra"
+ancho = 9
+aceptadas = [{ texto = "&str" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&'a str"
+malentendido = "la-salida-va-atada-a-todo"
+feedback = "Así, la lista también depende de `palabra`, y `palabra` se va en la línea 26. En la lista no hay nada suyo: solo líneas de los partes."
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 25 }]
+
+[[hueco.huecos]]
+id = "contenido"
+ancho = 9
+aceptadas = [{ texto = "&'a str" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&str"
+malentendido = "el-escribano-mira-el-cuerpo"
+feedback = "Las líneas salen de `contenido`, pero la firma no lo dice, y el Escribano no lo da por sabido. Quien sale lleva el hilo de la salida."
+resultado = "no_compila"
+errores = [{ codigo = "E0621", linea = 11 }]

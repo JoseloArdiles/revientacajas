@@ -1,0 +1,80 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 10 de la Línea 1 (canon c.1): estantes que crecen (`Vec`), cintas de teletipo que se pegan y se miden (`String`) y el
+# guardarropa con resguardos (`HashMap`).
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de llenar, buscar y recorrer; Recepción, de medir y pegar texto, y de leer un estante sin
+# llevarse un susto; Dirección, de contar con un guardarropa y de quién se queda lo que se guarda. Y al final, si se quiere, una
+# blindada de seis ruedas.
+id = "10-gran-hotel-continental"
+parada = 10
+nombre = "Gran Hotel Continental"
+publicado = true
+capitulos_libro = ["8.1", "8.2", "8.3"]
+capitulos_temario = [11]
+conceptos = ["C11.1", "C11.2", "C11.3", "C11.4", "C11.5", "C11.6", "C11.7", "C11.8", "C11.9", "C11.10"]
+plan = "plan.md"
+etapa_relacionada = "etapa14_hashmap"
+desbloqueo = { tras = ["08-casino-oriente"] }
+pestillo = "El resguardo número 8"
+insignia = "resguardo_en_mano"
+
+[[cajas]]
+id = "propinas"
+nombre = "La hucha de las propinas"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C11.1", nivel = "N1", variantes = ["R11.8", "R11.11", "R11.12"] },
+    { concepto = "C11.7", nivel = "N1", variantes = ["R11.9", "R11.13", "R11.14"] },
+    { concepto = "C11.9", nivel = "N1", variantes = ["R11.10", "R11.15", "R11.16"] },
+    { concepto = "C11.3", nivel = "N2", variantes = ["R11.6", "R11.17", "R11.18"] },
+]
+
+[[cajas]]
+id = "recepcion"
+nombre = "La caja de Recepción"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C11.5", nivel = "N1", variantes = ["R11.19", "R11.20", "R11.21"] },
+    { concepto = "C11.6", nivel = "N2", variantes = ["R11.2", "R11.22", "R11.23"] },
+    { concepto = "C11.2", nivel = "N2", variantes = ["R11.3", "R11.24", "R11.25"] },
+    { concepto = "C11.4", nivel = "N3", variantes = ["R11.1", "R11.26", "R11.27"] },
+]
+
+[[cajas]]
+id = "direccion"
+nombre = "La caja de Dirección"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C11.8", nivel = "N2", variantes = ["R11.4", "R11.28", "R11.29"] },
+    { concepto = "C11.7", nivel = "N2", variantes = ["R11.7", "R11.30", "R11.31"] },
+    { concepto = "C11.5", nivel = "N3", variantes = ["R11.5", "R11.32", "R11.33"] },
+    { concepto = "C11.10", nivel = "N3", variantes = ["R11.34", "R11.35", "R11.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de los límites: el hueco que hay detrás del último, la percha que ya estaba y con qué se
+# empieza una cuenta.
+[[cajas]]
+id = "suite"
+nombre = "La caja de la Suite Real"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C11.1", nivel = "N2", variantes = ["R11.50", "R11.51"] },
+    { concepto = "C11.9", nivel = "N2", variantes = ["R11.52", "R11.53"] },
+    { concepto = "C11.2", nivel = "N3", variantes = ["R11.54", "R11.55"] },
+    { concepto = "C11.3", nivel = "N3", variantes = ["R11.56", "R11.57"] },
+    { concepto = "C11.7", nivel = "N3", variantes = ["R11.58", "R11.59"] },
+    { concepto = "C11.8", nivel = "N3", variantes = ["R11.60", "R11.61"] },
+]
+
+[caja_del_distrito]
+montaje = "J11m"
+reto = "J11"

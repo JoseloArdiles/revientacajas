@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.1"
+tipo = "predecir_salida"
+titulo = "La fotocopia"
+nivel = "N1"
+conceptos = ["C01.3", "C01.4"]
+estado = "publicado"
+enunciado = "Fíjate en cuándo se guarda cada cosa. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut botin = 10;
+    let copia = botin;
+    botin = botin + 5;
+    println!("{botin} {copia}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`let copia = botin;` guarda en `copia` el valor que tiene `botin` **en ese momento**: 10. Después `botin` pasa a
+15 y `copia` no se entera, porque son dos casilleros distintos. En un programa, `=` significa «guarda esto
+aquí», no «son iguales para siempre».
+"""
+explicacion_facil = """
+`let copia = botin;` guarda en `copia` el valor que tiene `botin` **en ese momento**: 10.
+Después, `botin` pasa a valer 15.
+`copia` sigue valiendo 10, porque son 2 variables distintas.
+
+El signo `=` significa «guarda esto aquí».
+No significa «son iguales para siempre».
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la línea 3, ¿qué se guarda en `copia`: el casillero `botin` o lo que hay dentro?" },
+    { herramienta = "rayos_x", texto = "Apunta lo que vale cada variable después de la línea 3 y después de la 4.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Si `a` vale 1 y haces `let b = a;`, cambiar luego `a` a 9 deja `b` en 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+15 10
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+15 15
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "En matemáticas sería así: si dos cosas son iguales, lo son siempre. Aquí `copia` es una fotocopia hecha en la línea 3, y las fotocopias no cambian con el original."
+
+[[predecir_salida.candidatas]]
+salida = '''
+10 10
+'''
+malentendido = "el-igual-es-una-ecuacion"
+feedback = "`botin = botin + 5` sería imposible en una ecuación, y extraña la primera vez. En Rust es una orden: calcula 10 + 5 y guárdalo en `botin`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+10 15
+'''
+malentendido = "imprime-en-otro-orden"
+feedback = "Los dos valores están bien. Solo se han cruzado: en el texto, `{botin}` va primero."
+
+[porque]
+razones = [
+    { texto = "`copia` guardó el 10 antes de que `botin` cambiara", correcta = true },
+    { texto = "`copia` se actualiza sola al imprimirse", malentendido = "asignar-ata-las-variables" },
+    { texto = "`botin` no puede aparecer a los dos lados del `=`", malentendido = "el-igual-es-una-ecuacion" },
+]

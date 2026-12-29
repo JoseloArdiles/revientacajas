@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.28"
+tipo = "ordenar"
+titulo = "Obras en la tercera"
+nivel = "N2"
+conceptos = ["C04.8", "C04.6"]
+estado = "publicado"
+enunciado = "El recorrido tiene cuatro paradas, y en la 3 hay obras: el tranvía pasa de largo y sigue hasta la 4. Ordena las líneas para que imprima las otras tres. Sobran dos:"
+enunciado_facil = "El recorrido tiene 4 paradas. En la 3 hay obras: el tranvía pasa de largo y sigue hasta la 4. Ordena las líneas para que imprima las otras 3. Sobran 2 líneas:"
+codigo = '''
+fn main() {
+    for parada in 1..=4 {
+        if parada == 3 {
+            continue;
+        }
+        println!("Parada {parada}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+La pregunta va antes del `println!`: si fuera detrás, la parada 3 ya se habría impreso. Cuando la condición da `true`,
+`continue` deja esa [[vuelta]] a medias y empieza la siguiente, la de la 4. Con `break`, a la 4 no se llegaría.
+"""
+explicacion_facil = """
+La pregunta va antes del `println!`.
+Si va detrás, la parada 3 ya se ha impreso.
+
+En la parada 3, `continue` deja la [[vuelta]] a medias y empieza la siguiente, la de la 4.
+Con `break`, el bucle acaba y no llega a la 4.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que saber antes de anunciar una parada?" },
+    { herramienta = "rayos_x", texto = "Lo que se imprime en todas las vueltas menos en una queda fuera de las llaves del `if`, y debajo.", lineas = [6] },
+    { herramienta = "chuleta", texto = "`for n in 7..=9 { if n == 7 { continue; } println!(\"{n}\"); }` imprime el 8 y el 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parada 1
+Parada 2
+Parada 4
+'''
+
+[ordenar]
+fijas = [1, 7, 8]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "break;"
+sustituye = 4
+malentendido = "continue-sale-del-bucle"
+feedback = "Se salta la 3, pero también todo lo que viene después: `break` sale del bucle, y la 4 se queda sin tranvía."
+resultado = "compila"
+salida = '''
+Parada 1
+Parada 2
+'''
+
+[[ordenar.trampas]]
+texto = "if parada != 3 {"
+sustituye = 3
+malentendido = "continue-sigue-hacia-abajo"
+feedback = "Se lee «si no es la 3, continúa», y en español suena bien. Pero `continue` es saltarse la vuelta: solo se anunciaría la parada cortada."
+resultado = "compila"
+salida = '''
+Parada 3
+'''

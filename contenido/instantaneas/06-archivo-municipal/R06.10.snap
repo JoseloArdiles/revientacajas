@@ -1,0 +1,259 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.10-el-horario-de-la-puerta.toml
+---
+{
+  "reto": "R06.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "cerrado los lunes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pase=&aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*pase` as mutable, as it is behind a `&` reference",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*pase` as mutable, as it is behind a `&` reference\n --> src/main.rs:4:5\n  |\n4 |     pase.push_str(\" los lunes\");\n  |     ^^^^ `pase` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n3 |     let pase = &mut aviso;\n  |                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`pase` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pase=aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `pase` as mutable, as it is not declared as mutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `pase` as mutable, as it is not declared as mutable\n --> src/main.rs:4:5\n  |\n4 |     pase.push_str(\" los lunes\");\n  |     ^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n3 |     let mut pase = aviso;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `aviso`",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0382]: borrow of moved value: `aviso`\n --> src/main.rs:5:16\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         --------- move occurs because `aviso` has type `String`, which does not implement the `Copy` trait\n3 |     let pase = aviso;\n  |                ----- value moved here\n4 |     pase.push_str(\" los lunes\");\n5 |     println!(\"{aviso}\");\n  |                ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let pase = aviso.clone();\n  |                     ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `aviso` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pase=&aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*pase` as mutable, as it is behind a `&` reference",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*pase` as mutable, as it is behind a `&` reference\n --> src/main.rs:4:5\n  |\n4 |     pase.push_str(\" los lunes\");\n  |     ^^^^ `pase` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n3 |     let pase = &mut aviso;\n  |                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`pase` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pase=&mut aviso",
+      "compila": true,
+      "salida": "cerrado los lunes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pase=aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `pase` as mutable, as it is not declared as mutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `pase` as mutable, as it is not declared as mutable\n --> src/main.rs:4:5\n  |\n4 |     pase.push_str(\" los lunes\");\n  |     ^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n3 |     let mut pase = aviso;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `aviso`",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0382]: borrow of moved value: `aviso`\n --> src/main.rs:5:16\n  |\n2 |     let mut aviso = String::from(\"cerrado\");\n  |         --------- move occurs because `aviso` has type `String`, which does not implement the `Copy` trait\n3 |     let pase = aviso;\n  |                ----- value moved here\n4 |     pase.push_str(\" los lunes\");\n5 |     println!(\"{aviso}\");\n  |                ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let pase = aviso.clone();\n  |                     ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `aviso` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -468,8 +468,11 @@ memoria, un **guion** que valida el *crate* `memoria`.
 | L18 | La maqueta: ensayos verdes y rojos | 14 | Resultados de pruebas | Fallos de `assert_eq!` | v0.5 |
 | L19 | Cinta transportadora y navaja con bolsillo | 15 | **`Capturar`** (nueva) | Los de la parada 15 | v0.5 |
 
-Las operaciones nuevas (`Sombrear`, `PrestarTramo`, `InsertarEnMapa`, `Capturar`) entran cada una
-con su prueba de instantáneas y sus propiedades (7.6.2). Son buenas tareas del peldaño 5 de la
+**Las 20 láminas tienen ya sus operaciones** [ME01-ME03]; faltan los guiones que no están y la piel de
+las escenas nuevas (VI). La columna lleva los nombres del plan original. Los de verdad están en 6.9.3:
+`Sombrear` es `declarar` con un nombre que ya existe; `LlamarFuncion`, `entrar`; `PrestarTramo`,
+`prestar` con `tramo`; `InsertarEnMapa`, `insertar`; y `Capturar`, el valor `navaja`. Una operación más
+entra con sus casos contra `rustc` y su instantánea (7.6.2): es una buena tarea del peldaño 5 de la
 escalera de contribución.
 
 **d) Minijuegos.** Todos con alternativa completa de teclado (seleccionar, mover con flechas, Intro
@@ -964,107 +967,107 @@ interfaz solo pinta lo que el núcleo decide.
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
 | NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars` [S5]. El índice entra en el constructor de `Motor` y cada distrito, con `cargar_distrito` (6.5.2) | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
-| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
+| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida (sin `similar`, 6.7.2) | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
 | NR06 | Economía, alarma, botín, pistas y silenciador (reglas de la sección de sistemas, que ya existe: K78) | 3-5 | NR03 | H1a-H1 |
 | NR07 | Motor de insignias: condiciones de `logros.toml` como `enum` y `match`, con fecha y lugar | 2-4 | NR03 | H1a-H1 |
 | NR08 | Dominio: Leitner con los 3 ajustes (sistemas, apéndice A), repaso, ideas a revisar, ajuste automático, intercalado | 5-8 | NR03 (los datos se registran desde H1) | H2 |
 | NR09 | Formato de partida con versión, migraciones y archivos de referencia | 1-3 y continuo | NR03 | H1 y cada versión |
-| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
+| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» (6.5.11). **Hecho**, con su ajuste | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
-| NR12 | `nucleo-web`: fachada, tipos con `tsify`, pruebas con `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
-| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38) | 1-2 | NR11, TA05 | v0.6 |
+| NR12 | `nucleo-web`: fachada, tipos con `tsify`. **Hecho.** Sin `wasm-bindgen-test`: la frontera se prueba desde el otro lado, con el WASM de publicación en Node (`app/test/unidad/motor.spec.ts`), que es como se usa y no pide otra herramienta | 3-5 | NR03 | H0-H1 |
+| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
 | NR14 [nuevo] | Reglas finas de la cerradura: «No lo sé todavía», «casi», pregunta del porqué, seguridad, bajar una marcha, detección de tanteo, revisión del Jefe, prueba y examen de acceso, puesta al día | 4-7 | NR06 | H1a-H2 |
 | NR15 [nuevo] | Modos y cosméticos: golpe del día (semilla = fecha + partida) y sellos, mesa de trabajo, ronda del sereno, mercado, obras de Herrumbre, trastienda, monedero propio de la máquina del Tuerto, hasta 6 partidas | 5-9 | NR06, NR08 | H2-v0.6 |
-| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre» | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
+| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre». **Hecho**, con los 17 hechos | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
 
 **Motor didáctico (ME):** `crates/memoria`, el modelo que dibujan las láminas.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. Lo básico viene de S3; faltan las sondas de liberación y capacidad y las operaciones `volver`, `empujar`, `declarar_funcion`, `panico` y `soltar_ficha` | 3-5 | NR01, S3 | H0-H1 |
-| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades (`proptest`) | 8-14 | ME01 | H2 |
-| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas | 6-10 | ME02 | H2-v0.5 |
-| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4) | 3-5 | ME02 | H2-v0.5 |
+| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
+| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
+| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las operaciones y las escenas (6.9.2), que hoy son 44 y diez. La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
+| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho**, con los cuatro escritos (6.9.10) | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. La base viene de S2; faltan el texto de «firma cambiada», los tipos TypeScript generados desde Rust (hoy, copiados en `app/src/lib/taller.ts`) y crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
-| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto` | 3-5 | TA01, S10 | H2 |
-| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna, conectados al editor del taller | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. El motor viene de S10; faltan los comandos de Tauri `probar_programa` y `jugar_atraco` (6.10.3) | 3-5 | TA02, S10 | v0.6 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); `rustc` nace en pausa y no corre hasta estar dentro del *Job Object* | 5-8 | NR01, S2 | H0-H2 |
+| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
+| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
+| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho**: el motor (6.10.3), los retos `PF1` a `PF6` y sus pantallas (6.15, puntos 133 a 137) | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). Las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe, se comprueban cuando exista cada archivo | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). Faltan `traza`, `escribir`, `encargo` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
-| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
-| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
-| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
-| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/` | 1-2 | WE06, XT06 | H1 |
+| XT01 | `cargo xtask wasm` y `cargo xtask web`. **Hecho**: `web.yml` y el instalador ya solo llevan los distritos terminados | 2-3 | NR12 | H0 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). **Hecho**, también las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). **Hecho**, con todos los tipos de reto, las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y la traducción de las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP. **Hecho** `render`, `convertir` y `comprobar`; `svg` y `audio`, cuando haya originales que preparar | 2-4 | A301 | H1 |
+| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x`. **Hecho** | 2-3 | XT01 | H1-v0.3 |
+| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04]. **Hecho** | 2-4 | XT02 y el canon (hecho) | H1 |
+| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/`. **Hecho**, probado con una base local; falta la remota | 1-2 | WE06, XT06 | H1 |
 
 **Interfaz (AP):** `app/`, en Svelte 5 y TypeScript.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AP01 | Esqueleto SvelteKit en modo SPA, rutas del canon b.8, carga del WASM, estado del juego | 3-5 | NR12, S1 | H0 |
-| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello | 4-6 | AP01, S8 | H0-H1a |
-| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso | 6-10 | AP02, A202 | H1a-H1 |
-| AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
+| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello. **Hecho** | 4-6 | AP01, S8 | H0-H1a |
+| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso. **Hecho** el kit, con sus piezas en la galería | 6-10 | AP02, A202 | H1a-H1 |
+| AP04 | Dial, ruedas, pestillos, llavero. **Hechos** el dial, las ruedas, los pestillos y el llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
-| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
-| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04] | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
+| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho** | 3-5 | XT02, VI01 | H1a |
+| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** todas, y también T06 eligiendo el arreglo (parada 1) | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
-| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
-| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
-| AP13 | Expediente, estuche de insignias, llavero, Cuaderno | 6-10 | NR07, NR08 | H1-v0.3 |
-| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema | 3-5 | AP02, NR09 | H1 |
-| AP15 | El trabajito de la noche y Noches libres | 3-5 | NR08 | H2-v0.6 |
-| AP16 | Taller, «Preparar el taller» y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
+| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** todas menos T13 con el taller (6.15, punto 54) | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
+| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido. **Hecha** para las seis clases de caja; la cámara del Banco, sin probar hasta que haya cajas allí | 4-6 | AP04, A303, AU02 | H1a-H1 |
+| AP13 | Expediente, estuche de insignias, llavero, Cuaderno. **Hechos** los cuatro. El Cuaderno enseña solo las paradas a las que se ha llegado | 6-10 | NR07, NR08 | H1-v0.3 |
+| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema. **Hecho**, salvo los ajustes de cosas que aún no existen (6.15, punto 31) | 3-5 | AP02, NR09 | H1 |
+| AP15 | El trabajito de la noche y Noches libres. **Hechos** los dos (6.15, punto 137) | 3-5 | NR08 | H2-v0.6 |
+| AP16 | Taller, «Preparar el taller» y página de la versión de escritorio. **Hecho** (6.15, puntos 57 y 58) | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas encendidas) | 3-5 | A308 | v0.5 |
-| AP18 | `/dev/galeria` y `/dev/reto/[id]` | 2-4 | AP03 | H0 y continuo |
+| AP18 | `/dev/galeria` y `/dev/reto/[id]`. **Hecho**, con bancos también para las láminas, los personajes, las insignias y el sonido | 2-4 | AP03 | H0 y continuo |
 | AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto; no intercepta `/datos/` [usuario U04]. **El código ya está desde S7**, apagado: solo hay que poner la bandera `VITE_SERVICE_WORKER=si` en `web.yml` (6.5.7) [verificado en S7] | 2-3 (sin cambio) | WE01 | H2 |
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
-| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
-| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32) | 4-7 | AP03 | H1-H2 |
-| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35) | 3-5 | AP03, NR15 | H2-v0.6 |
-| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
-| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas | 1-2 | AP06, AP22, AP20 | H1 |
-| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen | 3-5 | AP08, AP14, NR16, WE06 | H1 |
+| AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30). **Hecho** (6.15, punto 137) | 2-4 | CO07 | v0.6 |
+| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
+| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35). **Hechas** las dos en su versión mínima (6.15, punto 43) | 3-5 | AP03, NR15 | H2-v0.6 |
+| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36). **Hechos** todos menos la ronda del sereno, que va en la v0.6 (U18) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
+| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas. **Hecho**; la franja de las versiones de prueba sale en `*.workers.dev` y falta verla allí | 1-2 | AP06, AP22, AP20 | H1 |
+| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho**; falta la revisión de la política (DO07) y su versión de lectura fácil | 3-5 | AP08, AP14, NR16, WE06 | H1 |
 
 **Visualizaciones (VI):** `app/src/lib/visual`, las láminas y los minijuegos.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7] | 5-8 | ME01, S3 | H0-H1 |
-| VI02 | Láminas L00 a L02 | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
-| VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
-| VI05 | Minijuegos M1 a M4 con alternativa de teclado | 12-20 | ME04 | H2-v0.5 |
-| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar) | 1-2 | VI01 | H1 |
+| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
+| VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
+| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 15, con L11, L12 (6.15, punto 79), L13 (punto 84), L14 (punto 91), L15 (punto 99), L16 (punto 107), L17 (punto 115), L18 (punto 123) y L19 (punto 129), y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
+| VI04 | Láminas L11 a L19. **Hechas** de la L11 a la L18; falta la L19, la de la parada 15 | 12-20 | ME03 | v0.3-v0.5 |
+| VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecho** | 12-20 | ME04 | H2-v0.5 |
+| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
 
 **Contenido (CO):** `contenido/distritos/<distrito>/` (K74).
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
-| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción | 6-10 | CO01 | H1-v0.5 |
-| CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
+| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las quince, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98, 106, 114, 121 y 128) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 87, más de las previstas (75 de errores con número, la de los errores de escritura y 11 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO05 [canon] | Glosario: unos **120** términos. Hay ya 165 | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
-| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
-| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
-| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión) | 2-3 | Ninguna | H1 |
-| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras | 6-10 | CO03 | H1-v0.5 |
+| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca. **Hecho**, a falta de que alguien la lea seguida | 4-7 | FP3 | v0.3-v0.6 |
+| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web). **Hecho**, sin publicar todavía (6.15, puntos 133 a 135) | 8-12 | TA05, NR11 | v0.6 |
+| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión). **Hecho** (6.15, punto 52) | 2-3 | Ninguna | H1 |
+| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras. **Hecho en las paradas 0 a 2**: 101 retos, con el porqué donde el formato lo admite (6.15, punto 46) | 6-10 | CO03 | H1-v0.5 |
 
 Desglose orientativo de un distrito medio (CO03): plan del Jefe, 1-2 JP; 35 retos a 0,6-1 h cada
 uno (redacción, verificación y correcciones), 4-6 JP; guiones, 1-2 JP; caja del distrito, 1-2 JP;
@@ -1086,22 +1089,22 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| A201 | Logo (variantes) e icono de la aplicación | 3-5 | Ninguna | H1 |
-| A202 | Kit de interfaz en SVG y texturas | 4-6 | Ninguna | H1a-H1 |
-| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0) | 4-6 | Ninguna | H1 |
+| A201 | Logo (variantes) e icono de la aplicación. **Hechos** el logo (entero, reducido y a una tinta) y el icono en SVG; faltan el logo apilado y los iconos del escritorio | 3-5 | Ninguna | H1 |
+| A202 | Kit de interfaz en SVG y texturas. **Hecho**, con los colores del tema; las texturas son SVG en línea | 4-6 | Ninguna | H1a-H1 |
+| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0). **Hechos** 75 | 4-6 | Ninguna | H1 |
 | A204 | Piezas de las láminas D01 a D15 | 8-14 | Ninguna | H1-v0.5 |
-| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40 | 15-25 [cálculo] | CO06 | H1-v0.6 |
-| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador | 15-30 | U08 | H1-v0.4 |
-| A207 | Plano de la Línea 1 (SVG accesible) | 2-4 | Ninguna | H1 |
-| A208 | Fileteado: portada, estuche, marco de la apertura | 2-4 | Ninguna | H1 |
+| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40. **Hechos** la forma, los metales y los dibujos de todas las insignias que hay; quedan las de los distritos sin escribir | 15-25 [cálculo] | CO06 | H1-v0.6 |
+| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador. **Hechos** los bustos con sus gestos y las siluetas, en SVG | 15-30 | U08 | H1-v0.4 |
+| A207 | Plano de la Línea 1 (SVG accesible). **Hecho**: el plano y la lista del móvil son la misma lista de enlaces | 2-4 | Ninguna | H1 |
+| A208 | Fileteado: portada, estuche, marco de la apertura. **Hecho** el marco y puesto en la portada; faltan el estuche y la apertura | 2-4 | Ninguna | H1 |
 | A210 [nuevo] | Cosméticos y trofeos (sistemas §13): 17 trofeos, 40 sellos, 12 esmaltes, 10 placas, 8 marcos, 13 pañuelos, 6 anillas del llavero y 7 portadas del Cuaderno; llaves en 4 tallas × 3 óxidos | 10-18 | A202 | H2-v0.6 |
 | A301 | Biblioteca de materiales, montajes de luz y guion de render por lotes | 3-5 | S6 | H0 |
-| A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
+| A302 | ART-T01 puerta de la cámara con 15 pestillos. **Hecha** en SVG, y se abre (6.15, punto 137) | 3-5 | A301 | H1 |
 | A303 | ART-T02 caja fuerte y su apertura. Tras S6 faltan la secuencia propia de la versión corta (ART-S01b, 5.7.4) y bajar la exposición del marfil del dial (5.9.3) [usuario rev. 1.7] | 3-5 | A301 | H0-H1 |
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
-| A306 | ART-T09 Ferro: modelo y fotogramas | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16 | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** los 19 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -1109,10 +1112,10 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer | 3-5 | AP01 | H1a-H1 |
-| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s) | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa) | 3-6 | U09 | H1 |
+| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
+| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los 17, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 15 y la del Banco, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 
@@ -1121,38 +1124,38 @@ ritmo de producción es **una caja por semana**:
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AC01 | Lista de comprobación, plantillas de pruebas (axe, teclado), prueba de contraste de los tokens | 2-3 | AP02 | H0-H1 |
-| AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
+| AC02 | Auditoría manual de cada hito (6 hitos). **Hecha la parte automática**: 37 pantallas a 320 px, con más espaciado, con el texto al 200 % y con axe, en cada cambio (`accesibilidad.spec.ts`); la manual, con NVDA y Narrador, es tuya | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. Con ellos, la prueba de S9 pasa a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
-| ES03 | Comandos del taller (faltan `probar_pruebas_propias`, `probar_programa` y `jugar_atraco`, y el campo `archivo` en el tipo TypeScript de `Diagnostico`, 6.10.3), permisos de Tauri, CSP | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7) y probado con la app abierta (E2E-18) | 2-4 | NR09 | H2 |
+| ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos, `mainBinaryName` y `comprobar-puerto-publicacion.mjs` [S9]. **Hecho**; las actualizaciones están apagadas hasta que crees la clave de firma (`escritorio/ACTUALIZACIONES.md`), y falta la prueba en Windows Sandbox | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
-| ES07 [nuevo, usuario U04] | Escritorio: comando `datos_uso_enviar` con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
+| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` (falta: va con la pantalla del taller, que es la que apunta el hecho; hoy el hecho no tiene dónde llevar texto) | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
-| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, `deploy/aviso.txt` («antes»), cambios en `revientacajas-web.service`, `instalar.sh` y `actualizar.sh`; `deploy/comprobar-dominios.sh`; redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
+| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, los textos de `deploy/avisos/`, `revientacajas-web.service` y `deploy/comprobar-dominios.sh` (**escritos**; falta todo lo que se hace en la VM y en el panel); redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
 | WE05 [nuevo, usuario U05] | **El cambio y la limpieza** (6.11.5, fases 3 y 4): PR de `wrangler.jsonc` con la ruta y `workers_dev: false`; `web.yml` en dos trabajos; aviso «después»; antes del cambio, Bot Fight Mode apagado en la zona y una *Configuration Rule* que apague Email Address Obfuscation y Rocket Loader para el nombre del juego; el día de publicar, el cambio; entre 7 y 14 días después, de ruta a dominio personalizado y fuera el nombre viejo del túnel; registro. No toca la ruta `/datos/*` del Worker de datos | 1-2 | WE04, CI04, AP25, DO02, criterios de H1; DO07 si la `v0.1.0` sale con los datos de uso encendidos | H1 (día de publicar) y las dos semanas siguientes |
 | WE06 [nuevo, usuario U04] | Worker de datos `revientacajas-datos` en `servicios/datos/` (Rust): ruta `/datos/*` en modo cerrado (puesto en el panel y comprobado tras cada despliegue), D1 con jurisdicción UE y migraciones, `POST /datos/v1/lotes` y `/datos/v1/borrar` (hasta 100 sesiones, en dos pasos), límites por sesión, tope diario de filas y sesiones nuevas, interruptor general, Cron de retención, sin registros; la regla del WAF, documentada para que la crees tú | 2-4 | S12, NR16, WE01 | H1 |
-| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller); revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
+| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller), **hechos**; revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
 | CI01 | Flujo base: formato y `clippy` solo de los crates nuevos; `cargo build`, `cargo test` y ejemplos del clásico; `git diff` contra `clasico-v0.1.0` con `fetch-depth: 0` (6.11.4) | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
 | CI03 | Matriz de Playwright, axe y regresión visual en contenedor. La visual compila Rust dentro del contenedor: si tarda demasiado, el trabajo «Web» le pasa el WASM como artefacto; falta la etiqueta `actualizar-capturas` (7.6.5) [S11] | 2-4 | AP18, S11 | H0-H1 |
-| CI04 | Flujos de publicación web y escritorio, entornos y secretos | 1-2 | WE01, ES04 | H1-H2 |
-| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. Falta lo demás, y que `medir-editor.mjs` descuente los trozos que la entrada ya carga [S3] | 1-2 | CI01 | H1 |
-| CI06 | Notas de versión con `git-cliff` | 1 | Ninguna | H1 |
-| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`) | 1-2 | CI04, WE06 | H1 |
+| CI04 | Flujos de publicación web y escritorio, entornos y secretos. **Escritos** los dos flujos; el del escritorio espera la clave de firma (ES04) | 1-2 | WE01, ES04 | H1-H2 |
+| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. También los presupuestos (`cargo xtask presupuesto`, que sustituye a `medir-editor.mjs`), Lighthouse CI (`herramientas/lighthouse/`) y `cargo-deny` (`deny.toml`) | 1-2 | CI01 | H1 |
+| CI06 | Notas de versión con `git-cliff` (`cliff.toml`, 7.8.2). **Hecho** | 1 | Ninguna | H1 |
+| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`). **Hecho**; la comparación con P38, cuando exista esa pantalla | 1-2 | CI04, WE06 | H1 |
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | Ninguna | H0 |
 | QA02 | Recorridos de extremo a extremo | 8-14 | AP* | H1-H4, continuo |
 | QA03 | Referencias de regresión visual | 3-6 | CI03 | H1-H4, continuo |
 | QA04 | Tus sesiones de prueba de cada hito (4 sesiones: preparar, jugar con el diario, analizarlo con `cargo xtask diario analizar` y escribir el informe); en la de H1, además, la prueba de comprensión de la pregunta de los datos de uso [usuario U04]. Sin probadores externos [usuario FP9] | 6-10 (+0,5-1 por U04) (era 16,5-25 con las rondas de 3 a 5 personas; la diferencia no se resta de los totales, 7.5.2) | CO09 | H1-H4 |
 | QA05 | Rendimiento en dispositivos reales | 2-4 | Ninguna | H1, H4 |
 | QA06 | Caza de errores en cada hito | 5-10 | Ninguna | Cada hito |
-| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR | 2-3 | U01 | H1 |
+| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR. **Hecho** | 2-3 | U01 | H1 |
 | DO02 [usuario U05] | `README.md` y `deploy/README.md`: en H1, los dos nombres, el aviso y el registro de cambios de dominio (6.11.5); en H2, la versión de escritorio (cuando tú lo pidas) | 1-2 (sin cambio) | WE04, WE05 (era WE03) | H1 y H2 (era H2) |
-| DO03 | Guía de contenido (cómo escribir un reto) | 2-3 | CO01 | H1 |
+| DO03 | Guía de contenido (cómo escribir un reto). **Hecha**: `contenido/COMO-ESCRIBIR-UN-RETO.md` | 2-3 | CO01 | H1 |
 | DO04 | ADR y registro de *spikes* | 1-2 | Ninguna | Continuo |
 | DO05 | Documentación en el código (`rustdoc`) pensada para «Ver cómo está hecho» | 3-5 | Ninguna | Continuo |
 | DO06 | Notas de versión (unas 8 versiones) | 8 | CI06 | Cada versión |
@@ -1437,7 +1440,7 @@ de más de 72 columnas, término prohibido del canon). La prueba pasa solo si la
 |---|---|---|---|
 | Cobertura de líneas en `nucleo` y `memoria` | `cargo-llvm-cov` 0.9.4 | ≥ 85 % | Solo si cae más de 5 puntos en una PR |
 | Cobertura en `taller` | Igual | ≥ 70 % | No |
-| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar | Sí, desde H1 |
+| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 (`deny.toml`), en lo que se publica: Windows y web | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar. **Pendientes de tu visto bueno:** cinco piezas de dentro de Tauri con MPL-2.0, que solo obliga a publicar los cambios que se hagan en ellas, y no se hace ninguno | Sí |
 
 ### 7.6.3 Pruebas de componentes
 
@@ -1479,7 +1482,7 @@ Playwright; variantes con modo noche y día, movimiento reducido, colores forzad
 | E2E-15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
 | E2E-16 Repaso | Con el reloj simulado, las llaves vuelven a los 1, 3 y 7 días; no jugar nunca baja la caja de Leitner | H2 |
 | E2E-17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
-| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Hoy arranca y compila; cuando existan `guardar_partida` y `cargar_partida` (ES02), pasa a jugar una rueda, cerrar la app, volver a abrirla y seguir en la rueda 2, con una carpeta de datos temporal para no tocar la del equipo | H2 |
+| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Además, probar una combinación en la taquilla, matar la app de golpe, volver a abrirla y seguir donde estaba; y lo mismo con el código a medias de una etapa del juego de terminal. Cada prueba usa una carpeta de datos temporal (`REVIENTACAJAS_DATOS`, solo en la compilación de las pruebas) para no tocar la del equipo. Cuando haya cajas escritas, pasa a jugar una rueda y seguir en la 2 | H2 |
 | E2E-19 Atajos [nuevo] | Los atajos del canon d.15; los de una tecla se pueden apagar y reasignar y no actúan dentro de campos de texto | H1 |
 | E2E-20 Verbos de los botones [nuevo] | Recorre las pantallas y falla si un botón dice un verbo prohibido (Enviar, Aceptar, OK, Continuar, Reintentar...) | H1 |
 | E2E-21 Partidas [nuevo] | Hasta 6 partidas; borrar una y recuperarla dentro de 30 días | H2 |
@@ -1805,6 +1808,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 |---|---|
 | Interfaz inicial | ≤ 100 KB brotli |
 | WASM del núcleo | ≤ 200 KB brotli (perfil `wasm`, 6.12.1) |
+| WASM de las láminas, diferido | ≤ 120 KB brotli [propuesta] |
 | Fuentes de la carga inicial (Archivo y Besley) | ≤ 90 KB |
 | Índice del contenido y JSON de un distrito | ≤ 20 KB y ≤ 40 KB |
 | Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G (qué es «4G» y cómo se mide, en 6.12.1) |
@@ -1823,7 +1827,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 | Medida | Presupuesto | Cómo se mide |
 |---|---|---|
 | Respuesta visible al pulsar | ≤ 100 ms | Prueba de extremo a extremo con marcas de tiempo |
-| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | Lighthouse CI y medición manual |
+| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | A mano: hace falta alguien tocando. En la CI, lo más parecido es el tiempo que la página no contesta al cargar (TBT de Lighthouse), también ≤ 200 ms |
 | CLS (cuánto se mueve el contenido mientras carga) | ≤ 0,1 | Lighthouse CI |
 | `despachar` | ≤ 5 ms (percentil 95) en el móvil de referencia | Prueba de rendimiento en navegador |
 | Disposición de una lámina | ≤ 20 ms | Ídem |
@@ -2044,7 +2048,8 @@ contenido. **Sin líneas de coautoría ni menciones a herramientas** en *commits
 preferencia). Los *commits* los haces tú, o un agente **solo cuando tú lo pides**; el *push* y los
 despliegues, siempre tú. `git-cliff` 2.14.2 agrupa el registro en tres apartados para las notas de
 versión: «Para jugar» (contenido, interfaz, láminas, arte, audio), «Por dentro» (*crates*, CI) y
-«Documentación».
+«Documentación». Lo decide el área que va delante de los dos puntos (`cliff.toml`); lo que no la lleva cae en
+«Por dentro». Los `RUPTURA:` salen destacados.
 
 ### 7.8.3 Peticiones de cambio (PR)
 
@@ -2071,7 +2076,7 @@ revisor distinto del autor deja sus comentarios.
 | Pieza | Esquema | Detalle |
 |---|---|---|
 | Juego nuevo | `0.MENOR.PARCHE` hasta la 1.0; `-pre.N` para versiones internas | MENOR = hito o entrega beta; PARCHE = correcciones |
-| Número único | `escritorio/Cargo.toml` es la fuente | `cargo xtask version X.Y.Z` lo aplica al escritorio, a la app y al *workspace* |
+| Número único | `[workspace.package]` del `Cargo.toml` de la raíz | Los crates lo heredan, el instalador lo toma del crate `escritorio` y la interfaz se lo pregunta al núcleo: no está escrito en ningún otro sitio (lo comprueba una prueba). `cargo xtask version X.Y.Z` lo cambia, junto con `Cargo.lock`, y no deja ir hacia atrás |
 | Juego de terminal | Se queda en `0.1.0` | Etiquetas propias `clasico-vX.Y.Z` (7.8.6) |
 | Escritorio | Etiqueta `vX.Y.Z` | Lanza el flujo de escritorio: instalador y *Release* **en borrador** |
 | Web | Etiqueta `web-vX.Y.Z` | Lanza el flujo web en dos trabajos: compila sin secretos y despliega tras tu aprobación en el entorno `produccion` (6.11.4); desde H1, en el dominio principal [usuario U05] |
@@ -2092,7 +2097,7 @@ principal [usuario U05]: por eso la `candidata` se juega antes de etiquetar.
 |---|---|---|
 | Formato de partida | Campo `version` de la partida en `nucleo` | Empieza en **1** en H1. Cualquier cambio de campos sube 1 y añade una función de migración pura con su prueba y un archivo de referencia sacado de una partida real de esa versión. Las migraciones se encadenan y nunca se borran |
 | Partida más nueva que el juego | Al cargar | No se sobrescribe; mensaje: «Esta partida es de una versión más nueva del juego. Actualiza el juego para abrirla.» |
-| Copia antes de migrar | Escritorio | `partida.vN.bak.json` junto a las 3 copias rotativas |
+| Copia antes de migrar | Escritorio y web | `partida.vN.respaldo.json` junto a las 3 copias rotativas; en la web, dentro de la ficha de la partida (6.5.7) |
 | Archivo exportado | JSON | Incluye el tipo de archivo, la versión de la partida y la del juego, para diagnosticar |
 | Ajustes de presentación | `localStorage`, clave `rc.ajustes.v1`, por partida | Campos nuevos con valor por defecto; los desconocidos se ignoran. Solo un cambio incompatible pasa a `v2`, con migración |
 | Identificadores de contenido (retos, conceptos, insignias, guiones) | `contenido/` | **Inmutables una vez publicados.** Renombrar: `contenido/renombres.toml`. Retirar: `contenido/retirados.toml` (el progreso queda como historial y no cuenta) |

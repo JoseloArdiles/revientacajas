@@ -9,9 +9,45 @@
 //!   *feature* `depuracion-remota`, que solo usan las pruebas (mira `main.rs` y `Cargo.toml`);
 //! - aun así, el puerto solo se abre si se pide con la variable `REVIENTACAJAS_PUERTO_CDP`;
 //! - y solo escucha en `127.0.0.1`, que es lo que hace WebView2 con esta opción.
+//!
+//! También está aquí [`carpeta_de_datos`]: las pruebas guardan en una carpeta suya y nunca tocan las
+//! partidas de quien usa el equipo. Y [`con_actualizaciones_de_prueba`]: buscan versiones nuevas en su
+//! propio servidor.
+
+use std::path::PathBuf;
+
+use tauri::{Context, Runtime};
 
 /// La variable de entorno con el número de puerto, por ejemplo `9223`.
 pub const VARIABLE: &str = "REVIENTACAJAS_PUERTO_CDP";
+
+/// La variable de entorno con la carpeta donde guardarlo todo, en vez de las de siempre.
+const CARPETA: &str = "REVIENTACAJAS_DATOS";
+
+/// La carpeta de datos de las pruebas, si la han pedido. Solo vale una ruta completa: una a medias
+/// dependería de desde dónde se abra la app.
+pub fn carpeta_de_datos() -> Option<PathBuf> {
+    std::env::var_os(CARPETA)
+        .map(PathBuf::from)
+        .filter(|carpeta| carpeta.is_absolute())
+}
+
+/// La variable de entorno con la configuración del *plugin* de actualizaciones, en JSON: otra dirección y
+/// otra clave. Las pruebas buscan versiones nuevas en su propio servidor, con una clave de usar y tirar.
+const ACTUALIZACIONES: &str = "REVIENTACAJAS_ACTUALIZACIONES";
+
+/// Cambia la configuración de las actualizaciones por la de las pruebas, si la han pedido.
+pub fn con_actualizaciones_de_prueba<R: Runtime>(mut contexto: Context<R>) -> Context<R> {
+    if let Ok(texto) = std::env::var(ACTUALIZACIONES) {
+        let otra = serde_json::from_str(&texto).expect("REVIENTACAJAS_ACTUALIZACIONES no es JSON");
+        contexto
+            .config_mut()
+            .plugins
+            .0
+            .insert("updater".into(), otra);
+    }
+    contexto
+}
 
 /// Los argumentos que wry pasa a WebView2 por defecto. Si damos los nuestros, sustituyen a los
 /// suyos (no se suman), así que hay que repetirlos: quitan el minimenú al seleccionar texto, el

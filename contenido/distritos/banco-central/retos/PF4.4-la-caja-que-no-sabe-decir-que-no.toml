@@ -1,0 +1,150 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de PF4m: dice lo que tiene que salir.
+id = "PF4.4"
+tipo = "arreglar"
+titulo = "La caja que no sabe decir que no"
+nivel = "N2"
+conceptos = ["C12.2", "C12.8"]
+estado = "publicado"
+enunciado = "La copia del Palanca no compila: la firma promete un `Result`, y cuando no quedan intentos sale otra cosa. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "La copia del Palanca no compila. La firma promete un `Result`, y cuando no quedan intentos sale otra cosa. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+mod comparador;
+mod entrada;
+mod pista;
+
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    SinIntentos,
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+pub struct Caja {
+    secreto: Vec<u8>,
+    pub intentos: u32,
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return @@no:ErrorCaja::SinIntentos@@;
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(vec![4, 0, 9], 2);
+    for texto in ["491", "4x9", "904", "409"] {
+        match caja.probar(texto) {
+            Ok(pistas) => {
+                for pista in &pistas {
+                    print!("{pista}");
+                }
+                println!(" quedan {}", caja.intentos);
+            }
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+`ErrorCaja::SinIntentos` es un motivo, y la firma promete una respuesta: `Ok` con las pistas o [[err|`Err`]] con un motivo. El motivo va dentro del `Err`. En la línea de la lectura no se
+ve porque `?` ya devuelve el `Err` hecho; cuando el `return` lo escribes tú, el envoltorio también.
+"""
+explicacion_facil = """
+La firma promete `Ok` con las pistas o [[err|`Err`]] con un motivo.
+`ErrorCaja::SinIntentos` es el motivo. Tiene que ir dentro del `Err`.
+
+En la línea que lee el texto no se ve, porque el `?` ya devuelve el `Err` hecho.
+Cuando el `return` lo escribes tú, el `Err` también.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un motivo suelto, ¿es ya un `Result`?" },
+    { herramienta = "rayos_x", texto = "La firma dice qué hay que devolver, y el `Ok` del final enseña cómo se hace con el otro.", lineas = [44, 46, 54] },
+    { herramienta = "chuleta", texto = "Con `Result<u32, Fallo>`, se devuelve `Ok(12)` o `Err(Fallo::Vacio)`. Ni el 12 ni el fallo van sueltos." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 46 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+ERROR sin intentos
+'''
+
+[[arreglar.arreglos]]
+zonas = { no = "Err(ErrorCaja::SinIntentos)" }
+recomendado = true
+
+[[arreglar.incorrectos]]
+zonas = { no = "Err(SinIntentos)" }
+malentendido = "la-variante-se-nombra-a-secas"
+feedback = "El `Err` está bien. Pero la variante lleva delante el nombre de su `enum`: suelta, nadie sabe de quién es."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 46 }]
+
+[[arreglar.incorrectos]]
+zonas = { no = "Err(Self::SinIntentos)" }
+malentendido = "self-es-el-del-motivo"
+feedback = "Dentro de `impl Caja`, `Self` es `Caja`, y la variante es de `ErrorCaja`."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 46 }]
+
+[[arreglar.incorrectos]]
+zonas = { no = "Err(\"sin intentos\")" }
+malentendido = "un-motivo-vale-por-otro"
+feedback = "Un texto no es un `ErrorCaja`. La frase ya la pone el `Display` de arriba: aquí va la variante."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 46 }]

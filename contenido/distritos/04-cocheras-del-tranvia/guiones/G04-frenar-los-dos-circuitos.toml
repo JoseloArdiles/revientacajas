@@ -1,0 +1,123 @@
+# Guion G04-frenar-los-dos-circuitos: un bucle dentro de otro y una etiqueta (C04.9). Compila.
+id = "G04-frenar-los-dos-circuitos"
+titulo = "Frenar los dos circuitos a la vez"
+escena = "vias"
+codigo = '''
+fn main() {
+    'vias: for via in 1..=3 {
+        for puesto in 1..=2 {
+            println!("Vía {via}-{puesto}");
+            if via == 2 {
+                break 'vias;
+            }
+        }
+    }
+    println!("Aquí está");
+}
+'''
+resultado = { tipo = "compila", salida = "Vía 1-1\nVía 1-2\nVía 2-1\nAquí está\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Se busca un tranvía, vía por vía y puesto por puesto."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "circuito", bucle = "'vias: for via in 1..=3" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "`'vias:` es una etiqueta: le pone nombre a este bucle. Empieza por la vía 1."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "circuito", bucle = "for puesto in 1..=2" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "Dentro hay otro circuito. En cada vuelta del de fuera, el de dentro se recorre entero."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "usar", variable = "puesto" },
+    { op = "imprimir", texto = "Vía 1-1" },
+]
+narracion = "Aquí se conocen las dos variables: la de fuera y la de dentro."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "decidir", condicion = "via == 2", resultado = false },
+]
+narracion = "1 no es 2: se pasa de largo."
+
+[[paso]]
+linea = 3
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Avanza el circuito de dentro. El de fuera sigue en la vía 1."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "usar", variable = "puesto" },
+    { op = "imprimir", texto = "Vía 1-2" },
+]
+narracion = "Cambia el puesto; la vía, no."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "decidir", condicion = "via == 2", resultado = false },
+]
+narracion = "Tampoco."
+
+[[paso]]
+linea = 3
+ops = [{ op = "acabar" }]
+narracion = "Al de dentro no le quedan paradas y acaba solo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Entonces avanza el de fuera: `via` vale 2."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "circuito", bucle = "for puesto in 1..=2" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "El de dentro empieza otra vez desde el principio."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "usar", variable = "puesto" },
+    { op = "imprimir", texto = "Vía 2-1" },
+]
+narracion = "Primer puesto de la vía 2."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "via" },
+    { op = "decidir", condicion = "via == 2", resultado = true },
+]
+narracion = "Esta vez la aguja se pone en verde."
+
+[[paso]]
+linea = 6
+ops = [{ op = "frenar", etiqueta = "'vias" }]
+narracion = "`break 'vias` frena el bucle que lleva ese nombre, y con él, el de dentro. Un `break` a secas solo frenaría el de dentro, y se seguiría por la vía 3."
+
+[[paso]]
+linea = 10
+ops = [{ op = "imprimir", texto = "Aquí está" }]
+narracion = "A la vía 3 no se ha llegado."

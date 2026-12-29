@@ -1,0 +1,58 @@
+# Guion G15-campo-a-campo: `PartialEq` compara dos fichas y `Debug` las enseña cuando no son iguales (C15.9).
+id = "G15-campo-a-campo"
+titulo = "Dos fichas, campo a campo"
+escena = "ensayos"
+codigo = '''
+#[derive(Debug, PartialEq)]
+struct Sitio {
+    x: u32,
+    y: u32,
+}
+
+fn guardia() -> Sitio {
+    Sitio { x: 3, y: 8 }
+}
+
+#[test]
+fn donde_dice_el_plano() {
+    let plano = Sitio { x: 3, y: 8 };
+    assert_eq!(guardia(), plano);
+}
+
+#[test]
+fn donde_esta_en_el_banco() {
+    let banco = Sitio { x: 3, y: 6 };
+    assert_eq!(guardia(), banco);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "ensayo", nombre = "donde_dice_el_plano" },
+    { op = "ensayo", nombre = "donde_esta_en_el_banco" },
+]
+narracion = "Un guardia de plomo, en la columna 3 y la fila 8 de la maqueta. Los dos ensayos comparan su ficha con otra."
+
+[[paso]]
+linea = 14
+ops = [{ op = "ensayo", nombre = "donde_dice_el_plano", pasa = true }]
+narracion = "La insignia `PartialEq` compara campo a campo: 3 con 3 y 8 con 8. Coinciden todos, así que las fichas son iguales: verde."
+
+[[paso]]
+linea = 20
+ops = [
+    { op = "ensayo", nombre = "donde_esta_en_el_banco", pasa = false, mensaje = '''left: Sitio { x: 3, y: 8 }
+right: Sitio { x: 3, y: 6 }''' },
+]
+narracion = "La `x` coincide y la `y` no. Basta un campo distinto para que no sean iguales: rojo."
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "ensayo", nombre = "donde_esta_en_el_banco", pasa = false, mensaje = '''left: Sitio { x: 3, y: 8 }
+right: Sitio { x: 3, y: 6 }''' },
+]
+narracion = "Lo que se lee en `left` y `right` lo escribe la otra insignia, `Debug`. Una compara y la otra enseña: `assert_eq!` pide las dos."
+hipotesis = "Sin `PartialEq` sería el artículo E0369, y sin `Debug`, el E0277. No se pasaría ningún ensayo."

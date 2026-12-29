@@ -1,0 +1,165 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.35-un-giro-de-cincuenta.toml
+---
+{
+  "reto": "R12.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "¿Tu libreta?\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta motivo=Err(Fallo::SinLibreta)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`?` couldn't convert the error to `Fallo`",
+          "linea": 7,
+          "columna": 52,
+          "texto": "error[E0277]: `?` couldn't convert the error to `Fallo`\n --> src/main.rs:7:52\n  |\n6 | fn girar(libreta: Option<u32>) -> Result<u32, Fallo> {\n  |                                   ------------------ expected `Fallo` because of this\n7 |     let hay = libreta.ok_or(Err(Fallo::SinLibreta))?;\n  |                       -----------------------------^ the trait `From<Result<_, Fallo>>` is not implemented for `Fallo`\n  |                       |\n  |                       this can't be annotated with `?` because it has type `Result<_, Result<_, Fallo>>`\n  |\nnote: `Fallo` needs to implement `From<Result<_, Fallo>>`\n --> src/main.rs:1:1\n  |\n1 | enum Fallo {\n  | ^^^^^^^^^^\n  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `From<Result<_, Fallo>>` is not implemented for `Fallo`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Fallo` because of this",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this can't be annotated with `?` because it has type `Result<_, Result<_, Fallo>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "`Fallo` needs to implement `From<Result<_, Fallo>>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta motivo=Fallo::Faltan(50)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "variant `SinLibreta` is never constructed",
+          "linea": 2,
+          "columna": 5,
+          "texto": "warning: variant `SinLibreta` is never constructed\n --> src/main.rs:2:5\n  |\n1 | enum Fallo {\n  |      ----- variant in this enum\n2 |     SinLibreta,\n  |     ^^^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "variant in this enum",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Faltan 50\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas motivo=Err(Fallo::SinLibreta)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`?` couldn't convert the error to `Fallo`",
+          "linea": 7,
+          "columna": 52,
+          "texto": "error[E0277]: `?` couldn't convert the error to `Fallo`\n --> src/main.rs:7:52\n  |\n6 | fn girar(libreta: Option<u32>) -> Result<u32, Fallo> {\n  |                                   ------------------ expected `Fallo` because of this\n7 |     let hay = libreta.ok_or(Err(Fallo::SinLibreta))?;\n  |                       -----------------------------^ the trait `From<Result<_, Fallo>>` is not implemented for `Fallo`\n  |                       |\n  |                       this can't be annotated with `?` because it has type `Result<_, Result<_, Fallo>>`\n  |\nnote: `Fallo` needs to implement `From<Result<_, Fallo>>`\n --> src/main.rs:1:1\n  |\n1 | enum Fallo {\n  | ^^^^^^^^^^\n  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `From<Result<_, Fallo>>` is not implemented for `Fallo`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Fallo` because of this",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this can't be annotated with `?` because it has type `Result<_, Result<_, Fallo>>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "`Fallo` needs to implement `From<Result<_, Fallo>>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas motivo=Fallo::Faltan(50)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "variant `SinLibreta` is never constructed",
+          "linea": 2,
+          "columna": 5,
+          "texto": "warning: variant `SinLibreta` is never constructed\n --> src/main.rs:2:5\n  |\n1 | enum Fallo {\n  |      ----- variant in this enum\n2 |     SinLibreta,\n  |     ^^^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "variant in this enum",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Faltan 50\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas motivo=Fallo::SinLibreta",
+      "compila": true,
+      "salida": "¿Tu libreta?\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

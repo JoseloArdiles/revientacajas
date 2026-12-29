@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.38"
+tipo = "senalar"
+titulo = "La multa del Palanca"
+nivel = "N1"
+conceptos = ["C08.6"]
+estado = "publicado"
+enunciado = "El Palanca aparcó el furgón en la puerta de la Jefatura. Su multa tiene dos métodos, y solo uno puede cambiarla:"
+enunciado_facil = "El Palanca aparcó el furgón en la puerta de la Jefatura. Su multa tiene 2 métodos. Solo uno puede cambiarla:"
+codigo = '''
+struct Multa {
+    monedas: u32,
+}
+
+impl Multa {
+    fn mitad(&self) -> u32 {
+        self.monedas / 2
+    }
+
+    fn perdonar(&mut self) {
+        self.monedas = 0;
+    }
+}
+
+fn main() {
+    let mut multa = Multa { monedas: 40 };
+    println!("La mitad: {}", multa.mitad());
+    multa.perdonar();
+    println!("Queda: {}", multa.monedas);
+}
+'''
+libro = "5.3"
+explicacion = """
+`perdonar` pide `&mut self`: un **pase de obra**, para corregir la ficha. Después de la línea 18 no queda ninguna moneda. El otro
+[[metodo|método]], `mitad`, pide `&self`, un **pase de visita**: hace una cuenta y entrega 20, pero en la ficha sigue habiendo 40. Se
+sabe leyendo solo la [[firma]], y el Escribano no deja que nadie haga más de lo que ha pedido.
+"""
+explicacion_facil = """
+`perdonar` pide `&mut self`: un **pase de obra**. Es un permiso para cambiar la ficha.
+Después de la línea 18 quedan 0 monedas.
+
+`mitad` pide `&self`: un **pase de visita**. Es un permiso para mirar.
+Este [[metodo|método]] hace una cuenta y entrega 20. En la ficha sigue habiendo 40.
+
+Para saberlo, basta con leer la [[firma]].
+El Escribano (el compilador) no deja hacer más de lo que ella pide.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un método pide su ficha con un pase. ¿Cuál hace falta para cambiar algo?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay entre los paréntesis de estas dos líneas.", lineas = [6, 10] },
+    { herramienta = "chuleta", texto = "`fn apagar(&mut self)` puede cambiar su farol. `fn color(&self) -> char` solo lo mira." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+La mitad: 20
+Queda: 0
+'''
+
+[senalar]
+pregunta = "Toca la firma del método que puede cambiar la ficha."
+lineas = [10]
+
+[porque]
+razones = [
+    { texto = "Los dos la cambian, pero `mitad` solo le quita la mitad", malentendido = "calcular-cambia-el-campo" },
+    { texto = "Pide un pase de obra, y el otro, uno de visita", correcta = true },
+    { texto = "Podrían los dos: `multa` lleva `mut` en `main`", malentendido = "todo-metodo-puede-cambiar" },
+]

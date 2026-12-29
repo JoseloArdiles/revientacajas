@@ -1,0 +1,61 @@
+# Guion G11-contar-por-apodo: `entry().or_insert(0)` cuelga la percha solo si falta (C11.8). Compila.
+id = "G11-contar-por-apodo"
+titulo = "Una percha para cada apodo"
+escena = "memoria"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut cuenta = HashMap::new();
+    for inicial in ['G', 'S', 'G'] {
+        *cuenta.entry(inicial).or_insert(0) += 1;
+    }
+    println!("{}", cuenta[&'G']);
+}
+'''
+resultado = { tipo = "compila", salida = "2\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "Trae `HashMap`: no hace nada al ejecutarse." },
+    { linea = 5, motivo = "Una vuelta por cada letra: se ven en la línea 6." },
+]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "cuenta", tipo = "HashMap<char, i32>", mutable = true, valor = { guardarropa = [] } },
+]
+narracion = "Para contar cuántas veces sale cada inicial: el resguardo es la letra."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "insertar", mapa = "cuenta", clave = { caracter = "G" }, valor = { entero = 0 } },
+    { op = "calcular", variable = "cuenta[0]", operador = "suma", numero = 1 },
+]
+narracion = "Primera vuelta, la `G`. `entry` busca su percha. No hay: `or_insert(0)` cuelga una con un 0. Luego, `+= 1`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "insertar", mapa = "cuenta", clave = { caracter = "S" }, valor = { entero = 0 } },
+    { op = "calcular", variable = "cuenta[1]", operador = "suma", numero = 1 },
+]
+narracion = "Segunda, la `S`: tampoco estaba. Percha nueva, y suma 1."
+
+[[paso]]
+linea = 6
+ops = [{ op = "calcular", variable = "cuenta[0]", operador = "suma", numero = 1 }]
+narracion = "Otra vez la `G`. Ahora sí hay percha: el 0 de `or_insert` no se usa, y se suma a lo que ya tenía."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "cuenta" },
+    { op = "imprimir", texto = "2" },
+]
+narracion = "`or_insert` da un pase de obra al valor. Por eso hay un `*` delante: se suma en la percha, no en una copia."

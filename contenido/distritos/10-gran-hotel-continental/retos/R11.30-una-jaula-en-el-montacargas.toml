@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.30"
+tipo = "predecir_salida"
+titulo = "Una jaula en el montacargas"
+nivel = "N2"
+conceptos = ["C11.7", "C09.6"]
+estado = "publicado"
+enunciado = "El mozo suma lo que pesa el equipaje con una lista en la que no está todo. ¿Qué imprime este programa?"
+enunciado_facil = "El mozo suma lo que pesa el equipaje. Usa una lista de pesos en la que no está todo. ¿Qué imprime este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut pesos = HashMap::new();
+    pesos.insert("maleta", 12);
+    let mut total = 0;
+    for bulto in ["maleta", "jaula", "maleta"] {
+        match pesos.get(bulto) {
+            Some(kilos) => total += kilos,
+            None => total += 5,
+        }
+    }
+    println!("{total} kg");
+}
+'''
+libro = "8.3"
+explicacion = """
+[[get|`get`]] contesta con un [[option|`Option`]], y el [[match]] tiene una rampa para cada caso. La maleta está en la lista: `Some`, y suma 12. La
+jaula, no: `None`, y suma 5. La otra maleta vuelve a sumar 12, porque `get` solo mira, y lo que hay en la percha se queda allí.
+"""
+explicacion_facil = """
+[[get|`get`]] da un [[option|`Option`]], un valor que puede estar vacío.
+El [[match]] tiene un brazo para cada caso:
+
+- La maleta está en la lista. Es `Some`, y suma 12.
+- La jaula no está. Es `None`, y suma 5.
+- La otra maleta vuelve a sumar 12.
+
+En total son 29.
+`get` solo mira. El peso de la maleta sigue en la lista, y se puede usar otra vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta se pregunta por un bulto. ¿Qué contesta `get` cuando no está en la lista?" },
+    { herramienta = "rayos_x", texto = "Decide por cuál de estas dos rampas baja cada bulto. Son tres vueltas.", lineas = [9, 10] },
+    { herramienta = "chuleta", texto = "Si `camas` solo tiene `'A'` con un 2, `camas.get(&'A')` da `Some(2)` todas las veces que se pida, y `camas.get(&'B')`, `None`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+29 kg
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+24 kg
+'''
+malentendido = "la-clave-que-falta-da-un-vacio"
+feedback = "Son las dos maletas. La jaula no está en la lista, pero `None` también tiene su rampa, y esa rampa suma algo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+22 kg
+'''
+malentendido = "get-saca-el-valor"
+feedback = "Has bajado la segunda maleta por la rampa de `None`. Pero `get` no se lleva nada: el 12 sigue en su percha."

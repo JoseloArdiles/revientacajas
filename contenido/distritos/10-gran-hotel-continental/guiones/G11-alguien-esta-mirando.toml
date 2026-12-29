@@ -1,0 +1,42 @@
+# Guion G11-alguien-esta-mirando: la lámina de R11.1, con su mismo código (C11.4). No compila, E0502.
+id = "G11-alguien-esta-mirando"
+titulo = "Ampliar el estante mientras alguien mira"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut botines = vec![100, 250, 75];
+    let primero = &botines[0];
+    botines.push(500);
+    println!("El primero fue {primero}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "botines", tipo = "Vec<i32>", mutable = true, valor = { lista = [100, 250, 75] } },
+]
+narracion = "Un estante de tres huecos, los tres ocupados."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "botines", a = "primero", tipo = "visita", elemento = 0 }]
+narracion = "`primero` es un pase de visita al hueco 0. Apunta a ese sitio, dentro de esa taquilla."
+
+[[paso]]
+linea = 4
+ops = [{ op = "empujar", vec = "botines", valor = { entero = 500 } }]
+narracion = "`push` pide un pase de obra para el estante entero, y `primero` aún se usa en la línea 5. Artículo E0502. Da igual que quede sitio: el Escribano no lo mira."
+hipotesis = "Aquí no cabía: el estante se habría mudado a otra taquilla, y `primero` seguiría mirando la vieja."
+supuesta = { lista = [100, 250, 75, 500] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "primero" }]
+narracion = "El último uso de `primero`. Con esta línea antes del `push`, el programa compila."

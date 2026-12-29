@@ -1,0 +1,110 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.58. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.58-el-cambio-de-un-billete-de-cincuenta.toml
+---
+{
+  "reto": "R09.58",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Paga con 50\n20\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Option::unwrap()` on a `None` value",
+        "linea": 2,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta saca=let pago = match billete { Some(n) => n, None => 0 };",
+      "compila": true,
+      "salida": "Paga con 50\n20\nPaga con 0\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "propuesta saca=let Some(pago) = billete else { println!(\"0\") };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`else` clause of `let...else` does not diverge",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: `else` clause of `let...else` does not diverge\n --> src/main.rs:2:35\n  |\n2 |     let Some(pago) = billete else { println!(\"0\") };\n  |                                   ^^^^^^^^^^^^^^^^^ expected `!`, found `()`\n  |\n  = note:   expected type `!`\n          found unit type `()`\n  = help: try adding a diverging expression, such as `return` or `panic!(..)`\n  = help: ...or use `match` instead of `let...else`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `!`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected type `!`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding a diverging expression, such as `return` or `panic!(..)`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "...or use `match` instead of `let...else`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta saca=let Some(pago) = billete else { return 0 };",
+      "compila": true,
+      "salida": "Paga con 50\n20\n0\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta saca=let pago = if let Some(n) = billete { n };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0317",
+          "mensaje": "`if` may be missing an `else` clause",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0317]: `if` may be missing an `else` clause\n --> src/main.rs:2:16\n  |\n2 |     let pago = if let Some(n) = billete { n };\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^-^^\n  |                |                          |\n  |                |                          found here\n  |                expected `u32`, found `()`\n  |\n  = note: `if` expressions without `else` evaluate to `()`\n  = help: consider adding an `else` block that evaluates to the expected type",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "found here",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`if` expressions without `else` evaluate to `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider adding an `else` block that evaluates to the expected type"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

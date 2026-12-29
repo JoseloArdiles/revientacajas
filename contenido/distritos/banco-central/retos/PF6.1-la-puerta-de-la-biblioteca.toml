@@ -1,0 +1,127 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF6m: va el primero porque los otros dos ya enseñan el nombre de la biblioteca.
+id = "PF6.1"
+tipo = "arreglar"
+titulo = "La puerta de la biblioteca"
+nivel = "N2"
+conceptos = ["C10.1", "C10.6"]
+estado = "publicado"
+enunciado = "Las piezas están en `src/lib.rs`, y el proyecto se llama `cerradura`. Desde `src/main.rs`, el Palanca las busca en `crate::`, y el Escribano no las encuentra. ¿Qué va en las dos zonas?"
+enunciado_facil = "Las piezas están en `src/lib.rs`. El proyecto se llama `cerradura`. El Palanca las busca en `crate::` desde `src/main.rs`, y el Escribano no las encuentra. ¿Qué va en las 2 zonas?"
+codigo = '''
+use std::io;
+
+use @@una:crate@@::caja::{Caja, ErrorCaja};
+use @@otra:crate@@::entrada::leer_combinacion;
+
+fn responder(linea: &str) -> Result<String, ErrorCaja> {
+    let (secreto, intento) =
+        linea.split_once(' ').unwrap_or((linea, ""));
+    let secreto = leer_combinacion(secreto, secreto.len())
+        .map_err(ErrorCaja::Combinacion)?;
+    let pistas = Caja::nueva(secreto, 1).probar(intento)?;
+    Ok(pistas.iter().map(|p| p.to_string()).collect())
+}
+
+fn main() {
+    for linea in io::stdin().lines().map_while(Result::ok) {
+        match responder(&linea) {
+            Ok(pistas) => println!("{pistas}"),
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "7.1"
+explicacion = """
+`src/lib.rs` y `src/main.rs` están en la misma carpeta, pero son dos *crates*. `crate::` es siempre el propio, y en el de `main.rs` no hay ningún `mod caja`. A la [[biblioteca|biblioteca]] se la llama por el
+nombre del proyecto, como a cualquier otra: `cerradura::`. Dentro de ella, `crate::pista` sí está bien.
+"""
+explicacion_facil = """
+`src/lib.rs` y `src/main.rs` están en la misma carpeta, pero son 2 crates.
+`crate::` es siempre el propio. En el de `main.rs` no hay ningún `mod caja`.
+
+A la [[biblioteca|biblioteca]] se la llama por el nombre del proyecto, como a cualquier otra: `cerradura::`.
+Dentro de ella, `crate::pista` sí está bien.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos *crates* hay aquí? ¿En cuál se ha dado de alta el módulo `caja`?" },
+    { herramienta = "rayos_x", texto = "`crate::` empieza a buscar en `src/main.rs`, y ahí no hay ningún `mod`.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "En un proyecto que se llama `banco`, `main.rs` escribe `use banco::Caja;`, aunque `lib.rs` esté en la carpeta de al lado." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "cerradura"
+contenido = '''
+pub mod caja;
+pub mod comparador;
+pub mod entrada;
+pub mod pista;
+'''
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[[archivo]]
+ruta = "src/caja.rs"
+de = "PF4"
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 3 }, { codigo = "E0432", linea = 4 }]
+entrada = '''
+409 491
+409 4a9
+409 409
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+#~.
+ERROR sobra 'a'
+###
+'''
+
+[[arreglar.arreglos]]
+zonas = { una = "cerradura", otra = "cerradura" }
+recomendado = true
+
+[[arreglar.incorrectos]]
+zonas = { una = "lib", otra = "lib" }
+malentendido = "la-biblioteca-se-llama-lib"
+# lint: permitir codex-archivo
+feedback = "`lib.rs` es el nombre del archivo, y es siempre el mismo. La biblioteca se llama como el proyecto."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 3 }, { codigo = "E0433", linea = 4 }]
+
+[[arreglar.incorrectos]]
+zonas = { una = "super", otra = "super" }
+malentendido = "un-paquete-es-un-crate"
+feedback = "`super::` sube un módulo dentro del mismo *crate*, y `main.rs` ya es lo más alto del suyo."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 3 }, { codigo = "E0433", linea = 4 }]
+
+[[arreglar.incorrectos]]
+zonas = { una = "cerradura", otra = "crate" }
+malentendido = "un-paquete-es-un-crate"
+feedback = "La primera ya está. La segunda es la misma biblioteca: también va por su nombre."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 4 }]
+
+[[arreglar.incorrectos]]
+zonas = { una = "crate", otra = "cerradura" }
+malentendido = "un-paquete-es-un-crate"
+feedback = "La segunda ya está. La primera es la misma biblioteca: también va por su nombre."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 3 }]

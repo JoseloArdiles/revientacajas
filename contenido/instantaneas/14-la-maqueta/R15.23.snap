@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.23-la-polea-del-telon.toml
+---
+{
+  "reto": "R15.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bajar` in this scope",
+          "linea": 17,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find function `bajar` in this scope\n  --> src/lib.rs:17:20\n   |\n17 |         assert_eq!(bajar(arriba), 4);\n   |                    ^^^^^ not found in this scope\n   |\nhelp: consider importing this function\n   |\n11 +     use crate::bajar;\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 17
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

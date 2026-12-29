@@ -1,0 +1,55 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `mapas` (i32) guarda 4 en la bandeja.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 4
+── Paso 3 · línea 3
+   Línea 3: `cartas` (i32) guarda 9 en la bandeja.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 4
+     c4 mut cartas: i32, vivo, valor 9
+── Paso 4 · línea 4
+   Línea 4: `pase` recibe un pase de obra sobre `mapas`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 4
+     c4 mut cartas: i32, vivo, valor 9
+     c6 mut pase: &mut i32, vivo, pase p5
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-5
+── Paso 5 · línea 5
+   Línea 5: 4 + 1 = 5: cabe en un `i32`. `*pase` pasa a valer 5.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 5
+     c4 mut cartas: i32, vivo, valor 9
+     c6 mut pase: &mut i32, vivo, pase p5
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-5
+── Paso 6 · línea 6
+   Línea 6: `pase` recibe un pase de obra sobre `cartas`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 5
+     c4 mut cartas: i32, vivo, valor 9
+     c6 mut pase: &mut i32, vivo, pase p7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c6"), cinta 6-7
+── Paso 7 · línea 7
+   Línea 7: 9 + 1 = 10: cabe en un `i32`. `*pase` pasa a valer 10.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 5
+     c4 mut cartas: i32, vivo, valor 10
+     c6 mut pase: &mut i32, vivo, pase p7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c6"), cinta 6-7
+── Paso 8 · línea 8
+   Línea 8: Se lee `mapas`: vale 5. Se lee `cartas`: vale 10.
+   bandeja b1 de main
+     c3 mut mapas: i32, vivo, valor 5
+     c4 mut cartas: i32, vivo, valor 10
+     c6 mut pase: &mut i32, vivo, pase p7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c6"), cinta 6-7, caducado
+── Paso 9 · línea 9
+   Línea 9: Termina `main`: su bandeja se retira del mostrador.
+cinta p5 (Some("pase"), Obra): líneas 4 a 5
+cinta p7 (Some("pase"), Obra): líneas 6 a 7

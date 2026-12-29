@@ -5,23 +5,42 @@
 	// cambiando de paso (el teclado lo atiende `Lamina`). En el primer paso, «Al principio» y «Paso
 	// atrás» no se desactivan del todo (`aria-disabled`): siguen recibiendo el foco y, al pulsarlos,
 	// explican «Ya estás en el primer paso». Los botones no se animan.
+	//
+	// «Reproducir» la gira sola, a la velocidad de los ajustes, y mientras tanto dice «Pausar».
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { VELOCIDADES } from '#lib/estado/catalogo.ts';
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import Regulador from '#lib/interfaz/Regulador.svelte';
+
 	let {
 		paso,
 		total,
+		reproduciendo,
+		compacta = false,
 		ir,
+		alternar,
 		avisar
 	}: {
 		/** El paso actual, desde 1. */
 		paso: number;
 		total: number;
+		/** Está girando sola. */
+		reproduciendo: boolean;
+		/** En la barra de abajo de una pantalla estrecha: los dos pasos y, lo demás, en iconos. Sin velocidad. */
+		compacta?: boolean;
 		/** Ir al paso `n` (desde 1). */
 		ir: (n: number) => void;
+		/** Reproducir o pausar. */
+		alternar: () => void;
 		/** Decir algo en la región de anuncios. */
 		avisar: (texto: string) => void;
 	} = $props();
 
+	const id = $props.id();
 	const primero = $derived(paso <= 1);
 	const ultimo = $derived(paso >= total);
+
+	const velocidad = (veces: number) => `${veces.toLocaleString('es-ES')}×`;
 
 	function pulsar(destino: number, bloqueado: boolean, aviso: string) {
 		if (bloqueado) avisar(aviso);
@@ -29,13 +48,37 @@
 	}
 </script>
 
-<div class="manivela" role="group" aria-label="Manivela: controles de la lámina">
+{#snippet alPrincipio()}
 	<button
 		type="button"
 		class="boton"
+		aria-label={compacta ? 'Al principio' : undefined}
 		aria-disabled={primero}
-		onclick={() => pulsar(1, primero, 'Ya estás en el primer paso.')}>Al principio</button
+		onclick={() => pulsar(1, primero, 'Ya estás en el primer paso.')}
 	>
+		{#if compacta}<Icono nombre="principio" tam={22} />{:else}Al principio{/if}
+	</button>
+{/snippet}
+{#snippet alFinal()}
+	<button
+		type="button"
+		class="boton"
+		aria-label={compacta ? 'Hasta el final' : undefined}
+		aria-disabled={ultimo}
+		onclick={() => pulsar(total, ultimo, 'Ya estás en el último paso.')}
+	>
+		{#if compacta}<Icono nombre="final" tam={22} />{:else}Hasta el final{/if}
+	</button>
+{/snippet}
+{#snippet sola()}
+	{@const que = reproduciendo ? 'Pausar' : 'Reproducir'}
+	<button type="button" class="boton" aria-label={compacta ? que : undefined} onclick={alternar}>
+		<Icono nombre={reproduciendo ? 'pausa' : 'reproducir'} tam={22} />{#if !compacta}{que}{/if}
+	</button>
+{/snippet}
+
+<div class={['manivela', { compacta }]} role="group" aria-label="Manivela: controles de la lámina">
+	{#if !compacta}{@render alPrincipio()}{/if}
 	<button
 		type="button"
 		class="boton"
@@ -55,13 +98,28 @@
 		</svg>
 		Paso adelante
 	</button>
-	<button
-		type="button"
-		class="boton"
-		aria-disabled={ultimo}
-		onclick={() => pulsar(total, ultimo, 'Ya estás en el último paso.')}>Hasta el final</button
-	>
-	<span class="contador">Paso {paso} de {total}</span>
+	{#if compacta}
+		<div class="iconos">
+			{@render alPrincipio()}
+			{@render sola()}
+			{@render alFinal()}
+			<span class="contador">Paso {paso} de {total}</span>
+		</div>
+	{:else}
+		{@render alFinal()}
+		<span class="contador">Paso {paso} de {total}</span>
+		<div class="sola">
+			{@render sola()}
+			<label for="{id}-velocidad">Velocidad</label>
+			<Regulador
+				id="{id}-velocidad"
+				max={VELOCIDADES.length - 1}
+				valor={Math.max(0, VELOCIDADES.findIndex((v) => v === ajustes.valores.velocidadLaminas))}
+				texto={(n) => velocidad(VELOCIDADES[n] ?? 1)}
+				alCambiar={(n) => ajustes.cambiar({ velocidadLaminas: VELOCIDADES[n] ?? 1 })}
+			/>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -84,6 +142,49 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
+	}
+	/* El sitio de la palabra más larga: al cambiar de «Reproducir» a «Pausar», lo de al lado no se mueve. */
+	.sola .boton {
+		min-width: 9.5rem;
+	}
+	.sola {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		flex-basis: 100%;
+	}
+	.compacta {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.compacta > .boton {
+		justify-content: center;
+	}
+	.iconos {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		grid-column: 1 / -1;
+	}
+	.iconos .contador {
+		margin-left: auto;
+	}
+	@media (max-width: 480px) {
+		.manivela {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+		.manivela > .boton {
+			justify-content: center;
+			gap: 4px;
+			padding: 0 6px;
+			font-size: 1rem;
+		}
+		.contador,
+		.sola {
+			grid-column: 1 / -1;
+		}
 	}
 	.boton.principal {
 		background: var(--laton);

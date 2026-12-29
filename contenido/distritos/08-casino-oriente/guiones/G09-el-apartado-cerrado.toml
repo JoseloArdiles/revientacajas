@@ -1,0 +1,40 @@
+# Guion G09-el-apartado-cerrado: un `Option` no es lo que lleva dentro (C09.6). Es el programa de R09.3. No compila, E0369.
+id = "G09-el-apartado-cerrado"
+titulo = "Con un apartado cerrado no se hacen cuentas"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let pista: Option<u32> = Some(7);
+    let siguiente = pista + 1;
+    println!("{siguiente}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0369", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 4, motivo = "sin `siguiente` no hay nada que escribir" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "pista", tipo = "Option<u32>", valor = { variante = { tipo = "Option<u32>", nombre = "Some", datos = [{ entero = 7 }] } } },
+]
+narracion = "`Option` es un `enum` que ya trae Rust, con dos posiciones. `pista` es un apartado con un 7 dentro, no un 7."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "pista" }]
+narracion = "Para sumar 1 hace falta un número, y aquí hay un apartado sin abrir."
+hipotesis = "¿Y si hoy el apartado estuviera vacío? ¿A qué se le sumaría el 1?"
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "E0369", variable = "pista", mensaje = "a un `Option<u32>` no se le puede sumar un número: antes hay que mirar si lleva algo dentro." },
+]
+narracion = "El Escribano no mira lo que hay esta vez, sino el tipo: `Option<u32>` puede estar vacío. Antes de usar la carta hay que mirar. Artículo E0369."

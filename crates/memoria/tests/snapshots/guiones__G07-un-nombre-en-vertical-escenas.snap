@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `nombre` (String) es dueño de la taquilla 08: «León», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 3 · línea 3
+   Línea 3: `nombre` mira su taquilla, la 08: tiene la llave. Se abre un bloque dentro de la bandeja. `i` (usize) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a6 (línea 3)
+     c7 i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se pide un pase de visita temporal sobre un trozo de `nombre`, «L».
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a6 (línea 3)
+     c7 i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 1 }, titular None, cinta 4-4
+── Paso 5 · línea 5
+   Línea 5: Se cierra el bloque.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 6 · línea 3
+   Línea 3: Se abre un bloque dentro de la bandeja. `i` (usize) guarda 1 en la bandeja.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a9 (línea 3)
+     c10 i: usize, vivo, valor 1
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 7 · línea 4
+   Línea 4: Se pide un pase de visita temporal sobre un trozo de `nombre`, «e».
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a9 (línea 3)
+     c10 i: usize, vivo, valor 1
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+   pase p11 Visita sobre Tramo { taquilla: "t3", desde: 1, hasta: 2 }, titular None, cinta 4-4
+── Paso 8 · línea 5
+   Línea 5: Se cierra el bloque.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 9 · línea 3
+   Línea 3: Se abre un bloque dentro de la bandeja. `i` (usize) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a12 (línea 3)
+     c13 i: usize, vivo, valor 2
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+── Paso 10 · línea 4
+   Línea 4: El programa entra en pánico en la línea 4: «end byte index 3 is not a char boundary; it is inside 'ó' (bytes 2..4 of string)». Aquí se para.
+   bandeja b1 de main
+     c5 nombre: String, vivo, llave l4 de t3
+     bloque a12 (línea 3)
+     c13 i: usize, vivo, valor 2
+   taquilla t3 n.º 08: «León», 5 de Some(5), ocupada
+cinta p8 (None, Visita): líneas 4 a 4
+cinta p11 (None, Visita): líneas 4 a 4

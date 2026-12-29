@@ -1,0 +1,30 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.33"
+tipo = "leer_ficha"
+titulo = "La ficha de los dientes"
+nivel = "N2"
+conceptos = ["C03.5", "C00.9"]
+estado = "publicado"
+enunciado = "Una función promete un número y no lo entrega. Lee lo que dice el Escribano y contesta:"
+libro = "3.3"
+explicacion = """
+El Escribano señala la [[firma]], y no la línea que hay que tocar: es ahí donde se promete un `u32`, y lo que ha recibido es
+`()`, el [[valor-vacio|valor vacío]]. La causa está más abajo, en el `help:`: hay un `;` que tira el resultado.
+"""
+explicacion_facil = """
+El Escribano (el compilador) señala la [[firma]], porque ahí se promete un `u32`.
+Pero recibe `()`, el [[valor-vacio|valor vacío]].
+
+La línea que hay que cambiar es otra.
+Está más abajo.
+La línea `help:` dice cuál es: hay un `;` que tira el resultado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La ficha dice dos cosas distintas: dónde se nota el problema y qué se puede cambiar." },
+    { herramienta = "rayos_x", texto = "La línea principal es la de las `^^^`, la misma que sale detrás de la flecha `-->`." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:4:9`, la línea es la 4. El 9 dice a qué altura de la línea empieza." },
+]
+
+[leer_ficha]
+de = "R03.32"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

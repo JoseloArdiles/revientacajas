@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.8"
+tipo = "ordenar"
+titulo = "Las propinas del botones"
+nivel = "N1"
+conceptos = ["C11.1"]
+estado = "publicado"
+enunciado = "El botones guarda cada propina según llega. Ordena las líneas para que imprima `3 propinas: [5, 2, 8]`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut propinas = Vec::new();
+    propinas.push(5);
+    propinas.push(2);
+    propinas.push(8);
+    println!("{} propinas: {propinas:?}", propinas.len());
+}
+'''
+libro = "8.1"
+explicacion = """
+`Vec::new()` da un estante vacío, y hay que tenerlo antes de guardar nada. Cada [[push|`push`]] guarda **al final**: el 5 queda en
+el hueco 0, el 2 en el 1 y el 8 en el 2. `len()` cuenta los huecos ocupados, que son tres. Con `propinas[0] = 5;` se cambia algo que
+ya está guardado, y en un estante vacío no hay nada.
+"""
+explicacion_facil = """
+`Vec::new()` crea una lista vacía. Va antes de guardar nada.
+Cada [[push|`push`]] guarda un número **al final**:
+
+- El 5 va al hueco 0.
+- El 2 va al hueco 1.
+- El 8 va al hueco 2.
+
+`len()` cuenta los huecos ocupados: 3.
+
+`propinas[0] = 5;` cambia algo que ya está guardado.
+En una lista vacía no hay nada que cambiar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con el estante vacío, ¿qué se hace primero: guardar algo o cambiar lo que hay guardado?" },
+    { herramienta = "rayos_x", texto = "Esta línea enseña el estante del primer hueco al último. Compárala con lo que tiene que salir.", lineas = [6] },
+    { herramienta = "chuleta", texto = "`let mut v = Vec::new();`, después `v.push('a');` y después `v.push('b');` dejan `['a', 'b']`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 propinas: [5, 2, 8]
+'''
+
+[ordenar]
+fijas = [1, 6, 7]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "propinas[0] = 5;"
+sustituye = 3
+malentendido = "asignar-hace-de-push"
+feedback = "Cambia lo que hay guardado en el hueco 0, y todavía no hay nada: llega la inspectora. Para guardar algo nuevo está `push`."
+resultado = "panico"
+panico = { linea = 3, mensaje = "index out of bounds: the len is 0 but the index is 0" }

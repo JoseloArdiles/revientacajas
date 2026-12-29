@@ -1,0 +1,42 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.36-el-sereno-pone-el-reloj-en-hora.toml
+---
+{
+  "reto": "R14.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0506",
+          "mensaje": "cannot assign to `reloj.hora` because it is borrowed",
+          "linea": 15,
+          "columna": 5,
+          "texto": "error[E0506]: cannot assign to `reloj.hora` because it is borrowed\n  --> src/main.rs:15:5\n   |\n14 |     let vista = reloj.leer(\"El sereno\");\n   |                 ----- `reloj.hora` is borrowed here\n15 |     reloj.hora += 1;\n   |     ^^^^^^^^^^^^^^^ `reloj.hora` is assigned to here but it was already borrowed\n16 |     println!(\"Antes, {vista}; ahora, {}\", reloj.hora);\n   |                       ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`reloj.hora` is assigned to here but it was already borrowed",
+              "linea": 15
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`reloj.hora` is borrowed here",
+              "linea": 14
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.21-dos-apuntes-por-su-cuenta.toml
+---
+{
+  "reto": "R10.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0616",
+          "mensaje": "field `apuntes` of struct `Libro` is private",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0616]: field `apuntes` of struct `Libro` is private\n  --> src/main.rs:21:11\n   |\n21 |     libro.apuntes += 2;\n   |           ^^^^^^^ private field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campo=pub apuntes, sumar=libro.apuntes += 2",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `libro` is never read",
+          "linea": 21,
+          "columna": 5,
+          "texto": "warning: value assigned to `libro` is never read\n  --> src/main.rs:21:5\n   |\n21 |     libro.apuntes += 2;\n   |     ^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Van 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta campo=apuntes, sumar=registro::Libro::apuntar(2)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0061",
+          "mensaje": "this function takes 2 arguments but 1 argument was supplied",
+          "linea": 21,
+          "columna": 5,
+          "texto": "error[E0061]: this function takes 2 arguments but 1 argument was supplied\n  --> src/main.rs:21:5\n   |\n21 |     registro::Libro::apuntar(2);\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^ - argument #1 of type `&mut Libro` is missing\n   |\nnote: method defined here\n  --> src/main.rs:11:16\n   |\n11 |         pub fn apuntar(&mut self, cuantos: u32) {\n   |                ^^^^^^^ ---------\nhelp: provide the argument\n   |\n21 |     registro::Libro::apuntar(/* &mut Libro */, 2);\n   |                              +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "argument #1 of type `&mut Libro` is missing",
+              "linea": 21
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "provide the argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campo=apuntes, sumar=libro.apuntar(2)",
+      "compila": true,
+      "salida": "Van 40\nVan 42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

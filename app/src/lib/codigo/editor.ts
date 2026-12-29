@@ -3,20 +3,27 @@
 // Este módulo es **el único** que importa CodeMirror, y `EditorRust.svelte` lo carga con
 // `import()` cuando aparece en pantalla. Así Vite lo separa en un trozo (*chunk*) aparte y la
 // portada no lo paga: unos 80 KB con brotli, más 39 KB de la gramática de Lezer si la página no la
-// tenía ya, que solo se descargan en el primer reto con edición (plan 6.12.1; ver
-// `scripts/medir-editor.mjs`).
+// tenía ya, que solo se descargan en el primer reto con edición (plan 6.12.1; lo mide
+// `cargo xtask presupuesto`).
 //
-// No usamos el paquete `codemirror` (su `basicSetup`) porque arrastra la búsqueda, el plegado y el
-// autocompletado, que aquí no hacen falta. Elegimos las piezas una a una.
+// No usamos el paquete `codemirror` (su `basicSetup`) porque arrastra la búsqueda y el plegado, que aquí
+// no hacen falta. Elegimos las piezas una a una.
 
-import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
+import {
+	autocompletion,
+	closeBrackets,
+	closeBracketsKeymap,
+	type CompletionContext,
+	type CompletionResult
+} from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { rust } from '@codemirror/lang-rust';
 import {
 	bracketMatching,
 	indentOnInput,
 	indentUnit,
-	syntaxHighlighting
+	syntaxHighlighting,
+	syntaxTree
 } from '@codemirror/language';
 import { lintGutter, setDiagnostics, type Diagnostic } from '@codemirror/lint';
 import { EditorState, type Extension } from '@codemirror/state';
@@ -31,6 +38,7 @@ import {
 import { utf16AColumna } from './columnas.ts';
 import { subrayadosDeRustc, type DiagnosticoRustc } from './diagnosticos.ts';
 import { textoYZonas } from './marcadores.ts';
+import { nombresDe, PALABRAS_CLAVE } from './palabras.ts';
 import { resaltador } from './resaltado.ts';
 import { tema } from './tema.ts';
 import { salidaConEscape, sinChoquesConAltGr } from './teclado.ts';
@@ -50,6 +58,8 @@ export interface OpcionesEditor {
 	 * los atajos que chocan con AltGr, para poder ver el fallo.
 	 */
 	atajosOriginales?: boolean;
+	/** Sugiere palabras clave y nombres del propio archivo. Apagado de serie: escribirlas ayuda a recordarlas. */
+	autocompletado?: boolean;
 	alCambiar?: (texto: string, zonas: Record<string, string>) => void;
 	/** Línea y columna (las dos desde 1, la columna en caracteres, como `rustc`). */
 	alMoverCursor?: (linea: number, columna: number) => void;
@@ -101,9 +111,14 @@ export function crearEditor(opciones: OpcionesEditor): ControlEditor {
 		history(),
 		indentOnInput(),
 		bracketMatching(),
-		// Cierre automático de paréntesis, corchetes, llaves y comillas (CMP-16). El autocompletado
-		// de palabras, no: quien aprende tiene que escribir.
+		// Cierre automático de paréntesis, corchetes, llaves y comillas (CMP-16).
 		closeBrackets(),
+		...(opciones.autocompletado
+			? [
+					autocompletion({ override: [sugerir], icons: false }),
+					EditorState.phrases.of({ Completions: 'Sugerencias' })
+				]
+			: []),
 		rust(),
 		// Sangría de 4 espacios, la de `rustfmt` (CodeMirror pone 2 por defecto).
 		indentUnit.of('    '),
@@ -168,5 +183,20 @@ export function crearEditor(opciones: OpcionesEditor): ControlEditor {
 		},
 		enfocar: () => vista.focus(),
 		destruir: () => vista.destroy()
+	};
+}
+
+/** Las sugerencias para la palabra a medias. Dentro de un texto o de un comentario, ninguna. */
+function sugerir(contexto: CompletionContext): CompletionResult | null {
+	const palabra = contexto.matchBefore(/[\p{L}_][\p{L}\p{N}_]*/u);
+	if (!palabra || (palabra.text.length < 2 && !contexto.explicit)) return null;
+	if (/String|Char|Comment/.test(syntaxTree(contexto.state).resolveInner(contexto.pos, -1).name)) return null;
+	return {
+		from: palabra.from,
+		options: [
+			...PALABRAS_CLAVE.map((label) => ({ label, detail: 'palabra clave' })),
+			...nombresDe(contexto.state.doc.toString(), contexto.pos).map((label) => ({ label, boost: 1 }))
+		],
+		validFor: /^[\p{L}\p{N}_]*$/u
 	};
 }

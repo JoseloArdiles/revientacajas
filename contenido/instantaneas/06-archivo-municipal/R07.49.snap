@@ -1,0 +1,175 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R07.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.49-un-numero-para-una-letra.toml
+---
+{
+  "reto": "R07.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the type `str` cannot be indexed by `usize`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0277]: the type `str` cannot be indexed by `usize`\n --> src/main.rs:5:18\n  |\n5 |         if bytes[i - 1] == b' ' {\n  |                  ^^^^^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `usize`\nhelp: `usize` implements trait `SliceIndex<T>`\n --> <biblioteca estándar de Rust>/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> <biblioteca estándar de Rust>/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `str` to implement `Index<usize>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "string indices are ranges of `usize`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `SliceIndex<str>` is not implemented for `usize`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`usize` implements trait `SliceIndex<T>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<ByteStr>`",
+              "linea": 201,
+              "archivo": "<biblioteca estándar de Rust>/core/src/bstr/traits.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<[T]>`",
+              "linea": 179,
+              "archivo": "<biblioteca estándar de Rust>/core/src/slice/index.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `str` to implement `Index<usize>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abre=texto.as_bytes()",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta abre=&texto[..]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the type `str` cannot be indexed by `usize`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0277]: the type `str` cannot be indexed by `usize`\n --> src/main.rs:5:18\n  |\n5 |         if bytes[i - 1] == b' ' {\n  |                  ^^^^^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `usize`\nhelp: `usize` implements trait `SliceIndex<T>`\n --> <biblioteca estándar de Rust>/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> <biblioteca estándar de Rust>/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `str` to implement `Index<usize>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "string indices are ranges of `usize`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `SliceIndex<str>` is not implemented for `usize`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`usize` implements trait `SliceIndex<T>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<ByteStr>`",
+              "linea": 201,
+              "archivo": "<biblioteca estándar de Rust>/core/src/bstr/traits.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<[T]>`",
+              "linea": 179,
+              "archivo": "<biblioteca estándar de Rust>/core/src/slice/index.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `str` to implement `Index<usize>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abre=String::from(texto)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the type `str` cannot be indexed by `usize`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0277]: the type `str` cannot be indexed by `usize`\n --> src/main.rs:5:18\n  |\n5 |         if bytes[i - 1] == b' ' {\n  |                  ^^^^^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `usize`\nhelp: `usize` implements trait `SliceIndex<T>`\n --> <biblioteca estándar de Rust>/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> <biblioteca estándar de Rust>/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `String` to implement `Index<usize>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "string indices are ranges of `usize`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `SliceIndex<str>` is not implemented for `usize`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`usize` implements trait `SliceIndex<T>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<ByteStr>`",
+              "linea": 201,
+              "archivo": "<biblioteca estándar de Rust>/core/src/bstr/traits.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<[T]>`",
+              "linea": 179,
+              "archivo": "<biblioteca estándar de Rust>/core/src/slice/index.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `String` to implement `Index<usize>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta abre=texto.chars()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `len` found for struct `Chars<'a>` in the current scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0599]: no method named `len` found for struct `Chars<'a>` in the current scope\n --> src/main.rs:3:23\n  |\n3 |     let mut i = bytes.len();\n  |                       ^^^\n  |\nhelp: there is a method `le` with a similar name, but with different arguments\n --> <biblioteca estándar de Rust>/core/src/iter/traits/iterator.rs:3997:4",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "there is a method `le` with a similar name, but with different arguments"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

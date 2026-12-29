@@ -1,0 +1,36 @@
+# Guion G15-letra-a-letra: dos textos que se parecen mucho (C15.3). La prueba falla.
+id = "G15-letra-a-letra"
+titulo = "Dos textos casi iguales"
+escena = "ensayos"
+codigo = '''
+fn cartel(turno: u32) -> String {
+    format!("Turno {turno} a las 02:15")
+}
+
+#[test]
+fn el_cartel_dice_la_hora() {
+    assert_eq!(cartel(3), "Turno 3 a las 02:51");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "ensayo", nombre = "el_cartel_dice_la_hora" }]
+narracion = "Un ensayo compara el cartel entero, letra a letra."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "ensayo", nombre = "el_cartel_dice_la_hora", pasa = false, mensaje = '''left: "Turno 3 a las 02:15"
+right: "Turno 3 a las 02:51"''' },
+]
+narracion = "Rojo. `left` y `right` se parecen tanto que cuesta ver en qué no coinciden: son los dos últimos números."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "ensayo", nombre = "el_cartel_dice_la_hora", pasa = false, mensaje = '''left: "Turno 3 a las 02:15"
+right: "Turno 3 a las 02:51"''' },
+]
+narracion = "La función escribe `02:15` y la prueba espera `02:51`. Para saber cuál está mal hay que mirar a qué hora es el turno. Eso no lo sabe `cargo test`."

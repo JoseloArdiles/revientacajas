@@ -1,0 +1,371 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J14m. Retira el pestillo 13.
+#
+# La plantilla no puede traer la firma sin hilos, porque no compila (E0106) y el taller exige que compile con las pruebas puestas. Tampoco vale
+# con `'a` en las dos entradas: falla la prueba de la palabra que se va antes. La trae con un `'static` en la salida, que compila mientras no haya
+# cuerpo y se queja en cuanto lo hay: así, de quién es cada línea lo decide quien juega. En `firmas` va sin hilos, que no se comparan.
+#
+# `lines()` y `contains` de un texto no han salido en ningún plan, y por eso se dice en la plantilla qué hacen. Que las líneas son trozos de los
+# partes, y no copias, no lo mira ninguna prueba: con esta firma, una copia no puede salir de `buscar`.
+id = "J14"
+tipo = "escribir"
+titulo = "El archivista"
+nivel = "J"
+conceptos = ["C14.3", "C14.6", "C14.7"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe `buscar`: da, en su orden, todas las líneas de `contenido` que llevan la palabra. El `'static` lo ha puesto el Palanca y hay que quitarlo: los hilos los eliges tú. Quien lee las líneas ya no tiene la palabra. Lo demás está apuntado encima de la firma:"
+enunciado_facil = "Escribe `buscar`. Da, en su orden, todas las líneas de `contenido` que llevan la palabra. El `'static` lo ha puesto el Palanca, y hay que quitarlo: los hilos los eliges tú. Quien lee las líneas ya no tiene la palabra. Lo demás está encima de la firma:"
+libro = "10.3"
+explicacion = """
+Las líneas son trozos de `contenido`, y solo él va atado a la salida. Con `'a` también en `palabra`, `buscar` compila, pero nadie podría leer la
+lista sin tener la palabra delante. Y [[static|`'static`]] promete letras pintadas en la pared: los partes no lo están. No has copiado ni una
+letra, y los partes siguen como estaban.
+"""
+explicacion_facil = """
+Las líneas son trozos de `contenido`. La salida va atada solo a él.
+Con `'a` también en `palabra`, `buscar` compila.
+Pero entonces, para leer la lista, la palabra tendría que seguir ahí.
+
+[[static|`'static`]] promete letras que van dentro del programa. Las de los partes no van ahí.
+No has copiado ni una letra, y los partes siguen como estaban.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De cuál de los dos textos son las letras que devuelves? Ese es el único que tiene que seguir ahí." },
+    { herramienta = "rayos_x", texto = "En la firma, el mismo hilo en tres sitios: anunciado, en una entrada y en la salida. En el cuerpo, un `for` con un `if` dentro." },
+    { herramienta = "chuleta", texto = "Con números: `fn altos<'a>(tope: u32, pesos: &'a [u32]) -> Vec<&'a u32>`, y dentro del `for p in pesos`, `if *p > tope { v.push(p); }`." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["fn buscar(palabra: &str, contenido: &str) -> Vec<&str>"]
+plantilla = '''
+// - Cada línea sale entera, con sus espacios.
+// - Vale también dentro de otra palabra: "reloj" está
+//   en "relojero".
+// - Las mayúsculas cuentan: "Banco" no es "banco".
+// - Si dos líneas son iguales, salen las dos.
+// - Si no la lleva ninguna, la lista va vacía.
+//
+// `contenido.lines()` da las líneas, de una en una.
+// `linea.contains(palabra)` dice si esa la lleva.
+fn buscar(
+    palabra: &str,
+    contenido: &str,
+) -> Vec<&'static str> {
+    todo!()
+}
+'''
+solucion = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+montaje = "J14m"
+
+[[escribir.pruebas]]
+nombre = "Una línea la lleva, y otra casi"
+visible = true
+codigo = '''
+let partes = "02:30 El Banco abre\n02:50 Cojea el banco";
+comparar(buscar("Banco", partes), vec!["02:30 El Banco abre"]);
+comparar(buscar("banco", partes), vec!["02:50 Cojea el banco"]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Las líneas se leen cuando la palabra ya no está"
+visible = true
+codigo = '''
+let partes = String::from("Todo en hora\nFalta aceite\nTodo en orden");
+let halladas;
+{
+    let palabra = String::from("Todo");
+    halladas = buscar(&palabra, &partes);
+}
+comparar(halladas, vec!["Todo en hora", "Todo en orden"]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Si no sale en ninguna, la lista va vacía"
+visible = true
+codigo = '''
+let halladas = buscar("ladrones", "Dos palomas\nUna gotera");
+comparar(halladas.len(), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Al principio, en medio y al final, y en su orden"
+visible = false
+codigo = '''
+let partes = "aceite a la rueda\nponer aceite hoy\nsin luz\nmás aceite";
+let esperado = vec!["aceite a la rueda", "poner aceite hoy", "más aceite"];
+comparar(buscar("aceite", partes), esperado);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dentro de otra palabra también vale"
+visible = false
+codigo = '''
+let partes = "Viene el relojero\nVoy a cenar\nEl reloj, bien";
+let esperado = vec!["Viene el relojero", "El reloj, bien"];
+comparar(buscar("reloj", partes), esperado);
+'''
+
+[[escribir.pruebas]]
+nombre = "Las mayúsculas cuentan, en la palabra y en la línea"
+visible = false
+codigo = '''
+let partes = "Sin LUZ\nLuz verde\nLa luz vuelve";
+comparar(buscar("luz", partes), vec!["La luz vuelve"]);
+comparar(buscar("LUZ", partes), vec!["Sin LUZ"]);
+'''
+
+[[escribir.pruebas]]
+nombre = "La línea sale con los espacios que tenía"
+visible = false
+codigo = '''
+let partes = "  Rueda grande  \nPesa\n\tRueda chica";
+let esperado = vec!["  Rueda grande  ", "\tRueda chica"];
+comparar(buscar("Rueda", partes), esperado);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dos partes iguales salen los dos"
+visible = false
+codigo = '''
+let partes = "Todo en hora\nLlueve\nTodo en hora";
+let esperado = vec!["Todo en hora", "Todo en hora"];
+comparar(buscar("hora", partes), esperado);
+'''
+
+[[escribir.pruebas]]
+nombre = "Ninguna la lleva, o no hay ningún parte"
+visible = false
+codigo = '''
+let vacia: Vec<&str> = Vec::new();
+comparar(buscar("gato", "Dos palomas\nUna gotera"), vacia.clone());
+comparar(buscar("gato", ""), vacia);
+'''
+
+# Los tres primeros pasan las pruebas que se ven. Los demás caen ya en una de ellas, y también en alguna oculta. El que falta, el de `'a` en las
+# dos entradas, no se puede poner aquí: no compila con las pruebas, y ese es justo su fallo.
+
+[[escribir.impostores]]
+nombre = "Solo vale si va suelta, entre espacios"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.split(' ').any(|p| p == palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Quita los espacios de los lados"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea.trim());
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Una línea que se repite sale una sola vez"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) && !lista.contains(&linea) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queda con la primera"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+            break;
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo mira si la línea empieza por la palabra"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.starts_with(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo mira si la línea acaba en la palabra"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.ends_with(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da las líneas del revés"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.insert(0, linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No distingue mayúsculas"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.to_lowercase().contains(&palabra.to_lowercase()) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Compara la línea entera"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea == palabra {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da las que no la llevan"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if !linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da solo el trozo de línea que va hasta la palabra"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if let Some(n) = linea.find(palabra) {
+            lista.push(&linea[..n + palabra.len()]);
+        }
+    }
+    lista
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Si no hay ninguna, da los partes enteros"
+codigo = '''
+fn buscar<'a>(
+    palabra: &str,
+    contenido: &'a str,
+) -> Vec<&'a str> {
+    let mut lista = Vec::new();
+    for linea in contenido.lines() {
+        if linea.contains(palabra) {
+            lista.push(linea);
+        }
+    }
+    if lista.is_empty() {
+        lista.push(contenido);
+    }
+    lista
+}
+'''

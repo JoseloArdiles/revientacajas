@@ -1,0 +1,74 @@
+# Guion G05-las-contrasenas-del-faro: la lámina de R05.32, con su mismo código. Una variable tapada conserva su llave hasta su
+# `}`, y otra entrega la suya a un bloque (C05.8). Compila.
+id = "G05-las-contrasenas-del-faro"
+titulo = "Las contraseñas del faro"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let clave = String::from("marea");
+    println!("Primer turno: {clave}");
+    let clave = String::from("ancla");
+    {
+        let nota = clave;
+        println!("Segundo turno: {nota}");
+    }
+    println!("Amanece");
+}
+'''
+resultado = { tipo = "compila", salida = "Primer turno: marea\nSegundo turno: ancla\nAmanece\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "marea" } }]
+narracion = "La primera contraseña, en la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "clave" },
+    { op = "imprimir", texto = "Primer turno: marea" },
+]
+narracion = "`clave` abre su taquilla y se lee «marea»."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "ancla" } }]
+narracion = "Otro `let`, otro casillero y otra taquilla, la 09. El `clave` de antes queda tapado: ya no se le puede llamar, pero conserva su llave, y la 08 sigue llena."
+
+[[paso]]
+linea = 5
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 6
+ops = [{ op = "mover", de = "clave", a = "nota" }]
+narracion = "El `clave` que se ve es el de delante, el de «ancla». Entrega su llave a `nota`, que vive en el bloque."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "nota" },
+    { op = "imprimir", texto = "Segundo turno: ancla" },
+]
+narracion = "`nota` lee la segunda contraseña."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra el bloque: se va `nota`, y se vacía la 09. La segunda contraseña se va antes que la primera."
+
+[[paso]]
+linea = 9
+ops = [{ op = "imprimir", texto = "Amanece" }]
+narracion = "Nadie ha pedido «marea» desde la línea 3, pero su taquilla sigue llena."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los dos `clave`. El de delante tiene el gancho vacío. El tapado conserva su llave: se vacía la 08."

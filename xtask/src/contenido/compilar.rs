@@ -8,18 +8,27 @@
 //! Lo que dijo `rustc` sale de las instantáneas de `--verificar`. Si falta la de un reto o ya no
 //! coincide con lo que declara, se usa lo declarado y se avisa: se puede ir probando un reto en la web
 //! antes de verificarlo.
+//!
+//! **Rust que se ve aquí:** `conocida` es genérica, porque una respuesta puede ser un texto, el
+//! número de una línea o varios textos en orden (parada 12). `aceptada` parte de ella con
+//! `..conocida(…)` y solo cambia un campo (parada 7).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use nucleo::contenido as nc;
-use nucleo::contenido::{ArchivoExtra, Conocida, Cuerpo, Dictamen, ErrorRustc, Modo};
+use nucleo::contenido::{ArchivoExtra, ClaseParte, Conocida, Cuerpo, Dictamen, ErrorRustc};
+use nucleo::contenido::{ModoRespuesta, ParteFicha};
 use nucleo::{ConceptoId, RetoId};
 use taller::FinPrograma;
 
 use super::Problemas;
 use super::codigo;
+use super::correccion;
 use super::ejecucion::Diag;
+use super::ensayos;
+use super::escribano::Traductor;
+use super::ficha;
 use super::fuente::{self, *};
 use super::instantaneas::{self, Instantanea, TrabajoGuardado};
 use super::leer::{Contenido, RetoLeido};
@@ -27,6 +36,13 @@ use super::nombres;
 use super::referencias::lineas_del_evento;
 use super::salida::misma_salida;
 use super::validar::codigo_canonico;
+
+/// Un reto convertido y los errores que salen en él, para que viajen sus fichas.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Compilado {
+    pub reto: nc::Reto,
+    pub codigos: BTreeSet<String>,
+}
 
 /// Convierte un reto. `instantaneas` es la carpeta con lo que dijo `rustc`
 /// (`contenido/instantaneas`).
@@ -37,9 +53,9 @@ pub fn compilar(
     reto: &RetoLeido,
     instantaneas: &Path,
     problemas: &mut Problemas,
-) -> Result<nc::Reto, String> {
+) -> Result<Compilado, String> {
     let f = &reto.fuente;
-    let mut lo_que_dijo = LoQueDijoRustc::leer(reto, instantaneas);
+    let mut lo_que_dijo = LoQueDijoRustc::leer(contenido, reto, instantaneas);
 
     let dictamen = f
         .verificacion
@@ -52,14 +68,7 @@ pub fn compilar(
         .collect();
     let cuerpo = compilar_cuerpo(contenido, f, &ids, &mut lo_que_dijo, instantaneas)?;
 
-    if f.tipo.se_verifica() && lo_que_dijo.falta {
-        problemas.aviso(
-            &reto.ruta,
-            "instantánea",
-            "falta lo que dice rustc de este reto, o ha cambiado: ejecuta `cargo xtask contenido --verificar`",
-        );
-    }
-    Ok(nc::Reto {
+    let compilado = nc::Reto {
         id: RetoId(f.id.clone()),
         titulo: f.titulo.clone(),
         nivel: nivel(f.nivel),
@@ -85,21 +94,27 @@ pub fn compilar(
         etiquetas: f.etiquetas.clone(),
         enunciado: f.enunciado.trim().to_string(),
         codigo,
+        // En un reto de escribir, los archivos llevan la solución: esos van con el taller.
         archivos: f
             .archivo
             .iter()
+            .filter(|_| f.escribir.is_none())
             .map(|a| ArchivoExtra {
                 ruta: a.ruta.clone(),
                 codigo: a.contenido.clone(),
                 biblioteca: a.biblioteca.clone(),
             })
             .collect(),
+        ensayo: ensayos::ruta(f).map(|ruta| nc::Ensayo {
+            ruta,
+            dice: f
+                .verificacion
+                .as_ref()
+                .filter(|v| v.se_ve)
+                .and_then(|v| v.salida.clone()),
+        }),
         dictamen,
-        avisos: f
-            .verificacion
-            .as_ref()
-            .map(|v| v.avisos.clone())
-            .unwrap_or_default(),
+        avisos: lo_que_dijo.avisos(f),
         pistas: f
             .pistas
             .iter()
@@ -123,9 +138,37 @@ pub fn compilar(
         libro: f.libro.clone(),
         guion: f.guion.clone(),
         cuerpo,
+    };
+    // Lo que juzga el taller no tiene instantánea: su programa lo escribe quien juega.
+    let del_taller = f.escribir.as_ref().is_some_and(|t| !t.red);
+    if lo_que_dijo.falta && f.salida_de.is_some() {
+        problemas.error(
+            &reto.ruta,
+            "salida_de",
+            format!(
+                "falta saber qué imprime {}: ejecuta `cargo xtask contenido --verificar --aceptar` y revisa la instantánea",
+                f.id
+            ),
+        );
+    } else if lo_que_dijo.falta && !del_taller {
+        problemas.aviso(
+            &reto.ruta,
+            "instantánea",
+            "falta lo que dice rustc de este reto, o ha cambiado: ejecuta `cargo xtask contenido --verificar`",
+        );
+    } else {
+        // Con lo que dijo rustc delante, ya se puede corregir como en el juego.
+        correccion::comprobar(&compilado, &reto.ruta, problemas);
+    }
+    let traductor = lo_que_dijo.traductor;
+    traductor.contar_lo_que_falta(f, &reto.ruta, problemas);
+    Ok(Compilado {
+        reto: compilado,
+        codigos: traductor.codigos,
     })
 }
 
+/// El mismo nivel, en el tipo del núcleo, que no conoce el TOML.
 pub fn nivel(nivel: Nivel) -> nc::Nivel {
     match nivel {
         Nivel::N1 => nc::Nivel::N1,
@@ -175,11 +218,18 @@ fn incorrecta<T>(
     }
 }
 
+fn salida(texto: &str, panico: bool) -> nc::Salida {
+    nc::Salida {
+        texto: texto.to_string(),
+        panico,
+    }
+}
+
 fn compilar_cuerpo(
     contenido: &Contenido,
     f: &RetoFuente,
     ids: &[&str],
-    lo_que_dijo: &mut LoQueDijoRustc,
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
     instantaneas: &Path,
 ) -> Result<Cuerpo, String> {
     // Los valores de unas zonas, en el orden de las marcas del código.
@@ -218,16 +268,24 @@ fn compilar_cuerpo(
     }
     if let Some(t) = &f.predecir_salida {
         let (modo, salidas) = match t.modo {
-            ModoSalida::Elegir => (Modo::Elegir, &t.candidatas),
-            ModoSalida::Escribir => (Modo::Escribir, &t.conocidas),
+            ModoSalida::Elegir => (ModoRespuesta::Elegir, &t.candidatas),
+            ModoSalida::Escribir => (ModoRespuesta::Escribir, &t.conocidas),
         };
         return Ok(Cuerpo::PredecirSalida {
             modo,
             salidas: salidas
                 .iter()
-                .map(|s| incorrecta(s.salida.clone(), &s.malentendido, &s.feedback, None))
+                .map(|s| {
+                    let salida = salida(&s.salida, s.panico);
+                    incorrecta(salida, &s.malentendido, &s.feedback, None)
+                })
                 .collect(),
             mostrar_espacios: t.mostrar_espacios,
+            mensajes: t
+                .mensajes
+                .iter()
+                .map(|m| incorrecta(m.texto.clone(), &m.malentendido, &m.feedback, None))
+                .collect(),
         });
     }
     if let Some(t) = &f.compila {
@@ -241,7 +299,10 @@ fn compilar_cuerpo(
             salidas: t
                 .salidas
                 .iter()
-                .map(|s| conocida(s.salida.clone(), s.correcta, &s.feedback, &s.malentendido))
+                .map(|s| {
+                    let salida = salida(&s.salida, s.panico);
+                    conocida(salida, s.correcta, &s.feedback, &s.malentendido)
+                })
                 .collect(),
         });
     }
@@ -273,7 +334,7 @@ fn compilar_cuerpo(
                     dictamen: lo_que_dijo.de(&nombres::propuesta(p), None),
                     ..conocida(en_orden(&p.zonas), p.correcta, &p.feedback, &p.malentendido)
                 });
-                (Modo::Elegir, propuestas.collect())
+                (ModoRespuesta::Elegir, propuestas.collect())
             }
             ModoArreglar::Editar => {
                 // El recomendado se enseña primero; los demás conservan su orden.
@@ -291,7 +352,7 @@ fn compilar_cuerpo(
                         lo_que_dijo.de(&nombres::arreglo_incorrecto(a), Some(&a.declarado()));
                     incorrecta(en_orden(&a.zonas), &a.malentendido, &a.feedback, dictamen)
                 }));
-                (Modo::Escribir, arreglos)
+                (ModoRespuesta::Escribir, arreglos)
             }
         };
         return Ok(Cuerpo::Arreglar {
@@ -344,8 +405,8 @@ fn compilar_cuerpo(
             salida_esperada: t.salida_esperada.clone(),
             lineas: culpables.chain(tentadoras).collect(),
             modo: match t.modo_arreglo {
-                ModoArregloBug::Elegir => Modo::Elegir,
-                ModoArregloBug::Escribir => Modo::Escribir,
+                ModoArregloBug::Elegir => ModoRespuesta::Elegir,
+                ModoArregloBug::Escribir => ModoRespuesta::Escribir,
             },
             arreglos,
         });
@@ -354,13 +415,23 @@ fn compilar_cuerpo(
         return Ok(compilar_match(t, ids, lo_que_dijo));
     }
     if let Some(t) = &f.traza {
+        let id = f.guion.as_deref().unwrap_or_default();
+        let guion = contenido
+            .guion(id)
+            .ok_or_else(|| format!("no existe el guion «{id}»"))?;
+        let filas = t.lineas.iter().zip(tabla_de_la_traza(guion, t)?);
         return Ok(Cuerpo::Traza {
             columnas: t.columnas.clone(),
-            lineas: t.lineas.clone(),
             vocabulario: match t.vocabulario {
                 fuente::Vocabulario::Propiedad => nc::Vocabulario::Propiedad,
                 fuente::Vocabulario::Valores => nc::Vocabulario::Valores,
             },
+            filas: filas
+                .map(|(linea, valores)| nc::FilaTraza {
+                    linea: *linea,
+                    valores,
+                })
+                .collect(),
         });
     }
     if let Some(t) = &f.leer_ficha {
@@ -384,7 +455,7 @@ fn compilar_cuerpo(
     }
     if let Some(t) = &f.escribir {
         return Ok(Cuerpo::Escribir {
-            programa: t.forma == FormaEscribir::Programa,
+            programa: t.forma != FormaEscribir::Funciones,
             con_red: t.red,
             firmas: t.firmas.clone(),
             plantilla: t.plantilla.clone(),
@@ -394,7 +465,7 @@ fn compilar_cuerpo(
                 .filter(|p| p.visible)
                 .map(|p| nc::Prueba {
                     nombre: p.nombre.clone(),
-                    codigo: p.codigo.clone(),
+                    codigo: p.codigo.clone().unwrap_or_default(),
                 })
                 .collect(),
             aceptados: t.aceptados.clone(),
@@ -422,7 +493,7 @@ fn compilar_cuerpo(
 /// Los caracteres de más que se ven en la caja de un hueco si el reto no dice su ancho.
 const HOLGURA_DEL_HUECO: u32 = 2;
 
-fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
+fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc<'_>) -> Cuerpo {
     let canonica = |n: usize| -> &str {
         if t.enlazados {
             t.soluciones
@@ -482,8 +553,8 @@ fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
     }
     Cuerpo::Hueco {
         modo: match t.modo {
-            ModoHueco::Fichas => Modo::Elegir,
-            ModoHueco::Escribir => Modo::Escribir,
+            ModoHueco::Fichas => ModoRespuesta::Elegir,
+            ModoHueco::Escribir => ModoRespuesta::Escribir,
         },
         fichas: t.fichas.clone(),
         huecos,
@@ -514,7 +585,11 @@ fn compilar_fila(fila: &FilaTipo) -> nc::FilaTipos {
 }
 
 /// Todas las combinaciones de la paleta (6.8.4), con el puesto de la ficha de cada brazo.
-fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
+fn compilar_match(
+    t: &CompletarMatch,
+    ids: &[&str],
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
+) -> Cuerpo {
     // Los brazos, en el orden de las marcas del código.
     let brazos: Vec<&Brazo> = ids
         .iter()
@@ -533,6 +608,12 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
             })
             .collect();
     }
+    // La canónica va la primera; las demás, en el orden de la paleta.
+    let es_canonica = |combinacion: &[u8]| {
+        let mut fichas = brazos.iter().zip(combinacion);
+        fichas.all(|(b, p)| b.aceptadas.first() == Some(&t.paleta[usize::from(*p)]))
+    };
+    puestos.sort_by_key(|c| !es_canonica(c));
     let combinaciones = puestos
         .into_iter()
         .map(|combinacion| {
@@ -543,11 +624,10 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
                     .zip(combinacion.iter().map(|p| &t.paleta[*p as usize]))
             };
             let correcta = fichas().all(|(b, ficha)| b.aceptadas.contains(ficha));
-            let canonica = fichas().all(|(b, ficha)| b.aceptadas.first() == Some(ficha));
             let zonas = fichas()
                 .map(|(b, ficha)| (b.id.clone(), ficha.clone()))
                 .collect();
-            let dictamen = (!canonica)
+            let dictamen = (!es_canonica(&combinacion))
                 .then(|| lo_que_dijo.de(&nombres::paleta(&zonas), None))
                 .flatten();
             Conocida {
@@ -570,8 +650,8 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
     });
     Cuerpo::CompletarMatch {
         modo: match t.modo {
-            ModoMatch::Paleta => Modo::Elegir,
-            ModoMatch::Escribir => Modo::Escribir,
+            ModoMatch::Paleta => ModoRespuesta::Elegir,
+            ModoMatch::Escribir => ModoRespuesta::Escribir,
         },
         paleta: t.paleta.clone(),
         fichas: notas.chain(malas).collect(),
@@ -579,41 +659,55 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
     }
 }
 
+/// La respuesta de una traza no la escribe nadie: sale del guion resuelto.
+pub fn tabla_de_la_traza(guion: &memoria::Guion, t: &Traza) -> Result<Vec<Vec<String>>, String> {
+    let resuelto = memoria::resolver(guion).map_err(|e| e.to_string())?;
+    let pregunta = match t.vocabulario {
+        fuente::Vocabulario::Propiedad => memoria::Pregunta::Propiedad,
+        fuente::Vocabulario::Valores => memoria::Pregunta::Valor,
+    };
+    memoria::tabla(&resuelto, pregunta, &t.columnas, &t.lineas)
+}
+
 /// La ficha que se lee es de otro reto, que puede estar en otro distrito: su programa y sus errores
 /// viajan aquí.
 fn compilar_ficha(
     contenido: &Contenido,
     t: &LeerFicha,
-    lo_que_dijo: &mut LoQueDijoRustc,
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
     instantaneas: &Path,
 ) -> Result<Cuerpo, String> {
     let otro = contenido
         .buscar(&t.de)
         .ok_or_else(|| format!("no existe el reto {}", t.de))?;
-    let mut del_otro = LoQueDijoRustc::leer(otro, instantaneas);
+    let mut del_otro = LoQueDijoRustc::leer(contenido, otro, instantaneas);
     let declarado = otro.fuente.verificacion.as_ref().map(|v| v.declarado());
     let errores = match del_otro.de(nombres::ORIGINAL, declarado.as_ref()) {
         Some(Dictamen::NoCompila { errores }) => errores,
         _ => Vec::new(),
     };
     lo_que_dijo.falta |= del_otro.falta;
+    let sus_codigos = del_otro.traductor.codigos;
+    lo_que_dijo.traductor.codigos.extend(sus_codigos);
+    let codigo = codigo_canonico(&otro.fuente)?.unwrap_or_default();
+    let preguntas = t.preguntas.iter().map(|p| {
+        let tipo = match p.tipo {
+            TipoPregunta::Codigo => nc::TipoPregunta::Codigo,
+            TipoPregunta::LineaPrincipal => nc::TipoPregunta::LineaPrincipal,
+            TipoPregunta::LineaDeEtiqueta => nc::TipoPregunta::LineaDeEtiqueta,
+            TipoPregunta::QueProponeHelp => nc::TipoPregunta::QueProponeHelp,
+        };
+        nc::PreguntaFicha {
+            tipo,
+            etiqueta: p.etiqueta.clone(),
+            opciones: ficha::opciones(tipo, p.etiqueta.as_deref(), &errores, &codigo),
+        }
+    });
     Ok(Cuerpo::LeerFicha {
         de: RetoId(t.de.clone()),
-        codigo: codigo_canonico(&otro.fuente)?.unwrap_or_default(),
+        preguntas: preguntas.collect(),
+        codigo,
         errores,
-        preguntas: t
-            .preguntas
-            .iter()
-            .map(|p| nc::PreguntaFicha {
-                tipo: match p.tipo {
-                    TipoPregunta::Codigo => nc::TipoPregunta::Codigo,
-                    TipoPregunta::LineaPrincipal => nc::TipoPregunta::LineaPrincipal,
-                    TipoPregunta::LineaDeEtiqueta => nc::TipoPregunta::LineaDeEtiqueta,
-                    TipoPregunta::QueProponeHelp => nc::TipoPregunta::QueProponeHelp,
-                },
-                etiqueta: p.etiqueta.clone(),
-            })
-            .collect(),
     })
 }
 
@@ -622,34 +716,79 @@ fn compilar_ficha(
 // ---------------------------------------------------------------------------------------------
 
 /// La instantánea de un reto, para consultarla por el nombre de cada programa.
-struct LoQueDijoRustc {
+struct LoQueDijoRustc<'a> {
     guardada: Option<Instantanea>,
+    traductor: Traductor<'a>,
     /// Se ha pedido algo que no está o que ya no coincide con lo que declara el reto.
     falta: bool,
 }
 
-impl LoQueDijoRustc {
-    fn leer(reto: &RetoLeido, instantaneas: &Path) -> LoQueDijoRustc {
+impl<'a> LoQueDijoRustc<'a> {
+    fn leer(
+        contenido: &'a Contenido,
+        reto: &'a RetoLeido,
+        instantaneas: &Path,
+    ) -> LoQueDijoRustc<'a> {
+        // La de otra versión de la plantilla no vale: era otro programa.
+        let programa = instantaneas::programa_de_variante(reto);
         LoQueDijoRustc {
-            guardada: instantaneas::leer(&instantaneas.join(&reto.distrito), &reto.fuente.id),
+            guardada: instantaneas::leer(&instantaneas.join(&reto.distrito), &reto.fuente.id)
+                .filter(|i| i.programa == programa),
+            traductor: Traductor::nuevo(&contenido.escribano, &reto.fuente),
             falta: false,
         }
+    }
+
+    fn trabajo(&self, nombre: &str) -> Option<&TrabajoGuardado> {
+        let trabajos = self.guardada.iter().flat_map(|i| &i.trabajos);
+        trabajos.into_iter().find(|t| t.nombre == nombre)
     }
 
     /// Lo que pasó con el programa `nombre`. `declarado` es lo que afirma el reto de él, si afirma
     /// algo.
     fn de(&mut self, nombre: &str, declarado: Option<&Declarado>) -> Option<Dictamen> {
-        let guardado = self
-            .guardada
-            .iter()
-            .flat_map(|i| &i.trabajos)
-            .find(|t| t.nombre == nombre)
+        let mut guardado = self
+            .trabajo(nombre)
             .and_then(dictamen_guardado)
             .filter(|dictamen| declarado.is_none_or(|d| cumple(dictamen, d)));
-        if guardado.is_none() {
-            self.falta = true;
+        match &mut guardado {
+            Some(Dictamen::NoCompila { errores }) => {
+                for error in errores {
+                    self.traductor.traducir(error, nombre == nombres::ORIGINAL);
+                }
+            }
+            Some(_) => {}
+            None => self.falta = true,
         }
         guardado.or_else(|| declarado.and_then(dictamen_declarado))
+    }
+
+    /// Los avisos que declara el reto, con lo que dice `rustc` de ellos si se sabe.
+    fn avisos(&mut self, f: &RetoFuente) -> Vec<ErrorRustc> {
+        let declarados = f.verificacion.iter().flat_map(|v| &v.avisos);
+        let guardados: Vec<ErrorRustc> = self
+            .trabajo(nombres::ORIGINAL)
+            .into_iter()
+            .flat_map(|t| &t.diagnosticos)
+            .filter(|d| d.es_aviso())
+            .map(error_rustc)
+            .collect();
+        let mut avisos = Vec::new();
+        for codigo in declarados {
+            let mut suyos: Vec<ErrorRustc> = guardados
+                .iter()
+                .filter(|a| a.codigo == *codigo)
+                .cloned()
+                .collect();
+            for aviso in &mut suyos {
+                self.traductor.traducir(aviso, true);
+            }
+            if suyos.is_empty() {
+                suyos.push(sin_detalle(codigo, 0));
+            }
+            avisos.extend(suyos);
+        }
+        avisos
     }
 }
 
@@ -663,12 +802,13 @@ fn dictamen_guardado(trabajo: &TrabajoGuardado) -> Option<Dictamen> {
     let salida = trabajo.salida.clone().unwrap_or_default();
     Some(match trabajo.fin.as_ref()? {
         FinPrograma::Termina | FinPrograma::Codigo { .. } => Dictamen::Compila { salida },
-        FinPrograma::Panico { mensaje, linea } => Dictamen::Panico {
+        FinPrograma::Panico { mensaje, linea, .. } => Dictamen::Panico {
             linea: linea.unwrap_or_default(),
             mensaje: mensaje.clone(),
             salida,
         },
         FinPrograma::SinTiempo
+        | FinPrograma::EsperaEntrada
         | FinPrograma::PilaAgotada
         | FinPrograma::SinMemoria
         | FinPrograma::SalidaDemasiadoLarga
@@ -676,11 +816,26 @@ fn dictamen_guardado(trabajo: &TrabajoGuardado) -> Option<Dictamen> {
     })
 }
 
+/// Un mensaje guardado, todavía sin traducir.
 fn error_rustc(diagnostico: &Diag) -> ErrorRustc {
+    let mensaje = ParteFicha::nueva(ClaseParte::Mensaje, &diagnostico.mensaje);
     ErrorRustc {
         codigo: diagnostico.codigo_o_sintaxis(),
         linea: diagnostico.linea.unwrap_or_default(),
         texto: diagnostico.texto.clone(),
+        partes: std::iter::once(mensaje)
+            .chain(diagnostico.partes.iter().cloned())
+            .collect(),
+    }
+}
+
+/// Lo que se sabe de un error antes de verificar el reto.
+fn sin_detalle(codigo: &str, linea: u32) -> ErrorRustc {
+    ErrorRustc {
+        codigo: codigo.into(),
+        linea,
+        texto: String::new(),
+        partes: Vec::new(),
     }
 }
 
@@ -692,11 +847,7 @@ fn dictamen_declarado(d: &Declarado) -> Option<Dictamen> {
             errores: d
                 .errores
                 .iter()
-                .map(|e| ErrorRustc {
-                    codigo: e.codigo.clone(),
-                    linea: e.linea,
-                    texto: String::new(),
-                })
+                .map(|e| sin_detalle(&e.codigo, e.linea))
                 .collect(),
         }),
         Resultado::Panico => {

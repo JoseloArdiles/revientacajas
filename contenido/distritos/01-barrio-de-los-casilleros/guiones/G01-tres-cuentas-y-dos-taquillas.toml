@@ -1,0 +1,71 @@
+# Guion G01-tres-cuentas-y-dos-taquillas: de aquí sale la tabla del reto R01.44.
+id = "G01-tres-cuentas-y-dos-taquillas"
+titulo = "Tres cuentas y dos taquillas"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut alta = 8;
+    let mut baja = 3;
+    alta += baja;
+    baja = alta - baja;
+    alta -= baja;
+    println!("{alta} {baja}");
+}
+'''
+resultado = { tipo = "compila", salida = "3 8\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja llega vacía al mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "alta", mutable = true, valor = { entero = 8 } }]
+narracion = "Un casillero `alta` con un 8. Lleva `mut`: tiene tapa."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "baja", mutable = true, valor = { entero = 3 } }]
+narracion = "Otro, `baja`, con un 3 y también con tapa."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "alta" },
+    { op = "usar", variable = "baja" },
+    { op = "asignar", variable = "alta", valor = { entero = 11 } },
+]
+narracion = "8 más 3 son 11, y el 11 se queda en `alta`. `baja` solo se ha leído."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "alta" },
+    { op = "usar", variable = "baja" },
+    { op = "asignar", variable = "baja", valor = { entero = 8 } },
+]
+narracion = "11 menos 3 son 8. El 8 que `alta` tenía al principio está ahora en `baja`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "alta" },
+    { op = "usar", variable = "baja" },
+    { op = "asignar", variable = "alta", valor = { entero = 3 } },
+]
+narracion = "11 menos 8 son 3: el 3 del principio, en `alta`. Han cambiado de sitio sin un tercer casillero."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "alta" },
+    { op = "usar", variable = "baja" },
+    { op = "imprimir", texto = "3 8" },
+]
+narracion = "Se imprimen los dos, en el orden en que están escritos: 3 y 8."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja con sus dos casilleros."

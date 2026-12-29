@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.8"
+tipo = "hueco"
+titulo = "La llave de la bodega"
+nivel = "N1"
+conceptos = ["C05.3", "C05.4"]
+estado = "publicado"
+enunciado = "Hay que imprimir lo que se ha guardado. Elige lo que va en el hueco:"
+codigo = '''
+fn main() {
+    let farol = String::from("aceite");
+    let bodega = farol;
+    println!("Queda {}", @@quien@@);
+}
+'''
+libro = "4.1"
+explicacion = """
+Cada valor tiene un dueño, y solo uno a la vez. En la línea 3, `farol` entrega la llave a `bodega` ([[mover]]), así que en la 4
+la única que puede abrir la taquilla es `bodega`. Tampoco se llega a tiempo de clonar: para encargar una gemela también hace
+falta la llave.
+"""
+explicacion_facil = """
+Cada valor tiene un solo dueño a la vez.
+El dueño es la variable que tiene la llave: el permiso para usar el valor.
+En la línea 3, `farol` entrega la llave a `bodega`. Eso es [[mover]].
+En la línea 4, solo `bodega` puede leer el texto.
+
+`farol.clone()` tampoco sirve.
+Para clonar también hace falta la llave, y `farol` ya no la tiene.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al llegar a la última línea, ¿quién tiene la llave?" },
+    { herramienta = "rayos_x", texto = "La línea 3 tiene un `String` a la derecha del `=`. ¿Qué pasa con su llave?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Tras `let cofre = saco;`, se imprime con `cofre`. A `saco` le queda el gancho vacío." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Queda aceite
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["farol", "farol.clone()", "bodega"]
+
+[[hueco.huecos]]
+id = "quien"
+ancho = 13
+aceptadas = [{ texto = "bodega" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "farol"
+malentendido = "mover-copia"
+feedback = "Fue la primera dueña, pero entregó la llave en la línea 3. No se la quedan las dos: artículo E0382."
+resultado = "no_compila"
+avisos = ["unused_variables"]
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "farol.clone()"
+malentendido = "clonar-sin-llave"
+feedback = "Clonar es buena idea, pero en la línea 3. Aquí ya es tarde: para copiar lo que hay en la taquilla hay que poder abrirla."
+resultado = "no_compila"
+avisos = ["unused_variables"]
+errores = [{ codigo = "E0382", linea = 4 }]

@@ -1,0 +1,60 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.3-el-escondite.toml
+---
+{
+  "reto": "R05.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `botin`",
+          "linea": 8,
+          "columna": 27,
+          "texto": "error[E0382]: borrow of moved value: `botin`\n --> src/main.rs:8:27\n  |\n6 |     let botin = String::from(\"diamante\");\n  |         ----- move occurs because `botin` has type `String`, which does not implement the `Copy` trait\n7 |     esconder(botin);\n  |              ----- value moved here\n8 |     println!(\"Aún tengo: {botin}\");\n  |                           ^^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `esconder` to borrow instead if owning the value isn't necessary\n --> src/main.rs:1:20\n  |\n1 | fn esconder(botin: String) {\n  |    --------        ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     esconder(botin.clone());\n  |                   ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `botin` has type `String`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "consider changing this parameter type in function `esconder` to borrow instead if owning the value isn't necessary"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter takes ownership of the value",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "in this function",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -109,7 +109,7 @@ fn criterios_de_ejecucion() {
         "la prueba siguiente al bucle se ejecuta"
     );
     match r(3) {
-        ResultadoPrueba::Panico { mensaje, linea } => {
+        ResultadoPrueba::Panico { mensaje, linea, .. } => {
             assert!(mensaje.contains("la caja está vacía"), "{mensaje}");
             assert!(
                 mensaje.contains("segunda línea"),

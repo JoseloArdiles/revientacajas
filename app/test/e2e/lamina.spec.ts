@@ -16,7 +16,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Las narraciones del guion, leídas del propio TOML: la prueba no copia los textos a mano. */
 function narraciones(id: string): string[] {
@@ -111,7 +111,7 @@ test('teclado: flechas, Inicio y Fin', async ({ page }) => {
 	await expect(narracion(page)).toContainText('Paso 1 de 5');
 	// En el primer paso, «Paso atrás» no hace nada pero lo explica.
 	await page.getByRole('button', { name: 'Paso atrás' }).click({ force: true });
-	await expect(page.getByRole('status')).toHaveText('Ya estás en el primer paso.');
+	await expect(page.getByRole('status').filter({ hasText: 'Ya estás en el primer paso.' })).toHaveCount(1);
 });
 
 test('animación por diferencias: la misma llave se desliza a otro casillero', async ({
@@ -217,4 +217,169 @@ test('avanzar deprisa no saca el dibujo de su sitio', async ({ page }) => {
 	await expect(dibujo).toHaveAttribute('data-paso', '5');
 	expect(await dibujo.boundingBox()).toEqual(antes);
 	await expect(dibujo).toHaveClass(/al-final/);
+});
+
+test('como tabla: una fila por paso, la del paso marcada, y se puede ir a otro', async ({ page }) => {
+	await abrir(page, 'G05-mover-string');
+	await adelante(page).click();
+	await page.keyboard.press('t');
+
+	const tabla = page.getByRole('region', { name: 'La lámina como tabla' });
+	await expect(tabla.getByRole('row')).toHaveCount(6);
+	await expect(page.locator('svg.escenario')).toHaveCount(0);
+	await expect(tabla.locator('tr[aria-current="step"]')).toContainText('dueño de la taquilla 08');
+	// No hay ningún pase en esta lámina: su columna no sale.
+	await expect(tabla.getByRole('columnheader')).toHaveText([
+		'Paso',
+		'Línea',
+		'botin',
+		'maleta',
+		'Consigna',
+		'Qué pasa'
+	]);
+
+	await tabla.getByRole('button', { name: 'Ir al paso 4' }).click();
+	await expect(narracion(page)).toContainText('Paso 4 de 5');
+	await page.getByRole('button', { name: 'Ver el dibujo' }).click();
+	await expect(page.locator('svg.escenario')).toHaveAttribute('data-paso', '4');
+});
+
+test('reproducir avanza sola, se para en el error y se puede pausar', async ({ page }) => {
+	await page.clock.install();
+	await abrir(page, 'G06-dos-pases-de-obra');
+	const reproducir = page.getByRole('button', { name: 'Reproducir' });
+	await reproducir.click();
+	await page.clock.runFor(2000);
+	await expect(narracion(page)).toContainText('Paso 1 de');
+	await page.clock.runFor(5000);
+	await expect(narracion(page)).not.toContainText('Paso 1 de');
+
+	// Dar un paso a mano la para: ahora manda quien juega.
+	await page.getByRole('button', { name: 'Al principio' }).click();
+	await expect(reproducir).toBeVisible();
+	await page.clock.runFor(20_000);
+	await expect(narracion(page)).toContainText('Paso 1 de');
+
+	// En la lámina, y no en un botón, Espacio hace lo mismo.
+	await page.locator('section.lamina').focus();
+	await page.keyboard.press('Space');
+	await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible();
+	for (let i = 0; i < 6; i++) await page.clock.runFor(10_000);
+	await expect(narracion(page)).toContainText('Artículo E0499');
+	await expect(reproducir).toBeVisible();
+});
+
+test('qué significa cada forma: solo las que salen', async ({ page }) => {
+	await abrir(page, 'G05-mover-string');
+	const formas = page.locator('details', { hasText: 'Qué significa cada forma' });
+	await formas.locator('summary').click();
+	await expect(formas.getByRole('listitem')).toHaveCount(3);
+	await expect(formas).toContainText('Movido');
+	await expect(formas).not.toContainText('Pase de obra');
+});
+
+test('señalar un nombre en el código ilumina su casillero, y al revés', async ({ page }) => {
+	await abrir(page, 'G05-mover-string');
+	await adelante(page).click();
+	const nombre = page.locator('li[data-linea="3"] .nombre', { hasText: 'botin' });
+	await nombre.hover();
+	await expect(page.locator('svg.escenario .casillero .senalado')).toHaveCount(1);
+	await expect(page.locator('.nombre.senalado')).toHaveText(['botin', 'botin', 'botin']);
+	await page.locator('svg.escenario g.nodo.casillero').first().hover();
+	await expect(page.locator('.nombre.senalado')).toHaveCount(3);
+	await page.getByRole('heading', { level: 2 }).hover();
+	await expect(page.locator('.senalado')).toHaveCount(0);
+});
+
+test('las cintas de tiempo: una por dueño y otra por pase, con su texto', async ({ page }) => {
+	await abrir(page, 'G06-dos-pases-de-obra');
+	const linea = (n: number) => page.locator(`li[data-linea="${n}"] .cinta`);
+	await expect(linea(2)).toHaveCount(1);
+	// Las dos de obra se pisan en las líneas 4 y 5: ese es el problema.
+	await expect(linea(4)).toHaveCount(3);
+	await expect(linea(5)).toHaveCount(3);
+	await expect(linea(6)).toHaveCount(2);
+	await expect(page.getByText('pase_a: pase de obra, de la línea 3 a la 5.')).toBeVisible();
+	await expect(page.getByText('plano: dueño, de la línea 2 a la 8.')).toBeVisible();
+});
+
+test('casino: la ficha baja por la primera rampa en la que encaja, y la aguja del selector la sigue', async ({ page }) => {
+	await abrir(page, 'G09-la-primera-que-encaja');
+	const ficha = page.locator('.nodo.ficha');
+	const rampa = (patron: string) => page.locator('.nodo.rampa').filter({ hasText: patron });
+	for (let i = 1; i < 4; i++) await adelante(page).click();
+	await expect(page.locator('.nodo.rampa')).toHaveCount(4);
+	await expect(ficha).toHaveCount(0);
+
+	await adelante(page).click();
+	await expect(rampa("Usar('e')")).toContainText('no encaja');
+	await expect(rampa('Usar(otra)')).toContainText("sale otra = 's'");
+	// La ficha está en su bandeja, no en otra.
+	const altura = async (cual: Locator) => {
+		const caja = await cual.boundingBox();
+		return caja ? caja.y + caja.height / 2 : 0;
+	};
+	const lejos = async () => Math.abs((await altura(ficha)) - (await altura(rampa('Usar(otra)'))));
+	await expect.poll(lejos).toBeLessThan(20);
+	await expect(page.locator('.nodo.selector .actual + text')).toHaveText('Usar(char)');
+
+	for (let i = 5; i < 7; i++) await adelante(page).click();
+	await expect(rampa('Probar(codigo)')).toContainText('sale codigo = 1234');
+	await expect(page.locator('.nodo.selector .actual + text')).toHaveText('Probar(u32)');
+
+	const formas = page.locator('details', { hasText: 'Qué significa cada forma' });
+	await formas.locator('summary').click();
+	for (const forma of ['Selector', 'Ficha', 'No encaja']) await expect(formas).toContainText(forma);
+	await expect(formas).not.toContainText('Portero');
+});
+
+test('ayuntamiento: el camino va de puerta en puerta y se corta en la que está cerrada', async ({ page }) => {
+	/** ¿Está `cual` delante de esa puerta, y no delante de otra? */
+	const enLaPuerta = async (cual: Locator, puerta: Locator) => {
+		const [a, b] = [await cual.boundingBox(), await puerta.boundingBox()];
+		if (!a || !b) return false;
+		const [x, y] = [a.x + a.width / 2, a.y + a.height / 2];
+		return x > b.x && x < b.x + b.width / 3 && y > b.y && y < b.y + b.height;
+	};
+	const despacho = (nombre: string) => page.locator('.nodo.despacho').filter({ hasText: nombre }).last();
+	const camino = page.locator('.nodo.camino');
+
+	await abrir(page, 'G10-la-puerta-cerrada');
+	for (let i = 1; i < 3; i++) await adelante(page).click();
+	await expect(page.locator('.nodo.despacho')).toHaveCount(3);
+	await expect(camino).toHaveCount(0);
+	await adelante(page).click();
+	await expect(camino.locator('.tope')).toHaveCount(1);
+	await expect.poll(() => enLaPuerta(camino.locator('.tope'), despacho('precio_estetoscopio'))).toBe(true);
+
+	const formas = page.locator('details', { hasText: 'Qué significa cada forma' });
+	await formas.locator('summary').click();
+	for (const forma of ['Puerta cerrada', 'Camino cortado']) await expect(formas).toContainText(forma);
+	await expect(formas).not.toContainText('Sobre lacrado');
+
+	// El de dentro sí entra en el despacho de su departamento padre.
+	await abrir(page, 'G10-subir-al-departamento-padre');
+	for (let i = 1; i < 8; i++) await adelante(page).click();
+	await expect(camino.locator('.tope')).toHaveCount(0);
+	await expect.poll(() => enLaPuerta(camino.locator('.punta'), despacho('PRECIO_BASE'))).toBe(true);
+});
+
+test('cocheras: el tranvía va de parada en parada y la tabla de traza se rellena', async ({ page }) => {
+	await abrir(page, 'G04-las-paradas-del-for');
+	const donde = async () => (await page.locator('[data-id="tranvia"]').boundingBox())?.x ?? 0;
+	const traza = page.getByRole('region', { name: 'Tabla de traza' });
+	// Las filas que faltan guardan el sitio, pero no se leen.
+	const filas = traza.getByRole('row');
+
+	await adelante(page).click();
+	await expect(filas.last()).toHaveText(/^2\s*1/);
+	await expect.poll(donde).toBeGreaterThan(0);
+	const primera = await donde();
+	await adelante(page).click();
+	await expect(filas.last()).toContainText('Intento 1');
+	await adelante(page).click();
+	await expect(filas.last()).toHaveText(/^2\s*2/);
+	await expect.poll(donde).toBeGreaterThan(primera + 20);
+	// Lo que se imprime sale en la tabla, así que no hay terminal aparte.
+	await expect(page.getByRole('region', { name: 'Salida del programa' })).toHaveCount(0);
 });

@@ -1,0 +1,103 @@
+# Guion G16-el-bucle-y-la-cinta: un `for` y una cadena de estaciones llenan dos estantes iguales (C16.10). Compila.
+# El bucle también se dibuja como una cinta: cada trozo suyo hace lo que una estación.
+id = "G16-el-bucle-y-la-cinta"
+titulo = "Dos maneras de llenar un estante"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let cajas = [9, 25, 14];
+    let mut a_mano = Vec::new();
+    for kilos in &cajas {
+        if *kilos > 10 {
+            a_mano.push(kilos - 2);
+        }
+    }
+    let en_cinta: Vec<i32> = cajas
+        .iter()
+        .filter(|kilos| **kilos > 10)
+        .map(|kilos| kilos - 2)
+        .collect();
+    println!("{a_mano:?} y {en_cinta:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "[23, 12] y [23, 12]\n" }
+lineas_sin_paso = [{ linea = 5, motivo = "es la pregunta de la línea 6: se cuenta con ella" }]
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let a_mano = Taquilla("a_mano");
+    let en_cinta = Taquilla("en_cinta");
+    println!("{} {}", a_mano.0, en_cinta.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "cajas", tipo = "[i32; 3]", valor = { fila = [{ entero = 9 }, { entero = 25 }, { entero = 14 }] } },
+]
+narracion = "Tres cajas. Se quieren las de más de 10 kilos, sin los 2 que pesa la madera."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "a_mano", tipo = "Vec<i32>", mutable = true, valor = { estante = [] } }]
+narracion = "Para el bucle hace falta un estante vacío y con `mut`: se llena a mano."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "cinta", de = "&cajas", estaciones = ["if kilos > 10", "kilos - 2"] },
+    { op = "arrancar", con = "push()" },
+]
+narracion = "El `for` trae las cajas de una en una. El `if` deja pasar o retira, la resta cambia el peso y `push` recoge."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "pasar", pieza = "9", pasos = [] },
+    { op = "pasar", pieza = "25", pasos = ["25", "23"] },
+    { op = "empujar", vec = "a_mano", valor = { entero = 23 } },
+    { op = "pasar", pieza = "14", pasos = ["14", "12"] },
+    { op = "empujar", vec = "a_mano", valor = { entero = 12 } },
+    { op = "recoger", resultado = "a_mano" },
+]
+narracion = "La de 9 no pasa del `if`. Las otras dos llegan al estante, una por vuelta."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "cinta", de = "cajas.iter()", estaciones = ["filter(kilos > 10)", "map(kilos - 2)"] },
+    { op = "arrancar", con = "collect()", en = "Vec<i32>" },
+    { op = "pasar", pieza = "9", pasos = [] },
+    { op = "pasar", pieza = "25", pasos = ["25", "23"] },
+    { op = "pasar", pieza = "14", pasos = ["14", "12"] },
+    { op = "recoger", resultado = "en_cinta" },
+    { op = "declarar", variable = "en_cinta", tipo = "Vec<i32>", valor = { lista = [23, 12] } },
+]
+narracion = "Lo mismo, con una cadena de estaciones: `filter` donde estaba el `if`, `map` donde la resta y `collect` donde `push`. El carro trae su propio estante, y no hace falta `mut`."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "a_mano" },
+    { op = "usar", variable = "en_cinta" },
+    { op = "imprimir", texto = "[23, 12] y [23, 12]" },
+]
+narracion = "Los dos estantes son iguales, y las dos maneras van igual de rápido. Elige la que se lea mejor."
+
+[[paso]]
+linea = 15
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`, y se vacían los dos estantes."

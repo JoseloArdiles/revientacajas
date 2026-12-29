@@ -1,0 +1,92 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.20"
+tipo = "hueco"
+titulo = "Una planta más en el plano"
+nivel = "N1"
+conceptos = ["C06.7", "C06.2"]
+estado = "publicado"
+enunciado = "`mirar` lee el plano y `ampliar` le añade una planta. Elige el tipo del parámetro de cada función:"
+codigo = '''
+fn mirar(plano: @@lee@@) {
+    println!("Veo: {plano}");
+}
+
+fn ampliar(plano: @@escribe@@) {
+    plano.push_str(", azotea");
+}
+
+fn main() {
+    let mut plano = String::from("sótano");
+    ampliar(&mut plano);
+    mirar(&plano);
+}
+'''
+libro = "4.2"
+explicacion = """
+`mirar` solo lee, y le basta un pase de visita: `&String`. `ampliar` escribe en el plano de `main`, así que pide uno de obra:
+`&mut String`. Ninguna de las dos pide `String`, porque ninguna tiene que quedarse con la llave. Y cada llamada da lo que su firma
+pide. Por eso, leyendo solo `main`, ya se sabe cuál de las dos cambia el plano.
+"""
+explicacion_facil = """
+- `mirar` solo lee. Le basta un pase de visita: `&String`.
+- `ampliar` cambia el plano de `main`. Necesita un pase de obra: `&mut String`.
+
+Las 2 usan el plano, y la llave se queda en `main`.
+Por eso ninguna pide `String`.
+
+Cada llamada da lo que pide su firma.
+Así, leyendo solo `main`, ya sabes qué función cambia el plano.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace cada función con el plano: lo mira, lo cambia o se lo queda?" },
+    { herramienta = "rayos_x", texto = "Las llamadas ya dicen qué se da en cada caso. Busca cuál va con cada función.", lineas = [11, 12] },
+    { herramienta = "chuleta", texto = "Con números es igual: si la llamada es `doblar(&mut n)`, la firma es `fn doblar(n: &mut u32)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Veo: sótano, azotea
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&mut String", "String", "&String"]
+
+[[hueco.huecos]]
+id = "lee"
+ancho = 11
+aceptadas = [{ texto = "&String" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&mut String"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Un pase de obra también deja mirar, pero `mirar` no cambia nada: es pedir de más. Y la llamada solo le da `&plano`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así pediría la llave, y para leer no hace falta. Además, la llamada no la entrega: da un pase, `&plano`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[[hueco.huecos]]
+id = "escribe"
+ancho = 11
+aceptadas = [{ texto = "&mut String" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&String"
+malentendido = "con-visita-se-escribe"
+feedback = "Con un pase de visita, `ampliar` podría leer el plano, pero `push_str` escribe. Le falta permiso de obra."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 6 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Para cambiar algo no hace falta quedárselo. `main` da un pase de obra, `&mut plano`, y la llave se queda allí."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 11 }, { codigo = "E0596", linea = 6 }]

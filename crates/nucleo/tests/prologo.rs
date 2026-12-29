@@ -23,8 +23,8 @@ impl Juego {
     }
 
     fn contestar(&mut self, bien: bool) -> Vec<Evento> {
-        let accion = contestar(&self.catalogo, &self.vista(), bien);
-        self.hacer(accion).eventos
+        let accion = contestar(&self.catalogo, &self.partida, bien);
+        de_la_cerradura(self.hacer(accion).eventos)
     }
 
     fn vista(&self) -> VistaPartida {
@@ -50,8 +50,20 @@ fn ruedas(vista: &VistaPartida) -> (Vec<VistaRueda>, Option<u8>, u8, u8) {
             alineadas,
             pilotos,
             ..
-        } => (ruedas.clone(), *rueda, *alineadas, *pilotos),
+        } => (
+            ruedas.clone(),
+            *rueda,
+            *alineadas,
+            pilotos.expect("la historia tiene alarmas"),
+        ),
         otra => panic!("no es una caja con ruedas: {otra:?}"),
+    }
+}
+
+fn veredicto(evento: &Evento) -> Veredicto {
+    match evento {
+        Evento::ExplicacionLista { explicacion, .. } => explicacion.veredicto,
+        otro => panic!("no es la explicación: {otro:?}"),
     }
 }
 
@@ -78,7 +90,7 @@ fn el_prologo_se_juega_entero_y_cada_caja_abre_la_siguiente() {
     juego.hacer(empezar(TAQUILLA));
     assert_eq!(juego.accesos()[0], AMedias);
     let secreta = combinacion_secreta(&juego.partida);
-    let eventos = juego.hacer(probar(&secreta)).eventos;
+    let eventos = de_la_cerradura(juego.hacer(probar(&secreta)).eventos);
     assert!(matches!(eventos[0], Evento::CombinacionProbada { .. }));
     assert_eq!(
         eventos[1..],
@@ -132,13 +144,7 @@ fn la_rueda_fallada_vuelve_tras_otras_dos_y_con_otra_pregunta() {
     let fallado = reto_en_juego(&juego.vista()).unwrap();
 
     let eventos = juego.contestar(false);
-    assert!(matches!(
-        eventos[0],
-        Evento::ExplicacionLista {
-            correcta: false,
-            ..
-        }
-    ));
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Alarma);
     assert_eq!(
         eventos[1..],
         [
@@ -173,14 +179,8 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
     juego.abrir_taquilla();
     juego.hacer(empezar(HUCHA_1));
     let reto = reto_en_juego(&juego.vista()).unwrap();
-    let eventos = juego.hacer(Accion::NoLoSe { reto }).eventos;
-    assert!(matches!(
-        eventos[0],
-        Evento::ExplicacionLista {
-            correcta: false,
-            ..
-        }
-    ));
+    let eventos = de_la_cerradura(juego.hacer(Accion::NoLoSe { reto }).eventos);
+    assert_eq!(veredicto(&eventos[0]), Veredicto::NoLoSe);
     assert_eq!(
         eventos[1..],
         [Evento::RuedaEnEspera {
@@ -189,6 +189,127 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
         }]
     );
     assert_eq!(ruedas(&juego.vista()).3, 0);
+}
+
+fn responder(reto: &RetoId, respuesta: Respuesta) -> Accion {
+    Accion::Responder {
+        reto: reto.clone(),
+        respuesta,
+        seguridad: None,
+        tiempo_ms: 60_000,
+        compilada: None,
+    }
+}
+
+/// Una hucha empezada con el reto que se pida en su primera rueda.
+fn con_reto(semilla: u64, sirve: impl Fn(&Reto) -> bool) -> Juego {
+    (semilla..semilla + 200)
+        .find_map(|semilla| {
+            let mut juego = Juego::nuevo(semilla);
+            juego.abrir_taquilla();
+            juego.hacer(empezar(HUCHA_1));
+            let id = reto_en_juego(&juego.vista())?;
+            sirve(juego.catalogo.reto(&id)?).then_some(juego)
+        })
+        .expect("ese reto sale con alguna semilla")
+}
+
+/// K41: en la web no hay compilador. Lo que no se conoce no es un fallo: no enciende piloto y vuelve
+/// la misma pregunta.
+#[test]
+fn una_respuesta_desconocida_no_es_un_fallo_y_vuelve_la_misma_pregunta() {
+    use nucleo::contenido::{Cuerpo, ModoRespuesta};
+    let mut juego = con_reto(0, |reto| {
+        matches!(
+            reto.cuerpo,
+            Cuerpo::Hueco {
+                modo: ModoRespuesta::Escribir,
+                ..
+            }
+        )
+    });
+    let reto = reto_en_juego(&juego.vista()).unwrap();
+    let respuesta = Respuesta::Huecos {
+        valores: vec!["1 + 1".into()],
+    };
+    let eventos = de_la_cerradura(juego.hacer(responder(&reto, respuesta)).eventos);
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Desconocida);
+    assert_eq!(
+        eventos[1..],
+        [Evento::RuedaEnEspera {
+            rueda: 1,
+            vuelve_tras: 3
+        }]
+    );
+    assert_eq!(ruedas(&juego.vista()).3, 0);
+    juego.contestar(true);
+    juego.contestar(true);
+    assert_eq!(reto_en_juego(&juego.vista()), Some(reto));
+}
+
+/// En el escritorio decide el compilador (plan 2.4.5). De lo que el contenido ya conoce, no.
+#[test]
+fn una_respuesta_desconocida_vale_lo_que_diga_el_compilador() {
+    use nucleo::contenido::{Cuerpo, ModoRespuesta};
+    let probar = |valor: &str, compilada| {
+        let mut juego = con_reto(0, |reto| {
+            matches!(
+                reto.cuerpo,
+                Cuerpo::Hueco {
+                    modo: ModoRespuesta::Escribir,
+                    ..
+                }
+            )
+        });
+        let reto = reto_en_juego(&juego.vista()).unwrap();
+        let mut accion = responder(
+            &reto,
+            Respuesta::Huecos {
+                valores: vec![valor.into()],
+            },
+        );
+        let Accion::Responder {
+            compilada: dicho, ..
+        } = &mut accion
+        else {
+            unreachable!()
+        };
+        *dicho = compilada;
+        let eventos = de_la_cerradura(juego.hacer(accion).eventos);
+        (veredicto(&eventos[0]), ruedas(&juego.vista()).3)
+    };
+    assert_eq!(probar("1 + 1", None), (Veredicto::Desconocida, 0));
+    assert_eq!(probar("1 + 1", Some(true)), (Veredicto::AbiertaConNota, 0));
+    assert_eq!(probar("1 + 1", Some(false)), (Veredicto::Alarma, 1));
+}
+
+/// K34: «No compila» estaba bien y el motivo no. Ni abre ni enciende piloto, y vuelve otra pregunta.
+#[test]
+fn un_casi_no_enciende_piloto_y_vuelve_con_otra_pregunta() {
+    use nucleo::contenido::{Cuerpo, Dictamen};
+    let mut juego = con_reto(0, |reto| {
+        matches!(reto.cuerpo, Cuerpo::Compila { .. })
+            && matches!(reto.dictamen, Some(Dictamen::NoCompila { .. }))
+    });
+    let reto = reto_en_juego(&juego.vista()).unwrap();
+    let Accion::Responder {
+        respuesta: Respuesta::NoCompila { motivo, linea },
+        ..
+    } = contestar(&juego.catalogo, &juego.partida, true)
+    else {
+        panic!("la respuesta es que no compila");
+    };
+    let respuesta = Respuesta::NoCompila {
+        motivo: 1 - motivo,
+        linea,
+    };
+    let eventos = de_la_cerradura(juego.hacer(responder(&reto, respuesta)).eventos);
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Casi);
+    assert!(matches!(eventos[1..], [Evento::RuedaEnEspera { .. }]));
+    assert_eq!(ruedas(&juego.vista()).3, 0);
+    juego.contestar(true);
+    juego.contestar(true);
+    assert_ne!(reto_en_juego(&juego.vista()), Some(reto));
 }
 
 #[test]
@@ -262,7 +383,7 @@ fn se_puede_dejar_una_caja_a_medias_y_repetir_una_abierta() {
     // Repetir la taquilla y volver: la hucha sigue donde estaba.
     let repetida = juego.hacer(empezar(TAQUILLA)).vista.en_juego.unwrap();
     assert!(!repetida.abierta);
-    assert_eq!(repetida.caja.acceso, AccesoCaja::Abierta);
+    assert_eq!(repetida.caja.unwrap().acceso, AccesoCaja::Abierta);
     assert_eq!(juego.hacer(empezar(HUCHA_1)).vista, a_medias);
     // Pulsar otra vez en la caja que ya se tiene delante no cambia nada que guardar.
     assert!(!juego.hacer(empezar(HUCHA_1)).guardar);
@@ -332,16 +453,20 @@ fn el_perfil_y_la_dificultad_se_cambian_y_se_guardan() {
             panuelo: Panuelo::PanueloCardenillo,
         },
     });
-    juego.hacer(Accion::CambiarAjusteDeJuego {
-        ajuste: AjusteDeJuego::Dificultad {
-            valor: Dificultad::Aprendiz,
+    juego.hacer(Accion::CambiarAjustesDeJuego {
+        ajustes: AjustesDeJuego {
+            dificultad: Dificultad::Aprendiz,
+            limite_repaso: 99,
+            ..AjustesDeJuego::default()
         },
     });
     let cargada = Partida::cargar(&juego.partida.exportar(), &juego.catalogo).unwrap();
-    let vista = cargada.vista(&juego.catalogo);
+    let vista = cargada.partida.vista(&juego.catalogo);
     assert_eq!(vista.perfil.alias, "Reme");
     assert_eq!(vista.perfil.trato, Trato::Femenino);
-    assert_eq!(vista.dificultad, Dificultad::Aprendiz);
+    assert_eq!(vista.ajustes.dificultad, Dificultad::Aprendiz);
+    // Un número fuera de sus límites se arregla solo.
+    assert_eq!(vista.ajustes.limite_repaso, 15);
 }
 
 #[test]
@@ -355,8 +480,9 @@ fn el_dia_empieza_a_las_cuatro_y_nunca_retrocede() {
             .partida
             .despachar(&juego.catalogo, accion, ahora)
             .unwrap();
-        let json: serde_json::Value = serde_json::from_str(&juego.partida.exportar()).unwrap();
-        json["reloj"]["dia_actual"].as_u64().unwrap()
+        guardada(&juego.partida)["reloj"]["dia_actual"]
+            .as_u64()
+            .unwrap()
     };
     const DIA: u32 = 24 * 60;
     assert_eq!(dia_tras(3 * DIA + 90), 2); // la 1:30 cuenta como la noche anterior
@@ -369,13 +495,13 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
     let mut juego = Juego::nuevo(11);
     juego.abrir_taquilla();
     juego.hacer(empezar(HUCHA_1));
-    let buena: serde_json::Value = serde_json::from_str(&juego.partida.exportar()).unwrap();
+    let buena = guardada(&juego.partida);
     let cargar = |estropear: &dyn Fn(&mut serde_json::Value)| {
         let mut json = buena.clone();
         estropear(&mut json);
         Partida::cargar(&json.to_string(), &juego.catalogo)
     };
-    assert_eq!(cargar(&|_| {}).unwrap(), juego.partida);
+    assert_eq!(cargar(&|_| {}).unwrap().partida, juego.partida);
 
     // De una versión más nueva: ni se intenta leer el resto.
     let nueva = Partida::cargar(r#"{"version":2,"lo_que_sea":true}"#, &juego.catalogo);
@@ -384,12 +510,12 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
     let danadas: [&dyn Fn(&mut serde_json::Value); 8] = [
         &|j| j["version"] = 0.into(),
         &|j| j["perfil"] = "nadie".into(),
-        &|j| j["caja_en_juego"] = "J00".into(),
-        &|j| j["cajas"]["no-existe"] = j["cajas"][HUCHA_1].clone(),
-        &|j| j["cajas"][TAQUILLA] = j["cajas"][HUCHA_1].clone(),
-        &|j| j["cajas"][TAQUILLA]["combinacion"] = serde_json::json!([1, 2]),
-        &|j| j["cajas"][HUCHA_1]["cola"] = serde_json::json!([0, 1, 2, 9]),
-        &|j| j["cajas"][HUCHA_1]["pilotos"] = 4.into(),
+        &|j| j["en_juego"]["caja"] = "J00".into(),
+        &|j| j["economia"]["monedas"] = (-5).into(),
+        &|j| j["cajas"][TAQUILLA]["taquilla"]["combinacion"] = serde_json::json!([1, 2]),
+        &|j| j["cajas"][HUCHA_1]["ruedas"]["cola"] = serde_json::json!([0, 1, 2, 9]),
+        &|j| j["cajas"][HUCHA_1]["ruedas"]["pilotos"] = 4.into(),
+        &|j| j["rng"] = "azar".into(),
     ];
     for (caso, estropear) in danadas.into_iter().enumerate() {
         assert!(
@@ -397,4 +523,24 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
             "el caso {caso} se ha cargado"
         );
     }
+}
+
+/// Entre una versión y otra puede desaparecer una caja o cambiar por dentro: se aparta esa, y lo demás
+/// sigue donde estaba.
+#[test]
+fn una_caja_que_ya_no_encaja_se_aparta_y_el_resto_sigue() {
+    let mut juego = Juego::nuevo(12);
+    juego.abrir_taquilla();
+    juego.hacer(empezar(HUCHA_1));
+    let mut json = guardada(&juego.partida);
+    // Lo que se guardó de una pregunta que ya no existe.
+    let rueda = &mut json["cajas"][HUCHA_1]["ruedas"]["ruedas"][2];
+    rueda["variante"] = "R00.999".into();
+    rueda["vistas"] = serde_json::json!(["R00.999"]);
+    let cargada = Partida::cargar(&json.to_string(), &juego.catalogo).unwrap();
+    assert_eq!(cargada.apartadas, [CajaId(HUCHA_1.into())]);
+    let vista = cargada.partida.vista(&juego.catalogo);
+    assert_eq!(vista.en_juego, None);
+    assert_eq!(vista.cajas[0].acceso, AccesoCaja::Abierta);
+    assert_eq!(vista.cajas[1].acceso, AccesoCaja::Disponible);
 }

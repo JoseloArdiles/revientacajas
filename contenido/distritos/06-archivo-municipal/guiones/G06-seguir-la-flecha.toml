@@ -1,0 +1,47 @@
+# Guion G06-seguir-la-flecha: `*` llega a lo que hay al otro lado del pase (C06.5), con un número. Compila.
+# Con una función en medio es la pregunta de R06.8.
+id = "G06-seguir-la-flecha"
+titulo = "Seguir la flecha"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut monedas = 50;
+    let pase = &mut monedas;
+    *pase += 20;
+    println!("Hay {monedas} monedas");
+}
+'''
+resultado = { tipo = "compila", salida = "Hay 70 monedas\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "monedas", mutable = true, valor = { entero = 50 } }]
+narracion = "`monedas` es un número: está entero en la bandeja. También se puede prestar, igual que un `String`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "monedas", a = "pase", tipo = "obra" }]
+narracion = "`pase` recibe un pase de obra sobre `monedas`. Mira qué hay en su casillero: no un 50, sino una flecha."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "*pase", operador = "suma", numero = 20 }]
+narracion = "`pase` es la flecha; `*pase`, lo que hay al final de ella. La suma llega al casillero de `monedas`, que pasa a valer 70."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "monedas" },
+    { op = "imprimir", texto = "Hay 70 monedas" },
+]
+narracion = "El pase ya no se usa más, y `monedas` se puede volver a leer. Tiene el valor nuevo."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja. No había ninguna taquilla que vaciar."

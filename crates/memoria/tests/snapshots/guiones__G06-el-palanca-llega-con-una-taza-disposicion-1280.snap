@@ -1,0 +1,99 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-el-palanca-llega-con-una-taza a 1280 de ancho, 308 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero mesa Vivo                        (18, 62) 561×48 halo
+   t3             taquilla 08 «plano 3» (7 casillas)         (691, 36) 124×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero mesa Vivo                        (18, 62) 561×48
+   c7             casillero reme Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «plano 3» (7 casillas)         (691, 36) 124×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita                                (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p6           Visita: (571, 142) → (579, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero mesa Vivo                        (18, 62) 561×48
+   c7             casillero reme Vivo                        (18, 118) 561×48 halo
+   t3             taquilla 08 «plano 3» (7 casillas)         (691, 36) 124×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita                                (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p6           Visita: (571, 142) → (579, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×200
+   c5             casillero mesa Vivo                        (18, 62) 561×48
+   c7             casillero reme Vivo                        (18, 118) 561×48
+   c9             casillero jefe Vivo                        (18, 174) 561×48 halo
+   t3             taquilla 08 «plano 3» (7 casillas)         (691, 36) 124×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita caducado                       (543, 128) 28×28
+   p8             pase Visita                                (543, 184) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p8           Visita: (571, 198) → (579, 86)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×256
+   c5             casillero mesa Vivo                        (18, 62) 561×48 ✕
+   c7             casillero reme Vivo                        (18, 118) 561×48
+   c9             casillero jefe Vivo                        (18, 174) 561×48 realce
+   c11            casillero palanca Vivo                     (18, 230) 561×48 halo
+   t3             taquilla 08 «plano 3» (7 casillas)         (691, 36) 124×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita caducado                       (543, 128) 28×28
+   p8             pase Visita                                (543, 184) 28×28 realce
+   p10            pase Obra                                  (543, 240) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p8           Visita: (571, 198) → (579, 86)
+   k-p10          Obra: (571, 254) → (579, 86)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×256
+   c5             casillero mesa Vivo                        (18, 62) 561×48
+   c7             casillero reme Vivo                        (18, 118) 561×48
+   c9             casillero jefe Vivo                        (18, 174) 561×48
+   c11            casillero palanca Vivo                     (18, 230) 561×48 halo
+   t3             taquilla 08 «plano 3 y una taza» (18 casillas) (691, 36) 300×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita caducado                       (543, 128) 28×28
+   p8             pase Visita                                (543, 184) 28×28
+   p10            pase Obra                                  (543, 240) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p8           Visita: (571, 198) → (579, 86)
+   k-p10          Obra: (571, 254) → (579, 86)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×292
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×292
+   b1             bandeja de main                            (8, 36) 581×256
+   c5             casillero mesa Vivo                        (18, 62) 561×48
+   c7             casillero reme Vivo                        (18, 118) 561×48
+   c9             casillero jefe Vivo                        (18, 174) 561×48 halo
+   c11            casillero palanca Vivo                     (18, 230) 561×48
+   t3             taquilla 08 «plano 3 y una taza» (18 casillas) (691, 36) 300×64
+   l4             llave de la 08                             (543, 72) 28×28
+   p6             pase Visita caducado                       (543, 128) 28×28
+   p8             pase Visita                                (543, 184) 28×28
+   p10            pase Obra caducado                         (543, 240) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p8           Visita: (571, 198) → (579, 86)

@@ -1,0 +1,51 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `botines` (Vec<u32>) es dueño de la taquilla 08: un estante con [120, 40, 300, 15, 90], 5 de 5 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), ocupada
+── Paso 3 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `botines` a `cinta`. `botines` ya no se puede usar. Se monta una cinta que saldrá de `botines.into_iter()`. Está parada: nadie recoge todavía al final.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c6 cinta: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), ocupada
+── Paso 4 · línea 7
+   Línea 7: `sum()` recoge al final: ahora sí se mueve la cinta. 120 entra en la cinta: llega al final como 12.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c6 cinta: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), ocupada
+── Paso 5 · línea 7
+   Línea 7: 40 entra en la cinta: la retiran en la estación 1. 300 entra en la cinta: llega al final como 30.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c6 cinta: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), ocupada
+── Paso 6 · línea 7
+   Línea 7: 15 entra en la cinta: la retiran en la estación 1. 90 entra en la cinta: llega al final como 9.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c6 cinta: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), ocupada
+── Paso 7 · línea 3
+   Línea 3: La taquilla 08 se vacía. La cinta se para. Al final queda 51. `total` (u32) guarda 51 en la bandeja.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c25 total: u32, vivo, valor 51
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), vaciada en la línea 3
+── Paso 8 · línea 8
+   Línea 8: Se lee `total`: vale 51.
+   bandeja b1 de main
+     c5 botines: Vec<u32>, movido en la línea 3, gancho vacío
+     c25 total: u32, vivo, valor 51
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), vaciada en la línea 3
+── Paso 9 · línea 9
+   Línea 9: Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: [120, 40, 300, 15, 90], 5 de Some(5), vaciada en la línea 3

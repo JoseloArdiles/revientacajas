@@ -1,0 +1,91 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.23"
+tipo = "compila"
+titulo = "Harina en la báscula"
+nivel = "N2"
+conceptos = ["C05.9", "C05.5"]
+estado = "publicado"
+enunciado = "La carga pasa por la báscula de la aduana y después se anuncia. ¿Compila este programa?"
+codigo = '''
+fn pesar(saco: String) -> String {
+    println!("En la báscula: {saco}");
+    saco
+}
+
+fn main() {
+    let carga = String::from("harina");
+    pesar(carga);
+    println!("De vuelta: {carga}");
+}
+'''
+libro = "4.1"
+explicacion = """
+En la línea 8, `carga` entrega su llave a `pesar`. La función la devuelve en su última línea, pero al otro lado no hay nadie que la
+guarde: la taquilla se vacía ahí mismo. En la 9, `carga` sigue con el gancho vacío, y sale el artículo E0382. Con
+`let carga = pesar(carga);` la llave tendría dónde colgarse.
+"""
+explicacion_facil = """
+En la línea 8, `carga` entrega su llave a `pesar`: el permiso para usar el texto.
+`pesar` la devuelve en su última línea, pero `main` no la guarda.
+La taquilla se vacía ahí mismo.
+
+En la línea 9, `carga` ya no tiene la llave. Es el artículo E0382.
+
+El arreglo es `let carga = pesar(carga);`.
+Así, una variable nueva guarda la llave que vuelve.
+"""
+guion = "G05-harina-en-la-bascula"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función puede devolver una llave. ¿Qué hace falta para quedarse con ella?" },
+    { herramienta = "rayos_x", texto = "La flecha de la línea 1 dice que sale un `String`. Mira qué se hace con él en la línea de la llamada.", lineas = [1, 8] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn limpiar(farol: String) -> String {
+    farol
+}
+
+fn main() {
+    let sucio = String::from("farol de popa");
+    let limpio = limpiar(sucio);
+    println!("Brilla el {limpio}");
+}
+''', salida = '''
+Brilla el farol de popa
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 9 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`pesar` no devuelve nada: le falta un `return`"
+malentendido = "return-es-obligatorio"
+feedback = "Sí devuelve: su última línea es `saco`, sin `;`, y eso basta. El problema está en `main`, que no guarda lo que le llega."
+
+[[compila.motivos]]
+texto = "Nadie guarda la llave que devuelve `pesar`"
+correcto = true
+
+[[compila.motivos]]
+texto = "El `println!` de la línea 2 se quedó con el saco"
+malentendido = "imprimir-consume"
+feedback = "`println!` solo mira. Después de imprimir, `saco` todavía tiene la llave, y por eso la puede devolver en la línea 3."
+
+[[compila.salidas]]
+salida = '''
+En la báscula: harina
+De vuelta: harina
+'''
+malentendido = "la-llave-vuelve-sola"
+feedback = "Es lo que se pretende, y la función hace su parte: devuelve la llave. Pero no vuelve sola a `carga`: hay que guardarla con un `let`."
+
+[[compila.salidas]]
+salida = '''
+En la báscula: harina
+De vuelta: 
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Bien visto: `carga` ya no tiene nada. Pero Rust no imprime un hueco. Si no hay llave, el programa ni siquiera compila."

@@ -5,26 +5,34 @@
 //! carpetas de Cargo y después en el `PATH` de usuario **leído del registro**, y se llama al
 //! `rustc.exe` real por su ruta, sin el *proxy* de `rustup`.
 
+use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
+use std::sync::mpsc;
 
 use serde::{Deserialize, Serialize};
+
+use crate::proceso::sin_ventana;
 
 /// Versión mínima: la edición 2024 la exige.
 const VERSION_MINIMA: (u32, u32) = (1, 85);
 
 /// El `rustc` que usa el taller.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Rustc {
     /// Ruta real de `rustc.exe` (no el *proxy* de `rustup`).
+    #[cfg_attr(feature = "ts", tsify(type = "string"))]
     pub ruta: PathBuf,
     /// Carpeta de `rustup.exe` y `cargo.exe`, si se instaló con `rustup`.
+    #[cfg_attr(feature = "ts", tsify(type = "string | null"))]
     pub rustup: Option<PathBuf>,
     pub version: String,
 }
 
 /// Lo que la interfaz enseña en «Preparar el taller».
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum EstadoTaller {
     /// Todo listo para compilar.
@@ -52,26 +60,55 @@ pub fn buscar_rustc() -> EstadoTaller {
 }
 
 /// Ejecuta `rustup target add wasm32-wasip1` y devuelve lo que escribió (comando
-/// `preparar_taller`, solo tras confirmar el jugador).
-pub fn preparar(rustc: &Rustc) -> Result<String, String> {
+/// `preparar_taller`, solo tras confirmar el jugador). `ver` recibe cada línea en cuanto sale, para
+/// enseñarla en vivo.
+pub fn preparar(rustc: &Rustc, ver: impl FnMut(&str)) -> Result<String, String> {
     let carpeta = rustc
         .rustup
         .as_ref()
         .ok_or("Este Rust no se instaló con rustup: instala wasm32-wasip1 a mano.")?;
-    let salida = Command::new(carpeta.join(ejecutable("rustup")))
-        .args(["target", "add", "wasm32-wasip1"])
-        .output()
-        .map_err(|e| format!("No se pudo lanzar rustup: {e}"))?;
-    let texto = format!(
-        "{}{}",
-        String::from_utf8_lossy(&salida.stdout),
-        String::from_utf8_lossy(&salida.stderr)
-    );
-    if salida.status.success() {
-        Ok(texto)
-    } else {
-        Err(texto)
+    let mut orden = Command::new(carpeta.join(ejecutable("rustup")));
+    orden.args(["target", "add", "wasm32-wasip1"]);
+    let (bien, texto) = seguir(orden, ver).map_err(|e| format!("No se pudo lanzar rustup: {e}"))?;
+    if bien { Ok(texto) } else { Err(texto) }
+}
+
+/// Ejecuta `orden` y va pasando a `ver` cada línea de sus dos salidas según llega. Devuelve si acabó
+/// bien y todo lo que escribió.
+fn seguir(mut orden: Command, mut ver: impl FnMut(&str)) -> std::io::Result<(bool, String)> {
+    let mut hijo = sin_ventana(&mut orden)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()?;
+    // Un hilo por salida: si se leyera primero una entera, la otra podría llenarse y bloquear.
+    let (envio, recibo) = mpsc::channel::<String>();
+    let salidas: [Option<Box<dyn Read + Send>>; 2] = [
+        hijo.stdout.take().map(|s| Box::new(s) as _),
+        hijo.stderr.take().map(|s| Box::new(s) as _),
+    ];
+    for salida in salidas.into_iter().flatten() {
+        let envio = envio.clone();
+        std::thread::spawn(move || {
+            let mut lector = BufReader::new(salida);
+            let mut linea = Vec::new();
+            while lector.read_until(b'\n', &mut linea).is_ok_and(|n| n > 0) {
+                let texto = String::from_utf8_lossy(&linea).trim_end().to_string();
+                if envio.send(texto).is_err() {
+                    break;
+                }
+                linea.clear();
+            }
+        });
     }
+    drop(envio); // Así el recorrido acaba cuando acaban los dos hilos.
+    let mut texto = String::new();
+    for linea in recibo {
+        ver(&linea);
+        texto.push_str(&linea);
+        texto.push('\n');
+    }
+    Ok((hijo.wait()?.success(), texto))
 }
 
 fn localizar() -> Option<Rustc> {
@@ -193,7 +230,8 @@ fn version_suficiente(version: &str) -> bool {
 }
 
 fn salida_de(programa: &Path, argumentos: &[&str]) -> Option<String> {
-    let salida = Command::new(programa).args(argumentos).output().ok()?;
+    let mut orden = Command::new(programa);
+    let salida = sin_ventana(orden.args(argumentos)).output().ok()?;
     salida
         .status
         .success()

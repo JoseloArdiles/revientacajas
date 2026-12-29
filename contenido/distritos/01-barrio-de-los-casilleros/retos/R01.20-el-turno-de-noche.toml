@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.20"
+tipo = "arreglar"
+titulo = "El turno de noche"
+nivel = "N3"
+conceptos = ["C01.4", "C01.6"]
+estado = "publicado"
+enunciado = "El programa tiene que imprimir `Turno 1` y después `Turno 2`. ¿Qué cambio lo consigue?"
+codigo = '''
+fn main() {
+    @@crear:let turno = 1@@;
+    println!("Turno {turno}");
+    @@pasar:turno = 2@@;
+    println!("Turno {turno}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`turno` tiene que valer 1 y después 2: es **la misma cosa que cambia**, y eso se dice con `let mut`. La línea 4 se
+queda como está. Las demás propuestas o no tocan el lacre, o hacen que el programa imprima otra cosa.
+"""
+explicacion_facil = """
+`turno` vale 1 y después vale 2.
+Es **la misma variable, que cambia**. Eso se pide con `let mut`.
+La línea 4 se queda como está.
+
+Con algunas propuestas, la variable sigue sin poder cambiar.
+Con las demás, el programa imprime otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea se queja y qué línea hay que cambiar? No siempre son la misma." },
+    { herramienta = "rayos_x", texto = "Después del cambio, sigue el valor de `turno` hasta cada `println!`.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "Si `alarmas` tiene que pasar de 0 a 1, se crea con `let mut alarmas = 0;`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 4 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Turno 1
+Turno 2
+'''
+
+[[arreglar.propuestas]]
+zonas = { crear = "let mut turno = 1", pasar = "turno = 2" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { crear = "let turno = 1", pasar = "mut turno = 2" }
+malentendido = "cambiar-sin-mut"
+feedback = "La palabra es la buena, pero en el sitio equivocado: la tapa se pide al crear el casillero, no al cambiarlo."
+
+[[arreglar.propuestas]]
+zonas = { crear = "let turno = 2", pasar = "turno = 2" }
+malentendido = "compila-lo-que-puede"
+feedback = "Aunque el valor sea el mismo, la línea 4 sigue escribiendo en un casillero lacrado. Y el primer cartel diría «Turno 2»."
+
+[[arreglar.propuestas]]
+zonas = { crear = "const turno: u32 = 1", pasar = "turno = 2" }
+malentendido = "inmutable-es-constante"
+feedback = "Una constante es todavía más fija que una variable lacrada: no se puede cambiar de ninguna manera."

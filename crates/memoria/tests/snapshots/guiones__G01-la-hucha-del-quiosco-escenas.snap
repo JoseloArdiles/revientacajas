@@ -1,0 +1,43 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 3
+   Línea 3: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 4
+   Línea 4: `botin` (u32) guarda 100 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 100
+── Paso 3 · línea 5
+   Línea 5: `alarmas` (i32) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 100
+     c4 alarmas: i32, vivo, valor 0
+── Paso 4 · línea 6
+   Línea 6: Se lee `botin`: vale 100. `botin` pasa a valer 150.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+     c4 alarmas: i32, vivo, valor 0
+── Paso 5 · línea 7
+   Línea 7: Se lee `alarmas`: vale 0. `alarmas` (i32) guarda 1 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+     c4 alarmas: i32 (tapado), vivo, valor 0
+     c5 alarmas: i32, vivo, valor 1
+── Paso 6 · línea 8
+   Línea 8: `mensaje` (&str) mira un rótulo pintado, "Noche tranquila": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+     c4 alarmas: i32 (tapado), vivo, valor 0
+     c5 alarmas: i32, vivo, valor 1
+     c7 mensaje: &str, vivo, "Noche tranquila"
+── Paso 7 · línea 9
+   Línea 9: Se lee `botin`: vale 150. Se lee `alarmas`: vale 1. `mensaje` mira su rótulo.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+     c4 alarmas: i32 (tapado), vivo, valor 0
+     c5 alarmas: i32, vivo, valor 1
+     c7 mensaje: &str, vivo, "Noche tranquila"
+── Paso 8 · línea 10
+   Línea 10: Termina `main`: su bandeja se retira del mostrador.

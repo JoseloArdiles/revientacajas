@@ -1,0 +1,149 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J03m.
+id = "J03"
+tipo = "escribir"
+titulo = "Las herramientas del cerrajero"
+nivel = "J"
+conceptos = ["C03.3", "C03.5", "C02.4"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe las tres funciones: lo que se lleva cada ladrón, lo que sobra al repartir y el bonus, que son 10 monedas por cada intento sin gastar. Pon cada cuenta en el sitio de su `todo!()`:"
+enunciado_facil = "Escribe las 3 funciones: lo que se lleva cada ladrón, lo que sobra al repartir y el bonus. El bonus son 10 monedas por cada intento sin gastar. Pon cada cuenta en el sitio de su `todo!()`:"
+libro = "3.3"
+explicacion = """
+`/` da la parte de cada uno y `%`, lo que sobra: entre los dos no se pierde ni una moneda. El bonus es una multiplicación, y
+con 0 intentos da 0 sin hacer nada especial. En las tres, el resultado es la última línea, sin `;`.
+"""
+explicacion_facil = """
+`/` da la parte de cada uno y `%` da lo que sobra.
+Entre los 2 no se pierde ninguna moneda.
+
+El bonus es una multiplicación: `intentos * 10`.
+Con 0 intentos da 0, sin hacer nada especial.
+
+En las 3 funciones, el resultado es la última línea, sin `;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las tres firmas prometen un `u32`. ¿Qué tiene que quedar en la última línea de cada función?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba y qué le has devuelto. Ve de una en una: mientras una función tenga su `todo!()`, sus pruebas no pasan." },
+    { herramienta = "chuleta", texto = "En palabras: la parte es el botín dividido entre los ladrones; lo que sobra, el resto de esa misma división; el bonus, los intentos por diez." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32",
+    "fn lo_que_sobra(botin: u32, ladrones: u32) -> u32",
+    "fn bonus(intentos: u32) -> u32",
+]
+plantilla = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    todo!()
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    todo!()
+}
+
+fn bonus(intentos: u32) -> u32 {
+    todo!()
+}
+'''
+solucion = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin % ladrones
+}
+
+fn bonus(intentos: u32) -> u32 {
+    intentos * 10
+}
+'''
+montaje = "J03m"
+
+[[escribir.pruebas]]
+nombre = "900 monedas entre 3: 300 para cada uno"
+visible = true
+codigo = '''
+comparar(parte_de_cada_uno(900, 3), 300);
+'''
+
+[[escribir.pruebas]]
+nombre = "Si el reparto es exacto, no sobra nada"
+visible = true
+codigo = '''
+comparar(lo_que_sobra(900, 3), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Con 4 intentos sin gastar, 40 monedas"
+visible = true
+codigo = '''
+comparar(bonus(4), 40);
+'''
+
+[[escribir.pruebas]]
+nombre = "La parte de cada uno no se redondea"
+visible = false
+codigo = '''
+comparar(parte_de_cada_uno(1000, 3), 333);
+comparar(parte_de_cada_uno(11, 4), 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Lo que no se puede repartir, sobra"
+visible = false
+codigo = '''
+comparar(lo_que_sobra(1000, 3), 1);
+comparar(lo_que_sobra(11, 4), 3);
+'''
+
+[[escribir.pruebas]]
+nombre = "Más ladrones que monedas"
+visible = false
+codigo = '''
+comparar(parte_de_cada_uno(2, 5), 0);
+comparar(lo_que_sobra(2, 5), 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Sin intentos no hay bonus"
+visible = false
+codigo = '''
+comparar(bonus(0), 0);
+comparar(bonus(1), 10);
+'''
+
+# Los tres pasan las pruebas que se ven y caen en alguna de las ocultas.
+[[escribir.impostores]]
+nombre = "Redondea la parte hacia arriba"
+codigo = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    (botin + ladrones - 1) / ladrones
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Saca el resto de la parte, y no del botín"
+codigo = '''
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones % ladrones
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da un bonus aunque no quede ningún intento"
+codigo = '''
+fn bonus(intentos: u32) -> u32 {
+    if intentos == 0 {
+        return 10;
+    }
+    intentos * 10
+}
+'''

@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Lo que has escrito.
+── Paso 2 · línea 1
+   Línea 1: Revisión: El Escribano lo lee entero.
+── Paso 3 · línea 1
+   Línea 1: Maletín: Conforme: ya hay programa.
+── Paso 4 · línea 2
+   Línea 2: Ejecución: El programa se pone en marcha.
+── Paso 5 · línea 4
+   Línea 4: No cambia nada en la memoria.

@@ -1,0 +1,42 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.54. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.54-una-cuenta-para-dos.toml
+---
+{
+  "reto": "R06.54",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `reme`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0382]: use of moved value: `reme`\n --> src/main.rs:6:5\n  |\n3 |     let reme = &mut planos;\n  |         ---- move occurs because `reme` has type `&mut i32`, which does not implement the `Copy` trait\n4 |     let jefe = reme;\n  |                ---- value moved here\n5 |     *jefe += 2;\n6 |     *reme += 3;\n  |     ^^^^^^^^^^ value used here after move",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `reme` has type `&mut i32`, which does not implement the `Copy` trait",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

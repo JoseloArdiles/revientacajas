@@ -10,11 +10,13 @@
  * Por qué es un archivo aparte y no un <script> en línea: así la política de seguridad de
  * contenidos (CSP) no tiene que permitir scripts en línea.
  *
- * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa, o el bloque
- * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
- * <html> los atributos que usa tokens.css: data-tema, data-esmalte, data-movimiento,
- * data-contraste, data-daltonismo y la variable --escala-texto. Si la clave no existe o está
- * dañada, usa los valores por defecto y no falla.
+ * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa (la de esta
+ * pestaña, si ya ha abierto una), o el bloque «equipo» si no hay ninguna (3.12.13); resuelve
+ * «Como el sistema» y «Según la hora», y pone en
+ * <html> los atributos que usan tokens.css y base.css: data-tema, data-esmalte, data-movimiento,
+ * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado,
+ * data-enlaces, data-lectura, data-paralaje y data-pilotos, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
+ * la clave no existe o está dañada, usa los valores por defecto y no falla.
  *
  * La interfaz reutiliza estas mismas funciones (window.rcTema) para aplicar los cambios: así solo
  * hay un sitio que decide qué atributo corresponde a cada ajuste.
@@ -32,7 +34,8 @@
 		try {
 			var todo = JSON.parse(localStorage.getItem(CLAVE) || 'null');
 			if (!todo || typeof todo !== 'object') return {};
-			var partida = todo.activa && todo.partidas ? todo.partidas[todo.activa] : null;
+			var activa = sessionStorage.getItem('rc.partida') || todo.activa;
+			var partida = activa && todo.partidas ? todo.partidas[activa] : null;
 			return (partida && typeof partida === 'object' ? partida : todo.equipo) || {};
 		} catch (e) {
 			// JSON roto o localStorage bloqueado (modo privado estricto): valores por defecto.
@@ -63,6 +66,9 @@
 		var movimiento = bloque.movimiento || {};
 		var acceso = bloque.acceso || {};
 
+		// «Lectura fácil» manda sobre lo que elige por su cuenta: el aire, el ancho y los adornos (4.15.6).
+		var facil = lectura.facil === true;
+
 		var tema;
 		if (aspecto.modo_color === 'noche' || aspecto.modo_color === 'dia') {
 			tema = aspecto.modo_color;
@@ -91,7 +97,10 @@
 				? aspecto.esmalte
 				: 'serie';
 
-		var daltonismo = acceso.daltonismo === 'rojo-verde' ? 'rojo-verde' : 'no';
+		var daltonismo =
+			acceso.daltonismo === 'rojo-verde' || acceso.daltonismo === 'azul-amarillo'
+				? acceso.daltonismo
+				: 'no';
 
 		// Solo valen los 7 pasos; cualquier otro número va al paso más cercano.
 		var pedido = Number(lectura.tamano) || 1;
@@ -105,7 +114,19 @@
 			movimiento: mov,
 			contraste: contraste,
 			daltonismo: daltonismo,
-			escala: escala
+			foco: acceso.foco === true ? 'visible' : 'normal',
+			zonas: acceso.zonas === 56 ? 56 : 44,
+			escala: escala,
+			escalaCodigo: { mas: 1.15, menos: 0.9 }[lectura.tamano_codigo] || 1,
+			medida: facil ? 56 : lectura.medida === 80 ? 80 : 64,
+			interlineado: facil || lectura.interlineado === 'amplio' ? 'amplio' : 'normal',
+			enlaces: lectura.subrayar_enlaces === false ? 'lisos' : 'subrayados',
+			fondos: facil || aspecto.fondos === 'sencillos' ? 'sencillos' : 'completos',
+			texturas: facil || aspecto.texturas === false ? 'no' : 'si',
+			lectura: facil ? 'facil' : 'normal',
+			// Con las animaciones reducidas, ni los fondos se mueven ni los pilotos laten, se diga lo que se diga (5.7.5).
+			paralaje: mov === 'completo' && !facil && movimiento.paralaje !== false ? 'si' : 'no',
+			pilotos: mov === 'completo' && movimiento.pilotos !== false ? 'laten' : 'fijos'
 		};
 	}
 
@@ -118,7 +139,18 @@
 		raiz.dataset.movimiento = r.movimiento;
 		raiz.dataset.contraste = r.contraste;
 		raiz.dataset.daltonismo = r.daltonismo;
+		raiz.dataset.foco = r.foco;
+		raiz.dataset.fondos = r.fondos;
+		raiz.dataset.texturas = r.texturas;
+		raiz.dataset.interlineado = r.interlineado;
+		raiz.dataset.enlaces = r.enlaces;
+		raiz.dataset.lectura = r.lectura;
+		raiz.dataset.paralaje = r.paralaje;
+		raiz.dataset.pilotos = r.pilotos;
 		raiz.style.setProperty('--escala-texto', String(r.escala));
+		raiz.style.setProperty('--escala-codigo', String(r.escalaCodigo));
+		raiz.style.setProperty('--medida', r.medida + 'ch');
+		raiz.style.setProperty('--zona-pulsable', r.zonas + 'px');
 		return r;
 	}
 

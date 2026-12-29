@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.14"
+tipo = "compila"
+titulo = "Ensaya la banda municipal"
+nivel = "N1"
+conceptos = ["C10.2"]
+estado = "publicado"
+enunciado = "El departamento de Música tiene otro dentro, el de las trompetas. ¿Compila este programa?"
+codigo = '''
+mod musica {
+    pub fn ensayar() {
+        println!("Ensayan todos");
+    }
+
+    pub mod trompetas {
+        pub fn ensayar() {
+            println!("Ensayan las trompetas");
+        }
+    }
+}
+
+fn main() {
+    musica::trompetas::ensayar();
+    musica::ensayar();
+}
+'''
+libro = "7.2"
+explicacion = """
+Un departamento puede tener otros dentro, y así sale el [[arbol-de-modulos|árbol de módulos]], el organigrama. El camino los nombra de fuera a
+dentro: `musica::trompetas::ensayar`. Hay dos funciones `ensayar`, cada una en su sitio, y llamar a la de dentro no ejecuta la de
+fuera.
+"""
+explicacion_facil = """
+Un módulo puede llevar otros dentro. Así sale el [[arbol-de-modulos|árbol de módulos]].
+El camino los nombra de fuera a dentro: `musica::trompetas::ensayar`.
+
+Hay 2 funciones `ensayar`, cada una en su módulo.
+Cuando llamas a la de dentro, la de fuera no se ejecuta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién decide lo que se ejecuta primero: el orden de los `mod` o las líneas de `main`?" },
+    { herramienta = "rayos_x", texto = "Sigue cada camino de izquierda a derecha, hasta su función.", lineas = [14, 15] },
+    { herramienta = "chuleta", texto = "Si `mod bajos` está dentro de `mod coro`, y los dos tienen una `cantar`, `coro::bajos::cantar()` solo llama a la de `bajos`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ensayan las trompetas
+Ensayan todos
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Un `mod` no puede ir dentro de otro"
+malentendido = "un-mod-no-lleva-otro"
+feedback = "Sí puede, y ese puede llevar otros. El camino los nombra en orden, con `::` entre uno y otro."
+
+[[compila.motivos]]
+texto = "Hay dos funciones `ensayar`, y chocan"
+malentendido = "un-nombre-para-todo-el-edificio"
+feedback = "Cada una está en su departamento, y el camino dice a cuál se llama. Chocarían dos en el mismo."
+
+[[compila.motivos]]
+texto = "A `mod musica` le falta su `pub`"
+malentendido = "el-modulo-de-al-lado-lleva-pub"
+feedback = "`musica` y `main` están los dos en la entrada del edificio, y desde ahí se ve. Lo de dentro sí lleva su `pub`."
+
+[[compila.salidas]]
+salida = '''
+Ensayan las trompetas
+Ensayan todos
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Ensayan todos
+Ensayan las trompetas
+'''
+malentendido = "un-mod-se-ejecuta"
+feedback = "En ese orden están escritas, pero un `mod` no se ejecuta. Manda `main`, que llama primero a las trompetas."

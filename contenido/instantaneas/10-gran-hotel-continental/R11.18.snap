@@ -1,0 +1,95 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.18-nada-por-menos-de-cinco.toml
+---
+{
+  "reto": "R11.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:5:12\n  |\n5 |         if *p < 5 {\n  |            ^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:6:13\n  |\n6 |             *p = 5;\n  |             ^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo reparto=&mut precios",
+      "compila": true,
+      "salida": "[5, 12, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo reparto=precios.iter_mut()",
+      "compila": true,
+      "salida": "[5, 12, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto reparto=&precios",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `*p`, which is behind a `&` reference",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0594]: cannot assign to `*p`, which is behind a `&` reference\n --> src/main.rs:6:13\n  |\n4 |     for p in &precios {\n  |              -------- this iterator yields `&` references\n5 |         if *p < 5 {\n6 |             *p = 5;\n  |             ^^^^^^ `p` is a `&` reference, so it cannot be written to\n  |\nhelp: use a mutable iterator instead\n  |\n4 |     for p in &mut precios {\n  |               +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`p` is a `&` reference, so it cannot be written to",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this iterator yields `&` references",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a mutable iterator instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

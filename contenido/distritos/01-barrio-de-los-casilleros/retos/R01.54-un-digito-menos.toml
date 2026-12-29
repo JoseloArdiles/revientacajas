@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.54"
+tipo = "encargo"
+titulo = "Un dígito menos"
+nivel = "N1"
+conceptos = ["C01.8"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "La constante `LONGITUD` manda en toda la etapa. Cámbiala para que el código tenga un dígito menos y el programa anuncie:"
+libro = "3.1"
+explicacion = """
+`const` da nombre a un valor que no cambia mientras el programa está en marcha. `LONGITUD` sirve para crear el código, para
+revisar lo que escribes y para los mensajes: un cambio, y todo sigue de acuerdo. Si el 4 estuviera escrito en cada sitio,
+alguno se quedaría atrás.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las constantes van arriba del todo, fuera de `main` y en mayúsculas." },
+    { herramienta = "rayos_x", texto = "Solo hay que cambiar un número: el de `LONGITUD`." },
+    { herramienta = "chuleta", texto = "`const LONGITUD: usize = 3;`" },
+]
+
+[encargo]
+etapa = "etapa05_azar"
+validacion = "salida_contiene"
+texto = "Una caja fuerte con un código de 3 dígitos distintos."

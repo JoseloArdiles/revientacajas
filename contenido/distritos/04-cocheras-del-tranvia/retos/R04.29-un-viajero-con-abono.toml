@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.29"
+tipo = "senalar"
+titulo = "Un viajero con abono"
+nivel = "N2"
+conceptos = ["C04.8", "C04.6"]
+estado = "publicado"
+enunciado = "Suben cuatro viajeros. El 2 lleva abono y no paga, así que su vuelta se queda a medias:"
+enunciado_facil = "Suben 4 viajeros. El 2 lleva abono y no paga. Por eso su vuelta se queda a medias:"
+codigo = '''
+fn main() {
+    let mut billetes = 0;
+    for viajero in 1..=4 {
+        println!("Sube el {viajero}");
+        if viajero == 2 {
+            continue;
+        }
+        billetes += 1;
+    }
+    println!("Billetes: {billetes}");
+}
+'''
+libro = "3.5"
+explicacion = """
+En la [[vuelta]] del 2, la condición da `true` y se llega a `continue`: lo que queda de esa vuelta, la línea 8, no se hace. El
+`println!` de la 4 ya se había hecho. El bucle sigue con el 3 y con el 4, y al final hay tres billetes.
+"""
+explicacion_facil = """
+En la [[vuelta]] del 2, la condición da `true` y llega el `continue`.
+Lo que queda de esa vuelta es la línea 8, y no se hace.
+La línea 4 sí se ha hecho, porque va antes.
+
+El bucle sigue con el 3 y con el 4.
+Al final hay 3 billetes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`continue` deja una vuelta sin acabar. ¿Qué parte de la vuelta se pierde: la de antes o la de después?" },
+    { herramienta = "rayos_x", texto = "Sigue con el dedo la vuelta del 2: línea 4, línea 5, línea 6. ¿Y ahora?", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "En `for n in 1..=2 { println!(\"{n}\"); if n == 1 { continue; } println!(\"fin\"); }` salen 1, 2 y «fin»." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sube el 1
+Sube el 2
+Sube el 3
+Sube el 4
+Billetes: 3
+'''
+
+[senalar]
+pregunta = "Toca la línea que se hace con los demás viajeros, pero no con el 2."
+lineas = [8]
+
+[porque]
+razones = [
+    { texto = "`continue` sale del bucle, y ya no se pica ningún billete más", malentendido = "continue-sale-del-bucle" },
+    { texto = "Va detrás de un `if`, y eso solo se hace si la condición falla", malentendido = "lo-de-detras-es-el-else" },
+    { texto = "Está después de `continue`, y esa vuelta no llega a ella", correcta = true },
+]

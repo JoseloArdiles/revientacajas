@@ -1,0 +1,39 @@
+# Guion G13-el-molde-que-no-sabe-comparar: dentro de un genérico solo se puede hacer lo que promete lo que se pide (C13.3). Es el programa de R13.1. E0369.
+id = "G13-el-molde-que-no-sabe-comparar"
+titulo = "Un molde para buscar la mayor"
+escena = "insignias"
+codigo = '''
+fn mayor<T>(lista: &[T]) -> &T {
+    let mut mayor = &lista[0];
+    for item in lista {
+        if item > mayor {
+            mayor = item;
+        }
+    }
+    mayor
+}
+
+fn main() {
+    println!("{}", mayor(&[3, 9, 4]));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0369", linea = 4 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "coger el primero vale para cualquier tipo" },
+    { linea = 3, motivo = "recorrer la lista también" },
+    { linea = 5, motivo = "el Escribano ya ha parado en la línea 4" },
+    { linea = 8, motivo = "el Escribano ya ha parado en la línea 4" },
+    { linea = 11, motivo = "el Escribano ya ha parado en la línea 4" },
+    { linea = 12, motivo = "el Escribano ya ha parado en la línea 4" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "oferta", nombre = "mayor", firma = "fn mayor<T>" }]
+narracion = "Es una oferta de trabajo sin condiciones: puede presentarse cualquier tipo, sepa lo que sepa."
+hipotesis = "Dentro del molde se podrá hacer lo que sepa hacer cualquiera. ¿Qué es eso?"
+
+[[paso]]
+linea = 4
+ops = [{ op = "trabajar", quien = "mayor", con = ">", insignia = "PartialOrd" }]
+narracion = "Para usar `>` hay que saber comparar, y aquí nadie lo ha prometido. El Escribano revisa el molde en general, sin mirar con qué tipos se usa luego. Artículo E0369."

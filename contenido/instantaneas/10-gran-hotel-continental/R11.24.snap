@@ -1,0 +1,23 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.24-la-tercera-llave-del-tablero.toml
+---
+{
+  "reto": "R11.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hay 3 llaves\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 3 but the index is 3",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

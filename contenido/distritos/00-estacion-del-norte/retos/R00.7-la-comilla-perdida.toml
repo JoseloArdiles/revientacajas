@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.7"
+tipo = "compila"
+titulo = "La comilla perdida"
+nivel = "N1"
+conceptos = ["C00.5", "C00.7"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    println!("Abro la consigna);
+}
+'''
+libro = "1.2"
+explicacion = """
+Un texto empieza con una comilla `"` y termina con otra. Aquí falta la segunda, así que para el Escribano
+todo lo que viene después, `);` incluido, sigue siendo texto. Llega al final del programa sin encontrar
+dónde acaba, y ahí se para: artículo E0765.
+"""
+explicacion_facil = """
+Un texto empieza con una comilla `"` y termina con otra.
+Aquí falta la segunda comilla.
+El Escribano (el compilador) cree que el texto sigue.
+Para él, `);` también es parte del texto.
+Llega al final del programa sin encontrar la comilla. Es el artículo E0765.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe el ordenador dónde empieza un texto y dónde acaba?" },
+    { herramienta = "rayos_x", texto = "En la línea 2, cuenta las comillas. ¿Van de dos en dos?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Completa se escribe así: `println!(\"Vuelvo pronto\");`, con una comilla a cada lado del texto." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0765", linea = 2 }]
+rustfmt = false
+motivo_formato = "Al texto le falta la comilla de cierre: rustfmt no puede leerlo."
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Al texto le falta la comilla que lo cierra"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta un `;` al final de la línea 2"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Es lo primero que se mira, y con razón. Pero aquí el `;` está escrito: lo que pasa es que se ha quedado dentro del texto."
+
+[[compila.motivos]]
+texto = "El texto no puede llevar espacios"
+malentendido = "simbolos-que-molestan"
+feedback = "Entre comillas cabe casi todo: espacios, tildes, comas... Lo que hace falta es que haya una comilla a cada lado."
+
+[[compila.salidas]]
+salida = '''
+Abro la consigna
+'''
+malentendido = "el-ordenador-adivina"
+feedback = "Una persona entendería dónde acaba la frase. El ordenador sigue lo escrito al pie de la letra: sin la segunda comilla, el texto no se acaba nunca."
+
+[[compila.salidas]]
+salida = '''
+Abro la consigna);
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Buena observación: el `);` se queda dentro del texto. Pero como falta la comilla final, no hay programa que ejecutar."

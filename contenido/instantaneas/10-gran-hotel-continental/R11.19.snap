@@ -1,0 +1,173 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.19-un-siete-para-la-suite.toml
+---
+{
+  "reto": "R11.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Suite Real 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pegar=push_str('7')",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:21\n  |\n4 |     rotulo.push_str('7');\n  |            -------- ^^^ expected `&str`, found `char`\n  |            |\n  |            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/alloc/src/string.rs:1126:11\nhelp: if you meant to write a string literal, use double quotes\n  |\n4 -     rotulo.push_str('7');\n4 +     rotulo.push_str(\"7\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `char`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a string literal, use double quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pegar=push(\"7\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:17\n  |\n4 |     rotulo.push(\"7\");\n  |            ---- ^^^ expected `char`, found `&str`\n  |            |\n  |            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/alloc/src/string.rs:1455:11\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n4 -     rotulo.push(\"7\");\n4 +     rotulo.push('7');\n  |\nhelp: you might have meant to use `push_str`\n  |\n4 |     rotulo.push_str(\"7\");\n  |                ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use `push_str`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pegar=push_str('7')",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:21\n  |\n4 |     rotulo.push_str('7');\n  |            -------- ^^^ expected `&str`, found `char`\n  |            |\n  |            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/alloc/src/string.rs:1126:11\nhelp: if you meant to write a string literal, use double quotes\n  |\n4 -     rotulo.push_str('7');\n4 +     rotulo.push_str(\"7\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `char`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a string literal, use double quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pegar=push('7')",
+      "compila": true,
+      "salida": "Suite Real 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pegar=push(\"7\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:17\n  |\n4 |     rotulo.push(\"7\");\n  |            ---- ^^^ expected `char`, found `&str`\n  |            |\n  |            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/alloc/src/string.rs:1455:11\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n4 -     rotulo.push(\"7\");\n4 +     rotulo.push('7');\n  |\nhelp: you might have meant to use `push_str`\n  |\n4 |     rotulo.push_str(\"7\");\n  |                ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use `push_str`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

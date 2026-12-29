@@ -1,0 +1,649 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.12-una-silla-libre.toml
+---
+{
+  "reto": "R09.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Some(4)\nNone\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta hay=4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { None }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { None }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta hay=None",
+      "compila": true,
+      "salida": "None\nNone\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta no_hay=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 37,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:37\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { Some(4) } else { 0 }\n  |                                     ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { Some(0) }\n  |                                     +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=0, no_hay=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { 0 }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(0) } else { 0 }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { 0 }\n  |                               ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { 0 } else { Some(0) }\n  |                               +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=0, no_hay=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { Some(4) }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(0) } else { Some(4) }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=0, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { None }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(0) } else { None }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=0, no_hay=4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { 4 }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(0) } else { 4 }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 0 } else { 4 }\n  |                               ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { 0 } else { Some(4) }\n  |                               +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Some(4), no_hay=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 37,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:37\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { Some(4) } else { 0 }\n  |                                     ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { Some(0) }\n  |                                     +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=Some(4), no_hay=Some(4)",
+      "compila": true,
+      "salida": "Some(4)\nSome(4)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas hay=Some(4), no_hay=None",
+      "compila": true,
+      "salida": "Some(4)\nNone\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas hay=Some(4), no_hay=4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 37,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:37\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { Some(4) } else { 4 }\n  |                                     ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { Some(4) }\n  |                                     +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 34,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:34\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { None } else { 0 }\n  |                                  ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { None } else { Some(0) }\n  |                                  +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=Some(4)",
+      "compila": true,
+      "salida": "None\nSome(4)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=None",
+      "compila": true,
+      "salida": "None\nNone\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas hay=None, no_hay=4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 34,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:34\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { None } else { 4 }\n  |                                  ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { None } else { Some(4) }\n  |                                  +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=4, no_hay=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { 0 }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { 0 }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { 0 }\n  |                               ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { 4 } else { Some(0) }\n  |                               +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=4, no_hay=Some(4)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { Some(4) }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { Some(4) }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=4, no_hay=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { None }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { None }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas hay=4, no_hay=4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:20\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { 4 }\n  |                    ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { Some(4) } else { 4 }\n  |                    +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n1 | fn silla_libre(mesa: u32) -> Option<u32> {\n  |                              ----------- expected `Option<u32>` because of return type\n2 |     if mesa == 3 { 4 } else { 4 }\n  |                               ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the expression in `Some`\n  |\n2 |     if mesa == 3 { 4 } else { Some(4) }\n  |                               +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `Option<u32>` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the expression in `Some`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

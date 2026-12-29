@@ -1,0 +1,65 @@
+# Guion G16-el-bolsillo: la misma navaja, con pases y con `move` (C16.1, C16.3). Para el plan del Jefe.
+id = "G16-el-bolsillo"
+titulo = "Dos bolsillos"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let clave = String::from("4092");
+    let turno = 3;
+    let mirar = || println!("{clave} y {turno}");
+    mirar();
+    let llevar = move || println!("{clave} y {turno}");
+    llevar();
+}
+'''
+resultado = { tipo = "compila", salida = "4092 y 3\n4092 y 3\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "clave", valor = { texto = "4092" } }]
+narracion = "`clave` tiene la llave de una taquilla."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "turno", tipo = "i32", valor = { entero = 3 } }]
+narracion = "`turno` lleva su número dentro."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "mirar", valor = { navaja = [
+        ["clave", { pase = { de = "clave", tipo = "visita" } }],
+        ["turno", { pase = { de = "turno", tipo = "visita" } }],
+    ] } },
+]
+narracion = "`mirar` solo lee las dos: en el bolsillo, dos pases de visita."
+
+[[paso]]
+linea = 5
+ops = [{ op = "llamar", variable = "mirar" }, { op = "imprimir", texto = "4092 y 3" }]
+narracion = "Se usa, y todo sigue en su sitio."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "llevar", valor = { navaja = [
+        ["clave", { mover = "clave" }],
+        ["turno", { copiar = "turno" }],
+    ] } },
+]
+narracion = "Con `move`, se los lleva puestos. La llave de `clave` cambia de manos. `turno` es un número: se copia, y el de fuera sigue ahí."
+
+[[paso]]
+linea = 7
+ops = [{ op = "llamar", variable = "llevar" }, { op = "imprimir", texto = "4092 y 3" }]
+narracion = "`llevar` funciona igual, y ya no depende de lo que haya fuera."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`. La taquilla la vacía `llevar`, que tiene la llave."

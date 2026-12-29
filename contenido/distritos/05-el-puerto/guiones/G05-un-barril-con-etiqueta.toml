@@ -1,0 +1,53 @@
+# Guion G05-un-barril-con-etiqueta: la lámina de R05.69, con su mismo código: se sacan las dos piezas de una tupla. La
+# llave se va y el número se queda (C05.6). Compila.
+id = "G05-un-barril-con-etiqueta"
+titulo = "Un barril con etiqueta"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let barril = (String::from("ron"), 40);
+    let licor = barril.0;
+    let kilos = barril.1;
+    println!("{licor}: {kilos} kilos");
+}
+'''
+resultado = { tipo = "compila", salida = "ron: 40 kilos\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "barril", valor = { tupla = [
+        { texto = "ron" },
+        { entero = 40 },
+    ] } },
+]
+narracion = "Dos piezas juntas: la llave de la taquilla 08 y un número."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "barril.0", a = "licor" }]
+narracion = "Sale la llave y la recibe `licor`. En la `.0` queda el gancho vacío. A la `.1` no le ha pasado nada."
+
+[[paso]]
+linea = 4
+ops = [{ op = "copiar", de = "barril.1", a = "kilos" }]
+narracion = "Un número no sale: se fotocopia. En `kilos` hay un 40, y en `barril.1`, otro."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "licor" },
+    { op = "usar", variable = "kilos" },
+    { op = "imprimir", texto = "ron: 40 kilos" },
+]
+narracion = "La tupla está a medias. `barril.1` todavía se podría leer. `barril.0` y `barril` entero, no."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`licor` vacía la taquilla del ron. A `barril` ya no le quedaba ninguna llave."

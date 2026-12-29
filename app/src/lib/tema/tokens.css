@@ -60,6 +60,17 @@
 	--marfil-esfera: #F1E8CF; /* esfera del dial */
 	--tinta-esfera: #16332C; /* marcas y números del dial */
 	--baquelita: #2B231E; /* interruptores */
+	--baquelita-luz: #54453B; /* el canto de la baquelita que mira a la luz */
+
+	/* Metal y papel trabajados (plan 5.5.2 a 5.5.4): la misma pieza donde le da la luz y donde no */
+	--laton-luz: light-dark(#896819, #EFD28A); /* arriba de un botón de latón */
+	--laton-sombra: light-dark(#6B4E0C, #CFA648); /* abajo de un botón de latón */
+	--laton-canto: light-dark(#463305, #80611B); /* el grueso de la tecla */
+	--placa-luz: #F1D691;
+	--placa-sombra: #C99F45;
+	--placa-canto: #80611B; /* el grueso de la chapa y la ranura de los tornillos */
+	--granate-canto: light-dark(#5A1720, #4A0F18); /* el grueso de la tecla de peligro */
+	--papel: light-dark(#FAFCF7, #22483E); /* fichas, telegramas y etiquetas: esmalte claro, no crema */
 
 	/* Relieve (dirección §4.5): sombras teñidas de esmalte, nunca gris común */
 	--luz-canto: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 240 / 0.1));
@@ -71,6 +82,7 @@
 	--relieve-1: inset 0 1px 0 var(--luz-canto), 0 2px 0 var(--sombra-chapa), 0 8px 16px -8px var(--sombra-caida);
 	--grabado: inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave);
 	--puerta: inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta);
+	--ficha: inset 0 1px 0 var(--luz-canto), 0 1px 0 var(--sombra-chapa), 0 14px 28px -16px var(--sombra-puerta); /* papel encima de todo */
 
 	/* Tipografía (canon d.13, K50). Las fuentes las sirve fuentes.css; detrás, las de respaldo */
 	--fuente-titulos: 'Besley', Georgia, serif;
@@ -126,6 +138,7 @@
 	--esmalte: light-dark(#D8E4DC, #172C3D);
 	--esmalte-alto: light-dark(#EEF4EF, #203A50);
 	--pizarra: light-dark(#F6F9F4, #0F2130);
+	--papel: light-dark(#FAFCF7, #233F57);
 }
 
 /* Esmalte «Gris acero» (mercado del Tuerto): solo cambia el día; de noche se queda el de serie */
@@ -133,6 +146,7 @@
 	--esmalte: light-dark(#DCE2E4, #16332C);
 	--esmalte-alto: light-dark(#F0F3F4, #1F433A);
 	--pizarra: light-dark(#F7F9FA, #0F2621);
+	--papel: light-dark(#FBFCFD, #22483E);
 }
 
 /* Colores para daltonismo rojo y verde (K64, K88): ningún semántico coincide con un --mem-* */
@@ -140,6 +154,22 @@
 	--exito: var(--texto);
 	--error: light-dark(#A4470F, #F4975A);
 	--aviso: light-dark(#6E5A00, #F2D35B);
+	--info: var(--texto);
+}
+
+/* Colores para daltonismo azul y amarillo (K64): con tritanopía, el verde y el azul se separan por lo claros que son, y el rojo y el amarillo, también */
+:root[data-daltonismo='azul-amarillo'] {
+	--exito: light-dark(#06452A, #CFFCE1);
+	--error: light-dark(#C2122B, #FF9190);
+	--aviso: light-dark(#533300, #D6CF52);
+	--info: light-dark(#0F50DC, #52B6FA);
+}
+
+/* Con colores para daltonismo, dentro de una lámina solo tienen color los estados de la memoria (K88): lo demás se distingue por su forma */
+:root:is([data-daltonismo='rojo-verde'], [data-daltonismo='azul-amarillo']) :is(.lamina, .minijuego .tablero) {
+	--exito: var(--texto);
+	--error: var(--texto);
+	--aviso: var(--texto);
 	--info: var(--texto);
 }
 
@@ -153,10 +183,16 @@
 	--laton: light-dark(#5A3E00, #FFD866);
 	--sobre-laton: light-dark(#FFFFFF, #0C221C);
 	--borde: var(--texto);
+	--laton-luz: var(--laton);
+	--laton-sombra: var(--laton);
+	--placa-luz: var(--placa);
+	--placa-sombra: var(--placa);
+	--papel: var(--esmalte);
 	--linea-actual: light-dark(#FFF2C2, #2A3B1A);
 	--relieve-1: 0 0 0 2px var(--texto);
 	--grabado: inset 0 0 0 2px var(--texto);
 	--puerta: 0 0 0 2px var(--texto);
+	--ficha: 0 0 0 2px var(--texto);
 }
 
 /* Animaciones «Reducidas» (K52): fundidos cortos, nada se desplaza */
@@ -193,6 +229,23 @@
  * - laton sobre pizarra: noche 8,78, día 6,00 (mínimo 3,00)
  * - sobre-laton sobre laton: noche 7,51, día 6,16 (mínimo 4,50)
  * - sobre-placa sobre placa: noche 7,51, día 8,58 (mínimo 4,50)
+ * - sobre-laton sobre laton-luz: noche 9,23, día 5,00 (mínimo 4,50)
+ * - sobre-laton sobre laton-sombra: noche 5,96, día 7,47 (mínimo 4,50)
+ * - sobre-placa sobre placa-luz: noche 9,56, día 10,93 (mínimo 4,50)
+ * - sobre-placa sobre placa-sombra: noche 5,52, día 6,31 (mínimo 4,50)
+ * - texto sobre papel: noche 8,32, día 15,05 (mínimo 7,00)
+ * - texto-tenue sobre papel: noche 5,55, día 7,53 (mínimo 4,50)
+ * - laton sobre papel: noche 5,61, día 6,17 (mínimo 4,50)
+ * - borde sobre papel: noche 3,45, día 4,91 (mínimo 3,00)
+ * - exito sobre papel: noche 6,41, día 6,06 (mínimo 4,50)
+ * - error sobre papel: noche 4,97, día 6,96 (mínimo 4,50)
+ * - aviso sobre papel: noche 5,20, día 6,59 (mínimo 4,50)
+ * - info sobre papel: noche 5,73, día 6,91 (mínimo 4,50)
+ * - granate-texto sobre papel: noche 4,60, día 8,19 (mínimo 4,50)
+ * - texto-tenue sobre papel [azul-telegrafo]: noche 5,96, día 7,53 (mínimo 4,50)
+ * - laton sobre papel [azul-telegrafo]: noche 6,04, día 6,17 (mínimo 4,50)
+ * - error sobre papel [azul-telegrafo]: noche 5,35, día 6,96 (mínimo 4,50)
+ * - error sobre papel [daltonismo-rojo-verde]: noche 4,56, día 5,83 (mínimo 4,50)
  * - sobre-granate sobre granate: noche 8,35, día 8,18 (mínimo 4,50)
  * - granate-texto sobre esmalte: noche 6,14, día 6,47 (mínimo 4,50)
  * - borde sobre esmalte: noche 4,61, día 3,88 (mínimo 3,00)
@@ -229,6 +282,22 @@
  * - error sobre error-fondo [daltonismo-rojo-verde]: noche 5,99, día 4,58 (mínimo 4,50)
  * - aviso sobre aviso-fondo [daltonismo-rojo-verde]: noche 7,85, día 5,39 (mínimo 4,50)
  * - exito sobre exito-fondo [daltonismo-rojo-verde]: noche 8,00, día 12,49 (mínimo 4,50)
+ * - exito sobre esmalte [daltonismo-azul-amarillo]: noche 12,09, día 8,48 (mínimo 4,50)
+ * - exito sobre esmalte-alto [daltonismo-azul-amarillo]: noche 9,71, día 9,95 (mínimo 4,50)
+ * - exito sobre papel [daltonismo-azul-amarillo]: noche 9,04, día 10,74 (mínimo 4,50)
+ * - exito sobre exito-fondo [daltonismo-azul-amarillo]: noche 8,68, día 8,92 (mínimo 4,50)
+ * - error sobre esmalte [daltonismo-azul-amarillo]: noche 6,29, día 4,70 (mínimo 4,50)
+ * - error sobre esmalte-alto [daltonismo-azul-amarillo]: noche 5,05, día 5,51 (mínimo 4,50)
+ * - error sobre papel [daltonismo-azul-amarillo]: noche 4,70, día 5,95 (mínimo 4,50)
+ * - error sobre error-fondo [daltonismo-azul-amarillo]: noche 6,18, día 4,67 (mínimo 4,50)
+ * - aviso sobre esmalte [daltonismo-azul-amarillo]: noche 8,36, día 8,72 (mínimo 4,50)
+ * - aviso sobre esmalte-alto [daltonismo-azul-amarillo]: noche 6,71, día 10,22 (mínimo 4,50)
+ * - aviso sobre papel [daltonismo-azul-amarillo]: noche 6,25, día 11,04 (mínimo 4,50)
+ * - aviso sobre aviso-fondo [daltonismo-azul-amarillo]: noche 7,11, día 9,14 (mínimo 4,50)
+ * - info sobre esmalte [daltonismo-azul-amarillo]: noche 6,11, día 5,01 (mínimo 4,50)
+ * - info sobre esmalte-alto [daltonismo-azul-amarillo]: noche 4,91, día 5,88 (mínimo 4,50)
+ * - info sobre papel [daltonismo-azul-amarillo]: noche 4,57, día 6,35 (mínimo 4,50)
+ * - info sobre info-fondo [daltonismo-azul-amarillo]: noche 5,31, día 5,16 (mínimo 4,50)
  * - texto sobre esmalte [contraste-alto]: noche 16,65, día 18,84 (mínimo 7,00)
  * - laton sobre esmalte [contraste-alto]: noche 12,10, día 9,89 (mínimo 7,00)
  * - sobre-laton sobre laton [contraste-alto]: noche 12,10, día 9,89 (mínimo 7,00)

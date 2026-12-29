@@ -1,0 +1,95 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.12-la-placa-714.toml
+---
+{
+  "reto": "R08.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `numero` on type `Placa`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0609]: no field `numero` on type `Placa`\n --> src/main.rs:5:32\n  |\n5 |     println!(\"Placa {}\", placa.numero);\n  |                                ^^^^^^ unknown field\n  |\n  = note: available field is: `0`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "available field is: `0`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo campo=0",
+      "compila": true,
+      "salida": "Placa 714\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto campo=1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `Placa`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0609]: no field `1` on type `Placa`\n --> src/main.rs:5:32\n  |\n5 |     println!(\"Placa {}\", placa.1);\n  |                                ^ unknown field\n  |\n  = note: available field is: `0`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "available field is: `0`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto campo=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `u32` on type `Placa`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0609]: no field `u32` on type `Placa`\n --> src/main.rs:5:32\n  |\n5 |     println!(\"Placa {}\", placa.u32);\n  |                                ^^^ unknown field\n  |\n  = note: available field is: `0`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "available field is: `0`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

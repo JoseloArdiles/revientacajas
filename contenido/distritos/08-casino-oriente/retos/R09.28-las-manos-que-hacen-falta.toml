@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.28"
+tipo = "completar_match"
+titulo = "Las manos que hacen falta"
+nivel = "N2"
+conceptos = ["C09.10", "C09.3"]
+estado = "publicado"
+enunciado = "Para mover un piano hacen falta 8 manos, y para una saca, 2. ¿Qué se pone en el hueco?"
+codigo = '''
+enum Bulto {
+    Saca,
+    Piano,
+}
+
+impl Bulto {
+    fn manos(&self) -> u32 {
+        match self {
+            @@saca@@ => 2,
+            Self::Piano => 8,
+        }
+    }
+}
+
+fn main() {
+    println!("{}", Bulto::Piano.manos());
+    println!("{}", Bulto::Saca.manos());
+}
+'''
+libro = "6.1"
+explicacion = """
+Dentro del `impl`, `Self` es `Bulto`: `Self::Saca` y `Bulto::Saca` son la misma posición. `match self` mira en cuál está el bulto que va
+delante del punto, y entra por su rampa. En `Bulto::Saca.manos()`, los `::` eligen la posición, y el punto llama al método.
+"""
+explicacion_facil = """
+Dentro del `impl`, `Self` es `Bulto`.
+`Self::Saca` y `Bulto::Saca` son la misma variante.
+
+`match self` mira qué bulto va delante del punto. Entra por su brazo.
+
+En `Bulto::Saca.manos()` hay 2 signos distintos:
+
+- Los `::` eligen la variante.
+- El punto llama al método.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo se nombra una posición? ¿Y qué tipo es `Self` dentro de este `impl`?" },
+    { herramienta = "rayos_x", texto = "La otra rampa ya está puesta. Y en `main` se llama a la saca con su nombre entero.", lineas = [10, 17] },
+    { herramienta = "chuleta", texto = "Con `enum Cortina { Abierta, Echada }`, dentro de su `impl`: `match self { Self::Abierta => 'A', Self::Echada => 'E' }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8
+2
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["_", "Self::Saca", "Saca"]
+brazos = [{ id = "saca", aceptadas = ["Self::Saca"] }]
+
+[[completar_match.fichas]]
+texto = "_"
+malentendido = "el-cajon-de-restos-siempre-vale"
+feedback = "Va la primera, y lo recoge todo: también el piano se movería con 2 manos."
+
+[[completar_match.fichas]]
+texto = "Saca"
+malentendido = "la-variante-va-sin-su-tipo"
+feedback = "También dentro del `impl` va el tipo delante. A secas es un nombre nuevo, y por esa rampa entraría cualquier bulto."

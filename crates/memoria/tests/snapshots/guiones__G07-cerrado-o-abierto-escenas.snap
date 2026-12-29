@@ -1,0 +1,74 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `uno` (&str) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c3 uno: &str, sin valor, gancho vacío
+── Paso 3 · línea 3
+   Línea 3: `otro` (&str) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c3 uno: &str, sin valor, gancho vacío
+     c4 otro: &str, sin valor, gancho vacío
+── Paso 4 · línea 4
+   Línea 4: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 uno: &str, sin valor, gancho vacío
+     c4 otro: &str, sin valor, gancho vacío
+     bloque a5 (línea 4)
+── Paso 5 · línea 5
+   Línea 5: `rotulo` (&str) mira un rótulo pintado, "Cerrado": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c3 uno: &str, sin valor, gancho vacío
+     c4 otro: &str, sin valor, gancho vacío
+     bloque a5 (línea 4)
+     c7 rotulo: &str, vivo, "Cerrado"
+── Paso 6 · línea 6
+   Línea 6: `hoja` (String) es dueño de la taquilla 08: «abierto ya», 10 de 10 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 uno: &str, sin valor, gancho vacío
+     c4 otro: &str, sin valor, gancho vacío
+     bloque a5 (línea 4)
+     c7 rotulo: &str, vivo, "Cerrado"
+     c10 hoja: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «abierto ya», 10 de Some(10), ocupada
+── Paso 7 · línea 7
+   Línea 7: `uno` recibe una fotocopia de `rotulo`: las dos valen.
+   bandeja b1 de main
+     c3 uno: &str, vivo, "Cerrado"
+     c4 otro: &str, sin valor, gancho vacío
+     bloque a5 (línea 4)
+     c7 rotulo: &str, vivo, "Cerrado"
+     c10 hoja: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «abierto ya», 10 de Some(10), ocupada
+── Paso 8 · línea 8
+   Línea 8: `otro` recibe un pase de visita sobre un trozo de `hoja`, «abierto». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 uno: &str, vivo, "Cerrado"
+     c4 otro: &str, vivo, pase p11
+     bloque a5 (línea 4)
+     c7 rotulo: &str, vivo, "Cerrado"
+     c10 hoja: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «abierto ya», 10 de Some(10), ocupada
+   pase p11 Visita sobre Tramo { taquilla: "t8", desde: 0, hasta: 7 }, titular Some("c4"), cinta 8-10
+── Paso 9 · línea 9
+   Línea 9: La taquilla 08 se vacía. Se cierra el bloque. Artículo E0597: `hoja` se libera al cerrar el bloque en la línea 9, pero el pase de `otro` se usa todavía en la línea 10.
+   bandeja b1 de main
+     c3 uno: &str, vivo, "Cerrado"
+     c4 otro: &str, vivo, pase p11
+   taquilla t8 n.º 08: «abierto ya», 10 de Some(10), vaciada en la línea 9
+   pase p11 Visita sobre Tramo { taquilla: "t8", desde: 0, hasta: 7 }, titular Some("c4"), cinta 8-10
+   ✕ E0597 en la línea 8, relacionadas [6, 9, 10], culpable Some("c10"), piezas ["p11", "c4"]
+── Paso 10 · línea 10
+   (lo que vendría después)
+   Línea 10, lo que vendría después (el programa no llega a existir): `uno` mira su rótulo. `otro` usa su pase de visita.
+   bandeja b1 de main
+     c3 uno: &str, vivo, "Cerrado"
+     c4 otro: &str, vivo, pase p11
+   taquilla t8 n.º 08: «abierto ya», 10 de Some(10), vaciada en la línea 9
+   pase p11 Visita sobre Tramo { taquilla: "t8", desde: 0, hasta: 7 }, titular Some("c4"), cinta 8-10
+cinta p11 (Some("otro"), Visita): líneas 8 a 10

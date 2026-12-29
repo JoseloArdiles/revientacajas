@@ -1,0 +1,46 @@
+# Guion G13-el-cartel-propio: `Display` escrito a mano (C13.7). Compila.
+id = "G13-el-cartel-propio"
+titulo = "Tu propio cartel"
+escena = "insignias"
+codigo = '''
+use std::fmt;
+
+struct Peso(u32);
+
+impl fmt::Display for Peso {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{} kilos", self.0)
+    }
+}
+
+fn main() {
+    let yunque = Peso(80);
+    println!("Yunque: {}", yunque);
+}
+'''
+resultado = { tipo = "compila", salida = "Yunque: 80 kilos\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "el tipo que se va a examinar" },
+    { linea = 6, motivo = "la firma que pide `Display`" },
+    { linea = 7, motivo = "así se presenta" },
+    { linea = 11, motivo = "aquí no se dibuja la bandeja de `main`" },
+    { linea = 12, motivo = "un `Peso` de 80" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "insignia", nombre = "Display", exige = [{ metodo = "fmt", linea = 1 }] }]
+narracion = "`Display` es una insignia de la biblioteca de Rust: la de quien sabe presentarse entre `{}`. Pide una habilidad, `fmt`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "otorgar", insignia = "Display", a = "Peso", metodos = ["fmt"] }]
+narracion = "El Escribano no puede hacer este examen por ti: cómo se presenta un `Peso` solo lo sabes tú. `write!` escribe en `f`, que es el cartel, igual que `println!` escribe en la pantalla."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "trabajar", quien = "Peso", con = "fmt" },
+    { op = "imprimir", texto = "Yunque: 80 kilos" },
+]
+narracion = "Cada `{}` llama a `fmt` y pone lo que haya escrito en el cartel."

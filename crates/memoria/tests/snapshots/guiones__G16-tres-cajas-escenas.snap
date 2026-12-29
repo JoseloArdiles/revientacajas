@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `cajas` (Vec<i32>) es dueño de la taquilla 08: un estante con [1, 2, 3], 3 de 3 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 cajas: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), ocupada
+── Paso 3 · línea 3
+   Línea 3: `cinta` recibe un pase de visita sobre `cajas`. Su cinta de tiempo empieza aquí. Se monta una cinta que saldrá de `cajas.iter()`. Está parada: nadie recoge todavía al final.
+   bandeja b1 de main
+     c5 cajas: Vec<i32>, vivo, llave l4 de t3
+     c7 cinta: &Vec<i32>, vivo, pase p6
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3
+── Paso 4 · línea 7
+   Línea 7: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 cajas: Vec<i32>, vivo, llave l4 de t3
+     c7 cinta: &Vec<i32>, vivo, pase p6
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-3, caducado
+── Paso 5 · línea 8
+   Línea 8: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: [1, 2, 3], 3 de Some(3), vaciada en la línea 8
+cinta p6 (Some("cinta"), Visita): líneas 3 a 3

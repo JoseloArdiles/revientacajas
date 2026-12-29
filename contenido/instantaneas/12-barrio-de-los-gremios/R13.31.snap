@@ -1,0 +1,191 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.31-dos-sacos-revueltos.toml
+---
+{
+  "reto": "R13.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "L: 2\n40: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta oferta=T: Clone + Display",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `&T`",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `&T`\n --> src/main.rs:6:17\n  |\n6 |         if otra == pieza {\n  |            ---- ^^ ----- &T\n  |            |\n  |            &T\n  |\nhelp: consider further restricting type parameter `T` with trait `PartialEq`\n  |\n3 | fn contar<T: Clone + Display + std::cmp::PartialEq>(saco: &[T], pieza: &T) {\n  |                              +++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `PartialEq`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta oferta=T: PartialEq + Clone",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `std::fmt::Display`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "warning: unused import: `std::fmt::Display`\n --> src/main.rs:1:5\n  |\n1 | use std::fmt::Display;\n  |     ^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the whole `use` item"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`T` doesn't implement `std::fmt::Display`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0277]: `T` doesn't implement `std::fmt::Display`\n  --> src/main.rs:10:15\n   |\n10 |     println!(\"{pieza}: {cuantas}\");\n   |               ^^^^^^^ `T` cannot be formatted with the default formatter\n   |\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead\n   = note: required for `&T` to implement `std::fmt::Display`\nhelp: consider further restricting type parameter `T` with trait `Display`\n   |\n 3 | fn contar<T: PartialEq + Clone + std::fmt::Display>(saco: &[T], pieza: &T) {\n   |                                +++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`T` cannot be formatted with the default formatter",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&T` to implement `std::fmt::Display`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `Display`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas oferta=T: PartialEq + Clone",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `std::fmt::Display`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "warning: unused import: `std::fmt::Display`\n --> src/main.rs:1:5\n  |\n1 | use std::fmt::Display;\n  |     ^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the whole `use` item"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`T` doesn't implement `std::fmt::Display`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0277]: `T` doesn't implement `std::fmt::Display`\n  --> src/main.rs:10:15\n   |\n10 |     println!(\"{pieza}: {cuantas}\");\n   |               ^^^^^^^ `T` cannot be formatted with the default formatter\n   |\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead\n   = note: required for `&T` to implement `std::fmt::Display`\nhelp: consider further restricting type parameter `T` with trait `Display`\n   |\n 3 | fn contar<T: PartialEq + Clone + std::fmt::Display>(saco: &[T], pieza: &T) {\n   |                                +++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`T` cannot be formatted with the default formatter",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&T` to implement `std::fmt::Display`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `Display`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas oferta=T: PartialEq + Display",
+      "compila": true,
+      "salida": "L: 2\n40: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas oferta=T: Clone + Display",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `==` cannot be applied to type `&T`",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0369]: binary operation `==` cannot be applied to type `&T`\n --> src/main.rs:6:17\n  |\n6 |         if otra == pieza {\n  |            ---- ^^ ----- &T\n  |            |\n  |            &T\n  |\nhelp: consider further restricting type parameter `T` with trait `PartialEq`\n  |\n3 | fn contar<T: Clone + Display + std::cmp::PartialEq>(saco: &[T], pieza: &T) {\n  |                              +++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `PartialEq`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

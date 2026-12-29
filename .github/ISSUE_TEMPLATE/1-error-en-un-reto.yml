@@ -1,0 +1,23 @@
+name: Un reto está mal
+description: Una respuesta que debería valer, una explicación que no se entiende, una errata
+title: "Reto: "
+body:
+  - type: input
+    id: reto
+    attributes:
+      label: ¿Qué reto es?
+      description: Su código (por ejemplo, R02.4) o su título y la parada.
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué está mal?
+      description: Si crees que tu respuesta debería valer, cópiala tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: mejor
+    attributes:
+      label: ¿Cómo lo dirías?
+      description: No hace falta, pero ayuda.

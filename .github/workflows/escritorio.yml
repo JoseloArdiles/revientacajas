@@ -1,0 +1,141 @@
+# El instalador de Windows (plan maestro 6.11.3 y 6.11.4).
+#
+# Solo con una etiqueta `v*`. Deja la versión en BORRADOR: no la ve nadie, ni el juego la encuentra al
+# buscar actualizaciones, hasta que tú la publicas en GitHub. Dos trabajos, como en web.yml:
+# - compilar: el instalador y las notas, sin secretos; los sube como artefacto.
+# - publicar: con tu aprobación, firma el instalador ya hecho y crea el borrador. No compila nada: la clave
+#   de firma nunca está en el mismo equipo que el código de cientos de paquetes de otra gente. Por eso no
+#   se usa `tauri-action`, que lo hace todo junto.
+#
+# Cómo se crea la clave y cómo se publica una versión: escritorio/ACTUALIZACIONES.md.
+name: escritorio
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: escritorio-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  compilar:
+    name: Compilar el instalador (sin secretos)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # las notas salen del historial
+          persist-credentials: false
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      # Antes de compilar media hora. Si la etiqueta y el juego no dicen el mismo número, el juego se
+      # creería siempre desactualizado.
+      - name: La etiqueta es la versión del juego y ya hay clave de firma
+        env:
+          ETIQUETA: ${{ github.ref_name }}
+        run: |
+          version="$(cargo xtask version)"
+          if [ "v$version" != "$ETIQUETA" ]; then
+            echo "::error::La etiqueta es $ETIQUETA y el juego dice que es la $version (cargo xtask version)."
+            exit 1
+          fi
+          if [ -z "$(jq -r .plugins.updater.pubkey escritorio/tauri.conf.json)" ]; then
+            echo "::error::Falta la clave pública en escritorio/tauri.conf.json (ver escritorio/ACTUALIZACIONES.md)."
+            exit 1
+          fi
+      # Sin cachés: lo que se publica se compila siempre desde cero (zizmor, cache-poisoning).
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate) y git-cliff 2.14.2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: wasm-bindgen@0.2.130,git-cliff@2.14.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Dependencias de la interfaz
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - name: Firmas y procedencia de los paquetes
+        run: npm audit signatures
+        working-directory: app
+      - name: Compilar la web (licencias, WASM, contenido terminado, tipos y presupuestos)
+        run: cargo xtask web --con-datos-de-uso
+      - name: Compilar el juego y su instalador (perfil `escritorio` de Cargo.toml, el que ocupa menos)
+        run: >
+          node app/node_modules/@tauri-apps/cli/tauri.js build
+          --features datos-uso,actualizaciones
+          -c escritorio/tauri.sin-web.conf.json
+          -- --profile escritorio --locked
+      - name: No abre el puerto de depuración
+        run: node scripts/comprobar-puerto-publicacion.mjs ../target/escritorio/Revientacajas.exe
+        working-directory: app
+      - name: El programa cabe en 25 MB y el instalador en 60 MB
+        run: |
+          node scripts/medir-programa.mjs ../target/escritorio/Revientacajas.exe \
+            ../target/escritorio/bundle/nsis/*-setup.exe | tee -a "$GITHUB_STEP_SUMMARY"
+        working-directory: app
+      - name: Las notas de la versión
+        run: |
+          mkdir version
+          cp target/escritorio/bundle/nsis/*-setup.exe version/
+          git-cliff --latest --strip all --output version/notas.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: version
+          path: version
+          if-no-files-found: error
+          retention-days: 30
+
+  publicar:
+    name: Firmar y dejar la versión en borrador (con tu aprobación)
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: produccion
+    permissions:
+      contents: write # crear la versión en GitHub
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: El programa que firma (app/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: version
+          path: version
+      - name: Firmar el instalador
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          ETIQUETA: ${{ github.ref_name }}
+          DESCARGAS: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}
+        run: |
+          node scripts/firmar-instalador.mjs ../version/*-setup.exe "${ETIQUETA#v}" "$DESCARGAS" \
+            ../version/notas.md | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # con esta línea, un fallo antes de `| tee` también para el trabajo
+        working-directory: app
+      - name: Crear la versión, en borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETA: ${{ github.ref_name }}
+        run: |
+          gh release create "$ETIQUETA" --draft --verify-tag --title "Revientacajas ${ETIQUETA#v}" \
+            --notes-file version/notas.md version/*-setup.exe version/*.sha256 version/latest.json

@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.60. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.60-la-campana-de-las-nueve.toml
+---
+{
+  "reto": "R12.60",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Fallo` doesn't implement `Debug`",
+          "linea": 14,
+          "columna": 14,
+          "texto": "error[E0277]: `Fallo` doesn't implement `Debug`\n  --> src/main.rs:14:14\n   |\n14 | fn main() -> Result<(), Fallo> {\n   |              ^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Fallo`\n   |\n   = note: required for `Result<(), Fallo>` to implement `Termination`\nhelp: consider annotating `Fallo` with `#[derive(Debug)]`\n   |\n 1 + #[derive(Debug)]\n 2 | enum Fallo {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Fallo`",
+              "linea": 14
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `Result<(), Fallo>` to implement `Termination`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Fallo` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

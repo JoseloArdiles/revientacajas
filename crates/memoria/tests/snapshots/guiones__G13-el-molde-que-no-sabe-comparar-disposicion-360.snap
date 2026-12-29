@@ -1,0 +1,11 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-el-molde-que-no-sabe-comparar a 360 de ancho, 126 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×110
+   j1             Oferta fn mayor<T> (vale para cualquier tipo) Quieta (18, 36) 324×46 halo
+── Paso 2 · línea 4
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×110
+   j1             Oferta fn mayor<T> (vale para cualquier tipo) Mal [»> Falta] (18, 36) 324×74 halo ✕

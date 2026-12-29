@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.81"
+tipo = "encargo"
+titulo = "Un nombre con trampa"
+nivel = "N2"
+conceptos = ["C11.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "El récord se escribe como `nombre;monedas`, así que un nombre con punto y coma lo estropearía. Cambia ese signo por una coma nada más leerlo, y al entrar como `El;Gato` saldrá:"
+libro = "8.2"
+explicacion = """
+`replace` recorre el texto y devuelve un `String` nuevo: el de antes no cambia, así que hay que quedarse con el que devuelve.
+Limpiar lo que llega **en la entrada**, una sola vez, evita tener que acordarse en cada sitio que lo use.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El nombre se lee en `main`. Si está vacío se pone uno; si no, se usa tal cual." },
+    { herramienta = "rayos_x", texto = "Ese «tal cual» es donde hay que cambiar el signo. Los textos tienen un método `replace`." },
+    { herramienta = "chuleta", texto = "En el `else`, `nombre.replace(';', \",\")`." },
+]
+
+[encargo]
+etapa = "etapa13_archivos"
+validacion = "salida_contiene"
+texto = "Bienvenido, El,Gato."
+entrada = "El;Gato\n"

@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.12"
+tipo = "compila"
+titulo = "Cuidado con las agujas"
+nivel = "N1"
+conceptos = ["C14.6", "C07.2"]
+estado = "publicado"
+enunciado = "En la escalera de la torre hay un aviso para quien sube. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let aviso;
+    {
+        let rotulo = "Cuidado con las agujas";
+        aviso = rotulo;
+    }
+    println!("{aviso}");
+}
+'''
+libro = "10.3"
+etiquetas = ["rareza"]
+explicacion = """
+En la línea 6 se va `rotulo`, pero `rotulo` solo miraba. Las letras son de un [[literal]]: están pintadas en la pared del programa, y siguen ahí toda la
+noche. Su tipo entero es [[static|`&'static str`]], y no hace falta escribirlo. Con `String::from(...)` y `aviso = &rotulo;` las letras serían de
+`rotulo`, se irían con él, y sería el artículo E0597.
+"""
+explicacion_facil = """
+`rotulo` desaparece en la línea 6, pero solo miraba las letras.
+Las letras son de un [[literal]]. Van dentro del programa, como si estuvieran pintadas en la pared.
+Siguen ahí toda la noche.
+Su tipo entero es [[static|`&'static str`]]. No hace falta escribirlo.
+
+Con `String::from(...)` y `aviso = &rotulo;`, las letras serían de `rotulo`.
+Se irían con él: artículo E0597.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la `}` de la línea 6 algo se va. ¿Se van también las letras?" },
+    { herramienta = "rayos_x", texto = "¿Dónde están estas letras: en la taquilla de alguien o en la pared?", lineas = [4] },
+    { herramienta = "chuleta", texto = "`fn lema() -> &'static str { \"En punto\" }` compila: al terminar, sus letras no se van con ella." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cuidado con las agujas
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la línea 6 se van las letras, y `aviso` se usa después"
+malentendido = "un-literal-se-va-con-su-variable"
+feedback = "Con un `String` pasaría justo eso. Aquí se va `rotulo`, que solo miraba. Las letras están en la pared."
+
+[[compila.motivos]]
+texto = "`let aviso;` no guarda nada"
+malentendido = "let-siempre-con-valor"
+feedback = "Todavía no, pero lo recibe en la línea 5, antes de que nadie lo lea. Con eso basta."
+
+[[compila.motivos]]
+texto = "Falta escribir `&'static str` en algún sitio"
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "Ese es su tipo, sí. Pero el Escribano lo deduce solo, como cualquier otro."
+
+[[compila.salidas]]
+salida = '''
+Cuidado con las agujas
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+
+'''
+malentendido = "lo-liberado-se-lee-vacio"
+feedback = "En la línea 6 no se borra nada: las letras de un literal están en la pared del programa."

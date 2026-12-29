@@ -2,8 +2,11 @@
 //!
 //! Los nombres se guardan en minúsculas y con guion bajo (`"panuelo_laton"`), como en el ejemplo de
 //! partida de sistemas §10.3.
+//!
+//! **Rust que se ve aquí:** el alias se corta con `chars()` y `take`, que cuentan letras y no
+//! bytes: una «ñ» vale por una y nunca se parte por la mitad (parada 10).
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 /// Letras que caben en el alias (P03).
 const MAX_ALIAS: usize = 20;
@@ -11,7 +14,7 @@ const MAX_ALIAS: usize = 20;
 const ALIAS_DE_SERIE: &str = "Gato";
 
 /// Cómo se habla a la persona: cambia la concordancia de los textos, nunca el alias.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum Trato {
@@ -20,8 +23,10 @@ pub enum Trato {
     Femenino,
     Masculino,
 }
+json::nombres! { Trato { Neutro, Femenino, Masculino } }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+/// El dibujo de quien juega. No cambia ninguna regla.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum Silueta {
@@ -30,9 +35,10 @@ pub enum Silueta {
     B,
     C,
 }
+json::nombres! { Silueta { A, B, C } }
 
 /// Los 4 pañuelos lisos, que son gratis (canon K12). Los demás se ganan o se compran (NR15).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum Panuelo {
@@ -42,8 +48,33 @@ pub enum Panuelo {
     PanueloAzulTelegrafo,
     PanueloCardenillo,
 }
+json::nombres! { Panuelo { PanueloLaton, PanueloGranate, PanueloAzulTelegrafo, PanueloCardenillo } }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+impl Panuelo {
+    const TODOS: [Panuelo; 4] = [
+        Panuelo::PanueloLaton,
+        Panuelo::PanueloGranate,
+        Panuelo::PanueloAzulTelegrafo,
+        Panuelo::PanueloCardenillo,
+    ];
+
+    /// Su identificador entre los cosméticos, que es el mismo con el que se guarda.
+    pub(crate) fn id(self) -> &'static str {
+        match self {
+            Panuelo::PanueloLaton => "panuelo_laton",
+            Panuelo::PanueloGranate => "panuelo_granate",
+            Panuelo::PanueloAzulTelegrafo => "panuelo_azul_telegrafo",
+            Panuelo::PanueloCardenillo => "panuelo_cardenillo",
+        }
+    }
+
+    pub(crate) fn con_id(id: &str) -> Option<Panuelo> {
+        Panuelo::TODOS.into_iter().find(|p| p.id() == id)
+    }
+}
+
+/// Quién juega. Se elige al empezar y se puede cambiar en los ajustes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Perfil {
     pub alias: String,
@@ -51,6 +82,7 @@ pub struct Perfil {
     pub silueta: Silueta,
     pub panuelo: Panuelo,
 }
+json::campos! { Perfil { alias, trato, silueta, panuelo } }
 
 impl Default for Perfil {
     fn default() -> Perfil {
@@ -84,7 +116,7 @@ impl Perfil {
 }
 
 /// Las tres dificultades del juego (canon d.9). Lo que cambia cada una lo aplica la economía (NR06).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum Dificultad {
@@ -93,6 +125,7 @@ pub enum Dificultad {
     Oficial,
     Maestro,
 }
+json::nombres! { Dificultad { Aprendiz, Oficial, Maestro } }
 
 #[cfg(test)]
 mod pruebas {

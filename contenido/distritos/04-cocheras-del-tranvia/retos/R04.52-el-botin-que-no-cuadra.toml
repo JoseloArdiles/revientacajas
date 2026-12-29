@@ -3,8 +3,8 @@ id = "R04.52"
 tipo = "encontrar_bug"
 titulo = "El botín que no cuadra"
 nivel = "N3"
-conceptos = ["C04.6", "C04.7"]
-estado = "borrador"
+conceptos = ["C04.7", "C04.6"]
+estado = "publicado"
 enunciado = "Debería imprimir `Total: 750`, pero imprime `Total: 650`. Toca la línea culpable y arréglala:"
 codigo = '''
 fn main() {
@@ -18,13 +18,39 @@ fn main() {
 '''
 libro = "3.5"
 explicacion = """
-Las posiciones de un array empiezan en **0**. `1..3` recorre 1 y 2 y se salta el primer botín.
-Hace falta `0..3`, o mejor `0..botines.len()`, que no se rompe si mañana hay cuatro botines.
+Este `for` va por posiciones, y las de un [[array]] empiezan en **0**: `1..3` recorre la 1 y la 2, y se salta el primer botín. Hace
+falta `0..3`, o mejor `0..botines.len()`, que sigue valiendo si mañana hay cuatro. Si no se necesitan las posiciones,
+`for botin in botines` va pieza por pieza y no se deja ninguna.
+"""
+explicacion_facil = """
+Este `for` va por posiciones.
+Las posiciones de un [[array]] empiezan en **0**.
+`1..3` recorre la 1 y la 2.
+Se salta el primer botín.
+
+Hace falta `0..3`.
+Es mejor `0..botines.len()`, que también vale con 4 botines.
+
+Si no necesitas las posiciones, escribe `for botin in botines`.
+Va pieza por pieza y pasa por todas.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Faltan exactamente 100. ¿Qué botín no se está sumando?" },
     { herramienta = "rayos_x", texto = "Apunta qué valores toma `i` en cada vuelta del bucle.", lineas = [4] },
-    { herramienta = "chuleta", texto = "En un array de tres, las posiciones son 0, 1 y 2." },
+    { herramienta = "chuleta", texto = "Un error parecido, ya resuelto:", codigo = '''
+fn main() {
+    let llaves = [7, 4, 9, 2];
+    // `0..3` dejaba fuera la última.
+    for i in 0..4 {
+        println!("{i}: {}", llaves[i]);
+    }
+}
+''', salida = '''
+0: 7
+1: 4
+2: 9
+3: 2
+''' },
 ]
 
 [verificacion]

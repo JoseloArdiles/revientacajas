@@ -1,0 +1,38 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-motivo-que-no-encaja a 360 de ancho, 338 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×244
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×244
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×244
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×244
+   b4             bandeja de leer_intentos                   (8, 36) 158×88 halo
+   c6             casillero texto Vivo                       (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 268) 344×62
+   r3             rótulo « 5 »                               (18, 296) 40×26 halo
+   k-r3-c6        Rotulo: (148, 86) → (38, 296)
+── Paso 3 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×244
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×244
+   b4             bandeja de leer_intentos                   (8, 36) 158×144
+   c6             casillero texto Vivo                       (18, 62) 138×48 halo
+   c7             casillero n SinValor                       (18, 118) 138×48 halo
+   b1             bandeja de main                            (8, 188) 158×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 268) 344×62
+   r3             rótulo « 5 »                               (18, 296) 40×26
+   k-r3-c6        Rotulo: (148, 86) → (38, 296)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×244
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×244
+   b4             bandeja de leer_intentos                   (8, 36) 158×144
+   c6             casillero texto Vivo                       (18, 62) 138×48
+   c7             casillero n SinValor                       (18, 118) 138×48 ✕
+   b1             bandeja de main                            (8, 188) 158×56
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 268) 344×62
+   r3             rótulo « 5 »                               (18, 296) 40×26
+   k-r3-c6        Rotulo: (148, 86) → (38, 296)

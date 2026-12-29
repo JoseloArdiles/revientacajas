@@ -1,0 +1,94 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.6"
+tipo = "compila"
+titulo = "El casillero que no existe"
+nivel = "N3"
+conceptos = ["C02.8", "C00.8"]
+estado = "publicado"
+enunciado = "Sobre un array, `len()` cuenta los elementos. ¿Compila? Si no, toca la línea que señala el Escribano. Si compila, di cómo acaba:"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    let posicion = codigo.len();
+    println!("{}", codigo[posicion]);
+}
+'''
+libro = "3.2"
+explicacion = """
+Hay tres elementos, en las posiciones 0, 1 y 2: la 3 no existe. El Escribano no lo ve, porque no hace la llamada a
+`len()`, y compila. Al ejecutar, Rust comprueba la posición y llega la inspectora: `index out of bounds`. Con
+`codigo[3]` escrito tal cual, no habría compilado: ahí sí lo sabe.
+"""
+explicacion_facil = """
+El array tiene 3 elementos, en las posiciones 0, 1 y 2.
+La posición 3 no existe.
+
+El programa compila.
+El Escribano (el compilador) no hace la llamada a `len()`.
+Por eso no sabe que `posicion` vale 3.
+
+Al ejecutar, Rust comprueba la posición.
+Como no existe, el programa se para con `index out of bounds`.
+Es un pánico: llega la inspectora.
+
+Si escribes `codigo[3]`, no compila.
+Ahí el Escribano sí ve el 3.
+"""
+guion = "G02-la-posicion-calculada"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuáles son las posiciones de un array de 3? ¿Puede el Escribano saber cuánto vale `posicion` sin ejecutar nada?" },
+    { herramienta = "rayos_x", texto = "La línea 3 guarda cuántos elementos hay. ¿Es lo mismo que la posición del último?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Un caso parecido que termina bien:", codigo = '''
+fn main() {
+    let pisos = [1, 2, 3, 4];
+    // Las posiciones son 0, 1, 2 y 3:
+    // la última es len() - 1.
+    let ultimo = pisos.len() - 1;
+    println!("{}", pisos[ultimo]);
+}
+''', salida = '''
+4
+''' },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 4, mensaje = "index out of bounds: the len is 3 but the index is 3" }
+salida = ""
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El Escribano ve que la posición 3 no existe"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "No existe, pero él no lo sabe: para conocer `posicion` tendría que llamar a `len()`, y eso pasa al ejecutar."
+
+[[compila.motivos]]
+texto = "Entre corchetes solo puede ir un número escrito"
+malentendido = "solo-ve-lo-escrito"
+feedback = "También vale una variable, si es un entero de los que cuentan posiciones: un `usize`. Es justo lo que da `len()`."
+
+[[compila.motivos]]
+texto = "A `posicion` le falta su tipo para ser una posición"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "El Escribano lo deduce: `len()` da un `usize`, que es el tipo de las posiciones."
+
+[[compila.salidas]]
+salida = ""
+panico = true
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+9
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "El 9 es el último, pero está en la posición 2. Como se empieza en el 0, la última es siempre una menos que los elementos."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "fuera-del-array-hay-algo"
+feedback = "Rust no inventa un valor ni lee lo que haya al lado. Si la posición no existe, el programa se detiene."

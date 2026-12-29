@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.34"
+tipo = "opcion_multiple"
+titulo = "Dos firmas iguales"
+nivel = "N3"
+conceptos = ["C06.6", "C05.8"]
+estado = "publicado"
+enunciado = "Las dos funciones tienen la misma firma: reciben un pase y prometen devolver otro. ¿Cuál de las dos puede cumplirlo?"
+enunciado_facil = "Las 2 funciones tienen la misma firma. Cada una recibe un pase y promete devolver otro. ¿Cuál de las 2 puede cumplirlo?"
+codigo = '''
+fn mostrar(hoja: &String) -> &String {
+    hoja
+}
+
+fn copiar(hoja: &String) -> &String {
+    let copia = hoja.clone();
+    &copia
+}
+
+fn main() {
+    let plano = String::from("planta 2");
+    println!("{}", mostrar(&plano));
+    println!("{}", copiar(&plano));
+}
+'''
+libro = "4.2"
+explicacion = """
+La firma vale en los dos casos: entra un pase y sale otro. `mostrar` devuelve el mismo que recibe, y la llave de ese texto está en
+`main`, que sigue ahí. En `copiar`, la llave la tiene `copia`, que se va en la línea 8. El pase llevaría a una taquilla vacía:
+artículo E0515. Lo que crea una función se devuelve entero: `-> String` en la firma y `copia` al final, sin `&`.
+"""
+explicacion_facil = """
+La firma vale en los 2 casos: entra un pase y sale otro.
+
+- `mostrar` devuelve el mismo pase que recibe. El dueño del texto es `plano`, que sigue en `main`.
+- `copiar` devuelve un pase a `copia`. Pero `copia` desaparece en la línea 8, y su taquilla se vacía. Es el artículo E0515.
+
+Lo que crea una función se devuelve entero, con su llave.
+La firma dice `-> String`, y la última línea dice `copia`, sin el `&`.
+"""
+guion = "G06-dos-firmas-iguales"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada función devuelve un pase a un texto. ¿Quién tiene la llave de ese texto, y dónde vive?" },
+    { herramienta = "rayos_x", texto = "Apunta qué se va cuando se cierra cada función, y qué se queda en `main`.", lineas = [2, 6, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con una lista: `fn igual(v: &Vec<u32>) -> &Vec<u32> { v }` compila. Si dentro se crea otra con `vec![1, 2]`, se devuelve `Vec<u32>`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0515", linea = 7 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Solo `copiar`, porque devuelve algo que es suyo"
+malentendido = "devolver-un-pase-local"
+feedback = "Justo por ser suyo se va con ella: en la `}` de la línea 8 se vacía la taquilla de `copia`, y el pase no llevaría a nada."
+
+[[opcion_multiple.opciones]]
+texto = "Solo `mostrar`, porque devuelve el pase que recibe"
+correcta = true
+al_acertar = "El dueño de ese texto es `plano`, que está en `main` y no se va cuando acaba `mostrar`."
+
+[[opcion_multiple.opciones]]
+texto = "Las dos: mientras alguien tenga un pase, el texto sigue en su taquilla"
+malentendido = "un-pase-alarga-la-vida"
+feedback = "Un pase no guarda nada. Lo que decide cuándo se vacía una taquilla es su dueño, y `copia` se va en la línea 8."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: un pase no puede salir de una función"
+malentendido = "un-pase-no-sale-de-la-funcion"
+feedback = "Puede salir, si lleva a algo que sigue ahí. `mostrar` devuelve un pase a `plano`, que es de `main`."
+
+[porque]
+razones = [
+    { texto = "Un pase que ha entrado en una función ya no puede volver a salir", malentendido = "un-pase-no-sale-de-la-funcion" },
+    { texto = "Con `&`, la taquilla espera a que se use el pase por última vez", malentendido = "un-pase-alarga-la-vida" },
+    { texto = "El dueño de lo prestado tiene que seguir ahí al acabar la función", correcta = true },
+]

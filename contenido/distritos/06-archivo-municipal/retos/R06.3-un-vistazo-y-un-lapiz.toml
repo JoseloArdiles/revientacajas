@@ -1,0 +1,103 @@
+#:schema ../../../esquema/reto.schema.json
+# El par de R06.4: los mismos programas con una línea cambiada de sitio. El plan los enseña seguidos; las ruedas salen al azar,
+# así que ninguno de los dos enunciados cuenta con el otro.
+id = "R06.3"
+tipo = "compila"
+titulo = "Un vistazo y un lápiz"
+nivel = "N3"
+conceptos = ["C06.4", "C06.3"]
+estado = "publicado"
+enunciado = "Alguien mira el plano y alguien dibuja en él. ¿Compila este programa? ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut plano = String::from("sótano");
+    let vistazo = &plano;
+    println!("Miro: {vistazo}");
+    let lapiz = &mut plano;
+    lapiz.push_str(" con túnel");
+    println!("{plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Hay un `&` y un `&mut` sobre el mismo `String`, y aun así compila. Un préstamo dura **hasta su último uso**, no hasta la `}`.
+`vistazo` se usa por última vez en la línea 4, así que su visita acaba ahí. El pase de obra se pide en la 5, cuando ya no hay
+nadie mirando. Y la obra acaba en la 6: por eso `plano` se puede leer en la 7.
+"""
+explicacion_facil = """
+Hay un `&` y un `&mut` del mismo `String`, y el programa compila.
+Un préstamo dura **hasta su último uso**, y no hasta la `}`.
+
+- `vistazo` se usa por última vez en la línea 4. Ahí acaba su visita.
+- `lapiz` pide su pase de obra en la línea 5. Lo usa por última vez en la 6.
+
+Los 2 pases no coinciden.
+En la línea 7 la obra ya ha terminado, y `plano` se puede leer.
+"""
+guion = "G06-mirar-y-luego-escribir"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál es la última línea en la que se usa `vistazo`?" },
+    { herramienta = "rayos_x", texto = "Mira la cinta que se abre en la línea 3. ¿Hasta qué línea tiene que llegar?", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido, con un número:", codigo = '''
+fn main() {
+    let mut luces = 3;
+    let ojo = &luces;
+    // Último uso.
+    println!("Encendidas: {ojo}");
+    // Ya no mira nadie.
+    luces += 1;
+    println!("Ahora: {luces}");
+}
+''', salida = '''
+Encendidas: 3
+Ahora: 4
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Miro: sótano
+sótano con túnel
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Hay un `&` y un `&mut` de `plano` en el mismo bloque"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Los hay, y no chocan: la regla es que no estén los dos **a la vez**. La visita acaba en la línea 4 y la obra empieza en la 5."
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let lapiz`"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "El permiso para escribir ya está en `&mut plano`. `lapiz` guarda ese pase y no se le da otro."
+
+[[compila.motivos]]
+texto = "En la línea 7, `plano` ya no tiene su llave"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Con `let lapiz = plano;` sería así. Un pase no se lleva la llave, y en la línea 7 ya no queda ninguno en marcha."
+
+[[compila.salidas]]
+salida = '''
+Miro: sótano
+sótano
+'''
+malentendido = "prestar-copia"
+feedback = "Compila, eso sí. Pero `lapiz` no escribe en una copia: escribe en la taquilla de `plano`, que es la única que hay."
+
+[[compila.salidas]]
+salida = '''
+Miro: sótano
+sótano con túnel
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Miro: sótano
+ con túnel
+'''
+malentendido = "push-str-sustituye"
+feedback = "Compila, eso sí. Pero `push_str` añade al final y deja lo que ya había: `sótano` sigue ahí."

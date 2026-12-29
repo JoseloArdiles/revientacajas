@@ -1,0 +1,22 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn apuntar(hoja: &mut String)`.
+── Paso 2 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 3 · línea 6
+   Línea 6: `hoja` (String) es dueño de la taquilla 08: «Reme», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 hoja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Reme», 4 de Some(4), ocupada
+── Paso 4 · línea 7
+   Línea 7: Se pide un pase de visita temporal sobre `hoja` (la llamada da un `&`). Artículo E0308: `apuntar` pide un pase de obra, `&mut String`, y se le da uno de visita, `&String`.
+   bandeja b1 de main
+     c5 hoja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Reme», 4 de Some(4), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular None, cinta 7-7
+   ✕ E0308 en la línea 7, relacionadas [], culpable Some("c5"), piezas []
+cinta p6 (None, Visita): líneas 7 a 7

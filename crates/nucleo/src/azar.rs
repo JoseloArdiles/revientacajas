@@ -7,15 +7,21 @@
 //! El algoritmo es *SplitMix64*: un contador que avanza a saltos fijos y una mezcla de bits. Su
 //! estado es un solo número, que se guarda con la partida. No sirve para criptografía; para barajar
 //! cifras y elegir variantes, sobra.
+//!
+//! **Rust que se ve aquí:** `barajar` cambia la lista de quien llama sin quedársela, a través de un
+//! préstamo `&mut [T]` (parada 6), y vale para listas de cualquier cosa porque `T` es un genérico
+//! (parada 12).
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 /// El generador. Se guarda con la partida como un número: el estado de este momento.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(transparent)]
 pub struct Azar(u64);
+json::envoltura!(Azar);
 
 impl Azar {
+    /// Con la misma semilla, la serie es siempre la misma.
     pub fn desde_semilla(semilla: u64) -> Azar {
         Azar(semilla)
     }

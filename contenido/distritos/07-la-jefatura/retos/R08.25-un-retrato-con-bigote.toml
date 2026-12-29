@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.25"
+tipo = "arreglar"
+titulo = "Un retrato con bigote"
+nivel = "N2"
+conceptos = ["C08.5"]
+estado = "publicado"
+enunciado = "Un testigo ha descrito a alguien con bigote. El programa tendría que enseñar la ficha entera, pero no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+@@arriba:// Retrato robot@@
+struct Retrato {
+    bigote: bool,
+}
+
+fn main() {
+    let robot = Retrato { bigote: true };
+    println!("Bigote: {}", robot.bigote);
+    println!(@@texto:"{robot:?}"@@);
+}
+'''
+libro = "5.2"
+explicacion = """
+`{:?}` escribe la copia para el taller, pero un [[struct]] tuyo no la trae hecha. Hay que pedirla justo encima, con
+`#[derive(Debug)]`: eso es [[derivar]]. Sin esa línea, Rust no sabe qué escribir, y es el artículo E0277. Con ella valen `{:?}` y
+`{:#?}`. `{}`, no: esa es la forma que ve el público, y tendrías que escribirla tú.
+"""
+explicacion_facil = """
+`{:?}` escribe una copia para quien programa.
+Un [[struct]] tuyo no la trae hecha.
+Se pide justo encima, con `#[derive(Debug)]`. A eso se le llama [[derivar]].
+Sin esa línea, Rust no sabe qué escribir. Es el artículo E0277.
+
+Con esa línea funcionan `{:?}` y `{:#?}`.
+`{}` no funciona. Es la forma para el público, y esa tendrías que escribirla tú.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién le ha dicho a Rust cómo se enseña un `Retrato` entero?" },
+    { herramienta = "rayos_x", texto = "La línea 9 pide la ficha entera. Mira si el formulario dice algo de cómo enseñarla.", lineas = [1, 2, 9] },
+    { herramienta = "chuleta", texto = "Con `#[derive(Debug)]` encima de `struct Reloj { hora: u32 }`, `{reloj:?}` escribe `Reloj { hora: 7 }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Bigote: true
+Retrato { bigote: true }
+'''
+
+[[arreglar.propuestas]]
+zonas = { arriba = "#[derive(Debug)]", texto = '"{robot}"' }
+malentendido = "derivar-vale-para-todo"
+feedback = "La línea 1 está bien, pero prepara la copia para el taller, la de `{:?}`. Para `{}`, Rust sigue sin saber qué poner."
+
+[[arreglar.propuestas]]
+zonas = { arriba = "#[derive(Debug)]", texto = '"{robot:?}"' }
+correcta = true
+feedback = "La línea 1 pide la copia para el taller, y `{:?}` la escribe."
+
+[[arreglar.propuestas]]
+zonas = { arriba = "// Retrato robot", texto = '"{robot:#?}"' }
+malentendido = "toda-ficha-se-imprime"
+feedback = "`{:#?}` escribe la misma copia, con un renglón por campo. Pero nadie la ha pedido: sigue faltando la línea de encima del `struct`."

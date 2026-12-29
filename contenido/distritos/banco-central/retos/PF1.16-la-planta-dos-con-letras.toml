@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+# Una de las dos preguntas del final del plan.
+id = "PF1.16"
+tipo = "opcion_multiple"
+titulo = "La planta «dos», con letras"
+nivel = "N1"
+conceptos = ["C12.2", "C15.1"]
+estado = "publicado"
+enunciado = "Todo esto cabría dentro de `main`. ¿Qué se gana con `planta` aparte?"
+codigo = '''
+fn planta(texto: &str) -> Result<u32, String> {
+    texto.parse().map_err(|_| "no hay número".into())
+}
+
+fn main() {
+    match planta("dos") {
+        Ok(numero) => println!("Subo a la {numero}"),
+        Err(motivo) => println!("No subo: {motivo}"),
+    }
+}
+'''
+libro = "12.3"
+explicacion = """
+`planta` recibe un texto y contesta con un [[result|`Result`]]. No imprime ni para nada, así que una [[prueba]] puede llamarla y mirar qué da, con `"dos"` y
+con `"2"`. Lo que se hace con esa respuesta lo decide `main`. Si todo estuviera ahí, habría que lanzar el programa y leer la pantalla.
+"""
+explicacion_facil = """
+`planta` recibe un texto y contesta con un [[result|`Result`]]. No imprime ni para nada.
+Por eso una [[prueba]] puede llamarla y mirar qué da, con `"dos"` y con `"2"`.
+Qué se hace con esa respuesta lo decide `main`.
+
+Si todo estuviera en `main`, tendrías que lanzar el programa y leer la pantalla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién podría llamar a `planta`, además de `main`?" },
+    { herramienta = "rayos_x", texto = "Aquí se ve qué entra y qué sale. No hay ningún `println!` por medio.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Con `fn doble(n: u32) -> u32` aparte, basta con `assert_eq!(doble(4), 8)`. Nadie tiene que mirar la pantalla." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+No subo: no hay número
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Que el programa va más deprisa"
+malentendido = "separar-es-ir-mas-deprisa"
+feedback = "Tarda lo mismo. Se separa para quien lo lee y para quien lo prueba."
+
+[[opcion_multiple.opciones]]
+texto = "Que se puede probar sin lanzar el programa"
+correcta = true
+al_acertar = "Una prueba llama a `planta`, y mira qué contesta."
+
+[[opcion_multiple.opciones]]
+texto = "Que `main` ya no tiene que mirar si algo falla"
+malentendido = "separar-quita-los-errores"
+feedback = "Alguien lo tiene que mirar. `planta` avisa con un `Err`, y es `main` quien decide qué hacer."
+
+[porque]
+razones = [
+    { texto = "`planta` se queda con el error, y no lo cuenta", malentendido = "separar-quita-los-errores" },
+    { texto = "`planta` recibe un dato y contesta, sin tocar la pantalla", correcta = true },
+    { texto = "Una función corta se ejecuta antes que una larga", malentendido = "separar-es-ir-mas-deprisa" },
+]

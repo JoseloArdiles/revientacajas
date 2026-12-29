@@ -1,0 +1,33 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.34. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.34-dos-firmas-iguales.toml
+---
+{
+  "reto": "R06.34",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return reference to local variable `copia`",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return reference to local variable `copia`\n --> src/main.rs:7:5\n  |\n7 |     &copia\n  |     ^^^^^^ returns a reference to data owned by the current function",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a reference to data owned by the current function",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

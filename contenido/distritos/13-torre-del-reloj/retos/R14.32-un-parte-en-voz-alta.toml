@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.32"
+tipo = "hueco"
+titulo = "Un parte en voz alta"
+nivel = "N2"
+conceptos = ["C14.5", "C13.4"]
+estado = "publicado"
+enunciado = "`Parte` guarda un pase, y ahora quiere un método. ¿Cómo empieza su `impl`?"
+codigo = '''
+struct Parte<'a> {
+    nota: &'a str,
+}
+
+@@cabecera@@ {
+    fn leer(&self) {
+        println!("Anoche: {}", self.nota);
+    }
+}
+
+fn main() {
+    let texto = String::from("dos gatos y un farol");
+    let parte = Parte { nota: &texto };
+    parte.leer();
+}
+'''
+libro = "10.3"
+explicacion = """
+Es lo mismo que con la `T` de los moldes. El primer `<'a>` anuncia el [[anotacion-de-lifetime|hilo]], y el segundo lo usa: el nombre entero de la ficha es `Parte<'a>`. En
+`main` no hay que escribir ninguno, ni al rellenarla ni al llamar al método.
+"""
+explicacion_facil = """
+El primer `<'a>` anuncia el [[anotacion-de-lifetime|hilo]]. El segundo lo usa.
+El nombre entero de la ficha es `Parte<'a>`.
+Pasa lo mismo con la `T` de los moldes.
+
+En `main` no hay que escribir ningún hilo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con un hilo hay que hacer dos cosas: anunciarlo y usarlo. ¿Dónde se hace cada una?" },
+    { herramienta = "rayos_x", texto = "Fíjate en cómo se llama la ficha, entera.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Con un molde: `struct Cajon<T> { dentro: T }` se abre con `impl<T> Cajon<T> { … }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Anoche: dos gatos y un farol
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["impl Parte", "impl<'a> Parte<'a>", "impl Parte<'a>"]
+
+[[hueco.huecos]]
+id = "cabecera"
+ancho = 18
+aceptadas = [{ texto = "impl<'a> Parte<'a>" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "impl Parte"
+malentendido = "un-campo-prestado-no-lleva-hilo"
+feedback = "Así se olvida que la ficha guarda un pase. En un `impl`, el Escribano no pone ese hilo por su cuenta."
+resultado = "no_compila"
+errores = [{ codigo = "E0726", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "impl Parte<'a>"
+malentendido = "el-hilo-se-entiende-solo"
+feedback = "Está usado, pero nadie lo ha anunciado. El del `struct` solo vale dentro del `struct`."
+resultado = "no_compila"
+errores = [{ codigo = "E0261", linea = 5 }]

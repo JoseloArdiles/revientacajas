@@ -1,0 +1,155 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.8-doce-peldanos-por-planta.toml
+---
+{
+  "reto": "R15.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test dos_plantas_de_carton ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta marca=#[cfg(test)]",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `peldanos` is never used",
+          "linea": 1,
+          "columna": 4,
+          "texto": "warning: function `peldanos` is never used\n --> src/lib.rs:1:4\n  |\n1 | fn peldanos(plantas: u32) -> u32 {\n  |    ^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `dos_plantas_de_carton` is never used",
+          "linea": 6,
+          "columna": 4,
+          "texto": "warning: function `dos_plantas_de_carton` is never used\n --> src/lib.rs:6:4\n  |\n6 | fn dos_plantas_de_carton() {\n  |    ^^^^^^^^^^^^^^^^^^^^^"
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta marca=// prueba",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `peldanos` is never used",
+          "linea": 1,
+          "columna": 4,
+          "texto": "warning: function `peldanos` is never used\n --> src/lib.rs:1:4\n  |\n1 | fn peldanos(plantas: u32) -> u32 {\n  |    ^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `dos_plantas_de_carton` is never used",
+          "linea": 6,
+          "columna": 4,
+          "texto": "warning: function `dos_plantas_de_carton` is never used\n --> src/lib.rs:6:4\n  |\n6 | fn dos_plantas_de_carton() {\n  |    ^^^^^^^^^^^^^^^^^^^^^"
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas marca=#[cfg(test)]",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `peldanos` is never used",
+          "linea": 1,
+          "columna": 4,
+          "texto": "warning: function `peldanos` is never used\n --> src/lib.rs:1:4\n  |\n1 | fn peldanos(plantas: u32) -> u32 {\n  |    ^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `dos_plantas_de_carton` is never used",
+          "linea": 6,
+          "columna": 4,
+          "texto": "warning: function `dos_plantas_de_carton` is never used\n --> src/lib.rs:6:4\n  |\n6 | fn dos_plantas_de_carton() {\n  |    ^^^^^^^^^^^^^^^^^^^^^"
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas marca=#[test]",
+      "compila": true,
+      "salida": "test dos_plantas_de_carton ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas marca=// prueba",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `peldanos` is never used",
+          "linea": 1,
+          "columna": 4,
+          "texto": "warning: function `peldanos` is never used\n --> src/lib.rs:1:4\n  |\n1 | fn peldanos(plantas: u32) -> u32 {\n  |    ^^^^^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "function `dos_plantas_de_carton` is never used",
+          "linea": 6,
+          "columna": 4,
+          "texto": "warning: function `dos_plantas_de_carton` is never used\n --> src/lib.rs:6:4\n  |\n6 | fn dos_plantas_de_carton() {\n  |    ^^^^^^^^^^^^^^^^^^^^^"
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

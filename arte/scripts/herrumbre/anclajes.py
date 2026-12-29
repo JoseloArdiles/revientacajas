@@ -5,7 +5,8 @@ Anclajes: en qué píxel de la imagen cae lo que la interfaz tiene que superpone
 Se proyecta con la cámara de la receta (`world_to_camera_view`), así que la posición del dial SVG
 nunca se ajusta a ojo. Cada anclaje es un vacío del `.blend` con el prefijo `ancla_` (por ejemplo
 `ancla_dial`), con su radio en la propiedad personalizada `radio` (en metros): se proyecta su
-centro y un punto a `radio` metros en el plano de la cara de la caja.
+centro y un punto a `radio` metros en el plano de la cara de la caja. `fondo` es lo lejos que está de la
+cámara, también en píxeles: con él, la interfaz sabe dónde cae cada pieza de la puerta mientras gira.
 """
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
@@ -18,7 +19,7 @@ def pixel(esc, cam, punto, ancho, alto):
 
 
 def calcular(esc, cam, nombres, ancho, alto):
-    """{nombre: {"x", "y", "r"}} en píxeles de la imagen de `ancho` × `alto`."""
+    """{nombre: {"x", "y", "r", "fondo"}} en píxeles de la imagen de `ancho` × `alto`."""
     bpy.context.view_layer.update()
     salida = {}
     for nombre in nombres:
@@ -33,6 +34,8 @@ def calcular(esc, cam, nombres, ancho, alto):
             # El radio se mide en el eje X del propio vacío (en el plano de la cara).
             borde = ob.matrix_world @ Vector((radio, 0.0, 0.0))
             bx, by = pixel(esc, cam, borde, ancho, alto)
-            datos["r"] = round(((bx - x) ** 2 + (by - y) ** 2) ** 0.5, 1)
+            r = ((bx - x) ** 2 + (by - y) ** 2) ** 0.5
+            datos["r"] = round(r, 1)
+            datos["fondo"] = round(world_to_camera_view(esc, cam, centro).z * r / radio, 1)
         salida[nombre] = datos
     return salida

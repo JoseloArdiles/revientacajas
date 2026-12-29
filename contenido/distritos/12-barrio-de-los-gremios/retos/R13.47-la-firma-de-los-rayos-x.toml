@@ -1,0 +1,126 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J13m. El hueco es el parámetro entero, y no solo el pase, para que haya que decidir también si `usar` se queda con la caja. La
+# respuesta está en el `trait` y en los otros dos exámenes: de eso va el reto, de copiar la firma aunque a los rayos X les bastara con mirar.
+id = "R13.47"
+tipo = "hueco"
+titulo = "La firma de los rayos X"
+nivel = "N2"
+conceptos = ["C13.4", "C13.5"]
+estado = "publicado"
+enunciado = "Los rayos X miran la caja y no le cambian nada. En su examen, a la firma de `usar` le falta un trozo. ¿Cómo recibe la caja?"
+enunciado_facil = "Los rayos X miran la caja y no le cambian nada. En su `impl`, a la firma de `usar` le falta un trozo. ¿Cómo recibe la caja?"
+codigo = '''
+struct Caja {
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 50 }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+struct RayosX;
+
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, @@caja@@) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+
+fn main() {
+    let mochila: Vec<Box<dyn Herramienta>> = vec![
+        Box::new(Estetoscopio),
+        Box::new(Silenciador),
+        Box::new(RayosX),
+    ];
+    let codigo = vec![0, 1, 4];
+    let mut caja = Caja { codigo, intentos: 5 };
+    for h in &mochila {
+        let dice = h.usar(&mut caja);
+        println!("{} {}: {dice}", h.tecla(), h.precio());
+    }
+}
+'''
+libro = "10.2"
+explicacion = """
+En el examen va la firma de la insignia tal cual, y la insignia pide `&mut Caja`. A los rayos X les bastaría con un `&Caja`, porque solo
+miran, pero el silenciador sí cambia los intentos. Como `usar` se pide de una sola forma para todas, `main` las usa igual, sin preguntar cuál
+es cada una. Quien recibe un pase de obra también puede limitarse a mirar.
+"""
+explicacion_facil = """
+La firma del `impl` tiene que ser la misma que la del trait. El trait pide `&mut Caja`.
+
+Los rayos X solo miran. Les bastaría con `&Caja`.
+Pero el silenciador cambia los intentos, y necesita `&mut Caja`.
+El trait pide una sola firma para todas.
+Así `main` las usa igual, sin preguntar cuál es cada una.
+
+`&mut Caja` te deja cambiar la caja. No te obliga: también puedes solo mirar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién decide cómo es la firma: quien se examina o la insignia?" },
+    { herramienta = "rayos_x", texto = "Esto es lo que pide la insignia, y así lo han escrito las otras dos. ¿En qué se parecen?", lineas = [8, 19, 26] },
+    { herramienta = "chuleta", texto = "Si `trait Pulir` pide `fn pulir(&self, hoja: &mut Hoja);`, el examen de un paño que no hace nada también lleva `hoja: &mut Hoja`." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Los métodos que solo entregan un valor van en una línea: con el formato de rustfmt el programa pasaría de las 60 líneas que caben."
+salida = '''
+e 40: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["caja: &Caja", "caja: Caja", "caja: &mut Caja"]
+
+[[hueco.huecos]]
+id = "caja"
+ancho = 15
+aceptadas = [{ texto = "caja: &mut Caja" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "caja: &Caja"
+malentendido = "la-firma-del-examen-se-cambia"
+feedback = "Para mirar bastaría, sí. Pero la firma no la elige quien se examina: la pone la insignia, y tiene que valer también para quien cambia algo."
+resultado = "no_compila"
+errores = [{ codigo = "E0053", linea = 35 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "caja: Caja"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así los rayos X se quedarían con la caja, y `main` la necesita para la herramienta siguiente. Además, la firma la pone la insignia."
+resultado = "no_compila"
+errores = [{ codigo = "E0053", linea = 35 }]

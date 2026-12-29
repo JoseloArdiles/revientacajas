@@ -19,13 +19,20 @@ const CLAVE = 'rc.ajustes.v1';
 /** El fondo (`--esmalte`) de cada modo, como lo devuelve `getComputedStyle`. */
 const FONDO = { noche: 'rgb(22, 51, 44)', dia: 'rgb(216, 228, 220)' } as const;
 
-/** Las pantallas que se revisan. `/` necesita el núcleo (WASM) y espera a que pinte el reto. */
+/** Las pantallas que se revisan. `/` y el reto necesitan el núcleo (WASM), y esperan a que se cargue. */
 const PANTALLAS = [
-	{ ruta: '/', lista: '#titulo-reto' },
+	{ ruta: '/', lista: 'main[data-listo] a[href="/bienvenida"]' },
 	{ ruta: '/ajustes/aspecto', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/lectura', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/movimiento', lista: 'h2#titulo-seccion' },
-	{ ruta: '/dev/tema', lista: 'h1' }
+	{ ruta: '/ajustes/accesibilidad', lista: 'h2#titulo-seccion' },
+	{ ruta: '/ajustes/datos', lista: 'h2#titulo-seccion' },
+	{ ruta: '/partidas', lista: '.pared' },
+	{ ruta: '/creditos', lista: 'h1' },
+	{ ruta: '/privacidad', lista: 'h1' },
+	{ ruta: '/dev/tema', lista: 'h1' },
+	{ ruta: '/bienvenida', lista: 'form, main input' },
+	{ ruta: '/dev/reto/R00.9', lista: '#titulo-reto' }
 ] as const;
 
 type Bloque = Record<string, Record<string, unknown>>;
@@ -178,7 +185,19 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 				{ ...sis, quieto: true, contraste: true },
 				600
 			),
-			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala
+			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala,
+			aMano: resolver({ movimiento: { paralaje: false, pilotos: false } }, sis, 600),
+			azul: resolver({ acceso: { daltonismo: 'azul-amarillo' } }, sis, 600).daltonismo,
+			otro: resolver({ acceso: { daltonismo: 'violeta' } }, sis, 600).daltonismo,
+			facil: resolver({ lectura: { facil: true, medida: 80 }, aspecto: { texturas: true } }, sis, 600),
+			cambiado: resolver(
+				{
+					aspecto: { fondos: 'sencillos', texturas: false },
+					lectura: { tamano_codigo: 'mas', medida: 80, interlineado: 'amplio', subrayar_enlaces: false }
+				},
+				sis,
+				600
+			)
 		};
 	});
 	expect(casos.a759).toBe('noche');
@@ -192,9 +211,42 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		movimiento: 'completo',
 		contraste: 'normal',
 		daltonismo: 'no',
-		escala: 1
+		escala: 1,
+		escalaCodigo: 1,
+		foco: 'normal',
+		zonas: 44,
+		medida: 64,
+		interlineado: 'normal',
+		enlaces: 'subrayados',
+		fondos: 'completos',
+		texturas: 'si',
+		lectura: 'normal',
+		paralaje: 'si',
+		pilotos: 'laten'
 	});
-	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto' });
+	expect(casos.cambiado).toMatchObject({
+		escalaCodigo: 1.15,
+		medida: 80,
+		interlineado: 'amplio',
+		enlaces: 'lisos',
+		fondos: 'sencillos',
+		texturas: 'no'
+	});
+	expect(casos.facil).toMatchObject({
+		lectura: 'facil',
+		medida: 56,
+		interlineado: 'amplio',
+		fondos: 'sencillos',
+		texturas: 'no',
+		// Lectura fácil no quita las animaciones, pero sí lo que se mueve detrás de lo que se lee.
+		paralaje: 'no',
+		pilotos: 'laten'
+	});
+	// Con las animaciones reducidas, ni los fondos se corren ni los pilotos laten, aunque sus ajustes digan que sí.
+	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto', paralaje: 'no', pilotos: 'fijos' });
+	expect(casos.aMano).toMatchObject({ movimiento: 'completo', paralaje: 'no', pilotos: 'fijos' });
+	expect(casos.azul).toBe('azul-amarillo');
+	expect(casos.otro).toBe('no');
 	expect(casos.forzado).toMatchObject({ movimiento: 'completo', contraste: 'normal' });
 	expect(casos.escala).toBe(1.5);
 });
@@ -373,6 +425,27 @@ for (const modo of ['noche', 'dia'] as const) {
 	}
 }
 
+test('foco visible: al pasar con las flechas de una opción a otra', async ({ page }) => {
+	await abrir(page, '/ajustes/aspecto', 'h2#titulo-seccion');
+	const modos = page.getByRole('radiogroup', { name: 'Modo de color' }).getByRole('radio');
+	await page.keyboard.press('Shift');
+	await modos.first().focus();
+	// Hasta la última y una atrás: dar la vuelta, Safari no la da.
+	for (const [flecha, cual] of [
+		['ArrowRight', 1],
+		['ArrowRight', 2],
+		['ArrowRight', 3],
+		['ArrowLeft', 2]
+	] as const) {
+		await page.keyboard.press(flecha);
+		await expect(modos.nth(cual)).toBeFocused();
+		await expect(modos.nth(cual)).toBeChecked();
+		// Safari se quedaba sin anillo desde la primera.
+		await expect.poll(async () => (await page.evaluate(leerFoco))?.estilo).not.toBe('none');
+		expect((await page.evaluate(leerFoco))?.grosor).toBeGreaterThanOrEqual(3);
+	}
+});
+
 // ---------------------------------------------------------------------------------------------
 // Los ajustes se aplican, se guardan y siguen al sistema
 // ---------------------------------------------------------------------------------------------
@@ -399,11 +472,18 @@ test('Ajustes, Aspecto: el modo se aplica, se guarda y sigue al sistema', async 
 	await expect(html).toHaveAttribute('data-tema', 'dia');
 	await expect(page.getByText('Ahora mismo te pide día')).toBeVisible();
 
-	// Esmalte y contraste.
-	await page
-		.getByRole('radiogroup', { name: 'Esmalte de la interfaz' })
-		.getByRole('radio', { name: 'Gris acero (día)' })
-		.check();
+	// Los esmaltes de la interfaz se compran: sin tener ninguno no hay qué elegir, y el que ya lo estuviera se queda.
+	const esmaltes = page.getByRole('radiogroup', { name: 'Esmalte de la interfaz' });
+	await expect(esmaltes).toHaveCount(0);
+	await page.evaluate((clave) => {
+		const guardado = JSON.parse(localStorage.getItem(clave)!);
+		guardado.equipo.aspecto.esmalte = 'gris-acero';
+		localStorage.setItem(clave, JSON.stringify(guardado));
+	}, CLAVE);
+	await page.reload();
+	await esmaltes.getByRole('radio', { name: 'De serie' }).check();
+	await expect(html).toHaveAttribute('data-esmalte', 'serie');
+	await esmaltes.getByRole('radio', { name: 'Gris acero (día)' }).check();
 	await expect(html).toHaveAttribute('data-esmalte', 'gris-acero');
 	await expect
 		.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))

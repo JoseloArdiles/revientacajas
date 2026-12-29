@@ -1,0 +1,102 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.58. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.58-el-palanca-paga-de-mas.toml
+---
+{
+  "reto": "R04.58",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "A las 12: 7\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 3: let billete = if hora < 22 { 5 } else { 6 + 2 };",
+      "compila": true,
+      "salida": "A las 12: 5\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 3: let billete = if hora < 22 { 5 } else { 2 + 6 };",
+      "compila": true,
+      "salida": "A las 12: 5\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 3: let billete = if hora < 22 { 5 } else { 8 };",
+      "compila": true,
+      "salida": "A las 12: 5\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 3: let billete = if hora < 22 { 3 } else { 6 } + 2;",
+      "compila": true,
+      "salida": "A las 12: 5\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: let billete = (if hora < 22 { 5 } else { 6 }) + 2;",
+      "compila": true,
+      "salida": "A las 12: 7\nA las 23: 8\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: let billete = if hora < 22 { 5 } else { 6 };",
+      "compila": true,
+      "salida": "A las 12: 5\nA las 23: 6\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: let billete = if hora < 22 { 5 } else { 6 + 2; };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 3,
+          "columna": 49,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:3:49\n  |\n3 |         let billete = if hora < 22 { 5 } else { 6 + 2; };\n  |                                      -          ^^^^^-\n  |                                      |          |    |\n  |                                      |          |    help: consider removing this semicolon\n  |                                      |          expected integer, found `()`\n  |                                      expected because of this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `()`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing this semicolon"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.17"
+tipo = "compila"
+titulo = "El envase en la báscula"
+nivel = "N2"
+conceptos = ["C16.1", "C03.2"]
+estado = "publicado"
+enunciado = "La báscula tiene que descontar lo que pesa el envase. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let envase = 35;
+    fn neto(bruto: i32) -> i32 {
+        bruto - envase
+    }
+    println!("{} y {envase} de envase", neto(235));
+}
+'''
+libro = "13.1"
+explicacion = """
+Una `fn` se puede escribir dentro de otra, pero no ve sus variables: solo tiene lo que le dan. Artículo E0434. Para usar `envase` hace falta un bolsillo, y eso lo
+tiene la [[closure|*closure*]]: `let neto = |bruto: i32| bruto - envase;`. La otra manera es darle también el envase, como segundo parámetro.
+"""
+explicacion_facil = """
+Puedes escribir una `fn` dentro de otra, pero no ve sus variables: artículo E0434.
+Solo tiene lo que le das.
+
+Hay 2 arreglos:
+
+- Usar una [[closure|closure]], que sí las ve: `let neto = |bruto: i32| bruto - envase;`.
+- Darle también el envase, como segundo parámetro.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`neto` recibe un solo número. ¿Cuántos usa?" },
+    { herramienta = "rayos_x", texto = "`envase` es de `main`. ¿Qué es `neto`: una navaja o una `fn`?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let iva = 2;`, `|p| p + iva` se puede escribir. `fn total(p: i32) -> i32 { p + iva }`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0434", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Una `fn` no se puede escribir dentro de `main`"
+malentendido = "una-fn-no-va-dentro-de-otra"
+feedback = "Se puede, y a veces viene bien si solo la usa `main`. Pero estar dentro no le da permiso para ver lo que hay alrededor."
+
+[[compila.motivos]]
+texto = "`neto` no ve la variable `envase`, que es de `main`"
+correcto = true
+
+[[compila.motivos]]
+texto = "En la línea 4 falta un `return`"
+malentendido = "return-es-obligatorio"
+feedback = "Lo último de una función, sin `;`, ya es lo que devuelve. El fallo está en una de las dos cosas que resta."
+
+[[compila.salidas]]
+salida = '''
+200 y 35 de envase
+'''
+malentendido = "la-funcion-ve-lo-de-fuera"
+feedback = "Es lo que saldría con una navaja. Una `fn` no tiene bolsillo: `envase` está al lado, pero no lo ve."
+
+[[compila.salidas]]
+salida = '''
+235 y 35 de envase
+'''
+malentendido = "lo-que-no-se-ve-vale-cero"
+feedback = "Rust no se inventa un 0 para lo que no encuentra. Si no sabe qué es `envase`, no compila."

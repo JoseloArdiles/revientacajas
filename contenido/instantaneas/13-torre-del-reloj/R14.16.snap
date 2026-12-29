@@ -1,0 +1,47 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.16-sesenta-dientes-de-hierro.toml
+---
+{
+  "reto": "R14.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`rueda` does not live long enough",
+          "linea": 9,
+          "columna": 17,
+          "texto": "error[E0597]: `rueda` does not live long enough\n  --> src/main.rs:9:17\n   |\n 8 |         let rueda = Rueda { dientes: 60 };\n   |             ----- binding `rueda` declared here\n 9 |         vista = &rueda;\n   |                 ^^^^^^ borrowed value does not live long enough\n10 |     }\n   |     - `rueda` dropped here while still borrowed\n11 |     println!(\"Dientes: {}\", vista.dientes);\n   |                             ------------- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `rueda` declared here",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`rueda` dropped here while still borrowed",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

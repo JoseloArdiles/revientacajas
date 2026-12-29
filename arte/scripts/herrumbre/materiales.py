@@ -3,7 +3,8 @@
 Biblioteca de materiales «vitrina esmaltada» (plan maestro 5.10.4).
 
 Los colores base salen de los tokens; los que no son de la interfaz (el interior de la caja, el
-nogal, el fondo y el suelo) se calibran midiendo el render (5.10.8) y por eso van aquí escritos.
+nogal, el fondo y el suelo) y los del dial se calibran midiendo el render (5.10.8) y por eso van
+aquí escritos.
 Todos los materiales llevan usuario falso: se guardan en la biblioteca aunque nadie los use.
 
 Ojo con la API de Blender 5.2: `Material.use_nodes` avisa de que desaparece en Blender 6.0, así
@@ -18,6 +19,11 @@ ESMALTE_INTERIOR = "#0C1F1A"
 NOGAL = ("#21140D", "#34211A")
 FONDO = {"noche": "#143830", "dia": "#7FA493"}
 SUELO = {"noche": "#173A31", "dia": "#6F9483"}
+# El dial del render se cambia por el SVG en mitad de la apertura, así que lo que tiene que casar es
+# lo que se ve, no la base: con la del token, la esfera salía casi blanca (ΔE00 10 de noche y 7 de
+# día) y la tinta, aclarada por los reflejos, no se leía sobre el latón de la placa.
+MARFIL = "#C8C679"
+TINTA = "#081210"
 
 
 def _arbol(m):
@@ -27,13 +33,15 @@ def _arbol(m):
     return m.node_tree
 
 
-def principled(nombre, color, metal=0.0, rugosidad=0.5, barniz=0.0, barniz_rug=0.06, piel_naranja=0.0):
+def principled(nombre, color, metal=0.0, rugosidad=0.5, barniz=0.0, barniz_rug=0.06, piel_naranja=0.0,
+               reflejo=0.5):
     m = bpy.data.materials.new(nombre)
     nt = _arbol(m)
     b = nt.nodes.get("Principled BSDF")
     b.inputs["Base Color"].default_value = lin(color)
     b.inputs["Metallic"].default_value = metal
     b.inputs["Roughness"].default_value = rugosidad
+    b.inputs["Specular IOR Level"].default_value = reflejo  # 0,5 es lo normal en Blender
     b.inputs["Coat Weight"].default_value = barniz
     b.inputs["Coat Roughness"].default_value = barniz_rug
     if piel_naranja > 0:
@@ -79,8 +87,8 @@ def crear(tok):
         principled("laton_cepillado", tok.color("placa"), 1.0, 0.30),
         principled("laton_pulido", tok.color("placa"), 1.0, 0.14),
         principled("pan_de_oro", tok.color("pan-de-oro"), 1.0, 0.24),
-        principled("marfil_esfera", tok.color("marfil-esfera"), 0.0, 0.38, 0.6, 0.08),
-        principled("tinta", tok.color("tinta-esfera"), 0.0, 0.55),
+        principled("marfil_esfera", MARFIL, 0.0, 0.38, 0.3, 0.08, reflejo=0.3),
+        principled("tinta", TINTA, 0.0, 0.55, reflejo=0.0),
         principled("granate_esmalte", tok.color("granate", "noche"), 0.0, 0.30, 1.0, 0.05),
         nogal(),
         principled("fondo_curvo_noche", FONDO["noche"], 0.0, 0.55),

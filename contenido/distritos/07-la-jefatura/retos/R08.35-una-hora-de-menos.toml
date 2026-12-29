@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.35"
+tipo = "ordenar"
+titulo = "Una hora de menos"
+nivel = "N3"
+conceptos = ["C08.6", "C06.2"]
+estado = "publicado"
+enunciado = "Un reloj requisado va atrasado. Se pone en hora y se guarda. Ordena las líneas para que imprima `De las 4 a las 5` y, debajo, `Se guarda a las 5`. Sobra una:"
+codigo = '''
+struct Reloj {
+    hora: u32,
+}
+impl Reloj {
+    fn adelantar(&mut self) {
+        self.hora += 1;
+    }
+    fn guardar(self) {
+        println!("Se guarda a las {}", self.hora);
+    }
+}
+fn main() {
+    let mut reloj = Reloj { hora: 4 };
+    let antes = reloj.hora;
+    reloj.adelantar();
+    println!("De las {antes} a las {}", reloj.hora);
+    reloj.guardar();
+}
+'''
+libro = "5.3"
+explicacion = """
+Cada método pone su condición. `adelantar` corrige la ficha: tiene que nacer con `mut`, y el 4 hay que apuntarlo antes de que lo borre.
+`guardar` se la queda, así que va el último: detrás, `reloj.hora` daría el artículo E0382.
+"""
+explicacion_facil = """
+Cada método pone su condición:
+
+- `adelantar` cambia la ficha. Por eso `reloj` lleva `mut`.
+- `guardar` se queda la ficha. Por eso va en último lugar.
+
+`adelantar` cambia el 4 por un 5.
+Por eso guardas el 4 en `antes` antes de llamarlo.
+
+Detrás de `guardar`, leer `reloj.hora` sería el artículo E0382.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué le hace a la ficha cada uno de los dos métodos? ¿Después de cuál ya no se puede leer?" },
+    { herramienta = "rayos_x", texto = "Lee las dos firmas. En una hay un pase de obra, y en la otra ni siquiera hay `&`.", lineas = [5, 8] },
+    { herramienta = "chuleta", texto = "Con una vela: `let largo = vela.palmos;`, después `vela.gastar();`, con `&mut self`, y al final `vela.tirar();`, con `self`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+De las 4 a las 5
+Se guarda a las 5
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let reloj = Reloj { hora: 4 };"
+sustituye = 13
+malentendido = "obra-sin-dueno-mut"
+feedback = "Es la misma ficha, pero sellada. `adelantar` pide un pase de obra, y sin `mut` no se le puede dar: artículo E0596."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 15 }]

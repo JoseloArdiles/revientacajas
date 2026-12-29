@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.33"
+tipo = "hueco"
+titulo = "Los bultos de la señora Vela"
+nivel = "N3"
+conceptos = ["C11.5", "C05.4"]
+estado = "publicado"
+enunciado = "La señora Vela viaja con tres bultos, y cada uno necesita su etiqueta. ¿Qué se pone en el hueco para que salgan las tres?"
+enunciado_facil = "La señora Vela viaja con 3 bultos. Cada bulto necesita su etiqueta. ¿Qué se pone en el hueco para que salgan las 3?"
+codigo = '''
+fn main() {
+    let duena = String::from("Sra. Vela: ");
+    for bulto in ["baúl", "loro", "piano"] {
+        let etiqueta = @@pegar@@;
+        println!("{etiqueta}");
+    }
+}
+'''
+libro = "8.2"
+explicacion = """
+Un bucle repite también las entregas. En la primera vuelta, `+` se quedaría con la cinta de `duena`, y en la segunda ya no la habría: artículo
+E0382. [[format|`format!`]] solo mira los dos textos y escribe una cinta nueva cada vez, así que `duena` sirve para todas las vueltas.
+"""
+explicacion_facil = """
+El bucle da 3 vueltas, y todas usan `duena`.
+
+Con `duena + bulto`, el `+` se quedaría con el texto de `duena` en la primera vuelta.
+En la segunda ya no estaría. Sería el artículo E0382.
+
+[[format|`format!`]] solo mira los 2 textos y crea uno nuevo.
+Por eso `duena` sirve para todas las vueltas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "No basta con que salga la primera etiqueta. ¿Qué hace falta que siga en su sitio para la segunda?" },
+    { herramienta = "rayos_x", texto = "Esta cinta se crea una sola vez, fuera del bucle. ¿En cuántas vueltas hace falta?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let hora = format!(\"{h}:{m}\");` se escribe como un `println!`, pero guarda el texto en `hora`. `h` y `m` se pueden volver a usar." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sra. Vela: baúl
+Sra. Vela: loro
+Sra. Vela: piano
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["duena + bulto", "&duena + bulto", "format!(\"{duena}{bulto}\")"]
+
+[[hueco.huecos]]
+id = "pegar"
+ancho = 18
+aceptadas = [{ texto = "format!(\"{duena}{bulto}\")" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "duena + bulto"
+malentendido = "el-mas-no-se-queda-nada"
+feedback = "Valdría para un solo bulto. Pero el `+` se queda con la cinta de `duena` en la primera vuelta, y en la segunda ya no está."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&duena + bulto"
+malentendido = "los-dos-lados-del-mas-son-iguales"
+feedback = "Así `duena` no se entrega, pero el `+` necesita a la izquierda una cinta suya a la que pegarle algo, y un pase no lo es."
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 4 }]

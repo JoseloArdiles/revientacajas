@@ -1,0 +1,33 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 2
+   Línea 2: Se declara el selector `TipoCaja`, con estas posiciones: Hucha · Fuerte · Banco.
+── Paso 2 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 9
+   Línea 9: `una` (TipoCaja) guarda Hucha en la bandeja.
+   bandeja b2 de main
+     c4 una: TipoCaja, vivo, Hucha
+── Paso 4 · línea 10
+   Línea 10: `otra` (TipoCaja) guarda Fuerte en la bandeja.
+   bandeja b2 de main
+     c4 una: TipoCaja, vivo, Hucha
+     c5 mut otra: TipoCaja, vivo, Fuerte
+── Paso 5 · línea 11
+   Línea 11: Se lee `una`: vale Hucha. Se lee `otra`: vale Fuerte.
+   bandeja b2 de main
+     c4 una: TipoCaja, vivo, Hucha
+     c5 mut otra: TipoCaja, vivo, Fuerte
+── Paso 6 · línea 12
+   Línea 12: `otra` pasa a valer Banco.
+   bandeja b2 de main
+     c4 una: TipoCaja, vivo, Hucha
+     c5 mut otra: TipoCaja, vivo, Banco
+── Paso 7 · línea 13
+   Línea 13: Se lee `una`: vale Hucha. Se lee `otra`: vale Banco.
+   bandeja b2 de main
+     c4 una: TipoCaja, vivo, Hucha
+     c5 mut otra: TipoCaja, vivo, Banco

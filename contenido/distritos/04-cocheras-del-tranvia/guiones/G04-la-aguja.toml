@@ -1,0 +1,58 @@
+# Guion G04-la-aguja: `if`, `else if` y `else` (C04.1). Compila.
+id = "G04-la-aguja"
+titulo = "Una aguja y tres vías"
+escena = "vias"
+codigo = '''
+fn main() {
+    let alarmas = 2;
+    if alarmas == 0 {
+        println!("Vía libre.");
+    } else if alarmas < 3 {
+        println!("Con cuidado.");
+    } else {
+        println!("Fuera de aquí.");
+    }
+    println!("Fin del turno.");
+}
+'''
+resultado = { tipo = "compila", salida = "Con cuidado.\nFin del turno.\n" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "la primera aguja está en rojo: el tranvía no pasa por aquí" },
+    { linea = 8, motivo = "ya se ha entrado por otra vía: el `else` no se mira" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El programa es un tranvía que avanza línea a línea. Sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "alarmas", valor = { entero = 2 } }]
+narracion = "`alarmas` vale 2. Se apunta en la tabla de traza."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "alarmas" },
+    { op = "decidir", condicion = "alarmas == 0", resultado = false },
+]
+narracion = "`if` es una aguja con un semáforo: 2 no es igual a 0, así que da `false` y el tranvía pasa de largo."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "alarmas" },
+    { op = "decidir", condicion = "alarmas < 3", resultado = true },
+]
+narracion = "`else if` es la aguja siguiente: solo se mira si la anterior dio `false`. 2 es menor que 3: `true`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "imprimir", texto = "Con cuidado." }]
+narracion = "El tranvía entra por esta vía y hace lo que hay entre sus llaves."
+
+[[paso]]
+linea = 10
+ops = [{ op = "imprimir", texto = "Fin del turno." }]
+narracion = "Las vías se vuelven a juntar detrás de la última llave. Al `else` no se ha llegado: solo se toma una vía."

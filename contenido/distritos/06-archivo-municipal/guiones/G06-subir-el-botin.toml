@@ -1,0 +1,76 @@
+# Guion G06-subir-el-botin: la lámina de R06.8, con su mismo código. Compila: la función cambia el número de `main` a
+# través de un pase de obra (C06.2, C06.5).
+id = "G06-subir-el-botin"
+titulo = "Subir el botín"
+escena = "memoria"
+codigo = '''
+fn subir_botin(botin: &mut u32) {
+    *botin += 100;
+}
+
+fn main() {
+    let mut botin = 50;
+    subir_botin(&mut botin);
+    subir_botin(&mut botin);
+    println!("{botin}");
+}
+'''
+resultado = { tipo = "compila", salida = "250\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "botin", tipo = "u32", mutable = true, valor = { entero = 50 } }]
+narracion = "`botin` guarda un 50 en la bandeja de `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "subir_botin", firma = 1, argumentos = [
+        { parametro = "botin", tipo = "&mut u32", valor = { pase = { de = "botin", tipo = "obra" } } },
+    ] },
+]
+narracion = "A la función no le llega una fotocopia del 50. Le llega un pase de obra: una flecha hasta el casillero de `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "calcular", variable = "*botin", operador = "suma", numero = 100 }]
+narracion = "`*botin` es lo que hay al final de la flecha. La suma se hace allí, en la bandeja de `main`: 50 y 100, 150."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La bandeja se retira y el pase se va con ella. El 150 se queda, porque no estaba aquí."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "subir_botin", firma = 1, argumentos = [
+        { parametro = "botin", tipo = "&mut u32", valor = { pase = { de = "botin", tipo = "obra" } } },
+    ] },
+]
+narracion = "Segunda llamada, con un pase nuevo. El primero ya acabó, así que no se cruzan."
+
+[[paso]]
+linea = 2
+ops = [{ op = "calcular", variable = "*botin", operador = "suma", numero = 100 }]
+narracion = "Otra vez al mismo casillero, que ahora vale 150. Con 100 más, 250."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja por segunda vez."
+
+[[paso]]
+linea = 9
+ops = [{ op = "usar", variable = "botin" }, { op = "imprimir", texto = "250" }]
+narracion = "`main` lee su propio casillero: 250."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`."

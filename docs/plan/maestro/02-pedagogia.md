@@ -800,8 +800,8 @@ para la llave como cualquier T13.
 En escritorio con el taller preparado, las cajas del distrito desde `J03` son retos T13 de código
 real; `J00` a `J02` son siempre de montaje, también en escritorio, para que nadie tenga que instalar
 Rust en el prólogo, y sin el taller preparado cualquier caja se juega con el montaje **[canon K98]**.
-El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, completar el
-`match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
+El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, rellenar la
+tabla de traza, arreglar, completar el `match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
 demostración. La CI comprueba que cada paso, con su respuesta puesta, es exactamente ese programa.
 El montaje abre la caja y retira el pestillo igual que en escritorio; la insignia «Código real» queda
 para quien la escribe en escritorio. En las paradas 0 a 4 (`J00` a `J04`), el **último paso** pide
@@ -819,6 +819,10 @@ Cuando una respuesta escrita (un hueco, un arreglo, un brazo) no está en ningun
 |---|---|---|
 | Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» | **Intento neutro**: sin piloto y sin perder botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como acierto con chuleta, porque ya viste las respuestas **[canon K41]** |
 | Escritorio | El taller compila el programa con tu respuesta y lo ejecuta. Si funciona: «Tu respuesta no estaba en mis planos y funciona: la apunto». Si no, la ficha real | Lo que diga la compilación |
+
+El núcleo monta el programa con la respuesta puesta (`Motor.para_el_taller`), el taller lo ejecuta y la
+interfaz le devuelve al núcleo lo que dijo (`compilada`, en la acción `Responder`). Si a la respuesta le
+falta algo que el enunciado exige, como un nombre obligatorio, no se compila: seguiría sin valer.
 
 Las respuestas nuevas válidas se guardan en `propuestas.json`; «Exportar propuestas» crea un archivo
 que puedes enviar a quien mantiene el contenido. Tu respuesta nunca se envía sola: si compartes
@@ -976,13 +980,19 @@ siendo 148) [usuario FP13]:
 
 - **a)** R00.2 pide leer la línea `help:` (C00.9), que se explica en la escena 0.5; por eso va en la
   **segunda hucha**, después de esa escena.
-- **b)** C00.8 no tiene todavía reto propio en el prólogo. El agente de temario elige entre un reto
-  con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones» (tarea
-  pendiente; lo mismo vale para el paso 5 de la lámina L00).
+- **b)** C00.8 se practica con dos retos que llevan un `panic!` escrito a la vista (R00.15 y R00.16).
+  Es solo para leerlo: nadie tiene que escribirlo, y el enunciado dice qué hace. El paso 5 de la lámina
+  L00 usa lo mismo [CO02].
 - **c)** Las dos huchas tienen 8 ranuras para 9 llaves: C00.2 es **concepto secundario** de C00.3, y
   un acierto sube también las llaves secundarias del reto. Un fallo, o «No lo sé todavía», no las baja
   de caja: adelanta su repaso a mañana [usuario rev. 1.4, K130].
 - **Objetivo de C00.7:** «Señala dónde falta un `;` en una ficha real».
+
+Y así quedó repartido al construirlo [CO02]: R00.2 tiene C00.9 como llave principal; R00.4 y R00.11
+van en la primera hucha, que es la que practica `main` (C00.4); R00.6 es de nivel 2. `J00` tiene
+tres ruedas, una por paso, y las dos últimas necesitan retos que solo existen para ella: R00.18 (ordenar la
+ficha de ingreso) y R00.19 (teclear el cartel). Por eso la carpeta del prólogo tiene 19 retos, y no 17:
+los 17 de K97 siguen siendo los mismos, y esos dos no ocupan ninguna ranura de las huchas.
 
 **Escenas del prólogo.**
 
@@ -995,6 +1005,11 @@ siendo 148) [usuario FP13]:
 | 0.5 | Cuando el Escribano dice no | Error al compilar frente a error al ejecutar; cómo es una ficha | R00.2 a R00.4; clasificar situaciones |
 | 0.6 | Una caja con nombre | Avance: `let botin = 10;` y `{botin}` dentro de `println!` | Predecir qué imprime `println!("Llevo {botin} monedas");` |
 | 0.7 | Leer antes de escribir | La estrategia de lectura en 5 pasos | «Modo dedo»: mueves un marcador línea a línea y dices qué pasa |
+
+En el primer prólogo jugable, dos de estas escenas se cuentan sin su juego propio: la 0.1 muestra las
+tarjetas y la trampa en el diálogo, y la 0.7 enseña los cinco pasos en una lista. Ordenar tarjetas en
+lenguaje natural y mover el marcador necesitan una pieza que ningún reto usa todavía; se deciden después
+de tu primera sesión de juego, si se echan en falta [CO02].
 
 **La estrategia de lectura** que se enseña aquí y se repite en todo el juego: 1) busca `fn main`,
 que es donde empieza todo; 2) lee **una línea cada vez**, de arriba abajo; 3) di (o piensa) qué hace
@@ -1223,9 +1238,26 @@ día.
   comenta la diferencia con el *shadowing*.
 - **Al abrirla:** pestillo 1, la insignia «Lacre y bisagra» y el trofeo del lacre de apartados.
 
+**Cómo quedó al construirla [CO03].** Una hucha de 4 ruedas, dos cajas fuertes de 5 y `J01`: 14 ranuras
+con dos variantes cada una (28 retos) y los tres pasos de `J01` (R01.29 a R01.31). Lo que cambia
+respecto a lo escrito arriba y en el temario detallado:
+
+- **`J01`.** El montaje exige que todos los pasos lleven, resueltos, exactamente el mismo programa, y las
+  oleadas parten de uno con tres errores. Por eso el E0308 no viene de cambiarle el tipo a una variable:
+  es una constante con el número entre comillas (`const PREMIO: u32 = "50";`), que se arregla quitándolas.
+  Los tres pasos son arreglar en oleadas, la tabla de traza y teclear el `let mut` y el `+=`. Imprime lo
+  previsto: `150 1 Noche tranquila`.
+- **R01.3** pierde un casillero para caber en las 8 líneas que el temario pone de tope en los capítulos 0
+  a 2 (tenía 9). **R01.25** compara `mut` y sombra sin bloque, por lo mismo.
+- **R01.5** se escribe en vez de elegirse de una paleta: el tipo vale con cualquier entero en el que quepa el
+  número, y así `u32` no parece la única respuesta. **R01.4** enseña el valor con un `println!`. **R01.21**
+  se rehízo para que solo haya un orden que compile y dé esa salida.
+- **La escena secreta** del nombre de la ciudad no está: Reme lo explica al llegar. La insignia «Herrumbre»
+  sigue apuntada, y `cargo xtask contenido` avisa de que nadie la da todavía.
+
 #### Rueda de ejemplo: R01.2 «El casillero lacrado» (¿Compila?, N2, C01.4)
 
-¿Compila este programa? Si no compila, ¿por qué?
+¿Compila este programa?
 
 ```rust
 fn main() {
@@ -2296,7 +2328,8 @@ llama «maestro» al Jefe, la primera pista del giro final.
 | `println!("{}", ...)` sirve para cualquier `struct` | R08.1 |
 | `caja.nueva(...)` crea otra caja | R08.6 |
 | `..otro` copia todo | R08.5 |
-| Un método modifica la instancia aunque reciba `&self` | R08.4 |
+| Un método modifica la instancia aunque reciba `&self` | R08.4, R08.30 |
+| Después de llamar a un método, la instancia siempre sigue ahí | R08.8 «Quién se llevó la caja» (el R08.7 del temario): señalar la llamada que se la queda, porque su firma pide `self` |
 | Un formulario que solo tiene números se fotocopia al asignarlo (porque «vive en el mostrador» o «es pequeño») | R08.7 «La ficha que no se fotocopia» [nuevo]: ¿Compila? `let otra = caja;` y después `caja.botin`, con `struct Caja { botin: u32, intentos: u32 }`. No compila (E0382): un `struct` propio se mueve aunque solo tenga números. Contraste en la parada 12 con `#[derive(Clone, Copy)]` |
 
 **Errores de `rustc` que enseña.**
@@ -2406,6 +2439,9 @@ fn main() {
 Imprime `Se ven 500 monedas` y `Me llevo 500`. **Criterio:** solo mirar, `&self`; cambiar,
 `&mut self`; consumir (después la caja ya no debe usarse), `self`.
 
+En el juego lleva una línea más, `let caja = caja; // ya no cambia`, después de gastar el intento. Sin ella,
+`&mut self` compila también en los otros dos huecos y habría que darlo por bueno.
+
 | Elección | Resultado | Por qué tienta y qué responde el juego |
 |---|---|---|
 | `vaciar(&self)` | Acierto con nota | Compila, pero «no expresa que la caja queda vacía: con `self`, el Escribano impide usarla después». |
@@ -2513,7 +2549,7 @@ cae cada ficha. Aquí se estrena el minijuego M3 «Las puertas del `match`».
 
 | Idea equivocada | Reto |
 |---|---|
-| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe |
+| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe, R09.13 y R09.14 |
 | `Option<u32>` se puede usar como un `u32` | R09.3 |
 | `_` siempre es buena idea | R09.6 (oculta variantes y avisos) |
 | Los brazos «caen» al siguiente, como el `switch` de otros lenguajes | R09.2 |
@@ -2866,7 +2902,7 @@ En el guardarropa espera el resguardo número 8.
 - **Escritorio:** escribir `total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32>`.
 - **Al abrirla:** pestillo 10, la insignia «Resguardo en mano» y el encargo de la etapa 14.
 
-#### Rueda de ejemplo: R11.5 «El `+` que se come el apodo» (¿Compila?, N3, C11.5)
+#### Rueda de ejemplo: R11.5 «El Gato pide habitación» (¿Compila?, N3, C11.5)
 
 ```rust
 fn main() {
@@ -4056,9 +4092,11 @@ necesitar nada más (las etapas con `rand` usan el módulo `azar` de la plantill
 
 ### 2.11.2 El taller (solo escritorio)
 
-- **Nunca toca el repositorio.** «Preparar el taller» copia el proyecto (`Cargo.toml`, `Cargo.lock`,
-  `examples/` y `src/`) a una carpeta de trabajo (en Windows, `%LOCALAPPDATA%\Revientacajas\taller\`)
-  y trabaja ahí. «Restaurar el original» vuelve a empezar.
+- **Nunca toca el repositorio.** Las 14 etapas van dentro del programa, ya con el módulo `azar` en lugar de
+  `rand`. El código a medias se guarda como un pequeño proyecto Cargo por reto o por etapa, en
+  `%LOCALAPPDATA%\online.joseardiles.revientacajas\taller\<reto>\`, para poder abrirlo en un editor.
+  No es `%LOCALAPPDATA%\Revientacajas\`: ahí se instala el juego, y una actualización podría borrarlo.
+  «Restaurar el original» quita ese proyecto.
 - **Botones:** «Compilar y probar» (`Ctrl` + `Intro`), «Abrir en mi editor» (se recomienda la
   extensión rust-analyzer) y «Restaurar el original».
 - **Encargos:** cada RETO de las etapas se convierte en un encargo T14 con validación automática

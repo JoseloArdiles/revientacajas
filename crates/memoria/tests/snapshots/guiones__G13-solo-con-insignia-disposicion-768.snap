@@ -1,0 +1,20 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-solo-con-insignia a 768 de ancho, 180 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×164
+   j1             Oferta fn mayor<T: PartialOrd> (solo con la insignia PartialOrd) Quieta (18, 36) 732×46 halo
+── Paso 2 · línea 4
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×164
+   j1             Oferta fn mayor<T: PartialOrd> (solo con la insignia PartialOrd) Quieta [»> Hecha] (18, 36) 732×74 halo
+── Paso 3 · línea 12
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×164
+   j1             Oferta fn mayor<T: PartialOrd> (solo con la insignia PartialOrd) Quieta [> Hecha] (18, 36) 732×74
+   j2             Copia mayor::<i32> (copia del molde para i32) Bien (18, 118) 362×46 halo
+── Paso 4 · línea 13
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×164
+   j1             Oferta fn mayor<T: PartialOrd> (solo con la insignia PartialOrd) Quieta [> Hecha] (18, 36) 732×74
+   j2             Copia mayor::<i32> (copia del molde para i32) Bien (18, 118) 362×46
+   j3             Copia mayor::<char> (copia del molde para char) Bien (388, 118) 362×46 halo

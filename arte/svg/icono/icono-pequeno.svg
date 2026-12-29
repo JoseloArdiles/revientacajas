@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- El icono de Revientacajas para verlo de 16 a 32 px (ART-A02): el mismo dial, sin las marcas ni el filete, que a
+       ese tamaño serían suciedad, y con la bocallave más grande. Lo usa generar.py; el de siempre es icono.svg. -->
+  <title>Revientacajas</title>
+  <defs>
+    <linearGradient id="pequeno-laton" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#F6E2AE"/>
+      <stop offset=".45" stop-color="#E2BC5E"/>
+      <stop offset="1" stop-color="#C99F45"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#16332C"/>
+  <circle cx="16" cy="16" r="14" fill="url(#pequeno-laton)"/>
+  <circle cx="16" cy="16" r="10" fill="#F1E8CF"/>
+  <path d="M13 1H19L16 6Z" fill="#8B2A36"/>
+  <path d="M14 17.4A4 4 0 1 1 18 17.4L19 23H13Z" fill="#16332C"/>
+</svg>

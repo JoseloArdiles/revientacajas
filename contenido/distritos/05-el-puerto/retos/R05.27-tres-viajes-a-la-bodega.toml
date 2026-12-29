@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.27"
+tipo = "senalar"
+titulo = "Tres viajes a la bodega"
+nivel = "N2"
+conceptos = ["C05.5", "C05.6"]
+estado = "publicado"
+enunciado = "Tres llamadas a la misma función, con dos bultos y un número. Este programa no compila, y la culpa es de una sola línea:"
+enunciado_facil = "El programa llama 3 veces a la misma función, con 2 textos y un número. No compila por culpa de una sola línea:"
+codigo = '''
+fn subir(bulto: String, bodega: u32) {
+    println!("Bodega {bodega}: {bulto}");
+}
+
+fn main() {
+    let bodega = 2;
+    let vino = String::from("vino");
+    let miel = String::from("miel");
+    subir(vino, bodega);
+    subir(miel, bodega);
+    subir(vino, bodega);
+}
+'''
+libro = "4.1"
+explicacion = """
+Cada llamada se lleva dos cosas, y no de la misma manera. Del número entra una fotocopia, así que `bodega` sirve las tres veces. Un
+`String` entra con su llave: `vino` la entrega en la línea 9 y nadie se la devuelve. En la 11 ya no hay llave que dar, y sale el
+artículo E0382. La línea 10 está bien, porque `miel` se entrega por primera vez.
+"""
+explicacion_facil = """
+En cada llamada entran 2 cosas:
+
+- El número entra copiado. Por eso `bodega` sirve las 3 veces.
+- El `String` entra con su llave: el permiso para usarlo. La función no la devuelve.
+
+`vino` entrega su llave en la línea 9.
+En la línea 11 ya no tiene llave que dar. Es el artículo E0382.
+
+La línea 10 está bien: `miel` entrega su llave por primera vez.
+"""
+guion = "G05-tres-viajes-a-la-bodega"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué parámetro de `subir` se queda con una llave, y cuál recibe una fotocopia?" },
+    { herramienta = "rayos_x", texto = "Repasa las tres llamadas en orden y apunta qué variable entrega su llave en cada una.", lineas = [9, 10, 11], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `apuntar` pide un `u32`, `apuntar(n); apuntar(n);` compila. Si pide un `String`, `apuntar(t); apuntar(t);` no: la llave solo se entrega una vez." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 11 }]
+
+[senalar]
+pregunta = "Toca la línea que el Escribano no deja pasar."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "`bodega` ya se entregó en la primera llamada", malentendido = "los-numeros-se-mueven" },
+    { texto = "`vino` ya entregó su llave en otra llamada", correcta = true },
+    { texto = "El `println!` de la función gastó el texto", malentendido = "imprimir-consume" },
+]

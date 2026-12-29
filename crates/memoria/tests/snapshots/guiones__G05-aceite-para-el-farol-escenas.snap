@@ -1,0 +1,66 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `turnos` (i32) guarda 3 en la bandeja.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+── Paso 3 · línea 3
+   Línea 3: `aceite` (String) es dueño de la taquilla 08: «aceite», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se lee `turnos`: vale 3. Vuelta 1 del bucle. Se abre un bloque dentro de la bandeja. `turno` (i32) guarda 1 en la bandeja.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, vivo, llave l5 de t4
+     bloque a7 (línea 4)
+     c8 turno: i32, vivo, valor 1
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), ocupada
+── Paso 5 · línea 5
+   Línea 5: La llave de la taquilla 08 pasa de `aceite` a `farol`. `aceite` ya no se puede usar.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, movido en la línea 5, gancho vacío
+     bloque a7 (línea 4)
+     c8 turno: i32, vivo, valor 1
+     c9 farol: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), ocupada
+── Paso 6 · línea 6
+   Línea 6: Se lee `turno`: vale 1. `farol` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, movido en la línea 5, gancho vacío
+     bloque a7 (línea 4)
+     c8 turno: i32, vivo, valor 1
+     c9 farol: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), ocupada
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, movido en la línea 5, gancho vacío
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), vaciada en la línea 7
+── Paso 8 · línea 4
+   Línea 4: Vuelta 2 del bucle. Se abre un bloque dentro de la bandeja. `turno` (i32) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, movido en la línea 5, gancho vacío
+     bloque a10 (línea 4)
+     c11 turno: i32, vivo, valor 2
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), vaciada en la línea 7
+── Paso 9 · línea 5
+   Línea 5: Artículo E0382: `aceite` ya entregó su llave en la vuelta anterior.
+   bandeja b1 de main
+     c3 turnos: i32, vivo, valor 3
+     c6 aceite: String, movido en la línea 5, gancho vacío
+     bloque a10 (línea 4)
+     c11 turno: i32, vivo, valor 2
+   taquilla t4 n.º 08: «aceite», 6 de Some(6), vaciada en la línea 7
+   ✕ E0382 en la línea 5, relacionadas [3, 4], culpable Some("c6"), piezas []

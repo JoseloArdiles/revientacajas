@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.17"
+tipo = "arreglar"
+titulo = "La boca del horno"
+nivel = "N2"
+conceptos = ["C13.3"]
+estado = "publicado"
+enunciado = "Por la boca del horno solo entran las piezas que no pasan del tope, y hay que contarlas. Lee la ficha del Escribano y cambia lo marcado, para que el molde valga con y sin decimales:"
+enunciado_facil = "En el horno solo entran las piezas que no pasan del tope. Hay que contarlas. Lee la ficha del Escribano y cambia lo marcado. El molde tiene que valer para números con decimales y sin ellos:"
+codigo = '''
+fn entran@@firma:<T>@@(piezas: &[T], tope: &T) -> usize {
+    let mut cuantas = 0;
+    for pieza in piezas {
+        if pieza <= tope {
+            cuantas += 1;
+        }
+    }
+    cuantas
+}
+
+fn main() {
+    println!("{}", entran(&[12, 40, 25], &30));
+    println!("{}", entran(&[1.5, 0.8], &1.0));
+}
+'''
+libro = "10.2"
+explicacion = """
+`<=` pregunta cuál va antes, y eso no lo saben todos los tipos. Con `<T: PartialOrd>` en la firma, solo entra en el molde quien lleve
+[[partial-ord|esa insignia]], y dentro ya se puede comparar. La llevan los enteros y también los decimales.
+"""
+explicacion_facil = """
+`<=` compara 2 valores, y no todos los tipos se pueden comparar.
+Con `<T: PartialOrd>`, la firma pide [[partial-ord|esa insignia]].
+Una insignia es un trait: dice qué sabe hacer un tipo.
+Así solo entran tipos que se comparan. Dentro ya puedes usar `<=`.
+
+Los enteros llevan `PartialOrd`. Los decimales, también.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se le pide aquí a cada pieza? ¿Lo sabe hacer cualquier tipo?" },
+    { herramienta = "rayos_x", texto = "La comparación está bien escrita. Lo que falta va en la firma, detrás de `T`.", lineas = [1, 4] },
+    { herramienta = "chuleta", texto = "Para usar `==` se pide otra: `fn iguales<P: PartialEq>(a: P, b: P) -> bool { a == b }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 4 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+2
+1
+'''
+
+[[arreglar.arreglos]]
+zonas = { firma = "<T: PartialOrd>" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { firma = "<T: std::cmp::PartialOrd>" }
+nota = "También vale, aunque el `std::cmp::` no hace falta."
+
+[[arreglar.incorrectos]]
+zonas = { firma = "<T: PartialEq>" }
+malentendido = "comparar-es-una-sola-insignia"
+feedback = "`PartialEq` es la de `==`: dice si dos piezas son iguales, pero no cuál es más pequeña."
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 4 }]

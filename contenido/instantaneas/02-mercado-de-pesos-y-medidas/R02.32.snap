@@ -1,0 +1,191 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.32-cada-valor-en-su-molde.toml
+---
+{
+  "reto": "R02.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada crear=let mut cerrojos = cajas[0];",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta crear=let cerrojos: u32 = cajas[0];",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `cerrojos`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `cerrojos`\n --> src/main.rs:6:5\n  |\n5 |     let cerrojos: u32 = cajas[0];\n  |         -------- first assignment to `cerrojos`\n6 |     cerrojos += cajas[1];\n  |     ^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n5 |     let mut cerrojos: u32 = cajas[0];\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `cerrojos`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta crear=let mut cerrojos: u8 = cajas[0];",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to add with overflow",
+        "linea": 6,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "incorrecta crear=let mut cerrojos: u32 = cajas[1];",
+      "compila": true,
+      "salida": "666 12 T\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta crear=let mut cerrojos: u32 = cajas.0;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `0` on type `[{integer}; 2]`",
+          "linea": 5,
+          "columna": 35,
+          "texto": "error[E0609]: no field `0` on type `[{integer}; 2]`\n --> src/main.rs:5:35\n  |\n5 |     let mut cerrojos: u32 = cajas.0;\n  |                                   ^ unknown field\n  |\nhelp: instead of using tuple indexing, use array indexing\n  |\n5 -     let mut cerrojos: u32 = cajas.0;\n5 +     let mut cerrojos: u32 = cajas[0];\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "instead of using tuple indexing, use array indexing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada sumar=cerrojos = cerrojos + cajas[1];",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta sumar=cerrojos += cajas[2];",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "unconditional_panic",
+          "mensaje": "this operation will panic at runtime",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error: this operation will panic at runtime\n --> src/main.rs:6:17\n  |\n6 |     cerrojos += cajas[2];\n  |                 ^^^^^^^^ index out of bounds: the length is 2 but the index is 2\n  |\n  = note: `#[deny(unconditional_panic)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "index out of bounds: the length is 2 but the index is 2",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(unconditional_panic)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta sumar=cerrojos = cajas[1];",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `cerrojos` is never read",
+          "linea": 5,
+          "columna": 29,
+          "texto": "warning: value assigned to `cerrojos` is never read\n --> src/main.rs:5:29\n  |\n5 |     let mut cerrojos: u32 = cajas[0];\n  |                             ^^^^^^^^ this value is reassigned later and never used\n6 |     cerrojos = cajas[1];\n  |     ------------------- `cerrojos` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cerrojos` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "666 6 T\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta sumar=cerrojos =+ cajas[1];",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `+`",
+          "linea": 6,
+          "columna": 15,
+          "texto": "error: expected expression, found `+`\n --> src/main.rs:6:15\n  |\n6 |     cerrojos =+ cajas[1];\n  |               ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

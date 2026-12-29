@@ -1,0 +1,245 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.47-una-palabra-entre-los-partes.toml
+---
+{
+  "reto": "R14.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "02:30 El Banco abre\n04:10 El Banco cierra\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta palabra=&'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`palabra` does not live long enough",
+          "linea": 25,
+          "columna": 27,
+          "texto": "error[E0597]: `palabra` does not live long enough\n  --> src/main.rs:25:27\n   |\n22 |     let halladas;\n   |         -------- variable `halladas` declared here\n23 |     {\n24 |         let palabra = String::from(\"Banco\");\n   |             ------- binding `palabra` declared here\n25 |         halladas = buscar(&palabra, &partes);\n   |                           ^^^^^^^^ borrowed value does not live long enough\n26 |     }\n   |     - `palabra` dropped here while still borrowed\n27 |     for linea in halladas {\n   |                  -------- borrow later used here\n   |\n   = note: `halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it\n   = help: buffer reuse with borrowed references requires unsafe code or restructuring",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 25
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variable `halladas` declared here",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `palabra` declared here",
+              "linea": 24
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`palabra` dropped here while still borrowed",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "buffer reuse with borrowed references requires unsafe code or restructuring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta contenido=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `contenido`",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0621]: explicit lifetime required in the type of `contenido`\n  --> src/main.rs:11:5\n   |\n11 |     lista\n   |     ^^^^^ lifetime `'a` required\n   |\nhelp: add explicit lifetime `'a` to the type of `contenido`\n   |\n 3 |     contenido: &'a str,\n   |                 ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `contenido`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas contenido=&'a str, palabra=&'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`palabra` does not live long enough",
+          "linea": 25,
+          "columna": 27,
+          "texto": "error[E0597]: `palabra` does not live long enough\n  --> src/main.rs:25:27\n   |\n22 |     let halladas;\n   |         -------- variable `halladas` declared here\n23 |     {\n24 |         let palabra = String::from(\"Banco\");\n   |             ------- binding `palabra` declared here\n25 |         halladas = buscar(&palabra, &partes);\n   |                           ^^^^^^^^ borrowed value does not live long enough\n26 |     }\n   |     - `palabra` dropped here while still borrowed\n27 |     for linea in halladas {\n   |                  -------- borrow later used here\n   |\n   = note: `halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it\n   = help: buffer reuse with borrowed references requires unsafe code or restructuring",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 25
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variable `halladas` declared here",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `palabra` declared here",
+              "linea": 24
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`palabra` dropped here while still borrowed",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "buffer reuse with borrowed references requires unsafe code or restructuring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas contenido=&str, palabra=&'a str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `contenido`",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0621]: explicit lifetime required in the type of `contenido`\n  --> src/main.rs:11:5\n   |\n11 |     lista\n   |     ^^^^^ lifetime `'a` required\n   |\nhelp: add explicit lifetime `'a` to the type of `contenido`\n   |\n 3 |     contenido: &'a str,\n   |                 ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `contenido`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`palabra` does not live long enough",
+          "linea": 25,
+          "columna": 27,
+          "texto": "error[E0597]: `palabra` does not live long enough\n  --> src/main.rs:25:27\n   |\n22 |     let halladas;\n   |         -------- variable `halladas` declared here\n23 |     {\n24 |         let palabra = String::from(\"Banco\");\n   |             ------- binding `palabra` declared here\n25 |         halladas = buscar(&palabra, &partes);\n   |                           ^^^^^^^^ borrowed value does not live long enough\n26 |     }\n   |     - `palabra` dropped here while still borrowed\n27 |     for linea in halladas {\n   |                  -------- borrow later used here\n   |\n   = note: `halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it\n   = help: buffer reuse with borrowed references requires unsafe code or restructuring",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 25
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variable `halladas` declared here",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `palabra` declared here",
+              "linea": 24
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`palabra` dropped here while still borrowed",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`halladas` is a collection that stores borrowed references, but `palabra` does not live long enough to be stored in it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "buffer reuse with borrowed references requires unsafe code or restructuring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas contenido=&'a str, palabra=&str",
+      "compila": true,
+      "salida": "02:30 El Banco abre\n04:10 El Banco cierra\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas contenido=&str, palabra=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `contenido`",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0621]: explicit lifetime required in the type of `contenido`\n  --> src/main.rs:11:5\n   |\n11 |     lista\n   |     ^^^^^ lifetime `'a` required\n   |\nhelp: add explicit lifetime `'a` to the type of `contenido`\n   |\n 3 |     contenido: &'a str,\n   |                 ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `contenido`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

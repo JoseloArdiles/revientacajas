@@ -1,0 +1,21 @@
+id = "M3-puertas-del-casino"
+titulo = "Las puertas del casino"
+enunciado = "Pon las puertas en orden para que cada ficha caiga por la suya. `Roja(_)` admite cualquier roja, y `_`, cualquier ficha."
+explicacion = "Cada variante necesita su puerta, y cada ficha cae por la primera que la admite. Por eso la más exigente va arriba y la que lo admite todo, al final."
+
+[juego]
+tipo = "puertas"
+selector = "Ficha"
+variantes = ["Roja(u8)", "Negra", "Verde"]
+puertas = [
+    { patron = "_", da = 0 },
+    { patron = "Ficha::Roja(_)", da = 10 },
+    { patron = "Ficha::Negra", da = 5 },
+    { patron = "Ficha::Roja(7)", da = 100 },
+]
+fichas = [
+    { valor = "Ficha::Roja(7)", da = 100 },
+    { valor = "Ficha::Roja(3)", da = 10 },
+    { valor = "Ficha::Negra", da = 5 },
+    { valor = "Ficha::Verde", da = 0 },
+]

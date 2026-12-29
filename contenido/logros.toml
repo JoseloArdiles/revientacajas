@@ -1,0 +1,1255 @@
+#:schema esquema/logros.schema.json
+# Las insignias del estuche: 118, con lo que hay que hacer para conseguir cada una (plan maestro
+# 3.10.4). En la pantalla se llaman «insignias»; aquí y en el código, «logros».
+#
+# Cada condición mide algo de la partida y dice hasta dónde tiene que llegar:
+#
+#   de          qué se mide: la lista completa es `Medida`, en crates/nucleo/src/contenido/coleccion.rs
+#   con         de qué, en las medidas que lo necesitan: una parada, una escena, un color...
+#   al_menos    vale con llegar a este número
+#   como_mucho  no puede pasar de este número (0: que no falte ninguna)
+#
+# Si hay varias, se tienen que cumplir todas. `cargo xtask contenido` comprueba que cada recompensa
+# existe en cosmeticos.toml. Los trofeos, esmaltes, portadas y anillas van en `recompensas`; el
+# título que se lleva bajo el alias, en `titulo`.
+
+# -------------------------------------------------------------------------------------------------
+# Aprendizaje, los distritos (18)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "ya_eres_de_la_banda"
+nombre = "Ya eres de la banda"
+descripcion = "Termina la Estación del Norte."
+ambiente = "El carné aún huele a tinta."
+categoria = "distritos"
+metal = "laton"
+titulo = "De la banda"
+recompensas = ["trofeo_carne_de_la_banda"]
+condiciones = [{ de = "pestillos", con = "0", al_menos = 1 }]
+
+[[logro]]
+id = "lacre_y_bisagra"
+nombre = "Lacre y bisagra"
+descripcion = "Termina el Barrio de los Casilleros."
+ambiente = "Lo lacrado no se toca; lo de bisagra, sí."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_lacre_de_apartados", "esmalte_lacre"]
+condiciones = [{ de = "pestillos", con = "1", al_menos = 1 }]
+
+[[logro]]
+id = "ojo_de_tasador"
+nombre = "Ojo de tasador"
+descripcion = "Termina el Mercado de Pesos y Medidas."
+ambiente = "El yunque pesaba más de 255."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_lupa_de_tasador"]
+condiciones = [{ de = "pestillos", con = "2", al_menos = 1 }]
+
+[[logro]]
+id = "lo_ultimo_sin_punto_y_coma"
+nombre = "Lo último, sin punto y coma"
+descripcion = "Termina la Calle de los Oficios."
+ambiente = "Al Palanca le dieron la caja vacía."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_banco_de_trabajo"]
+condiciones = [{ de = "pestillos", con = "3", al_menos = 1 }]
+
+[[logro]]
+id = "la_palanca_de_freno"
+nombre = "La palanca de freno"
+descripcion = "Termina las Cocheras del Tranvía."
+ambiente = "Era la del cartel. En pequeño."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_billete_de_tranvia"]
+condiciones = [{ de = "pestillos", con = "4", al_menos = 1 }]
+
+[[logro]]
+id = "una_llave_un_dueno"
+nombre = "Una llave, un dueño"
+descripcion = "Termina El Puerto."
+ambiente = "Ya sabes quién tiene cada llave."
+categoria = "distritos"
+metal = "laton"
+titulo = "Una llave, un dueño"
+recompensas = ["trofeo_llave_patentada"]
+condiciones = [{ de = "pestillos", con = "5", al_menos = 1 }]
+
+[[logro]]
+id = "pase_de_visita"
+nombre = "Pase de visita"
+descripcion = "Termina el Archivo Municipal."
+ambiente = "Mirar sin tocar también es un oficio."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_pase_de_visita"]
+condiciones = [{ de = "pestillos", con = "6", al_menos = 1 }]
+
+[[logro]]
+id = "ficha_bien_rellena"
+nombre = "Ficha bien rellena"
+descripcion = "Termina la Jefatura."
+ambiente = "La del Palanca, no."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_ficha_de_la_jefatura"]
+condiciones = [{ de = "pestillos", con = "7", al_menos = 1 }]
+
+[[logro]]
+id = "todas_las_rampas"
+nombre = "Todas las rampas"
+descripcion = "Termina Casino Oriente."
+ambiente = "Ninguna bola se quedó sin rampa."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_ficha_del_casino"]
+condiciones = [{ de = "pestillos", con = "8", al_menos = 1 }]
+
+[[logro]]
+id = "atencion_al_publico"
+nombre = "Atención al público"
+descripcion = "Termina el Ayuntamiento."
+ambiente = "Solo había que pedirlo en ventanilla."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_sello_del_ayuntamiento"]
+condiciones = [{ de = "pestillos", con = "9", al_menos = 1 }]
+
+[[logro]]
+id = "resguardo_en_mano"
+nombre = "Resguardo en mano"
+descripcion = "Termina el Gran Hotel Continental."
+ambiente = "Las perchas, sin orden. Tu resguardo, a mano."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_resguardo_numero_8"]
+condiciones = [{ de = "pestillos", con = "10", al_menos = 1 }]
+
+[[logro]]
+id = "telegrama_devuelto"
+nombre = "Telegrama devuelto"
+descripcion = "Termina Correos y Telégrafos."
+ambiente = "Volvió con el motivo escrito. Se agradece."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_telegrama_enmarcado"]
+condiciones = [{ de = "pestillos", con = "11", al_menos = 1 }]
+
+[[logro]]
+id = "insignia_de_gremio"
+nombre = "Insignia de gremio"
+descripcion = "Termina el Barrio de los Gremios."
+ambiente = "Ya te prestan la lima, y hasta la hora."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_insignia_del_gremio"]
+condiciones = [{ de = "pestillos", con = "12", al_menos = 1 }]
+
+[[logro]]
+id = "hilo_de_laton"
+nombre = "Hilo de latón"
+descripcion = "Termina la Torre del Reloj."
+ambiente = "Más hilo no alarga la vela."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_engranaje_de_la_torre"]
+condiciones = [{ de = "pestillos", con = "13", al_menos = 1 }]
+
+[[logro]]
+id = "ensayo_general"
+nombre = "Ensayo general"
+descripcion = "Termina La Maqueta."
+ambiente = "Lo que salió mal, salió mal en cartón."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_maqueta_del_banco"]
+condiciones = [{ de = "pestillos", con = "14", al_menos = 1 }]
+
+[[logro]]
+id = "la_cinta_arranca"
+nombre = "La cinta arranca"
+descripcion = "Termina La Conservera del Muelle."
+ambiente = "El gato se apartó, muy digno."
+categoria = "distritos"
+metal = "laton"
+recompensas = ["trofeo_lata_de_la_conservera"]
+condiciones = [{ de = "pestillos", con = "15", al_menos = 1 }]
+
+[[logro]]
+id = "el_golpe_del_siglo"
+nombre = "El golpe del siglo"
+descripcion = "Abre la cámara del Banco Central."
+ambiente = "Quince pestillos, y ninguno a la fuerza."
+categoria = "distritos"
+metal = "pan_de_oro"
+recompensas = ["trofeo_cerradura_a_medio_hacer", "esmalte_pan_de_oro"]
+condiciones = [{ de = "camara_abierta", al_menos = 1 }]
+
+[[logro]]
+id = "la_siguiente_caja"
+nombre = "La siguiente caja"
+descripcion = "Escribe y compila tu propia cerradura en el reto final (escritorio)."
+ambiente = "Herrumbre vuelve a tener quien haga cerraduras."
+categoria = "distritos"
+metal = "pan_de_oro"
+solo_escritorio = true
+titulo = "Maestría cerrajera"
+condiciones = [{ de = "final_escrito", al_menos = 1 }]
+
+# -------------------------------------------------------------------------------------------------
+# Aprendizaje, los hábitos de quien aprende (24)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "un_informe_no_una_nota"
+nombre = "Una ficha, no una nota"
+descripcion = "Lee entera tu primera ficha del Escribano."
+ambiente = "La ficha del Escribano explica; no pone nota."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Buena lectura de fichas"
+condiciones = [{ de = "fichas_leidas", al_menos = 1 }]
+
+[[logro]]
+id = "con_su_permiso"
+nombre = "Con su permiso"
+descripcion = "Lee enteras 50 fichas del Escribano."
+ambiente = "Ya reconoces su letra desde la puerta."
+categoria = "habitos"
+metal = "laton"
+recompensas = ["portada_papel_de_oficio"]
+condiciones = [{ de = "fichas_leidas", al_menos = 50 }]
+
+[[logro]]
+id = "lector_de_letra_pequena"
+nombre = "Letra pequeña"
+descripcion = "Lee 10 mensajes originales de `rustc` completos."
+ambiente = "El Escribano te saluda con la cabeza."
+categoria = "habitos"
+metal = "laton"
+titulo = "Letra pequeña"
+condiciones = [{ de = "mensajes_originales_leidos", al_menos = 10 }]
+
+[[logro]]
+id = "traduccion_jurada"
+nombre = "Traducción jurada"
+descripcion = "Lee el mensaje original de 25 códigos de error distintos."
+ambiente = "El inglés del Escribano ya no impone."
+categoria = "habitos"
+metal = "plata"
+recompensas = ["portada_diccionario"]
+condiciones = [{ de = "codigos_originales", al_menos = 25 }]
+
+[[logro]]
+id = "amigo_del_escribano"
+nombre = "Con el favor del Escribano"
+descripcion = "Arregla 10 errores aplicando la sugerencia `help:`, sin pistas."
+ambiente = "Siempre ofrece ayuda. Pocos llegan a leerla."
+categoria = "habitos"
+metal = "laton"
+titulo = "Con el favor del Escribano"
+condiciones = [{ de = "arreglos_con_help_sin_pistas", al_menos = 10 }]
+
+[[logro]]
+id = "primera_vuelta_de_manivela"
+nombre = "Primera vuelta de manivela"
+descripcion = "Recorre una lámina entera con la manivela."
+ambiente = "Un cuarto de vuelta, y todo se movió."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Mano en la manivela"
+condiciones = [{ de = "guiones_completos", al_menos = 1 }]
+
+[[logro]]
+id = "mecanico_de_laminas"
+nombre = "Mecánico de láminas"
+descripcion = "Recorre enteros con la manivela 30 guiones de lámina distintos."
+ambiente = "Treinta láminas, y la manivela ni chirría."
+categoria = "habitos"
+metal = "laton"
+recompensas = ["portada_papel_de_calco"]
+condiciones = [{ de = "guiones_completos", al_menos = 30 }]
+
+[[logro]]
+id = "marcha_atras"
+nombre = "Marcha atrás"
+descripcion = "Usa «Paso atrás» 20 veces para volver a mirar un paso de una lámina."
+ambiente = "Un paso atrás también cuenta como paso."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Sin prisa"
+condiciones = [{ de = "pasos_atras", al_menos = 20 }]
+
+[[logro]]
+id = "esta_vez_si"
+nombre = "Esta vez sí"
+descripcion = "Alinea una rueda que habías fallado, después de leer su ficha."
+ambiente = "La segunda vez, la rueda sonó distinta."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Esta vez sí"
+condiciones = [{ de = "ruedas_tras_fallo_con_ficha", al_menos = 1 }]
+
+[[logro]]
+id = "cada_error_una_leccion"
+nombre = "Cada error, una lección"
+descripcion = "Alinea 25 ruedas que habías fallado, después de leer su ficha."
+ambiente = "Se aprende más de la rueda que se resiste."
+categoria = "habitos"
+metal = "laton"
+recompensas = ["portada_lapiz_de_ferran"]
+condiciones = [{ de = "ruedas_tras_fallo_con_ficha", al_menos = 25 }]
+
+[[logro]]
+id = "estabas_seguro"
+nombre = "Lo dabas por hecho"
+descripcion = "Falla marcando «Lo sé», lee la explicación y acierta la variante."
+ambiente = "Le pasa hasta a los relojes de La Puntual."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Apuntado"
+condiciones = [{ de = "hipercorrecciones", al_menos = 1 }]
+
+[[logro]]
+id = "todavia"
+nombre = "Todavía"
+descripcion = "Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas."
+ambiente = "“Todavía” era la palabra exacta."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Todavía"
+condiciones = [{ de = "no_lo_se_y_luego_bien", al_menos = 1 }]
+
+[[logro]]
+id = "honradez_de_oficio"
+nombre = "Honradez de oficio"
+descripcion = "Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas 10 veces."
+ambiente = "Decir “no lo sé” también es trabajar."
+categoria = "habitos"
+metal = "laton"
+titulo = "Honradez de oficio"
+condiciones = [{ de = "no_lo_se_y_luego_bien", al_menos = 10 }]
+
+[[logro]]
+id = "explicamelo_como_a_ferro"
+nombre = "Explícamelo como a Ferro"
+descripcion = "Acierta 10 preguntas del porqué."
+ambiente = "Ferro ha asentido. O se le acaba la cuerda."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Buena explicación"
+condiciones = [{ de = "porques_acertados", al_menos = 10 }]
+
+[[logro]]
+id = "raton_de_biblioteca"
+nombre = "Ratón de biblioteca"
+descripcion = "Abre el Libro desde 10 secciones distintas."
+ambiente = "El Jefe finge no haberse dado cuenta."
+categoria = "habitos"
+metal = "hierro"
+recompensas = ["portada_piel_de_archivo"]
+condiciones = [{ de = "libro_secciones", al_menos = 10 }]
+
+[[logro]]
+id = "el_libro_entero"
+nombre = "El Libro entero"
+descripcion = "Abre todas las secciones del Libro que enlaza el juego."
+ambiente = "Lo dice el Libro. Y ahora, también tú."
+categoria = "habitos"
+metal = "plata"
+titulo = "Del Libro"
+condiciones = [{ de = "secciones_del_libro_sin_abrir", como_mucho = 0 }]
+
+[[logro]]
+id = "etiquetas_de_equipaje"
+nombre = "Etiquetas de equipaje"
+descripcion = "Abre 25 términos distintos del glosario."
+ambiente = "Llegaste con una maleta. Ahora pesa más."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Con vocabulario"
+condiciones = [{ de = "glosario_terminos", al_menos = 25 }]
+
+[[logro]]
+id = "escribano_o_inspectora"
+nombre = "¿Escribano o inspectora?"
+descripcion = "Clasifica bien 10 situaciones entre «no compila» y «se detiene al ejecutar»."
+ambiente = "Pluma o gabardina: ya sabes a quién esperar."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Ojo clínico"
+condiciones = [{ de = "clasificaciones_compilar_ejecutar_bien", al_menos = 10 }]
+
+[[logro]]
+id = "procura_que_no_nos_veamos"
+nombre = "Procura que no nos veamos"
+descripcion = "Ve a la inspectora Montero explicar 5 pánicos distintos."
+ambiente = "Cuanto más la escuchas, menos viene."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Trato con Montero"
+condiciones = [{ de = "panicos_vistos", al_menos = 5 }]
+
+[[logro]]
+id = "y_por_que_no_la_otra"
+nombre = "¿Y por qué no la otra?"
+descripcion = "Abre la explicación de alguna opción que no elegiste en 15 ruedas."
+ambiente = "Las que no eran también tenían su motivo."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Curiosidad de oficio"
+condiciones = [{ de = "distractores_explorados", al_menos = 15 }]
+
+[[logro]]
+id = "hay_mas_de_un_camino"
+nombre = "Hay más de un camino"
+descripcion = "Tras arreglar un error, mira los otros arreglos válidos 5 veces."
+ambiente = "Reme habría hecho otra cosa. También vale."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Hay más de un camino"
+condiciones = [{ de = "otros_arreglos_vistos", al_menos = 5 }]
+
+[[logro]]
+id = "ahora_si_lo_veo"
+nombre = "Ahora sí lo veo"
+descripcion = "Corrige una idea a revisar que el juego te había anotado en el Cuaderno."
+ambiente = "Un tachón en el Cuaderno, de los buenos."
+categoria = "habitos"
+metal = "laton"
+titulo = "Ahora sí lo veo"
+condiciones = [{ de = "malentendidos_corregidos", al_menos = 1 }]
+
+[[logro]]
+id = "sin_chuleta"
+nombre = "Sin chuleta"
+descripcion = "Acierta sin pistas las dos preguntas finales del plan del Jefe en 5 distritos."
+ambiente = "El plan ya iba en la cabeza."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Sin chuleta"
+condiciones = [{ de = "planes_sin_chuleta", al_menos = 5 }]
+
+[[logro]]
+id = "cuaderno_al_dia"
+nombre = "Cuaderno al día"
+descripcion = "Relee en el Cuaderno el apunte de 10 conceptos."
+ambiente = "Un buen apunte se lee dos veces."
+categoria = "habitos"
+metal = "hierro"
+titulo = "Cuaderno al día"
+condiciones = [{ de = "cuaderno_apuntes_leidos", al_menos = 10 }]
+
+# -------------------------------------------------------------------------------------------------
+# Maestría (22)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "primera_talla"
+nombre = "Primera talla"
+descripcion = "Talla tu primera llave."
+ambiente = "Aún tiene virutas. Ya abre."
+categoria = "maestria"
+metal = "hierro"
+titulo = "Con llave propia"
+condiciones = [{ de = "llaves_talladas", al_menos = 1 }]
+
+[[logro]]
+id = "primer_brillo"
+nombre = "Primer brillo"
+descripcion = "Pule tu primera llave."
+ambiente = "Ya se ve la farola reflejada en ella."
+categoria = "maestria"
+metal = "laton"
+recompensas = ["anilla_de_laton"]
+condiciones = [{ de = "llaves_pulidas_alguna_vez", al_menos = 1 }]
+
+[[logro]]
+id = "diez_llaves_pulidas"
+nombre = "Diez llaves pulidas"
+descripcion = "Pule 10 llaves."
+ambiente = "Ahora el llavero suena antes que tus pasos."
+categoria = "maestria"
+metal = "laton"
+titulo = "Llavero en marcha"
+condiciones = [{ de = "llaves_pulidas_alguna_vez", al_menos = 10 }]
+
+[[logro]]
+id = "bien_guardada"
+nombre = "Bien guardada"
+descripcion = "Lleva una llave a consolidada."
+ambiente = "Esta no se te cae del bolsillo."
+categoria = "maestria"
+metal = "laton"
+# lint: permitir codex-archivo
+titulo = "Memoria de archivo"
+condiciones = [{ de = "llaves_consolidadas_alguna_vez", al_menos = 1 }]
+
+[[logro]]
+id = "aro_completo"
+nombre = "Aro completo"
+descripcion = "Pule todas las llaves de un distrito."
+ambiente = "El aro cierra, y no sobra sitio."
+categoria = "maestria"
+metal = "plata"
+recompensas = ["anilla_cadena_de_reloj"]
+condiciones = [{ de = "aros_completos", al_menos = 1 }]
+
+[[logro]]
+id = "el_oficio"
+nombre = "El oficio"
+descripcion = "Pule todas las llaves de las paradas 1 a 4."
+ambiente = "Cuatro barrios, y en todos te saludan."
+categoria = "maestria"
+metal = "plata"
+titulo = "Con oficio"
+condiciones = [{ de = "llaves_sin_pulir", con = "1-4", como_mucho = 0 }]
+
+[[logro]]
+id = "las_reglas"
+nombre = "Las reglas"
+descripcion = "Pule todas las llaves de las paradas 5 a 9."
+ambiente = "Te las sabes mejor que el ujier."
+categoria = "maestria"
+metal = "plata"
+recompensas = ["anilla_de_plata"]
+condiciones = [{ de = "llaves_sin_pulir", con = "5-9", como_mucho = 0 }]
+
+[[logro]]
+id = "el_plan"
+nombre = "El plan"
+descripcion = "Pule todas las llaves de las paradas 10 a 15."
+ambiente = "El Jefe dobla el papel. Ya no hace falta."
+categoria = "maestria"
+metal = "plata"
+titulo = "Con plan"
+condiciones = [{ de = "llaves_sin_pulir", con = "10-15", como_mucho = 0 }]
+
+[[logro]]
+id = "llavero_de_maestro"
+nombre = "Llavero de maestro"
+descripcion = "Pule todas las llaves del juego."
+ambiente = "Pesa lo suyo. Reme te refuerza el bolsillo."
+categoria = "maestria"
+metal = "plata"
+recompensas = ["anilla_de_pan_de_oro"]
+condiciones = [{ de = "llaves_sin_pulir", como_mucho = 0 }]
+
+[[logro]]
+id = "ni_un_prestamo_de_mas"
+nombre = "Ni un préstamo de más"
+descripcion = "Pule todas las llaves de la sala «Ventanillas de consulta» del Archivo Municipal (préstamos)."
+ambiente = "Todo devuelto a su hora, y sin arrugas."
+categoria = "maestria"
+metal = "plata"
+titulo = "Ni un préstamo de más"
+condiciones = [{ de = "llaves_sin_pulir", con = "C06", como_mucho = 0 }]
+
+[[logro]]
+id = "ni_un_byte_partido"
+nombre = "Ni un byte partido"
+descripcion = "Pule todas las llaves de la «Sala de recortes» del Archivo Municipal (*slices* y texto)."
+ambiente = "La eñe sigue entera. Montero respira."
+categoria = "maestria"
+metal = "plata"
+titulo = "Ni un byte partido"
+condiciones = [{ de = "llaves_sin_pulir", con = "C07", como_mucho = 0 }]
+
+[[logro]]
+id = "ni_una_referencia_colgando"
+nombre = "Ni una referencia colgando"
+descripcion = "Pule todas las llaves de la Torre del Reloj."
+ambiente = "Todo lo que cuelga, cuelga de algo."
+categoria = "maestria"
+metal = "plata"
+recompensas = ["anilla_de_la_torre"]
+condiciones = [{ de = "llaves_sin_pulir", con = "C14", como_mucho = 0 }]
+
+[[logro]]
+id = "manos_limpias"
+nombre = "Manos limpias"
+descripcion = "Abre una caja sin pedir ninguna pista."
+ambiente = "Ni estetoscopio ni chuleta."
+categoria = "maestria"
+metal = "plata"
+titulo = "Manos limpias"
+condiciones = [{ de = "cajas_sin_pistas", al_menos = 1 }]
+
+[[logro]]
+id = "ni_una_sola_alarma"
+nombre = "Ni una sola alarma"
+descripcion = "Abre una caja del distrito sin alarmas y sin pistas."
+ambiente = "El Palanca pregunta cómo se hace eso."
+categoria = "maestria"
+metal = "laton"
+titulo = "Ni una sola alarma"
+condiciones = [{ de = "cajas_del_distrito_limpias", al_menos = 1 }]
+
+[[logro]]
+id = "noche_sin_alarmas"
+nombre = "Noche sin alarmas"
+descripcion = "Termina un distrito sin que salte ninguna alarma en sus cajas."
+ambiente = "Ni un ruido."
+categoria = "maestria"
+metal = "plata"
+titulo = "Ni un ruido"
+condiciones = [{ de = "pestillos_sin_alarmas", al_menos = 1 }]
+
+[[logro]]
+id = "se_lo_que_se"
+nombre = "Sé lo que sé"
+descripcion = "De tus últimas 40 respuestas marcadas «Lo sé», acierta 36 o más."
+ambiente = "Lo dices bajito, y casi siempre aciertas."
+categoria = "maestria"
+metal = "plata"
+titulo = "Sé lo que sé"
+condiciones = [{ de = "lo_se_acertados", al_menos = 36 }]
+
+[[logro]]
+id = "nada_en_el_apartado"
+nombre = "Nada en el apartado"
+descripcion = "Acierta sin pistas 5 ruedas distintas que piden manejar un `None` sin `unwrap()`."
+ambiente = "La inspectora no tuvo que venir."
+categoria = "maestria"
+metal = "hierro"
+titulo = "La inspectora no vino"
+condiciones = [{ de = "ruedas_none_sin_unwrap", al_menos = 5 }]
+
+[[logro]]
+id = "cazaimpostores"
+nombre = "Cazaimpostores"
+descripcion = "En La Maqueta, descubre con tus pruebas a todos los impostores de la caja del distrito."
+ambiente = "De lejos, todas parecían la buena."
+categoria = "maestria"
+metal = "plata"
+titulo = "Cazaimpostores"
+condiciones = [{ de = "impostores_descubiertos", al_menos = 1 }]
+
+[[logro]]
+id = "doble_comprobacion"
+nombre = "Doble comprobación"
+descripcion = "Escribe (o monta, en la web) 10 pruebas que pasen en La Maqueta."
+ambiente = "Montero toma nota."
+categoria = "maestria"
+metal = "plata"
+titulo = "Yo compruebo"
+condiciones = [{ de = "pruebas_propias_pasadas", al_menos = 10 }]
+
+[[logro]]
+id = "codigo_real"
+nombre = "Código real"
+descripcion = "Abre una caja del distrito escribiendo el código (escritorio)."
+ambiente = "El Escribano ha leído tu letra. Se entiende."
+categoria = "maestria"
+metal = "plata"
+solo_escritorio = true
+titulo = "Código real"
+condiciones = [{ de = "cajas_del_distrito_escritas", al_menos = 1 }]
+
+[[logro]]
+id = "todo_a_mano"
+nombre = "Todo a mano"
+descripcion = "Abre en modo escritura todas las cajas del distrito que lo admiten (escritorio)."
+ambiente = "La manivela descansa. Tus dedos, no."
+categoria = "maestria"
+metal = "plata"
+solo_escritorio = true
+titulo = "Todo a mano"
+condiciones = [{ de = "cajas_sin_escribir", como_mucho = 0 }]
+
+[[logro]]
+id = "trabajo_de_orfebre"
+nombre = "Trabajo de orfebre"
+descripcion = "Consigue pan de oro en todos los criterios de la rúbrica del Banco Central (escritorio)."
+ambiente = "De cerca es todavía mejor que de lejos."
+categoria = "maestria"
+metal = "pan_de_oro"
+solo_escritorio = true
+titulo = "Orfebre de cerraduras"
+condiciones = [{ de = "rubricas_de_oro", al_menos = 1 }]
+
+# -------------------------------------------------------------------------------------------------
+# Perseverancia (17)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "primer_clac"
+nombre = "Primer clac"
+descripcion = "Abre tu primera caja."
+ambiente = "Todos empezamos por la taquilla de la estación."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Primer clac"
+condiciones = [{ de = "cajas_abiertas", al_menos = 1 }]
+
+[[logro]]
+id = "cien_ruedas"
+nombre = "Cien ruedas"
+descripcion = "Alinea 100 ruedas."
+ambiente = "Al pulgar ya le ha salido callo."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Cien ruedas"
+condiciones = [{ de = "ruedas_alineadas", al_menos = 100 }]
+
+[[logro]]
+id = "quinientas_ruedas"
+nombre = "Quinientas ruedas"
+descripcion = "Alinea 500 ruedas."
+ambiente = "Hay cerrajeros jubilados con menos vueltas."
+categoria = "perseverancia"
+metal = "laton"
+titulo = "Quinientas ruedas"
+condiciones = [{ de = "ruedas_alineadas", al_menos = 500 }]
+
+[[logro]]
+id = "despues_del_timbre"
+nombre = "Después del timbre"
+# lint: permitir alarma-general-panico
+descripcion = "Abre una caja en la que sonó la alarma general."
+ambiente = "Sonó el timbre. Seguiste."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Después del timbre"
+condiciones = [{ de = "cajas_con_alarma_general", al_menos = 1 }]
+
+[[logro]]
+id = "una_marcha_mas_corta"
+nombre = "Una marcha más corta"
+descripcion = "Acepta «Bajar una marcha» y termina esa caja."
+ambiente = "El tranvía también sube las cuestas despacio."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "A mi ritmo"
+condiciones = [{ de = "cajas_con_marcha_baja", al_menos = 1 }]
+
+[[logro]]
+id = "se_ve_mejor_asi"
+nombre = "Se ve mejor así"
+descripcion = "Termina un refuerzo de Reme y acierta la siguiente rueda de ese concepto."
+ambiente = "Reme se limpia las gafas y sonríe."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Se ve mejor así"
+condiciones = [{ de = "refuerzos_aprovechados", al_menos = 1 }]
+
+[[logro]]
+id = "cliente_del_tuerto"
+nombre = "Cliente del Tuerto"
+descripcion = "Alinea una rueda en la que usaste las tres pistas."
+ambiente = "Pistas vendidas: tres. Milagros: ninguno."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Cliente del Tuerto"
+condiciones = [{ de = "ruedas_con_chuleta", al_menos = 1 }]
+
+[[logro]]
+id = "el_trabajito_de_la_noche"
+nombre = "El trabajito de la noche"
+descripcion = "Termina tu primer repaso."
+ambiente = "Un rato de lima, y a dormir."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Del turno de noche"
+condiciones = [{ de = "repasos_terminados", al_menos = 1 }]
+
+[[logro]]
+id = "quitar_el_oxido"
+nombre = "Quitar el óxido"
+descripcion = "Desoxida 10 llaves."
+ambiente = "El salitre no descansa. Tú tampoco."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Quitaóxidos"
+condiciones = [{ de = "llaves_desoxidadas", al_menos = 10 }]
+
+[[logro]]
+id = "lija_fina"
+nombre = "Lija fina"
+descripcion = "Desoxida 100 llaves."
+ambiente = "En Herrumbre todo se oxida menos lo tuyo."
+categoria = "perseverancia"
+metal = "laton"
+recompensas = ["esmalte_herrumbre_noble"]
+condiciones = [{ de = "llaves_desoxidadas", al_menos = 100 }]
+
+[[logro]]
+id = "sin_oxido"
+nombre = "Sin óxido"
+descripcion = "Deja tu llavero sin ninguna llave oxidada, con al menos 30 llaves talladas."
+ambiente = "Brillan como el primer día."
+categoria = "perseverancia"
+metal = "plata"
+titulo = "Sin óxido"
+condiciones = [
+    { de = "llaves_talladas", al_menos = 30 },
+    { de = "llaves_oxidadas", como_mucho = 0 },
+]
+
+[[logro]]
+id = "de_vuelta_en_herrumbre"
+nombre = "De vuelta en Herrumbre"
+descripcion = "Vuelve después de 14 días o más y termina la puesta al día."
+ambiente = "La silla seguía en su sitio. El café, no."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "De vuelta"
+condiciones = [{ de = "puestas_al_dia_largas", al_menos = 1 }]
+
+[[logro]]
+id = "cliente_de_la_casa"
+nombre = "Cliente de la casa"
+descripcion = "Termina 10 golpes del día, los días que quieras."
+ambiente = "Ya no preguntan qué vas a tomar."
+categoria = "perseverancia"
+metal = "hierro"
+titulo = "Cliente de la casa"
+condiciones = [{ de = "golpes_del_dia", al_menos = 10 }]
+
+[[logro]]
+id = "mesa_reservada"
+nombre = "Mesa reservada"
+descripcion = "Termina 50 golpes del día."
+ambiente = "La del fondo, debajo de la lámpara."
+categoria = "perseverancia"
+metal = "laton"
+titulo = "Mesa reservada"
+condiciones = [{ de = "golpes_del_dia", al_menos = 50 }]
+
+[[logro]]
+id = "lo_duro_hecho"
+nombre = "Lo duro, hecho"
+descripcion = "Termina El Puerto, el Archivo Municipal y la Torre del Reloj."
+ambiente = "El Jefe ha dicho “bien”. Una vez."
+categoria = "perseverancia"
+metal = "laton"
+titulo = "Lo duro, hecho"
+condiciones = [
+    { de = "pestillos", con = "5", al_menos = 1 },
+    { de = "pestillos", con = "6", al_menos = 1 },
+    { de = "pestillos", con = "13", al_menos = 1 },
+]
+
+[[logro]]
+id = "con_soltura"
+nombre = "Con soltura"
+descripcion = "Aprueba una prueba de acceso o un examen de acceso."
+ambiente = "Se nota que no es tu primera caja."
+categoria = "perseverancia"
+metal = "laton"
+titulo = "Con soltura"
+condiciones = [{ de = "accesos_aprobados", al_menos = 1 }]
+
+[[logro]]
+id = "desastre_arreglado"
+nombre = "Desastre arreglado"
+descripcion = "Arregla 5 desastres del Palanca."
+ambiente = "El Palanca no te lo agradece. Todavía."
+categoria = "perseverancia"
+metal = "laton"
+titulo = "Arregladesastres"
+condiciones = [{ de = "desastres_palanca_arreglados", al_menos = 5 }]
+
+# -------------------------------------------------------------------------------------------------
+# Exploración (12)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "herrumbre_desde_arriba"
+nombre = "Herrumbre desde arriba"
+descripcion = "Abre la vista Ciudad del plano."
+ambiente = "Desde aquí casi no se ve el óxido."
+categoria = "exploracion"
+metal = "hierro"
+titulo = "Del vecindario"
+condiciones = [{ de = "exploraciones", con = "vista_ciudad", al_menos = 1 }]
+
+[[logro]]
+id = "de_dia_y_de_noche"
+nombre = "De día y de noche"
+descripcion = "Abre una caja con el modo noche y otra con el modo día."
+ambiente = "La ciudad cambia de luz; las reglas, no."
+categoria = "exploracion"
+metal = "hierro"
+titulo = "De día y de noche"
+condiciones = [
+    { de = "modos_color_con_caja", con = "dia", al_menos = 1 },
+    { de = "modos_color_con_caja", con = "noche", al_menos = 1 },
+]
+
+[[logro]]
+id = "fin_de_trayecto"
+nombre = "Fin de trayecto"
+descripcion = "Lee el plan del Jefe de las 16 paradas."
+ambiente = "El conductor te deja tocar la campana."
+categoria = "exploracion"
+metal = "laton"
+titulo = "Fin de trayecto"
+condiciones = [{ de = "planes_vistos", al_menos = 16 }]
+
+[[logro]]
+id = "el_equipo"
+nombre = "El equipo"
+descripcion = "Prepara el taller: Rust encontrado y destino `wasm32-wasip1` instalado (escritorio)."
+ambiente = "Cada herramienta, en su gancho. Da gusto."
+categoria = "exploracion"
+metal = "hierro"
+solo_escritorio = true
+titulo = "Con equipo"
+condiciones = [{ de = "exploraciones", con = "taller", al_menos = 1 }]
+
+[[logro]]
+id = "del_juego_al_codigo"
+nombre = "Del juego al código"
+descripcion = "Ejecuta tu primera etapa de `examples/` desde el taller (escritorio)."
+ambiente = "El mismo mecanismo, sin la tapa."
+categoria = "exploracion"
+metal = "hierro"
+solo_escritorio = true
+titulo = "Del juego al código"
+condiciones = [{ de = "etapas_ejecutadas", al_menos = 1 }]
+
+[[logro]]
+id = "la_ruta_completa"
+nombre = "La ruta completa"
+descripcion = "Valida al menos un encargo en cada una de las 14 etapas (escritorio)."
+ambiente = "Catorce talleres, y en todos dejaste algo hecho."
+categoria = "exploracion"
+metal = "plata"
+solo_escritorio = true
+titulo = "La ruta completa"
+condiciones = [{ de = "etapas_con_encargo", al_menos = 14 }]
+
+[[logro]]
+id = "fuera_de_casa"
+nombre = "Fuera de casa"
+descripcion = "Abre un reto en el Playground oficial de Rust."
+ambiente = "Fuera también se habla el idioma del Libro."
+categoria = "exploracion"
+metal = "hierro"
+titulo = "Fuera de casa"
+condiciones = [{ de = "exploraciones", con = "playground", al_menos = 1 }]
+
+[[logro]]
+id = "vieja_escuela"
+nombre = "Vieja escuela"
+descripcion = "Abre el modo clásico (la máquina del Tuerto)."
+ambiente = "La máquina del Tuerto tarda, pero arranca."
+categoria = "exploracion"
+metal = "hierro"
+titulo = "Vieja escuela"
+condiciones = [{ de = "exploraciones", con = "clasico", al_menos = 1 }]
+
+[[logro]]
+id = "como_en_los_viejos_tiempos"
+nombre = "Como en los viejos tiempos"
+descripcion = "Termina una noche en la máquina del Tuerto con el rango «Leyenda del hampa»."
+ambiente = "El Tuerto te ha dejado poner las iniciales."
+categoria = "exploracion"
+metal = "laton"
+titulo = "Leyenda clásica"
+condiciones = [{ de = "leyendas_clasicas", al_menos = 1 }]
+
+[[logro]]
+id = "carpeta_de_laminas"
+nombre = "La carpeta de láminas"
+descripcion = "Vuelve a ver 10 láminas desde las Láminas del Cuaderno."
+ambiente = "A la segunda se ven otras cosas."
+categoria = "exploracion"
+metal = "hierro"
+# lint: permitir codex-archivo
+titulo = "De archivo"
+condiciones = [{ de = "laminas_cuaderno", al_menos = 10 }]
+
+[[logro]]
+id = "la_ronda_del_sereno"
+nombre = "La ronda del sereno"
+descripcion = "Termina una ronda contrarreloj (solo con el modo activado)."
+ambiente = "Las once y sereno, y nadie bosteza."
+categoria = "exploracion"
+metal = "hierro"
+del_contrarreloj = true
+titulo = "De ronda"
+condiciones = [{ de = "rondas_del_sereno", al_menos = 1 }]
+
+[[logro]]
+id = "sereno_de_oficio"
+nombre = "Sereno de oficio"
+descripcion = "Acierta 9 de 10 en una ronda con el tiempo ×1."
+ambiente = "Al farol todavía le quedaba aceite."
+categoria = "exploracion"
+metal = "laton"
+del_contrarreloj = true
+titulo = "Sereno de oficio"
+condiciones = [{ de = "rondas_del_sereno_redondas", al_menos = 1 }]
+
+# -------------------------------------------------------------------------------------------------
+# Curiosidad (8)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "las_tripas_del_escribano"
+nombre = "Las tripas del Escribano"
+descripcion = "Usa «Ver cómo está hecho» y abre la función que evaluó tu respuesta."
+ambiente = "Por dentro también es muy ordenado."
+categoria = "curiosidad"
+metal = "hierro"
+titulo = "Ojo para los engranajes"
+condiciones = [{ de = "funciones_nucleo_vistas", al_menos = 1 }]
+
+[[logro]]
+id = "lector_de_codigo_fuente"
+nombre = "Código fuente a la vista"
+descripcion = "Abre 10 funciones distintas del núcleo con «Ver cómo está hecho»."
+ambiente = "Nada por aquí, nada por allá: solo Rust."
+categoria = "curiosidad"
+metal = "laton"
+titulo = "Código fuente a la vista"
+condiciones = [{ de = "funciones_nucleo_vistas", al_menos = 10 }]
+
+[[logro]]
+id = "la_version_larga"
+nombre = "La versión larga"
+descripcion = "Abre la explicación larga de 5 códigos de error en el índice oficial."
+ambiente = "El café se enfrió. Valió la pena."
+categoria = "curiosidad"
+metal = "hierro"
+titulo = "La versión larga"
+condiciones = [{ de = "explicaciones_largas", al_menos = 5 }]
+
+[[logro]]
+id = "notas_al_margen"
+nombre = "Notas al margen"
+descripcion = "Lee 10 avisos del Escribano (sus notas a lápiz)."
+ambiente = "A lápiz, para no molestar."
+categoria = "curiosidad"
+metal = "hierro"
+titulo = "Notas al margen"
+condiciones = [{ de = "avisos_leidos", al_menos = 10 }]
+
+[[logro]]
+id = "clic_clic"
+nombre = "Clic-clic"
+descripcion = "Toca a Ferro 5 veces seguidas."
+ambiente = "Eso, en su idioma, es un abrazo."
+categoria = "curiosidad"
+metal = "hierro"
+titulo = "Amistad de cuerda"
+condiciones = [{ de = "toques_ferro_seguidos", al_menos = 5 }]
+
+[[logro]]
+id = "gente_de_oficio"
+nombre = "Gente de oficio"
+descripcion = "Lee los créditos hasta el final."
+ambiente = "Detrás de cada caja hay mucha gente."
+categoria = "curiosidad"
+metal = "hierro"
+titulo = "Gente de oficio"
+condiciones = [{ de = "exploraciones", con = "creditos", al_menos = 1 }]
+
+[[logro]]
+id = "el_cuaderno_del_jefe"
+nombre = "El cuaderno del Jefe"
+descripcion = "Lee el código que decide tus repasos (se abre tras La Conservera)."
+ambiente = "Lo dejó abierto. Nunca deja nada abierto."
+categoria = "curiosidad"
+metal = "laton"
+titulo = "El cuaderno del Jefe, leído"
+condiciones = [{ de = "exploraciones", con = "cuaderno_del_jefe", al_menos = 1 }]
+
+[[logro]]
+id = "diccionario_de_bolsillo"
+nombre = "Diccionario de bolsillo"
+descripcion = "Abre todas las entradas del glosario."
+ambiente = "Al bolsillo ya no le cabe ni una palabra."
+categoria = "curiosidad"
+metal = "laton"
+titulo = "Diccionario de bolsillo"
+condiciones = [{ de = "terminos_sin_abrir", como_mucho = 0 }]
+
+# -------------------------------------------------------------------------------------------------
+# Secretos (7)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "leer_el_plano"
+nombre = "Leer el plano"
+descripcion = "Encuentra las 6 pistas del giro antes del final."
+ambiente = "Lo sabías."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Lo sabía"
+condiciones = [{ de = "pistas_giro_antes_del_final", al_menos = 6 }]
+
+[[logro]]
+id = "me_debes_un_cafe"
+nombre = "Me debes un café"
+descripcion = "Después del final, visita la Jefatura de noche."
+ambiente = "Montero lo tiene apuntado."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Del café de Montero"
+condiciones = [{ de = "escenas_vistas", con = "cafe_montero", al_menos = 1 }]
+
+[[logro]]
+id = "vuelta_al_cero"
+nombre = "Vuelta al cero"
+descripcion = "En la portada, lleva el dial al cero tres veces seguidas."
+ambiente = "Algunas cerraduras solo piden que insistas."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Vuelta al cero"
+condiciones = [{ de = "exploraciones", con = "dial_al_cero", al_menos = 1 }]
+
+[[logro]]
+id = "un_cangrejo_conocido"
+nombre = "Un cangrejo conocido"
+descripcion = "Encuentra al primo de Ferro en La Conservera."
+ambiente = "También anda de lado. Viene de familia."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Familia de Ferro"
+condiciones = [{ de = "escenas_vistas", con = "primo_de_ferro", al_menos = 1 }]
+
+[[logro]]
+id = "herrumbre"
+nombre = "Herrumbre"
+descripcion = "Pregunta a Reme por el nombre de la ciudad."
+ambiente = "Reme rasca la barandilla. Debajo, más óxido."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Rust, en castellano"
+condiciones = [{ de = "escenas_vistas", con = "nombre_ciudad", al_menos = 1 }]
+
+[[logro]]
+id = "el_palanca_ensaya"
+nombre = "El Palanca ensaya"
+descripcion = "En La Maqueta, ayuda al Palanca a escribir su primera prueba."
+ambiente = "De esto, ni una palabra a nadie."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "Profe del Palanca"
+condiciones = [{ de = "escenas_vistas", con = "palanca_prueba", al_menos = 1 }]
+
+[[logro]]
+id = "la_ultima_pagina"
+nombre = "La última página"
+descripcion = "Lee la última página del Libro abierto en el taller de Ferrán."
+ambiente = "Quien llega hasta aquí suele seguir."
+categoria = "secretos"
+metal = "pan_de_oro"
+oculto = true
+titulo = "La última página"
+condiciones = [{ de = "escenas_vistas", con = "ultima_pagina", al_menos = 1 }]
+
+# -------------------------------------------------------------------------------------------------
+# Coleccionismo (10)
+# -------------------------------------------------------------------------------------------------
+
+[[logro]]
+id = "esmalte_nuevo"
+nombre = "Esmalte nuevo"
+descripcion = "Ponle al dial un esmalte distinto del de serie."
+ambiente = "El dial gira igual. Tú, con más gusto."
+categoria = "coleccionismo"
+metal = "hierro"
+condiciones = [{ de = "cosmeticos_puestos", con = "esmalte_dial", al_menos = 1 }]
+
+[[logro]]
+id = "carta_de_esmaltes"
+nombre = "Carta de esmaltes"
+descripcion = "Consigue 8 esmaltes del dial."
+ambiente = "Lo difícil ahora es elegir."
+categoria = "coleccionismo"
+metal = "laton"
+titulo = "Carta de esmaltes"
+condiciones = [{ de = "cosmeticos", con = "esmalte_dial", al_menos = 8 }]
+
+[[logro]]
+id = "placas_de_fabricante"
+nombre = "Placas de fabricante"
+descripcion = "Consigue todas las placas."
+ambiente = "No caben más tornillos en la puerta."
+categoria = "coleccionismo"
+metal = "laton"
+titulo = "Coleccionismo de placas"
+condiciones = [{ de = "cosmeticos", con = "placa", al_menos = 10 }]
+
+[[logro]]
+id = "album_de_sellos"
+nombre = "Álbum de sellos"
+descripcion = "Reúne 10 sellos del golpe del día."
+ambiente = "Se pegan con cuidado, y sin lamerlos."
+categoria = "coleccionismo"
+metal = "hierro"
+condiciones = [{ de = "sellos", al_menos = 10 }]
+
+[[logro]]
+id = "album_completo"
+nombre = "Álbum completo"
+descripcion = "Reúne los 40 sellos."
+ambiente = "En Correos ya te llaman por tu nombre."
+categoria = "coleccionismo"
+metal = "laton"
+titulo = "Filatelia de Herrumbre"
+condiciones = [{ de = "sellos", al_menos = 40 }]
+
+[[logro]]
+id = "estuche_a_medias"
+nombre = "Estuche a medias"
+descripcion = "Consigue 30 insignias."
+ambiente = "Medio lleno, se mire por donde se mire."
+categoria = "coleccionismo"
+metal = "laton"
+titulo = "Estuche a medias"
+condiciones = [{ de = "logros", al_menos = 30 }]
+
+[[logro]]
+id = "estuche_lleno"
+nombre = "Estuche lleno"
+descripcion = "Consigue todas las insignias que no son secretas (las de tu plataforma)."
+ambiente = "Cierra justo. Hay que apretar un poco."
+categoria = "coleccionismo"
+metal = "plata"
+titulo = "Estuche lleno"
+condiciones = [{ de = "logros_que_faltan", como_mucho = 0 }]
+
+[[logro]]
+id = "cuaderno_lleno"
+nombre = "Cuaderno lleno"
+descripcion = "Talla todas las llaves: un apunte por concepto."
+ambiente = "El lápiz se acabó antes que las ganas."
+categoria = "coleccionismo"
+metal = "laton"
+recompensas = ["portada_marmoleado"]
+condiciones = [{ de = "llaves_sin_tallar", como_mucho = 0 }]
+
+[[logro]]
+id = "vecino_de_herrumbre"
+nombre = "Vecino de Herrumbre"
+descripcion = "Paga 5 obras de la ciudad."
+ambiente = "Te han puesto silla en la plaza."
+categoria = "coleccionismo"
+metal = "hierro"
+titulo = "Del barrio"
+condiciones = [{ de = "cosmeticos", con = "obra", al_menos = 5 }]
+
+[[logro]]
+id = "todas_las_farolas"
+nombre = "Todas las farolas"
+descripcion = "Paga todas las obras de Herrumbre."
+ambiente = "Esta noche se ve la ciudad entera."
+categoria = "coleccionismo"
+metal = "laton"
+titulo = "Mecenazgo de Herrumbre"
+condiciones = [{ de = "cosmeticos", con = "obra", al_menos = 17 }]

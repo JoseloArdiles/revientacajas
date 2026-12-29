@@ -1,0 +1,19 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-telegrama-no-es-el-numero a 1280 de ancho, 140 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero intentos SinValor                (18, 62) 561×48 halo
+── Paso 3 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×124
+   b1             bandeja de main                            (8, 36) 581×88
+   c3             casillero intentos SinValor                (18, 62) 561×48 ✕

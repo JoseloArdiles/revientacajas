@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.81"
+tipo = "encargo"
+titulo = "Una rama menos"
+nivel = "N2"
+conceptos = ["C09.3"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "`to_digit` puede no encontrar ningún dígito, y el `match` lo tiene previsto. ¿Qué rama hay que borrar para que salga el artículo E0004?"
+libro = "6.2"
+explicacion = """
+Un `match` tiene que dar respuesta a **todos** los casos. `Option` tiene dos, `Some` y `None`, y si falta uno el Escribano no
+adivina: dice cuál. Así, lo raro se piensa antes de que pase y no después. Vuelve a poner la rama antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `match` está en `leer_combinacion`, dentro del `for`." },
+    { herramienta = "rayos_x", texto = "Borra la rama de cuando el carácter no es un dígito, con todo lo que lleva entre llaves." },
+    { herramienta = "chuleta", texto = "Fuera entera: desde `None => {` hasta la `}` que la cierra." },
+]
+
+[encargo]
+etapa = "etapa06_entrada_segura"
+validacion = "sabotaje"
+errores_minimos = ["E0004"]

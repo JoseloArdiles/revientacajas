@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.59"
+tipo = "hueco"
+titulo = "Los refrescos del minibar"
+nivel = "N3"
+conceptos = ["C11.7", "C09.7", "C09.8"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "Un guardarropa dice en qué habitación duerme cada cual, y el otro, los refrescos que faltan en cada habitación. En la de Ríos no falta ninguno. ¿Qué se pone en el hueco?"
+enunciado_facil = "`cuartos` dice en qué habitación duerme cada persona. `bar` dice cuántos refrescos faltan en cada habitación. En la de Ríos no falta ninguno. ¿Qué se pone en el hueco?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut cuartos = HashMap::new();
+    cuartos.insert("Vela", 204);
+    cuartos.insert("Ríos", 310);
+    let mut bar = HashMap::new();
+    bar.insert(204, 3);
+    for quien in ["Vela", "Ríos", "Salas"] {
+        let Some(n) = cuartos.get(quien) else {
+            println!("{quien}: aquí no duerme");
+            continue;
+        };
+        if let Some(faltan) = @@buscar@@ {
+            println!("{quien}: faltan {faltan}");
+        } else {
+            println!("{quien}: no falta nada");
+        }
+    }
+}
+'''
+libro = "8.3"
+explicacion = """
+El valor del primer guardarropa es la clave del segundo. `cuartos.get(quien)` da un pase al número de la habitación, y `n` ya es ese pase: se
+le da a [[get|`get`]] tal cual, sin otro `&`. Cada búsqueda contesta con su [[option|`Option`]], y cada `None` dice una cosa: que alguien no duerme aquí, o que en su
+habitación no falta nada.
+"""
+explicacion_facil = """
+El valor de `cuartos` es la clave de `bar`: el número de la habitación.
+
+`cuartos.get(quien)` da un pase a ese número: el permiso para mirarlo.
+`n` ya es ese pase. Por eso va tal cual en [[get|`get`]], sin otro `&`.
+
+Cada búsqueda da un [[option|`Option`]]. Cada `None` dice una cosa:
+
+- El de `cuartos`, que esa persona no duerme aquí.
+- El de `bar`, que en su habitación no falta nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`get` quiere un pase a la clave. ¿Qué es `n`: un número o un pase a un número?" },
+    { herramienta = "rayos_x", texto = "De aquí sale `n`. Y Ríos sí pasa de esta línea: ¿está su habitación en `bar`?", lineas = [8, 10] },
+    { herramienta = "chuleta", texto = "Si `p` sale de `if let Some(p) = pisos.get(\"ático\")`, después vale `luces.get(p)`: `p` ya es un pase." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vela: faltan 3
+Ríos: no falta nada
+Salas: aquí no duerme
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["bar[n]", "bar.get(&204)", "bar.get(n)", "bar.get(*n)"]
+
+[[hueco.huecos]]
+id = "buscar"
+ancho = 14
+aceptadas = [{ texto = "bar.get(n)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "bar[n]"
+malentendido = "los-corchetes-del-mapa-preguntan"
+feedback = "Los corchetes dan el número a secas, y el `if let` espera un `Option`. Además, con la 310 entrarían en pánico: no está."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 14 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "bar.get(*n)"
+malentendido = "get-se-queda-la-clave"
+feedback = "Con el `*` se entrega el número. `get` no quiere quedarse la clave: solo mirarla, con un pase."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 14 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "bar.get(&204)"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "A Vela le sale bien, porque duerme en la 204. Pero a Ríos le apuntarías los mismos refrescos."
+resultado = "compila"
+salida = '''
+Vela: faltan 3
+Ríos: faltan 3
+Salas: aquí no duerme
+'''

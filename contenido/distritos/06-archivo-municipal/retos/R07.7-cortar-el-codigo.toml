@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.7"
+tipo = "predecir_salida"
+titulo = "Cortar el código"
+nivel = "N1"
+conceptos = ["C07.1"]
+estado = "publicado"
+enunciado = "Un código de cuatro cifras, recortado de tres maneras. ¿Qué imprime este programa?"
+enunciado_facil = "Un código de 4 cifras se recorta de 3 maneras. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let codigo = "4092";
+    println!("{}", &codigo[..2]);
+    println!("{}", &codigo[2..]);
+    println!("{}", &codigo[..]);
+}
+'''
+libro = "4.3"
+explicacion = """
+Sin número delante, se empieza por el principio: `[..2]` es `[0..2]`. Sin número detrás, se llega hasta el final. Y `[..]` lo
+toma todo. El 2 es la frontera: `[..2]` se para justo antes, y `[2..]` empieza ahí. Por eso los dos trozos encajan sin repetir
+ninguna cifra ni dejarse otra.
+"""
+explicacion_facil = """
+- `[..2]` empieza por el principio. Es lo mismo que `[0..2]`.
+- `[2..]` empieza en la posición 2 y llega hasta el final.
+- `[..]` toma el texto entero.
+
+El 2 es la frontera. `[..2]` se para justo antes, y `[2..]` empieza ahí.
+Por eso los 2 trozos encajan: cada cifra sale una sola vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si a un rango le falta un número, ¿dónde empieza o dónde acaba?" },
+    { herramienta = "rayos_x", texto = "El mismo 2 sirve de final en una línea y de principio en la siguiente. ¿En cuál de las dos entra?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let sala = \"B12\";`, `&sala[..1]` es `B`, `&sala[1..]` es `12` y `&sala[..]` es `B12`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40
+92
+4092
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+4
+092
+4092
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "Se cuenta desde el 0. El `4` está en la posición 0, el `0` en la 1 y el `9` en la 2: ahí está el corte."
+
+[[predecir_salida.candidatas]]
+salida = '''
+409
+92
+4092
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Así el `9` saldría en los dos trozos. `[..2]` se para antes de la posición 2, que es la del `9`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+40
+9
+4092
+'''
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "`[2..]` no es «solo la 2». Sin número detrás, se llega hasta el final: entran el `9` y el `2`."
+
+[porque]
+razones = [
+    { texto = "Sin uno de los números, se toma una sola posición", malentendido = "al-rango-le-faltan-numeros" },
+    { texto = "Sin uno de los números, se llega hasta ese borde", correcta = true },
+    { texto = "La posición 2 entra en los dos primeros recortes", malentendido = "el-recorte-incluye-el-final" },
+]

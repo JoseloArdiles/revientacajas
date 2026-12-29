@@ -30,7 +30,7 @@
       "description": "Una caja que cierra una sala del Archivo Municipal sin terminar el distrito.",
       "properties": {
         "montaje": {
-          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
           "type": "string"
         },
         "retira_pestillo": {
@@ -38,7 +38,7 @@
           "type": "boolean"
         },
         "reto": {
-          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
           "type": "string"
         },
         "sala": {
@@ -58,12 +58,12 @@
       "properties": {
         "montaje": {
           "description": "El montaje del mismo programa, por pasos: `J05m`.",
-          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
           "type": "string"
         },
         "reto": {
           "description": "El reto de escribirla entera en el taller: `J05`. No lo llevan `J00`, `J01` ni `J02`.",
-          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
           "type": "string"
         }
       },
@@ -156,6 +156,27 @@
       ],
       "type": "object"
     },
+    "FaseFuente": {
+      "additionalProperties": false,
+      "description": "Una fase del proyecto final: se monta en la web y se escribe en el taller.",
+      "properties": {
+        "montaje": {
+          "description": "Su montaje por pasos: `PF1m`.",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
+          "type": "string"
+        },
+        "reto": {
+          "description": "El reto de escribirla: `PF1`.",
+          "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reto",
+        "montaje"
+      ],
+      "type": "object"
+    },
     "Nivel": {
       "enum": [
         "N1",
@@ -199,7 +220,7 @@
         "variantes": {
           "description": "Al menos 2 retos, mejor de tipos distintos: tras un fallo, la rueda vuelve con otro.",
           "items": {
-            "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$",
+            "pattern": "^(R[0-9]{2}\\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PF[1-6](m|\\.[0-9]{1,2})?|PL[0-9]{2}\\.[0-9]{1,3}(~[0-9]{1,2})?)$",
             "type": "string"
           },
           "minItems": 1,
@@ -254,13 +275,13 @@
       "type": "array"
     },
     "capitulos_temario": {
-      "description": "Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.",
+      "default": [],
+      "description": "Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5. El Banco Central\nno tiene: es el proyecto final.",
       "items": {
         "format": "uint32",
         "minimum": 0,
         "type": "integer"
       },
-      "minItems": 1,
       "type": "array"
     },
     "conceptos": {
@@ -280,6 +301,14 @@
       "description": "La etapa del juego de terminal que usa lo aprendido: `etapa07_struct_caja`.",
       "pattern": "^etapa[0-9]{2}_[a-z0-9_]+$",
       "type": "string"
+    },
+    "fases": {
+      "default": [],
+      "description": "Solo en el Banco Central, en vez de `[[cajas]]`: las fases del proyecto final que hay que terminar\npara que se abra la cámara. La última (`PF6`) es la `[caja_del_distrito]`.",
+      "items": {
+        "$ref": "#/definitions/FaseFuente"
+      },
+      "type": "array"
     },
     "id": {
       "description": "Igual que el nombre de la carpeta: `05-el-puerto`.",
@@ -324,8 +353,7 @@
     "id",
     "parada",
     "nombre",
-    "publicado",
-    "capitulos_temario"
+    "publicado"
   ],
   "title": "Distrito de Revientacajas",
   "type": "object"

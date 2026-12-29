@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J15m. Se elige entre listas, y no se escriben: son tres líneas largas. Lo que sale lo dice también R15.49, que va detrás.
+id = "R15.48"
+tipo = "predecir_salida"
+titulo = "Tres letreros bajo el flexo"
+nivel = "N2"
+conceptos = ["C15.4", "C15.1"]
+estado = "publicado"
+enunciado = "Ya están las tres pruebas, y la función es la buena. ¿Qué dice `cargo test`?"
+enunciado_facil = "Ya están las 3 pruebas, y la función es la buena. ¿Qué dice `cargo test`?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), (3, 1));
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+libro = "11.1"
+explicacion = """
+En `sin_nadie` hay un pánico, y es el que se esperaba: verde, como las otras dos. Y si alguien cambia la función, avisan. Con la segunda chapuza, la que
+**cuenta un ladrón de más**, `con_resto` y `exacto` saldrían rojas: diez entre cuatro ya no son tres. Sin ellas, se escaparía.
+"""
+explicacion_facil = """
+En `sin_nadie` hay un pánico, y es el que se esperaba. Sale verde, como las otras 2.
+
+Si alguien cambia la función, las pruebas avisan.
+La segunda chapuza **cuenta un ladrón de más**.
+Con ella, `con_resto` y `exacto` saldrían rojas: 10 entre 4 ya no son 3.
+Sin esas 2 pruebas, se escaparía.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las tres pruebas acaba en pánico. ¿Lo estaba esperando alguien?" },
+    { herramienta = "rayos_x", texto = "Sigue la llamada de `sin_nadie`, y compara el mensaje que encuentra con lo que lleva encima.", lineas = [2, 3, 23, 25] },
+    { herramienta = "chuleta", texto = "Otro caso: una prueba que solo llama a `doble(4)`, y la función acaba bien. Con `#[should_panic]` encima, sale `FAILED`: se esperaba un pánico y no ha llegado. Sin él, `ok`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... ok
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+test tests::sin_nadie - should panic ... FAILED
+'''
+malentendido = "un-panico-siempre-sale-rojo"
+feedback = "Pánico hay, sí. Pero esa prueba lo estaba esperando, y el mensaje lleva dentro «cero ladrones»."
+
+[[predecir_salida.candidatas]]
+salida = '''
+test tests::con_resto ... ok
+test tests::exacto ... ok
+'''
+malentendido = "sin-assert-no-hay-prueba"
+feedback = "No lleva ningún `assert`, es verdad. Lo que comprueba está encima: que haya un pánico, y con ese mensaje. Es una prueba como las demás."
+
+[porque]
+razones = [
+    { texto = "`sin_nadie` espera un pánico, y ha llegado justo ese", correcta = true },
+    { texto = "Un pánico dentro de una prueba la pone siempre en rojo", malentendido = "un-panico-siempre-sale-rojo" },
+    { texto = "Una prueba sin `assert` no comprueba nada, y no sale", malentendido = "sin-assert-no-hay-prueba" },
+]

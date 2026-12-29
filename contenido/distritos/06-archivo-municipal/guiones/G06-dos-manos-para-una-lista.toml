@@ -1,0 +1,65 @@
+# Guion G06-dos-manos-para-una-lista: la lámina de R06.25, con su mismo código. Compila: dos pases de obra, uno detrás de otro
+# (C06.4, C06.3).
+id = "G06-dos-manos-para-una-lista"
+titulo = "Dos manos para una lista"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut lista = String::from("mapa");
+    let reme = &mut lista;
+    reme.push_str(", lupa");
+    println!("Reme deja: {reme}");
+    let jefe = &mut lista;
+    jefe.push_str(", lacre");
+    println!("Al final: {lista}");
+}
+'''
+resultado = { tipo = "compila", salida = "Reme deja: mapa, lupa\nAl final: mapa, lupa, lacre\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "lista", tipo = "String", mutable = true, valor = { texto = "mapa" } },
+]
+narracion = "`lista` es dueña de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "lista", a = "reme", tipo = "obra" }]
+narracion = "Un pase de obra para `reme`. Mientras dure, no puede entrar nadie más."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "reme", nuevo = { texto = "mapa, lupa" } }]
+narracion = "`reme` apunta la lupa."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "reme" },
+    { op = "imprimir", texto = "Reme deja: mapa, lupa" },
+]
+narracion = "Y la lee con el mismo pase. Es su último uso: la obra de `reme` termina en esta línea."
+
+[[paso]]
+linea = 6
+ops = [{ op = "prestar", de = "lista", a = "jefe", tipo = "obra" }]
+narracion = "La puerta vuelve a estar libre, y `jefe` pide su pase de obra. Una línea antes no habría podido."
+
+[[paso]]
+linea = 7
+ops = [{ op = "modificar", variable = "jefe", nuevo = { texto = "mapa, lupa, lacre" } }]
+narracion = "`jefe` escribe en la misma taquilla, detrás de lo que dejó `reme`. Su pase también acaba."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "lista" },
+    { op = "imprimir", texto = "Al final: mapa, lupa, lacre" },
+]
+narracion = "Mira las dos cintas: van una detrás de otra y no se tocan. `lista` lee el resultado."

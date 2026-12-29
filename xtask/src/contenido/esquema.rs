@@ -5,6 +5,9 @@
 //! `schemars` no sabe que `tipo = "hueco"` exige la tabla `[hueco]` y ninguna otra: para él son
 //! quince campos opcionales. Por eso, después de generarlo, se añade un `allOf` con una cláusula
 //! `if`/`then` por tipo. Se usa el borrador 7 de JSON Schema, que es el que mejor conoce Taplo.
+//!
+//! **Rust que se ve aquí:** `generar::<RetoFuente>()`. La función no recibe nada, así que el tipo
+//! hay que decírselo entre `::<` y `>` (parada 12).
 
 use std::path::{Path, PathBuf};
 
@@ -13,8 +16,11 @@ use schemars::generate::SchemaSettings;
 use serde_json::{Map, Value, json};
 
 use super::catalogos::{ConceptosFuente, LibroFuente, MalentendidosFuente};
+use super::coleccion::{CosmeticosFuente, LogrosFuente, RenombresFuente};
 use super::distrito::DistritoFuente;
+use super::escribano::ErroresFuente;
 use super::fuente::{RetoFuente, TipoReto};
+use super::glosario::GlosarioFuente;
 
 /// El esquema de un reto, ya con las cláusulas por tipo.
 pub fn esquema_reto() -> Value {
@@ -33,7 +39,7 @@ pub fn esquema_reto() -> Value {
 }
 
 /// Todos los esquemas, con el nombre de su archivo en `contenido/esquema/`.
-pub fn todos() -> [(&'static str, Value); 5] {
+pub fn todos() -> [(&'static str, Value); 10] {
     [
         ("reto.schema.json", esquema_reto()),
         ("distrito.schema.json", generar::<DistritoFuente>()),
@@ -43,6 +49,11 @@ pub fn todos() -> [(&'static str, Value); 5] {
             generar::<MalentendidosFuente>(),
         ),
         ("libro.schema.json", generar::<LibroFuente>()),
+        ("errores-rustc.schema.json", generar::<ErroresFuente>()),
+        ("glosario.schema.json", generar::<GlosarioFuente>()),
+        ("logros.schema.json", generar::<LogrosFuente>()),
+        ("cosmeticos.schema.json", generar::<CosmeticosFuente>()),
+        ("renombres.schema.json", generar::<RenombresFuente>()),
     ]
 }
 

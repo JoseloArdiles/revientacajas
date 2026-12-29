@@ -1,0 +1,274 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.47-un-mensaje-para-cada-motivo.toml
+---
+{
+  "reto": "R12.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[4, 0, 9]\nSobra: a\nSe repite: 4\nTienen que ser 3\nSobra: ñ\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta letra=Repetido(dato), otra_vez=Repetido(dato)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 37,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:37:13\n   |\n34 |             Err(ErrorCombinacion::Repetido(dato)) => {\n   |             ------------------------------------- matches all the relevant values\n...\n37 |             Err(ErrorCombinacion::Repetido(dato)) => {\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 37
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 34
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Err(ErrorCombinacion::NoEsDigito(_))` not covered",
+          "linea": 32,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `Err(ErrorCombinacion::NoEsDigito(_))` not covered\n  --> src/main.rs:32:15\n   |\n32 |         match leer_combinacion(texto, 3) {\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ pattern `Err(ErrorCombinacion::NoEsDigito(_))` not covered\n   |\nnote: `Result<Vec<u8>, ErrorCombinacion>` defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:558:0\n  ::: <biblioteca estándar de Rust>/core/src/result.rs:567:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Result<Vec<u8>, ErrorCombinacion>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n42 ~             },\n43 +             Err(ErrorCombinacion::NoEsDigito(_)) => todo!()\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Err(ErrorCombinacion::NoEsDigito(_))` not covered",
+              "linea": 32
+            },
+            {
+              "clase": "Nota",
+              "original": "`Result<Vec<u8>, ErrorCombinacion>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 567,
+              "archivo": "<biblioteca estándar de Rust>/core/src/result.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Result<Vec<u8>, ErrorCombinacion>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=Repetido(dato), otra_vez=NoEsDigito(char)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 38,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:38:39\n   |\n38 |                 println!(\"Se repite: {dato}\");\n   |                                       ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=Repetido(dato), otra_vez=NoEsDigito(dato)",
+      "compila": true,
+      "salida": "[4, 0, 9]\nSe repite: a\nSobra: 4\nTienen que ser 3\nSe repite: ñ\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta letra=NoEsDigito(char), otra_vez=Repetido(dato)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 35,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:35:35\n   |\n35 |                 println!(\"Sobra: {dato}\");\n   |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=NoEsDigito(char), otra_vez=NoEsDigito(char)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 35,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:35:35\n   |\n35 |                 println!(\"Sobra: {dato}\");\n   |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 35
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 38,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:38:39\n   |\n38 |                 println!(\"Se repite: {dato}\");\n   |                                       ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=NoEsDigito(char), otra_vez=NoEsDigito(dato)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 35,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:35:35\n   |\n35 |                 println!(\"Sobra: {dato}\");\n   |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=NoEsDigito(dato), otra_vez=NoEsDigito(char)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dato` in this scope",
+          "linea": 38,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find value `dato` in this scope\n  --> src/main.rs:38:39\n   |\n38 |                 println!(\"Se repite: {dato}\");\n   |                                       ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta letra=NoEsDigito(dato), otra_vez=NoEsDigito(dato)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 37,
+          "columna": 13,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:37:13\n   |\n34 |             Err(ErrorCombinacion::NoEsDigito(dato)) => {\n   |             --------------------------------------- matches all the relevant values\n...\n37 |             Err(ErrorCombinacion::NoEsDigito(dato)) => {\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 37
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 34
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Err(ErrorCombinacion::Repetido(_))` not covered",
+          "linea": 32,
+          "columna": 15,
+          "texto": "error[E0004]: non-exhaustive patterns: `Err(ErrorCombinacion::Repetido(_))` not covered\n  --> src/main.rs:32:15\n   |\n32 |         match leer_combinacion(texto, 3) {\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ pattern `Err(ErrorCombinacion::Repetido(_))` not covered\n   |\nnote: `Result<Vec<u8>, ErrorCombinacion>` defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:558:0\n  ::: <biblioteca estándar de Rust>/core/src/result.rs:567:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Result<Vec<u8>, ErrorCombinacion>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n42 ~             },\n43 +             Err(ErrorCombinacion::Repetido(_)) => todo!()\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Err(ErrorCombinacion::Repetido(_))` not covered",
+              "linea": 32
+            },
+            {
+              "clase": "Nota",
+              "original": "`Result<Vec<u8>, ErrorCombinacion>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 567,
+              "archivo": "<biblioteca estándar de Rust>/core/src/result.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Result<Vec<u8>, ErrorCombinacion>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

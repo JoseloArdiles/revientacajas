@@ -1,0 +1,22 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 9
+   Línea 9: Empieza `franqueo`: su bandeja se pone encima del mostrador. `gramos` (u32) guarda 0 en la bandeja.
+   bandeja b1 de main
+   bandeja b3 de franqueo
+     c5 gramos: u32, vivo, valor 0
+── Paso 3 · línea 2
+   Línea 2: Se lee `gramos`: vale 0. La condición `gramos == 0` se cumple.
+   bandeja b1 de main
+   bandeja b3 de franqueo
+     c5 gramos: u32, vivo, valor 0
+── Paso 4 · línea 3
+   Línea 3: El programa entra en pánico en la línea 3: «un paquete no puede pesar 0». Aquí se para.
+   bandeja b1 de main
+   bandeja b3 de franqueo
+     c5 gramos: u32, vivo, valor 0

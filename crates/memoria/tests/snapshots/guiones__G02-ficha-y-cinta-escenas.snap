@@ -1,0 +1,28 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `letra` (char) guarda 'G' en la bandeja. Ocupa 4 bytes.
+   bandeja b1 de main
+     c3 letra: char, vivo, valor 'G'
+── Paso 3 · línea 3
+   Línea 3: `texto` (&str) mira un tramo de cinta con el texto "G". El casillero solo guarda dónde empieza el tramo y cuánto mide. Ocupa 16 bytes.
+   bandeja b1 de main
+     c3 letra: char, vivo, valor 'G'
+     c5 texto: &str, vivo, "G"
+── Paso 4 · línea 4
+   Línea 4: `apodo` (&str) mira un tramo de cinta con el texto "Gata". El casillero solo guarda dónde empieza el tramo y cuánto mide. Ocupa 16 bytes.
+   bandeja b1 de main
+     c3 letra: char, vivo, valor 'G'
+     c5 texto: &str, vivo, "G"
+     c7 apodo: &str, vivo, "Gata"
+── Paso 5 · línea 5
+   Línea 5: Se lee `letra`: vale 'G'. `texto` mira su rótulo. `apodo` mira su rótulo.
+   bandeja b1 de main
+     c3 letra: char, vivo, valor 'G'
+     c5 texto: &str, vivo, "G"
+     c7 apodo: &str, vivo, "Gata"

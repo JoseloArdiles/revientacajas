@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.28"
+tipo = "escribir"
+titulo = "Lo que queda por abrir"
+nivel = "N3"
+conceptos = ["C01.8", "C01.1", "C01.2"]
+estado = "publicado"
+enunciado = "Cambia el 40 por una constante `CASILLEROS`, de tipo `u32`. Tiene que seguir imprimiendo `Quedan 28`:"
+enunciado_facil = "Crea una constante `CASILLEROS`, de tipo `u32`. Ponla en lugar del 40. El programa tiene que seguir imprimiendo `Quedan 28`:"
+libro = "3.1"
+explicacion = """
+El 40 es una regla del barrio, no un dato de esta noche: por eso va en una [[constante]], arriba y con su tipo.
+`abiertos` y `quedan` son de esta función y siguen siendo variables. Con nombre, la resta se lee sola: los casilleros
+menos los abiertos.
+"""
+explicacion_facil = """
+El 40 es un número fijo del barrio. No cambia nunca.
+Por eso va en una [[constante]], arriba y con su tipo.
+
+`abiertos` y `quedan` son datos de esta noche. Siguen siendo variables.
+Con nombres, la resta se entiende mejor: los casilleros menos los abiertos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué número es una regla fija y cuál es de esta noche?" },
+    { herramienta = "rayos_x", texto = "Hacen falta dos cambios: una línea nueva encima de `main` y el nombre en el sitio del 40." },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+const PRECIO: u32 = 5;
+
+fn main() {
+    let cobro = PRECIO + 1;
+    println!("Cobro {cobro}");
+}
+''', salida = '''
+Cobro 6
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quedan 28
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["CASILLEROS"]
+plantilla = '''
+fn main() {
+    let abiertos = 12;
+    let quedan = 40 - abiertos;
+    println!("Quedan {quedan}");
+}
+'''
+aceptados = [
+'''
+const CASILLEROS: u32 = 40;
+
+fn main() {
+    let abiertos = 12;
+    let quedan = CASILLEROS - abiertos;
+    println!("Quedan {quedan}");
+}
+''',
+'''
+fn main() {
+    let abiertos = 12;
+    let quedan = CASILLEROS - abiertos;
+    println!("Quedan {quedan}");
+}
+
+const CASILLEROS: u32 = 40;
+''',
+'''
+fn main() {
+    const CASILLEROS: u32 = 40;
+    let abiertos = 12;
+    let quedan = CASILLEROS - abiertos;
+    println!("Quedan {quedan}");
+}
+''',
+]

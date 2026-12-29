@@ -1,0 +1,54 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.49-a-reme-le-faltan-nueve.toml
+---
+{
+  "reto": "R11.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Reme: 4\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo cuenta=or_insert(0) += bultos",
+      "compila": true,
+      "salida": "Reme: 13\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo cuenta=or_insert(0) += *bultos",
+      "compila": true,
+      "salida": "Reme: 13\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto cuenta=or_insert(*bultos) = *bultos",
+      "compila": true,
+      "salida": "Reme: 4\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto cuenta=or_insert(*bultos) += bultos",
+      "compila": true,
+      "salida": "Reme: 22\nPalanca: 10\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

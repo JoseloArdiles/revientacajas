@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.21"
+tipo = "arreglar"
+titulo = "Sacos de sal para la barca"
+nivel = "N1"
+conceptos = ["C16.6"]
+estado = "publicado"
+enunciado = "Cada número son los kilos de un saco. El programa dice que la barca lleva 3 kilos, y lleva 47. ¿Quién tiene que recoger al final de la cinta?"
+codigo = '''
+fn main() {
+    let sacos = [12, 30, 5];
+    let kilos: usize = sacos.iter().@@final:count()@@;
+    println!("La barca lleva {kilos} kilos");
+}
+'''
+libro = "13.2"
+explicacion = """
+Por la cinta transportadora pasan 12, 30 y 5, y cada quien recoge a su manera. `count` las cuenta: 3, pesen lo que pesen. `sum` las suma: 47. `max` se queda
+con la mayor, 30. Son [[consumidor|consumidores]]: se ponen al final, y de la cinta entera sacan un solo valor.
+"""
+explicacion_facil = """
+Por la cinta pasan 12, 30 y 5. Quien recoge al final es el [[consumidor]]. Cada uno lo hace a su manera:
+
+- `count` los cuenta: 3, pesen lo que pesen.
+- `sum` los suma: 47.
+- `max` se queda con el mayor: 30.
+
+De la cinta entera sacan un solo valor.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se quiere saber: cuántos sacos hay o cuánto pesan entre todos?" },
+    { herramienta = "rayos_x", texto = "¿De dónde ha salido ese 3?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `[7, 9]`, `count()` da 2, `sum()` da 16 y `max()` da `Some(9)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+La barca lleva 3 kilos
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+La barca lleva 47 kilos
+'''
+
+[[arreglar.propuestas]]
+zonas = { final = "max()" }
+malentendido = "max-da-el-total"
+feedback = "`max` busca el saco que más pesa, el de 30. Y lo da en un `Option`, no como un número."
+
+[[arreglar.propuestas]]
+zonas = { final = "sum()" }
+correcta = true
+feedback = "Suma lo que llega por la cinta: 12, 30 y 5."
+
+[[arreglar.propuestas]]
+zonas = { final = "len()" }
+malentendido = "count-da-el-total"
+feedback = "También cuenta sacos: volvería a salir 3. Aquí hay que sumar lo que pesan."

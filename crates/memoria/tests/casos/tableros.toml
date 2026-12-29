@@ -1,0 +1,1291 @@
+# Lo que no es memoria: rampas, cinta, organigrama, insignias, máquina y moldes.
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "falta-la-verde"
+espera = "E0004 en la línea 7 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+enum Ficha {
+    Roja(u8),
+    Negra(u8),
+    Verde(u8),
+}
+fn premio(ficha: Ficha) -> u32 {
+    match ficha {
+        Ficha::Roja(_) => 2,
+        Ficha::Negra(_) => 2,
+    }
+}
+fn main() {
+    println!("{}", premio(Ficha::Verde(36)));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Ficha", variantes = ["Roja(u8)", "Negra(u8)", "Verde(u8)"] }]],
+  [7, [{ op = "rampas", sobre = "ficha", selector = "Ficha", puertas = ["Ficha::Roja(_)", "Ficha::Negra(_)"] }]],
+]
+
+[[caso]]
+nombre = "con-comodin-no-falta-nada"
+espera = "compila"
+escena = "rampas"
+salida = "2\n2\n"
+codigo = '''
+enum Ficha {
+    Roja(u8),
+    Negra(u8),
+    Verde(u8),
+}
+fn premio(ficha: Ficha) -> u32 {
+    match ficha {
+        Ficha::Roja(n) if n > 30 => 5,
+        Ficha::Roja(_) => 2,
+        _ => 1,
+    }
+}
+fn main() {
+    println!("{}", premio(Ficha::Roja(12)));
+    println!("{}", premio(Ficha::Negra(1)) + premio(Ficha::Verde(0)));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Ficha", variantes = ["Roja(u8)", "Negra(u8)", "Verde(u8)"] }]],
+  [13, [{ op = "decidir", condicion = "roja", resultado = true }]],
+  [7, [{ op = "rampas", sobre = "ficha", selector = "Ficha", puertas = ["Ficha::Roja(n) if n > 30", "Ficha::Roja(_)", "_"] }]],
+  [9, [{ op = "soltar_ficha", valor = "Ficha::Roja(12)", puerta = 2 }, { op = "imprimir", texto = "2" }]],
+  [10, [
+    { op = "soltar_ficha", valor = "Ficha::Negra(1)" },
+    { op = "soltar_ficha", valor = "Ficha::Verde(0)" },
+    { op = "imprimir", texto = "2" },
+  ]],
+]
+
+[[caso]]
+nombre = "el-option-sin-none"
+espera = "E0004 en la línea 3 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let carta: Option<i32> = Some(3);
+    match carta {
+        Some(n) => println!("{n}"),
+    }
+}
+'''
+pasos = [
+  [3, [{ op = "rampas", sobre = "carta", selector = "Option<i32>", puertas = ["Some(n)"] }]],
+]
+
+[[caso]]
+nombre = "el-telegrama-sin-la-rampa-del-error"
+espera = "E0004 en la línea 3 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let peso: Result<u32, u8> = Ok(3);
+    match peso {
+        Ok(kilos) => println!("{kilos}"),
+    }
+}
+'''
+pasos = [
+  [3, [{ op = "rampas", sobre = "peso", selector = "Result<u32, u8>", puertas = ["Ok(kilos)"] }]],
+]
+
+[[caso]]
+nombre = "la-condicion-no-cubre"
+espera = "E0004 en la línea 3 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let carta: Option<i32> = Some(3);
+    match carta {
+        Some(n) if n > 2 => println!("{n}"),
+        None => println!("nada"),
+    }
+}
+'''
+pasos = [
+  [3, [{ op = "rampas", sobre = "carta", selector = "Option<i32>", puertas = ["Some(n) if n > 2", "None"] }]],
+]
+
+[[caso]]
+nombre = "patrones-dentro-de-patrones"
+espera = "E0004 en la línea 7 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+enum Color {
+    Rojo,
+    Verde,
+}
+fn main() {
+    let carta = Some(Color::Rojo);
+    let n = match (carta, true) {
+        (Some(Color::Rojo), true) => 1,
+        (Some(Color::Rojo | Color::Verde), false) => 2,
+        (None, _) => 3,
+    };
+    println!("{n}");
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Color", variantes = ["Rojo", "Verde"] }]],
+  [7, [{ op = "rampas", sobre = "carta", selector = "(Option<Color>, bool)", puertas = ["(Some(Color::Rojo), true)", "(Some(Color::Rojo | Color::Verde), false)", "(None, _)"] }]],
+]
+
+[[caso]]
+nombre = "el-cajon-arriba-apaga-las-de-abajo"
+espera = "compila"
+escena = "rampas"
+salida = "10 10\n"
+codigo = '''
+enum Caja {
+    Hucha,
+    Banco,
+}
+fn botin(c: Caja) -> u32 {
+    match c {
+        _ => 10,
+        Caja::Banco => 1000,
+    }
+}
+fn main() {
+    println!("{} {}", botin(Caja::Hucha), botin(Caja::Banco));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Caja", variantes = ["Hucha", "Banco"] }]],
+  [6, [{ op = "rampas", sobre = "c", selector = "Caja", puertas = ["_", "Caja::Banco"] }]],
+  [7, [{ op = "soltar_ficha", valor = "Caja::Hucha" }, { op = "soltar_ficha", valor = "Caja::Banco" }]],
+  [12, [{ op = "imprimir", texto = "10 10" }]],
+]
+
+[[caso]]
+nombre = "el-portero-y-los-campos-con-nombre"
+espera = "compila"
+escena = "rampas"
+salida = "corre\n"
+codigo = '''
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+}
+fn main() {
+    let a = Alarma::Sonando { segundos: 3 };
+    let texto = match a {
+        Alarma::Apagada => "nada",
+        Alarma::Sonando { segundos } if segundos > 10 => "tarde",
+        Alarma::Sonando { .. } => "corre",
+    };
+    println!("{texto}");
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Alarma", variantes = ["Apagada", "Sonando { segundos: u32 }"] }]],
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "a", valor = { variante = { tipo = "Alarma", nombre = "Sonando", datos = [{ entero = 3 }] } } }]],
+  [7, [{ op = "rampas", sobre = "a", selector = "Alarma", puertas = ["Alarma::Apagada", "Alarma::Sonando { segundos } if segundos > 10", "Alarma::Sonando { .. }"] }]],
+  [10, [{ op = "soltar_ficha", valor = "Alarma::Sonando { segundos: 3 }", puerta = 3 }]],
+  [12, [{ op = "imprimir", texto = "corre" }]],
+]
+
+[[caso]]
+nombre = "if-let-sin-else-y-let-else"
+espera = "compila"
+escena = "rampas"
+salida = "hay 3\n0\n"
+codigo = '''
+fn doble(carta: Option<i32>) -> i32 {
+    let Some(n) = carta else {
+        return 0;
+    };
+    n * 2
+}
+fn main() {
+    for hueco in [Some(3), None] {
+        if let Some(n) = hueco {
+            println!("hay {n}");
+        }
+    }
+    println!("{}", doble(None));
+}
+'''
+pasos = [
+  [9, [
+    { op = "rampas", sobre = "hueco", selector = "Option<i32>", forma = "if_let", puertas = ["Some(n)"] },
+    { op = "soltar_ficha", valor = "Some(3)" },
+    { op = "imprimir", texto = "hay 3" },
+    { op = "rampas", sobre = "hueco", selector = "Option<i32>", forma = "if_let", puertas = ["Some(n)"] },
+    { op = "soltar_ficha", valor = "None" },
+  ]],
+  [2, [
+    { op = "rampas", sobre = "carta", selector = "Option<i32>", forma = "let_else", puertas = ["Some(n)", "else"] },
+    { op = "soltar_ficha", valor = "None" },
+  ]],
+  [13, [{ op = "imprimir", texto = "0" }]],
+]
+
+[[caso]]
+nombre = "la-cinta-perezosa"
+espera = "compila"
+escena = "cinta"
+salida = "325\n"
+codigo = '''
+fn main() {
+    let botines = vec![100, 250, 400];
+    let mitades = botines.iter().map(|b| b / 2).filter(|m| *m > 100);
+    let total: i32 = mitades.sum();
+    println!("{total}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botines", valor = { lista = [100, 250, 400] } }]],
+  [3, [{ op = "cinta", de = "botines.iter()", estaciones = ["map(b / 2)", "filter(m > 100)"] }]],
+  [4, [
+    { op = "arrancar", con = "sum()" },
+    { op = "pasar", pieza = "100", pasos = ["50"] },
+    { op = "pasar", pieza = "250", pasos = ["125", "125"] },
+    { op = "pasar", pieza = "400", pasos = ["200", "200"] },
+    { op = "recoger", resultado = "325" },
+    { op = "declarar", variable = "total", valor = { entero = 325 } },
+  ]],
+  [5, [{ op = "usar", variable = "total" }, { op = "imprimir", texto = "325" }]],
+  [6, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "lata-a-lata"
+espera = "compila"
+escena = "cinta"
+salida = "lavar atún\netiquetar atún\nlavar sardina\netiquetar sardina\nlatas: 2\n"
+codigo = '''
+fn main() {
+    let latas = ["atún", "sardina"]
+        .iter()
+        .map(|l| {
+            println!("lavar {l}");
+            l
+        })
+        .map(|l| {
+            println!("etiquetar {l}");
+            l
+        })
+        .count();
+    println!("latas: {latas}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "cinta", de = '["atún", "sardina"].iter()', estaciones = ["map(lavar)", "map(etiquetar)"] }]],
+  [12, [{ op = "arrancar", con = "count()" }]],
+  [5, [{ op = "pasar", pieza = "atún", pasos = ["atún"], sigue = true }, { op = "imprimir", texto = "lavar atún" }]],
+  [9, [{ op = "pasar", pieza = "atún", pasos = ["atún", "atún"] }, { op = "imprimir", texto = "etiquetar atún" }]],
+  [5, [{ op = "pasar", pieza = "sardina", pasos = ["sardina"], sigue = true }, { op = "imprimir", texto = "lavar sardina" }]],
+  [9, [{ op = "pasar", pieza = "sardina", pasos = ["sardina", "sardina"] }, { op = "imprimir", texto = "etiquetar sardina" }]],
+  [2, [{ op = "recoger", resultado = "2" }, { op = "declarar", variable = "latas", tipo = "usize", valor = { entero = 2 } }]],
+  [13, [{ op = "usar", variable = "latas" }, { op = "imprimir", texto = "latas: 2" }]],
+  [14, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "un-carro-sin-cartel"
+espera = "E0283 en la línea 3 (sin relacionadas)"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let codigo = "4092";
+    let cifras = codigo.chars().map(|c| c.to_digit(10).unwrap()).collect();
+    println!("{cifras:?}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "codigo", valor = { literal = "4092" } }]],
+  [3, [
+    { op = "cinta", de = "codigo.chars()", estaciones = ["map(to_digit)"] },
+    { op = "arrancar", con = "collect()", en = "?" },
+    { op = "rechazar", codigo = "E0283", mensaje = "Falta decir en qué tipo recoge `collect`." },
+  ]],
+]
+
+[[caso]]
+nombre = "la-puerta-de-la-funcion"
+espera = "E0603 en la línea 7 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod banda {
+    fn plan() {}
+    pub fn saludo() {}
+}
+fn main() {
+    banda::saludo();
+    banda::plan();
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "banda::plan", clase = "funcion" }]],
+  [3, [{ op = "despacho", ruta = "banda::saludo", clase = "funcion", publico = true }]],
+  [6, [{ op = "visitar", ruta = "banda::saludo" }]],
+  [7, [{ op = "visitar", ruta = "banda::plan" }]],
+]
+
+[[caso]]
+nombre = "la-puerta-del-modulo"
+espera = "E0603 en la línea 7 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod ciudad {
+    mod banda {
+        pub fn plan() {}
+    }
+}
+fn main() {
+    ciudad::banda::plan();
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "ciudad", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "ciudad::banda", clase = "modulo" }]],
+  [3, [{ op = "despacho", ruta = "ciudad::banda::plan", clase = "funcion", publico = true }]],
+  [7, [{ op = "visitar", ruta = "ciudad::banda::plan" }]],
+]
+
+[[caso]]
+nombre = "el-campo-cerrado"
+espera = "E0616 en la línea 13 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod banda {
+    pub struct Caja {
+        capas: i32,
+    }
+    impl Caja {
+        pub fn nueva() -> Caja {
+            Caja { capas: 3 }
+        }
+    }
+}
+fn main() {
+    let c = banda::Caja::nueva();
+    println!("{}", c.capas);
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "banda::Caja", clase = "formulario", publico = true }]],
+  [3, [{ op = "despacho", ruta = "banda::Caja::capas", clase = "campo" }]],
+  [6, [{ op = "despacho", ruta = "banda::Caja::nueva", clase = "funcion", publico = true }]],
+  [7, [{ op = "visitar", ruta = "Caja::capas", desde = "banda" }]],
+  [12, [{ op = "visitar", ruta = "banda::Caja::nueva" }]],
+  [13, [{ op = "visitar", ruta = "banda::Caja::capas" }]],
+]
+
+[[caso]]
+nombre = "desde-dentro-si-se-puede"
+espera = "compila"
+escena = "organigrama"
+salida = ""
+codigo = '''
+mod banda {
+    fn plan() {}
+    pub mod taller {
+        pub fn forjar() {
+            super::plan();
+        }
+    }
+}
+fn main() {
+    banda::taller::forjar();
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "banda::plan", clase = "funcion" }]],
+  [3, [{ op = "despacho", ruta = "banda::taller", clase = "modulo", publico = true }]],
+  [4, [{ op = "despacho", ruta = "banda::taller::forjar", clase = "funcion", publico = true }]],
+  [10, [{ op = "visitar", ruta = "banda::taller::forjar" }]],
+  [5, [{ op = "visitar", ruta = "super::plan", desde = "banda::taller" }]],
+]
+
+[[caso]]
+nombre = "la-ruta-empieza-donde-se-escribe"
+espera = "E0433 en la línea 6 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod ajustes {
+    pub const PRECIO: u32 = 40;
+}
+mod tienda {
+    pub fn precio() -> u32 {
+        ajustes::PRECIO
+    }
+}
+fn main() {
+    println!("{}", tienda::precio());
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "ajustes", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "ajustes::PRECIO", clase = "constante", publico = true }]],
+  [4, [{ op = "despacho", ruta = "tienda", clase = "modulo" }]],
+  [6, [{ op = "visitar", ruta = "ajustes::PRECIO", desde = "tienda" }]],
+]
+
+[[caso]]
+nombre = "la-tarjeta-de-visita"
+espera = "compila"
+escena = "organigrama"
+salida = "40 40"
+codigo = '''
+mod ajustes {
+    pub const PRECIO: u32 = 40;
+}
+mod tienda {
+    use crate::ajustes::PRECIO as BASE;
+    pub enum Cosa {
+        Lima,
+    }
+    pub mod rebajas {
+        pub fn precio(_: super::Cosa) -> u32 {
+            super::BASE
+        }
+    }
+    pub fn precio() -> u32 {
+        self::BASE
+    }
+}
+use tienda::rebajas;
+fn main() {
+    let cosa = tienda::Cosa::Lima;
+    println!("{} {}", tienda::precio(), rebajas::precio(cosa));
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "ajustes", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "ajustes::PRECIO", clase = "constante", publico = true }]],
+  [4, [{ op = "despacho", ruta = "tienda", clase = "modulo" }]],
+  [5, [{ op = "tarjeta_de_visita", ruta = "crate::ajustes::PRECIO", como = "BASE", desde = "tienda" }]],
+  [6, [{ op = "despacho", ruta = "tienda::Cosa", clase = "selector", publico = true }]],
+  [7, [{ op = "despacho", ruta = "tienda::Cosa::Lima", clase = "variante" }]],
+  [9, [{ op = "despacho", ruta = "tienda::rebajas", clase = "modulo", publico = true }]],
+  [10, [{ op = "despacho", ruta = "tienda::rebajas::precio", clase = "funcion", publico = true }]],
+  [14, [{ op = "despacho", ruta = "tienda::precio", clase = "funcion", publico = true }]],
+  [18, [{ op = "tarjeta_de_visita", ruta = "tienda::rebajas" }]],
+  [19, [{ op = "despacho", ruta = "main", clase = "funcion" }]],
+  [20, [{ op = "visitar", ruta = "tienda::Cosa::Lima" }]],
+  [21, [{ op = "visitar", ruta = "tienda::precio" }]],
+  [15, [{ op = "visitar", ruta = "self::BASE", desde = "tienda" }]],
+  [21, [{ op = "visitar", ruta = "rebajas::precio" }]],
+  [11, [{ op = "visitar", ruta = "super::BASE", desde = "tienda::rebajas" }]],
+  [21, [{ op = "imprimir", texto = "40 40" }]],
+]
+
+[[caso]]
+nombre = "la-tarjeta-de-un-despacho-privado"
+espera = "E0603 en la línea 4 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod banda {
+    fn plan() {}
+}
+use banda::plan;
+fn main() {
+    plan();
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "banda::plan", clase = "funcion" }]],
+  [4, [{ op = "tarjeta_de_visita", ruta = "banda::plan" }]],
+]
+
+[[caso]]
+nombre = "el-archivo-sin-dar-de-alta"
+espera = "E0432 en la línea 1 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+use tienda::precio;
+fn main() {
+    println!("{}", precio());
+}
+'''
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "tienda", clase = "archivo" },
+    { op = "tarjeta_de_visita", ruta = "tienda::precio" },
+  ]],
+]
+
+[[caso]]
+nombre = "el-archivo-dado-de-alta"
+espera = "compila"
+escena = "organigrama"
+salida = "40"
+codigo = '''
+mod tienda;
+use tienda::precio;
+fn main() {
+    println!("{}", precio());
+}
+'''
+archivos = [{ ruta = "src/tienda.rs", contenido = "pub fn precio() -> u32 {\n    40\n}\n" }]
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "tienda", clase = "archivo" },
+    { op = "despacho", ruta = "tienda", clase = "modulo" },
+    { op = "despacho", ruta = "tienda::precio", clase = "funcion", publico = true },
+  ]],
+  [2, [{ op = "tarjeta_de_visita", ruta = "tienda::precio" }]],
+  [4, [{ op = "visitar", ruta = "precio" }, { op = "imprimir", texto = "40" }]],
+]
+
+[[caso]]
+nombre = "el-edificio-que-no-esta-apuntado"
+espera = "E0433 en la línea 2 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+fn main() {
+    println!("{}", rand::random::<u8>());
+}
+'''
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "main", clase = "funcion" },
+    { op = "despacho", ruta = "rand", clase = "edificio" },
+  ]],
+  [2, [{ op = "visitar", ruta = "rand::random" }]],
+]
+
+[[caso]]
+nombre = "a-la-insignia-le-falta-algo"
+espera = "E0046 en la línea 6 (relacionadas: 3)"
+escena = "insignias"
+codigo = '''
+trait Cerradura {
+    fn abrir(&self);
+    fn cerrar(&self);
+}
+struct Caja;
+impl Cerradura for Caja {
+    fn abrir(&self) {}
+}
+fn main() {}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Cerradura", exige = [{ metodo = "abrir", linea = 2 }, { metodo = "cerrar", linea = 3 }] }]],
+  [6, [{ op = "otorgar", insignia = "Cerradura", a = "Caja", metodos = ["abrir"] }]],
+]
+
+[[caso]]
+nombre = "sin-insignia-no-se-talla"
+espera = "E0277 en la línea 9 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+trait Cerradura {
+    fn abrir(&self);
+}
+struct Caja;
+fn forzar<T: Cerradura>(c: T) {
+    c.abrir();
+}
+fn main() {
+    forzar(Caja);
+}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Cerradura", exige = [{ metodo = "abrir", linea = 2 }] }]],
+  [9, [{ op = "tallar", funcion = "forzar", tipo = "Caja", insignias = ["Cerradura"] }]],
+]
+
+[[caso]]
+nombre = "una-copia-por-tipo"
+espera = "compila"
+escena = "insignias"
+salida = "6\noro\n"
+codigo = '''
+use std::fmt::Display;
+trait Cerradura {
+    fn capas(&self) -> i32;
+    fn doble(&self) -> i32 {
+        self.capas() * 2
+    }
+}
+struct Caja;
+impl Cerradura for Caja {
+    fn capas(&self) -> i32 {
+        3
+    }
+}
+fn mostrar<T: Display>(cosa: T) {
+    println!("{cosa}");
+}
+fn main() {
+    mostrar(Caja.doble());
+    mostrar("oro");
+}
+'''
+pasos = [
+  [2, [{ op = "insignia", nombre = "Cerradura", exige = [{ metodo = "capas", linea = 3 }], regala = ["doble"] }]],
+  [9, [{ op = "otorgar", insignia = "Cerradura", a = "Caja", metodos = ["capas"] }]],
+  [18, [
+    { op = "tallar", funcion = "mostrar", tipo = "i32", insignias = ["Display"] },
+    { op = "imprimir", texto = "6" },
+  ]],
+  [19, [
+    { op = "tallar", funcion = "mostrar", tipo = "&str", insignias = ["Display"] },
+    { op = "imprimir", texto = "oro" },
+  ]],
+]
+
+[[caso]]
+nombre = "el-molde-no-promete-comparar"
+espera = "E0369 en la línea 3 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+fn menor<T>(a: T, b: T) -> T {
+    // Los dos son del mismo tipo, pero no se sabe si se pueden comparar.
+    if a < b { a } else { b }
+}
+fn main() {
+    println!("{}", menor(7, 3));
+}
+'''
+pasos = [
+  [1, [{ op = "oferta", nombre = "menor", firma = "fn menor<T>" }]],
+  [3, [{ op = "trabajar", quien = "menor", con = "<", insignia = "PartialOrd" }]],
+]
+
+[[caso]]
+nombre = "el-molde-no-promete-un-cartel"
+espera = "E0277 en la línea 2 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+fn anunciar<T>(cosa: T) {
+    println!("Se vende: {}", cosa);
+}
+fn main() {
+    anunciar(7);
+}
+'''
+pasos = [
+  [1, [{ op = "oferta", nombre = "anunciar", firma = "fn anunciar<T>" }]],
+  [2, [{ op = "trabajar", quien = "anunciar", con = "{}", insignia = "Display" }]],
+]
+
+[[caso]]
+nombre = "sin-insignia-no-se-entra-en-el-estante"
+espera = "E0277 en la línea 13 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+trait Oficio {
+    fn lema(&self) -> String;
+}
+struct Herrero;
+struct Yunque;
+impl Oficio for Herrero {
+    fn lema(&self) -> String {
+        String::from("Al rojo")
+    }
+}
+fn main() {
+    let mut turno: Vec<Box<dyn Oficio>> = vec![Box::new(Herrero)];
+    turno.push(Box::new(Yunque));
+    println!("{}", turno[0].lema());
+}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "lema", linea = 2 }] }]],
+  [6, [{ op = "otorgar", insignia = "Oficio", a = "Herrero", metodos = ["lema"] }]],
+  [12, [
+    { op = "oferta", nombre = "turno", firma = "turno: Vec<Box<dyn Oficio>>", pide = ["Oficio"] },
+    { op = "contratar", en = "turno", a = "Herrero" },
+  ]],
+  [13, [{ op = "contratar", en = "turno", a = "Yunque" }]],
+]
+
+[[caso]]
+nombre = "cada-uno-a-su-manera"
+espera = "compila"
+escena = "insignias"
+salida = "Abierto\nAl rojo\n"
+codigo = '''
+trait Oficio {
+    fn nombre(&self) -> String;
+    fn lema(&self) -> String {
+        String::from("Abierto")
+    }
+}
+struct Relojero;
+struct Herrero;
+impl Oficio for Relojero {
+    fn nombre(&self) -> String {
+        String::from("relojero")
+    }
+}
+impl Oficio for Herrero {
+    fn nombre(&self) -> String {
+        String::from("herrero")
+    }
+    fn lema(&self) -> String {
+        String::from("Al rojo")
+    }
+}
+fn cartel<T: Oficio>(quien: &T) {
+    println!("{}", quien.lema());
+}
+fn main() {
+    let _ = (Relojero.nombre(), Herrero.nombre());
+    cartel(&Relojero);
+    cartel(&Herrero);
+}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "nombre", linea = 2 }], regala = ["lema"] }]],
+  [9, [{ op = "otorgar", insignia = "Oficio", a = "Relojero", metodos = ["nombre"] }]],
+  [14, [{ op = "otorgar", insignia = "Oficio", a = "Herrero", metodos = ["nombre", "lema"] }]],
+  [22, [{ op = "oferta", nombre = "cartel", firma = "fn cartel<T: Oficio>", pide = ["Oficio"] }]],
+  [23, [{ op = "trabajar", quien = "cartel", con = "lema", insignia = "Oficio" }]],
+  [27, [
+    { op = "tallar", funcion = "cartel", tipo = "Relojero" },
+    { op = "trabajar", quien = "Relojero", con = "lema" },
+    { op = "imprimir", texto = "Abierto" },
+  ]],
+  [28, [
+    { op = "tallar", funcion = "cartel", tipo = "Herrero" },
+    { op = "trabajar", quien = "Herrero", con = "lema" },
+    { op = "imprimir", texto = "Al rojo" },
+  ]],
+]
+
+[[caso]]
+nombre = "la-maquina-se-para-en-la-revision"
+espera = "E0308 en la línea 1 (sin relacionadas)"
+escena = "maquina"
+codigo = '''
+fn doble(x: i32) -> i32 {
+    x * 2;
+}
+fn main() {
+    println!("{}", doble(2));
+}
+'''
+pasos = [
+  [1, [
+    { op = "etapa", etapa = "codigo", texto = "El programa, tal como se escribe." },
+    { op = "etapa", etapa = "revision", texto = "El Escribano lo lee entero." },
+    { op = "rechazar", codigo = "E0308", mensaje = "la firma promete un `i32`, pero el `;` del final se lo queda." },
+  ]],
+]
+
+[[caso]]
+nombre = "la-maquina-entera"
+espera = "compila"
+escena = "maquina"
+salida = "hola\n"
+codigo = '''
+fn main() {
+    println!("hola");
+}
+'''
+pasos = [
+  [1, [
+    { op = "etapa", etapa = "codigo", texto = "El programa." },
+    { op = "etapa", etapa = "revision", texto = "Todo en orden." },
+    { op = "etapa", etapa = "maletin", texto = "Un ejecutable." },
+  ]],
+  [2, [
+    { op = "etapa", etapa = "ejecucion", texto = "Se abre el maletín." },
+    { op = "imprimir", texto = "hola" },
+  ]],
+]
+
+[[caso]]
+nombre = "los-moldes-tienen-tope"
+espera = "compila"
+escena = "molde"
+salida = "253\n"
+codigo = '''
+fn main() {
+    let capas: u8 = 250;
+    let bajo_cero: i8 = -1;
+    let par: (u8, u32) = (1, 2);
+    println!("{}", u32::from(capas) + par.1 + u32::from(bajo_cero.unsigned_abs()));
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "capas", tipo = "u8", valor = { entero = 250 } }]],
+  [3, [{ op = "declarar", variable = "bajo_cero", tipo = "i8", valor = { entero = -1 } }]],
+  [4, [{ op = "declarar", variable = "par", tipo = "(u8, u32)", valor = { tupla = [{ entero = 1 }, { entero = 2 }] } }]],
+  [5, [
+    { op = "usar", variable = "capas" },
+    { op = "usar", variable = "par.1" },
+    { op = "usar", variable = "bajo_cero" },
+    { op = "imprimir", texto = "253" },
+  ]],
+  [6, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "la-cuenta-que-no-cabe"
+espera = "compila"
+escena = "molde"
+salida = ""
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+]
+
+[[caso]]
+nombre = "la-cuenta-da-la-vuelta"
+espera = "compila"
+escena = "molde"
+salida = "4 127 -128\n"
+optimizado = true
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    let mut planta: i8 = -100;
+    let mut golpes: i8 = 16;
+    cerrojos += 10;
+    planta -= 29;
+    golpes *= 8;
+    println!("{cerrojos} {planta} {golpes}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } }]],
+  [3, [{ op = "declarar", variable = "planta", tipo = "i8", mutable = true, valor = { entero = -100 } }]],
+  [4, [{ op = "declarar", variable = "golpes", tipo = "i8", mutable = true, valor = { entero = 16 } }]],
+  [5, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [6, [{ op = "calcular", variable = "planta", operador = "resta", numero = 29 }]],
+  [7, [{ op = "calcular", variable = "golpes", operador = "producto", numero = 8 }]],
+  [8, [{ op = "imprimir", texto = "4 127 -128" }]],
+]
+
+[[caso]]
+nombre = "restar-de-mas"
+espera = "compila"
+salida = "2\n"
+codigo = '''
+fn main() {
+    let mut intentos: u32 = 3;
+    intentos -= 1;
+    println!("{intentos}");
+    intentos -= 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "intentos", tipo = "u32", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "calcular", variable = "intentos", operador = "resta", numero = 1 }]],
+  [4, [{ op = "imprimir", texto = "2" }]],
+  [5, [{ op = "calcular", variable = "intentos", operador = "resta", numero = 3 }]],
+]
+
+[[caso]]
+nombre = "multiplicar-de-mas"
+espera = "compila"
+salida = ""
+codigo = '''
+fn main() {
+    let mut golpes: i32 = 70000;
+    golpes *= 70000;
+    println!("{golpes}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "golpes", tipo = "i32", mutable = true, valor = { entero = 70000 } }]],
+  [3, [{ op = "calcular", variable = "golpes", operador = "producto", numero = 70000 }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-el-casillero-lacrado"
+espera = "E0384 en la línea 3 (relacionadas: 2)"
+codigo = '''
+fn main() {
+    let cerrojos: u8 = 3;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", valor = { entero = 3 } }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [4, [{ op = "usar", variable = "cerrojos" }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-sin-valor"
+espera = "E0381 en la línea 3 (relacionadas: 2)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-un-pase-de-visita-vivo"
+espera = "E0506 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 3;
+    let vistazo = &cerrojos;
+    cerrojos += 10;
+    println!("{vistazo}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "prestar", de = "cerrojos", a = "vistazo", tipo = "visita" }]],
+  [4, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [5, [{ op = "usar", variable = "vistazo" }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-un-pase-de-obra-vivo"
+espera = "E0503 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 3;
+    let obra = &mut cerrojos;
+    cerrojos += 10;
+    *obra += 1;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "prestar", de = "cerrojos", a = "obra", tipo = "obra" }]],
+  [4, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [5, [{ op = "calcular", variable = "*obra", operador = "suma", numero = 1 }]],
+  [6, [{ op = "usar", variable = "cerrojos" }]],
+]
+
+[[caso]]
+nombre = "la-casilla-que-no-existe"
+espera = "unconditional_panic en la línea 3 (sin relacionadas)"
+escena = "molde"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    println!("{}", codigo[3]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } }]],
+  [3, [{ op = "rechazar", codigo = "unconditional_panic", mensaje = "Ahí no hay nada.", variable = "codigo", elemento = 3 }]],
+]
+
+[[caso]]
+nombre = "la-casilla-que-se-pide-al-ejecutar"
+espera = "compila"
+escena = "molde"
+salida = ""
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    println!("{}", codigo[codigo.len() + 4]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } }]],
+  [3, [{ op = "panico", mensaje = "index out of bounds: the len is 3 but the index is 7", variable = "codigo", elemento = 7 }]],
+]
+
+[[caso]]
+nombre = "una-ficha-y-un-tramo-de-cinta"
+espera = "compila"
+escena = "molde"
+salida = "G caña\n"
+codigo = '''
+fn main() {
+    let inicial = 'G';
+    let apodo = "caña";
+    println!("{inicial} {apodo}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "inicial", valor = { caracter = "G" } }]],
+  [3, [{ op = "declarar", variable = "apodo", valor = { literal = "caña" } }]],
+  [4, [{ op = "imprimir", texto = "G caña" }]],
+]
+
+[[caso]]
+nombre = "un-while-hasta-que-la-aguja-se-pone-en-rojo"
+espera = "compila"
+escena = "vias"
+salida = "quedan 2\nquedan 1\n"
+codigo = '''
+fn main() {
+    let mut vidas = 2;
+    while vidas > 0 {
+        println!("quedan {vidas}");
+        vidas -= 1;
+    }
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "vidas", mutable = true, valor = { entero = 2 } }]],
+  [3, [
+    { op = "circuito", bucle = "while vidas > 0" },
+    { op = "decidir", condicion = "vidas > 0", resultado = true },
+    { op = "vuelta", numero = 1 },
+  ]],
+  [4, [{ op = "usar", variable = "vidas" }, { op = "imprimir", texto = "quedan 2" }]],
+  [5, [{ op = "calcular", variable = "vidas", operador = "resta", numero = 1 }]],
+  [3, [{ op = "decidir", condicion = "vidas > 0", resultado = true }, { op = "vuelta", numero = 2 }]],
+  [4, [{ op = "usar", variable = "vidas" }, { op = "imprimir", texto = "quedan 1" }]],
+  [5, [{ op = "calcular", variable = "vidas", operador = "resta", numero = 1 }]],
+  [3, [{ op = "decidir", condicion = "vidas > 0", resultado = false }, { op = "acabar" }]],
+]
+
+[[caso]]
+nombre = "dos-circuitos-y-una-etiqueta"
+espera = "compila"
+escena = "vias"
+salida = "1-1\n2-1\nfuera\n"
+codigo = '''
+fn main() {
+    'pasillos: for pasillo in 1..=3 {
+        for puerta in [1, 2] {
+            println!("{pasillo}-{puerta}");
+            if pasillo == 2 {
+                break 'pasillos;
+            }
+            continue 'pasillos;
+        }
+    }
+    println!("fuera");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "circuito", bucle = "'pasillos: for pasillo in 1..=3" }, { op = "vuelta", numero = 1 }]],
+  [3, [{ op = "circuito", bucle = "for puerta in [1, 2]", paradas = ["1", "2"] }, { op = "vuelta", numero = 1 }]],
+  [4, [{ op = "usar", variable = "puerta" }, { op = "imprimir", texto = "1-1" }]],
+  [5, [{ op = "usar", variable = "pasillo" }, { op = "decidir", condicion = "pasillo == 2", resultado = false }]],
+  [8, [{ op = "saltar", etiqueta = "'pasillos" }]],
+  [2, [{ op = "vuelta", numero = 2 }]],
+  [3, [{ op = "circuito", bucle = "for puerta in [1, 2]", paradas = ["1", "2"] }, { op = "vuelta", numero = 1 }]],
+  [4, [{ op = "usar", variable = "puerta" }, { op = "imprimir", texto = "2-1" }]],
+  [5, [{ op = "usar", variable = "pasillo" }, { op = "decidir", condicion = "pasillo == 2", resultado = true }]],
+  [6, [{ op = "frenar", etiqueta = "'pasillos" }]],
+  [11, [{ op = "imprimir", texto = "fuera" }]],
+]
+
+[[caso]]
+nombre = "un-if-sin-else-no-da-un-texto"
+espera = "E0317 en la línea 3 (sin relacionadas)"
+escena = "vias"
+codigo = '''
+fn main() {
+    let botin = 50;
+    let rango = if botin > 100 { "Carterista" };
+    println!("{rango}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botin", valor = { entero = 50 } }]],
+  [3, [
+    { op = "usar", variable = "botin" },
+    { op = "decidir", condicion = "botin > 100", resultado = false },
+    { op = "rechazar", codigo = "E0317", mensaje = "sin `else`, esta vía no lleva a ningún valor." },
+  ]],
+]
+
+[[caso]]
+nombre = "el-segundo-sello"
+espera = "compila"
+escena = "sellos"
+salida = "4\n"
+codigo = '''
+fn primera(s: &str) -> &str {
+    &s[..1]
+}
+
+fn main() {
+    let codigo = String::from("4092");
+    println!("{}", primera(&codigo));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "primera", parametros = ["s: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [1, [{ op = "sellar", regla = 2 }]],
+  [1, [{ op = "sellar", regla = 3 }]],
+  [2, [{ op = "salir", de = "s" }]],
+  [7, [{ op = "imprimir", texto = "4" }]],
+]
+
+[[caso]]
+nombre = "el-tercer-sello"
+espera = "compila"
+escena = "sellos"
+salida = "Nico, 3\n"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn llamar(&self, _aviso: &str, veces: u8) -> &str {
+        println!("{}, {veces}", self.apodo);
+        &self.apodo
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    farolero.llamar("sube", 3);
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "llamar", parametros = ["&self", "_aviso: &str", "veces: u8"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [6, [{ op = "sellar", regla = 2 }]],
+  [6, [{ op = "sellar", regla = 3 }]],
+  [7, [{ op = "imprimir", texto = "Nico, 3" }]],
+  [8, [{ op = "salir", de = "self" }]],
+]
+
+[[caso]]
+nombre = "tres-sellos-y-la-salida-suelta"
+espera = "E0106 en la línea 1 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn elegir(a: &str, b: &str) -> &str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", elegir("esfera", "aguja"));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "elegir", parametros = ["a: &str", "b: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [1, [{ op = "sellar", regla = 2 }]],
+  [1, [{ op = "sellar", regla = 3 }]],
+]
+
+[[caso]]
+nombre = "sellos-sin-nada-que-atar"
+espera = "E0106 en la línea 1 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn crear() -> &str {
+    "doce en punto"
+}
+
+fn main() {
+    println!("{}", crear());
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "crear", parametros = [], retorno = "&str" }, { op = "sellar", regla = 1 }, { op = "sellar", regla = 2 }, { op = "sellar", regla = 3 }]],
+]
+
+[[caso]]
+nombre = "atada-a-self-y-sale-otro"
+espera = "sintaxis en la línea 7 (relacionadas: 6)"
+escena = "sellos"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn responder(&self, saludo: &str) -> &str {
+        if saludo.is_empty() { &self.apodo } else { saludo }
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    println!("{}", farolero.responder(""));
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "responder", parametros = ["&self", "saludo: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [6, [{ op = "sellar", regla = 2 }]],
+  [6, [{ op = "sellar", regla = 3 }]],
+  [7, [{ op = "salir", de = "self" }]],
+  [7, [{ op = "salir", de = "saludo" }]],
+]
+
+[[caso]]
+nombre = "un-hilo-escrito-y-el-otro-no"
+espera = "E0621 en la línea 2 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn elegir<'a>(a: &'a str, b: &str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", elegir("esfera", "aguja"));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "elegir", parametros = ["a: &'a str", "b: &str"], retorno = "&'a str" }, { op = "sellar", regla = 1 }]],
+  [2, [{ op = "salir", de = "a" }]],
+  [2, [{ op = "salir", de = "b" }]],
+]
+
+[[caso]]
+nombre = "todos-los-hilos-escritos"
+espera = "compila"
+escena = "sellos"
+salida = "Nico\n"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn responder<'a>(&'a self, saludo: &'a str) -> &'a str {
+        if saludo.is_empty() { &self.apodo } else { saludo }
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    println!("{}", farolero.responder(""));
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "responder", parametros = ["&'a self", "saludo: &'a str"], retorno = "&'a str" }]],
+  [7, [{ op = "salir", de = "self" }]],
+  [7, [{ op = "salir", de = "saludo" }]],
+  [13, [{ op = "imprimir", texto = "Nico" }]],
+]

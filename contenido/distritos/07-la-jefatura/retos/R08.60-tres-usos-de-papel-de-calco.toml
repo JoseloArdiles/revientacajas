@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.60"
+tipo = "predecir_salida"
+titulo = "Tres usos de papel de calco"
+nivel = "N3"
+conceptos = ["C08.6", "C04.5"]
+estado = "publicado"
+enunciado = "A una hoja de papel de calco le quedan 3 usos. `gastar` quita uno y contesta si queda alguno. ¿Qué imprime este programa?"
+codigo = '''
+struct Calco {
+    usos: u32,
+}
+
+impl Calco {
+    fn gastar(&mut self) -> bool {
+        self.usos -= 1;
+        self.usos > 0
+    }
+}
+
+fn main() {
+    let mut calco = Calco { usos: 3 };
+    let mut copias = 0;
+    while calco.gastar() {
+        copias += 1;
+    }
+    println!("Copias: {copias}");
+    println!("Usos: {}", calco.usos);
+}
+'''
+libro = "5.3"
+explicacion = """
+La condición del `while` no solo pregunta: llama a un [[metodo|método]] con `&mut self`, y cada llamada gasta un uso. Con 2 y con 1
+contesta `true`, y se apunta una copia. La tercera llamada deja 0 y contesta `false`: no hay vuelta, pero el uso ya se ha gastado. Tres
+usos y solo dos copias. En una condición conviene llamar a métodos con `&self`, que miran y no tocan nada.
+"""
+explicacion_facil = """
+La condición del `while` llama a un [[metodo|método]] con `&mut self`.
+Cada llamada gasta un uso:
+
+- La primera deja 2 y contesta `true`. Hay una copia.
+- La segunda deja 1 y contesta `true`. Hay otra copia.
+- La tercera deja 0 y contesta `false`. El bucle termina.
+
+La última llamada gasta un uso, pero no hace ninguna copia.
+Son 3 usos y solo 2 copias.
+
+En una condición, usa mejor métodos con `&self`: miran y no cambian nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cambia cada vez que se hace la pregunta del `while`? ¿Y la vez que contesta que no?" },
+    { herramienta = "rayos_x", texto = "Haz una tabla con una fila por llamada: los usos que deja, lo que contesta y cuántas copias van.", lineas = [7, 8, 15, 16] },
+    { herramienta = "chuleta", texto = "Si `taza.beber()` quita un sorbo y dice si quedan, `if taza.beber() { }` ya ha quitado uno, aunque entre las llaves no haya nada." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Copias: 2
+Usos: 0
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copias: 2
+Usos: 1
+'''
+malentendido = "en-el-if-solo-se-pregunta"
+feedback = "Las copias están bien. Pero la llamada que contesta `false` también ha hecho su resta: para poder contestar que no queda ninguno, gasta el último."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copias: 3
+Usos: 0
+'''
+malentendido = "menor-que-incluye-el-igual"
+feedback = "Son tres llamadas y tres usos, sí. Pero en la tercera quedan 0, y `0 > 0` es `false`: esa vuelta no se da, y la copia no se apunta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copias: 3
+Usos: 3
+'''
+malentendido = "prestar-copia"
+feedback = "`&mut self` no trabaja con una copia: cada llamada quita un uso de la hoja de verdad. Si no, el `while` no pararía nunca."

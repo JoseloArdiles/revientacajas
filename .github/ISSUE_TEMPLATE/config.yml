@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Quiero escribir un reto
+    url: https://github.com/JoseloArdiles/revientacajas/blob/main/contenido/COMO-ESCRIBIR-UN-RETO.md
+    about: La guía, paso a paso. No hace falta saber programar.

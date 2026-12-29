@@ -1,0 +1,44 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.16-el-pregon-del-ferretero.toml
+---
+{
+  "reto": "R13.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`T` doesn't implement `std::fmt::Display`",
+          "linea": 4,
+          "columna": 31,
+          "texto": "error[E0277]: `T` doesn't implement `std::fmt::Display`\n --> src/main.rs:4:31\n  |\n4 |     println!(\"Hoy, de oferta: {primera}\");\n  |                               ^^^^^^^^^ `T` cannot be formatted with the default formatter\n  |\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead\n  = note: required for `&T` to implement `std::fmt::Display`\nhelp: consider restricting type parameter `T` with trait `Display`\n  |\n1 | fn pregonar<T: std::fmt::Display>(estante: &[T]) {\n  |              +++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`T` cannot be formatted with the default formatter",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&T` to implement `std::fmt::Display`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider restricting type parameter `T` with trait `Display`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Guion G15-con-interrogacion: una prueba que devuelve `Result` falla si un `?` se encuentra un `Err` (C15.5).
+id = "G15-con-interrogacion"
+titulo = "Ensayos con interrogación"
+escena = "ensayos"
+codigo = '''
+fn cifra(texto: &str) -> Result<u32, String> {
+    match texto.parse() {
+        Ok(numero) => Ok(numero),
+        Err(_) => Err(format!("«{texto}» no es una cifra")),
+    }
+}
+
+#[test]
+fn una_cifra_escrita_bien() -> Result<(), String> {
+    assert_eq!(cifra("7")?, 7);
+    Ok(())
+}
+
+#[test]
+fn una_letra_en_la_clave() -> Result<(), String> {
+    assert_eq!(cifra("B")?, 8);
+    Ok(())
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "ensayo", nombre = "una_cifra_escrita_bien" },
+    { op = "ensayo", nombre = "una_letra_en_la_clave" },
+]
+narracion = "Estos ensayos devuelven un telegrama: `Ok(())` si todo sale, `Err` si no."
+
+[[paso]]
+linea = 10
+ops = [{ op = "ensayo", nombre = "una_cifra_escrita_bien", pasa = true }]
+narracion = "`cifra(\"7\")` da `Ok(7)`. El `?` saca el 7, se compara, y el ensayo acaba en `Ok(())`: verde."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "ensayo", nombre = "una_letra_en_la_clave", pasa = false, mensaje = '''Error: "«B» no es una cifra"''' },
+]
+narracion = "`cifra(\"B\")` da `Err`. El `?` acaba el ensayo ahí mismo y lo manda fuera: rojo. No llega a comparar nada, así que enseña el error y no `left` ni `right`."

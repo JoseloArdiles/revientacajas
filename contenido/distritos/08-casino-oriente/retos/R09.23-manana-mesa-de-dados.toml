@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.23"
+tipo = "opcion_multiple"
+titulo = "Mañana, mesa de dados"
+nivel = "N2"
+conceptos = ["C09.3"]
+estado = "publicado"
+enunciado = "Hoy este programa compila. Mañana se estrena una mesa de dados: alguien añade `Dados,` a la lista de `Mesa` y no toca nada más. ¿Qué pasa?"
+enunciado_facil = "Hoy este programa compila. Mañana, alguien añade `Dados,` a la lista de `Mesa`. No cambia nada más. ¿Qué pasa?"
+codigo = '''
+enum Mesa {
+    Ruleta,
+    Cartas,
+}
+
+fn cierre(mesa: Mesa) -> u32 {
+    match mesa {
+        Mesa::Ruleta => 4,
+        Mesa::Cartas => 2,
+    }
+}
+
+fn main() {
+    println!("{}", cierre(Mesa::Cartas));
+    println!("{}", cierre(Mesa::Ruleta));
+}
+'''
+libro = "6.2"
+explicacion = """
+El [[match]] de `cierre` nombra dos mesas, y la lista tendrá tres. El Escribano las compara al leer el programa, aunque en `main` no haya
+ninguna mesa de dados: artículo E0004. Y te hace un favor: falta decidir a qué hora cierra. Con un `_` al final habría compilado, y no se
+enteraría nadie.
+"""
+explicacion_facil = """
+El [[match]] de `cierre` nombra 2 mesas, y la lista tendrá 3.
+El programa no compila. Es el artículo E0004.
+
+El Escribano (el compilador) compara los brazos con la lista antes de ejecutar nada.
+Por eso no importa qué mesas usa `main`.
+
+El error te ayuda: falta decidir a qué hora cierra esa mesa.
+Con un `_` al final compilaría, y nadie te avisaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `match` hace algo con cada posición de la lista. ¿Qué pasa con él cuando la lista crece?" },
+    { herramienta = "rayos_x", texto = "Imagina que `Dados` ya está en la lista. ¿Por cuál de estas rampas caería?", lineas = [8, 9] },
+    { herramienta = "chuleta", texto = "Un `bool` tiene dos posiciones, `true` y `false`. Un `match` que solo hable de `true` no compila, aunque nunca le llegue un `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2
+4
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Compila, porque en `main` no hay ninguna mesa de dados"
+malentendido = "el-match-se-mira-al-ejecutar"
+feedback = "Que se use o no da igual. `cierre` acepta cualquier `Mesa`, y su `match` tiene que servir para todas las que existan."
+
+[[opcion_multiple.opciones]]
+texto = "Compila, y la mesa de dados cierra a las 0"
+malentendido = "lo-que-no-encaja-vale-cero"
+feedback = "Rust no se inventa la hora que falta. Prefiere preguntártela, y hasta entonces no compila."
+
+[[opcion_multiple.opciones]]
+texto = "No compila hasta que `Dados` tenga su rampa en `cierre`"
+correcta = true
+al_acertar = "El Escribano te lleva al `match` que hay que completar."
+
+[porque]
+razones = [
+    { texto = "Las rampas se comparan con la lista antes de ejecutar nada", correcta = true },
+    { texto = "Una rampa solo hace falta cuando llega algo que baje por ella", malentendido = "el-match-se-mira-al-ejecutar" },
+    { texto = "Lo que no encaja en ninguna rampa sale convertido en un 0", malentendido = "lo-que-no-encaja-vale-cero" },
+]

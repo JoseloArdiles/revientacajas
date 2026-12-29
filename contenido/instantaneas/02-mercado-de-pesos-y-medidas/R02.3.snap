@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.3-monedas-y-gramos.toml
+---
+{
+  "reto": "R02.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot multiply `{integer}` by `{float}`",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0277]: cannot multiply `{integer}` by `{float}`\n --> src/main.rs:4:25\n  |\n4 |     let total = monedas * gramos;\n  |                         ^ no implementation for `{integer} * {float}`\n  |\n  = help: the trait `Mul<{float}>` is not implemented for `{integer}`\n  = help: the following other types implement trait `Mul<Rhs>`:\n            `&f128` implements `Mul<f128>`\n            `&f128` implements `Mul`\n            `&f16` implements `Mul<f16>`\n            `&f16` implements `Mul`\n            `&f32` implements `Mul<f32>`\n            `&f32` implements `Mul`\n            `&f64` implements `Mul<f64>`\n            `&f64` implements `Mul`\n          and 57 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{integer} * {float}`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Mul<{float}>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Mul<Rhs>`:\n  `&f128` implements `Mul<f128>`\n  `&f128` implements `Mul`\n  `&f16` implements `Mul<f16>`\n  `&f16` implements `Mul`\n  `&f32` implements `Mul<f32>`\n  `&f32` implements `Mul`\n  `&f64` implements `Mul<f64>`\n  `&f64` implements `Mul`\nand 57 others"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "4.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

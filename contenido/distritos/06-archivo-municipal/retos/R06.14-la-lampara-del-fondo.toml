@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.14"
+tipo = "ordenar"
+titulo = "La lámpara del fondo"
+nivel = "N1"
+conceptos = ["C06.2"]
+estado = "publicado"
+enunciado = "`mano` tiene que añadir algo a lo que pone en `lampara`. Ordena las líneas para que imprima `Lámpara: verde y apagada`. Sobran dos:"
+enunciado_facil = "`mano` tiene que añadir algo al texto de `lampara`. Ordena las líneas para que imprima `Lámpara: verde y apagada`. Sobran 2:"
+codigo = '''
+fn main() {
+    let mut lampara = String::from("verde");
+    let mano = &mut lampara;
+    mano.push_str(" y apagada");
+    println!("Lámpara: {lampara}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`lampara` nace con `mut`, porque su texto va a cambiar. Después `mano` pide el **pase de obra**, escribe con él y ya no se vuelve a
+usar: la obra ha terminado, y `lampara` puede leer lo suyo. Lo que ha escrito `mano` está ahí, porque solo hay una taquilla. A las
+dos líneas que sobran les falta permiso: a una, el del dueño, y a la otra, el del pase.
+"""
+explicacion_facil = """
+`lampara` nace con `mut`, porque su texto va a cambiar.
+Después, `mano` pide el **pase de obra**, el permiso para cambiarlo, y escribe con él.
+Ahí termina la obra, y `lampara` puede leer su texto.
+Solo hay un texto. Por eso aparece lo que ha escrito `mano`.
+
+A las 2 líneas que sobran les falta un `mut`:
+
+- A una le falta el del dueño.
+- A la otra le falta el del pase.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`mano` va a escribir en un texto que no es suyo. ¿Cuántos permisos hacen falta para eso?" },
+    { herramienta = "rayos_x", texto = "Hay dos parejas de líneas casi iguales. En cada pareja, mira qué palabra le falta a una de las dos." },
+    { herramienta = "chuleta", texto = "`let mut n = 1;`, después `let r = &mut n;` y después `*r += 1;` dejan un 2 en `n`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Lámpara: verde y apagada
+'''
+
+[ordenar]
+fijas = [1, 6]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let mano = &lampara;"
+sustituye = 3
+malentendido = "con-visita-se-escribe"
+feedback = "Es un pase, y con él `mano` llega hasta el texto. Pero es de visita: deja mirar, y `push_str` quiere escribir."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 4 }]
+
+[[ordenar.trampas]]
+texto = "let lampara = String::from(\"verde\");"
+sustituye = 2
+malentendido = "obra-sin-dueno-mut"
+feedback = "`&mut` pide permiso para cambiar, y el dueño solo puede darlo si lo tiene. Sin `mut`, `lampara` no puede cambiar ni con su propia llave."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 3 }]

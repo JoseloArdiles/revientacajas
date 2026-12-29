@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.25"
+tipo = "predecir_salida"
+titulo = "El portal 14 bis"
+nivel = "N3"
+conceptos = ["C12.4", "C12.2"]
+estado = "publicado"
+enunciado = "La carta va al portal «14 bis». ¿Qué imprime este programa?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn leer(texto: &str) -> Result<u32, ParseIntError> {
+    let portal: u32 = texto.parse()?;
+    println!("Portal {portal}");
+    Ok(portal)
+}
+
+fn llevar(texto: &str) -> Result<u32, ParseIntError> {
+    println!("Sale la bicicleta");
+    let portal = leer(texto)?;
+    println!("Entregada en el {portal}");
+    Ok(portal)
+}
+
+fn main() {
+    println!("{}", llevar("14 bis").is_err());
+    println!("Vuelve la bicicleta");
+}
+'''
+libro = "9.2"
+explicacion = """
+De «14 bis» no sale un número: `leer` devuelve el [[err|`Err`]] a `llevar`, y el [[interrogacion|`?`]] de `llevar` se lo pasa a `main`. Las dos
+funciones acaban antes de tiempo, pero nada se para. `Sale la bicicleta` ya se había impreso, y devolver un error no lo borra.
+"""
+explicacion_facil = """
+De «14 bis» no sale un número. El error vuelve paso a paso:
+
+1. `leer` devuelve el [[err|`Err`]] a `llevar`.
+2. El [[interrogacion|`?`]] de `llevar` se lo pasa a `main`.
+3. `main` imprime `true` y sigue.
+
+Las 2 funciones acaban antes de tiempo, pero el programa no se para.
+`Sale la bicicleta` ya estaba impreso. Devolver un error no lo borra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién ha llamado a `leer`? ¿Y a `llevar`? El error pasa por cada una de esas ventanillas." },
+    { herramienta = "rayos_x", texto = "En cada función, mira qué se imprime antes de su `?` y qué se queda detrás.", lineas = [4, 5, 10, 11, 12] },
+    { herramienta = "chuleta", texto = "Dentro de una función, `println!(\"uno\"); let n: u32 = \"x\".parse()?; println!(\"dos\");` imprime `uno`, y devuelve el error." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sale la bicicleta
+true
+Vuelve la bicicleta
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+true
+Vuelve la bicicleta
+'''
+malentendido = "un-err-deshace-lo-hecho"
+feedback = "El error llega a `main`, sí. Pero la bicicleta ya había salido: lo impreso antes del `?` no se borra."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sale la bicicleta
+'''
+panico = true
+malentendido = "la-interrogacion-es-un-unwrap"
+feedback = "Así acabaría con dos `unwrap`. Con `?`, el error vuelve de ventanilla en ventanilla, y `main` sigue."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sale la bicicleta
+Portal 14
+Entregada en el 14
+false
+Vuelve la bicicleta
+'''
+malentendido = "parse-hace-lo-que-puede"
+feedback = "Quien reparte sabría llegar. `parse` no se queda con el 14: con el «bis» detrás, contesta con un `Err`."

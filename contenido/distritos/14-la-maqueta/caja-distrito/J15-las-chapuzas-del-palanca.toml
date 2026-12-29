@@ -1,0 +1,124 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J15m. Retira el pestillo 14.
+#
+# Aquí se escriben las pruebas: la función ya está bien, y el taller pone siempre la buena aunque alguien la cambie. Después la cambia por cada
+# chapuza, y alguna prueba tiene que fallar. Las tres son las del temario.
+#
+# La plantilla trae la primera prueba empezada, con `todo!()`, y no la habitación vacía: así se ve dónde va cada cosa, y la primera vez que se
+# compila sale una luz roja que se puede leer. Las otras dos se escriben enteras.
+#
+# Si una chapuza se escapa, el taller enseña su `nombre`. El de la última dice que para por otro motivo, porque con un `#[should_panic]` a secas
+# parece que el cero ya está probado.
+id = "J15"
+tipo = "escribir"
+titulo = "Las chapuzas del Palanca"
+nivel = "J"
+conceptos = ["C15.8", "C15.4", "C15.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "`repartir` da lo que le toca a cada cual y lo que sobra. Si no hay nadie, para con «No se puede repartir entre cero ladrones». Está bien: escribe tres pruebas o más para comprobarlo. Con ella tienen que salir verdes, y con cada una de las tres chapuzas del Palanca, alguna roja:"
+enunciado_facil = "`repartir` da lo que le toca a cada persona y lo que sobra. Sin nadie, para con «No se puede repartir entre cero ladrones». Está bien. Escribe 3 pruebas o más. Con ella salen verdes. Con cada una de las 3 chapuzas del Palanca, alguna sale roja:"
+libro = "11.1"
+explicacion = """
+Una chapuza se descubre con un reparto en el que se note. Si no sobra nada, la que se olvida de lo que sobra acierta. Y la que no comprueba el cero también
+para, porque divide entre cero: con `#[should_panic]` a secas saldría verde. Por eso va un trozo del mensaje en [[should-panic|`expected`]].
+"""
+explicacion_facil = """
+Una chapuza se descubre con un reparto en el que se note:
+
+- Una se olvida de lo que sobra. Si no sobra nada, acierta. Prueba un reparto en el que sobre algo.
+- Otra no comprueba el cero. También para, porque divide entre cero.
+
+Con `#[should_panic]` a secas, esta última saldría verde.
+Por eso va un trozo del mensaje en [[should-panic|`expected`]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué monedas y cuántos ladrones darían algo distinto la función buena y cada chapuza?" },
+    { herramienta = "rayos_x", texto = "Si no hay nadie, una de las chapuzas también entra en pánico. ¿Mira tu prueba qué dice la inspectora, o le basta con que venga?" },
+    { herramienta = "chuleta", texto = "Si `abrir(9)` para con «Esa puerta no existe», su prueba lleva encima `#[should_panic(expected = \"no existe\")]`, y dentro, solo `abrir(9);`." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "pruebas"
+pruebas_propias = 3
+plantilla = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        todo!()
+    }
+}
+'''
+solucion = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, botin % ladrones)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn con_resto() {
+        assert_eq!(repartir(10, 3), (3, 1));
+    }
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(9, 3), (3, 0));
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_nadie() {
+        repartir(100, 0);
+    }
+}
+'''
+montaje = "J15m"
+
+[[escribir.impostores]]
+nombre = "Se olvida de lo que sobra"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / ladrones, 0)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cuenta un ladrón de más"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    (botin / (ladrones + 1), botin % (ladrones + 1))
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No comprueba el cero, y para por otro motivo"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    (botin / ladrones, botin % ladrones)
+}
+'''

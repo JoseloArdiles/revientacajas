@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.11"
+tipo = "hueco"
+titulo = "Cinco casillas de tiza"
+nivel = "N1"
+conceptos = ["C15.2"]
+estado = "publicado"
+enunciado = "En el suelo hay cinco casillas de tiza, y dos turnos seguidos no pueden pisar la misma. ¿Qué comprobación va en el hueco?"
+enunciado_facil = "En el suelo hay 5 casillas de tiza. Un turno y el siguiente no pueden pisar la misma. ¿Qué comprobación va en el hueco?"
+codigo = '''
+fn casilla(turno: u32) -> u32 {
+    turno % 5
+}
+
+#[test]
+fn turnos_seguidos_no_se_pisan() {
+    @@mira@@(casilla(4), casilla(5));
+}
+'''
+libro = "11.1"
+etiquetas = ["prueba-propia"]
+explicacion = """
+El turno 4 va a la casilla 4, y el 5, a la 0: son distintas, y eso es lo que pide `assert_ne!` (*not equal*). `assert_eq!` pediría que fueran la misma, y saldría
+roja. A `assert!` se le da una sola cosa, un `bool`: con él habría que escribir `casilla(4) != casilla(5)`.
+"""
+explicacion_facil = """
+El turno 4 va a la casilla 4, y el turno 5, a la casilla 0. Son distintas.
+
+- `assert_ne!` pide 2 valores distintos. Es la que hace falta.
+- `assert_eq!` pide 2 valores iguales. Saldría roja.
+- `assert!` recibe una sola cosa, un `bool`. Con él habría que escribir `casilla(4) != casilla(5)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿La prueba quiere que las dos casillas sean la misma o que no lo sean?" },
+    { herramienta = "rayos_x", texto = "El nombre de la prueba lo dice. Y mira cuántos valores hay entre los paréntesis.", lineas = [6, 7] },
+    { herramienta = "chuleta", texto = "Para comprobar que dos llaves son la misma: `assert_eq!(llave(1), llave(7));`. Delante, lo que se pide; entre los paréntesis, los dos valores." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test turnos_seguidos_no_se_pisan ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["assert!", "assert_eq!", "assert_ne!"]
+
+[[hueco.huecos]]
+id = "mira"
+ancho = 10
+aceptadas = [{ texto = "assert_ne!" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "assert_eq!"
+malentendido = "assert-ne-pide-iguales"
+feedback = "Esa pide que las dos casillas sean la misma: 4 y 0. Saldría roja, y es justo lo contrario de lo que dice su nombre."
+resultado = "compila"
+salida = '''
+test turnos_seguidos_no_se_pisan ... FAILED
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "assert!"
+malentendido = "assert-compara-dos-valores"
+feedback = "A `assert!` se le da un `bool`, y aquí hay dos números. Lo segundo lo toma por el mensaje, y el mensaje va entre comillas."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 7 }, { codigo = "E0308", linea = 7 }]

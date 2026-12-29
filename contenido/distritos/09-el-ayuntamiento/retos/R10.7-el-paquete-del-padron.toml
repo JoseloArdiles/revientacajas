@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.7"
+tipo = "opcion_multiple"
+titulo = "El paquete del padrón"
+nivel = "N1"
+conceptos = ["C10.1"]
+estado = "publicado"
+enunciado = "Este paquete solo tiene lo que ves: su programa y su `Cargo.toml`. ¿Qué *crate* hay dentro?"
+codigo = '''
+fn main() {
+    println!("Padrón: pase por ventanilla");
+}
+'''
+libro = "7.1"
+explicacion = """
+Un [[crate|*crate*]] es el edificio entero, y el que escribes tú también cuenta. Este tiene puerta a la calle, `main`: es un [[binario]], y
+se ejecuta. Una [[biblioteca]] no tendría `main`, y empezaría en `src/lib.rs`. `Cargo.toml` no es otro edificio: es el papel que
+describe el [[paquete]], con su nombre y su versión.
+"""
+explicacion_facil = """
+Un [[crate|crate]] es como un edificio entero. El que escribes tú también cuenta.
+Este tiene `main`, la puerta a la calle. Es un [[binario]]: se ejecuta.
+Una [[biblioteca]] no tendría `main`, y empezaría en `src/lib.rs`.
+
+`Cargo.toml` no es otro crate.
+Es el papel que describe el [[paquete]]: su nombre y su versión.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Se puede entrar en este edificio desde la calle, o solo atiende en ventanilla a otros programas?" },
+    { herramienta = "rayos_x", texto = "Esta función dice qué clase de edificio es.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Un paquete con un `src/lib.rs`, sin ninguna función `main`, lleva un *crate* de biblioteca: lo usan otros programas." },
+]
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "padron"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Padrón: pase por ventanilla
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Ninguno: debajo de `[dependencies]` no hay nada apuntado"
+malentendido = "los-crates-son-de-fuera"
+feedback = "Ahí se apuntan los *crates* de fuera, y no hace falta ninguno. Tu programa también es un *crate*."
+
+[[opcion_multiple.opciones]]
+texto = "Uno de biblioteca, que se llama `padron`"
+malentendido = "biblioteca-con-main"
+feedback = "El nombre es ese, pero una biblioteca no tiene `main`. Este programa sí: tiene puerta a la calle."
+
+[[opcion_multiple.opciones]]
+texto = "Uno binario: un programa que se puede ejecutar"
+correcta = true
+al_acertar = "Hay una `main`, así que se entra desde la calle."
+
+[[opcion_multiple.opciones]]
+texto = "Dos: uno es `src/main.rs` y el otro, `Cargo.toml`"
+malentendido = "cada-archivo-es-un-crate"
+feedback = "`Cargo.toml` no tiene código: es el papel que describe el paquete. El edificio es uno."
+
+[porque]
+razones = [
+    { texto = "Se llama igual que el paquete, y con eso basta", malentendido = "biblioteca-con-main" },
+    { texto = "Tiene `main`, la puerta por la que se entra a ejecutarlo", correcta = true },
+    { texto = "Tiene un solo `.rs`, y cada `.rs` es un *crate*", malentendido = "cada-archivo-es-un-crate" },
+]

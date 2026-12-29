@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.18"
+tipo = "opcion_multiple"
+titulo = "El timbre de la quinta puerta"
+nivel = "N1"
+conceptos = ["C15.6"]
+estado = "publicado"
+enunciado = "El programa ya está probado, y ahora se lanza con `cargo run`. ¿Qué pasa con la habitación `tests`?"
+enunciado_facil = "El programa ya está probado. Ahora se lanza con `cargo run`. ¿Qué pasa con la habitación `tests`, que es el módulo de pruebas?"
+codigo = '''
+fn suena(puerta: u32) -> bool {
+    puerta > 3
+}
+
+fn main() {
+    println!("Quinta puerta: {}", suena(5));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn la_primera_no_suena() {
+        assert!(!suena(1));
+    }
+}
+'''
+libro = "11.3"
+explicacion = """
+[[cfg-test|`#[cfg(test)]`]] quiere decir «solo para los ensayos». Con `cargo test`, los bastidores se montan y se pasa la prueba. Con `cargo run`, el
+Escribano se los salta: ni se compilan ni van en el programa. Por eso las pruebas se pueden quedar junto al código, sin estorbar a nadie.
+"""
+explicacion_facil = """
+[[cfg-test|`#[cfg(test)]`]] quiere decir «solo para las pruebas».
+
+- Con `cargo test`, el módulo `tests` se compila y se pasa su prueba.
+- Con `cargo run`, el Escribano (el compilador) se lo salta. No se compila, ni va en el programa.
+
+Por eso las pruebas pueden quedarse junto al código, sin estorbar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Para qué orden están pensadas las pruebas?" },
+    { herramienta = "rayos_x", texto = "La primera de estas dos líneas le pone una condición a la segunda.", lineas = [9, 10] },
+    { herramienta = "chuleta", texto = "Una función con `#[cfg(windows)]` encima solo está en el programa si se compila para Windows." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quinta puerta: true
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Se pasa su prueba y, si sale verde, empieza `main`"
+malentendido = "cargo-run-pasa-las-pruebas"
+feedback = "Las pruebas las pasa `cargo test`, y solo cuando se lo pides. `cargo run` va directo a `main`."
+
+[[opcion_multiple.opciones]]
+texto = "No se monta: en ese programa no está"
+correcta = true
+al_acertar = "Solo se compila cuando se van a pasar los ensayos."
+
+[[opcion_multiple.opciones]]
+texto = "Va dentro del programa, aunque nadie la use"
+malentendido = "los-bastidores-viajan-en-el-programa"
+feedback = "Ocuparía sitio para nada, y eso es lo que evita `#[cfg(test)]`: si no es para `cargo test`, ni se compila."
+
+[[opcion_multiple.opciones]]
+texto = "Da un error, y hay que borrarla antes"
+malentendido = "las-pruebas-se-quitan-al-acabar"
+feedback = "No hay que borrar nada. Se queda donde está, y vuelve a servir en cuanto cambies algo."
+
+[porque]
+razones = [
+    { texto = "La prueba ya ha salido verde, y no se repite", malentendido = "verde-una-vez-verde-siempre" },
+    { texto = "`#[cfg(test)]` solo la monta con `cargo test`", correcta = true },
+    { texto = "`main` no la llama, y va incluida sin usarse", malentendido = "los-bastidores-viajan-en-el-programa" },
+]

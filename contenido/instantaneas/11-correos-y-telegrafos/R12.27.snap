@@ -1,0 +1,549 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.27-el-paquete-para-el-norte.toml
+---
+{
+  "reto": "R12.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Cobrado: 30 monedas\nSale hacia la zona 8\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Taza en la mesa\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden libre 4←5,5←4",
+      "compila": true,
+      "salida": "Cobrado: 30 monedas\nSale hacia la zona 8\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let zona: u32 = a.parse().unwrap();",
+      "compila": true,
+      "salida": "Cobrado: 30 monedas\nSale hacia la zona 8\nfalse\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": true,
+      "salida": "Sale hacia la zona 8\nCobrado: 30 monedas\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "salida": "Cobrado: 30 monedas\nSale hacia la zona 8\nfalse\nCobrado: 30 monedas\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 6,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:6:35\n  |\n6 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 5,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:5:35\n  |\n5 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 5,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:5:35\n  |\n5 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4,6←7,7←6",
+      "compila": true,
+      "salida": "Sale hacia la zona 8\nCobrado: 30 monedas\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 5,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:5:25\n  |\n5 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 5,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:5:25\n  |\n5 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,6←4,7←6",
+      "compila": true,
+      "salida": "Sale hacia la zona 8\nCobrado: 30 monedas\nfalse\ntrue\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 6,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:6:25\n  |\n6 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 6,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:6:35\n  |\n6 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 5,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:5:35\n  |\n5 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 5,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:5:35\n  |\n5 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 6,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:6:25\n  |\n6 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 5,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:5:25\n  |\n5 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `zona` in this scope",
+          "linea": 4,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find value `zona` in this scope\n --> src/main.rs:4:35\n  |\n4 |     println!(\"Sale hacia la zona {zona}\");\n  |                                   ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `monedas` in this scope",
+          "linea": 5,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `monedas` in this scope\n --> src/main.rs:5:25\n  |\n5 |     println!(\"Cobrado: {monedas} monedas\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

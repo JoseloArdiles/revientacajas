@@ -1,0 +1,402 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.49-la-ronda-de-memoria.toml
+---
+{
+  "reto": "R04.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ronda=for piso in 1..16 {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada ronda=for piso in (1..=15) {",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_parens",
+          "mensaje": "unnecessary parentheses around `for` iterator expression",
+          "linea": 2,
+          "columna": 17,
+          "texto": "warning: unnecessary parentheses around `for` iterator expression\n --> src/main.rs:2:17\n  |\n2 |     for piso in (1..=15) {\n  |                 ^      ^\n  |\n  = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default\nhelp: remove these parentheses\n  |\n2 -     for piso in (1..=15) {\n2 +     for piso in 1..=15 {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove these parentheses"
+            }
+          ]
+        }
+      ],
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta ronda=for piso in 1..15 {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta ronda=for piso in 0..=15 {",
+      "compila": true,
+      "salida": "cámara y guardia\n1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta ronda=for piso in 15 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`{integer}` is not an iterator",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0277]: `{integer}` is not an iterator\n --> src/main.rs:2:17\n  |\n2 |     for piso in 15 {\n  |                 ^^ `{integer}` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `{integer}`\n  = note: if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`\n  = note: required for `{integer}` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`{integer}` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Nota",
+              "original": "if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `{integer}` to implement `IntoIterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ronda=for piso in 1..=15",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 13,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:13:1\n   |\n 1 | fn main() {\n   |           - this delimiter might not be properly closed...\n...\n12 |     }\n   |     - ...as it matches this but it has different indentation\n13 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada doble=if piso % 5 == 0 && piso % 3 == 0 {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada doble=if (piso % 3 == 0 && piso % 5 == 0) {",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_parens",
+          "mensaje": "unnecessary parentheses around `if` condition",
+          "linea": 3,
+          "columna": 12,
+          "texto": "warning: unnecessary parentheses around `if` condition\n --> src/main.rs:3:12\n  |\n3 |         if (piso % 3 == 0 && piso % 5 == 0) {\n  |            ^                              ^\n  |\n  = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default\nhelp: remove these parentheses\n  |\n3 -         if (piso % 3 == 0 && piso % 5 == 0) {\n3 +         if piso % 3 == 0 && piso % 5 == 0 {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove these parentheses"
+            }
+          ]
+        }
+      ],
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada doble=if (piso % 5 == 0 && piso % 3 == 0) {",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_parens",
+          "mensaje": "unnecessary parentheses around `if` condition",
+          "linea": 3,
+          "columna": 12,
+          "texto": "warning: unnecessary parentheses around `if` condition\n --> src/main.rs:3:12\n  |\n3 |         if (piso % 5 == 0 && piso % 3 == 0) {\n  |            ^                              ^\n  |\n  = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default\nhelp: remove these parentheses\n  |\n3 -         if (piso % 5 == 0 && piso % 3 == 0) {\n3 +         if piso % 5 == 0 && piso % 3 == 0 {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove these parentheses"
+            }
+          ]
+        }
+      ],
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada doble=if (piso % 3 == 0) && (piso % 5 == 0) {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada doble=if (piso % 5 == 0) && (piso % 3 == 0) {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada doble=if piso % 15 == 0 {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 == 0 || piso % 5 == 0 {",
+      "compila": true,
+      "salida": "1\n2\ncámara y guardia\n4\ncámara y guardia\ncámara y guardia\n7\n8\ncámara y guardia\ncámara y guardia\n11\ncámara y guardia\n13\n14\ncámara y guardia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 == 0 and piso % 5 == 0 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "`and` is not a logical operator",
+          "linea": 3,
+          "columna": 26,
+          "texto": "error: `and` is not a logical operator\n --> src/main.rs:3:26\n  |\n3 |         if piso % 3 == 0 and piso % 5 == 0 {\n  |                          ^^^\n  |\n  = note: unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators\nhelp: use `&&` to perform logical conjunction\n  |\n3 -         if piso % 3 == 0 and piso % 5 == 0 {\n3 +         if piso % 3 == 0 && piso % 5 == 0 {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `&&` to perform logical conjunction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 && piso % 5 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:12\n  |\n3 |         if piso % 3 && piso % 5 {\n  |            ^^^^^^^^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:24\n  |\n3 |         if piso % 3 && piso % 5 {\n  |                        ^^^^^^^^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 == 0 && 5 == 0 {",
+      "compila": true,
+      "salida": "1\n2\ncámara\n4\nguardia\ncámara\n7\n8\ncámara\nguardia\n11\ncámara\n13\n14\ncámara\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 = 0 && piso % 5 = 0 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:23\n  |\n3 |         if piso % 3 = 0 && piso % 5 = 0 {\n  |                       ^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:28\n  |\n3 |         if piso % 3 = 0 && piso % 5 = 0 {\n  |                            ^^^^^^^^ expected `bool`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0070",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 3,
+          "columna": 37,
+          "texto": "error[E0070]: invalid left-hand side of assignment\n --> src/main.rs:3:37\n  |\n3 |         if piso % 3 = 0 && piso % 5 = 0 {\n  |                       ------------- ^\n  |                       |\n  |                       cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:12\n  |\n3 |         if piso % 3 = 0 && piso % 5 = 0 {\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `()`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta doble=if piso % 3 == 0 && piso % 5 == 0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 13,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:13:1\n   |\n 2 |     for piso in 1..=15 {\n   |                        - this delimiter might not be properly closed...\n...\n 5 |         } else if piso % 3 == 0 {\n   |         - ...as it matches this but it has different indentation\n...\n13 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this delimiter might not be properly closed...",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...as it matches this but it has different indentation",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

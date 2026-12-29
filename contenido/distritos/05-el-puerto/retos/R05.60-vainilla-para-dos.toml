@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.60"
+tipo = "senalar"
+titulo = "Vainilla para dos"
+nivel = "N2"
+conceptos = ["C05.1", "C05.7"]
+estado = "publicado"
+enunciado = "Mientras se carga la vainilla, se ponen y se retiran bandejas, y se llenan y se vacían taquillas:"
+enunciado_facil = "Cada función pone su bandeja en la pila y la retira al terminar. Cada `String` ocupa una taquilla del montículo. Así cambian mientras se carga la vainilla:"
+codigo = '''
+fn tasar(kilos: u32) -> u32 {
+    kilos / 10
+}
+
+fn embarcar(carga: String) {
+    println!("A bordo: {carga}");
+}
+
+fn main() {
+    let carga = String::from("vainilla");
+    let copia = carga.clone();
+    embarcar(carga);
+    let tasa = tasar(150);
+    println!("{copia}: {tasa} monedas");
+}
+'''
+libro = "4.1"
+explicacion = """
+Dentro de una función hay dos bandejas: la suya y la de `main`, que espera debajo. Eso pasa en la línea 6 y en la 2. En la 6 hay dos
+taquillas ocupadas, las dos de vainilla. Al acabar `embarcar` se vacía una, y mientras trabaja `tasar` queda la otra. `tasar` no la
+ve, pero su llave sigue en la bandeja de abajo, la de `main`.
+"""
+explicacion_facil = """
+Dentro de una función hay 2 bandejas: la suya y la de `main`, que espera debajo.
+Eso pasa en las líneas 6 y 2.
+
+- En la línea 6 hay 2 taquillas ocupadas, las 2 de vainilla.
+- Al acabar `embarcar`, se vacía una.
+- En la línea 2 queda la otra: la de `copia`.
+
+`tasar` no usa esa taquilla.
+Pero su llave sigue en la bandeja de `main`.
+"""
+guion = "G05-vainilla-para-dos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué líneas hay dos bandejas puestas? ¿En qué se diferencia la consigna en cada una?" },
+    { herramienta = "rayos_x", texto = "Sigue las dos taquillas de vainilla. ¿Quién tiene cada llave? ¿Cuál se vacía antes?", lineas = [10, 11, 12], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `main` guarda un `String` y llama a `fn doble(n: u32) -> u32 { n * 2 }`, su taquilla sigue ocupada mientras se hace la cuenta." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+A bordo: vainilla
+vainilla: 15 monedas
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que, justo antes de hacerla, hay dos bandejas puestas y una sola taquilla ocupada. Las líneas `fn` y las `}` no cuentan."
+lineas = [2]
+
+[porque]
+razones = [
+    { texto = "La llave de `copia` sigue debajo, en la bandeja de `main`", correcta = true },
+    { texto = "El 150 es un número grande, y necesita una taquilla", malentendido = "a-la-consigna-lo-grande" },
+    { texto = "`tasar` guarda en la consigna los `kilos` que recibe", malentendido = "todo-va-a-la-consigna" },
+]

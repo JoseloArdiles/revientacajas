@@ -1,0 +1,91 @@
+#:schema ../../../esquema/reto.schema.json
+# No se pide la línea: rustc marca la firma (la 1), y quien señale el `&llave` de la 3 también ha entendido el problema.
+id = "R06.5"
+tipo = "compila"
+titulo = "Una llave a medida"
+nivel = "N3"
+conceptos = ["C06.6", "C05.8"]
+estado = "publicado"
+enunciado = "`crear_llave` hace una llave maestra y `main` la quiere usar. ¿Compila este programa?"
+codigo = '''
+fn crear_llave() -> &String {
+    let llave = String::from("llave maestra");
+    &llave
+}
+
+fn main() {
+    let llave = crear_llave();
+    println!("{llave}");
+}
+'''
+libro = "4.2"
+explicacion = """
+La `llave` de la línea 2 es de la función: en la `}` de la 4 se va, y su taquilla se vacía. Un pase hasta ella no llevaría a
+ninguna parte: sería una [[referencia-colgante|referencia colgante]]. Rust se para ya en la firma, artículo E0106: promete algo
+prestado y no recibe nada de donde prestarlo. De las dos ayudas de la ficha, aquí la buena es la segunda: devolver `String`, sin
+`&`, y en la línea 3 entregar `llave`. Así sale la llave, y no un pase.
+"""
+explicacion_facil = """
+La `llave` de la línea 2 es de la función.
+En la `}` de la línea 4 desaparece, y su taquilla se vacía.
+Un pase llevaría a una taquilla vacía. Sería una [[referencia-colgante|referencia colgante]].
+
+Rust se para ya en la firma. Es el artículo E0106.
+La firma promete algo prestado, pero la función no tiene de dónde prestarlo.
+
+El arreglo es la segunda ayuda de la ficha: devolver el valor con su llave.
+La firma dice `-> String`, y la línea 3 dice `llave`, sin el `&`.
+"""
+guion = "G06-firma-sin-dueno"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién es el dueño del texto? ¿Cuándo se va ese dueño?" },
+    { herramienta = "rayos_x", texto = "Mira qué promete la firma, y dónde se crea lo que la función quiere devolver.", lineas = [1, 2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn escribir_rotulo() -> String {
+    let rotulo = String::from("Sala 4");
+    // Sale el valor, con su llave.
+    rotulo
+}
+
+fn main() {
+    println!("{}", escribir_rotulo());
+}
+''', salida = '''
+Sala 4
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0106", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Devuelve un pase a algo que se va con la función"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `return` delante de `&llave`"
+malentendido = "return-es-obligatorio"
+feedback = "Lo último de la función, sin `;`, ya es lo que devuelve. El problema no es cómo lo entrega, sino qué entrega."
+
+[[compila.motivos]]
+texto = "Hay una `llave` en `main` y otra en `crear_llave`"
+malentendido = "el-nombre-no-se-repite"
+feedback = "Cada una está en su bandeja y no se estorban. Con dos nombres distintos pasaría lo mismo."
+
+[[compila.salidas]]
+salida = '''
+llave maestra
+'''
+malentendido = "devolver-un-pase-local"
+feedback = "Devolver un pase parece más ligero que devolver el texto. Pero el texto es de `crear_llave`, y cuando ella termina ya no está."
+
+[[compila.salidas]]
+salida = '''
+
+'''
+malentendido = "lo-liberado-se-lee-vacio"
+feedback = "La taquilla estaría vaciada, es verdad. Pero Rust no lee un hueco: no deja que exista un pase hasta ahí."

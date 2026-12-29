@@ -1,0 +1,34 @@
+# Guion G05-el-plano-que-cambio-de-manos: la lámina de R05.1, con su mismo código. No compila: E0382.
+id = "G05-el-plano-que-cambio-de-manos"
+titulo = "El plano que cambió de manos"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let plano = String::from("Banco Central, planta 2");
+    let copia = plano;
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", valor = { texto = "Banco Central, planta 2" } },
+]
+narracion = "Las letras del plano van a la taquilla 08. La llave se queda colgada en el casillero de `plano`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "plano", a = "copia" }]
+narracion = "La llave viaja a `copia`. La taquilla sigue igual: ni se copia ni se borra una sola letra. En `plano` queda el gancho vacío y el sello «Movido»."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "`plano` quiere leer la taquilla y no tiene con qué abrirla. No queda un texto vacío: no queda nada que leer, y el Escribano no deja ni intentarlo. Artículo E0382."

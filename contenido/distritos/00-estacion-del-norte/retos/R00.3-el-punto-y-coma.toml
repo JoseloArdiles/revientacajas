@@ -1,0 +1,31 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.3"
+tipo = "leer_ficha"
+titulo = "El punto y coma"
+nivel = "N2"
+conceptos = ["C00.7", "C00.9"]
+estado = "publicado"
+enunciado = "Este programa no compila. Lee la ficha que ha entregado el Escribano y contesta a cada pregunta:"
+libro = "1.2"
+explicacion = """
+La flecha `-->` dice el sitio exacto: línea 2, columna 30, justo al final de la primera instrucción. El
+`help:` propone poner ahí un `;`. La línea 3 también sale marcada, pero es donde el Escribano **se dio
+cuenta**, no donde falta el `;`.
+"""
+explicacion_facil = """
+La flecha `-->` dice dónde está el problema: línea 2, columna 30.
+Es el final de la primera instrucción.
+La línea `help:` propone poner ahí un `;`.
+
+La ficha marca también la línea 3.
+Ahí **se dio cuenta** el Escribano, pero el `;` falta en la línea 2.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una ficha dice siempre tres cosas: qué ha pasado, dónde y qué se puede hacer." },
+    { herramienta = "rayos_x", texto = "Busca la flecha `-->` y la palabra `help:`. El `^` señala el sitio exacto." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:7:12`, el 7 es la línea y el 12, la columna." },
+]
+
+[leer_ficha]
+de = "R00.14"
+preguntas = [{ tipo = "linea_principal" }, { tipo = "que_propone_help" }]

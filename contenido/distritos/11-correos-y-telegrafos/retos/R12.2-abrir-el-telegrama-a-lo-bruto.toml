@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.2"
+tipo = "opcion_multiple"
+titulo = "Abrir el telegrama a lo bruto"
+nivel = "N2"
+conceptos = ["C12.3"]
+estado = "publicado"
+enunciado = "Alguien ha tecleado el código con prisas. ¿Qué pasa con este programa?"
+codigo = '''
+fn main() {
+    let texto = "12a4";
+    let codigo: u32 = texto.parse().unwrap();
+    println!("{codigo}");
+}
+'''
+guion = "G12-abrir-a-lo-bruto"
+libro = "9.2"
+explicacion = """
+[[unwrap|`unwrap`]] abre sin mirar. Dentro había un `Err`, y llega la inspectora. Con `expect("El código debe tener solo dígitos")` se
+pararía igual, y esa nota saldría en el parte, delante del motivo: es para quien programa. Los dos valen en pruebas y borradores. Con lo que
+escribe otra persona, `match`.
+"""
+explicacion_facil = """
+`"12a4"` lleva una letra, y `parse` contesta con un `Err`.
+[[unwrap|`unwrap`]] lo abre sin mirar. Llega la inspectora: es un pánico, y el programa se para.
+
+Con `expect("El código debe tener solo dígitos")` se pararía igual.
+Esa nota saldría en el mensaje del pánico, delante del motivo. Es para quien programa.
+
+Los 2 valen en pruebas y borradores.
+Con lo que escribe otra persona, usa `match`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`\"12a4\"` es un número válido? ¿Qué hace `unwrap` cuando el telegrama trae un `Err`?" },
+    { herramienta = "rayos_x", texto = "La lámina se para con el telegrama sin abrir. ¿Qué crees que trae dentro?", lineas = [2, 3], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Este mira antes de abrir:", codigo = '''
+fn main() {
+    match "9b".parse::<u32>() {
+        Ok(n) => println!("{n}"),
+        Err(e) => println!("{e}"),
+    }
+}
+''', salida = '''
+invalid digit found in string
+''' },
+]
+
+[verificacion]
+resultado = "panico"
+salida = ''
+panico = { linea = 3, mensaje = "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }" }
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `124`: la letra no cuenta"
+malentendido = "parse-hace-lo-que-puede"
+feedback = "`parse` no hace lo que puede: o vale el texto entero, o contesta con un `Err`."
+
+[[opcion_multiple.opciones]]
+texto = "Se detiene en la línea 3 y no imprime nada"
+correcta = true
+al_acertar = "En el parte pone `ParseIntError { kind: InvalidDigit }`: una cifra que no vale."
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `12`: lee hasta que llega la letra"
+malentendido = "parse-hace-lo-que-puede"
+feedback = "Hay lenguajes que lo hacen. En Rust, `parse` no se queda con medio texto: una letra, y contesta con un `Err`."
+
+[[opcion_multiple.opciones]]
+texto = "No compila: `\"12a4\"` no es un número"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "El Escribano solo mira que sea un texto. Si dentro hay un número se sabe al ejecutar, cuando `parse` lo lee."
+
+[porque]
+razones = [
+    { texto = "Con un `Ok`, `unwrap` saca el valor. Con un `Err`, hay pánico", correcta = true },
+    { texto = "Un `Err` siempre detiene el programa, se abra como se abra", malentendido = "un-err-para-el-programa" },
+    { texto = "`unwrap` saca siempre un número, y este no cabe en un `u32`", malentendido = "unwrap-siempre-abre" },
+]

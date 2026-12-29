@@ -1,0 +1,78 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-las-dos-cornisas a 320 de ancho, 440 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c3             casillero norte Vivo                       (18, 62) 284×48 halo
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×144
+   c3             casillero norte Vivo                       (18, 62) 284×48
+   c4             casillero sur Vivo                         (18, 118) 284×48 halo
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b7             bandeja de mayor                           (8, 36) 304×144 halo
+   c9             casillero a Vivo                           (18, 62) 284×48 halo
+   c10            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×144
+   c3             casillero norte Vivo                       (18, 214) 284×48
+   c4             casillero sur Vivo                         (18, 270) 284×48
+   p5             pase Visita                                (266, 72) 28×28 halo
+   p6             pase Visita                                (266, 128) 28×28 halo
+   k-p5           Visita: (294, 86) → (302, 238)
+   k-p6           Visita: (294, 142) → (302, 294)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×200
+   c3             casillero norte Vivo                       (18, 62) 284×48
+   c4             casillero sur Vivo                         (18, 118) 284×48
+   c12            casillero grupo Vivo                       (18, 174) 284×48 halo
+   p11            pase Visita                                (266, 184) 28×28
+   k-p11          Visita: (294, 198) → (302, 86)
+── Paso 6 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×200
+   c3             casillero norte Vivo                       (18, 62) 284×48
+   c4             casillero sur Vivo                         (18, 118) 284×48
+   c12            casillero grupo Vivo                       (18, 174) 284×48 halo
+   p11            pase Visita                                (266, 184) 28×28
+   k-p11          Visita: (294, 198) → (302, 86)
+── Paso 7 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×200
+   c3             casillero norte Vivo                       (18, 62) 284×48 halo
+   c4             casillero sur Vivo                         (18, 118) 284×48
+   c12            casillero grupo Vivo                       (18, 174) 284×48
+   p11            pase Visita caducado                       (266, 184) 28×28
+── Paso 8 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×200
+   c3             casillero norte Vivo                       (18, 62) 284×48
+   c4             casillero sur Vivo                         (18, 118) 284×48 halo
+   c12            casillero grupo Vivo                       (18, 174) 284×48
+   p11            pase Visita caducado                       (266, 184) 28×28
+── Paso 9 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×200
+   c3             casillero norte Vivo                       (18, 62) 284×48 halo
+   c4             casillero sur Vivo                         (18, 118) 284×48 halo
+   c12            casillero grupo Vivo                       (18, 174) 284×48
+   p11            pase Visita caducado                       (266, 184) 28×28
+── Paso 10 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76

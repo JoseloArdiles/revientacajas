@@ -1,0 +1,19 @@
+id = "M4-noche-en-la-torre"
+titulo = "El turno de guardia"
+enunciado = "Estira los pases para que siempre haya alguien de guardia, sin que ninguno dure más que su dueño."
+explicacion = "Un pase no puede sobrevivir al dueño de lo que mira: al cerrar el bloque, el dueño desaparece."
+
+[juego]
+tipo = "guardia"
+horas = 6
+cubrir = [1, 6]
+duenos = [
+    { nombre = "farola", desde = 1, hasta = 3 },
+    { nombre = "torre", desde = 1, hasta = 6 },
+    { nombre = "campana", desde = 4, hasta = 5 },
+]
+pases = [
+    { nombre = "primera", sobre = "farola", desde = 1 },
+    { nombre = "segunda", sobre = "torre", desde = 3 },
+    { nombre = "tercera", sobre = "campana", desde = 4 },
+]

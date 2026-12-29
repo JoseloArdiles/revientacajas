@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G08-una-copia-para-el-taller a 320 de ancho, 290 de alto
+── Paso 1 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+   b2             bandeja de main                            (8, 36) 304×56 halo
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+   b2             bandeja de main                            (8, 36) 304×146
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo sala Some("7")                       (26, 110) 268×26
+   f5             campo botin Some("300")                    (26, 136) 268×26
+── Paso 4 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+   b2             bandeja de main                            (8, 36) 304×146
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo sala Some("7")                       (26, 110) 268×26
+   f5             campo botin Some("300")                    (26, 136) 268×26
+── Paso 5 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+   b2             bandeja de main                            (8, 36) 304×146
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo sala Some("7")                       (26, 110) 268×26
+   f5             campo botin Some("300")                    (26, 136) 268×26
+── Paso 6 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×182
+   zona-consigna  zona «Consigna (montículo)»                (8, 206) 304×76
+   b2             bandeja de main                            (8, 36) 304×146
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo sala Some("7")                       (26, 110) 268×26
+   f5             campo botin Some("300")                    (26, 136) 268×26

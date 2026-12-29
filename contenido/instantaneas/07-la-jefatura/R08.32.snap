@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.32-mantas-para-dos-celdas.toml
+---
+{
+  "reto": "R08.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Celda 14: 2 mantas\nCelda 3: 15 mantas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 14: let dos = Pedido::nuevo(3, 15);",
+      "compila": true,
+      "salida": "Celda 14: 2 mantas\nCelda 15: 3 mantas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 14: let dos = Pedido { celda: 15, mantas: 3 };",
+      "compila": true,
+      "salida": "Celda 14: 2 mantas\nCelda 15: 3 mantas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 14: let dos = Pedido::nuevo(celda: 15, mantas: 3);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid `struct` delimiters or `fn` call arguments",
+          "linea": 14,
+          "columna": 15,
+          "texto": "error: invalid `struct` delimiters or `fn` call arguments\n  --> src/main.rs:14:15\n   |\n14 |     let dos = Pedido::nuevo(celda: 15, mantas: 3);\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\nhelp: if `Pedido::nuevo` is a struct, use braces as delimiters\n   |\n14 -     let dos = Pedido::nuevo(celda: 15, mantas: 3);\n14 +     let dos = Pedido::nuevo { celda: 15, mantas: 3 };\n   |\nhelp: if `Pedido::nuevo` is a function, use the arguments directly\n   |\n14 -     let dos = Pedido::nuevo(celda: 15, mantas: 3);\n14 +     let dos = Pedido::nuevo(15, 3);\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "if `Pedido::nuevo` is a struct, use braces as delimiters"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if `Pedido::nuevo` is a function, use the arguments directly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

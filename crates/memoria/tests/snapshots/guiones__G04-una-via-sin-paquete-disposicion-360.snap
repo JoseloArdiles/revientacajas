@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-una-via-sin-paquete a 360 de ancho, 154 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×138
+   via            tarjeta Via «»                             (18, 36) 324×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×138
+   via            tarjeta Via «»                             (18, 36) 324×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×138
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «viajeros > 0»               (18, 76) 324×60 halo
+   tranvia        tarjeta Tranvia «»                         (292, 108) 44×24
+── Paso 4 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 344×138
+   via            tarjeta Via «»                             (18, 36) 324×32
+   j4             tarjeta Aguja «viajeros > 0»               (18, 76) 324×60 ✕
+   tranvia        tarjeta Tranvia «»                         (292, 108) 44×24

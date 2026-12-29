@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+# Un `&mut` no es `Copy`, aunque lleve a un número: al asignarlo se entrega. Si se le da a una función, en cambio, Rust presta otro
+# sacado de él, y al volver sigue valiendo (es lo que hace R06.55).
+#
+# Con números y no con un `String`: si lo primero que hace `jefe` es un `push_str`, `rustc` 1.100 dice que `reme` se movió «al
+# llamar a ese método», en la línea 5, y no en la 4.
+id = "R06.54"
+tipo = "compila"
+titulo = "Una cuenta para dos"
+nivel = "N3"
+conceptos = ["C06.2", "C05.6"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "Reme y el Jefe llevan la cuenta de los planos. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut planos = 4;
+    let reme = &mut planos;
+    let jefe = reme;
+    *jefe += 2;
+    *reme += 3;
+    println!("Hay {planos} planos");
+}
+'''
+libro = "4.2"
+explicacion = """
+Un número se fotocopia al asignarlo, y un pase de visita, también. Uno de obra, no, aunque lleve a un número: de un valor solo puede
+haber uno. Por eso `let jefe = reme;` lo entrega, como si fuera la llave de un `String`, y en la línea 6 `reme` ya no tiene nada:
+artículo E0382. Para que Reme vuelva a sumar, cuando acabe el Jefe se pide otro pase: `let reme = &mut planos;`.
+"""
+explicacion_facil = """
+Un número se copia con un `=`. Un pase de visita, `&`, también.
+Un pase de obra, `&mut`, no se copia, porque de un valor solo puede haber uno.
+
+`let jefe = reme;` entrega el pase a `jefe`, como si fuera la llave de un `String`.
+En la línea 6, `reme` ya no lo tiene. Es el artículo E0382.
+
+Reme puede volver a sumar cuando acabe el Jefe.
+Para eso pide otro pase: `let reme = &mut planos;`.
+"""
+guion = "G06-una-cuenta-para-dos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un pase de obra es único. Entonces, ¿qué puede pasar cuando se guarda en otra variable?" },
+    { herramienta = "rayos_x", texto = "Cuenta cuántas veces sale `&mut` en el programa. Después, mira qué hace la línea 4, que no lo lleva.", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con visitas se puede: tras `let a = &n;` y `let b = a;`, valen `a` y `b`. Un `&` se fotocopia, igual que un número." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 6 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Se piden dos pases de obra de la misma cuenta"
+malentendido = "la-obra-se-fotocopia"
+feedback = "Solo se pide uno, en la línea 3. La 4 no saca otro: le da a `jefe` el mismo que tenía `reme`."
+
+[[compila.motivos]]
+texto = "A `jefe` le falta `mut` para poder sumar"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "El permiso para escribir va en el pase, y `jefe` tiene uno de obra. Su suma está bien: el problema viene después."
+
+[[compila.motivos]]
+texto = "Cuando `reme` va a sumar, ya no tiene su pase"
+correcto = true
+
+[[compila.motivos]]
+texto = "Al imprimir, la llave de `planos` la tiene `jefe`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "`planos` no ha perdido nada. Lo que ha cambiado de manos es un pase, y al acabar la obra el dueño puede leer lo suyo."
+
+[[compila.salidas]]
+salida = '''
+Hay 9 planos
+'''
+malentendido = "obras-seguidas-no-chocan"
+feedback = "Suman uno detrás de otro, y parece que caben los dos. Pero el pase es uno solo, y en la línea 6 ya no lo tiene `reme`."
+
+[[compila.salidas]]
+salida = '''
+Hay 7 planos
+'''
+malentendido = "segundo-pase-pisa"
+feedback = "Nadie deshace lo que ha sumado otro. El programa ni siquiera empieza: `reme` quiere usar un pase que ya entregó."

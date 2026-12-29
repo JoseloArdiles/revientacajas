@@ -1,0 +1,43 @@
+# Guion G02-ficha-y-cinta: el apartado 3 de la lámina L02 (plan maestro 2.7.2), `char` frente a texto.
+id = "G02-ficha-y-cinta"
+titulo = "Una ficha suelta y un tramo de cinta"
+escena = "molde"
+codigo = '''
+fn main() {
+    let letra = 'G';
+    let texto = "G";
+    let apodo = "Gata";
+    println!("{letra} {texto} {apodo}");
+}
+'''
+resultado = { tipo = "compila", salida = "G G Gata\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. Vamos a guardar una letra de dos maneras."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "letra", valor = { caracter = "G" } }]
+narracion = "Con comillas simples, `'G'` es un `char`: una ficha suelta, con un solo carácter. Ocupa 4 bytes, sea una `G`, una `ñ` o una `€`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "texto", valor = { literal = "G" } }]
+narracion = "Con comillas dobles, `\"G\"` es texto: un tramo de cinta, aunque solo tenga una letra. La ficha y la cinta son de tipos distintos, y una no vale por la otra."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "apodo", valor = { literal = "Gata" } }]
+narracion = "En una cinta caben las letras que hagan falta. El casillero no cambia de tamaño: solo guarda dónde empieza el tramo y cuánto mide."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "letra" },
+    { op = "usar", variable = "texto" },
+    { op = "usar", variable = "apodo" },
+    { op = "imprimir", texto = "G G Gata" },
+]
+narracion = "Al imprimir, la ficha y la cinta de una letra se ven iguales. La diferencia está en el tipo, no en la pantalla."

@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.69"
+tipo = "opcion_multiple"
+titulo = "Un barril con etiqueta"
+nivel = "N3"
+conceptos = ["C05.6", "C05.4", "C02.7"]
+estado = "publicado"
+etiquetas = ["rareza"]
+enunciado = "De un barril se apunta en una tupla lo que lleva y lo que pesa, y el programa saca las dos piezas. Compila. Después de la línea 4, ¿qué se puede seguir usando de `barril`?"
+enunciado_facil = "Una tupla guarda lo que lleva un barril y lo que pesa. El programa saca las 2 piezas y compila. Después de la línea 4, ¿qué se puede seguir usando de `barril`?"
+codigo = '''
+fn main() {
+    let barril = (String::from("ron"), 40);
+    let licor = barril.0;
+    let kilos = barril.1;
+    println!("{licor}: {kilos} kilos");
+}
+'''
+libro = "4.1"
+explicacion = """
+Cada pieza va por su cuenta. La `.0` es un `String`: entrega su llave a `licor`. La `.1` es un número, de los tipos [[copy|`Copy`]]: en
+`kilos` hay una fotocopia, y el 40 sigue en su sitio. La tupla se queda a medias, y Rust lo permite: `barril.1` se puede leer todavía.
+`barril` entero, no, porque le falta una pieza.
+"""
+explicacion_facil = """
+Cada pieza de la tupla va por su cuenta.
+
+- `barril.0` es un `String`. Entrega su llave a `licor`.
+- `barril.1` es un número, de los tipos [[copy|`Copy`]]. `kilos` recibe una copia, y el 40 sigue en la tupla.
+
+A la tupla le falta una pieza, y Rust lo permite.
+`barril.1` todavía se puede leer.
+`barril` entero ya no se puede usar.
+"""
+guion = "G05-un-barril-con-etiqueta"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos líneas se escriben igual. ¿Hacen lo mismo las dos piezas cuando se sacan?" },
+    { herramienta = "rayos_x", texto = "Mira cómo nació cada pieza en la línea 2. ¿Cuál tiene una llave?", lineas = [2, 3, 4], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Fuera de una tupla: tras `let n = 7;` y `let m = n;`, `n` sigue ahí. Tras `let t = String::from(\"té\");` y `let u = t;`, en `t` no queda nada." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+ron: 40 kilos
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Nada: las dos piezas han salido"
+malentendido = "los-numeros-se-mueven"
+feedback = "La primera, sí: era una llave, y la tiene `licor`. Pero un número no sale de donde está. En `kilos` hay una fotocopia, y `barril.1` sigue siendo 40."
+
+[[opcion_multiple.opciones]]
+texto = "La tupla entera, con la `.0` vacía"
+malentendido = "mover-vacia-el-original"
+feedback = "No queda un texto vacío: `barril.0` no se puede ni leer. Y a `barril` entero le falta una pieza, así que tampoco. La `.1` va por su cuenta, y esa sí."
+
+[[opcion_multiple.opciones]]
+texto = "Todo: lo que ha salido son copias"
+malentendido = "asignar-copia-string"
+feedback = "La del número, sí. La otra pieza es un `String`, y `let licor = barril.0;` no copia letras: entrega la llave. `barril.0` ya no puede abrir."
+
+[[opcion_multiple.opciones]]
+texto = "Solo la pieza `.1`, el peso"
+correcta = true
+al_acertar = "La tupla se queda a medias: sin la llave, pero con su número."
+
+[porque]
+razones = [
+    { texto = "El 40 ocupa poco, y lo que ocupa poco se copia", malentendido = "se-copia-lo-pequeno" },
+    { texto = "Al sacar la `.0`, las demás piezas se quedan sin dueño", malentendido = "mover-borra-datos" },
+    { texto = "El peso no tiene llave: al sacarlo se fotocopia", correcta = true },
+]

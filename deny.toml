@@ -1,0 +1,51 @@
+# Qué dependencias de Rust se aceptan (plan 7.6.2), con cargo-deny. La CI falla si entra una con otra
+# licencia, si alguna tiene un aviso de seguridad o si viene de un sitio que no es crates.io.
+#
+# En local: `cargo deny --workspace check`. Sin `--workspace` solo mira el juego de terminal, y todo le parece bien.
+
+[graph]
+# Lo que se publica: el juego de Windows y la web. Sin esto contaría también lo que Tauri usa en Linux y
+# en macOS, que no se compila nunca.
+targets = ["x86_64-pc-windows-msvc", "wasm32-unknown-unknown"]
+all-features = true
+
+[licenses]
+# Las que aprueba el plan. Todas dejan usar y repartir el código citando a quien lo hizo.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+]
+# Está aprobada aunque hoy no la use nadie.
+unused-allowed-license = "allow"
+# Cinco piezas de dentro de Tauri. La MPL-2.0 obliga a publicar los cambios que se hagan en sus propios
+# archivos, y aquí no se cambia ninguno. Van una a una para que otra nueva no entre sin que se vea.
+exceptions = [
+    { crate = "cssparser", allow = ["MPL-2.0"] },
+    { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+    { crate = "dtoa-short", allow = ["MPL-2.0"] },
+    { crate = "option-ext", allow = ["MPL-2.0"] },
+    { crate = "selectors", allow = ["MPL-2.0"] },
+]
+
+[advisories]
+# Los fallos de seguridad conocidos hacen fallar siempre. Para dejar pasar un aviso mientras no haya
+# arreglo: { id = "RUSTSEC-2026-0000", reason = "por qué aquí no afecta, y cuándo volver a mirarlo" }.
+ignore = []
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[bans]
+# Dos versiones de la misma pieza pesan más, pero no son un fallo: no se avisa.
+multiple-versions = "allow"
+# Una dependencia sin versión podría cambiar sola.
+wildcards = "deny"
+allow-wildcard-paths = true

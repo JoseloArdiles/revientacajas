@@ -1,0 +1,3896 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.47-tres-talleres-en-piezas.toml
+---
+{
+  "reto": "R03.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Parte: 333, sobra: 1\nCon bonus: 373\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa botin % ladrones;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 47,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:47\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |    ------------                               ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n6 |     botin % ladrones;\n  |                     - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa fn bonus(intentos) -> u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `)`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `)`\n --> src/main.rs:9:18\n  |\n9 | fn bonus(intentos) -> u32 {\n  |                  ^ expected one of `:`, `@`, or `|`\n  |\nhelp: if this is a parameter name, give it a type\n  |\n9 | fn bonus(intentos: TypeName) -> u32 {\n  |                  ++++++++++\nhelp: if this is a type, explicitly ignore the parameter name\n  |\n9 | fn bonus(_: intentos) -> u32 {\n  |          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a parameter name, give it a type"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a type, explicitly ignore the parameter name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n --> src/main.rs:9:14\n  |\n9 |     intentos * 10\n  |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     botin % ladrones\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←11,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin % ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin % ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `intentos`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `intentos`\n  --> src/main.rs:9:21\n   |\n 9 |     botin % ladrones\n   |                     ^ help: add `;` here\n10 |     intentos * 10\n   |     -------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     intentos * 10\n   |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←6,10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:18\n   |\n 9 |     intentos * 10\n   |                  ^ help: add `;` here\n10 |     botin % ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←10,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←11,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:10:11\n   |\n10 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 10,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:10:14\n   |\n10 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,9←6,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n --> src/main.rs:9:11\n  |\n9 |     botin % ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,9←6,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     intentos * 10\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:6:5\n  |\n6 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     botin % ladrones\n   |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `ladrones` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `ladrones` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     botin % ladrones\n   |             ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,9←11,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     intentos * 10\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,9←11,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     intentos * 10\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,9←6,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,9←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,9←10,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←11,9←10,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2",
+      "compila": true,
+      "salida": "Parte: 1, sobra: 333\nCon bonus: 41\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2,10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2,9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n --> src/main.rs:9:14\n  |\n9 |     intentos * 10\n  |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2,9←10,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     botin / ladrones\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2,9←11,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin / ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2,9←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin / ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `intentos`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `intentos`\n  --> src/main.rs:9:21\n   |\n 9 |     botin / ladrones\n   |                     ^ help: add `;` here\n10 |     intentos * 10\n   |     -------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     intentos * 10\n   |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←2,10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:18\n   |\n 9 |     intentos * 10\n   |                  ^ help: add `;` here\n10 |     botin / ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←10,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←11,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:10:11\n   |\n10 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←9,9←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 10,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:10:14\n   |\n10 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,9←2,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n --> src/main.rs:9:11\n  |\n9 |     botin / ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,9←2,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     intentos * 10\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:6:5\n  |\n6 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     botin / ladrones\n   |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `ladrones` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `ladrones` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     botin / ladrones\n   |             ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,9←11,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     intentos * 10\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←10,9←11,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     intentos * 10\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,9←2,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,9←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,9←10,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←11,9←10,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `intentos`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `intentos`\n  --> src/main.rs:9:21\n   |\n 9 |     botin % ladrones\n   |                     ^ help: add `;` here\n10 |     intentos * 10\n   |     -------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     intentos * 10\n   |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←6,10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:18\n   |\n 9 |     intentos * 10\n   |                  ^ help: add `;` here\n10 |     botin % ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←10,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←11,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:10:11\n   |\n10 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←2,9←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 10,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:10:14\n   |\n10 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `intentos`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `intentos`\n  --> src/main.rs:9:21\n   |\n 9 |     botin / ladrones\n   |                     ^ help: add `;` here\n10 |     intentos * 10\n   |     -------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     intentos * 10\n   |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←2,10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 11,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:11:14\n   |\n11 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:18\n   |\n 9 |     intentos * 10\n   |                  ^ help: add `;` here\n10 |     botin / ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←10,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←11,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:10:11\n   |\n10 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 10,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n  --> src/main.rs:10:14\n   |\n10 |     intentos * 10\n   |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←2,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:21\n   |\n 9 |     botin / ladrones\n   |                     ^ help: add `;` here\n10 |     botin % ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:6:5\n  |\n6 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←2,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←6,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:21\n   |\n 9 |     botin % ladrones\n   |                     ^ help: add `;` here\n10 |     botin / ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:6:5\n  |\n6 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n2 | fn bonus(intentos: u32) -> u32 {\n3 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `lo_que_sobra` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `lo_que_sobra` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let sobra = lo_que_sobra(caja, 3);\n   |                 ^^^^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←6,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←11,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:10:11\n   |\n10 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←10,9←11,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:10:11\n   |\n10 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←2,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n --> src/main.rs:9:11\n  |\n9 |     botin / ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n --> src/main.rs:9:11\n  |\n9 |     botin / ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←6,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n --> src/main.rs:9:11\n  |\n9 |     botin % ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n --> src/main.rs:9:11\n  |\n9 |     botin % ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←10,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n --> src/main.rs:9:14\n  |\n9 |     intentos * 10\n  |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,6←11,9←10,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `*`",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error: expected one of `!` or `::`, found `*`\n --> src/main.rs:9:14\n  |\n9 |     intentos * 10\n  |              ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,9←6,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n --> src/main.rs:9:11\n  |\n9 |     botin % ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,9←6,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     botin / ladrones\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:2:5\n  |\n2 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     botin % ladrones\n   |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `ladrones` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `ladrones` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     botin % ladrones\n   |             ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,9←11,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin / ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←2,9←11,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin / ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,9←2,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 9,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n --> src/main.rs:9:11\n  |\n9 |     botin / ladrones\n  |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,9←2,10←11,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:10:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     botin % ladrones\n 7 | }\n   | - ...matches this closing brace\n...\n10 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:2:5\n  |\n2 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n  --> src/main.rs:10:5\n   |\n10 |     botin / ladrones\n   |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `ladrones` in this scope",
+          "linea": 10,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `ladrones` in this scope\n  --> src/main.rs:10:13\n   |\n10 |     botin / ladrones\n   |             ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,9←11,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin % ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,9←11,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:9:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 |     botin % ladrones\n7 | }\n  | - ...matches this closing brace\n8 |\n9 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←2,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:21\n   |\n 9 |     botin / ladrones\n   |                     ^ help: add `;` here\n10 |     botin % ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:2:5\n  |\n2 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←2,10←11,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:11:11\n   |\n11 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←6,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `botin`",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error: expected `;`, found `botin`\n  --> src/main.rs:9:21\n   |\n 9 |     botin % ladrones\n   |                     ^ help: add `;` here\n10 |     botin / ladrones\n   |     ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `intentos` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `intentos` in this scope\n --> src/main.rs:2:5\n  |\n2 |     intentos * 10\n  |     ^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:28\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n  |    -----                   ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nhelp: consider returning the local binding `intentos`\n  |\n6 | fn bonus(intentos: u32) -> u32 {\n7 +     intentos\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `bonus` in this scope",
+          "linea": 18,
+          "columna": 39,
+          "texto": "error[E0425]: cannot find function `bonus` in this scope\n  --> src/main.rs:18:39\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←6,10←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:11:11\n   |\n11 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←11,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `/`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `/`\n  --> src/main.rs:10:11\n   |\n10 |     botin / ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←9,9←11,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `%`",
+          "linea": 10,
+          "columna": 11,
+          "texto": "error: expected one of `!` or `::`, found `%`\n  --> src/main.rs:10:11\n   |\n10 |     botin % ladrones\n   |           ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,9←2,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,9←2,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,9←6,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,9←6,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,6←11,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 7,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:7:1\n  |\n5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n  |                                                   - this opening brace...\n6 | }\n  | - ...matches this closing brace\n7 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,9←6,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,9←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,9←10,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←2,9←10,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,9←2,10←9,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,9←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,9←10,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,9←10,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←2,10←6,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←6,10←2,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←10,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←9,9←10,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,9←2,10←6,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,9←2,10←9,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,9←6,10←2,11←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,9←6,10←9,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,10←2,11←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←11,6←10,10←6,11←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 3,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:3:1\n  |\n1 | fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n  |                                                        - this opening brace...\n2 | }\n  | - ...matches this closing brace\n3 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

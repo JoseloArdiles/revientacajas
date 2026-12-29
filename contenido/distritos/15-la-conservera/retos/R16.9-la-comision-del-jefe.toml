@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.9"
+tipo = "predecir_salida"
+titulo = "La comisión del Jefe"
+nivel = "N2"
+conceptos = ["C16.1"]
+estado = "publicado"
+enunciado = "De cada botín, el Jefe se queda con el 10 %. ¿Qué imprime este programa?"
+enunciado_facil = "De cada 100 monedas, el Jefe se queda con 10. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let comision = 10;
+    let neto = |botin: u32| botin - botin * comision / 100;
+    println!("{} {}", neto(500), neto(90));
+}
+'''
+guion = "G16-la-comision"
+libro = "13.1"
+explicacion = """
+`comision` no es un parámetro de la navaja: la lleva en el bolsillo. Eso es la [[captura]], y una `fn` no podría hacerlo. La cuenta se hace en cada llamada: a 500 se le
+quitan 50, y a 90, 9. Quedan 450 y 81.
+"""
+explicacion_facil = """
+`neto` es una closure: una función sin nombre.
+Usa `comision`, que está fuera y no es un parámetro. Es la [[captura]].
+Una `fn` no puede hacerlo.
+
+La cuenta se hace en cada llamada:
+
+- A 500 se le quitan 50. Quedan 450.
+- A 90 se le quitan 9. Quedan 81.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "A `neto` solo se le da el botín. ¿De dónde saca la comisión?" },
+    { herramienta = "rayos_x", texto = "Haz la cuenta de la línea 3 una vez por llamada. La multiplicación y la división van antes que la resta.", lineas = [2, 3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let tapa = 5;` y `let peso = |g: u32| g + tapa;`, `peso(80)` da 85, y `peso(20)`, 25." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+450 81
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+500 90
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Eso es lo que entra en `neto`. Lo que sale es la cuenta de detrás de las barras, que quita la comisión."
+
+[[predecir_salida.conocidas]]
+salida = '''
+450 450
+'''
+malentendido = "la-closure-se-calcula-una-vez"
+feedback = "Con 500, la cuenta está bien. Pero no se queda guardada: con 90 se hace otra vez, desde el principio."

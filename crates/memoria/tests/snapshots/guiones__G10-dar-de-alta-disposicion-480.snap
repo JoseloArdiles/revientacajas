@@ -1,0 +1,31 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G10-dar-de-alta a 480 de ancho, 228 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×36
+   j1             Archivo tienda Quieta                      (26, 52) 436×30 halo
+── Paso 2 · línea 1
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×124
+   j1             Modulo tienda (tienda.rs) Quieta           (26, 36) 436×82 halo
+   j2             Funcion pub precio Quieta                  (42, 82) 414×30 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×176
+   j1             Modulo tienda (tienda.rs) Activa           (26, 36) 436×82
+   j2             Funcion pub precio Activa                  (42, 82) 414×30
+   j3             Visita precio (tienda::precio) Quieta      (26, 124) 436×46 halo
+   camino         camino 26,43 26,43 26,89 42,89 →           (8, 8) 464×176
+── Paso 4 · línea 5
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×212
+   j1             Modulo tienda (tienda.rs) Quieta           (26, 36) 436×82
+   j2             Funcion pub precio Quieta                  (42, 82) 414×30
+   j3             Visita precio (tienda::precio) Quieta      (26, 124) 436×46
+   j4             Funcion main Quieta                        (26, 176) 436×30 halo
+── Paso 5 · línea 6
+   zona-tablero   zona «El edificio (crate)»                 (8, 8) 464×212
+   j1             Modulo tienda (tienda.rs) Quieta           (26, 36) 436×82
+   j2             Funcion pub precio Activa                  (42, 82) 414×30 halo
+   j3             Visita precio (tienda::precio) Activa      (26, 124) 436×46
+   j4             Funcion main Activa                        (26, 176) 436×30
+   camino         camino 26,183 10,183 10,131 26,131 26,131 26,89 42,89 → (8, 8) 464×212

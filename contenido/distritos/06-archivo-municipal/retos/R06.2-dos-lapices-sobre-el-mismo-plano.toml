@@ -1,0 +1,90 @@
+#:schema ../../../esquema/reto.schema.json
+# El código del temario, con un `println!` al final para que «compila» tenga una salida que elegir.
+id = "R06.2"
+tipo = "compila"
+titulo = "Dos lápices sobre el mismo plano"
+nivel = "N2"
+conceptos = ["C06.3", "C06.2"]
+estado = "publicado"
+enunciado = "Dos dibujantes añaden cada uno un patio al plano. ¿Compila este programa?"
+enunciado_facil = "El plano tiene 2 dibujantes, y cada uno añade un patio. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let lapiz_a = &mut plano;
+    let lapiz_b = &mut plano;
+    lapiz_a.push_str(", patio norte");
+    lapiz_b.push_str(", patio sur");
+    println!("Plano: {plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Solo cabe **un pase de obra** a la vez. El de `lapiz_a` se pide en la línea 3 y se usa por última vez en la 5. El de `lapiz_b` se
+pide en la 4, en medio: artículo E0499. No importa que las dos escrituras vayan una detrás de otra. Importa que, cuando se pide
+el segundo pase, el primero no ha terminado. Si la línea 5 fuera antes que la 4, compilaría.
+"""
+explicacion_facil = """
+Un pase de obra es un permiso para cambiar un valor.
+Solo puede haber **un pase de obra** a la vez.
+
+- El de `lapiz_a` va de la línea 3 a la 5.
+- El de `lapiz_b` se pide en la línea 4, en medio.
+
+Los 2 coinciden. Es el artículo E0499.
+
+Si la línea 5 fuera antes que la 4, compilaría.
+El primer pase terminaría antes de pedir el segundo.
+"""
+guion = "G06-dos-lapices"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos pases de obra puede haber a la vez sobre el mismo valor?" },
+    { herramienta = "rayos_x", texto = "Mira en qué línea se pide cada pase y en cuál se usa por última vez.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let mut turnos = vec![1, 2];
+    let ana = &mut turnos;
+    ana.push(3); // Ana termina aquí
+    let luis = &mut turnos;
+    luis.push(4);
+    println!("{turnos:?}");
+}
+''', salida = '''
+[1, 2, 3, 4]
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0499", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `lapiz_a` y a `lapiz_b` les falta `mut`"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "El permiso para escribir ya está en `&mut`. Los lápices solo llevarían `mut` si después guardaran otro pase distinto."
+
+[[compila.motivos]]
+texto = "Un `String` no se puede cambiar después de crearlo"
+malentendido = "string-inmutable"
+feedback = "Sí se puede, porque `plano` lleva `mut`. Con un solo lápiz este programa compilaría."
+
+[[compila.motivos]]
+texto = "El segundo lápiz llega antes de que acabe el primero"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Plano: planta baja, patio norte, patio sur
+'''
+malentendido = "obras-seguidas-no-chocan"
+feedback = "Las escrituras van una detrás de otra, sí. Pero `lapiz_b` se pide en la línea 4, y `lapiz_a` todavía tiene que escribir en la 5."
+
+[[compila.salidas]]
+salida = '''
+Plano: planta baja, patio sur
+'''
+malentendido = "segundo-pase-pisa"
+feedback = "Un segundo pase no borra lo que hizo el primero ni ocupa su sitio. Si hay uno en marcha, el Escribano no da otro."

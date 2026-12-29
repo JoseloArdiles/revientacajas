@@ -1,0 +1,78 @@
+# Guion G05-aceite-para-el-farol: la lámina de R05.68, con su mismo código: una entrega dentro de un bucle (C05.4). No
+# compila: E0382 en la segunda vuelta. El comprobador de la lámina no sabe de bucles, y `rustc` señala también la línea del
+# `for`: por eso el error va con `rechazar`.
+id = "G05-aceite-para-el-farol"
+titulo = "Aceite para el farol"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let turnos = 3;
+    let aceite = String::from("aceite");
+    for turno in 1..=turnos {
+        let farol = aceite;
+        println!("Turno {turno}: {farol} en el farol");
+    }
+    println!("Han pasado {turnos} turnos");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 5 }] }
+lineas_sin_paso = [
+    { linea = 8, motivo = "El programa no compila: hasta aquí no se llega." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "turnos", tipo = "i32", valor = { entero = 3 } }]
+narracion = "Un número, en la bandeja. No tiene llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "aceite", tipo = "String", valor = { texto = "aceite" } }]
+narracion = "El aceite, en la taquilla 08. Hay una llave, la de `aceite`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "turnos" },
+    { op = "vuelta", numero = 1 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "turno", tipo = "i32", valor = { entero = 1 } },
+]
+narracion = "Primera vuelta. `turnos` solo se lee: es un número."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "aceite", a = "farol" }]
+narracion = "`aceite` entrega su llave a `farol`, que vive dentro del bucle."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "turno" },
+    { op = "usar", variable = "farol" },
+]
+narracion = "En esta vuelta, todo bien: `farol` puede leer."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Acaba la vuelta. Se va `farol`, y la 08 se vacía. En `aceite` queda el gancho vacío."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "vuelta", numero = 2 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "turno", tipo = "i32", valor = { entero = 2 } },
+]
+narracion = "Segunda vuelta. `aceite` nació fuera del bucle: no vuelve a empezar."
+
+[[paso]]
+linea = 5
+ops = [{ op = "rechazar", codigo = "E0382", relacionadas = [3, 4], mensaje = "`aceite` ya entregó su llave en la vuelta anterior.", variable = "aceite" }]
+narracion = "La misma línea de antes pide otra vez la llave, y ya se entregó en la primera vuelta. Artículo E0382."

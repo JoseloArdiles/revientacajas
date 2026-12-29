@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `cajas` (u8) guarda 250 en la bandeja. Ocupa 1 byte y caben los números del 0 al 255.
+   bandeja b1 de main
+     c3 cajas: u8, vivo, valor 250
+── Paso 3 · línea 3
+   Línea 3: `piso` (i8) guarda -3 en la bandeja. Ocupa 1 byte y caben los números del -128 al 127.
+   bandeja b1 de main
+     c3 cajas: u8, vivo, valor 250
+     c4 piso: i8, vivo, valor -3
+── Paso 4 · línea 4
+   Línea 4: `botin` (i32) guarda 70000 en la bandeja. Ocupa 4 bytes y caben los números del -2147483648 al 2147483647.
+   bandeja b1 de main
+     c3 cajas: u8, vivo, valor 250
+     c4 piso: i8, vivo, valor -3
+     c5 botin: i32, vivo, valor 70000
+── Paso 5 · línea 5
+   Línea 5: `rota` (bool) guarda false en la bandeja. Ocupa 1 byte.
+   bandeja b1 de main
+     c3 cajas: u8, vivo, valor 250
+     c4 piso: i8, vivo, valor -3
+     c5 botin: i32, vivo, valor 70000
+     c6 rota: bool, vivo, valor false
+── Paso 6 · línea 6
+   Línea 6: Se lee `cajas`: vale 250. Se lee `piso`: vale -3. Se lee `botin`: vale 70000. Se lee `rota`: vale false.
+   bandeja b1 de main
+     c3 cajas: u8, vivo, valor 250
+     c4 piso: i8, vivo, valor -3
+     c5 botin: i32, vivo, valor 70000
+     c6 rota: bool, vivo, valor false

@@ -1,0 +1,15 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `telegrama` (Option<&str>) guarda None en la bandeja.
+   bandeja b1 de main
+     c4 telegrama: Option<&str>, vivo, None
+── Paso 3 · línea 3
+   Línea 3: El programa entra en pánico en la línea 3: «called `Option::unwrap()` on a `None` value». Aquí se para.
+   bandeja b1 de main
+     c4 telegrama: Option<&str>, vivo, None

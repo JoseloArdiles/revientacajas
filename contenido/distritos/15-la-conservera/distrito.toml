@@ -1,0 +1,83 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 15 de la Línea 1 (canon c.1): un iterador es una cinta transportadora que pasa por estaciones, y no se mueve hasta que
+# alguien recoge al final. Una *closure* es una navaja con bolsillo. Ojo: la parada es la 15, y su capítulo, el 16: llaves C16.* y
+# retos R16.*. En el Libro es el 13.
+#
+# Una hucha, dos cajas fuertes y una blindada, que es opcional, con las mezcladas de paradas anteriores: una en la hucha y dos en cada
+# una de las demás. La hucha va de qué es una navaja y de cómo se ponen las latas en la cinta; la de las estaciones, de quién transforma,
+# quién recoge y en qué orden; la de expedición, del bolsillo, de ordenar y de bucles que se vuelven cintas, y la blindada aprieta lo mismo.
+# Se llega con la Torre y La Maqueta hechas, quizá sin haber pasado por el Ayuntamiento: nada de módulos ni de `pub`. No lleva minijuego.
+id = "15-la-conservera"
+parada = 15
+nombre = "La Conservera del Muelle"
+publicado = true
+capitulos_libro = ["13.1", "13.2", "13.3", "13.4"]
+capitulos_temario = [16]
+conceptos = ["C16.1", "C16.2", "C16.3", "C16.4", "C16.5", "C16.6", "C16.7", "C16.8", "C16.9", "C16.10"]
+plan = "plan.md"
+etapa_relacionada = "etapa12_iteradores"
+desbloqueo = { tras = ["13-torre-del-reloj", "14-la-maqueta"] }
+pestillo = "Hasta que alguien recoja"
+insignia = "la_cinta_arranca"
+
+[[cajas]]
+id = "navaja"
+nombre = "La hucha de la navaja"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C16.1", nivel = "N1", variantes = ["R16.11", "R16.12", "R16.13"] },
+    { concepto = "C16.4", nivel = "N1", variantes = ["R16.14", "R16.15", "R16.16"] },
+    { concepto = "C16.1", nivel = "N2", variantes = ["R16.9", "R16.17", "R16.18"] },
+    { concepto = "C16.4", nivel = "N2", variantes = ["R16.7", "R16.19", "R16.20"] },
+]
+
+[[cajas]]
+id = "estaciones"
+nombre = "La caja de las estaciones"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C16.6", nivel = "N1", variantes = ["R16.21", "R16.22", "R16.23"] },
+    { concepto = "C16.5", nivel = "N2", variantes = ["R16.2", "R16.8", "R16.24"] },
+    { concepto = "C16.7", nivel = "N2", variantes = ["R16.1", "R16.25", "R16.26"] },
+    { concepto = "C16.8", nivel = "N2", variantes = ["R16.3", "R16.27", "R16.28"] },
+    { concepto = "C16.7", nivel = "N3", variantes = ["R16.5", "R16.29", "R16.30"] },
+]
+
+[[cajas]]
+id = "expedicion"
+nombre = "La caja de expedición"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C16.2", nivel = "N2", variantes = ["R16.4", "R16.31", "R16.32"] },
+    { concepto = "C16.3", nivel = "N2", variantes = ["R16.33", "R16.34", "R16.35"] },
+    { concepto = "C16.9", nivel = "N2", variantes = ["R16.10", "R16.36", "R16.37"] },
+    { concepto = "C16.5", nivel = "N3", variantes = ["R16.6", "R16.38", "R16.39"] },
+    { concepto = "C16.10", nivel = "N3", variantes = ["R16.40", "R16.41", "R16.42"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de lo que no se ve por fuera: si se presta o se entrega, si se copia, y qué pasa cuando no
+# llega nada o dos empatan.
+[[cajas]]
+id = "doble-fondo"
+nombre = "La caja del doble fondo"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C16.4", nivel = "N2", variantes = ["R16.50", "R16.51"] },
+    { concepto = "C16.6", nivel = "N2", variantes = ["R16.52", "R16.53"] },
+    { concepto = "C16.2", nivel = "N3", variantes = ["R16.54", "R16.55"] },
+    { concepto = "C16.3", nivel = "N3", variantes = ["R16.56", "R16.57"] },
+    { concepto = "C16.8", nivel = "N3", variantes = ["R16.58", "R16.59"] },
+    { concepto = "C16.9", nivel = "N3", variantes = ["R16.60", "R16.61"] },
+]
+
+[caja_del_distrito]
+montaje = "J16m"
+reto = "J16"

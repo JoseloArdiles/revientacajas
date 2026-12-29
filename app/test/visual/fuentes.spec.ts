@@ -38,7 +38,7 @@ test('una pantalla sin código no descarga Recursive', async ({ page }) => {
 });
 
 test('el primer código descarga Recursive, una vez', async ({ page }) => {
-	const { pedidos, estado } = await abrir(page, '/', '#titulo-reto');
+	const { pedidos, estado } = await abrir(page, '/dev/reto/R00.1', '#titulo-reto');
 	expect(pedidos).toEqual(['archivo.woff2', 'besley.woff2', 'recursive-codigo.woff2']);
 	expect(estado).toEqual({ Archivo: 'loaded', Besley: 'loaded', Recursive: 'loaded' });
 });

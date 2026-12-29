@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.27"
+tipo = "hueco"
+titulo = "A y catorce, en la calle"
+nivel = "N2"
+conceptos = ["C15.5", "C12.7"]
+estado = "publicado"
+enunciado = "Del sótano a la calle se tardan cuatro minutos. A la prueba del cronómetro le falta la última línea. ¿Cuál es?"
+enunciado_facil = "Del sótano a la calle se tardan 4 minutos. A la prueba del cronómetro le falta la última línea. ¿Cuál es?"
+codigo = '''
+fn llegada(salida: u32) -> Result<u32, String> {
+    if salida > 55 {
+        return Err(String::from("ya no da tiempo"));
+    }
+    Ok(salida + 4)
+}
+
+#[test]
+fn saliendo_a_y_diez() -> Result<(), String> {
+    let minuto = llegada(10)?;
+    assert_eq!(minuto, 14);
+    @@final@@
+}
+'''
+libro = "11.1"
+etiquetas = ["prueba-propia"]
+explicacion = """
+La firma de la prueba promete un `Result<(), String>`: si algo va mal, un `Err` con su motivo, y si va bien, un `Ok` con `()` dentro, que quiere decir «nada más que añadir».
+De lo malo se encarga el [[interrogacion|`?`]]. Lo bueno hay que escribirlo, y es la última línea: `Ok(())`.
+"""
+explicacion_facil = """
+La firma de la prueba promete un `Result<(), String>`:
+
+- Si algo va mal, un `Err` con su motivo. De eso se encarga el [[interrogacion|`?`]].
+- Si va bien, un `Ok` con `()` dentro. Eso hay que escribirlo.
+
+`()` quiere decir que no hay nada más que añadir.
+La última línea es `Ok(())`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué promete la firma de la prueba para cuando todo sale bien?" },
+    { herramienta = "rayos_x", texto = "Compara lo que va delante de la coma en cada `Result`. No es lo mismo.", lineas = [1, 9] },
+    { herramienta = "chuleta", texto = "`fn llave() -> Result<u32, String>` puede acabar en `Ok(7)`: dentro va lo que dice su firma, un `u32`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test saliendo_a_y_diez ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Ok(minuto)", "()", "Ok(())"]
+
+[[hueco.huecos]]
+id = "final"
+ancho = 10
+aceptadas = [{ texto = "Ok(())" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Ok(minuto)"
+malentendido = "la-prueba-entrega-lo-probado"
+feedback = "El `Ok` hace falta. Pero esta firma no promete ningún número: el minuto ya se ha comprobado, y nadie lo espera."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "()"
+malentendido = "el-ok-final-se-pone-solo"
+feedback = "No hay nada más que contar, es verdad. Pero la firma promete un `Result`, y ese «nada» va metido en su `Ok`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]

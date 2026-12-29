@@ -1,0 +1,118 @@
+# Guion G06-el-nombre-mas-largo: la lámina de R06.52, con su mismo código. Compila. En un bucle, un pase puede ir cambiando de sitio
+# sin tocar lo que miraba (C06.1).
+id = "G06-el-nombre-mas-largo"
+titulo = "El nombre más largo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let faro = String::from("faro");
+    let molino = String::from("molino");
+    let muelle = String::from("muelle");
+    let mut largo = &faro;
+    for nombre in [&molino, &muelle] {
+        if nombre.len() > largo.len() {
+            largo = nombre;
+        }
+    }
+    println!("{largo} y {faro}");
+}
+'''
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let faro = Taquilla("faro");
+    let molino = Taquilla("molino");
+    let muelle = Taquilla("muelle");
+    println!("{} {} {}", faro.0, molino.0, muelle.0);
+}
+'''
+resultado = { tipo = "compila", salida = "molino y faro\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "faro", tipo = "String", valor = { texto = "faro" } }]
+narracion = "El primer nombre, en su taquilla: cuatro letras."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "molino", tipo = "String", valor = { texto = "molino" } }]
+narracion = "El segundo, con seis."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "muelle", tipo = "String", valor = { texto = "muelle" } }]
+narracion = "Y el tercero, con otras seis."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "declarar", variable = "largo", tipo = "&String", mutable = true, valor = { pase = { de = "faro", tipo = "visita" } } },
+]
+narracion = "`largo` guarda un pase de visita a `faro`. Lleva `mut`: más adelante podrá guardar otro."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "nombre", tipo = "&String", valor = { pase = { de = "molino", tipo = "visita" } } },
+]
+narracion = "Primera vuelta. `nombre` mira `molino`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "nombre" }, { op = "usar", variable = "largo" }]
+narracion = "¿6 es mayor que 4? Sí."
+
+[[paso]]
+linea = 8
+ops = [{ op = "asignar", variable = "largo", valor = { copiar = "nombre" } }]
+narracion = "`largo` recibe una fotocopia del pase de `nombre`, y su flecha pasa a `molino`. En la taquilla de `faro` no se ha escrito nada."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `nombre`. `largo` sigue mirando `molino`, porque nació fuera del bucle."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "nombre", tipo = "&String", valor = { pase = { de = "muelle", tipo = "visita" } } },
+]
+narracion = "Segunda vuelta, y ahora se mira `muelle`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "nombre" }, { op = "usar", variable = "largo" }]
+narracion = "¿6 es mayor que 6? No: son iguales. La línea 8 se salta, y `largo` no se mueve."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "No quedan más nombres, y el bucle se acaba."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "largo" },
+    { op = "usar", variable = "faro" },
+    { op = "imprimir", texto = "molino y faro" },
+]
+narracion = "Dos textos distintos: `largo` lleva a `molino`, y `faro` está como al principio."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los tres dueños, y sus taquillas se vacían."

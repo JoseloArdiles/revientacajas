@@ -1,0 +1,173 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-dos-estaciones a 1280 de ancho, 433 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67 halo
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67 halo
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67 halo
+   j6             tarjeta Extremo «¿quién recoge?»           (957, 36) 305×67 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 3 · línea 12
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 4 · línea 5
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30 halo
+   j8             tarjeta Lata «10»                          (331, 111) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 5 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 6 · línea 5
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30 halo
+   j11            tarjeta Lata «20»                          (331, 164) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 7 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 8 · línea 5
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30
+   j13            tarjeta Lata «3»                           (18, 202) 305×30 halo
+   j14            tarjeta Lata «30»                          (331, 202) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 9 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30
+   j13            tarjeta Lata «3»                           (18, 202) 305×30
+   j14            tarjeta Lata «30»                          (331, 202) 305×30
+   j15            tarjeta Lata «30»                          (644, 202) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×56
+── Paso 10 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30
+   j13            tarjeta Lata «3»                           (18, 202) 305×30
+   j14            tarjeta Lata «30»                          (331, 202) 305×30
+   j15            tarjeta Lata «30»                          (644, 202) 305×30
+   j16            tarjeta Extremo «50»                       (957, 240) 305×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×88
+   c17            casillero total Vivo                       (18, 355) 561×48 halo
+── Paso 11 · línea 13
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30
+   j13            tarjeta Lata «3»                           (18, 202) 305×30
+   j14            tarjeta Lata «30»                          (331, 202) 305×30
+   j15            tarjeta Lata «30»                          (644, 202) 305×30
+   j16            tarjeta Extremo «50»                       (957, 240) 305×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124
+   b1             bandeja de main                            (8, 329) 581×88
+   c17            casillero total Vivo                       (18, 355) 561×48 halo
+── Paso 12 · línea 14
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×285
+   j3             tarjeta Extremo «[1, 2, 3].iter()»         (18, 36) 305×67
+   j4             tarjeta Estacion «map(x * 10)»             (331, 36) 305×67
+   j5             tarjeta Estacion «filter(x > 10)»          (644, 36) 305×67
+   j6             tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j7             tarjeta Lata «1»                           (18, 111) 305×30
+   j8             tarjeta Lata «10»                          (331, 111) 305×30
+   j9             tarjeta Lata «10»                          (644, 111) 305×45
+   j10            tarjeta Lata «2»                           (18, 164) 305×30
+   j11            tarjeta Lata «20»                          (331, 164) 305×30
+   j12            tarjeta Lata «20»                          (644, 164) 305×30
+   j13            tarjeta Lata «3»                           (18, 202) 305×30
+   j14            tarjeta Lata «30»                          (331, 202) 305×30
+   j15            tarjeta Lata «30»                          (644, 202) 305×30
+   j16            tarjeta Extremo «50»                       (957, 240) 305×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 301) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 301) 581×124

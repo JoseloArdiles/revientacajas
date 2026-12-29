@@ -1,0 +1,97 @@
+# Guion G05-un-barco-con-dos-rotulos: la lámina de R05.64, con su mismo código: dos `=` que se escriben igual. El del
+# literal no entrega nada, y el del `String`, la llave (C05.2). Compila.
+id = "G05-un-barco-con-dos-rotulos"
+titulo = "Un barco con dos rótulos"
+escena = "memoria"
+codigo = '''
+fn pintar(mut rotulo: String) {
+    rotulo.push_str(" II");
+    println!("En la proa: {rotulo}");
+}
+
+fn main() {
+    let barco = "Marina";
+    let carga = String::from("canela");
+    let popa = barco;
+    pintar(String::from(barco));
+    let bodega = carga;
+    println!("En la popa: {popa}");
+    println!("Carga: {bodega}, barco: {barco}");
+}
+'''
+resultado = { tipo = "compila", salida = "En la proa: Marina II\nEn la popa: Marina\nCarga: canela, barco: Marina\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "barco", valor = { literal = "Marina" } }]
+narracion = "`barco` mira unas letras escritas en el programa. No hay taquilla ni llave."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "canela" } }]
+narracion = "`carga`, en cambio, tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 9
+ops = [{ op = "copiar", de = "barco", a = "popa" }]
+narracion = "No se entrega nada: ahora hay dos variables que miran el mismo rótulo."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "barco" },
+    { op = "entrar", funcion = "pintar", firma = 1, argumentos = [
+        { parametro = "rotulo", tipo = "String", mutable = true, valor = { texto = "Marina" } },
+    ] },
+]
+narracion = "`String::from` lee el rótulo y copia sus letras en la taquilla 09. Lo que entra en `pintar` es la llave de esa copia."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "rotulo", nuevo = { texto = "Marina II" } }]
+narracion = "El «II» se escribe en la 09. El rótulo de `barco` no cambia."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "rotulo" },
+    { op = "imprimir", texto = "En la proa: Marina II" },
+]
+narracion = "La función lee su taquilla."
+
+[[paso]]
+linea = 4
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja y se vacía la 09. `barco` sigue como al principio."
+
+[[paso]]
+linea = 11
+ops = [{ op = "mover", de = "carga", a = "bodega" }]
+narracion = "Se escribe como la línea 9, pero aquí sí hay una llave: `carga` la entrega y se queda con el gancho vacío."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "usar", variable = "popa" },
+    { op = "imprimir", texto = "En la popa: Marina" },
+]
+narracion = "`popa` mira el rótulo del programa, sin el «II»."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "bodega" },
+    { op = "usar", variable = "barco" },
+    { op = "imprimir", texto = "Carga: canela, barco: Marina" },
+]
+narracion = "Se pide `bodega`, que tiene la llave, y `barco`, que nunca ha necesitado ninguna. Todo en orden."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `bodega`, y se vacía la 08."

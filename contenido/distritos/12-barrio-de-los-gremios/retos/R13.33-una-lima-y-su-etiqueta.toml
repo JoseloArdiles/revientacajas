@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.33"
+tipo = "senalar"
+titulo = "Una lima y su etiqueta"
+nivel = "N3"
+conceptos = ["C13.3", "C13.1"]
+estado = "publicado"
+enunciado = "Llega una lima de 20: se guarda en el cajón y se le pone su etiqueta. Solo hay números, y aun así no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "Llega una lima de 20. Se guarda en el cajón y se le pone su etiqueta. Solo hay números, pero el programa no compila. ¿Qué línea señala el Escribano?"
+codigo = '''
+use std::fmt::Display;
+
+fn rotular<P: Display>(pieza: P) {
+    println!("Etiqueta: {pieza}");
+}
+
+fn guardar<T: Clone>(cajon: &mut Vec<T>, pieza: T) {
+    cajon.push(pieza.clone());
+    rotular(pieza);
+}
+
+fn main() {
+    let mut cajon = vec![12, 15];
+    guardar(&mut cajon, 20);
+    println!("Limas: {}", cajon.len());
+}
+'''
+libro = "10.2"
+explicacion = """
+`guardar` pide `Clone`, y con eso le basta para la línea 8. Pero en la 9 llama a otro molde, y `rotular` solo acepta lo que lleve
+[[display|`Display`]]. De una `T` no se sabe: artículo E0277. Un molde tiene que pedir también lo que exijan los moldes a los que llama:
+`<T: Clone + Display>`. Que hoy solo haya números no cuenta.
+"""
+explicacion_facil = """
+`guardar` pide `Clone`. Con eso le basta para la línea 8.
+En la línea 9 llama a `rotular`, que solo acepta tipos con [[display|`Display`]].
+`guardar` no ha pedido `Display` para su `T`: artículo E0277.
+
+Se arregla pidiendo los 2 traits: `<T: Clone + Display>`.
+Da igual que hoy solo haya números. El Escribano (el compilador) piensa en cualquier `T`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos moldes, y uno llama al otro. ¿Piden lo mismo?" },
+    { herramienta = "rayos_x", texto = "Compara lo que pide cada firma. Después, busca dónde se juntan.", lineas = [3, 7] },
+    { herramienta = "chuleta", texto = "Si `menor` pide `PartialOrd`, `fn peor<T: PartialOrd>` puede llamar a `menor`. Con `fn peor<T>`, no compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]
+
+[senalar]
+pregunta = "Toca la línea en la que el Escribano pone la marca."
+lineas = [9]
+
+[porque]
+razones = [
+    { texto = "`pieza` ya se entregó en la línea de arriba, con el `push`", malentendido = "clonar-mueve" },
+    { texto = "`rotular` exige una insignia que `guardar` no le ha pedido a `T`", correcta = true },
+    { texto = "`T` es un tipo que nadie ha definido, y `rotular` no lo conoce", malentendido = "la-t-es-un-tipo-que-falta" },
+]

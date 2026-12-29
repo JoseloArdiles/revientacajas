@@ -1,0 +1,100 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J11m: dice lo que tiene que salir. El fallo es el `=`, y no un `insert`: se pierde lo mismo, pero así no se pregunta otra vez
+# lo de R11.47. Se marca también el `or_insert(0)` para que haya que ver cuál de las dos cosas falla. La línea entera no cabe en un móvil.
+id = "R11.49"
+tipo = "arreglar"
+titulo = "A Reme le faltan nueve"
+nivel = "N2"
+conceptos = ["C11.8", "C11.7"]
+estado = "publicado"
+enunciado = "Reme ha contado 13 bultos, pero en la copia del Palanca salen 4. Lo de él sí cuadra. ¿Cómo tiene que quedar la zona marcada?"
+enunciado_facil = "Reme ha contado 13 bultos, pero la copia del Palanca dice 4. La cuenta del Palanca sí está bien. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let clave = apodo.to_string();
+        *totales.entry(clave).@@cuenta:or_insert(0) = *bultos@@;
+    }
+    totales
+}
+
+fn main() {
+    let golpes = [("Reme", 9), ("Palanca", 5), ("Reme", 4)];
+    let totales = total_por_ladron(&golpes);
+    println!("Reme: {}", totales["Reme"]);
+    println!("Palanca: {}", totales["Palanca"]);
+    println!("Perchas: {}", totales.len());
+}
+'''
+libro = "8.3"
+explicacion = """
+[[entry|`or_insert`]] da un pase de obra a lo que hay en la percha, y con él se puede hacer de todo. Con `=` se cambia por lo nuevo, igual
+que haría un `insert`, y los 9 primeros se pierden. Con `+=` se suma a lo que ya había. El fallo solo se nota en quien sale más de una vez:
+con una lista sin nombres repetidos, esta copia parecería buena.
+"""
+explicacion_facil = """
+[[entry|`or_insert`]] da un pase de obra: el permiso para cambiar el número guardado.
+
+- Con `=`, el número nuevo quita el de antes. Reme pierde sus 9 primeros.
+- Con `+=`, el número nuevo se suma al de antes.
+
+El fallo solo se nota si un nombre sale más de una vez.
+Con una lista sin nombres repetidos, esta copia parecería buena.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde han ido a parar los 9 primeros bultos de Reme cuando llegan los otros 4?" },
+    { herramienta = "rayos_x", texto = "Reme pasa dos veces por esta línea. La percha es la misma: mira qué se hace con lo que ya colgaba de ella.", lineas = [10] },
+    { herramienta = "chuleta", texto = "Si `n` vale 5 y `p` es su pase de obra, `*p = 2;` deja un 2, y `*p += 2;` deja un 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme: 4
+Palanca: 5
+Perchas: 2
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Reme: 13
+Palanca: 5
+Perchas: 2
+'''
+
+[[arreglar.arreglos]]
+zonas = { cuenta = "or_insert(0) += bultos" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { cuenta = "or_insert(0) += *bultos" }
+nota = "También vale: para sumar da igual el número que un pase al número. Con `=`, en cambio, el `*` hacía falta."
+
+[[arreglar.incorrectos]]
+zonas = { cuenta = "or_insert(*bultos) = *bultos" }
+malentendido = "or-insert-empieza-de-cero"
+feedback = "El 0 no borra nada: solo se usa cuando se cuelga la percha. Lo que pisa la cuenta está al otro lado del paréntesis."
+resultado = "compila"
+salida = '''
+Reme: 4
+Palanca: 5
+Perchas: 2
+'''
+
+[[arreglar.incorrectos]]
+zonas = { cuenta = "or_insert(*bultos) += bultos" }
+malentendido = "or-insert-ya-apunta-el-primero"
+feedback = "Ya suma, pero la percha nace con los primeros bultos y en la misma línea se le suman otra vez. Tiene que nacer con un 0."
+resultado = "compila"
+salida = '''
+Reme: 22
+Palanca: 10
+Perchas: 2
+'''

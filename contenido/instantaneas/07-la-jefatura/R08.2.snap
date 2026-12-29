@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.2-la-ficha-lacrada.toml
+---
+{
+  "reto": "R08.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `caja.intentos`, as `caja` is not declared as mutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0594]: cannot assign to `caja.intentos`, as `caja` is not declared as mutable\n --> src/main.rs:7:5\n  |\n7 |     caja.intentos -= 1;\n  |     ^^^^^^^^^^^^^^^^^^ cannot assign\n  |\nhelp: consider changing this to be mutable\n  |\n6 |     let mut caja = Caja { intentos: 5 };\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.47-la-percha-de-cada-cual.toml
+---
+{
+  "reto": "R11.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Reme: 13\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta clave=apodo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:5\n   |\n 6 | ) -> HashMap<String, u32> {\n   |      -------------------- expected `HashMap<String, u32>` because of return type\n...\n10 |         *totales.entry(clave).or_insert(0) += bultos;\n   |          -------       ----- this argument has type `&&str`...\n   |          |\n   |          ... which causes `totales` to have type `HashMap<&&str, u32>`\n11 |     }\n12 |     totales\n   |     ^^^^^^^ expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`\n   |\n   = note: expected struct `HashMap<String, _>`\n              found struct `HashMap<&&str, _>`\nhelp: try using a conversion method\n   |\n10 |         *totales.entry(clave.to_string()).or_insert(0) += bultos;\n   |                             ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `HashMap<String, u32>` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&&str`...",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `totales` to have type `HashMap<&&str, u32>`",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `HashMap<String, _>`\n   found struct `HashMap<&&str, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta percha=or_insert(*bultos)",
+      "compila": true,
+      "salida": "Reme: 22\nPalanca: 10\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas clave=or_insert(*bultos), percha=or_insert(*bultos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(*bultos);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(*bultos), percha=apodo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(*bultos);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(*bultos), percha=or_insert(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(*bultos);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(*bultos), percha=apodo.to_string()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(*bultos);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo, percha=or_insert(*bultos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:5\n   |\n 6 | ) -> HashMap<String, u32> {\n   |      -------------------- expected `HashMap<String, u32>` because of return type\n...\n10 |         *totales.entry(clave).or_insert(*bultos) += bultos;\n   |          -------       ----- this argument has type `&&str`...\n   |          |\n   |          ... which causes `totales` to have type `HashMap<&&str, u32>`\n11 |     }\n12 |     totales\n   |     ^^^^^^^ expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`\n   |\n   = note: expected struct `HashMap<String, _>`\n              found struct `HashMap<&&str, _>`\nhelp: try using a conversion method\n   |\n10 |         *totales.entry(clave.to_string()).or_insert(*bultos) += bultos;\n   |                             ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `HashMap<String, u32>` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&&str`...",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `totales` to have type `HashMap<&&str, u32>`",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `HashMap<String, _>`\n   found struct `HashMap<&&str, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo, percha=apodo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `apodo` on type `std::collections::hash_map::Entry<'_, &&str, _>`",
+          "linea": 10,
+          "columna": 31,
+          "texto": "error[E0609]: no field `apodo` on type `std::collections::hash_map::Entry<'_, &&str, _>`\n  --> src/main.rs:10:31\n   |\n10 |         *totales.entry(clave).apodo += bultos;\n   |                               ^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:5\n   |\n 6 | ) -> HashMap<String, u32> {\n   |      -------------------- expected `HashMap<String, u32>` because of return type\n...\n10 |         *totales.entry(clave).apodo += bultos;\n   |          -------       ----- this argument has type `&&str`...\n   |          |\n   |          ... which causes `totales` to have type `HashMap<&&str, _>`\n11 |     }\n12 |     totales\n   |     ^^^^^^^ expected `HashMap<String, u32>`, found `HashMap<&&str, _>`\n   |\n   = note: expected struct `HashMap<String, u32>`\n              found struct `HashMap<&&str, _>`\nhelp: try using a conversion method\n   |\n10 |         *totales.entry(clave.to_string()).apodo += bultos;\n   |                             ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `HashMap<String, u32>`, found `HashMap<&&str, _>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `HashMap<String, u32>` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&&str`...",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `totales` to have type `HashMap<&&str, _>`",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `HashMap<String, u32>`\n   found struct `HashMap<&&str, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo, percha=or_insert(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:5\n   |\n 6 | ) -> HashMap<String, u32> {\n   |      -------------------- expected `HashMap<String, u32>` because of return type\n...\n10 |         *totales.entry(clave).or_insert(0) += bultos;\n   |          -------       ----- this argument has type `&&str`...\n   |          |\n   |          ... which causes `totales` to have type `HashMap<&&str, u32>`\n11 |     }\n12 |     totales\n   |     ^^^^^^^ expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`\n   |\n   = note: expected struct `HashMap<String, _>`\n              found struct `HashMap<&&str, _>`\nhelp: try using a conversion method\n   |\n10 |         *totales.entry(clave.to_string()).or_insert(0) += bultos;\n   |                             ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `HashMap<String, u32>`, found `HashMap<&&str, u32>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `HashMap<String, u32>` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&&str`...",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `totales` to have type `HashMap<&&str, u32>`",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `HashMap<String, _>`\n   found struct `HashMap<&&str, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo, percha=apodo.to_string()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `apodo` on type `std::collections::hash_map::Entry<'_, &&str, _>`",
+          "linea": 10,
+          "columna": 31,
+          "texto": "error[E0609]: no field `apodo` on type `std::collections::hash_map::Entry<'_, &&str, _>`\n  --> src/main.rs:10:31\n   |\n10 |         *totales.entry(clave).apodo.to_string() += bultos;\n   |                               ^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:5\n   |\n 6 | ) -> HashMap<String, u32> {\n   |      -------------------- expected `HashMap<String, u32>` because of return type\n...\n10 |         *totales.entry(clave).apodo.to_string() += bultos;\n   |          -------       ----- this argument has type `&&str`...\n   |          |\n   |          ... which causes `totales` to have type `HashMap<&&str, _>`\n11 |     }\n12 |     totales\n   |     ^^^^^^^ expected `HashMap<String, u32>`, found `HashMap<&&str, _>`\n   |\n   = note: expected struct `HashMap<String, u32>`\n              found struct `HashMap<&&str, _>`\nhelp: try using a conversion method\n   |\n10 |         *totales.entry(clave.to_string()).apodo.to_string() += bultos;\n   |                             ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `HashMap<String, u32>`, found `HashMap<&&str, _>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `HashMap<String, u32>` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument has type `&&str`...",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "... which causes `totales` to have type `HashMap<&&str, _>`",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `HashMap<String, u32>`\n   found struct `HashMap<&&str, _>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(0), percha=or_insert(*bultos)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(0);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(0), percha=apodo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(0);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(0), percha=or_insert(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(0);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=or_insert(0), percha=apodo.to_string()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `or_insert` in this scope",
+          "linea": 9,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find function `or_insert` in this scope\n --> src/main.rs:9:21\n  |\n9 |         let clave = or_insert(0);\n  |                     ^^^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo.to_string(), percha=or_insert(*bultos)",
+      "compila": true,
+      "salida": "Reme: 22\nPalanca: 10\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas clave=apodo.to_string(), percha=apodo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `apodo` on type `std::collections::hash_map::Entry<'_, String, _>`",
+          "linea": 10,
+          "columna": 31,
+          "texto": "error[E0609]: no field `apodo` on type `std::collections::hash_map::Entry<'_, String, _>`\n  --> src/main.rs:10:31\n   |\n10 |         *totales.entry(clave).apodo += bultos;\n   |                               ^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas clave=apodo.to_string(), percha=or_insert(0)",
+      "compila": true,
+      "salida": "Reme: 13\nPalanca: 5\nPerchas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas clave=apodo.to_string(), percha=apodo.to_string()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `apodo` on type `std::collections::hash_map::Entry<'_, String, _>`",
+          "linea": 10,
+          "columna": 31,
+          "texto": "error[E0609]: no field `apodo` on type `std::collections::hash_map::Entry<'_, String, _>`\n  --> src/main.rs:10:31\n   |\n10 |         *totales.entry(clave).apodo.to_string() += bultos;\n   |                               ^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

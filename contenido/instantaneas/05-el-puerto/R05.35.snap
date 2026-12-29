@@ -1,0 +1,245 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.35-la-cuenta-de-las-sardinas.toml
+---
+{
+  "reto": "R05.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "12 cajas de sardinas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 2",
+      "compila": true,
+      "salida": "12 cajas de sardinas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "combinacion incorrecta 1",
+      "compila": true,
+      "salida": "sardinas cajas de 12\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "combinacion incorrecta 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `0` on type `String`",
+          "linea": 9,
+          "columna": 36,
+          "texto": "error[E0609]: no field `0` on type `String`\n --> src/main.rs:9:36\n  |\n9 |     println!(\"{} cajas de {}\", par.0, par.1);\n  |                                    ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `String`",
+          "linea": 9,
+          "columna": 43,
+          "texto": "error[E0609]: no field `1` on type `String`\n --> src/main.rs:9:43\n  |\n9 |     println!(\"{} cajas de {}\", par.0, par.1);\n  |                                           ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `total`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `total`\n --> src/main.rs:2:9\n  |\n2 |     let total: u32 = 4 * 3;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_total`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "combinacion incorrecta 3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0610",
+          "mensaje": "`u32` is a primitive type and therefore doesn't have fields",
+          "linea": 9,
+          "columna": 36,
+          "texto": "error[E0610]: `u32` is a primitive type and therefore doesn't have fields\n --> src/main.rs:9:36\n  |\n9 |     println!(\"{} cajas de {}\", par.0, par.1);\n  |                                    ^"
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0610",
+          "mensaje": "`u32` is a primitive type and therefore doesn't have fields",
+          "linea": 9,
+          "columna": 43,
+          "texto": "error[E0610]: `u32` is a primitive type and therefore doesn't have fields\n --> src/main.rs:9:43\n  |\n9 |     println!(\"{} cajas de {}\", par.0, par.1);\n  |                                           ^"
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `carga`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "warning: unused variable: `carga`\n --> src/main.rs:1:11\n  |\n1 | fn contar(carga: String) -> u32 {\n  |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_carga`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "combinacion incorrecta 4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:29\n  |\n1 | fn contar(carga: String) -> (u32, String) {\n  |    ------                   ^^^^^^^^^^^^^ expected `(u32, String)`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     let total: u32 = 4 * 3;\n3 |     (total, carga);\n  |                   - help: remove this semicolon to return this value\n  |\n  = note:  expected tuple `(u32, String)`\n          found unit type `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `(u32, String)`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": " expected tuple `(u32, String)`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "combinacion incorrecta 5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 6,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:6\n  |\n3 |     (carga, total)\n  |      ^^^^^ expected `u32`, found `String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:13\n  |\n3 |     (carga, total)\n  |             ^^^^^ expected `String`, found `u32`\n  |\nhelp: try using a conversion method\n  |\n3 |     (carga, total.to_string())\n  |                  ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "combinacion incorrecta 6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 6,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:6\n  |\n3 |     (total, carga)\n  |      ^^^^^ expected `String`, found `u32`\n  |\nhelp: try using a conversion method\n  |\n3 |     (total.to_string(), carga)\n  |           ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `u32`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:13\n  |\n3 |     (total, carga)\n  |             ^^^^^ expected `u32`, found `String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

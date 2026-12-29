@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.52"
+tipo = "predecir_salida"
+titulo = "El correo del personal"
+nivel = "N2"
+conceptos = ["C09.7", "C04.7"]
+estado = "publicado"
+enunciado = "El botones del casino recorre los apartados del personal y va apuntando lo que encuentra. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let apartados = [Some(2), None, None, Some(4)];
+    let mut cartas = 0;
+    let mut mirados = 0;
+    for apartado in apartados {
+        if let Some(n) = apartado {
+            cartas += n;
+        }
+        mirados += 1;
+    }
+    println!("{cartas} cartas en {mirados} apartados");
+}
+'''
+libro = "6.3"
+explicacion = """
+El `for` da cuatro vueltas, una por apartado, también con los vacíos. En cada una, [[if-let|`if let`]] mira si hay algo: con un `Some` entra en las
+llaves y suma lo de dentro, y con un `None` se las salta. Pero la línea 9 está fuera de ellas, así que se hace siempre: 6 cartas y 4
+apartados.
+"""
+explicacion_facil = """
+El `for` da 4 vueltas, una por apartado. También pasa por los vacíos.
+En cada vuelta, [[if-let|`if let`]] mira si hay algo:
+
+- Con un `Some`, entra en las llaves y suma lo de dentro.
+- Con un `None`, se salta las llaves.
+
+La línea 9 está fuera de esas llaves. Por eso se hace siempre.
+Al final hay 2 más 4 cartas, que son 6. Y los apartados mirados son 4.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se hace solo cuando hay cartas? ¿Y qué se hace en todas las vueltas?" },
+    { herramienta = "rayos_x", texto = "Mira dónde se cierran las llaves del `if let`. ¿Cuál de estas dos sumas queda fuera?", lineas = [7, 9] },
+    { herramienta = "chuleta", texto = "Con `for n in [None, Some(5)]`, un `if let Some(x) = n { ... }` entra una vez, pero el `for` da dos vueltas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+6 cartas en 4 apartados
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+6 cartas en 2 apartados
+'''
+malentendido = "el-for-se-salta-los-none"
+feedback = "Las cartas están bien. Pero un apartado vacío también se mira: el `for` da una vuelta con él, y `mirados` sube."
+
+[[predecir_salida.conocidas]]
+salida = '''
+4 cartas en 4 apartados
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "Los apartados están bien. Y `+=` no cambia las 2 cartas por las 4: las suma."
+
+[[predecir_salida.conocidas]]
+salida = ''
+panico = true
+malentendido = "if-let-tiene-que-encajar"
+feedback = "Un `None` no para el programa si se mira antes, y eso es lo que hace `if let`. Solo se salta lo que hay entre sus llaves."

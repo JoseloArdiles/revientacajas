@@ -1,0 +1,98 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.22"
+tipo = "arreglar"
+titulo = "Gente en la vía"
+nivel = "N2"
+conceptos = ["C04.1", "C04.2"]
+estado = "publicado"
+enunciado = "Si hay peatones en la vía, el tranvía toca la campana y después sigue. El Escribano no deja pasar la línea 3. Arréglala para que se impriman las dos frases:"
+enunciado_facil = "Si hay peatones en la vía, el tranvía toca la campana. Después sigue. El Escribano (el compilador) no acepta la línea 3. Arréglala para que se impriman las 2 frases:"
+codigo = '''
+fn main() {
+    let peatones = 2;
+    if @@pregunta:peatones@@ {
+        println!("Suena la campana");
+    }
+    println!("El tranvía sigue");
+}
+'''
+libro = "3.5"
+explicacion = """
+Detrás de un `if` va un `bool`, y `peatones` es un número: artículo E0308. En otros lenguajes, un 2 vale como un sí. En Rust
+hay que hacer la pregunta: `peatones > 0`. Una comparación sí da `true` o `false`, y con eso la aguja ya sabe qué hacer.
+"""
+explicacion_facil = """
+Detrás de un `if` va un `bool`, y `peatones` es un número.
+Es el artículo E0308.
+
+En otros lenguajes, un 2 vale como un sí.
+En Rust hay que escribir la pregunta: `peatones > 0`.
+Una comparación da `true` o `false`.
+Con eso, el `if` ya sabe qué hacer.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "«Peatones» no es una pregunta. ¿Cómo se pregunta si hay alguno?" },
+    { herramienta = "rayos_x", texto = "`peatones` es un 2. La aguja espera un sí o un no: hay que comparar ese número con otro.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Para saber si hace frío, con `let grados = 3;`: `if grados < 10 {`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Suena la campana
+El tranvía sigue
+'''
+
+[[arreglar.arreglos]]
+zonas = { pregunta = "peatones > 0" }
+recomendado = true
+nota = "La pregunta entera: ¿hay más de cero?"
+
+[[arreglar.arreglos]]
+zonas = { pregunta = "peatones != 0" }
+nota = "También vale: pregunta si es distinto de cero."
+
+[[arreglar.arreglos]]
+zonas = { pregunta = "peatones >= 1" }
+nota = "También vale: con enteros, «al menos uno» es lo mismo que «más de cero»."
+
+[[arreglar.arreglos]]
+zonas = { pregunta = "0 < peatones" }
+
+[[arreglar.incorrectos]]
+zonas = { pregunta = "peatones == true" }
+malentendido = "true-es-un-uno"
+feedback = "Ya hay una comparación, que es lo que hacía falta. Pero compara un número con un `bool`, y son dos tipos distintos: compara con un 0."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }, { codigo = "E0308", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { pregunta = "peatones as bool" }
+malentendido = "un-numero-es-una-condicion"
+feedback = "Rust convierte unos números en otros con `as`, pero nunca un número en un `bool`: artículo E0054. Hay que hacer una pregunta."
+resultado = "no_compila"
+errores = [{ codigo = "E0054", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { pregunta = "true" }
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Compila, y hoy imprime lo que toca. Pero la campana sonaría siempre, también con la vía vacía: la condición tiene que mirar `peatones`."
+resultado = "compila"
+salida = '''
+Suena la campana
+El tranvía sigue
+'''
+
+[[arreglar.incorrectos]]
+zonas = { pregunta = "peatones == 2" }
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Compila y hoy acierta. Con un peatón, o con tres, la campana se callaría: la pregunta es si hay alguno, no si hay justo dos."
+resultado = "compila"
+salida = '''
+Suena la campana
+El tranvía sigue
+'''

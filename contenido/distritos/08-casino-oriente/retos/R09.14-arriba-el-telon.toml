@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.14"
+tipo = "hueco"
+titulo = "Arriba el telón"
+nivel = "N1"
+conceptos = ["C09.1", "C01.4"]
+estado = "publicado"
+enunciado = "La orquesta empieza a tocar y sube el telón. ¿Qué se escribe en el hueco para que la última línea sea `Subido`?"
+codigo = '''
+#[derive(Debug)]
+enum Telon {
+    Bajado,
+    Subido,
+}
+
+fn main() {
+    let mut telon = Telon::Bajado;
+    println!("{telon:?}");
+    telon = @@ahora@@;
+    println!("{telon:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+`Telon::Subido` es la posición `Subido` del selector `Telon`. El nombre del [[enum]] va delante porque otro podría tener una posición que
+se llamara igual, y entre los dos van `::`. La aguja deja `Bajado` y pasa a la otra: nunca está en las dos. Puede moverse porque `telon` se
+creó con `mut`.
+"""
+explicacion_facil = """
+`Telon::Subido` es la posición `Subido` de `Telon`.
+Primero va el nombre del [[enum]], después `::` y después la posición.
+El nombre hace falta, porque otro `enum` podría tener una posición que se llame igual.
+
+`telon` deja la posición `Bajado` y pasa a la otra. Nunca está en las 2.
+Puede cambiar porque lleva `mut`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El telón ya está en una posición cuando empieza el programa. ¿Cómo se ha escrito?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay detrás del `=`. En el hueco va lo mismo, pero con la otra posición de la lista.", lineas = [3, 4, 8] },
+    { herramienta = "chuleta", texto = "Con `enum Grifo { Abierto, Cerrado }`, un grifo se cierra así: `grifo = Grifo::Cerrado;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Bajado
+Subido
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "ahora"
+aceptadas = [{ texto = "Telon::Subido" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Subido"
+malentendido = "la-variante-se-nombra-a-secas"
+feedback = "La posición es esa, pero a secas nadie sabe de qué selector es. Delante va su `enum`, como en la línea 8."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 10 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"Subido\""
+malentendido = "la-variante-es-un-texto"
+feedback = "En la pantalla se lee igual, pero entre comillas es un texto. En `telon` va una posición de `Telon`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 10 }]

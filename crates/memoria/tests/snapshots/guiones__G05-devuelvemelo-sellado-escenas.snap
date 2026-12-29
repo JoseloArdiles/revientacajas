@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `paquete` (String) es dueño de la taquilla 08: «caja 7», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 paquete: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «caja 7», 6 de Some(6), ocupada
+── Paso 3 · línea 8
+   Línea 8: Empieza `marcar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `paquete` a `paquete`. `paquete` ya no se puede usar.
+   bandeja b1 de main
+     c5 paquete: String, movido en la línea 8, gancho vacío
+   bandeja b6 de marcar
+     c8 mut paquete: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «caja 7», 6 de Some(6), ocupada
+── Paso 4 · línea 2
+   Línea 2: Cambia la taquilla 08 a través de su dueño, `paquete`: ahora «caja 7 [revisado]», 17 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 paquete: String, movido en la línea 8, gancho vacío
+   bandeja b6 de marcar
+     c8 mut paquete: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «caja 7 [revisado]», 17 de None, ocupada
+── Paso 5 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `paquete` a `paquete`. `paquete` ya no se puede usar. Termina `marcar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 paquete: String (tapado), movido en la línea 8, gancho vacío
+     c9 paquete: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «caja 7 [revisado]», 17 de None, ocupada
+── Paso 6 · línea 9
+   Línea 9: `paquete` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 paquete: String (tapado), movido en la línea 8, gancho vacío
+     c9 paquete: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «caja 7 [revisado]», 17 de None, ocupada
+── Paso 7 · línea 10
+   Línea 10: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «caja 7 [revisado]», 17 de None, vaciada en la línea 10

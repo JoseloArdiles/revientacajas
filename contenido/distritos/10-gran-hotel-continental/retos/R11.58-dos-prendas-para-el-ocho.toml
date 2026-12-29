@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.58"
+tipo = "predecir_salida"
+titulo = "Dos prendas para el ocho"
+nivel = "N3"
+conceptos = ["C11.7", "C09.6"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap", "rareza"]
+enunciado = "`insert` también contesta: da un `Option` con lo que ya colgaba en esa percha. Casi nadie lo mira, pero este programa sí. ¿Qué imprime?"
+enunciado_facil = "`insert` también contesta. Da un `Option` con lo que ya había en esa percha. Casi nadie lo mira, pero este programa sí. ¿Qué imprime?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let llegan = [(8, "capa"), (3, "boina"), (8, "abrigo")];
+    let mut perchas = HashMap::new();
+    for (numero, prenda) in llegan {
+        match perchas.insert(numero, prenda) {
+            Some(otra) => println!("{numero}: sale {otra}"),
+            None => println!("{numero}: libre"),
+        }
+    }
+}
+'''
+libro = "8.3"
+explicacion = """
+[[hashmap|`insert`]] siempre cuelga la prenda nueva. Si la percha estaba libre, contesta `None`. Si ya había algo, lo quita y lo entrega dentro de un `Some`: por eso
+con el abrigo sale la capa. Casi siempre se escribe `insert` sin mirar lo que contesta, y esa prenda se pierde. Con un `match` se puede
+devolver a quien la dejó.
+"""
+explicacion_facil = """
+[[hashmap|`insert`]] siempre cuelga la prenda nueva. Lo que cambia es la respuesta:
+
+- Si la percha estaba libre, contesta `None`.
+- Si ya había algo, lo quita y lo entrega dentro de un `Some`.
+
+En la percha 8 estaba la capa. Llega el abrigo, y sale la capa.
+
+Muchas veces se escribe `insert` sin mirar la respuesta, y esa prenda se pierde.
+Con un `match` la puedes devolver.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta, pregúntate qué cuelga de esa percha antes del `insert`. ¿Hay algo?" },
+    { herramienta = "rayos_x", texto = "Sigue solo la percha que se repite. ¿Qué tiene cuando llega la segunda prenda?", lineas = [4, 7] },
+    { herramienta = "chuleta", texto = "Si `camas` guarda un 2 con la clave `'A'`, `camas.insert('A', 5)` da `Some(2)`, y dentro queda el 5." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8: libre
+3: libre
+8: sale capa
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+8: libre
+3: libre
+8: sale abrigo
+'''
+malentendido = "insert-respeta-lo-que-hay"
+feedback = "Has dejado fuera la prenda que llega, como si la percha fuera de la primera. Es al revés: entra la nueva y sale la que había."
+
+[[predecir_salida.conocidas]]
+salida = '''
+8: libre
+3: libre
+8: libre
+'''
+malentendido = "insert-repite-la-clave"
+feedback = "No hay dos perchas con el 8. La segunda vez es la misma de antes, y ahí ya colgaba algo."

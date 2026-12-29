@@ -1,0 +1,51 @@
+# Guion G15-una-luz-roja: dos pruebas, y una espera lo que no es (C15.3). Es el programa de R15.1.
+id = "G15-una-luz-roja"
+titulo = "Dos intentos de sobra"
+escena = "ensayos"
+codigo = '''
+fn bonus(intentos_sobrantes: u32) -> u32 {
+    intentos_sobrantes * 10
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bonus_con_tres_intentos() {
+        assert_eq!(bonus(3), 30);
+    }
+
+    #[test]
+    fn bonus_sin_intentos() {
+        assert_eq!(bonus(0), 10);
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "ensayo", nombre = "bonus_con_tres_intentos" },
+    { op = "ensayo", nombre = "bonus_sin_intentos" },
+]
+narracion = "Los dos ensayos empiezan a la vez. Ninguno depende del otro."
+hipotesis = "¿Qué da `bonus(3)`? ¿Y `bonus(0)`?"
+
+[[paso]]
+linea = 11
+ops = [{ op = "ensayo", nombre = "bonus_con_tres_intentos", pasa = true }]
+narracion = "`bonus(3)` da `30`, y a la derecha pone `30`. Son iguales: verde."
+
+[[paso]]
+linea = 16
+ops = [{ op = "ensayo", nombre = "bonus_sin_intentos", pasa = false, mensaje = '''left: 0
+right: 10''' }]
+narracion = "`bonus(0)` da `0`, y a la derecha pone `10`. No son iguales: roja. `left` es lo primero que se ha escrito y `right`, lo segundo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "ensayo", nombre = "bonus_sin_intentos", pasa = false, mensaje = '''left: 0
+right: 10''' }]
+narracion = "La función hace lo que dice: 0 por 10 son 0. Aquí el fallo está en la prueba, que esperaba 10. La luz roja solo cuenta que no están de acuerdo."

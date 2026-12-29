@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.36"
+tipo = "encontrar_bug"
+titulo = "Al pie de la foto"
+nivel = "N3"
+conceptos = ["C07.4", "C07.1"]
+estado = "publicado"
+enunciado = "Al pie de una foto tiene que salir `Foto de Peña`. Para sacar el apellido se cuenta desde el final, pero se pierde una letra. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let autor = String::from("Ramón Peña");
+    let fin = autor.len();
+    let apellido = &autor[fin - 4..];
+    println!("Foto de {apellido}");
+}
+'''
+libro = "8.2"
+explicacion = """
+`len()` y las posiciones cuentan bytes. `Peña` tiene cuatro letras y cinco bytes, porque la `ñ` ocupa dos. Retrocediendo 4 desde el
+final se empieza en la `e`; para llegar a la `P` hay que retroceder 5. La `ó` de `Ramón` también ocupa dos, pero queda delante:
+contando desde el final, no se nota.
+"""
+explicacion_facil = """
+`len()` y las posiciones cuentan bytes.
+`Peña` tiene 4 letras y 5 bytes, porque la `ñ` ocupa 2.
+
+- Con `fin - 4`, el recorte empieza en la `e`.
+- Con `fin - 5`, empieza en la `P`.
+
+La `ó` de `Ramón` también ocupa 2 bytes, pero va delante.
+Si cuentas desde el final, no se nota.
+"""
+guion = "G07-al-pie-de-la-foto"
+pistas = [
+    { herramienta = "estetoscopio", texto = "`fin` es una medida del texto. ¿En qué se mide un texto: en letras o en bytes?" },
+    { herramienta = "rayos_x", texto = "Ve del final hacia atrás, letra a letra, y apunta cuántos bytes llevas. ¿Cuántos son al llegar a la `P`?", lineas = [2, 3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Para sacar `Núñez` de `\"Luis Núñez\"` se retrocede 7: son cinco letras, y dos de ellas ocupan el doble." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Foto de eña
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Foto de Peña
+'''
+lineas_culpables = [4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 4, texto = "    let apellido = &autor[fin - 5..];" },
+    { linea = 4, texto = "    let apellido = &autor[fin - 5..fin];", nota = "También vale, y el segundo `fin` sobra: sin él se llega hasta el final." },
+    { linea = 4, texto = "    let apellido = &autor[7..];", nota = "También vale con esta firma: la `P` es la 7. Pero `fin` se queda sin usar, y con otro nombre de pila habría que volver a contar." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let apellido = &autor[6..];"
+malentendido = "los-indices-cuentan-letras"
+feedback = "Contando letras, la `P` sería la 6. Pero la `ó` ocupa dos bytes, y en la 6 está el espacio: saldría impreso delante."
+resultado = "compila"
+salida = '''
+Foto de  Peña
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let apellido = &autor[fin - 6..];"
+malentendido = "el-recorte-se-lleva-la-marca"
+feedback = "Una de más: entra también el espacio. Contando desde el final, la única letra de dos bytes que importa es la `ñ`."
+resultado = "compila"
+salida = '''
+Foto de  Peña
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let apellido = &autor[fin - 3..];"
+malentendido = "el-lado-del-recorte"
+feedback = "Al restar menos, el recorte empieza más tarde: saldría `ña`. Hay que ir más atrás, no menos."
+resultado = "compila"
+salida = '''
+Foto de ña
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 3
+malentendido = "los-indices-cuentan-letras"
+feedback = "Aquí se guarda un 12, aunque se lean diez letras contando el espacio. No es un fallo: `len()` cuenta bytes, igual que las posiciones de un recorte."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 5
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se nota el fallo, pero no nace ahí. Esta línea imprime lo que mira `apellido`, que ya no tiene la `P`."

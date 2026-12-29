@@ -1,0 +1,205 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.55-de-la-ventanilla-al-libro.toml
+---
+{
+  "reto": "R12.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Entra a las 8\nAl libro: Ok(8)\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta que=aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of partially moved value: `aviso`",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of partially moved value: `aviso`\n  --> src/main.rs:11:26\n   |\n 9 |         Err(motivo) => println!(\"Que repita: {motivo}\"),\n   |             ------ value partially moved here\n10 |     }\n11 |     println!(\"Al libro: {aviso:?}\");\n   |                          ^^^^^ value borrowed here after partial move\n   |\n   = note: partial move occurs because value has type `String`, which does not implement the `Copy` trait\nhelp: borrow this binding in the pattern to avoid moving the value\n   |\n 9 |         Err(ref motivo) => println!(\"Que repita: {motivo}\"),\n   |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after partial move",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value partially moved here",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "partial move occurs because value has type `String`, which does not implement the `Copy` trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "borrow this binding in the pattern to avoid moving the value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta que=aviso.is_ok()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:9\n  |\n7 |     match aviso.is_ok() {\n  |           ------------- this expression has type `bool`\n8 |         Ok(hora) => println!(\"Entra a las {hora}\"),\n  |         ^^^^^^^^ expected `bool`, found `Result<_, _>`\n  |\n  = note: expected type `bool`\n             found enum `Result<_, _>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Result<_, _>`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `bool`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Result<_, _>`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:9\n  |\n7 |     match aviso.is_ok() {\n  |           ------------- this expression has type `bool`\n8 |         Ok(hora) => println!(\"Entra a las {hora}\"),\n9 |         Err(motivo) => println!(\"Que repita: {motivo}\"),\n  |         ^^^^^^^^^^^ expected `bool`, found `Result<_, _>`\n  |\n  = note: expected type `bool`\n             found enum `Result<_, _>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Result<_, _>`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `bool`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Result<_, _>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of partially moved value: `aviso`",
+          "linea": 11,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of partially moved value: `aviso`\n  --> src/main.rs:11:26\n   |\n 9 |         Err(motivo) => println!(\"Que repita: {motivo}\"),\n   |             ------ value partially moved here\n10 |     }\n11 |     println!(\"Al libro: {aviso:?}\");\n   |                          ^^^^^ value borrowed here after partial move\n   |\n   = note: partial move occurs because value has type `String`, which does not implement the `Copy` trait\nhelp: borrow this binding in the pattern to avoid moving the value\n   |\n 9 |         Err(ref motivo) => println!(\"Que repita: {motivo}\"),\n   |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after partial move",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value partially moved here",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "partial move occurs because value has type `String`, which does not implement the `Copy` trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "borrow this binding in the pattern to avoid moving the value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=aviso.is_ok()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:9\n  |\n7 |     match aviso.is_ok() {\n  |           ------------- this expression has type `bool`\n8 |         Ok(hora) => println!(\"Entra a las {hora}\"),\n  |         ^^^^^^^^ expected `bool`, found `Result<_, _>`\n  |\n  = note: expected type `bool`\n             found enum `Result<_, _>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Result<_, _>`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `bool`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Result<_, _>`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:9\n  |\n7 |     match aviso.is_ok() {\n  |           ------------- this expression has type `bool`\n8 |         Ok(hora) => println!(\"Entra a las {hora}\"),\n9 |         Err(motivo) => println!(\"Que repita: {motivo}\"),\n  |         ^^^^^^^^^^^ expected `bool`, found `Result<_, _>`\n  |\n  = note: expected type `bool`\n             found enum `Result<_, _>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Result<_, _>`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `bool`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Result<_, _>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas que=&aviso",
+      "compila": true,
+      "salida": "Entra a las 8\nAl libro: Ok(8)\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-al-pie-de-la-foto a 1280 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero autor Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «Ramón Peña» (10 casillas)     (691, 36) 204×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero autor Vivo                       (18, 62) 561×48 halo
+   c6             casillero fin Vivo                         (18, 118) 561×48 halo
+   t3             taquilla 08 «Ramón Peña» (10 casillas)     (691, 36) 204×64
+   l4             llave de la 08                             (543, 72) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   b1             bandeja de main                            (8, 36) 581×200
+   c5             casillero autor Vivo                       (18, 62) 561×48
+   c6             casillero fin Vivo                         (18, 118) 561×48
+   c8             casillero apellido Vivo                    (18, 174) 561×48 halo
+   t3             taquilla 08 «Ramón Peña» (10 casillas)     (691, 36) 204×64
+   v0-p7          ventanilla Visita                          (823, 56) 68×26
+   l4             llave de la 08                             (543, 72) 28×28
+   p7             pase Visita                                (543, 184) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p7           Visita: (571, 198) → (857, 82)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   b1             bandeja de main                            (8, 36) 581×200
+   c5             casillero autor Vivo                       (18, 62) 561×48
+   c6             casillero fin Vivo                         (18, 118) 561×48
+   c8             casillero apellido Vivo                    (18, 174) 561×48 halo
+   t3             taquilla 08 «Ramón Peña» (10 casillas)     (691, 36) 204×64
+   v0-p7          ventanilla Visita                          (823, 56) 68×26
+   l4             llave de la 08                             (543, 72) 28×28
+   p7             pase Visita                                (543, 184) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-p7           Visita: (571, 198) → (857, 82)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×236
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×236
+   t3             taquilla 08 «» (10 casillas)               (691, 36) 204×64 halo

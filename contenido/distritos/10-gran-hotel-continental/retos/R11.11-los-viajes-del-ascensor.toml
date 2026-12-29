@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.11"
+tipo = "predecir_salida"
+titulo = "Los viajes del ascensor"
+nivel = "N1"
+conceptos = ["C11.1"]
+estado = "publicado"
+enunciado = "El ascensorista apunta los pisos que le van pidiendo. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut pisos = vec![3, 1];
+    pisos.push(5);
+    pisos.push(2);
+    println!("{} viajes: {pisos:?}", pisos.len());
+}
+'''
+libro = "8.1"
+explicacion = """
+`vec![3, 1]` da un estante con dos huecos ocupados. Cada [[push|`push`]] guarda lo suyo en el siguiente, siempre **al final**: primero el 5 y
+después el 2. `len()` cuenta los huecos ocupados, y son cuatro. El último es el número 3, porque se numeran desde el 0.
+"""
+explicacion_facil = """
+`vec![3, 1]` crea una lista con 2 huecos ocupados.
+Cada [[push|`push`]] guarda lo suyo **al final**: primero el 5 y después el 2.
+
+`len()` cuenta los huecos ocupados: 4.
+El último es el número 3, porque se numeran desde el 0.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde guarda `push` lo que llega: delante de lo que hay o detrás?" },
+    { herramienta = "rayos_x", texto = "El estante empieza con dos pisos. Añade uno por cada `push`, en orden, y cuenta los huecos ocupados.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let mut v = vec!['a'];`, después de `v.push('b');` hay `['a', 'b']`, y `v.len()` es 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+4 viajes: [3, 1, 5, 2]
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+4 viajes: [2, 5, 3, 1]
+'''
+malentendido = "push-guarda-delante"
+feedback = "Están los cuatro, pero `push` no pone lo nuevo delante: lo guarda detrás de lo que ya había."
+
+[[predecir_salida.candidatas]]
+salida = '''
+3 viajes: [3, 1, 5, 2]
+'''
+malentendido = "len-es-el-ultimo-hueco"
+feedback = "El estante está bien. Pero el 3 es el número del último hueco, y `len()` dice cuántos hay ocupados."
+
+[porque]
+razones = [
+    { texto = "`push` guarda al final, y `len()` da el número del último hueco", malentendido = "len-es-el-ultimo-hueco" },
+    { texto = "`push` guarda al final, y `len()` cuenta los huecos ocupados", correcta = true },
+    { texto = "`push` guarda delante, y `len()` cuenta los huecos ocupados", malentendido = "push-guarda-delante" },
+]

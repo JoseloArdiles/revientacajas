@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.53"
+tipo = "predecir_salida"
+titulo = "Más de cinco plazas"
+nivel = "N2"
+conceptos = ["C04.7", "C04.1"]
+estado = "publicado"
+enunciado = "El programa mira las plazas libres de cinco vagones y, si son más de 5, las guarda en `elegido`. ¿Qué imprime?"
+enunciado_facil = "El programa mira las plazas libres de 5 vagones. Si son más de 5, las guarda en `elegido`. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let plazas = [6, 2, 9, 7, 1];
+    let mut elegido = 0;
+    for n in plazas {
+        if n > 5 {
+            elegido = n;
+        }
+    }
+    println!("Plazas: {elegido}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Encontrar un vagón que sirve no frena el `for`: se miran los cinco. Cada vez que la condición da `true`, el número nuevo ocupa el sitio
+del que había: primero el 6, después el 9 y al final el 7. Para quedarse con el primero haría falta un `break`, y para quedarse con el
+mayor, comparar cada uno con `elegido`.
+"""
+explicacion_facil = """
+El `for` no para cuando encuentra un vagón que sirve.
+Mira los 5.
+Cada vez que la condición da `true`, `elegido` cambia de valor:
+
+- Primero guarda el 6.
+- Después guarda el 9.
+- Al final guarda el 7.
+
+Para quedarse con el primero hace falta un `break`.
+Para quedarse con el mayor hay que comparar cada número con `elegido`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da el `for`? ¿Y cuántas veces cambia `elegido`?" },
+    { herramienta = "rayos_x", texto = "Apunta cuánto vale `elegido` al acabar cada vuelta, también en las que la condición da `false`.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con `let mut x = 0;` y `for n in [8, 3, 4] { if n < 5 { x = n; } }`, la `x` vale 3 en la segunda vuelta y 4 al acabar." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Plazas: 7
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Plazas: 6
+'''
+malentendido = "buscar-acaba-en-la-primera"
+feedback = "El 6 es el primero que cumple, y se guarda. Pero nada frena el bucle: siguen el 9 y el 7, y cada uno ocupa el sitio del anterior."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Plazas: 9
+'''
+malentendido = "queda-guardado-el-mayor"
+feedback = "Es el mayor de los cinco. Pero aquí cada número se compara con el 5, no con el que ya está guardado: detrás viene el 7, que también cumple."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Plazas: 0
+'''
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Eso saldría si la línea 6 llevara un `let`, que crearía otra variable. Sin él, cambia la `elegido` de fuera, y el cambio se queda."

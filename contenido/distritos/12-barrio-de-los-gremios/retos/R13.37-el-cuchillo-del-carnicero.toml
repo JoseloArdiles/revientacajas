@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.37"
+tipo = "senalar"
+titulo = "El cuchillo del carnicero"
+nivel = "N1"
+conceptos = ["C13.4"]
+estado = "publicado"
+enunciado = "El afilador solo coge piezas con la insignia `Afilar`. ¿Qué hay que saber hacer para llevarla?"
+codigo = '''
+trait Afilar {
+    fn pasadas(&self) -> u32;
+}
+
+struct Cuchillo {
+    largo: u32,
+}
+
+impl Afilar for Cuchillo {
+    fn pasadas(&self) -> u32 {
+        self.largo / 4
+    }
+}
+
+fn main() {
+    let cuchillo = Cuchillo { largo: 20 };
+    println!("Pasadas: {}", cuchillo.pasadas());
+}
+'''
+libro = "10.2"
+explicacion = """
+Un [[trait]] es la lista de lo que hay que saber hacer. Esta tiene una sola línea, y acaba en `;` porque es una promesa: no dice cómo se hace. Eso
+lo dice cada tipo en su examen, el `impl`. La insignia no le da nada al cuchillo: el `largo` ya era suyo, y la cuenta la pone él.
+"""
+explicacion_facil = """
+La insignia es el [[trait]]: una lista de lo que hay que saber hacer.
+Esta lista tiene una sola línea. Acaba en `;` porque no dice cómo se hace.
+Eso lo dice cada tipo en su `impl`.
+
+La insignia no le da nada al cuchillo.
+El campo `largo` ya era suyo, y la cuenta la escribe él.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una insignia promete, y un examen demuestra. ¿Cuál de las dos cosas se pregunta?" },
+    { herramienta = "rayos_x", texto = "La misma firma sale dos veces. Una acaba en `;`, y la otra abre una llave.", lineas = [2, 10] },
+    { herramienta = "chuleta", texto = "En `trait Soplar { fn aire(&self) -> u32; }`, la lista es `aire`. Un fuelle grande y uno pequeño lo harían cada uno a su manera." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pasadas: 5
+'''
+
+[senalar]
+pregunta = "Toca la línea que dice qué promete quien lleve la insignia."
+lineas = [2]
+
+[porque]
+razones = [
+    { texto = "El `trait` ya trae la cuenta hecha, y el cuchillo la hereda", malentendido = "un-trait-es-una-clase" },
+    { texto = "El `trait` dice qué hay que hacer, y cada `impl`, cómo", correcta = true },
+    { texto = "La lista la pone el `impl`, que es donde está el cuerpo", malentendido = "el-impl-hace-la-lista" },
+]

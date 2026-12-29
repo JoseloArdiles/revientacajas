@@ -12,6 +12,7 @@ Módulos:
   anclajes    proyecta puntos de la escena a píxeles de la imagen (centro del dial, manivela...)
   curva       la curva `cubic-bezier` exacta del CSS, para que el 3D se mueva como la interfaz
   acciones    las animaciones que piden las recetas (`accion = "apertura"`)
+  cajas       las piezas que comparten la hucha y la caja del distrito, y cómo se monta su `.blend`
 
 Solo `tokens` y `curva` se pueden importar fuera de Blender (no usan `bpy`).
 """

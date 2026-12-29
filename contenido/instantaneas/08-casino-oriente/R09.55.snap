@@ -1,0 +1,63 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.55-las-invitaciones-de-la-gala.toml
+---
+{
+  "reto": "R09.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "non_contiguous_range_endpoints",
+          "mensaje": "exclusive range missing `u8::MAX`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: exclusive range missing `u8::MAX`\n --> src/main.rs:5:9\n  |\n5 |         150..255 => println!(\"Terraza\"),\n  |         ^^^^^^^^\n  |         |\n  |         this range doesn't match `u8::MAX` because `..` is an exclusive range\n  |         help: use an inclusive range instead: `150_u8..=u8::MAX`\n  |\n  = note: `#[warn(non_contiguous_range_endpoints)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this range doesn't match `u8::MAX` because `..` is an exclusive range",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(non_contiguous_range_endpoints)]` on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use an inclusive range instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `u8::MAX` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `u8::MAX` not covered\n --> src/main.rs:2:11\n  |\n2 |     match invitacion {\n  |           ^^^^^^^^^^ pattern `u8::MAX` not covered\n  |\n  = note: the matched value is of type `u8`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n5 ~         150..255 => println!(\"Terraza\"),\n6 ~         u8::MAX => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `u8::MAX` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `u8`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

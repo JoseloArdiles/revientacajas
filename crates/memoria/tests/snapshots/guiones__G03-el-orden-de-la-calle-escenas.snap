@@ -1,0 +1,38 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn pintar()`.
+   taller o1 de pintar () -> «»: entra [], sale None
+── Paso 2 · línea 10
+   Línea 10: Se declara `fn lijar()`.
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None
+── Paso 3 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b3 de main
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None
+── Paso 4 · línea 6
+   Línea 6: Empieza `lijar`: su bandeja se pone encima del mostrador.
+   bandeja b3 de main
+   bandeja b5 de lijar
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None
+── Paso 5 · línea 11
+   Línea 11: Termina `lijar`: su bandeja se retira del mostrador.
+   bandeja b3 de main
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None
+── Paso 6 · línea 7
+   Línea 7: Empieza `pintar`: su bandeja se pone encima del mostrador.
+   bandeja b3 de main
+   bandeja b7 de pintar
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None
+── Paso 7 · línea 2
+   Línea 2: Termina `pintar`: su bandeja se retira del mostrador.
+   bandeja b3 de main
+   taller o1 de pintar () -> «»: entra [], sale None
+   taller o2 de lijar () -> «»: entra [], sale None

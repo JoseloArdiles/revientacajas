@@ -1,0 +1,95 @@
+# Guion G09-mirar-antes-de-abrir: `if let` con `else` (C09.7). Es el programa de R09.5. Compila.
+id = "G09-mirar-antes-de-abrir"
+titulo = "Si hay algo dentro, se saca; si no, al else"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let huecos = [Some("ganzúa"), None, Some("linterna")];
+    for hueco in huecos {
+        if let Some(nombre) = hueco {
+            println!("Tengo {nombre}");
+        } else {
+            println!("Hueco vacío");
+        }
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "Tengo ganzúa\nHueco vacío\nTengo linterna\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "huecos", tipo = "[Option<&str>; 3]", valor = { fila = [
+        { variante = { tipo = "Option<&str>", nombre = "Some", datos = [{ literal = "ganzúa" }] } },
+        { variante = { tipo = "Option<&str>", nombre = "None" } },
+        { variante = { tipo = "Option<&str>", nombre = "Some", datos = [{ literal = "linterna" }] } },
+    ] } },
+]
+narracion = "Tres huecos en la mochila. El del medio está vacío: es un `None`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "vuelta", numero = 1 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "hueco", valor = { variante = { tipo = "Option<&str>", nombre = "Some", datos = [{ literal = "ganzúa" }] } } },
+]
+narracion = "Primera vuelta: en `hueco` está el primer apartado, todavía sin abrir."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "rampas", sobre = "hueco", selector = "Option<&str>", forma = "if_let", puertas = ["Some(nombre)", "else"] },
+]
+narracion = "`if let` pone una sola rampa, para los que llevan algo. Lo demás va al `else`."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "soltar_ficha", valor = "Some(\"ganzúa\")" },
+    { op = "imprimir", texto = "Tengo ganzúa" },
+]
+narracion = "Hay algo dentro: encaja, y sale con el nombre `nombre`. Solo existe entre estas llaves."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "vuelta", numero = 2 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "hueco", valor = { variante = { tipo = "Option<&str>", nombre = "None" } } },
+    { op = "rampas", sobre = "hueco", selector = "Option<&str>", forma = "if_let", puertas = ["Some(nombre)", "else"] },
+]
+narracion = "Segunda vuelta: el apartado está vacío. El `for` no se salta los `None`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "soltar_ficha", valor = "None" },
+    { op = "imprimir", texto = "Hueco vacío" },
+]
+narracion = "No hay nada que sacar: `None` no encaja en `Some(nombre)` y va al `else`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "vuelta", numero = 3 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "hueco", valor = { variante = { tipo = "Option<&str>", nombre = "Some", datos = [{ literal = "linterna" }] } } },
+    { op = "rampas", sobre = "hueco", selector = "Option<&str>", forma = "if_let", puertas = ["Some(nombre)", "else"] },
+]
+narracion = "Tercera y última vuelta."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "soltar_ficha", valor = "Some(\"linterna\")" },
+    { op = "imprimir", texto = "Tengo linterna" },
+]
+narracion = "Otra vez hay algo dentro. Tres huecos, tres líneas."

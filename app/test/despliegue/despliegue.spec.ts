@@ -15,11 +15,12 @@
 // WebKit de Playwright no es Safari: lo que vale para Safari se mira en un Safari real
 // (docs/plan/spikes/s7-prueba-safari.md).
 
-import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page, type Request, type TestInfo } from '@playwright/test';
 
 /** Un recorrido por las pantallas que hay hoy: lo que se espera ver en cada una. */
 const RECORRIDO = [
-	{ ruta: '/', lista: '#titulo-reto' },
+	{ ruta: '/', lista: 'a[href="/bienvenida"]' },
+	{ ruta: '/dev/reto/R00.1', lista: '#titulo-reto' },
 	{ ruta: '/ajustes/aspecto', lista: 'h2#titulo-seccion' },
 	{ ruta: '/dev/apertura', lista: 'h1' },
 	{ ruta: '/dev/editor', lista: '[data-editor="libre"] .cm-content' },
@@ -41,7 +42,13 @@ function apuntar(info: TestInfo, tipo: string, texto: string) {
 async function vigilar(context: BrowserContext, page: Page) {
 	const peticiones: string[] = [];
 	const errores: string[] = [];
-	context.on('request', (r) => peticiones.push(r.url()));
+	const enCurso = new Set<Request>();
+	context.on('request', (r) => {
+		peticiones.push(r.url());
+		enCurso.add(r);
+	});
+	context.on('requestfinished', (r) => enCurso.delete(r));
+	context.on('requestfailed', (r) => enCurso.delete(r));
 	page.on('console', (m) => {
 		if (m.type() === 'error') errores.push(m.text());
 	});
@@ -55,7 +62,19 @@ async function vigilar(context: BrowserContext, page: Page) {
 	});
 	const violaciones = async () =>
 		page.evaluate(() => (window as unknown as { __violacionesCsp: string[] }).__violacionesCsp ?? []);
-	return { peticiones, errores, violaciones };
+	/**
+	 * Medio segundo sin descargas, o cinco en total. `networkidle` no sirve: solo cuenta la primera pausa, y la portada pide
+	 * sus adornos después.
+	 */
+	const enCalma = async () => {
+		const hasta = Date.now() + 5000;
+		let desde = Date.now();
+		while (Date.now() - desde < 500 && Date.now() < hasta) {
+			await page.waitForTimeout(50);
+			if (enCurso.size > 0) desde = Date.now();
+		}
+	};
+	return { peticiones, errores, violaciones, enCalma };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -118,9 +137,9 @@ test('un enlace profundo devuelve la web con un 200 y la pantalla pedida', async
 	expect(respuesta?.status()).toBe(200);
 	await expect(page.locator('h2#titulo-seccion')).toBeVisible();
 	// Una ruta que la web no tiene: el respaldo devuelve la web y la web enseña su error.
-	const otra = await page.goto('/plano');
+	const otra = await page.goto('/no-existe');
 	expect(otra?.status()).toBe(200);
-	await expect(page.locator('h1')).toHaveText('404');
+	await expect(page.locator('h1')).toHaveText('Esta página no existe en Herrumbre');
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -133,25 +152,33 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 	baseURL
 }, info) => {
 	const origen = new URL(baseURL!).origin;
-	const { peticiones, errores, violaciones } = await vigilar(context, page);
+	const { peticiones, errores, violaciones, enCalma } = await vigilar(context, page);
 	const todasLasViolaciones: string[] = [];
 
 	for (const { ruta, lista } of RECORRIDO) {
 		await page.goto(ruta);
-		await expect(page.locator(lista).first()).toBeVisible();
+		// La primera, con el navegador y el servidor recién arrancados, puede tardar unos segundos.
+		await expect(page.locator(lista).first()).toBeVisible({ timeout: 15_000 });
 		if (ruta === '/') {
-			// Responder la primera rueda: el núcleo (WASM) trabaja de verdad.
-			await page.getByRole('button', { name: 'No lo sé todavía' }).click();
-			await expect(page.getByRole('button', { name: 'Siguiente rueda' })).toBeVisible();
+			// La portada trae el núcleo después de enseñar el menú: si se corta a medias, Safari lo apunta como error.
+			await page.waitForFunction(() => performance.getEntriesByName('nucleo-listo').length > 0);
+		}
+		if (ruta === '/dev/reto/R00.1') {
+			// Contestar algo: el núcleo (WASM) trabaja de verdad.
+			await page.getByRole('radio').first().check();
+			await page.getByRole('button', { name: 'Probar combinación' }).click();
+			await expect(page.locator('#titulo-resultado')).toBeVisible();
 		}
 		if (ruta === '/dev/apertura') {
 			await page.getByRole('button', { name: 'Girar la manivela' }).click();
-			await expect(page.getByRole('status')).toHaveText('Caja abierta.');
+			await expect(page.locator('main').getByRole('status')).toHaveText('Caja abierta.');
 		}
 		if (ruta === '/dev/despliegue') {
 			await expect(page.getByTestId('estado-avif')).not.toHaveText('cargando');
 		}
 		todasLasViolaciones.push(...(await violaciones()));
+		// Irse con una descarga a medias la corta, y Firefox lo apunta como error en la consola.
+		await enCalma();
 	}
 
 	const ajenas = peticiones.filter((u) => {
@@ -172,7 +199,7 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 
 test('funciona sin conexión tras la primera visita', async ({ context, page }, info) => {
 	await page.goto('/');
-	await expect(page.locator('#titulo-reto')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
 	// El service worker se registra tras el evento `load` y precarga la interfaz al instalarse.
 	await page.evaluate(async () => {
 		await navigator.serviceWorker.ready;
@@ -193,9 +220,8 @@ test('funciona sin conexión tras la primera visita', async ({ context, page }, 
 	try {
 		// Recargar la portada: el HTML, la interfaz y el WASM salen de la caché.
 		await page.reload();
-		await expect(page.locator('#titulo-reto')).toBeVisible();
-		await page.getByRole('button', { name: 'No lo sé todavía' }).click();
-		await expect(page.getByRole('button', { name: 'Siguiente rueda' })).toBeVisible();
+		await page.getByRole('link', { name: 'Empezar el golpe' }).click();
+		await expect(page.getByLabel('¿Cómo te llaman')).toBeVisible();
 		// Un enlace profundo escrito a mano, sin red: la SPA precargada.
 		await page.goto('/ajustes/aspecto');
 		await expect(page.locator('h2#titulo-seccion')).toBeVisible();
@@ -310,12 +336,14 @@ for (const [nombre, red] of Object.entries(REDES)) {
 		});
 		await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 		await page.goto('/');
-		await expect(page.getByRole('button', { name: 'No lo sé todavía' })).toBeEnabled({ timeout: 30_000 });
-		// `nucleo-listo` la pone la portada en cuanto el núcleo está cargado (spike S1).
-		const ms = await page.evaluate(() => {
-			const marca = performance.getEntriesByName('nucleo-listo')[0];
-			return marca ? Math.round(marca.startTime) : -1;
-		});
+		await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible({ timeout: 30_000 });
+		// `nucleo-listo` la pone la portada en cuanto el núcleo está cargado (spike S1), después de enseñar el menú.
+		const marca = await page.waitForFunction(
+			() => performance.getEntriesByName('nucleo-listo')[0]?.startTime,
+			undefined,
+			{ timeout: 30_000 }
+		);
+		const ms = Math.round((await marca.jsonValue()) ?? -1);
 		const transferido = await page.evaluate(() =>
 			Math.round(
 				performance

@@ -1,0 +1,113 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-sala-pasillo-y-titulo a 480 de ancho, 628 de alto
+── Paso 1 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero sala Vivo                        (18, 62) 193×48 halo
+── Paso 3 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero sala Vivo                        (18, 62) 193×48
+   c4             casillero letra Vivo                       (18, 118) 193×48 halo
+── Paso 4 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b1             bandeja de main                            (8, 36) 213×200
+   c3             casillero sala Vivo                        (18, 62) 193×48
+   c4             casillero letra Vivo                       (18, 118) 193×48
+   c7             casillero nombre Vivo                      (18, 174) 193×48 halo
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64 halo
+   l6             llave de la 08                             (175, 184) 28×28 halo
+   k-l6           Llave: (203, 198) → (259, 69)
+── Paso 5 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b11            bandeja de copiar                          (8, 36) 213×200 halo
+   c13            casillero sala Vivo                        (18, 62) 193×48 halo
+   c14            casillero letra Vivo                       (18, 118) 193×48 halo
+   c15            casillero nombre Vivo                      (18, 174) 193×48 halo
+   b1             bandeja de main                            (8, 244) 213×200
+   c3             casillero sala Vivo                        (18, 270) 193×48
+   c4             casillero letra Vivo                       (18, 326) 193×48
+   c7             casillero nombre Vivo                      (18, 382) 193×48
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64
+   p8             pase Visita                                (175, 72) 28×28 halo
+   p9             pase Visita                                (175, 128) 28×28 halo
+   p10            pase Visita                                (175, 184) 28×28 halo
+   l6             llave de la 08                             (175, 392) 28×28
+   k-p8           Visita: (203, 86) → (211, 294)
+   k-p9           Visita: (203, 142) → (211, 350)
+   k-p10          Visita: (203, 198) → (211, 406)
+   k-l6           Llave: (203, 406) → (259, 69)
+── Paso 6 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b11            bandeja de copiar                          (8, 36) 213×256
+   c13            casillero sala Vivo                        (18, 62) 193×48
+   c14            casillero letra Vivo                       (18, 118) 193×48
+   c15            casillero nombre Vivo                      (18, 174) 193×48
+   c16            casillero numero Vivo                      (18, 230) 193×48 halo
+   b1             bandeja de main                            (8, 300) 213×200
+   c3             casillero sala Vivo                        (18, 326) 193×48
+   c4             casillero letra Vivo                       (18, 382) 193×48
+   c7             casillero nombre Vivo                      (18, 438) 193×48
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64
+   p8             pase Visita                                (175, 72) 28×28
+   p9             pase Visita                                (175, 128) 28×28
+   p10            pase Visita                                (175, 184) 28×28
+   l6             llave de la 08                             (175, 448) 28×28
+   k-p8           Visita: (203, 86) → (211, 350)
+   k-p9           Visita: (203, 142) → (211, 406)
+   k-p10          Visita: (203, 198) → (211, 462)
+   k-l6           Llave: (203, 462) → (259, 69)
+── Paso 7 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b11            bandeja de copiar                          (8, 36) 213×312
+   c13            casillero sala Vivo                        (18, 62) 193×48
+   c14            casillero letra Vivo                       (18, 118) 193×48
+   c15            casillero nombre Vivo                      (18, 174) 193×48
+   c16            casillero numero Vivo                      (18, 230) 193×48
+   c17            casillero pasillo Vivo                     (18, 286) 193×48 halo
+   b1             bandeja de main                            (8, 356) 213×200
+   c3             casillero sala Vivo                        (18, 382) 193×48
+   c4             casillero letra Vivo                       (18, 438) 193×48
+   c7             casillero nombre Vivo                      (18, 494) 193×48
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64
+   p8             pase Visita caducado                       (175, 72) 28×28
+   p9             pase Visita                                (175, 128) 28×28
+   p10            pase Visita                                (175, 184) 28×28
+   l6             llave de la 08                             (175, 504) 28×28
+   k-p9           Visita: (203, 142) → (211, 462)
+   k-p10          Visita: (203, 198) → (211, 518)
+   k-l6           Llave: (203, 518) → (259, 69)
+── Paso 8 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×612
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×612
+   b11            bandeja de copiar                          (8, 36) 213×368
+   c13            casillero sala Vivo                        (18, 62) 193×48
+   c14            casillero letra Vivo                       (18, 118) 193×48
+   c15            casillero nombre Vivo                      (18, 174) 193×48 halo ✕
+   c16            casillero numero Vivo                      (18, 230) 193×48
+   c17            casillero pasillo Vivo                     (18, 286) 193×48
+   c18            casillero titulo Vivo                      (18, 342) 193×48 halo
+   b1             bandeja de main                            (8, 412) 213×200
+   c3             casillero sala Vivo                        (18, 438) 193×48
+   c4             casillero letra Vivo                       (18, 494) 193×48
+   c7             casillero nombre Movido { linea: 4 }       (18, 550) 193×48
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64
+   p8             pase Visita caducado                       (175, 72) 28×28
+   p9             pase Visita caducado                       (175, 128) 28×28
+   p10            pase Visita                                (175, 184) 28×28 realce
+   l6             llave de la 08                             (175, 352) 28×28 halo
+   k-p10          Visita: (203, 198) → (211, 574)
+   k-l6           Llave: (203, 366) → (259, 69)

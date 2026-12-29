@@ -1,0 +1,137 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de PF4m. La línea que gasta el intento va puesta: después de leer, da igual que vaya antes o detrás de las otras, y habría tres órdenes buenos.
+id = "PF4.2"
+tipo = "ordenar"
+titulo = "Un intento, de principio a fin"
+nivel = "N2"
+conceptos = ["C12.6", "C12.4", "C05.4"]
+estado = "publicado"
+enunciado = "Ya se sabe que quedan intentos. Falta leer el texto, comparar, apuntar lo probado y contestar. Coloca las líneas. Sobran dos:"
+enunciado_facil = "Ya se sabe que quedan intentos. Falta leer el texto, comparar, apuntar lo probado y contestar. Coloca las líneas. Sobran 2:"
+codigo = '''
+mod comparador;
+mod entrada;
+mod pista;
+
+use std::fmt;
+
+use crate::comparador::evaluar;
+use crate::entrada::{ErrorCombinacion, leer_combinacion};
+use crate::pista::Pista;
+
+#[derive(Debug, PartialEq)]
+pub enum ErrorCaja {
+    SinIntentos,
+    Combinacion(ErrorCombinacion),
+}
+
+impl fmt::Display for ErrorCaja {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Self::SinIntentos => write!(f, "sin intentos"),
+            Self::Combinacion(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+pub struct Caja {
+    secreto: Vec<u8>,
+    pub intentos: u32,
+    pub historial: Vec<Vec<u8>>,
+}
+
+impl Caja {
+    pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {
+        Self {
+            secreto,
+            intentos,
+            historial: Vec::new(),
+        }
+    }
+
+    pub fn probar(
+        &mut self,
+        texto: &str,
+    ) -> Result<Vec<Pista>, ErrorCaja> {
+        if self.intentos == 0 {
+            return Err(ErrorCaja::SinIntentos);
+        }
+        let largo = self.secreto.len();
+        let intento = leer_combinacion(texto, largo)
+            .map_err(ErrorCaja::Combinacion)?;
+        self.intentos -= 1;
+        let pistas = evaluar(&self.secreto, &intento);
+        self.historial.push(intento);
+        Ok(pistas)
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(vec![4, 0, 9], 2);
+    for texto in ["491", "4x9", "904", "409"] {
+        match caja.probar(texto) {
+            Ok(pistas) => {
+                for pista in &pistas {
+                    print!("{pista}");
+                }
+                println!(" quedan {}", caja.intentos);
+            }
+            Err(motivo) => println!("ERROR {motivo}"),
+        }
+    }
+}
+'''
+libro = "5.3"
+explicacion = """
+El `?` de la lectura va antes de gastar: si el texto no vale, la función acaba ahí y el intento no se pierde. [[map-err|`map_err`]] mete el motivo de la lectura dentro del de la caja. Y se
+compara antes de apuntar, porque `push` se queda con `intento`: después ya no se le puede enseñar a `evaluar`.
+"""
+explicacion_facil = """
+1. Se lee el texto. Si no vale, el `?` acaba la función, y el intento no se pierde.
+2. Se gasta un intento.
+3. Se compara con `evaluar`.
+4. Se apunta. `push` se queda con `intento`, y después ya no se puede comparar.
+
+[[map-err|`map_err`]] mete el motivo de la lectura dentro del de la caja.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace falta para comparar? ¿Y qué deja de tener `intento` cuando se apunta en el historial?" },
+    { herramienta = "rayos_x", texto = "El intento se gasta aquí. Todo lo que puede salir mal tiene que ir antes.", lineas = [51] },
+    { herramienta = "chuleta", texto = "Con `lista.push(carta);`, la carta cambia de dueño. Si hay que leerla, se lee antes de guardarla." },
+]
+
+[[archivo]]
+ruta = "src/pista.rs"
+de = "PF1"
+
+[[archivo]]
+ruta = "src/comparador.rs"
+de = "PF2"
+
+[[archivo]]
+ruta = "src/entrada.rs"
+de = "PF3"
+
+[verificacion]
+resultado = "compila"
+salida = '''
+#~. quedan 1
+ERROR sobra 'x'
+~#~ quedan 0
+ERROR sin intentos
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 7, 8, 9, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 51, 55, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+
+[[ordenar.trampas]]
+texto = "let pistas = evaluar(&self.secreto, texto);"
+sustituye = 52
+malentendido = "los-bytes-son-el-texto"
+feedback = "`texto` es lo que se ha tecleado. `evaluar` compara cifras: necesita lo que ha salido de `leer_combinacion`."
+
+[[ordenar.trampas]]
+texto = "self.historial.push(texto);"
+sustituye = 53
+malentendido = "los-bytes-son-el-texto"
+feedback = "El historial guarda cifras, no textos: `Vec<Vec<u8>>`. Lo que se apunta es el intento ya leído."

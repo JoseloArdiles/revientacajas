@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-el-apartado-del-palanca a 1280 de ancho, 331 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 61) 1264×130
+   zona-mostrador zona «Mostrador (pila)»                    (8, 199) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 199) 581×124
+   b1             bandeja de main                            (8, 227) 581×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La mesa»                             (8, 61) 1264×130
+   j3             selector Option<&str>: Some(&str) · ▸None  (18, 89) 1244×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 199) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 199) 581×124
+   b1             bandeja de main                            (8, 227) 581×88
+   c4             casillero telegrama Vivo [posición 2 de 2] (18, 253) 561×48 halo
+── Paso 3 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 1264×45 halo
+   zona-tablero   zona «La mesa»                             (8, 61) 1264×130
+   j3             selector Option<&str>: Some(&str) · ▸None  (18, 89) 1244×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 199) 581×124
+   zona-consigna  zona «Consigna (montículo)»                (691, 199) 581×124
+   b1             bandeja de main                            (8, 227) 581×88
+   c4             casillero telegrama Vivo [posición 2 de 2] (18, 253) 561×48 linterna

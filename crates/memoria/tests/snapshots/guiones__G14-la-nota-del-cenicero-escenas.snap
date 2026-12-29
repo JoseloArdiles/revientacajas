@@ -1,0 +1,46 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `pista` (&String) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c3 pista: &String, sin valor, gancho vacío
+── Paso 3 · línea 3
+   Línea 3: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 pista: &String, sin valor, gancho vacío
+     bloque a4 (línea 3)
+── Paso 4 · línea 4
+   Línea 4: `nota` (String) es dueño de la taquilla 08: «empieza por 4», 13 de 13 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 pista: &String, sin valor, gancho vacío
+     bloque a4 (línea 3)
+     c7 nota: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «empieza por 4», 13 de Some(13), ocupada
+── Paso 5 · línea 5
+   Línea 5: `pista` recibe un pase de visita sobre `nota`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 pista: &String, vivo, pase p8
+     bloque a4 (línea 3)
+     c7 nota: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «empieza por 4», 13 de Some(13), ocupada
+   pase p8 Visita sobre Casillero { casillero: "c7" }, titular Some("c3"), cinta 5-7
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. Se cierra el bloque. Artículo E0597: `nota` se libera al cerrar el bloque en la línea 6, pero el pase de `pista` se usa todavía en la línea 7.
+   bandeja b1 de main
+     c3 pista: &String, vivo, pase p8
+   taquilla t5 n.º 08: «empieza por 4», 13 de Some(13), vaciada en la línea 6
+   pase p8 Visita sobre Casillero { casillero: "c7" }, titular Some("c3"), cinta 5-7
+   ✕ E0597 en la línea 5, relacionadas [4, 6, 7], culpable Some("c7"), piezas ["p8", "c3"]
+── Paso 7 · línea 7
+   (lo que vendría después)
+   Línea 7, lo que vendría después (el programa no llega a existir): `pista` usa su pase de visita.
+   bandeja b1 de main
+     c3 pista: &String, vivo, pase p8
+   taquilla t5 n.º 08: «empieza por 4», 13 de Some(13), vaciada en la línea 6
+   pase p8 Visita sobre Casillero { casillero: "c7" }, titular Some("c3"), cinta 5-7
+cinta p8 (Some("pista"), Visita): líneas 5 a 7

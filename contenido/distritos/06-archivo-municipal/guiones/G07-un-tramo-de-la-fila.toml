@@ -1,0 +1,74 @@
+# Guion G07-un-tramo-de-la-fila: un recorte de una lista, `&[u32]` (C07.6). Compila. Es la lámina de R07.6, con su mismo
+# código. Va con un `vec!` porque el motor no sabe recortar un array, que se dibuja entero en la bandeja.
+id = "G07-un-tramo-de-la-fila"
+titulo = "Los montones del medio"
+escena = "memoria"
+codigo = '''
+fn sumar(montones: &[u32]) -> u32 {
+    let mut total = 0;
+    for m in montones {
+        total += m;
+    }
+    total
+}
+
+fn main() {
+    let botines = vec![10, 20, 30, 40];
+    println!("{}", sumar(&botines[1..3]));
+}
+'''
+resultado = { tipo = "compila", salida = "50\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "botines", tipo = "Vec<u32>", valor = { lista = [10, 20, 30, 40] } },
+]
+narracion = "Cuatro números en un estante de la consigna. El primero está en la posición 0."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "sumar", firma = 1, argumentos = [
+        { parametro = "montones", tipo = "&[u32]", valor = { pase = { de = "botines", tipo = "visita", tramo = [1, 3] } } },
+    ] },
+]
+narracion = "`&botines[1..3]` enmarca las posiciones 1 y 2. En una lista no se cuentan bytes, sino elementos. Su tipo es `&[u32]`: un pase a un tramo de números."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "total", tipo = "u32", mutable = true, valor = { entero = 0 } }]
+narracion = "La cuenta empieza en 0."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "montones" }]
+narracion = "El `for` recorre lo que se ve por la ventanilla, y nada más: dos vueltas. `sumar` no sabe que hay un 10 antes y un 40 después."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "calcular", variable = "total", operador = "suma", numero = 20 },
+    { op = "calcular", variable = "total", operador = "suma", numero = 30 },
+]
+narracion = "En la primera vuelta suma 20 y en la segunda, 30."
+
+[[paso]]
+linea = 6
+ops = [{ op = "volver", valor = { copiar = "total" } }]
+narracion = "Sale el total. El pase se va con la bandeja, y `botines` sigue entero."
+
+[[paso]]
+linea = 11
+ops = [{ op = "imprimir", texto = "50" }]
+narracion = "Y `main` lo imprime."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía su taquilla."

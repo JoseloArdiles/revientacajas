@@ -1,0 +1,94 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.61"
+tipo = "completar_match"
+titulo = "Cuatro plazas por taxi"
+nivel = "N3"
+conceptos = ["C09.10", "C09.6", "C09.4"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "A la salida del casino esperan tres taxis de 4 plazas. Tiene que salir `Lleno`, `Al taller` y `Caben 3`. ¿Qué se pone en la boca de cada rampa?"
+enunciado_facil = "A la salida del casino esperan 3 taxis de 4 plazas. Tiene que salir `Lleno`, `Al taller` y `Caben 3`. ¿Qué patrón va en cada brazo?"
+codigo = '''
+enum Taxi {
+    Roto,
+    Con(u32),
+}
+impl Taxi {
+    fn plazas(self) -> Option<u32> {
+        match self {
+            Self::Roto => None,
+            Self::Con(gente) => Some(4 - gente),
+        }
+    }
+}
+
+fn main() {
+    for taxi in [Taxi::Con(4), Taxi::Roto, Taxi::Con(1)] {
+        match taxi.plazas() {
+            @@lleno@@ => println!("Lleno"),
+            @@roto@@ => println!("Al taller"),
+            Some(n) => println!("Caben {n}"),
+        }
+    }
+}
+'''
+libro = "6.2"
+explicacion = """
+Por estas rampas no cae un taxi, sino lo que entrega `plazas`: un `Option<u32>` con las que quedan libres. El que lleva a 4 entrega `Some(0)`. El
+roto entrega `None`, que no es lo mismo: no es que esté lleno, es que no sale. Y `Some(n)` va la última, porque también admite el 0.
+"""
+explicacion_facil = """
+Este `match` no mira un taxi. Mira lo que entrega `plazas`: un `Option<u32>` con las plazas libres.
+
+- El taxi que lleva a 4 entrega `Some(0)`.
+- El taxi roto entrega `None`. No está lleno: es que no sale.
+- El taxi que lleva a 1 entrega `Some(3)`.
+
+`Some(n)` va el último, porque también admite el 0.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué mira el `match` de `main`: el taxi o lo que contesta el taxi?" },
+    { herramienta = "rayos_x", texto = "Sigue cada taxi por el método, y apunta entero lo que entrega. Ojo con la resta.", lineas = [8, 9, 15, 16] },
+    { herramienta = "chuleta", texto = "Si `hora.falta()` entrega un `Option<u32>`: `match hora.falta() { Some(1) => \"Ya casi\", Some(_) => \"Aún no\", None => \"Hoy no\" }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Lleno
+Al taller
+Caben 3
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Some(4)", "Taxi::Roto", "Some(0)", "Some(u32)", "None"]
+brazos = [
+    { id = "lleno", aceptadas = ["Some(0)"] },
+    { id = "roto", aceptadas = ["None"] },
+]
+
+[[completar_match.fichas]]
+texto = "Some(4)"
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "El 4 es la gente que va dentro. El método no entrega eso, sino las plazas que quedan: `4 - gente`."
+
+[[completar_match.fichas]]
+texto = "Taxi::Roto"
+malentendido = "el-match-mira-a-quien-llama"
+feedback = "El taxi se queda en el método. Por las rampas cae lo que él entrega, y eso es un `Option<u32>`."
+
+[[completar_match.fichas]]
+texto = "Some(u32)"
+malentendido = "en-la-rampa-va-el-tipo"
+feedback = "El tipo se escribe en la firma. Aquí `u32` sería un nombre cualquiera, y por esa rampa entraría cualquier número."
+
+[[completar_match.fichas]]
+texto = "None"
+malentendido = "none-es-cero"
+feedback = "`None` dice que no hay número. Un taxi lleno sí lo tiene: le quedan 0 plazas."
+
+[[completar_match.fichas]]
+texto = "Some(0)"
+malentendido = "none-es-cero"
+feedback = "Eso es un taxi con 0 plazas libres, y ya tiene su rampa. El roto no entrega un 0: no entrega ningún número."

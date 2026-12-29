@@ -1,0 +1,48 @@
+# Guion G07-un-recorte-del-recorte: la lámina de R07.16, con su mismo código. Compila. Un recorte de un recorte: las posiciones
+# se vuelven a contar desde el 0, y la cinta sigue siendo la misma (C07.1).
+id = "G07-un-recorte-del-recorte"
+titulo = "La clave del aviso"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let aviso = String::from("clave brisa");
+    let clave = &aviso[6..];
+    let centro = &clave[1..4];
+    println!("{clave}: {centro}");
+}
+'''
+resultado = { tipo = "compila", salida = "brisa: ris\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "aviso", tipo = "String", valor = { texto = "clave brisa" } }]
+narracion = "`aviso` tiene la llave de la taquilla 08, con su cinta dentro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "aviso", a = "clave", tipo = "visita", tramo = [6, 11] }]
+narracion = "Sin segundo número se llega hasta el final: la ventanilla de `clave` enmarca las cinco últimas casillas."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "clave", a = "centro", tipo = "visita", tramo = [1, 4] }]
+narracion = "Para `clave`, su primera casilla es la 0: ahí está la `b`. `[1..4]` se la salta y toma tres letras. Es otra ventanilla sobre la misma cinta."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "clave" },
+    { op = "usar", variable = "centro" },
+    { op = "imprimir", texto = "brisa: ris" },
+]
+narracion = "Las dos leen de la taquilla 08. No se ha copiado ni una letra."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van las dos ventanillas y el dueño, que vacía su taquilla."

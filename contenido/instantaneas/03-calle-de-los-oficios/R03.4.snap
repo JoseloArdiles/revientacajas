@@ -1,0 +1,224 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.4-el-triple.toml
+---
+{
+  "reto": "R03.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "30\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta salida=: u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "return types are denoted using `->`",
+          "linea": 1,
+          "columna": 19,
+          "texto": "error: return types are denoted using `->`\n --> src/main.rs:1:19\n  |\n1 | fn triple(n: u32) : u32 {\n  |                   ^\n  |\nhelp: use `->` instead\n  |\n1 - fn triple(n: u32) : u32 {\n1 + fn triple(n: u32) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "use `->` instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta salida=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `->`, `where`, or `{`, found `u32`",
+          "linea": 1,
+          "columna": 19,
+          "texto": "error: expected one of `->`, `where`, or `{`, found `u32`\n --> src/main.rs:1:19\n  |\n1 | fn triple(n: u32) u32 {\n  |                   ^^^ expected one of `->`, `where`, or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `->`, `where`, or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta salida=-> i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n1 | fn triple(n: u32) -> i32 {\n  |                      --- expected `i32` because of return type\n2 |     n * 3\n  |     ^^^^^ expected `i32`, found `u32`\n  |\nhelp: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit\n  |\n2 |     (n * 3).try_into().unwrap()\n  |     +     +++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found `u32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `i32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `u32` to an `i32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada cuerpo=3 * n",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuerpo=n + n + n",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuerpo=return n * 3;",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuerpo=return n * 3",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuerpo=return 3 * n;",
+      "compila": true,
+      "salida": "42\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cuerpo=n * 3;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn triple(n: u32) -> u32 {\n  |    ------            ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n2 |     n * 3;\n  |          - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cuerpo=println!(\"{}\", n * 3)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n2 |     println!(\"{}\", n * 3)\n  |     ^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cuerpo=let total = n * 3;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:22\n  |\n1 | fn triple(n: u32) -> u32 {\n  |    ------            ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\nnote: consider returning one of these bindings\n --> src/main.rs:1:11\n  |\n1 | fn triple(n: u32) -> u32 {\n  |           ^\n2 |     let total = n * 3;\n  |         ^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "consider returning one of these bindings"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

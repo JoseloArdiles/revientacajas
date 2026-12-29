@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.22"
+tipo = "opcion_multiple"
+titulo = "Las tres calderas"
+nivel = "N1"
+conceptos = ["C16.6"]
+estado = "publicado"
+enunciado = "Cada número son los grados de una caldera. ¿Qué se pregunta en la línea 3?"
+codigo = '''
+fn main() {
+    let grados = [96, 104, 99];
+    let sirena = grados.iter().any(|g| *g > 100);
+    println!("¿Suena la sirena? {sirena}");
+}
+'''
+libro = "13.2"
+explicacion = """
+`any` recorre la cinta transportadora y da un `bool`: `true` si alguna lo cumple. La primera no pasa de 100, y la segunda sí: con eso ya lo sabe, y a la tercera ni la
+mira. Para exigirlo a todas está `all`, que aquí daría `false`.
+"""
+explicacion_facil = """
+`any` pregunta si **alguna** lo cumple. Da un `bool`, `true` o `false`:
+
+- 96 no pasa de 100.
+- 104 sí pasa. Con eso ya sale `true`.
+- 99 ni se mira.
+
+Para preguntar si lo cumplen todas está `all`. Aquí daría `false`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se guarda en `sirena`: un número o un sí o no?" },
+    { herramienta = "rayos_x", texto = "Haz la pregunta de la navaja a cada caldera: 96, 104 y 99.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `[2, 5]`, `any(|n| *n > 4)` da `true`, y `all(|n| *n > 4)`, `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¿Suena la sirena? true
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Si todas pasan de 100 grados"
+malentendido = "any-pide-que-sean-todas"
+feedback = "Eso lo pregunta `all`. A `any` le basta con una, y la de 104 lo cumple."
+
+[[opcion_multiple.opciones]]
+texto = "Si alguna pasa de 100 grados"
+correcta = true
+al_acertar = "Y sale `true`, por la segunda."
+
+[[opcion_multiple.opciones]]
+texto = "Cuántas pasan de 100 grados"
+malentendido = "any-da-lo-que-encuentra"
+feedback = "Para contarlas haría falta un `filter` y, al final, `count`. `any` solo contesta que sí o que no."
+
+[[opcion_multiple.opciones]]
+texto = "Cuál es la primera que pasa de 100 grados"
+malentendido = "any-da-lo-que-encuentra"
+feedback = "Quien trae la lata es `find`. `any` dice si la hay, y no la enseña."
+
+[porque]
+razones = [
+    { texto = "`any` da un `bool`, y le basta con que una lo cumpla", correcta = true },
+    { texto = "`any` solo da `true` si lo cumplen las tres", malentendido = "any-pide-que-sean-todas" },
+    { texto = "`any` entrega lo que ha encontrado", malentendido = "any-da-lo-que-encuentra" },
+]

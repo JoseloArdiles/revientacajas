@@ -1,0 +1,53 @@
+#:schema ../../esquema/distrito.schema.json
+# El Banco Central (canon c.1), al final de la Línea 1.
+#
+# Aquí no se estudia nada nuevo ni hay pestillo: se construye. Seis fases, `PF1` a `PF6`, y cada una abre la
+# siguiente. Con la quinta se abre la cámara; la sexta es el reto final.
+id = "banco-central"
+parada = "banco"
+nombre = "Banco Central de Herrumbre"
+publicado = true
+capitulos_libro = ["12.1", "12.2", "12.3", "12.4", "12.5", "12.6"]
+plan = "plan.md"
+desbloqueo = { tras = [
+    "01-barrio-de-los-casilleros",
+    "02-mercado-de-pesos-y-medidas",
+    "03-calle-de-los-oficios",
+    "04-cocheras-del-tranvia",
+    "05-el-puerto",
+    "06-archivo-municipal",
+    "07-la-jefatura",
+    "08-casino-oriente",
+    "09-el-ayuntamiento",
+    "10-gran-hotel-continental",
+    "11-correos-y-telegrafos",
+    "12-barrio-de-los-gremios",
+    "13-torre-del-reloj",
+    "14-la-maqueta",
+    "15-la-conservera",
+] }
+insignia = "el_golpe_del_siglo"
+
+[[fases]]
+reto = "PF1"
+montaje = "PF1m"
+
+[[fases]]
+reto = "PF2"
+montaje = "PF2m"
+
+[[fases]]
+reto = "PF3"
+montaje = "PF3m"
+
+[[fases]]
+reto = "PF4"
+montaje = "PF4m"
+
+[[fases]]
+reto = "PF5"
+montaje = "PF5m"
+
+[caja_del_distrito]
+montaje = "PF6m"
+reto = "PF6"

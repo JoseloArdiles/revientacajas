@@ -1,0 +1,100 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.34"
+tipo = "compila"
+titulo = "Los ruidos del patio"
+nivel = "N3"
+conceptos = ["C13.8", "C13.5"]
+estado = "publicado"
+enunciado = "En el patio del gremio hay un yunque y una campana. ¿Compila este programa?"
+codigo = '''
+trait Sonoro {
+    fn sonar(&self) -> String {
+        String::from("clin")
+    }
+}
+
+struct Yunque;
+struct Campana(u32);
+
+impl Sonoro for Yunque {}
+
+impl Sonoro for Campana {
+    fn sonar(&self) -> String {
+        format!("{} campanadas", self.0)
+    }
+}
+
+fn main() {
+    let patio: Vec<Box<dyn Sonoro>> =
+        vec![Box::new(Campana(3)), Box::new(Yunque)];
+    for pieza in &patio {
+        println!("{}", pieza.sonar());
+    }
+}
+'''
+libro = "18.2"
+explicacion = """
+`sonar` [[metodo-por-defecto|viene hecho]], y la insignia no pide nada más: por eso el examen de `Yunque` puede quedar vacío. Y las dos piezas caben
+en el mismo estante porque no van sueltas: [[box|`Box::new`]] deja cada una en su taquilla, y el estante solo guarda llaves.
+"""
+explicacion_facil = """
+`sonar` [[metodo-por-defecto|viene hecho]] en el trait, y el trait no pide nada más.
+Por eso el `impl` de `Yunque` puede estar vacío.
+
+Las 2 piezas son de tipos distintos, pero caben en el mismo `Vec`.
+[[box|`Box::new`]] guarda cada una en su taquilla, que está en el montículo.
+El `Vec` solo guarda las llaves. Todas las llaves ocupan lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué es obligatorio demostrar para llevar la insignia `Sonoro`?" },
+    { herramienta = "rayos_x", texto = "Mira qué pide el estante de cada pieza, y si las dos lo cumplen.", lineas = [10, 12, 19, 20] },
+    { herramienta = "chuleta", texto = "Si `fn turno(&self) -> u32 { 8 }` viene hecho en `trait Oficio`, con `impl Oficio for Sastre {}`, `Sastre.turno()` da 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 campanadas
+clin
+'''
+
+[compila]
+
+[[compila.motivos]]
+texto = "En el `impl` de `Yunque` falta escribir `sonar`"
+malentendido = "lo-que-viene-hecho-se-escribe"
+feedback = "`sonar` ya viene hecho con la insignia. Solo lo escribe quien quiera hacerlo a su manera."
+
+[[compila.motivos]]
+texto = "Un `Yunque` y una `Campana` no pueden ir en el mismo `Vec`"
+malentendido = "un-estante-un-solo-tipo"
+feedback = "Sueltos, no. Aquí cada uno va en su `Box`, y al estante le basta con que lleven la insignia."
+
+[[compila.motivos]]
+texto = "`sonar` tiene cuerpo en el `trait`, y ahí solo van firmas"
+malentendido = "un-trait-no-lleva-cuerpos"
+feedback = "Una insignia también puede traer un método hecho, con su cuerpo entre llaves."
+
+[[compila.salidas]]
+salida = '''
+clin
+clin
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "El yunque, sí. Pero `Campana` escribe su propio `sonar`, y entonces manda ese."
+
+[[compila.salidas]]
+salida = '''
+3 campanadas
+clin
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+clin
+3 campanadas
+clin
+'''
+malentendido = "el-metodo-propio-se-suma"
+feedback = "`Campana` no hace los dos: si escribe el suyo, el que venía hecho ya no se usa."

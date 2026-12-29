@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.6"
+tipo = "predecir_salida"
+titulo = "Devuélvemelo sellado"
+nivel = "N2"
+conceptos = ["C05.5", "C05.9"]
+estado = "publicado"
+enunciado = "Un paquete pasa por la aduana. ¿Qué imprime?"
+codigo = '''
+fn marcar(mut paquete: String) -> String {
+    paquete.push_str(" [revisado]");
+    paquete
+}
+
+fn main() {
+    let paquete = String::from("caja 7");
+    let paquete = marcar(paquete);
+    println!("{paquete}");
+}
+'''
+libro = "4.1"
+explicacion = """
+La llave se mueve a `marcar` **y vuelve**: la función la devuelve en su última línea, y `main` la guarda en una variable
+nueva con el mismo nombre, que tapa a la anterior. Por eso compila. Sin el `let paquete =` de la línea 8, la llave no la
+recogería nadie. En la próxima parada verás una forma más cómoda.
+"""
+explicacion_facil = """
+La llave de un `String` es el permiso para usarlo.
+`marcar(paquete)` entrega la llave a la función.
+`marcar` añade un espacio y `[revisado]`. En su última línea **devuelve la llave**.
+`main` la guarda en otra variable `paquete`, que tapa a la primera. Por eso compila.
+
+Sin el `let paquete =` de la línea 8, la llave se perdería.
+En la próxima parada verás una forma más cómoda.
+"""
+guion = "G05-devuelvemelo-sellado"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué devuelve `marcar`? ¿Quién guarda lo devuelto?" },
+    { herramienta = "rayos_x", texto = "Sigue la llave: entra en la línea 8. En la lámina, mira en qué bandeja está mientras trabaja la función.", lineas = [1, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si `fn gritar(mut t: String) -> String` añade un «!» y entrega `t`, tras `let voz = gritar(voz);` en `voz` está el texto con el «!»." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+caja 7 [revisado]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+caja 7
+'''
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Sería así si la función trabajara con una fotocopia. Recibe la llave: lo que escribe, lo escribe en la única taquilla que hay."
+
+[[predecir_salida.conocidas]]
+salida = '''
+ [revisado]
+'''
+malentendido = "push-str-sustituye"
+feedback = "El sello está bien, pero falta lo de delante: `push_str` añade al final y deja lo que ya había."

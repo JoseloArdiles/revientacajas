@@ -1,0 +1,104 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J09m. Se imprime solo al final, para que haya que seguir la alarma vuelta a vuelta y no escribir cinco líneas largas.
+id = "R09.48"
+tipo = "predecir_salida"
+titulo = "La alarma, vuelta a vuelta"
+nivel = "N2"
+conceptos = ["C09.9", "C09.10", "C09.5"]
+estado = "publicado"
+enunciado = "Las rampas ya están puestas. Cada vuelta del `for` es un segundo, con ruido (`true`) o sin él (`false`). ¿Qué imprime este programa?"
+enunciado_facil = "El `match` ya está completo. Cada vuelta del `for` es 1 segundo. Con `true` hay ruido. Con `false` no hay ruido. ¿Qué imprime este programa?"
+codigo = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                // Empieza la cuenta.
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+
+fn main() {
+    let mut alarma = Alarma::Apagada;
+    for ruido in [false, true, false, true] {
+        alarma = alarma.avanzar(ruido);
+    }
+    println!("{alarma:?}");
+    println!("{:?}", alarma.avanzar(false));
+}
+'''
+libro = "19.3"
+explicacion = """
+Vuelta a vuelta: `Apagada`, `Sonando` con 0, con 1 y con 2. El último ruido no cambia nada, porque la rampa que lo escucha es solo para
+una alarma apagada. En la línea 34 lleva 2 segundos, el portero la deja pasar y llega la policía. Cada llamada da un paso y entrega la
+posición nueva; por eso se guarda otra vez en `alarma`.
+"""
+explicacion_facil = """
+Sigue la alarma vuelta a vuelta:
+
+1. No hay ruido. Sigue `Apagada`.
+2. Hay ruido. Pasa a `Sonando`, con 0 segundos.
+3. Ya suena. Suma 1 segundo.
+4. Suma otro, y lleva 2. El ruido ya no cambia nada: solo importa con la alarma apagada.
+
+En la línea 34 lleva 2 segundos. El `if segundos >= 2` la deja pasar, y llega la policía.
+
+Cada llamada entrega la alarma nueva. Por eso se guarda otra vez en `alarma`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La alarma está en una sola posición cada vez. Apunta en cuál acaba cada vuelta, y con cuántos segundos." },
+    { herramienta = "rayos_x", texto = "Hay dos vueltas con ruido, y la alarma no está igual en las dos. Busca en cada una la primera rampa que la admite entera.", lineas = [12, 17, 18, 21, 30] },
+    { herramienta = "chuleta", texto = "Un semáforo: `Rojo` pasa a `Verde` y `Verde` pasa a `Rojo`. Si nace en `Rojo`, tras tres llamadas está en `Verde`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sonando { segundos: 2 }
+Policia
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sonando { segundos: 0 }
+Sonando { segundos: 1 }
+'''
+malentendido = "el-portero-decide-solo"
+feedback = "Hay ruido en la última vuelta, sí. Pero la rampa de la línea 12 pide además que esté apagada, y ya suena: la cuenta no vuelve a 0."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Sonando { segundos: 2 }
+Sonando { segundos: 3 }
+'''
+malentendido = "el-portero-no-cuenta"
+feedback = "La primera línea está bien. Después, una alarma de 2 segundos llega antes a la rampa del portero, y `2 >= 2` se cumple."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Policia
+Policia
+'''
+malentendido = "los-brazos-caen-al-siguiente"
+feedback = "Vas un segundo por delante. En la primera vuelta no hay ruido y sigue apagada; en la segunda se queda en 0, sin bajar también por otra rampa."

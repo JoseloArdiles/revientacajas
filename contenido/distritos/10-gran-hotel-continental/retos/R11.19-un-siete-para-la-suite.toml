@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.19"
+tipo = "hueco"
+titulo = "Un siete para la suite"
+nivel = "N1"
+conceptos = ["C11.5"]
+estado = "publicado"
+enunciado = "Al rótulo de la puerta le falta el 7 del final. ¿Con qué se pega?"
+codigo = '''
+fn main() {
+    let mut rotulo = String::from("Suite");
+    rotulo.push_str(" Real ");
+    rotulo.@@pegar@@;
+    println!("{rotulo}");
+}
+'''
+libro = "8.2"
+explicacion = """
+Las dos pegan cinta detrás de la que hay, y se distinguen por lo que piden. [[push-str|`push_str`]] quiere un texto, entre comillas
+dobles. [[push|`push`]] quiere **un** [[caracter|`char`]], entre comillas simples. También valdría `push_str("7")`, que es un texto de un solo carácter.
+"""
+explicacion_facil = """
+Los 2 métodos pegan algo al final del texto. Lo que cambia es lo que piden:
+
+- [[push-str|`push_str`]] pide un texto, entre comillas dobles.
+- [[push|`push`]] pide **un** [[caracter|`char`]], entre comillas simples.
+
+El 7 es un solo carácter: `'7'`.
+También valdría `push_str("7")`, que es un texto de 1 carácter.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El 7 está escrito como un texto o como un carácter suelto? Lo dicen las comillas." },
+    { herramienta = "rayos_x", texto = "Esta línea ya pega un texto. Mira qué comillas lleva.", lineas = [3] },
+    { herramienta = "chuleta", texto = "En `aviso`, que dice `Cerrado`: `aviso.push('!')` deja `Cerrado!`, y `aviso.push_str(\" hoy\")`, `Cerrado hoy`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Suite Real 7
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["push_str('7')", "push('7')", "push(\"7\")"]
+
+[[hueco.huecos]]
+id = "pegar"
+ancho = 13
+aceptadas = [{ texto = "push('7')" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "push_str('7')"
+malentendido = "push-sirve-para-todo"
+feedback = "`push_str` pide un texto, y `'7'`, con comillas simples, es un carácter."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "push(\"7\")"
+malentendido = "push-sirve-para-todo"
+feedback = "`push` pide un carácter, y `\"7\"`, con comillas dobles, es un texto, aunque sea de uno solo."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 4 }]

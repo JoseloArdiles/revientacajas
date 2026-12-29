@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.2-dos-lapices-sobre-el-mismo-plano.toml
+---
+{
+  "reto": "R06.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `plano` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 19,
+          "texto": "error[E0499]: cannot borrow `plano` as mutable more than once at a time\n --> src/main.rs:4:19\n  |\n3 |     let lapiz_a = &mut plano;\n  |                   ---------- first mutable borrow occurs here\n4 |     let lapiz_b = &mut plano;\n  |                   ^^^^^^^^^^ second mutable borrow occurs here\n5 |     lapiz_a.push_str(\", patio norte\");\n  |     ------- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "[1, 2, 3, 4]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

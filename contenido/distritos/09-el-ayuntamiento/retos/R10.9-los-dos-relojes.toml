@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.9"
+tipo = "senalar"
+titulo = "Los dos relojes"
+nivel = "N1"
+conceptos = ["C10.5"]
+estado = "publicado"
+enunciado = "El reloj de la Alcaldía va una hora adelantado, y `adelanto` lo compara con otro. Sigue el camino de `super::reloj()`:"
+enunciado_facil = "El reloj de la Alcaldía va 1 hora adelantado. `adelanto` lo compara con otro reloj. Sigue el camino de `super::reloj()`:"
+codigo = '''
+mod alcaldia {
+    fn reloj() -> u32 {
+        10
+    }
+
+    pub fn adelanto() -> u32 {
+        reloj() - super::reloj()
+    }
+}
+
+fn reloj() -> u32 {
+    9
+}
+
+fn main() {
+    println!("{}", alcaldia::adelanto());
+}
+'''
+libro = "7.3"
+explicacion = """
+`reloj()`, a secas, es el de este mismo departamento. [[super|`super::`]] sube al departamento padre. Aquí, el padre de `alcaldia` es la
+entrada del edificio, así que `crate::reloj()` llegaría al mismo sitio. Y no hace falta ningún `pub`: el que trabaja dentro entra en los
+despachos de sus antepasados.
+"""
+explicacion_facil = """
+`reloj()`, a secas, es el de este mismo módulo: `alcaldia`.
+[[super|`super::`]] sube al módulo padre.
+El padre de `alcaldia` es la entrada del programa. Ahí está el otro `reloj`.
+`crate::reloj()` llegaría al mismo sitio.
+
+No hace falta un `pub`.
+Un módulo puede usar lo privado de los módulos que lo contienen.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué departamento contiene a `alcaldia`? ¿O está ya arriba del todo?" },
+    { herramienta = "rayos_x", texto = "En esta línea se llama a dos relojes. Uno se dice a secas, y el otro, con un camino delante.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Si `mod archivador` está dentro de `mod multas`, en `archivador` la ruta `super::sello()` llama al `sello` de `multas`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que empieza la función a la que llega `super::reloj()`."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "El otro `reloj` no lleva `pub`, así que desde dentro no se ve", malentendido = "el-hijo-no-ve-al-padre" },
+    { texto = "`super::` sale al módulo de fuera, que aquí es la entrada", correcta = true },
+    { texto = "`super::` busca en el mismo módulo en el que está escrito", malentendido = "super-es-este-modulo" },
+]

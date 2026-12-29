@@ -1,0 +1,589 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.20-una-planta-mas-en-el-plano.toml
+---
+{
+  "reto": "R06.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Veo: sótano, azotea\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta lee=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ types differ in mutability\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected mutable reference `&mut String`\n                      found reference `&String`\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: &mut String) {\n   |    ^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta lee=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ expected `String`, found `&String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: String) {\n   |    ^^^^^ -------------\nhelp: consider removing the borrow\n   |\n12 -     mirar(&plano);\n12 +     mirar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta escribe=&String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*plano` as mutable, as it is behind a `&` reference",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*plano` as mutable, as it is behind a `&` reference\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ `plano` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n5 | fn ampliar(plano: &mut String) {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`plano` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta escribe=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:13\n   |\n11 |     ampliar(&mut plano);\n   |     ------- ^^^^^^^^^^ expected `String`, found `&mut String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:5:4\n   |\n 5 | fn ampliar(plano: String) {\n   |    ^^^^^^^ -------------\nhelp: consider removing the borrow\n   |\n11 -     ampliar(&mut plano);\n11 +     ampliar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `plano` as mutable, as it is not declared as mutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `plano` as mutable, as it is not declared as mutable\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n5 | fn ampliar(mut plano: String) {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&mut String, lee=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ types differ in mutability\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected mutable reference `&mut String`\n                      found reference `&String`\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: &mut String) {\n   |    ^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=String, lee=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:13\n   |\n11 |     ampliar(&mut plano);\n   |     ------- ^^^^^^^^^^ expected `String`, found `&mut String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:5:4\n   |\n 5 | fn ampliar(plano: String) {\n   |    ^^^^^^^ -------------\nhelp: consider removing the borrow\n   |\n11 -     ampliar(&mut plano);\n11 +     ampliar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ types differ in mutability\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected mutable reference `&mut String`\n                      found reference `&String`\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: &mut String) {\n   |    ^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `plano` as mutable, as it is not declared as mutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `plano` as mutable, as it is not declared as mutable\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n5 | fn ampliar(mut plano: String) {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&String, lee=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ types differ in mutability\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected mutable reference `&mut String`\n                      found reference `&String`\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: &mut String) {\n   |    ^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*plano` as mutable, as it is behind a `&` reference",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*plano` as mutable, as it is behind a `&` reference\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ `plano` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n5 | fn ampliar(plano: &mut String) {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`plano` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&mut String, lee=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ expected `String`, found `&String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: String) {\n   |    ^^^^^ -------------\nhelp: consider removing the borrow\n   |\n12 -     mirar(&plano);\n12 +     mirar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=String, lee=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:13\n   |\n11 |     ampliar(&mut plano);\n   |     ------- ^^^^^^^^^^ expected `String`, found `&mut String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:5:4\n   |\n 5 | fn ampliar(plano: String) {\n   |    ^^^^^^^ -------------\nhelp: consider removing the borrow\n   |\n11 -     ampliar(&mut plano);\n11 +     ampliar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ expected `String`, found `&String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: String) {\n   |    ^^^^^ -------------\nhelp: consider removing the borrow\n   |\n12 -     mirar(&plano);\n12 +     mirar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `plano` as mutable, as it is not declared as mutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `plano` as mutable, as it is not declared as mutable\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n5 | fn ampliar(mut plano: String) {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&String, lee=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:11\n   |\n12 |     mirar(&plano);\n   |     ----- ^^^^^^ expected `String`, found `&String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn mirar(plano: String) {\n   |    ^^^^^ -------------\nhelp: consider removing the borrow\n   |\n12 -     mirar(&plano);\n12 +     mirar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*plano` as mutable, as it is behind a `&` reference",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*plano` as mutable, as it is behind a `&` reference\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ `plano` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n5 | fn ampliar(plano: &mut String) {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`plano` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&mut String, lee=&String",
+      "compila": true,
+      "salida": "Veo: sótano, azotea\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas escribe=String, lee=&String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:13\n   |\n11 |     ampliar(&mut plano);\n   |     ------- ^^^^^^^^^^ expected `String`, found `&mut String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:5:4\n   |\n 5 | fn ampliar(plano: String) {\n   |    ^^^^^^^ -------------\nhelp: consider removing the borrow\n   |\n11 -     ampliar(&mut plano);\n11 +     ampliar(plano);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `plano` as mutable, as it is not declared as mutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `plano` as mutable, as it is not declared as mutable\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n5 | fn ampliar(mut plano: String) {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas escribe=&String, lee=&String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*plano` as mutable, as it is behind a `&` reference",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*plano` as mutable, as it is behind a `&` reference\n --> src/main.rs:6:5\n  |\n6 |     plano.push_str(\", azotea\");\n  |     ^^^^^ `plano` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n5 | fn ampliar(plano: &mut String) {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`plano` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.81"
+tipo = "encargo"
+titulo = "Por un solo dígito"
+nivel = "N3"
+conceptos = ["C04.1", "C04.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Fallar por uno duele más que fallar por cinco. Añade un caso para quien se queda a uno del código, por arriba o por abajo, y al probar con el 8 saldrá:"
+libro = "3.5"
+explicacion = """
+Las ramas se miran **en orden** y gana la primera que se cumple: por eso la nueva va antes que `numero > codigo_secreto`.
+`||` pide que se cumpla al menos una de las dos condiciones. Y sumar es más seguro que restar: un `u32` no puede bajar de 0,
+y `0 - 1` haría que el programa entrase en pánico.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué orden se miran las ramas de un `if`? La tuya no puede ir la última." },
+    { herramienta = "rayos_x", texto = "Ponla justo después de la primera, con dos comparaciones unidas por `||`: una por arriba y otra por abajo." },
+    { herramienta = "chuleta", texto = "`} else if numero + 1 == codigo_secreto || numero == codigo_secreto + 1 {`" },
+]
+
+[encargo]
+etapa = "etapa02_primera_caja"
+validacion = "salida_contiene"
+texto = "¡Casi!"
+entrada = "8\n"

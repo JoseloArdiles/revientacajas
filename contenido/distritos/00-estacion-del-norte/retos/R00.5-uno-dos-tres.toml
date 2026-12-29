@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.5"
+tipo = "ordenar"
+titulo = "Uno, dos, tres"
+nivel = "N2"
+conceptos = ["C00.1", "C00.4", "C00.5"]
+estado = "publicado"
+enunciado = "Ordena las líneas para que el programa imprima `Uno`, `Dos` y `Tres`, en ese orden. Sobran dos:"
+enunciado_facil = "El programa tiene que imprimir `Uno`, `Dos` y `Tres`, en ese orden. Ordena las líneas. Sobran 2:"
+codigo = '''
+fn main() {
+    println!("Uno");
+    println!("Dos");
+    println!("Tres");
+}
+'''
+libro = "1.2"
+explicacion = """
+Las instrucciones se siguen de arriba abajo, en el orden en que están escritas. Y todas van dentro de las
+llaves de `main`: entre la `{` que la abre y la `}` que la cierra.
+"""
+explicacion_facil = """
+El ordenador sigue las instrucciones de arriba abajo.
+Las sigue en el orden en que están escritas.
+
+Todas las instrucciones van dentro de `main`.
+La llave `{` abre `main`, y la llave `}` la cierra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué puerta entra siempre el ordenador en un programa?" },
+    { herramienta = "rayos_x", texto = "Las dos que sobran se parecen mucho a otras dos. Compáralas símbolo a símbolo." },
+    { herramienta = "chuleta", texto = "Con dos frases sería así: la puerta con su `{`, la primera frase, la segunda y, al final del todo, la `}`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Uno
+Dos
+Tres
+'''
+
+[ordenar]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "fn principal() {"
+sustituye = 1
+malentendido = "main-se-traduce"
+feedback = "Suena bien en español, pero la puerta de un programa se llama siempre `main`. Si no hay ninguna con ese nombre, el ordenador no sabe por dónde entrar."
+resultado = "no_compila"
+errores = [{ codigo = "E0601", linea = 5 }]
+
+[[ordenar.trampas]]
+texto = 'println("Dos");'
+sustituye = 3
+malentendido = "println-sin-exclamacion"
+feedback = "Solo le falta un símbolo: el `!`. Con él, `println!` es la orden de imprimir; sin él, Rust no conoce a nadie que se llame así."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 3 }]

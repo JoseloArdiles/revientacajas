@@ -4,7 +4,7 @@ tipo = "opcion_multiple"
 titulo = "¿Cuántas veces se vacía la taquilla?"
 nivel = "N2"
 conceptos = ["C05.8", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Al terminar `main`, ¿cuántas veces se libera la memoria de las letras «lingotes»?"
 codigo = '''
 fn main() {
@@ -19,9 +19,18 @@ La taquilla tiene **una sola llave**. En la línea 3 pasa de `botin` a `maleta` 
 llegar a la `}`, Rust vacía las taquillas de quien **todavía tiene llave**: una sola liberación,
 en un punto exacto que decide el compilador.
 """
+explicacion_facil = """
+La taquilla de «lingotes» tiene **una sola llave**.
+En la línea 3, la llave pasa de `botin` a `maleta`. Eso es [[mover]].
+
+En la `}`, Rust vacía las taquillas de quien **todavía tiene llave**.
+Solo la tiene `maleta`. Por eso la memoria se libera una sola vez.
+El compilador decide el punto exacto.
+"""
+guion = "G05-cuantas-veces-se-vacia"
 pistas = [
     { herramienta = "estetoscopio", texto = "Esto va de **quién tiene la llave** cuando se cierra la `}`." },
-    { herramienta = "rayos_x", texto = "Mira la línea 3: después de ella, ¿quién guarda la llave?", lineas = [3, 5] },
+    { herramienta = "rayos_x", texto = "Mira la línea 3: después de ella, ¿quién guarda la llave?", lineas = [3, 5], paso_guion = 3 },
     { herramienta = "chuleta", texto = "Parecido: tras `let copia = plano.clone();` hay dos taquillas con dos llaves, y en la `}` se vacía cada una una vez." },
 ]
 
@@ -37,7 +46,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Una vez, al cerrar la `}` de la línea 5"
 correcta = true
-al_acertar = "Eso es: una llave, un dueño, una sola liberación."
+al_acertar = "Una llave, un dueño, una sola liberación."
 
 [[opcion_multiple.opciones]]
 texto = "Dos veces: una por `botin` y otra por `maleta`"

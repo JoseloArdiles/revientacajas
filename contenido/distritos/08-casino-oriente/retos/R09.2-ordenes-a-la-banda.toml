@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.2"
+tipo = "predecir_salida"
+titulo = "Órdenes a la banda"
+nivel = "N2"
+conceptos = ["C09.4", "C09.2"]
+estado = "publicado"
+enunciado = "El Jefe da dos órdenes por radio, y cada herramienta va por su letra. ¿Qué imprime este programa?"
+enunciado_facil = "El Jefe da 2 órdenes por radio. Cada herramienta tiene su letra. ¿Qué imprime este programa?"
+codigo = '''
+enum Orden {
+    Probar(u32),
+    Usar(char),
+    Huir,
+}
+
+fn cumplir(orden: Orden) {
+    match orden {
+        Orden::Probar(codigo) => println!("Marco {codigo}"),
+        Orden::Usar('e') => println!("Uso el estetoscopio"),
+        Orden::Usar(otra) => println!("No tengo la {otra}"),
+        Orden::Huir => println!("¡Me largo!"),
+    }
+}
+
+fn main() {
+    cumplir(Orden::Usar('s'));
+    cumplir(Orden::Probar(1234));
+}
+'''
+libro = "6.2"
+explicacion = """
+Las rampas se prueban de arriba abajo. `Usar('s')` no entra por `Usar('e')`, que pide justo esa letra; por `Usar(otra)` sí, porque
+admite cualquiera y la llama `otra`. Ahí se acaba: de un [[match]] se sigue **un solo** [[brazo]]. `Probar(1234)` baja por la primera, y
+el número sale con el nombre `codigo`. Nadie manda `Huir`: el Escribano lo avisa al margen, y el programa compila igual.
+"""
+explicacion_facil = """
+El [[match]] prueba los brazos de arriba abajo.
+Solo sigue **un** [[brazo]]: el primero que encaja.
+
+- `Usar('s')` no encaja en `Usar('e')`, que pide justo esa letra.
+- Sí encaja en `Usar(otra)`, que admite cualquier letra. `otra` es la `s`.
+- `Probar(1234)` encaja en el primer brazo. El número se llama ahí `codigo`.
+
+El programa no usa `Huir`.
+El Escribano (el compilador) te avisa, pero el programa compila igual.
+"""
+guion = "G09-la-primera-que-encaja"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un [[patron|patrón]] puede pedir un valor exacto o ponerle nombre al que venga. ¿Qué hace cada uno de estos?" },
+    { herramienta = "rayos_x", texto = "Hay dos rampas para `Usar`. Mira qué letra lleva la primera orden y pruébala en las dos, por orden.", lineas = [10, 11, 17], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con `match Some(8) { Some(3) => \"tres\", Some(n) => \"otro\", None => \"nada\" }` sale `otro`, y dentro de ese brazo `n` es 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+No tengo la s
+Marco 1234
+'''
+avisos = ["dead_code"]
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Uso el estetoscopio
+Marco 1234
+'''
+malentendido = "el-patron-no-mira-el-dato"
+feedback = "Es la primera rampa de `Usar`, pero lleva una letra escrita: solo admite la `e`. Esta orden trae una `s`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+No tengo la s
+Marco 1234
+¡Me largo!
+'''
+malentendido = "los-brazos-caen-al-siguiente"
+feedback = "Las dos primeras líneas están bien. Pero una ficha baja por una sola rampa, y nadie ha dado la orden `Huir`."

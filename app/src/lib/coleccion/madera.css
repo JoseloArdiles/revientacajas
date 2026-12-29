@@ -1,0 +1,34 @@
+/*
+ * La madera del puesto del Tuerto y de los estantes de la trastienda: tablas de pino teñidas.
+ *
+ * Como los metales de `materiales.css`, no hay colores nuevos: sale de la baquelita y del óxido. De día le da más luz,
+ * pero sigue siendo oscura, para que se vea lo que cuelga. Encima nunca se escribe: los textos van en papel o en latón.
+ */
+:root {
+	--madera: light-dark(
+		color-mix(in oklab, color-mix(in oklab, var(--herrumbre), var(--baquelita) 58%), white 6%),
+		color-mix(in oklab, var(--herrumbre), var(--baquelita) 78%)
+	);
+	--madera-luz: color-mix(in oklab, var(--madera), white 18%);
+	--madera-sombra: color-mix(in oklab, var(--madera), black 46%);
+	/* Para un `background`: las tablas de pie, con su veta y la junta entre una y otra. */
+	--tablas:
+		repeating-linear-gradient(
+			90deg,
+			rgb(0 0 0 / 0.42) 0 2px,
+			rgb(255 255 255 / 0.07) 2px 4px,
+			transparent 4px 45%,
+			rgb(0 0 0 / 0.1) 47% 49%,
+			transparent 52% 78%,
+			rgb(0 0 0 / 0.08) 80%,
+			transparent 84% 100%
+		)
+		0 0 / 9.5rem 100%;
+	/* Una tabla de canto: un estante o el borde del mostrador. */
+	--canto-de-madera: linear-gradient(
+		var(--madera-luz),
+		var(--madera) 22%,
+		color-mix(in oklab, var(--madera), black 14%) 74%,
+		var(--madera-sombra)
+	);
+}

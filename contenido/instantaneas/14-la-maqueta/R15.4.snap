@@ -1,0 +1,91 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.4-un-maniqui-con-gorra.toml
+---
+{
+  "reto": "R15.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... FAILED\n\n---- tests::codigo_sin_repetidos stdout ----\npanicked at src/lib.rs:18:9:\nassertion failed: digitos_distintos(&[1, 2, 3])\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "test tres_ladrones_forman_tres_parejas ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 3: for j in (i + 1)..codigo.len() {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 3: for j in i + 1..codigo.len() {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 3: for j in 0..i {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 4: if i != j && codigo[i] == codigo[j] {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 4: if j != i && codigo[i] == codigo[j] {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 4: if codigo[i] == codigo[j] && i != j {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo linea 4: if codigo[i] == codigo[j] && j != i {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 3: for j in i..codigo.len() {",
+      "compila": true,
+      "salida": "test tests::codigo_con_repetidos ... ok\ntest tests::codigo_sin_repetidos ... FAILED\n\n---- tests::codigo_sin_repetidos stdout ----\npanicked at src/lib.rs:18:9:\nassertion failed: digitos_distintos(&[1, 2, 3])\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

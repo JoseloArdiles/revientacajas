@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.6"
+tipo = "compila"
+titulo = "Un código con cuatro ceros"
+nivel = "N2"
+conceptos = ["C14.7", "C14.3"]
+estado = "publicado"
+enunciado = "Para despistar a la inspectora, alguien reparte un código que no es. ¿Compila este programa?"
+codigo = '''
+fn pista_falsa<'a>(_real: &'a str) -> &'a str {
+    let falsa = String::from("el código es 0000");
+    &falsa
+}
+
+fn main() {
+    println!("{}", pista_falsa("4092"));
+}
+'''
+guion = "G14-la-pista-inventada"
+libro = "10.3"
+explicacion = """
+`falsa` se fabrica dentro de la función y se va en la `}` de la línea 4: un pase hasta ella no llevaría a nada, artículo E0515. El `'a` promete que lo que sale viene de
+`_real`, pero prometerlo no lo hace verdad, y tampoco alarga nada. Lo que se fabrica dentro se devuelve entero: `-> String` en la firma, y al final `falsa`,
+sin `&`.
+"""
+explicacion_facil = """
+`falsa` se crea dentro de la función y desaparece en la `}` de la línea 4.
+Un pase hasta ella no llevaría a nada: artículo E0515.
+Con `'a`, la firma promete que la salida viene de `_real`. Eso no es verdad, y tampoco alarga nada.
+
+Lo que se crea dentro se devuelve entero.
+Pon `-> String` en la firma. Al final, pon `falsa`, sin `&`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién tiene la llave del texto que se quiere devolver?" },
+    { herramienta = "rayos_x", texto = "Mira dónde nace lo que se devuelve, y hasta dónde dura.", lineas = [2, 3], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "`fn doble(n: &u32) -> u32 { let d = n * 2; d }` compila: sale el número, y no un pase hasta él." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0515", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `&falsa` le falta su hilo: sería `&'a falsa`"
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "Los hilos solo se escriben en los tipos. Y no serviría: `falsa` se va igual."
+
+[[compila.motivos]]
+texto = "El texto que devuelve se va con la función"
+correcto = true
+
+[[compila.motivos]]
+texto = "`_real` se recibe y no se usa en ningún sitio"
+malentendido = "un-aviso-no-deja-compilar"
+feedback = "El `_` de delante dice que es a propósito. Y sin él sería solo un aviso."
+
+[[compila.salidas]]
+salida = '''
+el código es 0000
+'''
+malentendido = "el-hilo-alarga-lo-que-ata"
+feedback = "La firma ya tiene su `'a`, sí. Pero un hilo no retiene a nadie: `falsa` se va en la línea 4."
+
+[[compila.salidas]]
+salida = '''
+4092
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Eso es lo que promete la firma. Pero en la línea 3 se devuelve otra cosa: `&falsa`."

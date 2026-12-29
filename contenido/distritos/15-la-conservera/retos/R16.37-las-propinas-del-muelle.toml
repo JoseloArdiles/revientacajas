@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.37"
+tipo = "encontrar_bug"
+titulo = "Las propinas del muelle"
+nivel = "N2"
+conceptos = ["C16.9"]
+estado = "publicado"
+enunciado = "La lista de propinas tiene que ir de la mayor a la menor, y sale al revés. Toca la línea culpable y elige el arreglo:"
+codigo = '''
+fn main() {
+    let mut propinas = vec![30, 5, 110, 45];
+    propinas.sort_by(|a, b| a.cmp(b));
+    println!("La mayor: {}", propinas[0]);
+    println!("Todas: {propinas:?}");
+}
+'''
+libro = "13.1"
+explicacion = """
+La navaja de [[sort-by|`sort_by`]] recibe dos propinas y dice cuál va delante. `a.cmp(b)` pone delante la menor, y `b.cmp(a)`, la mayor. Cambiar la línea 4 taparía el
+fallo a medias: diría 110, pero la lista seguiría al revés.
+"""
+explicacion_facil = """
+La closure de [[sort-by|`sort_by`]] recibe 2 propinas y dice cuál va delante:
+
+- `a.cmp(b)` pone delante la menor.
+- `b.cmp(a)` pone delante la mayor.
+
+Cambiar la línea 4 solo tapa el fallo. Diría 110, pero la lista seguiría al revés.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El programa ordena bien, pero no en el sentido que se quiere. ¿Quién decide el sentido?" },
+    { herramienta = "rayos_x", texto = "¿A quién se le pregunta en el `cmp`, y con quién se compara?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con `sort_by(|a, b| a.len().cmp(&b.len()))`, el texto más corto queda el primero." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+La mayor: 5
+Todas: [5, 30, 45, 110]
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+La mayor: 110
+Todas: [110, 45, 30, 5]
+'''
+lineas_culpables = [3]
+modo_arreglo = "elegir"
+arreglos = [{ linea = 3, texto = "    propinas.sort_by(|a, b| b.cmp(a));" }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "    propinas.sort_by(|b, a| b.cmp(a));"
+malentendido = "el-nombre-decide-el-orden"
+feedback = "Has cambiado los nombres en los dos sitios a la vez, y queda igual: el primero se compara con el segundo."
+resultado = "compila"
+salida = '''
+La mayor: 5
+Todas: [5, 30, 45, 110]
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "    propinas.sort();"
+malentendido = "sort-by-ordena-siempre-igual"
+feedback = "`sort` ordena siempre de menor a mayor: es lo que ya hacía."
+resultado = "compila"
+salida = '''
+La mayor: 5
+Todas: [5, 30, 45, 110]
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 4
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se lee la primera, que es lo que toca en una lista de mayor a menor. Lo que está mal es cómo se ha ordenado."

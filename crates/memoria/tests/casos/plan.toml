@@ -1,0 +1,270 @@
+# Los programas del prototipo del plan (6.9.11 y 6.9.12).
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "clonar"
+espera = "compila"
+salida = "oro y oro\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let botin = Taquilla("botin");
+    let copia = Taquilla("copia");
+    println!("{} y {}", botin.0, copia.0);
+}
+'''
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let copia = botin.clone();
+    println!("{botin} y {copia}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "oro" } }]],
+  [3, [{ op = "clonar", de = "botin", a = "copia" }]],
+  [4, [
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "copia" },
+    { op = "imprimir", texto = "oro y oro" },
+  ]],
+  [5, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "visitas"
+espera = "compila"
+salida = "planta baja y planta baja\nplanta baja, zona este\n"
+sonda = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    println!("{} {}", plano.len(), plano.capacity());
+    plano.push_str(", zona este");
+    println!("{} {}", plano.len(), plano.capacity());
+}
+'''
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let vistazo_a = &plano;
+    let vistazo_b = &plano;
+    println!("{vistazo_a} y {vistazo_b}");
+    plano.push_str(", zona este");
+    println!("{plano}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "planta baja" }, capacidad = 11 }]],
+  [3, [{ op = "prestar", de = "plano", a = "vistazo_a", tipo = "visita" }]],
+  [4, [{ op = "prestar", de = "plano", a = "vistazo_b", tipo = "visita" }]],
+  [5, [
+    { op = "usar", variable = "vistazo_a" },
+    { op = "usar", variable = "vistazo_b" },
+    { op = "imprimir", texto = "planta baja y planta baja" },
+  ]],
+  [6, [
+    { op = "prestar", de = "plano", tipo = "obra", motivo = "push_str necesita un pase de obra" },
+    { op = "modificar", variable = "plano", nuevo = { texto = "planta baja, zona este" }, capacidad = 22 },
+  ]],
+  [7, [{ op = "usar", variable = "plano" }, { op = "imprimir", texto = "planta baja, zona este" }]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "estante"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut botines = vec![100, 250];
+    let primero = &botines[0];
+    botines.push(400);
+    println!("{primero}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botines", tipo = "Vec<i32>", mutable = true, valor = { lista = [100, 250] } }]],
+  [3, [{ op = "prestar", de = "botines", a = "primero", tipo = "visita", elemento = 0 }]],
+  [4, [{ op = "prestar", de = "botines", tipo = "obra", motivo = "push necesita un pase de obra" }]],
+  [5, [{ op = "usar", variable = "primero" }]],
+]
+
+[[caso]]
+nombre = "pase-colgante"
+espera = "E0597 en la línea 5 (relacionadas: 4, 6 y 7)"
+codigo = '''
+fn main() {
+    let pase;
+    {
+        let llave = String::from("latón");
+        pase = &llave;
+    }
+    println!("{pase}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "pase", tipo = "&String" }]],
+  [3, [{ op = "abrir_ambito" }]],
+  [4, [{ op = "declarar", variable = "llave", tipo = "String", valor = { texto = "latón" } }]],
+  [5, [{ op = "prestar", de = "llave", a = "pase", tipo = "visita" }]],
+  [6, [{ op = "cerrar_ambito" }]],
+  [7, [{ op = "usar", variable = "pase" }]],
+]
+
+[[caso]]
+nombre = "mover-lo-prestado"
+espera = "E0505 en la línea 4 (relacionadas: 2, 3 y 5)"
+codigo = '''
+fn main() {
+    let plano = String::from("planta baja");
+    let vistazo = &plano;
+    let maleta = plano;
+    println!("{vistazo} {maleta}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "planta baja" } }]],
+  [3, [{ op = "prestar", de = "plano", a = "vistazo", tipo = "visita" }]],
+  [4, [{ op = "mover", de = "plano", a = "maleta" }]],
+  [5, [{ op = "usar", variable = "vistazo" }, { op = "usar", variable = "maleta" }]],
+]
+
+[[caso]]
+nombre = "asignar-lo-prestado"
+espera = "E0506 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut botin = 5;
+    let vistazo = &botin;
+    botin = 6;
+    println!("{vistazo} {botin}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botin", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "prestar", de = "botin", a = "vistazo", tipo = "visita" }]],
+  [4, [{ op = "asignar", variable = "botin", valor = { entero = 6 } }]],
+  [5, [{ op = "usar", variable = "vistazo" }, { op = "usar", variable = "botin" }]],
+]
+
+[[caso]]
+nombre = "obra-sin-mut"
+espera = "E0596 en la línea 3 (sin relacionadas)"
+codigo = '''
+fn main() {
+    let mochila = String::from("ganzúa");
+    let pase = &mut mochila;
+    pase.push_str(" y lima");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "mochila", tipo = "String", valor = { texto = "ganzúa" } }]],
+  [3, [{ op = "prestar", de = "mochila", a = "pase", tipo = "obra" }]],
+  [4, [{ op = "modificar", variable = "pase", nuevo = { texto = "ganzúa y lima" } }]],
+]
+
+[[caso]]
+nombre = "asignar-dos-veces"
+espera = "E0384 en la línea 4 (relacionadas: 2)"
+codigo = '''
+fn main() {
+    let intentos = 3;
+    println!("{intentos}");
+    intentos = 2;
+    println!("{intentos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "intentos", valor = { entero = 3 } }]],
+  [3, [{ op = "usar", variable = "intentos" }]],
+  [4, [{ op = "asignar", variable = "intentos", valor = { entero = 2 } }]],
+  [5, [{ op = "usar", variable = "intentos" }]],
+]
+
+[[caso]]
+nombre = "estante-a-tiempo"
+espera = "compila"
+salida = "100\n"
+sonda = '''
+fn main() {
+    let mut botines = vec![100, 250];
+    println!("{} {}", botines.len(), botines.capacity());
+    botines.push(400);
+    println!("{} {}", botines.len(), botines.capacity());
+}
+'''
+codigo = '''
+fn main() {
+    let mut botines = vec![100, 250];
+    let primero = &botines[0];
+    println!("{primero}");
+    botines.push(400);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botines", tipo = "Vec<i32>", mutable = true, valor = { lista = [100, 250] }, capacidad = 2 }]],
+  [3, [{ op = "prestar", de = "botines", a = "primero", tipo = "visita", elemento = 0 }]],
+  [4, [{ op = "usar", variable = "primero" }, { op = "imprimir", texto = "100" }]],
+  [5, [
+    { op = "prestar", de = "botines", tipo = "obra", motivo = "push necesita un pase de obra" },
+    { op = "empujar", vec = "botines", valor = { entero = 400 }, capacidad = 4 },
+  ]],
+  [6, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "mirar-con-obra-viva"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let pase = &mut plano;
+    println!("{plano}");
+    pase.push_str("!");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "planta baja" } }]],
+  [3, [{ op = "prestar", de = "plano", a = "pase", tipo = "obra" }]],
+  [4, [{ op = "usar", variable = "plano" }]],
+  [5, [{ op = "modificar", variable = "pase", nuevo = { texto = "planta baja!" } }]],
+]
+
+[[caso]]
+nombre = "usar-dos-veces-lo-movido"
+espera = "E0382 en la línea 4 (relacionadas: 2 y 3)"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let maleta = botin;
+    let saco = botin;
+    println!("{maleta} {saco}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "oro" } }]],
+  [3, [{ op = "mover", de = "botin", a = "maleta" }]],
+  [4, [{ op = "mover", de = "botin", a = "saco" }]],
+  [5, [{ op = "usar", variable = "maleta" }, { op = "usar", variable = "saco" }]],
+]

@@ -1,0 +1,31 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `fardo` ((String, i32)) guarda ("lana", 25) en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b1 de main
+     c7 fardo: (String, i32), vivo, ("lana", 25)
+   taquilla t4 n.º 08: «lana», 4 de Some(4), ocupada
+── Paso 3 · línea 3
+   Línea 3: `fardo` entrega lo que guarda a `bordo`. `fardo` ya no se puede usar.
+   bandeja b1 de main
+     c7 fardo: (String, i32), movido en la línea 3, gancho vacío
+     c8 bordo: (String, i32), vivo, ("lana", 25)
+   taquilla t4 n.º 08: «lana», 4 de Some(4), ocupada
+── Paso 4 · línea 4
+   Línea 4: `bordo.0` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c7 fardo: (String, i32), movido en la línea 3, gancho vacío
+     c8 bordo: (String, i32), vivo, ("lana", 25)
+   taquilla t4 n.º 08: «lana», 4 de Some(4), ocupada
+── Paso 5 · línea 5
+   Línea 5: `fardo.1` quiere mirar, pero no puede. Artículo E0382: `fardo` se usa en la línea 5, pero entregó su llave en la línea 3.
+   bandeja b1 de main
+     c7 fardo: (String, i32), movido en la línea 3, gancho vacío
+     c8 bordo: (String, i32), vivo, ("lana", 25)
+   taquilla t4 n.º 08: «lana», 4 de Some(4), ocupada
+   ✕ E0382 en la línea 5, relacionadas [2, 3], culpable Some("c7"), piezas ["c8"]

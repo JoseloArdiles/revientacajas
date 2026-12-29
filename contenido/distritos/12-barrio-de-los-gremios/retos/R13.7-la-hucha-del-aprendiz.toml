@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.7"
+tipo = "predecir_salida"
+titulo = "La hucha del aprendiz"
+nivel = "N1"
+conceptos = ["C13.7", "C05.6"]
+estado = "publicado"
+enunciado = "Un aprendiz practica con dos clases de caja. ¿Qué imprime este programa?"
+enunciado_facil = "Un aprendiz practica con 2 clases de caja. ¿Qué imprime este programa?"
+codigo = '''
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum TipoCaja {
+    Hucha,
+    Banco,
+}
+
+fn main() {
+    let a = TipoCaja::Hucha;
+    let b = a;
+    println!("{:?} {:?} {}", a, b, a == TipoCaja::Banco);
+}
+'''
+libro = "10.2"
+explicacion = """
+Cada insignia del [[derivar|`derive`]] se usa en algún sitio. Con `Clone` y `Copy`, `let b = a;` hace una fotocopia, y `a` sigue valiendo. Con
+[[debug|`Debug`]], `{:?}` escribe el nombre de la variante. Y con [[partial-eq|`PartialEq`]] se puede preguntar `==`: una hucha no es un banco, y sale
+`false`. Sin `Copy`, `a` habría entregado su valor, y sería el artículo E0382.
+"""
+explicacion_facil = """
+Cada palabra del [[derivar|`derive`]] sirve para algo:
+
+- `Clone` y `Copy`: `let b = a;` hace una copia, y `a` sigue valiendo.
+- [[debug|`Debug`]]: `{:?}` escribe el nombre de la variante.
+- [[partial-eq|`PartialEq`]]: puedes comparar con `==`.
+
+Una hucha no es un banco. Por eso sale `false`.
+Sin `Copy`, `a` entregaría su valor y ya no valdría: artículo E0382.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la línea 9, ¿`a` entrega su valor o da una fotocopia? ¿Quién lo ha decidido?" },
+    { herramienta = "rayos_x", texto = "Arriba están las cuatro insignias. Abajo se usan todas: busca dónde.", lineas = [1, 10] },
+    { herramienta = "chuleta", texto = "`let x = 5; let y = x;` deja dos cincos, porque los números son `Copy`. Y `x == 7` da `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hucha Hucha false
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+TipoCaja::Hucha TipoCaja::Hucha false
+'''
+malentendido = "debug-escribe-la-ruta-entera"
+feedback = "Así se escribe en el código. `{:?}` pone solo el nombre de la variante."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Hucha Hucha true
+'''
+malentendido = "un-mismo-enum-es-igual"
+feedback = "Las dos son `TipoCaja`, pero `==` mira en qué variante está cada una."
+
+[porque]
+razones = [
+    { texto = "Un `enum` sin datos se fotocopia siempre, se pida o no", malentendido = "copy-viene-de-serie" },
+    { texto = "`a` pasa a `b`, pero `{:?}` aún la puede leer", malentendido = "mover-copia" },
+    { texto = "`Copy` está en el `derive`: `b` es una fotocopia de `a`", correcta = true },
+]

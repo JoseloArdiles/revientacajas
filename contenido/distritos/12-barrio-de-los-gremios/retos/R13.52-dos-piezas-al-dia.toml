@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.52"
+tipo = "opcion_multiple"
+titulo = "Dos piezas al día"
+nivel = "N2"
+conceptos = ["C13.9", "C13.1"]
+estado = "publicado"
+enunciado = "Cada día del mes se funden dos piezas, marcadas con su fecha, y además se cuentan las que ya tenían nombre. ¿Cuántas copias del molde `contar` talla el cerrajero?"
+enunciado_facil = "Cada día del mes se funden 2 piezas, marcadas con su fecha. También se cuentan las que ya tenían nombre. El cerrajero (el compilador) talla copias del molde `contar`. ¿Cuántas talla?"
+codigo = '''
+fn contar<T>(cajon: &[T]) -> usize {
+    cajon.len()
+}
+
+fn main() {
+    let mut total = contar(&["yunque", "fuelle"]);
+    for dia in 1..=30 {
+        total += contar(&[dia, dia]);
+    }
+    total += contar(&["campana"]);
+    println!("{total} piezas");
+}
+'''
+libro = "10.1"
+explicacion = """
+El bucle llama a `contar` 30 veces, pero siempre le llegan enteros. Y los textos salen dos veces, antes y después. Son dos tipos, y por tanto dos copias, por
+muchas llamadas que haya. Es la [[monomorfizacion|monomorfización]]: se tallan al [[compilar]], antes de que el bucle dé su primera vuelta.
+"""
+explicacion_facil = """
+El cerrajero hace una copia por cada tipo. No importa cuántas llamadas haya.
+
+- El bucle llama a `contar` 30 veces, siempre con enteros.
+- Las otras 2 llamadas llevan textos.
+
+Son 2 tipos. Por eso hay 2 copias.
+Esto se llama [[monomorfizacion|monomorfización]].
+Las copias se hacen al [[compilar]], antes de que empiece el bucle.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace falta para que el cerrajero talle una copia más?" },
+    { herramienta = "rayos_x", texto = "Mira qué guarda el cajón en cada llamada, y no cuántas veces se llama.", lineas = [6, 8, 10] },
+    { herramienta = "chuleta", texto = "Un bucle que llama 100 veces a `medir(2.5)` y una línea con `medir(4.0)` usan la misma copia: la de `f64`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+63 piezas
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "32: una por cada vez que se llama"
+malentendido = "una-copia-por-llamada"
+feedback = "Las 30 del bucle cuentan enteros, y les sirve la misma. Llamar más veces no pide más copias."
+
+[[opcion_multiple.opciones]]
+texto = "Tres: una por cada línea en la que se usa"
+malentendido = "una-copia-por-llamada"
+feedback = "Hay tres líneas, pero la primera y la última cuentan textos, y comparten la suya."
+
+[[opcion_multiple.opciones]]
+texto = "Dos: una para textos y otra para enteros"
+correcta = true
+al_acertar = "Lo que cuenta son los tipos, y aquí hay dos: `&str` e `i32`."
+
+[[opcion_multiple.opciones]]
+texto = "Una sola, que sirve para todos los tipos"
+malentendido = "un-generico-acepta-cualquier-cosa"
+feedback = "El molde está escrito una sola vez. Pero lo que se ejecuta son sus copias, y cada una trabaja con un tipo."
+
+[porque]
+razones = [
+    { texto = "En cada vuelta del bucle hace falta una nueva", malentendido = "una-copia-por-llamada" },
+    { texto = "Se talla una por tipo, y se sabe antes de ejecutar", correcta = true },
+    { texto = "Al llegar cada cajón se mira qué hay dentro", malentendido = "el-generico-decide-al-ejecutar" },
+]

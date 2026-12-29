@@ -26,7 +26,6 @@ Colecciones (plan 5.10.3):
 
 Todas las medidas están en metros. La cara frontal de la caja mira hacia −Y.
 """
-import glob
 import math
 import os
 import sys
@@ -185,16 +184,14 @@ def rect_redondeado(nombre, ancho, alto, radio, pos, grosor, mat, rot_z=0.0, col
 
 
 def fuente():
-    # Besley (OFL) es la fuente de las placas y los números del dial. Se busca primero en
-    # arte/fuentes/ (la carpeta de las fuentes autoalojadas); si no está, la del sistema, y si
-    # tampoco, Georgia Bold, que solo vale para pruebas (ver arte/CREDITOS.toml).
-    candidatas = sorted(glob.glob(os.path.join(ARTE, "fuentes", "**", "Besley*Bold*.ttf"), recursive=True))
-    candidatas += ["C:/Windows/Fonts/Besley-Bold.ttf", "C:/Windows/Fonts/georgiab.ttf"]
-    for ruta in candidatas:
-        if os.path.exists(ruta):
-            print("FUENTE", ruta)
-            return bpy.data.fonts.load(ruta)
-    return None
+    """Besley (OFL) en negrita, la de las placas y los números del dial. Va dentro del `.blend`: así, para
+    renderizar no hace falta la fuente, y si cambia, cambia la huella del `.blend` y toca otro render."""
+    ruta = os.path.join(ARTE, "fuentes", "Besley-Bold.ttf")
+    if not os.path.exists(ruta):
+        raise SystemExit(f"falta {ruta}: la saca arte/scripts/besley.py de la fuente de la web")
+    letra = bpy.data.fonts.load(ruta)
+    letra.pack()
+    return letra
 
 
 FUENTE = fuente()
@@ -203,8 +200,7 @@ FUENTE = fuente()
 def texto(nombre, cuerpo, tam, pos, mat, rot_y=0.0, extrusion=0.0006, espaciado=1.0, col=C_DETALLE):
     cu = bpy.data.curves.new(nombre, "FONT")
     cu.body = cuerpo
-    if FUENTE:
-        cu.font = FUENTE
+    cu.font = FUENTE
     cu.size = tam
     cu.extrude = extrusion
     cu.align_x = "CENTER"
@@ -502,6 +498,9 @@ luces.luz("luz_dentro", "AREA", (0, -0.25, ZC + ALTO / 2 - PARED - 0.03), (0, 0.
 # Cámaras
 # ---------------------------------------------------------------------------
 camaras.camara("cam_heroe", (1.95, -4.30, 1.50), (0.0, 0.0, 0.76), C_CAMARAS, lente=50, desplaz_x=-0.13)
+# Más abierta que la de antes: en 1200 × 630 px caben la caja con su peana y, a la izquierda, el logo
+# (`imagen_redes.py`).
+camaras.camara("cam_redes", (1.95, -4.30, 1.50), (0.0, 0.0, 0.76), C_CAMARAS, lente=44, desplaz_x=-0.19)
 # Centro en x = −0,07: deja sitio a la puerta abierta en la apertura.
 camaras.camara("cam_frontal", (-0.07, -6.0, 0.80), (-0.07, 0.0, 0.80), C_CAMARAS, orto=1.78)
 esc.camera = bpy.data.objects["cam_frontal"]

@@ -22,6 +22,8 @@ Ajustes (5.10.10), elegidos en la prueba previa comparando a tamaño real:
                        (la prueba previa usaba speed 6: con speed 4 la misma calidad pesa un 13 %
                        menos, a cambio de unos 40 s más por modo al convertir)
   1x                   reducción con Lanczos desde el maestro a 2x
+
+Con `recorte` en la salida se publica solo esa parte de la imagen, y se pinta encima de la capa frontal.
 """
 import argparse
 import glob
@@ -33,7 +35,7 @@ import sys
 import time
 import tomllib
 
-from PIL import Image, features
+from PIL import Image, ImageChops, features
 
 sys.dont_write_bytecode = True  # sin __pycache__ en el repositorio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +49,17 @@ AJUSTES = {
     "secuencia": {"avif": {"quality": 55, "speed": 4}, "webp": {"quality": 82, "method": 4, "alpha_quality": 85}},
 }
 # Presupuestos de 6.12.1 por tipo de caja, a 2x y en un modo (KB = 1024 bytes).
-PRESUPUESTO_KB = {"comun_caja-fuerte-frontal": 25, "comun_caja-fuerte-apertura": 500}
+PRESUPUESTO_KB = {
+    "comun_caja-fuerte-frontal": 25,
+    "comun_caja-fuerte-apertura": 500,
+    "comun_caja-fuerte-apertura-corta": 260,
+    "comun_hucha-frontal": 30,
+    "comun_hucha-apertura": 220,
+    "comun_caja-distrito-frontal": 30,
+    "comun_caja-distrito-apertura": 500,
+}
+# El de cada fotograma de una apertura, que también mira `cargo xtask presupuesto`.
+FOTOGRAMA_KB = 30
 KB = 1024
 
 
@@ -65,8 +77,25 @@ def escribir(destino, base, datos, ext):
     return archivo
 
 
-def escalas(maestro):
+def con_borde_difuso(im, borde=12):
+    """Los cuatro lados del recorte se deshacen en `borde` píxeles: así no se nota dónde empieza el fotograma sobre la
+    capa frontal, que está comprimida de otra manera."""
+    w, h = im.size
+    rampa = [round(255 * (3 * t * t - 2 * t ** 3)) for t in ((i + 0.5) / borde for i in range(borde))]
+    mascara = Image.new("L", (w, h), 255)
+    for lado, cuanto in enumerate(rampa):
+        mascara.paste(cuanto, (lado, lado, w - lado, lado + 1))
+        mascara.paste(cuanto, (lado, h - lado - 1, w - lado, h - lado))
+        mascara.paste(cuanto, (lado, lado, lado + 1, h - lado))
+        mascara.paste(cuanto, (w - lado - 1, lado, w - lado, h - lado))
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), mascara))
+    return im
+
+
+def escalas(maestro, recorte=None):
     im = Image.open(maestro).convert("RGBA")
+    if recorte:
+        im = con_borde_difuso(im.crop(tuple(recorte)))
     w, h = im.size
     return {"2x": im, "1x": im.resize((w // 2, h // 2), Image.LANCZOS)}
 
@@ -97,17 +126,28 @@ def main():
     recursos = {}
     fallos = []
     for salida in receta["salida"]:
+        if not salida.get("publicar", True):
+            continue  # un maestro que usa otro guion
         nombre = salida["nombre"]
         seq = salida.get("secuencia")
         tipo = "secuencia" if seq else "fijo"
         ancho, alto = salida["resolucion_2x"]
+        recorte = salida.get("recorte")
+        if recorte:
+            if any(lado % 2 for lado in recorte):
+                raise SystemExit(f"el recorte de {nombre} tiene que ir en números pares: a 1x son la mitad")
+            ancho, alto = recorte[2] - recorte[0], recorte[3] - recorte[1]
         rec = {"tipo": tipo, "tam_2x": [ancho, alto], "tam_1x": [ancho // 2, alto // 2], "modos": {}}
         if seq:
             rec["fotogramas"] = seq["fotogramas"]
             rec["fps"] = seq["fps"]
         if nombre in anclajes:
-            rec["anclajes"] = {k: v for k, v in anclajes[nombre].items() if k not in ("base", "camara")}
+            rec["anclajes"] = {k: v for k, v in anclajes[nombre].items() if k not in ("base", "camara", "grados")}
             rec["anclajes_base"] = anclajes[nombre]["base"]
+            if "grados" in anclajes[nombre]:
+                rec["grados"] = anclajes[nombre]["grados"]
+        if recorte:
+            rec["recorte"] = recorte
         for modo in salida["modos"]:
             if seq:
                 maestros_modo = [os.path.join(maestros, f"{nombre}_{modo}_2x_{f:02d}.png")
@@ -119,14 +159,17 @@ def main():
                 raise SystemExit(f"faltan maestros (¿se ha renderizado la receta?): {faltan[0]}")
             por_escala = {"2x": {"avif": [], "webp": []}, "1x": {"avif": [], "webp": []}}
             pesos = {"2x": {"avif": 0, "webp": 0}, "1x": {"avif": 0, "webp": 0}}
+            mayor = 0
             for i, maestro in enumerate(maestros_modo):
-                for escala, im in escalas(maestro).items():
+                for escala, im in escalas(maestro, recorte).items():
                     sufijo = f"_{i + 1:02d}" if seq else ""
                     base = f"{nombre}_{modo}_{escala}{sufijo}"
                     for formato in ("avif", "webp"):
                         datos = codificar(im, formato, AJUSTES[tipo][formato])
                         por_escala[escala][formato].append(escribir(destino, base, datos, formato))
                         pesos[escala][formato] += len(datos)
+                        if seq and (escala, formato) == ("2x", "avif"):
+                            mayor = max(mayor, len(datos))
             rec["modos"][modo] = {
                 escala: {formato: {"archivos": por_escala[escala][formato], "bytes": pesos[escala][formato]}
                          for formato in ("avif", "webp")}
@@ -137,6 +180,8 @@ def main():
             peso_kb = pesos["2x"]["avif"] / KB
             if limite is not None and peso_kb > limite:
                 fallos.append(f"{nombre} {modo}: {peso_kb:.1f} KB a 2x en AVIF, presupuesto {limite} KB")
+            if mayor > FOTOGRAMA_KB * KB:
+                fallos.append(f"{nombre} {modo}: un fotograma pesa {mayor / KB:.1f} KB, y el tope es {FOTOGRAMA_KB} KB")
             # Zonas de control de color, sobre el maestro (el primer fotograma en las secuencias).
             for control in salida.get("control_color", []):
                 medido, de = medir(maestros_modo[0], control["zona"], control[modo])

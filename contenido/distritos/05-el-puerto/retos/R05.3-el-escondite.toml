@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.3"
+tipo = "compila"
+titulo = "El escondite"
+nivel = "N2"
+conceptos = ["C05.5"]
+estado = "publicado"
+enunciado = "`main` guarda un diamante y se lo pasa a una función. ¿Compila este programa?"
+codigo = '''
+fn esconder(botin: String) {
+    println!("Escondo: {botin}");
+}
+
+fn main() {
+    let botin = String::from("diamante");
+    esconder(botin);
+    println!("Aún tengo: {botin}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Con un `String`, entrar en una función es **entregar la llave** a su bandeja. Al retirarse esa bandeja, el `String` se libera.
+En la línea 8, el `botin` de `main` ya no tiene con qué abrir: artículo E0382. La nota del final de la ficha adelanta la
+próxima parada: prestar en vez de dar.
+"""
+explicacion_facil = """
+`esconder(botin)` **entrega la llave** del `String` a la función.
+La llave es el permiso para usar el valor.
+Cuando la función termina, la memoria del texto se libera.
+En la línea 8, el `botin` de `main` ya no tiene la llave. Es el artículo E0382.
+
+La ficha del Escribano termina con una nota sobre prestar un valor en vez de darlo.
+Lo verás en la próxima parada.
+"""
+guion = "G05-el-escondite"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tipo pide el parámetro? ¿Es de los que se fotocopian?" },
+    { herramienta = "rayos_x", texto = "Después de la línea 7, busca la llave en la lámina: ¿en qué bandeja está?", lineas = [1, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con un número no pasa: tras `cobrar(precio);`, `precio` sigue sirviendo, porque la función recibió una fotocopia." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`esconder` se quedó con la llave de `botin`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Hay dos variables `botin` y se confunden"
+malentendido = "el-nombre-no-se-repite"
+feedback = "Cada una vive en su bandeja, así que el nombre se puede repetir. Con otro nombre en el parámetro pasaría lo mismo."
+
+[[compila.motivos]]
+texto = "El `println!` de la línea 2 gastó el texto"
+malentendido = "imprimir-consume"
+feedback = "`println!` solo mira. Quien se quedó con la llave fue la función, en cuanto la línea 7 la llamó."
+
+[[compila.salidas]]
+salida = '''
+Escondo: diamante
+Aún tengo: diamante
+'''
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Con un número saldría algo así: la función trabajaría con su fotocopia. Un `String` no se fotocopia: entra con su llave."
+
+[[compila.salidas]]
+salida = '''
+Escondo: diamante
+Aún tengo: 
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Que `botin` ya no tiene nada lo has visto bien. Pero Rust no imprime un hueco: se niega a compilar una línea que abre sin llave."

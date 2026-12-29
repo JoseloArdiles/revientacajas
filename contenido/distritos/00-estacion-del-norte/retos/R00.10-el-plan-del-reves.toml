@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.10"
+tipo = "predecir_salida"
+titulo = "El plan del revés"
+nivel = "N2"
+conceptos = ["C00.1", "C00.5"]
+estado = "publicado"
+enunciado = "Alguien ha copiado el plan con prisas. ¿Qué aparece en la pantalla al ejecutarlo?"
+codigo = '''
+fn main() {
+    println!("Abrir la caja");
+    println!("Llegar al banco");
+    println!("Volver a casa");
+}
+'''
+libro = "1.2"
+explicacion = """
+El ordenador no sabe que para abrir una caja hay que haber llegado antes. Sigue las instrucciones **en el
+orden en que están escritas**, de arriba abajo, aunque el plan no tenga sentido. Poner el orden es trabajo
+tuyo.
+"""
+explicacion_facil = """
+El ordenador sigue las instrucciones **en el orden en que están escritas**.
+Va de arriba abajo.
+No sabe que primero hay que llegar al banco y después abrir la caja.
+Poner las líneas en orden es trabajo tuyo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién decide el orden: el sentido común o el sitio que ocupa cada línea?" },
+    { herramienta = "rayos_x", texto = "Pon el dedo en la línea 2 y baja de una en una, sin saltarte ninguna.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Un caso parecido, ya resuelto:", codigo = '''
+fn main() {
+    // Lo que está arriba sale antes.
+    println!("Postre");
+    println!("Sopa");
+}
+''', salida = '''
+Postre
+Sopa
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abrir la caja
+Llegar al banco
+Volver a casa
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Llegar al banco
+Abrir la caja
+Volver a casa
+'''
+malentendido = "el-orden-logico"
+feedback = "Has puesto el plan como debería ser, y es lo que haría cualquier persona. El ordenador no arregla nada: va línea a línea, tal como está escrito."

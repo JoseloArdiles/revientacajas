@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `Orden`, con estas posiciones: Probar(u32) · Usar(char) · Huir.
+── Paso 2 · línea 16
+   Línea 16: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 17
+   Línea 17: Empieza `cumplir`: su bandeja se pone encima del mostrador. `orden` (Orden) guarda Usar('s') en la bandeja.
+   bandeja b2 de main
+   bandeja b5 de cumplir
+     c7 orden: Orden, vivo, Usar('s')
+── Paso 4 · línea 8
+   Línea 8: `match orden` pone 4 rampas, de arriba abajo.
+   bandeja b2 de main
+   bandeja b5 de cumplir
+     c7 orden: Orden, vivo, Usar('s')
+── Paso 5 · línea 11
+   Línea 11: `Orden::Usar('s')` prueba las rampas de arriba abajo y baja por la 3, `Orden::Usar(otra)`: es la primera en la que encaja. Sale `otra = 's'`. Termina `cumplir`: su bandeja se retira del mostrador.
+   bandeja b2 de main
+── Paso 6 · línea 18
+   Línea 18: Empieza `cumplir`: su bandeja se pone encima del mostrador. `orden` (Orden) guarda Probar(1234) en la bandeja. `match orden` pone 4 rampas, de arriba abajo.
+   bandeja b2 de main
+   bandeja b14 de cumplir
+     c16 orden: Orden, vivo, Probar(1234)
+── Paso 7 · línea 9
+   Línea 9: `Orden::Probar(1234)` baja por la primera rampa, `Orden::Probar(codigo)`. Sale `codigo = 1234`. Termina `cumplir`: su bandeja se retira del mostrador.
+   bandeja b2 de main

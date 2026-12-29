@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.7-comillas-simples-comillas-dobles.toml
+---
+{
+  "reto": "R02.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:25\n  |\n3 |     let inicial: char = \"G\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n3 -     let inicial: char = \"G\";\n3 +     let inicial: char = 'G';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Mayor, balda B\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

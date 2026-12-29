@@ -1,0 +1,44 @@
+# Guion G16-tres-cajas: la lámina de R16.1, con su mismo código (C16.7). La cinta no llega a moverse.
+id = "G16-tres-cajas"
+titulo = "Una cinta sin nadie al final"
+escena = "cinta"
+codigo = '''
+fn main() {
+    let cajas = vec![1, 2, 3];
+    let _botines = cajas.iter().map(|c| {
+        println!("Abriendo caja {c}");
+        c * 100
+    });
+    println!("Fin de la noche");
+}
+'''
+resultado = { tipo = "compila", salida = "Fin de la noche\n" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "No llega a ejecutarse: la cinta no se mueve." },
+    { linea = 5, motivo = "No llega a ejecutarse: la cinta no se mueve." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "cajas", tipo = "Vec<i32>", valor = { lista = [1, 2, 3] } }]
+narracion = "Un estante con tres cajas."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cinta", de = "cajas.iter()", estaciones = ["map(abrir)"] }]
+narracion = "`map` pone una estación, y ya está. `_botines` guarda la cinta montada, sin ninguna caja encima. Al final no hay nadie que recoja."
+
+[[paso]]
+linea = 7
+ops = [{ op = "imprimir", texto = "Fin de la noche" }]
+narracion = "El programa sigue. Nadie ha pedido las cajas, y no se ha abierto ninguna."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`, con la cinta igual de quieta. `rustc` lo avisa si no se guarda: «iterators are lazy and do nothing unless consumed»."

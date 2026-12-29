@@ -1,0 +1,915 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.23-el-saco-de-pimienta.toml
+---
+{
+  "reto": "R02.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "1.5 kg, la mitad: 0.75\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let kilos = gramos / 1000;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot divide `{float}` by `{integer}`",
+          "linea": 3,
+          "columna": 24,
+          "texto": "error[E0277]: cannot divide `{float}` by `{integer}`\n --> src/main.rs:3:24\n  |\n3 |     let kilos = gramos / 1000;\n  |                        ^ no implementation for `{float} / {integer}`\n  |\n  = help: the trait `Div<{integer}>` is not implemented for `{float}`\n  = help: the following other types implement trait `Div<Rhs>`:\n            `&f128` implements `Div<f128>`\n            `&f128` implements `Div`\n            `&f16` implements `Div<f16>`\n            `&f16` implements `Div`\n            `&f32` implements `Div<f32>`\n            `&f32` implements `Div`\n            `&f64` implements `Div<f64>`\n            `&f64` implements `Div`\n          and 62 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{float} / {integer}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Div<{integer}>` is not implemented for `{float}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Div<Rhs>`:\n  `&f128` implements `Div<f128>`\n  `&f128` implements `Div`\n  `&f16` implements `Div<f16>`\n  `&f16` implements `Div`\n  `&f32` implements `Div<f32>`\n  `&f32` implements `Div`\n  `&f64` implements `Div<f64>`\n  `&f64` implements `Div`\nand 62 others"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa let mitad = kilos % 2.0;",
+      "compila": true,
+      "salida": "1.5 kg, la mitad: 1.5\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 4,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:4:38\n  |\n4 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:4:16\n  |\n4 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:16\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:16\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 4,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:4:38\n  |\n4 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 3,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:3:38\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:4:16\n  |\n4 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:16\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:16\n  |\n3 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:2:16\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mitad` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0425]: cannot find value `mitad` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"{kilos} kg, la mitad: {mitad}\");\n  |                                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let mitad = kilos / 2.0;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gramos` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `gramos` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let kilos = gramos / 1000.0;\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

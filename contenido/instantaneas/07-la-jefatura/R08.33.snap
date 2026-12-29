@@ -1,0 +1,324 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.33-el-turno-de-despues.toml
+---
+{
+  "reto": "R08.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "6 y 14\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found module `self`",
+          "linea": 10,
+          "columna": 28,
+          "texto": "error[E0573]: expected type, found module `self`\n  --> src/main.rs:10:28\n   |\n10 |     fn siguiente(&self) -> self {\n   |                            ^^^^ not a type\n   |\nhelp: a self type with a similar name exists (notice the capitalization)\n   |\n10 -     fn siguiente(&self) -> self {\n10 +     fn siguiente(&self) -> Self {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a self type with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta alta=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `nuevo` in module `self`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `nuevo` in module `self`\n  --> src/main.rs:11:15\n   |\n11 |         self::nuevo(self.hora + 8)\n   |               ^^^^^ not found in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ficha=Self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n  --> src/main.rs:11:21\n   |\n11 |         Self::nuevo(Self.hora + 8)\n   |                     ^^^^\n   |\nhelp: you might have meant to refer to the `self` binding of type `&Turno` (notice the capitalization)\n   |\n11 -         Self::nuevo(Self.hora + 8)\n11 +         Self::nuevo(self.hora + 8)\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Turno`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=self, ficha=self, tipo=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found module `self`",
+          "linea": 10,
+          "columna": 28,
+          "texto": "error[E0573]: expected type, found module `self`\n  --> src/main.rs:10:28\n   |\n10 |     fn siguiente(&self) -> self {\n   |                            ^^^^ not a type\n   |\nhelp: a self type with a similar name exists (notice the capitalization)\n   |\n10 -     fn siguiente(&self) -> self {\n10 +     fn siguiente(&self) -> Self {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a self type with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `nuevo` in module `self`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `nuevo` in module `self`\n  --> src/main.rs:11:15\n   |\n11 |         self::nuevo(self.hora + 8)\n   |               ^^^^^ not found in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=self, ficha=Self, tipo=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found module `self`",
+          "linea": 10,
+          "columna": 28,
+          "texto": "error[E0573]: expected type, found module `self`\n  --> src/main.rs:10:28\n   |\n10 |     fn siguiente(&self) -> self {\n   |                            ^^^^ not a type\n   |\nhelp: a self type with a similar name exists (notice the capitalization)\n   |\n10 -     fn siguiente(&self) -> self {\n10 +     fn siguiente(&self) -> Self {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a self type with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `nuevo` in module `self`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `nuevo` in module `self`\n  --> src/main.rs:11:15\n   |\n11 |         self::nuevo(Self.hora + 8)\n   |               ^^^^^ not found in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n  --> src/main.rs:11:21\n   |\n11 |         self::nuevo(Self.hora + 8)\n   |                     ^^^^\n   |\nhelp: you might have meant to refer to the `self` binding of type `&Turno` (notice the capitalization)\n   |\n11 -         self::nuevo(Self.hora + 8)\n11 +         self::nuevo(self.hora + 8)\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Turno`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=Self, ficha=self, tipo=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found module `self`",
+          "linea": 10,
+          "columna": 28,
+          "texto": "error[E0573]: expected type, found module `self`\n  --> src/main.rs:10:28\n   |\n10 |     fn siguiente(&self) -> self {\n   |                            ^^^^ not a type\n   |\nhelp: a self type with a similar name exists (notice the capitalization)\n   |\n10 -     fn siguiente(&self) -> self {\n10 +     fn siguiente(&self) -> Self {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a self type with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=Self, ficha=Self, tipo=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found module `self`",
+          "linea": 10,
+          "columna": 28,
+          "texto": "error[E0573]: expected type, found module `self`\n  --> src/main.rs:10:28\n   |\n10 |     fn siguiente(&self) -> self {\n   |                            ^^^^ not a type\n   |\nhelp: a self type with a similar name exists (notice the capitalization)\n   |\n10 -     fn siguiente(&self) -> self {\n10 +     fn siguiente(&self) -> Self {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a self type with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n  --> src/main.rs:11:21\n   |\n11 |         Self::nuevo(Self.hora + 8)\n   |                     ^^^^\n   |\nhelp: you might have meant to refer to the `self` binding of type `&Turno` (notice the capitalization)\n   |\n11 -         Self::nuevo(Self.hora + 8)\n11 +         Self::nuevo(self.hora + 8)\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Turno`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=self, ficha=self, tipo=Self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `nuevo` in module `self`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `nuevo` in module `self`\n  --> src/main.rs:11:15\n   |\n11 |         self::nuevo(self.hora + 8)\n   |               ^^^^^ not found in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=self, ficha=Self, tipo=Self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `nuevo` in module `self`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0425]: cannot find function `nuevo` in module `self`\n  --> src/main.rs:11:15\n   |\n11 |         self::nuevo(Self.hora + 8)\n   |               ^^^^^ not found in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `self`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n  --> src/main.rs:11:21\n   |\n11 |         self::nuevo(Self.hora + 8)\n   |                     ^^^^\n   |\nhelp: you might have meant to refer to the `self` binding of type `&Turno` (notice the capitalization)\n   |\n11 -         self::nuevo(Self.hora + 8)\n11 +         self::nuevo(self.hora + 8)\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Turno`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=Self, ficha=self, tipo=Self",
+      "compila": true,
+      "salida": "6 y 14\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas alta=Self, ficha=Self, tipo=Self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "the `Self` constructor can only be used with tuple or unit structs",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: the `Self` constructor can only be used with tuple or unit structs\n  --> src/main.rs:11:21\n   |\n11 |         Self::nuevo(Self.hora + 8)\n   |                     ^^^^\n   |\nhelp: you might have meant to refer to the `self` binding of type `&Turno` (notice the capitalization)\n   |\n11 -         Self::nuevo(Self.hora + 8)\n11 +         Self::nuevo(self.hora + 8)\n   |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to refer to the `self` binding of type `&Turno`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.83"
+tipo = "encargo"
+titulo = "De quién es la clave"
+nivel = "N2"
+conceptos = ["C11.10", "C11.8"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "El ranking se queda con sus claves, así que no le valen prestadas. ¿Qué llamada hay que quitarle a `nombre` dentro de `entry` para que salga el artículo E0308?"
+libro = "8.3"
+explicacion = """
+`nombre` es un `&str`: un préstamo. El mapa guarda claves de tipo `String`, suyas, que duran lo que dure él. `to_string` hace
+esa copia propia, y sin ella los tipos no casan. Vuelve a ponerla antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca `entry` en la función `apuntar_noche`." },
+    { herramienta = "rayos_x", texto = "Lo que va entre los paréntesis convierte el nombre en un `String`. Quita esa conversión." },
+    { herramienta = "chuleta", texto = "`ranking.entry(nombre)`" },
+]
+
+[encargo]
+etapa = "etapa14_hashmap"
+validacion = "sabotaje"
+errores_minimos = ["E0308"]

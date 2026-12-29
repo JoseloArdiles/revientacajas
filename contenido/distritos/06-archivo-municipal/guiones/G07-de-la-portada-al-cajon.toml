@@ -1,0 +1,74 @@
+# Guion G07-de-la-portada-al-cajon: la lámina de R07.30, con su mismo código. Compila. Un recorte mira letras de otro; con
+# `String::from` hay letras propias, y una llave que se puede entregar (C07.2).
+id = "G07-de-la-portada-al-cajon"
+titulo = "De la portada al cajón"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let portada = String::from("humo negro");
+    let recorte = &portada[..4];
+    let copia = String::from(recorte);
+    let cajon = copia;
+    println!("{recorte}, {cajon}, {portada}");
+}
+'''
+resultado = { tipo = "compila", salida = "humo, humo, humo negro\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let portada = Taquilla("portada");
+    let copia = Taquilla("copia");
+    let cajon = copia;
+    println!("{} y {}", cajon.0, portada.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "portada", tipo = "String", valor = { texto = "humo negro" } }]
+narracion = "`portada` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "portada", a = "recorte", tipo = "visita", tramo = [0, 4] }]
+narracion = "`recorte` es una ventanilla sobre las cuatro primeras casillas. No tiene llave: solo mira."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "recorte" },
+    { op = "declarar", variable = "copia", tipo = "String", valor = { texto = "humo" } },
+]
+narracion = "`String::from` encarga otra taquilla y copia en ella lo que se ve por la ventanilla. `copia` tiene su propia llave."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "copia", a = "cajon" }]
+narracion = "Sin `&` se entrega la llave: ahora la tiene `cajon`. A `recorte` no le afecta, porque mira la otra taquilla."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "recorte" },
+    { op = "usar", variable = "cajon" },
+    { op = "usar", variable = "portada" },
+    { op = "imprimir", texto = "humo, humo, humo negro" },
+]
+narracion = "`humo` sale dos veces, y cada una de una taquilla distinta."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacían las dos taquillas: primero la de `cajon` y después la de `portada`. `recorte` no tenía ninguna."

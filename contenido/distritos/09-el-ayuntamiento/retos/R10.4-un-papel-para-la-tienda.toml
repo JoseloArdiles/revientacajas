@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.4"
+tipo = "opcion_multiple"
+titulo = "Un papel para la tienda"
+nivel = "N2"
+conceptos = ["C10.7"]
+estado = "publicado"
+enunciado = "La tienda ya tiene su propio `src/tienda.rs`, pero el programa no compila. ¿Qué hay que hacer?"
+codigo = '''
+use tienda::precio;
+
+fn main() {
+    println!("{}", precio());
+}
+'''
+libro = "7.5"
+explicacion = """
+[[dar-de-alta|`mod tienda;`]] da de alta el departamento: dice que hay un módulo `tienda`, y que lo suyo está en `src/tienda.rs`. Hasta entonces,
+ese papel está en la carpeta, pero no en el organigrama, y el `use` es una tarjeta de visita para un sitio que no consta: artículo E0432.
+Hazle caso al `help:` de `rustc`, que propone ese mismo `mod`.
+"""
+explicacion_facil = """
+[[dar-de-alta|`mod tienda;`]] da de alta el módulo.
+Le dice a Rust que `tienda` existe y que su código está en `src/tienda.rs`.
+
+Sin esa línea, `src/tienda.rs` está en la carpeta, pero no es parte del programa.
+El `use` busca un módulo que Rust no conoce. Es el artículo E0432.
+
+El `help:` de `rustc`, el compilador, propone ese mismo `mod`. Hazle caso.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Un `use` crea departamentos, o solo hace tarjetas de visita?" },
+    { herramienta = "rayos_x", texto = "Aquí se nombra `tienda`. ¿Hay otra línea que diga que `tienda` existe?", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con una `pub fn censo()` en `src/padron.rs`, basta con `mod padron;` en `src/main.rs` para poder llamar a `padron::censo()`." },
+]
+
+[[archivo]]
+ruta = "src/tienda.rs"
+contenido = '''
+pub fn precio() -> u32 {
+    40
+}
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 1 }]
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Poner `import tienda` en `src/main.rs`"
+malentendido = "un-modulo-se-importa"
+feedback = "Así es en otros lenguajes. En Rust no hay `import`: un módulo no se trae, se da de alta."
+
+[[opcion_multiple.opciones]]
+texto = "Poner `pub` delante de `use tienda::precio;`"
+malentendido = "pub-lo-arregla-todo"
+feedback = "Un `pub` abre una puerta que ya existe. Aquí `precio` ya lleva el suyo, y lo que no consta es el departamento."
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar el nombre de `src/tienda.rs` por `src/mod.rs`"
+malentendido = "cada-rs-es-un-modulo"
+feedback = "Ese nombre se ve en proyectos antiguos, pero no hay ninguno que valga por sí solo: siempre hace falta un `mod` que dé de alta el módulo."
+
+[[opcion_multiple.opciones]]
+texto = "Poner `mod tienda;` en `src/main.rs`"
+correcta = true
+al_acertar = "Y el `use` se queda: sirve para decir `precio()` a secas."
+
+[porque]
+razones = [
+    { texto = "Un `.rs` no es parte del programa hasta que un `mod` lo nombra", correcta = true },
+    { texto = "Un `use` trae el código del módulo, y hay que decirle de dónde", malentendido = "use-copia-el-codigo" },
+    { texto = "Cada `.rs` de `src` ya es un módulo, pero nace cerrado", malentendido = "cada-rs-es-un-modulo" },
+]

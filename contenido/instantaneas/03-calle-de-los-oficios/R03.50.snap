@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.50-el-anillo-empanado.toml
+---
+{
+  "reto": "R03.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "path_statements",
+          "mensaje": "path statement with no effect",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: path statement with no effect\n --> src/main.rs:6:5\n  |\n6 |     frotar;\n  |     ^^^^^^^\n  |\n  = note: `#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(path_statements)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Todavía está empañado\nFrota que frota\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

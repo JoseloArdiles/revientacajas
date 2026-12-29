@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.12"
+tipo = "opcion_multiple"
+titulo = "El tope de la báscula"
+nivel = "N1"
+conceptos = ["C02.1"]
+estado = "publicado"
+enunciado = "La báscula de las especias guarda el peso en un `u8`. ¿Cuál es el número más alto que puede marcar?"
+codigo = '''
+fn main() {
+    let gramos: u8 = 200;
+    println!("Pesa {gramos} gramos");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `u8` ocupa 8 bits, que es 1 [[byte]]: ocho compartimentos, cada uno con un 0 o un 1. Con ellos se escriben 256
+números distintos, y el primero es el 0, así que el último es el 255. La `u` dice que no hay negativos. Para pesar
+300 gramos haría falta un tipo más grande, como `u32`.
+"""
+explicacion_facil = """
+Un `u8` ocupa 8 bits, que es 1 [[byte]].
+Un bit es un sitio para un 0 o un 1.
+Con 8 bits se escriben 256 números distintos.
+El primero es el 0.
+Por eso el último es el 255.
+
+La `u` dice que no hay negativos.
+Para pesar 300 gramos hace falta un tipo más grande, como `u32`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cuenta el 8 de `u8`: cifras o bits? ¿Y por qué número se empieza?" },
+    { herramienta = "rayos_x", texto = "El tipo está en la línea 2. Con sus bits se escriben 256 números distintos, y el 0 es uno de ellos.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Un `i8` también tiene 256 números, pero repartidos a los dos lados del cero: del -128 al 127." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pesa 200 gramos
+'''
+
+[opcion_multiple]
+varias = false
+orden_fijo = true
+
+[[opcion_multiple.opciones]]
+texto = "`127`"
+malentendido = "la-u-admite-negativos"
+feedback = "Ese es el tope de un `i8`, que guarda la mitad del sitio para los negativos. La `u` es de «sin signo»: todo el sitio es del 0 hacia arriba."
+
+[[opcion_multiple.opciones]]
+texto = "`255`"
+correcta = true
+al_acertar = "256 números distintos, y el primero es el 0."
+
+[[opcion_multiple.opciones]]
+texto = "`256`"
+malentendido = "el-tope-es-256"
+feedback = "Muy cerca. Un `u8` puede valer 256 cosas distintas, pero una de ellas es el 0. Si se empieza ahí, el último es uno menos."
+
+[[opcion_multiple.opciones]]
+texto = "`99999999`"
+malentendido = "el-numero-son-cifras"
+feedback = "Ocho cifras: tendría su lógica. Pero el 8 cuenta bits, y en cada bit solo cabe un 0 o un 1. Con ocho se llega mucho menos lejos."
+
+[porque]
+razones = [
+    { texto = "Hay sitio para 256 números, y el primero es el 0", correcta = true },
+    { texto = "El 8 dice cuántas cifras puede tener el número", malentendido = "el-numero-son-cifras" },
+    { texto = "La mitad del sitio se guarda para los negativos", malentendido = "la-u-admite-negativos" },
+]

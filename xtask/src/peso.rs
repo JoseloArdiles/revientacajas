@@ -1,5 +1,9 @@
 //! Cuánto pesa un archivo comprimido con brotli, tal como lo sirve Cloudflare. Los presupuestos del
 //! plan (6.12.1 y canon d.17) se miden así.
+//!
+//! **Rust que se ve aquí:** en [`con_brotli`], el bloque `{ }` está para que `escritor` termine
+//! antes. Al salir de ámbito escribe lo que le quedaba y devuelve el `&mut`; hasta entonces no se
+//! puede mirar cuánto mide `comprimido` (paradas 5 y 6).
 
 use std::io::Write;
 

@@ -1,0 +1,174 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G16-el-guardia-y-la-estacion a 1280 de ancho, 580 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×88
+   c5             casillero botines Vivo                     (18, 446) 561×48 halo
+   t3             taquilla 08 «120403001590» (5 casillas)    (691, 420) 212×64 halo
+   l4             llave de la 08                             (543, 456) 28×28 halo
+   k-l4           Llave: (571, 470) → (691, 453)
+── Paso 3 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67 halo
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67 halo
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67 halo
+   j10            tarjeta Extremo «¿quién recoge?»           (957, 36) 305×67 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48 halo
+   c6             casillero cinta Vivo                       (18, 502) 561×48 halo
+   t3             taquilla 08 «120403001590» (5 casillas)    (691, 420) 212×64
+   l4             llave de la 08                             (543, 512) 28×28 halo
+   k-l4           Llave: (571, 526) → (691, 453)
+── Paso 4 · línea 7
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67 halo
+   j11            tarjeta Lata «120»                         (18, 111) 305×30 halo
+   j12            tarjeta Lata «120»                         (331, 111) 305×30 halo
+   j13            tarjeta Lata «12»                          (644, 111) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48
+   c6             casillero cinta Vivo                       (18, 502) 561×48
+   t3             taquilla 08 «120403001590» (5 casillas)    (691, 420) 212×64
+   l4             llave de la 08                             (543, 512) 28×28
+   k-l4           Llave: (571, 526) → (691, 453)
+── Paso 5 · línea 7
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j11            tarjeta Lata «120»                         (18, 111) 305×30
+   j12            tarjeta Lata «120»                         (331, 111) 305×30
+   j13            tarjeta Lata «12»                          (644, 111) 305×30
+   j14            tarjeta Lata «40»                          (18, 149) 305×30 halo
+   j15            tarjeta Lata «40»                          (331, 149) 305×45 halo
+   j16            tarjeta Lata «300»                         (18, 202) 305×30 halo
+   j17            tarjeta Lata «300»                         (331, 202) 305×30 halo
+   j18            tarjeta Lata «30»                          (644, 202) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48
+   c6             casillero cinta Vivo                       (18, 502) 561×48
+   t3             taquilla 08 «120403001590» (5 casillas)    (691, 420) 212×64
+   l4             llave de la 08                             (543, 512) 28×28
+   k-l4           Llave: (571, 526) → (691, 453)
+── Paso 6 · línea 7
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j11            tarjeta Lata «120»                         (18, 111) 305×30
+   j12            tarjeta Lata «120»                         (331, 111) 305×30
+   j13            tarjeta Lata «12»                          (644, 111) 305×30
+   j14            tarjeta Lata «40»                          (18, 149) 305×30
+   j15            tarjeta Lata «40»                          (331, 149) 305×45
+   j16            tarjeta Lata «300»                         (18, 202) 305×30
+   j17            tarjeta Lata «300»                         (331, 202) 305×30
+   j18            tarjeta Lata «30»                          (644, 202) 305×30
+   j19            tarjeta Lata «15»                          (18, 240) 305×30 halo
+   j20            tarjeta Lata «15»                          (331, 240) 305×45 halo
+   j21            tarjeta Lata «90»                          (18, 293) 305×30 halo
+   j22            tarjeta Lata «90»                          (331, 293) 305×30 halo
+   j23            tarjeta Lata «9»                           (644, 293) 305×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48
+   c6             casillero cinta Vivo                       (18, 502) 561×48
+   t3             taquilla 08 «120403001590» (5 casillas)    (691, 420) 212×64
+   l4             llave de la 08                             (543, 512) 28×28
+   k-l4           Llave: (571, 526) → (691, 453)
+── Paso 7 · línea 3
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j11            tarjeta Lata «120»                         (18, 111) 305×30
+   j12            tarjeta Lata «120»                         (331, 111) 305×30
+   j13            tarjeta Lata «12»                          (644, 111) 305×30
+   j14            tarjeta Lata «40»                          (18, 149) 305×30
+   j15            tarjeta Lata «40»                          (331, 149) 305×45
+   j16            tarjeta Lata «300»                         (18, 202) 305×30
+   j17            tarjeta Lata «300»                         (331, 202) 305×30
+   j18            tarjeta Lata «30»                          (644, 202) 305×30
+   j19            tarjeta Lata «15»                          (18, 240) 305×30
+   j20            tarjeta Lata «15»                          (331, 240) 305×45
+   j21            tarjeta Lata «90»                          (18, 293) 305×30
+   j22            tarjeta Lata «90»                          (331, 293) 305×30
+   j23            tarjeta Lata «9»                           (644, 293) 305×30
+   j24            tarjeta Extremo «51»                       (957, 331) 305×45 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48
+   c25            casillero total Vivo                       (18, 502) 561×48 halo
+   t3             taquilla 08 «» (5 casillas)                (691, 420) 212×64 halo
+── Paso 8 · línea 8
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j11            tarjeta Lata «120»                         (18, 111) 305×30
+   j12            tarjeta Lata «120»                         (331, 111) 305×30
+   j13            tarjeta Lata «12»                          (644, 111) 305×30
+   j14            tarjeta Lata «40»                          (18, 149) 305×30
+   j15            tarjeta Lata «40»                          (331, 149) 305×45
+   j16            tarjeta Lata «300»                         (18, 202) 305×30
+   j17            tarjeta Lata «300»                         (331, 202) 305×30
+   j18            tarjeta Lata «30»                          (644, 202) 305×30
+   j19            tarjeta Lata «15»                          (18, 240) 305×30
+   j20            tarjeta Lata «15»                          (331, 240) 305×45
+   j21            tarjeta Lata «90»                          (18, 293) 305×30
+   j22            tarjeta Lata «90»                          (331, 293) 305×30
+   j23            tarjeta Lata «9»                           (644, 293) 305×30
+   j24            tarjeta Extremo «51»                       (957, 331) 305×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   b1             bandeja de main                            (8, 420) 581×144
+   c5             casillero botines Movido { linea: 3 }      (18, 446) 561×48
+   c25            casillero total Vivo                       (18, 502) 561×48 halo
+   t3             taquilla 08 «» (5 casillas)                (691, 420) 212×64
+── Paso 9 · línea 9
+   zona-tablero   zona «Cinta (iterador)»                    (8, 8) 1264×376
+   j7             tarjeta Extremo «botines.into_iter()»      (18, 36) 305×67
+   j8             tarjeta Estacion «filter(b >= 50)»         (331, 36) 305×67
+   j9             tarjeta Estacion «map(b / 10)»             (644, 36) 305×67
+   j10            tarjeta Extremo «sum()»                    (957, 36) 305×67
+   j11            tarjeta Lata «120»                         (18, 111) 305×30
+   j12            tarjeta Lata «120»                         (331, 111) 305×30
+   j13            tarjeta Lata «12»                          (644, 111) 305×30
+   j14            tarjeta Lata «40»                          (18, 149) 305×30
+   j15            tarjeta Lata «40»                          (331, 149) 305×45
+   j16            tarjeta Lata «300»                         (18, 202) 305×30
+   j17            tarjeta Lata «300»                         (331, 202) 305×30
+   j18            tarjeta Lata «30»                          (644, 202) 305×30
+   j19            tarjeta Lata «15»                          (18, 240) 305×30
+   j20            tarjeta Lata «15»                          (331, 240) 305×45
+   j21            tarjeta Lata «90»                          (18, 293) 305×30
+   j22            tarjeta Lata «90»                          (331, 293) 305×30
+   j23            tarjeta Lata «9»                           (644, 293) 305×30
+   j24            tarjeta Extremo «51»                       (957, 331) 305×45
+   zona-mostrador zona «Mostrador (pila)»                    (8, 392) 581×180
+   zona-consigna  zona «Consigna (montículo)»                (691, 392) 581×180
+   t3             taquilla 08 «» (5 casillas)                (691, 420) 212×64

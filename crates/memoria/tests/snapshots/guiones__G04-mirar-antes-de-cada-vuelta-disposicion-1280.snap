@@ -1,0 +1,74 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G04-mirar-antes-de-cada-vuelta a 1280 de ancho, 294 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 2 · línea 2
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   tranvia        tarjeta Tranvia «»                         (24, 36) 44×24
+── Paso 3 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60 halo
+   j6             tarjeta Parada «1»                         (18, 146) 52×62 halo
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60 halo
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 4 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 5 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60
+   tranvia        tarjeta Tranvia «»                         (22, 146) 44×24
+── Paso 6 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j8             tarjeta Parada «2»                         (70, 146) 52×62 halo
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60 halo
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 7 · línea 4
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j8             tarjeta Parada «2»                         (70, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 8 · línea 5
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j8             tarjeta Parada «2»                         (70, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60
+   tranvia        tarjeta Tranvia «»                         (74, 146) 44×24
+── Paso 9 · línea 3
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60 halo
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j8             tarjeta Parada «2»                         (70, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60 halo
+   tranvia        tarjeta Tranvia «»                         (1212, 36) 44×24
+── Paso 10 · línea 7
+   zona-tablero   zona «Cocheras (if y bucles)»              (8, 8) 1264×278
+   via            tarjeta Via «»                             (18, 36) 1244×32
+   j4             tarjeta Circuito «while velocidad > 0»     (18, 76) 1244×60
+   j6             tarjeta Parada «1»                         (18, 146) 52×62
+   j8             tarjeta Parada «2»                         (70, 146) 52×62
+   j5             tarjeta Aguja «velocidad > 0»              (38, 216) 1224×60
+   tranvia        tarjeta Tranvia «»                         (1212, 36) 44×24

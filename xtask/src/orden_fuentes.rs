@@ -13,31 +13,11 @@
 use std::fs;
 use std::path::Path;
 
+use xtask::peso::kb;
+use xtask::presupuesto::FUENTES;
+
 /// Dónde están las fuentes, relativo a la raíz del repositorio.
 pub const CARPETA: &str = "app/static/fuentes";
-
-/// Un grupo de fuentes que se cargan a la vez, con su presupuesto en bytes.
-pub struct Grupo {
-    pub nombre: &'static str,
-    pub cuando: &'static str,
-    pub archivos: &'static [&'static str],
-    pub presupuesto: u64,
-}
-
-pub const GRUPOS: &[Grupo] = &[
-    Grupo {
-        nombre: "Archivo y Besley",
-        cuando: "al abrir",
-        archivos: &["archivo.woff2", "besley.woff2"],
-        presupuesto: 90 * 1024,
-    },
-    Grupo {
-        nombre: "Recursive",
-        cuando: "al mostrar el primer código",
-        archivos: &["recursive-codigo.woff2"],
-        presupuesto: 40 * 1024,
-    },
-];
 
 pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
     if let Some(otro) = argumentos.first() {
@@ -48,7 +28,7 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
 
     println!("| Fuentes | Cuándo | Archivo | Peso | Presupuesto del grupo |");
     println!("|---|---|---|---|---|");
-    for grupo in GRUPOS {
+    for grupo in &FUENTES {
         let mut total = 0;
         for archivo in grupo.archivos {
             let ruta = carpeta.join(archivo);
@@ -97,10 +77,12 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
         fs::read_dir(&carpeta).map_err(|e| format!("no se pudo leer la carpeta {CARPETA}: {e}"))?;
     for entrada in leidos.flatten() {
         let nombre = entrada.file_name().to_string_lossy().into_owned();
-        let conocido = GRUPOS.iter().any(|g| g.archivos.contains(&nombre.as_str()));
+        let conocido = FUENTES
+            .iter()
+            .any(|g| g.archivos.contains(&nombre.as_str()));
         if nombre.ends_with(".woff2") && !conocido {
             errores.push(format!(
-                "{CARPETA}/{nombre} no está en ningún grupo de xtask/src/orden_fuentes.rs"
+                "{CARPETA}/{nombre} no está en ningún grupo de xtask/src/presupuesto.rs"
             ));
         }
     }
@@ -110,8 +92,4 @@ pub fn ejecutar(argumentos: &[String], raiz: &Path) -> Result<(), String> {
     } else {
         Err(errores.join("; "))
     }
-}
-
-fn kb(bytes: u64) -> String {
-    format!("{:.1} KB", bytes as f64 / 1024.0)
 }

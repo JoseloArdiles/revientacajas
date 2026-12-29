@@ -1,0 +1,189 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 16
+   Línea 16: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 17
+   Línea 17: `equipo` (String) es dueño de la taquilla 08: «cuerda», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+── Paso 3 · línea 18
+   Línea 18: `visita` recibe un pase de visita sobre `equipo`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20
+── Paso 4 · línea 19
+   Línea 19: `visita` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20
+── Paso 5 · línea 20
+   Línea 20: Empieza `cuantas_herramientas`: su bandeja se pone encima del mostrador. `mochila` recibe una fotocopia de `visita`: las dos valen.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   bandeja b9 de cuantas_herramientas
+     c11 mochila: &String, vivo, pase p8
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 20-20
+── Paso 6 · línea 9
+   Línea 9: `mochila` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   bandeja b9 de cuantas_herramientas
+     c11 mochila: &String, vivo, pase p8
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p8 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 20-20
+── Paso 7 · línea 12
+   Línea 12: `mochila` usa su pase de visita. Termina `cuantas_herramientas`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+── Paso 8 · línea 20
+   Línea 20: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+── Paso 9 · línea 21
+   Línea 21: `obra` recibe un pase de obra sobre `equipo`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22
+── Paso 10 · línea 22
+   Línea 22: Empieza `anadir_herramienta`: su bandeja se pone encima del mostrador. `mochila` recibe un pase de obra sobre `*obra`. Su cinta de tiempo empieza aquí. `nueva` (&str) mira un rótulo pintado, "lupa": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b16 de anadir_herramienta
+     c18 mochila: &mut String, vivo, pase p14
+     c19 nueva: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22
+   pase p14 Obra sobre Casillero { casillero: "c5" }, titular Some("c18"), cinta 22-22
+── Paso 11 · línea 2
+   Línea 2: `mochila` usa su pase de obra.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b16 de anadir_herramienta
+     c18 mochila: &mut String, vivo, pase p14
+     c19 nueva: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «cuerda», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+   pase p14 Obra sobre Casillero { casillero: "c5" }, titular Some("c18"), cinta 22-22
+── Paso 12 · línea 3
+   Línea 3: Cambia la taquilla 08 a través del pase de obra de `mochila`: ahora «cuerda, », 8 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b16 de anadir_herramienta
+     c18 mochila: &mut String, vivo, pase p14
+     c19 nueva: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «cuerda, », 8 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+   pase p14 Obra sobre Casillero { casillero: "c5" }, titular Some("c18"), cinta 22-22
+── Paso 13 · línea 5
+   Línea 5: `nueva` mira su rótulo. Cambia la taquilla 08 a través del pase de obra de `mochila`: ahora «cuerda, lupa», 12 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b16 de anadir_herramienta
+     c18 mochila: &mut String, vivo, pase p14
+     c19 nueva: &str, vivo, "lupa"
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+   pase p14 Obra sobre Casillero { casillero: "c5" }, titular Some("c18"), cinta 22-22
+── Paso 14 · línea 6
+   Línea 6: Termina `anadir_herramienta`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+── Paso 15 · línea 23
+   Línea 23: `equipo` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+── Paso 16 · línea 24
+   Línea 24: Empieza `cuantas_herramientas`: su bandeja se pone encima del mostrador. `mochila` recibe un pase de visita sobre `equipo`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b21 de cuantas_herramientas
+     c23 mochila: &String, vivo, pase p20
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+   pase p20 Visita sobre Casillero { casillero: "c5" }, titular Some("c23"), cinta 24-24
+── Paso 17 · línea 9
+   Línea 9: `mochila` usa su pase de visita.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   bandeja b21 de cuantas_herramientas
+     c23 mochila: &String, vivo, pase p20
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+   pase p20 Visita sobre Casillero { casillero: "c5" }, titular Some("c23"), cinta 24-24
+── Paso 18 · línea 12
+   Línea 12: `mochila` usa su pase de visita. Termina `cuantas_herramientas`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+── Paso 19 · línea 24
+   Línea 24: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 mut equipo: String, vivo, llave l4 de t3
+     c7 visita: &String, vivo, pase p6
+     c13 obra: &mut String, vivo, pase p12
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 18-20, caducado
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 21-22, caducado
+── Paso 20 · línea 25
+   Línea 25: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «cuerda, lupa», 12 de None, vaciada en la línea 25
+cinta p6 (Some("visita"), Visita): líneas 18 a 20
+cinta p8 (Some("mochila"), Visita): líneas 20 a 20
+cinta p12 (Some("obra"), Obra): líneas 21 a 22
+cinta p14 (Some("mochila"), Obra): líneas 22 a 22
+cinta p20 (Some("mochila"), Visita): líneas 24 a 24

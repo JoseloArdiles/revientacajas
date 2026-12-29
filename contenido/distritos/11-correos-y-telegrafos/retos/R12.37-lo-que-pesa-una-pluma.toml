@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.37"
+tipo = "opcion_multiple"
+titulo = "Lo que pesa una pluma"
+nivel = "N1"
+conceptos = ["C12.4"]
+estado = "publicado"
+enunciado = "Donde iba el peso han escrito «pluma». ¿Qué hace el `?` de la línea 4?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn franqueo(texto: &str) -> Result<u32, ParseIntError> {
+    let gramos: u32 = texto.parse()?;
+    println!("En la báscula: {gramos}");
+    Ok(gramos * 2)
+}
+
+fn main() {
+    let precio = franqueo("pluma");
+    println!("{}", precio.is_err());
+}
+'''
+libro = "9.2"
+explicacion = """
+De «pluma» no sale un número, y `parse` contesta con un `Err`. [[interrogacion|`?`]] lo devuelve por el tubo a quien llamó, que es `main`, y a la
+línea 5 no se llega. Con `"50"` habría abierto el `Ok`: `gramos` sería 50, y la función seguiría hasta el final. El programa no se para, y
+por eso imprime `true`.
+"""
+explicacion_facil = """
+De «pluma» no sale un número, y `parse` contesta con un `Err`.
+[[interrogacion|`?`]] lo devuelve a quien llamó, que es `main`. A la línea 5 no se llega.
+
+Con `"50"`, `?` abriría el `Ok`.
+`gramos` sería 50, y la función seguiría hasta el final.
+
+El programa no se para. Por eso imprime `true`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué telegrama llega de `parse`, un `Ok` o un `Err`? ¿Quién espera el de `franqueo`?" },
+    { herramienta = "rayos_x", texto = "El programa imprime `true`, y nada más. ¿Se ha pasado por la línea 5?", lineas = [5, 11] },
+    { herramienta = "chuleta", texto = "`let n: u32 = \"9\".parse()?;` deja `n` en 9, y sigue. Con `\"x\"`, no se crea ninguna `n`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Atrapa el error: `gramos` vale 0, y se sigue por la línea 5"
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "Entonces se habría impreso la línea de la báscula. `?` no se queda el error: lo devuelve."
+
+[[opcion_multiple.opciones]]
+texto = "Para el programa, igual que `unwrap`"
+malentendido = "la-interrogacion-es-un-unwrap"
+feedback = "`unwrap` sí llamaría a la inspectora. Con `?`, el error vuelve a `main`, y `main` sigue."
+
+[[opcion_multiple.opciones]]
+texto = "Devuelve el error a `main`, y `franqueo` acaba ahí"
+correcta = true
+al_acertar = "El `Err` vuelve por el tubo, y `main` decide qué hacer con él."
+
+[porque]
+razones = [
+    { texto = "Un `Err` siempre detiene el programa", malentendido = "un-err-para-el-programa" },
+    { texto = "Cuando llega un `Err`, `?` hace de `return`", correcta = true },
+    { texto = "`?` protege la línea, y el error ya no cuenta", malentendido = "la-interrogacion-atrapa-el-error" },
+]

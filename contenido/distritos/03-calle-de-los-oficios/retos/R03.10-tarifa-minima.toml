@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.10"
+tipo = "predecir_salida"
+titulo = "Tarifa mínima"
+nivel = "N1"
+conceptos = ["C03.6"]
+estado = "publicado"
+enunciado = "El cerrajero cobra 20 por hora. Si no trabaja ni una, cobra 5 por ir. ¿Qué imprime?"
+enunciado_facil = "El cerrajero cobra 20 por hora. Si trabaja 0 horas, cobra 5 por ir. ¿Qué imprime?"
+codigo = '''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 5;
+    }
+    horas * 20
+}
+
+fn main() {
+    println!("{}", cobro(0));
+    println!("{}", cobro(2));
+}
+'''
+libro = "3.3"
+explicacion = """
+Con 0 horas se entra en el `if`, y `return 5;` acaba la función ahí mismo: a la línea 5 no se llega. Con 2 horas no se
+entra, y la función acaba como casi todas: su última línea, sin `;`, entrega 40.
+"""
+explicacion_facil = """
+`cobro(0)` entra en el `if`, porque `horas` es 0.
+`return 5;` entrega un 5 y acaba la función ahí mismo.
+No llega a la línea 5.
+
+`cobro(2)` no entra en el `if`.
+Llega a la última línea, que va sin `;`.
+Entrega 2 por 20, que son 40.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué línea acaba la función con 0 horas? ¿Y con 2?" },
+    { herramienta = "rayos_x", texto = "La línea 3 solo se hace si `horas` es 0. La 5, solo si se llega hasta ella.", lineas = [2, 3, 5] },
+    { herramienta = "chuleta", texto = "En una función que diga `return 1;` y debajo `9`, sale un 1: al 9 no se llega nunca." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+5
+40
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+0
+40
+'''
+malentendido = "return-no-corta"
+feedback = "La segunda está bien. En la primera, la función no sigue hasta la línea 5: `return` entrega el 5 y sale en el acto."
+
+[[predecir_salida.candidatas]]
+salida = '''
+5
+0
+'''
+malentendido = "return-es-obligatorio"
+feedback = "La primera está bien. Con 2 horas no hace falta ningún `return`: la última línea, sin `;`, ya entrega su valor."
+
+[porque]
+razones = [
+    { texto = "`return` sale antes; si no, entrega la última línea", correcta = true },
+    { texto = "Siempre se llega a la última línea, y es la que cuenta", malentendido = "return-no-corta" },
+    { texto = "Solo se entrega lo que lleva `return`", malentendido = "return-es-obligatorio" },
+]

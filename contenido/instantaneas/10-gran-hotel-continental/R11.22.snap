@@ -1,0 +1,125 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.22-el-rotulo-de-la-ciguena.toml
+---
+{
+  "reto": "R11.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta teletipo=chars().count()",
+      "compila": true,
+      "salida": "Teletipo: 7 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta teletipo=len() / 2",
+      "compila": true,
+      "salida": "Teletipo: 4 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta pintor=len()",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 9 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta pintor=len() / 2",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 4 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=chars().count(), teletipo=chars().count()",
+      "compila": true,
+      "salida": "Teletipo: 7 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=len() / 2, teletipo=chars().count()",
+      "compila": true,
+      "salida": "Teletipo: 7 monedas\nPintor: 4 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=len(), teletipo=chars().count()",
+      "compila": true,
+      "salida": "Teletipo: 7 monedas\nPintor: 9 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=chars().count(), teletipo=len() / 2",
+      "compila": true,
+      "salida": "Teletipo: 4 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=len() / 2, teletipo=len() / 2",
+      "compila": true,
+      "salida": "Teletipo: 4 monedas\nPintor: 4 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=len(), teletipo=len() / 2",
+      "compila": true,
+      "salida": "Teletipo: 4 monedas\nPintor: 9 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=chars().count(), teletipo=len()",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 7 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pintor=len() / 2, teletipo=len()",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 4 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas pintor=len(), teletipo=len()",
+      "compila": true,
+      "salida": "Teletipo: 9 monedas\nPintor: 9 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

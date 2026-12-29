@@ -1,0 +1,229 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.26-la-tecla-que-falla.toml
+---
+{
+  "reto": "R08.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ñ\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta letra=\"{:?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta letra=\"{:#?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta ficha=\"{:?}\"",
+      "compila": true,
+      "salida": "Ñ\nMaquina { falla: 'Ñ' }\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta ficha=\"{}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Maquina` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0277]: `Maquina` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:20\n  |\n9 |     println!(\"{}\", maquina);\n  |               --   ^^^^^^^ `Maquina` cannot be formatted with the default formatter\n  |               |\n  |               required by this formatting parameter\n  |\nhelp: the trait `std::fmt::Display` is not implemented for `Maquina`\n --> src/main.rs:2:1\n  |\n2 | struct Maquina {\n  | ^^^^^^^^^^^^^^\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Maquina` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this formatting parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Maquina`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ficha=\"{:?}\", letra=\"{:?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina { falla: 'Ñ' }\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas ficha=\"{}\", letra=\"{:?}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Maquina` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0277]: `Maquina` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:20\n  |\n9 |     println!(\"{}\", maquina);\n  |               --   ^^^^^^^ `Maquina` cannot be formatted with the default formatter\n  |               |\n  |               required by this formatting parameter\n  |\nhelp: the trait `std::fmt::Display` is not implemented for `Maquina`\n --> src/main.rs:2:1\n  |\n2 | struct Maquina {\n  | ^^^^^^^^^^^^^^\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Maquina` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this formatting parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Maquina`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ficha=\"{:#?}\", letra=\"{:?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas ficha=\"{:?}\", letra=\"{}\"",
+      "compila": true,
+      "salida": "Ñ\nMaquina { falla: 'Ñ' }\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas ficha=\"{}\", letra=\"{}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Maquina` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0277]: `Maquina` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:20\n  |\n9 |     println!(\"{}\", maquina);\n  |               --   ^^^^^^^ `Maquina` cannot be formatted with the default formatter\n  |               |\n  |               required by this formatting parameter\n  |\nhelp: the trait `std::fmt::Display` is not implemented for `Maquina`\n --> src/main.rs:2:1\n  |\n2 | struct Maquina {\n  | ^^^^^^^^^^^^^^\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Maquina` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this formatting parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Maquina`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ficha=\"{:#?}\", letra=\"{}\"",
+      "compila": true,
+      "salida": "Ñ\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas ficha=\"{:?}\", letra=\"{:#?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina { falla: 'Ñ' }\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas ficha=\"{}\", letra=\"{:#?}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Maquina` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0277]: `Maquina` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:20\n  |\n9 |     println!(\"{}\", maquina);\n  |               --   ^^^^^^^ `Maquina` cannot be formatted with the default formatter\n  |               |\n  |               required by this formatting parameter\n  |\nhelp: the trait `std::fmt::Display` is not implemented for `Maquina`\n --> src/main.rs:2:1\n  |\n2 | struct Maquina {\n  | ^^^^^^^^^^^^^^\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Maquina` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this formatting parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Maquina`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas ficha=\"{:#?}\", letra=\"{:#?}\"",
+      "compila": true,
+      "salida": "'Ñ'\nMaquina {\n    falla: 'Ñ',\n}\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

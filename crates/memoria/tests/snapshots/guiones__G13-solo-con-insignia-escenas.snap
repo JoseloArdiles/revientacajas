@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se cuelga la oferta de `mayor`: solo con la insignia PartialOrd.
+── Paso 2 · línea 4
+   Línea 4: Dentro de `mayor` se usa `>`: lo promete la insignia `PartialOrd`.
+── Paso 3 · línea 12
+   Línea 12: Se talla una copia de `mayor` para `i32`.
+── Paso 4 · línea 13
+   Línea 13: Se talla una copia de `mayor` para `char`.

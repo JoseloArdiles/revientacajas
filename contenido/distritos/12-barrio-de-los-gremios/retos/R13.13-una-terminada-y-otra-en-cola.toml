@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.13"
+tipo = "senalar"
+titulo = "Una terminada y otra en cola"
+nivel = "N1"
+conceptos = ["C13.2", "C09.6"]
+estado = "publicado"
+enunciado = "Junto al yunque hay una pieza terminada, con su marca, y otra que espera turno. `T` vale para cualquier marca, pero en este programa es un `char`. ¿Dónde se decide?"
+enunciado_facil = "Una pieza está terminada y lleva su marca. Otra espera turno. `T` vale para cualquier marca, pero en este programa es un `char`. ¿Dónde se decide?"
+codigo = '''
+enum Pieza<T> {
+    EnCola(u32),
+    Lista(T),
+}
+
+fn main() {
+    let turno = 3;
+    let piezas = [Pieza::EnCola(turno), Pieza::Lista('R')];
+    for pieza in piezas {
+        match pieza {
+            Pieza::EnCola(n) => println!("Turno {n}"),
+            Pieza::Lista(m) => println!("Marca {m}"),
+        }
+    }
+}
+'''
+libro = "10.1"
+explicacion = """
+Un `enum` también puede ser un molde, como `Option<T>`. Donde se define, el hueco está libre. Lo ocupa `Pieza::Lista('R')`, que es una
+`Pieza<char>`. Y como en una lista todo es del mismo tipo, la de la cola es otra `Pieza<char>`, aunque no lleve marca.
+"""
+explicacion_facil = """
+Un `enum` también puede tener un hueco, como `Option<T>`.
+En la definición, el hueco está libre.
+En `Pieza::Lista('R')` va una letra. Ahí `T` pasa a ser `char`.
+
+Todas las piezas de una lista son del mismo tipo.
+Por eso la pieza de la cola también es una `Pieza<char>`, aunque no lleve marca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un hueco se ajusta donde alguien mete algo en él. ¿Qué variante lo usa?" },
+    { herramienta = "rayos_x", texto = "Una variante lleva la `T`, y la otra, un `u32` que ya está decidido. Busca dónde se crea cada una.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `enum Saco<T> { Lleno(T), Roto }`, es `Saco::Lleno(2.5)` lo que dice que hay un `Saco<f64>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Turno 3
+Marca R
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que el hueco `T` queda ajustado a `char`."
+lineas = [8]
+
+[porque]
+razones = [
+    { texto = "`Pieza` tiene dos huecos: uno para el turno y otro para la marca", malentendido = "un-hueco-por-cada-campo" },
+    { texto = "`Lista` guarda una `T`, y ahí se le mete una letra", correcta = true },
+    { texto = "El tipo se sabe al abrir cada pieza, con el programa en marcha", malentendido = "el-generico-decide-al-ejecutar" },
+]

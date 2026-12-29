@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.6-pedir-una-caja-nueva-a-una-caja.toml
+---
+{
+  "reto": "R08.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `nueva` found for struct `Caja` in the current scope",
+          "linea": 13,
+          "columna": 21,
+          "texto": "error[E0599]: no method named `nueva` found for struct `Caja` in the current scope\n  --> src/main.rs:13:21\n   |\n 1 | struct Caja {\n   | ----------- method `nueva` not found for this struct\n...\n13 |     let otra = caja.nueva(200);\n   |                     ^^^^^ this is an associated function, not a method\n   |\n   = note: found the following associated functions; to be used as methods, functions must have a `self` parameter\nnote: the candidate is defined in an impl for the type `Caja`\n  --> src/main.rs:6:5\n   |\n 6 |     fn nueva(botin: u32) -> Caja {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: use associated function syntax instead\n   |\n13 -     let otra = caja.nueva(200);\n13 +     let otra = Caja::nueva(200);\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this is an associated function, not a method",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `nueva` not found for this struct",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "found the following associated functions; to be used as methods, functions must have a `self` parameter"
+            },
+            {
+              "clase": "Nota",
+              "original": "the candidate is defined in an impl for the type `Caja`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use associated function syntax instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

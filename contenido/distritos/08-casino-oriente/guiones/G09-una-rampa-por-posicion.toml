@@ -1,0 +1,76 @@
+# Guion G09-una-rampa-por-posicion: un `match` completo que entrega un valor (C09.3 y C09.10). Compila.
+id = "G09-una-rampa-por-posicion"
+titulo = "Una rampa para cada posición"
+escena = "rampas"
+codigo = '''
+enum TipoCaja {
+    Hucha,
+    Fuerte,
+    Banco,
+}
+
+fn main() {
+    let tipo = TipoCaja::Fuerte;
+    let botin = match tipo {
+        TipoCaja::Hucha => 50,
+        TipoCaja::Fuerte => 200,
+        TipoCaja::Banco => 1000,
+    };
+    println!("Hay {botin}");
+}
+'''
+resultado = { tipo = "compila", salida = "Hay 200\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 10, motivo = "la caja no es una hucha" },
+    { linea = 12, motivo = "la ficha ya ha bajado por otra rampa" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "TipoCaja", variantes = ["Hucha", "Fuerte", "Banco"] },
+]
+narracion = "Tres posiciones: `Hucha`, `Fuerte` y `Banco`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "declarar", variable = "tipo", valor = { variante = { tipo = "TipoCaja", nombre = "Fuerte" } } },
+]
+narracion = "La aguja está en `Fuerte`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "declarar", variable = "botin", tipo = "i32" },
+    { op = "rampas", sobre = "tipo", selector = "TipoCaja", puertas = [
+        "TipoCaja::Hucha",
+        "TipoCaja::Fuerte",
+        "TipoCaja::Banco",
+    ] },
+]
+narracion = "El `match` pone una rampa por brazo. Hay una para cada posición, así que el Escribano abre la mesa."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "soltar_ficha", valor = "TipoCaja::Fuerte" },
+    { op = "entregar", valor = { entero = 200 }, a = "botin" },
+]
+narracion = "La ficha prueba la primera y no encaja. En la segunda, sí: esa rampa entrega un 200, y lo recibe `botin`."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "botin" },
+    { op = "imprimir", texto = "Hay 200" },
+]
+narracion = "Del `match` entero ha salido un solo valor."

@@ -1,0 +1,125 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.70. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.70-un-fardo-y-una-grua.toml
+---
+{
+  "reto": "R05.70",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `fardo`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0382]: borrow of moved value: `fardo`\n --> src/main.rs:5:32\n  |\n2 |     let fardo = (String::from(\"lana\"), 25);\n  |         ----- move occurs because `fardo` has type `(String, i32)`, which does not implement the `Copy` trait\n3 |     let bordo = fardo;\n  |                 ----- value moved here\n4 |     println!(\"A bordo: {}\", bordo.0);\n5 |     println!(\"Grúa: {} kilos\", fardo.1);\n  |                                ^^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bordo = fardo.clone();\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `fardo` has type `(String, i32)`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta lee=bordo, sube=fardo.1",
+      "compila": true,
+      "salida": "A bordo: 25\nGrúa: 25 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta lee=bordo, sube=fardo.0",
+      "compila": true,
+      "salida": "A bordo: lana\nGrúa: 25 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta lee=fardo.0, sube=fardo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `fardo`",
+          "linea": 5,
+          "columna": 32,
+          "texto": "error[E0382]: borrow of moved value: `fardo`\n --> src/main.rs:5:32\n  |\n2 |     let fardo = (String::from(\"lana\"), 25);\n  |         ----- move occurs because `fardo` has type `(String, i32)`, which does not implement the `Copy` trait\n3 |     let bordo = fardo;\n  |                 ----- value moved here\n4 |     println!(\"A bordo: {}\", fardo.0);\n5 |     println!(\"Grúa: {} kilos\", fardo.1);\n  |                                ^^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bordo = fardo.clone();\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `fardo` has type `(String, i32)`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `bordo`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `bordo`\n --> src/main.rs:3:9\n  |\n3 |     let bordo = fardo;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_bordo`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta lee=bordo.0, sube=(fardo.0, fardo.1)",
+      "compila": true,
+      "salida": "A bordo: lana\nGrúa: 25 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J12m: va el primero porque los otros dos ya enseñan las rampas puestas. Los dos datos se llaman igual, `dato`, para que haya que
+# mirar qué dice cada mensaje, y no qué nombre usa. El `enum` va fuera de las fichas para que quepan en un móvil. La tercera rampa va puesta, y
+# las fichas son tres: lo que dice `rustc` de cada combinación viaja a la web.
+id = "R12.47"
+tipo = "completar_match"
+titulo = "Un mensaje para cada motivo"
+nivel = "N2"
+conceptos = ["C12.8", "C12.2"]
+estado = "publicado"
+enunciado = "`leer_combinacion` pide tres dígitos distintos y, si algo falla, contesta con un motivo. `main` lo cuenta con una frase. ¿Qué va en las dos rampas que faltan?"
+enunciado_facil = "`leer_combinacion` pide 3 dígitos distintos. Si algo falla, contesta con un motivo. `main` lo cuenta con una frase. ¿Qué va en los 2 brazos que faltan?"
+codigo = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10).ok_or(motivo)? as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40", "ñ12"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(ErrorCombinacion::@@letra@@) => {
+                println!("Sobra: {dato}");
+            }
+            Err(ErrorCombinacion::@@otra_vez@@) => {
+                println!("Se repite: {dato}");
+            }
+            Err(ErrorCombinacion::Longitud { .. }) => {
+                println!("Tienen que ser 3");
+            }
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+Un [[err|`Err`]] dice que algo no vale, y su variante, qué. La función solo contesta: las frases las pone `main`. `Longitud { .. }` vale para
+cualquier longitud mala, sin mirar sus campos. Si mañana añades otro motivo al `enum`, el Escribano te dirá que le falta su rampa.
+"""
+explicacion_facil = """
+Un [[err|`Err`]] dice que algo no vale. Su variante dice qué.
+Con el nombre entre paréntesis, `dato`, sacas lo que lleva dentro.
+
+La función solo contesta. Las frases las pone `main`.
+
+`Longitud { .. }` vale para cualquier longitud mala. Los `..` quieren decir que no miras sus campos.
+
+Si mañana añades otro motivo al `enum`, el Escribano (el compilador) te dirá que le falta su brazo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee primero las tres frases. ¿Qué le ha pasado al texto en cada una?" },
+    { herramienta = "rayos_x", texto = "De aquí sale cada motivo. Mira qué se acaba de comprobar y qué lleva dentro.", lineas = [14, 17, 22] },
+    { herramienta = "chuleta", texto = "Con `enum Fallo { Pesa(u32), SinSello }`, las bocas son `Err(Fallo::Pesa(gramos))` y `Err(Fallo::SinSello)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[4, 0, 9]
+Sobra: a
+Se repite: 4
+Tienen que ser 3
+Sobra: ñ
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Repetido(dato)", "NoEsDigito(char)", "NoEsDigito(dato)"]
+brazos = [
+    { id = "letra", aceptadas = ["NoEsDigito(dato)"] },
+    { id = "otra_vez", aceptadas = ["Repetido(dato)"] },
+]
+
+[[completar_match.fichas]]
+texto = "NoEsDigito(dato)"
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "Ese motivo trae un carácter que no es un dígito. Esta frase habla de un dígito que ya había salido."
+
+[[completar_match.fichas]]
+texto = "Repetido(dato)"
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "Ese motivo trae un dígito que ya había salido. Esta frase habla de algo que no es un dígito, y que sobra."
+
+[[completar_match.fichas]]
+texto = "NoEsDigito(char)"
+malentendido = "en-la-rampa-va-el-tipo"
+feedback = "`char` es el tipo, y va en el `enum`. En la rampa se le pone nombre a lo que llega, y la frase lo llama `dato`."

@@ -1,0 +1,90 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.34"
+tipo = "predecir_salida"
+titulo = "Diez palabras como mucho"
+nivel = "N3"
+conceptos = ["C12.8", "C12.6"]
+estado = "publicado"
+enunciado = "Hoy, ningún telegrama puede pasar de diez palabras. `revisar` recibe el texto en el que pone cuántas lleva. ¿Qué imprime este programa?"
+enunciado_facil = "Hoy, un telegrama puede llevar 10 palabras como mucho. `revisar` recibe un texto que dice cuántas lleva. ¿Qué imprime este programa?"
+codigo = '''
+enum Fallo {
+    Letras,
+    Sobran(u32),
+}
+
+fn revisar(texto: &str) -> Result<u32, Fallo> {
+    let n: u32 = texto.parse().map_err(|_| Fallo::Letras)?;
+    if n > 10 {
+        return Err(Fallo::Sobran(n - 10));
+    }
+    Ok(n * 5)
+}
+
+fn main() {
+    for texto in ["doce", "4", "12"] {
+        match revisar(texto) {
+            Ok(precio) => println!("Cuesta {precio}"),
+            Err(Fallo::Letras) => println!("Con cifras"),
+            Err(Fallo::Sobran(n)) => println!("Tacha {n}"),
+        }
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+De `"doce"` no sale un número: [[map-err|`map_err`]] cambia el motivo por `Letras`, y con `|_|` el de `parse` ni se mira. `?` lo devuelve sin llegar al
+`if`. Con `"12"` sí se llega, y el motivo lleva dentro lo que sobra, un 2. `main` no tiene que leer ninguna frase para distinguirlos: cada
+variante baja por su rampa.
+"""
+explicacion_facil = """
+- `"doce"` no es un número. [[map-err|`map_err`]] cambia el motivo por `Letras`, y `?` lo devuelve. No se llega al `if`.
+- `"4"` vale. El precio es 4 por 5: 20.
+- `"12"` sí llega al `if`. El motivo es `Sobran`, y lleva dentro un 2.
+
+`|_|` quiere decir que no se mira el motivo de `parse`.
+
+`main` no tiene que leer ninguna frase para distinguir los fallos.
+Cada variante tiene su brazo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué línea se decide cada motivo? ¿Y qué lleva dentro el que lleva algo?" },
+    { herramienta = "rayos_x", texto = "Pasa los tres textos por estas líneas, de uno en uno. ¿Cuáles llegan al `if`?", lineas = [7, 8, 9, 15] },
+    { herramienta = "chuleta", texto = "Si una función devuelve `Err(Fallo::Tarde(h - 8))` y `h` es 11, la rampa `Err(Fallo::Tarde(n))` recibe un 3 en `n`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Con cifras
+Cuesta 20
+Tacha 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Con cifras
+Cuesta 20
+Tacha 12
+'''
+malentendido = "el-motivo-lleva-lo-que-entro"
+feedback = "Lo de dentro lo pone quien crea el motivo: aquí, `n - 10`. La `n` de la rampa es otra, y recibe eso, un 2."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Tacha 2
+Cuesta 20
+Tacha 2
+'''
+malentendido = "parse-hace-lo-que-puede"
+feedback = "Una persona lee un 12 en «doce». `parse` pide cifras, y contesta con un `Err` antes de llegar al `if`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Con cifras
+'''
+malentendido = "un-err-para-el-programa"
+feedback = "El `?` acaba `revisar`, y no el programa. El `match` lee ese motivo, y el bucle sigue con los otros dos."

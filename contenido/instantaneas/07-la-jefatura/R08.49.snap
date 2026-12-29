@@ -1,0 +1,76 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.49-el-intento-que-no-quedaba.toml
+---
+{
+  "reto": "R08.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hucha: false\nFuerte: true\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 20,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta pregunta=self.agotada() || self.abierta",
+      "compila": true,
+      "salida": "Hucha: false\nFuerte: true\nHucha: false\nAgotada: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta pregunta=agotada() || self.abierta",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `agotada` in this scope",
+          "linea": 17,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find function `agotada` in this scope\n  --> src/main.rs:17:12\n   |\n17 |         if agotada() || self.abierta {\n   |            ^^^^^^^ not found in this scope\n   |\nhelp: consider using the method on `Self`\n   |\n17 |         if self.agotada() || self.abierta {\n   |            +++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 17
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the method on `Self`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta pregunta=self.agotada() && self.abierta",
+      "compila": true,
+      "salida": "Hucha: false\nFuerte: true\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 20,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "propuesta pregunta=intento != self.codigo",
+      "compila": true,
+      "salida": "Hucha: false\nFuerte: true\nHucha: true\nAgotada: false\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

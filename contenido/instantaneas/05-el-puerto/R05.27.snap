@@ -1,0 +1,60 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.27-tres-viajes-a-la-bodega.toml
+---
+{
+  "reto": "R05.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `vino`",
+          "linea": 11,
+          "columna": 11,
+          "texto": "error[E0382]: use of moved value: `vino`\n  --> src/main.rs:11:11\n   |\n 7 |     let vino = String::from(\"vino\");\n   |         ---- move occurs because `vino` has type `String`, which does not implement the `Copy` trait\n 8 |     let miel = String::from(\"miel\");\n 9 |     subir(vino, bodega);\n   |           ---- value moved here\n10 |     subir(miel, bodega);\n11 |     subir(vino, bodega);\n   |           ^^^^ value used here after move\n   |\nnote: consider changing this parameter type in function `subir` to borrow instead if owning the value isn't necessary\n  --> src/main.rs:1:17\n   |\n 1 | fn subir(bulto: String, bodega: u32) {\n   |    -----        ^^^^^^ this parameter takes ownership of the value\n   |    |\n   |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n 9 |     subir(vino.clone(), bodega);\n   |               ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `vino` has type `String`, which does not implement the `Copy` trait",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "consider changing this parameter type in function `subir` to borrow instead if owning the value isn't necessary"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter takes ownership of the value",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "in this function",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# Guion G06-contar-sin-quedarselo: la lámina de R06.7, con su programa ya completo. Compila (C06.7).
+id = "G06-contar-sin-quedarselo"
+titulo = "Las letras del mensaje"
+escena = "memoria"
+codigo = '''
+fn contar_letras(texto: &String) -> usize {
+    texto.len()
+}
+
+fn main() {
+    let mensaje = String::from("nos vemos en el muelle");
+    let n = contar_letras(&mensaje);
+    println!("{mensaje}: {n} bytes");
+}
+'''
+resultado = { tipo = "compila", salida = "nos vemos en el muelle: 22 bytes\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "mensaje", tipo = "String", valor = { texto = "nos vemos en el muelle" } },
+]
+narracion = "`mensaje` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "contar_letras", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&String", valor = { pase = { de = "mensaje", tipo = "visita" } } },
+    ] },
+]
+narracion = "La llamada ofrece `&mensaje`, un pase de visita, y la firma pide justo eso: `&String`. La llave se queda en la bandeja de `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "volver", valor = { entero = 22 }, a = "n", tipo = "usize" },
+]
+narracion = "Para contar basta con mirar. La función devuelve el número, y el pase se va con su bandeja. No tiene que devolver el mensaje: nunca lo tuvo."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "mensaje" },
+    { op = "usar", variable = "n" },
+    { op = "imprimir", texto = "nos vemos en el muelle: 22 bytes" },
+]
+narracion = "`mensaje` conserva su llave, así que `main` lo puede imprimir."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `mensaje` y se vacía su taquilla."

@@ -1,0 +1,24 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.51"
+tipo = "encargo"
+titulo = "Preséntate con otro apodo"
+nivel = "N1"
+conceptos = ["C01.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "La banda nunca firma dos noches con el mismo apodo. Cambia el tuyo en el programa para que imprima:"
+libro = "3.1"
+explicacion = """
+`{nombre}` no es texto: es un hueco que `println!` rellena con lo que guarda la variable. Por eso basta con cambiar el valor
+**en un sitio**, donde nace `nombre`, y cambia en todos los mensajes que lo usan.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El apodo está escrito una sola vez. Busca la línea que empieza por `let nombre`." },
+    { herramienta = "rayos_x", texto = "Los mensajes no se tocan: `{nombre}` ya pone lo que guarde la variable. Cambia lo que va entre comillas." },
+    { herramienta = "chuleta", texto = "La línea queda como `let nombre = \"Medianoche\";`." },
+]
+
+[encargo]
+etapa = "etapa01_hola"
+validacion = "salida_contiene"
+texto = "Ladrón: Medianoche"

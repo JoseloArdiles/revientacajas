@@ -1,4 +1,11 @@
 //! Reglas del código de los retos (6.6.3) y marcadores `@@id@@` / `@@id:texto@@`.
+//!
+//! Un marcador señala, dentro del programa, el sitio que se rellena, se elige o se cambia al jugar.
+//! Aquí se buscan, se sustituyen por una respuesta para poder compilar, y se convierten en
+//! posiciones para la web.
+//!
+//! **Rust que se ve aquí:** [`marcadores`] recorre el texto con `find` y trozos de `&str`, sin
+//! copiarlo (parada 6). `let…else` corta en cuanto un marcador se queda sin cerrar (parada 8).
 
 use std::collections::BTreeMap;
 
@@ -124,12 +131,25 @@ pub fn lineas_maximas(capitulo: u32, es_caja_del_distrito: bool) -> usize {
     }
 }
 
+/// Las fases del Banco Central son trozos de un programa de verdad: cada una, hasta 75 líneas. Las
+/// pruebas propias de un archivo se cuentan aparte.
+pub const LINEAS_DE_UNA_FASE: usize = 75;
+
+/// Un archivo sin su `mod tests`, que va siempre al final.
+pub fn sin_pruebas(codigo: &str) -> String {
+    match codigo.split_once("#[cfg(test)]") {
+        Some((antes, _)) => format!("{}\n", antes.trim_end()),
+        None => codigo.to_string(),
+    }
+}
+
 /// Columnas: aviso a partir de 61 (la ventanilla es de 60) y error a partir de 73 (`rustfmt` con
 /// `max_width = 72`). Se cuentan caracteres, no bytes.
 pub const COLUMNAS_AVISO: usize = 60;
 pub const COLUMNAS_MAXIMAS: usize = 72;
 
-/// Cosas que no pueden salir en un reto porque cambian entre ejecuciones o equipos (6.8.5).
+/// Cosas que no pueden salir en un reto porque cambian entre ejecuciones o equipos (6.8.5). `rand` no hace falta: aquí se
+/// compila sin Cargo, así que un programa que lo use solo puede enseñar su error.
 const PROHIBIDO_EN_CODIGO: &[(&str, &str)] = &[
     ("std::time", "la hora cambia en cada ejecución"),
     ("SystemTime", "la hora cambia en cada ejecución"),
@@ -138,7 +158,6 @@ const PROHIBIDO_EN_CODIGO: &[(&str, &str)] = &[
         "thread::spawn",
         "los hilos están fuera del temario de la 1.0",
     ),
-    ("rand::", "el azar cambia en cada ejecución"),
     (
         "size_of",
         "el tamaño de los punteros cambia entre 64 bits y el taller (32 bits)",

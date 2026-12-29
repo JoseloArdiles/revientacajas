@@ -1,0 +1,61 @@
+# Guion G05-una-noche-sin-niebla: la lámina de R05.67, con su mismo código: una llave que se entrega dentro de un `if` que
+# no se va a cumplir (C05.4). No compila: E0382. La lámina sigue el camino que entra en el `if`, que es el que el Escribano
+# no puede dar por bueno.
+id = "G05-una-noche-sin-niebla"
+titulo = "Una noche sin niebla"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let niebla = false;
+    let carga = String::from("seda");
+    if niebla {
+        let bodega = carga;
+        println!("A cubierto: {bodega}");
+    }
+    println!("En el muelle: {carga}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 8 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "niebla", valor = { booleano = false } }]
+narracion = "Un `bool`, en la bandeja."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "seda" } }]
+narracion = "La seda, en la taquilla 08. La llave es de `carga`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "niebla" },
+    { op = "abrir_ambito" },
+]
+narracion = "De aquí salen dos caminos: entrar en el bloque o saltárselo. Para revisar un programa hay que mirar los dos. Este es el que entra."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "carga", a = "bodega" }]
+narracion = "En este camino, `carga` entrega su llave a `bodega`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "bodega" }]
+narracion = "`bodega` tiene la llave: puede leer."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `bodega`, y su taquilla se vacía. Los dos caminos se juntan otra vez."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "carga" }]
+narracion = "Por el camino que se salta el bloque, `carga` tendría su llave. Por este, no. El Escribano no sabe cuál tocará, y con uno malo le basta: artículo E0382."

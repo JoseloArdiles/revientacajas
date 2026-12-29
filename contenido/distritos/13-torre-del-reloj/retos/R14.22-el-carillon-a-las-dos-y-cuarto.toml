@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.22"
+tipo = "arreglar"
+titulo = "El carillón a las dos y cuarto"
+nivel = "N2"
+conceptos = ["C14.3", "C14.2"]
+estado = "publicado"
+enunciado = "`apuntar` lee la hora en voz alta y devuelve el texto. El Escribano no deja pasar la línea 11. ¿Cómo tienen que quedar las dos entradas de la firma?"
+enunciado_facil = "`apuntar` lee la hora en voz alta y devuelve el texto. El Escribano no deja pasar la línea 11. ¿Cómo tienen que quedar las 2 entradas de la firma?"
+codigo = '''
+fn apuntar<'a>(@@entradas:texto: &'a str, hora: &'a str@@) -> &'a str {
+    println!("A las {hora}:");
+    texto
+}
+
+fn main() {
+    let parte = String::from("suena el carillón");
+    let nota;
+    {
+        let hora = String::from("02:15");
+        nota = apuntar(&parte, &hora);
+    }
+    println!("{nota}");
+}
+'''
+guion = "G14-un-hilo-de-mas"
+libro = "10.3"
+explicacion = """
+Con `'a` en las dos entradas, `nota` va atada también a `hora`, que se va en la línea 12: artículo E0597. Pero de `hora` no sale nada, y atarla es pedir de
+más. El [[anotacion-de-lifetime|hilo]] se pone en las entradas que pueden acabar saliendo. Las demás van sueltas, y se pueden ir cuando quieran.
+"""
+explicacion_facil = """
+Con `'a` en las 2 entradas, `nota` también va atada a `hora`.
+`hora` desaparece en la línea 12, y `nota` se usa después: artículo E0597.
+
+De `hora` no sale nada. No hay que atarla.
+El [[anotacion-de-lifetime|hilo]] se pone en las entradas que pueden salir.
+Las demás van sueltas, y se pueden ir cuando quieran.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de las dos entradas puede acabar en `nota`? ¿Y cuál no?" },
+    { herramienta = "rayos_x", texto = "Mira qué devuelve la función y, después, quién se va antes de tiempo.", lineas = [3, 11, 12] },
+    { herramienta = "chuleta", texto = "`fn coger<'a>(fila: &'a [u32], n: &usize) -> &'a u32 { &fila[*n] }` compila: lo que sale es de `fila`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 11 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+A las 02:15:
+suena el carillón
+'''
+
+[[arreglar.propuestas]]
+zonas = { entradas = "texto: &str, hora: &'a str" }
+malentendido = "el-hilo-alarga-lo-que-ata"
+feedback = "Atar la hora no hace que dure más. Y `texto`, que es lo que sale, se queda suelto."
+
+[[arreglar.propuestas]]
+zonas = { entradas = "texto: &'a str, hora: &str" }
+correcta = true
+feedback = "Lo que sale solo puede venir de `texto`. La hora se puede ir en cuanto se lee."
+
+[[arreglar.propuestas]]
+zonas = { entradas = "texto: &'a str, hora: &'static str" }
+malentendido = "static-lo-arregla-todo"
+feedback = "Así, la hora tendría que estar pintada en la pared. La de la línea 10 es un `String`, y sigue sin llegar."

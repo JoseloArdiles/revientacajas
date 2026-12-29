@@ -1,0 +1,136 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.30"
+tipo = "arreglar"
+titulo = "Dos fichas y un parte"
+nivel = "N2"
+conceptos = ["C02.3", "C02.4", "C02.6"]
+estado = "publicado"
+enunciado = "Hay **tres** errores. El Escribano enseña dos, y el tercero solo sale al ejecutar. Arréglalos todos:"
+enunciado_facil = "Hay **3** errores. El Escribano (el compilador) enseña 2. El tercero solo sale al ejecutar. Arregla los 3:"
+codigo = '''
+fn main() {
+    let oro = (@@gramos:12@@, 55.5);
+    let valor = oro.0 * oro.1;
+    let cajas = [250, 6];
+    let mut cerrojos: @@molde:u8@@ = cajas[0];
+    cerrojos += cajas[1];
+    let inicial: char = @@letra:"T"@@;
+    println!("{valor} {cerrojos} {inicial}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Los dos primeros se ven leyendo: un entero no se multiplica por un decimal, y `"T"` es un texto, no un `char`. El tercero
+espera a la línea 6: 250 más 6 son 256, uno más de lo que admite un `u8`. Como `cerrojos` lleva `mut`, el Escribano da su
+Conforme, y quien lo para es la inspectora, al ejecutar.
+"""
+explicacion_facil = """
+Hay 2 errores que se ven al leer el código:
+
+- Un entero no se multiplica por un número con decimales. El `12` pasa a `12.0`.
+- `"T"` es un texto. Un `char` lleva comillas simples: `'T'`.
+
+El tercero sale al ejecutar la línea 6.
+250 + 6 son 256, y un `u8` llega hasta 255.
+`cerrojos` lleva `mut`.
+Por eso el Escribano (el compilador) no hace la cuenta y deja pasar el programa.
+Al ejecutarlo hay un pánico: llega la inspectora.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada valor: ¿lleva punto?, ¿es una letra o un texto?, ¿hasta dónde va a llegar?" },
+    { herramienta = "rayos_x", texto = "La multiplicación de la línea 3, las comillas de la 7 y la suma de la 6.", lineas = [3, 6, 7] },
+    { herramienta = "chuleta", texto = "`3.0 * 1.5` se puede; `3 * 1.5`, no. `'R'` es un `char`. Y un `u8` acaba en el 255." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }, { codigo = "E0308", linea = 7 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+666 256 T
+'''
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "u32", letra = "'T'" }
+recomendado = true
+nota = "Los tres: el punto del 12, un molde donde cabe la suma y comillas simples."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "u16", letra = "'T'" }
+nota = "También vale: un `u16` llega hasta 65535, y ocupa menos que un `u32`."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "i32", letra = "'T'" }
+nota = "También vale: es el que elige Rust si no escribes nada. Admite negativos, y unos cerrojos nunca lo son."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "i16", letra = "'T'" }
+nota = "También vale: llega hasta 32767. Admite negativos, y unos cerrojos nunca lo son."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "u64", letra = "'T'" }
+nota = "Vale, y de sobra: son 8 bytes para contar cerrojos."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "i64", letra = "'T'" }
+nota = "Vale, y de sobra: son 8 bytes para contar cerrojos."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12.0", molde = "usize", letra = "'T'" }
+nota = "Vale. Es el tipo de las posiciones y los tamaños; para contar cerrojos, lo normal es un `u32`."
+
+[[arreglar.arreglos]]
+zonas = { gramos = "12 as f64", molde = "u32", letra = "'T'" }
+nota = "También vale: `as` lo convierte. Con un número escrito tal cual, es más corto poner el punto."
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12.0", molde = "u8", letra = "'T'" }
+malentendido = "si-compila-no-falla"
+feedback = "El Escribano da su Conforme, pero al ejecutar llega la inspectora: en la línea 6, 250 más 6 no caben en un `u8`."
+resultado = "panico"
+panico = { linea = 6, mensaje = "attempt to add with overflow" }
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12.0", molde = "i8", letra = "'T'" }
+malentendido = "cualquier-tipo-sirve"
+feedback = "Lo que falta es sitio, no signo. Un `i8` acaba en el 127, y ya no cabe ni el 250."
+resultado = "no_compila"
+errores = [{ codigo = "overflowing_literals", linea = 4 }]
+
+# Arreglar de uno en uno también es una manera buena de empezar: cada arreglo a medias tiene su respuesta.
+[[arreglar.incorrectos]]
+zonas = { gramos = "12.0", molde = "u32", letra = '"T"' }
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "Queda uno: `\"T\"` es un tramo de cinta, y la línea 7 pide una ficha suelta. Es cuestión de comillas."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12", molde = "u32", letra = "'T'" }
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Queda uno: la línea 3 multiplica un entero por un decimal. Los dos tienen que llevar punto."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12.0", molde = "u8", letra = '"T"' }
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "El 12 ya está bien. Quedan dos: las comillas de la línea 7, y uno que el Escribano no enseña, en la suma de la 6."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12", molde = "u8", letra = "'T'" }
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "La letra ya está bien. Quedan dos: el 12 de la línea 2, que va sin punto, y uno que el Escribano no enseña, en la suma de la 6."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { gramos = "12", molde = "u32", letra = '"T"' }
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Has visto el que la ficha no enseñaba: en un `u8` no cabía la suma. Quedan los dos que sí enseña."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }, { codigo = "E0308", linea = 7 }]

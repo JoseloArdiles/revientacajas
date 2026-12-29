@@ -1,0 +1,62 @@
+# Guion G05-llave-de-ida-y-vuelta: la función devuelve la llave, y quien llamó la guarda (C05.9). Compila.
+id = "G05-llave-de-ida-y-vuelta"
+titulo = "Llave de ida y vuelta"
+escena = "memoria"
+codigo = '''
+fn anotar(bulto: String) -> String {
+    println!("Apuntado: {bulto}");
+    bulto
+}
+
+fn main() {
+    let caja = String::from("mapas");
+    let vuelta = anotar(caja);
+    println!("Sigue aquí: {vuelta}");
+}
+'''
+resultado = { tipo = "compila", salida = "Apuntado: mapas\nSigue aquí: mapas\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "caja", tipo = "String", valor = { texto = "mapas" } }]
+narracion = "`caja` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "anotar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "caja" } },
+    ] },
+]
+narracion = "La llave entra en `anotar`, como en cualquier función que pide un `String`. `caja` se queda con el gancho vacío."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "imprimir", texto = "Apuntado: mapas" },
+]
+narracion = "`bulto` lee la taquilla. Imprimir no gasta la llave: solo mira."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "bulto" }, a = "vuelta" }]
+narracion = "Última línea, sin `;`: `anotar` entrega la llave a quien llamó, y en `main` la guarda `vuelta`. La bandeja se retira sin ninguna llave dentro, así que no se vacía nada."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "vuelta" },
+    { op = "imprimir", texto = "Sigue aquí: mapas" },
+]
+narracion = "Es la misma taquilla y es la misma llave. Ha tenido tres dueños, pero nunca dos a la vez."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar `main`, la taquilla se vacía. La última en tener la llave es `vuelta`."

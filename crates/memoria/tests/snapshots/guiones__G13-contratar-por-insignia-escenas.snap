@@ -1,0 +1,18 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: La insignia `Oficio` exige `trabajar`.
+── Paso 2 · línea 8
+   Línea 8: `Relojera` se pone la insignia `Oficio`: sabe hacer todo lo que exige.
+── Paso 3 · línea 14
+   Línea 14: `Sastre` se pone la insignia `Oficio`: sabe hacer todo lo que exige.
+── Paso 4 · línea 21
+   Línea 21: Se cuelga la oferta de `turno`: solo con la insignia Oficio.
+── Paso 5 · línea 22
+   Línea 22: `Relojera` se presenta en `turno`. `Sastre` se presenta en `turno`.
+── Paso 6 · línea 24
+   Línea 24: `Relojera` hace `trabajar` como lo demostró en el examen.
+── Paso 7 · línea 24
+   Línea 24: `Sastre` hace `trabajar` como lo demostró en el examen.

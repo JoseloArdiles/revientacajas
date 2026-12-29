@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.37"
+tipo = "ordenar"
+titulo = "El farol de la escalera"
+nivel = "N1"
+conceptos = ["C14.2", "C14.1"]
+estado = "publicado"
+enunciado = "`farol` nace dentro del bloque, y `ojo`, fuera. Ordena las tres líneas que faltan para que imprima `Farol encendido` y, debajo, `Cierro la torre`:"
+enunciado_facil = "`farol` nace dentro del bloque. `ojo` nace fuera. Ordena las 3 líneas que faltan para que imprima `Farol encendido` y, debajo, `Cierro la torre`:"
+codigo = '''
+fn main() {
+    let ojo;
+    {
+        let farol = String::from("encendido");
+        ojo = &farol;
+        println!("Farol {ojo}");
+    }
+    println!("Cierro la torre");
+}
+'''
+libro = "10.3"
+explicacion = """
+`ojo` nace fuera del bloque, pero mira a `farol`, que se va en la `}`. Hasta esa línea se puede usar; después, no. Con el `println!` detrás de la `}`, la
+cinta del pase se saldría de la de su dueño: artículo E0597. Tener un pase no hace que `farol` se quede más rato.
+"""
+explicacion_facil = """
+`ojo` nace fuera del bloque, pero mira a `farol`, que desaparece en la `}`.
+Puedes usar `ojo` hasta esa línea. Después, no.
+Con el `println!` detrás de la `}`, sale el artículo E0597.
+El pase duraría más que su dueño.
+
+Tener un pase no hace que `farol` dure más.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué momento se va `farol`? ¿Quién lo necesita antes?" },
+    { herramienta = "rayos_x", texto = "La `}` del bloque también es una de las líneas que hay que colocar. Mira qué queda delante de ella y qué queda detrás." },
+    { herramienta = "chuleta", texto = "En `{ let n = 4; v = &n; println!(\"{v}\"); }` todo pasa antes de la última llave, y compila." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Farol encendido
+Cierro la torre
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 8, 9]
+exhaustivo = true

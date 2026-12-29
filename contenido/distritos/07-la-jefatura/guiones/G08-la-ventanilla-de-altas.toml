@@ -1,0 +1,96 @@
+# Guion G08-la-ventanilla-de-altas: una función asociada que crea fichas, y `Self` (C08.7). Compila.
+id = "G08-la-ventanilla-de-altas"
+titulo = "La ventanilla de altas"
+escena = "memoria"
+codigo = '''
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+impl Caja {
+    fn nueva(botin: u32) -> Self {
+        Self { botin, intentos: 3 }
+    }
+}
+
+fn main() {
+    let hucha = Caja::nueva(50);
+    let fuerte = Caja::nueva(400);
+    println!("{}", hucha.botin + fuerte.botin);
+    println!("Intentos: {}", fuerte.intentos);
+}
+'''
+resultado = { tipo = "compila", salida = "450\nIntentos: 3\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 3, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 6, motivo = "solo abre el bloque de las funciones de `Caja`" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32", "intentos: u32"] },
+]
+narracion = "El formulario `Caja`. Las funciones de su `impl` son suyas. Una de ellas, `nueva`, es la ventanilla en la que se rellenan fichas."
+
+[[paso]]
+linea = 12
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. Todavía no hay ninguna caja."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "nueva", firma = 7, argumentos = [
+        { parametro = "botin", tipo = "u32", valor = { entero = 50 } },
+    ] },
+]
+narracion = "Como aún no hay caja, la función se le pide al tipo: `Caja::nueva`, con `::`. No recibe ningún `self`, solo un 50."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "volver", valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { copiar = "botin" }],
+        ["intentos", { entero = 3 }],
+    ] } }, a = "hucha" },
+]
+narracion = "Aquí dentro, `Self` es otra manera de decir `Caja`. `botin`, a secas, toma el valor del parámetro. La ficha sale rellena y la recibe `hucha`."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "entrar", funcion = "nueva", firma = 7, argumentos = [
+        { parametro = "botin", tipo = "u32", valor = { entero = 400 } },
+    ] },
+]
+narracion = "La misma ventanilla, con otro número. A `hucha` no le pasa nada."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "volver", valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { copiar = "botin" }],
+        ["intentos", { entero = 3 }],
+    ] } }, a = "fuerte" },
+]
+narracion = "Sale otra ficha, también con 3 intentos: eso lo decide `nueva`, y así no hay que repetirlo en cada caja."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "usar", variable = "hucha.botin" },
+    { op = "usar", variable = "fuerte.botin" },
+    { op = "imprimir", texto = "450" },
+]
+narracion = "Dos fichas distintas, cada una con su botín: 50 y 400. Suman 450."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "usar", variable = "fuerte.intentos" },
+    { op = "imprimir", texto = "Intentos: 3" },
+]
+narracion = "Y el 3 que nadie ha escrito en `main`."

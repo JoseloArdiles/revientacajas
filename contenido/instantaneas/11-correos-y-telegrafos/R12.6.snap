@@ -1,0 +1,285 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.6-interrogar-a-cuatro-sospechosos.toml
+---
+{
+  "reto": "R12.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cifra=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cifra=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta grande=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta grande=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"99999999999\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"-3\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"99999999999\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"-3\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"99999999999\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"-3\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"99999999999\", grande=\"\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"99999999999\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"-3\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"99999999999\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"-3\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"99999999999\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"-3\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"-3\", grande=\"\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"99999999999\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"-3\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"\", vacio=\"99999999999\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"99999999999\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"-3\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"\", vacio=\"-3\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"99999999999\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n\"99999999999\" -> error: number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"-3\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n\"-3\" -> error: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cifra=\"\", grande=\"\", vacio=\"\"",
+      "compila": true,
+      "salida": "\"4092\" -> 4092\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n\"\" -> error: cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

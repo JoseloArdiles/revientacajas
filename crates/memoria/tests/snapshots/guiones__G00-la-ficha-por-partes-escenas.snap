@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Un programa con un despiste.
+── Paso 2 · línea 3
+   Línea 3: Revisión: Qué ha pasado:
+error[E0425]: cannot find value `maleta` in this scope
+── Paso 3 · línea 3
+   Línea 3: Revisión: Dónde:
+--> src/main.rs:3:22
+^^^^^^
+── Paso 4 · línea 3
+   Línea 3: Artículo E0425: `help: a local variable with a similar name exists`. Hay una caja con un nombre casi igual.
+   ✕ E0425 en la línea 3, relacionadas [], culpable None, piezas []

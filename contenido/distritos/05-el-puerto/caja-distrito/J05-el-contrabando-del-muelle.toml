@@ -1,0 +1,182 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J05m.
+#
+# «Sin duplicar el texto» lo comprueban las pruebas, y no una lista de palabras prohibidas, que los retos de escribir no
+# tienen: miran si las letras siguen en la misma dirección de memoria. Una taquilla gemela se encarga con la primera todavía
+# llena, así que está en otra. Caen `clone`, `to_string`, `to_owned`, `String::from` y `format!`. Pasa `bulto + "..."`, que
+# añade en la misma taquilla.
+id = "J05"
+tipo = "escribir"
+titulo = "El contrabando del muelle"
+nivel = "J"
+conceptos = ["C05.9", "C05.5", "C05.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe las dos ventanillas. `revisar` devuelve la carga y su peso, que es lo que ocupa el texto (`len`). `sellar` le añade detrás un espacio y `[sellado]`, y la devuelve. La taquilla tiene que ser siempre la misma, sin encargar gemelas:"
+enunciado_facil = "Escribe las 2 funciones. `revisar` devuelve la carga y su peso: lo que ocupa el texto (`len`). `sellar` le añade detrás un espacio y `[sellado]`, y la devuelve. Usa siempre la misma taquilla, sin clonar:"
+libro = "4.1"
+explicacion = """
+Quien recibe un `String` se queda con la llave, y si no la devuelve, la taquilla se vacía al terminar. En `revisar` la llave vuelve
+en una [[tupla]], con el peso al lado. El orden importa: primero se mide y después se entrega. En `sellar`, `push_str` escribe en la
+misma taquilla. Con `.clone()` o `format!` saldría el mismo texto, pero en otra.
+"""
+explicacion_facil = """
+Quien recibe un `String` se queda con su llave.
+Si la función no la devuelve, la taquilla se vacía al terminar.
+
+- `revisar` devuelve la llave en una [[tupla]], con el peso al lado. Primero mide el texto y después entrega la llave.
+- `sellar` usa `push_str`, que escribe en la misma taquilla.
+
+Con `.clone()` o `format!` saldría el mismo texto, pero en otra taquilla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién tiene la llave mientras trabaja la función? ¿Y quién la necesita después?" },
+    { herramienta = "rayos_x", texto = "Si el Escribano saca el artículo E0382 dentro de `revisar`, mira en qué momento pides el peso: ¿tenías todavía la llave?" },
+    { herramienta = "chuleta", texto = "En palabras: apunta en una variable lo que ocupa el texto y, en la última línea, entrega un estuche con la carga y ese número. Para sellar, añade las letras detrás y entrega la misma carga." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn revisar(bulto: String) -> (String, usize)",
+    "fn sellar(bulto: String) -> String",
+]
+plantilla = '''
+fn revisar(bulto: String) -> (String, usize) {
+    todo!()
+}
+
+fn sellar(mut bulto: String) -> String {
+    todo!()
+}
+'''
+solucion = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let peso = bulto.len();
+    (bulto, peso)
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+'''
+montaje = "J05m"
+
+[[escribir.pruebas]]
+nombre = "Los relojes pesan 7"
+visible = true
+codigo = '''
+let (_, peso) = revisar(String::from("relojes"));
+comparar(peso, 7);
+'''
+
+[[escribir.pruebas]]
+nombre = "Después de revisarlos, vuelven los relojes"
+visible = true
+codigo = '''
+let (carga, _) = revisar(String::from("relojes"));
+comparar(carga.as_str(), "relojes");
+'''
+
+[[escribir.pruebas]]
+nombre = "El sello va detrás"
+visible = true
+codigo = '''
+let carga = sellar(String::from("relojes"));
+comparar(carga.as_str(), "relojes [sellado]");
+'''
+
+[[escribir.pruebas]]
+nombre = "Cada carga, con su peso"
+visible = false
+codigo = '''
+let (carga, peso) = revisar(String::from("sardinas en lata"));
+comparar(carga.as_str(), "sardinas en lata");
+comparar(peso, 16);
+let (carga, peso) = revisar(String::new());
+comparar(carga.as_str(), "");
+comparar(peso, 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una ventanilla detrás de otra, y vuelta a pesar"
+visible = false
+codigo = '''
+let (carga, _) = revisar(String::from("ron"));
+let (carga, peso) = revisar(sellar(carga));
+comparar(carga.as_str(), "ron [sellado]");
+comparar(peso, 13);
+'''
+
+[[escribir.pruebas]]
+nombre = "Al revisar, la taquilla es la de siempre"
+visible = false
+codigo = '''
+let carga = String::from("relojes");
+let antes = carga.as_ptr();
+let (carga, _) = revisar(carga);
+let taquilla = if carga.as_ptr() == antes { "la misma" } else { "una gemela" };
+comparar(taquilla, "la misma");
+'''
+
+# Con sitio de sobra desde el principio, para que añadir el sello no obligue a cambiar de taquilla.
+[[escribir.pruebas]]
+nombre = "Al sellar, la taquilla es la de siempre"
+visible = false
+codigo = '''
+let mut carga = String::with_capacity(64);
+carga.push_str("relojes");
+let antes = carga.as_ptr();
+let carga = sellar(carga);
+let taquilla = if carga.as_ptr() == antes { "la misma" } else { "una gemela" };
+comparar(taquilla, "la misma");
+'''
+
+# Los cinco pasan las pruebas que se ven y caen en alguna de las ocultas. Los cuatro primeros son los duplicadores.
+[[escribir.impostores]]
+nombre = "Devuelve una taquilla gemela"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    (bulto.clone(), bulto.len())
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Pasa el texto a otro `String`"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let otro = String::from(bulto.as_str());
+    let peso = otro.len();
+    (otro, peso)
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Sella una copia con `format!`"
+codigo = '''
+fn sellar(bulto: String) -> String {
+    format!("{bulto} [sellado]")
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Sella una copia con `to_string`"
+codigo = '''
+fn sellar(bulto: String) -> String {
+    let mut copia = bulto.to_string();
+    copia.push_str(" [sellado]");
+    copia
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se sabe el peso de los relojes, y ninguno más"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    (bulto, 7)
+}
+'''

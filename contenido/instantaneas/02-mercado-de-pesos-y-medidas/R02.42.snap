@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.42. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.42-el-ultimo-arroz.toml
+---
+{
+  "reto": "R02.42",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "arithmetic_overflow",
+          "mensaje": "this arithmetic operation will overflow",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: this arithmetic operation will overflow\n --> src/main.rs:4:18\n  |\n4 |     let quedan = hay - piden;\n  |                  ^^^^^^^^^^^ attempt to compute `30_u8 - 40_u8`, which would overflow\n  |\n  = note: `#[deny(arithmetic_overflow)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "attempt to compute `30_u8 - 40_u8`, which would overflow",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(arithmetic_overflow)]` on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

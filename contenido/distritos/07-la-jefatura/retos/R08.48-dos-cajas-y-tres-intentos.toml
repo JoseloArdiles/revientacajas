@@ -1,0 +1,119 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.48"
+tipo = "predecir_salida"
+titulo = "Dos cajas y tres intentos"
+nivel = "N2"
+conceptos = ["C08.2", "C08.3", "C08.1"]
+estado = "publicado"
+enunciado = "Las firmas ya están puestas. La hucha se abre con el 7, 1, 4, y la caja fuerte, con el 4, 0, 9. ¿Qué imprime este programa?"
+enunciado_facil = "Las firmas ya están puestas. La hucha se abre con el 7, 1, 4. La caja fuerte se abre con el 4, 0, 9. ¿Qué imprime este programa?"
+codigo = '''
+struct Caja {
+    codigo: [u8; 3],
+    intentos: u32,
+    abierta: bool,
+}
+
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        Self {
+            codigo,
+            intentos,
+            abierta: false,
+        }
+    }
+
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() || self.abierta {
+            return self.abierta;
+        }
+        self.intentos -= 1;
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+
+    fn agotada(&self) -> bool {
+        self.intentos == 0
+    }
+
+    fn renovar(self, intentos: u32) -> Self {
+        Self { intentos, ..self }
+    }
+}
+
+fn main() {
+    let mut hucha = Caja::nueva([7, 1, 4], 1);
+    let mut fuerte = Caja::nueva([4, 0, 9], 2);
+    println!("Hucha: {}", hucha.probar([4, 0, 9]));
+    println!("Fuerte: {}", fuerte.probar([4, 0, 9]));
+    println!("Hucha: {}", hucha.probar([7, 1, 4]));
+    let hucha = hucha.renovar(3);
+    println!("Agotada: {}", hucha.agotada());
+}
+'''
+libro = "5.3"
+explicacion = """
+Cada ficha lleva su propia cuenta. A la hucha le quedaba un intento, y se gastó en la línea 39 con un código que no era el suyo. En la 41
+el código es el bueno, pero llega tarde: `probar` ve que está agotada y sale por la 18, sin comparar nada. A `fuerte` no le pasa nada de
+eso. Y `renovar` rellena otra ficha con 3 intentos; lo demás, el código y que sigue cerrada, sale de la vieja.
+"""
+explicacion_facil = """
+Cada ficha lleva su propia cuenta de intentos.
+
+- Línea 39: la hucha gasta su único intento con un código que no es el suyo.
+- Línea 40: la caja fuerte recibe su código y se abre.
+- Línea 41: la hucha recibe su código, pero ya no le quedan intentos. `probar` sale por la línea 18 sin comparar nada.
+
+`renovar` rellena otra ficha con 3 intentos.
+El código y `abierta` salen de la ficha vieja: sigue cerrada.
+Con 3 intentos, `agotada` contesta `false`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos fichas, con dos cuentas. ¿Cuántos intentos le quedan a cada una justo antes de cada llamada?" },
+    { herramienta = "rayos_x", texto = "La hucha nace con un solo intento. Sigue `probar` línea a línea las dos veces que se la prueba, y mira por qué `return` sale.", lineas = [17, 18, 24, 37] },
+    { herramienta = "chuleta", texto = "Dos tazas nacen con 2 sorbos. Tras `a.beber()` dos veces, `a` tiene 0 y `b`, 2. Con `Taza { sorbos: 5, ..a }` sale otra igual que `a`, pero con 5." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hucha: false
+Fuerte: true
+Hucha: false
+Agotada: false
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hucha: false
+Fuerte: true
+Hucha: true
+Agotada: false
+'''
+malentendido = "cada-llamada-empieza-de-cero"
+feedback = "El código es el bueno, sí. Pero el único intento de la hucha se gastó en la línea 39, y la ficha se acuerda: `probar` sale por la 18 sin compararlo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hucha: false
+Fuerte: true
+Hucha: false
+Agotada: true
+'''
+malentendido = "lo-demas-pisa-lo-escrito"
+feedback = "Las tres primeras están bien. En la última, `..self` pone solo los campos que faltan, y `intentos` ya está escrito: la ficha nueva tiene 3."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hucha: false
+Fuerte: false
+Hucha: false
+Agotada: false
+'''
+malentendido = "el-metodo-alcanza-a-todas"
+feedback = "Lo de la hucha está bien. Pero `probar` solo toca la ficha que va delante del punto: `fuerte` conserva sus 2 intentos, y ese es su código."

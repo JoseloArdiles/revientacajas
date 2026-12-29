@@ -1,0 +1,758 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.10-la-prueba-del-yunque.toml
+---
+{
+  "reto": "R13.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Aguanta\nAguanta\n250 R\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta anuncio=<i32, char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:29\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                             ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probar<i32, char, T>(pieza: T) -> T {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:35\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                                   ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probar<i32, char, T>(pieza: T) -> T {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `i32` should have an upper camel case name",
+          "linea": 1,
+          "columna": 11,
+          "texto": "warning: type parameter `i32` should have an upper camel case name\n --> src/main.rs:1:11\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |           ^^^ help: convert the identifier to upper camel case (notice the capitalization): `I32`\n  |\n  = note: `#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `char` should have an upper camel case name",
+          "linea": 1,
+          "columna": 16,
+          "texto": "warning: type parameter `char` should have an upper camel case name\n --> src/main.rs:1:16\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                ^^^^ help: convert the identifier to upper camel case (notice the capitalization): `Char`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta vuelve=i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn probar<T>(pieza: T) -> i32 {\n  |           -               --- expected `i32` because of return type\n  |           |\n  |           found this type parameter\n2 |     println!(\"Aguanta\");\n3 |     pieza\n  |     ^^^^^ expected `i32`, found type parameter `T`\n  |\n  = note:        expected type `i32`\n          found type parameter `T`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found type parameter `T`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "found this type parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `i32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "       expected type `i32`\nfound type parameter `T`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=i32, vuelve=i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:21\n  |\n1 | fn probari32(pieza: T) -> i32 {\n  |                     ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probari32<T>(pieza: T) -> i32 {\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:7:16\n  |\n7 |     let pesa = probar(250);\n  |                ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 8,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:8:17\n  |\n8 |     let sello = probar('R');\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=i32, vuelve=<T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `::`, found `{`",
+          "linea": 1,
+          "columna": 31,
+          "texto": "error: expected `::`, found `{`\n --> src/main.rs:1:31\n  |\n1 | fn probari32(pieza: T) -> <T> {\n  |                               ^ expected `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=i32, vuelve=<i32, char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`",
+          "linea": 1,
+          "columna": 31,
+          "texto": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`\n --> src/main.rs:1:31\n  |\n1 | fn probari32(pieza: T) -> <i32, char> {\n  |                               ^ expected one of 7 possible tokens",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of 7 possible tokens",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=i32, vuelve=T",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:21\n  |\n1 | fn probari32(pieza: T) -> T {\n  |                     ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probari32<T>(pieza: T) -> T {\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:27\n  |\n1 | fn probari32(pieza: T) -> T {\n  |                           ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probari32<T>(pieza: T) -> T {\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:7:16\n  |\n7 |     let pesa = probar(250);\n  |                ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 8,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:8:17\n  |\n8 |     let sello = probar('R');\n  |                 ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<T>, vuelve=i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn probar<T>(pieza: T) -> i32 {\n  |           -               --- expected `i32` because of return type\n  |           |\n  |           found this type parameter\n2 |     println!(\"Aguanta\");\n3 |     pieza\n  |     ^^^^^ expected `i32`, found type parameter `T`\n  |\n  = note:        expected type `i32`\n          found type parameter `T`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found type parameter `T`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "found this type parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `i32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "       expected type `i32`\nfound type parameter `T`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<T>, vuelve=<T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `::`, found `{`",
+          "linea": 1,
+          "columna": 31,
+          "texto": "error: expected `::`, found `{`\n --> src/main.rs:1:31\n  |\n1 | fn probar<T>(pieza: T) -> <T> {\n  |                               ^ expected `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<T>, vuelve=<i32, char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`",
+          "linea": 1,
+          "columna": 31,
+          "texto": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`\n --> src/main.rs:1:31\n  |\n1 | fn probar<T>(pieza: T) -> <i32, char> {\n  |                               ^ expected one of 7 possible tokens",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of 7 possible tokens",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<T>, vuelve=T",
+      "compila": true,
+      "salida": "Aguanta\nAguanta\n250 R\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas anuncio=<i32, char>, vuelve=i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:29\n  |\n1 | fn probar<i32, char>(pieza: T) -> i32 {\n  |                             ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probar<i32, char, T>(pieza: T) -> i32 {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `i32` should have an upper camel case name",
+          "linea": 1,
+          "columna": 11,
+          "texto": "warning: type parameter `i32` should have an upper camel case name\n --> src/main.rs:1:11\n  |\n1 | fn probar<i32, char>(pieza: T) -> i32 {\n  |           ^^^ help: convert the identifier to upper camel case (notice the capitalization): `I32`\n  |\n  = note: `#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `char` should have an upper camel case name",
+          "linea": 1,
+          "columna": 16,
+          "texto": "warning: type parameter `char` should have an upper camel case name\n --> src/main.rs:1:16\n  |\n1 | fn probar<i32, char>(pieza: T) -> i32 {\n  |                ^^^^ help: convert the identifier to upper camel case (notice the capitalization): `Char`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<i32, char>, vuelve=<T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `::`, found `{`",
+          "linea": 1,
+          "columna": 39,
+          "texto": "error: expected `::`, found `{`\n --> src/main.rs:1:39\n  |\n1 | fn probar<i32, char>(pieza: T) -> <T> {\n  |                                       ^ expected `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<i32, char>, vuelve=<i32, char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`",
+          "linea": 1,
+          "columna": 39,
+          "texto": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`\n --> src/main.rs:1:39\n  |\n1 | fn probar<i32, char>(pieza: T) -> <i32, char> {\n  |                                       ^ expected one of 7 possible tokens",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of 7 possible tokens",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=<i32, char>, vuelve=T",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:29\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                             ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probar<i32, char, T>(pieza: T) -> T {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 35,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:35\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                                   ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probar<i32, char, T>(pieza: T) -> T {\n  |                    +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `i32` should have an upper camel case name",
+          "linea": 1,
+          "columna": 11,
+          "texto": "warning: type parameter `i32` should have an upper camel case name\n --> src/main.rs:1:11\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |           ^^^ help: convert the identifier to upper camel case (notice the capitalization): `I32`\n  |\n  = note: `#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(non_camel_case_types)]` (part of `#[warn(nonstandard_style)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_camel_case_types",
+          "mensaje": "type parameter `char` should have an upper camel case name",
+          "linea": 1,
+          "columna": 16,
+          "texto": "warning: type parameter `char` should have an upper camel case name\n --> src/main.rs:1:16\n  |\n1 | fn probar<i32, char>(pieza: T) -> T {\n  |                ^^^^ help: convert the identifier to upper camel case (notice the capitalization): `Char`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to upper camel case"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=T, vuelve=i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:19\n  |\n1 | fn probarT(pieza: T) -> i32 {\n  |                   ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probarT<T>(pieza: T) -> i32 {\n  |           +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:7:16\n  |\n7 |     let pesa = probar(250);\n  |                ^^^^^^ not found in this scope\n  |\nnote: similarly named function `probarT` defined here\n --> src/main.rs:1:1\n  |\n1 | fn probarT(pieza: T) -> i32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a function with a similar name exists\n  |\n7 |     let pesa = probarT(250);\n  |                      +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named function `probarT` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a function with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 8,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:8:17\n  |\n8 |     let sello = probar('R');\n  |                 ^^^^^^ not found in this scope\n  |\nnote: similarly named function `probarT` defined here\n --> src/main.rs:1:1\n  |\n1 | fn probarT(pieza: T) -> i32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a function with a similar name exists\n  |\n8 |     let sello = probarT('R');\n  |                       +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named function `probarT` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a function with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=T, vuelve=<T>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `::`, found `{`",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error: expected `::`, found `{`\n --> src/main.rs:1:29\n  |\n1 | fn probarT(pieza: T) -> <T> {\n  |                             ^ expected `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=T, vuelve=<i32, char>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `,`\n --> src/main.rs:1:29\n  |\n1 | fn probarT(pieza: T) -> <i32, char> {\n  |                             ^ expected one of 7 possible tokens",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of 7 possible tokens",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas anuncio=T, vuelve=T",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:19\n  |\n1 | fn probarT(pieza: T) -> T {\n  |                   ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probarT<T>(pieza: T) -> T {\n  |           +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:25\n  |\n1 | fn probarT(pieza: T) -> T {\n  |                         ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn probarT<T>(pieza: T) -> T {\n  |           +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:7:16\n  |\n7 |     let pesa = probar(250);\n  |                ^^^^^^ not found in this scope\n  |\nnote: similarly named function `probarT` defined here\n --> src/main.rs:1:1\n  |\n1 | fn probarT(pieza: T) -> T {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a function with a similar name exists\n  |\n7 |     let pesa = probarT(250);\n  |                      +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named function `probarT` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a function with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `probar` in this scope",
+          "linea": 8,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find function `probar` in this scope\n --> src/main.rs:8:17\n  |\n8 |     let sello = probar('R');\n  |                 ^^^^^^ not found in this scope\n  |\nnote: similarly named function `probarT` defined here\n --> src/main.rs:1:1\n  |\n1 | fn probarT(pieza: T) -> T {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a function with a similar name exists\n  |\n8 |     let sello = probarT('R');\n  |                       +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named function `probarT` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a function with a similar name exists"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

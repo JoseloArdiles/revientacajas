@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.9"
+tipo = "opcion_multiple"
+titulo = "La pared de medir"
+nivel = "N1"
+conceptos = ["C08.1"]
+estado = "publicado"
+enunciado = "En la Jefatura miden a los sospechosos. Cuando el programa llega a la línea 8, ¿cuántas fichas rellenas hay?"
+codigo = '''
+struct Sospechoso {
+    altura: u32,
+}
+
+fn main() {
+    let gato = Sospechoso { altura: 171 };
+    let zurdo = Sospechoso { altura: 158 };
+    println!("El Gato: {}", gato.altura);
+    println!("El Zurdo: {}", zurdo.altura);
+}
+'''
+libro = "5.1"
+explicacion = """
+Las líneas 1 a 3 son el formulario en blanco: dicen qué [[campo|campos]] tiene un `Sospechoso`, pero no guardan ninguna altura. En
+`main`, cada `Sospechoso { ... }` rellena uno, y sale una ficha: una [[instancia]]. Aquí hay dos, y cada una tiene su altura. Con el
+mismo formulario se podrían rellenar cien.
+"""
+explicacion_facil = """
+Las líneas 1 a 3 son el formulario en blanco.
+Dicen qué [[campo|campos]] tiene un `Sospechoso`. No guardan ninguna altura.
+
+En `main`, cada `Sospechoso { ... }` rellena un formulario.
+Sale una ficha: una [[instancia]].
+Aquí hay 2, y cada una tiene su altura.
+Con el mismo formulario podrías rellenar 100.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre un impreso en blanco y uno con los datos puestos?" },
+    { herramienta = "rayos_x", texto = "Busca las líneas en las que se escribe una altura de verdad, y no solo de qué tipo es.", lineas = [2, 6, 7] },
+    { herramienta = "chuleta", texto = "Con `struct Sello { numero: u32 }` no hay ningún sello todavía. Con `let mio = Sello { numero: 4 };` ya hay uno." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El Gato: 171
+El Zurdo: 158
+'''
+
+[opcion_multiple]
+varias = false
+orden_fijo = true
+
+[[opcion_multiple.opciones]]
+texto = "Una: `gato` y `zurdo` usan la misma"
+malentendido = "las-fichas-se-comparten"
+feedback = "El formulario sí es el mismo para los dos. Pero se rellena dos veces, y por eso cada uno tiene su altura."
+
+[[opcion_multiple.opciones]]
+texto = "Dos: la de `gato` y la de `zurdo`"
+correcta = true
+al_acertar = "Un formulario en blanco y dos fichas rellenas."
+
+[[opcion_multiple.opciones]]
+texto = "Tres: el `struct` de arriba también es una"
+malentendido = "el-struct-ya-es-una-ficha"
+feedback = "Se parece a una ficha, pero está en blanco: dice que habrá una altura, y no cuál. Las fichas salen en las líneas 6 y 7."
+
+[porque]
+razones = [
+    { texto = "Cada `Sospechoso { ... }` rellena una ficha nueva", correcta = true },
+    { texto = "El `struct` crea la primera, con la altura sin poner", malentendido = "el-struct-ya-es-una-ficha" },
+    { texto = "Un `struct` guarda los datos de todas sus variables", malentendido = "las-fichas-se-comparten" },
+]

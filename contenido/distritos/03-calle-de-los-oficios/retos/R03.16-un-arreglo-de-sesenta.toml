@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.16"
+tipo = "opcion_multiple"
+titulo = "Un arreglo de sesenta"
+nivel = "N1"
+conceptos = ["C03.4"]
+estado = "publicado"
+enunciado = "El sastre ha escrito el 60 a mano. ¿Qué otras cosas se pueden poner en su lugar para que imprima lo mismo?"
+enunciado_facil = "El sastre ha escrito el 60 a mano. El programa tiene que seguir imprimiendo lo mismo. ¿Qué otras cosas se pueden poner en lugar del 60?"
+codigo = '''
+fn main() {
+    let precio = 60;
+    println!("Arreglo: {precio}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Detrás del `=` va una [[expresion|expresión]], algo que valga. Una cuenta vale su resultado, y un bloque, lo que su última
+línea sin `;`. Un `let` es una [[sentencia]]: hace algo y no vale nada. Y un `;` al final del bloque tira el 60 y deja la
+caja vacía, `()`.
+"""
+explicacion_facil = """
+Detrás del `=` va una [[expresion|expresión]]: algo que vale algo.
+
+- `4 * 15` vale su resultado, 60.
+- `{ 4 * 15 }` vale lo mismo que su última línea, 60.
+- `let cuenta = 60` es una [[sentencia]]: hace algo, pero no vale nada.
+- `{ 4 * 15; }` lleva un `;`. El 60 se tira y queda `()`, que es como una caja vacía.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada opción, por separado: ¿vale algo, o solo hace algo?" },
+    { herramienta = "rayos_x", texto = "Las cuatro dicen 60 a su manera. Mira cuáles llevan un `let` y cuáles un `;`." },
+    { herramienta = "chuleta", texto = "Se puede escribir `let hilos = { 2 + 5 };`, y `hilos` vale 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Arreglo: 60
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "`4 * 15`"
+correcta = true
+al_acertar = "La cuenta vale su resultado, 60."
+
+[[opcion_multiple.opciones]]
+texto = "`let cuenta = 60`"
+malentendido = "let-tiene-valor"
+feedback = "Guarda un 60, es verdad. Pero un `let` hace su trabajo y no vale nada: detrás del `=` no quedaría qué guardar, y no compila."
+
+[[opcion_multiple.opciones]]
+texto = "`{ 4 * 15 }`"
+correcta = true
+al_acertar = "El bloque vale lo que su última línea, que no lleva `;`."
+
+[[opcion_multiple.opciones]]
+texto = "`{ 4 * 15; }`"
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es la misma, pero ese `;` de dentro tira el resultado. El bloque se queda en la caja vacía, y no hay 60 que imprimir."
+
+[porque]
+razones = [
+    { texto = "Sirve lo que vale 60, y ni `let` ni `;` valen nada", correcta = true },
+    { texto = "Sirve cualquier línea en la que se guarde un 60", malentendido = "let-tiene-valor" },
+    { texto = "Sirve cualquier cuenta que dé 60, con `;` o sin él", malentendido = "punto-y-coma-devuelve" },
+]

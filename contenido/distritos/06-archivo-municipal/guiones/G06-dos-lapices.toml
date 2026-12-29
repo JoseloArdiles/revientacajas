@@ -1,0 +1,55 @@
+# Guion G06-dos-lapices: la lámina de R06.2, con su mismo código. No compila, E0499 (C06.3).
+id = "G06-dos-lapices"
+titulo = "Dos lápices sobre el mismo plano"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let lapiz_a = &mut plano;
+    let lapiz_b = &mut plano;
+    lapiz_a.push_str(", patio norte");
+    lapiz_b.push_str(", patio sur");
+    println!("Plano: {plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0499", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "planta baja" } },
+]
+narracion = "`plano` es dueño de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "lapiz_a", tipo = "obra" }]
+narracion = "`lapiz_a` recibe un pase de obra. Su cinta empieza aquí. ¿Hasta dónde llega?"
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "plano", a = "lapiz_b", tipo = "obra" }]
+narracion = "`lapiz_b` pide otro. El primero no ha terminado: `lapiz_a` se usa en la línea 5. Dos obras a la vez, no. Artículo E0499."
+hipotesis = "Con dos obras abiertas, cada una podría cambiar el plano sin saber lo que está haciendo la otra."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "lapiz_a", nuevo = { texto = "planta baja, patio norte" } }]
+narracion = "Aquí escribiría `lapiz_a`, y hasta aquí llega su cinta. La de `lapiz_b` ya había empezado."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "modificar", variable = "lapiz_b", nuevo = { texto = "planta baja, patio norte, patio sur" } },
+]
+narracion = "Y aquí, `lapiz_b`. Si la línea 5 fuera antes que la 4, una obra acabaría antes de empezar la otra. Y el programa compilaría."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "Y al final, `main` leería el plano. Pero nada de esto se ejecuta: el programa se quedó en la línea 4."

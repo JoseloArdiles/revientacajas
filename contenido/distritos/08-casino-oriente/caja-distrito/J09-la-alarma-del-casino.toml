@@ -1,0 +1,358 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J09m. Retira el pestillo 8.
+id = "J09"
+tipo = "escribir"
+titulo = "La alarma del casino"
+nivel = "J"
+conceptos = ["C09.9", "C09.10", "C09.3"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe `avanzar`: pasa un segundo. Sin ruido, una alarma apagada sigue igual; con ruido, suena con 0 segundos. Si ya suena, el ruido da igual: con 2 segundos o más pasa a `Policia` y, con menos, suma 1. La policía no se va, haya ruido o no:"
+enunciado_facil = "Escribe `avanzar`: pasa 1 segundo. Sin ruido, una alarma apagada sigue igual. Con ruido, suena con 0 segundos. Si ya suena, el ruido da igual. Con 2 segundos o más, pasa a `Policia`. Con menos, suma 1. La policía se queda siempre, con ruido o sin él:"
+libro = "19.3"
+explicacion = """
+Una rampa por posición, y dos en las que además hay que mirar algo: si hay ruido o cuántos segundos lleva. En esas, la del portero va
+encima y la otra recoge lo que él no deja pasar. `self`, sin `&`, se queda la alarma vieja y entrega la nueva: así no quedan dos a la vez.
+"""
+explicacion_facil = """
+Cada variante necesita su brazo.
+En 2 de ellas hay que mirar algo más: si hay ruido, o cuántos segundos lleva.
+
+En esas 2 pones 2 brazos:
+
+- Arriba, el que lleva el `if`.
+- Debajo, el que recoge lo que el `if` rechaza.
+
+`self`, sin `&`, se queda la alarma vieja. El método entrega la nueva.
+Así no hay 2 alarmas a la vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene la alarma? ¿En cuáles no basta con saber la posición para decidir lo que pasa?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba y qué ha llegado. Busca la primera rampa que admite esa alarma: es la que ha contestado." },
+    { herramienta = "chuleta", texto = "En palabras: apagada y con ruido, suena; apagada, igual. Sonando y con 2 o más, policía; sonando, uno más. Policía, igual." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["fn avanzar(self, ruido: bool) -> Self"]
+plantilla = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        todo!()
+    }
+}
+'''
+solucion = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                // Empieza la cuenta.
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+montaje = "J09m"
+
+[[escribir.pruebas]]
+nombre = "Sin ruido, sigue apagada"
+visible = true
+codigo = '''
+comparar(Alarma::Apagada.avanzar(false), Alarma::Apagada);
+'''
+
+[[escribir.pruebas]]
+nombre = "Con ruido, empieza a sonar"
+visible = true
+codigo = '''
+let alarma = Alarma::Apagada.avanzar(true);
+comparar(alarma, Alarma::Sonando { segundos: 0 });
+'''
+
+[[escribir.pruebas]]
+nombre = "Cinco segundos de silencio, y sigue apagada"
+visible = false
+codigo = '''
+let mut alarma = Alarma::Apagada;
+for _ in 0..5 {
+    alarma = alarma.avanzar(false);
+}
+comparar(alarma, Alarma::Apagada);
+'''
+
+[[escribir.pruebas]]
+nombre = "Tres segundos sonando y llega la policía"
+visible = false
+codigo = '''
+let mut alarma = Alarma::Apagada.avanzar(true);
+alarma = alarma.avanzar(false);
+alarma = alarma.avanzar(false);
+comparar(&alarma, &Alarma::Sonando { segundos: 2 });
+comparar(alarma.avanzar(false), Alarma::Policia);
+'''
+
+[[escribir.pruebas]]
+nombre = "Con 1 segundo, todavía suena"
+visible = false
+codigo = '''
+let alarma = Alarma::Sonando { segundos: 1 };
+comparar(alarma.avanzar(false), Alarma::Sonando { segundos: 2 });
+'''
+
+[[escribir.pruebas]]
+nombre = "Con más de 2, también llega la policía"
+visible = false
+codigo = '''
+let alarma = Alarma::Sonando { segundos: 3 };
+comparar(alarma.avanzar(false), Alarma::Policia);
+let alarma = Alarma::Sonando { segundos: 40 };
+comparar(alarma.avanzar(true), Alarma::Policia);
+'''
+
+[[escribir.pruebas]]
+nombre = "Si ya suena, el ruido no cambia nada"
+visible = false
+codigo = '''
+let mut alarma = Alarma::Sonando { segundos: 0 };
+alarma = alarma.avanzar(true);
+comparar(&alarma, &Alarma::Sonando { segundos: 1 });
+alarma = alarma.avanzar(true);
+comparar(&alarma, &Alarma::Sonando { segundos: 2 });
+comparar(alarma.avanzar(true), Alarma::Policia);
+'''
+
+[[escribir.pruebas]]
+nombre = "La policía no se va, haya ruido o no"
+visible = false
+codigo = '''
+comparar(Alarma::Policia.avanzar(false), Alarma::Policia);
+comparar(Alarma::Policia.avanzar(true), Alarma::Policia);
+'''
+
+# Los siete primeros pasan las pruebas que se ven. Los dos últimos caen ya en una de ellas, y también en alguna oculta.
+[[escribir.impostores]]
+nombre = "Avisa un segundo antes"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 1 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Avisa un segundo tarde"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos > 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo avisa con 2 justos"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos == 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Con ruido, vuelve a contar desde cero"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { .. } if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se apaga sola si no hay ruido"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { .. } if !ruido => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La policía se va: un `_` que lo apaga todo"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            _ => Self::Apagada,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Con ruido, la policía vuelve a ser una alarma"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada | Self::Policia if ruido => {
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Empieza a contar en 1"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada if ruido => {
+                Self::Sonando { segundos: 1 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Suena sin que nadie haga ruido"
+codigo = '''
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada => Self::Sonando { segundos: 0 },
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+'''

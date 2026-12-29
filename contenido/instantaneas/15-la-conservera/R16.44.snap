@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.44. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.44-el-cartel-del-turno.toml
+---
+{
+  "reto": "R16.44",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cartel`",
+          "linea": 5,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `cartel`\n --> src/main.rs:5:26\n  |\n2 |     let cartel = String::from(\"Turno de noche\");\n  |         ------ move occurs because `cartel` has type `String`, which does not implement the `Copy` trait\n3 |     let leer = move || println!(\"{cartel}\");\n  |                -------            ------ variable moved due to use in closure\n  |                |\n  |                value moved into closure here\n4 |     leer();\n5 |     println!(\"Se apaga: {cartel}\");\n  |                          ^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value before moving it into the closure\n  |\n3 ~     let value = cartel.clone();\n4 ~     let leer = move || println!(\"{value}\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cartel` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved into closure here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variable moved due to use in closure",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value before moving it into the closure"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

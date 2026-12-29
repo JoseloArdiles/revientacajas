@@ -1,0 +1,71 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.64. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.64-los-bancos-de-tres-vagones.toml
+---
+{
+  "reto": "R04.64",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Bancos: 4\nBancos: 0\nBancos: 6\nFin de la lista\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta vacio=break",
+      "compila": true,
+      "salida": "Bancos: 4\nFin de la lista\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta vacio=()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 3,
+          "columna": 56,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:3:56\n  |\n3 |         let bancos = if gente > 0 { gente + 1 } else { () };\n  |                                     ---------          ^^ expected integer, found `()`\n  |                                     |\n  |                                     expected because of this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `()`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta vacio=return",
+      "compila": true,
+      "salida": "Bancos: 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta vacio=continue",
+      "compila": true,
+      "salida": "Bancos: 4\nBancos: 6\nFin de la lista\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

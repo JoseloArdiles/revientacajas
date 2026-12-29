@@ -1,6 +1,6 @@
 [package]
 name = "memoria"
-version = "0.0.1"
+version.workspace = true
 description = "El motor de las láminas: escena, operaciones, comprobador de préstamos de juguete y disposición (plan 6.9)."
 edition.workspace = true
 rust-version.workspace = true
@@ -12,16 +12,18 @@ publish = false
 # convierte a JSON. El WASM no lo lleva: la web recibe JSON.
 default = ["toml"]
 toml = ["dep:toml"]
-# Solo la activa `nucleo-web`: añade a los tipos de la frontera la generación de TypeScript.
+# Solo la activa `laminas-web`: añade a los tipos de la frontera la generación de TypeScript.
 ts = ["dep:tsify", "dep:wasm-bindgen"]
 
 [dependencies]
+# Los guiones llegan a la web en JSON.
+json = { path = "../json" }
 serde.workspace = true
-# El analizador léxico real de rustc, la misma versión exacta que usa `nucleo` (plan 6.3.1). Sirve
-# para comprobar que cada variable que nombra un paso aparece de verdad en su línea de código.
+# El analizador léxico real de rustc, la misma versión exacta que usa `nucleo` (plan 6.3.1). Sirve al
+# validador para saber hasta dónde llega cada sentencia. En el WASM no va: ahí no se valida.
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 toml = { version = "1.2.3", optional = true }
-tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }
 wasm-bindgen = { version = "=0.2.130", optional = true }
 
 [dev-dependencies]

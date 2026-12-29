@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.12"
+tipo = "senalar"
+titulo = "La nota del cartelista"
+nivel = "N1"
+conceptos = ["C00.6"]
+estado = "publicado"
+enunciado = "Este es el programa que escribe el cartel del andén. Tiene una línea que solo leen las personas:"
+enunciado_facil = "Este programa imprime el cartel del andén. Una de sus líneas es solo para personas:"
+codigo = '''
+fn main() {
+    println!("Turno de noche");
+    // Cambiar el cartel antes de las doce
+    println!("La consigna cierra a las dos");
+}
+'''
+libro = "3.4"
+explicacion = """
+Las dos barras `//` empiezan un [[comentario]], que llega hasta el final de la línea. El Escribano se lo
+salta entero: sirve para dejar una nota a quien lea el código después, aunque seas tú.
+"""
+explicacion_facil = """
+Las barras `//` empiezan un [[comentario]].
+El comentario llega hasta el final de la línea.
+Es una nota para las personas que leen el código. También para ti.
+El Escribano (el compilador) se la salta entera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué señal se le dice al Escribano «esto no es para ti»?" },
+    { herramienta = "rayos_x", texto = "Mira solo el principio de cada línea. ¿Cuál empieza distinto de las demás?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "En `// Pagar la luz`, el Escribano ve las dos barras y pasa a la línea siguiente." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Turno de noche
+La consigna cierra a las dos
+'''
+
+[senalar]
+pregunta = "Toca la línea que el Escribano se salta."
+lineas = [3]
+
+[porque]
+razones = [
+    { texto = "Empieza por `//`: es solo una nota", correcta = true },
+    { texto = "No lleva `;` y por eso no cuenta", malentendido = "siempre-falta-un-punto-y-coma" },
+    { texto = "Es una orden que se cumplirá más tarde", malentendido = "comentarios-se-ejecutan" },
+]

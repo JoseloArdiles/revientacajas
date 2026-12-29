@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.8"
+tipo = "predecir_salida"
+titulo = "La primera que se cumple"
+nivel = "N1"
+conceptos = ["C04.1", "C04.2"]
+estado = "publicado"
+enunciado = "Por dónde se entra depende de cuántos guardias haya. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let guardias = 2;
+    if guardias == 0 {
+        println!("Por la puerta");
+    } else if guardias < 3 {
+        println!("Por la ventana");
+    } else if guardias < 10 {
+        println!("Por el tejado");
+    } else {
+        println!("Otra noche");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Las condiciones se miran en orden, y se toma una sola [[rama]]: la primera que da `true`. Con 2 guardias también se cumple
+`guardias < 10`, pero a esa pregunta no se llega. El `else` solo cuenta si han fallado todas.
+"""
+explicacion_facil = """
+Las condiciones se miran en orden.
+El programa toma una sola [[rama]]: la primera que da `true`.
+
+- `guardias == 0` da `false`.
+- `guardias < 3` da `true`. Se imprime «Por la ventana».
+
+`guardias < 10` también se cumple, pero el programa no llega a esa pregunta.
+El `else` es para cuando fallan todas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas vías puede tomar un tranvía a la vez?" },
+    { herramienta = "rayos_x", texto = "Contesta a las preguntas en orden y párate en el primer sí.", lineas = [3, 5, 7] },
+    { herramienta = "chuleta", texto = "Con `n = 8`, `if n > 5 { ... } else if n > 2 { ... }` hace lo primero y nada más, aunque 8 también sea mayor que 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Por la ventana
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Por la ventana
+Por el tejado
+'''
+malentendido = "se-toman-todas-las-ramas"
+feedback = "Las dos condiciones se cumplen con 2 guardias, en eso aciertas. Pero en cuanto se toma una vía, las demás no se miran."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Por la ventana
+Otra noche
+'''
+malentendido = "el-else-se-hace-siempre"
+feedback = "La primera línea está bien. El `else` no es «y después»: es «si no». Solo se toma cuando ninguna condición se ha cumplido."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Por el tejado
+'''
+malentendido = "manda-la-ultima-condicion"
+feedback = "2 es menor que 10, sí. Pero antes está `guardias < 3`, que también se cumple, y gana la que está escrita primero."
+
+[porque]
+razones = [
+    { texto = "Se hacen todas las ramas que se cumplen, en orden", malentendido = "se-toman-todas-las-ramas" },
+    { texto = "Si se cumplen varias, manda la última", malentendido = "manda-la-ultima-condicion" },
+    { texto = "Se toma la primera que se cumple, y ninguna más", correcta = true },
+]

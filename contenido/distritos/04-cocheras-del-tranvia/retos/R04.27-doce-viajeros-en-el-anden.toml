@@ -1,0 +1,91 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.27"
+tipo = "hueco"
+titulo = "Doce viajeros en el andén"
+nivel = "N2"
+conceptos = ["C04.5", "C04.2"]
+estado = "publicado"
+enunciado = "Esperan 12 viajeros, y en cada tranvía caben 4. Escribe la condición para que salgan tranvías mientras quede alguien esperando:"
+enunciado_facil = "Esperan 12 viajeros, y en cada tranvía caben 4. Salen tranvías mientras queda alguien esperando. Escribe esa condición:"
+codigo = '''
+fn main() {
+    let mut esperan = 12;
+    let mut tranvias = 0;
+    while @@condicion@@ {
+        esperan -= 4;
+        tranvias += 1;
+    }
+    println!("Tranvías: {tranvias}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Detrás de `while` va lo que tiene que ser verdad para dar otra [[vuelta]]: que quede alguien, `esperan > 0`. Se pregunta con 12,
+con 8, con 4 y con 0. Con el 0 da `false`, y el [[bucle]] acaba solo, después de tres tranvías.
+"""
+explicacion_facil = """
+Detrás de `while` va lo que se tiene que cumplir para dar otra [[vuelta]].
+Aquí tiene que quedar alguien: `esperan > 0`.
+
+El programa pregunta con 12, con 8, con 4 y con 0.
+Con 0 da `false`, y el [[bucle]] acaba solo.
+Han salido 3 tranvías.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`while` se lee «mientras». ¿Mientras qué?" },
+    { herramienta = "rayos_x", texto = "`esperan` pasa por 12, 8, 4 y 0. ¿Con cuáles de esos números tiene que salir otro tranvía?", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "Una caldera que se enfría de 10 en 10 hasta los 20 grados: `while grados > 20 { grados -= 10; }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tranvías: 3
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "condicion"
+ancho = 13
+aceptadas = [
+    { texto = "esperan > 0" },
+    { texto = "esperan >= 1", nota = "También vale: con enteros, «uno o más» es lo mismo que «más de cero»." },
+    { texto = "0 < esperan" },
+    { texto = "esperan != 0", nota = "Vale con 12. Con 10 viajeros se pasaría del 0 sin pisarlo y seguiría dando vueltas. Con `esperan > 0`, no." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "esperan >= 0"
+malentendido = "condicion-incluye-el-limite"
+feedback = "Con `>=` también se da una vuelta cuando quedan 0: saldría un cuarto tranvía, vacío."
+resultado = "compila"
+salida = '''
+Tranvías: 4
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "esperan == 0"
+malentendido = "la-condicion-dice-cuando-parar"
+feedback = "Eso es cuándo hay que parar. Detrás de `while` va lo contrario: cuándo hay que seguir. Con 12 ya da `false`, y no sale ninguno."
+resultado = "compila"
+salida = '''
+Tranvías: 0
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "esperan"
+malentendido = "un-numero-es-una-condicion"
+feedback = "La variable es esa. Falta la pregunta: `while`, igual que `if`, solo entiende `true` o `false`, y `esperan` es un número."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "tranvias < 3"
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Imprime un 3, pero porque la cuenta la has hecho tú. Con 20 viajeros se quedarían 8 en el andén: hay que mirar cuántos esperan."
+resultado = "compila"
+salida = '''
+Tranvías: 3
+'''

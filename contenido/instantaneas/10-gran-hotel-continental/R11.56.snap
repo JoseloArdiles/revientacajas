@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.56. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.56-mas-de-cinco-monedas.toml
+---
+{
+  "reto": "R11.56",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:22\n  |\n7 |         if propina > 5 {\n  |                      ^ expected `&_`, found integer\n  |\n  = note: expected reference `&_`\n                  found type `{integer}`\nhelp: consider dereferencing the borrow\n  |\n7 |         if *propina > 5 {\n  |            +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&_`, found integer",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&_`\n        found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider dereferencing the borrow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

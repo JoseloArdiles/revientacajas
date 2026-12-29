@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.21"
+tipo = "hueco"
+titulo = "La última ronda"
+nivel = "N1"
+conceptos = ["C14.4", "C07.6"]
+estado = "publicado"
+enunciado = "`ultima` mira la lista de rondas de esta noche y dice a qué hora es la última. ¿Qué va en el hueco?"
+enunciado_facil = "`ultima` mira la lista de rondas de esta noche. Dice a qué hora es la última. ¿Qué va en el hueco?"
+codigo = '''
+fn ultima(horas: &[u32]) -> @@salida@@ {
+    &horas[horas.len() - 1]
+}
+
+fn main() {
+    let rondas = vec![22, 0, 2, 4];
+    println!("Última ronda: a las {}", ultima(&rondas));
+}
+'''
+libro = "10.3"
+explicacion = """
+Solo entra un pase, `horas`, y el Escribano ata la salida a él: es su segundo [[elision|sello]]. Por eso basta con `&u32`. También vale con el hilo escrito,
+`fn ultima<'a>(horas: &'a [u32]) -> &'a u32`, pero dice lo mismo con más letras.
+"""
+explicacion_facil = """
+Solo entra un pase: `horas`. El Escribano (el compilador) ata la salida a él.
+Es su segundo [[elision|sello]], una regla para poner los hilos.
+Por eso basta con `&u32`.
+
+También puedes escribir el hilo: `fn ultima<'a>(horas: &'a [u32]) -> &'a u32`.
+Dice lo mismo con más letras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos pases entran? ¿Queda alguna duda de dónde viene lo que sale?" },
+    { herramienta = "rayos_x", texto = "Esto es lo que se entrega. Fíjate en el signo por el que empieza.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`fn inicial(letras: &[char]) -> &char { &letras[0] }` compila, y no lleva ningún hilo escrito." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Última ronda: a las 4
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&'a u32", "&u32", "u32"]
+
+[[hueco.huecos]]
+id = "salida"
+ancho = 9
+aceptadas = [{ texto = "&u32" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&'a u32"
+malentendido = "hay-que-escribir-todos-los-hilos"
+feedback = "Nadie ha anunciado ese `'a`. Y no hace falta: solo entra un pase, y la salida ya va atada a él."
+resultado = "no_compila"
+errores = [{ codigo = "E0261", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "el-pase-es-el-valor"
+feedback = "Con el número a secas no habría nada que atar. Pero la línea 2 lleva un `&`: entrega un pase hasta él."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]

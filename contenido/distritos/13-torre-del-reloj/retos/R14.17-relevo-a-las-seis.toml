@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.17"
+tipo = "arreglar"
+titulo = "Relevo a las seis"
+nivel = "N2"
+conceptos = ["C14.7", "C14.6"]
+estado = "publicado"
+enunciado = "`relevo` prepara el aviso para el cambio de guardia, y el Escribano no deja pasar la línea 3. ¿Qué cambio hace falta para que imprima `Relevo a las seis`?"
+enunciado_facil = "`relevo` prepara el aviso para el cambio de guardia. El Escribano no deja pasar la línea 3. ¿Qué cambio hace falta para que imprima `Relevo a las seis`?"
+codigo = '''
+fn relevo(hora: &str) -> @@sale:&str@@ {
+    let texto = format!("Relevo a las {hora}");
+    @@entrega:texto.as_str()@@
+}
+
+fn main() {
+    println!("{}", relevo("seis"));
+}
+'''
+libro = "10.3"
+explicacion = """
+[[format|`format!`]] fabrica un `String` dentro de la función, y `texto` se va en la `}`. `as_str()` da un pase, igual que `&`: no llevaría a nada, artículo E0515. Se
+entrega el texto entero, con su llave, y la firma lo dice: `-> String`. Ningún hilo lo evita, tampoco [[static|`'static`]].
+"""
+explicacion_facil = """
+[[format|`format!`]] crea un `String` dentro de la función. `texto` desaparece en la `}`.
+`as_str()` da un pase, igual que `&`. No llevaría a nada: artículo E0515.
+
+Se arregla entregando el texto entero. La firma lo dice: `-> String`.
+Ningún hilo lo evita. Tampoco [[static|`'static`]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De quién son las letras del aviso? ¿Siguen ahí cuando `relevo` termina?" },
+    { herramienta = "rayos_x", texto = "Mira qué se fabrica aquí, y qué da `as_str()`: ¿el texto o un pase?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con una lista es igual: `fn turnos() -> Vec<u32> { let v = vec![6, 9]; v }` compila, y sale la lista entera." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0515", linea = 3 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Relevo a las seis
+'''
+
+[[arreglar.propuestas]]
+zonas = { sale = "String", entrega = "texto.as_str()" }
+malentendido = "basta-con-la-firma"
+feedback = "La firma ya es la buena, pero la última línea sigue dando un pase, y no un `String`."
+
+[[arreglar.propuestas]]
+zonas = { sale = "&'static str", entrega = "texto.as_str()" }
+malentendido = "static-lo-arregla-todo"
+feedback = "Da el mismo artículo. `format!` pone las letras en una taquilla, y la firma no las pinta en la pared."
+
+[[arreglar.propuestas]]
+zonas = { sale = "String", entrega = "texto" }
+correcta = true
+feedback = "Sale el texto entero, con su llave."

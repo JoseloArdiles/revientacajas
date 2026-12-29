@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Dos frases para la pantalla.
+── Paso 2 · línea 2
+   Línea 2: Revisión: El texto va de comilla a comilla.
+── Paso 3 · línea 2
+   Línea 2: Ejecución: Sale lo de dentro.
+── Paso 4 · línea 3
+   Línea 3: Ejecución: Letra por letra, sin cuentas.

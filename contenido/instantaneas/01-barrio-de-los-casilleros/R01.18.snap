@@ -1,0 +1,39 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.18-fuera-de-la-funcion.toml
+---
+{
+  "reto": "R01.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:1\n  |\n1 | let tarifa = 3;\n  | ^^^\n  | |\n  | `let` cannot be used for global variables\n  | help: consider using `static` or `const` instead of `let`\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` or `const` instead of `let`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

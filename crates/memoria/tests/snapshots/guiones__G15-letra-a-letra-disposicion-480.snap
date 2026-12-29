@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-letra-a-letra a 480 de ancho, 112 de alto
+── Paso 1 · línea 6
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×96
+   j1             tarjeta Ensayo «el_cartel_dice_la_hora»    (18, 36) 444×30 halo
+── Paso 2 · línea 7
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×96
+   j1             tarjeta Ensayo «el_cartel_dice_la_hora»    (18, 36) 444×60 halo
+── Paso 3 · línea 2
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 464×96
+   j1             tarjeta Ensayo «el_cartel_dice_la_hora»    (18, 36) 444×60 halo

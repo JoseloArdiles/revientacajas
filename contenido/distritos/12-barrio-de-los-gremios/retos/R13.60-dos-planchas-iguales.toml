@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.60"
+tipo = "hueco"
+titulo = "Dos planchas iguales"
+nivel = "N3"
+conceptos = ["C13.7", "C05.6"]
+estado = "publicado"
+enunciado = "El chapista saca una plancha igual que otra y comprueba que miden lo mismo. ¿Qué insignias hay que pedirle al Escribano en el hueco?"
+codigo = '''
+use std::fmt;
+
+#[derive(@@insignias@@)]
+struct Plancha(u32, u32);
+
+impl fmt::Display for Plancha {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{} x {}", self.0, self.1)
+    }
+}
+
+fn main() {
+    let puerta = Plancha(30, 80);
+    let otra = puerta;
+    println!("Plancha de {puerta}");
+    println!("¿Iguales? {}", puerta == otra);
+}
+'''
+libro = "10.2"
+explicacion = """
+`let otra = puerta;` solo deja `puerta` en su sitio si el tipo lleva `Copy`, que pide también `Clone`. El `==` pide [[partial-eq|`PartialEq`]].
+Y [[display|`Display`]] no se puede [[derivar]]: el Escribano no sabe cómo quieres presentar una plancha, y por eso está escrito debajo, a mano.
+"""
+explicacion_facil = """
+Cada línea de `main` pide algo:
+
+- `let otra = puerta;` pide `Copy`. Sin él, `puerta` ya no sirve después.
+- `Copy` pide también `Clone`.
+- `==` pide [[partial-eq|`PartialEq`]].
+
+[[display|`Display`]] no se puede [[derivar]].
+El Escribano (el compilador) no sabe cómo quieres presentar una plancha.
+Por eso está escrito debajo, a mano.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Repasa `main` línea a línea: ¿qué insignia necesita cada una? ¿Está ya alguna escrita a mano?" },
+    { herramienta = "rayos_x", texto = "`puerta` se usa después de asignarla a `otra`, y al final se compara.", lineas = [6, 14, 15, 16] },
+    { herramienta = "chuleta", texto = "Un `enum Luz` que se fotocopia y se enseña con `{:?}` lleva `#[derive(Debug, Clone, Copy)]`: `Copy` nunca va sin `Clone`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Plancha de 30 x 80
+¿Iguales? true
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Copy, PartialEq", "Clone, Copy, Display", "Clone, Copy, PartialEq"]
+
+[[hueco.huecos]]
+id = "insignias"
+ancho = 22
+aceptadas = [{ texto = "Clone, Copy, PartialEq" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Copy, PartialEq"
+malentendido = "copy-va-sola"
+feedback = "Son las dos que se ven en `main`. Pero `Copy` no se entrega a quien no lleve también `Clone`."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Clone, Copy, Display"
+malentendido = "derive-vale-para-cualquier-trait"
+feedback = "`Display` no se puede derivar, y además ya está escrito debajo. Y falta la insignia de `==`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }, { codigo = "E0369", linea = 16 }]

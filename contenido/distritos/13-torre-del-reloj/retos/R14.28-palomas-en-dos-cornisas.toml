@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.28"
+tipo = "opcion_multiple"
+titulo = "Palomas en dos cornisas"
+nivel = "N3"
+conceptos = ["C14.3", "C06.3"]
+estado = "publicado"
+enunciado = "En la cornisa norte hay 12 palomas, y en la sur, 8. ¿Qué línea se puede poner en el sitio del comentario?"
+enunciado_facil = "En la cornisa norte hay 12 palomas. En la sur hay 8. ¿Qué línea puedes poner en el sitio del comentario?"
+codigo = '''
+fn mayor<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
+    if a > b { a } else { b }
+}
+
+fn main() {
+    let mut norte = 12;
+    let mut sur = 8;
+    let grupo = mayor(&norte, &sur);
+    // Aquí va otra línea.
+    println!("El grupo mayor es de {grupo}");
+    norte += 1;
+    sur += 1;
+    println!("Ahora hay {norte} y {sur}");
+}
+'''
+guion = "G14-las-dos-cornisas"
+libro = "10.3"
+explicacion = """
+El [[anotacion-de-lifetime|hilo]] ata `grupo` a los dos números, salga el que salga. Hasta la línea 10, donde se lee por última vez, los dos están prestados: se miran, y no se
+cambian. Poner ahí `sur += 5;` es el artículo E0506. Desde la línea 11 ya no los mira nadie, y se cambian los dos sin problema.
+"""
+explicacion_facil = """
+El [[anotacion-de-lifetime|hilo `'a`]] ata `grupo` a los 2 números, salga el que salga.
+`grupo` se lee por última vez en la línea 10. Hasta ahí, los 2 están prestados.
+Puedes mirarlos, pero no cambiarlos.
+Por ejemplo, `sur += 5;` es el artículo E0506.
+
+Desde la línea 11 ya no los mira nadie, y los 2 se pueden cambiar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quiénes están prestados en ese momento? ¿Qué se puede hacer con algo prestado?" },
+    { herramienta = "rayos_x", texto = "La firma dice a quién va atado `grupo`. Las otras dos líneas, desde cuándo y hasta cuándo.", lineas = [1, 8, 10] },
+    { herramienta = "chuleta", texto = "Entre `let v = &n;` y el último uso de `v`, vale `let copia = n;`, pero no `n = 3;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El grupo mayor es de 12
+Ahora hay 13 y 9
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`sur += 5;`"
+malentendido = "el-escribano-sabe-lo-que-saldra"
+feedback = "Ha salido `norte`, sí. Pero el Escribano no ejecuta: por la firma, `grupo` también puede ser `sur`."
+
+[[opcion_multiple.opciones]]
+texto = "`norte = 0;`"
+malentendido = "el-pase-guarda-una-foto"
+feedback = "`grupo` no recuerda el 12: lleva hasta `norte`. Por eso no se puede cambiar mientras alguien lo use."
+
+[[opcion_multiple.opciones]]
+texto = "`println!(\"Sur: {sur}\");`"
+correcta = true
+al_acertar = "Solo mira. Puede haber a la vez tantos pases de visita como haga falta."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: los dos están prestados"
+malentendido = "dos-visitas-se-estorban"
+feedback = "Lo están, pero de visita. Eso prohíbe cambiarlos, y no mirarlos."
+
+[porque]
+razones = [
+    { texto = "`sur` no es el que ha salido, y nadie lo mira", malentendido = "el-escribano-sabe-lo-que-saldra" },
+    { texto = "Hasta la `}`, a los números prestados solo se les puede mirar", malentendido = "el-pase-dura-hasta-el-final" },
+    { texto = "`'a` ata los dos: mientras se use `grupo`, se miran y no se cambian", correcta = true },
+]

@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.26"
+tipo = "compila"
+titulo = "Las ruedas y los tornillos"
+nivel = "N3"
+conceptos = ["C03.4"]
+estado = "publicado"
+enunciado = "Detrás del primer `=` hay un bloque, y detrás del segundo, un `let`. ¿Compila este programa?"
+enunciado_facil = "Detrás del primer `=` hay un bloque. Detrás del segundo hay un `let`. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let ruedas = {
+        let caja = 4;
+        caja * 2
+    };
+    let tapa = let tornillos = 6;
+    println!("{ruedas} {tapa}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Detrás de un `=` va algo que valga algo: una [[expresion|expresión]]. El bloque lo es, y vale 8, lo de su última línea. Un
+`let`, no: guarda un valor, pero él no vale nada, y no hay nada que meter en `tapa`. Se arregla quitando lo que sobra:
+`let tapa = 6;`.
+"""
+explicacion_facil = """
+Detrás de un `=` va una [[expresion|expresión]]: algo que vale algo.
+
+- El bloque es una expresión. Vale lo mismo que su última línea, 8.
+- Un `let` guarda un valor, pero él no vale nada. No hay nada que guardar en `tapa`.
+
+El arreglo es quitar `let tornillos =`.
+La línea queda así: `let tapa = 6;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cosas valen algo y qué cosas solo hacen algo?" },
+    { herramienta = "rayos_x", texto = "La línea 4 no lleva `;`, y es la última de su bloque. En la 6 hay dos `let` seguidos.", lineas = [4, 6] },
+    { herramienta = "chuleta", texto = "`let a = 2 + 3;` está bien: `2 + 3` vale 5. `let c = { 7 };` también: el bloque vale 7." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 6 }]
+rustfmt = false
+motivo_formato = "Hay un `let` detrás de un `=`: rustfmt no puede leerlo."
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Un `let` no vale nada: no puede ir detrás de un `=`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un bloque `{}` no se puede guardar en una variable"
+malentendido = "un-bloque-no-se-guarda"
+feedback = "El bloque sí se puede: vale lo de su última línea sin `;`, un 8. Busca otro `=` que no tenga detrás nada que valga algo."
+
+[[compila.motivos]]
+texto = "Al `caja * 2` le falta el `;` del final"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Está sin `;` a propósito: así el bloque vale 8. Con él, no valdría nada. El problema está en otra línea."
+
+[[compila.salidas]]
+salida = '''
+8 6
+'''
+malentendido = "let-tiene-valor"
+feedback = "El 8 estaría bien. Pero `let tornillos = 6` guarda un 6 y no vale nada por sí mismo: no queda nada que meter en `tapa`."
+
+[[compila.salidas]]
+salida = '''
+4 6
+'''
+malentendido = "el-bloque-vale-su-ultimo-let"
+feedback = "Dos cosas: el bloque vale su última línea, `caja * 2`, y no su `let`. Y la línea 6 no compila: ahí tampoco vale nada el segundo `let`."

@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.81"
+tipo = "encargo"
+titulo = "Un error sin traducir"
+nivel = "N2"
+conceptos = ["C12.6", "C12.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "`cargar_record` promete contar sus errores en un `String`, y leer del disco falla a su manera. ¿Qué llamada hay que quitarle a la lectura para que salga el artículo E0277?"
+libro = "9.2"
+explicacion = """
+El `?` abre un `Ok` o devuelve el `Err` a quien llamó, pero solo si sabe convertir un error en el otro. `read_to_string` da
+un error de entrada y salida, y la función promete un `String`: sin `map_err`, nadie hace la traducción. Vuelve a ponerlo
+antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca `fs::read_to_string` dentro de `cargar_record`." },
+    { herramienta = "rayos_x", texto = "Detrás va una llamada que traduce el error. Quítala, y deja el `?`." },
+    { herramienta = "chuleta", texto = "`let texto = fs::read_to_string(ruta)?;`" },
+]
+
+[encargo]
+etapa = "etapa13_archivos"
+validacion = "sabotaje"
+errores_minimos = ["E0277"]

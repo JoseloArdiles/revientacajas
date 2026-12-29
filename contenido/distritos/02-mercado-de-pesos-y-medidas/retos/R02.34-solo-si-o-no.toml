@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.34"
+tipo = "opcion_multiple"
+titulo = "Solo sí o no"
+nivel = "N2"
+conceptos = ["C02.5"]
+estado = "publicado"
+enunciado = "El tasador guarda en un `bool` si la caja está abierta. ¿Qué otros datos se pueden guardar en un `bool`?"
+codigo = '''
+fn main() {
+    let abierta: bool = true;
+    println!("¿Abierta? {abierta}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `bool` sirve para las preguntas que solo tienen dos respuestas: sí o no. «¿Tiene alarma?» es de esas; «¿cuántas
+alarmas tiene?», no, porque la respuesta es un número. Y si hay una tercera respuesta posible, con `true` y `false` no
+basta.
+"""
+explicacion_facil = """
+Un `bool` sirve para las preguntas con solo 2 respuestas: sí o no.
+
+- «¿Tiene alarma?» se contesta con sí o no. Cabe en un `bool`.
+- «¿Está pagado?» también cabe.
+- «¿Cuántas alarmas tiene?» se contesta con un número. No cabe.
+- «¿Llega hoy, mañana o nunca?» tiene 3 respuestas. No cabe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos valores distintos puede tener un `bool`?" },
+    { herramienta = "rayos_x", texto = "Convierte cada dato en una pregunta y piensa en todas sus respuestas. ¿Cuántas salen?" },
+    { herramienta = "chuleta", texto = "«¿Llueve?» cabe en un `bool`. «¿Cuántos litros han caído?» necesita un número." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¿Abierta? true
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "Si la caja tiene alarma"
+correcta = true
+al_acertar = "La alarma cabe: o la tiene o no la tiene."
+
+[[opcion_multiple.opciones]]
+texto = "Cuántas alarmas tiene la caja"
+malentendido = "true-es-un-uno"
+feedback = "Con una alarma podría parecer que `true` sirve de 1. Pero si hay dos no hay manera de decirlo: `true` no es un número."
+
+[[opcion_multiple.opciones]]
+texto = "Si el saco ya está pagado"
+correcta = true
+al_acertar = "El pago cabe: o está pagado o no."
+
+[[opcion_multiple.opciones]]
+texto = "Si un saco llega hoy, mañana o nunca"
+malentendido = "bool-con-tres-valores"
+feedback = "Empieza por «si», como las otras, pero tiene tres respuestas. Un `bool` solo tiene dos, así que una se queda fuera."
+
+[porque]
+razones = [
+    { texto = "La respuesta solo puede ser una de dos", correcta = true },
+    { texto = "`true` vale por 1, así que también sirve para contar", malentendido = "true-es-un-uno" },
+    { texto = "Un `bool` guarda cualquier palabra corta", malentendido = "true-va-entre-comillas" },
+]

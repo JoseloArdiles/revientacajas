@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.83"
+tipo = "encargo"
+titulo = "Un signo de menos"
+nivel = "N2"
+conceptos = ["C04.1"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Con un `=` se guarda y con dos se compara, y es muy normal confundirlos. ¿Consigues el artículo E0308 quitándole uno al `if` que mira si has acertado?"
+libro = "3.5"
+explicacion = """
+`numero = codigo_secreto` no es una pregunta: es una orden, y lo que deja es `()`, el valor vacío. Un `if` necesita un
+`bool`, así que el Escribano lo para y además propone el `==`. Hay lenguajes que lo dejan pasar, y ahí el fallo puede
+esconderse durante meses. Vuelve a poner los dos signos antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca la línea que decide si la caja se abre." },
+    { herramienta = "rayos_x", texto = "Tiene que quedar un solo `=` entre `numero` y `codigo_secreto`." },
+    { herramienta = "chuleta", texto = "`if numero = codigo_secreto {`" },
+]
+
+[encargo]
+etapa = "etapa03_alarma"
+validacion = "sabotaje"
+errores_minimos = ["E0308"]

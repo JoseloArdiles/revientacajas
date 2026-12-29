@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.4"
+tipo = "compila"
+titulo = "La puerta de entrada"
+nivel = "N2"
+conceptos = ["C00.4"]
+estado = "publicado"
+enunciado = "Alguien de la banda cambió el nombre de la función para que sonara mejor. ¿Compila?"
+enunciado_facil = "Alguien de la banda ha cambiado el nombre de la función. ¿Compila el programa?"
+codigo = '''
+fn principal() {
+    println!("Empieza el golpe");
+}
+'''
+libro = "1.2"
+explicacion = """
+Todo programa necesita una función llamada exactamente `main`: es la puerta por la que entra el ordenador.
+Los nombres de **tus** funciones pueden estar en español, pero ese no se traduce. Sin `main`, el Escribano
+no sabe por dónde empieza el programa: artículo E0601.
+"""
+explicacion_facil = """
+Todo programa necesita una función llamada `main`.
+`main` es la puerta del programa: el ordenador empieza por ahí.
+Este programa no tiene `main`.
+El Escribano (el compilador) no sabe por dónde empieza. Es el artículo E0601.
+
+**Tus** funciones pueden llevar nombres en español.
+El nombre `main` no se traduce.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe el ordenador por dónde tiene que empezar?" },
+    { herramienta = "rayos_x", texto = "Compara la línea 1 con la primera línea de los demás programas que has visto.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn radio() {
+    println!("Buenas noches");
+}
+
+fn main() {
+    // El ordenador entra por aquí.
+    radio();
+}
+''', salida = '''
+Buenas noches
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0601", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "No hay ninguna función que se llame `main`"
+correcto = true
+
+[[compila.motivos]]
+texto = "En Rust no se pueden usar nombres en español"
+malentendido = "nombres-en-ingles"
+feedback = "Se puede, y en Herrumbre se hace: `abrir_caja` o `botin` son nombres estupendos. La única que no se toca es `main`."
+
+[[compila.motivos]]
+texto = "Falta un `;` detrás de la última `}`"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "El `;` separa instrucciones, y la `}` que cierra una función no lo lleva. Aquí el problema está en el nombre."
+
+[[compila.salidas]]
+salida = '''
+Empieza el golpe
+'''
+malentendido = "main-se-traduce"
+feedback = "Es lógico pensar que, si solo hay una función, será la que se ejecute. Rust no lo supone: busca `main`, y si no está, no hay programa."
+
+[[compila.salidas]]
+salida = '''
+principal
+Empieza el golpe
+'''
+malentendido = "println-imprime-el-codigo"
+feedback = "El nombre de una función no se imprime nunca. En la pantalla solo sale lo que se le da a `println!`, y este programa ni siquiera llega a ejecutarse."

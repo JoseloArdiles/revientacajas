@@ -1,0 +1,42 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.24-el-palanca-llega-con-una-taza.toml
+---
+{
+  "reto": "R06.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `mesa` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0502]: cannot borrow `mesa` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:19\n  |\n5 |     let jefe = &mesa;\n  |                ----- immutable borrow occurs here\n6 |     let palanca = &mut mesa;\n  |                   ^^^^^^^^^ mutable borrow occurs here\n7 |     palanca.push_str(\" y una taza\");\n8 |     println!(\"El Jefe ve: {jefe}\");\n  |                            ---- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

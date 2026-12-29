@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.25"
+tipo = "predecir_salida"
+titulo = "Lo que queda de filo"
+nivel = "N3"
+conceptos = ["C13.4", "C13.6", "C06.2"]
+estado = "publicado"
+enunciado = "Una lima pierde filo cada vez que se usa. ¿Qué imprime este programa?"
+codigo = '''
+trait Gastar {
+    fn usar(&mut self) -> u32;
+}
+
+struct Lima {
+    filo: u32,
+}
+
+impl Gastar for Lima {
+    fn usar(&mut self) -> u32 {
+        self.filo -= 10;
+        self.filo
+    }
+}
+
+fn jornada(util: &mut impl Gastar) {
+    util.usar();
+    println!("Al acabar: {}", util.usar());
+}
+
+fn main() {
+    let mut lima = Lima { filo: 100 };
+    jornada(&mut lima);
+    println!("Al guardarla: {}", lima.filo);
+}
+'''
+libro = "10.2"
+explicacion = """
+`jornada` no sabe que le llega una lima, sino algo con la insignia `Gastar`. Qué hace `usar` lo dice el examen de `Lima`: resta 10 al filo y contesta lo
+que queda. La primera llamada cuenta aunque no imprima nada. Y [[impl-trait|`&mut impl Gastar`]] presta la lima de `main`, no una copia.
+"""
+explicacion_facil = """
+`jornada` recibe algo que cumple el trait `Gastar`. No sabe que es una lima.
+El `impl` de `Lima` dice qué hace `usar`: resta 10 al filo y devuelve lo que queda.
+
+`jornada` llama a `usar` 2 veces. El filo pasa de 100 a 90, y de 90 a 80.
+La primera llamada cuenta, aunque no imprima nada.
+
+[[impl-trait|`&mut impl Gastar`]] presta la lima de `main`. No hace una copia.
+Por eso en `main` también quedan 80.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas veces se usa la lima? ¿Y de quién es el filo que baja?" },
+    { herramienta = "rayos_x", texto = "Cada `usar` pasa por la resta, imprima algo o no.", lineas = [11, 17, 18] },
+    { herramienta = "chuleta", texto = "Si `apuntar(&mut cuaderno)` llama tres veces a un método que quita una hoja, un cuaderno de 20 se queda con 17, también fuera de la función." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Al acabar: 80
+Al guardarla: 80
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Al acabar: 90
+Al guardarla: 90
+'''
+malentendido = "cada-llamada-empieza-de-cero"
+feedback = "Una lima usada dos veces pierde 20. La segunda llamada no parte de 100, sino de donde lo dejó la primera."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Al acabar: 80
+Al guardarla: 100
+'''
+malentendido = "prestar-copia"
+feedback = "La primera línea está bien. Pero `&mut` presta la lima de `main`, y no una copia: se guarda ya gastada."

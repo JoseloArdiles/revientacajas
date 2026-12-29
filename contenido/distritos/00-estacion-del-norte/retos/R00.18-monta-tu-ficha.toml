@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.18"
+tipo = "ordenar"
+titulo = "Monta tu ficha"
+nivel = "N2"
+conceptos = ["C00.1", "C00.4", "C00.5"]
+estado = "publicado"
+enunciado = "La ficha se ha desmontado. Las dos notas ya están en su sitio: coloca las demás líneas. Sobran dos:"
+enunciado_facil = "Las líneas de la ficha están desordenadas. Las 2 notas ya están en su sitio. Coloca las demás líneas. Sobran 2:"
+codigo = '''
+fn main() {
+    // Cartel de entrada a la banda
+    println!("*** REVIENTACAJAS ***");
+    println!("Apodo: El Gato");
+    // println!("Edad: secreta");
+    println!("Especialidad: cajas fuertes");
+}
+'''
+libro = "1.2"
+explicacion = """
+La puerta `fn main() {` va la primera, y su `}`, la última. En medio, los tres `println!` en el orden en que
+tienen que salir en la pantalla. Las notas no cambian nada: podrían estar en cualquier otro sitio.
+"""
+explicacion_facil = """
+La primera línea es `fn main() {`. Es la puerta: ahí empieza el programa.
+La última línea es `}`. Cierra la puerta.
+En medio van los 3 `println!`, en el orden en que salen en la pantalla.
+
+Las notas no cambian nada. Podrían estar en otro sitio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un programa se lee de arriba abajo: el orden de las líneas es el orden de la pantalla." },
+    { herramienta = "rayos_x", texto = "De las que sobran, a una le faltan las comillas y la otra no es la puerta del programa." },
+    { herramienta = "chuleta", texto = "Otro cartel, ya montado:", codigo = '''
+fn main() {
+    // El título, arriba del todo.
+    println!("CANTINA");
+    println!("Hoy hay flan");
+}
+''', salida = '''
+CANTINA
+Hoy hay flan
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Especialidad: cajas fuertes
+'''
+
+[ordenar]
+fijas = [2, 5]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "fn banda() {"
+sustituye = 1
+malentendido = "main-se-traduce"
+feedback = "Es un buen nombre para una función, pero la puerta del programa se llama siempre `main`."
+resultado = "no_compila"
+errores = [{ codigo = "E0601", linea = 7 }]
+
+[[ordenar.trampas]]
+texto = "println!(Apodo: El Gato);"
+sustituye = 4
+malentendido = "texto-sin-comillas"
+feedback = "Sin comillas, Rust no sabe que eso es un texto: cree que son nombres de cosas del programa."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 4 }]

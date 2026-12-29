@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.23"
+tipo = "predecir_salida"
+titulo = "Cuatro pedidos en el mostrador"
+nivel = "N1"
+conceptos = ["C16.6", "C09.5"]
+estado = "publicado"
+enunciado = "Cada pedido lleva sus cajas. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let pedidos = vec![12, 48, 36, 60];
+    let grande = pedidos.into_iter().find(|p| *p > 30);
+    println!("{grande:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+`find` pide las latas de una en una y se queda con la primera que cumple: 12 no, 48 sí. A 36 y a 60 ya no llega. Lo da en un `Option`, porque podría no haber ninguna, y
+por eso se imprime `Some(48)`. Con `|p| *p > 90` saldría `None`.
+"""
+explicacion_facil = """
+`find` pide los pedidos de uno en uno. Se queda con el primero que cumple.
+12 no pasa de 30, y 48 sí. A 36 y a 60 ya no llega.
+
+Puede que no cumpla ninguno. Por eso `find` da un `Option`, y se imprime `Some(48)`.
+Con `|p| *p > 90` saldría `None`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`find` busca una sola lata. ¿Qué pasa si no la hay? ¿Qué tipo sirve para eso?" },
+    { herramienta = "rayos_x", texto = "Ve de izquierda a derecha, y para en cuanto uno cumpla la pregunta.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con 5, 8 y 6 en la cinta, `find(|n| *n % 2 == 0)` da `Some(8)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Some(48)
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+[48, 36, 60]
+'''
+malentendido = "find-da-todas-las-que-cumplen"
+feedback = "Las tres cumplen, sí. Pero dejar pasarlas todas es cosa de `filter`: `find` para en la primera."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Some(60)
+'''
+malentendido = "find-da-la-mayor"
+feedback = "60 es el mayor, y para eso está `max`. `find` no compara unos con otros: se queda con el primero que cumple."
+
+[[predecir_salida.candidatas]]
+salida = '''
+48
+'''
+malentendido = "un-option-es-su-valor"
+feedback = "El pedido es ese. Pero podría no haber ninguno, y por eso viene dentro de un `Some`."
+
+[porque]
+razones = [
+    { texto = "`find` da la primera que cumple, si la hay", correcta = true },
+    { texto = "`find` busca la mayor de las que cumplen", malentendido = "find-da-la-mayor" },
+    { texto = "`find` da todas las que cumplen la condición", malentendido = "find-da-todas-las-que-cumplen" },
+]

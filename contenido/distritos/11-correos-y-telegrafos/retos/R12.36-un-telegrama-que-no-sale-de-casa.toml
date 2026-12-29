@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.36"
+tipo = "senalar"
+titulo = "Un telegrama que no sale de casa"
+nivel = "N3"
+conceptos = ["C12.8", "C12.2"]
+estado = "publicado"
+enunciado = "Ayer compilaba. Hoy, Reme ha añadido un motivo, `EsAqui`, para los telegramas que van a la propia central, y ya no compila. ¿Qué línea señala el Escribano?"
+enunciado_facil = "Ayer compilaba. Hoy, Reme ha añadido el motivo `EsAqui`, para los telegramas que van a la propia central. Ya no compila. ¿Qué línea señala el Escribano?"
+codigo = '''
+enum Fallo {
+    Lejos(u32),
+    EsAqui,
+}
+
+fn llevar(km: u32) -> Result<u32, Fallo> {
+    match km {
+        0 => Err(Fallo::EsAqui),
+        1..=8 => Ok(km * 5),
+        _ => Err(Fallo::Lejos(km)),
+    }
+}
+
+fn main() {
+    match llevar(3) {
+        Ok(minutos) => println!("Llega en {minutos} min"),
+        Err(Fallo::Lejos(km)) => println!("¡Son {km} km!"),
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+El `match` de `main` lee motivos, y a `EsAqui` no le ha puesto rampa: es el artículo E0004. No importa que hoy vayan 3 kilómetros, porque el
+Escribano mira el tipo. Es lo bueno de un `enum` de motivos: con un `String`, el programa compilaría, y nadie se acordaría del caso nuevo.
+"""
+explicacion_facil = """
+El `match` de `main` lee los motivos, y no tiene un brazo para `EsAqui`.
+Es el artículo E0004.
+
+Da igual que hoy sean 3 kilómetros.
+El Escribano (el compilador) mira el tipo, y no el valor.
+
+Es lo bueno de un `enum` de motivos.
+Con un `String`, el programa compilaría, y nadie se acordaría del caso nuevo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El motivo nuevo ya se crea. ¿Quién tiene que leerlo?" },
+    { herramienta = "rayos_x", texto = "Aquí hay dos `match`. Cuenta lo que puede llegar a cada uno, y las rampas que tiene.", lineas = [2, 3, 7, 15] },
+    { herramienta = "chuleta", texto = "Con `enum Luz { Roja, Verde }`, un `match luz` que solo tenga la rampa `Luz::Roja` no compila, aunque nunca haya una verde." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0004", linea = 15 }]
+
+[senalar]
+pregunta = "Toca la línea en la que el Escribano pone la marca."
+lineas = [15]
+
+[porque]
+razones = [
+    { texto = "A ese `match` le falta la rampa del motivo nuevo", correcta = true },
+    { texto = "Al llegar un `EsAqui`, el programa se pararía en esa línea", malentendido = "el-match-se-mira-al-ejecutar" },
+    { texto = "Las variantes de un `enum` llevan todas un dato, y `EsAqui` no", malentendido = "todas-las-variantes-llevan-lo-mismo" },
+]

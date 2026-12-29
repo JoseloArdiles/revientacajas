@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.31"
+tipo = "opcion_multiple"
+titulo = "La tasa de los toldos"
+nivel = "N3"
+conceptos = ["C10.7", "C10.3"]
+estado = "publicado"
+enunciado = "Toldos ya tiene su `src/toldos.rs`, y la función lleva `pub`. Aun así, el programa no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+mod toldos;
+
+fn main() {
+    println!("Un toldo: {}", toldos::tasa());
+}
+'''
+libro = "7.5"
+etiquetas = ["rareza"]
+explicacion = """
+[[dar-de-alta|`mod toldos;`]] ya dice que todo lo de `src/toldos.rs` es del departamento `toldos`. Con otro `mod toldos { }` dentro, sale un `toldos`
+metido en otro. `tasa` queda un piso más abajo, y donde se la busca no hay nada: artículo E0425. Al de dentro tampoco se llega desde `main`,
+porque es [[privado]].
+"""
+explicacion_facil = """
+[[dar-de-alta|`mod toldos;`]] ya dice que todo lo de `src/toldos.rs` es del módulo `toldos`.
+Pero ahí dentro hay otro `mod toldos { }`.
+Sale un módulo `toldos` dentro de otro `toldos`.
+
+La función `tasa` está en el de dentro.
+`main` la busca en el de fuera, y ahí no está. Es el artículo E0425.
+`main` tampoco puede entrar en el de dentro, porque es [[privado]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos departamentos hay en total? Dibuja el organigrama, con cada `mod` en su sitio." },
+    { herramienta = "rayos_x", texto = "Esta línea ya crea un `toldos`, y mete dentro todo lo que hay en `src/toldos.rs`.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con `mod padron;`, si en `src/padron.rs` pone `pub fn censo() { }`, sin nada más, se la llama con `padron::censo()`." },
+]
+
+[[archivo]]
+ruta = "src/toldos.rs"
+contenido = '''
+mod toldos {
+    pub fn tasa() -> u32 {
+        15
+    }
+}
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 4 }]
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "En `src/toldos.rs`, quitar `mod toldos {` y la llave que lo cierra"
+correcta = true
+al_acertar = "Así queda un solo `toldos`, con `tasa` dentro."
+
+[[opcion_multiple.opciones]]
+texto = "En `src/main.rs`, quitar `mod toldos;`, que ya está en su `.rs`"
+malentendido = "cada-rs-es-un-modulo"
+feedback = "Sobra uno de los dos, pero no ese. Sin él, nadie da de alta `src/toldos.rs`, y es como si no estuviera."
+
+[[opcion_multiple.opciones]]
+texto = "En `src/main.rs`, llamarla con `toldos::toldos::tasa()`"
+malentendido = "pub-detras-de-una-puerta-cerrada"
+feedback = "Ese es el camino que hay ahora. Pero el segundo `toldos` está dentro del primero, y no lleva `pub`: artículo E0603."
+
+[[opcion_multiple.opciones]]
+texto = "En `src/main.rs`, poner `pub` delante de `mod toldos;`"
+malentendido = "el-modulo-de-al-lado-lleva-pub"
+feedback = "Esa puerta ya se ve desde `main`: están los dos en la entrada del edificio. El problema está más adentro."
+
+[porque]
+razones = [
+    { texto = "El `mod` se repite en el `.rs`, pero ahí le falta `pub`", malentendido = "el-rs-repite-su-mod" },
+    { texto = "Hay un `toldos` dentro de otro, y sobra el de dentro", correcta = true },
+    { texto = "Un `.rs` ya es un módulo, y no hay que darlo de alta", malentendido = "cada-rs-es-un-modulo" },
+]

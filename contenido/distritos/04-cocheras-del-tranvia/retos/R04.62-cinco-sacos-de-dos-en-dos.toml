@@ -1,0 +1,103 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.62"
+tipo = "encontrar_bug"
+titulo = "Cinco sacos, de dos en dos"
+nivel = "N3"
+conceptos = ["C04.5", "C02.1"]
+estado = "publicado"
+personaje = "palanca"
+etiquetas = ["desastre-palanca"]
+enunciado = "El plan del Palanca: subir cinco sacos al tranvía, de dos en dos, y dejar en el andén el que sobre. Después del segundo viaje, el programa se para con un error. Toca la línea culpable y arréglala:"
+enunciado_facil = "El plan del Palanca es subir 5 sacos al tranvía, de 2 en 2. El que sobre se queda en el andén. Después del segundo viaje, el programa se para con un error. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let mut sacos: u32 = 5;
+    let mut viaje = 0;
+    while sacos != 0 {
+        sacos -= 2;
+        viaje += 1;
+        println!("Viaje {viaje}: quedan {sacos}");
+    }
+    println!("En el andén: {sacos}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Con 1 saco, `sacos != 0` da `true`, y la vuelta intenta quitar 2. En un `u32` no caben números negativos, y la inspectora detiene el
+programa. `sacos > 0` no lo arregla: el 1 también es mayor que 0. La [[condicion|condición]] tiene que preguntar por lo que esa
+[[vuelta]] necesita: que queden dos sacos por lo menos.
+"""
+explicacion_facil = """
+Con 1 saco, `sacos != 0` da `true`, y la vuelta intenta quitar 2.
+En un `u32` no caben números negativos.
+El programa se para.
+Es un pánico: llega la inspectora.
+
+`sacos > 0` no lo arregla, porque 1 también es mayor que 0.
+
+La [[condicion|condición]] tiene que preguntar por lo que necesita esa [[vuelta]].
+Hacen falta 2 sacos por lo menos: `sacos >= 2`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando queda un solo saco, ¿se da otra vuelta? ¿Qué intenta hacer esa vuelta?" },
+    { herramienta = "rayos_x", texto = "Apunta con cuántos sacos empieza cada vuelta: 5, 3 y 1. ¿Con cuáles se puede hacer la resta?", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Para repartir en grupos de cuatro: `while gente >= 4 { gente -= 4; }`. Con 9, da dos vueltas y queda 1." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 5, mensaje = "attempt to subtract with overflow" }
+salida = '''
+Viaje 1: quedan 3
+Viaje 2: quedan 1
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Viaje 1: quedan 3
+Viaje 2: quedan 1
+En el andén: 1
+'''
+lineas_culpables = [4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 4, texto = "    while sacos >= 2 {" },
+    { linea = 4, texto = "    while sacos > 1 {", nota = "Es lo mismo que `sacos >= 2`. Con el 2 se lee de una vez cuántos sacos hacen falta." },
+    { linea = 4, texto = "    while 2 <= sacos {", nota = "Es la misma pregunta que `sacos >= 2`, leída desde el otro lado." },
+    { linea = 4, texto = "    while 1 < sacos {", nota = "Funciona. Se lee antes con la variable delante: `sacos >= 2`." },
+    { linea = 4, texto = "    while sacos != 1 {", nota = "Con cinco sacos funciona, porque se llega justo al 1. Con cuatro se saltaría el 1, y el programa volvería a detenerse. Mejor `sacos >= 2`." },
+    { linea = 4, texto = "    while viaje < 2 {", nota = "Con cinco sacos son dos viajes, y funciona. Con otros habría que cambiar el número. Mejor `sacos >= 2`." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    while sacos > 0 {"
+malentendido = "la-condicion-se-cumple-siempre"
+feedback = "Dice que no se baje de 0, pero solo lo pregunta al empezar la vuelta. Con 1 saco da `true`, se entra, y la resta se pasa igual."
+resultado = "panico"
+panico = { linea = 5, mensaje = "attempt to subtract with overflow" }
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 5
+texto = "        sacos -= 1;"
+malentendido = "lo-que-sobra-da-igual"
+feedback = "Ya no se detiene, pero el plan era llevar los sacos de dos en dos: así salen cinco viajes, y no sobra ninguno."
+resultado = "compila"
+salida = '''
+Viaje 1: quedan 4
+Viaje 2: quedan 3
+Viaje 3: quedan 2
+Viaje 4: quedan 1
+Viaje 5: quedan 0
+En el andén: 0
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 5
+malentendido = "la-u-admite-negativos"
+feedback = "Aquí se detiene: 1 menos 2 no cabe en un `u32`. Pero la resta es la del plan. Mira qué línea ha dejado llegar hasta ella con un solo saco."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "cualquier-tipo-sirve"
+feedback = "En un `i32` cabría el -1, y sería peor: el bucle seguiría restando sin pasar nunca por el 0. No hay sacos negativos, así que el tipo está bien elegido."

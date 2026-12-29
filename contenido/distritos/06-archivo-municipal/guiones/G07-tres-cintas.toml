@@ -1,0 +1,155 @@
+# Guion G07-tres-cintas: la lámina de R07.47 y R07.48, con su mismo código, que es el de J07. Compila (C07.4, C07.1, C07.3).
+#
+# De las vueltas iguales se da una y se salta a la que cambia algo: `i` pasa de 16 a 8 en un paso, y la narración lo dice.
+id = "G07-tres-cintas"
+titulo = "Tres cintas y una función"
+escena = "memoria"
+simplificado = "Las vueltas en las que solo se resta 1 van juntas en un paso."
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+resultado = { tipo = "compila", salida = "[acorazada]\n[botín]\n[]\n" }
+
+[[paso]]
+linea = 13
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "declarar", variable = "cinta", tipo = "String", valor = { texto = "cámara acorazada" } }]
+narracion = "Dieciséis letras contando el espacio, y diecisiete bytes: la primera `á` ocupa dos."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "entrar", funcion = "ultima_palabra", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "cinta", tipo = "visita", tramo = [0, 17] } } },
+    ] },
+]
+narracion = "La función pide un `&str` y recibe un pase a la cinta entera."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "bytes", tipo = "&[u8]", valor = { copiar = "texto" } }]
+narracion = "`bytes` mira la misma cinta, pero como una fila de bytes: ahí se puede pedir una posición suelta. No se copia nada."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "bytes" }, { op = "declarar", variable = "i", tipo = "usize", mutable = true, valor = { entero = 17 } }]
+narracion = "`i` empieza en 17, justo detrás del último byte, que es el 16."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "i" }]
+narracion = "17 es mayor que 0: primera vuelta."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "bytes" }, { op = "usar", variable = "i" }]
+narracion = "En la posición 16 hay una `a`. No es un espacio."
+
+[[paso]]
+linea = 8
+ops = [{ op = "asignar", variable = "i", valor = { entero = 8 } }]
+narracion = "Se resta 1 y se vuelve a mirar. Así nueve veces, letra a letra, hasta que `i` llega a 8."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "bytes" }, { op = "usar", variable = "i" }]
+narracion = "En la 7 está el espacio. Ocupa un solo byte, así que ahí se puede cortar sin partir ninguna letra."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "i" }, { op = "volver", valor = { pase = { de = "texto", tipo = "visita", tramo = [8, 17] } } }]
+narracion = "Se entrega el tramo que va de la 8 al final. Es un pase a la cinta de `main`: por eso puede salir de la función."
+
+[[paso]]
+linea = 15
+ops = [{ op = "imprimir", texto = "[acorazada]" }]
+narracion = "`main` lo imprime, y el pase se acaba."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "entrar", funcion = "ultima_palabra", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { literal = "botín" } },
+    ] },
+]
+narracion = "Ahora, un literal. Está en la pared, y la función no nota la diferencia."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "i", tipo = "usize", mutable = true, valor = { entero = 6 } }]
+narracion = "Cinco letras y seis bytes: la `í` ocupa dos."
+
+[[paso]]
+linea = 8
+ops = [{ op = "asignar", variable = "i", valor = { entero = 0 } }]
+narracion = "Seis vueltas sin encontrar ningún espacio, y `i` llega a 0."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "i" }]
+narracion = "0 no es mayor que 0: el bucle se acaba."
+
+[[paso]]
+linea = 10
+ops = [{ op = "volver", valor = { copiar = "texto" } }]
+narracion = "Si no hay espacios, todo es una sola palabra. Se entrega el texto tal como llegó."
+
+[[paso]]
+linea = 16
+ops = [{ op = "imprimir", texto = "[botín]" }]
+narracion = "Con su tilde entera."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "entrar", funcion = "ultima_palabra", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { literal = "" } },
+    ] },
+]
+narracion = "Y un texto vacío."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "i", tipo = "usize", mutable = true, valor = { entero = 0 } }]
+narracion = "Ningún byte: `i` ya empieza en 0."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "i" }]
+narracion = "Ni una vuelta. Menos mal: aquí no hay ningún último byte que mirar."
+
+[[paso]]
+linea = 10
+ops = [{ op = "volver", valor = { copiar = "texto" } }]
+narracion = "Se entrega lo que llegó, que era nada."
+
+[[paso]]
+linea = 17
+ops = [{ op = "imprimir", texto = "[]" }]
+narracion = "Entre los corchetes no hay nada, y es lo correcto."
+
+[[paso]]
+linea = 18
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `cinta` y se vacía su taquilla. Han salido tres trozos, y no se ha copiado ninguno."

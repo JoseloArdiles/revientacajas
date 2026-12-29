@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.21"
+tipo = "compila"
+titulo = "Treinta fichas y un cajón"
+nivel = "N1"
+conceptos = ["C08.4", "C03.2"]
+estado = "publicado"
+enunciado = "En el armario se abren los cajones por su número. ¿Compila este programa?"
+codigo = '''
+struct Cajon(u32);
+
+fn abrir(cajon: Cajon) {
+    println!("Abro el cajón {}", cajon.0);
+}
+
+fn main() {
+    abrir(Cajon(7));
+    let fichas = 30;
+    abrir(fichas);
+}
+'''
+libro = "5.1"
+explicacion = """
+Un `Cajon` lleva dentro un número, pero su tipo no es `u32`. En la línea 10 llega un 30 a secas, y el Escribano lo para: artículo
+E0308. Hace bien, porque son 30 fichas, y no el cajón 30. Para eso sirve una [[struct-de-tupla|estructura de tupla]] con un solo
+[[campo]]: para que nadie confunda dos números.
+"""
+explicacion_facil = """
+Un `Cajon` lleva un número dentro, pero no es un `u32`.
+Son 2 tipos distintos.
+
+La línea 10 le da a `abrir` un 30, que es un número suelto.
+Pero `abrir` pide un `Cajon`. Es el artículo E0308.
+
+El error te ayuda: ese 30 son fichas, no el cajón 30.
+Para eso sirve una [[struct-de-tupla|estructura de tupla]] con un solo [[campo]].
+Así nadie confunde 2 números.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `Cajon` lleva dentro un `u32`. ¿Son por eso el mismo tipo?" },
+    { herramienta = "rayos_x", texto = "Compara lo que pide la firma con lo que recibe en cada llamada.", lineas = [3, 8, 10] },
+    { herramienta = "chuleta", texto = "Con `struct Piso(u32);` y `fn subir(hasta: Piso)`, se sube con `subir(Piso(4))`. `subir(4)` no compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 10 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la línea 1 falta el nombre del campo"
+malentendido = "todo-campo-lleva-rotulo"
+feedback = "Con llaves haría falta. Con paréntesis, los campos van sin nombre y se piden por su posición: `cajon.0`."
+
+[[compila.motivos]]
+texto = "En la línea 10 llega un número, y se pide un `Cajon`"
+correcto = true
+
+[[compila.motivos]]
+texto = "En la línea 10, la variable se tiene que llamar `cajon`"
+malentendido = "los-argumentos-van-por-nombre"
+feedback = "El nombre da igual: lo que tiene que coincidir es el tipo. Un número que se llamara `cajon` tampoco serviría."
+
+[[compila.salidas]]
+salida = '''
+Abro el cajón 7
+Abro el cajón 30
+'''
+malentendido = "la-ficha-es-su-numero"
+feedback = "Si la función pidiera un `u32`, saldría eso. Pide un `Cajon`, y un número suelto no lo es."
+
+[[compila.salidas]]
+salida = '''
+Abro el cajón 7
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "La primera llamada está bien. Pero con una sola línea mal ya no hay programa, y no se abre ningún cajón."

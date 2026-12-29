@@ -1,0 +1,24 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `paginas` ([i32; 3]) guarda [4, 12, 9] en la bandeja.
+   bandeja b1 de main
+     c6 paginas: [i32; 3], vivo, [4, 12, 9]
+── Paso 3 · línea 3
+   Línea 3: `seccion` (String) es dueño de la taquilla 08: «Sucesos», 7 de 7 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c6 paginas: [i32; 3], vivo, [4, 12, 9]
+     c9 seccion: String, vivo, llave l8 de t7
+   taquilla t7 n.º 08: «Sucesos», 7 de Some(7), ocupada
+── Paso 4 · línea 4
+   Línea 4: Artículo E0277: un texto no se abre con un solo número. Pida un tramo, y mídalo en bytes.
+   bandeja b1 de main
+     c6 paginas: [i32; 3], vivo, [4, 12, 9]
+     c9 seccion: String, vivo, llave l8 de t7
+   taquilla t7 n.º 08: «Sucesos», 7 de Some(7), ocupada
+   ✕ E0277 en la línea 4, relacionadas [], culpable Some("c9"), piezas []

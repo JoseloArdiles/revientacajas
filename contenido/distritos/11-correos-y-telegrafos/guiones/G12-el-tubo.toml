@@ -1,0 +1,68 @@
+# Guion G12-el-tubo: `?` abre los `Ok` y devuelve los `Err` a quien llamó (C12.4). Compila.
+id = "G12-el-tubo"
+titulo = "El error vuelve por el tubo a quien llamó"
+escena = "memoria"
+codigo = '''
+use std::num::ParseIntError;
+
+fn pesar(a: &str, b: &str) -> Result<u32, ParseIntError> {
+    let carton: u32 = a.parse()?;
+    let cinta: u32 = b.parse()?;
+    Ok(carton + cinta)
+}
+
+fn main() {
+    let peso = pesar("300", "poco");
+    println!("{}", peso.is_err());
+}
+'''
+resultado = { tipo = "compila", salida = "true\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "trae el nombre del error, para poder escribirlo en la firma" },
+    { linea = 6, motivo = "con un `Err` en la línea 5, aquí no se llega" },
+]
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "pesar", firma = 3, argumentos = [
+        { parametro = "a", tipo = "&str", valor = { literal = "300" } },
+        { parametro = "b", tipo = "&str", valor = { literal = "poco" } },
+    ] },
+]
+narracion = "`main` encarga el peso a `pesar`, y se queda esperando su telegrama."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "a" },
+    { op = "declarar", variable = "carton", tipo = "u32", valor = { entero = 300 } },
+]
+narracion = "El primer `parse` contesta `Ok(300)`. `?` abre el telegrama, saca el 300 y la función sigue."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "b" },
+]
+narracion = "El segundo contesta con un `Err`: de «poco» no sale un número."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "volver", a = "peso", tubo = true, valor = { variante = { tipo = "Result<u32, ParseIntError>", nombre = "Err", datos = [{ formulario = { tipo = "ParseIntError", campos = [["kind", { variante = { tipo = "IntErrorKind", nombre = "InvalidDigit" } }]] } }] } } },
+]
+narracion = "`?` no se queda el error: lo mete en el tubo y vuelve a quien llamó. `pesar` acaba aquí. A la línea 6 no se llega."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "peso" },
+    { op = "imprimir", texto = "true" },
+]
+narracion = "Ahora el telegrama lo tiene `main`, y decide qué hacer con él. El programa sigue."

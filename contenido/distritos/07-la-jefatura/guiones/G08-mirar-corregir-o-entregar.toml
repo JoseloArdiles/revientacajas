@@ -1,0 +1,115 @@
+# Guion G08-mirar-corregir-o-entregar: la lámina de R08.4, con su mismo código. `&self`, `&mut self` y `self` (C08.6). Compila.
+# Cada método acaba en el mismo paso en el que hace lo suyo: así caben los tres.
+id = "G08-mirar-corregir-o-entregar"
+titulo = "Mirar, corregir o entregar la ficha"
+escena = "memoria"
+codigo = '''
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+impl Caja {
+    fn botin_visible(&self) -> u32 {
+        self.botin
+    }
+
+    fn gastar_intento(&mut self) {
+        self.intentos -= 1;
+    }
+
+    fn vaciar(self) -> u32 {
+        self.botin
+    }
+}
+
+fn main() {
+    let mut caja = Caja {
+        botin: 500,
+        intentos: 5,
+    };
+    caja.gastar_intento();
+    let caja = caja; // ya no cambia
+    println!("Se ven {} monedas", caja.botin_visible());
+    println!("Me llevo {}", caja.vaciar());
+}
+'''
+resultado = { tipo = "compila", salida = "Se ven 500 monedas\nMe llevo 500\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "el formulario se dibuja al rellenar la ficha, en la línea 21" },
+    { linea = 2, motivo = "es un renglón del formulario" },
+    { linea = 3, motivo = "es un renglón del formulario" },
+    { linea = 6, motivo = "solo abre el bloque de los métodos" },
+]
+
+[[paso]]
+linea = 20
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. Los tres métodos están escritos más arriba, pero todavía no los ha llamado nadie."
+
+[[paso]]
+linea = 21
+ops = [
+    { op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32", "intentos: u32"] },
+    { op = "declarar", variable = "caja", mutable = true, valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { entero = 500 }],
+        ["intentos", { entero = 5 }],
+    ] } } },
+]
+narracion = "Con el formulario `Caja` se rellena una ficha, `caja`. Lleva `mut`: se podrá corregir."
+
+[[paso]]
+linea = 25
+ops = [
+    { op = "entrar", funcion = "gastar_intento", firma = 11, argumentos = [
+        { parametro = "self", tipo = "&mut Caja", valor = { pase = { de = "caja", tipo = "obra" } } },
+    ] },
+]
+narracion = "Dentro de un método, `self` es la ficha que va delante del punto. `gastar_intento` pide `&mut self`: un pase de obra para corregirla."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "asignar", variable = "self.intentos", valor = { entero = 4 } },
+    { op = "cerrar_ambito" },
+]
+narracion = "El método resta 1 en la ficha de `caja`, que es la única que hay, y termina. Su pase se acaba con él y el cambio se queda: 4 intentos."
+
+[[paso]]
+linea = 26
+ops = [{ op = "mover", de = "caja", a = "caja" }]
+narracion = "Se acabaron las correcciones: la ficha pasa a otra variable `caja`, esta vez sin `mut`. Desde aquí, nadie puede sacar de ella un pase de obra."
+
+[[paso]]
+linea = 27
+ops = [
+    { op = "entrar", funcion = "botin_visible", firma = 7, argumentos = [
+        { parametro = "self", tipo = "&Caja", valor = { pase = { de = "caja", tipo = "visita" } } },
+    ] },
+]
+narracion = "`botin_visible` pide `&self`: un pase de visita. Para consultar un renglón no hace falta más."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "volver", valor = { copiar = "self.botin" } },
+    { op = "imprimir", texto = "Se ven 500 monedas" },
+]
+narracion = "Vuelve una fotocopia del 500, y `main` la imprime. La ficha sigue en su sitio, entera."
+
+[[paso]]
+linea = 28
+ops = [
+    { op = "entrar", funcion = "vaciar", firma = 15, argumentos = [
+        { parametro = "self", tipo = "Caja", valor = { mover = "caja" } },
+    ] },
+]
+narracion = "`vaciar` pide `self`, sin `&`: no quiere un pase, quiere la ficha. `caja` la entrega entera y se queda con el sello Movido."
+
+[[paso]]
+linea = 16
+ops = [
+    { op = "volver", valor = { copiar = "self.botin" } },
+    { op = "imprimir", texto = "Me llevo 500" },
+]
+narracion = "El 500 vuelve a `main` y la ficha se va con el método. A `caja` ya no se le puede pedir nada, y ese es el recado de `self`: esta caja se acabó."

@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+# Se elige en vez de escribir: así caben enteras, también en un móvil, las cuatro líneas con `parse` y `expect`.
+id = "R04.41"
+tipo = "arreglar"
+titulo = "Lo que se teclea"
+nivel = "N3"
+conceptos = ["C04.10", "C02.9"]
+estado = "publicado"
+enunciado = "Lo que se teclea en la garita llega como texto, y `parse` saca el número. Pero así no compila, y la caja no se abre. ¿Con qué línea 4 imprime `El 37: clac`?"
+enunciado_facil = "Lo que se teclea en la garita llega como texto. `parse` saca el número. Pero así no compila, y la caja no se abre. ¿Con qué línea 4 imprime `El 37: clac`?"
+codigo = '''
+fn main() {
+    let secreto = 37;
+    let dato = "37";
+    @@linea:let n = dato.parse().expect("número");@@
+    if n == secreto {
+        println!("El {n}: clac");
+    } else {
+        println!("El {n} no es");
+    }
+}
+'''
+libro = "2"
+explicacion = """
+`parse` sabe convertir un texto en muchos tipos, y hay que decirle en cuál: `let n: u32`. Sin eso, artículo E0284. Lo que entrega
+todavía no es el número, porque quizá alguien haya tecleado una letra. `expect` lo saca y, si no lo hay, para el programa con ese
+mensaje.
+"""
+explicacion_facil = """
+`parse` puede convertir un texto en muchos tipos.
+Hay que decirle en cuál: `let n: u32`.
+Sin eso no compila.
+Es el artículo E0284.
+
+`parse` no entrega todavía el número, porque alguien puede teclear una letra.
+`expect` saca el número.
+Si no hay ningún número, `expect` para el programa con ese mensaje.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`parse` puede dar un `u8`, un `i32`, un `f64`… ¿Quién le dice cuál se quiere?" },
+    { herramienta = "rayos_x", texto = "El `help:` de la ficha marca con `+++` lo que falta. Mira qué línea lo añade y conserva lo que ya estaba bien.", lineas = [4] },
+    { herramienta = "chuleta", texto = "Aquí sí se dice: `let hora: u8 = \"9\".parse().expect(\"hora\");`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0284", linea = 4 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+El 37: clac
+'''
+
+[[arreglar.propuestas]]
+zonas = { linea = 'let mut n = dato.parse().expect("número");' }
+malentendido = "mut-por-si-acaso"
+feedback = "`mut` es para cambiar el valor después, y `n` no cambia. El Escribano pide otra cosa: que se diga de qué tipo es."
+
+[[arreglar.propuestas]]
+zonas = { linea = 'let n: u32 = dato.parse();' }
+malentendido = "parse-entrega-el-numero"
+feedback = "El tipo está bien puesto. Pero lo que da `parse` no es el número tal cual, porque el texto podría ser otra cosa: quien lo saca es `expect`."
+
+[[arreglar.propuestas]]
+zonas = { linea = 'let n: u32 = dato.parse().expect("número");' }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { linea = 'let n = dato as u32;' }
+malentendido = "as-saca-numeros-de-textos"
+feedback = "`as` cambia un número por otro, y `dato` no es ningún número: es un texto con dos cifras. Para leerlo está `parse`."

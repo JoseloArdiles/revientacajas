@@ -1,0 +1,519 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.36"
+tipo = "escribir"
+titulo = "Las llaves que no caben"
+nivel = "N3"
+conceptos = ["C03.3", "C02.4"]
+estado = "publicado"
+enunciado = "Escribe una función `sobran` que reciba cuántas llaves hay y cuántas caben en cada caja, las dos `u32`, y devuelva las que quedan sueltas. En `main`, imprime `Sobran: 2`, llamándola con 17 y 5:"
+enunciado_facil = "Escribe la función `sobran`. Recibe 2 `u32`: cuántas llaves hay y cuántas caben en cada caja. Devuelve las llaves que quedan sueltas. En `main`, llámala con 17 y 5 e imprime `Sobran: 2`:"
+libro = "3.3"
+explicacion = """
+`fn sobran(llaves: u32, caja: u32) -> u32` dice qué entra y qué sale. Con 17 llaves se llenan tres cajas de 5 y quedan 2: eso
+es `llaves % caja`, el [[resto]]. Va en la última línea, sin `;`. En `main` se llama con `sobran(17, 5)`, y el valor va en unas
+`{}`.
+"""
+explicacion_facil = """
+`fn sobran(llaves: u32, caja: u32) -> u32` dice qué entra y qué sale.
+
+Con 17 llaves se llenan 3 cajas de 5.
+Quedan 2 sueltas.
+Eso es el [[resto]]: `llaves % caja`.
+Va en la última línea, sin `;`.
+
+En `main` se llama con `sobran(17, 5)`.
+El valor se pone en el texto con `{}`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos funciones: `sobran`, que calcula, y `main`, que la llama e imprime. ¿Qué signo da lo que sobra al repartir?" },
+    { herramienta = "rayos_x", texto = "La firma lleva dos parámetros con su tipo, y una flecha con el de lo que sale. En el texto de `println!` van unas `{}`." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con otra cuenta:", codigo = '''
+fn docenas(huevos: u32) -> u32 {
+    huevos / 12
+}
+
+fn main() {
+    println!("Docenas: {}", docenas(30));
+}
+''', salida = '''
+Docenas: 2
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sobran: 2
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["sobran"]
+# Las mismas pocas ideas combinadas: con o sin `return` o variable, los números en variables o no, y qué función va antes.
+aceptados = [
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+''',
+'''
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    println!("Sobran: {}", sobran(17, 5));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let fuera = sobran(17, 5);
+    println!("Sobran: {}", fuera);
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    println!("Sobran: {}", sobran(tiene, caben));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let tiene = 17;
+    let caben = 5;
+    let fuera = sobran(tiene, caben);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    println!("Sobran: {}", sobran(llaves, caja));
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    llaves % caja
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    return llaves % caja;
+}
+''',
+'''
+fn main() {
+    let llaves = 17;
+    let caja = 5;
+    let fuera = sobran(llaves, caja);
+    println!("Sobran: {fuera}");
+}
+
+fn sobran(llaves: u32, caja: u32) -> u32 {
+    let resto = llaves % caja;
+    resto
+}
+''',
+]

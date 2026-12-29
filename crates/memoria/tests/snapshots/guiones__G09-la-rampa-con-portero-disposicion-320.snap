@@ -1,0 +1,74 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-la-rampa-con-portero a 320 de ancho, 912 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · Sonando { segundos: u32 } · Policia (18, 36) 284×114 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+── Paso 2 · línea 7
+   zona-tablero   zona «La mesa»                             (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · Sonando { segundos: u32 } · Policia (18, 36) 284×114
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+   b2             bandeja de main                            (8, 550) 304×56 halo
+── Paso 3 · línea 8
+   zona-tablero   zona «La mesa»                             (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 284×114
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+   b2             bandeja de main                            (8, 550) 304×120
+   c5             casillero a Vivo [posición 2 de 3]         (18, 576) 284×80 halo
+   f4             campo segundos Some("3")                   (26, 624) 268×26
+── Paso 4 · línea 9
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 284×114
+   boca           boca «match a» None                        (18, 158) 284×46
+   j7             rampa Quieta «Alarma::Apagada»             (18, 208) 284×54 halo
+   j8             rampa Quieta «Alarma::Sonando { segundos } if segundos > 10»  (18, 266) 284×75 halo
+   j9             rampa Quieta «Alarma::Sonando { .. }»      (18, 345) 284×54 halo
+   j10            rampa Quieta «Alarma::Policia»             (18, 403) 284×54 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+   b2             bandeja de main                            (8, 550) 304×176
+   c5             casillero a Vivo [posición 2 de 3]         (18, 576) 284×80
+   f4             campo segundos Some("3")                   (26, 624) 268×26
+   c6             casillero texto SinValor                   (18, 664) 284×48 halo
+── Paso 5 · línea 14
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 284×114
+   boca           boca «match a» Some("Alarma::Sonando { segundos: 3 }") (18, 158) 284×46
+   j7             rampa Mal «Alarma::Apagada» no encaja      (18, 208) 284×54
+   j8             rampa Mal «Alarma::Sonando { segundos } if segundos > 10» encaja, pero el portero no la deja pasar (18, 266) 284×120
+   j9             rampa Activa «Alarma::Sonando { .. }» por aquí (18, 390) 284×54
+   j10            rampa Quieta «Alarma::Policia»             (18, 448) 284×54
+   j11            ficha Alarma::Sonando { segundos: 3 }      (267, 409) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+   b2             bandeja de main                            (8, 550) 304×176
+   c5             casillero a Vivo [posición 2 de 3]         (18, 576) 284×80
+   f4             campo segundos Some("3")                   (26, 624) 268×26
+   c6             casillero texto Vivo                       (18, 664) 284×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 842) 304×62
+   r12            rótulo «¡corre!»                           (18, 870) 72×26 halo
+   k-r12-c6       Rotulo: (294, 688) → (54, 870)
+── Paso 6 · línea 17
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 304×506
+   j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 284×114
+   boca           boca «match a» Some("Alarma::Sonando { segundos: 3 }") (18, 158) 284×46
+   j7             rampa Mal «Alarma::Apagada» no encaja      (18, 208) 284×54
+   j8             rampa Mal «Alarma::Sonando { segundos } if segundos > 10» encaja, pero el portero no la deja pasar (18, 266) 284×120
+   j9             rampa Activa «Alarma::Sonando { .. }» por aquí (18, 390) 284×54
+   j10            rampa Quieta «Alarma::Policia»             (18, 448) 284×54
+   j11            ficha Alarma::Sonando { segundos: 3 }      (267, 409) 26×26
+   zona-mostrador zona «Mostrador (pila)»                    (8, 522) 304×212
+   zona-consigna  zona «Consigna (montículo)»                (8, 750) 304×76
+   b2             bandeja de main                            (8, 550) 304×176
+   c5             casillero a Vivo [posición 2 de 3]         (18, 576) 284×80
+   f4             campo segundos Some("3")                   (26, 624) 268×26
+   c6             casillero texto Vivo                       (18, 664) 284×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 842) 304×62
+   r12            rótulo «¡corre!»                           (18, 870) 72×26
+   k-r12-c6       Rotulo: (294, 688) → (54, 870)

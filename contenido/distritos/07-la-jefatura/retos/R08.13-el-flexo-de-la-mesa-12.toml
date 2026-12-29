@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.13"
+tipo = "hueco"
+titulo = "El flexo de la mesa 12"
+nivel = "N1"
+conceptos = ["C08.1", "C02.5"]
+estado = "publicado"
+enunciado = "Arriba está el formulario en blanco, y dentro de `main`, la ficha rellena de un flexo. ¿Qué va en cada hueco?"
+enunciado_facil = "Arriba está el formulario en blanco: el `struct`. Dentro de `main` está la ficha rellena de un flexo. ¿Qué va en cada hueco?"
+codigo = '''
+struct Flexo {
+    mesa: u32,
+    roto: @@molde@@,
+}
+
+fn main() {
+    let flexo = Flexo {
+        mesa: 12,
+        roto: @@dato@@,
+    };
+    println!("Mesa {}", flexo.mesa);
+    println!("Roto: {}", flexo.roto);
+}
+'''
+libro = "5.1"
+explicacion = """
+En el formulario, detrás del nombre de cada [[campo]] va **de qué tipo** es: `roto: bool`. En la ficha se repite el nombre, y detrás va
+ya **el valor**: `roto: true`. Se parecen mucho, pero arriba todavía no se habla de ningún flexo, y abajo sí: del de la mesa 12. Con
+ese mismo formulario se puede rellenar la ficha de otro que funcione, con `roto: false`.
+"""
+explicacion_facil = """
+En el formulario, detrás del nombre de cada [[campo]] va **su tipo**: `roto: bool`.
+En la ficha, detrás del nombre va **el valor**: `roto: true`.
+
+Se parecen mucho, pero dicen cosas distintas.
+El formulario vale para todos los flexos.
+La ficha habla de uno solo: el de la mesa 12.
+Con el mismo formulario puedes rellenar la ficha de otro flexo, con `roto: false`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un impreso en blanco, ¿pone ya la respuesta, o qué clase de dato hay que escribir en ese renglón?" },
+    { herramienta = "rayos_x", texto = "El renglón de `mesa` está hecho en los dos sitios. Compara lo que lleva detrás de los dos puntos.", lineas = [2, 8] },
+    { herramienta = "chuleta", texto = "`struct Taza { cafe: bool }` dice qué se apunta de una taza. `Taza { cafe: false }` es una taza que no tiene café." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Mesa 12
+Roto: true
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["true", "u32", "bool"]
+
+[[hueco.huecos]]
+id = "molde"
+ancho = 6
+aceptadas = [{ texto = "bool" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "true"
+malentendido = "el-formulario-lleva-los-valores"
+feedback = "Eso es una respuesta, y el formulario está en blanco. Ahí va de qué tipo será, como en `mesa: u32`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "true-es-un-uno"
+feedback = "Un `u32` es un número, y en la ficha no se escribe un 1, sino `true`. Para sí o no, el tipo es otro."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]
+
+[[hueco.huecos]]
+id = "dato"
+ancho = 6
+aceptadas = [{ texto = "true" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "bool"
+malentendido = "el-formulario-lleva-los-valores"
+feedback = "Es el tipo, y ya está dicho arriba. Aquí se rellena la ficha de un flexo de verdad: ¿está roto o no? Artículo E0423."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 9 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "el-formulario-lleva-los-valores"
+feedback = "También es un tipo, y los tipos van en el `struct`. En la ficha se escribe el dato, como el 12 de la mesa."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 9 }]

@@ -1,0 +1,56 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.49-el-doble-de-un-caracter.toml
+---
+{
+  "reto": "R02.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "El doble de 4 es 104\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta cuenta=cifra as u32 * 2",
+      "compila": true,
+      "salida": "El doble de 4 es 104\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta cuenta=(cifra as u8 * 2) - 48",
+      "compila": true,
+      "salida": "El doble de 4 es 56\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta cuenta=(cifra as u8 - 48) * 2",
+      "compila": true,
+      "salida": "El doble de 4 es 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta cuenta=cifra as u8 - 48 * 2",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 3,
+        "archivo": "src/main.rs"
+      }
+    }
+  ]
+}

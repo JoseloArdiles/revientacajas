@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.20-la-casilla-de-urgente.toml
+---
+{
+  "reto": "R12.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "provided string was not `true` or `false`\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta casilla=\"true\"",
+      "compila": true,
+      "salida": "Sale esta noche\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta casilla=\"yes\"",
+      "compila": true,
+      "salida": "provided string was not `true` or `false`\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta casilla=\"1\"",
+      "compila": true,
+      "salida": "provided string was not `true` or `false`\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.51"
+tipo = "hueco"
+titulo = "El bar cierra con el telón arriba"
+nivel = "N2"
+conceptos = ["C09.1", "C03.2"]
+estado = "publicado"
+enunciado = "Cuando se levanta el telón, el bar del casino cierra. La última línea tiene que ser `Vuelva luego`. ¿Qué va en cada hueco?"
+codigo = '''
+#[derive(Debug)]
+enum Telon {
+    Abierto,
+    Cerrado,
+}
+enum Bar {
+    Abierto,
+    Cerrado,
+}
+fn pedir(bar: @@tipo@@) {
+    match bar {
+        Bar::Abierto => println!("¿Qué va a ser?"),
+        Bar::Cerrado => println!("Vuelva luego"),
+    }
+}
+
+fn main() {
+    println!("Telón: {:?}", Telon::Cerrado);
+    pedir(Bar::Abierto);
+    println!("Telón: {:?}", Telon::Abierto);
+    pedir(@@como@@);
+}
+'''
+libro = "6.1"
+explicacion = """
+La [[firma]] pide un tipo, y el tipo es el [[enum]] entero: `Bar`. Así `pedir` sirve para cualquiera de sus posiciones. En la llamada va un valor, y
+un valor está en una sola posición: `Bar::Cerrado`. La del telón se llama igual, pero es de otro selector, y `pedir` no la acepta.
+"""
+explicacion_facil = """
+La [[firma]] pide un tipo. El tipo es el [[enum]] entero: `Bar`.
+Así `pedir` sirve para todas sus variantes.
+
+En la llamada va un valor. Un valor es una sola variante: `Bar::Cerrado`.
+
+`Telon::Cerrado` se llama igual, pero es de otro `enum`. `pedir` no lo acepta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En una firma se dice qué clase de cosa entra. En una llamada se entrega una en concreto. ¿Cuál es cuál?" },
+    { herramienta = "rayos_x", texto = "Mira las bocas de las rampas y la otra llamada. ¿De qué selector son?", lineas = [12, 13, 19] },
+    { herramienta = "chuleta", texto = "Con `enum Lado { Izquierda, Derecha }` se escribe `fn girar(lado: Lado)`, y se llama con `girar(Lado::Derecha)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Telón: Cerrado
+¿Qué va a ser?
+Telón: Abierto
+Vuelva luego
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Telon::Cerrado", "Bar", "Telon", "Bar::Cerrado"]
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 14
+aceptadas = [{ texto = "Bar" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Bar::Cerrado"
+malentendido = "cada-variante-es-un-tipo"
+feedback = "Una posición no es un tipo. El tipo es el selector entero, y con él la función acepta el bar abierto y el cerrado."
+resultado = "no_compila"
+errores = [{ codigo = "E0573", linea = 10 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Telon"
+malentendido = "mismo-nombre-misma-posicion"
+feedback = "El telón también tiene `Abierto` y `Cerrado`, pero los suyos. Mira de quién son las posiciones de las dos rampas."
+
+[[hueco.huecos]]
+id = "como"
+ancho = 14
+aceptadas = [{ texto = "Bar::Cerrado" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Telon::Cerrado"
+malentendido = "mismo-nombre-misma-posicion"
+feedback = "Se llama `Cerrado`, sí, pero es del telón. `pedir` quiere saber cómo está el bar: artículo E0308."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 21 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Bar"
+malentendido = "un-enum-lleva-todas-a-la-vez"
+feedback = "Eso es el selector, sin decir dónde apunta la aguja. Hay que elegir una de sus posiciones."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 21 }]

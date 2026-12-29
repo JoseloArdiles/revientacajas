@@ -1,0 +1,114 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-tres-cargas-en-el-muelle a 1280 de ancho, 283 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero ancla Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «hierro» (6 casillas)          (691, 36) 108×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero ancla Vivo                       (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48 halo
+   t3             taquilla 08 «hierro» (6 casillas)          (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (845, 100)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×175
+   c5             casillero ancla Vivo                       (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48
+   a9             bloque de la línea 4                       (18, 174) 561×27 halo
+   t3             taquilla 08 «hierro» (6 casillas)          (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (845, 100)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×231
+   c5             casillero ancla Movido { linea: 5 }        (18, 62) 561×48 halo
+   c8             casillero bulto Vivo                       (18, 118) 561×48
+   a9             bloque de la línea 4                       (18, 174) 561×83
+   c10            casillero caja Vivo                        (28, 196) 541×48 halo
+   t3             taquilla 08 «hierro» (6 casillas)          (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   l7             llave de la 09                             (543, 128) 28×28
+   l4             llave de la 08                             (533, 206) 28×28 halo
+   k-l7           Llave: (571, 142) → (845, 100)
+   k-l4           Llave: (561, 220) → (691, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×231
+   c5             casillero ancla Movido { linea: 5 }        (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48
+   a9             bloque de la línea 4                       (18, 174) 561×83
+   c10            casillero caja Vivo                        (28, 196) 541×48 halo
+   t3             taquilla 08 «hierro» (6 casillas)          (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   l7             llave de la 09                             (543, 128) 28×28
+   l4             llave de la 08                             (533, 206) 28×28
+   k-l7           Llave: (571, 142) → (845, 100)
+   k-l4           Llave: (561, 220) → (691, 69)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero ancla Movido { linea: 5 }        (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48
+   t3             taquilla 08 «» (6 casillas)                (691, 36) 108×64 halo
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l7           Llave: (571, 142) → (845, 100)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×200
+   c5             casillero ancla Movido { linea: 5 }        (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48
+   c13            casillero saco Vivo                        (18, 174) 561×48 halo
+   t3             taquilla 08 «» (6 casillas)                (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   t11            taquilla 10 «sal» (3 casillas)             (891, 36) 76×64 halo
+   l7             llave de la 09                             (543, 128) 28×28
+   l12            llave de la 10                             (543, 184) 28×28 halo
+   k-l7           Llave: (571, 142) → (845, 100)
+   k-l12          Llave: (571, 198) → (929, 100)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   b1             bandeja de main                            (8, 36) 581×200
+   c5             casillero ancla Movido { linea: 5 }        (18, 62) 561×48
+   c8             casillero bulto Vivo                       (18, 118) 561×48 halo
+   c13            casillero saco Vivo                        (18, 174) 561×48 halo
+   t3             taquilla 08 «» (6 casillas)                (691, 36) 108×64
+   t6             taquilla 09 «seda» (4 casillas)            (807, 36) 76×64
+   t11            taquilla 10 «sal» (3 casillas)             (891, 36) 76×64
+   l7             llave de la 09                             (543, 128) 28×28
+   l12            llave de la 10                             (543, 184) 28×28
+   k-l7           Llave: (571, 142) → (845, 100)
+   k-l12          Llave: (571, 198) → (929, 100)
+── Paso 10 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×267
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×267
+   t3             taquilla 08 «» (6 casillas)                (691, 36) 108×64
+   t6             taquilla 09 «» (4 casillas)                (807, 36) 76×64 halo
+   t11            taquilla 10 «» (3 casillas)                (891, 36) 76×64 halo

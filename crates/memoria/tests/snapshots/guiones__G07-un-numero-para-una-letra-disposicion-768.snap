@@ -1,0 +1,123 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-un-numero-para-una-letra a 768 de ancho, 348 de alto
+── Paso 1 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b1             bandeja de main                            (8, 36) 345×56 halo
+── Paso 2 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero cinta Vivo                       (18, 62) 325×48 halo
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64 halo
+   l4             llave de la 08                             (307, 72) 28×28 halo
+   k-l4           Llave: (335, 86) → (415, 69)
+── Paso 3 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×88 halo
+   c9             casillero texto Vivo                       (18, 62) 325×48 halo
+   b1             bandeja de main                            (8, 132) 345×88
+   c5             casillero cinta Vivo                       (18, 158) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28 halo
+   l4             llave de la 08                             (307, 168) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-l4           Llave: (335, 182) → (415, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×144
+   c9             casillero texto Vivo                       (18, 62) 325×48
+   c11            casillero bytes Vivo                       (18, 118) 325×48 halo
+   b1             bandeja de main                            (8, 188) 345×88
+   c5             casillero cinta Vivo                       (18, 214) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   v0-p10         ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28
+   p10            pase Visita                                (307, 128) 28×28
+   l4             llave de la 08                             (307, 224) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-p10          Visita: (335, 142) → (557, 82)
+   k-l4           Llave: (335, 238) → (415, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×200
+   c9             casillero texto Vivo                       (18, 62) 325×48
+   c11            casillero bytes Vivo                       (18, 118) 325×48 halo
+   c12            casillero i Vivo                           (18, 174) 325×48 halo
+   b1             bandeja de main                            (8, 244) 345×88
+   c5             casillero cinta Vivo                       (18, 270) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   v0-p10         ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28
+   p10            pase Visita                                (307, 128) 28×28
+   l4             llave de la 08                             (307, 280) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-p10          Visita: (335, 142) → (557, 82)
+   k-l4           Llave: (335, 294) → (415, 69)
+── Paso 6 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×200
+   c9             casillero texto Vivo                       (18, 62) 325×48
+   c11            casillero bytes Vivo                       (18, 118) 325×48
+   c12            casillero i Vivo                           (18, 174) 325×48 halo
+   b1             bandeja de main                            (8, 244) 345×88
+   c5             casillero cinta Vivo                       (18, 270) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28
+   p10            pase Visita caducado                       (307, 128) 28×28
+   l4             llave de la 08                             (307, 280) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-l4           Llave: (335, 294) → (415, 69)
+── Paso 7 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×200
+   c9             casillero texto Vivo                       (18, 62) 325×48
+   c11            casillero bytes Vivo                       (18, 118) 325×48 ✕
+   c12            casillero i Vivo                           (18, 174) 325×48
+   b1             bandeja de main                            (8, 244) 345×88
+   c5             casillero cinta Vivo                       (18, 270) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28
+   p10            pase Visita caducado                       (307, 128) 28×28
+   l4             llave de la 08                             (307, 280) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-l4           Llave: (335, 294) → (415, 69)
+── Paso 8 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b7             bandeja de ultima_palabra                  (8, 36) 345×200
+   c9             casillero texto Vivo                       (18, 62) 325×48 halo
+   c11            casillero bytes Vivo                       (18, 118) 325×48
+   c12            casillero i Vivo                           (18, 174) 325×48
+   b1             bandeja de main                            (8, 244) 345×88
+   c5             casillero cinta Vivo                       (18, 270) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p6          ventanilla Visita                          (419, 56) 276×26
+   p6             pase Visita                                (307, 72) 28×28
+   p10            pase Visita caducado                       (307, 128) 28×28
+   l4             llave de la 08                             (307, 280) 28×28
+   k-p6           Visita: (335, 86) → (557, 82)
+   k-l4           Llave: (335, 294) → (415, 69)
+── Paso 9 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 345×332
+   zona-consigna  zona «Consigna (montículo)»                (415, 8) 345×332
+   b1             bandeja de main                            (8, 36) 345×88
+   c5             casillero cinta Vivo                       (18, 62) 325×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (415, 36) 284×64
+   v0-p13         ventanilla Visita                          (419, 56) 276×26
+   l4             llave de la 08                             (307, 72) 28×28
+   p13            pase Visita                                (273, 72) 28×28
+   k-l4           Llave: (335, 86) → (415, 69)

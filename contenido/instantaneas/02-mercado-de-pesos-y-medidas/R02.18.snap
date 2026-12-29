@@ -1,0 +1,208 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.18-doscientos-sacos-y-cien-mas.toml
+---
+{
+  "reto": "R02.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "arithmetic_overflow",
+          "mensaje": "this arithmetic operation will overflow",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error: this arithmetic operation will overflow\n --> src/main.rs:3:17\n  |\n3 |     let total = sacos + 100;\n  |                 ^^^^^^^^^^^ attempt to compute `200_u8 + 100_u8`, which would overflow\n  |\n  = note: `#[deny(arithmetic_overflow)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "attempt to compute `200_u8 + 100_u8`, which would overflow",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(arithmetic_overflow)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo molde=u32",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=u16",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=i32",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=i16",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=u64",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=i64",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo molde=usize",
+      "compila": true,
+      "salida": "Hay 300 sacos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto molde=i8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `i8`",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error: literal out of range for `i8`\n --> src/main.rs:2:21\n  |\n2 |     let sacos: i8 = 200;\n  |                     ^^^\n  |\n  = note: the literal `200` does not fit into the type `i8` whose range is `-128..=127`\n  = help: consider using the type `u8` instead\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `200` does not fit into the type `i8` whose range is `-128..=127`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the type `u8` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto molde=f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:22\n  |\n2 |     let sacos: f64 = 200;\n  |                ---   ^^^ expected `f64`, found integer\n  |                |\n  |                expected due to this\n  |\nhelp: use a float literal\n  |\n2 |     let sacos: f64 = 200.0;\n  |                         ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot add `{integer}` to `f64`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0277]: cannot add `{integer}` to `f64`\n --> src/main.rs:3:23\n  |\n3 |     let total = sacos + 100;\n  |                       ^ no implementation for `f64 + {integer}`\n  |\n  = help: the trait `Add<{integer}>` is not implemented for `f64`\nhelp: the following other types implement trait `Add<Rhs>`\n --> <biblioteca estándar de Rust>/core/src/ops/arith.rs:98:8\n  |\n  = note: `f64` implements `Add`\n ::: <biblioteca estándar de Rust>/core/src/ops/arith.rs:113:0\n  |\n  = note: in this macro invocation\n --> <biblioteca estándar de Rust>/core/src/internal_macros.rs:22:8\n  |\n  = note: `&f64` implements `Add<f64>`\n ::: <biblioteca estándar de Rust>/core/src/internal_macros.rs:33:8\n  |\n  = note: `f64` implements `Add<&f64>`\n ::: <biblioteca estándar de Rust>/core/src/internal_macros.rs:44:8\n  |\n  = note: `&f64` implements `Add`\n  = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)\nhelp: consider using a floating-point literal by writing it with `.0`\n  |\n3 |     let total = sacos + 100.0;\n  |                            ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `f64 + {integer}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Add<{integer}>` is not implemented for `f64`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Add<Rhs>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`&f64` implements `Add<f64>`",
+              "linea": 22,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`f64` implements `Add<&f64>`",
+              "linea": 33,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`&f64` implements `Add`",
+              "linea": 44,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`f64` implements `Add`",
+              "linea": 98,
+              "archivo": "<biblioteca estándar de Rust>/core/src/ops/arith.rs"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using a floating-point literal by writing it with `.0`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

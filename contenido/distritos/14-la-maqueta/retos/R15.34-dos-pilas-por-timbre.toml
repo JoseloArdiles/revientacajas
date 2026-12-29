@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.34"
+tipo = "hueco"
+titulo = "Dos pilas por timbre"
+nivel = "N3"
+conceptos = ["C15.8", "C15.2"]
+estado = "publicado"
+enunciado = "Cada timbre de la maqueta lleva dos pilas. `pilas` hace bien la cuenta, y `chapuza` es del Palanca. ¿Con cuántos timbres se nota el fallo?"
+enunciado_facil = "Cada timbre de la maqueta lleva 2 pilas. `pilas` hace bien la cuenta. `chapuza` es del Palanca, y la hace mal. ¿Con cuántos timbres se nota el fallo?"
+codigo = '''
+fn pilas(timbres: u32) -> u32 {
+    timbres * 2
+}
+
+fn chapuza(timbres: u32) -> u32 {
+    timbres * timbres
+}
+
+#[test]
+fn aqui_se_nota_la_chapuza() {
+    let timbres = @@caso@@;
+    assert_ne!(pilas(timbres), chapuza(timbres));
+}
+'''
+libro = "11.1"
+etiquetas = ["prueba-propia"]
+explicacion = """
+Con 0 y con 2, la chapuza acierta, y cualquier prueba con esos números saldría verde con las dos. Con 3 da 9 en vez de 6: ahí se nota. Por eso `assert_eq!(pilas(3), 6)` es
+una buena prueba, y `assert_eq!(pilas(2), 4)` deja pasar el fallo. Al elegir un caso, se busca uno en el que equivocarse dé otra cosa.
+"""
+explicacion_facil = """
+- Con 0, las 2 funciones dan 0.
+- Con 2, las 2 dan 4.
+- Con 3, la buena da 6 y la chapuza da 9. Ahí se nota.
+
+Por eso `assert_eq!(pilas(3), 6)` es una buena prueba.
+En cambio, `assert_eq!(pilas(2), 4)` deja pasar el fallo.
+
+Al elegir un caso, busca uno en el que equivocarse dé otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pide `assert_ne!`? ¿Y qué tienen que dar las dos funciones para que se cumpla?" },
+    { herramienta = "rayos_x", texto = "Haz las dos cuentas con cada número, y mira si coinciden.", lineas = [2, 6] },
+    { herramienta = "chuleta", texto = "Con `n + 4` y `n * 5`, el 1 no descubre nada: las dos dan 5. Con el 6, una da 10 y la otra 30, y `assert_ne!` se cumple." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test aqui_se_nota_la_chapuza ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["0", "2", "3"]
+
+[[hueco.huecos]]
+id = "caso"
+ancho = 3
+aceptadas = [{ texto = "3" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "cualquier-caso-descubre-el-fallo"
+feedback = "Sin timbres no hay pilas, y en eso están de acuerdo las dos: cero. Con ese caso, la chapuza se escapa."
+resultado = "compila"
+salida = '''
+test aqui_se_nota_la_chapuza ... FAILED
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "2"
+malentendido = "cualquier-caso-descubre-el-fallo"
+feedback = "Dos por dos son cuatro, se haga como se haga. Es la casualidad que hace pasar por buena esta chapuza."
+resultado = "compila"
+salida = '''
+test aqui_se_nota_la_chapuza ... FAILED
+'''

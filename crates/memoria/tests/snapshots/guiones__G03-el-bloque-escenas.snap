@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `precio` (i32) tiene casillero, pero todavía no tiene valor. Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 precio: i32, sin valor, gancho vacío
+     bloque a4 (línea 2)
+── Paso 3 · línea 3
+   Línea 3: `horas` (i32) guarda 3 en la bandeja.
+   bandeja b1 de main
+     c3 precio: i32, sin valor, gancho vacío
+     bloque a4 (línea 2)
+     c5 horas: i32, vivo, valor 3
+── Paso 4 · línea 4
+   Línea 4: `hora` (i32) guarda 20 en la bandeja.
+   bandeja b1 de main
+     c3 precio: i32, sin valor, gancho vacío
+     bloque a4 (línea 2)
+     c5 horas: i32, vivo, valor 3
+     c6 hora: i32, vivo, valor 20
+── Paso 5 · línea 5
+   Línea 5: Se lee `horas`: vale 3. Se lee `hora`: vale 20. `precio` pasa a valer 60.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 60
+     bloque a4 (línea 2)
+     c5 horas: i32, vivo, valor 3
+     c6 hora: i32, vivo, valor 20
+── Paso 6 · línea 6
+   Línea 6: Se cierra el bloque.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 60
+── Paso 7 · línea 7
+   Línea 7: Se lee `precio`: vale 60.
+   bandeja b1 de main
+     c3 precio: i32, vivo, valor 60

@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.19"
+tipo = "elegir_tipo"
+titulo = "Cuatro encargos para el ujier"
+nivel = "N1"
+conceptos = ["C06.7"]
+estado = "publicado"
+enunciado = "Hay una función para cada encargo, y el ejemplo es lo que se le entrega al llamarla. ¿De qué tipo es su parámetro?"
+enunciado_facil = "Hay una función para cada encargo. El ejemplo es lo que se le entrega al llamarla. ¿De qué tipo es su parámetro?"
+libro = "4.2"
+explicacion = """
+Antes de escribir una firma se hace una pregunta: ¿qué va a hacer la función con lo que recibe? Si solo mira, un pase de visita,
+`&String`. Si lo cambia, un pase de obra: `&mut String` para un texto y `&mut u32` para un número. Y si se lo queda para siempre, el
+valor entero, con su llave: `String`. La llamada y la firma dicen lo mismo, cada una en su sitio.
+"""
+explicacion_facil = """
+Antes de escribir una firma, hazte una pregunta: ¿qué hace la función con lo que recibe?
+
+- Si solo mira, pide un pase de visita: `&String`.
+- Si lo cambia, pide un pase de obra: `&mut String` para un texto y `&mut u32` para un número.
+- Si se lo queda para siempre, pide el valor entero, con su llave: `String`.
+
+La llamada y la firma dicen lo mismo, cada una en su sitio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada fila, la misma pregunta: ¿la función mira, cambia algo o se queda con lo que recibe?" },
+    { herramienta = "rayos_x", texto = "Mira cómo empieza cada ejemplo. Lo que va delante del valor dice qué clase de permiso se da." },
+    { herramienta = "chuleta", texto = "Una función que apaga una luz recibe `&mut luces`, y su parámetro es `luces: &mut u32`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["String", "&String", "&mut String", "u32", "&mut u32"]
+
+[[elegir_tipo.filas]]
+dato = "Leer en voz alta el rótulo de una sala"
+variable = "rotulo"
+valor = '&String::from("Sala 4")'
+mejor = "&String"
+feedback_general = "Leer es solo mirar: basta con un pase de visita, `&String`. Para eso no hace falta quedarse con la llave ni permiso para escribir."
+
+[[elegir_tipo.filas]]
+dato = "Añadir el horario a un cartel"
+variable = "cartel"
+valor = '&mut String::from("Abierto")'
+mejor = "&mut String"
+feedback_general = "Añadir es cambiar, y para cambiar hace falta un pase de obra: `&mut String`. El cartel sigue siendo de quien lo prestó."
+
+[[elegir_tipo.filas.desaconsejados]]
+tipo = "&String"
+malentendido = "con-visita-se-escribe"
+feedback = "Con un pase de visita, la función podría leer el cartel, pero no añadirle nada. Le hace falta permiso de obra."
+
+[[elegir_tipo.filas]]
+dato = "Quedarse una nota y tirarla al terminar"
+variable = "nota"
+valor = 'String::from("borrador")'
+mejor = "String"
+feedback_general = "Se la queda para siempre: nadie la va a volver a pedir. Entonces sí se entrega el valor, con su llave: `String`, sin ningún `&`."
+
+[[elegir_tipo.filas]]
+dato = "Sumar 1 a un contador"
+variable = "contador"
+valor = "&mut 8"
+mejor = "&mut u32"
+feedback_general = "Con `u32` entraría una fotocopia del 8, y el contador de fuera se quedaría igual. Para cambiarlo hace falta un pase de obra: `&mut u32`."
+
+[porque]
+razones = [
+    { texto = "Con `&mut` se puede hacer todo: es lo más seguro", malentendido = "pedir-obra-por-si-acaso" },
+    { texto = "Para usar un valor hay que tener su llave", malentendido = "la-funcion-se-lo-queda-siempre" },
+    { texto = "Cada función pide lo justo para su trabajo", correcta = true },
+]

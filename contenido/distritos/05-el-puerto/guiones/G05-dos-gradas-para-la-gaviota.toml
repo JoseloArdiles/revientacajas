@@ -1,0 +1,86 @@
+# Guion G05-dos-gradas-para-la-gaviota: la lámina de R05.29, con su mismo código. De tres `.clone()`, uno hace falta (C05.7).
+# Compila.
+id = "G05-dos-gradas-para-la-gaviota"
+titulo = "Dos gradas para la Gaviota"
+escena = "memoria"
+codigo = '''
+fn anotar(barco: String, grada: u32) {
+    println!("Grada {grada}: {barco}");
+}
+
+fn main() {
+    let barco = String::from("Gaviota");
+    let grada = 4;
+    anotar(barco.clone(), grada.clone());
+    anotar(barco.clone(), grada + 1);
+}
+'''
+resultado = { tipo = "compila", salida = "Grada 4: Gaviota\nGrada 5: Gaviota\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "barco", tipo = "String", valor = { texto = "Gaviota" } }]
+narracion = "`barco` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "grada", tipo = "u32", valor = { entero = 4 } }]
+narracion = "`grada` es un número: está entero en la bandeja, sin llave."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "anotar", firma = 1, argumentos = [
+        { parametro = "barco", tipo = "String", valor = { clonar = "barco" } },
+        { parametro = "grada", tipo = "u32", valor = { copiar = "grada" } },
+    ] },
+]
+narracion = "Del texto entra una gemela, y `barco` conserva su llave para la línea 9. Del número entra una fotocopia: con `.clone()` o sin él, es lo mismo."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "grada" },
+    { op = "usar", variable = "barco" },
+    { op = "imprimir", texto = "Grada 4: Gaviota" },
+]
+narracion = "La función lee lo que ha recibido."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al acabar, la gemela se vacía."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "anotar", firma = 1, argumentos = [
+        { parametro = "barco", tipo = "String", valor = { clonar = "barco" } },
+        { parametro = "grada", tipo = "u32", valor = { entero = 5 } },
+    ] },
+]
+narracion = "Otra gemela. Pero `main` no vuelve a pedir `barco`: aquí podía entregar su propia llave."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "grada" },
+    { op = "usar", variable = "barco" },
+    { op = "imprimir", texto = "Grada 5: Gaviota" },
+]
+narracion = "Con el original saldría lo mismo."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacía la segunda gemela."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y ahora la 08. Se han encargado tres taquillas, y con dos bastaba."

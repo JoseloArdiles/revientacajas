@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.9"
+tipo = "compila"
+titulo = "Dos y dos son cinco"
+nivel = "N1"
+conceptos = ["C00.3", "C00.2"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    println!("Dos y dos son cinco");
+}
+'''
+libro = "1.2"
+etiquetas = ["rareza"]
+explicacion = """
+Compila. El Escribano revisa que el programa esté **bien escrito**: que tenga su puerta `main`, sus llaves,
+sus comillas y su `;`. Lo que dice un texto entre comillas no lo juzga: es cosa tuya. Un programa puede
+compilar y aun así decir algo que no es verdad.
+"""
+explicacion_facil = """
+Compila.
+El Escribano (el compilador) revisa que el programa esté **bien escrito**.
+Busca la puerta `main`, las llaves, las comillas y los `;`.
+
+No mira si el texto entre comillas es verdad.
+Eso lo tienes que mirar tú.
+Un programa puede compilar y decir algo falso.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué revisa el Escribano: cómo está escrito el programa o si lo que cuenta es verdad?" },
+    { herramienta = "rayos_x", texto = "Repasa la forma de la línea 2: el `!`, las comillas, los paréntesis y el `;`.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`println!(\"Hoy es domingo\");` compila cualquier día de la semana." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dos y dos son cinco
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Porque dos y dos no son cinco"
+malentendido = "el-compilador-juzga-el-texto"
+feedback = "¡Bien visto que la cuenta está mal! Pero va entre comillas, y para el Escribano eso es un texto como cualquier otro: no lo lee para ver si es verdad."
+
+[[compila.motivos]]
+texto = "Porque los números van con cifras y no con letras"
+malentendido = "simbolos-que-molestan"
+feedback = "Sería así si hubiera que hacer la cuenta. Aquí no se suma nada: solo se imprime una frase, y en una frase los números se pueden escribir como quieras."
+
+[[compila.motivos]]
+texto = "Porque falta un `;`"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Está: al final de la línea 2. Merece la pena mirarlo siempre, pero no todos los problemas vienen de ahí."
+
+[[compila.salidas]]
+salida = '''
+Dos y dos son cinco
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Dos y dos son cuatro
+'''
+malentendido = "el-ordenador-adivina"
+feedback = "El ordenador no corrige lo que escribes. Imprime la frase tal cual, aunque la cuenta esté mal."

@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-cero-ladrones a 360 de ancho, 210 de alto
+── Paso 1 · línea 10
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×194
+   j1             tarjeta Ensayo «aviso_en_plural»           (18, 36) 324×30 halo
+   j2             tarjeta Ensayo «aviso_en_singular»         (18, 74) 324×30 halo
+── Paso 2 · línea 11
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×194
+   j1             tarjeta Ensayo «aviso_en_plural»           (18, 36) 324×75 halo
+   j2             tarjeta Ensayo «aviso_en_singular»         (18, 119) 324×30
+── Paso 3 · línea 17
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×194
+   j1             tarjeta Ensayo «aviso_en_plural»           (18, 36) 324×75
+   j2             tarjeta Ensayo «aviso_en_singular»         (18, 119) 324×75 halo

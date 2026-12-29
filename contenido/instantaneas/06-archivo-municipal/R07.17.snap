@@ -1,0 +1,63 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.17-un-aviso-con-barras.toml
+---
+{
+  "reto": "R07.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Reme: far, ya\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let donde = &aviso[5..9];",
+      "compila": true,
+      "salida": "Reme: faro, ya\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let donde = &aviso[5..=8];",
+      "compila": true,
+      "salida": "Reme: faro, ya\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let donde = &aviso[5..];",
+      "compila": true,
+      "salida": "Reme: faro/ya, ya\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let donde = &aviso[4..9];",
+      "compila": true,
+      "salida": "Reme: /faro, ya\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let donde = &aviso[5..10];",
+      "compila": true,
+      "salida": "Reme: faro/, ya\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

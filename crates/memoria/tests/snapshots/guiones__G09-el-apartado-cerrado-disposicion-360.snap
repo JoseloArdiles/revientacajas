@@ -1,0 +1,34 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-el-apartado-cerrado a 360 de ancho, 310 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa»                             (8, 8) 344×130
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 146) 158×156
+   b1             bandeja de main                            (8, 174) 158×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La mesa»                             (8, 8) 344×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 324×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 146) 158×156
+   b1             bandeja de main                            (8, 174) 158×120
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 138×80 halo
+   f3             campo 0 Some("7")                          (26, 248) 122×26
+── Paso 3 · línea 3
+   zona-tablero   zona «La mesa»                             (8, 8) 344×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 146) 158×156
+   b1             bandeja de main                            (8, 174) 158×120
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 138×80 halo
+   f3             campo 0 Some("7")                          (26, 248) 122×26
+── Paso 4 · línea 3
+   zona-tablero   zona «La mesa»                             (8, 8) 344×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 324×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 158×156
+   zona-consigna  zona «Consigna (montículo)»                (194, 146) 158×156
+   b1             bandeja de main                            (8, 174) 158×120
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 138×80 ✕
+   f3             campo 0 Some("7")                          (26, 248) 122×26

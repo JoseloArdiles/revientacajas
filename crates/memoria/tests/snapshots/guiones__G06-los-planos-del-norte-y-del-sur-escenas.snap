@@ -1,0 +1,76 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `norte` (i32) guarda 4 en la bandeja.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 4
+── Paso 3 · línea 3
+   Línea 3: `sur` (i32) guarda 9 en la bandeja.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 4
+     c4 mut sur: i32, vivo, valor 9
+── Paso 4 · línea 4
+   Línea 4: `a` recibe un pase de obra sobre `norte`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 4
+     c4 mut sur: i32, vivo, valor 9
+     c6 a: &mut i32, vivo, pase p5
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7
+── Paso 5 · línea 5
+   Línea 5: `b` recibe un pase de obra sobre `sur`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 4
+     c4 mut sur: i32, vivo, valor 9
+     c6 a: &mut i32, vivo, pase p5
+     c8 b: &mut i32, vivo, pase p7
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c8"), cinta 5-8
+── Paso 6 · línea 6
+   Línea 6: `antes` recibe una fotocopia de `*a`: las dos valen.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 4
+     c4 mut sur: i32, vivo, valor 9
+     c6 a: &mut i32, vivo, pase p5
+     c8 b: &mut i32, vivo, pase p7
+     c9 antes: i32, vivo, valor 4
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c8"), cinta 5-8
+── Paso 7 · línea 7
+   Línea 7: `*a` recibe una fotocopia de `*b`: las dos valen.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 9
+     c4 mut sur: i32, vivo, valor 9
+     c6 a: &mut i32, vivo, pase p5
+     c8 b: &mut i32, vivo, pase p7
+     c9 antes: i32, vivo, valor 4
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c8"), cinta 5-8
+── Paso 8 · línea 8
+   Línea 8: `*b` recibe una fotocopia de `antes`: las dos valen.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 9
+     c4 mut sur: i32, vivo, valor 4
+     c6 a: &mut i32, vivo, pase p5
+     c8 b: &mut i32, vivo, pase p7
+     c9 antes: i32, vivo, valor 4
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7, caducado
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c8"), cinta 5-8
+── Paso 9 · línea 9
+   Línea 9: Se lee `norte`: vale 9. Se lee `sur`: vale 4.
+   bandeja b1 de main
+     c3 mut norte: i32, vivo, valor 9
+     c4 mut sur: i32, vivo, valor 4
+     c6 a: &mut i32, vivo, pase p5
+     c8 b: &mut i32, vivo, pase p7
+     c9 antes: i32, vivo, valor 4
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c6"), cinta 4-7, caducado
+   pase p7 Obra sobre Casillero { casillero: "c4" }, titular Some("c8"), cinta 5-8, caducado
+── Paso 10 · línea 10
+   Línea 10: Termina `main`: su bandeja se retira del mostrador.
+cinta p5 (Some("a"), Obra): líneas 4 a 7
+cinta p7 (Some("b"), Obra): líneas 5 a 8

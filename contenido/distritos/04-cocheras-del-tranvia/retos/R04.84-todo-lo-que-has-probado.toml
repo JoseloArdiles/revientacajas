@@ -1,0 +1,26 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.84"
+tipo = "encargo"
+titulo = "Todo lo que has probado"
+nivel = "N3"
+conceptos = ["C04.4", "C11.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Quien no apunta lo que prueba, lo prueba dos veces. Guarda cada número en un `String` y enséñalos al terminar, para que con el 10, el 20 y el 42 salga:"
+libro = "3.5"
+explicacion = """
+El `String` nace **antes** del `loop`. Si naciera dentro, en cada vuelta sería uno nuevo y vacío. `push_str` añade por el
+final, y el espacio separa un número del siguiente. Al salir del bucle con `break`, la variable sigue ahí con todo lo que
+apuntaste.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde tiene que nacer una variable para que no se pierda en cada vuelta?" },
+    { herramienta = "rayos_x", texto = "Créala antes del `loop`, añade en cada vuelta el número y un espacio, y enséñala detrás del bucle." },
+    { herramienta = "chuleta", texto = "`let mut probados = String::new();` antes del bucle y, dentro, `probados.push_str(&format!(\"{numero} \"));`." },
+]
+
+[encargo]
+etapa = "etapa03_alarma"
+validacion = "salida_contiene"
+texto = "Números probados: 10 20 42"
+entrada = "10\n20\n42\n"

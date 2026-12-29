@@ -1,0 +1,19 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.3-cien-monedas-y-nadie.toml
+---
+{
+  "reto": "R15.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test aviso_en_plural - should panic ... ok\ntest aviso_en_singular - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

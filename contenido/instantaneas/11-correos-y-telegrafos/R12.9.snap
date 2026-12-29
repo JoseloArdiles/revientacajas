@@ -1,0 +1,79 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.9-una-docena-de-sellos.toml
+---
+{
+  "reto": "R12.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "No vale: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta fallo=Some(motivo)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:5:9\n  |\n3 |     match sellos {\n  |           ------ this expression has type `Result<u32, ParseIntError>`\n4 |         Ok(n) => println!(\"Van {n} sellos\"),\n5 |         Some(motivo) => println!(\"No vale: {motivo}\"),\n  |         ^^^^^^^^^^^^ expected `Result<u32, ParseIntError>`, found `Option<_>`\n  |\n  = note: expected enum `Result<u32, ParseIntError>`\n             found enum `Option<_>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<u32, ParseIntError>`, found `Option<_>`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Result<u32, ParseIntError>`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Result<u32, ParseIntError>`\n   found enum `Option<_>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta fallo=motivo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Result<u32, ParseIntError>` doesn't implement `std::fmt::Display`",
+          "linea": 5,
+          "columna": 38,
+          "texto": "error[E0277]: `Result<u32, ParseIntError>` doesn't implement `std::fmt::Display`\n --> src/main.rs:5:38\n  |\n5 |         motivo => println!(\"No vale: {motivo}\"),\n  |                                      ^^^^^^^^ `Result<u32, ParseIntError>` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `Result<u32, ParseIntError>`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Result<u32, ParseIntError>` cannot be formatted with the default formatter",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Result<u32, ParseIntError>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

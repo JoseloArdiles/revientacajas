@@ -1,0 +1,3865 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.25. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.25-dos-manos-para-una-lista.toml
+---
+{
+  "reto": "R06.25",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Reme deja: mapa, lupa\nAl final: mapa, lupa, lacre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let jefe = &lista;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*jefe` as mutable, as it is behind a `&` reference",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*jefe` as mutable, as it is behind a `&` reference\n --> src/main.rs:7:5\n  |\n7 |     jefe.push_str(\", lacre\");\n  |     ^^^^ `jefe` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n6 |     let jefe = &mut lista;\n  |                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`jefe` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:5:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     reme.push_str(\", lupa\");\n5 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:5:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     reme.push_str(\", lupa\");\n5 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n6 |     jefe.push_str(\", lacre\");\n7 |     println!(\"Reme deja: {reme}\");\n  |                           ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "Reme deja: mapa\nAl final: mapa, lupa, lacre\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:5:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     println!(\"Reme deja: {reme}\");\n5 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n6 |     reme.push_str(\", lupa\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:5:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     println!(\"Reme deja: {reme}\");\n5 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n6 |     jefe.push_str(\", lacre\");\n7 |     reme.push_str(\", lupa\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     reme.push_str(\", lupa\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     reme.push_str(\", lupa\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     jefe.push_str(\", lacre\");\n6 |     reme.push_str(\", lupa\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let reme = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let jefe = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     jefe.push_str(\", lacre\");\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:5\n  |\n3 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:6:5\n  |\n6 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:5:5\n  |\n5 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:3:27\n  |\n3 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:4:5\n  |\n4 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n...\n7 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     reme.push_str(\", lupa\");\n6 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n...\n7 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     println!(\"Reme deja: {reme}\");\n6 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `lista` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0499]: cannot borrow `lista` as mutable more than once at a time\n --> src/main.rs:4:16\n  |\n3 |     let jefe = &mut lista;\n  |                ---------- first mutable borrow occurs here\n4 |     let reme = &mut lista;\n  |                ^^^^^^^^^^ second mutable borrow occurs here\n5 |     jefe.push_str(\", lacre\");\n  |     ---- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←4,7←5",
+      "compila": true,
+      "salida": "Reme deja: mapa, lacre, lupa\nAl final: mapa, lacre, lupa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←5,7←4",
+      "compila": true,
+      "salida": "Reme deja: mapa, lacre\nAl final: mapa, lacre, lupa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:5\n  |\n4 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:4:27\n  |\n4 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:5\n  |\n5 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:27\n  |\n6 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `jefe` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `jefe` in this scope\n --> src/main.rs:3:5\n  |\n3 |     jefe.push_str(\", lacre\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:5:27\n  |\n5 |     println!(\"Reme deja: {reme}\");\n  |                           ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `reme` in this scope",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `reme` in this scope\n --> src/main.rs:6:5\n  |\n6 |     reme.push_str(\", lupa\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

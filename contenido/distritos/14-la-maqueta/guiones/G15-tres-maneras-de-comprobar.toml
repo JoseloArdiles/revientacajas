@@ -1,0 +1,51 @@
+# Guion G15-tres-maneras-de-comprobar: `assert_eq!`, `assert_ne!` y `assert!`, que falla con su mensaje propio (C15.2).
+id = "G15-tres-maneras-de-comprobar"
+titulo = "Una pila de sacos"
+escena = "ensayos"
+codigo = '''
+fn altura(sacos: u32) -> u32 {
+    sacos * 40
+}
+
+#[test]
+fn dos_sacos_suben_ochenta() {
+    assert_eq!(altura(2), 80);
+}
+
+#[test]
+fn con_otro_se_sube_mas() {
+    assert_ne!(altura(2), altura(3));
+}
+
+#[test]
+fn con_tres_se_llega() {
+    assert!(altura(3) > 150, "la claraboya está a 150");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "ensayo", nombre = "dos_sacos_suben_ochenta" },
+    { op = "ensayo", nombre = "con_otro_se_sube_mas" },
+    { op = "ensayo", nombre = "con_tres_se_llega" },
+]
+narracion = "Cada saco sube 40 centímetros. Hay tres ensayos, y cada uno comprueba algo distinto."
+
+[[paso]]
+linea = 7
+ops = [{ op = "ensayo", nombre = "dos_sacos_suben_ochenta", pasa = true }]
+narracion = "`assert_eq!` pide que los dos valores sean iguales. `altura(2)` da 80, y al lado pone 80: verde."
+
+[[paso]]
+linea = 12
+ops = [{ op = "ensayo", nombre = "con_otro_se_sube_mas", pasa = true }]
+narracion = "`assert_ne!` pide lo contrario: que sean distintos. Salen 80 y 120. No son iguales, y eso es lo que se quería: verde."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "ensayo", nombre = "con_tres_se_llega", pasa = false, mensaje = '''la claraboya está a 150''' },
+]
+narracion = "`assert!` pide un `true`. `120 > 150` es `false`: rojo. Lleva un mensaje propio, y eso es lo que se lee. Si hubiera salido verde, no se vería."

@@ -1,0 +1,47 @@
+# Guion G07-la-letra-partida: las posiciones cuentan bytes, la `ñ` ocupa dos y un corte por la mitad detiene el programa
+# (C07.4). Compila y entra en pánico. Es la lámina de R07.4.
+id = "G07-la-letra-partida"
+titulo = "La eñe ocupa dos bytes"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let clave = String::from("caña");
+    println!("{} bytes", clave.len());
+    println!("{}", &clave[..2]);
+    println!("{}", &clave[..3]);
+}
+'''
+resultado = { tipo = "compila", salida = "5 bytes\nca\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Este programa compila, así que se ejecuta. Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "caña" } }]
+narracion = "Las letras se guardan en bytes. La `c` y las dos `a` ocupan uno. La `ñ` no cabe en uno: ocupa dos, y su casilla es el doble de ancha."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "clave" },
+    { op = "imprimir", texto = "5 bytes" },
+]
+narracion = "Por eso `len()` dice 5, aunque se lean cuatro letras: cuenta bytes. Las posiciones de un recorte también."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "prestar", de = "clave", tipo = "visita", tramo = [0, 2] },
+    { op = "imprimir", texto = "ca" },
+]
+narracion = "`[..2]` toma los bytes 0 y 1. El corte cae entre la `a` y la `ñ`, y no rompe nada."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "panico", mensaje = "end byte index 3 is not a char boundary; it is inside 'ñ' (bytes 2..4 of string)", variable = "clave", tramo = [2, 4] },
+]
+narracion = "`[..3]` cortaría la `ñ` por la mitad: ocupa los bytes 2 y 3, y solo entraría el 2. Rust no enseña media letra. El programa se detiene y llega la inspectora."

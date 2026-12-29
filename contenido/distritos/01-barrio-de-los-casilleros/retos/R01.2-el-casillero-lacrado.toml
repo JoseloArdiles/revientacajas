@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.2"
+tipo = "compila"
+titulo = "El casillero lacrado"
+nivel = "N2"
+conceptos = ["C01.4"]
+estado = "publicado"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let intentos = 3;
+    intentos = intentos - 1;
+    println!("Quedan {intentos} intentos");
+}
+'''
+libro = "3.1"
+explicacion = """
+En Rust las variables **no cambian salvo que lo pidas** con `mut`. Así, si algo cambia, lo ves escrito. Aquí
+`intentos` nació lacrado y la línea 3 quiere escribir dentro: artículo E0384. El `help:` propone justo el
+arreglo, `let mut intentos = 3;`, y marca con `+++` lo que hay que añadir.
+"""
+explicacion_facil = """
+En Rust, una variable **no cambia si no lo pides** con `mut`.
+`intentos` es un casillero lacrado: una variable sin `mut`.
+La línea 3 intenta cambiar su valor. Es el artículo E0384.
+
+La línea `help:` propone el arreglo: `let mut intentos = 3;`.
+Los signos `+++` marcan lo que hay que añadir.
+"""
+guion = "G01-el-casillero-lacrado"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Puede cambiar cualquier variable, o hay que haberlo pedido al crearla?" },
+    { herramienta = "rayos_x", texto = "La línea 3 guarda algo en `intentos`. Vuelve a la 2 y mira cómo nació.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    // Con `mut`, el casillero tiene
+    // tapa: se puede cambiar.
+    let mut alarmas = 0;
+    alarmas = alarmas + 1;
+    println!("Alarmas: {alarmas}");
+}
+''', salida = '''
+Alarmas: 1
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`intentos` se creó sin `mut`: no puede cambiar"
+correcto = true
+
+[[compila.motivos]]
+texto = "No se puede usar `intentos` a los dos lados del `=`"
+malentendido = "el-igual-es-una-ecuacion"
+feedback = "Esa línea es válida si la variable puede cambiar: primero se calcula `intentos - 1` y luego se guarda. El problema es otro."
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo, `u32`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Rust deduce el tipo por el valor, así que con `let` casi nunca hay que escribirlo. Lo que falta es otra cosa."
+
+[[compila.salidas]]
+salida = '''
+Quedan 2 intentos
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Tiene sentido: en muchos lenguajes funciona así. En Rust nada cambia salvo que lo pidas con `mut`."
+
+[[compila.salidas]]
+salida = '''
+Quedan 3 intentos
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Has visto que ese casillero no puede cambiar. Pero Rust no se salta la línea en silencio: se para y te lo dice."

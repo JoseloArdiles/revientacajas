@@ -1,0 +1,1314 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.28-la-mitad-por-adelantado.toml
+---
+{
+  "reto": "R03.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Adelanto: 45\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa total / 2;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa let mitad = total / 2;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:4:21\n  |\n4 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:4:21\n  |\n4 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 5,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:5:21\n  |\n5 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:3:23\n  |\n3 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:4:23\n  |\n4 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:5:18\n  |\n5 |         total / 2\n  |                  ^ help: add `;` here\n6 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:4:23\n  |\n4 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:4:18\n  |\n4 |         total / 2\n  |                  ^ help: add `;` here\n5 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:3:21\n  |\n3 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:5:23\n  |\n5 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let horas = 4;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 5,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:5:21\n  |\n5 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:4:23\n  |\n4 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let trabajo = horas * 20;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:4:23\n  |\n4 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:4:21\n  |\n4 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 18,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:18\n  |\n3 |         total / 2\n  |                  ^ help: add `;` here\n4 |         let total = trabajo + 10;\n  |         --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `trabajo` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `trabajo` in this scope\n --> src/main.rs:4:21\n  |\n4 |         let total = trabajo + 10;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `horas` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `horas` in this scope\n --> src/main.rs:5:23\n  |\n5 |         let trabajo = horas * 20;\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 8,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:8:25\n  |\n8 |     println!(\"Adelanto: {adelanto}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

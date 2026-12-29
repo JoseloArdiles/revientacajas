@@ -1,0 +1,218 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.15-veinte-sacos-de-azucar.toml
+---
+{
+  "reto": "R05.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Aduana: 20 sacos\nBarco: 20 sacos de azúcar\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let mut copia = lista;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `lista`",
+          "linea": 5,
+          "columna": 24,
+          "texto": "error[E0382]: borrow of moved value: `lista`\n --> src/main.rs:5:24\n  |\n2 |     let lista = String::from(\"20 sacos\");\n  |         ----- move occurs because `lista` has type `String`, which does not implement the `Copy` trait\n3 |     let mut copia = lista;\n  |                     ----- value moved here\n4 |     copia.push_str(\" de azúcar\");\n5 |     println!(\"Aduana: {lista}\");\n  |                        ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let mut copia = lista.clone();\n  |                          ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `lista` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa lista.push_str(\" de azúcar\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:9\n  |\n3 |     let mut copia = lista.clone();\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `lista` as mutable, as it is not declared as mutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `lista` as mutable, as it is not declared as mutable\n --> src/main.rs:4:5\n  |\n4 |     lista.push_str(\" de azúcar\");\n  |     ^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n2 |     let mut lista = String::from(\"20 sacos\");\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `copia` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `copia` in this scope\n --> src/main.rs:3:5\n  |\n3 |     copia.push_str(\" de azúcar\");\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lista` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lista` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mut copia = lista.clone();\n  |                     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lista` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lista` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mut copia = lista.clone();\n  |                     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `copia` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `copia` in this scope\n --> src/main.rs:2:5\n  |\n2 |     copia.push_str(\" de azúcar\");\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `copia` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `copia` in this scope\n --> src/main.rs:2:5\n  |\n2 |     copia.push_str(\" de azúcar\");\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lista` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lista` in this scope\n --> src/main.rs:3:21\n  |\n3 |     let mut copia = lista.clone();\n  |                     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

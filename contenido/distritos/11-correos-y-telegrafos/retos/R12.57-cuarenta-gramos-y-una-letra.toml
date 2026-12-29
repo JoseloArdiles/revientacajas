@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.57"
+tipo = "senalar"
+titulo = "Cuarenta gramos y una letra"
+nivel = "N3"
+conceptos = ["C12.3", "C12.4"]
+estado = "publicado"
+enunciado = "En la segunda etiqueta de la saca pone «40 g», y al ejecutar el programa llega la inspectora. En su parte apunta una sola línea. ¿Cuál?"
+enunciado_facil = "En la segunda etiqueta de la saca pone «40 g». Al ejecutar el programa hay un pánico. El mensaje del pánico señala una sola línea. ¿Cuál?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn etiqueta(texto: &str) -> Result<u32, ParseIntError> {
+    let gramos: u32 = texto.parse()?;
+    Ok(gramos)
+}
+
+fn saca(textos: [&str; 3]) -> Result<u32, ParseIntError> {
+    let mut total = 0;
+    for texto in textos {
+        total += etiqueta(texto)?;
+    }
+    Ok(total)
+}
+
+fn main() {
+    let tope: u32 = "500".parse().expect("falta el tope");
+    let total = saca(["250", "40 g", "90"]).unwrap();
+    println!("{}", total <= tope);
+}
+'''
+libro = "9.2"
+explicacion = """
+El error nace en la línea 4, pero un `Err` no para nada: los dos [[interrogacion|`?`]] lo van devolviendo, y llega entero a `main`. Allí,
+[[unwrap|`unwrap`]] lo abre a lo bruto, y esa es la línea del parte. De la etiqueta mala, el parte no dice nada. Por eso conviene que cada función le
+añada al motivo lo que sabe, con `map_err`.
+"""
+explicacion_facil = """
+El error nace en la línea 4, pero un `Err` no para nada.
+Los 2 [[interrogacion|`?`]] lo van devolviendo, y llega entero a `main`.
+Allí, [[unwrap|`unwrap`]] lo abre sin mirar. Esa es la línea del mensaje.
+
+El mensaje no dice nada de la etiqueta mala.
+Por eso conviene que cada función añada al motivo lo que sabe, con `map_err`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una cosa es dónde falla `parse`, y otra, quién para el programa. ¿Qué apunta la inspectora?" },
+    { herramienta = "rayos_x", texto = "Sigue el `Err` desde donde nace. En cada una de estas líneas, ¿se devuelve o se abre?", lineas = [4, 11, 17, 18] },
+    { herramienta = "chuleta", texto = "Una carta rota pasa por tres manos sin que nadie diga nada. La queja lleva el nombre de quien, al final, la abre." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = ''
+panico = { linea = 18, mensaje = "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }" }
+
+[senalar]
+pregunta = "Toca la línea que sale en el parte del pánico."
+lineas = [18]
+
+[porque]
+razones = [
+    { texto = "Es donde se abre a lo bruto un error que venía de lejos", correcta = true },
+    { texto = "Es donde se lee mal la etiqueta, y ahí empieza el fallo", malentendido = "el-parte-dice-donde-nacio-el-error" },
+    { texto = "Es la primera línea por la que pasa un `Err`, y con uno basta", malentendido = "un-err-para-el-programa" },
+]

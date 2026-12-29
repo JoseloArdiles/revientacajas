@@ -1,0 +1,106 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.30"
+tipo = "hueco"
+titulo = "La vuelta a cocheras"
+nivel = "N2"
+conceptos = ["C04.6"]
+estado = "publicado"
+enunciado = "El último tranvía vuelve parando en la 5, la 4, la 3, la 2 y la 1, y después entra en cocheras. Escribe lo que recorre el `for`:"
+enunciado_facil = "El último tranvía vuelve. Para en la 5, la 4, la 3, la 2 y la 1. Después entra en cocheras. Escribe lo que recorre el `for`:"
+codigo = '''
+fn main() {
+    for parada in @@vuelta@@ {
+        println!("Parada {parada}");
+    }
+    println!("Cocheras");
+}
+'''
+libro = "3.5"
+explicacion = """
+Un [[rango]] solo cuenta hacia arriba. Se escribe la ida, `1..=5`, con su `=` para que entre la 5, y se le da la vuelta con
+`.rev()`. Los paréntesis hacen falta: sin ellos, el `.rev()` se lo queda el 5, y a un número suelto no se le puede dar la
+vuelta.
+"""
+explicacion_facil = """
+Un [[rango]] solo cuenta hacia arriba.
+Se escribe `1..=5`, con su `=` para que entre el 5.
+Después se le da la vuelta: `(1..=5).rev()`.
+
+Los paréntesis hacen falta.
+Sin ellos, `.rev()` se aplica solo al 5, y eso no compila.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Los rangos no saben bajar. ¿Cómo sería la ida? ¿Y qué se le hace para que vaya al revés?" },
+    { herramienta = "rayos_x", texto = "Lo primero que se imprime es `Parada 5`: ese número tiene que entrar en el rango.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`(6..=8).rev()` da 8, 7 y 6. `(6..8).rev()` da 7 y 6: el 8 no entra." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parada 5
+Parada 4
+Parada 3
+Parada 2
+Parada 1
+Cocheras
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "vuelta"
+ancho = 14
+aceptadas = [
+    { texto = "(1..=5).rev()" },
+    { texto = "(1..6).rev()", nota = "Funciona: se para antes del 6. Con `1..=5` se lee la última parada tal cual." },
+    { texto = "[5, 4, 3, 2, 1]", nota = "También vale: un array se recorre en el orden en que está escrito. Con cuarenta paradas, mejor un rango." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "5..1"
+malentendido = "el-rango-cuenta-hacia-atras"
+feedback = "Se lee «de la 5 a la 1», pero un rango no sabe bajar. `5..1` está vacío: el tranvía no para en ningún sitio y solo sale `Cocheras`."
+resultado = "compila"
+salida = '''
+Cocheras
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "5..=1"
+malentendido = "el-rango-cuenta-hacia-atras"
+feedback = "Con el `=` pasa lo mismo: no se puede llegar al 1 subiendo desde el 5. El rango está vacío y solo sale `Cocheras`."
+resultado = "compila"
+salida = '''
+Cocheras
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "(5..=1).rev()"
+malentendido = "el-rango-cuenta-hacia-atras"
+feedback = "`5..=1` está vacío, y al darle la vuelta sigue vacío. Dentro del paréntesis va la ida: de la 1 a la 5."
+resultado = "compila"
+salida = '''
+Cocheras
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "(1..5).rev()"
+malentendido = "el-rango-incluye-el-final"
+feedback = "La vuelta está bien dada, pero `1..5` no llega al 5: el tranvía empezaría en la parada 4. Falta el `=`."
+resultado = "compila"
+salida = '''
+Parada 4
+Parada 3
+Parada 2
+Parada 1
+Cocheras
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "1..=5.rev()"
+malentendido = "rev-sin-parentesis"
+feedback = "Muy cerca. Sin paréntesis, el `.rev()` va solo con el 5, y a un número no se le puede dar la vuelta. Rodea el rango entero."
+resultado = "no_compila"
+errores = [{ codigo = "E0689", linea = 2 }]

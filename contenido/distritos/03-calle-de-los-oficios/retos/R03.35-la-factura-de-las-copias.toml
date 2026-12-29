@@ -1,0 +1,283 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.35"
+tipo = "escribir"
+titulo = "La factura de las copias"
+nivel = "N3"
+conceptos = ["C03.3", "C03.2"]
+estado = "publicado"
+enunciado = "Escribe la función `factura`. Recibe dos `u32`, las copias y el precio de cada una, y devuelve otro: lo que cuestan todas, más 5 por la visita. El programa tiene que imprimir `Total: 65`:"
+enunciado_facil = "Escribe la función `factura`. Recibe 2 `u32`: las copias y el precio de cada una. Devuelve otro `u32`: lo que cuestan todas, más 5 por la visita. El programa tiene que imprimir `Total: 65`:"
+libro = "3.3"
+explicacion = """
+La [[firma]] dice qué entra y qué sale: `fn factura(copias: u32, precio: u32) -> u32`. Dentro basta una línea,
+`copias * precio + 5`, sin `;`, porque es el resultado. Da igual escribir la función antes o después de `main`, y también cómo
+llames a los dos parámetros.
+"""
+explicacion_facil = """
+La [[firma]] dice qué entra y qué sale.
+Aquí es `fn factura(copias: u32, precio: u32) -> u32`.
+
+Dentro basta una línea: `copias * precio + 5`.
+Va sin `;`, porque es el resultado.
+
+La función puede ir antes o después de `main`.
+Los 2 parámetros se pueden llamar de otra manera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Empieza por la firma: cómo se llama, qué dos cosas entran y qué sale." },
+    { herramienta = "rayos_x", texto = "Cada parámetro lleva su nombre y su tipo, con dos puntos, y una coma entre los dos. La cuenta es la última línea, sin `;`." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con una resta:", codigo = '''
+fn cambio(pagado: u32, precio: u32) -> u32 {
+    pagado - precio
+}
+
+fn main() {
+    println!("Cambio: {}", cambio(50, 42));
+}
+''', salida = '''
+Cambio: 8
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 65
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["factura"]
+plantilla = '''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+'''
+# La lista la forman las mismas pocas ideas combinadas: el orden de la cuenta, con o sin `return` o variable, y qué función va antes.
+aceptados = [
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    copias * precio + 5
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    precio * copias + 5
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    5 + copias * precio
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    5 + precio * copias
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    return copias * precio + 5;
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    return precio * copias + 5;
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    return 5 + copias * precio;
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    return 5 + precio * copias;
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = copias * precio + 5;
+    total
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = precio * copias + 5;
+    total
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = 5 + copias * precio;
+    total
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = 5 + precio * copias;
+    total
+}
+
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    copias * precio + 5
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    precio * copias + 5
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    5 + copias * precio
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    5 + precio * copias
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    return copias * precio + 5;
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    return precio * copias + 5;
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    return 5 + copias * precio;
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    return 5 + precio * copias;
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = copias * precio + 5;
+    total
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = precio * copias + 5;
+    total
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = 5 + copias * precio;
+    total
+}
+''',
+'''
+fn main() {
+    println!("Total: {}", factura(3, 20));
+}
+
+fn factura(copias: u32, precio: u32) -> u32 {
+    let total = 5 + precio * copias;
+    total
+}
+''',
+]

@@ -1,0 +1,121 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.22-dos-cerillas-de-mas.toml
+---
+{
+  "reto": "R13.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "14 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cuantos=self.postes",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `postes` on type `&Self`",
+          "linea": 5,
+          "columna": 14,
+          "texto": "error[E0609]: no field `postes` on type `&Self`\n --> src/main.rs:5:14\n  |\n1 | trait Encender {\n  | -------------- type parameter 'Self' declared here\n...\n5 |         self.postes + 2\n  |              ^^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cuantos=faroles()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `faroles` in this scope",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0425]: cannot find function `faroles` in this scope\n --> src/main.rs:5:9\n  |\n5 |         faroles() + 2\n  |         ^^^^^^^\n  |\nhelp: you might have meant to call the method\n  |\n5 |         self.faroles() + 2\n  |         +++++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to call the method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cuantos=self.postes",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `postes` on type `&Self`",
+          "linea": 5,
+          "columna": 14,
+          "texto": "error[E0609]: no field `postes` on type `&Self`\n --> src/main.rs:5:14\n  |\n1 | trait Encender {\n  | -------------- type parameter 'Self' declared here\n...\n5 |         self.postes + 2\n  |              ^^^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas cuantos=self.faroles()",
+      "compila": true,
+      "salida": "14 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas cuantos=faroles()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `faroles` in this scope",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error[E0425]: cannot find function `faroles` in this scope\n --> src/main.rs:5:9\n  |\n5 |         faroles() + 2\n  |         ^^^^^^^\n  |\nhelp: you might have meant to call the method\n  |\n5 |         self.faroles() + 2\n  |         +++++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to call the method"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

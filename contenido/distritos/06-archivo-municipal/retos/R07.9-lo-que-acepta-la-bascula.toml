@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.9"
+tipo = "opcion_multiple"
+titulo = "Lo que acepta la báscula"
+nivel = "N1"
+conceptos = ["C07.3"]
+estado = "publicado"
+enunciado = "En la línea 8, `medir` recibe un literal. ¿Con cuál de estas llamadas, puesta en su lugar, no compilaría?"
+enunciado_facil = "En la línea 8, `medir` recibe un literal. Cambia esa llamada por una de estas. ¿Con cuál no compila el programa?"
+codigo = '''
+fn medir(texto: &str) -> usize {
+    texto.len()
+}
+
+fn main() {
+    let nota = String::from("plan");
+    println!("Nota: {nota}");
+    println!("{}", medir("clave"));
+}
+'''
+libro = "4.3"
+explicacion = """
+`medir` pide un `&str`: un pase a un texto. Le sirve un [[literal]], que ya lo es. Le sirve un [[recorte]] de un `String`. Y le
+sirve `&nota`, porque Rust convierte solo un `&String` en un `&str`. Lo que no le sirve es `nota` a secas: eso no es un pase, es
+el `String` con su llave. Artículo E0308.
+"""
+explicacion_facil = """
+`medir` pide un `&str`: un pase a un texto. Le sirven 3 cosas:
+
+- Un [[literal]], que ya es un `&str`.
+- Un [[recorte]] de un `String`, que también lo es.
+- `&nota`, porque Rust convierte el `&String` en un `&str`.
+
+`nota`, sin el `&`, no es un pase.
+Es el `String` con su llave, y no le sirve. Es el artículo E0308.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La firma pide un pase. ¿Cómo se ve en una llamada que se entrega un pase?" },
+    { herramienta = "rayos_x", texto = "Mira qué pide la función, y de qué tipo es la variable de `main`.", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "Si `fn leer(t: &str)` y `let mapa = String::from(\"isla\");`, valen `leer(&mapa)`, `leer(\"isla\")` y `leer(&mapa[1..])`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Nota: plan
+5
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`medir(&nota)`"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "`&nota` es un `&String`, y la firma dice `&str`. Parece que no encajan, pero Rust hace esa conversión solo. Daría 4."
+
+[[opcion_multiple.opciones]]
+texto = "`medir(nota)`"
+correcta = true
+al_acertar = "Sin el `&`, se entrega la llave y no un pase."
+
+[[opcion_multiple.opciones]]
+texto = "`medir(&nota[..2])`"
+malentendido = "un-recorte-es-otro-tipo"
+feedback = "El recorte de un `String` es justo un `&str`: es lo que pide la firma. Daría 2."
+
+[porque]
+razones = [
+    { texto = "Se pide un pase, y llegaría un `String` con su llave", correcta = true },
+    { texto = "Se pide un `&str`, y un `&String` es de otro tipo", malentendido = "el-pase-al-string-no-vale" },
+    { texto = "Se pide un texto entero, y llegaría solo un trozo", malentendido = "un-recorte-es-otro-tipo" },
+]

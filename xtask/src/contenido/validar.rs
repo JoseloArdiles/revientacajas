@@ -7,13 +7,22 @@ use std::path::Path;
 
 use regex::Regex;
 
+use nucleo::Parada;
+use nucleo::contenido::Salida;
+
 use super::codigo::{self, Marcador};
 use super::distrito::DistritoFuente;
+use super::ensayos;
 use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
-use super::{Problemas, catalogos, distrito, referencias};
+use super::{
+    Problemas, catalogos, coleccion, distrito, escena, laminas, plan, referencias, taller,
+};
+
+/// El último capítulo del temario.
+const ULTIMO_CAPITULO: u32 = 16;
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -44,6 +53,10 @@ pub fn validar(
             validar_reto(reto, &distrito.fuente, terminos, problemas);
         }
     }
+    coleccion::validar(contenido, terminos, problemas);
+    laminas::validar(contenido, terminos, problemas);
+    plan::validar(contenido, terminos, problemas);
+    escena::validar(contenido, terminos, problemas);
     referencias::validar(contenido, repo, problemas);
 }
 
@@ -58,21 +71,35 @@ pub fn validar_reto(
     let ruta = reto.ruta.as_str();
 
     // --- Identificador, archivo y capítulo ---
+    let id = reto.variante.as_ref().map_or(&f.id, |v| &v.plantilla);
+    let en_el_banco = distrito.parada == Parada::Banco;
+    let carpeta = match (&reto.variante, reto.de_la_caja) {
+        (Some(_), _) => "PL",
+        (None, _) if en_el_banco => "PF",
+        (None, true) => "J",
+        (None, false) => "R",
+    };
     if !coincide(PATRON_RETO, &f.id) {
         problemas.error(
             ruta,
             "id",
             format!(
-                "«{}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), o J05 y J05m en la caja del distrito",
-                f.id
+                "«{id}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), J05 y J05m en la caja del distrito, PF1, PF1m y PF1.2 en el Banco Central, o PL05.1 en las plantillas"
             ),
         );
-    } else if f.id.starts_with('J') != reto.de_la_caja {
+    } else if f.id.trim_end_matches(|c: char| !c.is_ascii_uppercase()) != carpeta {
         problemas.error(
             ruta,
             "id",
-            "los retos R van en retos/ y los J, en caja-distrito/: muévelo o cámbiale el identificador",
+            "los retos R van en retos/, los J en caja-distrito/, los PL en plantillas/ y los PF en el Banco Central: muévelo o cámbiale el identificador",
         );
+    } else if carpeta == "PF" && f.id.contains('.') == reto.de_la_caja {
+        let mensaje = "una fase (PF1, PF1m) va en caja-distrito/, y sus pasos (PF1.2), en retos/";
+        problemas.error(ruta, "id", mensaje);
+    }
+    if reto.variante.is_none() && (f.parametros.is_some() || f.combinar || f.salida_de.is_some()) {
+        let mensaje = "sobra: `[parametros]`, `combinar` y `salida_de` son solo de las plantillas";
+        problemas.error(ruta, "[parametros]", mensaje);
     }
     if (f.nivel == Nivel::J) != reto.de_la_caja {
         problemas.error(
@@ -81,7 +108,7 @@ pub fn validar_reto(
             "`J` es solo, y siempre, el nivel de los retos de caja-distrito/",
         );
     }
-    let esperado = format!("{}-", f.id);
+    let esperado = format!("{id}-");
     let slug = reto
         .archivo
         .strip_prefix(&esperado)
@@ -91,13 +118,10 @@ pub fn validar_reto(
         _ => problemas.error(
             ruta,
             "",
-            format!(
-                "el nombre del archivo tiene que ser «{}-un-nombre-sin-tildes.toml»",
-                f.id
-            ),
+            format!("el nombre del archivo tiene que ser «{id}-un-nombre-sin-tildes.toml»"),
         ),
     }
-    let capitulo = f.id.get(1..3).and_then(|c| c.parse::<u32>().ok());
+    let capitulo = referencias::capitulo_de(&f.id);
     if let Some(capitulo) = capitulo
         && !distrito.capitulos_temario.contains(&capitulo)
     {
@@ -105,12 +129,13 @@ pub fn validar_reto(
             ruta,
             "id",
             format!(
-                "{} es del capítulo {capitulo} del temario, pero {} cubre {:?}: muévelo a su distrito o cambia el número",
-                f.id, distrito.id, distrito.capitulos_temario
+                "{id} es del capítulo {capitulo} del temario, pero {} cubre {:?}: muévelo a su distrito o cambia el número",
+                distrito.id, distrito.capitulos_temario
             ),
         );
     }
-    let capitulo = capitulo.unwrap_or(0);
+    // El Banco Central es el proyecto final: ya se ha dado todo.
+    let capitulo = capitulo.unwrap_or(if en_el_banco { ULTIMO_CAPITULO } else { 0 });
 
     // --- Cabecera ---
     textos::corto(&f.titulo, 48, ruta, "titulo", problemas);
@@ -175,14 +200,8 @@ pub fn validar_reto(
             );
         }
     }
-    textos::en_linea(&f.enunciado, 280, ruta, "enunciado", problemas);
-    if !(f.enunciado.trim_end().ends_with('?') || f.enunciado.trim_end().ends_with(':')) {
-        problemas.error(
-            ruta,
-            "enunciado",
-            "tiene que terminar en «?» o en «:»: es la pregunta del reto",
-        );
-    }
+    validar_enunciado(&f.enunciado, f.tipo, ruta, "enunciado", problemas);
+    validar_facil(f, ruta, problemas);
     if !coincide(PATRON_LIBRO, &f.libro) {
         problemas.error(
             ruta,
@@ -281,7 +300,12 @@ pub fn validar_reto(
         }
     };
     let es_caja = f.nivel == Nivel::J || reto.es_paso;
-    let maximo = codigo::lineas_maximas(capitulo, es_caja);
+    let maximo = match f.id.starts_with("PF") {
+        true => codigo::LINEAS_DE_UNA_FASE,
+        false => {
+            codigo::lineas_maximas(capitulo, es_caja).max(if elige_firmas(f) { 30 } else { 0 })
+        }
+    };
     if let Some(canonico) = &canonico {
         codigo::revisar(canonico, maximo, ruta, "codigo", problemas);
     }
@@ -318,7 +342,7 @@ pub fn validar_reto(
         _ => {}
     }
     if let Some(v) = &f.verificacion {
-        validar_verificacion(v, f.tipo, &linea_valida, ruta, problemas);
+        validar_verificacion(v, f, &linea_valida, ruta, problemas);
     }
 
     // --- [[pistas]] ---
@@ -330,6 +354,15 @@ pub fn validar_reto(
         ruta,
         problemas,
     );
+
+    // --- [escribano] ---
+    for anotacion in f.escribano.iter().flat_map(|e| &e.anotaciones) {
+        let campo = "[escribano].anotaciones";
+        textos::en_linea(&anotacion.texto, 120, ruta, campo, problemas);
+        if let Err(mensaje) = linea_valida(anotacion.linea) {
+            problemas.error(ruta, campo, mensaje);
+        }
+    }
 
     // --- [porque] ---
     let de_elegir = f.tipo.es_de_elegir()
@@ -427,20 +460,72 @@ pub fn validar_reto(
     if let Some(t) = &f.montaje {
         validar_montaje(t, ruta, problemas);
     }
-    if !f.tipo.se_verifica() {
-        problemas.aviso(
-            ruta,
-            "tipo",
-            format!(
-                "los retos de tipo «{}» todavía no se verifican con rustc (llega con XT03)",
-                f.tipo.nombre()
-            ),
-        );
+    if let Some(t) = &f.traza {
+        let repetidas: BTreeSet<&String> = t.columnas.iter().collect();
+        if t.columnas.is_empty() || t.lineas.is_empty() || repetidas.len() != t.columnas.len() {
+            problemas.error(
+                ruta,
+                "[traza]",
+                "hace falta al menos una línea y una variable, sin repetir ninguna variable",
+            );
+        }
+    }
+    match &f.escribir {
+        Some(t) if t.red => validar_con_red(t, ruta, problemas),
+        Some(t) => taller::validar_escribir(f, t, ruta, problemas),
+        None => {}
+    }
+    if let Some(t) = &f.encargo {
+        taller::validar_encargo(t, ruta, problemas);
     }
 
     // --- Términos prohibidos en todo lo que se ve ---
     for (campo, texto) in textos_visibles(f) {
         textos::revisar_terminos(texto, &reto.texto, terminos, ruta, &campo, problemas);
+    }
+}
+
+fn validar_enunciado(
+    texto: &str,
+    tipo: TipoReto,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    textos::en_linea(texto, 280, ruta, campo, problemas);
+    if !texto.trim_end().ends_with(['?', ':']) {
+        let mensaje = "tiene que terminar en «?» o en «:»: es la pregunta del reto";
+        problemas.error(ruta, campo, mensaje);
+    }
+    if tipo == TipoReto::Compila {
+        no_delata_el_lado(texto, ruta, campo, problemas);
+    }
+}
+
+/// Los textos de «Lectura fácil»: lo que se pide a los normales, y lo suyo.
+fn validar_facil(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    if let Some(facil) = &f.enunciado_facil {
+        let campo = "enunciado_facil";
+        validar_enunciado(facil, f.tipo, ruta, campo, problemas);
+        textos::facil(facil, &f.enunciado, ruta, campo, problemas);
+        // Con él se contesta igual que con el normal.
+        for codigo in textos::trozos_de_codigo(&f.enunciado) {
+            if !facil.contains(codigo) {
+                let mensaje = format!("falta {codigo}, que en el normal sí está");
+                problemas.error(ruta, campo, mensaje);
+            }
+        }
+    }
+    if let Some(facil) = &f.explicacion_facil {
+        let campo = "explicacion_facil";
+        textos::largo(facil, 900, ruta, campo, problemas);
+        textos::facil(facil, &f.explicacion, ruta, campo, problemas);
+    }
+    // Los encargos se leen en el taller, y de un montaje solo se ve el título.
+    let lleva = f.enunciado_facil.is_some() || f.explicacion_facil.is_some();
+    if lleva && matches!(f.tipo, TipoReto::Encargo | TipoReto::Montaje) {
+        let mensaje = "un encargo o un montaje no lleva versión fácil: no se enseñaría";
+        problemas.error(ruta, "enunciado_facil", mensaje);
     }
 }
 
@@ -480,6 +565,26 @@ pub fn codigo_canonico(f: &RetoFuente) -> Result<Option<String>, String> {
     codigo::sustituir(codigo, &valores).map(Some)
 }
 
+/// El programa cuando el reto ya está resuelto. Solo cambia en `arreglar`, que empieza por uno que no
+/// compila: aquí lleva puesto el arreglo que se enseña primero.
+pub fn codigo_resuelto(f: &RetoFuente) -> Result<Option<String>, String> {
+    let (Some(arreglar), Some(codigo)) = (&f.arreglar, &f.codigo) else {
+        return codigo_canonico(f);
+    };
+    let recomendado = arreglar.arreglos.iter().find(|a| a.recomendado);
+    let zonas = recomendado
+        .or(arreglar.arreglos.first())
+        .map(|a| &a.zonas)
+        .or_else(|| {
+            let correcta = arreglar.propuestas.iter().find(|p| p.correcta);
+            correcta.map(|p| &p.zonas)
+        });
+    match zonas {
+        Some(zonas) => codigo::sustituir(codigo, zonas).map(Some),
+        None => codigo_canonico(f),
+    }
+}
+
 fn tablas_presentes(f: &RetoFuente) -> Vec<TipoReto> {
     let mut lista = Vec::new();
     let mut si = |presente: bool, tipo: TipoReto| {
@@ -514,7 +619,7 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             problemas.error(
                 ruta,
                 &campo,
-                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas; `src/main.rs` es el `codigo`",
+                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas, un `<nombre>.txt` que lee el programa o `Cargo.toml`; `src/main.rs` es el `codigo`",
             );
         }
         if !rutas.insert(&archivo.ruta) {
@@ -531,20 +636,72 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             ),
             _ => {}
         }
-        codigo::revisar(
-            &archivo.contenido,
-            codigo::lineas_maximas(0, true),
-            ruta,
-            &campo,
-            problemas,
-        );
+        if archivo.ruta == MANIFIESTO {
+            validar_manifiesto(&archivo.contenido, ruta, &campo, problemas);
+            continue;
+        }
+        if archivo.es_de_datos() {
+            if archivo.contenido.trim().is_empty() {
+                problemas.error(ruta, &campo, "está vacío: el programa no leería nada");
+            }
+            continue;
+        }
+        // Si es el de otra fase, ya se ha mirado allí.
+        if archivo.de.is_some() {
+            continue;
+        }
+        // Un archivo del proyecto final lleva sus pruebas detrás, y no cuentan.
+        let maximo = match f.id.starts_with("PF") {
+            true => {
+                let sin_ellas = codigo::sin_pruebas(&archivo.contenido).lines().count();
+                codigo::LINEAS_DE_UNA_FASE + archivo.contenido.lines().count() - sin_ellas
+            }
+            false => codigo::lineas_maximas(0, true),
+        };
+        codigo::revisar(&archivo.contenido, maximo, ruta, &campo, problemas);
     }
-    if !f.archivo.is_empty() && f.codigo.is_none() {
+    let escribir = f.tipo == TipoReto::Escribir;
+    let con_manifiesto = f.archivo.iter().any(|a| a.ruta == MANIFIESTO);
+    if con_manifiesto && matches!(f.tipo, TipoReto::Escribir | TipoReto::Encargo) {
+        let mensaje = "el taller compila sin Cargo: `Cargo.toml` no va en los retos de escribir";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
+    if escribir && f.archivo.iter().any(ArchivoExtra::es_de_datos) {
+        let mensaje = "lo que lee el programa va en `[escribir.capacidades].archivos`";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
+    if !escribir && f.archivo.iter().any(|a| a.plantilla.is_some()) {
+        let mensaje = "`plantilla` es solo de los retos de escribir";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
+    let de_codigo = f.archivo.iter().any(|a| a.ruta != MANIFIESTO);
+    let montaje = f.tipo == TipoReto::Montaje;
+    if de_codigo && f.codigo.is_none() && !escribir && !montaje {
         problemas.error(
             ruta,
             "[[archivo]]",
             "acompañan a un `codigo`, y este reto no lo tiene",
         );
+    }
+}
+
+/// `Cargo.toml` no lo comprueba nadie más: `rustc` no lo lee. Que al menos sea un manifiesto de verdad.
+fn validar_manifiesto(texto: &str, ruta: &str, campo: &str, problemas: &mut Problemas) {
+    let tabla: toml::Table = match toml::from_str(texto) {
+        Ok(tabla) => tabla,
+        Err(error) => {
+            let mensaje = format!("no se puede leer: {}", error.message());
+            problemas.error(ruta, campo, mensaje);
+            return;
+        }
+    };
+    let paquete = tabla.get("package").and_then(toml::Value::as_table);
+    for clave in ["name", "version", "edition"] {
+        let escrita = paquete.and_then(|p| p.get(clave));
+        if escrita.is_none_or(|v| !v.is_str()) {
+            let mensaje = format!("en `[package]` falta `{clave}`, entre comillas");
+            problemas.error(ruta, campo, mensaje);
+        }
     }
 }
 
@@ -566,9 +723,63 @@ fn validar_montaje(t: &Montaje, ruta: &str, problemas: &mut Problemas) {
     textos::en_linea(&t.invitacion, 200, ruta, "[montaje].invitacion", problemas);
 }
 
+/// «Escribir con red» (plan 2.4.3): se compara con programas enteros, así que tienen que estar.
+fn validar_con_red(t: &Escribir, ruta: &str, problemas: &mut Problemas) {
+    let mut error = |campo: &str, mensaje: String| {
+        problemas.error(ruta, campo, mensaje);
+    };
+    if t.forma != FormaEscribir::Programa {
+        error(
+            "[escribir].forma",
+            "con red se escribe un programa entero: forma = \"programa\"".into(),
+        );
+    }
+    if t.aceptados.is_empty() {
+        error(
+            "[escribir].aceptados",
+            "falta: con red, solo valen los programas de esta lista".into(),
+        );
+    }
+    for (n, programa) in t.aceptados.iter().enumerate() {
+        let campo = format!("[escribir].aceptados[{n}]");
+        let fichas = codigo::fichas_significativas(programa);
+        if !fichas.iter().any(|f| f == "main") {
+            error(
+                &campo,
+                "es un programa entero, con su `fn main() { ... }`".into(),
+            );
+        }
+        // Los nombres también pueden estar solo dentro de un texto: `"{total}"`.
+        if let Some(nombre) = t.nombres.iter().find(|n| !programa.contains(n.as_str())) {
+            error(
+                &campo,
+                format!("no usa `{nombre}`, que es un nombre obligatorio"),
+            );
+        }
+        // Sin contar la primera línea y la última: las de `main`.
+        let cuerpo = programa.lines().filter(|l| !l.trim().is_empty()).count();
+        let cuerpo = cuerpo.saturating_sub(2);
+        if cuerpo > MAXIMO_CON_RED {
+            error(
+                &campo,
+                format!("hay que teclear {cuerpo} líneas: como mucho, {MAXIMO_CON_RED}"),
+            );
+        }
+    }
+}
+
+/// Las líneas de `main` que se teclean «con red».
+const MAXIMO_CON_RED: usize = 8;
+
+/// ¿Es de elegir la firma de unos métodos? Hace falta el `struct`, el `impl` y un `main` que lo use, así que se le
+/// dejan 30 líneas (plan maestro, 2.2.8).
+fn elige_firmas(f: &RetoFuente) -> bool {
+    f.tipo == TipoReto::Hueco && f.conceptos.first().is_some_and(|c| c == "C08.6")
+}
+
 fn validar_verificacion(
     v: &Verificacion,
-    tipo: TipoReto,
+    f: &RetoFuente,
     linea_valida: &dyn Fn(u32) -> Result<(), String>,
     ruta: &str,
     problemas: &mut Problemas,
@@ -578,7 +789,7 @@ fn validar_verificacion(
     if matches!(
         v.resultado,
         Resultado::PruebasPasan | Resultado::PruebasFallan
-    ) && tipo != TipoReto::Escribir
+    ) && f.tipo != TipoReto::Escribir
     {
         problemas.error(
             ruta,
@@ -586,7 +797,17 @@ fn validar_verificacion(
             "`pruebas_pasan` y `pruebas_fallan` son solo de los retos de escribir",
         );
     }
-    if v.resultado == Resultado::Compila && v.salida.is_none() {
+    validar_pruebas(v, f, ruta, problemas);
+    if f.salida_de.is_some() {
+        if f.tipo != TipoReto::PredecirSalida || v.resultado == Resultado::NoCompila {
+            let mensaje = "solo en los predecir_salida que se ejecutan: es su respuesta";
+            problemas.error(ruta, "salida_de", mensaje);
+        }
+        if v.salida.is_some() {
+            let mensaje = "sobra: con `salida_de = \"ejecucion\"` la dice rustc";
+            problemas.error(ruta, "[verificacion].salida", mensaje);
+        }
+    } else if v.resultado == Resultado::Compila && v.salida.is_none() {
         problemas.error(
             ruta,
             "[verificacion].salida",
@@ -608,6 +829,57 @@ fn validar_verificacion(
                 format!("«{aviso}» no es un nombre de aviso: unused_variables, unused_mut..."),
             );
         }
+    }
+}
+
+/// Un reto que se prueba con `cargo test` (`pruebas = "lista"`).
+fn validar_pruebas(v: &Verificacion, f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    use TipoReto::*;
+    let mut error = |campo: &str, mensaje: &str| problemas.error(ruta, campo, mensaje);
+    if v.pruebas.is_none() {
+        if v.ruta.is_some() || v.se_ve {
+            let mensaje = "`ruta` y `se_ve` van con `pruebas = \"lista\"` o `\"detalle\"`";
+            error("[verificacion].pruebas", mensaje);
+        }
+        return;
+    }
+    if matches!(f.tipo, Escribir | Encargo | ElegirTipo | Traza) {
+        let mensaje = "este tipo de reto no se prueba con `cargo test`";
+        error("[verificacion].pruebas", mensaje);
+    }
+    let del_montaje = f.montaje.as_ref().map(|m| m.programa.as_str());
+    let codigo = f.codigo.as_deref().or(del_montaje).unwrap_or_default();
+    if !codigo.contains("#[test]") && f.tipo != Hueco {
+        error("codigo", "con `pruebas` tiene que haber algún `#[test]`");
+    }
+    if v.entrada.is_some()
+        || !v.argumentos.is_empty()
+        || !v.entorno.is_empty()
+        || v.codigo_de_salida != 0
+    {
+        let mensaje = "sobran `entrada`, `argumentos`, `entorno` y `codigo_de_salida`: a las pruebas no les llegan";
+        error("[verificacion]", mensaje);
+    }
+    // En los demás ya se ve o delataría la respuesta.
+    if v.se_ve && !matches!(f.tipo, OpcionMultiple | Senalar | Arreglar) {
+        let mensaje = "solo en opcion_multiple, senalar y arreglar";
+        error("[verificacion].se_ve", mensaje);
+    }
+    if v.se_ve && v.salida.is_none() {
+        error("[verificacion].se_ve", "no hay `salida` que enseñar");
+    }
+    if v.ruta
+        .as_deref()
+        .is_some_and(|r| !coincide(PATRON_RUTA_DE_PRUEBAS, r))
+    {
+        let mensaje = "es `src/main.rs`, `src/lib.rs` o `tests/<nombre>.rs`";
+        error("[verificacion].ruta", mensaje);
+    }
+    let suya = ensayos::ruta(f).unwrap_or_default();
+    let con_biblioteca = f.archivo.iter().any(|a| a.ruta == "src/lib.rs");
+    if con_biblioteca != suya.starts_with("tests/") {
+        let mensaje = "las pruebas de `tests/` van con un `[[archivo]]` con la `src/lib.rs` que usan, y las demás sin él";
+        error("[verificacion].ruta", mensaje);
     }
 }
 
@@ -820,6 +1092,8 @@ fn respuestas_canonicas(f: &RetoFuente) -> Vec<String> {
         && let Some(salida) = f.verificacion.as_ref().and_then(|v| v.salida.as_ref())
     {
         lista.push(salida.trim().to_string());
+        let panico = f.verificacion.as_ref().and_then(|v| v.panico.as_ref());
+        lista.extend(panico.map(|p| p.mensaje.trim().to_string()));
     }
     if let Some(t) = &f.hueco {
         for h in &t.huecos {
@@ -1030,7 +1304,7 @@ fn validar_predecir(
     ruta: &str,
     problemas: &mut Problemas,
 ) {
-    let real = v.and_then(|v| v.salida.as_deref());
+    let real = v.and_then(salida_declarada);
     if let Some(v) = v
         && !matches!(v.resultado, Resultado::Compila | Resultado::Panico)
     {
@@ -1040,7 +1314,10 @@ fn validar_predecir(
             "para predecir la salida, el programa tiene que compilar",
         );
     }
+    let con_pruebas = v.is_some_and(|v| v.pruebas.is_some());
     match (t.modo, nivel) {
+        // La lista de `cargo test` no se escribe: son líneas largas, y lo que se pregunta es solo de qué color sale cada una.
+        (ModoSalida::Elegir, Nivel::N2 | Nivel::N3) if con_pruebas => {}
         (ModoSalida::Elegir, Nivel::N2 | Nivel::N3) => problemas.aviso(
             ruta,
             "[predecir_salida].modo",
@@ -1067,55 +1344,140 @@ fn validar_predecir(
             "las candidatas son del modo elegir",
         );
     }
-    let mut vistas: Vec<&str> = Vec::new();
+    let mut vistas: Vec<Salida> = Vec::new();
     for (lista, nombre) in [(&t.candidatas, "candidatas"), (&t.conocidas, "conocidas")] {
         for (n, c) in lista.iter().enumerate() {
             let campo = format!("[[predecir_salida.{nombre}]] {}", n + 1);
-            if let Some(real) = real
-                && misma_salida(&c.salida, real)
+            let salida = salida(&c.salida, c.panico);
+            if let Some(real) = &real
+                && salida.es_como(real)
             {
                 problemas.error(
                     ruta,
                     &campo,
                     format!(
                         "es la salida real ({}): aquí van solo salidas equivocadas",
-                        en_una_linea(real)
+                        decir_salida(real)
                     ),
                 );
             }
-            if vistas.iter().any(|o| misma_salida(o, &c.salida)) {
+            if vistas.iter().any(|otra| salida.es_como(otra)) {
                 problemas.error(ruta, &campo, "esta salida está repetida");
             }
-            vistas.push(&c.salida);
+            vistas.push(salida);
             feedback_valido(&c.feedback, ruta, &format!("{campo}.feedback"), problemas);
         }
     }
+    validar_mensajes(t, v, ruta, problemas);
 }
 
+/// Los mensajes de pánico entre los que se elige al escribir la salida de un programa que se detiene.
+fn validar_mensajes(
+    t: &PredecirSalida,
+    v: Option<&Verificacion>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    let campo = "[[predecir_salida.mensajes]]";
+    let real = v
+        .and_then(|v| v.panico.as_ref())
+        .map(|p| p.mensaje.trim())
+        .filter(|_| t.modo == ModoSalida::Escribir);
+    let Some(real) = real else {
+        if !t.mensajes.is_empty() {
+            let mensaje = "sobran: son de los programas que entran en pánico, en modo escribir";
+            problemas.error(ruta, campo, mensaje);
+        }
+        return;
+    };
+    if !(2..=3).contains(&t.mensajes.len()) {
+        let mensaje = "si el programa entra en pánico, van 2 o 3 mensajes equivocados";
+        problemas.error(ruta, campo, mensaje);
+    }
+    for (n, m) in t.mensajes.iter().enumerate() {
+        let campo = format!("{campo} {}", n + 1);
+        if m.texto.trim() == real {
+            let mensaje = "es el mensaje real: aquí van solo los equivocados";
+            problemas.error(ruta, &campo, mensaje);
+        }
+        if t.mensajes[..n]
+            .iter()
+            .any(|otro| otro.texto.trim() == m.texto.trim())
+        {
+            problemas.error(ruta, &campo, "este mensaje está repetido");
+        }
+        if m.texto.trim().is_empty() || m.texto.contains('\n') {
+            problemas.error(
+                ruta,
+                &campo,
+                "un mensaje es una línea, y no puede estar vacío",
+            );
+        }
+        feedback_valido(&m.feedback, ruta, &format!("{campo}.feedback"), problemas);
+    }
+}
+
+/// Lo que se ve al ejecutar el programa, según el reto. `None` si no compila o no lo dice.
+fn salida_declarada(v: &Verificacion) -> Option<Salida> {
+    let panico = v.resultado == Resultado::Panico;
+    (v.resultado == Resultado::Compila || panico)
+        .then_some(v.salida.as_deref())
+        .flatten()
+        .map(|texto| salida(texto, panico))
+}
+
+fn salida(texto: &str, panico: bool) -> Salida {
+    Salida {
+        texto: texto.to_string(),
+        panico,
+    }
+}
+
+fn decir_salida(salida: &Salida) -> String {
+    match salida.panico {
+        true => format!("{} y se detiene con un error", en_una_linea(&salida.texto)),
+        false => en_una_linea(&salida.texto),
+    }
+}
+
+/// «Si no compila, ¿por qué?» se escribe sin querer solo en los que no compilan, y entonces se acierta sin leer el código.
+/// La mesa ya pide el porqué o la salida.
+fn no_delata_el_lado(enunciado: &str, ruta: &str, campo: &str, problemas: &mut Problemas) {
+    let enunciado = enunciado.to_lowercase();
+    let habla_de_que_no = enunciado.contains("si no compila") || enunciado.contains("? si no, ");
+    if habla_de_que_no != enunciado.contains("si compila") {
+        problemas.error(
+            ruta,
+            campo,
+            "solo habla de uno de los dos lados, y eso delata la respuesta: basta con «¿Compila este programa?»",
+        );
+    }
+}
+
+/// Los dos lados se ofrecen siempre, compile o no: si faltara uno, delataría la respuesta.
 fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas: &mut Problemas) {
     let Some(v) = v else { return };
-    let compila = v.resultado == Resultado::Compila;
-    if v.resultado == Resultado::NoCompila {
-        if !(3..=4).contains(&t.motivos.len()) {
-            problemas.error(
-                ruta,
-                "[[compila.motivos]]",
-                "si no compila, van 3 o 4 motivos en lenguaje llano",
-            );
-        }
-        let correctos = t.motivos.iter().filter(|m| m.correcto).count();
-        if correctos != 1 {
-            problemas.error(
-                ruta,
-                "[[compila.motivos]]",
-                format!("hay {correctos} con `correcto = true`: tiene que haber uno"),
-            );
-        }
-    } else if !t.motivos.is_empty() {
+    let compila = v.resultado != Resultado::NoCompila;
+    if !(3..=4).contains(&t.motivos.len()) {
         problemas.error(
             ruta,
             "[[compila.motivos]]",
-            "sobran: los motivos son para cuando no compila",
+            "van 3 o 4 motivos en lenguaje llano: lo que se ofrece a quien dice «No compila»",
+        );
+    }
+    let correctos = t.motivos.iter().filter(|m| m.correcto).count();
+    if !compila && correctos != 1 {
+        problemas.error(
+            ruta,
+            "[[compila.motivos]]",
+            format!("hay {correctos} con `correcto = true`: tiene que haber uno"),
+        );
+    }
+    if compila && correctos != 0 {
+        problemas.error(
+            ruta,
+            "[[compila.motivos]]",
+            "si compila, ningún motivo es correcto",
         );
     }
     for (n, m) in t.motivos.iter().enumerate() {
@@ -1163,25 +1525,25 @@ fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas:
             "si no compila, ninguna salida es correcta",
         );
     }
+    let real = salida_declarada(v);
     for (n, s) in t.salidas.iter().enumerate() {
         let campo = format!("[[compila.salidas]] {}", n + 1);
+        let es_la_real = real
+            .as_ref()
+            .map(|real| salida(&s.salida, s.panico).es_como(real));
         if s.correcta {
-            if let Some(real) = &v.salida
-                && !misma_salida(&s.salida, real)
-            {
+            if let (Some(false), Some(real)) = (es_la_real, &real) {
                 problemas.error(
                     ruta,
                     &campo,
                     format!(
-                        "es la correcta, pero no coincide con [verificacion].salida ({})",
-                        en_una_linea(real)
+                        "es la correcta, pero no coincide con lo que dice [verificacion] ({})",
+                        decir_salida(real)
                     ),
                 );
             }
         } else {
-            if let Some(real) = &v.salida
-                && misma_salida(&s.salida, real)
-            {
+            if es_la_real == Some(true) {
                 problemas.error(ruta, &campo, "es la salida real: márcala `correcta = true`");
             }
             respuesta(
@@ -1200,6 +1562,9 @@ fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas:
 fn ids_de(marcadores: &[Marcador]) -> Vec<&str> {
     marcadores.iter().map(|m| m.id.as_str()).collect()
 }
+
+/// Con 6 fichas y 3 huecos. Más tardarían demasiado en compilarse.
+const MAXIMO_COMBINACIONES: usize = 216;
 
 fn validar_hueco(t: &Hueco, marcadores: &[Marcador], ruta: &str, problemas: &mut Problemas) {
     let ids: Vec<&str> = t.huecos.iter().map(|h| h.id.as_str()).collect();
@@ -1274,6 +1639,16 @@ fn validar_hueco(t: &Hueco, marcadores: &[Marcador], ruta: &str, problemas: &mut
         }
     }
     if t.modo == ModoHueco::Fichas {
+        let combinaciones = t.fichas.len().saturating_pow(t.huecos.len() as u32);
+        if combinaciones > MAXIMO_COMBINACIONES {
+            problemas.error(
+                ruta,
+                "[hueco].fichas",
+                format!(
+                    "son {combinaciones} combinaciones y se compilan todas (máximo {MAXIMO_COMBINACIONES}): quita fichas o huecos"
+                ),
+            );
+        }
         if t.fichas.is_empty() {
             problemas.error(
                 ruta,
@@ -1347,11 +1722,11 @@ fn validar_ordenar(
         let campo = format!("[[ordenar.trampas]] {}", n + 1);
         if let Err(e) = linea_valida(trampa.sustituye) {
             problemas.error(ruta, &campo, e);
-        } else if lineas[trampa.sustituye as usize - 1].trim() == trampa.texto.trim() {
+        } else if let Some(igual) = lineas.iter().position(|l| l.trim() == trampa.texto.trim()) {
             problemas.error(
                 ruta,
                 &campo,
-                "es igual que la línea que sustituye: no es una trampa",
+                format!("es igual que la línea {}: no es una trampa", igual + 1),
             );
         }
         if t.fijas.contains(&trampa.sustituye) {
@@ -1686,6 +2061,12 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
         ("enunciado".into(), f.enunciado.as_str()),
         ("explicacion".into(), f.explicacion.as_str()),
     ];
+    for (campo, facil) in [
+        ("enunciado_facil", &f.enunciado_facil),
+        ("explicacion_facil", &f.explicacion_facil),
+    ] {
+        lista.extend(facil.as_deref().map(|texto| (campo.into(), texto)));
+    }
     for (n, p) in f.pistas.iter().enumerate() {
         lista.push((format!("[[pistas]] {}", n + 1), &p.texto));
     }
@@ -1693,6 +2074,9 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
         for (n, r) in p.razones.iter().enumerate() {
             lista.push((format!("[porque].razones[{n}]"), &r.texto));
         }
+    }
+    for a in f.escribano.iter().flat_map(|e| &e.anotaciones) {
+        lista.push(("[escribano].anotaciones".into(), &a.texto));
     }
     let mut extra: Vec<(String, Option<&str>)> = Vec::new();
     if let Some(t) = &f.opcion_multiple {
@@ -1714,6 +2098,10 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
     if let Some(t) = &f.predecir_salida {
         for c in t.candidatas.iter().chain(&t.conocidas) {
             extra.push(("[predecir_salida] feedback".into(), Some(&c.feedback)));
+        }
+        for m in &t.mensajes {
+            let campo = "[[predecir_salida.mensajes]].feedback";
+            extra.push((campo.into(), Some(&m.feedback)));
         }
     }
     if let Some(t) = &f.compila {

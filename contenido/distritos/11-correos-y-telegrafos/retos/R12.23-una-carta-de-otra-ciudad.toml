@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.23"
+tipo = "arreglar"
+titulo = "Una carta de otra ciudad"
+nivel = "N2"
+conceptos = ["C12.1", "C12.2"]
+estado = "publicado"
+enunciado = "Todos los días llega alguna carta de otra ciudad, y el reparto no puede pararse por eso. Cambia lo marcado para que la del código 300 salga con su motivo, y se siga con la siguiente:"
+enunciado_facil = "Todos los días llega alguna carta de otra ciudad. El reparto no puede pararse por eso. La del código 300 tiene que salir con su motivo, y el bucle tiene que seguir. Cambia lo marcado:"
+codigo = '''
+fn zona(codigo: u32) -> Result<char, String> {
+    let motivo = format!("{codigo}: no es de aquí");
+    match codigo {
+        1..=40 => Ok('N'),
+        41..=90 => Ok('S'),
+        _ => @@otra:panic!("{motivo}")@@,
+    }
+}
+
+fn main() {
+    for codigo in [12, 300, 55] {
+        println!("{:?}", zona(codigo));
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+Nadie ha programado nada mal: la carta es de otro sitio, y eso puede pasar cualquier día. Se cuenta con un [[err|`Err`]], que lleva el motivo a quien
+llamó, y el bucle sigue. [[panic|`panic!`]] se guarda para lo que solo pasa si el programa está mal escrito.
+"""
+explicacion_facil = """
+El programa está bien escrito. La carta es de otro sitio, y eso puede ocurrir cualquier día.
+
+Por eso la función contesta con un [[err|`Err`]].
+El `Err` lleva el motivo a quien llamó, y el bucle sigue.
+
+[[panic|`panic!`]] se guarda para otra cosa: lo que solo ocurre si el programa está mal escrito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee otra vez la firma. ¿Con qué se contesta en ella cuando algo no puede ser?" },
+    { herramienta = "rayos_x", texto = "Dos rampas entregan un telegrama. ¿Qué entrega la última?", lineas = [1, 4, 5, 6] },
+    { herramienta = "chuleta", texto = "`fn mes(n: u32) -> Result<u32, String> { if n > 12 { return Err(format!(\"no hay mes {n}\")); } Ok(n) }`: con un 13, nada se para." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Ok('N')
+'''
+panico = { linea = 6, mensaje = "300: no es de aquí" }
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Ok('N')
+Err("300: no es de aquí")
+Ok('S')
+'''
+
+[[arreglar.arreglos]]
+zonas = { otra = "Err(motivo)" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { otra = "return Err(motivo)" }
+nota = "También vale. Como el `match` es lo último de la función, el `return` no hace falta."
+
+[[arreglar.incorrectos]]
+zonas = { otra = "Ok('?')" }
+malentendido = "un-valor-inventado-tapa-el-fallo"
+feedback = "El bucle sigue, pero la carta parece bien repartida: alguien buscará la zona `?`. Falta decir que no puede ser."
+resultado = "compila"

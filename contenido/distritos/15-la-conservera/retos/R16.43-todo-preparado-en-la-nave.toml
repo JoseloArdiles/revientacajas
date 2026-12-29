@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.43"
+tipo = "senalar"
+titulo = "Todo preparado en la nave"
+nivel = "N1"
+conceptos = ["C16.7", "C16.6"]
+estado = "publicado"
+enunciado = "Hay tres pedidos, y cada caja lleva 12 latas. La cinta transportadora empieza parada:"
+enunciado_facil = "Hay 3 pedidos, y cada caja lleva 12 latas. La cinta transportadora empieza parada:"
+codigo = '''
+fn main() {
+    let pedidos = vec![2, 5, 1];
+    let cinta = pedidos.iter().map(|cajas| cajas * 12);
+    println!("Todo preparado");
+    let latas: i32 = cinta.sum();
+    println!("Salen {latas} latas");
+}
+'''
+libro = "13.2"
+explicacion = """
+En la línea 3 se monta la cinta: pone los pedidos y prepara la estación. No multiplica nada, porque nadie recoge todavía: es la [[pereza]]. En la 5 llega `sum`,
+que pide la primera, la segunda y la tercera, y cada una pasa por `map` de camino: 24, 60 y 12. Total, 96.
+"""
+explicacion_facil = """
+La línea 3 prepara la cinta, pero no multiplica nada.
+Nadie recoge todavía: es la [[pereza]].
+
+En la línea 5 llega `sum`, que pide los pedidos de uno en uno.
+Cada uno pasa por `map`: 24, 60 y 12. Suman 96.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién necesita de verdad los números, y en qué momento los pide?" },
+    { herramienta = "rayos_x", texto = "Una de estas dos prepara la cinta, y la otra recoge.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "`let c = v.iter().map(|n| n + 1);` no suma nada. `c.count()`, más abajo, sí la pone en marcha." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Todo preparado
+Salen 96 latas
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que la cinta se pone en marcha."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "`map` trabaja en cuanto se escribe", malentendido = "map-trabaja-al-escribirse" },
+    { texto = "Se mueve cuando se usa el total, al imprimirlo", malentendido = "la-cinta-espera-al-println" },
+    { texto = "No se mueve hasta que alguien recoge al final", correcta = true },
+]

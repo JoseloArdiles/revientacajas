@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.25"
+tipo = "senalar"
+titulo = "La carta que no estaba"
+nivel = "N1"
+conceptos = ["C00.8", "C00.6"]
+estado = "publicado"
+enunciado = "Este programa compila, empieza a funcionar y se detiene con un error:"
+codigo = '''
+fn main() {
+    println!("Abro el buzón");
+    // panic!("esto es solo una prueba");
+    println!("Busco la carta");
+    panic!("la carta no está");
+}
+'''
+libro = "1.2"
+explicacion = """
+La línea 3 es un comentario: el Escribano se la salta, aunque dentro ponga `panic!`. La 5 no lo es. El programa llega a
+ella ya en marcha, después de imprimir dos frases, y se detiene ahí: es un [[panico|pánico]], un error **al ejecutar**.
+"""
+explicacion_facil = """
+La línea 3 es un comentario. El Escribano se la salta, aunque dentro ponga `panic!`.
+La línea 5 no es un comentario.
+
+El programa ya está en marcha cuando llega a la línea 5.
+Antes ha impreso 2 frases.
+Ahí se detiene. Es un [[panico|pánico]]: un error **al ejecutar**.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué orden detiene un programa que ya está en marcha?" },
+    { herramienta = "rayos_x", texto = "La orden que buscas aparece dos veces. Mira cómo empieza cada línea: una de las dos no se ejecuta.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "`panic!(\"no hay luz\");` detiene el programa en esa misma línea, con ese mensaje." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 5, mensaje = "la carta no está" }
+salida = '''
+Abro el buzón
+Busco la carta
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que se detiene."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "Es el único `panic!` que no va detrás de `//`", correcta = true },
+    { texto = "Un programa se para cuando ve la palabra `panic!`", malentendido = "comentarios-se-ejecutan" },
+    { texto = "Ahí lo para el Escribano, que ha visto un error", malentendido = "todo-lo-para-la-inspectora" },
+]

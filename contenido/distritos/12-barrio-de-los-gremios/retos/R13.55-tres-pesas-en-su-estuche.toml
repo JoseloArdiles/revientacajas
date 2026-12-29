@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.55"
+tipo = "hueco"
+titulo = "Tres pesas en su estuche"
+nivel = "N3"
+conceptos = ["C13.2", "C11.1"]
+estado = "publicado"
+enunciado = "La relojera guarda tres pesas en un estuche, y apunta también la tara: lo que pesa el estuche vacío. ¿Qué va en el hueco para decir el tipo entero?"
+enunciado_facil = "La relojera guarda 3 pesas en un estuche. También apunta la tara: lo que pesa el estuche vacío. ¿Qué va en el hueco para decir el tipo entero?"
+codigo = '''
+struct Estuche<T, U> {
+    pesas: Vec<T>,
+    tara: U,
+}
+
+fn main() {
+    let laton: Estuche<@@tipos@@> = Estuche {
+        pesas: vec![0.5, 1.0, 2.5],
+        tara: 0.2,
+    };
+    println!("{:?}", laton.pesas);
+    println!("Tara: {}", laton.tara);
+}
+'''
+libro = "10.1"
+explicacion = """
+Entre `<>` va un tipo por cada hueco, y `Estuche` tiene dos: `T` y `U`. El `Vec` del primer campo ya está puesto en el molde: `T` es solo lo que lleva dentro, un
+`f64`, haya tres pesas o cien. La tara también es un `f64`. Dos letras permiten dos tipos distintos, pero no los exigen.
+"""
+explicacion_facil = """
+Entre `<>` va un tipo por cada hueco. `Estuche` tiene 2: `T` y `U`.
+
+- `T` es el tipo de cada pesa: `f64`. El `Vec` ya está escrito en el molde.
+- `U` es el tipo de la tara: también `f64`.
+
+Se escribe un solo `f64` para todas las pesas, aunque haya 100.
+Con 2 letras puedes usar 2 tipos distintos, pero no es obligatorio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos huecos tiene el molde? ¿Y qué parte de cada campo es el hueco?" },
+    { herramienta = "rayos_x", texto = "Compara cada campo del molde con lo que se guarda en él: lo que ya está escrito arriba no se repite.", lineas = [2, 3, 8, 9] },
+    { herramienta = "chuleta", texto = "Con `struct Saco<A, B> { dentro: Option<A>, apodo: B }`, `Saco { dentro: Some('R'), apodo: \"Nati\" }` es un `Saco<char, &str>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[0.5, 1.0, 2.5]
+Tara: 0.2
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["f64, f64", "Vec<f64>, f64", "f64, f64, f64, f64"]
+
+[[hueco.huecos]]
+id = "tipos"
+ancho = 13
+aceptadas = [{ texto = "f64, f64" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Vec<f64>, f64"
+malentendido = "dos-letras-dos-tipos-distintos"
+feedback = "Los dos huecos pueden llevar el mismo tipo. Y el `Vec` ya está en el molde: así sería un `Vec` lleno de `Vec`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "f64, f64, f64, f64"
+malentendido = "un-tipo-por-cada-valor"
+feedback = "Son tres pesas y una tara, pero solo dos huecos: se cuentan las letras del molde, y no lo que se guarda."
+resultado = "no_compila"
+errores = [{ codigo = "E0107", linea = 7 }]

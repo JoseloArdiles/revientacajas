@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J07: su función, con el `main` que la llama tres veces. Los huecos van primero, porque los otros dos pasos ya
+# enseñan la función entera.
+id = "J07m"
+tipo = "montaje"
+titulo = "El último tramo"
+nivel = "J"
+conceptos = ["C07.4", "C07.1", "C07.3"]
+estado = "publicado"
+enunciado = "La función busca la última palabra de un texto empezando por el final. Complétala, di qué entrega con tres cintas y arregla la copia del Palanca:"
+libro = "4.3"
+explicacion = """
+La función pide un `&str` y devuelve otro: un tramo del mismo texto. Se busca byte a byte, se corta justo detrás de un espacio y no se
+parte ninguna letra. Has mirado un texto de punta a punta, y nadie se ha llevado nada: en el Archivo Municipal no pedían otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué se cuenta aquí, letras o bytes?" },
+    { herramienta = "rayos_x", texto = "En la línea 5 se mira un byte; en la 6 se corta, y en la 10 se entrega lo que haya si no se ha cortado antes.", lineas = [5, 6, 10] },
+    { herramienta = "chuleta", texto = "Con `let t = \"año nuevo\";`, `t.as_bytes()[4]` es el espacio, porque la `ñ` ocupa dos, y `&t[5..]` es `nuevo`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[acorazada]
+[botín]
+[]
+'''
+
+[montaje]
+de = "J07"
+programa = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+pasos = ["R07.47", "R07.48", "R07.49"]
+invitacion = "Cambia una de las cintas por un texto con eñes y di qué saldría antes de ejecutarlo. Y en la versión de escritorio, escribe la función entera: el taller la prueba con textos que no has visto."

@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 10
+   Línea 10: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 11
+   Línea 11: `carga` (String) es dueño de la taquilla 08: «canela», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 3 · línea 12
+   Línea 12: Empieza `despachar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `carga` a `carga`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+   bandeja b6 de despachar
+     c8 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 4 · línea 6
+   Línea 6: Empieza `tasar`: su bandeja se pone encima del mostrador. `kilos` (u32) guarda 240 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+   bandeja b6 de despachar
+     c8 carga: String, vivo, llave l4 de t3
+   bandeja b9 de tasar
+     c11 kilos: u32, vivo, valor 240
+   taquilla t3 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 5 · línea 2
+   Línea 2: Termina `tasar`: su bandeja se retira del mostrador. `tasa` (u32) guarda 29 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+   bandeja b6 de despachar
+     c8 carga: String, vivo, llave l4 de t3
+     c12 tasa: u32, vivo, valor 29
+   taquilla t3 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 6 · línea 7
+   Línea 7: `carga` mira su taquilla, la 08: tiene la llave. Se lee `tasa`: vale 29.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+   bandeja b6 de despachar
+     c8 carga: String, vivo, llave l4 de t3
+     c12 tasa: u32, vivo, valor 29
+   taquilla t3 n.º 08: «canela», 6 de Some(6), ocupada
+── Paso 7 · línea 8
+   Línea 8: La taquilla 08 se vacía. Termina `despachar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 12, gancho vacío
+   taquilla t3 n.º 08: «canela», 6 de Some(6), vaciada en la línea 8
+── Paso 8 · línea 13
+   Línea 13: Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «canela», 6 de Some(6), vaciada en la línea 8

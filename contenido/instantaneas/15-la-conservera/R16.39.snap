@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.39. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.39-el-montacargas-de-la-nave.toml
+---
+{
+  "reto": "R16.39",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "2: azotea\n1: nave\n0: sótano\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cadena=rev().enumerate()",
+      "compila": true,
+      "salida": "0: azotea\n1: nave\n2: sótano\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cadena=enumerate()",
+      "compila": true,
+      "salida": "0: sótano\n1: nave\n2: azotea\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cadena=rev().enumerate()",
+      "compila": true,
+      "salida": "0: azotea\n1: nave\n2: sótano\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cadena=enumerate()",
+      "compila": true,
+      "salida": "0: sótano\n1: nave\n2: azotea\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas cadena=enumerate().rev()",
+      "compila": true,
+      "salida": "2: azotea\n1: nave\n0: sótano\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

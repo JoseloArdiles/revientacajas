@@ -1,0 +1,136 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.38. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.38-la-multa-del-retraso.toml
+---
+{
+  "reto": "R01.38",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0070",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 5,
+          "columna": 11,
+          "texto": "error[E0070]: invalid left-hand side of assignment\n --> src/main.rs:5:11\n  |\n5 |     MULTA = MULTA + retraso;\n  |     ----- ^\n  |     |\n  |     cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cartel=total, cuenta=let total = MULTA + retraso, fija=const",
+      "compila": true,
+      "salida": "A pagar: 13\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta cartel=MULTA, cuenta=MULTA = MULTA + retraso, fija=const mut",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "const globals cannot be mutable",
+          "linea": 1,
+          "columna": 7,
+          "texto": "error: const globals cannot be mutable\n --> src/main.rs:1:7\n  |\n1 | const mut MULTA: u32 = 10;\n  |       ^^^ cannot be mutable\n  |\nhelp: you might want to declare a static instead\n  |\n1 - const mut MULTA: u32 = 10;\n1 + static mut MULTA: u32 = 10;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot be mutable",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might want to declare a static instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0070",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 5,
+          "columna": 11,
+          "texto": "error[E0070]: invalid left-hand side of assignment\n --> src/main.rs:5:11\n  |\n5 |     MULTA = MULTA + retraso;\n  |     ----- ^\n  |     |\n  |     cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cartel=MULTA, cuenta=MULTA = MULTA + retraso, fija=let mut",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:1\n  |\n1 | let mut MULTA: u32 = 10;\n  | ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cartel=MULTA, cuenta=let total = MULTA + retraso, fija=const",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `total`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unused variable: `total`\n --> src/main.rs:5:9\n  |\n5 |     let total = MULTA + retraso;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_total`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "A pagar: 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Algo no funciona
+description: La pantalla se queda en blanco, un botón no hace nada, se ha perdido una partida
+title: "Fallo: "
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: ¿Cómo se repite?
+      description: Los pasos, uno por línea, desde que abres el juego.
+  - type: input
+    id: donde
+    attributes:
+      label: ¿Dónde juegas?
+      description: "El navegador o la app de Windows, y la versión del juego: está en Ajustes, Información."
+      placeholder: Firefox en Windows 11, versión 0.1.0
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **No adjuntes tu partida** sin mirarla antes: lleva tu alias y todo lo que has jugado, y aquí lo ve cualquiera.
+        Si hace falta, te la pediremos.

@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.35"
+tipo = "completar_match"
+titulo = "La báscula de la salida"
+nivel = "N3"
+conceptos = ["C09.9", "C09.6"]
+estado = "publicado"
+enunciado = "Del casino no sale ninguna saca de más de 20 kilos. Las demás pasan. ¿Qué se pone en la boca de cada rampa?"
+enunciado_facil = "El casino para las sacas de más de 20 kilos. Las demás pasan. ¿Qué patrón va en cada brazo?"
+codigo = '''
+fn pesar(saca: Option<u32>) {
+    match saca {
+        Some(kilos) if kilos > 20 => println!("¡Alto!"),
+        @@pasa@@ => println!("Adelante"),
+        @@nada@@ => println!("No lleva saca"),
+    }
+}
+
+fn main() {
+    pesar(Some(9));
+    pesar(None);
+    pesar(Some(45));
+}
+'''
+libro = "19.3"
+explicacion = """
+La saca de 9 kilos encaja en `Some(kilos)`, pero el portero no la deja pasar. Entonces prueba la rampa siguiente, y `Some(_)` la admite, lleve
+lo que lleve. Como una [[guarda]] puede decir que no, debajo tiene que haber otra que recoja lo que rechaza. Sin saca es `None`.
+"""
+explicacion_facil = """
+La saca de 9 kilos encaja en `Some(kilos)`, pero el `if` no la deja pasar.
+Ese `if` es una [[guarda]]: un portero que deja pasar o no.
+Entonces prueba el brazo siguiente. `Some(_)` la admite, lleve lo que lleve.
+
+Una guarda puede decir que no.
+Por eso necesitas otro brazo debajo que recoja lo que ella rechaza.
+
+Quien no lleva saca es `None`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si el portero no deja pasar una saca, ¿a dónde va?" },
+    { herramienta = "rayos_x", texto = "Suelta estas tres por las rampas. Solo una se queda en la primera.", lineas = [3, 10, 11, 12] },
+    { herramienta = "chuleta", texto = "Con números: `match n { 0 => \"nada\", n if n > 9 => \"mucho\", _ => \"poco\" }`. El 4 no pasa el portero y cae en `_`: `poco`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Adelante
+No lleva saca
+¡Alto!
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["None", "_", "Some(_)"]
+brazos = [
+    { id = "pasa", aceptadas = ["Some(_)"] },
+    { id = "nada", aceptadas = ["None", "_"] },
+]
+
+[completar_match.notas]
+"_" = "Funciona, pero `None` es más claro: dice qué caso es."
+
+[[completar_match.fichas]]
+texto = "None"
+malentendido = "sin-portero-se-acaban-las-rampas"
+feedback = "¿Y la saca de 9 kilos? El portero no la deja pasar, y necesita otra rampa."
+
+[[completar_match.fichas]]
+texto = "_"
+malentendido = "el-cajon-de-restos-siempre-vale"
+feedback = "Recoge la saca de 9 kilos, pero también a quien no lleva ninguna."

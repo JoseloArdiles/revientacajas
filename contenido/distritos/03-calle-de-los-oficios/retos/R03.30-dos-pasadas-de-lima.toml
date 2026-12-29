@@ -1,0 +1,92 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.30"
+tipo = "predecir_salida"
+titulo = "Dos pasadas de lima"
+nivel = "N2"
+conceptos = ["C03.8", "C03.1"]
+estado = "publicado"
+enunciado = "La cerrajera ajusta una llave. ¿Qué sale en la pantalla, línea a línea?"
+codigo = '''
+fn probar() {
+    println!("Todavía no gira");
+}
+
+fn limar() {
+    println!("Ras, ras");
+}
+
+fn main() {
+    limar();
+    probar();
+    limar();
+    println!("Ahora sí");
+}
+'''
+libro = "3.3"
+explicacion = """
+El programa empieza en `main`, esté donde esté, y manda el orden de las llamadas: limar, probar y otra vez limar. Que `probar`
+esté escrita la primera no cambia nada. Y una función se puede llamar las veces que haga falta.
+"""
+explicacion_facil = """
+El programa empieza en `main`, aunque esté escrita la última.
+Manda el orden de las llamadas: `limar`, `probar` y otra vez `limar`.
+El orden en el que están escritas las funciones no cambia nada.
+
+Una función se puede llamar las veces que haga falta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué función empieza siempre un programa?" },
+    { herramienta = "rayos_x", texto = "Las líneas de la 10 a la 13 son el guion de lo que pasa. Lo de arriba solo explica cómo se hace cada cosa.", lineas = [10, 11, 12, 13] },
+    { herramienta = "chuleta", texto = "Otro caso, con tres llamadas:", codigo = '''
+fn cae() {
+    println!("Gota");
+}
+
+fn main() {
+    cae();
+    cae();
+    cae();
+}
+''', salida = '''
+Gota
+Gota
+Gota
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ras, ras
+Todavía no gira
+Ras, ras
+Ahora sí
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Todavía no gira
+Ras, ras
+Ahora sí
+'''
+malentendido = "la-funcion-trabaja-sola"
+feedback = "Ese es el orden en que están escritas las funciones. Escribirlas no las pone en marcha: manda el orden en que las llama `main`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Ras, ras
+Todavía no gira
+Ahora sí
+'''
+malentendido = "una-llamada-por-funcion"
+feedback = "Bien visto el orden. Falta una línea: `limar` se llama dos veces, en la 10 y en la 12, y trabaja las dos."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Ahora sí
+'''
+malentendido = "solo-se-ejecuta-main"
+feedback = "Es la única frase que imprime `main` por su cuenta. Pero antes llama a otras funciones, y lo que imprimen ellas también se ve."

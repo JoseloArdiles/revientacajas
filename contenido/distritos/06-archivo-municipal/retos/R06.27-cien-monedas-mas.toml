@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+# Es el R06.8b del temario: `+=` sobre el pase, sin el `*`.
+id = "R06.27"
+tipo = "compila"
+titulo = "Cien monedas más"
+nivel = "N2"
+conceptos = ["C06.5", "C06.2"]
+estado = "publicado"
+enunciado = "Hay que añadir 100 monedas al botín con ayuda de `r`. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut botin = 50;
+    let r = &mut botin;
+    r += 100;
+    println!("{botin}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`r` no guarda un número: guarda una flecha, y a una flecha no se le pueden sumar 100. Es el artículo E0368. `*r` es lo que hay al
+final, el 50 de `botin`, y por eso con `*r += 100` el programa imprime 150. Con `push_str` no hacía falta el `*`, porque al llamar a
+un método Rust sigue la flecha solo. Con `+=` hay que pedírselo.
+"""
+explicacion_facil = """
+`r` guarda una flecha, y no un número.
+A una flecha no se le puede sumar 100. Es el artículo E0368.
+
+`*r` es lo que hay al final de la flecha: el 50 de `botin`.
+Con `*r += 100`, el programa imprime 150.
+
+Al llamar a un método, como `push_str`, Rust sigue la flecha solo.
+Con `+=` tienes que pedirlo con el `*`.
+"""
+guion = "G06-cien-monedas-mas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay en el casillero de `r`: un número o el camino hasta un número?" },
+    { herramienta = "rayos_x", texto = "La línea 3 dice qué guarda `r`, y la 4 quiere sumarle 100 a eso. ¿Dónde está el 50?", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Para restar es igual: tras `let mut luces = 9;` y `let mano = &mut luces;`, la línea `*mano -= 1;` deja un 8 en `luces`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0368", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `r` le falta `mut` para poder cambiar"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "El permiso para cambiar el botín ya está en `&mut botin`. Con `let mut r` podrías guardar otro pase en `r`, y no es lo que se pide."
+
+[[compila.motivos]]
+texto = "La línea 4 suma en el pase, no en el número"
+correcto = true
+
+[[compila.motivos]]
+texto = "El `*` va con el número: `*botin += 100`"
+malentendido = "el-asterisco-va-en-el-dueno"
+feedback = "Un `*` hace falta, en eso aciertas. Pero `botin` ya es el número y ahí no hay nada que seguir: la flecha la guarda `r`."
+
+[[compila.motivos]]
+texto = "En la línea 5, el botín ya es de `r`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "`r` solo tiene un pase, y se usa por última vez en la línea 4. `botin` sigue siendo el dueño, y la 5 está bien."
+
+[[compila.salidas]]
+salida = '''
+150
+'''
+malentendido = "el-pase-es-el-valor"
+feedback = "Eso saldría con `*r += 100`. Sin el `*`, la suma se le hace a la flecha, y Rust no sigue la flecha por su cuenta con `+=`."
+
+[[compila.salidas]]
+salida = '''
+50
+'''
+malentendido = "prestar-copia"
+feedback = "`r` no tiene una copia del 50: lleva hasta él. Si la suma llegara, se vería en `botin`. Pero el programa no llega a arrancar."

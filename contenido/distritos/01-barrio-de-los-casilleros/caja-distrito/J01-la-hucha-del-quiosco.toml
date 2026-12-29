@@ -1,0 +1,40 @@
+#:schema ../../../esquema/reto.schema.json
+id = "J01"
+tipo = "montaje"
+titulo = "La hucha del quiosco"
+nivel = "J"
+conceptos = ["C01.4", "C01.5", "C01.6"]
+estado = "publicado"
+enunciado = "El plan del quiosco se copió con prisas. Arréglalo, sigue sus cuentas y escribe sus dos líneas clave:"
+libro = "3.1"
+explicacion = """
+Un programa con una constante, una variable que cambia, otra que se tapa a sí misma y un texto. Lo has arreglado por
+oleadas, lo has seguido línea a línea y has escrito lo que lo mueve. Eso es dominar un casillero.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué cambia y qué se tapa?" },
+    { herramienta = "rayos_x", texto = "Solo la línea 6 cambia un casillero. La 7 crea otro.", lineas = [6, 7] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 7;`, `n += 2;` cambia lo que hay en ese casillero, y `let n = n + 2;` pone otro delante. En los dos casos, `{n}` da 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+150 1 Noche tranquila
+'''
+
+[montaje]
+programa = '''
+const PREMIO: u32 = 50;
+
+fn main() {
+    let mut botin = 100;
+    let alarmas = 0;
+    botin += PREMIO;
+    let alarmas = alarmas + 1;
+    let mensaje = "Noche tranquila";
+    println!("{botin} {alarmas} {mensaje}");
+}
+'''
+pasos = ["R01.29", "R01.30", "R01.31"]
+invitacion = "Prueba a cambiar las dos líneas de `alarmas` por `let mut alarmas = 0;` y `alarmas += 1;`. Imprime lo mismo: ¿qué cambia por dentro?"

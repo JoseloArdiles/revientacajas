@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.12"
+tipo = "senalar"
+titulo = "El cartel de hoy"
+nivel = "N1"
+conceptos = ["C04.1", "C04.2"]
+estado = "publicado"
+enunciado = "El cartel del tranvía cambia según los viajeros que lleve. Hoy lleva 35:"
+codigo = '''
+fn main() {
+    let viajeros = 35;
+    if viajeros == 0 {
+        println!("A cocheras");
+    } else if viajeros < 20 {
+        println!("Hay sitio");
+    } else if viajeros < 50 {
+        println!("Casi lleno");
+    } else if viajeros < 90 {
+        println!("Completo");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Las condiciones se miran de arriba abajo. 35 no es 0 ni es menor que 20, pero sí es menor que 50: se toma esa [[rama]] y se
+imprime `Casi lleno`. También es menor que 90, pero a esa pregunta no se llega.
+"""
+explicacion_facil = """
+Las condiciones se miran de arriba abajo:
+
+- ¿35 es igual a 0? No.
+- ¿35 es menor que 20? No.
+- ¿35 es menor que 50? Sí. Se toma esa [[rama]] y se imprime `Casi lleno`.
+
+35 también es menor que 90, pero el programa no llega a esa pregunta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay cuatro vías y el tranvía toma una. ¿Cuál se mira primero?" },
+    { herramienta = "rayos_x", texto = "Pon un 35 donde pone `viajeros`, contesta de arriba abajo y para en el primer sí.", lineas = [3, 5, 7, 9] },
+    { herramienta = "chuleta", texto = "Con `grados = 12`, `if grados < 5 { ... } else if grados < 15 { ... } else if grados < 30 { ... }` hace solo lo del medio." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Casi lleno
+'''
+
+[senalar]
+pregunta = "Toca la línea que imprime el cartel de hoy."
+lineas = [8]
+
+[porque]
+razones = [
+    { texto = "Si se cumplen dos condiciones, manda la de más abajo", malentendido = "manda-la-ultima-condicion" },
+    { texto = "Su condición es la primera que da `true`", correcta = true },
+    { texto = "Se hacen todas las que se cumplen, y esta es una", malentendido = "se-toman-todas-las-ramas" },
+]

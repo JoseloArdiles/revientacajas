@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.13"
+tipo = "compila"
+titulo = "El parte del tiempo"
+nivel = "N1"
+conceptos = ["C07.2", "C07.1"]
+estado = "publicado"
+enunciado = "Del parte solo hace falta la última palabra. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let parte = String::from("hoy: niebla");
+    let tiempo: String = &parte[5..];
+    println!("{tiempo}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`&parte[5..]` es un `&str`: mira seis letras que están en la taquilla de `parte`. Y a `tiempo` se le pide que sea un `String`, que
+tiene letras suyas: artículo E0308. Lo normal es quitar el `: String`, y Rust pone solo el `&str`. Si de verdad hacen falta letras
+propias, se piden: `String::from(&parte[5..])` encarga otra taquilla y las copia.
+"""
+explicacion_facil = """
+`&parte[5..]` es un `&str`: mira 6 letras de la taquilla de `parte`.
+Pero `tiempo` tiene que ser un `String`, con letras suyas. Es el artículo E0308.
+
+Lo normal es quitar `: String`. Entonces, Rust pone el tipo `&str` solo.
+
+Si necesitas letras propias, pídelas con `String::from(&parte[5..])`.
+Así encargas otra taquilla y copias dentro las letras.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Tiene letras suyas un [[recorte]]? ¿Y un `String`?" },
+    { herramienta = "rayos_x", texto = "Delante del `=` hay un tipo, y detrás, un valor. ¿De qué tipo es ese valor?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con `let caja = String::from(\"oro viejo\");`, `let metal: &str = &caja[..3];` sí compila, y `metal` es `oro`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta `mut`: a `parte` se le quitan letras"
+malentendido = "el-recorte-quita-el-trozo"
+feedback = "Recortar no quita nada: `parte` seguiría siendo `hoy: niebla`. Para mirar un trozo no hace falta `mut`."
+
+[[compila.motivos]]
+texto = "Al rango le falta decir dónde acaba"
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "Sin segundo número se llega hasta el final. El rango está bien, y toma `niebla`."
+
+[[compila.motivos]]
+texto = "Un trozo de un `String` no es otro `String`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+niebla
+'''
+malentendido = "el-recorte-copia"
+feedback = "Esas son las letras que toma el recorte, sí. Pero un `String` necesita letras propias, y un recorte solo mira las de `parte`."
+
+[[compila.salidas]]
+salida = '''
+n
+'''
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "`[5..]` no es solo la posición 5: llega hasta el final. Y aun así faltaría algo, porque un recorte no es un `String`."

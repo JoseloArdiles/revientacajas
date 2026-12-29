@@ -1,0 +1,144 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.33-los-minutos-que-faltan.toml
+---
+{
+  "reto": "R01.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `minuto` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `minuto` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Faltan {minuto} minutos\");\n  |                       ^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n3 |     println!(\"Faltan {minutos} minutos\");\n  |                             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo nombre=minutos",
+      "compila": true,
+      "salida": "Faltan 15 minutos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto nombre=15",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid reference to positional argument 15 (no arguments were given)",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error: invalid reference to positional argument 15 (no arguments were given)\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Faltan {15} minutos\");\n  |                       ^^\n  |\n  = note: positional arguments are zero-based",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "positional arguments are zero-based"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `minutos`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `minutos`\n --> src/main.rs:2:9\n  |\n2 |     let minutos = 15;\n  |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_minutos`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto nombre=Minutos",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `Minutos` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `Minutos` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Faltan {Minutos} minutos\");\n  |                       ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n3 -     println!(\"Faltan {Minutos} minutos\");\n3 +     println!(\"Faltan {minutos} minutos\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto nombre={minutos}",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `minutos`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `minutos`\n --> src/main.rs:2:9\n  |\n2 |     let minutos = 15;\n  |         ^^^^^^^\n3 |     println!(\"Faltan {{minutos}} minutos\");\n  |              ---------------------------- you might have meant to use string interpolation in this string literal\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\nhelp: string interpolation only works in `format!` invocations\n  |\n3 |     println!(format!(\"Faltan {{minutos}} minutos\"));\n  |              ++++++++                            +\nhelp: if this is intentional, prefix it with an underscore\n  |\n2 |     let _minutos = 15;\n  |         +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "you might have meant to use string interpolation in this string literal",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "string interpolation only works in `format!` invocations"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Faltan {minutos} minutos\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

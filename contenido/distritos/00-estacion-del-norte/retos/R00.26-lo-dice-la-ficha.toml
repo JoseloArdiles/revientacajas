@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.26"
+tipo = "arreglar"
+titulo = "Lo dice la ficha"
+nivel = "N2"
+conceptos = ["C00.9", "C00.5"]
+estado = "publicado"
+enunciado = "El Escribano no conoce la orden de la línea 2, y su ficha propone otra. Corrígela para que imprima `Aquí no para nadie`:"
+enunciado_facil = "El Escribano no conoce la orden de la línea 2. Su ficha propone otra. Corrige la línea para que imprima `Aquí no para nadie`:"
+codigo = '''
+fn main() {
+    @@orden:prinln@@!("Aquí no para nadie");
+}
+'''
+libro = "1.2"
+explicacion = """
+A la orden le falta una letra. La primera línea de la ficha dice qué pasa: no encuentra `prinln!`. La flecha `-->` dice
+dónde. Y el `help:` enseña cómo quedaría, con un `+` debajo de la letra que hay que añadir. No hace falta entender la
+ficha entera: con esas tres cosas basta casi siempre.
+"""
+explicacion_facil = """
+A la orden le falta una letra.
+La ficha te da 3 datos:
+
+- La primera línea dice qué pasa: no encuentra `prinln!`.
+- La flecha `-->` dice dónde está el problema.
+- La línea `help:` enseña el arreglo. El signo `+` señala la letra que falta.
+
+Casi siempre basta con esos 3 datos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué parte de la ficha dice cómo arreglarlo, y no solo qué ha fallado?" },
+    { herramienta = "rayos_x", texto = "Busca `help:` en la ficha y mira qué hay encima del signo `+`.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Si escribes `pnic!`, el `help:` te enseña la orden entera: `panic!`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Aquí no para nadie
+'''
+
+[[arreglar.arreglos]]
+zonas = { orden = "println" }
+recomendado = true
+nota = "Es lo que proponía el `help:`: faltaba la `t`."
+
+[[arreglar.incorrectos]]
+zonas = { orden = "printl" }
+malentendido = "el-ordenador-adivina"
+feedback = "Ahora está la `t`, pero falta la `n` del final. El Escribano compara letra a letra, y no da por bueno lo que se parece."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { orden = "Println" }
+malentendido = "el-ordenador-adivina"
+feedback = "Las letras son las buenas. Falla la mayúscula: para el Escribano, `P` y `p` son letras distintas."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { orden = "imprime" }
+malentendido = "las-ordenes-se-traducen"
+feedback = "Se entendería, si el Escribano entendiera el español. Las órdenes de Rust no se traducen: se escriben con su nombre."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]

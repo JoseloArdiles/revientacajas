@@ -1,0 +1,147 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-papeles-para-la-aduana a 1280 de ancho, 292 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×88
+   c5             casillero lista Vivo                       (18, 62) 561×48 halo
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64 halo
+   l4             llave de la 08                             (543, 72) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero lista Vivo                       (18, 62) 561×48
+   c8             casillero copia Vivo                       (18, 118) 561×48 halo
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28 halo
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (909, 100)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b11            bandeja de entregar                        (8, 36) 581×88 halo
+   c13            casillero papel Vivo                       (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×144
+   c5             casillero lista Vivo                       (18, 158) 561×48
+   c8             casillero copia Vivo                       (18, 214) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «60 cajas» (8 casillas)        (987, 36) 140×64 halo
+   l10            llave de la 10                             (543, 72) 28×28 halo
+   l4             llave de la 08                             (543, 168) 28×28
+   l7             llave de la 09                             (543, 224) 28×28
+   k-l10          Llave: (571, 86) → (1057, 100)
+   k-l4           Llave: (571, 182) → (691, 69)
+   k-l7           Llave: (571, 238) → (909, 100)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b11            bandeja de entregar                        (8, 36) 581×88
+   c13            casillero papel Vivo                       (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×144
+   c5             casillero lista Vivo                       (18, 158) 561×48
+   c8             casillero copia Vivo                       (18, 214) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «60 cajas» (8 casillas)        (987, 36) 140×64
+   l10            llave de la 10                             (543, 72) 28×28
+   l4             llave de la 08                             (543, 168) 28×28
+   l7             llave de la 09                             (543, 224) 28×28
+   k-l10          Llave: (571, 86) → (1057, 100)
+   k-l4           Llave: (571, 182) → (691, 69)
+   k-l7           Llave: (571, 238) → (909, 100)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero lista Vivo                       (18, 62) 561×48
+   c8             casillero copia Vivo                       (18, 118) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (909, 100)
+── Paso 7 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b16            bandeja de entregar                        (8, 36) 581×88 halo
+   c18            casillero papel Vivo                       (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×144
+   c5             casillero lista Vivo                       (18, 158) 561×48
+   c8             casillero copia Vivo                       (18, 214) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64
+   t14            taquilla 11 «60 cajas» (8 casillas)        (691, 108) 140×64 halo
+   l15            llave de la 11                             (543, 72) 28×28 halo
+   l4             llave de la 08                             (543, 168) 28×28
+   l7             llave de la 09                             (543, 224) 28×28
+   k-l15          Llave: (571, 86) → (691, 141)
+   k-l4           Llave: (571, 182) → (691, 69)
+   k-l7           Llave: (571, 238) → (909, 100)
+── Paso 8 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b16            bandeja de entregar                        (8, 36) 581×88
+   c18            casillero papel Vivo                       (18, 62) 561×48 halo
+   b1             bandeja de main                            (8, 132) 581×144
+   c5             casillero lista Vivo                       (18, 158) 561×48
+   c8             casillero copia Vivo                       (18, 214) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64
+   t14            taquilla 11 «60 cajas» (8 casillas)        (691, 108) 140×64
+   l15            llave de la 11                             (543, 72) 28×28
+   l4             llave de la 08                             (543, 168) 28×28
+   l7             llave de la 09                             (543, 224) 28×28
+   k-l15          Llave: (571, 86) → (691, 141)
+   k-l4           Llave: (571, 182) → (691, 69)
+   k-l7           Llave: (571, 238) → (909, 100)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero lista Vivo                       (18, 62) 561×48
+   c8             casillero copia Vivo                       (18, 118) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64
+   t14            taquilla 11 «» (8 casillas)                (691, 108) 140×64 halo
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (909, 100)
+── Paso 10 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   b1             bandeja de main                            (8, 36) 581×144
+   c5             casillero lista Vivo                       (18, 62) 561×48 halo
+   c8             casillero copia Vivo                       (18, 118) 561×48
+   t3             taquilla 08 «60 cajas» (8 casillas)        (691, 36) 140×64
+   t6             taquilla 09 «60 cajas» (8 casillas)        (839, 36) 140×64
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64
+   t14            taquilla 11 «» (8 casillas)                (691, 108) 140×64
+   l4             llave de la 08                             (543, 72) 28×28
+   l7             llave de la 09                             (543, 128) 28×28
+   k-l4           Llave: (571, 86) → (691, 69)
+   k-l7           Llave: (571, 142) → (909, 100)
+── Paso 11 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 581×276
+   zona-consigna  zona «Consigna (montículo)»                (691, 8) 581×276
+   t3             taquilla 08 «» (8 casillas)                (691, 36) 140×64 halo
+   t6             taquilla 09 «» (8 casillas)                (839, 36) 140×64 halo
+   t9             taquilla 10 «» (8 casillas)                (987, 36) 140×64
+   t14            taquilla 11 «» (8 casillas)                (691, 108) 140×64

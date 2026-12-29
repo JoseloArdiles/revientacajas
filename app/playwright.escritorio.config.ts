@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // Pruebas de humo de la app de escritorio real (spike S9, plan 7.6). No usan los navegadores de
-// Playwright: cada prueba arranca `escritorio.exe` con el puerto de depuración de WebView2 abierto
+// Playwright: cada prueba arranca `Revientacajas.exe` con el puerto de depuración de WebView2 abierto
 // y Playwright se conecta a esa ventana por CDP (ver `test/escritorio/app.ts`).
 //
 // Antes hay que compilar la app con la feature de las pruebas (la de publicación no abre el
@@ -9,9 +9,12 @@ import { defineConfig } from '@playwright/test';
 //
 //   cargo xtask wasm
 //   npm run build --prefix app
-//   app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota -c "{\"build\":{\"beforeBuildCommand\":\"\"}}"
+//   app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,datos-uso,actualizaciones -c escritorio\tauri.sin-web.conf.json
 //
-// y luego, desde `app/`: `npm run e2e:escritorio` (o con `-- --repeat-each=5`, como la CI).
+// `tauri build` le cambia el nombre a `escritorio.exe`: queda `target/release/Revientacajas.exe`. Ojo: el
+// juego de terminal (`cargo build --release` en la raíz) se llama igual y lo pisa.
+//
+// Y luego, desde `app/`: `npm run e2e:escritorio` (o con `-- --repeat-each=5`, como la CI).
 
 const enCI = !!process.env.CI;
 

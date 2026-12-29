@@ -14,7 +14,8 @@
 	import { rellenar } from '#lib/codigo/marcadores.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
 	import muestra from './rustc-e0425.json';
-	import { ajustes, type ModoColor } from '#lib/estado/ajustes.svelte.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import type { ModoColor } from '#lib/estado/catalogo.ts';
 
 	// 1. Zona editable y diagnóstico. El programa sin marcadores es exactamente el que se pasó por
 	// rustc 1.100.0 para obtener `rustc-e0425.json`: la línea 4 tiene «¿», «á» y «ñ» antes del error.
@@ -163,7 +164,7 @@
 
 	// Los tokens y el modo de color son ya los del juego (spike S8): se cambia el ajuste de verdad.
 	function tema(valor: ModoColor) {
-		ajustes.cambiar('modoColor', valor);
+		ajustes.cambiar({ modoColor: valor });
 	}
 </script>
 
@@ -171,7 +172,7 @@
 	<title>Banco de pruebas del editor (S4)</title>
 </svelte:head>
 
-<main>
+<main id="contenido">
 	<p><a href="/">Volver a la portada</a></p>
 	<h1>Banco de pruebas del editor</h1>
 	<p class="nota">
@@ -191,6 +192,7 @@
 		</p>
 		<div data-editor="zona">
 			<EditorRust
+				barra
 				codigo={codigoZona}
 				etiqueta="Editor: arreglar la línea 4"
 				{diagnosticos}
@@ -214,6 +216,7 @@
 		{/if}
 		<div data-editor="libre">
 			<EditorRust
+				barra
 				codigo=""
 				etiqueta="Editor libre"
 				{atajosOriginales}

@@ -1,0 +1,115 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.4"
+tipo = "hueco"
+titulo = "El triple"
+nivel = "N2"
+conceptos = ["C03.3", "C03.5"]
+estado = "publicado"
+enunciado = "A esta función le faltan la salida y la cuenta. Complétala para que el programa imprima `42`:"
+codigo = '''
+fn triple(n: u32) @@salida@@ {
+    @@cuerpo@@
+}
+
+fn main() {
+    println!("{}", triple(14));
+}
+'''
+libro = "3.3"
+explicacion = """
+La flecha `->` anuncia de qué tipo es lo que sale. Lo que sale de verdad es la última [[expresion|expresión]] de la función,
+**sin `;`**: `n * 3`, que con un 14 son 42. `return` existe para salir antes de tiempo, pero al final no hace falta.
+"""
+explicacion_facil = """
+La flecha `->` dice de qué tipo es lo que sale: `-> u32`.
+La función entrega su última [[expresion|expresión]], **sin `;`**.
+Aquí es `n * 3`.
+Con 14, son 42.
+
+`return` sirve para salir antes de tiempo.
+En la última línea no hace falta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Primer hueco: ¿cómo anuncia una función lo que entrega? Segundo: va una expresión, ¿con `;` o sin él?" },
+    { herramienta = "rayos_x", texto = "La línea 6 imprime lo que le den. Por la ventanilla entra un 14, y por el mostrador tiene que salir un `u32`.", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+// La flecha anuncia lo que sale
+// por el mostrador.
+fn parte(oro: u32, gente: u32) -> u32 {
+    // Sin punto y coma.
+    oro / gente
+}
+
+fn main() {
+    println!("{}", parte(90, 3));
+}
+''', salida = '''
+30
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+42
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "salida"
+ancho = 8
+aceptadas = [{ texto = "-> u32" }]
+
+[[hueco.huecos.incorrectas]]
+texto = ": u32"
+malentendido = "la-flecha-son-dos-puntos"
+feedback = "Los dos puntos anuncian el tipo de lo que **entra**. Lo que **sale** se anuncia con la flecha, `->`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "el-ordenador-adivina"
+feedback = "El tipo es ese. Falta la flecha de delante: sin ella, Rust no sabe que hablas de lo que sale."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "-> i32"
+malentendido = "cualquier-tipo-sirve"
+feedback = "La flecha está bien. Pero `n` es un `u32`, y su triple también: el tipo de la salida tiene que ser el de la cuenta."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[[hueco.huecos]]
+id = "cuerpo"
+ancho = 16
+aceptadas = [
+    { texto = "n * 3" },
+    { texto = "3 * n" },
+    { texto = "n + n + n", nota = "También son 42. Con `n * 3` se ve antes lo que hace." },
+    { texto = "return n * 3;", nota = "Funciona. En Rust, `return` se deja para salir antes: en la última línea basta con `n * 3`." },
+    { texto = "return n * 3", nota = "Funciona. En Rust, `return` se deja para salir antes: en la última línea basta con `n * 3`." },
+    { texto = "return 3 * n;", nota = "Funciona. En Rust, `return` se deja para salir antes: en la última línea basta con `3 * n`." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "n * 3;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa. Pero con el `;`, la última línea ya no entrega nada: por el mostrador sale una caja vacía, `()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = 'println!("{}", n * 3)'
+malentendido = "imprimir-es-devolver"
+feedback = "Imprimir no es devolver. La función enseñaría el 42 y se lo quedaría: `main` necesita recibirlo para imprimirlo él."
+
+[[hueco.huecos.incorrectas]]
+texto = "let total = n * 3;"
+malentendido = "guardar-es-devolver"
+feedback = "El 42 se queda en una variable de dentro, que desaparece con la función. Para entregarlo tiene que ser lo último, sin `;`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]

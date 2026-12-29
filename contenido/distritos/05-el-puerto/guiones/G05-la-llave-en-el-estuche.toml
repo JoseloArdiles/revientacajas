@@ -1,0 +1,68 @@
+# Guion G05-la-llave-en-el-estuche: devolver la llave y, además, un resultado, en una tupla (C05.9). Compila.
+id = "G05-la-llave-en-el-estuche"
+titulo = "La llave vuelve en un estuche"
+escena = "memoria"
+codigo = '''
+fn medir(saco: String) -> (String, usize) {
+    let letras = saco.len();
+    (saco, letras)
+}
+
+fn main() {
+    let carga = String::from("cacao");
+    let recibo = medir(carga);
+    println!("{} {}", recibo.0, recibo.1);
+}
+'''
+resultado = { tipo = "compila", salida = "cacao 5\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "cacao" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "medir", firma = 1, argumentos = [
+        { parametro = "saco", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "`carga` entrega su llave a `saco`. En la firma, `medir` promete dos cosas a la vuelta: un `String` y un número."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "saco" },
+    { op = "declarar", variable = "letras", tipo = "usize", valor = { entero = 5 } },
+]
+narracion = "`len` dice cuánto ocupa el texto: 5 bytes. Aquí, uno por letra."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "volver", valor = { tupla = [
+        { mover = "saco" },
+        { copiar = "letras" },
+    ] }, a = "recibo" },
+]
+narracion = "Una función entrega una sola cosa, pero puede ser un estuche: la llave y el número viajan juntos, y en `main` los recibe `recibo`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "recibo.0" },
+    { op = "usar", variable = "recibo.1" },
+    { op = "imprimir", texto = "cacao 5" },
+]
+narracion = "`recibo.0` tiene la llave y `recibo.1`, el 5."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se retira la bandeja. La llave estaba en el estuche de `recibo`: su taquilla se vacía."

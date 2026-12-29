@@ -1,0 +1,33 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.20"
+tipo = "leer_ficha"
+titulo = "La etiqueta en blanco"
+nivel = "N2"
+conceptos = ["C02.2", "C00.9"]
+estado = "publicado"
+enunciado = "Alguien ha usado `parse` para sacar un número de un texto, y ha dejado algo sin decir. Lee la ficha y contesta:"
+enunciado_facil = "Alguien usa `parse` para sacar un número de un texto. Ha dejado algo sin decir. Lee la ficha y contesta:"
+libro = "3.2"
+explicacion = """
+El Escribano suele deducir los tipos, pero `parse` sabe hacer muchos y aquí nadie dice cuál. Por eso el `help:` propone
+anotar la variable. El `/* Type */` de la ficha no se copia tal cual: es el hueco donde escribes el tipo que quieres, por
+ejemplo `u32`. Lo demás de la ficha son detalles.
+"""
+explicacion_facil = """
+`parse` puede convertir un texto en muchos tipos.
+Aquí nadie dice en cuál, y el Escribano (el compilador) no lo puede saber.
+Por eso la línea `help:` propone escribir el tipo de la variable.
+
+No copies `/* Type */` tal cual.
+Es el hueco para el tipo que quieras: por ejemplo, `u32`.
+Lo demás de la ficha son detalles.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera línea dice qué falta, y el `help:`, dónde ponerlo." },
+    { herramienta = "rayos_x", texto = "Los `+++` marcan lo que el Escribano añadiría. Mira detrás de qué nombre caen." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:7:12`, el problema está en la línea 7. El 12 dice a qué altura de la línea." },
+]
+
+[leer_ficha]
+de = "R02.33"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

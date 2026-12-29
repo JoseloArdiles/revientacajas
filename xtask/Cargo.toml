@@ -1,7 +1,7 @@
 [package]
 name = "xtask"
-version = "0.0.1"
-description = "Órdenes propias del proyecto: cargo xtask wasm, medir, contenido, esquema, tokens y fuentes (plan 6.3.3)."
+version.workspace = true
+description = "Órdenes propias del proyecto: cargo xtask wasm, medir, contenido, datos, presupuesto, version... (plan 6.3.3)."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -25,6 +25,17 @@ nucleo = { path = "../crates/nucleo" }
 # Leer y validar los guiones de las láminas, que viajan en el JSON de su distrito (plan 6.9).
 memoria = { path = "../crates/memoria" }
 # El taller compila con el rustc real hacia wasm32-wasip1 y ejecuta en wasmtime con límites.
-taller = { path = "../crates/taller" }
+taller = { path = "../crates/taller", features = ["ts"] }
+# Los hechos de los datos de uso: sus tipos de TypeScript y las cuentas de los informes (6.11.6).
+datos-uso = { path = "../crates/datos-uso", features = ["ts"] }
+# Leer las declaraciones de TypeScript de los tipos del taller. La misma versión que en `nucleo`.
+tsify = { version = "0.5.8", default-features = false, features = ["json"] }
+# La caché de lo ya comprobado con rustc: el nombre de cada resultado (6.8.7). La misma versión que ya
+# trae Tauri: no se descarga nada nuevo.
+sha2 = "0.11.3"
 # Carpeta temporal para compilar en nativo (la misma versión que usa el taller).
 tempfile = "3.27.0"
+
+[dev-dependencies]
+# Leer en las pruebas el JSON que se escribe, como lo hace la web.
+json = { path = "../crates/json" }

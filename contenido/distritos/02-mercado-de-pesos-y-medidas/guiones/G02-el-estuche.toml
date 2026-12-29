@@ -1,0 +1,40 @@
+# Guion G02-el-estuche: las tuplas de la lámina L02 (plan maestro 2.7.2). Compila.
+id = "G02-el-estuche"
+titulo = "Un estuche con dos piezas distintas"
+escena = "molde"
+codigo = '''
+fn main() {
+    let placa = (314, 'R');
+    println!("Casillero {}", placa.0);
+    println!("Pasillo {}", placa.1);
+}
+'''
+resultado = { tipo = "compila", salida = "Casillero 314\nPasillo R\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "placa", valor = { tupla = [{ entero = 314 }, { caracter = "R" }] } },
+]
+narracion = "Una tupla: un solo casillero con varias piezas, y cada una puede ser de un tipo. Aquí, un `i32` y un `char`. Se numeran desde el 0."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "placa.0" },
+    { op = "imprimir", texto = "Casillero 314" },
+]
+narracion = "`placa.0` es la primera pieza. Un punto y su número, sin corchetes."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "placa.1" },
+    { op = "imprimir", texto = "Pasillo R" },
+]
+narracion = "Y `placa.1`, la segunda. No hay `placa.2`: si se la pides, el Escribano no te deja pasar."

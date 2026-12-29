@@ -1,0 +1,112 @@
+# Guion G05-papeles-para-la-aduana: la lámina de R05.28, con su mismo código. Tres gemelas, y una se encarga para nada (C05.7).
+# Compila. La sonda dice el orden en que se vacían las cuatro taquillas.
+id = "G05-papeles-para-la-aduana"
+titulo = "Papeles para la aduana"
+escena = "memoria"
+codigo = '''
+fn entregar(papel: String) {
+    println!("Entregado: {papel}");
+}
+
+fn main() {
+    let lista = String::from("60 cajas");
+    let copia = lista.clone();
+    entregar(lista.clone());
+    entregar(copia.clone());
+    println!("En mano: {lista}");
+}
+'''
+resultado = { tipo = "compila", salida = "Entregado: 60 cajas\nEntregado: 60 cajas\nEn mano: 60 cajas\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn entregar(papel: Taquilla) {
+    println!("{}", papel.0);
+}
+
+fn main() {
+    let lista = Taquilla("lista");
+    let copia = Taquilla("copia");
+    entregar(Taquilla("papel"));
+    entregar(Taquilla("papel"));
+    println!("{} {}", copia.0, lista.0);
+}
+'''
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "lista", tipo = "String", valor = { texto = "60 cajas" } }]
+narracion = "`lista` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [{ op = "clonar", de = "lista", a = "copia" }]
+narracion = "Primera gemela, para `copia`. `lista` conserva su llave."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "entregar", firma = 1, argumentos = [
+        { parametro = "papel", tipo = "String", valor = { clonar = "lista" } },
+    ] },
+]
+narracion = "Segunda gemela. La función se queda con ella, y `lista` sigue teniendo su llave."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "papel" },
+    { op = "imprimir", texto = "Entregado: 60 cajas" },
+]
+narracion = "La función lee su papel."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y su taquilla se vacía al acabar."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "entregar", firma = 1, argumentos = [
+        { parametro = "papel", tipo = "String", valor = { clonar = "copia" } },
+    ] },
+]
+narracion = "Tercera gemela. `copia` se guarda una llave que ya no va a usar nadie: podría haber entregado esa."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "papel" },
+    { op = "imprimir", texto = "Entregado: 60 cajas" },
+]
+narracion = "Aquí se imprimiría lo mismo con la llave de `copia`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La tercera gemela se vacía. Ha durado lo que un `println!`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "lista" },
+    { op = "imprimir", texto = "En mano: 60 cajas" },
+]
+narracion = "`lista` abre su taquilla. Sin las gemelas de las líneas 7 y 8, aquí no quedaría llave."
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacían las dos que quedan: la de `copia`, que nadie ha leído, y la de `lista`."

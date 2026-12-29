@@ -1,0 +1,102 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.17-relevo-a-las-seis.toml
+---
+{
+  "reto": "R14.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return value referencing local variable `texto`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return value referencing local variable `texto`\n --> src/main.rs:3:5\n  |\n3 |     texto.as_str()\n  |     -----^^^^^^^^^\n  |     |\n  |     returns a value referencing data owned by the current function\n  |     `texto` is borrowed here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a value referencing data owned by the current function",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`texto` is borrowed here",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta entrega=texto.as_str(), sale=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn relevo(hora: &str) -> String {\n  |                          ------ expected `String` because of return type\n2 |     let texto = format!(\"Relevo a las {hora}\");\n3 |     texto.as_str()\n  |     ^^^^^^^^^^^^^^ expected `String`, found `&str`\n  |\nhelp: try removing the method call\n  |\n3 -     texto.as_str()\n3 +     texto\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `String` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try removing the method call"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta entrega=texto.as_str(), sale=&'static str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return value referencing local variable `texto`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return value referencing local variable `texto`\n --> src/main.rs:3:5\n  |\n3 |     texto.as_str()\n  |     -----^^^^^^^^^\n  |     |\n  |     returns a value referencing data owned by the current function\n  |     `texto` is borrowed here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a value referencing data owned by the current function",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`texto` is borrowed here",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta entrega=texto, sale=String",
+      "compila": true,
+      "salida": "Relevo a las seis\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

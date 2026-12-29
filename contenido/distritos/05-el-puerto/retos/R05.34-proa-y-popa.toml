@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.34"
+tipo = "predecir_salida"
+titulo = "Proa y popa"
+nivel = "N3"
+conceptos = ["C05.9", "C05.5", "C02.7"]
+estado = "publicado"
+enunciado = "Una función recibe lo de proa y lo de popa, y devuelve las dos cosas. Su firma va en cuatro líneas porque en una no cabía. ¿Qué imprime este programa?"
+enunciado_facil = "Una función recibe 2 textos, el de proa y el de popa, y devuelve los 2. Su firma ocupa 4 líneas porque es larga. ¿Qué imprime este programa?"
+codigo = '''
+fn cargar_el_barco(
+    mut primera: String,
+    segunda: String,
+) -> (String, String) {
+    primera.push_str(" secos");
+    (segunda, primera)
+}
+
+fn main() {
+    let proa = String::from("mapas");
+    let popa = String::from("cabos");
+    let barco = cargar_el_barco(proa, popa);
+    println!("Proa: {}", barco.0);
+    println!("Popa: {}", barco.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+Las llaves no vuelven a quien las entregó: vuelven en el orden de la [[tupla]]. `primera` recibe la de los mapas, añade «secos» en su
+taquilla y sale en segundo lugar, así que en `main` es `barco.1`. `segunda` tiene la de los cabos y sale delante: es `barco.0`.
+Devolver también es [[mover]]: las llaves han cambiado de dueño, y nadie ha copiado ni un texto.
+"""
+explicacion_facil = """
+Las llaves vuelven en el orden de la [[tupla]], y no en el orden en que entraron.
+
+- `primera` tiene los mapas y añade «secos». Sale en segundo lugar. En `main` es `barco.1`.
+- `segunda` tiene los cabos. Sale en primer lugar. En `main` es `barco.0`.
+
+Devolver también es [[mover]].
+Las llaves cambian de dueño, y los textos no se copian.
+"""
+guion = "G05-proa-y-popa"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Entran dos llaves y salen dos. ¿Salen en el mismo orden en que entraron?" },
+    { herramienta = "rayos_x", texto = "Apunta qué texto recibe cada parámetro en la línea 12. Después, mira en qué puesto sale cada uno.", lineas = [6, 12], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con `fn vuelta(a: u32, b: u32) -> (u32, u32) { (b, a) }`, tras `let par = vuelta(1, 2);`, `par.0` es 2 y `par.1` es 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Proa: cabos
+Popa: mapas secos
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Proa: mapas secos
+Popa: cabos
+'''
+malentendido = "la-llave-vuelve-sola"
+feedback = "Lo añadido está bien puesto: es de los mapas. Pero una llave no vuelve sola a quien la entregó. Vuelven en el orden de la tupla, y ahí va delante `segunda`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Proa: cabos
+Popa: mapas
+'''
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "El cambio de sitio está bien visto. Falta lo que añade la línea 5: `primera` no es una copia, tiene la llave de los mapas y escribe en su taquilla."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Proa: mapas
+Popa: cabos
+'''
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Eso es lo que había antes de la llamada. Se imprime lo que llega en `barco`, y la función ha escrito en una taquilla y ha cambiado el orden."

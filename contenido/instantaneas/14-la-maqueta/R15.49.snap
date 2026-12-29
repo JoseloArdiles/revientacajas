@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R15.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/14-la-maqueta/retos/R15.49-escrito-de-memoria.toml
+---
+{
+  "reto": "R15.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "test tests::con_resto ... ok\ntest tests::exacto ... ok\ntest tests::sin_nadie - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta alarma=#[should_panic(expected = \"cero ladrones\")]",
+      "compila": true,
+      "salida": "test tests::con_resto ... ok\ntest tests::exacto ... ok\ntest tests::sin_nadie - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta alarma=#[should_panic]",
+      "compila": true,
+      "salida": "test tests::con_resto ... ok\ntest tests::exacto ... ok\ntest tests::sin_nadie - should panic ... ok\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta alarma=#[should_panic(expected = \"Cero ladrones\")]",
+      "compila": true,
+      "salida": "test tests::con_resto ... ok\ntest tests::exacto ... ok\ntest tests::sin_nadie - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta alarma=#[should_panic(expected = \"divide by zero\")]",
+      "compila": true,
+      "salida": "test tests::con_resto ... ok\ntest tests::exacto ... ok\ntest tests::sin_nadie - should panic ... FAILED\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# Guion G14-el-sello-de-la-ficha: en un método, la salida se ata a `self` (C14.4). Compila.
+id = "G14-el-sello-de-la-ficha"
+titulo = "El sello de los métodos"
+escena = "sellos"
+codigo = '''
+struct Reloj {
+    marca: String,
+}
+
+impl Reloj {
+    fn saludar(&self, nombre: &str) -> &str {
+        println!("Buenas noches, {nombre}");
+        &self.marca
+    }
+}
+
+fn main() {
+    let reloj = Reloj {
+        marca: String::from("Aurora"),
+    };
+    println!("{}", reloj.saludar("Reme"));
+}
+'''
+resultado = { tipo = "compila", salida = "Buenas noches, Reme\nAurora\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "la ficha con la que trabaja el método" },
+    { linea = 2, motivo = "un campo de la ficha, con su propio `String`" },
+    { linea = 5, motivo = "aquí van los métodos de `Reloj`" },
+    { linea = 12, motivo = "aquí no se dibuja la bandeja de `main`: lo que importa es la firma" },
+    { linea = 13, motivo = "se rellena la ficha" },
+    { linea = 14, motivo = "el campo, con un `String` propio" },
+]
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar_funcion", nombre = "saludar", parametros = ["&self", "nombre: &str"], retorno = "&str" }]
+narracion = "Entran dos pases: `&self`, que también lo es, y `nombre`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "sellar", regla = 1 }]
+narracion = "Primer sello: un hilo para cada uno."
+
+[[paso]]
+linea = 6
+ops = [{ op = "sellar", regla = 2 }]
+narracion = "El segundo no puede decidir, porque hay dos."
+
+[[paso]]
+linea = 6
+ops = [{ op = "sellar", regla = 3 }]
+narracion = "El tercero sí: hay un `&self`, y la salida se ata a él. `nombre` se queda con su hilo, sin atar a nada."
+
+[[paso]]
+linea = 7
+ops = [{ op = "imprimir", texto = "Buenas noches, Reme" }]
+narracion = "`nombre` se usa aquí dentro y ya está."
+
+[[paso]]
+linea = 8
+ops = [{ op = "salir", de = "self" }]
+narracion = "Y lo que sale es de la ficha, como había supuesto el sello."
+
+[[paso]]
+linea = 16
+ops = [{ op = "imprimir", texto = "Aurora" }]
+narracion = "Quien llama solo tiene que cuidar de que `reloj` siga ahí."

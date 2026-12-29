@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.31-el-parte-del-observatorio.toml
+---
+{
+  "reto": "R12.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(-12)\nErr(\"-200: number too small to fit in target type\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cambiar=ok_or",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `ok_or` found for enum `Result<T, E>` in the current scope",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error[E0599]: no method named `ok_or` found for enum `Result<T, E>` in the current scope\n --> src/main.rs:3:11\n  |\n3 |     leido.ok_or(|e| format!(\"{texto}: {e}\"))\n  |           ^^^^^ method not found in `Result<i8, ParseIntError>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Result<i8, ParseIntError>`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

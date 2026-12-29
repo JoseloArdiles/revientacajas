@@ -1,0 +1,91 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.9-con-llave-y-sin-guardia.toml
+---
+{
+  "reto": "R04.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Se espera\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta signo=||",
+      "compila": true,
+      "salida": "Se entra\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta signo=and",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "`and` is not a logical operator",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: `and` is not a logical operator\n --> src/main.rs:4:18\n  |\n4 |     if hay_llave and !hay_guardia {\n  |                  ^^^\n  |\n  = note: unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators\nhelp: use `&&` to perform logical conjunction\n  |\n4 -     if hay_llave and !hay_guardia {\n4 +     if hay_llave && !hay_guardia {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `&&` to perform logical conjunction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas signo=||",
+      "compila": true,
+      "salida": "Se entra\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas signo=and",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "`and` is not a logical operator",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: `and` is not a logical operator\n --> src/main.rs:4:18\n  |\n4 |     if hay_llave and !hay_guardia {\n  |                  ^^^\n  |\n  = note: unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators\nhelp: use `&&` to perform logical conjunction\n  |\n4 -     if hay_llave and !hay_guardia {\n4 +     if hay_llave && !hay_guardia {\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "unlike in e.g., Python and PHP, `&&` and `||` are used for logical operators"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `&&` to perform logical conjunction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas signo=&&",
+      "compila": true,
+      "salida": "Se espera\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

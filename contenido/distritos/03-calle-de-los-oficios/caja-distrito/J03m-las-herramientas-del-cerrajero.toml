@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J03: el mismo programa que se escribe en el escritorio, con un `main` que llama a sus tres funciones.
+#
+# La variable de `main` se llama `caja`, y no `botin`, a propósito: al ordenar líneas, el juego avisa de los nombres
+# que se usan antes de su `let`, y confundiría la variable con el parámetro.
+id = "J03m"
+tipo = "montaje"
+titulo = "Las herramientas del cerrajero"
+nivel = "J"
+conceptos = ["C03.3", "C03.5", "C03.2"]
+estado = "publicado"
+enunciado = "El plan del cerrajero está en piezas. Monta sus tres funciones, calcula lo que imprime y escribe la última de memoria:"
+libro = "3.3"
+explicacion = """
+Tres funciones cortas y un `main` que las llama: cada una hace una cuenta, y su última línea, sin `;`, la entrega. Las has
+montado, sabes qué devuelven y has escrito una entera. Eso es abrir un taller.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué entra en cada función y qué sale?" },
+    { herramienta = "rayos_x", texto = "Las tres cuentas están en las líneas 2, 6 y 10. Fíjate en cómo acaban.", lineas = [2, 6, 10] },
+    { herramienta = "chuleta", texto = "Con números pequeños se ve enseguida: `fn mitad(n: u32) -> u32 { n / 2 }` entrega 3 si le das un 7. El 1 que falta es `7 % 2`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parte: 333, sobra: 1
+Con bonus: 373
+'''
+
+[montaje]
+de = "J03"
+programa = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin % ladrones
+}
+
+fn bonus(intentos: u32) -> u32 {
+    intentos * 10
+}
+
+fn main() {
+    let caja = 1000;
+    let parte = parte_de_cada_uno(caja, 3);
+    let sobra = lo_que_sobra(caja, 3);
+    println!("Parte: {parte}, sobra: {sobra}");
+    println!("Con bonus: {}", parte + bonus(4));
+}
+'''
+pasos = ["R03.47", "R03.48", "R03.49"]
+invitacion = "Cambia el orden de las funciones: imprime lo mismo. En la versión de escritorio, además, puedes escribir las tres enteras, y el taller las pone a prueba."

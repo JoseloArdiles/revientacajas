@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.21"
+tipo = "opcion_multiple"
+titulo = "Un título del catálogo"
+nivel = "N1"
+conceptos = ["C06.7", "C06.1"]
+estado = "publicado"
+enunciado = "Este programa compila y funciona, pero `leer` pide más de lo que necesita. ¿Qué tipo tendría que llevar su parámetro?"
+codigo = '''
+fn leer(titulo: String) {
+    println!("Dice: {titulo}");
+}
+
+fn main() {
+    let titulo = String::from("El faro");
+    leer(titulo);
+}
+'''
+libro = "4.2"
+explicacion = """
+`leer` solo mira. Le basta un pase de visita: `titulo: &String` en la firma y `leer(&titulo)` en la llamada. Así la llave se queda en
+`main`, que puede seguir usando el título. Como está ahora, la función se queda la llave, y la taquilla se vacía al terminar. Un
+`&mut` tampoco es lo justo: `main` tendría que dar permiso para cambiar algo que nadie va a cambiar.
+"""
+explicacion_facil = """
+`leer` solo mira. Le basta un pase de visita, que se escribe en 2 sitios:
+
+- En la firma: `titulo: &String`.
+- En la llamada: `leer(&titulo)`.
+
+Así la llave se queda en `main`, que puede seguir usando el título.
+Tal como está, la función se queda con la llave. La taquilla se vacía al terminar.
+
+`&mut` también pide de más: es un permiso para cambiar algo que no va a cambiar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee lo que hace la función con el título. ¿Se lo tiene que quedar? ¿Lo cambia?" },
+    { herramienta = "rayos_x", texto = "Todo lo que hace la función con el título está en esta línea.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Una función que solo comprueba si hay luces encendidas pide `luces: &u32`, no `luces: &mut u32`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dice: El faro
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`&String`: solo mira"
+correcta = true
+al_acertar = "Con un pase de visita, la llave no sale de `main`."
+
+[[opcion_multiple.opciones]]
+texto = "`&mut String`: valdrá también si un día cambia algo"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Una firma dice lo que la función hace hoy. Pedir permiso para escribir sin escribir confunde a quien la lee y obliga a `main` a dar un pase de obra."
+
+[[opcion_multiple.opciones]]
+texto = "`String`, como está: sin la llave no puede leer"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "En El Puerto no había otra manera. Aquí sí: con un pase se llega hasta el texto y se lee, sin quitarle la llave a nadie."
+
+[[opcion_multiple.opciones]]
+texto = "`&titulo`: lo que se le entrega al llamarla"
+malentendido = "la-firma-lleva-el-valor"
+feedback = "Eso va en la llamada, y con él se arreglaría esa mitad. En la firma no se escribe un valor, sino de qué tipo es lo que llega."
+
+[porque]
+razones = [
+    { texto = "Cuanto más permiso pide una función, para más cosas sirve", malentendido = "pedir-obra-por-si-acaso" },
+    { texto = "Para leer no hace falta la llave ni permiso para cambiar", correcta = true },
+    { texto = "Con un `&` llega una copia, y leerla no estorba a nadie", malentendido = "prestar-copia" },
+]

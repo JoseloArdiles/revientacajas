@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.20"
+tipo = "predecir_salida"
+titulo = "Horas extra en la caldera"
+nivel = "N2"
+conceptos = ["C16.4", "C06.2"]
+estado = "publicado"
+enunciado = "Dos personas cuidan la caldera, y esta noche se quedan un rato más. ¿Qué imprime este programa?"
+enunciado_facil = "Hay 2 personas que cuidan la caldera. Esta noche se quedan un rato más. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut turnos = vec![6, 8];
+    for horas in turnos.iter_mut() {
+        *horas += 2;
+    }
+    for horas in turnos.iter() {
+        let monedas = horas * 10;
+        println!("{monedas}");
+    }
+    println!("{turnos:?}");
+}
+'''
+libro = "13.2"
+explicacion = """
+`iter_mut()` da pases de obra, y el estante pasa a `[8, 10]`. `iter()` los da de visita: en la línea 7 se lee cada número para hacer una cuenta, y el resultado va a
+otra variable. Por eso salen 80 y 100, y el estante sigue en `[8, 10]`.
+"""
+explicacion_facil = """
+`iter_mut()` da pases para cambiar los números. La lista pasa a `[8, 10]`.
+
+`iter()` da pases para mirarlos.
+El bucle lee cada número y hace una cuenta. El resultado va a otra variable, `monedas`.
+Por eso salen 80 y 100, y la lista sigue en `[8, 10]`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De los dos bucles, ¿cuál cambia el estante y cuál solo lo mira?" },
+    { herramienta = "rayos_x", texto = "En la línea 4 hay un `*` y un `+=`. En la 7, un `let`.", lineas = [4, 7] },
+    { herramienta = "chuleta", texto = "Con `v = [1, 2]`, `for n in v.iter_mut() { *n = 0; }` lo deja en `[0, 0]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+80
+100
+[8, 10]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+60
+80
+[6, 8]
+'''
+malentendido = "iter-da-los-valores"
+feedback = "Las cuentas están bien hechas, pero con las horas de antes. El primer bucle no cambia copias: con un pase de obra, escribe en el estante."
+
+[[predecir_salida.conocidas]]
+salida = '''
+80
+100
+[80, 100]
+'''
+malentendido = "leer-tambien-cambia"
+feedback = "Las horas y las monedas están bien. Pero la multiplicación se guarda en `monedas`, y al estante no vuelve."

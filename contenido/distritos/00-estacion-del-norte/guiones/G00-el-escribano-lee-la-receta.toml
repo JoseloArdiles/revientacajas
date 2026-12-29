@@ -1,0 +1,44 @@
+# Guion G00-el-escribano-lee-la-receta (lámina L00): el primer programa que se lee en el juego, de la hoja a la
+# pantalla. Lo que pasa si algo está mal escrito se cuenta en el plan del Jefe, con su propio programa.
+id = "G00-el-escribano-lee-la-receta"
+titulo = "El Escribano lee la receta"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Bienvenido a Herrumbre");
+    // Esta línea es una nota para humanos
+    println!("La consigna abre a medianoche");
+}
+'''
+resultado = { tipo = "compila", salida = '''
+Bienvenido a Herrumbre
+La consigna abre a medianoche
+''' }
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Lo que has escrito." }]
+narracion = "Esto es el código: un texto que ha escrito una persona. El ordenador todavía no lo entiende."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "revision", texto = "El Escribano lo lee entero." }]
+narracion = "El Escribano lo lee entero, de arriba abajo. Si algo no encaja, se para aquí y entrega una ficha."
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "maletin", texto = "Conforme: ya hay programa." }]
+narracion = "Todo está en regla. Estampa su sello, «Conforme», y traduce el código a un programa que el ordenador entiende."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "etapa", etapa = "ejecucion", texto = "El programa se pone en marcha." },
+    { op = "imprimir", texto = "Bienvenido a Herrumbre" },
+]
+narracion = "El programa se pone en marcha. Entra por `main` y sigue la primera instrucción: sale la primera frase."
+
+[[paso]]
+linea = 4
+ops = [{ op = "imprimir", texto = "La consigna abre a medianoche" }]
+narracion = "La línea 3 es una nota para personas: se la salta. En la 4 sale la segunda frase, y el programa termina."

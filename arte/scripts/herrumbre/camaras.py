@@ -3,7 +3,8 @@
 Cámaras por tipo de recurso (plan maestro 5.10.6). La receta elige la cámara por su nombre.
 
 | Cámara        | Tipo                                   | Para qué                                     |
-| `cam_heroe`   | Perspectiva de 50 mm, desplazada       | Portada, imagen para redes                   |
+| `cam_heroe`   | Perspectiva de 50 mm, desplazada       | Portada                                      |
+| `cam_redes`   | Como la anterior, algo más abierta     | Imagen para redes, que es más apaisada       |
 | `cam_frontal` | Ortográfica, 1,78 m de alto            | Capas de interfaz y apertura (dial SVG encima) |
 """
 import bpy

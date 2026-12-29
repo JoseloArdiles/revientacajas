@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `tienda` está en la carpeta, sin dar de alta.
+── Paso 2 · línea 1
+   Línea 1: `tienda.rs` queda dado de alta: ya es el módulo `tienda`. `tienda::precio` es para el público (`pub`).
+── Paso 3 · línea 3
+   Línea 3: En adelante, `precio` es `tienda::precio`.
+── Paso 4 · línea 5
+   Línea 5: `main` es la puerta a la calle.
+── Paso 5 · línea 6
+   Línea 6: El camino `precio` está abierto hasta el final.

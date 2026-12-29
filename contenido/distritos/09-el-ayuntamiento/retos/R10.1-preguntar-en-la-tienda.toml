@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.1"
+tipo = "compila"
+titulo = "Preguntar en la tienda"
+nivel = "N2"
+conceptos = ["C10.3"]
+estado = "publicado"
+enunciado = "El precio del estetoscopio lo pone la tienda, y `main` se lo pregunta. ¿Compila este programa?"
+enunciado_facil = "La tienda pone el precio del estetoscopio. `main` se lo pregunta. ¿Compila este programa?"
+codigo = '''
+mod tienda {
+    fn precio_estetoscopio() -> u32 {
+        40
+    }
+}
+
+fn main() {
+    println!("{}", tienda::precio_estetoscopio());
+}
+'''
+guion = "G10-la-puerta-cerrada"
+libro = "7.3"
+explicacion = """
+Dentro de un [[modulo|módulo]] todo está cerrado por defecto, aunque se vea en la misma pantalla. `main` llega hasta `tienda`, porque los dos
+están en la entrada del edificio, y se para en la puerta de la función: artículo E0603. El letrero que falta es el de dentro,
+[[pub|`pub fn`]]; `mod tienda` no necesita ninguno.
+"""
+explicacion_facil = """
+Un [[modulo|módulo]] es como un departamento con las puertas cerradas.
+Lo de dentro no se puede usar desde fuera, aunque lo veas en la misma pantalla.
+
+`main` llega hasta `tienda`, porque los 2 están en la entrada del programa.
+Pero la función de dentro está cerrada. Es el artículo E0603.
+
+El arreglo es abrir la función con [[pub|`pub fn`]].
+`mod tienda` no necesita `pub`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`main` está fuera de `tienda`. ¿Qué despachos de un departamento atienden a los de fuera?" },
+    { herramienta = "rayos_x", texto = "Haz el camino de puerta en puerta: primero `tienda` y después la función. ¿Se abren las dos?", lineas = [1, 2, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "En `mod multas { pub fn pagar() {} fn perdonar() {} }`, desde fuera se puede llamar a `multas::pagar()`. A `perdonar`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 8 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `mod tienda` le falta `pub`, y desde `main` no se ve"
+malentendido = "el-modulo-de-al-lado-lleva-pub"
+feedback = "`tienda` y `main` están los dos en la entrada del edificio, y desde ahí se ve su puerta. La cerrada es la de dentro."
+
+[[compila.motivos]]
+texto = "Antes de llamarla falta `use tienda::precio_estetoscopio;`"
+malentendido = "sin-use-no-se-llega"
+feedback = "Un `use` solo acorta el camino, y aquí está dicho entero. Tampoco abre puertas: con él, el error sería el mismo."
+
+[[compila.motivos]]
+texto = "La función no lleva `pub`, y se la llama desde fuera"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+40
+'''
+malentendido = "en-el-mismo-archivo-esta-abierto"
+feedback = "Está a la vista, unas líneas más arriba. Pero es de otro departamento, y sin `pub` solo la usan los de dentro."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "primero-se-ejecuta"
+feedback = "La puerta no se prueba al llegar a ella. El Escribano sigue el camino antes, al leer el programa, y no lo deja arrancar."

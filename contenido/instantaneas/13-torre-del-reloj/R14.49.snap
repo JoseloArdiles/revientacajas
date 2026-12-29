@@ -1,0 +1,109 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.49-una-copia-por-si-acaso.toml
+---
+{
+  "reto": "R14.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return value referencing temporary value",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return value referencing temporary value\n  --> src/main.rs:11:5\n   |\n 6 |     for linea in contenido.to_string().lines() {\n   |                  --------------------- temporary value created here\n...\n11 |     lista\n   |     ^^^^^ returns a value referencing data owned by the current function",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a value referencing data owned by the current function",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "temporary value created here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo texto=contenido",
+      "compila": true,
+      "salida": "02:30 El Banco abre\n04:10 El Banco cierra\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto texto=String::from(contenido)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0515",
+          "mensaje": "cannot return value referencing temporary value",
+          "linea": 11,
+          "columna": 5,
+          "texto": "error[E0515]: cannot return value referencing temporary value\n  --> src/main.rs:11:5\n   |\n 6 |     for linea in String::from(contenido).lines() {\n   |                  ----------------------- temporary value created here\n...\n11 |     lista\n   |     ^^^^^ returns a value referencing data owned by the current function",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "returns a value referencing data owned by the current function",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "temporary value created here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto texto=&contenido",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`&std::str::Lines<'_>` is not an iterator",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0277]: `&std::str::Lines<'_>` is not an iterator\n --> src/main.rs:6:18\n  |\n6 |     for linea in &contenido.lines() {\n  |                  ^^^^^^^^^^^^^^^^^^ `&std::str::Lines<'_>` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `&std::str::Lines<'_>`\n  = note: `Iterator` is implemented for `&mut std::str::Lines<'_>`, but not for `&std::str::Lines<'_>`\n  = note: required for `&std::str::Lines<'_>` to implement `IntoIterator`\nhelp: consider removing the leading `&`-reference\n  |\n6 -     for linea in &contenido.lines() {\n6 +     for linea in contenido.lines() {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`&std::str::Lines<'_>` is not an iterator",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `&std::str::Lines<'_>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "`Iterator` is implemented for `&mut std::str::Lines<'_>`, but not for `&std::str::Lines<'_>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `&std::str::Lines<'_>` to implement `IntoIterator`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the leading `&`-reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G02-con-prisas a 480 de ancho, 274 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×172
+   b1             bandeja de main                            (8, 36) 464×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×172
+   b1             bandeja de main                            (8, 36) 464×136
+   c3             casillero puestos Vivo [1 byte · 0..=255; regla de 304 en 126, aguja en 302] (18, 62) 444×96 halo
+   bascula        báscula 254 «Marca del 0 al 255.»          (8, 188) 464×78
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×172
+   b1             bandeja de main                            (8, 36) 464×136
+   c3             casillero puestos Vivo [1 byte · 0..=255; regla de 304 en 126, aguja en 3] (18, 62) 444×96 halo
+   bascula        báscula 003 «254 + 5 = 259 / Da la vuelta y marca 3.» (8, 188) 464×78 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 464×172
+   b1             bandeja de main                            (8, 36) 464×136
+   c3             casillero puestos Vivo [1 byte · 0..=255; regla de 304 en 126, aguja en 3] (18, 62) 444×96 halo
+   bascula        báscula 003 «Marca del 0 al 255.»          (8, 188) 464×78

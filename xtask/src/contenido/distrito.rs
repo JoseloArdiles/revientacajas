@@ -40,8 +40,9 @@ pub struct DistritoFuente {
     #[serde(default)]
     #[schemars(inner(regex(pattern = PATRON_LIBRO)))]
     pub capitulos_libro: Vec<String>,
-    /// Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.
-    #[schemars(length(min = 1))]
+    /// Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5. El Banco Central
+    /// no tiene: es el proyecto final.
+    #[serde(default)]
     pub capitulos_temario: Vec<u32>,
     /// Todas las llaves de esos capítulos, sin faltar ninguna.
     #[serde(default)]
@@ -75,6 +76,10 @@ pub struct DistritoFuente {
     /// Solo en el Archivo Municipal: las cajas que cierran una sala sin retirar el pestillo (`J06`).
     #[serde(default)]
     pub cajas_de_sala: Vec<CajaDeSala>,
+    /// Solo en el Banco Central, en vez de `[[cajas]]`: las fases del proyecto final que hay que terminar
+    /// para que se abra la cámara. La última (`PF6`) es la `[caja_del_distrito]`.
+    #[serde(default)]
+    pub fases: Vec<FaseFuente>,
 }
 
 /// La forma de `parada` para el esquema: `nucleo::Parada` no conoce `schemars`, que no debe llegar
@@ -208,6 +213,21 @@ pub struct CajaDeSala {
     pub retira_pestillo: bool,
 }
 
+/// Una fase del proyecto final: se monta en la web y se escribe en el taller.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct FaseFuente {
+    /// El reto de escribirla: `PF1`.
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub reto: String,
+    /// Su montaje por pasos: `PF1m`.
+    #[schemars(regex(pattern = PATRON_RETO))]
+    pub montaje: String,
+}
+
+/// Cuántas fases hay antes de abrir la cámara. Con la última, son seis.
+const FASES_ANTES_DE_LA_CAMARA: usize = 5;
+
 impl DistritoFuente {
     /// ¿Se reparte en salas? Solo el Archivo Municipal.
     pub fn con_salas(&self) -> bool {
@@ -282,7 +302,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
     if matches!(f.parada, Parada::Numero(16..)) {
         problemas.error(ruta, "parada", "las paradas van de 0 a 15");
     }
-    if f.capitulos_temario.is_empty() {
+    if f.capitulos_temario.is_empty() && f.parada != Parada::Banco {
         problemas.error(ruta, "capitulos_temario", "falta al menos un capítulo");
     }
 
@@ -298,7 +318,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
                 "sobra: ni el prólogo ni el Banco Central retiran ninguno",
             );
         }
-    } else if con_pestillo {
+    } else if con_pestillo && !distrito.solo_apuntado() {
         f.falta(
             ruta,
             "pestillo",
@@ -307,6 +327,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
         );
     }
     match &f.insignia {
+        None if distrito.solo_apuntado() => {}
         None => f.falta(
             ruta,
             "insignia",
@@ -319,6 +340,19 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
             format!("«{i}»: minúsculas, cifras y «_», sin tildes (una_llave_un_dueno)"),
         ),
         Some(_) => {}
+    }
+    if distrito.solo_apuntado() {
+        // Un aviso basta: no hace falta uno por cada cosa que le falta.
+        problemas.aviso(ruta, "", "solo está apuntado: le falta todo lo demás");
+        textos::revisar_terminos(
+            &f.nombre,
+            &distrito.texto,
+            terminos,
+            ruta,
+            "nombre",
+            problemas,
+        );
+        return;
     }
     if f.capitulos_libro.is_empty() {
         f.falta(
@@ -368,7 +402,33 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
     }
 }
 
+/// El Banco Central: ni cajas con ruedas ni salas. Tiene las fases del proyecto final.
+fn validar_fases(f: &DistritoFuente, ruta: &str, problemas: &mut Problemas) {
+    if !f.cajas.is_empty() || !f.cajas_de_sala.is_empty() {
+        let mensaje = "sobran: el Banco Central tiene `[[fases]]`";
+        problemas.error(ruta, "[[cajas]]", mensaje);
+    }
+    if f.fases.len() != FASES_ANTES_DE_LA_CAMARA {
+        let mensaje = format!(
+            "hay {} y tiene que haber {FASES_ANTES_DE_LA_CAMARA} antes de la caja del distrito",
+            f.fases.len()
+        );
+        f.falta(ruta, "[[fases]]", mensaje, problemas);
+    }
+    if f.caja_del_distrito.is_none() {
+        let mensaje = "falta la última fase, que termina el juego";
+        f.falta(ruta, "[caja_del_distrito]", mensaje, problemas);
+    }
+}
+
 fn validar_cajas(f: &DistritoFuente, ruta: &str, problemas: &mut Problemas) {
+    if f.parada == Parada::Banco {
+        return validar_fases(f, ruta, problemas);
+    }
+    if !f.fases.is_empty() {
+        let mensaje = "solo el Banco Central tiene fases: aquí van `[[cajas]]`";
+        problemas.error(ruta, "[[fases]]", mensaje);
+    }
     let mut ids = BTreeSet::new();
     for caja in &f.cajas {
         let campo = format!("[[cajas]] {}", caja.id);
@@ -540,6 +600,7 @@ pub fn parada_de(id: &str) -> Option<Parada> {
     id.get(..2)?.parse().ok().map(Parada::Numero)
 }
 
+/// Como se escribe en `distrito.toml`.
 pub fn describir(parada: Parada) -> String {
     match parada {
         Parada::Numero(numero) => numero.to_string(),

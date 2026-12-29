@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.12"
+tipo = "predecir_salida"
+titulo = "El parte de la noche"
+nivel = "N1"
+conceptos = ["C06.1", "C05.5"]
+estado = "publicado"
+enunciado = "Una función lee el parte del vigilante, y `main` lo vuelve a usar después. ¿Qué imprime este programa?"
+codigo = '''
+fn leer(parte: &String) {
+    println!("Dice: {parte}");
+}
+
+fn main() {
+    let parte = String::from("sin novedad");
+    leer(&parte);
+    println!("Queda: {parte}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`leer` pide un `&String`, y la llamada le da `&parte`: un **pase de visita**. La función llega con él hasta el texto y lo imprime. La
+llave se ha quedado en `main` todo el rato, así que la línea 8 puede leer lo mismo. En El Puerto, con `String` y sin `&`, la función
+se habría quedado con la llave, y esa línea no compilaría.
+"""
+explicacion_facil = """
+`leer` recibe `&parte`: un **pase de visita**.
+Con él llega hasta el texto y lo imprime.
+La llave se queda en `main`. Por eso la línea 8 puede leer lo mismo.
+
+Con `String` y sin `&`, la función se quedaría con la llave.
+Entonces, la línea 8 no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿La función se queda con el parte o solo lo mira?" },
+    { herramienta = "rayos_x", texto = "Fíjate en el signo que llevan la firma y la llamada.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Si `medir` pide un `&String`, tras `medir(&nota);` se puede escribir `println!(\"{nota}\");`, y sale la nota entera." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dice: sin novedad
+Queda: sin novedad
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Dice: &parte
+Queda: sin novedad
+'''
+malentendido = "el-pase-no-se-imprime"
+feedback = "Es verdad que a la función le llega un pase, y no el texto. Pero `println!` sigue la flecha hasta el final e imprime lo que encuentra allí."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Dice: sin novedad
+Queda:
+'''
+malentendido = "prestar-entrega-la-llave"
+feedback = "Saldría algo así si la función se llevara el texto y dejara un hueco. No se lo lleva: el `&` solo deja mirar, y `parte` sigue en `main`."
+
+[porque]
+razones = [
+    { texto = "La función mira con un pase, y la llave no sale de `main`", correcta = true },
+    { texto = "La función trabaja con una copia, y `main` conserva el original", malentendido = "prestar-copia" },
+    { texto = "La función devuelve el texto cuando termina de leerlo", malentendido = "lo-prestado-se-devuelve" },
+]

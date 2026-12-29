@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.58"
+tipo = "compila"
+titulo = "Dos recortes de cadena"
+nivel = "N3"
+conceptos = ["C03.7", "C03.3"]
+estado = "publicado"
+enunciado = "Hay dos cadenas iguales, de 50 centímetros, y a cada una se le quitan 8. ¿Compila este programa?"
+enunciado_facil = "Hay 2 cadenas iguales, de 50 centímetros. A cada una se le quitan 8. ¿Compila este programa?"
+codigo = '''
+fn recortar(mut cadena: u32) -> u32 {
+    cadena -= 8;
+    cadena
+}
+
+fn main() {
+    let cadena = 50;
+    let total = recortar(cadena) + recortar(cadena);
+    println!("Cadena: {cadena}, total: {total}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Compila. Cada llamada recibe su propia copia del 50, le quita 8 y devuelve 42: en total, 84. El `mut` de la [[firma]] es
+para esa copia, que desaparece al volver. En `main`, ninguna línea cambia `cadena`: sigue en 50 y no necesita `mut`.
+"""
+explicacion_facil = """
+El programa compila.
+Cada llamada recibe su propia copia del 50, quita 8 y devuelve 42.
+42 + 42 son 84.
+
+El `mut` de la [[firma]] es para esa copia, que desaparece al volver.
+En `main`, ninguna línea cambia `cadena`.
+Sigue en 50 y no necesita `mut`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué número empieza a trabajar la función en cada una de las dos llamadas?" },
+    { herramienta = "rayos_x", texto = "Cambia cada llamada de la línea 8 por el número que devuelve. Y mira si alguna línea de `main` cambia `cadena`.", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Si `n` vale 3, `doble(n) + doble(n)` es lo mismo que `6 + 6`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cadena: 50, total: 84
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A la `cadena` de `main` le falta un `mut`"
+malentendido = "el-mut-de-dentro-sale-fuera"
+feedback = "El `mut` de la firma es solo para la copia de dentro. La `cadena` de `main` no cambia en ninguna línea, y puede seguir lacrada."
+
+[[compila.motivos]]
+texto = "Falta guardar lo que da la primera llamada antes de sumar"
+malentendido = "lo-que-se-devuelve-hay-que-guardarlo"
+feedback = "No hace falta una variable en medio: cada llamada vale el número que devuelve, y se puede sumar ahí mismo."
+
+[[compila.motivos]]
+texto = "Hay dos variables que se llaman `cadena`"
+malentendido = "el-nombre-no-se-repite"
+feedback = "Las hay, y no se molestan: cada función tiene su propia bandeja, con sus nombres."
+
+[[compila.salidas]]
+salida = '''
+Cadena: 34, total: 76
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "Eso pasaría si la función recortara la cadena de `main`. Recorta una copia: la segunda llamada vuelve a recibir un 50."
+
+[[compila.salidas]]
+salida = '''
+Cadena: 50, total: 76
+'''
+malentendido = "lo-devuelto-se-guarda-solo"
+feedback = "El 50 está bien. Pero 76 son 42 más 34, como si la segunda llamada empezara donde acabó la primera. El 42 no se guarda en `cadena`: las dos reciben un 50."
+
+[[compila.salidas]]
+salida = '''
+Cadena: 50, total: 84
+'''
+correcta = true

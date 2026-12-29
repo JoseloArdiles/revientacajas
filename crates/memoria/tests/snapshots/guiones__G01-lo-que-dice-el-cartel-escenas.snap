@@ -1,0 +1,28 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `pasillo` (i32) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c3 pasillo: i32, vivo, valor 2
+── Paso 3 · línea 3
+   Línea 3: `apartado` (i32) guarda 14 en la bandeja.
+   bandeja b1 de main
+     c3 pasillo: i32, vivo, valor 2
+     c4 apartado: i32, vivo, valor 14
+── Paso 4 · línea 4
+   Línea 4: Se lee `pasillo`: vale 2. Se lee `apartado`: vale 14.
+   bandeja b1 de main
+     c3 pasillo: i32, vivo, valor 2
+     c4 apartado: i32, vivo, valor 14
+── Paso 5 · línea 5
+   Línea 5: Se lee `apartado`: vale 14.
+   bandeja b1 de main
+     c3 pasillo: i32, vivo, valor 2
+     c4 apartado: i32, vivo, valor 14
+── Paso 6 · línea 6
+   Línea 6: Termina `main`: su bandeja se retira del mostrador.

@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Código: Dos instrucciones y dos notas.
+── Paso 2 · línea 2
+   Línea 2: Revisión: Línea 2: una nota.
+── Paso 3 · línea 4
+   Línea 4: Revisión: Línea 4: otra nota.
+── Paso 4 · línea 1
+   Línea 1: Maletín: Dos instrucciones. Ninguna nota.
+── Paso 5 · línea 3
+   Línea 3: Ejecución: Una frase, y luego la otra.
+── Paso 6 · línea 5
+   Línea 5: No cambia nada en la memoria.

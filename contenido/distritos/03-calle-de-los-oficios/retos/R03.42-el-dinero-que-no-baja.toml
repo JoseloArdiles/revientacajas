@@ -1,0 +1,87 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.42"
+tipo = "arreglar"
+titulo = "El dinero que no baja"
+nivel = "N3"
+conceptos = ["C03.7", "C01.3"]
+estado = "publicado"
+enunciado = "Este programa compila, pero imprime `Quedan 100`, como si no se hubiera gastado nada. Cambia lo necesario en `main` para que imprima `Quedan 60`:"
+enunciado_facil = "Este programa compila, pero imprime `Quedan 100`. Parece que nadie ha gastado nada. Cambia lo necesario en `main` para que imprima `Quedan 60`:"
+codigo = '''
+fn gastar(dinero: u32) -> u32 {
+    dinero - 40
+}
+
+fn main() {
+    @@nace:let dinero = 100;@@
+    @@gasto:gastar(dinero);@@
+    println!("Quedan {dinero}");
+}
+'''
+libro = "3.3"
+explicacion = """
+La función recibe una copia del 100 y devuelve 60, pero no toca el `dinero` de `main`. Ese 60 hay que guardarlo. Hay dos
+formas: `dinero = gastar(dinero);`, con la variable creada con `mut`, o `let dinero = gastar(dinero);`, que crea otra con el
+mismo nombre.
+"""
+explicacion_facil = """
+La función recibe una copia del 100 y devuelve 60.
+El `dinero` de `main` no cambia.
+Hay que guardar el 60.
+
+Hay 2 maneras de guardarlo:
+
+- `dinero = gastar(dinero);` si la variable se crea con `mut`.
+- `let dinero = gastar(dinero);`, que crea otra variable con el mismo nombre.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función devuelve un 60. ¿Quién lo recoge?" },
+    { herramienta = "rayos_x", texto = "La línea 7 llama a la función y no guarda nada. Hay que darle un sitio a lo que sale.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Para guardar encima: `let mut n = 1; n = doble(n);`. Para crear otra: `let n = 1; let n = doble(n);`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quedan 100
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Quedan 60
+'''
+
+[[arreglar.arreglos]]
+zonas = { nace = "let mut dinero = 100;", gasto = "dinero = gastar(dinero);" }
+recomendado = true
+nota = "La misma variable guarda ahora lo que devuelve la función, y por eso lleva `mut`."
+
+[[arreglar.arreglos]]
+zonas = { nace = "let dinero = 100;", gasto = "let dinero = gastar(dinero);" }
+nota = "Otro `let` con el mismo nombre: una variable nueva con el 60, sin `mut`."
+
+[[arreglar.incorrectos]]
+zonas = { nace = "let mut dinero = 100;", gasto = "gastar(dinero);" }
+malentendido = "la-funcion-cambia-el-original"
+feedback = "Con el `mut` se podría cambiar, pero nadie la cambia: la función trabaja con su copia, y el 60 que devuelve se pierde."
+resultado = "compila"
+salida = '''
+Quedan 100
+'''
+
+[[arreglar.incorrectos]]
+zonas = { nace = "let dinero = 100;", gasto = "dinero = gastar(dinero);" }
+malentendido = "cambiar-sin-mut"
+feedback = "Muy cerca: el 60 ya tiene dónde guardarse. Pero `dinero` nació lacrado, y sin `mut` no se le puede poner otro valor."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 7 }]
+
+[[arreglar.incorrectos]]
+zonas = { nace = "let dinero = 100;", gasto = "let queda = gastar(dinero);" }
+malentendido = "lo-devuelto-se-guarda-solo"
+feedback = "El 60 ya no se pierde: está en `queda`. Pero la última línea imprime `dinero`, y esa sigue en 100."
+resultado = "compila"
+salida = '''
+Quedan 100
+'''

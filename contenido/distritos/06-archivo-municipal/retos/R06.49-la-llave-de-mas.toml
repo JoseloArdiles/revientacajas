@@ -1,0 +1,95 @@
+#:schema ../../../esquema/reto.schema.json
+# La copia del Palanca hace lo que en El Puerto: entrega la llave. Las cuatro propuestas son las cuatro maneras de dar algo a una
+# función, y la del `clone` compila, pero añade la lupa donde no toca.
+id = "R06.49"
+tipo = "arreglar"
+titulo = "Una llave de más"
+nivel = "N2"
+conceptos = ["C06.7", "C06.2"]
+estado = "publicado"
+enunciado = "En la copia del Palanca, la función pide la llave, como en El Puerto, y `equipo` ya no vuelve. ¿Con qué cambio imprime lo mismo que el plan?"
+enunciado_facil = "En la copia del Palanca, la función pide la llave, como en El Puerto. Por eso `equipo` ya no vuelve. ¿Con qué cambio imprime lo mismo que el plan?"
+codigo = '''
+fn anadir_herramienta(@@pide:mut mochila: String@@, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.push_str(", ");
+    }
+    mochila.push_str(nueva);
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() {
+        0
+    } else {
+        mochila.matches(", ").count() + 1
+    }
+}
+
+fn main() {
+    let mut equipo = String::from("cuerda");
+    let visita = &equipo;
+    println!("Antes: {visita}");
+    println!("Total: {}", cuantas_herramientas(visita));
+    let obra = @@da:equipo@@;
+    anadir_herramienta(obra, "lupa");
+    println!("Después: {equipo}");
+    println!("Total: {}", cuantas_herramientas(&equipo));
+}
+'''
+libro = "4.2"
+explicacion = """
+La llave sale en la línea 21, y al acabar la función se vacía la taquilla: en la 23, `equipo` no tiene nada que enseñar, E0382. En El
+Puerto había que devolver la llave. Aquí basta con no darla: un pase de obra, `&mut`, en la firma y en `main`. El aviso de la línea
+17 iba por ahí: sin ese pase, nadie cambiaba `equipo` y su `mut` sobraba.
+"""
+explicacion_facil = """
+En la línea 21, `equipo` entrega su llave.
+Al acabar la función, la taquilla se vacía.
+En la línea 23, `equipo` ya no se puede leer. Es el artículo E0382.
+
+En El Puerto había que devolver la llave.
+Aquí basta con prestar: un pase de obra, `&mut`, en la firma y en `main`.
+
+La ficha también avisaba de que el `mut` de la línea 17 sobraba.
+Sin ese pase, `equipo` no cambiaba.
+"""
+guion = "G06-una-llave-de-mas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué necesita la función: quedarse con la mochila, mirarla o cambiarla? ¿Y quién la usa después?" },
+    { herramienta = "rayos_x", texto = "En cada propuesta, comprueba que `main` da justo lo que pide la firma, y que la línea 23 puede leer `equipo` con la lupa dentro.", lineas = [1, 21, 23], paso_guion = 6 },
+    { herramienta = "chuleta", texto = "`fn doblar(n: &mut u32) { *n *= 2; }` se llama con `doblar(&mut total)`, y el doble queda en `total`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 23 }]
+avisos = ["unused_mut"]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Antes: cuerda
+Total: 1
+Después: cuerda, lupa
+Total: 2
+'''
+
+[[arreglar.propuestas]]
+zonas = { pide = "mochila: &mut String", da = "&mut equipo" }
+correcta = true
+feedback = "La firma pide un pase de obra y `main` se lo da. La función escribe en la taquilla de `equipo`, y la llave no se mueve."
+
+[[arreglar.propuestas]]
+zonas = { pide = "mochila: &String", da = "&equipo" }
+malentendido = "con-visita-se-escribe"
+feedback = "La llave ya no se mueve. Pero con un pase de visita solo se mira, y esta función escribe: E0596."
+
+[[arreglar.propuestas]]
+zonas = { pide = "mut mochila: String", da = "equipo.clone()" }
+malentendido = "clonar-comparte"
+feedback = "Compila, y `equipo` conserva su llave. Pero la lupa va a la taquilla gemela, que se vacía al acabar la función."
+
+[[arreglar.propuestas]]
+zonas = { pide = "mochila: &mut String", da = "equipo" }
+malentendido = "basta-con-la-firma"
+feedback = "La firma ya es la buena. Falta la otra mitad: `main` sigue entregando la llave, y la función espera un pase. E0308."

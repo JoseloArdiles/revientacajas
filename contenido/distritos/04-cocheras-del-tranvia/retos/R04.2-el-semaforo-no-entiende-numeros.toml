@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.2"
+tipo = "compila"
+titulo = "El semáforo no entiende números"
+nivel = "N2"
+conceptos = ["C04.1", "C02.5"]
+estado = "publicado"
+enunciado = "Ha saltado una alarma. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let alarmas: u32 = 1;
+    if alarmas {
+        println!("¡La policía viene!");
+    }
+    println!("Fin del turno");
+}
+'''
+libro = "3.5"
+explicacion = """
+La [[condicion|condición]] de un `if` tiene que ser un `bool`, y `alarmas` es un `u32`: artículo E0308. En otros lenguajes, un
+número distinto de 0 vale como un sí. Rust pide la pregunta entera: `if alarmas > 0`.
+"""
+explicacion_facil = """
+La [[condicion|condición]] de un `if` tiene que ser un `bool`: `true` o `false`.
+`alarmas` es un `u32`, un número.
+Es el artículo E0308.
+
+En otros lenguajes, un número distinto de 0 vale como un sí.
+En Rust se escribe la pregunta entera: `if alarmas > 0`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos valores entiende una aguja? ¿Cuál de los dos es `alarmas`?" },
+    { herramienta = "rayos_x", texto = "Mira qué tipo lleva `alarmas` en la línea 2 y dónde se usa en la 3.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let monedas = 3;
+    if monedas >= 10 {
+        println!("Cena en el puerto");
+    } else {
+        println!("Cena en casa");
+    }
+}
+''', salida = '''
+Cena en casa
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta el `else`: no se dice qué hacer si no hay alarmas"
+malentendido = "el-else-es-obligatorio"
+feedback = "Un `if` puede ir solo. Si la aguja da `false`, el tranvía pasa de largo y sigue por la línea de debajo."
+
+[[compila.motivos]]
+texto = "`alarmas` es un número, y ahí va un sí o un no"
+correcto = true
+
+[[compila.motivos]]
+texto = "`alarmas` se usa en un `if` y no lleva `mut`"
+malentendido = "leer-tambien-cambia"
+feedback = "Preguntar por `alarmas` no la cambia: seguiría valiendo 1. `mut` solo hace falta para darle otro valor."
+
+[[compila.salidas]]
+salida = '''
+¡La policía viene!
+Fin del turno
+'''
+malentendido = "un-numero-es-una-condicion"
+feedback = "En C, en JavaScript o en Python saldría eso: allí, un número distinto de 0 vale como un sí. Rust no lo convierte: hay que escribir `alarmas > 0`."
+
+[[compila.salidas]]
+salida = '''
+Fin del turno
+'''
+malentendido = "lo-que-no-es-true-es-false"
+feedback = "Que un 1 no es `true` es verdad. Pero tampoco es `false`: con un número, la aguja no sabe qué hacer y el programa no compila."

@@ -1,0 +1,88 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-dos-manos-para-una-lista a 360 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero lista Vivo                       (18, 62) 138×48 halo
+   t3             taquilla 08 «mapa» (4 casillas)            (194, 36) 76×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero lista Vivo                       (18, 62) 138×48
+   c7             casillero reme Vivo                        (18, 118) 138×48 halo
+   t3             taquilla 08 «mapa» (4 casillas)            (194, 36) 76×64
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra                                  (120, 128) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p6           Obra: (148, 142) → (156, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero lista Vivo                       (18, 62) 138×48
+   c7             casillero reme Vivo                        (18, 118) 138×48 halo
+   t3             taquilla 08 «mapa, lupa» (10 casillas)     (194, 36) 156×86 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra                                  (120, 128) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p6           Obra: (148, 142) → (156, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×144
+   c5             casillero lista Vivo                       (18, 62) 138×48
+   c7             casillero reme Vivo                        (18, 118) 138×48 halo
+   t3             taquilla 08 «mapa, lupa» (10 casillas)     (194, 36) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra                                  (120, 128) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p6           Obra: (148, 142) → (156, 86)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero lista Vivo                       (18, 62) 138×48
+   c7             casillero reme Vivo                        (18, 118) 138×48
+   c9             casillero jefe Vivo                        (18, 174) 138×48 halo
+   t3             taquilla 08 «mapa, lupa» (10 casillas)     (194, 36) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra caducado                         (120, 128) 28×28
+   p8             pase Obra                                  (120, 184) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p8           Obra: (148, 198) → (156, 86)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero lista Vivo                       (18, 62) 138×48
+   c7             casillero reme Vivo                        (18, 118) 138×48
+   c9             casillero jefe Vivo                        (18, 174) 138×48 halo
+   t3             taquilla 08 «mapa, lupa, lacre» (17 casillas) (194, 36) 156×86 halo
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra caducado                         (120, 128) 28×28
+   p8             pase Obra                                  (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+   k-p8           Obra: (148, 198) → (156, 86)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×236
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×236
+   b1             bandeja de main                            (8, 36) 158×200
+   c5             casillero lista Vivo                       (18, 62) 138×48 halo
+   c7             casillero reme Vivo                        (18, 118) 138×48
+   c9             casillero jefe Vivo                        (18, 174) 138×48
+   t3             taquilla 08 «mapa, lupa, lacre» (17 casillas) (194, 36) 156×86
+   l4             llave de la 08                             (120, 72) 28×28
+   p6             pase Obra caducado                         (120, 128) 28×28
+   p8             pase Obra caducado                         (120, 184) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)

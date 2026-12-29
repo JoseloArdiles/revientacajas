@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.55"
+tipo = "senalar"
+titulo = "El aviso que no sale"
+nivel = "N2"
+conceptos = ["C04.1", "C04.2"]
+estado = "publicado"
+enunciado = "El cartel del tranvía tiene tres avisos. Uno de ellos no va a salir nunca, haya los viajeros que haya:"
+enunciado_facil = "El cartel del tranvía tiene 3 avisos. Uno de ellos no sale nunca, con ningún número de viajeros:"
+codigo = '''
+fn main() {
+    for viajeros in [10, 40, 70] {
+        if viajeros < 50 {
+            println!("{viajeros}: hay sitio");
+        } else if viajeros < 20 {
+            println!("{viajeros}: casi vacío");
+        } else {
+            println!("{viajeros}: completo");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Se toma la primera [[rama]] que se cumple. Un número menor que 20 también es menor que 50, así que se queda en la primera, y a la segunda
+pregunta solo llegan números de 50 en adelante. La condición más estrecha va antes: primero `viajeros < 20` y después `viajeros < 50`.
+"""
+explicacion_facil = """
+El programa toma la primera [[rama]] que se cumple.
+Un número menor que 20 también es menor que 50.
+Se queda en la primera.
+A la segunda pregunta solo llegan números de 50 o más.
+
+La condición más estrecha va antes.
+Primero va `viajeros < 20` y después `viajeros < 50`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las preguntas se hacen de arriba abajo. ¿Qué números llegan a la segunda?" },
+    { herramienta = "rayos_x", texto = "Busca un número que dé `false` en la línea 3 y `true` en la línea 5.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "Con `if n > 1 { println!(\"a\"); } else if n > 8 { println!(\"b\"); }`, el 9 imprime la `a`: también es mayor que 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+10: hay sitio
+40: hay sitio
+70: completo
+'''
+
+[senalar]
+pregunta = "Toca la línea que imprime el aviso que no puede salir."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Si se cumplen varias condiciones, cuenta la última, y esa es el `else`", malentendido = "manda-la-ultima-condicion" },
+    { texto = "Lo que es menor que 20 también es menor que 50, y se queda en la primera rama", correcta = true },
+    { texto = "Con un 10 no sale, pero con otro número menor que 20 podría salir", malentendido = "basta-con-el-caso-de-hoy" },
+]

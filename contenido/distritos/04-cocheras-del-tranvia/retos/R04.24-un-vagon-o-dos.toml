@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.24"
+tipo = "arreglar"
+titulo = "Un vagón o dos"
+nivel = "N2"
+conceptos = ["C04.3"]
+estado = "publicado"
+enunciado = "Con más de 30 viajeros salen dos vagones; si no, uno. Falta decir lo segundo, y el programa no compila. Completa la línea 5 para que imprima `Vagones: 1`:"
+enunciado_facil = "Con más de 30 viajeros salen 2 vagones. Si no, sale 1. Falta escribir lo segundo, y el programa no compila. Completa la línea 5 para que imprima `Vagones: 1`:"
+codigo = '''
+fn main() {
+    let viajeros = 18;
+    let vagones = if viajeros > 30 {
+        2
+    @@cierre:};@@
+    println!("Vagones: {vagones}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Un `if` que entrega un valor necesita su `else`: artículo E0317. Con 18 viajeros no se entra en la primera [[rama]], y a
+`vagones` le llegaría el [[valor-vacio|valor vacío]], `()`, en vez de un número. El `;` va al final del todo: cierra el `let`.
+"""
+explicacion_facil = """
+Un `if` que entrega un valor necesita su `else`.
+Es el artículo E0317.
+
+Con 18 viajeros, el programa no entra en la primera [[rama]].
+Sin `else`, a `vagones` le llega `()`, el [[valor-vacio|valor vacío]].
+Eso no es un número.
+
+La línea 5 queda así: `} else { 1 };`.
+El `;` va al final del todo, porque cierra el `let`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con 18 viajeros, ¿qué valor le llega a `vagones`?" },
+    { herramienta = "rayos_x", texto = "La primera rama deja un número sin `;` antes de cerrar su llave. Falta otra rama que haga lo mismo.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "En una sola línea: `let precio = if noche { 9 } else { 6 };`. Con `noche` en `false`, `precio` vale 6." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0317", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Vagones: 1
+'''
+
+[[arreglar.arreglos]]
+zonas = { cierre = "} else { 1 };" }
+recomendado = true
+nota = "Las dos ramas entregan un número, y siempre le llega uno a `vagones`."
+
+[[arreglar.incorrectos]]
+zonas = { cierre = "} else { vagones = 1 };" }
+malentendido = "la-rama-guarda-el-valor"
+feedback = "El `else` está en su sitio. Pero la rama no guarda nada: solo deja el valor, como la primera con su 2. Quien lo guarda es el `let` de la línea 3."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { cierre = "} else { 1; };" }
+malentendido = "punto-y-coma-devuelve"
+feedback = "Muy cerca. El `;` que va detrás del 1 lo tira, y esa rama se queda sin nada que entregar. El otro, el del final, sí hace falta."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { cierre = "} else 1;" }
+malentendido = "llaves-sin-pareja"
+feedback = "Ya están el `else` y el 1. Faltan las llaves: en Rust, cada rama lleva las suyas, aunque dentro haya una sola cosa."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { cierre = "} else { };" }
+malentendido = "un-if-sin-else-da-cero"
+feedback = "El `else` ya está, pero vacío: entrega lo mismo que si no estuviera, `()`. Dentro tiene que haber un número."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { cierre = '} else { "1" };' }
+malentendido = "solo-cuenta-la-rama-usada"
+feedback = "Con las comillas, ese 1 es un texto, y la otra rama entrega un número. Las dos tienen que dar el mismo tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 5 }]

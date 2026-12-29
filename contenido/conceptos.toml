@@ -4,10 +4,118 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 4, 5 y 6, más los que citan sus
-# retos. Los demás se apuntan al redactar su distrito.
+# Ya están los 148 conceptos del temario, los de las paradas 0 a 15.
+
+# 00-estacion-del-norte
+
+[[concepto]]
+id = "C00.1"
+nombre = "Un programa es una lista de instrucciones en orden, al pie de la letra"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El plan en orden"
+guion = "G00-el-tren-que-no-espera"
+
+[[concepto]]
+id = "C00.2"
+nombre = "Código fuente (lo que escribes) frente a programa ejecutable"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El plano y la máquina"
+prerrequisitos = ["C00.1"]
+guion = "G00-el-texto-y-el-programa"
+
+[[concepto]]
+id = "C00.3"
+nombre = "Compilar (traducir y revisar) frente a ejecutar; `cargo run`"
+distrito = "00-estacion-del-norte"
+libro = "1.3"
+llave = "Revisar antes de abrir"
+prerrequisitos = ["C00.1"]
+guion = "G00-leer-no-es-hacer"
+
+[[concepto]]
+id = "C00.4"
+nombre = "`fn main`: la puerta por la que empieza todo programa"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "La puerta principal"
+prerrequisitos = ["C00.1"]
+guion = "G00-la-puerta-esta-abajo"
+
+[[concepto]]
+id = "C00.5"
+nombre = "`println!`: el `!`, las comillas y lo que sale en la pantalla"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El cartel del andén"
+prerrequisitos = ["C00.1"]
+guion = "G00-del-codigo-a-la-pantalla"
+
+[[concepto]]
+id = "C00.6"
+nombre = "Comentarios `//`: notas para personas que el compilador ignora"
+distrito = "00-estacion-del-norte"
+libro = "3.4"
+llave = "Notas para humanos"
+prerrequisitos = ["C00.5"]
+guion = "G00-las-notas-se-quedan-fuera"
+
+[[concepto]]
+id = "C00.7"
+nombre = "La forma del código: llaves `{ }` y punto y coma `;`"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Cada símbolo en su sitio"
+prerrequisitos = ["C00.4"]
+guion = "G00-donde-acaba-cada-instruccion"
+
+[[concepto]]
+id = "C00.8"
+nombre = "Error al compilar frente a error al ejecutar"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Antes y después"
+prerrequisitos = ["C00.3"]
+guion = "G00-se-ha-ido-la-luz"
+
+[[concepto]]
+id = "C00.9"
+nombre = "Leer una ficha: la primera línea, `-->`, `^^^` y `help:`"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Leer la ficha"
+prerrequisitos = ["C00.3"]
+guion = "G00-la-ficha-por-partes"
 
 # 01-barrio-de-los-casilleros
+
+[[concepto]]
+id = "C01.1"
+nombre = "`let` y nombres de variable (`snake_case`, sin tildes)"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Un casillero con etiqueta"
+prerrequisitos = ["C00.7"]
+guion = "G01-los-casilleros-del-barrio"
+
+[[concepto]]
+id = "C01.2"
+nombre = "Mostrar variables: `{nombre}` dentro de `println!`"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Enseñar lo que hay dentro"
+prerrequisitos = ["C01.1", "C00.5"]
+guion = "G01-lo-que-dice-el-cartel"
+
+[[concepto]]
+id = "C01.3"
+nombre = "Asignar no es una ecuación: se copia el valor en ese momento"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "La fotocopia"
+prerrequisitos = ["C01.1"]
+guion = "G01-los-casilleros-del-barrio"
 
 [[concepto]]
 id = "C01.4"
@@ -15,6 +123,210 @@ nombre = "Inmutable por defecto; `mut` para poder cambiar"
 distrito = "01-barrio-de-los-casilleros"
 libro = "3.1"
 llave = "Tapa abierta o lacrada"
+prerrequisitos = ["C01.3"]
+guion = "G01-el-casillero-lacrado"
+
+[[concepto]]
+id = "C01.5"
+nombre = "Operadores compuestos `+=` y `-=`"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Sumar y restar en el sitio"
+prerrequisitos = ["C01.4"]
+guion = "G01-la-hucha-del-quiosco"
+
+[[concepto]]
+id = "C01.6"
+nombre = "*Shadowing*: una variable nueva con el mismo nombre (puede cambiar de tipo)"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "La misma etiqueta delante"
+prerrequisitos = ["C01.3"]
+guion = "G01-el-cuaderno-de-cuentas"
+
+[[concepto]]
+id = "C01.7"
+nombre = "Ámbito de bloque: lo creado dentro de `{}` desaparece al cerrar"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Lo que se va con la llave"
+prerrequisitos = ["C01.6"]
+guion = "G01-cajas-delante-de-cajas"
+
+[[concepto]]
+id = "C01.8"
+nombre = "`const`: tipo obligatorio, mayúsculas y valor fijo"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Grabado en la placa"
+prerrequisitos = ["C01.1"]
+guion = "G01-grabado-en-la-placa"
+
+[[concepto]]
+id = "C01.9"
+nombre = "Una variable debe tener valor antes de leerse"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Primero se llena"
+prerrequisitos = ["C01.1"]
+guion = "G01-el-casillero-sin-llenar"
+
+# 02-mercado-de-pesos-y-medidas
+
+[[concepto]]
+id = "C02.1"
+nombre = "Enteros con signo (`i32`, `i64`) y sin signo (`u8`, `u32`, `usize`); rangos"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Cada número, en su molde"
+prerrequisitos = ["C01.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.2"
+nombre = "Deducción de tipos y anotación `: tipo`; `i32` y `f64` por defecto"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "El molde se deduce"
+prerrequisitos = ["C02.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.3"
+nombre = "Desbordamiento: dos casos no compilan, uno entra en pánico y otro da la vuelta"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "La báscula no marca más"
+prerrequisitos = ["C02.1", "C00.8"]
+guion = "G02-la-bascula-se-bloquea"
+
+[[concepto]]
+id = "C02.4"
+nombre = "`f64`; división entera frente a decimal; resto `%`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Repartir y lo que sobra"
+prerrequisitos = ["C02.1"]
+guion = "G02-repartir-y-lo-que-sobra"
+
+[[concepto]]
+id = "C02.5"
+nombre = "`bool`: solo `true` o `false`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Sí o no"
+prerrequisitos = ["C01.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.6"
+nombre = "`char` (comillas simples) frente a texto (comillas dobles)"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Ficha suelta o cinta"
+prerrequisitos = ["C01.1"]
+guion = "G02-ficha-y-cinta"
+
+[[concepto]]
+id = "C02.7"
+nombre = "Tuplas: valores de tipos distintos; acceso con `.0`, `.1`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Un estuche con piezas"
+prerrequisitos = ["C02.2"]
+guion = "G02-el-estuche"
+
+[[concepto]]
+id = "C02.8"
+nombre = "Arrays `[T; N]`: tamaño fijo, posiciones desde la 0"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "La fila empieza en cero"
+prerrequisitos = ["C02.2", "C00.8"]
+guion = "G02-el-casillero-que-no-existe"
+
+[[concepto]]
+id = "C02.9"
+nombre = "Conversiones: `as` (corta) y `parse` (necesita saber el tipo)"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Cambiar de molde"
+prerrequisitos = ["C02.2", "C02.3"]
+guion = "G02-as-recorta"
+
+# 03-calle-de-los-oficios
+
+[[concepto]]
+id = "C03.1"
+nombre = "Definir una función (`fn nombre() {}`) y llamarla (`nombre()`)"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Abrir taller"
+prerrequisitos = ["C00.2"]
+guion = "G03-la-llamada"
+
+[[concepto]]
+id = "C03.2"
+nombre = "Parámetros y argumentos: el tipo de cada parámetro es obligatorio"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Una ventanilla por dato"
+prerrequisitos = ["C03.1", "C02.2"]
+guion = "G03-la-ventanilla-sin-llenar"
+
+[[concepto]]
+id = "C03.3"
+nombre = "Lo que devuelve una función: `-> Tipo`"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "El mostrador de salida"
+prerrequisitos = ["C03.2"]
+guion = "G03-la-llamada"
+
+[[concepto]]
+id = "C03.4"
+nombre = "Expresión frente a sentencia; un bloque `{}` tiene valor"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Lo que vale y lo que hace"
+prerrequisitos = ["C01.1"]
+guion = "G03-el-bloque"
+
+[[concepto]]
+id = "C03.5"
+nombre = "El `;` final convierte una expresión en sentencia: el valor pasa a ser `()`"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "La caja vacía"
+prerrequisitos = ["C03.3", "C03.4"]
+guion = "G03-la-caja-vacia"
+
+[[concepto]]
+id = "C03.6"
+nombre = "`return` para salir antes"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Salir antes de tiempo"
+prerrequisitos = ["C03.3"]
+guion = "G03-salir-antes"
+
+[[concepto]]
+id = "C03.7"
+nombre = "Paso por valor: con enteros, la función recibe una copia"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Entra una fotocopia"
+prerrequisitos = ["C03.2", "C01.2"]
+guion = "G03-la-copia"
+
+[[concepto]]
+id = "C03.8"
+nombre = "Las funciones se pueden definir antes o después de usarse"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "El orden de la calle"
+prerrequisitos = ["C03.1"]
+guion = "G03-el-orden-de-la-calle"
 
 # 04-cocheras-del-tranvia
 
@@ -24,14 +336,17 @@ nombre = "`if`, `else if`, `else`; la condición debe ser `bool`"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "La aguja de desvío"
+prerrequisitos = ["C02.5"]
+guion = "G04-la-aguja"
 
 [[concepto]]
 id = "C04.2"
-nombre = "Comparaciones (`==`, `<`, `>=`...) y lógica (`&&`, `||`, `!`)"
+nombre = "Comparaciones (`==`, `!=`, `<`, `>=`...) y lógica (`&&`, `||`, `!`)"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Dos señales a la vez"
 prerrequisitos = ["C04.1"]
+guion = "G04-el-semaforo-en-gris"
 
 [[concepto]]
 id = "C04.3"
@@ -39,7 +354,8 @@ nombre = "`if` como expresión"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "El desvío que devuelve"
-prerrequisitos = ["C04.1"]
+prerrequisitos = ["C04.1", "C03.4"]
+guion = "G04-dos-vias-y-dos-moldes"
 
 [[concepto]]
 id = "C04.4"
@@ -48,6 +364,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "La vía circular"
 prerrequisitos = ["C04.1"]
+guion = "G04-la-palanca-de-freno"
 
 [[concepto]]
 id = "C04.5"
@@ -56,6 +373,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Vueltas con condición"
 prerrequisitos = ["C04.2"]
+guion = "G04-mirar-antes-de-cada-vuelta"
 
 [[concepto]]
 id = "C04.6"
@@ -64,6 +382,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "De parada en parada"
 prerrequisitos = ["C04.5"]
+guion = "G04-las-paradas-del-for"
 
 [[concepto]]
 id = "C04.7"
@@ -71,7 +390,8 @@ nombre = "`for` sobre arrays"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Vagón por vagón"
-prerrequisitos = ["C04.6"]
+prerrequisitos = ["C04.6", "C02.8"]
+guion = "G04-vagon-por-vagon"
 
 [[concepto]]
 id = "C04.8"
@@ -80,6 +400,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Parada sin servicio"
 prerrequisitos = ["C04.4"]
+guion = "G04-saltarse-una-vuelta"
 
 [[concepto]]
 id = "C04.9"
@@ -88,14 +409,16 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "El nombre de la vía"
 prerrequisitos = ["C04.4"]
+guion = "G04-frenar-los-dos-circuitos"
 
 [[concepto]]
 id = "C04.10"
 nombre = "Integración: el juego de adivinar"
 distrito = "04-cocheras-del-tranvia"
-libro = "3.5"
+libro = "2"
 llave = "Adivinar el número"
-prerrequisitos = ["C04.2", "C04.4"]
+prerrequisitos = ["C04.2", "C04.4", "C02.9"]
+guion = "G04-probar-hasta-el-clac"
 
 # 05-el-puerto
 
@@ -105,6 +428,7 @@ nombre = "Pila (el mostrador) y montículo (la consigna), a nivel intuitivo"
 distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Mostrador y consigna"
+guion = "G05-mostrador-y-consigna"
 
 [[concepto]]
 id = "C05.2"
@@ -113,6 +437,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La taquilla que crece"
 prerrequisitos = ["C05.1"]
+guion = "G05-la-taquilla-que-crece"
 
 [[concepto]]
 id = "C05.3"
@@ -121,6 +446,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Una llave, un dueño"
 prerrequisitos = ["C05.1"]
+guion = "G05-mover-string"
 
 [[concepto]]
 id = "C05.4"
@@ -138,6 +464,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La llave en la ventanilla"
 prerrequisitos = ["C05.4"]
+guion = "G05-la-llave-en-la-ventanilla"
 
 [[concepto]]
 id = "C05.6"
@@ -146,6 +473,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Copias de bolsillo"
 prerrequisitos = ["C05.4"]
+guion = "G05-copias-de-bolsillo"
 
 [[concepto]]
 id = "C05.7"
@@ -154,6 +482,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La taquilla gemela"
 prerrequisitos = ["C05.4"]
+guion = "G05-clonar"
 
 [[concepto]]
 id = "C05.8"
@@ -162,6 +491,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La hora del cierre"
 prerrequisitos = ["C05.3"]
+guion = "G05-la-hora-del-cierre"
 
 [[concepto]]
 id = "C05.9"
@@ -170,6 +500,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Llave de ida y vuelta"
 prerrequisitos = ["C05.5"]
+guion = "G05-llave-de-ida-y-vuelta"
 
 # 06-archivo-municipal
 
@@ -180,6 +511,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "Pase de visita"
 prerrequisitos = ["C05.5"]
+guion = "G06-pase-de-visita"
 
 [[concepto]]
 id = "C06.2"
@@ -188,6 +520,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "Pase de obra"
 prerrequisitos = ["C06.1", "C01.4"]
+guion = "G06-pase-de-obra"
 
 [[concepto]]
 id = "C06.3"
@@ -205,6 +538,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "El último sello"
 prerrequisitos = ["C06.3"]
+guion = "G06-mirar-y-luego-escribir"
 
 [[concepto]]
 id = "C06.5"
@@ -213,6 +547,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "Seguir la flecha"
 prerrequisitos = ["C06.2"]
+guion = "G06-seguir-la-flecha"
 
 [[concepto]]
 id = "C06.6"
@@ -221,6 +556,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "Pase a ninguna parte"
 prerrequisitos = ["C06.1", "C05.8"]
+guion = "G06-pase-a-ninguna-parte"
 
 [[concepto]]
 id = "C06.7"
@@ -229,6 +565,7 @@ distrito = "06-archivo-municipal"
 libro = "4.2"
 llave = "Llave, visita u obra"
 prerrequisitos = ["C06.2"]
+guion = "G06-las-dos-ventanillas"
 
 [[concepto]]
 id = "C07.1"
@@ -237,6 +574,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "El marco del recorte"
 prerrequisitos = ["C04.6", "C06.1"]
+guion = "G07-cuatro-maneras-de-recortar"
 
 [[concepto]]
 id = "C07.2"
@@ -245,6 +583,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "Un recorte del texto"
 prerrequisitos = ["C07.1", "C05.2"]
+guion = "G07-el-rotulo-y-el-recorte"
 
 [[concepto]]
 id = "C07.3"
@@ -253,6 +592,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "Ventanilla para todo"
 prerrequisitos = ["C07.2"]
+guion = "G07-una-ventanilla-para-todo"
 
 [[concepto]]
 id = "C07.4"
@@ -261,6 +601,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "La eñe ocupa dos"
 prerrequisitos = ["C07.2"]
+guion = "G07-la-letra-partida"
 
 [[concepto]]
 id = "C07.5"
@@ -269,6 +610,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "Letra sin número"
 prerrequisitos = ["C07.4"]
+guion = "G07-una-letra-sin-numero"
 
 [[concepto]]
 id = "C07.6"
@@ -277,6 +619,7 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "Un tramo de la fila"
 prerrequisitos = ["C07.1"]
+guion = "G07-un-tramo-de-la-fila"
 
 [[concepto]]
 id = "C07.7"
@@ -285,3 +628,738 @@ distrito = "06-archivo-municipal"
 libro = "4.3"
 llave = "El recorte también es pase"
 prerrequisitos = ["C07.1", "C06.3"]
+guion = "G07-vaciar-con-alguien-mirando"
+
+[[concepto]]
+id = "C08.1"
+nombre = "Definir un `struct` y crear instancias"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Formulario y ficha"
+prerrequisitos = ["C05.2", "C03.3"]
+guion = "G08-el-formulario-y-la-ficha"
+
+[[concepto]]
+id = "C08.2"
+nombre = "Acceso y modificación de campos; `mut` en toda la instancia"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "El lacre de la ficha"
+prerrequisitos = ["C08.1", "C01.4"]
+guion = "G08-la-ficha-lacrada"
+
+[[concepto]]
+id = "C08.3"
+nombre = "Abreviatura de campos y `..otro`, que mueve los campos que no son `Copy`"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Lo demás, de la otra ficha"
+prerrequisitos = ["C08.1", "C05.4"]
+guion = "G08-lo-demas-de-la-otra-ficha"
+
+[[concepto]]
+id = "C08.4"
+nombre = "*Tuple structs* (`struct Botin(u32);`) y *unit structs* (`struct Farol;`)"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Ficha sin rótulos"
+prerrequisitos = ["C08.1"]
+guion = "G08-una-ficha-sin-rotulos"
+
+[[concepto]]
+id = "C08.5"
+nombre = "`#[derive(Debug)]`, `{:?}` y `{:#?}`"
+distrito = "07-la-jefatura"
+libro = "5.2"
+llave = "Ficha para el taller"
+prerrequisitos = ["C08.1"]
+guion = "G08-una-copia-para-el-taller"
+
+[[concepto]]
+id = "C08.6"
+nombre = "`impl` y métodos: `&self`, `&mut self`, `self`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "Mirar, corregir o entregar"
+prerrequisitos = ["C08.2", "C06.7"]
+guion = "G08-mirar-corregir-o-entregar"
+
+[[concepto]]
+id = "C08.7"
+nombre = "Funciones asociadas y `Self`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "La ventanilla de altas"
+prerrequisitos = ["C08.1", "C03.3"]
+guion = "G08-la-ventanilla-de-altas"
+
+[[concepto]]
+id = "C08.8"
+nombre = "Llamar: `instancia.metodo()` frente a `Tipo::funcion()`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "Con punto o con dos puntos"
+prerrequisitos = ["C08.6", "C08.7"]
+guion = "G08-con-punto-o-con-dos-puntos"
+
+[[concepto]]
+id = "C09.1"
+nombre = "Definir un *enum*: un valor es **una** de varias variantes"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Una posición a la vez"
+prerrequisitos = ["C08.1"]
+guion = "G09-el-selector"
+
+[[concepto]]
+id = "C09.2"
+nombre = "Variantes con datos: `Probar(u32)` y `Sonando { segundos: u32 }`"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Posición con compartimento"
+prerrequisitos = ["C09.1", "C08.4"]
+guion = "G09-con-compartimento"
+
+[[concepto]]
+id = "C09.3"
+nombre = "`match` exhaustivo: un brazo para cada variante"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "Una rampa por posición"
+prerrequisitos = ["C09.1", "C04.3"]
+guion = "G09-una-rampa-por-posicion"
+
+[[concepto]]
+id = "C09.4"
+nombre = "Patrones que extraen datos y patrones con literales (`Usar('e')`)"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "La primera que encaja"
+prerrequisitos = ["C09.2", "C09.3"]
+guion = "G09-la-primera-que-encaja"
+
+[[concepto]]
+id = "C09.5"
+nombre = "`_`, `..` y el orden de los brazos"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "El cajón de restos"
+prerrequisitos = ["C09.4"]
+guion = "G09-el-cajon-de-restos"
+
+[[concepto]]
+id = "C09.6"
+nombre = "`Option<T>`: `Some(valor)` o `None`"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "El apartado de correos"
+prerrequisitos = ["C09.4"]
+guion = "G09-el-apartado-cerrado"
+
+[[concepto]]
+id = "C09.7"
+nombre = "`if let`: mirar si encaja un solo patrón"
+distrito = "08-casino-oriente"
+libro = "6.3"
+llave = "Mirar antes de abrir"
+prerrequisitos = ["C09.6"]
+guion = "G09-mirar-antes-de-abrir"
+
+[[concepto]]
+id = "C09.8"
+nombre = "`let ... else`: sacar el dato o salir"
+distrito = "08-casino-oriente"
+libro = "6.3"
+llave = "O hay carta o te vas"
+prerrequisitos = ["C09.7", "C03.6"]
+guion = "G09-o-te-vas"
+
+[[concepto]]
+id = "C09.9"
+nombre = "Guardas `if` en los brazos de un `match`"
+distrito = "08-casino-oriente"
+libro = "19.3"
+llave = "La rampa con portero"
+prerrequisitos = ["C09.4", "C04.2"]
+guion = "G09-la-rampa-con-portero"
+
+[[concepto]]
+id = "C09.10"
+nombre = "Métodos en un *enum* (`impl TipoCaja`)"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Preguntar al selector"
+prerrequisitos = ["C09.3", "C08.6"]
+guion = "G09-una-rampa-por-posicion"
+
+# 09-el-ayuntamiento
+
+[[concepto]]
+id = "C10.1"
+nombre = "Paquete, *crate* binario o de biblioteca, y `Cargo.toml`"
+distrito = "09-el-ayuntamiento"
+libro = "7.1"
+llave = "El edificio entero"
+prerrequisitos = ["C00.3", "C03.1"]
+guion = "G10-el-edificio"
+
+[[concepto]]
+id = "C10.2"
+nombre = "`mod` y el árbol de módulos"
+distrito = "09-el-ayuntamiento"
+libro = "7.2"
+llave = "Por departamentos"
+prerrequisitos = ["C10.1"]
+guion = "G10-el-edificio"
+
+[[concepto]]
+id = "C10.3"
+nombre = "Todo es privado por defecto, y `pub` lo abre"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "Cerrado por defecto"
+prerrequisitos = ["C10.2"]
+guion = "G10-la-puerta-cerrada"
+
+[[concepto]]
+id = "C10.4"
+nombre = "`pub struct`: cada campo decide. `pub enum`: se ven todas sus variantes"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "El sobre lacrado"
+prerrequisitos = ["C10.3", "C08.6", "C09.1"]
+guion = "G10-el-sobre-lacrado"
+
+[[concepto]]
+id = "C10.5"
+nombre = "Rutas: `crate::`, `super::` y `self::`. El de dentro ve lo de sus antepasados"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "El camino por los pasillos"
+prerrequisitos = ["C10.3"]
+guion = "G10-subir-al-departamento-padre"
+
+[[concepto]]
+id = "C10.6"
+nombre = "`use`, con llaves y con `as`: nombrar sin decir la ruta entera"
+distrito = "09-el-ayuntamiento"
+libro = "7.4"
+llave = "La tarjeta de visita"
+prerrequisitos = ["C10.5"]
+guion = "G10-la-tarjeta-de-visita"
+
+[[concepto]]
+id = "C10.7"
+nombre = "Módulos en archivos: `mod tienda;` busca `tienda.rs`"
+distrito = "09-el-ayuntamiento"
+libro = "7.5"
+llave = "Dar de alta"
+prerrequisitos = ["C10.2", "C10.6"]
+guion = "G10-dar-de-alta"
+
+[[concepto]]
+id = "C10.8"
+nombre = "Dependencias: `rand` en `[dependencies]` y `cargo add`"
+distrito = "09-el-ayuntamiento"
+libro = "2"
+llave = "El edificio de al lado"
+prerrequisitos = ["C10.1", "C10.6"]
+guion = "G10-otro-edificio"
+
+# 10-gran-hotel-continental
+
+[[concepto]]
+id = "C11.1"
+nombre = "`Vec`: crear, `push` y `len`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El estante que crece"
+prerrequisitos = ["C05.2", "C06.2"]
+guion = "G11-el-estante"
+
+[[concepto]]
+id = "C11.2"
+nombre = "`[i]` entra en pánico si no hay hueco; `get(i)` da un `Option`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El hueco que no existe"
+prerrequisitos = ["C11.1", "C09.6"]
+guion = "G11-el-hueco-que-no-existe"
+
+[[concepto]]
+id = "C11.3"
+nombre = "Recorrer un `Vec` con `&v`, `&mut v` o `v`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "Mirar, retocar o vaciar"
+prerrequisitos = ["C11.1", "C04.6", "C06.2"]
+guion = "G11-cambiar-en-su-sitio"
+
+[[concepto]]
+id = "C11.4"
+nombre = "Préstamos y `Vec`: el estante se muda al crecer"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El estante se muda"
+prerrequisitos = ["C11.1", "C06.3"]
+guion = "G11-el-estante-se-muda"
+
+[[concepto]]
+id = "C11.5"
+nombre = "Construir textos: `push_str`, `push`, `+` y `format!`"
+distrito = "10-gran-hotel-continental"
+libro = "8.2"
+llave = "Pegar cinta"
+prerrequisitos = ["C05.2", "C05.4", "C06.1"]
+guion = "G11-el-mas-que-se-come-el-apodo"
+
+[[concepto]]
+id = "C11.6"
+nombre = "`len()` cuenta bytes, y `chars().count()`, letras (`char`)"
+distrito = "10-gran-hotel-continental"
+libro = "8.2"
+llave = "Casillas y letras"
+prerrequisitos = ["C07.4"]
+guion = "G11-letras-y-casillas"
+
+[[concepto]]
+id = "C11.7"
+nombre = "`HashMap`: `insert`, `get` y `contains_key`"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "Un resguardo, un abrigo"
+prerrequisitos = ["C09.6", "C06.2"]
+guion = "G11-el-guardarropa"
+
+[[concepto]]
+id = "C11.8"
+nombre = "`entry(clave).or_insert(valor)`: buscar, y si no está, ponerlo"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "La percha que hacía falta"
+prerrequisitos = ["C11.7", "C06.5"]
+guion = "G11-contar-por-apodo"
+
+[[concepto]]
+id = "C11.9"
+nombre = "Un `HashMap` no guarda ningún orden"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "Perchas sin orden"
+prerrequisitos = ["C11.7"]
+guion = "G11-sin-orden"
+
+[[concepto]]
+id = "C11.10"
+nombre = "Lo que se guarda en un `Vec` o un `HashMap` cambia de dueño"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "El abrigo se queda dentro"
+prerrequisitos = ["C11.1", "C11.7", "C05.5"]
+guion = "G11-el-abrigo-se-queda-dentro"
+
+# 11-correos-y-telegrafos
+
+[[concepto]]
+id = "C12.1"
+nombre = "`panic!`: parar el programa cuando el fallo no tiene arreglo"
+distrito = "11-correos-y-telegrafos"
+libro = "9.1"
+llave = "Llamar a la inspectora"
+prerrequisitos = ["C04.1", "C11.2"]
+guion = "G12-parar-en-seco"
+
+[[concepto]]
+id = "C12.2"
+nombre = "`Result<T, E>`: `Ok(valor)` o `Err(motivo)`, y se lee con `match`"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Leer el telegrama"
+prerrequisitos = ["C09.4", "C09.6"]
+guion = "G12-el-telegrama"
+
+[[concepto]]
+id = "C12.3"
+nombre = "`unwrap` y `expect`: sacar el valor sin mirar, o parar"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Abrir a lo bruto"
+prerrequisitos = ["C12.1", "C12.2"]
+guion = "G12-el-apartado-del-palanca"
+
+[[concepto]]
+id = "C12.4"
+nombre = "El operador `?`: abre un `Ok` y devuelve un `Err` a quien llamó"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El tubo neumático"
+prerrequisitos = ["C12.2", "C03.6"]
+guion = "G12-el-tubo"
+
+[[concepto]]
+id = "C12.5"
+nombre = "`?` solo funciona donde se devuelve un `Result` o un `Option`"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El tubo a ninguna parte"
+prerrequisitos = ["C12.4", "C03.3"]
+guion = "G12-el-tubo-que-no-va-a-ninguna-parte"
+
+[[concepto]]
+id = "C12.6"
+nombre = "Cambiar el motivo: `ok_or`, `map_err` y `From` (la idea)"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Cambiar el motivo"
+prerrequisitos = ["C12.4", "C09.6"]
+guion = "G12-del-apartado-al-telegrama"
+
+[[concepto]]
+id = "C12.7"
+nombre = "`fn main() -> Result<(), E>`: `main` también puede devolver un error"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "La puerta también contesta"
+prerrequisitos = ["C12.5", "C00.4"]
+guion = "G12-main-tambien-contesta"
+
+[[concepto]]
+id = "C12.8"
+nombre = "Un `enum` propio con los motivos de error"
+distrito = "11-correos-y-telegrafos"
+libro = "9.3"
+llave = "Los motivos de la casa"
+prerrequisitos = ["C12.2", "C09.2"]
+guion = "G12-los-motivos-de-la-casa"
+
+[[concepto]]
+id = "C12.9"
+nombre = "Los mensajes de error de Rust, en inglés; los del sistema, en su idioma"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El motivo viene en inglés"
+prerrequisitos = ["C12.2"]
+guion = "G12-el-telegrama"
+
+# 12-barrio-de-los-gremios
+
+[[concepto]]
+id = "C13.1"
+nombre = "Funciones genéricas: `fn primero<T>(...)`, una para muchos tipos"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "El molde ajustable"
+prerrequisitos = ["C03.3", "C07.6"]
+guion = "G13-el-molde"
+
+[[concepto]]
+id = "C13.2"
+nombre = "`struct` y `enum` genéricos: `Par<T>`, como ya eran `Option<T>` y `Vec<T>`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "Formularios a medida"
+prerrequisitos = ["C13.1", "C08.1", "C09.6"]
+guion = "G13-el-par-a-medida"
+
+[[concepto]]
+id = "C13.3"
+nombre = "Restricciones: `T: PartialOrd`, varias con `+`, y `where`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Solo con la insignia"
+prerrequisitos = ["C13.1"]
+guion = "G13-solo-con-insignia"
+
+[[concepto]]
+id = "C13.4"
+nombre = "Definir un *trait* e implementarlo: `impl Trait for Tipo`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "El examen del gremio"
+prerrequisitos = ["C08.6"]
+guion = "G13-el-examen"
+
+[[concepto]]
+id = "C13.5"
+nombre = "Métodos por defecto: vienen con el *trait*, y se pueden cambiar"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Viene con la insignia"
+prerrequisitos = ["C13.4"]
+guion = "G13-viene-con-la-insignia"
+
+[[concepto]]
+id = "C13.6"
+nombre = "`&impl Trait` en un parámetro: la forma corta de `<T: Trait>`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "La oferta, en corto"
+prerrequisitos = ["C13.3", "C13.4"]
+guion = "G13-sin-insignia-no-hay-venta"
+
+[[concepto]]
+id = "C13.7"
+nombre = "*Traits* de la biblioteca: `Display`, `Debug`, `Clone`, `Copy`...; `#[derive]`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Las insignias de la casa"
+prerrequisitos = ["C13.4", "C08.5", "C05.6"]
+guion = "G13-el-cartel-propio"
+
+[[concepto]]
+id = "C13.8"
+nombre = "Objetos *trait*: `Vec<Box<dyn Trait>>` guarda tipos distintos (avance)"
+distrito = "12-barrio-de-los-gremios"
+libro = "18.2"
+llave = "Contratar sin saber a quién"
+prerrequisitos = ["C13.4", "C11.1"]
+guion = "G13-contratar-por-insignia"
+
+[[concepto]]
+id = "C13.9"
+nombre = "Monomorfización: una copia por cada tipo, hecha al compilar"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "Una copia por cada tipo"
+prerrequisitos = ["C13.1"]
+guion = "G13-el-molde"
+
+# 13-torre-del-reloj
+
+[[concepto]]
+id = "C14.1"
+nombre = "*Lifetime*: lo que dura un pase, hasta su último uso; solo existe al compilar"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "La cinta de tiempo"
+prerrequisitos = ["C06.4"]
+guion = "G14-dos-cintas"
+
+[[concepto]]
+id = "C14.2"
+nombre = "E0597: el dueño desaparece antes que el pase"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "El dueño se va antes"
+prerrequisitos = ["C14.1", "C06.6"]
+guion = "G14-la-nota-del-cenicero"
+
+[[concepto]]
+id = "C14.3"
+nombre = "La anotación `'a` en una función: ata la salida a sus entradas"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "El hilo que ata"
+prerrequisitos = ["C14.1", "C13.1"]
+guion = "G14-el-hilo-de-laton"
+
+[[concepto]]
+id = "C14.4"
+nombre = "Las tres reglas de elisión: cuándo no hace falta escribir `'a`"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Los tres sellos"
+prerrequisitos = ["C14.3", "C07.3"]
+guion = "G14-los-tres-sellos"
+
+[[concepto]]
+id = "C14.5"
+nombre = "Un `struct` que guarda una referencia: `struct Aviso<'a>`"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "La ficha con un recorte"
+prerrequisitos = ["C14.3", "C08.1"]
+guion = "G14-una-ficha-con-un-recorte"
+
+[[concepto]]
+id = "C14.6"
+nombre = "`'static`: los textos literales, y por qué no lo arregla todo"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Pintado en la pared"
+prerrequisitos = ["C14.1", "C07.2"]
+guion = "G14-pintado-en-la-pared"
+
+[[concepto]]
+id = "C14.7"
+nombre = "Devolver un dato propio en vez de una referencia (E0515)"
+distrito = "13-torre-del-reloj"
+libro = "10.3"
+llave = "Se entrega entero"
+prerrequisitos = ["C14.1", "C06.6"]
+guion = "G14-la-pista-inventada"
+
+# 14-la-maqueta
+
+[[concepto]]
+id = "C15.1"
+nombre = "`#[test]` y `cargo test`: una función que comprueba si otra hace lo que debe"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Pasar los ensayos"
+prerrequisitos = ["C03.3"]
+guion = "G15-tres-ensayos-a-la-vez"
+
+[[concepto]]
+id = "C15.2"
+nombre = "`assert!`, `assert_eq!` y `assert_ne!`; mensajes propios"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Tres maneras de comprobar"
+prerrequisitos = ["C15.1", "C04.2"]
+guion = "G15-tres-maneras-de-comprobar"
+
+[[concepto]]
+id = "C15.3"
+nombre = "Leer una prueba que falla: su nombre, su línea, `left` y `right`"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Leer la luz roja"
+prerrequisitos = ["C15.2"]
+guion = "G15-una-luz-roja"
+
+[[concepto]]
+id = "C15.4"
+nombre = '`#[should_panic(expected = "...")]`: el pánico es lo que se espera'
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "La alarma tiene que sonar"
+prerrequisitos = ["C15.1", "C12.1"]
+guion = "G15-cero-ladrones"
+
+[[concepto]]
+id = "C15.5"
+nombre = "Pruebas que devuelven un `Result` y usan `?`"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "El ensayo con telegrama"
+prerrequisitos = ["C15.1", "C12.4"]
+guion = "G15-con-interrogacion"
+
+[[concepto]]
+id = "C15.6"
+nombre = "`#[cfg(test)]`, `mod tests` y `use super::*;`"
+distrito = "14-la-maqueta"
+libro = "11.3"
+llave = "Los bastidores"
+prerrequisitos = ["C15.1"]
+guion = "G15-la-habitacion-de-al-lado"
+
+[[concepto]]
+id = "C15.7"
+nombre = "Pruebas unitarias, por dentro, y de integración, en `tests/`, desde fuera"
+distrito = "14-la-maqueta"
+libro = "11.3"
+llave = "Desde la calle"
+prerrequisitos = ["C15.6"]
+guion = "G15-por-dentro-y-desde-la-calle"
+
+[[concepto]]
+id = "C15.8"
+nombre = "Rojo, verde, mejorar (TDD): primero la prueba y después el código"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Rojo, verde, mejorar"
+prerrequisitos = ["C15.3"]
+guion = "G15-rojo-verde-mejorar"
+
+[[concepto]]
+id = "C15.9"
+nombre = "`#[derive(Debug, PartialEq)]` para comparar tipos propios en una prueba"
+distrito = "14-la-maqueta"
+libro = "11.1"
+llave = "Fichas que se comparan"
+prerrequisitos = ["C15.2", "C08.5"]
+guion = "G15-campo-a-campo"
+
+# 15-la-conservera
+
+[[concepto]]
+id = "C16.1"
+nombre = "*Closures*: `|x| x * 2`, y cómo usan las variables de su alrededor"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "La navaja con bolsillo"
+prerrequisitos = ["C03.2", "C03.3", "C01.7"]
+guion = "G16-la-comision"
+
+[[concepto]]
+id = "C16.2"
+nombre = "Una *closure* que cambia algo necesita `mut`; `Fn`, `FnMut` y `FnOnce`"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Un pase de obra dentro"
+prerrequisitos = ["C16.1", "C06.2"]
+guion = "G16-el-disparador"
+
+[[concepto]]
+id = "C16.3"
+nombre = "`move`: la *closure* se lleva las variables que usa"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Se la lleva puesta"
+prerrequisitos = ["C16.1", "C05.4", "C05.6"]
+guion = "G16-el-bolsillo"
+
+[[concepto]]
+id = "C16.4"
+nombre = "`iter()`, `iter_mut()` e `into_iter()`, y el `for` de cada uno"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Tres maneras de empezar"
+prerrequisitos = ["C11.3", "C05.4"]
+guion = "G16-tres-maneras"
+
+[[concepto]]
+id = "C16.5"
+nombre = "Adaptadores: `map`, `filter`, `enumerate`, `zip`, `rev` y `take`"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Las estaciones de la cinta"
+prerrequisitos = ["C16.1", "C16.4", "C06.5"]
+guion = "G16-el-guardia-y-la-estacion"
+
+[[concepto]]
+id = "C16.6"
+nombre = "Consumidores: `sum`, `count`, `max`, `any`, `all`, `find` y `collect`"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Quien recoge al final"
+prerrequisitos = ["C16.4", "C09.6"]
+guion = "G16-el-guardia-y-la-estacion"
+
+[[concepto]]
+id = "C16.7"
+nombre = "Pereza: sin nadie que recoja no pasa nada, y se va elemento a elemento"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "Lata a lata"
+prerrequisitos = ["C16.5", "C16.6"]
+guion = "G16-dos-estaciones"
+
+[[concepto]]
+id = "C16.8"
+nombre = "`collect` necesita saber qué tipo tiene que llenar"
+distrito = "15-la-conservera"
+libro = "13.2"
+llave = "El cartel del carro"
+prerrequisitos = ["C16.6", "C02.2"]
+guion = "G16-las-cifras"
+
+[[concepto]]
+id = "C16.9"
+nombre = "Ordenar con `sort_by` y `sort_by_key`, y una *closure*"
+distrito = "15-la-conservera"
+libro = "13.1"
+llave = "Quién va delante"
+prerrequisitos = ["C16.1", "C11.1"]
+guion = "G16-quien-va-delante"
+
+[[concepto]]
+id = "C16.10"
+nombre = "El mismo trabajo con un `for` y con una cadena de iteradores"
+distrito = "15-la-conservera"
+libro = "13.4"
+llave = "Bucle o cinta"
+prerrequisitos = ["C16.5", "C16.6", "C04.7"]
+guion = "G16-el-bucle-y-la-cinta"

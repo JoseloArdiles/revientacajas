@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.20"
+tipo = "hueco"
+titulo = "Próxima parada"
+nivel = "N1"
+conceptos = ["C04.7", "C02.8"]
+estado = "publicado"
+enunciado = "El altavoz anuncia las paradas de esta fila, una por una y por su nombre. Elige qué tiene que recorrer el `for`:"
+codigo = '''
+fn main() {
+    let paradas = ["Sur", "Mar", "Sol"];
+    for parada in @@fila@@ {
+        println!("Próxima: {parada}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Un `for` recorre el [[array]] tal cual, y en cada [[vuelta]] `parada` es la pieza que toca: un nombre. Con `0..3` tocaría un
+número, y habría que pedir la pieza con corchetes. `paradas.len()` es un 3: un solo número, que no se puede recorrer.
+"""
+explicacion_facil = """
+Un `for` recorre el [[array]] entero.
+En cada [[vuelta]], `parada` es la pieza que toca: un nombre.
+
+- Con `0..3`, `parada` es un número. Hay que pedir el nombre con corchetes.
+- `paradas.len()` es un 3. Un solo número no se puede recorrer.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta, `parada` tiene que ser un nombre. ¿Dónde están los nombres?" },
+    { herramienta = "rayos_x", texto = "Pregúntate qué da cada ficha: nombres, números seguidos o un solo número.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `let pesos = [40, 75];`, `for peso in pesos` da dos vueltas: en la primera, `peso` es 40, y en la segunda, 75." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Próxima: Sur
+Próxima: Mar
+Próxima: Sol
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["paradas.len()", "paradas", "0..3"]
+
+[[hueco.huecos]]
+id = "fila"
+ancho = 13
+aceptadas = [{ texto = "paradas" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0..3"
+malentendido = "el-for-da-la-posicion"
+feedback = "Tres paradas, tres vueltas: eso está bien. Pero así `parada` es la posición, y el altavoz diría «Próxima: 0». Los nombres están en el array."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+Próxima: 0
+Próxima: 1
+Próxima: 2
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "paradas.len()"
+malentendido = "un-numero-se-recorre"
+feedback = "Eso dice cuántas paradas hay: 3. Un solo número no se puede recorrer, aunque salga de contar piezas. Se recorre la fila."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]

@@ -1,0 +1,477 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.19-cuatro-encargos-para-el-ujier.toml
+---
+{
+  "reto": "R06.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "fila rotulo tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let rotulo: String = &String::from(\"Sala 4\");\n  |                 ------   ^^^^^^^^^^^^^^^^^^^^^^^ expected `String`, found `&String`\n  |                 |\n  |                 expected due to this\n  |\nhelp: consider removing the borrow\n  |\n2 -     let rotulo: String = &String::from(\"Sala 4\");\n2 +     let rotulo: String = String::from(\"Sala 4\");\n  |\nhelp: alternatively, consider changing the type annotation\n  |\n2 |     let rotulo: &String = &String::from(\"Sala 4\");\n  |                 +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "alternatively, consider changing the type annotation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila rotulo tipo &String",
+      "compila": true
+    },
+    {
+      "nombre": "fila rotulo tipo &mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n2 |     let rotulo: &mut String = &String::from(\"Sala 4\");\n  |                 -----------   ^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability\n  |                 |\n  |                 expected due to this\n  |\n  = note: expected mutable reference `&mut String`\n                     found reference `&String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila rotulo tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let rotulo: u32 = &String::from(\"Sala 4\");\n  |                 ---   ^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `&String`\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila rotulo tipo &mut u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let rotulo: &mut u32 = &String::from(\"Sala 4\");\n  |                 --------   ^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability\n  |                 |\n  |                 expected due to this\n  |\n  = note: expected mutable reference `&mut u32`\n                     found reference `&String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut u32`\n           found reference `&String`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila cartel tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let cartel: String = &mut String::from(\"Abierto\");\n  |                 ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `String`, found `&mut String`\n  |                 |\n  |                 expected due to this\n  |\nhelp: consider removing the borrow\n  |\n2 -     let cartel: String = &mut String::from(\"Abierto\");\n2 +     let cartel: String = String::from(\"Abierto\");\n  |\nhelp: alternatively, consider changing the type annotation\n  |\n2 |     let cartel: &mut String = &mut String::from(\"Abierto\");\n  |                 ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "alternatively, consider changing the type annotation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila cartel tipo &String",
+      "compila": true
+    },
+    {
+      "nombre": "fila cartel tipo &mut String",
+      "compila": true
+    },
+    {
+      "nombre": "fila cartel tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let cartel: u32 = &mut String::from(\"Abierto\");\n  |                 ---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `&mut String`\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&mut String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila cartel tipo &mut u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let cartel: &mut u32 = &mut String::from(\"Abierto\");\n  |                 --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut u32`, found `&mut String`\n  |                 |\n  |                 expected due to this\n  |\n  = note: expected mutable reference `&mut u32`\n             found mutable reference `&mut String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut u32`, found `&mut String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut u32`\n   found mutable reference `&mut String`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila nota tipo String",
+      "compila": true
+    },
+    {
+      "nombre": "fila nota tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let nota: &String = String::from(\"borrador\");\n  |               -------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `&String`, found `String`\n  |               |\n  |               expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let nota: &String = &String::from(\"borrador\");\n  |                         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila nota tipo &mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:29\n  |\n2 |     let nota: &mut String = String::from(\"borrador\");\n  |               -----------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut String`, found `String`\n  |               |\n  |               expected due to this\n  |\nhelp: consider mutably borrowing here\n  |\n2 |     let nota: &mut String = &mut String::from(\"borrador\");\n  |                             ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut String`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider mutably borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila nota tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:21\n  |\n2 |     let nota: u32 = String::from(\"borrador\");\n  |               ---   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |               |\n  |               expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila nota tipo &mut u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let nota: &mut u32 = String::from(\"borrador\");\n  |               --------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut u32`, found `String`\n  |               |\n  |               expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut u32`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila contador tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let contador: String = &mut 8;\n  |                   ------   ^^^^^^ expected `String`, found `&mut {integer}`\n  |                   |\n  |                   expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let contador: String = (&mut 8).to_string();\n  |                            +      +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&mut {integer}`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila contador tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:29\n  |\n2 |     let contador: &String = &mut 8;\n  |                   -------   ^^^^^^ expected `&String`, found `&mut {integer}`\n  |                   |\n  |                   expected due to this\n  |\n  = note:      expected reference `&String`\n          found mutable reference `&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&mut {integer}`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "     expected reference `&String`\nfound mutable reference `&mut {integer}`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila contador tipo &mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 33,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:33\n  |\n2 |     let contador: &mut String = &mut 8;\n  |                   -----------   ^^^^^^ expected `&mut String`, found `&mut {integer}`\n  |                   |\n  |                   expected due to this\n  |\n  = note: expected mutable reference `&mut String`\n             found mutable reference `&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut String`, found `&mut {integer}`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n   found mutable reference `&mut {integer}`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila contador tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let contador: u32 = &mut 8;\n  |                   ---   ^^^^^^ expected `u32`, found `&mut {integer}`\n  |                   |\n  |                   expected due to this\n  |\nhelp: consider removing the borrow\n  |\n2 -     let contador: u32 = &mut 8;\n2 +     let contador: u32 = 8;\n  |\nhelp: alternatively, consider changing the type annotation\n  |\n2 |     let contador: &mut u32 = &mut 8;\n  |                   ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&mut {integer}`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "alternatively, consider changing the type annotation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila contador tipo &mut u32",
+      "compila": true
+    }
+  ]
+}

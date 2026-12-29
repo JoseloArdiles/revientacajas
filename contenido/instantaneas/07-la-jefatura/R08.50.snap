@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.50-una-multa-y-una-fianza.toml
+---
+{
+  "reto": "R08.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:14\n  |\n6 |     let mut fianza = Fianza(100);\n  |                      ----------- expected due to this value\n...\n9 |     fianza = multa;\n  |              ^^^^^ expected `Fianza`, found `Multa`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Fianza`, found `Multa`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this value",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

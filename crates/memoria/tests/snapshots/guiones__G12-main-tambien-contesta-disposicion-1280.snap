@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G12-main-tambien-contesta a 1280 de ancho, 252 de alto
+── Paso 1 · línea 3
+   o1             zona «Taller de main»                      (8, 8) 1264×104 halo
+   o1-0           salida «-> Result<(), ParseIntError>» None (1018, 36) 244×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×124
+   b2             bandeja de main                            (8, 148) 1264×56 halo
+── Paso 2 · línea 4
+   o1             zona «Taller de main»                      (8, 8) 1264×104
+   o1-0           salida «-> Result<(), ParseIntError>» None (1018, 36) 244×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×124
+   b2             bandeja de main                            (8, 148) 1264×88
+   c4             casillero sacas Vivo                       (18, 174) 1244×48 halo
+── Paso 3 · línea 5
+   o1             zona «Taller de main»                      (8, 8) 1264×104
+   o1-0           salida «-> Result<(), ParseIntError>» None (1018, 36) 244×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×124
+   b2             bandeja de main                            (8, 148) 1264×88
+   c4             casillero sacas Vivo                       (18, 174) 1244×48 halo
+── Paso 4 · línea 6
+   o1             zona «Taller de main»                      (8, 8) 1264×104
+   o1-0           salida «-> Result<(), ParseIntError>» Some("Ok(())") (1018, 36) 244×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 120) 1264×124

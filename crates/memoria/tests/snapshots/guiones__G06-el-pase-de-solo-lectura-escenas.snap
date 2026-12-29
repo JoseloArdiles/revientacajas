@@ -1,0 +1,42 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `sobre` (String) es dueño de la taquilla 08: «planos», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut sobre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planos», 6 de Some(6), ocupada
+── Paso 3 · línea 7
+   Línea 7: Empieza `sellar`: su bandeja se pone encima del mostrador. `sobre` recibe un pase de visita sobre `sobre`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut sobre: String, vivo, llave l4 de t3
+   bandeja b7 de sellar
+     c9 sobre: &String, vivo, pase p6
+   taquilla t3 n.º 08: «planos», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 7-7
+── Paso 4 · línea 2
+   Línea 2: La taquilla 08 no cambia: se llega con un pase de visita, y con él solo se mira. Artículo E0596: `sobre` solo tiene un pase de visita: puede mirar, pero no cambiar.
+   bandeja b1 de main
+     c5 mut sobre: String, vivo, llave l4 de t3
+   bandeja b7 de sellar
+     c9 sobre: &String, vivo, pase p6
+   taquilla t3 n.º 08: «planos», 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 7-7
+   ✕ E0596 en la línea 2, relacionadas [], culpable Some("c9"), piezas ["p6"]
+── Paso 5 · línea 3
+   (lo que vendría después)
+   Línea 3, lo que vendría después (el programa no llega a existir): Termina `sellar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut sobre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planos», 6 de Some(6), ocupada
+── Paso 6 · línea 8
+   (lo que vendría después)
+   Línea 8, lo que vendría después (el programa no llega a existir): `sobre` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut sobre: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planos», 6 de Some(6), ocupada
+cinta p6 (Some("sobre"), Visita): líneas 7 a 7

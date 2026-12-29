@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.16. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.16-el-anis-antes-que-el-vermut.toml
+---
+{
+  "reto": "R11.16",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `sort` found for struct `HashMap<K, V, S, A>` in the current scope",
+          "linea": 7,
+          "columna": 11,
+          "texto": "error[E0599]: no method named `sort` found for struct `HashMap<K, V, S, A>` in the current scope\n --> src/main.rs:7:11\n  |\n7 |     carta.sort();\n  |           ^^^^ method not found in `HashMap<&str, {integer}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `HashMap<&str, {integer}>`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.31"
+tipo = "compila"
+titulo = "Sin reserva"
+nivel = "N2"
+conceptos = ["C09.8", "C09.6"]
+estado = "publicado"
+enunciado = "En el restaurante del casino, quien tiene reserva va a su mesa. ¿Compila este programa?"
+codigo = '''
+fn sentar(reserva: Option<u32>) {
+    let Some(mesa) = reserva else {
+        println!("Sin reserva");
+    };
+    println!("A la mesa {mesa}");
+}
+
+fn main() {
+    sentar(Some(6));
+    sentar(None);
+}
+'''
+libro = "6.3"
+explicacion = """
+Con [[let-else|`let ... else`]], o hay mesa o te vas. Este bloque avisa, pero no se va: después se seguiría por la línea 5, sin ningún número
+para `mesa`. El Escribano lo ve antes de ejecutar nada: artículo E0308. Se arregla con un `return;` debajo del `println!`.
+"""
+explicacion_facil = """
+Con [[let-else|`let ... else`]], el bloque de `else` tiene que salir de la función.
+Este bloque imprime un aviso, pero no sale.
+El programa seguiría por la línea 5, y `mesa` no tendría ningún número.
+
+El Escribano (el compilador) lo ve antes de ejecutar nada. Es el artículo E0308.
+El arreglo es poner un `return;` debajo del `println!`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sin reserva, ¿qué se hace después del bloque de `else`? ¿Con qué mesa?" },
+    { herramienta = "rayos_x", texto = "Busca la línea que se va de la función si el apartado está vacío.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "`let Some(sello) = carta else { println!(\"Vacío\"); return; };`, y debajo ya se puede usar `sello`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`mesa` solo existe dentro de unas llaves, y se usa fuera"
+malentendido = "let-else-encierra-el-nombre"
+feedback = "Eso pasa con `if let`. Con `let ... else`, el nombre queda para el resto de la función."
+
+[[compila.motivos]]
+texto = "El bloque de `else` no sale de la función"
+correcto = true
+
+[[compila.motivos]]
+texto = "El `else` tiene que darle un número a `mesa`, como un 0"
+malentendido = "el-else-pone-el-dato"
+feedback = "No hace falta un número de repuesto. Si no hay mesa, ese bloque lo que tiene que hacer es irse."
+
+[[compila.salidas]]
+salida = '''
+A la mesa 6
+Sin reserva
+'''
+malentendido = "el-else-sale-solo"
+feedback = "Es lo que se quería. Pero el bloque no sale por su cuenta: le falta el `return`."
+
+[[compila.salidas]]
+salida = '''
+A la mesa 6
+Sin reserva
+A la mesa 0
+'''
+malentendido = "none-es-cero"
+feedback = "`None` no es la mesa 0: es que no hay mesa, y Rust no deja seguir sin ella."

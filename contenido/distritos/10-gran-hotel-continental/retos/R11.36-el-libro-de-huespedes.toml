@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.36"
+tipo = "compila"
+titulo = "El libro de huéspedes"
+nivel = "N3"
+conceptos = ["C11.10", "C05.6"]
+estado = "publicado"
+enunciado = "En Recepción apuntan quién duerme en cada habitación. ¿Compila este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let numero = 204;
+    let huesped = String::from("Ríos");
+    let mut libro = HashMap::new();
+    libro.insert(numero, huesped);
+    println!("{}, habitación {numero}", libro[&numero]);
+}
+'''
+libro = "8.3"
+explicacion = """
+`insert` recibe dos cosas, y no se entregan igual. `huesped` es un `String`: da su llave, y el nombre pasa a ser del libro. `numero` se
+fotocopia, y por eso sirve después para buscar y para imprimir. El nombre se lee donde está ahora, en `libro[&numero]`.
+"""
+explicacion_facil = """
+`insert` recibe 2 cosas, y no las trata igual:
+
+- `huesped` es un `String`. Entrega su llave, el permiso para usarlo. Ahora el nombre es del libro.
+- `numero` es un número, y se copia. Después sirve para buscar y para imprimir.
+
+El nombre se lee donde está ahora: en `libro[&numero]`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`insert` recibe dos cosas. ¿Cuál entrega su llave y cuál se fotocopia?" },
+    { herramienta = "rayos_x", texto = "¿Qué variables vuelven a salir después de guardarlas? Mira de qué tipo es cada una.", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Con `let c = 'a';`, después de `v.push(c);` se puede imprimir `c`. Si fuera un `String`, ya no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ríos, habitación 204
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`numero` se entrega al guardarlo, y después se vuelve a usar"
+malentendido = "los-numeros-se-mueven"
+feedback = "Eso le pasa a un `String`. Un número se fotocopia: el libro tiene su 204, y `numero`, el suyo."
+
+[[compila.motivos]]
+texto = "El nombre es del libro, y `println!` querría quedárselo"
+malentendido = "imprimir-consume"
+feedback = "Es del libro, sí, pero imprimir solo mira. Con `let nombre = libro[&numero];` sí se querría sacar: artículo E0507."
+
+[[compila.motivos]]
+texto = "Falta escribir qué guarda `libro`: `HashMap<i32, String>`"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Se puede escribir, pero no hace falta: con el `insert` ya se sabe."
+
+[[compila.salidas]]
+salida = '''
+Ríos, habitación 204
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+, habitación 204
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Al entregarla, la cinta no se borra: cambia de dueño. El nombre está en el libro, y de ahí se lee."

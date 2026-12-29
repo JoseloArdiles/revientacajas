@@ -1,0 +1,107 @@
+# Guion G07-la-clave-de-las-tres-salas: la lámina de R07.54, con su mismo código y el hueco ya relleno. Compila. Para sacar la primera
+# letra de un texto se pide un tramo, y se mide en bytes (C07.5, C07.4).
+id = "G07-la-clave-de-las-tres-salas"
+titulo = "La clave de las tres salas"
+escena = "memoria"
+simplificado = "Un texto vacío aún no tiene taquilla. La de `clave` se encarga al entrar la primera letra."
+codigo = '''
+fn main() {
+    let salas = ["Álbumes", "Índices", "Óleos"];
+    let mut clave = String::new();
+    for sala in salas {
+        clave.push_str(&sala[..2]);
+    }
+    println!("{clave}");
+}
+'''
+resultado = { tipo = "compila", salida = "ÁÍÓ\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "salas", tipo = "[&str; 3]", valor = { fila = [{ literal = "Álbumes" }, { literal = "Índices" }, { literal = "Óleos" }] } },
+]
+narracion = "Una fila de tres posiciones. En cada una hay un texto entero, no una letra."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "clave", tipo = "String", mutable = true, valor = { texto = "" } }]
+narracion = "La clave empieza vacía, y va a crecer."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "sala", tipo = "&str", valor = { literal = "Álbumes" } },
+]
+narracion = "Primera vuelta. `sala` es un `&str`. Su primera letra, la `Á`, ocupa los bytes 0 y 1."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "sala" },
+    { op = "modificar", variable = "clave", nuevo = { texto = "Á" } },
+]
+narracion = "El tramo empieza en el 0 y se para antes del 2: entra la `Á`, con sus dos bytes. Parando en el 1 se quedaría a medias."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Acaba la vuelta."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "sala", tipo = "&str", valor = { literal = "Índices" } },
+]
+narracion = "Segunda vuelta. La `Í` también ocupa dos."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "sala" },
+    { op = "modificar", variable = "clave", nuevo = { texto = "ÁÍ" } },
+]
+narracion = "Otra letra entera. En `clave` hay ya cuatro bytes."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Queda una."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "sala", tipo = "&str", valor = { literal = "Óleos" } },
+]
+narracion = "Tercera vuelta: la `Ó`, otra letra de dos bytes."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "sala" },
+    { op = "modificar", variable = "clave", nuevo = { texto = "ÁÍÓ" } },
+]
+narracion = "Con una sala como `Mapas`, este mismo tramo habría sacado dos letras."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "No quedan salas."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "clave" }, { op = "imprimir", texto = "ÁÍÓ" }]
+narracion = "Tres letras y seis bytes."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `clave`, y se vacía su taquilla."

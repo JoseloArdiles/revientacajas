@@ -1,0 +1,91 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.24"
+tipo = "escribir"
+titulo = "Dos bolsas"
+nivel = "N2"
+conceptos = ["C01.5", "C01.4", "C01.2"]
+estado = "publicado"
+enunciado = "Guarda 40 en `botin`, súmale 25 con `+=` e imprime el texto `Botín: 65`, con la variable dentro:"
+enunciado_facil = "Guarda 40 en `botin`. Súmale 25 con `+=`. Imprime el texto `Botín: 65`, con la variable dentro:"
+libro = "3.1"
+explicacion = """
+`let mut botin = 40;` crea el casillero con tapa, y `botin += 25;` suma sobre lo que ya había. Sin `mut`, el Escribano
+pararía en la suma: artículo E0384. Fíjate en que el nombre de la variable va sin tilde y el texto del cartel, con
+ella.
+"""
+explicacion_facil = """
+`let mut botin = 40;` crea una variable que puede cambiar.
+`botin += 25;` suma 25 a lo que ya había.
+Sin `mut`, el Escribano (el compilador) no admite la suma. Es el artículo E0384.
+
+El nombre de la variable va sin tilde: `botin`.
+El texto del cartel va con tilde: `Botín`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Vas a cambiar `botin` después de crearlo. ¿Qué hay que pedir al crearlo?" },
+    { herramienta = "rayos_x", texto = "La variable es `botin`, sin tilde. En el texto, `Botín` la lleva: son cosas distintas." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con una resta:", codigo = '''
+fn main() {
+    let mut velas = 9;
+    velas -= 2;
+    println!("Velas: {velas}");
+}
+''', salida = '''
+Velas: 7
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Botín: 65
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["botin"]
+aceptados = [
+'''
+fn main() {
+    let mut botin = 40;
+    botin += 25;
+    println!("Botín: {botin}");
+}
+''',
+'''
+fn main() {
+    let mut botin = 40;
+    botin = botin + 25;
+    println!("Botín: {botin}");
+}
+''',
+'''
+fn main() {
+    let mut botin = 40;
+    botin += 25;
+    println!("Botín: {}", botin);
+}
+''',
+'''
+fn main() {
+    let mut botin: u32 = 40;
+    botin += 25;
+    println!("Botín: {botin}");
+}
+''',
+'''
+fn main() {
+    let mut botin: i32 = 40;
+    botin += 25;
+    println!("Botín: {botin}");
+}
+''',
+'''
+fn main() {
+    let botin = 40;
+    let botin = botin + 25;
+    println!("Botín: {botin}");
+}
+''',
+]

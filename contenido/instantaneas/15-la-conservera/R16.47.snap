@@ -1,0 +1,623 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.47-dos-cuentas-hechas-a-mano.toml
+---
+{
+  "reto": "R16.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Abiertas: 2\nBotín: 210\n1. Ferro (120)\n2. Palanca (90)\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta estacion=map(|c| c.1)",
+      "compila": true,
+      "salida": "Abiertas: 3\nBotín: 210\n1. Ferro (120)\n2. Palanca (90)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta final=count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().count()\n  |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`\n  |\nhelp: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit\n  |\n6 |     botines.iter().count().try_into().unwrap()\n  |                           ++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `usize` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=map(|c| c.1), final=map(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&u32`",
+          "linea": 6,
+          "columna": 30,
+          "texto": "error[E0609]: no field `1` on type `&u32`\n --> src/main.rs:6:30\n  |\n6 |     botines.iter().map(|c| c.1)\n  |                              ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=map(|c| c.1), final=sum()",
+      "compila": true,
+      "salida": "Abiertas: 3\nBotín: 210\n1. Ferro (120)\n2. Palanca (90)\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas estacion=map(|c| c.1), final=count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().count()\n  |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`\n  |\nhelp: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit\n  |\n6 |     botines.iter().count().try_into().unwrap()\n  |                           ++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `usize` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=map(|c| c.1), final=filter(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&&u32`",
+          "linea": 6,
+          "columna": 33,
+          "texto": "error[E0609]: no field `1` on type `&&u32`\n --> src/main.rs:6:33\n  |\n6 |     botines.iter().filter(|c| c.1)\n  |                                 ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().filter(|c| c.1)\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`\n  |\n  = note: expected type `u32`\n           found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=sum(), final=map(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0282",
+          "mensaje": "type annotations needed",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0282]: type annotations needed\n --> src/main.rs:2:18\n  |\n2 |     cajas.iter().sum().count()\n  |                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`\n  |\nhelp: consider specifying a concrete type for the type parameter `S`\n  |\n2 |     cajas.iter().sum::</* Type */>().count()\n  |                     ++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot infer type of the type parameter `S` declared on the method `sum`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider specifying a concrete type for the type parameter `S`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&u32`",
+          "linea": 6,
+          "columna": 30,
+          "texto": "error[E0609]: no field `1` on type `&u32`\n --> src/main.rs:6:30\n  |\n6 |     botines.iter().map(|c| c.1)\n  |                              ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=sum(), final=sum()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0282",
+          "mensaje": "type annotations needed",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0282]: type annotations needed\n --> src/main.rs:2:18\n  |\n2 |     cajas.iter().sum().count()\n  |                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`\n  |\nhelp: consider specifying a concrete type for the type parameter `S`\n  |\n2 |     cajas.iter().sum::</* Type */>().count()\n  |                     ++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot infer type of the type parameter `S` declared on the method `sum`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider specifying a concrete type for the type parameter `S`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=sum(), final=count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0282",
+          "mensaje": "type annotations needed",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0282]: type annotations needed\n --> src/main.rs:2:18\n  |\n2 |     cajas.iter().sum().count()\n  |                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`\n  |\nhelp: consider specifying a concrete type for the type parameter `S`\n  |\n2 |     cajas.iter().sum::</* Type */>().count()\n  |                     ++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot infer type of the type parameter `S` declared on the method `sum`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider specifying a concrete type for the type parameter `S`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().count()\n  |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`\n  |\nhelp: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit\n  |\n6 |     botines.iter().count().try_into().unwrap()\n  |                           ++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `usize` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=sum(), final=filter(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0282",
+          "mensaje": "type annotations needed",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0282]: type annotations needed\n --> src/main.rs:2:18\n  |\n2 |     cajas.iter().sum().count()\n  |                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`\n  |\nhelp: consider specifying a concrete type for the type parameter `S`\n  |\n2 |     cajas.iter().sum::</* Type */>().count()\n  |                     ++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot infer type of the type parameter `S` declared on the method `sum`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider specifying a concrete type for the type parameter `S`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&&u32`",
+          "linea": 6,
+          "columna": 33,
+          "texto": "error[E0609]: no field `1` on type `&&u32`\n --> src/main.rs:6:33\n  |\n6 |     botines.iter().filter(|c| c.1)\n  |                                 ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().filter(|c| c.1)\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`\n  |\n  = note: expected type `u32`\n           found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=count(), final=map(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0599]: `usize` is not an iterator\n --> src/main.rs:2:26\n  |\n2 |     cajas.iter().count().count()\n  |                          ^^^^^ `usize` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `usize: Iterator`\n          which is required by `&mut usize: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`usize: Iterator`\nwhich is required by `&mut usize: Iterator`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&u32`",
+          "linea": 6,
+          "columna": 30,
+          "texto": "error[E0609]: no field `1` on type `&u32`\n --> src/main.rs:6:30\n  |\n6 |     botines.iter().map(|c| c.1)\n  |                              ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=count(), final=sum()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0599]: `usize` is not an iterator\n --> src/main.rs:2:26\n  |\n2 |     cajas.iter().count().count()\n  |                          ^^^^^ `usize` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `usize: Iterator`\n          which is required by `&mut usize: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`usize: Iterator`\nwhich is required by `&mut usize: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=count(), final=count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0599]: `usize` is not an iterator\n --> src/main.rs:2:26\n  |\n2 |     cajas.iter().count().count()\n  |                          ^^^^^ `usize` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `usize: Iterator`\n          which is required by `&mut usize: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`usize: Iterator`\nwhich is required by `&mut usize: Iterator`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().count()\n  |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`\n  |\nhelp: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit\n  |\n6 |     botines.iter().count().try_into().unwrap()\n  |                           ++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `usize` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=count(), final=filter(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0599]: `usize` is not an iterator\n --> src/main.rs:2:26\n  |\n2 |     cajas.iter().count().count()\n  |                          ^^^^^ `usize` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `usize: Iterator`\n          which is required by `&mut usize: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`usize: Iterator`\nwhich is required by `&mut usize: Iterator`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&&u32`",
+          "linea": 6,
+          "columna": 33,
+          "texto": "error[E0609]: no field `1` on type `&&u32`\n --> src/main.rs:6:33\n  |\n6 |     botines.iter().filter(|c| c.1)\n  |                                 ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().filter(|c| c.1)\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`\n  |\n  = note: expected type `u32`\n           found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=filter(|c| c.1), final=map(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&u32`",
+          "linea": 6,
+          "columna": 30,
+          "texto": "error[E0609]: no field `1` on type `&u32`\n --> src/main.rs:6:30\n  |\n6 |     botines.iter().map(|c| c.1)\n  |                              ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=filter(|c| c.1), final=sum()",
+      "compila": true,
+      "salida": "Abiertas: 2\nBotín: 210\n1. Ferro (120)\n2. Palanca (90)\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas estacion=filter(|c| c.1), final=count()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().count()\n  |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`\n  |\nhelp: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit\n  |\n6 |     botines.iter().count().try_into().unwrap()\n  |                           ++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can convert a `usize` to a `u32` and panic if the converted value doesn't fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas estacion=filter(|c| c.1), final=filter(|c| c.1)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `1` on type `&&u32`",
+          "linea": 6,
+          "columna": 33,
+          "texto": "error[E0609]: no field `1` on type `&&u32`\n --> src/main.rs:6:33\n  |\n6 |     botines.iter().filter(|c| c.1)\n  |                                 ^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:5\n  |\n5 | fn botin_total(botines: &[u32]) -> u32 {\n  |                                    --- expected `u32` because of return type\n6 |     botines.iter().filter(|c| c.1)\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`\n  |\n  = note: expected type `u32`\n           found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Filter<Iter<'_, u32>, {closure@...}>`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n found struct `Filter<std::slice::Iter<'_, u32>, {closure@src/main.rs:6:27: 6:30}>`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

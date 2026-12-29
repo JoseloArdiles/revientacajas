@@ -1,0 +1,59 @@
+# Guion G05-la-llave-en-la-ventanilla: la llave viaja a la función y, si nadie la devuelve, la taquilla se vacía al
+# retirarse su bandeja (C05.5). Compila. Usar después la variable es la pregunta de R05.3.
+id = "G05-la-llave-en-la-ventanilla"
+titulo = "La llave en la ventanilla"
+escena = "memoria"
+codigo = '''
+fn embarcar(bulto: String) {
+    println!("A bordo: {bulto}");
+}
+
+fn main() {
+    let caja = String::from("mapas");
+    embarcar(caja);
+    println!("Muelle despejado");
+}
+'''
+resultado = { tipo = "compila", salida = "A bordo: mapas\nMuelle despejado\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El programa empieza por `main`. A `embarcar` no la ha llamado nadie todavía."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "caja", tipo = "String", valor = { texto = "mapas" } }]
+narracion = "`caja` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "embarcar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "caja" } },
+    ] },
+]
+narracion = "Se pone encima la bandeja de `embarcar`. Su ventanilla pide un `String`, o sea, una llave: la de `caja` pasa a `bulto`. Las letras no se han movido de la consigna."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "imprimir", texto = "A bordo: mapas" },
+]
+narracion = "La llave la tiene `bulto`, así que `bulto` puede leer la taquilla."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`embarcar` termina y su bandeja se retira con la llave dentro. Nadie la ha devuelto: la taquilla se vacía aquí, sin esperar a que acabe `main`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "imprimir", texto = "Muelle despejado" }]
+narracion = "`main` sigue. `caja` está ahí, con el gancho vacío, y ya no sirve para leer nada."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar `main` no queda ninguna taquilla por vaciar."

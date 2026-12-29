@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.4-el-disparador-de-alarmas.toml
+---
+{
+  "reto": "R16.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `disparar` as mutable, as it is not declared as mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `disparar` as mutable, as it is not declared as mutable\n --> src/main.rs:3:9\n  |\n3 |     let disparar = || alarmas += 1;\n  |         ^^^^^^^^      ------- calling `disparar` requires mutable binding due to mutable borrow of `alarmas`\n  |         |\n  |         not mutable\n4 |     disparar();\n  |     -------- cannot borrow as mutable\n5 |     disparar();\n  |     -------- cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n3 |     let mut disparar = || alarmas += 1;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not mutable",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "calling `disparar` requires mutable binding due to mutable borrow of `alarmas`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

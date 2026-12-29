@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 10
+   Línea 10: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 11
+   Línea 11: `plano` (String) es dueño de la taquilla 08: «planta 2», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+── Paso 3 · línea 12
+   Línea 12: Empieza `mostrar`: su bandeja se pone encima del mostrador. `hoja` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   bandeja b7 de mostrar
+     c9 hoja: &String, vivo, pase p6
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 12-12
+── Paso 4 · línea 2
+   Línea 2: `quien llamó` recibe una fotocopia de `hoja`: las dos valen. Termina `mostrar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+   pase p10 Visita sobre Casillero { casillero: "c5" }, titular None, cinta 12-12
+── Paso 5 · línea 13
+   Línea 13: Empieza `copiar`: su bandeja se pone encima del mostrador. `hoja` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   bandeja b12 de copiar
+     c14 hoja: &String, vivo, pase p11
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+   pase p11 Visita sobre Casillero { casillero: "c5" }, titular Some("c14"), cinta 13-13
+── Paso 6 · línea 6
+   Línea 6: `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `copia`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   bandeja b12 de copiar
+     c14 hoja: &String, vivo, pase p11
+     c17 copia: String, vivo, llave l16 de t15
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+   taquilla t15 n.º 09: «planta 2», 8 de Some(8), ocupada
+   pase p11 Visita sobre Casillero { casillero: "c5" }, titular Some("c14"), cinta 13-13
+── Paso 7 · línea 7
+   Línea 7: `quien llamó` recibe un pase de visita sobre `copia`. Su cinta de tiempo empieza aquí. La taquilla 09 se vacía. Termina `copiar`: su bandeja se retira del mostrador. Artículo E0515: la función devuelve un pase a `copia`, pero `copia` se queda en su bandeja y desaparece con ella.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planta 2», 8 de Some(8), ocupada
+   taquilla t15 n.º 09: «planta 2», 8 de Some(8), vaciada en la línea 7
+   pase p18 Visita sobre Casillero { casillero: "c17" }, titular None, cinta 13-13
+   ✕ E0515 en la línea 7, relacionadas [], culpable Some("c17"), piezas ["p18"]
+cinta p6 (Some("hoja"), Visita): líneas 12 a 12
+cinta p10 (None, Visita): líneas 12 a 12
+cinta p11 (Some("hoja"), Visita): líneas 13 a 13
+cinta p18 (None, Visita): líneas 13 a 13

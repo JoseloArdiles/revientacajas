@@ -535,7 +535,7 @@ del tipo (1.12).
 | `enunciado` | `TextoEnLinea` ≤ 280 | sí | Una pregunta clara; termina en `?` o en `:` |
 | `codigo` | `Codigo` | según el tipo | Programa completo (D3), que es `src/main.rs`; puede llevar marcadores `@@` solo en los tipos que los usan |
 | `[[archivo]]` | lista de tablas `{ ruta, contenido }` | no | Archivos adicionales del programa (`ruta = "src/tienda.rs"`, `contenido = '''...'''`). CI los escribe todos en la carpeta temporal junto a `src/main.rs` y el taller acepta varios archivos del jugador; si hay un `src/lib.rs`, se compila primero como biblioteca y después el binario con `--extern` (K82; 3.3 y 5.4) |
-| `guion` | `Ref<guion>` | no, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde CI lo exige | El guion debe usar este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas (K96) |
+| `guion` | `Ref<guion>` | no, salvo en los N2 y N3 de las paradas 5 y 6, y en los de cintas de la 13 (C14.1, C14.2 y los N3 de C14.3), donde CI lo exige | El guion debe usar este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas (K96) |
 | `libro` | `Ref<libro>` | sí | Enlace de la explicación y de la ficha |
 | `explicacion` | `TextoLargo` ≤ 900 caracteres | sí | Se muestra siempre (D9 del temario); explica el porqué, no repite el enunciado |
 | `tiempo_estimado` | segundos | no | Lo usa `xtask estadisticas` (7.5) |
@@ -3002,8 +3002,8 @@ desliza de un casillero a otro.
   defecto, paso a paso manual.
 - **Retos sin guion propio (K96):** si un reto no lleva `guion`, la lámina usa el guion canónico
   del concepto principal (`conceptos.toml`), sin sincronía de líneas con el código del reto y con
-  el sello «Simplificado»; los rayos X solo resaltan líneas. En los N2 y N3 de las paradas 5, 6 y
-  13 el guion propio es obligatorio.
+  el sello «Simplificado»; los rayos X solo resaltan líneas. En los N2 y N3 de las paradas 5 y
+  6, y en los de cintas de la 13, el guion propio es obligatorio.
 - **Enlace en los dos sentidos:** el núcleo devuelve, para cada paso, qué fichas del código son
   cada variable (calculado con el mismo lexer de 2.3); pasar el ratón o el foco por `botin` en
   el código ilumina su casillero, y al revés.

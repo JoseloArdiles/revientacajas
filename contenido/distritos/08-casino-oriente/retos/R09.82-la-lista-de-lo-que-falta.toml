@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.82"
+tipo = "encargo"
+titulo = "La lista de lo que falta"
+nivel = "N2"
+conceptos = ["C09.3"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Cuando un `enum` crece, hay que revisar cada `match` que lo usa. ¿Consigues el artículo E0004 añadiendo la variante `Joyeria` a `TipoCaja`, y nada más?"
+libro = "6.2"
+explicacion = """
+Salen cuatro avisos, uno por cada `match` que pregunta qué tipo de caja es: nombre, dígitos, intentos y botín. Ninguno sabe
+qué responder a `Joyeria`. Es una lista de tareas hecha por el Escribano, así que no borres la variante: el encargo siguiente
+es completarla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `enum TipoCaja` está al principio de la etapa." },
+    { herramienta = "rayos_x", texto = "Añade una línea más dentro de sus llaves, con su coma. No toques los `match`." },
+    { herramienta = "chuleta", texto = "Debajo de `Banco,` va `Joyeria,`." },
+]
+
+[encargo]
+etapa = "etapa08_enums"
+validacion = "sabotaje"
+errores_minimos = ["E0004"]

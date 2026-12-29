@@ -1,0 +1,93 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-ultima-hora a 480 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero noticia Vivo                     (18, 62) 193×48 halo
+   t3             taquilla 08 «Fuga en el muelle» (17 casillas) (259, 36) 204×86 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero noticia Vivo                     (18, 62) 193×48
+   c7             casillero antes Vivo                       (18, 118) 193×48 halo
+   t3             taquilla 08 «Fuga en el muelle» (17 casillas) (259, 36) 204×86
+   v0-p6          ventanilla Visita                          (263, 56) 68×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (175, 128) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Visita: (203, 142) → (297, 82)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero noticia Vivo                     (18, 62) 193×48
+   c7             casillero antes Vivo                       (18, 118) 193×48 halo
+   t3             taquilla 08 «Fuga en el muelle» (17 casillas) (259, 36) 204×86
+   v0-p6          ventanilla Visita                          (263, 56) 68×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Visita: (203, 142) → (297, 82)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero noticia Vivo                     (18, 62) 193×48 halo
+   c7             casillero antes Vivo                       (18, 118) 193×48
+   t3             taquilla 08 «» (0 casillas)                (259, 36) 76×64 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero noticia Vivo                     (18, 62) 193×48 halo
+   c7             casillero antes Vivo                       (18, 118) 193×48
+   t3             taquilla 08 «Falsa alarma» (12 casillas)   (259, 36) 204×64 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero noticia Vivo                     (18, 62) 193×48
+   c7             casillero antes Vivo                       (18, 118) 193×48
+   c9             casillero ahora Vivo                       (18, 174) 193×48 halo
+   t3             taquilla 08 «Falsa alarma» (12 casillas)   (259, 36) 204×64
+   v0-p8          ventanilla Visita                          (263, 56) 84×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 128) 28×28
+   p8             pase Visita                                (175, 184) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p8           Visita: (203, 198) → (305, 82)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero noticia Vivo                     (18, 62) 193×48
+   c7             casillero antes Vivo                       (18, 118) 193×48
+   c9             casillero ahora Vivo                       (18, 174) 193×48 halo
+   t3             taquilla 08 «Falsa alarma» (12 casillas)   (259, 36) 204×64
+   v0-p8          ventanilla Visita                          (263, 56) 84×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 128) 28×28
+   p8             pase Visita                                (175, 184) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p8           Visita: (203, 198) → (305, 82)
+── Paso 9 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   t3             taquilla 08 «» (12 casillas)               (259, 36) 204×64 halo

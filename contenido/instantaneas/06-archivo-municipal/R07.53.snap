@@ -1,0 +1,47 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R07.53. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.53-cerrado-o-abierto.toml
+---
+{
+  "reto": "R07.53",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`hoja` does not live long enough",
+          "linea": 8,
+          "columna": 17,
+          "texto": "error[E0597]: `hoja` does not live long enough\n  --> src/main.rs:8:17\n   |\n 6 |         let hoja = String::from(\"abierto ya\");\n   |             ---- binding `hoja` declared here\n 7 |         uno = rotulo;\n 8 |         otro = &hoja[..7];\n   |                 ^^^^ borrowed value does not live long enough\n 9 |     }\n   |     - `hoja` dropped here while still borrowed\n10 |     println!(\"{uno} o {otro}\");\n   |                        ---- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `hoja` declared here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`hoja` dropped here while still borrowed",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

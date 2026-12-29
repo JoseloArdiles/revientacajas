@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.70"
+tipo = "arreglar"
+titulo = "Un fardo y una grúa"
+nivel = "N3"
+conceptos = ["C05.6", "C05.4", "C02.7"]
+estado = "publicado"
+enunciado = "El fardo sube a bordo, y la grúa pregunta cuánto pesaba. Solo quiere un número, pero el Escribano no deja pasar la línea 5. De estos cuatro arreglos, dos funcionan. ¿Con cuál te quedas?"
+enunciado_facil = "El fardo sube a bordo, y la grúa solo quiere saber cuánto pesaba. El programa no compila por la línea 5. Hay 4 arreglos, y 2 funcionan. ¿Con cuál te quedas?"
+codigo = '''
+fn main() {
+    let fardo = (String::from("lana"), 25);
+    let bordo = @@sube:fardo@@;
+    println!("A bordo: {}", @@lee:bordo.0@@);
+    println!("Grúa: {} kilos", fardo.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+Una tupla con un `String` dentro se entrega entera: al darla, se va también el número, y de `fardo` no queda nada. Pero sus piezas
+pueden salir una a una. Con `fardo.0` solo se va la llave, y el 25 se queda en `fardo.1`. Con `(fardo.0, fardo.1)` nace otra tupla, que
+se lleva la llave y una fotocopia del peso. En los dos casos hay una sola taquilla.
+"""
+explicacion_facil = """
+Una tupla con un `String` dentro se mueve entera. El número también se va.
+Después, `fardo` no se puede usar.
+
+Pero las piezas pueden salir una a una:
+
+- Con `fardo.0` solo sale la llave. El 25 se queda en `fardo.1`.
+- Con `(fardo.0, fardo.1)` nace otra tupla. Se lleva la llave y una copia del peso.
+
+En los 2 casos hay una sola taquilla.
+"""
+guion = "G05-un-fardo-y-una-grua"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se entrega en la línea 3: una pieza o la tupla entera?" },
+    { herramienta = "rayos_x", texto = "La línea 5 pide `fardo.1`. En cada arreglo, busca si esa pieza sigue en `fardo` cuando se llega ahí.", lineas = [3, 5], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let par = (7, 'B');`, `let otro = par;` deja `par` entero, porque son dos fotocopias. Con un `String` dentro, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+A bordo: lana
+Grúa: 25 kilos
+'''
+
+[[arreglar.propuestas]]
+zonas = { sube = "fardo.1", lee = "bordo" }
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "El camino es bueno: sacar una pieza y dejar la otra. Pero las piezas se cuentan desde el 0, y la `.1` es el peso. Compilaría, y saldría `A bordo: 25`."
+
+[[arreglar.propuestas]]
+zonas = { sube = "fardo.0", lee = "bordo" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { sube = "fardo", lee = "fardo.0" }
+malentendido = "asignar-copia-string"
+feedback = "Pide las letras a quien ya no las tiene. En la línea 3 `fardo` se ha entregado entero, no copiado: no le quedan ni el peso ni la lana."
+
+[[arreglar.propuestas]]
+zonas = { sube = "(fardo.0, fardo.1)", lee = "bordo.0" }
+correcta = true

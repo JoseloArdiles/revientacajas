@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.11"
+tipo = "senalar"
+titulo = "La cinta de medir"
+nivel = "N1"
+conceptos = ["C03.1"]
+estado = "publicado"
+enunciado = "La función `medir` sabe tomar una medida, y en la pantalla sale entre las otras dos frases:"
+enunciado_facil = "La función `medir` toma una medida. En la pantalla, esa medida sale entre las otras 2 frases:"
+codigo = '''
+fn medir() {
+    println!("Cintura: 82");
+}
+
+fn main() {
+    println!("Pase, por favor");
+    medir();
+    println!("Vuelva el martes");
+}
+'''
+libro = "3.3"
+explicacion = """
+Las líneas 1 a 3 **definen** `medir`: dicen lo que sabe hacer, y nada más. Trabaja cuando alguien la
+[[llamar|llama]], con su nombre y los paréntesis, y eso pasa en la línea 7. Por eso «Cintura: 82» sale en medio, aunque
+esté escrito más arriba que lo demás.
+"""
+explicacion_facil = """
+Las líneas 1 a 3 **definen** `medir`: dicen lo que sabe hacer.
+Definir una función no la pone a trabajar.
+
+La función trabaja cuando alguien la [[llamar|llama]], con su nombre y los paréntesis.
+Eso pasa en la línea 7.
+Por eso «Cintura: 82» sale entre las otras 2 frases.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Escribir lo que sabe hacer una función y pedirle que lo haga son dos cosas distintas." },
+    { herramienta = "rayos_x", texto = "El nombre `medir` sale en dos líneas. Una de ellas empieza por `fn`.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "`fn planchar()` explica cómo se plancha. `planchar();` hace que se planche." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pase, por favor
+Cintura: 82
+Vuelva el martes
+'''
+
+[senalar]
+pregunta = "Toca la línea que pone a trabajar a `medir`."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "El nombre con los paréntesis es la llamada", correcta = true },
+    { texto = "Una función trabaja en la línea donde se define", malentendido = "la-funcion-trabaja-sola" },
+    { texto = "Al empezar `main` se ponen en marcha todas las demás", malentendido = "main-no-espera" },
+]

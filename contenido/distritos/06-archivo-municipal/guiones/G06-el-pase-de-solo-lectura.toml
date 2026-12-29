@@ -1,0 +1,53 @@
+# Guion G06-el-pase-de-solo-lectura: la lámina de R06.1, con su mismo código. No compila, E0596: con un pase de visita
+# no se escribe, aunque la variable de `main` sea `mut` (C06.1, C06.2).
+id = "G06-el-pase-de-solo-lectura"
+titulo = "El sello del sobre"
+escena = "memoria"
+codigo = '''
+fn sellar(sobre: &String) {
+    sobre.push_str(" [sellado]");
+}
+
+fn main() {
+    let mut sobre = String::from("planos");
+    sellar(&sobre);
+    println!("{sobre}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0596", linea = 2 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "sobre", tipo = "String", mutable = true, valor = { texto = "planos" } },
+]
+narracion = "`sobre` tiene la llave de la taquilla 08 y lleva `mut`: el dueño podría cambiar lo de dentro."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "sellar", firma = 1, argumentos = [
+        { parametro = "sobre", tipo = "&String", valor = { pase = { de = "sobre", tipo = "visita" } } },
+    ] },
+]
+narracion = "`sellar` pide un `&String` y recibe un pase de visita. Fíjate en el icono de su casillero: es un ojo."
+
+[[paso]]
+linea = 2
+ops = [{ op = "modificar", variable = "sobre", nuevo = { texto = "planos [sellado]" } }]
+narracion = "`push_str` quiere escribir, y el pase de `sobre` es de visita. El `mut` de `main` es cosa del dueño: con el pase no viaja. Artículo E0596."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Aquí terminaría `sellar`. La llave no habría salido de `main`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "sobre" }]
+narracion = "Y aquí `main` leería su sobre. Con `&mut String` en la firma y `&mut sobre` en la llamada, se llegaría hasta esta línea."

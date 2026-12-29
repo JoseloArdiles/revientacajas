@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.7"
+tipo = "hueco"
+titulo = "Las letras del mensaje"
+nivel = "N2"
+conceptos = ["C06.7", "C06.1"]
+estado = "publicado"
+enunciado = "`contar_letras` tiene que contar sin quedarse con el mensaje. Completa el tipo de su parámetro:"
+codigo = '''
+fn contar_letras(texto: @@tipo@@) -> usize {
+    texto.len()
+}
+
+fn main() {
+    let mensaje = String::from("nos vemos en el muelle");
+    let n = contar_letras(&mensaje);
+    println!("{mensaje}: {n} bytes");
+}
+'''
+libro = "4.2"
+explicacion = """
+La firma y la llamada tienen que decir lo mismo: si `main` entrega `&mensaje`, la función recibe un `&String`. Es lo justo,
+porque contar es solo mirar. En El Puerto, para recuperar el mensaje había que devolverlo junto con la cuenta, en una tupla. Aquí
+la llave no sale de `main`, y la línea 8 puede leerlo.
+"""
+explicacion_facil = """
+La firma y la llamada tienen que decir lo mismo.
+`main` entrega `&mensaje`. Por eso la función recibe un `&String`: un pase para mirar.
+Contar es solo mirar, así que con eso basta.
+
+La llave no sale de `main`. Por eso la línea 8 puede leer `mensaje`.
+
+En El Puerto había que devolver el mensaje y la cuenta en una tupla.
+Con un pase ya no hace falta.
+"""
+guion = "G06-contar-sin-quedarselo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿La función necesita quedarse con el texto, cambiarlo o solo mirarlo?" },
+    { herramienta = "rayos_x", texto = "La llamada ya dice qué se entrega, y `mensaje` se usa otra vez después.", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Con un número es igual: si la llamada es `doblar(&n)` y `n` es un `u32`, el parámetro es `n: &u32`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+nos vemos en el muelle: 22 bytes
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 7
+aceptadas = [
+    { texto = "&String" },
+    { texto = "&str", nota = "Vale, y es todavía mejor. El porqué se ve en la sala de al lado, la de los recortes." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "String"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así la función pediría la llave, pero la llamada entrega un pase: `&mensaje`. Y con la llave dentro, `main` se quedaría sin él."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&mut String"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Es un pase, pero de obra: la función pediría permiso para cambiar algo que solo cuenta. Y la llamada entrega uno de visita."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&mensaje"
+malentendido = "la-firma-lleva-el-valor"
+feedback = "Eso va en la llamada, que entrega un valor. En la firma se escribe de qué tipo es lo que llega."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 1 }]

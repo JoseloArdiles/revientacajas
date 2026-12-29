@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.49"
+tipo = "arreglar"
+titulo = "El doble de un carácter"
+nivel = "N3"
+conceptos = ["C02.6", "C02.9", "C02.4"]
+estado = "publicado"
+enunciado = "Este programa imprime 104, porque cada carácter lleva un código: el de `'0'` es 48, el de `'1'`, 49, y así hasta el `'9'`. ¿Qué cambio hace que imprima `El doble de 4 es 8`?"
+enunciado_facil = "Este programa imprime 104. Cada carácter tiene un código: el de `'0'` es 48, el de `'1'` es 49 y así hasta el `'9'`. ¿Qué cambio hace que imprima `El doble de 4 es 8`?"
+codigo = '''
+fn main() {
+    let cifra = '4';
+    let doble = @@cuenta:cifra as u8 * 2@@;
+    println!("El doble de {cifra} es {doble}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`cifra as u8` no da un 4, sino el código del `'4'`, que es 52. Como los códigos de las cifras van seguidos desde el 48, `52 - 48`
+dice cuántos pasos hay desde el `'0'`: justo 4. Eso es lo que hay que doblar, y por eso la resta va entre paréntesis: sin ellos,
+`*` se hace antes que `-`. En lugar de 48 también vale `'0' as u8`.
+"""
+explicacion_facil = """
+`cifra as u8` no da 4.
+Da el código del `'4'`, que es 52.
+
+Los códigos de las cifras van seguidos y empiezan en 48.
+52 - 48 son 4.
+Ese es el número que hay que doblar.
+
+La resta va entre paréntesis.
+Sin paréntesis, `*` se hace antes que `-`.
+En lugar de 48 también puedes escribir `'0' as u8`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué código lleva el `'4'`? ¿Cómo se llega desde ese código hasta el 4?" },
+    { herramienta = "rayos_x", texto = "Haz cada cuenta con números: donde pone `cifra as u8`, pon el código del `'4'`. Y recuerda qué va antes, `*` o `-`.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con las letras pasa igual: el código de `'A'` es 65, así que `'C' as u8 - 65` es 2. De la A a la C hay dos pasos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El doble de 4 es 104
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+El doble de 4 es 8
+'''
+
+[[arreglar.propuestas]]
+zonas = { cuenta = "cifra as u32 * 2" }
+malentendido = "la-cifra-es-un-numero"
+feedback = "Sigue saliendo 104. Con un tipo más grande cabe más, pero lo que se guarda es lo mismo: el código del `'4'`, que es 52."
+
+[[arreglar.propuestas]]
+zonas = { cuenta = "(cifra as u8 * 2) - 48" }
+malentendido = "da-igual-el-orden-de-la-cuenta"
+feedback = "Restar 48 es la idea buena, pero llega tarde. Aquí se dobla el código, 104, y se quita un solo 48: imprime 56. Primero hay que llegar al 4."
+
+[[arreglar.propuestas]]
+zonas = { cuenta = "(cifra as u8 - 48) * 2" }
+correcta = true
+
+[[arreglar.propuestas]]
+zonas = { cuenta = "cifra as u8 - 48 * 2" }
+malentendido = "da-igual-el-orden-de-la-cuenta"
+feedback = "Compila, pero se detiene al ejecutar. Sin paréntesis, `48 * 2` se hace antes, y quitar 96 a 52 baja de cero: en un `u8` no cabe."

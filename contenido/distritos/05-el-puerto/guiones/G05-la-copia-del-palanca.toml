@@ -1,0 +1,69 @@
+# Guion G05-la-copia-del-palanca: la lámina de R05.49, con su mismo código. No compila: E0382 al entregar la llave dos veces.
+id = "G05-la-copia-del-palanca"
+titulo = "La copia del Palanca"
+escena = "memoria"
+codigo = '''
+fn revisar(bulto: String) -> usize {
+    let peso = bulto.len();
+    peso
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+
+fn main() {
+    let carga = String::from("relojes");
+    let peso = revisar(carga);
+    let carga = sellar(carga);
+    println!("{carga} pesa {peso}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 14 }] }
+lineas_sin_paso = [
+    { linea = 7, motivo = "El Escribano ya ha parado en la llamada a `sellar`: no se llega a ejecutar." },
+    { linea = 8, motivo = "El Escribano ya ha parado en la llamada a `sellar`: no se llega a ejecutar." },
+    { linea = 15, motivo = "El programa no compila: hasta aquí no se llega." },
+]
+
+[[paso]]
+linea = 11
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 12
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "relojes" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "revisar", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "`revisar` pide un `String`: `carga` entrega su llave. A la izquierda del `=` solo espera `peso`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "declarar", variable = "peso", tipo = "usize", valor = { entero = 7 } },
+]
+narracion = "Se pesa: 7 bytes. Hasta aquí, todo en orden."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { copiar = "peso" }, a = "peso" }]
+narracion = "La función entrega el 7 y nada más. La llave se queda en su bandeja, así que la taquilla se vaciaría aquí."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "entrar", funcion = "sellar", firma = 6, argumentos = [
+        { parametro = "bulto", tipo = "String", mutable = true, valor = { mover = "carga" } },
+    ] },
+]
+narracion = "Para sellar hay que volver a entregar la llave de `carga`, y se entregó en la línea 13. No hay nada que dar: artículo E0382."

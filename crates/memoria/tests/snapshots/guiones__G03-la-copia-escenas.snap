@@ -1,0 +1,48 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn apretar(mut vueltas: u32)`.
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 2 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 3 · línea 7
+   Línea 7: `vueltas` (u32) guarda 10 en la bandeja.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 4 · línea 8
+   Línea 8: Empieza `apretar`: su bandeja se pone encima del mostrador. `vueltas` recibe una fotocopia de `vueltas`: las dos valen.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   bandeja b5 de apretar
+     c7 mut vueltas: u32, vivo, valor 10
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [10 (fotocopia)], sale None
+   viaje de c4 a c7
+── Paso 5 · línea 2
+   Línea 2: 10 + 5 = 15: cabe en un `u32`. `vueltas` pasa a valer 15.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   bandeja b5 de apretar
+     c7 mut vueltas: u32, vivo, valor 15
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 6 · línea 3
+   Línea 3: Se lee `vueltas`: vale 15.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   bandeja b5 de apretar
+     c7 mut vueltas: u32, vivo, valor 15
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 7 · línea 4
+   Línea 4: Termina `apretar`: su bandeja se retira del mostrador.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None
+── Paso 8 · línea 9
+   Línea 9: Se lee `vueltas`: vale 10.
+   bandeja b2 de main
+     c4 vueltas: u32, vivo, valor 10
+   taller o1 de apretar (mut vueltas: u32) -> «»: entra [], sale None

@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.19"
+tipo = "senalar"
+titulo = "Un pedido de bisagras"
+nivel = "N1"
+conceptos = ["C13.7"]
+estado = "publicado"
+enunciado = "En el pedido de bisagras se usan tres insignias. El aprendiz cree que `PartialEq` sobra, y la quiere quitar. ¿Qué dejaría de compilar?"
+enunciado_facil = "El pedido de bisagras usa 3 insignias. El aprendiz cree que `PartialEq` sobra, y la quiere quitar. ¿Qué dejaría de compilar?"
+codigo = '''
+#[derive(Debug, Clone, PartialEq)]
+enum Metal {
+    Laton,
+    Acero,
+}
+
+fn main() {
+    let puerta = Metal::Laton;
+    let ventana = puerta.clone();
+    println!("Bisagras de {:?}", ventana);
+    if puerta != Metal::Acero {
+        println!("Al horno pequeño");
+    }
+}
+'''
+libro = "10.2"
+explicacion = """
+Cada insignia del [[derivar|`derive`]] trae lo suyo: `Clone`, el `.clone()`; `Debug`, el `{:?}`; y [[partial-eq|`PartialEq`]], el `==` y también el `!=`.
+Sin ella, la línea del `if` sería el artículo E0369. Un tipo tuyo no sabe hacer nada de esto hasta que se pide.
+"""
+explicacion_facil = """
+Una insignia es un trait. Cada una del [[derivar|`derive`]] trae algo:
+
+- `Clone` trae `.clone()`.
+- `Debug` trae `{:?}`.
+- [[partial-eq|`PartialEq`]] trae `==` y también `!=`.
+
+El `if` usa `!=`. Sin `PartialEq`, esa línea sería el artículo E0369.
+Un tipo tuyo no sabe hacer nada de esto hasta que lo pides.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`Eq` viene de *equal*, «igual». ¿Dónde se pregunta si dos cosas lo son?" },
+    { herramienta = "rayos_x", texto = "Aquí se usan las tres insignias, una en cada línea.", lineas = [9, 10, 11] },
+    { herramienta = "chuleta", texto = "Con `#[derive(PartialEq)]` encima de `enum Luz { Roja, Verde }`, `Luz::Roja == Luz::Verde` da `false`. Sin él, no compila." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Bisagras de Laton
+Al horno pequeño
+'''
+
+[senalar]
+pregunta = "Toca la línea que no compilaría sin `PartialEq`."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "`PartialEq` trae todas las comparaciones: `!=`, `<` y `>`", malentendido = "comparar-es-una-sola-insignia" },
+    { texto = "Sin ella, `!=` diría que son iguales, porque las dos son `Metal`", malentendido = "un-mismo-enum-es-igual" },
+    { texto = "Ahí se pregunta si son distintas, y para eso está `PartialEq`", correcta = true },
+]

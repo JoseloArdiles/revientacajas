@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.27"
+tipo = "arreglar"
+titulo = "El titular y la letra pequeña"
+nivel = "N3"
+conceptos = ["C07.7", "C06.3", "C07.3"]
+estado = "publicado"
+enunciado = "`resumir` entrega la primera palabra de una noticia, y la noticia crece después. El Escribano no deja pasar la línea 8. ¿Qué tiene que guardar `titular`?"
+enunciado_facil = "`resumir` entrega la primera palabra de una noticia, y la noticia crece después. El programa no compila por la línea 8. ¿Qué tiene que guardar `titular`?"
+codigo = '''
+fn resumir(noticia: &str) -> &str {
+    &noticia[..4]
+}
+
+fn main() {
+    let mut texto = String::from("Robo en el casino");
+    let titular = @@resumen:resumir(&texto)@@;
+    texto.push_str(", sin pistas");
+    println!("{titular}. {texto}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`resumir` no entrega una copia, sino un recorte de lo que le han prestado. Aunque salga de una función, sigue siendo un pase a `texto`,
+y dura hasta la línea 9. En medio, `push_str` pide un pase de obra: artículo E0502. `String::from` copia esas cuatro letras en otra
+taquilla, y entonces el pase acaba en la misma línea 7.
+"""
+explicacion_facil = """
+`resumir` entrega un recorte: un pase a un trozo de `texto`.
+Ese pase dura hasta la línea 9, donde se imprime `titular`.
+En la línea 8, en medio, `push_str` pide un pase de obra, `&mut`. Es el artículo E0502.
+
+`String::from` copia esas 4 letras en otra taquilla.
+Así `titular` tiene sus propias letras, y el pase acaba en la línea 7.
+"""
+guion = "G07-el-titular-y-la-letra-pequena"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lo que devuelve `resumir`, ¿tiene letras suyas o mira las de otro? ¿Hasta cuándo?" },
+    { herramienta = "rayos_x", texto = "Sigue el pase: nace en la 7, entra en la función y vuelve a salir. ¿En qué línea se usa por última vez?", lineas = [1, 7, 8, 9], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con `let a = &t[..2];`, `t` no puede crecer mientras `a` se vaya a usar. Con `let a = &t[..2].to_string();`, sí: esas letras son otras." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 8 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Robo. Robo en el casino, sin pistas
+'''
+
+[[arreglar.propuestas]]
+zonas = { resumen = "&resumir(&texto)[..]" }
+malentendido = "el-recorte-copia"
+feedback = "Es un recorte del recorte: otra ventanilla sobre la misma taquilla. No se ha copiado ni una letra, y vuelve a salir el E0502."
+
+[[arreglar.propuestas]]
+zonas = { resumen = "resumir(&texto.clone())" }
+malentendido = "un-pase-alarga-la-vida"
+feedback = "Ahora se mira una taquilla gemela, pero nadie guarda su llave: se vacía al acabar la línea 7, y `titular` se quedaría mirando nada. Artículo E0716."
+
+[[arreglar.propuestas]]
+zonas = { resumen = "String::from(resumir(&texto))" }
+correcta = true
+feedback = "`titular` tiene ya sus cuatro letras, en otra taquilla. El pase se acaba en la misma línea, y la noticia puede crecer."
+
+[[arreglar.propuestas]]
+zonas = { resumen = "resumir(&mut texto)" }
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "El problema no es qué pase se da, sino cuánto dura. Con uno de obra sería peor: mientras `titular` lo tenga, nadie más puede tocar `texto`."

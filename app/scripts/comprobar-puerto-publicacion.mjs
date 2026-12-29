@@ -12,7 +12,7 @@
 // Con `--debe-abrir` hace lo contrario: es el control con el ejecutable de las pruebas, para
 // saber que estas comprobaciones sí detectan un puerto abierto (si no, «no lo veo» no valdría).
 //
-// Uso, desde app/:  node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio.exe [--debe-abrir]
+// Uso, desde app/:  node scripts/comprobar-puerto-publicacion.mjs ..\target\escritorio\Revientacajas.exe [--debe-abrir]
 
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const ejecutable = process.argv[2] && path.resolve(process.argv[2]);
 const debeAbrir = process.argv.includes('--debe-abrir');
 if (!ejecutable) {
-	console.error('Uso: node scripts/comprobar-puerto-publicacion.mjs <escritorio.exe> [--debe-abrir]');
+	console.error('Uso: node scripts/comprobar-puerto-publicacion.mjs <Revientacajas.exe> [--debe-abrir]');
 	process.exit(2);
 }
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');

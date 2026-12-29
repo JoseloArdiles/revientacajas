@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.15"
+tipo = "opcion_multiple"
+titulo = "De la parada 3 a la 6"
+nivel = "N1"
+conceptos = ["C04.2", "C04.1"]
+estado = "publicado"
+enunciado = "El billete vale de la parada 3 a la 6, con las dos incluidas, pero el programa solo mira la 3. ¿Qué tiene que ir detrás del `if`?"
+enunciado_facil = "El billete vale de la parada 3 a la 6, con las 2 incluidas. Pero el programa solo mira la 3. ¿Qué tiene que ir detrás del `if`?"
+codigo = '''
+fn main() {
+    let parada = 8;
+    if parada >= 3 {
+        println!("Vale");
+    } else {
+        println!("No vale");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Hay que cumplir dos cosas: `parada >= 3` y `parada <= 6`. Se unen con `&&`, y a cada lado va una pregunta entera, con su
+`parada`. El `=` de `>=` y de `<=` es lo que incluye la 3 y la 6. Con la 8 falla la segunda pregunta, e imprime `No vale`.
+"""
+explicacion_facil = """
+Hay que cumplir 2 cosas: `parada >= 3` y `parada <= 6`.
+Se unen con `&&`.
+A cada lado va una pregunta entera, con su `parada`.
+
+El `=` de `>=` y de `<=` incluye la 3 y la 6.
+
+La parada 8 no cumple la segunda pregunta.
+El programa imprime `No vale`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas cosas tiene que cumplir la parada? ¿Basta con que cumpla una?" },
+    { herramienta = "rayos_x", texto = "La parada 8 tiene que quedarse fuera. Prueba cada opción con un 8.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "«Más de 10 años y menos de 65» se escribe `edad > 10 && edad < 65`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vale
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`parada >= 3 || parada <= 6`"
+malentendido = "la-o-pide-las-dos"
+feedback = "Las dos preguntas están bien escritas. Pero a `||` le basta con una, y la 8 cumple la primera: el billete valdría en cualquier parada."
+
+[[opcion_multiple.opciones]]
+texto = "`3 <= parada <= 6`"
+malentendido = "las-comparaciones-se-encadenan"
+feedback = "En matemáticas se escribe así, y en Python también vale. Rust compara dos cosas cada vez: hacen falta dos preguntas, unidas con `&&`."
+
+[[opcion_multiple.opciones]]
+texto = "`parada >= 3 && parada <= 6`"
+correcta = true
+al_acertar = "Dos preguntas enteras, y se tienen que cumplir las dos."
+
+[[opcion_multiple.opciones]]
+texto = "`parada >= 3 && <= 6`"
+malentendido = "la-pregunta-se-reparte"
+feedback = "Al hablar no hace falta repetir `parada`. Aquí sí: `<= 6` se ha quedado sin nada que comparar, y no compila."
+
+[porque]
+razones = [
+    { texto = "Se tienen que cumplir las dos, y cada una va entera", correcta = true },
+    { texto = "`||` solo da `true` cuando se cumplen las dos preguntas", malentendido = "la-o-pide-las-dos" },
+    { texto = "El nombre se escribe una vez y vale para las dos", malentendido = "la-pregunta-se-reparte" },
+]

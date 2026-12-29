@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+# Es también el programa cuya ficha se lee en R02.20.
+id = "R02.33"
+tipo = "compila"
+titulo = "El número del puesto"
+nivel = "N2"
+conceptos = ["C02.2", "C02.9"]
+estado = "publicado"
+enunciado = "`parse` saca un número de un texto. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let puesto = "42".parse().expect("un número");
+    println!("Puesto {puesto}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`parse` sabe convertir un texto en muchos tipos: `u8`, `i32`, `f64`… Aquí nadie le dice cuál, y el Escribano no tiene de
+dónde deducirlo: artículo E0284. Basta con anotarlo en la variable: `let puesto: u32`.
+"""
+explicacion_facil = """
+`parse` puede convertir un texto en muchos tipos: `u8`, `i32`, `f64`…
+Aquí nadie dice en cuál.
+El Escribano (el compilador) no puede deducirlo.
+Es el artículo E0284.
+
+El arreglo es escribir el tipo de la variable: `let puesto: u32`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo es `puesto`? ¿Hay algo en el programa que lo diga?" },
+    { herramienta = "rayos_x", texto = "En la línea 2, el `42` va entre comillas: es un texto, y `parse` tiene que convertirlo en otra cosa.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`let hora: u8 = \"9\".parse().expect(\"una hora\");` sí compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0284", linea = 2 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta decir en qué tipo hay que convertir el texto"
+correcto = true
+
+[[compila.motivos]]
+texto = "`\"42\"` ya es un número, y no hay nada que convertir"
+malentendido = "la-cifra-es-un-numero"
+feedback = "Entre comillas es un texto de dos caracteres. Por eso hace falta `parse`, que lo convierte."
+
+[[compila.motivos]]
+texto = "Todas las variables tienen que llevar su tipo escrito"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Casi nunca hace falta: Rust lo deduce del valor. Aquí no puede, porque `parse` sabe hacer muchos tipos."
+
+[[compila.salidas]]
+salida = '''
+Puesto 42
+'''
+malentendido = "parse-adivina-el-tipo"
+feedback = "Parece un entero, sí. Pero también podría ser un decimal o un `u8`: `parse` no mira el texto para elegir, y espera a que se lo digas."
+
+[[compila.salidas]]
+salida = '''
+Puesto "42"
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las comillas no se imprimen nunca: solo dicen dónde empieza y dónde acaba el texto. Y aquí el programa ni siquiera compila."

@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+# El par de contraste de R05.1: el mismo programa, con un número (plan maestro 2.7.5). Va justo después.
+id = "R05.2"
+tipo = "compila"
+titulo = "Los números se fotocopian"
+nivel = "N2"
+conceptos = ["C05.6"]
+estado = "publicado"
+enunciado = "Aquí lo que pasa de una variable a otra es un número, y después se usan las dos. ¿Compila?"
+codigo = '''
+fn main() {
+    let codigo = 4092;
+    let copia = codigo;
+    println!("{codigo} {copia}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Los enteros son de los tipos [[copy|Copy]]: al asignarlos, Rust los fotocopia, y valen los dos. No depende de lo que ocupen,
+sino de que copiarlos tal cual es seguro. Se mueven los que no son `Copy`, como un `String` o un `Vec`, que tienen su taquilla
+en la consigna.
+"""
+explicacion_facil = """
+Los números enteros son de los tipos [[copy|Copy]].
+`let copia = codigo;` copia el número. Las 2 variables se pueden usar.
+
+El tamaño no importa. Importa que copiarlos es seguro.
+
+Un `String` o un `Vec` no son `Copy`.
+Tienen una taquilla: un trozo de memoria en la consigna, el montículo.
+Con un `=`, esos valores se mueven.
+"""
+guion = "G05-los-numeros-se-fotocopian"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Un entero tiene algo en la consigna? ¿Qué llave habría que entregar?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay en la bandeja después de la línea 3.", lineas = [2, 3], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Lo mismo pasa con un `bool`: tras `let ayer = abierto;`, se pueden usar `ayer` y `abierto`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+4092 4092
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`codigo` se movió a `copia` en la línea 3"
+malentendido = "los-numeros-se-mueven"
+feedback = "Con un `String` sería justo eso. Un número no tiene llave que entregar: se fotocopia, y `codigo` se queda con el suyo."
+
+[[compila.motivos]]
+texto = "Falta pedir la copia con `.clone()`"
+malentendido = "todo-se-clona"
+feedback = "`.clone()` hace falta con un `String`. Los números se copian solos, sin pedirlo."
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let copia`"
+malentendido = "mut-para-mover"
+feedback = "`mut` es para cambiar un valor después de crearlo. `copia` nace con el suyo y nadie se lo cambia."
+
+[[compila.salidas]]
+salida = '''
+0 4092
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Compila, eso sí. Pero `codigo` no se queda a cero: dar un número a otra variable no le quita nada a la primera."
+
+[[compila.salidas]]
+salida = '''
+4092 4092
+'''
+correcta = true

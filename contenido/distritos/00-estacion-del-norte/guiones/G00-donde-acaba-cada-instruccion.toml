@@ -1,0 +1,38 @@
+# Guion G00-donde-acaba-cada-instruccion (C00.7): para el Escribano, lo que cierra una instrucción es el `;`, no el cambio
+# de línea. Por eso su ficha señala dos líneas. No compila: es un error de sintaxis, sin número.
+id = "G00-donde-acaba-cada-instruccion"
+titulo = "Dónde acaba cada instrucción"
+escena = "maquina"
+codigo = '''
+fn main() {
+    println!("Pico el billete");
+    println!("Dejo la maleta")
+    println!("Miro por la ventanilla");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "sintaxis", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 4, motivo = "El Escribano la mira buscando el `;` de la 3, y ahí para." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "{ abre main y } lo cierra." }]
+narracion = "Las llaves dicen dónde empieza `main` y dónde acaba. Las instrucciones van dentro, y cada una se cierra con un `;`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "etapa", etapa = "revision", texto = "Línea 2: lleva ;" }]
+narracion = "El Escribano lee la primera instrucción. Al final está el `;`: aquí acaba, y puede pasar a la siguiente."
+
+[[paso]]
+linea = 3
+ops = [{ op = "etapa", etapa = "revision", texto = "Línea 3: ¿y el ;?" }]
+narracion = "Esta no lo lleva. Para ti acaba donde acaba la línea; para él, no: cambiar de línea no cierra nada. Así que sigue leyendo."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "sintaxis", relacionadas = [4], mensaje = "falta un `;` al final. Se nota al llegar al `println` de la línea 4." },
+]
+narracion = "En la línea 4 se encuentra otro `println` y se da cuenta. Señala las dos: la 3, que es donde hay que poner el `;`, y la 4, donde lo ha echado en falta."

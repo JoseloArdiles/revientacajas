@@ -1,0 +1,22 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: Empieza `turno`: su bandeja se pone encima del mostrador. `hora` (u8) guarda 2 en la bandeja.
+   bandeja b1 de main
+   bandeja b3 de turno
+     c5 hora: u8, vivo, valor 2
+── Paso 3 · línea 2
+   Línea 2: Termina `turno`: su bandeja se retira del mostrador. `rotulo` (&str) mira un rótulo pintado, "noche": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c7 rotulo: &str, vivo, "noche"
+── Paso 4 · línea 7
+   Línea 7: `rotulo` mira su rótulo.
+   bandeja b1 de main
+     c7 rotulo: &str, vivo, "noche"
+── Paso 5 · línea 8
+   Línea 8: Termina `main`: su bandeja se retira del mostrador.

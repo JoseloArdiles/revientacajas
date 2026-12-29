@@ -1,0 +1,731 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.24-dos-etiquetas-por-lata.toml
+---
+{
+  "reto": "R16.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "84 etiquetas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0614",
+          "mensaje": "type `{integer}` cannot be dereferenced",
+          "linea": 6,
+          "columna": 25,
+          "texto": "error[E0614]: type `{integer}` cannot be dereferenced\n --> src/main.rs:6:25\n  |\n6 |         .filter(|latas| **latas > 10)\n  |                         ^^^^^^^ can't be dereferenced",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't be dereferenced",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": true,
+      "salida": "100 etiquetas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 5,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:5:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .map(|latas| latas * 2)\n5 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 5,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:5:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .map(|latas| latas * 2)\n5 |         .filter(|latas| **latas > 10)\n  |          ^^^^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 5,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:5:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .map(|latas| latas * 2)\n5 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:6:9\n  |\n6 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 5,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:5:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .map(|latas| latas * 2)\n5 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .iter()\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .filter(|latas| **latas > 10)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:5:9\n  |\n5 |         .map(|latas| latas * 2)\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "`[{integer}; 3]` is not an iterator",
+          "linea": 4,
+          "columna": 10,
+          "texto": "error[E0599]: `[{integer}; 3]` is not an iterator\n --> src/main.rs:4:10\n  |\n3 |     let etiquetas: i32 = cajas\n4 |         .sum();\n  |          ^^^ `[{integer}; 3]` is not an iterator\n  |\n  = note: the following trait bounds were not satisfied:\n          `[{integer}; 3]: Iterator`\n          which is required by `&mut [{integer}; 3]: Iterator`\n          `[{integer}]: Iterator`\n          which is required by `&mut [{integer}]: Iterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`[{integer}; 3]` is not an iterator",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the following trait bounds were not satisfied:\n`[{integer}; 3]: Iterator`\nwhich is required by `&mut [{integer}; 3]: Iterator`\n`[{integer}]: Iterator`\nwhich is required by `&mut [{integer}]: Iterator`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

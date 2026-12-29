@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.23"
+tipo = "ordenar"
+titulo = "El saco de pimienta"
+nivel = "N2"
+conceptos = ["C02.4"]
+estado = "publicado"
+enunciado = "Un saco pesa 1500 gramos y hay que partirlo en dos. Coloca las líneas para que imprima `1.5 kg, la mitad: 0.75`. Sobran dos:"
+enunciado_facil = "Un saco pesa 1500 gramos. Hay que partirlo en 2. Coloca las líneas para que imprima `1.5 kg, la mitad: 0.75`. Sobran 2 líneas:"
+codigo = '''
+fn main() {
+    let gramos = 1500.0;
+    let kilos = gramos / 1000.0;
+    let mitad = kilos / 2.0;
+    println!("{kilos} kg, la mitad: {mitad}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Cada línea usa lo que calcula la anterior: gramos, kilos y mitad. Todos los números llevan punto, así que son `f64` y
+la división conserva los decimales. Con un `1000` sin punto no compila, porque mezcla tipos. Y `%` no parte por la mitad:
+da lo que sobra.
+"""
+explicacion_facil = """
+Cada línea usa el resultado de la anterior: `gramos`, después `kilos` y después `mitad`.
+Todos los números llevan punto: son `f64`.
+Entre números `f64`, la división guarda los decimales.
+
+Sobran 2 líneas:
+
+- `gramos / 1000` no compila. El 1000 no lleva punto, y la cuenta mezcla tipos.
+- `kilos % 2.0` no da la mitad: da lo que sobra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que saber para calcular los kilos? ¿Y para calcular la mitad?" },
+    { herramienta = "rayos_x", texto = "Hay dos parejas de líneas casi iguales. En una cambia un punto; en la otra, el signo de la cuenta." },
+    { herramienta = "chuleta", texto = "`9.0 / 2.0` es 4.5 y `9.0 % 2.0` es 1. `9.0 / 2` no compila." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1.5 kg, la mitad: 0.75
+'''
+
+[ordenar]
+fijas = [1, 6]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let kilos = gramos / 1000;"
+sustituye = 3
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "`gramos` lleva punto y este 1000, no. Entre un decimal y un entero no hay cuenta: tienen que ir los dos con punto."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 3 }]
+
+[[ordenar.trampas]]
+texto = "let mitad = kilos % 2.0;"
+sustituye = 4
+malentendido = "el-resto-es-un-porcentaje"
+feedback = "Compila, pero `%` da lo que sobra al repartir, y no la mitad. De 1.5 no sale ni un grupo de 2: sobra todo, 1.5."
+resultado = "compila"
+salida = '''
+1.5 kg, la mitad: 1.5
+'''

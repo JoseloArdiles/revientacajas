@@ -1,0 +1,73 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-el-carro-de-los-expedientes a 320 de ancho, 440 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c3             casillero carro Vivo                       (18, 62) 284×48 halo
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×144
+   c3             casillero carro Vivo                       (18, 62) 284×48
+   c4             casillero balda Vivo                       (18, 118) 284×48 halo
+── Paso 4 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b7             bandeja de pasar                           (8, 36) 304×144 halo
+   c9             casillero de Vivo                          (18, 62) 284×48 halo
+   c10            casillero a Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×144
+   c3             casillero carro Vivo                       (18, 214) 284×48
+   c4             casillero balda Vivo                       (18, 270) 284×48
+   p5             pase Obra                                  (266, 72) 28×28 halo
+   p6             pase Obra                                  (266, 128) 28×28 halo
+   k-p5           Obra: (294, 86) → (302, 238)
+   k-p6           Obra: (294, 142) → (302, 294)
+── Paso 5 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b7             bandeja de pasar                           (8, 36) 304×144
+   c9             casillero de Vivo                          (18, 62) 284×48 halo
+   c10            casillero a Vivo                           (18, 118) 284×48
+   b1             bandeja de main                            (8, 188) 304×144
+   c3             casillero carro Vivo                       (18, 214) 284×48
+   c4             casillero balda Vivo                       (18, 270) 284×48 halo
+   p5             pase Obra                                  (266, 72) 28×28
+   p6             pase Obra                                  (266, 128) 28×28
+   k-p5           Obra: (294, 86) → (302, 238)
+   k-p6           Obra: (294, 142) → (302, 294)
+── Paso 6 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b7             bandeja de pasar                           (8, 36) 304×144
+   c9             casillero de Vivo                          (18, 62) 284×48
+   c10            casillero a Vivo                           (18, 118) 284×48
+   b1             bandeja de main                            (8, 188) 304×144
+   c3             casillero carro Vivo                       (18, 214) 284×48 halo
+   c4             casillero balda Vivo                       (18, 270) 284×48
+   p5             pase Obra                                  (266, 72) 28×28
+   p6             pase Obra caducado                         (266, 128) 28×28
+   k-p5           Obra: (294, 86) → (302, 238)
+── Paso 7 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×144
+   c3             casillero carro Vivo                       (18, 62) 284×48
+   c4             casillero balda Vivo                       (18, 118) 284×48
+── Paso 8 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×144
+   c3             casillero carro Vivo                       (18, 62) 284×48 halo
+   c4             casillero balda Vivo                       (18, 118) 284×48 halo
+── Paso 9 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76

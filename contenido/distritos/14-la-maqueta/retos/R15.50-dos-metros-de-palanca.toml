@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+# La primera prueba del Palanca. Solo la pregunta la escena secreta `palanca_prueba.md`.
+id = "R15.50"
+tipo = "hueco"
+titulo = "Dos metros de palanca"
+nivel = "N1"
+conceptos = ["C15.2"]
+etiquetas = ["prueba-propia"]
+estado = "publicado"
+enunciado = "En la furgoneta entra todo lo que mida menos de tres metros. ¿Qué le falta a la prueba del Palanca para comprobar que la suya cabe?"
+enunciado_facil = "En la furgoneta entra todo lo que mida menos de 3 metros. El Palanca quiere comprobar que su palanca cabe. ¿Qué le falta a la prueba?"
+codigo = '''
+fn cabe(metros: u32) -> bool {
+    metros < 3
+}
+
+#[test]
+fn la_palanca_va_en_la_furgoneta() {
+    let palanca = 2;
+    assert!(@@pregunta@@);
+}
+'''
+libro = "11.1"
+explicacion = """
+`assert!` pide un `bool`, y se conforma si es `true`. `cabe(palanca)` lo es: 2 es menor que 3. Ya está la prueba entera, con su letrero. Y si un día hay
+palanca nueva, se cambia el 2 y se vuelve a pasar, sin arañar ninguna puerta.
+"""
+explicacion_facil = """
+`assert!` pide un `bool`, y se cumple si es `true`.
+`cabe(palanca)` da `true`, porque 2 es menor que 3.
+Ya está la prueba entera.
+
+Si un día hay palanca nueva, cambia el 2 y pasa la prueba otra vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que ser verdad para que esa palanca entre?" },
+    { herramienta = "rayos_x", texto = "Aquí está lo que sabe contestar `true` o `false`, y aquí, lo que se le da.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Con `fn abre(llave: u32) -> bool`, una prueba puede decir `assert!(abre(14));`." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "lista"
+salida = '''
+test la_palanca_va_en_la_furgoneta ... ok
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["palanca", "cabe(palanca)", "!cabe(palanca)"]
+
+[[hueco.huecos]]
+id = "pregunta"
+ancho = 16
+aceptadas = [{ texto = "cabe(palanca)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "palanca"
+malentendido = "un-numero-es-una-condicion"
+feedback = "`palanca` es un 2, y un 2 no es ni verdad ni mentira. A `assert!` hay que darle un `bool`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "!cabe(palanca)"
+malentendido = "la-exclamacion-no-cambia-nada"
+feedback = "Ese `!` no es para decirlo más alto: le da la vuelta. Así, la prueba pide que no quepa, y como cabe, sale roja."
+resultado = "compila"
+salida = '''
+test la_palanca_va_en_la_furgoneta ... FAILED
+'''

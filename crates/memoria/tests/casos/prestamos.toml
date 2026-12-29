@@ -1,0 +1,722 @@
+# Préstamos: E0499, E0502, E0503, E0505, E0506 y E0597, también con campos y re-préstamos.
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "anotar-con-un-pase-de-visita"
+espera = "E0596 en la línea 2 (sin relacionadas)"
+codigo = '''
+fn anotar(s: &String) {
+    s.push_str("x");
+}
+fn main() {
+    let a = String::from("x");
+    anotar(&a);
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "a", valor = { texto = "x" } }]],
+  [6, [{ op = "entrar", funcion = "anotar", argumentos = [{ parametro = "s", valor = { pase = { de = "a", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "modificar", variable = "s", nuevo = { texto = "xx" } }]],
+]
+
+[[caso]]
+nombre = "cambiar-a-traves-de-una-visita"
+espera = "E0594 en la línea 4 (sin relacionadas)"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let p = &a;
+    *p = 6;
+    println!("{a}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "visita" }]],
+  [4, [{ op = "asignar", variable = "*p", valor = { entero = 6 } }]],
+  [5, [{ op = "usar", variable = "a" }]],
+]
+
+[[caso]]
+nombre = "cambiar-a-traves-de-la-obra"
+espera = "compila"
+salida = "6\n"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let p = &mut a;
+    *p = 6;
+    println!("{a}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [4, [{ op = "asignar", variable = "*p", valor = { entero = 6 } }]],
+  [5, [{ op = "usar", variable = "a" }, { op = "imprimir", texto = "6" }]],
+  [6, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "el-primer-uso-que-viene"
+espera = "E0502 en la línea 5 (relacionadas: 3 y 6)"
+codigo = '''
+fn main() {
+    let mut plano = String::from("x");
+    let p = &plano;
+    println!("{p}");
+    plano.push('a');
+    println!("{p}");
+    println!("{p}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "plano", mutable = true, valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "plano", a = "p", tipo = "visita" }]],
+  [4, [{ op = "usar", variable = "p" }]],
+  [5, [{ op = "modificar", variable = "plano", nuevo = { texto = "xa" } }]],
+  [6, [{ op = "usar", variable = "p" }]],
+  [7, [{ op = "usar", variable = "p" }]],
+]
+
+[[caso]]
+nombre = "fotocopiar-con-la-obra-abierta"
+espera = "E0503 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let p = &mut a;
+    let b = a;
+    *p = 6;
+    println!("{b}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [4, [{ op = "copiar", de = "a", a = "b" }]],
+  [5, [{ op = "asignar", variable = "*p", valor = { entero = 6 } }]],
+  [6, [{ op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "clonar-con-la-obra-abierta"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut a = String::from("x");
+    let p = &mut a;
+    let b = a.clone();
+    p.push('1');
+    println!("{b}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [4, [{ op = "clonar", de = "a", a = "b" }]],
+  [5, [{ op = "modificar", variable = "p", nuevo = { texto = "x1" } }]],
+  [6, [{ op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "mover-con-la-obra-abierta"
+espera = "E0505 en la línea 4 (relacionadas: 2, 3 y 5)"
+codigo = '''
+fn main() {
+    let mut a = String::from("x");
+    let p = &mut a;
+    let b = a;
+    p.push('y');
+    println!("{b}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [4, [{ op = "mover", de = "a", a = "b" }]],
+  [5, [{ op = "modificar", variable = "p", nuevo = { texto = "xy" } }]],
+  [6, [{ op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "asignar-con-la-obra-abierta"
+espera = "E0506 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let p = &mut a;
+    a = 7;
+    *p = 6;
+    println!("{a}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [4, [{ op = "asignar", variable = "a", valor = { entero = 7 } }]],
+  [5, [{ op = "asignar", variable = "*p", valor = { entero = 6 } }]],
+  [6, [{ op = "usar", variable = "a" }]],
+]
+
+[[caso]]
+nombre = "otro-pase-en-la-misma-variable"
+espera = "compila"
+salida = "5\n7 6\n"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let b = 7;
+    let mut p = &a;
+    println!("{p}");
+    p = &b;
+    a = 6;
+    println!("{p} {a}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "declarar", variable = "b", valor = { entero = 7 } }]],
+  [4, [{ op = "declarar", variable = "p", mutable = true, valor = { pase = { de = "a", tipo = "visita" } } }]],
+  [5, [{ op = "usar", variable = "p" }, { op = "imprimir", texto = "5" }]],
+  [6, [{ op = "asignar", variable = "p", valor = { pase = { de = "b", tipo = "visita" } } }]],
+  [7, [{ op = "asignar", variable = "a", valor = { entero = 6 } }]],
+  [8, [{ op = "usar", variable = "p" }, { op = "usar", variable = "a" }, { op = "imprimir", texto = "7 6" }]],
+  [9, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "la-fotocopia-de-un-pase-tambien-cuenta"
+espera = "E0502 en la línea 5 (relacionadas: 3 y 6)"
+codigo = '''
+fn main() {
+    let mut a = String::from("x");
+    let p = &a;
+    let q = p;
+    a.push('b');
+    println!("{q}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "visita" }]],
+  [4, [{ op = "copiar", de = "p", a = "q" }]],
+  [5, [{ op = "modificar", variable = "a", nuevo = { texto = "xb" } }]],
+  [6, [{ op = "usar", variable = "q" }]],
+]
+
+[[caso]]
+nombre = "mover-con-una-fotocopia-del-pase"
+espera = "E0505 en la línea 5 (relacionadas: 2, 3 y 6)"
+codigo = '''
+fn main() {
+    let a = String::from("x");
+    let p = &a;
+    let q = p;
+    let b = a;
+    println!("{q} {b}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "a", a = "p", tipo = "visita" }]],
+  [4, [{ op = "copiar", de = "p", a = "q" }]],
+  [5, [{ op = "mover", de = "a", a = "b" }]],
+  [6, [{ op = "usar", variable = "q" }, { op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "represtar-y-volver-a-prestar"
+espera = "E0499 en la línea 8 (relacionadas: 7 y 9)"
+codigo = '''
+fn abrir(c: &mut i32) {
+    *c += 1;
+}
+fn main() {
+    let mut n = 0;
+    let p = &mut n;
+    let q = &mut *p;
+    abrir(p);
+    *q = 3;
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [6, [{ op = "prestar", de = "n", a = "p", tipo = "obra" }]],
+  [7, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [8, [{ op = "entrar", funcion = "abrir", argumentos = [{ parametro = "c", valor = { pase = { de = "*p", tipo = "obra" } } }], firma = 1 }]],
+  [2, [{ op = "asignar", variable = "*c", valor = { entero = 1 } }]],
+  [3, [{ op = "cerrar_ambito" }]],
+  [9, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "represtar-y-cambiar"
+espera = "E0506 en la línea 5 (relacionadas: 4 y 6)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let p = &mut n;
+    let q = &mut *p;
+    *p = 2;
+    *q = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "prestar", de = "n", a = "p", tipo = "obra" }]],
+  [4, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [5, [{ op = "asignar", variable = "*p", valor = { entero = 2 } }]],
+  [6, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "represtar-y-mirar"
+espera = "E0502 en la línea 5 (relacionadas: 4 y 6)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let p = &mut n;
+    let q = &mut *p;
+    println!("{p}");
+    *q = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "prestar", de = "n", a = "p", tipo = "obra" }]],
+  [4, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [5, [{ op = "usar", variable = "p" }]],
+  [6, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "represtar-y-guardar-otro-pase"
+espera = "compila"
+salida = ""
+codigo = '''
+fn main() {
+    let mut a = 1;
+    let mut b = 2;
+    let mut p = &mut a;
+    let q = &mut *p;
+    p = &mut b;
+    *q = 3;
+    *p = 4;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 1 } }]],
+  [3, [{ op = "declarar", variable = "b", mutable = true, valor = { entero = 2 } }]],
+  [4, [{ op = "declarar", variable = "p", mutable = true, valor = { pase = { de = "a", tipo = "obra" } } }]],
+  [5, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [6, [{ op = "asignar", variable = "p", valor = { pase = { de = "b", tipo = "obra" } } }]],
+  [7, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+  [8, [{ op = "asignar", variable = "*p", valor = { entero = 4 } }]],
+  [9, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "el-represtamo-sobrevive-al-pase"
+espera = "compila"
+salida = ""
+codigo = '''
+fn main() {
+    let mut a = 1;
+    let q;
+    {
+        let p = &mut a;
+        q = &mut *p;
+    }
+    *q = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 1 } }]],
+  [3, [{ op = "declarar", variable = "q", tipo = "&mut i32" }]],
+  [4, [{ op = "abrir_ambito" }]],
+  [5, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [6, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+  [9, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "el-represtamo-mantiene-el-primero"
+espera = "E0506 en la línea 8 (relacionadas: 5 y 9)"
+codigo = '''
+fn main() {
+    let mut a = 1;
+    let q;
+    {
+        let p = &mut a;
+        q = &mut *p;
+    }
+    a = 2;
+    *q = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 1 } }]],
+  [3, [{ op = "declarar", variable = "q", tipo = "&mut i32" }]],
+  [4, [{ op = "abrir_ambito" }]],
+  [5, [{ op = "prestar", de = "a", a = "p", tipo = "obra" }]],
+  [6, [{ op = "prestar", de = "*p", a = "q", tipo = "obra" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "asignar", variable = "a", valor = { entero = 2 } }]],
+  [9, [{ op = "asignar", variable = "*q", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "represtar-en-una-llamada"
+espera = "compila"
+salida = "sur!!\n"
+codigo = '''
+fn anotar(plano: &mut String) {
+    plano.push('!');
+}
+fn main() {
+    let mut plano = String::from("sur");
+    let pase = &mut plano;
+    anotar(pase);
+    anotar(pase);
+    println!("{plano}");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "plano", mutable = true, valor = { texto = "sur" } }]],
+  [6, [{ op = "prestar", de = "plano", a = "pase", tipo = "obra" }]],
+  [7, [{ op = "entrar", funcion = "anotar", argumentos = [{ parametro = "plano", valor = { pase = { de = "*pase", tipo = "obra" } } }], firma = 1 }]],
+  [2, [{ op = "modificar", variable = "plano", nuevo = { texto = "sur!" } }]],
+  [3, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "entrar", funcion = "anotar", argumentos = [{ parametro = "plano", valor = { pase = { de = "*pase", tipo = "obra" } } }], firma = 1 }]],
+  [2, [{ op = "modificar", variable = "plano", nuevo = { texto = "sur!!" } }]],
+  [3, [{ op = "cerrar_ambito" }]],
+  [9, [{ op = "usar", variable = "plano" }, { op = "imprimir", texto = "sur!!" }]],
+  [10, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "un-parametro-prestado-y-movido"
+espera = "E0505 en la línea 3 (relacionadas: 1, 2 y 4)"
+codigo = '''
+fn guardar(caja: String) {
+    let p = &caja;
+    let otra = caja;
+    println!("{p}{otra}");
+}
+fn main() {
+    guardar(String::from("x"));
+}
+'''
+pasos = [
+  [6, [{ op = "entrar", funcion = "main" }]],
+  [7, [{ op = "entrar", funcion = "guardar", argumentos = [{ parametro = "caja", valor = { texto = "x" } }], firma = 1 }]],
+  [2, [{ op = "prestar", de = "caja", a = "p", tipo = "visita" }]],
+  [3, [{ op = "mover", de = "caja", a = "otra" }]],
+  [4, [{ op = "usar", variable = "p" }, { op = "usar", variable = "otra" }]],
+]
+
+[[caso]]
+nombre = "dos-obras-en-la-misma-llamada"
+espera = "E0499 en la línea 6 (sin relacionadas)"
+codigo = '''
+fn cambiar(a: &mut i32, b: &mut i32) {
+    *a += *b;
+}
+fn main() {
+    let mut n = 1;
+    cambiar(&mut n, &mut n);
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 1 } }]],
+  [6, [{ op = "entrar", funcion = "cambiar", argumentos = [{ parametro = "a", valor = { pase = { de = "n", tipo = "obra" } } }, { parametro = "b", valor = { pase = { de = "n", tipo = "obra" } } }], firma = 1 }]],
+  [2, [{ op = "asignar", variable = "*a", valor = { entero = 2 } }]],
+  [3, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "obra-y-visita-en-la-misma-llamada"
+espera = "E0502 en la línea 6 (sin relacionadas)"
+codigo = '''
+fn cambiar(a: &mut i32, b: &i32) {
+    *a += *b;
+}
+fn main() {
+    let mut n = 1;
+    cambiar(&mut n, &n);
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 1 } }]],
+  [6, [{ op = "entrar", funcion = "cambiar", argumentos = [{ parametro = "a", valor = { pase = { de = "n", tipo = "obra" } } }, { parametro = "b", valor = { pase = { de = "n", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "asignar", variable = "*a", valor = { entero = 2 } }]],
+  [3, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "dos-campos-a-la-vez"
+espera = "compila"
+salida = ""
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+struct Caja {
+    a: Taquilla,
+    b: Taquilla,
+}
+fn main() {
+    let caja = Caja { a: Taquilla("caja.a"), b: Taquilla("caja.b") };
+    println!("{} {}", caja.a.0, caja.b.0);
+}
+'''
+codigo = '''
+struct Caja {
+    a: String,
+    b: String,
+}
+fn main() {
+    let mut caja = Caja { a: String::new(), b: String::new() };
+    let x = &mut caja.a;
+    let y = &mut caja.b;
+    x.push('1');
+    y.push('2');
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "caja", mutable = true, valor = { formulario = { tipo = "Caja", campos = [["a", { texto = "" }], ["b", { texto = "" }]] } } }]],
+  [7, [{ op = "prestar", de = "caja.a", a = "x", tipo = "obra" }]],
+  [8, [{ op = "prestar", de = "caja.b", a = "y", tipo = "obra" }]],
+  [9, [{ op = "modificar", variable = "x", nuevo = { texto = "1" } }]],
+  [10, [{ op = "modificar", variable = "y", nuevo = { texto = "2" } }]],
+  [11, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "un-campo-y-la-caja-entera"
+espera = "E0499 en la línea 8 (relacionadas: 7 y 9)"
+codigo = '''
+struct Caja {
+    a: String,
+    b: String,
+}
+fn main() {
+    let mut caja = Caja { a: String::new(), b: String::new() };
+    let x = &mut caja.a;
+    let y = &mut caja;
+    x.push('1');
+    y.b.push('2');
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "caja", mutable = true, valor = { formulario = { tipo = "Caja", campos = [["a", { texto = "" }], ["b", { texto = "" }]] } } }]],
+  [7, [{ op = "prestar", de = "caja.a", a = "x", tipo = "obra" }]],
+  [8, [{ op = "prestar", de = "caja", a = "y", tipo = "obra" }]],
+  [9, [{ op = "modificar", variable = "x", nuevo = { texto = "1" } }]],
+  [10, [{ op = "modificar", variable = "y.b", nuevo = { texto = "2" } }]],
+]
+
+[[caso]]
+nombre = "mover-la-caja-con-un-campo-prestado"
+espera = "E0505 en la línea 8 (relacionadas: 6, 7 y 9)"
+codigo = '''
+struct Caja {
+    a: String,
+    b: String,
+}
+fn main() {
+    let caja = Caja { a: String::new(), b: String::new() };
+    let x = &caja.a;
+    let y = caja;
+    println!("{x} {}", y.b);
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [["a", { texto = "" }], ["b", { texto = "" }]] } } }]],
+  [7, [{ op = "prestar", de = "caja.a", a = "x", tipo = "visita" }]],
+  [8, [{ op = "mover", de = "caja", a = "y" }]],
+  [9, [{ op = "usar", variable = "x" }, { op = "usar", variable = "y.b" }]],
+]
+
+[[caso]]
+nombre = "cambiar-el-campo-prestado"
+espera = "E0506 en la línea 9 (relacionadas: 7 y 10)"
+codigo = '''
+struct Caja {
+    a: i32,
+    b: i32,
+}
+fn main() {
+    let mut caja = Caja { a: 1, b: 2 };
+    let x = &caja.a;
+    caja.b = 4;
+    caja.a = 3;
+    println!("{x} {}", caja.b);
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "caja", mutable = true, valor = { formulario = { tipo = "Caja", campos = [["a", { entero = 1 }], ["b", { entero = 2 }]] } } }]],
+  [7, [{ op = "prestar", de = "caja.a", a = "x", tipo = "visita" }]],
+  [8, [{ op = "asignar", variable = "caja.b", valor = { entero = 4 } }]],
+  [9, [{ op = "asignar", variable = "caja.a", valor = { entero = 3 } }]],
+  [10, [{ op = "usar", variable = "x" }, { op = "usar", variable = "caja.b" }]],
+]
+
+[[caso]]
+nombre = "fotocopiar-un-campo-con-la-obra-abierta"
+espera = "E0503 en la línea 8 (relacionadas: 7 y 9)"
+codigo = '''
+struct C {
+    a: i32,
+    b: i32,
+}
+fn main() {
+    let mut c = C { a: 1, b: 2 };
+    let p = &mut c;
+    let x = c.a;
+    p.b = 3;
+    println!("{x}");
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "c", mutable = true, valor = { formulario = { tipo = "C", campos = [["a", { entero = 1 }], ["b", { entero = 2 }]] } } }]],
+  [7, [{ op = "prestar", de = "c", a = "p", tipo = "obra" }]],
+  [8, [{ op = "copiar", de = "c.a", a = "x" }]],
+  [9, [{ op = "asignar", variable = "p.b", valor = { entero = 3 } }]],
+  [10, [{ op = "usar", variable = "x" }]],
+]
+
+[[caso]]
+nombre = "un-pase-dentro-de-un-cartel"
+espera = "E0502 en la línea 7 (relacionadas: 6 y 8)"
+codigo = '''
+struct Cartel<'a> {
+    texto: &'a str,
+}
+fn main() {
+    let mut novela = String::from("x");
+    let cartel = Cartel { texto: &novela };
+    novela.push('y');
+    println!("{}", cartel.texto);
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "novela", mutable = true, valor = { texto = "x" } }]],
+  [6, [{ op = "declarar", variable = "cartel", valor = { formulario = { tipo = "Cartel<'a>", campos = [["texto", { pase = { de = "novela", tipo = "visita" } }]] } } }]],
+  [7, [{ op = "modificar", variable = "novela", nuevo = { texto = "xy" } }]],
+  [8, [{ op = "usar", variable = "cartel.texto" }]],
+]
+
+[[caso]]
+nombre = "usar-otro-campo-del-cartel"
+espera = "E0502 en la línea 8 (relacionadas: 7 y 9)"
+codigo = '''
+struct Cartel<'a> {
+    texto: &'a str,
+    pie: i32,
+}
+fn main() {
+    let mut novela = String::from("x");
+    let cartel = Cartel { texto: &novela, pie: 3 };
+    novela.push('y');
+    println!("{}", cartel.pie);
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "novela", mutable = true, valor = { texto = "x" } }]],
+  [7, [{ op = "declarar", variable = "cartel", valor = { formulario = { tipo = "Cartel<'a>", campos = [["texto", { pase = { de = "novela", tipo = "visita" } }], ["pie", { entero = 3 }]] } } }]],
+  [8, [{ op = "modificar", variable = "novela", nuevo = { texto = "xy" } }]],
+  [9, [{ op = "usar", variable = "cartel.pie" }]],
+]
+
+[[caso]]
+nombre = "se-usa-antes-y-despues"
+espera = "E0597 en la línea 5 (relacionadas: 4, 7 y 8)"
+codigo = '''
+fn main() {
+    let r;
+    {
+        let x = 5;
+        r = &x;
+        println!("{r}");
+    }
+    println!("{r}");
+    println!("{r}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "r", tipo = "&i32" }]],
+  [3, [{ op = "abrir_ambito" }]],
+  [4, [{ op = "declarar", variable = "x", valor = { entero = 5 } }]],
+  [5, [{ op = "prestar", de = "x", a = "r", tipo = "visita" }]],
+  [6, [{ op = "usar", variable = "r" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "usar", variable = "r" }]],
+  [9, [{ op = "usar", variable = "r" }]],
+]
+
+[[caso]]
+nombre = "el-cartel-sobrevive-a-la-novela"
+espera = "E0597 en la línea 8 (relacionadas: 7, 9 y 10)"
+codigo = '''
+struct Cartel<'a> {
+    texto: &'a str,
+}
+fn main() {
+    let cartel;
+    {
+        let novela = String::from("x");
+        cartel = Cartel { texto: &novela };
+    }
+    println!("{}", cartel.texto);
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "cartel", tipo = "Cartel<'a>" }]],
+  [6, [{ op = "abrir_ambito" }]],
+  [7, [{ op = "declarar", variable = "novela", valor = { texto = "x" } }]],
+  [8, [{ op = "asignar", variable = "cartel", valor = { formulario = { tipo = "Cartel<'a>", campos = [["texto", { pase = { de = "novela", tipo = "visita" } }]] } } }]],
+  [9, [{ op = "cerrar_ambito" }]],
+  [10, [{ op = "usar", variable = "cartel.texto" }]],
+]

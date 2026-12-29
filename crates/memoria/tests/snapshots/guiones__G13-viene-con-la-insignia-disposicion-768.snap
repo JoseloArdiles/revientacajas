@@ -1,0 +1,27 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-viene-con-la-insignia a 768 de ancho, 236 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [saludar DeSerie] (18, 36) 732×80 halo
+── Paso 2 · línea 12
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [saludar DeSerie] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [nombre Hecha] [saludar DeSerie] (18, 124) 362×96 halo
+── Paso 3 · línea 18
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [saludar DeSerie] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [nombre Hecha] [saludar DeSerie] (18, 124) 362×96
+   j3             Gremial Herrero (lleva la insignia Oficio) Bien [nombre Hecha] [saludar ASuManera] (388, 124) 362×96 halo
+── Paso 4 · línea 29
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [saludar DeSerie] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [nombre Hecha] [»saludar DeSerie] (18, 124) 362×96 halo
+   j3             Gremial Herrero (lleva la insignia Oficio) Bien [nombre Hecha] [saludar ASuManera] (388, 124) 362×96
+── Paso 5 · línea 30
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 752×220
+   j1             Insignia trait Oficio () Quieta [nombre Pide] [saludar DeSerie] (18, 36) 732×80
+   j2             Gremial Relojera (lleva la insignia Oficio) Bien [nombre Hecha] [saludar DeSerie] (18, 124) 362×96
+   j3             Gremial Herrero (lleva la insignia Oficio) Bien [nombre Hecha] [»saludar ASuManera] (388, 124) 362×96 halo

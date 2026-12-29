@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.46"
+tipo = "compila"
+titulo = "Tres puertas del mercado"
+nivel = "N3"
+conceptos = ["C02.5", "C02.9", "C02.8"]
+estado = "publicado"
+enunciado = "`puertas` dice si está abierta cada una de las tres puertas. ¿Compila este programa?"
+enunciado_facil = "El mercado tiene 3 puertas. `puertas` dice si cada una está abierta. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let puertas = [true, false, true];
+    let mut abiertas = puertas[0] as u8;
+    abiertas += puertas[1] as u8;
+    abiertas += puertas[2] as u8;
+    println!("Abiertas: {abiertas}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `bool` no se puede sumar, pero `as` sí sabe sacar un número de él: con `true` da 1 y con `false`, 0. Así, 1, más 0, más 1 son
+2, justo las puertas que hay abiertas. El `as` hace falta en cada una: `true` no es un 1 hasta que se convierte. Y al revés no
+funciona, porque `1 as bool` no compila.
+"""
+explicacion_facil = """
+Un `bool` no se puede sumar.
+Pero `as` saca un número de un `bool`: `true` da 1 y `false` da 0.
+1 + 0 + 1 son 2: hay 2 puertas abiertas.
+
+Hace falta un `as` en cada puerta.
+`true` no es un 1 hasta que lo conviertes.
+Al revés no funciona: `1 as bool` no compila.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En las líneas 4 y 5, ¿qué se suma: un `bool` o lo que sale de convertirlo?" },
+    { herramienta = "rayos_x", texto = "Un `bool` solo tiene dos valores. Piensa si hay un número que le vaya bien a cada uno, y sigue `abiertas` línea a línea.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con `let llueve = false;`, `llueve as u8` es 0, y `llueve` sigue valiendo `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abiertas: 2
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`as` solo cambia un número por otro, y un `bool` no lo es"
+malentendido = "as-solo-entre-numeros"
+feedback = "Es verdad que un `bool` no es un número. Pero `as` sabe sacar uno de él: `true` da un 1 y `false`, un 0. Lo que no hace es el camino de vuelta."
+
+[[compila.motivos]]
+texto = "Sobran los `as u8`: `true` ya es un 1"
+malentendido = "true-es-un-uno"
+feedback = "Es justo al contrario: sin los `as` no compilaría, porque un `bool` no se suma. El 1 aparece al convertirlo."
+
+[[compila.motivos]]
+texto = "A `abiertas` le falta su tipo para poder sumar"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "El Escribano lo deduce: lo primero que recibe es un `u8`, así que `abiertas` es un `u8`."
+
+[[compila.salidas]]
+salida = '''
+Abiertas: 1
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "Ese 1 es lo que da la última puerta. Pero `+=` no lo guarda en lugar de lo que había: lo suma. Son 1, más 0, más 1."
+
+[[compila.salidas]]
+salida = '''
+Abiertas: 2
+'''
+correcta = true

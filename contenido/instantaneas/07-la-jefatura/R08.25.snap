@@ -1,0 +1,107 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.25. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.25-un-retrato-con-bigote.toml
+---
+{
+  "reto": "R08.25",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Retrato` doesn't implement `Debug`",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0277]: `Retrato` doesn't implement `Debug`\n --> src/main.rs:9:15\n  |\n9 |     println!(\"{robot:?}\");\n  |               ^^^^^^^^^ `Retrato` cannot be formatted using `{:?}` because it doesn't implement `Debug`\n  |\n  = help: the trait `Debug` is not implemented for `Retrato`\nhelp: consider annotating `Retrato` with `#[derive(Debug)]`\n  |\n2 + #[derive(Debug)]\n3 | struct Retrato {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Retrato` cannot be formatted using `{:?}` because it doesn't implement `Debug`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Debug` is not implemented for `Retrato`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Retrato` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta arriba=#[derive(Debug)], texto=\"{robot}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Retrato` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0277]: `Retrato` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:15\n  |\n9 |     println!(\"{robot}\");\n  |               ^^^^^^^ `Retrato` cannot be formatted with the default formatter\n  |\nhelp: the trait `std::fmt::Display` is not implemented for `Retrato`\n --> src/main.rs:2:1\n  |\n2 | struct Retrato {\n  | ^^^^^^^^^^^^^^\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Retrato` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Retrato`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta arriba=#[derive(Debug)], texto=\"{robot:?}\"",
+      "compila": true,
+      "salida": "Bigote: true\nRetrato { bigote: true }\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta arriba=// Retrato robot, texto=\"{robot:#?}\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Retrato` doesn't implement `Debug`",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error[E0277]: `Retrato` doesn't implement `Debug`\n --> src/main.rs:9:15\n  |\n9 |     println!(\"{robot:#?}\");\n  |               ^^^^^^^^^^ `Retrato` cannot be formatted using `{:?}` because it doesn't implement `Debug`\n  |\n  = help: the trait `Debug` is not implemented for `Retrato`\nhelp: consider annotating `Retrato` with `#[derive(Debug)]`\n  |\n2 + #[derive(Debug)]\n3 | struct Retrato {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Retrato` cannot be formatted using `{:?}` because it doesn't implement `Debug`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Debug` is not implemented for `Retrato`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Retrato` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

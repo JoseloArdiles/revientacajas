@@ -1,0 +1,91 @@
+# Guion G10-el-edificio: el *crate* y sus módulos, unos dentro de otros (C10.1 y C10.2). Compila.
+id = "G10-el-edificio"
+titulo = "El organigrama: cada despacho en su departamento"
+escena = "organigrama"
+codigo = '''
+mod padron {
+    pub fn turno() -> u32 {
+        47
+    }
+
+    pub mod altas {
+        pub fn turno() -> u32 {
+            3
+        }
+    }
+}
+
+mod multas {
+    pub fn turno() -> u32 {
+        12
+    }
+}
+
+fn main() {
+    println!("Padrón: {}", padron::turno());
+    println!("Altas: {}", padron::altas::turno());
+    println!("Multas: {}", multas::turno());
+}
+'''
+resultado = { tipo = "compila", salida = "Padrón: 47\nAltas: 3\nMultas: 12\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "se pone con su departamento, en la línea 1" },
+    { linea = 3, motivo = "el número sale al pedirlo, en la línea 20" },
+    { linea = 7, motivo = "se pone con su departamento, en la línea 6" },
+    { linea = 8, motivo = "el número sale al pedirlo, en la línea 21" },
+    { linea = 14, motivo = "se pone con su departamento, en la línea 13" },
+    { linea = 15, motivo = "el número sale al pedirlo, en la línea 22" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "despacho", ruta = "padron", clase = "modulo" },
+    { op = "despacho", ruta = "padron::turno", clase = "funcion", publico = true },
+]
+narracion = "El edificio entero es el «crate»: tu programa. Dentro, el departamento `padron`, con un despacho que da turno."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "despacho", ruta = "padron::altas", clase = "modulo", publico = true },
+    { op = "despacho", ruta = "padron::altas::turno", clase = "funcion", publico = true },
+]
+narracion = "Un departamento puede llevar otro dentro. `altas` está en `padron`, y también tiene su `turno`."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "despacho", ruta = "multas", clase = "modulo" },
+    { op = "despacho", ruta = "multas::turno", clase = "funcion", publico = true },
+]
+narracion = "Otro departamento y otro `turno`. Los tres se llaman igual, pero cada uno está en su sitio."
+
+[[paso]]
+linea = 19
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "`main` es la puerta a la calle: por ahí empieza el programa. Los `mod` no se ejecutan, solo dicen dónde está cada cosa."
+
+[[paso]]
+linea = 20
+ops = [
+    { op = "visitar", ruta = "padron::turno" },
+    { op = "imprimir", texto = "Padrón: 47" },
+]
+narracion = "De puerta en puerta: `padron` y, dentro, `turno`."
+
+[[paso]]
+linea = 21
+ops = [
+    { op = "visitar", ruta = "padron::altas::turno" },
+    { op = "imprimir", texto = "Altas: 3" },
+]
+narracion = "Este está un piso más adentro, y el camino lleva un nombre más."
+
+[[paso]]
+linea = 22
+ops = [
+    { op = "visitar", ruta = "multas::turno" },
+    { op = "imprimir", texto = "Multas: 12" },
+]
+narracion = "El de `multas` es otra función distinta. El camino dice cuál."

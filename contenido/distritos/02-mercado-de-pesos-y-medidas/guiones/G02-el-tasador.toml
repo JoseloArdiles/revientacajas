@@ -1,0 +1,79 @@
+# Guion G02-el-tasador: el programa de la caja del distrito, J02. De aquí sale la tabla de R02.31.
+id = "G02-el-tasador"
+titulo = "La caja del tasador"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let oro = (12.0, 55.5);
+    let valor = oro.0 * oro.1;
+    let cajas = [250, 6];
+    let mut cerrojos: u32 = cajas[0];
+    cerrojos += cajas[1];
+    let inicial: char = 'T';
+    println!("{valor} {cerrojos} {inicial}");
+}
+'''
+resultado = { tipo = "compila", salida = "666 256 T\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`, con la bandeja vacía."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "oro", valor = { tupla = [{ decimal = "12.0" }, { decimal = "55.5" }] } },
+]
+narracion = "Un estuche con dos piezas: los gramos de oro y el precio de cada uno. Las dos llevan punto, así que se podrán multiplicar."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "oro" },
+    { op = "declarar", variable = "valor", valor = { decimal = "666" } },
+]
+narracion = "12.0 por 55.5 son 666 justos. Es un `f64`, pero sin nada detrás del punto se escribe a secas: 666."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "cajas", tipo = "[u32; 2]", valor = { fila = [{ entero = 250 }, { entero = 6 }] } },
+]
+narracion = "Una fila de dos números. Son `u32` porque acabarán dentro de `cerrojos`: el Escribano lo deduce de la línea siguiente."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "cajas" },
+    { op = "declarar", variable = "cerrojos", tipo = "u32", mutable = true, valor = { entero = 250 } },
+]
+narracion = "`cajas[0]` es el primero: 250. El casillero lleva `mut`, porque la línea siguiente lo va a cambiar."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "cajas" },
+    { op = "calcular", variable = "cerrojos", operador = "suma", numero = 6 },
+]
+narracion = "Se suma `cajas[1]`, un 6. Son 256: en un `u8` no cabría por uno, y en un `u32` va con holgura."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "inicial", tipo = "char", valor = { caracter = "T" } }]
+narracion = "Una ficha suelta, entre comillas simples."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "valor" },
+    { op = "usar", variable = "cerrojos" },
+    { op = "usar", variable = "inicial" },
+    { op = "imprimir", texto = "666 256 T" },
+]
+narracion = "Se imprimen los tres. Cada valor ha ido de principio a fin en su molde."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja."

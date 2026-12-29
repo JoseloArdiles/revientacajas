@@ -1,0 +1,54 @@
+# Guion G13-el-par-a-medida: un `struct` genérico, ajustado a dos tipos (C13.2). Compila.
+id = "G13-el-par-a-medida"
+titulo = "Un formulario a medida"
+escena = "insignias"
+codigo = '''
+struct Par<T> {
+    uno: T,
+    otro: T,
+}
+
+fn main() {
+    let pesas = Par {
+        uno: 1500,
+        otro: 900,
+    };
+    let letras = Par {
+        uno: 'A',
+        otro: 'Z',
+    };
+    println!("{} y {}", pesas.uno, pesas.otro);
+    println!("{} y {}", letras.uno, letras.otro);
+}
+'''
+resultado = { tipo = "compila", salida = "1500 y 900\nA y Z\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "un campo del molde: sale con la línea 1" },
+    { linea = 3, motivo = "un campo del molde: sale con la línea 1" },
+    { linea = 6, motivo = "aquí no se dibuja la bandeja de `main`" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "oferta", nombre = "Par", firma = "struct Par<T>" }]
+narracion = "Un formulario también puede ser un molde. Sus dos campos dicen `T`: serán del mismo tipo, sea el que sea."
+
+[[paso]]
+linea = 7
+ops = [{ op = "tallar", funcion = "Par", tipo = "i32" }]
+narracion = "El primer campo lleva un 1500, así que en este par `T` es `i32`. En el segundo campo también."
+
+[[paso]]
+linea = 11
+ops = [{ op = "tallar", funcion = "Par", tipo = "char" }]
+narracion = "Otro par, con dos letras. Este es un `Par<char>`: para el Escribano es un tipo distinto del anterior."
+
+[[paso]]
+linea = 15
+ops = [{ op = "imprimir", texto = "1500 y 900" }]
+narracion = "Se usan como cualquier formulario."
+
+[[paso]]
+linea = 16
+ops = [{ op = "imprimir", texto = "A y Z" }]
+narracion = "Con `Vec<T>` y con `Option<T>` llevas haciendo esto desde el principio: un molde, y cada uno a su medida."

@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.34. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.34-a-quien-le-hace-falta-tapa.toml
+---
+{
+  "reto": "R01.34",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `caja`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `caja`\n --> src/main.rs:5:5\n  |\n2 |     let caja = 40;\n  |         ---- first assignment to `caja`\n...\n5 |     caja -= parte;\n  |     ^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut caja = 40;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `caja`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.55"
+tipo = "encargo"
+titulo = "Cambiar lo que no cambia"
+nivel = "N2"
+conceptos = ["C01.8"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Una variable puede llevar `mut`, pero una constante no cambia nunca. ¿Qué línea hay que añadir en `main` para intentarlo con `LONGITUD` y que salga el artículo E0070?"
+libro = "3.1"
+explicacion = """
+E0070 dice que a la izquierda del `=` tiene que haber un **sitio** donde guardar, y una constante no lo es: el Escribano pone
+su valor allí donde aparece el nombre, como si hubieras escrito el número. `4 = 5` tampoco tendría sentido. Borra esa línea
+antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Intenta hacer con `LONGITUD` lo que harías con una variable `mut`." },
+    { herramienta = "rayos_x", texto = "Escribe en `main` una línea que le dé un valor nuevo, sin `let` ni `const`." },
+    { herramienta = "chuleta", texto = "`LONGITUD = 5;`, como primera línea de `main`." },
+]
+
+[encargo]
+etapa = "etapa05_azar"
+validacion = "sabotaje"
+errores_minimos = ["E0070"]

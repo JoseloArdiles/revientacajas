@@ -1,0 +1,39 @@
+# Guion G06-caja-cerrada: la lámina de R06.6, con su mismo código. No compila, E0596: no se puede pedir un pase de obra
+# de algo que su dueño no puede cambiar (C06.2).
+id = "G06-caja-cerrada"
+titulo = "Algo más para la mochila"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mochila = String::from("ganzúa");
+    let r = &mut mochila;
+    r.push_str(", linterna");
+    println!("{r}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0596", linea = 3 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "mochila", tipo = "String", valor = { texto = "ganzúa" } }]
+narracion = "`mochila` es dueño de la taquilla 08. Mira su casillero: pone `String`, sin `mut` al lado."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "mochila", a = "r", tipo = "obra" }]
+narracion = "`r` pide un pase de obra. Pero `mochila` no lleva `mut`: ni ella puede cambiar lo suyo, así que tampoco puede dar permiso a otro. Artículo E0596."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "r", nuevo = { texto = "ganzúa, linterna" } }]
+narracion = "Aquí escribiría `r`. Con `let mut mochila` en la línea 2, podría."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "r" }]
+narracion = "Y aquí leería el resultado: con un pase de obra también se puede mirar."

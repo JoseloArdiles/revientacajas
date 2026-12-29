@@ -2,7 +2,9 @@
 //!
 //! - `conceptos.toml`: las llaves del llavero;
 //! - `malentendidos.toml`: las ideas equivocadas que descubren las opciones incorrectas;
-//! - `libro.toml`: las direcciones del Libro.
+//! - `libro.toml`: las direcciones del Libro;
+//! - `errores-rustc.toml`: las fichas del Escribano, que se comprueban en [`super::escribano`];
+//! - `glosario.toml`: lo que abre cada `[[término]]`, que se comprueba en [`super::glosario`].
 //!
 //! Aquí se comprueba cada catálogo por dentro. Que los retos citen cosas que existen se comprueba en
 //! [`super::referencias`].
@@ -13,19 +15,25 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::Problemas;
+use super::cuaderno;
 use super::distrito::parada_de;
+use super::escribano::{self, ErroresFuente};
 use super::fuente::*;
+use super::glosario::{self, GlosarioFuente};
 use super::textos::{self, TerminoProhibido};
 use super::validar::coincide;
 
-/// Los tres catálogos, con su texto tal cual (para buscar comentarios `# lint: permitir`).
+/// Los catálogos, con su texto tal cual (para buscar comentarios `# lint: permitir`).
 #[derive(Debug, Default)]
 pub struct Catalogos {
     pub conceptos: Leido<ConceptosFuente>,
     pub malentendidos: Leido<MalentendidosFuente>,
     pub libro: Leido<LibroFuente>,
+    pub errores: Leido<ErroresFuente>,
+    pub glosario: Leido<GlosarioFuente>,
 }
 
+/// Un archivo leído: de dónde sale, su texto y lo que significa.
 #[derive(Debug, Default)]
 pub struct Leido<T> {
     pub ruta: String,
@@ -156,6 +164,9 @@ pub fn validar(catalogos: &Catalogos, terminos: &[TerminoProhibido], problemas: 
     validar_conceptos(catalogos, terminos, problemas);
     validar_malentendidos(catalogos, terminos, problemas);
     validar_libro(&catalogos.libro, problemas);
+    escribano::validar(&catalogos.errores, terminos, problemas);
+    glosario::validar(&catalogos.glosario, terminos, problemas);
+    cuaderno::avisar_de_los_que_faltan(catalogos, problemas);
 }
 
 fn validar_conceptos(
@@ -187,13 +198,6 @@ fn validar_conceptos(
                 ruta,
                 &campo,
                 format!("«{}» no es un distrito: formato 05-el-puerto", c.distrito),
-            );
-        }
-        if let Some(malo) = c.glosario.iter().find(|t| !coincide(PATRON_SLUG, t)) {
-            problemas.error(
-                ruta,
-                &campo,
-                format!("«{malo}» no es un término del glosario"),
             );
         }
         for previo in &c.prerrequisitos {

@@ -1,0 +1,44 @@
+# Guion G05-copias-de-bolsillo: los tipos `Copy` se copian solos (C05.6), con una tupla en vez de un número suelto:
+# el número es la pregunta de R05.2. Compila.
+id = "G05-copias-de-bolsillo"
+titulo = "Lo que se fotocopia solo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let puesto = (3, 'B');
+    let copia = puesto;
+    println!("Muelle {}", puesto.0);
+    println!("Grada {}", copia.1);
+}
+'''
+resultado = { tipo = "compila", salida = "Muelle 3\nGrada B\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "puesto", valor = { tupla = [
+        { entero = 3 },
+        { caracter = "B" },
+    ] } },
+]
+narracion = "`puesto` es una tupla con un número y una letra suelta. Está entera en la bandeja: no hay llave ni taquilla."
+
+[[paso]]
+linea = 3
+ops = [{ op = "copiar", de = "puesto", a = "copia" }]
+narracion = "Los números y las letras sueltas se copian tal cual, y una tupla hecha solo con ellos, también. Sale una fotocopia, y nadie se queda sin lo suyo."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "puesto.0" }, { op = "imprimir", texto = "Muelle 3" }]
+narracion = "`puesto` se puede seguir usando: no ha entregado nada."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "copia.1" }, { op = "imprimir", texto = "Grada B" }]
+narracion = "Y `copia` también. A los tipos que se fotocopian solos se les llama `Copy`."

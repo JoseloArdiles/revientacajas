@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.2"
+tipo = "elegir_tipo"
+titulo = "El tasador del mercado"
+nivel = "N2"
+conceptos = ["C02.1", "C02.4"]
+estado = "publicado"
+enunciado = "El tasador apunta tres datos. Elige para cada uno un tipo en el que quepan todos sus valores, no solo el de hoy:"
+enunciado_facil = "El tasador apunta 3 datos. Elige un tipo para cada uno. En ese tipo tienen que caber todos sus valores, no solo el de hoy:"
+libro = "3.2"
+explicacion = """
+Cada dato pide su tipo. El saldo puede bajar de cero, así que necesita signo y sitio: `i32`. Los gramos nunca son
+negativos, y 900 no caben en 8 bits: `u32`. El precio lleva punto: `f64`. Los números sin punto y con punto no se cambian
+solos: en un `u32` no entra un 12.5, ni en un `f64`, un 240 sin punto.
+"""
+explicacion_facil = """
+Cada dato necesita un tipo distinto:
+
+- El saldo puede bajar de 0. Necesita signo y sitio para 1200: `i32`.
+- Los gramos nunca bajan de 0. Llegan a 900, y en 8 bits no caben: `u32`.
+- El precio lleva punto: `f64`.
+
+Rust no cambia solo un número sin punto por uno con punto.
+En un `u32` no cabe 12.5.
+En un `f64` no vale 240: hay que escribir 240.0.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada dato, tres preguntas: ¿puede bajar de cero? ¿Lleva punto? ¿Puede pasar de 255?" },
+    { herramienta = "rayos_x", texto = "El ejemplo es solo el valor de hoy. En los dos primeros decide lo que pone detrás del dato; en el tercero, el punto." },
+    { herramienta = "chuleta", texto = "Una temperatura de `-15` cabe en un `i8`, una edad en un `u8` y `1.75` metros, en un `f64`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["u8", "i8", "u32", "i32", "f64"]
+
+[[elegir_tipo.filas]]
+dato = "Saldo de un cliente, que puede bajar de cero"
+variable = "saldo"
+valor = "1200"
+mejor = "i32"
+feedback_general = "Hacen falta tres cosas: signo, porque puede bajar de cero; sitio, porque 1200 no cabe en 8 bits; y un tipo de enteros, porque no lleva punto. Las tiene el `i32`."
+
+[[elegir_tipo.filas.desaconsejados]]
+tipo = "u32"
+malentendido = "la-u-admite-negativos"
+feedback = "Para el saldo de hoy hay sitio de sobra. Pero la `u` es de «sin signo», y el día que el cliente deba dinero estará por debajo de cero."
+
+[[elegir_tipo.filas]]
+dato = "Gramos de una pieza: las hay de hasta 900"
+variable = "gramos"
+valor = "240"
+mejor = "u32"
+validos = ["i32"]
+nota_validos = "El `i32` también vale. Con un `u32` queda dicho, además, que un peso no baja de cero."
+feedback_general = "Es un número sin punto que llega al 900. Un `f64` lo pide con punto, y un `i8` acaba en el 127: va en un `u32`."
+
+[[elegir_tipo.filas.desaconsejados]]
+tipo = "u8"
+malentendido = "cualquier-tipo-sirve"
+feedback = "Para la pieza de hoy valdría. Con una de 900 gramos se queda corto: su tope es el 255."
+
+[[elegir_tipo.filas]]
+dato = "Precio de cada gramo"
+variable = "precio"
+valor = "12.5"
+mejor = "f64"
+feedback_general = "Lleva punto. Los tipos que empiezan por `u` o por `i`, por grandes que sean, solo guardan enteros: aquí va un `f64`."
+
+[porque]
+razones = [
+    { texto = "Cuentan todos los valores que puede tener el dato, no solo el de hoy", correcta = true },
+    { texto = "Basta con que quepa el valor de hoy: el tipo se estira si hace falta", malentendido = "cualquier-tipo-sirve" },
+    { texto = "Con sitio de sobra, un tipo sin signo también baja de cero", malentendido = "la-u-admite-negativos" },
+]

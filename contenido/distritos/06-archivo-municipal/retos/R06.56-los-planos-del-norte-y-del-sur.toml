@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.56"
+tipo = "ordenar"
+titulo = "Los planos del norte y del sur"
+nivel = "N3"
+conceptos = ["C06.5", "C01.3"]
+estado = "publicado"
+enunciado = "Alguien ha apuntado al revés cuántos planos hay en cada sala. Con los pases `a` y `b`, ordena las líneas para que los dos números cambien de sitio y se imprima `9 y 4`. Sobran dos:"
+enunciado_facil = "Alguien ha apuntado al revés cuántos planos hay en cada sala. Usa los pases `a` y `b` para cambiar de sitio los 2 números. Ordena las líneas para que imprima `9 y 4`. Sobran 2:"
+codigo = '''
+fn main() {
+    let mut norte = 4;
+    let mut sur = 9;
+    let a = &mut norte;
+    let b = &mut sur;
+    let antes = *a;
+    *a = *b;
+    *b = antes;
+    println!("{norte} y {sur}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Al escribir en `*a`, lo que había se pierde. Por eso primero se guarda: `let antes = *a;` sigue la flecha y saca una fotocopia del 4.
+Después, el 9 de la sala sur se copia en la norte, y el 4 guardado va a la sur. Con `norte` y `sur` a secas no se podría: mientras `a`
+y `b` se vayan a usar, la puerta está cerrada también para sus dueños.
+"""
+explicacion_facil = """
+Al escribir en `*a`, el número que había se pierde. Por eso se guarda antes:
+
+1. `let antes = *a;` sigue la flecha y copia el 4.
+2. `*a = *b;` copia el 9 en la sala norte.
+3. `*b = antes;` pone el 4 en la sala sur.
+
+Con `norte` y `sur` no se podría.
+Mientras `a` y `b` se usen, sus dueños no pueden leer ni escribir.
+"""
+guion = "G06-los-planos-del-norte-y-del-sur"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si se escribe en una sala, ¿qué pasa con el número que había en ella? ¿Hace falta todavía?" },
+    { herramienta = "rayos_x", texto = "Hay dos parejas de líneas casi iguales. En cada pareja, una sigue la flecha del pase y la otra usa el nombre del dueño." },
+    { herramienta = "chuleta", texto = "Para cambiar de sitio lo que hay en dos vasos hace falta un tercero vacío. Lo primero que se hace es llenar ese." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+9 y 4
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 4, 5, 9, 10]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let antes = norte;"
+sustituye = 6
+malentendido = "la-obra-no-cierra-al-dueno"
+feedback = "Ese 4 es el que hace falta. Pero `a` tiene un pase de obra y se usa más abajo: mientras tanto, `norte` no se puede leer."
+resultado = "no_compila"
+errores = [{ codigo = "E0503", linea = 6 }]
+
+[[ordenar.trampas]]
+texto = "*sur = antes;"
+sustituye = 8
+malentendido = "el-asterisco-va-en-el-dueno"
+feedback = "El 4 va a la sala sur, sí. Pero `sur` es un número, no una flecha: el `*` se le pone al pase, que es quien la tiene."
+resultado = "no_compila"
+errores = [{ codigo = "E0614", linea = 8 }]

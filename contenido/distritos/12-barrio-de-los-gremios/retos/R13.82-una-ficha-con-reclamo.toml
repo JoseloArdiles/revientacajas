@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.82"
+tipo = "encargo"
+titulo = "Una ficha con reclamo"
+nivel = "N2"
+conceptos = ["C13.5"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Todas las fichas de la tienda se escriben igual, porque `ficha` viene hecha en el `trait`. Dale a `RayosX` la suya, para que termine así:"
+libro = "10.2"
+explicacion = """
+Un método por defecto es un ofrecimiento: quien no escribe el suyo usa el del `trait`. En cuanto `RayosX` escribe su `ficha`,
+vale la suya, y las otras herramientas siguen con la de todas. La tienda ni se entera: llama a `ficha` y cada una responde a
+su manera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`ficha` ya está escrita dentro del `trait`. Puedes copiarla entera." },
+    { herramienta = "rayos_x", texto = "Pégala dentro de `impl Herramienta for RayosX` y cambia solo el final del `format!`." },
+    { herramienta = "chuleta", texto = "El `format!` empieza por `\"[{}] {} ..... {} monedas  ({}) ¡OFERTA!\"`, y detrás van los mismos cuatro datos." },
+]
+
+[encargo]
+etapa = "etapa10_traits"
+validacion = "salida_contiene"
+texto = "¡OFERTA!"

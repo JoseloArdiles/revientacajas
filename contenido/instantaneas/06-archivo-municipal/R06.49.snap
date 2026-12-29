@@ -1,0 +1,197 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.49-la-llave-de-mas.toml
+---
+{
+  "reto": "R06.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 17,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:17:9\n   |\n17 |     let mut equipo = String::from(\"cuerda\");\n   |         ----^^^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `equipo`",
+          "linea": 23,
+          "columna": 25,
+          "texto": "error[E0382]: borrow of moved value: `equipo`\n  --> src/main.rs:23:25\n   |\n17 |     let mut equipo = String::from(\"cuerda\");\n   |         ---------- move occurs because `equipo` has type `String`, which does not implement the `Copy` trait\n...\n21 |     let obra = equipo;\n   |                ------ value moved here\n22 |     anadir_herramienta(obra, \"lupa\");\n23 |     println!(\"Después: {equipo}\");\n   |                         ^^^^^^ value borrowed here after move\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n21 |     let obra = equipo.clone();\n   |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 23
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `equipo` has type `String`, which does not implement the `Copy` trait",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 21
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta da=&mut equipo, pide=mochila: &mut String",
+      "compila": true,
+      "salida": "Antes: cuerda\nTotal: 1\nDespués: cuerda, lupa\nTotal: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta da=&equipo, pide=mochila: &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*mochila` as mutable, as it is behind a `&` reference",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `*mochila` as mutable, as it is behind a `&` reference\n --> src/main.rs:3:9\n  |\n3 |         mochila.push_str(\", \");\n  |         ^^^^^^^ `mochila` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n1 | fn anadir_herramienta(mochila: &mut String, nueva: &str) {\n  |                                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`mochila` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*mochila` as mutable, as it is behind a `&` reference",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*mochila` as mutable, as it is behind a `&` reference\n --> src/main.rs:5:5\n  |\n5 |     mochila.push_str(nueva);\n  |     ^^^^^^^ `mochila` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n1 | fn anadir_herramienta(mochila: &mut String, nueva: &str) {\n  |                                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`mochila` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 17,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:17:9\n   |\n17 |     let mut equipo = String::from(\"cuerda\");\n   |         ----^^^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta da=equipo.clone(), pide=mut mochila: String",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 17,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:17:9\n   |\n17 |     let mut equipo = String::from(\"cuerda\");\n   |         ----^^^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: cuerda\nTotal: 1\nDespués: cuerda\nTotal: 1\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta da=equipo, pide=mochila: &mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 22,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:22:24\n   |\n22 |     anadir_herramienta(obra, \"lupa\");\n   |     ------------------ ^^^^ expected `&mut String`, found `String`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn anadir_herramienta(mochila: &mut String, nueva: &str) {\n   |    ^^^^^^^^^^^^^^^^^^ --------------------\nhelp: consider mutably borrowing here\n   |\n22 |     anadir_herramienta(&mut obra, \"lupa\");\n   |                        ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut String`, found `String`",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 22
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider mutably borrowing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

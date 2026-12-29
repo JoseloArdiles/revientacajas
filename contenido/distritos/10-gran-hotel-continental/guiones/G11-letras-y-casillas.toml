@@ -1,0 +1,39 @@
+# Guion G11-letras-y-casillas: `len()` y `chars().count()` con la misma cinta (C11.6). Compila.
+# Es la lámina del plan; la de R11.2 es otra, para que el plan no enseñe su respuesta.
+id = "G11-letras-y-casillas"
+titulo = "Letras y casillas"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let postre = String::from("piñón");
+    println!("{}", postre.len());
+    println!("{}", postre.chars().count());
+}
+'''
+resultado = { tipo = "compila", salida = "7\n5\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "postre", tipo = "String", valor = { texto = "piñón" } }]
+narracion = "Cinco letras en una cinta de siete casillas: la `ñ` y la `ó` ocupan dos cada una."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "postre" },
+    { op = "imprimir", texto = "7" },
+]
+narracion = "`len()` cuenta casillas, que son bytes: 7."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "postre" },
+    { op = "imprimir", texto = "5" },
+]
+narracion = "`chars().count()` va letra por letra: 5."

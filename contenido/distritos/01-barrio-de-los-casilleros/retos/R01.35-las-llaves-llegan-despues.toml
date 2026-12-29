@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.35"
+tipo = "hueco"
+titulo = "Las llaves llegan después"
+nivel = "N2"
+conceptos = ["C01.9", "C01.3"]
+estado = "publicado"
+enunciado = "La línea 2 crea `llaves` sin darle ningún valor. Escribe la línea que falta para que imprima `Tengo 6 llaves`:"
+codigo = '''
+fn main() {
+    let llaves: u32;
+    @@llenar@@
+    println!("Tengo {llaves} llaves");
+}
+'''
+libro = "3.1"
+explicacion = """
+La variable ya existe: solo hay que darle su valor con `=`, sin repetir el `let`. Tampoco hace falta `mut`, porque es el
+primer valor que recibe, y eso no es un cambio. Sin esa línea, el Escribano no dejaría leerla: artículo E0381.
+"""
+explicacion_facil = """
+La variable ya existe. Solo falta darle un valor con `=`.
+No hay que repetir el `let`.
+Tampoco hace falta `mut`: el primer valor no es un cambio.
+
+Sin esa línea, la variable está vacía y no se puede leer.
+Es el artículo E0381.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué le falta a esa variable, si ya tiene nombre y tipo?" },
+    { herramienta = "rayos_x", texto = "La línea 4 lee la variable. En la 3 tiene que recibir ya el número del cartel.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Con `let hora: u32;` escrito antes, el valor se le da así: `hora = 3;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tengo 6 llaves
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "llenar"
+ancho = 18
+aceptadas = [
+    { texto = "llaves = 6;" },
+    { texto = "let llaves = 6;", nota = "Imprime lo mismo, pero crea otra variable delante. La de la línea 2 se queda sin usar, y el Escribano lo avisa." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "mut llaves = 6;"
+malentendido = "mut-para-el-primer-valor"
+feedback = "`mut` solo se escribe detrás de `let`, al crear la variable. Y aquí no hace falta: es el primer valor que recibe."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "llaves = 6"
+malentendido = "llaves-sin-pareja"
+feedback = "La instrucción es la buena. Solo falta el `;` del final, que la separa de la siguiente."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "llaves == 6;"
+malentendido = "comparar-es-guardar"
+feedback = "Con dos signos se pregunta si vale 6, y no se guarda nada. Para dar un valor va uno solo."
+resultado = "no_compila"
+errores = [{ codigo = "E0381", linea = 3 }]

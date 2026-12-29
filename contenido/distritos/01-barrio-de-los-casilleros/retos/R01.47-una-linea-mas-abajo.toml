@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.47"
+tipo = "opcion_multiple"
+titulo = "Una línea más abajo"
+nivel = "N3"
+conceptos = ["C01.7", "C01.6", "C01.5"]
+estado = "publicado"
+enunciado = "Tal como está, imprime `Fondo: 60`. Si el cartel de la línea 6 se pusiera debajo de la `}` de la línea 7, ¿qué saldría?"
+enunciado_facil = "Este programa imprime `Fondo: 60`. Imagina que el cartel de la línea 6 va debajo de la `}` de la línea 7. ¿Qué imprime entonces?"
+codigo = '''
+fn main() {
+    let mut fondo = 40;
+    {
+        fondo -= 10;
+        let fondo = fondo * 2;
+        println!("Fondo: {fondo}");
+    }
+}
+'''
+libro = "3.1"
+explicacion = """
+Dentro del bloque hay dos casilleros `fondo`. La línea 4 va antes del segundo `let`, así que cambia el **de fuera**: de 40
+a 30. La 5 crea otro delante, con 60, y ese se va con la `}`. Debajo de ella vuelve a verse el de fuera, con sus 30: cerrar
+un bloque se lleva lo que nació dentro, pero no deshace lo que cambió fuera.
+"""
+explicacion_facil = """
+Un bloque es lo que va entre `{` y `}`.
+Dentro de este bloque hay 2 variables con el nombre `fondo`.
+
+- La línea 4 va antes del segundo `let`. Cambia la variable **de fuera**: de 40 a 30.
+- La línea 5 crea otra variable `fondo`, que vale 60.
+
+La segunda variable desaparece con la `}`.
+Debajo de la `}` se lee la de fuera, que vale 30.
+
+Al cerrar un bloque se va lo que se creó dentro.
+Lo que cambió fuera se queda cambiado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos casilleros `fondo` hay? ¿En qué línea nace cada uno, y qué llave se lo lleva?" },
+    { herramienta = "rayos_x", texto = "En la línea 4 todavía no ha nacido el segundo `fondo`. ¿A cuál le quita 10?", lineas = [2, 4, 5] },
+    { herramienta = "chuleta", texto = "Desde una sala apagas la luz del pasillo y cuelgas un cuadro. Al salir, el cuadro se queda dentro y el pasillo sigue a oscuras." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Fondo: 60
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`Fondo: 60`"
+malentendido = "el-bloque-no-se-cierra"
+feedback = "Ese 60 está en el casillero de la línea 5, que nace dentro del bloque. La `}` se lo lleva, y debajo ya no se puede leer."
+
+[[opcion_multiple.opciones]]
+texto = "`Fondo: 40`"
+malentendido = "el-bloque-deshace-los-cambios"
+feedback = "Has visto que el de dentro desaparece. Pero la línea 4 no lleva `let`: cambió el de fuera, y ese cambio no se deshace al cerrar la llave."
+
+[[opcion_multiple.opciones]]
+texto = "`Fondo: 30`"
+correcta = true
+al_acertar = "Debajo de la `}` se lee el casillero de fuera, y la línea 4 lo había dejado en 30."
+
+[[opcion_multiple.opciones]]
+texto = "No compilaría: ahí ya no hay `fondo`"
+malentendido = "el-bloque-se-lleva-lo-de-fuera"
+feedback = "Se va el que nace en la línea 5. El otro se creó en la 2, fuera del bloque, y dura hasta la `}` de `main`."
+
+[porque]
+razones = [
+    { texto = "Al cerrar la llave, todo vuelve a como estaba antes de abrirla", malentendido = "el-bloque-deshace-los-cambios" },
+    { texto = "La línea 5 cambia el valor que había creado la línea 2", malentendido = "la-sombra-cambia-la-de-fuera" },
+    { texto = "La línea 4 cambia el de fuera; la 5 crea otro que no dura", correcta = true },
+]

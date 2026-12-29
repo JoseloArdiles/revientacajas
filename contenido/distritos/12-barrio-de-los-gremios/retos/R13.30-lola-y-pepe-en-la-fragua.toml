@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.30"
+tipo = "predecir_salida"
+titulo = "Lola y Pepe en la fragua"
+nivel = "N2"
+conceptos = ["C13.7"]
+estado = "publicado"
+enunciado = "En la fragua se apunta qué hace cada cual. ¿Qué imprime este programa?"
+codigo = '''
+use std::fmt;
+
+#[derive(Debug)]
+enum Turno {
+    Fuelle,
+    Yunque,
+}
+
+impl fmt::Display for Turno {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Turno::Fuelle => write!(f, "aviva el fuego"),
+            Turno::Yunque => write!(f, "sujeta la pieza"),
+        }
+    }
+}
+
+fn main() {
+    println!("Lola: {}", Turno::Fuelle);
+    println!("Pepe: {:?}", Turno::Yunque);
+}
+'''
+libro = "10.2"
+explicacion = """
+`{}` mira [[display|`Display`]], que está escrita a mano: sale lo que diga su `match`. `{:?}` mira [[debug|`Debug`]], que la ha hecho el Escribano
+con el [[derivar|`derive`]]: sale el nombre de la variante. Un tipo puede llevar las dos insignias, y cada hueco usa la suya.
+"""
+explicacion_facil = """
+- `{}` usa [[display|`Display`]]. Está escrito a mano: sale lo que dice su `match`.
+- `{:?}` usa [[debug|`Debug`]]. Lo ha escrito el [[derivar|`derive`]]: sale el nombre de la variante.
+
+Un tipo puede tener los 2 traits. Cada hueco usa el suyo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada hueco mira una insignia. ¿Quién ha hecho el examen de cada una?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay entre las llaves de los dos `println!`.", lineas = [3, 9, 19, 20] },
+    { herramienta = "chuleta", texto = "Si `struct Peso(u32);` deriva `Debug` y su `Display` escribe `80 kilos`, con `{}` sale `80 kilos`, y con `{:?}`, `Peso(80)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Lola: aviva el fuego
+Pepe: Yunque
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Lola: aviva el fuego
+Pepe: sujeta la pieza
+'''
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "La de Lola está bien. Pero `{:?}` no pasa por el `match`: mira `Debug`, y esa la ha hecho el Escribano."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Lola: Fuelle
+Pepe: Yunque
+'''
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "La de Pepe está bien. Pero `{}` no mira lo del `derive`: usa el `Display` que está escrito debajo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Lola: aviva el fuego
+Pepe: Turno::Yunque
+'''
+malentendido = "debug-escribe-la-ruta-entera"
+feedback = "Casi: `{:?}` pone solo el nombre de la variante, sin el de su `enum` delante."

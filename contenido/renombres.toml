@@ -1,0 +1,15 @@
+#:schema esquema/renombres.schema.json
+# Los identificadores que han cambiado desde que se publicó el juego, para que una partida guardada
+# siga encontrando lo suyo. Cada línea va del nombre antiguo al nuevo:
+#
+#   [retos]
+#   "R05.12" = "R05.61"
+#
+# Si algo se quita sin sustituto, no se apunta aquí: la partida lo deja aparte sin perder lo demás.
+# Los nombres antiguos no se borran nunca de este archivo.
+
+[cajas]
+
+[retos]
+
+[conceptos]

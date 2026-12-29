@@ -1,0 +1,92 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.53. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.53-un-sobre-dentro-de-otro.toml
+---
+{
+  "reto": "R08.53",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Cabe: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 18: println!(\"Cabe: {}\", pequeno.cabe_en(&grande));",
+      "compila": true,
+      "salida": "Cabe: true\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 18: println!(\"Cabe: {}\", Sobre::cabe_en(&pequeno, &grande));",
+      "compila": true,
+      "salida": "Cabe: true\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 18: println!(\"Cabe: {}\", pequeno::cabe_en(&grande));",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `pequeno` in this scope",
+          "linea": 18,
+          "columna": 26,
+          "texto": "error[E0433]: cannot find module or crate `pequeno` in this scope\n  --> src/main.rs:18:26\n   |\n18 |     println!(\"Cabe: {}\", pequeno::cabe_en(&grande));\n   |                          ^^^^^^^ use of unresolved module or unlinked crate `pequeno`\n   |\n   = help: you might be missing a crate named `pequeno`\nhelp: you may have meant to call an instance method\n   |\n18 -     println!(\"Cabe: {}\", pequeno::cabe_en(&grande));\n18 +     println!(\"Cabe: {}\", pequeno.cabe_en(&grande));\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `pequeno`",
+              "linea": 18
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `pequeno`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you may have meant to call an instance method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo incorrecto linea 18: println!(\"Cabe: {}\", cabe_en(&pequeno, &grande));",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `cabe_en` in this scope",
+          "linea": 18,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find function `cabe_en` in this scope\n  --> src/main.rs:18:26\n   |\n18 |     println!(\"Cabe: {}\", cabe_en(&pequeno, &grande));\n   |                          ^^^^^^^ not found in this scope\n   |\nhelp: use the `.` operator to call the method `cabe_en` on `&Sobre`\n   |\n18 -     println!(\"Cabe: {}\", cabe_en(&pequeno, &grande));\n18 +     println!(\"Cabe: {}\", (&pequeno).cabe_en(&grande));\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the `.` operator to call the method `cabe_en` on `&Sobre`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

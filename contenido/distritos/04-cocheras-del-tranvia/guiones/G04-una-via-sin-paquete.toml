@@ -1,0 +1,43 @@
+# Guion G04-una-via-sin-paquete: un `if` sin `else` no puede dar un valor (C04.3). No compila: E0317.
+id = "G04-una-via-sin-paquete"
+titulo = "Una vía que no entrega nada"
+escena = "vias"
+codigo = '''
+fn main() {
+    let viajeros = 0;
+    let aviso = if viajeros > 0 {
+        "Con cuidado"
+    };
+    println!("{aviso}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0317", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 4, motivo = "este texto solo llegaría si hubiera viajeros" },
+    { linea = 6, motivo = "el Escribano para en la línea 3: `aviso` podría quedarse sin valor" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano revisa el recorrido antes de que salga el tranvía."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "viajeros", valor = { entero = 0 } }]
+narracion = "`viajeros` vale 0."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "viajeros" },
+    { op = "decidir", condicion = "viajeros > 0", resultado = false },
+]
+narracion = "Detrás del `=` hay un `if`: `aviso` guardará lo que entregue la vía que se tome. Si la aguja da `true`, un texto."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "E0317", relacionadas = [4], mensaje = "sin `else`, cuando la aguja da `false` no llega ningún texto a `aviso`." },
+]
+narracion = "¿Y si da `false`? No hay otra vía: llega la caja vacía, `()`, que no es un texto. Falta un `else` que entregue algo."

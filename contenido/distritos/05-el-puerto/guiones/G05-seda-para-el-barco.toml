@@ -1,0 +1,68 @@
+# Guion G05-seda-para-el-barco: de aquí sale la tabla de R05.22. Una taquilla se vacía al acabar la función que se quedó la
+# llave, y la otra, al acabar `main` (C05.8). Compila.
+id = "G05-seda-para-el-barco"
+titulo = "Una carga sube y la otra se queda"
+escena = "memoria"
+codigo = '''
+fn subir(bulto: String) {
+    println!("A bordo: {bulto}");
+}
+
+fn main() {
+    let ancla = String::from("hierro");
+    let carga = String::from("seda");
+    subir(carga);
+    println!("En tierra: {ancla}");
+}
+'''
+resultado = { tipo = "compila", salida = "A bordo: seda\nEn tierra: hierro\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El programa empieza por `main`. A `subir` no la ha llamado nadie todavía."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "ancla", tipo = "String", valor = { texto = "hierro" } }]
+narracion = "`ancla` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "seda" } }]
+narracion = "Y `carga`, la de la 09. Dos taquillas, dos dueñas."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "subir", firma = 1, argumentos = [
+        { parametro = "bulto", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "`subir` pide un `String`, y `carga` entrega su llave a `bulto`. `ancla` no se ha movido."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "imprimir", texto = "A bordo: seda" },
+]
+narracion = "La llave de la seda la tiene `bulto`: puede leerla."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La bandeja de `subir` se retira con la llave dentro, y la taquilla de la seda se vacía aquí. La del hierro sigue llena: su dueña está en `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "ancla" },
+    { op = "imprimir", texto = "En tierra: hierro" },
+]
+narracion = "`ancla` conserva su llave."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar `main` se vacía la taquilla de `ancla`. `carga` también se va, pero con el gancho vacío: no vacía nada."

@@ -1,0 +1,139 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.21-la-ultima-ronda.toml
+---
+{
+  "reto": "R14.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Última ronda: a las 4\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta salida=&'a u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 1,
+          "columna": 30,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n --> src/main.rs:1:30\n  |\n1 | fn ultima(horas: &[u32]) -> &'a u32 {\n  |                              ^^ undeclared lifetime\n  |\nhelp: consider introducing lifetime `'a` here\n  |\n1 | fn ultima<'a>(horas: &[u32]) -> &'a u32 {\n  |          ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta salida=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n1 | fn ultima(horas: &[u32]) -> u32 {\n  |                             --- expected `u32` because of return type\n2 |     &horas[horas.len() - 1]\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `&u32`\n  |\nhelp: consider removing the borrow\n  |\n2 -     &horas[horas.len() - 1]\n2 +     horas[horas.len() - 1]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&u32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas salida=&'a u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 1,
+          "columna": 30,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n --> src/main.rs:1:30\n  |\n1 | fn ultima(horas: &[u32]) -> &'a u32 {\n  |                              ^^ undeclared lifetime\n  |\nhelp: consider introducing lifetime `'a` here\n  |\n1 | fn ultima<'a>(horas: &[u32]) -> &'a u32 {\n  |          ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas salida=&u32",
+      "compila": true,
+      "salida": "Última ronda: a las 4\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas salida=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n1 | fn ultima(horas: &[u32]) -> u32 {\n  |                             --- expected `u32` because of return type\n2 |     &horas[horas.len() - 1]\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `&u32`\n  |\nhelp: consider removing the borrow\n  |\n2 -     &horas[horas.len() - 1]\n2 +     horas[horas.len() - 1]\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&u32`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `u32` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

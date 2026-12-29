@@ -8,7 +8,11 @@
 //! las mismas lo comprueba `tests/clasico_terminal.rs`, que juega las dos cajas a la vez.
 //!
 //! Aquí solo está **la caja**. Lo que la rodea en la terminal (dinero, tienda, alarmas de la noche y
-//! rangos) es de la máquina del Tuerto y llegará con ella (NR15).
+//! rangos) está en `maquina.rs`, la máquina del Tuerto.
+//!
+//! **Rust que se ve aquí:** la combinación es un campo privado, y solo sale por
+//! [`Caja::combinacion_descubierta`], cuando ya no importa (parada 9). [`calcular_pistas`] recorre
+//! dos listas a la vez con `zip` (parada 15).
 //!
 //! ```
 //! use nucleo::clasico::{Pista, calcular_pistas};
@@ -18,7 +22,7 @@
 //! assert_eq!(marcas, "#~..");
 //! ```
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use crate::azar::Azar;
 
@@ -26,13 +30,14 @@ use crate::azar::Azar;
 pub const INTENTOS_SILENCIADOR: u8 = 3;
 
 /// Los tres tipos de caja del juego de terminal.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TipoCaja {
     Hucha,
     Fuerte,
     Banco,
 }
+json::nombres! { TipoCaja { Hucha, Fuerte, Banco } }
 
 impl TipoCaja {
     /// Cuántas cifras tiene la combinación.
@@ -55,7 +60,7 @@ impl TipoCaja {
 }
 
 /// Lo que dice la cerradura de cada cifra que pruebas.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Pista {
     /// `#`: la cifra está en su sitio.
@@ -65,8 +70,10 @@ pub enum Pista {
     /// `.`: la cifra no está.
     NoEsta,
 }
+json::nombres! { Pista { EnSuSitio, EnOtroSitio, NoEsta } }
 
 impl Pista {
+    /// Como se escribe en la terminal.
     pub fn simbolo(&self) -> char {
         match self {
             Pista::EnSuSitio => '#',
@@ -126,15 +133,16 @@ pub fn leer_combinacion(texto: &str, longitud: usize) -> Result<Vec<u8>, String>
 }
 
 /// Un intento ya hecho, con sus pistas.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Intento {
     pub cifras: Vec<u8>,
     pub pistas: Vec<Pista>,
 }
+json::campos! { Intento { cifras, pistas } }
 
 /// Cómo va la caja.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Situacion {
     EnJuego,
@@ -144,7 +152,7 @@ pub enum Situacion {
 }
 
 /// Una caja clásica en juego.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Caja {
     tipo: TipoCaja,
     /// Sin `pub`, como en la terminal: nadie de fuera puede mirarla antes de tiempo.
@@ -154,6 +162,7 @@ pub struct Caja {
     /// Posiciones que ya ha revelado el estetoscopio.
     reveladas: Vec<usize>,
 }
+json::campos! { Caja { tipo, combinacion, intentos_restantes, intentos, reveladas } }
 
 impl Caja {
     /// Una caja con una combinación al azar, sin cifras repetidas.
@@ -216,6 +225,7 @@ impl Caja {
         self.intentos_restantes = self.intentos_restantes.saturating_add(INTENTOS_SILENCIADOR);
     }
 
+    /// Se calcula cada vez, sin guardarla: así no puede contradecir a los intentos.
     pub fn situacion(&self) -> Situacion {
         let acertada = self
             .intentos
@@ -232,6 +242,13 @@ impl Caja {
 
     pub fn cifras(&self) -> usize {
         self.combinacion.len()
+    }
+
+    /// Las cifras que ha dicho el estetoscopio, en su sitio.
+    pub fn reveladas(&self) -> Vec<Option<u8>> {
+        (0..self.combinacion.len())
+            .map(|n| self.reveladas.contains(&n).then(|| self.combinacion[n]))
+            .collect()
     }
 
     pub fn intentos(&self) -> &[Intento] {

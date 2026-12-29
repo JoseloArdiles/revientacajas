@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.23"
+tipo = "hueco"
+titulo = "Dos luces y un silbato"
+nivel = "N2"
+conceptos = ["C14.3", "C14.7"]
+estado = "publicado"
+enunciado = "La firma ya está escrita, y promete de dónde viene lo que sale. ¿Qué puede ir en el hueco?"
+enunciado_facil = "La firma ya está escrita. Dice de dónde viene lo que sale. ¿Qué puede ir en el hueco?"
+codigo = '''
+fn avisar<'a>(farol: &'a str, toque: &str) -> &'a str {
+    println!("Suena un {toque}");
+    @@salida@@
+}
+
+fn main() {
+    let farol = String::from("verde y rojo");
+    let luz = avisar(&farol, "silbato");
+    println!("Se ve {luz}");
+}
+'''
+libro = "10.3"
+explicacion = """
+El [[anotacion-de-lifetime|hilo]] une la salida con `farol`, y con nada más. Un trozo de `farol` cumple: son sus letras. `toque` va suelto, y devolverlo es el artículo E0621.
+Y lo que fabrica `format!` es un texto nuevo, que se va con la función: E0515.
+"""
+explicacion_facil = """
+El [[anotacion-de-lifetime|hilo `'a`]] ata la salida a `farol`, y a nada más.
+
+- Un trozo de `farol` vale: son sus letras.
+- `toque` no lleva el hilo. Devolverlo es el artículo E0621.
+- `format!` crea un texto nuevo, que desaparece con la función: artículo E0515.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué promete la función a quien la llama? El cuerpo tiene que cumplirlo." },
+    { herramienta = "rayos_x", texto = "`'a` se anuncia una vez y se usa dos. Busca qué une.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con `fn cerca<'a>(a: &'a [u32], b: &[u32]) -> &'a u32` se puede devolver `&a[0]`, pero no `&b[0]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Suena un silbato
+Se ve verde
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["toque", "&farol[..5]", "&format!(\"{farol}\")"]
+
+[[hueco.huecos]]
+id = "salida"
+ancho = 19
+aceptadas = [{ texto = "&farol[..5]" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "toque"
+malentendido = "basta-con-atar-una-entrada"
+feedback = "También ha entrado como pase, pero sin hilo. La firma promete algo de `farol`, y nada de `toque`."
+resultado = "no_compila"
+errores = [{ codigo = "E0621", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&format!(\"{farol}\")"
+malentendido = "devolver-un-pase-local"
+feedback = "Las letras serían las mismas, pero en un texto nuevo, que se va al terminar la función."
+resultado = "no_compila"
+errores = [{ codigo = "E0515", linea = 3 }]

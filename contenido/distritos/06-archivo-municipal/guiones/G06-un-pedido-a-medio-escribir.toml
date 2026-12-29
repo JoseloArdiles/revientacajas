@@ -1,0 +1,64 @@
+# Guion G06-un-pedido-a-medio-escribir: la lámina de R06.32, con su programa ya completo. Compila: durante una obra solo lee quien
+# tiene el pase (C06.3, C06.4).
+id = "G06-un-pedido-a-medio-escribir"
+titulo = "Un pedido a medio escribir"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut hoja = String::from("mapas");
+    let pluma = &mut hoja;
+    pluma.push_str(" y lupas");
+    println!("Ahora: {}", pluma);
+    pluma.push_str(", para hoy");
+    println!("Al final: {hoja}");
+}
+'''
+resultado = { tipo = "compila", salida = "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "hoja", tipo = "String", mutable = true, valor = { texto = "mapas" } },
+]
+narracion = "`hoja` tiene la llave de la taquilla 08, y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "hoja", a = "pluma", tipo = "obra" }]
+narracion = "`pluma` recibe el pase de obra. Desde aquí, la puerta está cerrada para todos los demás, también para `hoja`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "pluma", nuevo = { texto = "mapas y lupas" } }]
+narracion = "`pluma` escribe en la taquilla. La obra no acaba aquí: se usa todavía más abajo."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "pluma" },
+    { op = "imprimir", texto = "Ahora: mapas y lupas" },
+]
+narracion = "Quien está dentro puede leer lo que lleva escrito. Si aquí mirara `hoja`, serían una visita y una obra a la vez."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "pluma", nuevo = { texto = "mapas y lupas, para hoy" } }]
+narracion = "`pluma` escribe otra vez, y es su último uso. La obra termina en esta línea."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "hoja" },
+    { op = "imprimir", texto = "Al final: mapas y lupas, para hoy" },
+]
+narracion = "La puerta se abre otra vez, y el dueño lee cómo ha quedado."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `hoja` y se vacía su taquilla."

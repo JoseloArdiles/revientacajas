@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se cuelga la oferta de `primero`: vale para cualquier tipo.
+── Paso 2 · línea 8
+   Línea 8: Se talla una copia de `primero` para `i32`.
+── Paso 3 · línea 9
+   Línea 9: Se talla una copia de `primero` para `&str`.

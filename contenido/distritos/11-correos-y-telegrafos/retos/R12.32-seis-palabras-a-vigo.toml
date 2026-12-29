@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.32"
+tipo = "predecir_salida"
+titulo = "Seis palabras a Vigo"
+nivel = "N3"
+conceptos = ["C12.6", "C12.4"]
+estado = "publicado"
+enunciado = "En el segundo telegrama, el número de palabras va escrito con letras. ¿Qué imprime este programa?"
+codigo = '''
+fn contar(texto: &str) -> Result<u32, String> {
+    texto.parse().map_err(|_| format!("no leo {texto}"))
+}
+
+fn coste(ciudad: &str, texto: &str) -> Result<u32, String> {
+    let cuenta = contar(texto);
+    let n = cuenta.map_err(|e| format!("{ciudad}: {e}"))?;
+    println!("{ciudad}: {n} palabras");
+    Ok(n * 5)
+}
+
+fn main() {
+    println!("{:?}", coste("Roma", "4"));
+    println!("{:?}", coste("Vigo", "seis"));
+}
+'''
+libro = "9.2"
+explicacion = """
+Con `"seis"`, `contar` cambia el motivo de `parse` por el suyo, y `|_|` quiere decir que el de antes ni se mira. `coste` lo recibe, le pone delante la
+ciudad, y [[interrogacion|`?`]] lo devuelve a `main`: a la línea del `println!` no se llega. Con `"4"`, [[map-err|`map_err`]] no toca nada. Así, cada
+función añade al motivo lo que sabe.
+"""
+explicacion_facil = """
+Con `"seis"`, el motivo cambia 2 veces:
+
+1. `contar` cambia el motivo de `parse` por el suyo. `|_|` quiere decir que no mira el de antes.
+2. `coste` le pone delante la ciudad.
+
+Después, [[interrogacion|`?`]] lo devuelve a `main`. No se llega a la línea del `println!`.
+
+Con `"4"`, [[map-err|`map_err`]] no toca nada.
+Así, cada función añade al motivo lo que sabe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`map_err` cambia el motivo de un `Err`. ¿Cuántas veces se cambia el de `seis`?" },
+    { herramienta = "rayos_x", texto = "Sigue el segundo telegrama por estas líneas. ¿Qué es `e`? ¿Se llega a la línea 8?", lineas = [2, 6, 7, 8] },
+    { herramienta = "chuleta", texto = "Si `sala` es `Err(\"cerrada\")`, `sala.map_err(|e| format!(\"Ayer: {e}\"))` da `Err(\"Ayer: cerrada\")`. Si es `Ok(3)`, da `Ok(3)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Roma: 4 palabras
+Ok(20)
+Err("Vigo: no leo seis")
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Roma: 4 palabras
+Ok(20)
+Err("no leo seis")
+'''
+malentendido = "el-tubo-va-directo-a-main"
+feedback = "El motivo de `contar` no va derecho a `main`: vuelve a `coste`, y allí se cambia otra vez antes del `?`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Roma: 4 palabras
+Ok(20)
+Vigo: seis palabras
+Err("Vigo: no leo seis")
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "El motivo está bien. Pero `?` acaba la función en la línea 7: el `println!` de debajo no se ejecuta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Roma: 4 palabras
+Ok(20)
+'''
+panico = true
+malentendido = "un-err-para-el-programa"
+feedback = "Con `seis` no se para nada: el `Err` llega a `main`, y `{:?}` lo imprime como cualquier otro valor."

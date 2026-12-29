@@ -1,0 +1,31 @@
+# Guion G07-una-letra-sin-numero: un `String` no se abre con `[0]` (C07.5). No compila, E0277. Es la lámina de R07.2, con su
+# mismo código. El motor no sabe de posiciones de un texto: lo declara el guion y lo confirma `rustc`.
+id = "G07-una-letra-sin-numero"
+titulo = "La primera letra del rubí"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let clave = String::from("rubí");
+    let primera = clave[0];
+    println!("{primera}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0277", linea = 3 }] }
+lineas_sin_paso = [{ linea = 4, motivo = "El Escribano para en la línea 3: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "clave", tipo = "String", valor = { texto = "rubí" } }]
+narracion = "Son cuatro letras y cinco bytes. La `í` ocupa dos, y por eso su casilla es el doble de ancha."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "E0277", mensaje = "un texto no se abre con un solo número. Pida un tramo, y mídalo en bytes.", variable = "clave" },
+]
+narracion = "¿Qué se pide con un número suelto: una letra o un byte? En la `r` da igual, pero en la `í` no. Rust no elige por ti: artículo E0277. Con un tramo, `&clave[0..1]`, no hay duda."

@@ -1,0 +1,66 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `norte` (u32) guarda 12 en la bandeja.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 12
+── Paso 3 · línea 7
+   Línea 7: `sur` (u32) guarda 8 en la bandeja.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 12
+     c4 mut sur: u32, vivo, valor 8
+── Paso 4 · línea 8
+   Línea 8: Empieza `mayor`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `norte`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `sur`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 12
+     c4 mut sur: u32, vivo, valor 8
+   bandeja b7 de mayor
+     c9 a: &u32, vivo, pase p5
+     c10 b: &u32, vivo, pase p6
+   pase p5 Visita sobre Casillero { casillero: "c3" }, titular Some("c9"), cinta 8-8
+   pase p6 Visita sobre Casillero { casillero: "c4" }, titular Some("c10"), cinta 8-8
+── Paso 5 · línea 2
+   Línea 2: `grupo` recibe una fotocopia de `a`: las dos valen. Termina `mayor`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 12
+     c4 mut sur: u32, vivo, valor 8
+     c12 grupo: &u32, vivo, pase p11
+   pase p11 Visita sobre Casillero { casillero: "c3" }, titular Some("c12"), cinta 8-10
+── Paso 6 · línea 10
+   Línea 10: `grupo` usa su pase de visita.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 12
+     c4 mut sur: u32, vivo, valor 8
+     c12 grupo: &u32, vivo, pase p11
+   pase p11 Visita sobre Casillero { casillero: "c3" }, titular Some("c12"), cinta 8-10
+── Paso 7 · línea 11
+   Línea 11: `norte` pasa a valer 13.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 13
+     c4 mut sur: u32, vivo, valor 8
+     c12 grupo: &u32, vivo, pase p11
+   pase p11 Visita sobre Casillero { casillero: "c3" }, titular Some("c12"), cinta 8-10, caducado
+── Paso 8 · línea 12
+   Línea 12: `sur` pasa a valer 9.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 13
+     c4 mut sur: u32, vivo, valor 9
+     c12 grupo: &u32, vivo, pase p11
+   pase p11 Visita sobre Casillero { casillero: "c3" }, titular Some("c12"), cinta 8-10, caducado
+── Paso 9 · línea 13
+   Línea 13: Se lee `norte`: vale 13. Se lee `sur`: vale 9.
+   bandeja b1 de main
+     c3 mut norte: u32, vivo, valor 13
+     c4 mut sur: u32, vivo, valor 9
+     c12 grupo: &u32, vivo, pase p11
+   pase p11 Visita sobre Casillero { casillero: "c3" }, titular Some("c12"), cinta 8-10, caducado
+── Paso 10 · línea 14
+   Línea 14: Termina `main`: su bandeja se retira del mostrador.
+cinta p5 (Some("a"), Visita): líneas 8 a 8
+cinta p6 (Some("b"), Visita): líneas 8 a 8
+cinta p11 (Some("grupo"), Visita): líneas 8 a 10, atada con 'a a c3 y c4

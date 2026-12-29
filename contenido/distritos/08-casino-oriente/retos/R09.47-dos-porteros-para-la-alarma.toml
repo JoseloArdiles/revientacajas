@@ -1,0 +1,107 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J09m. En los huecos va solo el portero, y no la boca entera: así caben en un móvil, y lo que se arregla en R09.49 es
+# otra rampa.
+id = "R09.47"
+tipo = "completar_match"
+titulo = "Dos porteros para la alarma"
+nivel = "N2"
+conceptos = ["C09.9", "C09.5", "C09.2"]
+estado = "publicado"
+enunciado = "`avanzar` hace pasar un segundo. Una alarma apagada empieza a sonar si hay ruido. La que ya suena avisa a la policía cuando lleva 2 segundos o más. Pon el portero de esas dos rampas:"
+enunciado_facil = "`avanzar` hace pasar 1 segundo. Una alarma apagada empieza a sonar si hay ruido. La que ya suena avisa a la policía cuando lleva 2 segundos o más. Escribe el `if` de esos 2 brazos:"
+codigo = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            Self::Apagada @@suena@@ => {
+                // Empieza la cuenta.
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } @@avisa@@ => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+
+fn main() {
+    let mut alarma = Alarma::Apagada;
+    for ruido in [false, true, false, true] {
+        alarma = alarma.avanzar(ruido);
+    }
+    println!("{alarma:?}");
+    println!("{:?}", alarma.avanzar(false));
+}
+'''
+libro = "19.3"
+explicacion = """
+Cada portero mira lo que importa en su posición: con la alarma apagada, el ruido; cuando ya suena, el tiempo. Lo que no dejan pasar cae en
+la rampa de debajo, que es de la misma posición y no lleva `if`. Hace falta: como un portero puede decir que no, el Escribano no lo cuenta
+al mirar si están todas. Dentro del `impl`, `Self` es `Alarma`.
+"""
+explicacion_facil = """
+Cada `if` es un portero: deja pasar o no.
+Mira lo que importa en cada caso:
+
+- Con la alarma apagada, mira el ruido.
+- Cuando ya suena, mira el tiempo.
+
+Si el portero dice que no, la alarma entra por el brazo de debajo.
+Ese brazo es de la misma variante y no lleva `if`.
+Hace falta, porque el Escribano (el compilador) no cuenta los brazos con `if`.
+
+Dentro del `impl`, `Self` es `Alarma`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace que cambie una alarma apagada? ¿Y una que ya suena? No es lo mismo." },
+    { herramienta = "rayos_x", texto = "Mira lo que lleva cada posición en su compartimento: el portero solo puede mirar lo que hay a mano.", lineas = [4, 5, 12, 17] },
+    { herramienta = "chuleta", texto = "Con una carta: `Carta::Numero(n) if n >= 10 => \"alta\", Carta::Numero(n) => \"baja\"`. El 10 baja por la primera; el 9, por la segunda." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sonando { segundos: 2 }
+Policia
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["if !ruido", "if segundos >= 2", "if ruido", "if segundos > 2"]
+brazos = [
+    { id = "suena", aceptadas = ["if ruido"] },
+    { id = "avisa", aceptadas = ["if segundos >= 2"] },
+]
+
+[[completar_match.fichas]]
+texto = "if ruido"
+malentendido = "todos-los-porteros-miran-lo-mismo"
+feedback = "Cuando ya suena, el ruido no decide nada: decide el tiempo. Así, la policía llegaría con el ruido siguiente."
+
+[[completar_match.fichas]]
+texto = "if !ruido"
+malentendido = "la-exclamacion-no-cambia-nada"
+feedback = "Con el `!` pasa al revés: ese portero solo abre cuando no hay ruido."
+
+[[completar_match.fichas]]
+texto = "if segundos >= 2"
+malentendido = "todas-las-variantes-llevan-lo-mismo"
+feedback = "`Apagada` no tiene compartimento: ahí no hay `segundos` que mirar."
+
+[[completar_match.fichas]]
+texto = "if segundos > 2"
+malentendido = "menor-que-incluye-el-igual"
+feedback = "Los segundos solo los lleva `Sonando`. Y con `>` no pasaría la de 2: la policía llegaría tarde."

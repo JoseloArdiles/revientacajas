@@ -1,0 +1,928 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.51-el-bar-cierra-con-el-telon-arriba.toml
+---
+{
+  "reto": "R09.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Telón: Cerrado\n¿Qué va a ser?\nTelón: Abierto\nVuelva luego\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=Bar::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Bar::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Bar::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Bar::Cerrado) {\n   |               ^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=Telon",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n13 |         Bar::Cerrado => println!(\"Vuelva luego\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 19,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:19:11\n   |\n19 |     pedir(Bar::Abierto);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar::Cerrado);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 21
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta como=Telon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon::Cerrado);\n   |     ----- ^^^^^^^^^^^^^^ expected `Bar`, found `Telon`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Bar) {\n   |    ^^^^^ --------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Bar`, found `Telon`",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 21
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta como=Bar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Bar` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Bar` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar);\n   |           ^^^\n   |\n   = note: an enum named `Bar` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:6:1\n   |\n 6 | / enum Bar {\n 7 | |     Abierto,\n 8 | |     Cerrado,\n 9 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Bar::Abierto);\n   |              +++++++++\n21 |     pedir(Bar::Cerrado);\n   |              +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Bar` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon::Cerrado, tipo=Telon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Telon::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Telon::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Telon::Cerrado) {\n   |               ^^^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar, tipo=Telon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Telon::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Telon::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Telon::Cerrado) {\n   |               ^^^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Bar` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Bar` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar);\n   |           ^^^\n   |\n   = note: an enum named `Bar` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:6:1\n   |\n 6 | / enum Bar {\n 7 | |     Abierto,\n 8 | |     Cerrado,\n 9 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Bar::Abierto);\n   |              +++++++++\n21 |     pedir(Bar::Cerrado);\n   |              +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Bar` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon, tipo=Telon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Telon::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Telon::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Telon::Cerrado) {\n   |               ^^^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Telon` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Telon` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon);\n   |           ^^^^^\n   |\n   = note: an enum named `Telon` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:2:1\n   |\n 2 | / enum Telon {\n 3 | |     Abierto,\n 4 | |     Cerrado,\n 5 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Telon::Abierto);\n   |                +++++++++\n21 |     pedir(Telon::Cerrado);\n   |                +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Telon` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar::Cerrado, tipo=Telon::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Telon::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Telon::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Telon::Cerrado) {\n   |               ^^^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Telon::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon::Cerrado, tipo=Bar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon::Cerrado);\n   |     ----- ^^^^^^^^^^^^^^ expected `Bar`, found `Telon`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Bar) {\n   |    ^^^^^ --------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Bar`, found `Telon`",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 21
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar, tipo=Bar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Bar` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Bar` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar);\n   |           ^^^\n   |\n   = note: an enum named `Bar` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:6:1\n   |\n 6 | / enum Bar {\n 7 | |     Abierto,\n 8 | |     Cerrado,\n 9 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Bar::Abierto);\n   |              +++++++++\n21 |     pedir(Bar::Cerrado);\n   |              +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Bar` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon, tipo=Bar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Telon` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Telon` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon);\n   |           ^^^^^\n   |\n   = note: an enum named `Telon` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:2:1\n   |\n 2 | / enum Telon {\n 3 | |     Abierto,\n 4 | |     Cerrado,\n 5 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Telon::Abierto);\n   |                +++++++++\n21 |     pedir(Telon::Cerrado);\n   |                +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Telon` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar::Cerrado, tipo=Bar",
+      "compila": true,
+      "salida": "Telón: Cerrado\n¿Qué va a ser?\nTelón: Abierto\nVuelva luego\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas como=Telon::Cerrado, tipo=Telon",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n13 |         Bar::Cerrado => println!(\"Vuelva luego\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 19,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:19:11\n   |\n19 |     pedir(Bar::Abierto);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar, tipo=Telon",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Bar` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Bar` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar);\n   |           ^^^\n   |\n   = note: an enum named `Bar` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:6:1\n   |\n 6 | / enum Bar {\n 7 | |     Abierto,\n 8 | |     Cerrado,\n 9 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Bar::Abierto);\n   |              +++++++++\n21 |     pedir(Bar::Cerrado);\n   |              +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Bar` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n13 |         Bar::Cerrado => println!(\"Vuelva luego\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 19,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:19:11\n   |\n19 |     pedir(Bar::Abierto);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon, tipo=Telon",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Telon` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Telon` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon);\n   |           ^^^^^\n   |\n   = note: an enum named `Telon` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:2:1\n   |\n 2 | / enum Telon {\n 3 | |     Abierto,\n 4 | |     Cerrado,\n 5 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Telon::Abierto);\n   |                +++++++++\n21 |     pedir(Telon::Cerrado);\n   |                +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Telon` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n13 |         Bar::Cerrado => println!(\"Vuelva luego\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 19,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:19:11\n   |\n19 |     pedir(Bar::Abierto);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar::Cerrado, tipo=Telon",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 13,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:13:9\n   |\n11 |     match bar {\n   |           --- this expression has type `Telon`\n12 |         Bar::Abierto => println!(\"¿Qué va a ser?\"),\n13 |         Bar::Cerrado => println!(\"Vuelva luego\"),\n   |         ^^^^^^^^^^^^ expected `Telon`, found `Bar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Telon`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 19,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:19:11\n   |\n19 |     pedir(Bar::Abierto);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 19
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar::Cerrado);\n   |     ----- ^^^^^^^^^^^^ expected `Telon`, found `Bar`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:10:4\n   |\n10 | fn pedir(bar: Telon) {\n   |    ^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Telon`, found `Bar`",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 21
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon::Cerrado, tipo=Bar::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Bar::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Bar::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Bar::Cerrado) {\n   |               ^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar, tipo=Bar::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Bar::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Bar::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Bar::Cerrado) {\n   |               ^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Bar` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Bar` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Bar);\n   |           ^^^\n   |\n   = note: an enum named `Bar` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:6:1\n   |\n 6 | / enum Bar {\n 7 | |     Abierto,\n 8 | |     Cerrado,\n 9 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Bar::Abierto);\n   |              +++++++++\n21 |     pedir(Bar::Cerrado);\n   |              +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Bar` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Telon, tipo=Bar::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Bar::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Bar::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Bar::Cerrado) {\n   |               ^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Telon` in this scope",
+          "linea": 21,
+          "columna": 11,
+          "texto": "error[E0423]: cannot find value `Telon` in this scope\n  --> src/main.rs:21:11\n   |\n21 |     pedir(Telon);\n   |           ^^^^^\n   |\n   = note: an enum named `Telon` exists in another namespace\nnote: the enum is defined here\n  --> src/main.rs:2:1\n   |\n 2 | / enum Telon {\n 3 | |     Abierto,\n 4 | |     Cerrado,\n 5 | | }\n   | |_^\nhelp: you might have meant to use one of the following enum variants\n   |\n21 |     pedir(Telon::Abierto);\n   |                +++++++++\n21 |     pedir(Telon::Cerrado);\n   |                +++++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "an enum named `Telon` exists in another namespace"
+            },
+            {
+              "clase": "Nota",
+              "original": "the enum is defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to use one of the following enum variants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas como=Bar::Cerrado, tipo=Bar::Cerrado",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0573",
+          "mensaje": "expected type, found variant `Bar::Cerrado`",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0573]: expected type, found variant `Bar::Cerrado`\n  --> src/main.rs:10:15\n   |\n10 | fn pedir(bar: Bar::Cerrado) {\n   |               ^^^^^^^^^^^^ not a type\n   |\nhelp: try using the variant's enum\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Bar) {\n   |\n10 - fn pedir(bar: Bar::Cerrado) {\n10 + fn pedir(bar: crate::Telon) {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a type",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using the variant's enum"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

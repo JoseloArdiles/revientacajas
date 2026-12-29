@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.15"
+tipo = "ordenar"
+titulo = "Veinte sacos de azúcar"
+nivel = "N1"
+conceptos = ["C05.7", "C05.4"]
+estado = "publicado"
+enunciado = "Al barco le toca una lista más completa que a la aduana. Ordena las líneas para que imprima `Aduana: 20 sacos` y, debajo, `Barco: 20 sacos de azúcar`. Sobran dos:"
+enunciado_facil = "La lista del barco es más completa que la de la aduana. Ordena las líneas para que imprima `Aduana: 20 sacos` y, debajo, `Barco: 20 sacos de azúcar`. Sobran 2:"
+codigo = '''
+fn main() {
+    let lista = String::from("20 sacos");
+    let mut copia = lista.clone();
+    copia.push_str(" de azúcar");
+    println!("Aduana: {lista}");
+    println!("Barco: {copia}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Primero nace la lista, después se encarga su taquilla gemela ([[clonar]]) y al final se escribe en la gemela. Como cada una tiene sus
+letras, la de la aduana sigue diciendo `20 sacos`. Con `let mut copia = lista;` no habría dos listas: habría una, con otro dueño.
+"""
+explicacion_facil = """
+El programa sigue 3 pasos:
+
+1. Crea `lista`.
+2. Encarga una taquilla gemela con `.clone()`: otro texto, con sus propias letras. Eso es [[clonar]].
+3. Añade el azúcar a la gemela.
+
+La lista de la aduana sigue diciendo `20 sacos`.
+
+Con `let mut copia = lista;` solo habría una lista, con otro dueño.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al final se imprimen dos textos distintos. ¿Cuántas taquillas hacen falta?" },
+    { herramienta = "rayos_x", texto = "Las líneas 5 y 6 dicen cuál de las dos listas lleva el azúcar. A esa es a la que hay que añadirle algo.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "`let mut b = a.clone();` y después `b.push_str(\"!\");` cambian `b`. En `a` sigue lo de antes." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Aduana: 20 sacos
+Barco: 20 sacos de azúcar
+'''
+
+[ordenar]
+fijas = [1, 5, 6, 7]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let mut copia = lista;"
+sustituye = 3
+malentendido = "asignar-copia-string"
+feedback = "Se llama `copia`, pero no copia nada: `lista` le entrega su llave, y en la línea 5 ya no puede abrir. Las copias de un `String` se piden con `.clone()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[[ordenar.trampas]]
+texto = "lista.push_str(\" de azúcar\");"
+sustituye = 4
+malentendido = "clonar-comparte"
+feedback = "Escribe en la lista de la aduana, y la que tiene que llevar el azúcar es la del barco. Lo que se añade a una no llega a la otra."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 4 }]

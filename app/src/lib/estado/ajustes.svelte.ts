@@ -1,9 +1,8 @@
-// Los ajustes de aspecto del juego: modo de color, esmalte, tamaño del texto, animaciones y
-// contraste alto (plan 3.12.3 a 3.12.5, 3.12.13 y 6.5.8; canon d.14).
+// Los ajustes de presentación: cómo se ve, cómo se lee y cómo suena el juego (plan 3.12 y 6.5.8; canon d.14).
 //
-// Son ajustes «de presentación»: no cambian las reglas del juego, así que no viven en la partida
-// (en Rust) sino en `localStorage`, con la clave `rc.ajustes.v1`. Allí hay un bloque por partida y
-// un bloque `equipo` para cuando todavía no hay ninguna (3.12.13). Este módulo:
+// No cambian las reglas, así que no viven en la partida (en Rust) sino en `localStorage`, con la
+// clave `rc.ajustes.v1`. Allí hay un bloque por partida y un bloque `equipo` para cuando todavía no
+// hay ninguna (3.12.13). Este módulo:
 //
 // 1. lee el bloque que manda y lo guarda en variables reactivas (runas `$state`), para que la
 //    pantalla de Ajustes se pinte sola al cambiar algo;
@@ -12,68 +11,30 @@
 // 3. sigue al sistema en vivo («Como el sistema»), mira la hora cada minuto («Según la hora») y se
 //    entera si otra pestaña cambia los ajustes.
 
-/** Modo de color (K54). `sistema` es «Como el sistema» y `hora`, «Según la hora». */
-export type ModoColor = 'sistema' | 'hora' | 'noche' | 'dia';
-/** Esmalte de la interfaz (K51): los alternativos se compran en el mercado del Tuerto. */
-export type Esmalte = 'serie' | 'azul-telegrafo' | 'gris-acero';
-/** Animaciones (K52): en pantalla, Como el sistema, Completas, Reducidas y Mínimas. */
-export type Animaciones = 'sistema' | 'completo' | 'reducido' | 'ninguno';
-/** Contraste alto (d.14): Como el sistema, Sí y No. */
-export type Contraste = 'sistema' | 'si' | 'no';
-
-/** Los 7 pasos del tamaño del texto (K53), como fracción: 0,9 es el 90 %. */
-export const PASOS_TEXTO = [0.9, 1, 1.1, 1.25, 1.5, 1.75, 2] as const;
-/** Horas que se pueden elegir con «Según la hora» (d.14). */
-export const HORAS_DIA = ['05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00'];
-export const HORAS_NOCHE = ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'];
-
-/** Las secciones de Ajustes que tienen ya algo de este módulo (K65). */
-export type Seccion = 'aspecto' | 'lectura' | 'movimiento';
-
-/** Lo que este módulo guarda: los valores tal como se escriben en `rc.ajustes.v1`. */
-export interface Aspecto {
-	modoColor: ModoColor;
-	diaDesde: string;
-	nocheDesde: string;
-	esmalte: Esmalte;
-	tamano: number;
-	animaciones: Animaciones;
-	contraste: Contraste;
-}
-
-export const POR_DEFECTO: Aspecto = {
-	modoColor: 'sistema',
-	diaDesde: '08:00',
-	nocheDesde: '20:00',
-	esmalte: 'serie',
-	tamano: 1,
-	animaciones: 'sistema',
-	contraste: 'sistema'
-};
-
-/** Qué ajustes pertenecen a cada sección, para «Restablecer esta sección». */
-const CAMPOS_DE: Record<Seccion, (keyof Aspecto)[]> = {
-	aspecto: ['modoColor', 'diaDesde', 'nocheDesde', 'esmalte', 'contraste'],
-	lectura: ['tamano'],
-	movimiento: ['animaciones']
-};
-
-// ---------------------------------------------------------------------------------------------
-// El formato guardado (3.12.13)
-// ---------------------------------------------------------------------------------------------
-
-const CLAVE = 'rc.ajustes.v1';
-
-/** Un bloque de ajustes: secciones con claves sueltas. Lo que no conocemos se conserva tal cual. */
-type Bloque = Record<string, Record<string, unknown> | undefined>;
-
-interface Documento {
-	version?: number;
-	activa?: string | null;
-	equipo?: Bloque;
-	partidas?: Record<string, Bloque>;
-	[otra: string]: unknown;
-}
+import {
+	SONIDO_POR_DEFECTO,
+	sonidoDesdeBloque,
+	sonidoEnBloque,
+	type AjustesDeSonido
+} from '#lib/audio/ajustes-sonido.ts';
+import {
+	desdeBloque,
+	enBloque,
+	POR_DEFECTO,
+	type Daltonismo,
+	type Esmalte,
+	type NombreAjuste,
+	type Valores
+} from './catalogo.ts';
+import {
+	CLAVE,
+	escribirDocumento,
+	laDeEstaPestana,
+	leerDocumento,
+	recordarEnEstaPestana,
+	type Bloque,
+	type Documento
+} from './documento.ts';
 
 /** Lo que resuelve `tema-inicial.js` y pone en `<html>`. */
 export interface Resuelto {
@@ -81,8 +42,12 @@ export interface Resuelto {
 	esmalte: Esmalte;
 	movimiento: 'completo' | 'reducido' | 'ninguno';
 	contraste: 'normal' | 'alto';
-	daltonismo: 'no' | 'rojo-verde';
+	daltonismo: Daltonismo;
 	escala: number;
+	/** Los fondos se mueven con el puntero: lo pide el ajuste y las animaciones están completas. */
+	paralaje: 'si' | 'no';
+	/** Lo mismo, con los pilotos. */
+	pilotos: 'laten' | 'fijos';
 }
 
 /** Las funciones que deja `static/tema-inicial.js` en `window.rcTema`. */
@@ -94,64 +59,13 @@ function rcTema(): RcTema | undefined {
 	return (globalThis as { rcTema?: RcTema }).rcTema;
 }
 
-function leerDocumento(): Documento {
-	try {
-		const crudo: unknown = JSON.parse(localStorage.getItem(CLAVE) ?? 'null');
-		return crudo && typeof crudo === 'object' ? (crudo as Documento) : {};
-	} catch {
-		return {};
-	}
-}
-
 /**
  * El bloque que manda: el de la partida activa o, si no hay, el del equipo. Es la misma regla que
  * `leer()` de `tema-inicial.js`; si cambia allí, tiene que cambiar aquí.
  */
-function bloqueActivo(documento: Documento): Bloque {
-	const partida = documento.activa ? documento.partidas?.[documento.activa] : undefined;
+function bloqueDe(activa: string | null, documento: Documento): Bloque {
+	const partida = activa ? documento.partidas?.[activa] : undefined;
 	return partida ?? documento.equipo ?? {};
-}
-
-/** Lee un valor solo si es uno de los permitidos; si no, el de por defecto. */
-function uno<T extends string>(valor: unknown, permitidos: readonly T[], defecto: T): T {
-	return permitidos.includes(valor as T) ? (valor as T) : defecto;
-}
-
-/** Convierte el bloque guardado en valores con tipo. Un valor desconocido se ignora (3.12.13). */
-export function desdeBloque(bloque: Bloque): Aspecto {
-	const aspecto = bloque.aspecto ?? {};
-	const lectura = bloque.lectura ?? {};
-	const tamano = Number(lectura.tamano);
-	return {
-		modoColor: uno(aspecto.modo_color, ['sistema', 'hora', 'noche', 'dia'], 'sistema'),
-		diaDesde: uno(aspecto.dia_desde, HORAS_DIA, POR_DEFECTO.diaDesde),
-		nocheDesde: uno(aspecto.noche_desde, HORAS_NOCHE, POR_DEFECTO.nocheDesde),
-		esmalte: uno(aspecto.esmalte, ['serie', 'azul-telegrafo', 'gris-acero'], 'serie'),
-		tamano: PASOS_TEXTO.includes(tamano as (typeof PASOS_TEXTO)[number]) ? tamano : 1,
-		animaciones: uno(
-			bloque.movimiento?.animaciones,
-			['sistema', 'completo', 'reducido', 'ninguno'],
-			'sistema'
-		),
-		contraste: uno(bloque.acceso?.contraste, ['sistema', 'si', 'no'], 'sistema')
-	};
-}
-
-/** Escribe los valores en el bloque, sin tocar las demás claves que ya tuviera. */
-export function enBloque(bloque: Bloque, a: Aspecto): Bloque {
-	return {
-		...bloque,
-		aspecto: {
-			...bloque.aspecto,
-			modo_color: a.modoColor,
-			dia_desde: a.diaDesde,
-			noche_desde: a.nocheDesde,
-			esmalte: a.esmalte
-		},
-		lectura: { ...bloque.lectura, tamano: a.tamano },
-		movimiento: { ...bloque.movimiento, animaciones: a.animaciones },
-		acceso: { ...bloque.acceso, contraste: a.contraste }
-	};
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -159,96 +73,84 @@ export function enBloque(bloque: Bloque, a: Aspecto): Bloque {
 // ---------------------------------------------------------------------------------------------
 
 class Ajustes {
-	// Lo que la persona ha elegido. Cada campo es reactivo: al cambiarlo, lo que lo lee se repinta.
-	modoColor = $state<ModoColor>(POR_DEFECTO.modoColor);
-	diaDesde = $state(POR_DEFECTO.diaDesde);
-	nocheDesde = $state(POR_DEFECTO.nocheDesde);
-	esmalte = $state<Esmalte>(POR_DEFECTO.esmalte);
-	tamano = $state(POR_DEFECTO.tamano);
-	animaciones = $state<Animaciones>(POR_DEFECTO.animaciones);
-	contraste = $state<Contraste>(POR_DEFECTO.contraste);
+	/** Lo que se ha elegido. Es reactivo: al cambiar uno, se repinta lo que lo lee. */
+	valores = $state<Valores>({ ...POR_DEFECTO });
+	sonido = $state<AjustesDeSonido>({ ...SONIDO_POR_DEFECTO });
 
 	/** Lo que se ve ahora: «Como el sistema» ya resuelto en noche o día, por ejemplo. */
 	resuelto = $state<Resuelto | undefined>();
 	/** `true` si el navegador no deja guardar (modo privado estricto): se avisa en Ajustes. */
 	sinGuardar = $state(false);
 
-	/** Los valores actuales como un objeto normal (sin reactividad), para guardarlos. */
-	valores(): Aspecto {
-		return {
-			modoColor: this.modoColor,
-			diaDesde: this.diaDesde,
-			nocheDesde: this.nocheDesde,
-			esmalte: this.esmalte,
-			tamano: this.tamano,
-			animaciones: this.animaciones,
-			contraste: this.contraste
-		};
+	/** Con dos pestañas, cada una puede tener su partida: lo que cambie en una no es de la otra. */
+	private deLaPestana = laDeEstaPestana();
+
+	/** La partida abierta, o la última que se abrió: con la que se entra al volver. */
+	get activa(): string | null {
+		return this.deLaPestana ?? leerDocumento().activa ?? null;
+	}
+
+	/**
+	 * Pasa a los ajustes de otra partida; con `null`, a los del equipo. La primera vez, la partida
+	 * empieza con los del equipo: es lo que se estaba viendo.
+	 */
+	activar(id: string | null) {
+		this.deLaPestana = id;
+		recordarEnEstaPestana(id);
+		const documento = leerDocumento();
+		documento.version = 1;
+		documento.activa = id;
+		if (id) {
+			documento.partidas = { ...documento.partidas };
+			documento.partidas[id] ??= structuredClone(documento.equipo ?? {});
+		}
+		this.escribir(documento);
+		this.cargar();
+		this.aplicar();
 	}
 
 	/** Lee lo guardado y lo pone en las variables. No toca el documento. */
 	cargar() {
-		const a = desdeBloque(bloqueActivo(leerDocumento()));
-		this.modoColor = a.modoColor;
-		this.diaDesde = a.diaDesde;
-		this.nocheDesde = a.nocheDesde;
-		this.esmalte = a.esmalte;
-		this.tamano = a.tamano;
-		this.animaciones = a.animaciones;
-		this.contraste = a.contraste;
+		const bloque = bloqueDe(this.activa, leerDocumento());
+		this.valores = desdeBloque(bloque);
+		this.sonido = sonidoDesdeBloque(bloque);
 		this.resuelto = this.leerResuelto();
 	}
 
-	/** Cambia un ajuste, lo guarda y lo aplica. */
-	cambiar<K extends keyof Aspecto>(clave: K, valor: Aspecto[K]) {
-		const nuevos = { ...this.valores(), [clave]: valor };
-		this.poner(nuevos);
-	}
-
-	/** «Restablecer esta sección» (b.9). Devuelve lo que había, para poder deshacerlo. */
-	restablecer(seccion: Seccion): Aspecto {
-		const antes = this.valores();
-		const nuevos = { ...antes };
-		for (const campo of CAMPOS_DE[seccion]) {
-			(nuevos as Record<string, unknown>)[campo] = POR_DEFECTO[campo];
-		}
-		this.poner(nuevos);
+	/** Cambia uno o varios ajustes, los guarda y los aplica. Devuelve lo que había, para poder deshacerlo. */
+	cambiar(nuevos: Partial<Valores>): Partial<Valores> {
+		const antes = Object.fromEntries(
+			(Object.keys(nuevos) as NombreAjuste[]).map((nombre) => [nombre, this.valores[nombre]])
+		);
+		Object.assign(this.valores, nuevos);
+		this.guardar((bloque) => enBloque(bloque, nuevos));
+		this.aplicar();
 		return antes;
 	}
 
-	/** Vuelve a unos valores anteriores (el «Deshacer» del aviso). */
-	deshacer(antes: Aspecto) {
-		this.poner(antes);
+	cambiarSonido(nuevos: Partial<AjustesDeSonido>): Partial<AjustesDeSonido> {
+		const antes = $state.snapshot(this.sonido);
+		Object.assign(this.sonido, nuevos);
+		this.guardar((bloque) => sonidoEnBloque(bloque, this.sonido));
+		return antes;
 	}
 
-	private poner(a: Aspecto) {
-		this.modoColor = a.modoColor;
-		this.diaDesde = a.diaDesde;
-		this.nocheDesde = a.nocheDesde;
-		this.esmalte = a.esmalte;
-		this.tamano = a.tamano;
-		this.animaciones = a.animaciones;
-		this.contraste = a.contraste;
-		this.guardar(a);
-		this.aplicar();
-	}
-
-	private guardar(a: Aspecto) {
+	private guardar(cambio: (bloque: Bloque) => Bloque) {
 		const documento = leerDocumento();
 		documento.version = 1;
-		const partida = documento.activa ? documento.partidas?.[documento.activa] : undefined;
-		if (documento.activa && documento.partidas && partida) {
-			documento.partidas[documento.activa] = enBloque(partida, a);
+		const { activa } = this;
+		const partida = activa ? documento.partidas?.[activa] : undefined;
+		if (activa && documento.partidas && partida) {
+			documento.partidas[activa] = cambio(partida);
 		} else {
-			documento.equipo = enBloque(documento.equipo ?? {}, a);
+			documento.equipo = cambio(documento.equipo ?? {});
 		}
-		try {
-			localStorage.setItem(CLAVE, JSON.stringify(documento));
-			this.sinGuardar = false;
-		} catch {
-			// Sin almacenamiento: los ajustes se aplican igual hasta que se cierre la pestaña.
-			this.sinGuardar = true;
-		}
+		this.escribir(documento);
+	}
+
+	private escribir(documento: Documento) {
+		// Sin almacenamiento, los ajustes se aplican igual hasta que se cierre la pestaña.
+		this.sinGuardar = !escribirDocumento(documento);
 	}
 
 	/**
@@ -259,7 +161,7 @@ class Ajustes {
 		const tema = rcTema();
 		if (!tema) return; // sin tema-inicial.js (no debería pasar): se queda como esté
 		const antes = document.documentElement.dataset.tema;
-		const bloque = enBloque({}, this.valores());
+		const bloque = enBloque({}, this.valores);
 		const resuelto = tema.aplicar(bloque);
 		// La clase del fundido puede llegar justo después del cambio de atributo: el navegador
 		// calcula los estilos una sola vez para los dos cambios y ya ve la transición.
@@ -275,8 +177,10 @@ class Ajustes {
 			esmalte: (d.esmalte as Esmalte) ?? 'serie',
 			movimiento: (d.movimiento as Resuelto['movimiento']) ?? 'completo',
 			contraste: d.contraste === 'alto' ? 'alto' : 'normal',
-			daltonismo: d.daltonismo === 'rojo-verde' ? 'rojo-verde' : 'no',
-			escala: Number(document.documentElement.style.getPropertyValue('--escala-texto')) || 1
+			daltonismo: (d.daltonismo as Daltonismo) ?? 'no',
+			escala: Number(document.documentElement.style.getPropertyValue('--escala-texto')) || 1,
+			paralaje: d.paralaje === 'si' ? 'si' : 'no',
+			pilotos: d.pilotos === 'fijos' ? 'fijos' : 'laten'
 		};
 	}
 
@@ -296,7 +200,7 @@ class Ajustes {
 
 		// «Según la hora»: mirar el reloj cada minuto (plan 6.5.8). Si no, no hace nada.
 		const reloj = setInterval(() => {
-			if (this.modoColor === 'hora') this.aplicar();
+			if (this.valores.modoColor === 'hora') this.aplicar();
 		}, 60_000);
 
 		// Otra pestaña ha cambiado los ajustes: los mismos aquí.
@@ -333,5 +237,5 @@ export function milisegundos(valor: string): number {
 	return valor.trim().endsWith('ms') ? numero : numero * 1000;
 }
 
-/** Los ajustes de aspecto, compartidos por toda la interfaz. */
+/** Los ajustes de presentación, compartidos por toda la interfaz. */
 export const ajustes = new Ajustes();

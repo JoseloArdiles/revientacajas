@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.36"
+tipo = "hueco"
+titulo = "Lo que menos pesa, arriba"
+nivel = "N2"
+conceptos = ["C16.9", "C02.8"]
+estado = "publicado"
+enunciado = "Cada caja lleva su nombre y sus kilos. La lista tiene que quedar con la más ligera arriba. ¿Qué va en el hueco?"
+codigo = '''
+fn main() {
+    let mut cajas = [("mero", 9), ("atún", 5), ("sal", 2)];
+    cajas.sort_by_key(|caja| caja.@@dato@@);
+    for (nombre, kilos) in &cajas {
+        println!("{kilos} kilos de {nombre}");
+    }
+}
+'''
+libro = "13.1"
+explicacion = """
+`sort_by_key` le pide a su navaja un solo dato de cada caja, y ordena por él, de menor a mayor. Los kilos son el segundo de la tupla, y se cuenta desde cero: `caja.1`.
+Con `caja.0` saldrían por orden alfabético, con la sal al final.
+"""
+explicacion_facil = """
+`sort_by_key` pide un solo dato de cada caja. Ordena por él, de menor a mayor.
+Los kilos son el segundo dato de la tupla. Se cuenta desde 0: `caja.1`.
+
+Con `caja.0` ordenaría por el nombre, y la sal quedaría al final.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué dato se ordena: por el nombre o por los kilos?" },
+    { herramienta = "rayos_x", texto = "En `(\"sal\", 2)`, ¿qué número lleva cada dato? Se empieza a contar en el 0.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`v.sort_by_key(|t| t.0)` ordena por el primer dato de cada tupla." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2 kilos de sal
+5 kilos de atún
+9 kilos de mero
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["0", "1", "2"]
+
+[[hueco.huecos]]
+id = "dato"
+ancho = 1
+aceptadas = [{ texto = "1" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "sort-by-mira-lo-primero"
+feedback = "Ese es el nombre, y sale una lista alfabética: atún, mero y sal."
+resultado = "compila"
+salida = '''
+5 kilos de atún
+9 kilos de mero
+2 kilos de sal
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "2"
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Son el segundo dato, sí. Pero se cuenta desde el 0, y en estas tuplas no hay ningún `.2`."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 3 }]

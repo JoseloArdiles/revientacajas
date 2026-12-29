@@ -3,12 +3,18 @@
 //!
 //! Con él se guarda en la instantánea (`verificar`) y con él se busca después (`compilar`). Sale de lo
 //! que dice el reto y no de un número de orden, para que añadir una respuesta no cambie las demás.
+//!
+//! **Rust que se ve aquí:** las respuestas con varios huecos llegan en un `BTreeMap`, que siempre
+//! se recorre en el mismo orden. Con un `HashMap`, el nombre podría cambiar de una vez a otra
+//! (parada 10).
 
 use std::collections::BTreeMap;
 
 use super::fuente::*;
 
+/// El programa del reto, con su respuesta canónica.
 pub const ORIGINAL: &str = "original";
+/// El ejemplo ya resuelto de la última pista.
 pub const CHULETA: &str = "chuleta";
 
 pub fn aceptada(hueco: &str, a: &Aceptada) -> String {
@@ -17,6 +23,11 @@ pub fn aceptada(hueco: &str, a: &Aceptada) -> String {
 
 pub fn incorrecta(hueco: &str, i: &IncorrectaHueco) -> String {
     format!("incorrecta {hueco}={}", i.texto)
+}
+
+/// Una ficha en cada hueco, cuando se elige entre ellas.
+pub fn fichas(valores: &BTreeMap<String, String>) -> String {
+    format!("fichas {}", zonas(valores))
 }
 
 /// `n` empieza en 0, y el nombre, en 1.

@@ -1,0 +1,337 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J16m. Retira el pestillo 15.
+#
+# `sin_palabras` es de este reto: sin ella, las tres funciones pasarían las pruebas escritas con bucles, que es justo lo que se quería cambiar.
+# Lo que da cada función va en la plantilla, encima de su firma, para que se tenga delante al escribir. Que un empate conserve el orden es lo que hace
+# `sort_by` sin pedírselo (es estable), y se dice porque la otra manera de ordenar de más a menos, darle la vuelta al final, no lo conserva.
+id = "J16"
+tipo = "escribir"
+titulo = "La cinta"
+nivel = "J"
+conceptos = ["C16.10", "C16.5", "C16.9"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Escribe las tres cuentas del capataz sin ningún bucle: no puede salir `for`, ni `while`, ni `loop`. Que trabaje la cinta transportadora. Lo que da cada función está apuntado encima de su firma:"
+enunciado_facil = "Escribe las 3 cuentas del capataz sin ningún bucle: no puede salir `for`, ni `while`, ni `loop`. Usa la cinta transportadora (los iteradores). Lo que da cada función está apuntado encima de su firma:"
+libro = "13.3"
+explicacion = """
+Un `if` con un contador es `filter` y `count`; una suma, `sum`, y un `push` en cada vuelta, `map` y `collect`. La lista vacía no necesita un caso aparte: si no llega
+nada, `sum` y `count` dan 0. Y [[sort-by|`sort_by`]] deja los empates como estaban. Si se ordena al revés y se le da la vuelta a la lista, salen cambiados.
+"""
+explicacion_facil = """
+Cada parte de un bucle tiene su estación:
+
+- Un `if` con un contador es `filter` y `count`.
+- Una suma es `sum`.
+- Un `push` en cada vuelta es `map` y `collect`.
+
+La lista vacía no es un caso aparte. Si no llega nada, `sum` y `count` dan 0.
+
+[[sort-by|`sort_by`]] deja los empates como estaban.
+Si ordenas al revés y das la vuelta a la lista, los empates salen cambiados.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada función: ¿por qué estaciones pasa lo que va en la cinta? ¿Y quién recoge al final?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba y qué ha llegado. Si solo falla la del empate, mira si has ordenado de menos a más para darle la vuelta después." },
+    { herramienta = "chuleta", texto = "En palabras: retirar y contar; sumar; y, con la lista ya ordenada (hace falta `mut`), numerar, escribir cada línea con `format!` y guardarlas." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+sin_palabras = ["for", "while", "loop"]
+firmas = [
+    "fn abiertas(cajas: &[(String, bool)]) -> usize",
+    "fn botin_total(botines: &[u32]) -> u32",
+    "fn ranking(banda: Vec<(String, u32)>) -> Vec<String>",
+]
+plantilla = '''
+// Cuántas cajas están abiertas: las que llevan `true`.
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    todo!()
+}
+
+// Cuánto suman todos los botines. Si no hay, 0.
+fn botin_total(botines: &[u32]) -> u32 {
+    todo!()
+}
+
+// De más a menos botín, y con su puesto: "1. Reme (340)".
+// Salen todos, también quien lleva 0. Si dos empatan, se
+// quedan en el orden en que venían.
+fn ranking(banda: Vec<(String, u32)>) -> Vec<String> {
+    todo!()
+}
+'''
+solucion = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| {
+            format!("{}. {apodo} ({botin})", i + 1)
+        })
+        .collect()
+}
+'''
+montaje = "J16m"
+
+[[escribir.pruebas]]
+nombre = "Cuenta solo las abiertas"
+visible = true
+codigo = '''
+let cajas = [
+    (String::from("Hucha"), true),
+    (String::from("Banco"), false),
+    (String::from("Taquilla"), true),
+];
+comparar(abiertas(&cajas), 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Suma los botines, y sin ninguno da 0"
+visible = true
+codigo = '''
+comparar(botin_total(&[10, 20, 30]), 60);
+comparar(botin_total(&[]), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Ordena de más a menos y pone los puestos"
+visible = true
+codigo = '''
+let banda = vec![(String::from("Gato"), 240), (String::from("Sombra"), 610)];
+let lista = ranking(banda).join(", ");
+comparar(lista.as_str(), "1. Sombra (610), 2. Gato (240)");
+'''
+
+[[escribir.pruebas]]
+nombre = "Si dos empatan, se quedan como venían"
+visible = false
+codigo = '''
+let banda = vec![
+    (String::from("Tuerto"), 50),
+    (String::from("Gato"), 80),
+    (String::from("Reme"), 50),
+];
+let lista = ranking(banda).join(", ");
+comparar(lista.as_str(), "1. Gato (80), 2. Tuerto (50), 3. Reme (50)");
+'''
+
+[[escribir.pruebas]]
+nombre = "Todas cerradas, todas abiertas o ninguna caja"
+visible = false
+codigo = '''
+let hucha = || String::from("Hucha");
+comparar(abiertas(&[(hucha(), false), (hucha(), false)]), 0);
+comparar(abiertas(&[(hucha(), true), (hucha(), true), (hucha(), true)]), 3);
+comparar(abiertas(&[]), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Salen todos, también quien lleva 0, y sin nadie la lista va vacía"
+visible = false
+codigo = '''
+let banda = vec![
+    (String::from("Ferro"), 0),
+    (String::from("Palanca"), 7),
+    (String::from("Sombra"), 9),
+    (String::from("Gato"), 100),
+];
+let lista = ranking(banda).join(", ");
+let esperada = "1. Gato (100), 2. Sombra (9), 3. Palanca (7), 4. Ferro (0)";
+comparar(lista.as_str(), esperada);
+comparar(ranking(Vec::new()).len(), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Un solo botín, y tres iguales"
+visible = false
+codigo = '''
+comparar(botin_total(&[7]), 7);
+comparar(botin_total(&[5, 5, 5]), 15);
+'''
+
+# Los tres primeros pasan las pruebas que se ven. Los demás caen ya en una de ellas, y también en alguna oculta.
+
+[[escribir.impostores]]
+nombre = "Ordena de menos a más y le da la vuelta: los empates salen cambiados"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| a.1.cmp(&b.1));
+    banda.reverse();
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo caben tres en la lista"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .take(3)
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Quien no lleva nada no sale"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .filter(|b| b.1 > 0)
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cuenta todas las cajas, abiertas o no"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().map(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Da el botín más grande, y no la suma"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    *botines.iter().max().unwrap_or(&0)
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Ordena de menos a más"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| a.1.cmp(&b.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Pone los puestos antes de ordenar"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(banda: Vec<(String, u32)>) -> Vec<String> {
+    let mut puestos: Vec<(usize, &(String, u32))> = banda.iter().enumerate().collect();
+    puestos.sort_by(|a, b| b.1.1.cmp(&a.1.1));
+    puestos
+        .iter()
+        .map(|(i, (apodo, botin))| format!("{}. {apodo} ({botin})", i + 1))
+        .collect()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "El primer puesto es el 0"
+codigo = '''
+fn abiertas(cajas: &[(String, bool)]) -> usize {
+    cajas.iter().filter(|c| c.1).count()
+}
+
+fn botin_total(botines: &[u32]) -> u32 {
+    botines.iter().sum()
+}
+
+fn ranking(mut banda: Vec<(String, u32)>) -> Vec<String> {
+    banda.sort_by(|a, b| b.1.cmp(&a.1));
+    banda
+        .iter()
+        .enumerate()
+        .map(|(i, (apodo, botin))| format!("{i}. {apodo} ({botin})"))
+        .collect()
+}
+'''

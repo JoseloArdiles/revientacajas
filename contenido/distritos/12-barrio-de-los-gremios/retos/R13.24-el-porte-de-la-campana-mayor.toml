@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.24"
+tipo = "encontrar_bug"
+titulo = "El porte de la campana mayor"
+nivel = "N3"
+conceptos = ["C13.4", "C13.6"]
+estado = "publicado"
+enunciado = "Un porte cuesta una moneda por kilo. Todo el barrio usa `porte`, y con los demás bultos acierta. Pero la campana mayor pesa 300 kilos, y hoy viaja gratis. Toca la línea culpable y arréglala:"
+enunciado_facil = "Un porte cuesta una moneda por kilo. Todo el barrio usa `porte`, y con los demás bultos acierta. La campana mayor pesa 300 kilos, y hoy viaja gratis. Toca la línea culpable y arréglala:"
+codigo = '''
+trait Pesar {
+    fn gramos(&self) -> u32;
+}
+
+struct Campana {
+    kilos: u32,
+}
+
+impl Pesar for Campana {
+    fn gramos(&self) -> u32 {
+        self.kilos
+    }
+}
+
+fn porte(bulto: &impl Pesar) -> u32 {
+    bulto.gramos() / 1000
+}
+
+fn main() {
+    let mayor = Campana { kilos: 300 };
+    println!("Porte: {} monedas", porte(&mayor));
+}
+'''
+libro = "10.2"
+explicacion = """
+En el [[impl-for|examen]], el Escribano comprueba las firmas: que haya un `gramos`, y que devuelva un `u32`. Que sean gramos de verdad es cosa de quien lo
+escribe. La campana contestaba en kilos, y 300 entre 1000 da 0. `porte` se fía de lo que promete la insignia, y hace bien: así vale para cualquier bulto.
+"""
+explicacion_facil = """
+`gramos` tiene que devolver gramos, pero la campana devolvía kilos.
+`porte` divide ese número entre 1000. Con enteros, 300 entre 1000 da 0.
+
+En el [[impl-for|`impl`]], el Escribano (el compilador) solo comprueba la firma.
+Mira que haya un `gramos` y que devuelva un `u32`.
+No sabe si son gramos de verdad. Eso es cosa de quien lo escribe.
+
+`porte` está bien. Se fía del trait, y así vale para cualquier bulto.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué promete la insignia con ese nombre? ¿Lo cumple la campana?" },
+    { herramienta = "rayos_x", texto = "Sigue el número 300 desde `main`. ¿En qué unidad está en cada línea?", lineas = [6, 10, 11, 16] },
+    { herramienta = "chuleta", texto = "Si un `trait` pide `fn minutos(&self) -> u32;` y el tipo guarda horas, en su examen va `self.horas * 60`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Porte: 0 monedas
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Porte: 300 monedas
+'''
+lineas_culpables = [11]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 11, texto = "        self.kilos * 1000" },
+    { linea = 11, texto = "        1000 * self.kilos" },
+    { linea = 11, texto = "        self.kilos * 1_000" },
+]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 16
+malentendido = "si-compila-el-examen-esta-bien"
+feedback = "Sin esa división saldrían 300, sí. Pero con los demás bultos la cuenta es buena: mira quién no entrega gramos."

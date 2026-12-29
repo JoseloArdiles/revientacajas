@@ -1,0 +1,29 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 9
+   Línea 9: Empieza `precio`: su bandeja se pone encima del mostrador. `herramienta` (Option<&str>) guarda Some("estetoscopio") en la bandeja.
+   bandeja b1 de main
+   bandeja b6 de precio
+     c8 herramienta: Option<&str>, vivo, Some("estetoscopio")
+── Paso 3 · línea 2
+   Línea 2: `let … else` mira `herramienta` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`. `Some("estetoscopio")` encaja en `Some(nombre)`. Sale `nombre = "estetoscopio"`. `nombre` (&str) mira un rótulo pintado, "estetoscopio": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+   bandeja b6 de precio
+     c8 herramienta: Option<&str>, vivo, Some("estetoscopio")
+     c12 nombre: &str, vivo, "estetoscopio"
+── Paso 4 · línea 5
+   Línea 5: `nombre` mira su rótulo. Termina `precio`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+── Paso 5 · línea 10
+   Línea 10: Empieza `precio`: su bandeja se pone encima del mostrador. `herramienta` (Option<&str>) guarda None en la bandeja. `let … else` mira `herramienta` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
+   bandeja b1 de main
+   bandeja b13 de precio
+     c15 herramienta: Option<&str>, vivo, None
+── Paso 6 · línea 3
+   Línea 3: `None` no encaja en `Some(nombre)`: va al `else`. Termina `precio`: su bandeja se retira del mostrador.
+   bandeja b1 de main

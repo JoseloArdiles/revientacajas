@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.48"
+tipo = "predecir_salida"
+titulo = "Lo que pesan los relojes"
+nivel = "N2"
+conceptos = ["C05.9", "C05.2", "C05.5"]
+estado = "publicado"
+enunciado = "Ya sabes quién tiene la llave en cada línea. Ahora, lo que se ve: ¿qué imprime?"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let peso = bulto.len();
+    (bulto, peso)
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+
+fn main() {
+    let carga = String::from("relojes");
+    let (carga, peso) = revisar(carga);
+    let carga = sellar(carga);
+    println!("{carga} pesa {peso}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`len` dice cuántos bytes ocupa el texto. En la línea 2 todavía es `relojes`: 7, uno por letra. Después, `sellar` añade letras en la
+misma taquilla, y `main` las ve porque la llave ha vuelto. El 7 no cambia: `peso` guardó el número que había en ese momento.
+"""
+explicacion_facil = """
+`len` dice cuántos bytes ocupa un texto.
+En la línea 2, el texto todavía es `relojes`. Ocupa 7 bytes: uno por letra.
+`peso` guarda ese 7.
+
+Después, `sellar` añade letras en la misma taquilla.
+`main` las ve, porque la llave ha vuelto.
+El texto crece, pero `peso` sigue siendo 7.
+"""
+guion = "G05-el-contrabando-del-muelle"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuándo se pesa la carga: antes o después de ponerle el sello?" },
+    { herramienta = "rayos_x", texto = "La cuenta se hace en la línea 2 y el sello llega en la 7. Dentro de esas comillas hay un espacio.", lineas = [2, 7], paso_guion = 8 },
+    { herramienta = "chuleta", texto = "Tras `let n = t.len();` y `t.push_str(\" fina\");`, si `t` era `sal`, `{t} {n}` imprime `sal fina 3`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+relojes [sellado] pesa 7
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+relojes [sellado] pesa 17
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "17 es lo que ocupa con el sello, bien contado. Pero `peso` se apuntó antes, en la línea 2, y un número guardado no se vuelve a medir."
+
+[[predecir_salida.conocidas]]
+salida = '''
+relojes pesa 7
+'''
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "El peso está bien. El sello falta: `sellar` no trabaja con una copia, sino en la única taquilla que hay, y devuelve la llave."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[sellado] pesa 7
+'''
+malentendido = "push-str-sustituye"
+feedback = "El peso está bien. Pero `push_str` no cambia un texto por otro: añade detrás de lo que ya había, y `relojes` sigue delante."

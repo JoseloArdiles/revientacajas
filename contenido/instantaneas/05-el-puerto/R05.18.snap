@@ -1,0 +1,173 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.18-del-barco-a-la-grua.toml
+---
+{
+  "reto": "R05.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `barco`",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0382]: borrow of moved value: `barco`\n --> src/main.rs:4:23\n  |\n2 |     let barco = String::from(\"canela\");\n  |         ----- move occurs because `barco` has type `String`, which does not implement the `Copy` trait\n3 |     let grua = barco;\n  |                ----- value moved here\n4 |     println!(\"Barco: {barco}\");\n  |                       ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let grua = barco.clone();\n  |                     ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `barco` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Se lee: Temporal\nSe cuelga: Temporal\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta cuarta=println!(\"Barco: {barco}\");, tercera=let mut grua = barco;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:9\n  |\n3 |     let mut grua = barco;\n  |         ----^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `barco`",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0382]: borrow of moved value: `barco`\n --> src/main.rs:4:23\n  |\n2 |     let barco = String::from(\"canela\");\n  |         ----- move occurs because `barco` has type `String`, which does not implement the `Copy` trait\n3 |     let mut grua = barco;\n  |                    ----- value moved here\n4 |     println!(\"Barco: {barco}\");\n  |                       ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let mut grua = barco.clone();\n  |                         ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `barco` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cuarta=println!(\"Barco: {}\", barco.clone());, tercera=let grua = barco;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `barco`",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0382]: borrow of moved value: `barco`\n --> src/main.rs:4:27\n  |\n2 |     let barco = String::from(\"canela\");\n  |         ----- move occurs because `barco` has type `String`, which does not implement the `Copy` trait\n3 |     let grua = barco;\n  |                ----- value moved here\n4 |     println!(\"Barco: {}\", barco.clone());\n  |                           ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let grua = barco.clone();\n  |                     ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `barco` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cuarta=println!(\"Barco: {barco}\");, tercera=let grua = barco.copy();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `copy` found for struct `String` in the current scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0599]: no method named `copy` found for struct `String` in the current scope\n --> src/main.rs:3:22\n  |\n3 |     let grua = barco.copy();\n  |                      ^^^^ method not found in `String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `String`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta cuarta=let grua = barco;, tercera=println!(\"Barco: {barco}\");",
+      "compila": true,
+      "salida": "Barco: canela\nGrúa: canela\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

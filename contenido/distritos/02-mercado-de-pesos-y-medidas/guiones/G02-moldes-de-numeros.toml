@@ -1,0 +1,50 @@
+# Guion G02-moldes-de-numeros: el apartado 1 de la lámina L02 (plan maestro 2.7.2). Compila.
+id = "G02-moldes-de-numeros"
+titulo = "Cada número, en su molde"
+escena = "molde"
+codigo = '''
+fn main() {
+    let cajas: u8 = 250;
+    let piso: i8 = -3;
+    let botin = 70000;
+    let rota = false;
+    println!("{cajas} {piso} {botin} {rota}");
+}
+'''
+resultado = { tipo = "compila", salida = "250 -3 70000 false\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. Esta lámina enseña, debajo de cada casillero, cuánto ocupa y qué números caben en él."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "cajas", tipo = "u8", valor = { entero = 250 } }]
+narracion = "Un `u8` ocupa 1 byte: una cajita con 8 compartimentos, cada uno con un 0 o un 1. Su regla, `0..=255`, va del 0 al 255. La aguja del 250 está casi al final."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "piso", tipo = "i8", valor = { entero = -3 } }]
+narracion = "Un `i8` también ocupa 1 byte, pero su regla empieza antes del cero: `-128..=127`. La `i` es de entero con signo; la `u`, de entero sin signo."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "botin", tipo = "i32", valor = { entero = 70000 } }]
+narracion = "Aquí nadie ha escrito el tipo. Para un número entero, si nada dice otra cosa, Rust elige `i32`: 4 bytes. En su regla, 70000 no se aparta casi del centro."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "rota", valor = { booleano = false } }]
+narracion = "Un `bool` solo puede valer `true` o `false`. Ocupa 1 byte y no lleva regla: no es un número."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "cajas" },
+    { op = "usar", variable = "piso" },
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "rota" },
+    { op = "imprimir", texto = "250 -3 70000 false" },
+]
+narracion = "Se imprimen los cuatro. El molde no se ve en la salida, pero ya no cambia: `cajas` será un `u8` hasta el final."

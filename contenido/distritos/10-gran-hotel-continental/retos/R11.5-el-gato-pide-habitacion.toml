@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.5"
+tipo = "compila"
+titulo = "El Gato pide habitación"
+nivel = "N3"
+conceptos = ["C11.5"]
+estado = "publicado"
+enunciado = "En Recepción pegan dos cintas para el libro de huéspedes. ¿Compila este programa?"
+enunciado_facil = "En Recepción pegan 2 textos para el libro de huéspedes. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let nombre = String::from("Gato");
+    let apodo = String::from("El ");
+    let completo = apodo + &nombre;
+    println!("{completo} ({apodo})");
+}
+'''
+guion = "G11-el-mas-que-se-come-el-apodo"
+libro = "8.2"
+explicacion = """
+`+` se queda la cinta de la **izquierda** y le pega detrás una copia de la otra, que solo mira. La llave de `apodo` pasa a `completo`, y
+después ya no se puede leer: artículo E0382. El `help:` propone `.clone()`, y compila. Mejor [[format|`format!`]], que no se queda con nada:
+con `let completo = format!("{apodo}{nombre}");` sale `El Gato (El )`.
+"""
+explicacion_facil = """
+El `+` no trata igual a los 2 textos:
+
+- Se queda con el de la **izquierda**, `apodo`.
+- Al de la derecha, `nombre`, solo lo mira. Pega detrás una copia.
+
+`apodo` entrega su llave, el permiso para usar el texto. Ahora la tiene `completo`.
+La línea 5 quiere leer `apodo`, y ya no puede. Es el artículo E0382.
+
+El `help:` propone `.clone()`, y compila.
+Es mejor [[format|`format!`]], que no se queda con nada.
+Con `let completo = format!("{apodo}{nombre}");` sale `El Gato (El )`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En `apodo + &nombre`, ¿qué lado se presta y cuál se entrega?" },
+    { herramienta = "rayos_x", texto = "Sigue la llave de `apodo` de una línea a la otra. ¿Quién la tiene al final?", lineas = [4, 5], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `calle` es un `String` que dice `Mayor`, `format!(\"Calle {calle}\")` da `Calle Mayor`, y `calle` se puede seguir usando: `format!` solo mira." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El `+` es para números: dos textos no se pueden sumar"
+malentendido = "el-mas-es-solo-de-numeros"
+feedback = "Pasa con dos textos entre comillas, artículo E0369. Aquí el de la izquierda es un `String`, que puede crecer, y el `+` vale."
+
+[[compila.motivos]]
+texto = "`nombre` se entrega a `completo` y se queda sin su cinta"
+malentendido = "prestar-entrega-la-llave"
+feedback = "`nombre` lleva `&`: solo se presta, y podría volver a usarse. Mira el otro lado del `+`."
+
+[[compila.motivos]]
+texto = "`apodo` se entrega en la suma, y luego se imprime"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+El Gato (El )
+'''
+malentendido = "el-mas-no-se-queda-nada"
+feedback = "Con números sería así: sumar no gasta nada. Con textos, el `+` aprovecha la cinta de la izquierda, y se la queda."
+
+[[compila.salidas]]
+salida = '''
+El Gato (El Gato)
+'''
+malentendido = "mover-copia"
+feedback = "La cinta es la misma, sí, y ahora pone eso. Pero solo hay una llave, la tiene `completo`, y `apodo` ya no puede leerla."

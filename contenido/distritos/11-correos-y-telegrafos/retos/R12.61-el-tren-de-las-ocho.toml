@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.61"
+tipo = "opcion_multiple"
+titulo = "El tren de las ocho"
+nivel = "N3"
+conceptos = ["C12.7", "C12.4", "C08.5"]
+estado = "publicado"
+enunciado = "La segunda hora está escrita con letras. ¿Qué se ve en la pantalla al ejecutar este programa?"
+codigo = '''
+fn leer(texto: &str) -> Result<u32, String> {
+    texto.parse().map_err(|_| format!("no leo {texto}"))
+}
+
+fn main() -> Result<(), String> {
+    for texto in ["7", "ocho", "9"] {
+        let hora = leer(texto)?;
+        println!("Tren de las {hora}");
+    }
+    println!("Vía libre");
+    Ok(())
+}
+'''
+libro = "9.2"
+explicacion = """
+El [[interrogacion|`?`]] está en `main`, y es `main` quien devuelve el error: se acaban el bucle, la función y, con ella, el programa. No es un pánico.
+Al acabar con un `Err`, el programa escribe `Error:` y el motivo como lo haría `{:?}`, que a un texto le pone comillas. Lo que ya estaba impreso no se
+borra.
+"""
+explicacion_facil = """
+El [[interrogacion|`?`]] está en `main`, y es `main` quien devuelve el error.
+Acaban el bucle, la función y el programa. No es un pánico.
+
+Al acabar con un `Err`, el programa escribe `Error:` y el motivo.
+El motivo sale como con `{:?}`, que a un texto le pone comillas.
+
+Lo que ya estaba impreso no se borra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué función acaba con ese `?`? ¿Y qué queda por hacer cuando acaba esa?" },
+    { herramienta = "rayos_x", texto = "Da las vueltas de una en una. ¿Cuáles llegan a la línea 8?", lineas = [6, 7, 8, 10] },
+    { herramienta = "chuleta", texto = "Con `{}`, un texto sale tal cual: `ven`. Con `{:?}`, como se escribe en el código. Y `Some(3)`, con `{:?}`, sale `Some(3)`." },
+]
+
+[verificacion]
+resultado = "compila"
+codigo_de_salida = 1
+salida = '''
+Tren de las 7
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`Tren de las 7`, y debajo, `Error: no leo ocho`"
+malentendido = "los-tres-formatos-son-iguales"
+feedback = "Casi: así saldría con `{}`. `main` enseña su motivo como lo haría `{:?}`, y ahí un texto lleva comillas."
+
+[[opcion_multiple.opciones]]
+texto = "Una sola línea: `Error: \"no leo ocho\"`"
+malentendido = "un-err-deshace-lo-hecho"
+feedback = "El motivo sale así. Pero el tren de las 7 ya estaba impreso, y devolver un error no borra nada."
+
+[[opcion_multiple.opciones]]
+texto = "`Tren de las 7`, `Tren de las 9`, y debajo, `Vía libre`"
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "`?` no se guarda el error para seguir con la vuelta siguiente: lo devuelve, y `main` acaba ahí."
+
+[[opcion_multiple.opciones]]
+texto = "`Tren de las 7`, y debajo, `Error: \"no leo ocho\"`"
+correcta = true
+al_acertar = "Las comillas las pone `{:?}`, que es como enseña `main` el motivo con el que acaba."
+
+[porque]
+razones = [
+    { texto = "`?` sale del bucle, y `main` sigue por debajo", malentendido = "return-sale-del-bucle" },
+    { texto = "`?` acaba `main`, y el motivo se enseña al salir", correcta = true },
+    { texto = "`?` para el programa con un pánico, como `unwrap`", malentendido = "la-interrogacion-es-un-unwrap" },
+]

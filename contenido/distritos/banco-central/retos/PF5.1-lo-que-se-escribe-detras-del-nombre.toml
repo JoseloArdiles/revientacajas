@@ -1,0 +1,142 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de PF5m. Con el 0 en el archivo, el programa se lee a sí mismo, y lo que diga depende del sistema: por eso ninguna ficha lleva `salida`.
+id = "PF5.1"
+tipo = "hueco"
+titulo = "Lo que se escribe detrás del nombre"
+nivel = "N2"
+conceptos = ["C11.2", "C08.7"]
+estado = "publicado"
+enunciado = "Se ejecuta `chivato alarma radio.txt`. `env::args()` da los tres textos de esa línea, y `collect` los guarda en `args`. ¿En qué posición está cada uno?"
+enunciado_facil = "Se ejecuta `chivato alarma radio.txt`. `env::args()` da los 3 textos de esa línea. `collect` los guarda en `args`. ¿En qué posición está cada uno?"
+codigo = '''
+use std::{env, fs, io, process};
+
+struct Encargo {
+    palabra: String,
+    archivo: String,
+    sin_mayusculas: bool,
+}
+
+impl Encargo {
+    fn leer(args: &[String]) -> Result<Self, &'static str> {
+        if args.len() != 3 {
+            return Err("uso: chivato <palabra> <archivo>");
+        }
+        let ignorar = env::var("IGNORAR_MAYUSCULAS");
+        Ok(Self {
+            palabra: args[@@que@@].clone(),
+            archivo: args[@@donde@@].clone(),
+            sin_mayusculas: ignorar.is_ok(),
+        })
+    }
+}
+
+fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {
+    radio.lines().filter(|l| l.contains(que)).collect()
+}
+
+fn buscar_sin_mayusculas<'a>(
+    que: &str,
+    radio: &'a str,
+) -> Vec<&'a str> {
+    let que = que.to_lowercase();
+    radio
+        .lines()
+        .filter(|l| l.to_lowercase().contains(&que))
+        .collect()
+}
+
+fn ejecutar(encargo: &Encargo) -> Result<(), io::Error> {
+    let radio = fs::read_to_string(&encargo.archivo)?;
+    let lineas = if encargo.sin_mayusculas {
+        buscar_sin_mayusculas(&encargo.palabra, &radio)
+    } else {
+        buscar(&encargo.palabra, &radio)
+    };
+    for linea in lineas {
+        println!("{linea}");
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let encargo = match Encargo::leer(&args) {
+        Ok(encargo) => encargo,
+        Err(uso) => {
+            eprintln!("{uso}");
+            process::exit(1);
+        }
+    };
+    if let Err(motivo) = ejecutar(&encargo) {
+        eprintln!("{}: {motivo}", encargo.archivo);
+        process::exit(1);
+    }
+}
+'''
+libro = "12.1"
+explicacion = """
+El primer texto, el de la posición 0, es el del propio programa. Lo que se le pide empieza en la 1. Por eso el control de arriba mira si hay tres, y no dos. Se mira antes de usar los corchetes: con
+menos textos, `args[2]` traería a la inspectora en vez de una explicación.
+"""
+explicacion_facil = """
+En la posición 0 va el nombre del propio programa. Lo que le pides empieza en la 1.
+Por eso el control de arriba mira si hay 3 textos, y no 2.
+
+Ese control va antes de usar los corchetes.
+Con menos textos, `args[2]` traería a la inspectora: sería un pánico, y no una explicación.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos textos hay en la línea que se ha escrito, contando el nombre del programa?" },
+    { herramienta = "rayos_x", texto = "El control pide tres textos, y se empieza a contar en el 0.", lineas = [11, 52] },
+    { herramienta = "chuleta", texto = "Con `copiar carta.txt sobre.txt`, `args[0]` es `copiar`. Los otros dos van detrás, en orden." },
+]
+
+[[archivo]]
+ruta = "radio.txt"
+contenido = '''
+Muelle: sin novedad
+Casino: ALARMA
+Torre: falsa alarma
+'''
+
+[verificacion]
+resultado = "compila"
+argumentos = ["alarma", "radio.txt"]
+salida = '''
+Torre: falsa alarma
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["0", "1", "2"]
+
+[[hueco.huecos]]
+id = "que"
+aceptadas = [{ texto = "1" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "el-primer-argumento-es-el-0"
+feedback = "En la 0 está el nombre del propio programa. Se buscaría eso en la radio, y no saldría ninguna línea."
+
+[[hueco.huecos.incorrectas]]
+texto = "2"
+malentendido = "los-argumentos-van-al-reves"
+# lint: permitir codex-archivo
+feedback = "Esa es la última, `radio.txt`: el archivo. La palabra va antes."
+
+[[hueco.huecos]]
+id = "donde"
+aceptadas = [{ texto = "2" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "el-primer-argumento-es-el-0"
+feedback = "En la 0 está el nombre del propio programa: se intentaría leer a sí mismo."
+
+[[hueco.huecos.incorrectas]]
+texto = "1"
+malentendido = "los-argumentos-van-al-reves"
+# lint: permitir codex-archivo
+feedback = "Esa es la palabra. Se buscaría un archivo que se llama `alarma`, y no lo hay."

@@ -10,7 +10,7 @@ import {
 	utf16AColumna
 } from '../../src/lib/codigo/columnas.ts';
 import { subrayadosDeRustc } from '../../src/lib/codigo/diagnosticos.ts';
-import { prepararCodigo } from '../../src/lib/codigo/leible.ts';
+import { ponerNombres, prepararCodigo } from '../../src/lib/codigo/leible.ts';
 import {
 	ErrorMarcador,
 	leerMarcadores,
@@ -137,4 +137,20 @@ test.describe('atajos y AltGr', () => {
 		// Los atajos con teclas con nombre se quedan.
 		expect(despues).toContain('Mod-Alt-ArrowUp');
 	});
+});
+
+test('cada nombre queda en su trozo, y el resto de la línea sigue igual', () => {
+	const codigo = 'let maleta = botin;\nprintln!("{maleta}");';
+	const { lineas } = prepararCodigo(codigo);
+	const nombres = [
+		{ linea: 1, columna: 14, largo: 5, casilleros: ['c5'] },
+		{ linea: 1, columna: 5, largo: 6, casilleros: ['c6'] },
+		{ linea: 2, columna: 12, largo: 6, casilleros: ['c6'] }
+	];
+	const trozos = lineas.map((l) => ponerNombres(l, nombres));
+	const texto = trozos.map((l) => l.map((t) => (t.tipo === 'texto' ? t.texto : '')).join(''));
+	expect(texto.join('\n')).toBe(codigo);
+	const conNombre = trozos.flat().filter((t) => t.casilleros);
+	expect(conNombre.map((t) => t.tipo === 'texto' && t.texto)).toEqual(['maleta', 'botin', 'maleta']);
+	expect(conNombre[1]!.casilleros).toEqual(['c5']);
 });

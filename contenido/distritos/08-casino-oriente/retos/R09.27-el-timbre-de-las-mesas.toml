@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.27"
+tipo = "compila"
+titulo = "El timbre de las mesas"
+nivel = "N1"
+conceptos = ["C09.7", "C09.2"]
+estado = "publicado"
+enunciado = "Cuando una mesa quiere café, toca el timbre. ¿Compila este programa?"
+codigo = '''
+enum Timbre {
+    Mudo,
+    Mesa(u32),
+}
+
+fn main() {
+    let timbres = [Timbre::Mesa(4), Timbre::Mudo];
+    for timbre in timbres {
+        if let Timbre::Mesa(n) = timbre {
+            println!("Café para la {n}");
+        }
+    }
+    println!("Barra cerrada");
+}
+'''
+libro = "6.3"
+explicacion = """
+[[if-let|`if let`]] prueba un solo patrón, y vale para cualquier [[enum]]. El primer timbre encaja en `Timbre::Mesa(n)`: se entra en las
+llaves, y `n` es 4. El segundo es `Mudo`, no encaja y se salta lo de dentro. No hay que poner nada para él: una rampa por posición solo la
+pide `match`.
+"""
+explicacion_facil = """
+[[if-let|`if let`]] prueba un solo patrón. Sirve para cualquier [[enum]].
+
+- El primer timbre encaja en `Timbre::Mesa(n)`. El programa entra en las llaves, y `n` es 4.
+- El segundo es `Mudo`. No encaja, y el programa se salta lo de dentro.
+
+No hace falta escribir nada para `Mudo`.
+Solo `match` pide un brazo para cada variante.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace un `if` normal cuando no se cumple lo que pide y no lleva `else`?" },
+    { herramienta = "rayos_x", texto = "El `for` da dos vueltas. Compara cada timbre con la forma que se le pide.", lineas = [7, 9] },
+    { herramienta = "chuleta", texto = "Con `enum Luz { Fija, Parpadea(u32) }` se puede escribir `if let Luz::Parpadea(veces) = luz { ... }`, sin decir nada de `Fija`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Café para la 4
+Barra cerrada
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "No dice qué hacer con un timbre `Mudo`"
+malentendido = "if-let-lo-cubre-todo"
+feedback = "Un `match` sí pediría esa rampa. `if let` solo prueba un patrón, y lo que no encaja pasa de largo."
+
+[[compila.motivos]]
+texto = "`if let` solo sirve para mirar un `Option`"
+malentendido = "if-let-solo-con-option"
+feedback = "Es donde más sale, pero `Option` es un `enum` como este. Se puede probar un patrón de cualquiera."
+
+[[compila.motivos]]
+texto = "`n` no se ha creado antes con un `let`"
+malentendido = "el-nombre-del-patron-se-crea-antes"
+feedback = "No hace falta: la crea el patrón cuando encaja, y existe entre esas llaves."
+
+[[compila.salidas]]
+salida = '''
+Café para la 4
+'''
+panico = true
+malentendido = "if-let-tiene-que-encajar"
+feedback = "Si el patrón no encaja, no se para nada: se salta lo de dentro y el programa sigue hasta la línea 13."
+
+[[compila.salidas]]
+salida = '''
+Café para la 4
+Barra cerrada
+'''
+correcta = true

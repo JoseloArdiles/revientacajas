@@ -1,0 +1,39 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.19"
+tipo = "leer_ficha"
+titulo = "La ficha de la grúa"
+nivel = "N2"
+conceptos = ["C05.4", "C00.9"]
+estado = "publicado"
+enunciado = "La carga pasa del barco a la grúa, y el Escribano pone una objeción. Lee su ficha y contesta:"
+enunciado_facil = "La carga pasa del barco a la grúa, pero el programa no compila. Lee la ficha del Escribano y contesta:"
+libro = "4.1"
+explicacion = """
+Una ficha E0382 cuenta una historia en tres sitios. «Move occurs because» dice qué se entrega: un `String`, que no es
+[[copy|`Copy`]]. «Value moved here», dónde se entrega. Y «value borrowed here after move», dónde se quiere leer cuando ya no hay
+llave: esa es la línea de la flecha. El `help:` propone una taquilla gemela. Funciona, pero cuesta memoria, y aquí bastaría con leer
+antes de entregar.
+"""
+explicacion_facil = """
+Una ficha E0382 señala 3 cosas:
+
+- «Move occurs because» dice qué se entrega: un `String`, que no es [[copy|`Copy`]].
+- «Value moved here» marca dónde se entrega la llave, el permiso para usarlo.
+- «Value borrowed here after move» marca dónde se quiere leer después. Es la línea de la flecha.
+
+El `help:` propone clonar el texto. Funciona, pero cuesta memoria.
+Aquí basta con leer antes de entregar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Separa dos momentos: cuándo se entrega la llave y cuándo se echa de menos." },
+    { herramienta = "rayos_x", texto = "El número de cada línea está a la izquierda de su código. La marca va justo debajo, y su frase, al lado." },
+    { herramienta = "chuleta", texto = "Si bajo `7 | let b = a;` pone `value moved here`, se ha movido en la 7. «Borrowed» es «se presta», y «after move», «después de haberlo movido»." },
+]
+
+[leer_ficha]
+de = "R05.18"
+preguntas = [
+    { tipo = "linea_de_etiqueta", etiqueta = "value moved here" },
+    { tipo = "linea_de_etiqueta", etiqueta = "value borrowed here after move" },
+    { tipo = "que_propone_help" },
+]

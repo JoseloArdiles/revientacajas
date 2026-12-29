@@ -1,0 +1,144 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.29-las-dos-ultimas-varillas.toml
+---
+{
+  "reto": "R07.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Por repasar: [8, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=&Vec<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     repasar(&varas[3..]);\n  |     ------- ^^^^^^^^^^^ expected `&Vec<u32>`, found `&[u32]`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected reference `&Vec<u32>`\n             found reference `&[u32]`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn repasar(tramo: &Vec<u32>) {\n  |    ^^^^^^^ ----------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&Vec<u32>`, found `&[u32]`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&Vec<u32>`\n   found reference `&[u32]`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=Vec<u32>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     repasar(&varas[3..]);\n  |     ------- ^^^^^^^^^^^ expected `Vec<u32>`, found `&[u32]`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected struct `Vec<u32>`\n          found reference `&[u32]`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn repasar(tramo: Vec<u32>) {\n  |    ^^^^^^^ ---------------\nhelp: try using a conversion method\n  |\n7 |     repasar((&varas[3..]).to_vec());\n  |             +           ++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<u32>`, found `&[u32]`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<u32>`\nfound reference `&[u32]`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada cuales=3..5",
+      "compila": true,
+      "salida": "Por repasar: [8, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuales=3..=4",
+      "compila": true,
+      "salida": "Por repasar: [8, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuales=varas.len() - 2..",
+      "compila": true,
+      "salida": "Por repasar: [8, 5]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cuales=3..4",
+      "compila": true,
+      "salida": "Por repasar: [8]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cuales=4..",
+      "compila": true,
+      "salida": "Por repasar: [5]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cuales=..2",
+      "compila": true,
+      "salida": "Por repasar: [9, 4]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

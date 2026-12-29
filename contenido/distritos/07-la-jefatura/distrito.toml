@@ -1,0 +1,80 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 7 de la Línea 1 (canon c.1): las fichas (`struct`) y sus métodos.
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de leer y corregir una ficha; el armario, de lo que se mueve al pasarla de mano y de cómo
+# enseñarla; el depósito, de quién la consulta, quién la corrige y quién se la lleva. La blindada, opcional, lleva seis ruedas propias
+# y dos mezcladas, y no enseña nada nuevo.
+id = "07-la-jefatura"
+parada = 7
+nombre = "La Jefatura"
+publicado = true
+capitulos_libro = ["5.1", "5.2", "5.3"]
+capitulos_temario = [8]
+conceptos = [
+    "C08.1", "C08.2", "C08.3", "C08.4", "C08.5", "C08.6", "C08.7", "C08.8",
+]
+plan = "plan.md"
+etapa_relacionada = "etapa07_struct_caja"
+desbloqueo = { tras = ["06-archivo-municipal"] }
+pestillo = "Un formulario, muchas fichas"
+insignia = "ficha_bien_rellena"
+
+[[cajas]]
+id = "centralita"
+nombre = "La hucha de la centralita"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C08.1", nivel = "N1", variantes = ["R08.9", "R08.13", "R08.14"] },
+    { concepto = "C08.2", nivel = "N1", variantes = ["R08.10", "R08.15", "R08.16"] },
+    { concepto = "C08.8", nivel = "N1", variantes = ["R08.11", "R08.17", "R08.18"] },
+    { concepto = "C08.2", nivel = "N2", variantes = ["R08.2", "R08.19", "R08.20"] },
+]
+
+[[cajas]]
+id = "fichas"
+nombre = "El armario de las fichas"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.4", nivel = "N1", variantes = ["R08.12", "R08.21", "R08.22"] },
+    { concepto = "C08.1", nivel = "N2", variantes = ["R08.7", "R08.23", "R08.24"] },
+    { concepto = "C08.5", nivel = "N2", variantes = ["R08.1", "R08.25", "R08.26"] },
+    { concepto = "C08.3", nivel = "N3", variantes = ["R08.5", "R08.27", "R08.28"] },
+]
+
+[[cajas]]
+id = "deposito"
+nombre = "La caja del depósito"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.7", nivel = "N2", variantes = ["R08.6", "R08.3", "R08.29"] },
+    { concepto = "C08.6", nivel = "N2", variantes = ["R08.4", "R08.8", "R08.30"] },
+    { concepto = "C08.7", nivel = "N3", variantes = ["R08.31", "R08.32", "R08.33"] },
+    { concepto = "C08.6", nivel = "N3", variantes = ["R08.34", "R08.35", "R08.36"] },
+]
+
+# La blindada: opcional, sin nada nuevo. Va de fichas a medio rellenar, fichas dentro de otras y métodos que cambian más de lo que parece.
+[[cajas]]
+id = "comisario"
+nombre = "La caja del comisario"
+aspecto = "caja_blindada"
+clase = "blindada"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.4", nivel = "N2", variantes = ["R08.50", "R08.51"] },
+    { concepto = "C08.8", nivel = "N2", variantes = ["R08.52", "R08.53"] },
+    { concepto = "C08.1", nivel = "N3", variantes = ["R08.54", "R08.55"] },
+    { concepto = "C08.2", nivel = "N3", variantes = ["R08.56", "R08.57"] },
+    { concepto = "C08.5", nivel = "N3", variantes = ["R08.58", "R08.59"] },
+    { concepto = "C08.6", nivel = "N3", variantes = ["R08.60", "R08.61"] },
+]
+
+[caja_del_distrito]
+montaje = "J08m"
+reto = "J08"

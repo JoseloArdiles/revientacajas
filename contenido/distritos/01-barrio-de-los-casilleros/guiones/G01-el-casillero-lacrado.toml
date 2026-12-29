@@ -1,0 +1,31 @@
+# Guion G01-el-casillero-lacrado: el final de la lámina L01 (plan maestro 2.7.1). No compila, E0384.
+id = "G01-el-casillero-lacrado"
+titulo = "El casillero lacrado"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let intentos = 3;
+    intentos = intentos - 1;
+    println!("Quedan {intentos} intentos");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0384", linea = 3 }] }
+lineas_sin_paso = [{ linea = 4, motivo = "El programa no compila: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main` y pone su bandeja en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "intentos", valor = { entero = 3 } }]
+narracion = "Un casillero `intentos` con un 3. No lleva `mut`: se cierra con lacre."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "asignar", variable = "intentos", valor = { entero = 2 } },
+]
+narracion = "La cuenta da 2, y ese 2 quiere entrar. El lacre no cede: el Escribano para aquí, artículo E0384."

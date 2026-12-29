@@ -2,9 +2,9 @@
 id = "R05.56"
 tipo = "hueco"
 titulo = "Dos dueñas, dos taquillas"
-nivel = "N2"
+nivel = "N1"
 conceptos = ["C05.7", "C05.4"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "Completa la línea 3 para que `original` y `gemela` sean dueñas cada una de su propio texto:"
 codigo = '''
 fn main() {
@@ -19,6 +19,16 @@ explicacion = """
 Las dos variables se usan después de la línea 3, así que cada una necesita **su propia llave**.
 Con `let gemela = original;` la llave pasaría a `gemela` y la línea 4 no compilaría (E0382).
 `original.clone()` encarga una taquilla gemela: dos taquillas, dos llaves.
+"""
+explicacion_facil = """
+Las 2 variables se usan después de la línea 3.
+Cada una necesita **su propia llave**: el permiso para usar su texto.
+
+Con `let gemela = original;`, la llave pasa a `gemela`.
+Entonces, la línea 4 no compila. Es el artículo E0382.
+
+`original.clone()` encarga una taquilla gemela.
+Así hay 2 taquillas y 2 llaves.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Las dos variables se usan después de la línea 3: ¿cuántas taquillas hacen falta?" },

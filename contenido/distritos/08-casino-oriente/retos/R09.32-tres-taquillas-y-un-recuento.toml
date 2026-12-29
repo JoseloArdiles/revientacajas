@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.32"
+tipo = "hueco"
+titulo = "Tres taquillas y un recuento"
+nivel = "N2"
+conceptos = ["C09.8", "C04.8"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "El Palanca cuenta bolsas de taquilla en taquilla. Si una está vacía, sigue con la siguiente. ¿Qué se pone en el hueco?"
+codigo = '''
+fn main() {
+    let taquillas = [Some(5), None, Some(8)];
+    for taquilla in taquillas {
+        let Some(bolsas) = taquilla else {
+            @@sale@@
+        };
+        println!("Hay {bolsas} bolsas");
+    }
+    println!("Todo mirado");
+}
+'''
+libro = "6.3"
+explicacion = """
+El bloque de `else` está obligado a salir, y en un bucle hay más de una salida. `continue;` deja esta [[vuelta]] y va a por la taquilla
+siguiente; `break;` deja el bucle, y `return;`, la función. Si la taquilla lleva algo, `bolsas` vale para el resto de la vuelta.
+"""
+explicacion_facil = """
+El bloque de `else` tiene que salir. En un bucle hay varias salidas:
+
+- `continue;` deja esta [[vuelta]] y pasa a la taquilla siguiente.
+- `break;` deja el bucle.
+- `return;` deja la función.
+
+Aquí quieres mirar la taquilla siguiente. Por eso va `continue;`.
+Si la taquilla lleva algo, puedes usar `bolsas` hasta el final de la vuelta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con la taquilla vacía, ¿qué hay que dejar: esta vuelta, el bucle o el programa?" },
+    { herramienta = "rayos_x", texto = "Detrás de la vacía queda otra. ¿A qué línea hay que volver para mirarla?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Si sin carta ya no hay nada que hacer, `let Some(c) = carta else { return; };` deja la función entera. Lo que se escribe en el `else` depende de qué hay que dejar." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hay 5 bolsas
+Hay 8 bolsas
+Todo mirado
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["break;", "0", "continue;", "return;"]
+
+[[hueco.huecos]]
+id = "sale"
+ancho = 9
+aceptadas = [{ texto = "continue;" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "break;"
+malentendido = "break-espera-otra-vuelta"
+feedback = "Sale del bucle entero: la taquilla de las 8 bolsas se queda sin mirar."
+resultado = "compila"
+salida = '''
+Hay 5 bolsas
+Todo mirado
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "return;"
+malentendido = "return-sale-del-bucle"
+feedback = "Sale de `main`: el programa acaba en la taquilla vacía."
+resultado = "compila"
+salida = '''
+Hay 5 bolsas
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "el-else-pone-el-dato"
+feedback = "Ese 0 no va a parar a `bolsas`. El `else` no pone el dato que falta: tiene que salir de ahí."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 4 }]

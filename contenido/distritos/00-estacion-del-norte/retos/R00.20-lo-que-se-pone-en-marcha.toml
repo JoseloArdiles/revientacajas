@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.20"
+tipo = "opcion_multiple"
+titulo = "Lo que se pone en marcha"
+nivel = "N1"
+conceptos = ["C00.2", "C00.3"]
+estado = "publicado"
+enunciado = "El Escribano ya ha compilado este código, y todo está en regla. No hace falta que lo entiendas todavía. Ahora toca ejecutar: ¿qué se pone en marcha?"
+enunciado_facil = "El Escribano ya ha compilado este código, y no hay errores. No hace falta que entiendas el código todavía. Ahora toca ejecutar. ¿Qué se pone en marcha?"
+codigo = '''
+fn main() {
+    println!("Abro la puerta");
+}
+'''
+libro = "1.2"
+explicacion = """
+El código es un texto, y lo escribe una persona. El Escribano lo traduce, y de ahí sale otra cosa: un programa que el
+ordenador sí entiende. Eso es lo que se ejecuta. El código se queda como estaba, por si mañana quieres cambiar algo.
+"""
+explicacion_facil = """
+El código es un texto que escribe una persona.
+El Escribano (el compilador) lo traduce.
+De la traducción sale un programa que el ordenador entiende.
+Lo que se ejecuta es ese programa.
+
+El código no cambia. Así puedes corregirlo otro día.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué sale de las manos del Escribano cuando termina de compilar?" },
+    { herramienta = "rayos_x", texto = "Son dos pasos: primero compilar y después ejecutar. ¿Qué hay entre uno y otro?" },
+    { herramienta = "chuleta", texto = "Un músico escribe una canción en papel y luego la graba. Lo que suena en la radio es la grabación, no el papel." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abro la puerta
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "El programa que ha salido de la traducción"
+correcta = true
+al_acertar = "Tu texto y el programa son dos cosas distintas."
+
+[[opcion_multiple.opciones]]
+texto = "El código, tal como está escrito"
+malentendido = "el-codigo-es-el-programa"
+feedback = "Es lo que tienes delante, y parece que lo haga todo él. Pero el ordenador no entiende ese texto: por eso el Escribano lo traduce antes."
+
+[[opcion_multiple.opciones]]
+texto = "El Escribano, que hace lo que pone el código"
+malentendido = "el-escribano-ejecuta"
+feedback = "Él se lo lee entero, así que podría parecer que también lo cumple. Su trabajo acaba al compilar: revisa, traduce y entrega el programa."
+
+[[opcion_multiple.opciones]]
+texto = "Nada: al compilar ya se ha ejecutado"
+malentendido = "compilar-es-ejecutar"
+feedback = "Con `cargo run` pasa todo tan seguido que parece un solo paso. Son dos: al compilar se prepara el programa y al ejecutar se pone en marcha."
+
+[porque]
+razones = [
+    { texto = "El ordenador no entiende el código: hay que traducirlo", correcta = true },
+    { texto = "Cada línea se traduce justo cuando le toca ejecutarse", malentendido = "compila-lo-que-puede" },
+    { texto = "Revisar el código ya es ponerlo en marcha", malentendido = "compilar-es-ejecutar" },
+]

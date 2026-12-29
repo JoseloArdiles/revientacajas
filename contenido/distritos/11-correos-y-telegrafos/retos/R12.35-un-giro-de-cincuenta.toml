@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.35"
+tipo = "hueco"
+titulo = "Un giro de cincuenta"
+nivel = "N3"
+conceptos = ["C12.8", "C12.6"]
+estado = "publicado"
+enunciado = "Las 50 monedas de un giro salen de la libreta. El Palanca se ha dejado la suya en casa, y el programa tiene que decírselo. ¿Qué va en el hueco?"
+enunciado_facil = "Las 50 monedas de un giro salen de la libreta. El Palanca se ha dejado la suya en casa. El programa tiene que decírselo. ¿Qué va en el hueco?"
+codigo = '''
+enum Fallo {
+    SinLibreta,
+    Faltan(u32),
+}
+
+fn girar(libreta: Option<u32>) -> Result<u32, Fallo> {
+    let hay = libreta.ok_or(@@motivo@@)?;
+    if hay < 50 {
+        return Err(Fallo::Faltan(50 - hay));
+    }
+    Ok(hay - 50)
+}
+
+fn main() {
+    match girar(None) {
+        Ok(queda) => println!("Quedan {queda}"),
+        Err(Fallo::SinLibreta) => println!("¿Tu libreta?"),
+        Err(Fallo::Faltan(n)) => println!("Faltan {n}"),
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+A [[ok-or|`ok_or`]] se le da el motivo suelto: si el apartado está vacío, el [[err|`Err`]] lo pone él, y `?` lo devuelve. Con `return` no te ayuda nadie:
+por eso en la línea 9 el `Err` está escrito. Con un `enum`, cada fallo tiene su variante, y `main` sabe qué frase le toca.
+"""
+explicacion_facil = """
+A [[ok-or|`ok_or`]] se le da el motivo suelto.
+Si el `Option` está vacío, `ok_or` pone el [[err|`Err`]], y `?` lo devuelve.
+
+Con `return`, el `Err` lo escribes tú. Por eso está en la línea 9.
+
+En un `enum`, cada fallo tiene su variante.
+Así, `main` sabe qué frase le toca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si `libreta` está vacía, ¿quién hace el `Err`: tú, o el método que va delante del hueco?" },
+    { herramienta = "rayos_x", texto = "Hay dos motivos, y cada uno tiene su frase. ¿Cuál es la de quien no trae la libreta?", lineas = [2, 3, 17, 18] },
+    { herramienta = "chuleta", texto = "Con `turno.ok_or(Aviso::Cerrado)?`, si `turno` está vacío, la función devuelve `Err(Aviso::Cerrado)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¿Tu libreta?
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["Err(Fallo::SinLibreta)", "Fallo::Faltan(50)", "Fallo::SinLibreta"]
+
+[[hueco.huecos]]
+id = "motivo"
+ancho = 12
+aceptadas = [{ texto = "Fallo::SinLibreta" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Err(Fallo::SinLibreta)"
+malentendido = "ok-or-pide-un-err"
+feedback = "El motivo es ese, pero quedaría un `Err` dentro de otro: `ok_or` ya pone el suyo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Fallo::Faltan(50)"
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "Saldría `Faltan 50`, y no es eso: a lo mejor en la libreta hay de sobra. Lo que falta es la libreta."
+resultado = "compila"
+salida = '''
+Faltan 50
+'''

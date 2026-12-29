@@ -1,0 +1,54 @@
+# Guion G07-detras-del-guion: la lámina de R07.18, con su mismo código y el hueco ya relleno. Compila. El mismo número no entra
+# cuando es el final de un rango, y sí cuando es el principio (C07.1).
+id = "G07-detras-del-guion"
+titulo = "Lo que hay detrás del guion"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let cinta = String::from("sala-cerrada");
+    let guion = 4;
+    let lugar = &cinta[..guion];
+    let estado = &cinta[guion + 1..];
+    println!("{lugar}: {estado}");
+}
+'''
+resultado = { tipo = "compila", salida = "sala: cerrada\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "cinta", tipo = "String", valor = { texto = "sala-cerrada" } }]
+narracion = "Una cinta de 12 casillas. El guion está en la 4, porque se cuenta desde la 0."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "guion", tipo = "usize", valor = { entero = 4 } }]
+narracion = "Ese número se guarda en `guion`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "cinta", a = "lugar", tipo = "visita", tramo = [0, 4] }]
+narracion = "Aquí el 4 es donde se para la ventanilla, y no entra: se ve `sala`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "prestar", de = "cinta", a = "estado", tipo = "visita", tramo = [5, 12] }]
+narracion = "El número por el que se empieza sí entra. Con un 4 se vería el guion, y por eso se le suma 1."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "lugar" },
+    { op = "usar", variable = "estado" },
+    { op = "imprimir", texto = "sala: cerrada" },
+]
+narracion = "Entre las dos ventanillas queda la casilla del guion, que no la enmarca ninguna."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla."

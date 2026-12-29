@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.58"
+tipo = "compila"
+titulo = "Un carro bien repartido"
+nivel = "N3"
+conceptos = ["C13.6", "C13.5"]
+etiquetas = ["rareza"]
+estado = "publicado"
+enunciado = "En el carro va un yunque delante y un saco de carbón detrás. ¿Compila este programa?"
+codigo = '''
+trait Peso {
+    fn kilos(&self) -> u32 {
+        25
+    }
+}
+
+struct Yunque;
+struct Saco;
+
+impl Peso for Saco {}
+
+impl Peso for Yunque {
+    fn kilos(&self) -> u32 {
+        80
+    }
+}
+
+fn cargar(delante: &impl Peso, detras: &impl Peso) {
+    println!("{} kilos", delante.kilos() + detras.kilos());
+}
+
+fn main() {
+    cargar(&Yunque, &Saco);
+}
+'''
+libro = "10.2"
+explicacion = """
+Cada [[impl-trait|`impl Peso`]] es un hueco aparte, y se ajusta a lo suyo: aquí, uno a `Yunque` y otro a `Saco`. En largo son dos letras,
+`<T: Peso, U: Peso>`. Con una sola, `<T: Peso>(delante: &T, detras: &T)`, las dos cosas tendrían que ser del mismo tipo, y esta llamada no valdría.
+"""
+explicacion_facil = """
+Cada [[impl-trait|`impl Peso`]] es un hueco distinto. Aquí, uno es `Yunque` y el otro es `Saco`.
+La forma larga lleva 2 letras: `<T: Peso, U: Peso>`.
+
+Con una sola letra sería `<T: Peso>(delante: &T, detras: &T)`.
+Entonces las 2 cosas tendrían que ser del mismo tipo, y esta llamada no valdría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pide la firma de `cargar` para lo de delante? ¿Y para lo de detrás?" },
+    { herramienta = "rayos_x", texto = "Escribe la firma en su forma larga. ¿Cuántas letras necesitas?", lineas = [18, 23] },
+    { herramienta = "chuleta", texto = "En `fn unir(a: &str, b: &str)` cada parámetro recibe lo suyo, aunque los dos pidan lo mismo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+105 kilos
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`Yunque` y `Saco` son de tipos distintos, y la firma pide dos iguales"
+malentendido = "dos-impl-un-solo-hueco"
+feedback = "Tendrían que ser iguales si la firma repitiera una letra. Aquí hay dos `impl Peso`, y cada uno es un hueco aparte."
+
+[[compila.motivos]]
+texto = "`impl` abre un bloque, y no puede ir en un parámetro"
+malentendido = "impl-no-va-en-un-parametro"
+feedback = "También va ahí: es la forma corta de pedir una insignia, sin ponerle nombre al hueco."
+
+[[compila.motivos]]
+texto = "`Yunque` no tiene ningún campo donde guardar sus kilos"
+malentendido = "sin-datos-no-hay-metodos"
+feedback = "No le hace falta: su método contesta siempre 80. Un `struct` sin datos también puede pasar un examen."
+
+[[compila.salidas]]
+salida = '''
+105 kilos
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+160 kilos
+'''
+malentendido = "el-primer-uso-fija-la-t"
+feedback = "Eso saldría si el saco usara el `kilos` del yunque. Cada hueco se ajusta a su tipo, y el saco contesta 25."
+
+[[compila.salidas]]
+salida = '''
+50 kilos
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "Los 25 que vienen hechos son para quien no escribe los suyos. El yunque los ha escrito, y pesa 80."

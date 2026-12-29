@@ -1,0 +1,223 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.60. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.60-una-averia-en-la-linea.toml
+---
+{
+  "reto": "R04.60",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Averiado en la 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta freno=break parada",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_labels",
+          "mensaje": "unused label",
+          "linea": 3,
+          "columna": 18,
+          "texto": "warning: unused label\n --> src/main.rs:3:18\n  |\n3 |     let averia = 'linea: loop {\n  |                  ^^^^^^\n  |\n  = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0571",
+          "mensaje": "`break` with value from a `for` loop",
+          "linea": 7,
+          "columna": 17,
+          "texto": "error[E0571]: `break` with value from a `for` loop\n --> src/main.rs:7:17\n  |\n5 |         for parada in [4, 7, 9] {\n  |         ----------------------- you can't `break` with a value in a `for` loop\n6 |             if vuelta * parada > 20 {\n7 |                 break parada;\n  |                 ^^^^^^^^^^^^ can only break with a value inside `loop` or breakable block\n  |\nhelp: use `break` on its own without a value inside this `for` loop\n  |\n7 -                 break parada;\n7 +                 break;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can only break with a value inside `loop` or breakable block",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you can't `break` with a value in a `for` loop",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `break` on its own without a value inside this `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 11,
+          "columna": 5,
+          "texto": "warning: unreachable statement\n  --> src/main.rs:11:5\n   |\n 3 |       let averia = 'linea: loop {\n   |  __________________-\n 4 | |         vuelta += 1;\n 5 | |         for parada in [4, 7, 9] {\n 6 | |             if vuelta * parada > 20 {\n...  |\n10 | |     };\n   | |_____- any code following this expression is unreachable\n11 |       println!(\"Averiado en la {averia}\");\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n   |\n   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta freno=break 'linea",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 11,
+          "columna": 30,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n  --> src/main.rs:11:30\n   |\n11 |     println!(\"Averiado en la {averia}\");\n   |                              ^^^^^^^^ `()` cannot be formatted with the default formatter\n   |\n   = help: the trait `std::fmt::Display` is not implemented for `()`\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas freno=break parada",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_labels",
+          "mensaje": "unused label",
+          "linea": 3,
+          "columna": 18,
+          "texto": "warning: unused label\n --> src/main.rs:3:18\n  |\n3 |     let averia = 'linea: loop {\n  |                  ^^^^^^\n  |\n  = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0571",
+          "mensaje": "`break` with value from a `for` loop",
+          "linea": 7,
+          "columna": 17,
+          "texto": "error[E0571]: `break` with value from a `for` loop\n --> src/main.rs:7:17\n  |\n5 |         for parada in [4, 7, 9] {\n  |         ----------------------- you can't `break` with a value in a `for` loop\n6 |             if vuelta * parada > 20 {\n7 |                 break parada;\n  |                 ^^^^^^^^^^^^ can only break with a value inside `loop` or breakable block\n  |\nhelp: use `break` on its own without a value inside this `for` loop\n  |\n7 -                 break parada;\n7 +                 break;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can only break with a value inside `loop` or breakable block",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you can't `break` with a value in a `for` loop",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `break` on its own without a value inside this `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 11,
+          "columna": 5,
+          "texto": "warning: unreachable statement\n  --> src/main.rs:11:5\n   |\n 3 |       let averia = 'linea: loop {\n   |  __________________-\n 4 | |         vuelta += 1;\n 5 | |         for parada in [4, 7, 9] {\n 6 | |             if vuelta * parada > 20 {\n...  |\n10 | |     };\n   | |_____- any code following this expression is unreachable\n11 |       println!(\"Averiado en la {averia}\");\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n   |\n   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas freno=break 'linea parada",
+      "compila": true,
+      "salida": "Averiado en la 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas freno=break 'linea",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 11,
+          "columna": 30,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n  --> src/main.rs:11:30\n   |\n11 |     println!(\"Averiado en la {averia}\");\n   |                              ^^^^^^^^ `()` cannot be formatted with the default formatter\n   |\n   = help: the trait `std::fmt::Display` is not implemented for `()`\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

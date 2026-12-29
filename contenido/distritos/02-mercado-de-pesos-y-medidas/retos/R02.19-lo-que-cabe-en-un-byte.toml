@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.19"
+tipo = "opcion_multiple"
+titulo = "Lo que cabe en un byte"
+nivel = "N2"
+conceptos = ["C02.1"]
+estado = "publicado"
+enunciado = "El tasador guarda la hora de cierre en un `u8`, que ocupa muy poco. ¿Para qué otros datos le sirve?"
+codigo = '''
+fn main() {
+    let cierre: u8 = 23;
+    println!("Se cierra a las {cierre}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `u8` guarda enteros del 0 al 255. Un número de puesto y una edad caben con holgura. El último cajón de una fila de 256
+se queda fuera por uno, y una planta del sótano, por el signo: para esa vale un `i8`. Al elegir un tipo no cuenta el
+valor de hoy, sino todos los que pueda tener el dato.
+"""
+explicacion_facil = """
+Un `u8` guarda enteros del 0 al 255.
+
+- La edad cabe: llega a 120.
+- El número del puesto cabe: llega a 90.
+- El número del cajón no cabe: llega a 256, uno más que el tope.
+- La planta no cabe: puede ser -3, y un `u8` no tiene negativos. Para ella sirve un `i8`.
+
+Al elegir un tipo, piensa en todos los valores que puede tener el dato.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada dato, busca el valor más bajo y el más alto que puede tener." },
+    { herramienta = "rayos_x", texto = "Un `u8` tiene dos bordes. Una de las cuatro opciones se sale por abajo y otra, por arriba." },
+    { herramienta = "chuleta", texto = "Los días de un año, del 1 al 366, no caben en un `u8`. Los de un mes, del 1 al 31, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se cierra a las 23
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "La edad de un cliente, de 0 a 120 años"
+correcta = true
+al_acertar = "La edad cabe: 120 no llega ni a la mitad del tope."
+
+[[opcion_multiple.opciones]]
+texto = "El número de un puesto, del 1 al 90"
+correcta = true
+al_acertar = "El puesto cabe: 90 queda lejos del tope."
+
+[[opcion_multiple.opciones]]
+texto = "El número de un cajón, del 1 al 256"
+malentendido = "el-tope-es-256"
+feedback = "Todos menos uno. Un `u8` puede valer 256 cosas distintas, pero como empieza en el 0, acaba en el 255."
+
+[[opcion_multiple.opciones]]
+texto = "La planta de una cámara, de la -3 a la 5"
+malentendido = "la-u-admite-negativos"
+feedback = "Son números pequeños, pero algunos bajan de cero, y un `u8` empieza en el 0. Para las plantas sirve un `i8`."
+
+[porque]
+razones = [
+    { texto = "Tienen que caber todos los valores del dato, de 0 a 255", correcta = true },
+    { texto = "Basta con que el número tenga ocho cifras o menos", malentendido = "el-numero-son-cifras" },
+    { texto = "Cualquier número pequeño cabe, con signo o sin él", malentendido = "la-u-admite-negativos" },
+]

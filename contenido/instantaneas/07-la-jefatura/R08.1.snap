@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.1-la-ficha-que-no-se-deja-imprimir.toml
+---
+{
+  "reto": "R08.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Ladron` doesn't implement `std::fmt::Display`",
+          "linea": 11,
+          "columna": 15,
+          "texto": "error[E0277]: `Ladron` doesn't implement `std::fmt::Display`\n  --> src/main.rs:11:15\n   |\n11 |     println!(\"{gato}\");\n   |               ^^^^^^ `Ladron` cannot be formatted with the default formatter\n   |\nhelp: the trait `std::fmt::Display` is not implemented for `Ladron`\n  --> src/main.rs:1:1\n   |\n 1 | struct Ladron {\n   | ^^^^^^^^^^^^^\n   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`Ladron` cannot be formatted with the default formatter",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `Ladron`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "2\nSala { puertas: 2 }\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

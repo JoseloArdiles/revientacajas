@@ -1,0 +1,59 @@
+# Guion G05-cuando-se-apaga-la-luz: la lámina de R05.5, con su mismo código. Compila.
+id = "G05-cuando-se-apaga-la-luz"
+titulo = "Cuándo se apaga la luz"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let a = String::from("lingote");
+    {
+        let b = String::from("perla");
+        println!("{a} {b}");
+    }
+    println!("{a}");
+}
+'''
+resultado = { tipo = "compila", salida = "lingote perla\nlingote\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "a", tipo = "String", valor = { texto = "lingote" } }]
+narracion = "`a` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque dentro de la bandeja de `main`. Lo que se cree aquí dura hasta su `}`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "b", tipo = "String", valor = { texto = "perla" } }]
+narracion = "`b` nace dentro del bloque, con la llave de la 09."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "a" },
+    { op = "usar", variable = "b" },
+    { op = "imprimir", texto = "lingote perla" },
+]
+narracion = "Desde dentro se ven las dos. Es la última vez que se usa `b`, pero su taquilla sigue llena."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Esta `}` cierra el bloque: el casillero de `b` se apaga y la 09 se vacía. `a` es de fuera y ni se entera."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "a" }, { op = "imprimir", texto = "lingote" }]
+narracion = "`a` conserva su llave."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y esta `}` es la de `main`: se retira la bandeja y se vacía la 08."

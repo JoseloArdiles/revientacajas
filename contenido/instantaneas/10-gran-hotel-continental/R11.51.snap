@@ -1,0 +1,48 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.51-la-bandeja-de-la-suite.toml
+---
+{
+  "reto": "R11.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[\"flan\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: bandeja.push(plato);",
+      "compila": true,
+      "salida": "[\"té\", \"sopa\", \"flan\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: bandeja[1] = plato;",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 1 but the index is 1",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: bandeja.insert(0, plato);",
+      "compila": true,
+      "salida": "[\"flan\", \"sopa\", \"té\"]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

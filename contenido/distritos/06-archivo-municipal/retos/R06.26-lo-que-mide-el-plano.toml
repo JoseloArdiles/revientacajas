@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.26"
+tipo = "senalar"
+titulo = "Lo que mide el plano"
+nivel = "N3"
+conceptos = ["C06.4", "C05.6"]
+estado = "publicado"
+enunciado = "El Jefe mira el plano, alguien lo mide y al final se le añade un patio. El programa compila:"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let jefe = &plano;
+    println!("Miro: {jefe}");
+    let largo = jefe.len();
+    println!("Mide {largo}");
+    plano.push_str(" y patio");
+    println!("Ahora: {plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Un pase dura hasta su último uso, y el de `jefe` es la línea 5: ahí se mide el plano, y ya no se vuelve a mirar con él. ¿Y `largo`? Es
+un número, no un pase: su 11 es una fotocopia y no necesita el plano para nada. Por eso, en la 7, `push_str` puede pedir su pase de
+obra sin esperar a la `}`. Si debajo quedara otro `println!` con `jefe`, sería el artículo E0502.
+"""
+explicacion_facil = """
+Un pase dura hasta su último uso.
+El de `jefe` se usa por última vez en la línea 5, para medir el plano.
+
+`largo` es un número, y no un pase.
+Guarda una copia del 11 y ya no necesita el plano.
+
+Por eso, en la línea 7, `push_str` puede pedir su pase de obra, el que deja cambiar el texto.
+Con otro `println!` de `jefe` más abajo, sería el artículo E0502.
+"""
+guion = "G06-lo-que-mide-el-plano"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un pase dura hasta la última vez que se usa. ¿Qué variables guardan un pase y cuáles no?" },
+    { herramienta = "rayos_x", texto = "Busca `jefe` línea a línea. Y pregúntate qué hay dentro de `largo`: ¿una flecha o un número?", lineas = [3, 4, 5, 6], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Tras `let r = &n;` y `let doble = *r * 2;`, si `r` no vuelve a salir, su pase ha acabado, aunque `doble` se imprima después." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Miro: planta baja
+Mide 11
+Ahora: planta baja y patio
+'''
+
+[senalar]
+pregunta = "Toca la última línea a la que llega el pase de `jefe`."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "`largo` ya es un número suelto, y con `jefe` no se mira más", correcta = true },
+    { texto = "El `push_str` de la línea 7 anula el pase que quedaba", malentendido = "segundo-pase-pisa" },
+    { texto = "`jefe` tenía una copia del plano, y al medirla ya no hace falta", malentendido = "prestar-copia" },
+]

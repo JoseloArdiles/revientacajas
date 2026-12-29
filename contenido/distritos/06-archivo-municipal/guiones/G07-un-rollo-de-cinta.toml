@@ -1,0 +1,91 @@
+# Guion G07-un-rollo-de-cinta: la lámina de R07.28, con su mismo código. Compila. Una función que recibe un tramo de una lista solo
+# recorre ese tramo (C07.6). Cada vuelta va en dos pasos para que la traza pueda preguntar por la línea 4 tres veces.
+id = "G07-un-rollo-de-cinta"
+titulo = "Un rollo de cinta"
+escena = "memoria"
+codigo = '''
+fn gastar(dias: &[u32]) -> u32 {
+    let mut metros = 50;
+    for gasto in dias {
+        metros -= gasto;
+    }
+    metros
+}
+
+fn main() {
+    let semana = vec![12, 5, 8, 20, 6];
+    println!("{}", gastar(&semana[1..4]));
+}
+'''
+resultado = { tipo = "compila", salida = "17\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "semana", tipo = "Vec<u32>", valor = { lista = [12, 5, 8, 20, 6] } },
+]
+narracion = "Cinco gastos en un estante. El primero es la posición 0."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "gastar", firma = 1, argumentos = [
+        { parametro = "dias", tipo = "&[u32]", valor = { pase = { de = "semana", tipo = "visita", tramo = [1, 4] } } },
+    ] },
+]
+narracion = "La ventanilla enmarca tres huecos: empieza en la posición 1 y se para antes de la 4."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "metros", tipo = "u32", mutable = true, valor = { entero = 50 } }]
+narracion = "El rollo está entero: 50 metros."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "dias" }]
+narracion = "El primero que ve la función es el 5. Del 12, que va antes, no sabe nada."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "metros", operador = "resta", numero = 5 }]
+narracion = "50 menos 5: quedan 45."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "dias" }]
+narracion = "Segunda vuelta: el 8."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "metros", operador = "resta", numero = 8 }]
+narracion = "Quedan 37."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "dias" }]
+narracion = "Tercera vuelta: el 20. Es lo último que se ve por la ventanilla."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "metros", operador = "resta", numero = 20 }]
+narracion = "Quedan 17, y el bucle se acaba. El 6 se queda sin restar."
+
+[[paso]]
+linea = 6
+ops = [{ op = "volver", valor = { copiar = "metros" } }]
+narracion = "Sale el 17, y el pase se va con la bandeja."
+
+[[paso]]
+linea = 11
+ops = [{ op = "imprimir", texto = "17" }]
+narracion = "`main` lo imprime. `semana` sigue teniendo sus cinco números."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía su taquilla."

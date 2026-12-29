@@ -1,0 +1,910 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.57. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.57-pasen-y-firmen.toml
+---
+{
+  "reto": "R11.57",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Pase, Vela\nPase, Ríos\n[\"Vela\", \"Ríos\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa libro.push(&nombre);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`nombre` does not live long enough",
+          "linea": 10,
+          "columna": 20,
+          "texto": "error[E0597]: `nombre` does not live long enough\n  --> src/main.rs:10:20\n   |\n 5 |     let mut libro = Vec::new();\n   |         --------- variable `libro` declared here\n...\n 9 |     for nombre in cola {\n   |         ------ binding `nombre` declared here\n10 |         libro.push(&nombre);\n   |         -----      ^^^^^^^ borrowed value does not live long enough\n   |         |\n   |         borrow later used here\n11 |     }\n   |     - `nombre` dropped here while still borrowed\n   |\n   = note: `libro` is a collection that stores borrowed references, but `nombre` does not live long enough to be stored in it\n   = help: buffer reuse with borrowed references requires unsafe code or restructuring",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "variable `libro` declared here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `nombre` declared here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`nombre` dropped here while still borrowed",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "`libro` is a collection that stores borrowed references, but `nombre` does not live long enough to be stored in it"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "buffer reuse with borrowed references requires unsafe code or restructuring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:20\n  |\n9 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0505",
+          "mensaje": "cannot move out of `cola` because it is borrowed",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0505]: cannot move out of `cola` because it is borrowed\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- binding `cola` declared here\n...\n6 |     for nombre in &cola {\n  |                   ----- borrow of `cola` occurs here\n7 |     for nombre in cola {\n  |                   ^^^^ move out of `cola` occurs here\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     for nombre in &cola.clone() {\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move out of `cola` occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `cola` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow of `cola` occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `cola`",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0382]: use of moved value: `cola`\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in &cola {\n  |     ------------------- inside of this loop\n7 |     for nombre in cola {\n  |                   ^^^^ `cola` moved due to this implicit call to `.into_iter()`, in previous iteration of loop\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n7 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`, in previous iteration of loop",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `nombre`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: unused variable: `nombre`\n --> src/main.rs:7:9\n  |\n7 |     for nombre in cola {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_nombre`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←9,9←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0505",
+          "mensaje": "cannot move out of `cola` because it is borrowed",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0505]: cannot move out of `cola` because it is borrowed\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- binding `cola` declared here\n...\n6 |     for nombre in &cola {\n  |                   ----- borrow of `cola` occurs here\n7 |     for nombre in cola {\n  |                   ^^^^ move out of `cola` occurs here\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     for nombre in &cola.clone() {\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move out of `cola` occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `cola` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow of `cola` occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `cola`",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0382]: use of moved value: `cola`\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in &cola {\n  |     ------------------- inside of this loop\n7 |     for nombre in cola {\n  |                   ^^^^ `cola` moved due to this implicit call to `.into_iter()`, in previous iteration of loop\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n7 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`, in previous iteration of loop",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `nombre`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: unused variable: `nombre`\n --> src/main.rs:7:9\n  |\n7 |     for nombre in cola {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_nombre`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,9←7,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:26\n  |\n9 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0505",
+          "mensaje": "cannot move out of `cola` because it is borrowed",
+          "linea": 9,
+          "columna": 19,
+          "texto": "error[E0505]: cannot move out of `cola` because it is borrowed\n  --> src/main.rs:9:19\n   |\n 2 |     let mut cola = Vec::new();\n   |         -------- binding `cola` declared here\n...\n 6 |     for nombre in &cola {\n   |                   ----- borrow of `cola` occurs here\n...\n 9 |     for nombre in cola {\n   |                   ^^^^ move out of `cola` occurs here\n...\n12 |     println!(\"{libro:?}\");\n   |                ----- borrow later used here\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n 6 |     for nombre in &cola.clone() {\n   |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move out of `cola` occurs here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `cola` declared here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow of `cola` occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:26\n  |\n6 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6,9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:26\n  |\n6 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:20\n  |\n9 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:26\n  |\n6 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←9,9←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:26\n  |\n6 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:20\n  |\n9 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←10,9←6,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:9:5\n  |\n9 |     for nombre in &cola {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:9:5\n  |\n9 |     for nombre in cola {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←6,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cola`",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0382]: borrow of moved value: `cola`\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in cola {\n  |                   ---- `cola` moved due to this implicit call to `.into_iter()`\n7 |     for nombre in &cola {\n  |                   ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n6 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `nombre`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: unused variable: `nombre`\n --> src/main.rs:7:9\n  |\n7 |     for nombre in &cola {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_nombre`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←6,9←10,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cola`",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0382]: borrow of moved value: `cola`\n --> src/main.rs:7:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in cola {\n  |                   ---- `cola` moved due to this implicit call to `.into_iter()`\n7 |     for nombre in &cola {\n  |                   ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n6 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `nombre`",
+          "linea": 10,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `nombre`\n  --> src/main.rs:10:26\n   |\n 6 |     for nombre in cola {\n   |         ------ move occurs because `nombre` has type `String`, which does not implement the `Copy` trait\n...\n 9 |         libro.push(nombre);\n   |                    ------ value moved here\n10 |         println!(\"Pase, {nombre}\");\n   |                          ^^^^^^ value borrowed here after move\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n 9 |         libro.push(nombre.clone());\n   |                          ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `nombre` has type `String`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `nombre`",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: unused variable: `nombre`\n --> src/main.rs:7:9\n  |\n7 |     for nombre in &cola {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_nombre`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cola`",
+          "linea": 9,
+          "columna": 19,
+          "texto": "error[E0382]: borrow of moved value: `cola`\n --> src/main.rs:9:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in cola {\n  |                   ---- `cola` moved due to this implicit call to `.into_iter()`\n...\n9 |     for nombre in &cola {\n  |                   ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n6 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:20\n  |\n9 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←10,9←6,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cola`",
+          "linea": 9,
+          "columna": 19,
+          "texto": "error[E0382]: borrow of moved value: `cola`\n --> src/main.rs:9:19\n  |\n2 |     let mut cola = Vec::new();\n  |         -------- move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait\n...\n6 |     for nombre in cola {\n  |                   ---- `cola` moved due to this implicit call to `.into_iter()`\n...\n9 |     for nombre in &cola {\n  |                   ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop\n  |\n6 |     for nombre in &cola {\n  |                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cola` has type `Vec<String>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cola` moved due to this implicit call to `.into_iter()`",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `cola`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←10,9←7,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:26\n  |\n9 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,7←6,9←7,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:20\n  |\n6 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:26\n  |\n9 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,7←6,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:20\n  |\n6 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,9←6,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:9:5\n  |\n9 |     for nombre in &cola {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:9:5\n  |\n9 |     for nombre in cola {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,7←9,9←6,10←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:20\n  |\n6 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←10,7←9,9←7,10←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:6:20\n  |\n6 |         libro.push(nombre);\n  |                    ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nombre` in this scope",
+          "linea": 9,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find value `nombre` in this scope\n --> src/main.rs:9:26\n  |\n9 |         println!(\"Pase, {nombre}\");\n  |                          ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

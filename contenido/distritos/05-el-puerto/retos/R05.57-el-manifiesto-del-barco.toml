@@ -4,13 +4,21 @@ tipo = "elegir_tipo"
 titulo = "El manifiesto del barco"
 nivel = "N2"
 conceptos = ["C05.2"]
-estado = "borrador"
+estado = "publicado"
 enunciado = "El contramaestre apunta cinco datos del barco. Elige el molde de cada uno:"
+enunciado_facil = "El contramaestre apunta 5 datos del barco. El molde es el tipo de un dato. Elige el molde de cada uno:"
 libro = "4.1"
 explicacion = """
 Un texto escrito entre comillas en el programa ya existe: basta con mirarlo con `&str`. Un texto
 que va a crecer necesita su propia taquilla en la consigna: `String`. Una letra sola es un
 `char`, un número de cajas que nunca es negativo va bien en `u32` y un sí o no es un `bool`.
+"""
+explicacion_facil = """
+- Un texto escrito en el programa ya existe. Basta con mirarlo: `&str`.
+- Un texto que va a crecer necesita su propia taquilla, su memoria en la consigna: `String`.
+- Una letra sola es un `char`.
+- Un número de cajas nunca es negativo. Va bien en `u32`.
+- Un sí o un no es un `bool`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada dato: ¿es un texto fijo, un texto que crece, una letra, un número o un sí o no?" },

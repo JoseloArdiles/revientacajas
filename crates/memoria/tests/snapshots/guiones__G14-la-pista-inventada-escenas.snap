@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: Empieza `pista_falsa`: su bandeja se pone encima del mostrador. `_real` (&str) mira un rótulo pintado, "4092": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+   bandeja b4 de pista_falsa
+     c6 _real: &str, vivo, "4092"
+── Paso 3 · línea 2
+   Línea 2: `falsa` (String) es dueño de la taquilla 08: «el código es 0000», 18 de 18 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+   bandeja b4 de pista_falsa
+     c6 _real: &str, vivo, "4092"
+     c9 falsa: String, vivo, llave l8 de t7
+   taquilla t7 n.º 08: «el código es 0000», 18 de Some(18), ocupada
+── Paso 4 · línea 3
+   Línea 3: `quien llamó` recibe un pase de visita sobre `falsa`. Su cinta de tiempo empieza aquí. La taquilla 08 se vacía. Termina `pista_falsa`: su bandeja se retira del mostrador. Artículo E0515: la función devuelve un pase a `falsa`, pero `falsa` se queda en su bandeja y desaparece con ella.
+   bandeja b1 de main
+   taquilla t7 n.º 08: «el código es 0000», 18 de Some(18), vaciada en la línea 3
+   pase p10 Visita sobre Casillero { casillero: "c9" }, titular None, cinta 7-7
+   ✕ E0515 en la línea 3, relacionadas [], culpable Some("c9"), piezas ["p10"]
+cinta p10 (None, Visita): líneas 7 a 7

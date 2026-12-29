@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-tres-maneras-de-comprobar a 360 de ancho, 173 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×157
+   j1             tarjeta Ensayo «dos_sacos_suben_ochenta»   (18, 36) 324×30 halo
+   j2             tarjeta Ensayo «con_otro_se_sube_mas»      (18, 74) 324×30 halo
+   j3             tarjeta Ensayo «con_tres_se_llega»         (18, 112) 324×30 halo
+── Paso 2 · línea 7
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×157
+   j1             tarjeta Ensayo «dos_sacos_suben_ochenta»   (18, 36) 324×30 halo
+   j2             tarjeta Ensayo «con_otro_se_sube_mas»      (18, 74) 324×30
+   j3             tarjeta Ensayo «con_tres_se_llega»         (18, 112) 324×30
+── Paso 3 · línea 12
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×157
+   j1             tarjeta Ensayo «dos_sacos_suben_ochenta»   (18, 36) 324×30
+   j2             tarjeta Ensayo «con_otro_se_sube_mas»      (18, 74) 324×30 halo
+   j3             tarjeta Ensayo «con_tres_se_llega»         (18, 112) 324×30
+── Paso 4 · línea 17
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 344×157
+   j1             tarjeta Ensayo «dos_sacos_suben_ochenta»   (18, 36) 324×30
+   j2             tarjeta Ensayo «con_otro_se_sube_mas»      (18, 74) 324×30
+   j3             tarjeta Ensayo «con_tres_se_llega»         (18, 112) 324×45 halo

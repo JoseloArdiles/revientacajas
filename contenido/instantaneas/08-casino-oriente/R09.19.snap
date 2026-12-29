@@ -1,0 +1,166 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.19-un-dado-que-rueda-demasiado.toml
+---
+{
+  "reto": "R09.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ha salido un 5\n¡Al suelo!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta suelo=Some(0)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         Some(n) => println!(\"Ha salido un {n}\"),\n  |         ------- matches all the relevant values\n4 |         Some(0) => println!(\"¡Al suelo!\"),\n  |         ^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n --> src/main.rs:2:11\n  |\n2 |     match dado {\n  |           ^^^^ pattern `None` not covered\n  |\nnote: `Option<u32>` defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n4 ~         Some(0) => println!(\"¡Al suelo!\"),\n5 ~         None => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta suelo=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:9\n  |\n2 |     match dado {\n  |           ---- this expression has type `Option<u32>`\n3 |         Some(n) => println!(\"Ha salido un {n}\"),\n4 |         0 => println!(\"¡Al suelo!\"),\n  |         ^ expected `Option<u32>`, found integer\n  |\n  = note: expected enum `Option<u32>`\n             found type `{integer}`\nhelp: try wrapping the pattern in `Some`\n  |\n4 |         Some(0) => println!(\"¡Al suelo!\"),\n  |         +++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<u32>`, found integer",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Option<u32>`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<u32>`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Some`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta suelo=Some",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0530",
+          "mensaje": "match bindings cannot shadow tuple variants",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error[E0530]: match bindings cannot shadow tuple variants\n --> src/main.rs:4:9\n  |\n4 |         Some => println!(\"¡Al suelo!\"),\n  |         ^^^^\n  |         |\n  |         cannot be named the same as a tuple variant\n  |         help: try specify the pattern arguments: `Some(..)`\n  |\n --> <biblioteca estándar de Rust>/std/src/prelude/mod.rs:166:12\n  |\n  = note: the tuple variant `Some` is defined here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot be named the same as a tuple variant",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "the tuple variant `Some` is defined here",
+              "linea": 166,
+              "archivo": "<biblioteca estándar de Rust>/std/src/prelude/mod.rs"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try specify the pattern arguments"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `Some`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unused variable: `Some`\n --> src/main.rs:4:9\n  |\n4 |         Some => println!(\"¡Al suelo!\"),\n  |         ^^^^ help: if this is intentional, prefix it with an underscore: `_Some`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

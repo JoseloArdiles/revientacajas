@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.13"
+tipo = "senalar"
+titulo = "Cuatro latas y la propina"
+nivel = "N1"
+conceptos = ["C16.1"]
+estado = "publicado"
+enunciado = "En la tienda de la fábrica, cada lata cuesta 3 monedas. `cobrar` es una *closure*:"
+enunciado_facil = "En la tienda de la fábrica, cada lata cuesta 3 monedas. `cobrar` es una closure, que es una función sin nombre:"
+codigo = '''
+fn main() {
+    let cobrar = |latas: u32, propina: u32| {
+        let precio = latas * 3;
+        precio + propina
+    };
+    let total = cobrar(4, 5);
+    println!("Total: {total} monedas");
+}
+'''
+libro = "13.1"
+explicacion = """
+De la línea 2 a la 5 solo se guarda la navaja: todavía no hay latas que multiplicar. La usa la 6, y le da 4 y 5, en el orden de las barras: 12 y 5, 17. Dentro de las
+llaves pasa lo de siempre: vale lo que su última línea, que va sin `;`.
+"""
+explicacion_facil = """
+De la línea 2 a la 5 solo se guarda la closure. Todavía no hay latas que multiplicar.
+La usa la línea 6. Le da 4 y 5, en el orden de las barras.
+Son 12 monedas de latas y 5 de propina: 17.
+
+Dentro de las llaves, vale lo que su última línea, que va sin `;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Guardar una navaja no es usarla. ¿Quién la usa?" },
+    { herramienta = "rayos_x", texto = "Una de estas dos la prepara, y la otra le da los números.", lineas = [2, 6] },
+    { herramienta = "chuleta", texto = "Con `let mitad = |n| n / 2;` no se divide nada. Con `mitad(10)`, sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 17 monedas
+'''
+
+[senalar]
+pregunta = "Toca la línea que hace que se multiplique."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Una navaja trabaja cuando alguien la llama", correcta = true },
+    { texto = "La cuenta se hace al crearla, y se guarda el resultado", malentendido = "la-closure-se-calcula-una-vez" },
+    { texto = "El programa pasa por la línea 3 antes de llegar a la 6", malentendido = "la-funcion-trabaja-sola" },
+]

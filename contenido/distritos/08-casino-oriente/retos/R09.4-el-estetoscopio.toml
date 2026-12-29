@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.4"
+tipo = "completar_match"
+titulo = "El estetoscopio"
+nivel = "N2"
+conceptos = ["C09.6", "C09.4"]
+estado = "publicado"
+etiquetas = ["none-sin-unwrap"]
+enunciado = "Con el estetoscopio se oye el primer dígito de la caja. Sin él, el apartado llega vacío. Pon la boca de cada rampa:"
+enunciado_facil = "Con el estetoscopio se oye el primer dígito de la caja. Sin él, el `Option` llega vacío. Escribe el patrón de cada brazo:"
+codigo = '''
+fn digito_revelado(estetoscopio: Option<u32>) -> String {
+    match estetoscopio {
+        @@hay@@ => format!("El primer dígito es {d}"),
+        @@no_hay@@ => String::from("No tienes estetoscopio"),
+    }
+}
+
+fn main() {
+    println!("{}", digito_revelado(Some(4)));
+    println!("{}", digito_revelado(None));
+}
+'''
+libro = "6.2"
+explicacion = """
+Un [[option|`Option`]] solo puede estar de dos maneras, y cada una tiene su rampa. `Some(d)` admite un apartado con algo dentro y llama `d` a lo
+que sale: por eso el mensaje puede usar `d`. `None` es el apartado vacío, y de ahí no sale nada.
+"""
+explicacion_facil = """
+Un [[option|`Option`]] solo puede estar de 2 maneras. Cada una tiene su brazo.
+
+- `Some(d)` admite un `Option` con algo dentro. Lo de dentro se llama `d`, y el mensaje puede usarlo.
+- `None` es el `Option` vacío. De ahí no sale nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `match` tiene que cubrir todas las formas posibles del valor. ¿Cuáles son las dos de un `Option`?" },
+    { herramienta = "rayos_x", texto = "El primer mensaje usa una `d` que no se crea en ningún otro sitio. ¿Quién tiene que ponerle ese nombre?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Si `sala` es un `Option<char>`: `match sala { Some(letra) => letra, None => '?' }` entrega la letra o, si no hay, un `?`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El primer dígito es 4
+No tienes estetoscopio
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["d", "None", "Some", "_", "Some(d)", "0"]
+brazos = [
+    { id = "hay", aceptadas = ["Some(d)"] },
+    { id = "no_hay", aceptadas = ["None", "_", "d"] },
+]
+
+[completar_match.notas]
+"_" = "Funciona, pero `None` es más claro: dice qué caso es."
+"d" = "Funciona, porque un nombre suelto encaja con todo. Pero `d` ahí no lo usa nadie: `None` dice qué caso es."
+
+[[completar_match.fichas]]
+texto = "Some"
+malentendido = "some-va-sin-nombre"
+feedback = "`Some` lleva una carta dentro, y hay que darle nombre: `Some(d)`. Si no, ¿de dónde sale `d`?"
+
+[[completar_match.fichas]]
+texto = "d"
+malentendido = "un-nombre-suelto-es-el-dato"
+feedback = "Un nombre suelto encaja con **todo**: `d` sería el apartado entero, y no el número de dentro."
+
+[[completar_match.fichas]]
+texto = "0"
+malentendido = "none-es-cero"
+feedback = "«No hay nada» se dice `None`. Un 0 es un número, y aquí llega un apartado. Ojo con la ayuda de `rustc`: `Some(0)` tampoco cubre el caso vacío."

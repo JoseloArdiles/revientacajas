@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: El ensayo `bonus_con_tres_intentos` está en marcha. El ensayo `bonus_sin_intentos` está en marcha.
+── Paso 2 · línea 11
+   Línea 11: El ensayo `bonus_con_tres_intentos` sale verde.
+── Paso 3 · línea 16
+   Línea 16: El ensayo `bonus_sin_intentos` sale rojo. left: 0, right: 10.
+── Paso 4 · línea 2
+   Línea 2: El ensayo `bonus_sin_intentos` sale rojo. left: 0, right: 10.

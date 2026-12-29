@@ -7,16 +7,19 @@
 //!   taller imprime lo mismo que la terminal. En el taller el azar está fijado, así que repetir allí
 //!   no demostraría nada.
 
+use std::collections::BTreeMap;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use nucleo::contenido::{ClaseParte, ParteFicha};
 use serde::{Deserialize, Serialize};
 use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
-use taller::{Diagnostico, FinPrograma, Rustc};
+use taller::{Capacidades, Diagnostico, FinPrograma, Rustc};
 
+use super::cache::Cache;
 use super::fuente::RetoFuente;
 
 /// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
@@ -30,6 +33,8 @@ pub struct Entorno {
     pub rustc: Rustc,
     pub ejecutor: Ejecutor,
     pub rustfmt: Option<PathBuf>,
+    /// Lo que ya se comprobó y no ha cambiado.
+    pub cache: Cache,
 }
 
 /// Un diagnóstico de `rustc` listo para guardar: sin rutas de este equipo.
@@ -48,6 +53,13 @@ pub struct Diag {
     pub columna: Option<u32>,
     /// El mensaje tal cual lo imprime `rustc` en la terminal.
     pub texto: String,
+    /// Lo que pone junto a cada marca y cada `help:` y `note:`, sin traducir. La primera línea no está:
+    /// es `mensaje`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub partes: Vec<ParteFicha>,
+    /// Las líneas de las marcas `---`, para compararlas con las de las láminas. No se guardan.
+    #[serde(skip)]
+    pub relacionadas: Vec<u32>,
 }
 
 impl Diag {
@@ -68,7 +80,7 @@ impl Diag {
 }
 
 /// Lo que pasó de verdad con un programa.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Hecho {
     pub compila: bool,
     pub diagnosticos: Vec<Diag>,
@@ -80,26 +92,37 @@ pub struct Hecho {
     pub fallo: Option<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Un resultado en la caché, con lo que las instantáneas no guardan.
+#[derive(Serialize, Deserialize)]
+struct Guardado {
+    hecho: Hecho,
+    relacionadas: Vec<Vec<u32>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Corrida {
     pub salida: String,
     pub fin: FinPrograma,
 }
 
 /// Qué hay que hacer con un programa.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Serialize)]
 pub struct Encargo {
     pub ejecutar: bool,
     pub nativo: bool,
 }
 
 /// Un programa entero: `src/main.rs` y los archivos que lo acompañan, si los tiene (`[[archivo]]`).
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
 pub struct Programa {
     /// Pares de ruta y código.
     archivos: Vec<(String, String)>,
     /// El nombre de la biblioteca de `src/lib.rs`.
     biblioteca: String,
+    /// Los archivos que lee al ejecutarse, sin compilar: `radio.txt`.
+    datos: BTreeMap<String, String>,
+    /// Sus variables de entorno.
+    entorno: BTreeMap<String, String>,
 }
 
 /// Cómo se llaman el binario y, si el reto no dice otra cosa, la biblioteca.
@@ -111,19 +134,47 @@ impl Programa {
         Programa {
             archivos: vec![("src/main.rs".into(), codigo)],
             biblioteca: NOMBRE.into(),
+            datos: BTreeMap::new(),
+            entorno: BTreeMap::new(),
+        }
+    }
+
+    /// Pares de ruta y código, con su `src/main.rs`.
+    pub fn con(archivos: Vec<(String, String)>, biblioteca: Option<&str>) -> Programa {
+        Programa {
+            archivos,
+            biblioteca: biblioteca.unwrap_or(NOMBRE).into(),
+            datos: BTreeMap::new(),
+            entorno: BTreeMap::new(),
+        }
+    }
+
+    /// El mismo programa, con lo que ve al ejecutarse.
+    pub fn que_ve(self, capacidades: &Capacidades) -> Programa {
+        Programa {
+            datos: capacidades.archivos.clone(),
+            entorno: capacidades.entorno.clone(),
+            ..self
         }
     }
 
     /// `codigo` con los archivos que acompañan al reto.
     pub fn del_reto(f: &RetoFuente, codigo: String) -> Programa {
         let mut programa = Programa::suelto(codigo);
-        for archivo in &f.archivo {
+        for archivo in f.archivo.iter().filter(|a| a.es_codigo()) {
             programa
                 .archivos
                 .push((archivo.ruta.clone(), archivo.contenido.clone()));
             if let Some(nombre) = &archivo.biblioteca {
                 programa.biblioteca = nombre.clone();
             }
+        }
+        for archivo in f.archivo.iter().filter(|a| a.es_de_datos()) {
+            let (nombre, texto) = (archivo.ruta.clone(), archivo.contenido.clone());
+            programa.datos.insert(nombre, texto);
+        }
+        if let Some(verificacion) = &f.verificacion {
+            programa.entorno.clone_from(&verificacion.entorno);
         }
         programa
     }
@@ -133,8 +184,39 @@ impl Programa {
     }
 }
 
-/// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo.
+/// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo. Si ya se hizo antes
+/// y no ha cambiado nada, sale de la caché.
 pub fn compilar_y_ejecutar(
+    entorno: &Entorno,
+    programa: &Programa,
+    entrada: &str,
+    argumentos: &[String],
+    encargo: Encargo,
+) -> Hecho {
+    let guardado = entorno.cache.recordar(
+        &(programa, entrada, argumentos, encargo),
+        |g: &Guardado| g.hecho.es_fiable(encargo),
+        || {
+            let hecho = de_verdad(entorno, programa, entrada, argumentos, encargo);
+            let relacionadas = hecho
+                .diagnosticos
+                .iter()
+                .map(|d| d.relacionadas.clone())
+                .collect();
+            Guardado {
+                hecho,
+                relacionadas,
+            }
+        },
+    );
+    let mut hecho = guardado.hecho;
+    for (diagnostico, lineas) in hecho.diagnosticos.iter_mut().zip(guardado.relacionadas) {
+        diagnostico.relacionadas = lineas;
+    }
+    hecho
+}
+
+fn de_verdad(
     entorno: &Entorno,
     programa: &Programa,
     entrada: &str,
@@ -152,7 +234,7 @@ pub fn compilar_y_ejecutar(
     };
     let compilado = match compilar_archivos(&entorno.rustc, &archivos, &opciones) {
         Ok(compilado) => compilado,
-        Err(error) => return Hecho::fallido(error),
+        Err(error) => return Hecho::fallido(error.to_string()),
     };
     let diagnosticos: Vec<Diag> = compilado.diagnosticos.iter().map(normalizar).collect();
     let mut hecho = Hecho {
@@ -172,9 +254,13 @@ pub fn compilar_y_ejecutar(
             return hecho;
         }
     };
+    let ve = Capacidades {
+        archivos: programa.datos.clone(),
+        entorno: programa.entorno.clone(),
+    };
     let ejecucion = entorno
         .ejecutor
-        .ejecutar_programa(&modulo, entrada, argumentos);
+        .ejecutar_programa_con(&modulo, entrada, argumentos, &ve);
     let termino = matches!(
         ejecucion.fin,
         FinPrograma::Termina | FinPrograma::Codigo { .. } | FinPrograma::Panico { .. }
@@ -185,7 +271,7 @@ pub fn compilar_y_ejecutar(
     });
     // Si en el taller no terminó (bucle sin fin, pila...), en nativo tampoco: no se espera 5 s.
     if encargo.nativo && termino {
-        match ejecutar_nativo(&entorno.rustc, programa, entrada, argumentos) {
+        match ejecutar_nativo(&entorno.rustc, programa, entrada, argumentos, DEPURACION) {
             Ok(corridas) => hecho.nativo = corridas,
             Err(error) => hecho.fallo = Some(error),
         }
@@ -193,7 +279,47 @@ pub fn compilar_y_ejecutar(
     hecho
 }
 
+/// Un programa suelto con `cargo run --release`: lo que dice `rustc` sale del taller, como siempre, pero
+/// se ejecuta en nativo y optimizado, porque el taller lleva siempre puestas las comprobaciones.
+pub fn ejecutar_optimizado(entorno: &Entorno, codigo: &str) -> Hecho {
+    let programa = Programa::suelto(codigo.into());
+    let encargo = Encargo {
+        ejecutar: false,
+        nativo: false,
+    };
+    let mut hecho = compilar_y_ejecutar(entorno, &programa, "", &[], encargo);
+    if !hecho.compila {
+        return hecho;
+    }
+    let corridas = entorno.cache.recordar(
+        &("optimizado", codigo),
+        |corridas: &Result<Vec<Corrida>, String>| {
+            let bien = |c: &[Corrida]| c.iter().all(|c| c.fin != FinPrograma::SinTiempo);
+            corridas.as_ref().is_ok_and(|c| bien(c))
+        },
+        || ejecutar_nativo(&entorno.rustc, &programa, "", &[], OPTIMIZADO),
+    );
+    match corridas {
+        Ok(corridas) => {
+            hecho.taller = corridas.first().cloned();
+            hecho.nativo = corridas;
+        }
+        Err(error) => hecho.fallo = Some(error),
+    }
+    hecho
+}
+
 impl Hecho {
+    /// ¿Saldría lo mismo otra vez? Ni un fallo del equipo ni un programa bueno que esta vez no llegó a
+    /// tiempo se guardan en la caché.
+    fn es_fiable(&self, encargo: Encargo) -> bool {
+        let corridas = self.taller.iter().chain(&self.nativo);
+        let sin_tiempo = corridas
+            .into_iter()
+            .any(|c| c.fin == FinPrograma::SinTiempo);
+        self.fallo.is_none() && !(encargo.nativo && sin_tiempo)
+    }
+
     fn fallido(error: String) -> Hecho {
         Hecho {
             compila: false,
@@ -212,10 +338,27 @@ pub fn normalizar(d: &Diagnostico) -> Diag {
         nivel: d.nivel.clone(),
         codigo: d.codigo.clone(),
         mensaje: d.mensaje.clone(),
-        archivo: d.archivo.clone().filter(|a| a != "src/main.rs"),
+        archivo: d
+            .archivo
+            .as_deref()
+            .map(normalizar_texto)
+            .filter(|a| a != "src/main.rs"),
         linea: d.linea,
         columna: d.columna,
         texto: normalizar_texto(&d.texto),
+        partes: d
+            .partes
+            .iter()
+            .filter(|p| p.clase != ClaseParte::Mensaje)
+            .map(|p| ParteFicha {
+                original: normalizar_texto(&p.original),
+                archivo: p.archivo.as_deref().map(normalizar_texto),
+                // Cambia con cada ruta normalizada: se busca al traducir.
+                en: None,
+                ..p.clone()
+            })
+            .collect(),
+        relacionadas: d.relacionadas.clone(),
     }
 }
 
@@ -227,8 +370,18 @@ pub fn normalizar_texto(texto: &str) -> String {
     let texto = biblioteca.replace_all(texto, |c: &regex::Captures| {
         format!("<biblioteca estándar de Rust>/{}", c[1].replace('\\', "/"))
     });
-    texto.trim_end().to_string()
+    // En Windows, el archivo que busca un `mod` sale con su barra: `src\tienda.rs`.
+    let propias = regex::Regex::new(r"\bsrc(?:\\\w+)+\.rs\b").expect("patrón válido");
+    propias
+        .replace_all(texto.trim_end(), |c: &regex::Captures| {
+            c[0].replace('\\', "/")
+        })
+        .into_owned()
 }
+
+/// Las opciones de `cargo run` y las de `cargo run --release`.
+const DEPURACION: &[&str] = &["-C", "debug-assertions=on", "-C", "overflow-checks=on"];
+const OPTIMIZADO: &[&str] = &["-C", "opt-level=3"];
 
 /// Compila en nativo (`rustc` para este equipo) y ejecuta tres veces con 5 s de tope.
 fn ejecutar_nativo(
@@ -236,14 +389,19 @@ fn ejecutar_nativo(
     programa: &Programa,
     entrada: &str,
     argumentos: &[String],
+    modo: &[&str],
 ) -> Result<Vec<Corrida>, String> {
     let carpeta = tempfile::Builder::new()
         .prefix("revientacajas-contenido-")
         .tempdir()
         .map_err(|e| format!("no se pudo crear la carpeta temporal: {e}"))?;
     std::fs::create_dir(carpeta.path().join("src")).map_err(|e| e.to_string())?;
-    for (ruta, codigo) in &programa.archivos {
-        std::fs::write(carpeta.path().join(ruta), codigo).map_err(|e| e.to_string())?;
+    let codigos = programa
+        .archivos
+        .iter()
+        .map(|(ruta, codigo)| (ruta, codigo));
+    for (ruta, texto) in codigos.chain(&programa.datos) {
+        std::fs::write(carpeta.path().join(ruta), texto).map_err(|e| e.to_string())?;
     }
 
     // Primero la biblioteca, si la hay, y después el binario, que la usa: como Cargo.
@@ -254,6 +412,7 @@ fn ejecutar_nativo(
         compilar_nativo(
             rustc,
             carpeta.path(),
+            modo,
             &[
                 "--crate-type",
                 "lib",
@@ -277,12 +436,13 @@ fn ejecutar_nativo(
         &ejecutable,
     ];
     argumentos_rustc.extend(externo.iter().map(String::as_str));
-    compilar_nativo(rustc, carpeta.path(), &argumentos_rustc)?;
+    compilar_nativo(rustc, carpeta.path(), modo, &argumentos_rustc)?;
     (0..EJECUCIONES_NATIVAS)
         .map(|_| {
             una_ejecucion(
                 &carpeta.path().join(&ejecutable),
                 carpeta.path(),
+                &programa.entorno,
                 entrada,
                 argumentos,
             )
@@ -291,7 +451,12 @@ fn ejecutar_nativo(
 }
 
 /// Una llamada a `rustc` con las opciones fijas de 6.8.3 y las que se le pasan.
-fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result<(), String> {
+fn compilar_nativo(
+    rustc: &Rustc,
+    carpeta: &Path,
+    modo: &[&str],
+    argumentos: &[&str],
+) -> Result<(), String> {
     let salida = Command::new(&rustc.ruta)
         .current_dir(carpeta)
         .args([
@@ -300,11 +465,8 @@ fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result
             "--error-format=json",
             "--color",
             "never",
-            "-C",
-            "debug-assertions=on",
-            "-C",
-            "overflow-checks=on",
         ])
+        .args(modo)
         .args(argumentos)
         .env_remove("RUSTC_BOOTSTRAP")
         .output()
@@ -326,6 +488,7 @@ fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result
 fn una_ejecucion(
     ejecutable: &Path,
     carpeta: &Path,
+    entorno: &BTreeMap<String, String>,
     entrada: &str,
     argumentos: &[String],
 ) -> Result<Corrida, String> {
@@ -333,6 +496,7 @@ fn una_ejecucion(
         .current_dir(carpeta)
         .args(argumentos)
         .env_remove("RUST_BACKTRACE")
+        .envs(entorno)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -386,7 +550,11 @@ fn una_ejecucion(
             } else if errores.contains("memory allocation of") {
                 FinPrograma::SinMemoria
             } else if let Some((mensaje, linea)) = panico_nativo(&errores) {
-                FinPrograma::Panico { mensaje, linea }
+                FinPrograma::Panico {
+                    mensaje,
+                    linea,
+                    archivo: None,
+                }
             } else {
                 FinPrograma::Codigo {
                     codigo: estado.code().unwrap_or(-1),
@@ -461,6 +629,15 @@ mod pruebas {
             limpio.contains("--> <biblioteca estándar de Rust>/core/src/str/mod.rs:1:1"),
             "{limpio}"
         );
+    }
+
+    #[test]
+    fn las_rutas_propias_salen_igual_en_windows_que_en_linux() {
+        assert_eq!(
+            normalizar_texto("source file src\\tienda.rs, or src\\caja\\llave.rs"),
+            "source file src/tienda.rs, or src/caja/llave.rs"
+        );
+        assert_eq!(normalizar_texto("src/main.rs:1:5"), "src/main.rs:1:5");
     }
 
     #[test]

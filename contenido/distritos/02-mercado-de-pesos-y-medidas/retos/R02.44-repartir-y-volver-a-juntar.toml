@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.44"
+tipo = "predecir_salida"
+titulo = "Repartir y volver a juntar"
+nivel = "N3"
+conceptos = ["C02.4", "C02.2"]
+estado = "publicado"
+enunciado = "Once monedas se reparten entre cuatro y se vuelven a juntar, primero con enteros y después con decimales. ¿Qué imprime?"
+enunciado_facil = "Se reparten 11 monedas entre 4 y después se juntan otra vez. La primera cuenta usa enteros. La segunda usa decimales. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let parte = 11 / 4;
+    let juntas = parte * 4;
+    let exacta = 11.0 / 4.0;
+    let otra_vez = exacta * 4.0;
+    println!("{juntas} y {otra_vez}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Entre enteros, `11 / 4` da 2. Las 3 monedas que sobran se pierden ahí, y al juntar las partes salen 8. Con punto, cada parte es
+de 2.75, y cuatro partes vuelven a ser 11. `otra_vez` es un `f64`, pero como no le queda nada detrás del punto, se imprime 11 y
+no 11.0. Entre enteros, lo que falta lo guarda `%`: `parte * 4 + 11 % 4` sí son 11.
+"""
+explicacion_facil = """
+Entre enteros, `11 / 4` da 2.
+Las 3 monedas que sobran se pierden ahí.
+Al juntar las partes salen 8.
+
+Con punto, cada parte es 2.75.
+4 partes de 2.75 son 11.
+`otra_vez` es un `f64` sin decimales.
+Por eso se imprime 11, sin punto.
+
+Entre enteros, `%` da lo que falta.
+`parte * 4 + 11 % 4` sí son 11.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto vale `parte`? ¿Y dónde han quedado las monedas que sobraban?" },
+    { herramienta = "rayos_x", texto = "La línea 3 solo conoce `parte`: no sabe cuántas monedas había al principio. Haz lo mismo con las líneas 4 y 5.", lineas = [2, 3, 4, 5] },
+    { herramienta = "chuleta", texto = "`9 / 2` es 4, y por 2 son 8. `9.0 / 2.0` es 4.5. Y un `f64` que vale 5 justo se imprime como 5, sin punto." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8 y 11
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+11 y 11
+'''
+malentendido = "lo-que-sobra-da-igual"
+feedback = "Al deshacer un reparto debería volver todo, y con decimales vuelve. Entre enteros, cada parte es de 2 y las 3 que sobraban ya no están en ninguna variable."
+
+[[predecir_salida.conocidas]]
+salida = '''
+12 y 11
+'''
+malentendido = "la-division-redondea"
+feedback = "2.75 está más cerca del 3, pero `/` entre enteros no redondea: corta. Cada parte es de 2, y cuatro partes son 8."
+
+[[predecir_salida.conocidas]]
+salida = '''
+8 y 11.0
+'''
+malentendido = "el-punto-siempre-se-imprime"
+feedback = "Las dos cuentas están bien, y `otra_vez` es un `f64`. Pero `{}` no escribe el `.0` cuando detrás del punto no queda nada."
+
+[[predecir_salida.conocidas]]
+salida = '''
+8 y 8
+'''
+malentendido = "la-division-siempre-es-entera"
+feedback = "El primer 8 es lo difícil, y lo tienes. En la línea 4 los dos números llevan punto: la división da 2.75 y no pierde nada."

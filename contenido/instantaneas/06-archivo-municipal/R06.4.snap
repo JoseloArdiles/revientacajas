@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.4-un-lapiz-y-un-vistazo.toml
+---
+{
+  "reto": "R06.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `plano` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0502]: cannot borrow `plano` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:17\n  |\n3 |     let vistazo = &plano;\n  |                   ------ immutable borrow occurs here\n4 |     let lapiz = &mut plano;\n  |                 ^^^^^^^^^^ mutable borrow occurs here\n5 |     lapiz.push_str(\" con túnel\");\n6 |     println!(\"Miro: {vistazo}\");\n  |                      ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Primero: 1\n[1, 2, 3]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

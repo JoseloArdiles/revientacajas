@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.27-dos-posiciones-de-mas.toml
+---
+{
+  "reto": "R02.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "unconditional_panic",
+          "mensaje": "this operation will panic at runtime",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error: this operation will panic at runtime\n --> src/main.rs:6:20\n  |\n6 |     println!(\"{}\", codigo[cuarto]);\n  |                    ^^^^^^^^^^^^^^ index out of bounds: the length is 3 but the index is 3\n  |\n  = note: `#[deny(unconditional_panic)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "index out of bounds: the length is 3 but the index is 3",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(unconditional_panic)]` on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

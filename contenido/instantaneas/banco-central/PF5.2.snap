@@ -1,0 +1,118 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF5.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF5.2-de-quien-son-las-lineas.toml
+---
+{
+  "reto": "PF5.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 23,
+          "columna": 42,
+          "texto": "error[E0106]: missing lifetime specifier\n  --> src/main.rs:23:42\n   |\n23 | fn buscar(que: &str, radio: &str) -> Vec<&str> {\n   |                ----         ----         ^ expected named lifetime parameter\n   |\n   = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `que` or `radio`\nhelp: consider introducing a named lifetime parameter\n   |\n23 | fn buscar<'a>(que: &'a str, radio: &'a str) -> Vec<&'a str> {\n   |          ++++       ++              ++              ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 23
+            },
+            {
+              "clase": "Ayuda",
+              "original": "this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `que` or `radio`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing a named lifetime parameter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta firma=<'a>(que: &'a str, radio: &str) -> Vec<&'a str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0621",
+          "mensaje": "explicit lifetime required in the type of `radio`",
+          "linea": 24,
+          "columna": 5,
+          "texto": "error[E0621]: explicit lifetime required in the type of `radio`\n  --> src/main.rs:24:5\n   |\n24 |     radio.lines().filter(|l| l.contains(que)).collect()\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ lifetime `'a` required\n   |\nhelp: add explicit lifetime `'a` to the type of `radio`\n   |\n23 | fn buscar<'a>(que: &'a str, radio: &'a str) -> Vec<&'a str> {\n   |                                     ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "lifetime `'a` required",
+              "linea": 24
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add explicit lifetime `'a` to the type of `radio`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta firma=(que: &str, radio: &'a str) -> Vec<&'a str>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 23,
+          "columna": 30,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n  --> src/main.rs:23:30\n   |\n23 | fn buscar(que: &str, radio: &'a str) -> Vec<&'a str> {\n   |                              ^^ undeclared lifetime\n   |\nhelp: consider introducing lifetime `'a` here\n   |\n23 | fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {\n   |          ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 23
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0261",
+          "mensaje": "use of undeclared lifetime name `'a`",
+          "linea": 23,
+          "columna": 46,
+          "texto": "error[E0261]: use of undeclared lifetime name `'a`\n  --> src/main.rs:23:46\n   |\n23 | fn buscar(que: &str, radio: &'a str) -> Vec<&'a str> {\n   |                                              ^^ undeclared lifetime\n   |\nhelp: consider introducing lifetime `'a` here\n   |\n23 | fn buscar<'a>(que: &str, radio: &'a str) -> Vec<&'a str> {\n   |          ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "undeclared lifetime",
+              "linea": 23
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider introducing lifetime `'a` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta firma=<'a>(que: &str, radio: &'a str) -> Vec<&'a str>",
+      "compila": true,
+      "salida": "Torre: falsa alarma\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

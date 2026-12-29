@@ -1,0 +1,61 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 13 de la Línea 1 (canon c.1): un *lifetime* es la cinta de tiempo de un pase, y tiene que caber en la de su dueño. `'a` es
+# un hilo de latón que ata lo que sale de una función a lo que entró: no alarga nada, solo dice qué depende de qué.
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de cuánto dura cada cosa; los engranajes, de qué va atado a qué; y el campanario, de las dos a
+# la vez, con las fichas que guardan un pase. Es la tercera parada con más riesgo de atasco: no lleva caja blindada.
+id = "13-torre-del-reloj"
+parada = 13
+nombre = "La Torre del Reloj"
+publicado = true
+capitulos_libro = ["10.3"]
+capitulos_temario = [14]
+conceptos = ["C14.1", "C14.2", "C14.3", "C14.4", "C14.5", "C14.6", "C14.7"]
+plan = "plan.md"
+desbloqueo = { tras = ["12-barrio-de-los-gremios"] }
+pestillo = "La hora de la torre"
+insignia = "hilo_de_laton"
+
+[[cajas]]
+id = "pendulo"
+nombre = "La hucha del péndulo"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C14.1", nivel = "N1", variantes = ["R14.9", "R14.10", "R14.11"] },
+    { concepto = "C14.6", nivel = "N1", variantes = ["R14.12", "R14.13", "R14.14"] },
+    { concepto = "C14.2", nivel = "N2", variantes = ["R14.2", "R14.15", "R14.16"] },
+    { concepto = "C14.7", nivel = "N2", variantes = ["R14.6", "R14.17", "R14.18"] },
+]
+
+[[cajas]]
+id = "engranajes"
+nombre = "La caja de los engranajes"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C14.4", nivel = "N1", variantes = ["R14.19", "R14.20", "R14.21"] },
+    { concepto = "C14.3", nivel = "N2", variantes = ["R14.1", "R14.22", "R14.23"] },
+    { concepto = "C14.4", nivel = "N2", variantes = ["R14.24", "R14.25", "R14.26"] },
+    { concepto = "C14.3", nivel = "N3", variantes = ["R14.3", "R14.27", "R14.28"] },
+]
+
+[[cajas]]
+id = "campanario"
+nombre = "La caja del campanario"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C14.6", nivel = "N2", variantes = ["R14.29", "R14.30", "R14.31"] },
+    { concepto = "C14.5", nivel = "N2", variantes = ["R14.5", "R14.32", "R14.33"] },
+    { concepto = "C14.1", nivel = "N3", variantes = ["R14.4", "R14.34", "R14.35"] },
+    { concepto = "C14.4", nivel = "N3", variantes = ["R14.7", "R14.8", "R14.36"] },
+]
+
+[caja_del_distrito]
+montaje = "J14m"
+reto = "J14"

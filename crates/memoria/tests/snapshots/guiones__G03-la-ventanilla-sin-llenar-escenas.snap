@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn total(horas: u32, precio: u32) -> u32`.
+   taller o1 de total (horas: u32, precio: u32) -> «u32»: entra [], sale None
+── Paso 2 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de total (horas: u32, precio: u32) -> «u32»: entra [], sale None
+── Paso 3 · línea 6
+   Línea 6: Artículo E0061: tiene que haber un argumento por parámetro: `total` pide 2 y la llamada le entrega 1.
+   bandeja b2 de main
+   taller o1 de total (horas: u32, precio: u32) -> «u32»: entra [5], sale None
+   ✕ E0061 en la línea 6, relacionadas [], culpable Some("o1-1"), piezas []

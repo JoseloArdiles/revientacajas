@@ -1,0 +1,42 @@
+# Guion G07-la-hoja-se-vuelve-a-usar: la lámina de R07.31, con su mismo código. No compila, E0502: las letras que mira un recorte
+# son de otro, y no se pueden borrar mientras se use (C07.2 y C07.7).
+id = "G07-la-hoja-se-vuelve-a-usar"
+titulo = "La hoja se vuelve a usar"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut hoja = String::from("viento sur");
+    let titular = &hoja[..6];
+    hoja.clear();
+    println!("[{titular}] y [{hoja}]");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "hoja", tipo = "String", mutable = true, valor = { texto = "viento sur" } },
+]
+narracion = "Una sola taquilla, la de `hoja`. Lleva `mut`, porque se va a cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "hoja", a = "titular", tipo = "visita", tramo = [0, 6] }]
+narracion = "`titular` abre una ventanilla sobre seis letras. Siguen estando en la taquilla de `hoja`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "modificar", variable = "hoja", nuevo = { texto = "" } }]
+narracion = "`clear()` borra todas las letras, también esas seis, y `titular` todavía tiene que leerlas en la línea 5. Artículo E0502."
+hipotesis = "Con una taquilla suya, a `titular` le daría igual lo que le pase a la hoja."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "titular" }, { op = "usar", variable = "hoja" }]
+narracion = "Aquí se leen las dos cosas. Para que las dos existan hacen falta dos textos: `String::from(&hoja[..6])` crea el segundo."

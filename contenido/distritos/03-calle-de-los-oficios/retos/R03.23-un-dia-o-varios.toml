@@ -1,0 +1,90 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.23"
+tipo = "compila"
+titulo = "Un día o varios"
+nivel = "N2"
+conceptos = ["C03.6"]
+estado = "publicado"
+enunciado = "El relojero cobra 50 si solo trabaja un día. Si no, 20 por día. ¿Compila este programa?"
+codigo = '''
+fn cobro(dias: u32) -> u32 {
+    if dias == 1 {
+        return 50;
+    }
+    dias * 20
+}
+
+fn main() {
+    println!("{}", cobro(1));
+    println!("{}", cobro(3));
+}
+'''
+libro = "3.3"
+explicacion = """
+Compila. Una función puede tener varias salidas, y en cada llamada se usa una. Con 1 día sale por el `return` de la línea 3;
+con 3, llega a la última línea, que entrega 60 sin necesidad de `return`. Las dos dan un `u32`, que es lo que promete la
+[[firma]].
+"""
+explicacion_facil = """
+El programa compila.
+Una función puede tener varias salidas.
+Cada llamada usa una.
+
+- Con 1 día, sale por el `return` de la línea 3 y entrega 50.
+- Con 3 días, llega a la última línea y entrega 60. Ahí no hace falta `return`.
+
+Las 2 salidas entregan un `u32`, como promete la [[firma]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por dónde sale la función en cada llamada? ¿Entrega siempre lo que promete?" },
+    { herramienta = "rayos_x", texto = "La línea 3 lleva `return` y la 5 no. Piensa si alguna de las dos cosas está prohibida.", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "`fn tope(n: u32) -> u32 { if n == 9 { return 8; } n }` compila: con un 9 da 8, y con un 4 da 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+50
+60
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La línea 5 tendría que empezar por `return`, como la 3"
+malentendido = "return-es-obligatorio"
+feedback = "Podría llevarlo, pero no hace falta: es la última, no acaba en `;` y ya entrega su valor. `return` es para salir antes."
+
+[[compila.motivos]]
+texto = "Una función no puede entregar su resultado en dos sitios"
+malentendido = "una-sola-salida"
+feedback = "Puede tener las salidas que haga falta, si todas entregan lo que promete la firma. En cada llamada solo se usa una."
+
+[[compila.motivos]]
+texto = "A la línea 5 le falta el `;` del final"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Con el `;` es cuando no compilaría: tiraría el resultado, y la firma promete un `u32`."
+
+[[compila.salidas]]
+salida = '''
+50
+60
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+20
+60
+'''
+malentendido = "return-no-corta"
+feedback = "La segunda está bien. En la primera, la función no llega a hacer la cuenta de la línea 5: ha salido en la 3, con un 50."
+
+[[compila.salidas]]
+salida = '''
+50
+0
+'''
+malentendido = "return-es-obligatorio"
+feedback = "La primera está bien. Con 3 días no hay ningún `return`, y tampoco hace falta: la última línea entrega sus 60."

@@ -1,0 +1,73 @@
+# Guion G14-elegir-dentro: el resultado se usa mientras valen las dos entradas (C14.3). Es el programa de R14.3. Compila.
+id = "G14-elegir-dentro"
+titulo = "Dos pistas y un bloque"
+escena = "memoria"
+codigo = '''
+fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    let plano = String::from("túnel bajo el banco");
+    {
+        let rumor = String::from("ventana");
+        let elegido = mas_largo(&plano, &rumor);
+        println!("{elegido}");
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "túnel bajo el banco\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "túnel bajo el banco" } }]
+narracion = "`plano` llega hasta la `}` de `main`, la línea 12."
+
+[[paso]]
+linea = 7
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "rumor", tipo = "String", valor = { texto = "ventana" } }]
+narracion = "`rumor` es del bloque: su cinta acaba en la línea 11. De las dos, es la más corta."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "mas_largo", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&str", valor = { pase = { de = "plano", tipo = "visita" } } },
+        { parametro = "b", tipo = "&str", valor = { pase = { de = "rumor", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases, y los dos llevan `'a`. Lo que salga también."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "a" }, a = "elegido", tipo = "&str", hilos = ["a", "b"] }]
+narracion = "Sale el texto de `plano`, pero la firma ata `elegido` a los dos. Puede llegar hasta donde llegue `rumor`."
+hipotesis = "¿Se usa después de que se vaya `rumor`?"
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "elegido" },
+    { op = "imprimir", texto = "túnel bajo el banco" },
+]
+narracion = "Último uso de `elegido`, y `rumor` sigue aquí. Cabe en las dos cintas."
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra el bloque y se va `rumor`. A nadie le hace falta ya."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Y al final, `plano`."

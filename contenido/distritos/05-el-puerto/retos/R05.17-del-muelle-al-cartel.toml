@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.17"
+tipo = "compila"
+titulo = "Del muelle al cartel"
+nivel = "N2"
+conceptos = ["C05.2", "C05.4"]
+estado = "publicado"
+enunciado = "La línea 3 saca un `String` de un texto que ya existe. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let muelle = "Muelle 3";
+    let mut cartel = String::from(muelle);
+    cartel.push_str(", cerrado");
+    println!("{muelle}");
+    println!("{cartel}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Compila. `muelle` es un [[literal]], un `&str`: mira unas letras que vienen en el programa, y no hay llave que entregar.
+`String::from` encarga una taquilla y copia dentro esas letras. A partir de ahí van por separado: `cartel` crece con `push_str`, y
+`muelle` sigue diciendo lo mismo.
+"""
+explicacion_facil = """
+El programa compila.
+`muelle` es un [[literal]], de tipo `&str`.
+Mira unas letras que están en el programa. No tiene llave que entregar.
+`String::from` encarga una taquilla y copia dentro esas letras.
+
+Desde ese momento, los 2 textos van por separado:
+
+- `cartel` crece con `push_str`.
+- `muelle` sigue diciendo lo mismo.
+"""
+guion = "G05-del-muelle-al-cartel"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Tiene `muelle` una llave que entregar?" },
+    { herramienta = "rayos_x", texto = "Cuenta las taquillas que se encargan entre la línea 2 y la 3, y mira en cuál escribe la 4.", lineas = [2, 3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let base = \"sal\";` y `let a = String::from(base);`, se puede seguir usando `base`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Muelle 3
+Muelle 3, cerrado
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`muelle` entregó su llave a `cartel` en la línea 3"
+malentendido = "el-literal-tiene-llave"
+feedback = "Si `muelle` fuera un `String`, sería eso. Pero es un literal: no tiene llave, y `String::from` solo copia sus letras."
+
+[[compila.motivos]]
+texto = "`muelle` no lleva `mut`, y su texto cambia"
+malentendido = "asignar-ata-las-variables"
+feedback = "Lo que cambia es `cartel`, que sí lleva `mut`. Tiene su propia copia de las letras: a `muelle` no le llega nada."
+
+[[compila.motivos]]
+texto = "`cartel` nace de un texto fijo y no puede crecer"
+malentendido = "string-y-str-iguales"
+feedback = "Fijo es `muelle`, que solo mira. `cartel` es un `String`: tiene su propia taquilla con las letras copiadas, y ahí caben más."
+
+[[compila.salidas]]
+salida = '''
+Muelle 3, cerrado
+Muelle 3, cerrado
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "Compila, sí. Pero son dos textos: el del programa, que no cambia nunca, y el de la taquilla, que es el que crece."
+
+[[compila.salidas]]
+salida = '''
+Muelle 3
+Muelle 3, cerrado
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Muelle 3
+, cerrado
+'''
+malentendido = "push-str-sustituye"
+feedback = "Lo de `muelle` está bien. Pero `push_str` no quita lo que había: escribe detrás, y `Muelle 3` sigue delante."

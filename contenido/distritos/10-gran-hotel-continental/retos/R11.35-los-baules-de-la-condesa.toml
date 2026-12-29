@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.35"
+tipo = "ordenar"
+titulo = "Los baúles de la condesa"
+nivel = "N3"
+conceptos = ["C11.10", "C11.7"]
+estado = "publicado"
+enunciado = "La condesa no viaja con lo justo. Ordena las líneas para que imprima `Llega la condesa` y, debajo, `Trae 9 baúles`. Sobra una:"
+enunciado_facil = "La condesa viaja con mucho equipaje. Ordena las líneas para que imprima `Llega la condesa` y, debajo, `Trae 9 baúles`. Sobra una:"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut baules = HashMap::new();
+    let duena = String::from("la condesa");
+    println!("Llega {duena}");
+    baules.insert(duena, 9);
+    println!("Trae {} baúles", baules["la condesa"]);
+}
+'''
+libro = "8.3"
+explicacion = """
+`insert` se queda también con la [[clave]], si es un `String`. Por eso se saluda antes de guardar: después, `duena` ya no tiene su cinta, y
+`baules[&duena]` sería el artículo E0382, aunque solo quiera mirar. Para buscar no hace falta la misma cinta. Basta con un texto igual,
+`"la condesa"`.
+"""
+explicacion_facil = """
+Si la [[clave]] es un `String`, `insert` se queda también con ella.
+Por eso el saludo va antes de guardar.
+Después, `duena` ya no tiene su texto.
+
+`baules[&duena]` solo quiere mirar, pero `duena` ya no se puede usar. Es el artículo E0382.
+
+Para buscar no hace falta el mismo `String`.
+Basta con un texto igual: `"la condesa"`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al guardar una pareja se entregan dos cosas. ¿Cuál de ellas es un `String`?" },
+    { herramienta = "rayos_x", texto = "Después de esta línea, ¿quién tiene la cinta de `duena`? Coloca lo demás delante o detrás de ella.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Si `sitio` es un `String` que dice `ático`, después de `mapa.insert(sitio, 1);` se lee con `mapa[\"ático\"]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Llega la condesa
+Trae 9 baúles
+'''
+
+[ordenar]
+fijas = [1, 3, 4, 9]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "println!(\"Trae {} baúles\", baules[&duena]);"
+sustituye = 8
+malentendido = "guardar-es-copiar"
+feedback = "Buscar por la clave está bien. Pero `duena` entregó su cinta en el `insert`, y ya no se puede usar, ni siquiera para mirar."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]

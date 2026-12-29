@@ -1,0 +1,14 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se cuelga la oferta de `Par`: vale para cualquier tipo.
+── Paso 2 · línea 7
+   Línea 7: Se talla una copia de `Par` para `i32`.
+── Paso 3 · línea 11
+   Línea 11: Se talla una copia de `Par` para `char`.
+── Paso 4 · línea 15
+   Línea 15: No cambia nada en la memoria.
+── Paso 5 · línea 16
+   Línea 16: No cambia nada en la memoria.

@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.26"
+tipo = "opcion_multiple"
+titulo = "Tablas que crujen"
+nivel = "N3"
+conceptos = ["C15.3", "C15.8"]
+estado = "publicado"
+enunciado = "`crujidos` cuenta las tablas del suelo que hacen más de 5 de ruido. Una prueba sale verde y otra roja. ¿Qué hay que cambiar para que todo diga la verdad?"
+codigo = '''
+fn crujidos(tablas: &[u32]) -> u32 {
+    let mut total = 1;
+    for ruido in tablas {
+        if *ruido > 5 {
+            total += 1;
+        }
+    }
+    total
+}
+
+#[test]
+fn con_tres_tablas() {
+    assert_eq!(crujidos(&[7, 2, 9]), 3);
+}
+
+#[test]
+fn con_dos_calladas() {
+    assert_eq!(crujidos(&[1, 4]), 0);
+}
+'''
+libro = "11.1"
+explicacion = """
+`total` empieza en 1, y cuenta un crujido que no existe: por eso `left` es 1. Pero si se arregla, la otra prueba se pone roja: en `[7, 2, 9]` crujen dos tablas, y pide 3. Alguien
+copió lo que daba la función sin contarlas. Una prueba verde también puede estar equivocada, si se equivoca igual que el código.
+"""
+explicacion_facil = """
+`total` empieza en 1, y cuenta un crujido que no existe. Por eso `left` es 1.
+
+Si arreglas la función, la otra prueba sale roja.
+En `[7, 2, 9]` crujen 2 tablas, y la prueba pide 3.
+Alguien copió lo que daba la función, sin contar las tablas.
+
+Una prueba verde también puede estar mal.
+Ocurre cuando se equivoca igual que el código.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuenta tú las que crujen en cada lista, sin mirar la función. ¿Coincide con lo que pide cada prueba?" },
+    { herramienta = "rayos_x", texto = "¿Cuánto vale `total` antes de pisar la primera tabla? ¿Y cuántos números de la línea 13 pasan de 5?", lineas = [2, 13] },
+    { herramienta = "chuleta", texto = "Con `pares(&[2, 5, 8, 3])`, primero se cuenta a mano: hay 2. Después se mira qué da la función y qué pide la prueba. Las dos tienen que decir 2." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+se_ve = true
+salida = '''
+test con_dos_calladas ... FAILED
+test con_tres_tablas ... ok
+
+---- con_dos_calladas stdout ----
+panicked at src/lib.rs:18:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Solo la línea 2: `total = 0`"
+malentendido = "verde-dice-que-la-prueba-esta-bien"
+feedback = "El fallo está ahí, sí. Pero al arreglarlo, la prueba que estaba verde se pone roja. Cuenta las tablas de su lista."
+
+[[opcion_multiple.opciones]]
+texto = "La línea 2 y el 3 de la línea 13"
+correcta = true
+al_acertar = "`total` empieza en 0, y en `[7, 2, 9]` crujen 2."
+
+[[opcion_multiple.opciones]]
+texto = "Solo la línea 18: pedir un 1"
+malentendido = "el-fallo-esta-donde-avisa"
+feedback = "Las dos luces quedarían verdes, y la función seguiría oyendo un crujido donde no cruje nada."
+
+[porque]
+razones = [
+    { texto = "Lo que sale verde está bien, y lo rojo hay que cambiarlo", malentendido = "verde-dice-que-la-prueba-esta-bien" },
+    { texto = "La función cuenta uno de más, y una prueba se lo da por bueno", correcta = true },
+    { texto = "`left` y `right` están al revés en las dos pruebas", malentendido = "left-es-lo-esperado" },
+]

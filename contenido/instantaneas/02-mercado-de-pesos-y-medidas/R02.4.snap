@@ -1,0 +1,44 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.4-la-cerradura-de-8-casillas.toml
+---
+{
+  "reto": "R02.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `u8`",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error: literal out of range for `u8`\n --> src/main.rs:3:21\n  |\n3 |     let llave: u8 = 300;\n  |                     ^^^\n  |\n  = note: the literal `300` does not fit into the type `u8` whose range is `0..=255`\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `300` does not fit into the type `u8` whose range is `0..=255`"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Calle 1200\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.55. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.55-el-parte-del-capataz.toml
+---
+{
+  "reto": "R16.55",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Sin novedad, Reme.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let sellar = || parte.push('.');",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `sellar` as mutable, as it is not declared as mutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `sellar` as mutable, as it is not declared as mutable\n --> src/main.rs:6:5\n  |\n5 |     let sellar = || parte.push('.');\n  |                     ----- calling `sellar` requires mutable binding due to mutable borrow of `parte`\n6 |     sellar();\n  |     ^^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n5 |     let mut sellar = || parte.push('.');\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "calling `sellar` requires mutable binding due to mutable borrow of `parte`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `parte` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0499]: cannot borrow `parte` as mutable more than once at a time\n --> src/main.rs:4:22\n  |\n3 |     let mut firmar = |quien| parte.push_str(quien);\n  |                      ------- ----- first borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      first mutable borrow occurs here\n4 |     let mut sellar = || parte.push('.');\n  |                      ^^ ----- second borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      second mutable borrow occurs here\n5 |     firmar(\", Reme\");\n  |     ------ first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow occurs due to use of `parte` in closure",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "second borrow occurs due to use of `parte` in closure",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `parte` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0499]: cannot borrow `parte` as mutable more than once at a time\n --> src/main.rs:4:22\n  |\n3 |     let mut firmar = |quien| parte.push_str(quien);\n  |                      ------- ----- first borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      first mutable borrow occurs here\n4 |     let mut sellar = || parte.push('.');\n  |                      ^^ ----- second borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      second mutable borrow occurs here\n5 |     sellar();\n6 |     firmar(\", Reme\");\n  |     ------ first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow occurs due to use of `parte` in closure",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "second borrow occurs due to use of `parte` in closure",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:5:5\n  |\n5 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `parte` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0499]: cannot borrow `parte` as mutable more than once at a time\n --> src/main.rs:4:22\n  |\n3 |     let mut sellar = || parte.push('.');\n  |                      -- ----- first borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      first mutable borrow occurs here\n4 |     let mut firmar = |quien| parte.push_str(quien);\n  |                      ^^^^^^^ ----- second borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      second mutable borrow occurs here\n5 |     firmar(\", Reme\");\n6 |     sellar();\n  |     ------ first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow occurs due to use of `parte` in closure",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "second borrow occurs due to use of `parte` in closure",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `parte` as mutable more than once at a time",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0499]: cannot borrow `parte` as mutable more than once at a time\n --> src/main.rs:4:22\n  |\n3 |     let mut sellar = || parte.push('.');\n  |                      -- ----- first borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      first mutable borrow occurs here\n4 |     let mut firmar = |quien| parte.push_str(quien);\n  |                      ^^^^^^^ ----- second borrow occurs due to use of `parte` in closure\n  |                      |\n  |                      second mutable borrow occurs here\n5 |     sellar();\n  |     ------ first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow occurs due to use of `parte` in closure",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "second borrow occurs due to use of `parte` in closure",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": true,
+      "salida": "Sin novedad., Reme\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:5:5\n  |\n5 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:4:5\n  |\n4 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `sellar` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `sellar` in this scope\n --> src/main.rs:3:5\n  |\n3 |     sellar();\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `firmar` in this scope",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find function `firmar` in this scope\n --> src/main.rs:5:5\n  |\n5 |     firmar(\", Reme\");\n  |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

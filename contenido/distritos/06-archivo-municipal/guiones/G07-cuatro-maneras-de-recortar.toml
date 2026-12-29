@@ -1,0 +1,62 @@
+# Guion G07-cuatro-maneras-de-recortar: `[a..b]`, `[..b]`, `[a..]` y `[..]` sobre la misma cinta (C07.1). Compila. Cada recorte
+# dura lo que su línea, y así en el dibujo hay una sola ventanilla cada vez.
+id = "G07-cuatro-maneras-de-recortar"
+titulo = "Cuatro maneras de recortar"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let caja = String::from("oro-12-b");
+    println!("{}", &caja[4..6]);
+    println!("{}", &caja[..3]);
+    println!("{}", &caja[7..]);
+    println!("{}", &caja[..]);
+}
+'''
+resultado = { tipo = "compila", salida = "12\noro\nb\noro-12-b\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "caja", tipo = "String", valor = { texto = "oro-12-b" } }]
+narracion = "Una cinta de 8 casillas: de la 0 a la 7. La primera `o` está en la 0 y el `1`, en la 4."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "prestar", de = "caja", tipo = "visita", tramo = [4, 6] },
+    { op = "imprimir", texto = "12" },
+]
+narracion = "`[4..6]` empieza en la casilla 4 y se para antes de la 6. Entran la 4 y la 5."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "prestar", de = "caja", tipo = "visita", tramo = [0, 3] },
+    { op = "imprimir", texto = "oro" },
+]
+narracion = "Sin número delante, se empieza por el principio. `[..3]` es lo mismo que `[0..3]`: tres casillas, de la 0 a la 2."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "prestar", de = "caja", tipo = "visita", tramo = [7, 8] },
+    { op = "imprimir", texto = "b" },
+]
+narracion = "Sin número detrás, se llega hasta el final. `[7..]` va de la casilla 7 a la última. Aquí son la misma."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "prestar", de = "caja", tipo = "visita", tramo = [0, 8] },
+    { op = "imprimir", texto = "oro-12-b" },
+]
+narracion = "Sin ninguno de los dos, la ventanilla enmarca la cinta entera."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Cuatro ventanillas, y siempre la misma cinta. Ahora se va su dueño y se vacía la taquilla."

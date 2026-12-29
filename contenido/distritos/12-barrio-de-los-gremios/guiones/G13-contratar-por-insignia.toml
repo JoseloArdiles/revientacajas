@@ -1,0 +1,89 @@
+# Guion G13-contratar-por-insignia: un estante de `Box<dyn …>` con tipos distintos (C13.8). Compila.
+id = "G13-contratar-por-insignia"
+titulo = "Contratar por insignia"
+escena = "insignias"
+simplificado = "El libro del gremio es una tabla con la dirección de cada método. Hay más detrás: aquí basta con saber leerlo."
+codigo = '''
+trait Oficio {
+    fn trabajar(&self) -> String;
+}
+
+struct Relojera;
+struct Sastre;
+
+impl Oficio for Relojera {
+    fn trabajar(&self) -> String {
+        String::from("tic, tac")
+    }
+}
+
+impl Oficio for Sastre {
+    fn trabajar(&self) -> String {
+        String::from("ris, ras")
+    }
+}
+
+fn main() {
+    let turno: Vec<Box<dyn Oficio>> =
+        vec![Box::new(Relojera), Box::new(Sastre)];
+    for quien in &turno {
+        println!("{}", quien.trabajar());
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "tic, tac\nris, ras\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "lo que pide la insignia: sale con la línea 1" },
+    { linea = 5, motivo = "el primer tipo" },
+    { linea = 6, motivo = "el segundo tipo" },
+    { linea = 9, motivo = "la firma que pide la insignia" },
+    { linea = 10, motivo = "así trabaja" },
+    { linea = 15, motivo = "la firma que pide la insignia" },
+    { linea = 16, motivo = "y así, el otro" },
+    { linea = 20, motivo = "aquí no se dibuja la bandeja de `main`" },
+    { linea = 23, motivo = "recorre el estante: cada vuelta sale con la línea 24" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "trabajar", linea = 2 }] }]
+narracion = "Una insignia con una habilidad."
+
+[[paso]]
+linea = 8
+ops = [{ op = "otorgar", insignia = "Oficio", a = "Relojera", metodos = ["trabajar"] }]
+narracion = "La lleva `Relojera`…"
+
+[[paso]]
+linea = 14
+ops = [{ op = "otorgar", insignia = "Oficio", a = "Sastre", metodos = ["trabajar"] }]
+narracion = "…y la lleva `Sastre`. Son dos tipos distintos, y cada uno trabaja a su manera."
+
+[[paso]]
+linea = 21
+ops = [{ op = "oferta", nombre = "turno", firma = "turno: Vec<Box<dyn Oficio>>", pide = ["Oficio"] }]
+narracion = "En un `Vec` todo es del mismo tipo. Aquí ese tipo es `Box<dyn Oficio>`: «una caja con alguien dentro que lleva la insignia»."
+
+[[paso]]
+linea = 22
+ops = [
+    { op = "contratar", en = "turno", a = "Relojera" },
+    { op = "contratar", en = "turno", a = "Sastre" },
+]
+narracion = "`Box::new` deja el valor en una taquilla de la consigna y se queda con la llave. Así las dos piezas del estante ocupan lo mismo."
+
+[[paso]]
+linea = 24
+ops = [
+    { op = "trabajar", quien = "Relojera", con = "trabajar" },
+    { op = "imprimir", texto = "tic, tac" },
+]
+narracion = "Al abrir la primera caja se mira en el libro del gremio cómo trabaja quien hay dentro."
+
+[[paso]]
+linea = 24
+ops = [
+    { op = "trabajar", quien = "Sastre", con = "trabajar" },
+    { op = "imprimir", texto = "ris, ras" },
+]
+narracion = "Y al abrir la segunda, otra vez. Esto sí se decide al ejecutar: es el precio de no saber quién vendrá."

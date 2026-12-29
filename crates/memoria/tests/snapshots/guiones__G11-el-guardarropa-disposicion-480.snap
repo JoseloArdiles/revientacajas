@@ -1,0 +1,60 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-el-guardarropa a 480 de ancho, 218 de alto
+── Paso 1 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero perchas Vivo                     (18, 62) 193×48 halo
+   t3             taquilla 08 «» (0 casillas)                (259, 36) 76×64 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero perchas Vivo                     (18, 62) 193×48
+   t3             taquilla 08 «15"boina"» (2 casillas)       (259, 36) 212×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r6             rótulo «boina»                             (18, 176) 56×26 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 4 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero perchas Vivo                     (18, 62) 193×48
+   t3             taquilla 08 «15"boina"8"llave"» (4 casillas) (259, 36) 212×86 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r6             rótulo «boina»                             (18, 176) 56×26
+   r7             rótulo «llave»                             (82, 176) 56×26 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 5 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero perchas Vivo                     (18, 62) 193×48 halo
+   t3             taquilla 08 «15"boina"8"llave"» (4 casillas) (259, 36) 212×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r6             rótulo «boina»                             (18, 176) 56×26
+   r7             rótulo «llave»                             (82, 176) 56×26
+   l4             llave de la 08                             (175, 72) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero perchas Vivo                     (18, 62) 193×48 halo
+   t3             taquilla 08 «15"boina"8"llave"» (4 casillas) (259, 36) 212×86
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r6             rótulo «boina»                             (18, 176) 56×26
+   r7             rótulo «llave»                             (82, 176) 56×26
+   l4             llave de la 08                             (175, 72) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)

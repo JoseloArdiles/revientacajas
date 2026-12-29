@@ -1,0 +1,85 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-aceite-para-el-farol a 768 de ancho, 377 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×88
+   c3             casillero turnos Vivo                      (18, 100) 325×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×144
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Vivo                      (18, 156) 325×48 halo
+   t4             taquilla 08 «aceite» (6 casillas)          (415, 74) 108×64 halo
+   l5             llave de la 08                             (307, 166) 28×28 halo
+   k-l5           Llave: (335, 180) → (415, 107)
+── Paso 4 · línea 4
+   aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 752×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×231
+   c3             casillero turnos Vivo                      (18, 100) 325×48 halo
+   c6             casillero aceite Vivo                      (18, 156) 325×48
+   a7             bloque de la línea 4                       (18, 212) 325×83 halo
+   c8             casillero turno Vivo                       (28, 234) 305×48 halo
+   t4             taquilla 08 «aceite» (6 casillas)          (415, 74) 108×64
+   l5             llave de la 08                             (307, 166) 28×28
+   k-l5           Llave: (335, 180) → (415, 107)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×287
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Movido { linea: 5 }       (18, 156) 325×48 halo
+   a7             bloque de la línea 4                       (18, 212) 325×139
+   c8             casillero turno Vivo                       (28, 234) 305×48
+   c9             casillero farol Vivo                       (28, 290) 305×48 halo
+   t4             taquilla 08 «aceite» (6 casillas)          (415, 74) 108×64
+   l5             llave de la 08                             (297, 300) 28×28 halo
+   k-l5           Llave: (325, 314) → (415, 107)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×287
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Movido { linea: 5 }       (18, 156) 325×48
+   a7             bloque de la línea 4                       (18, 212) 325×139
+   c8             casillero turno Vivo                       (28, 234) 305×48 halo
+   c9             casillero farol Vivo                       (28, 290) 305×48 halo
+   t4             taquilla 08 «aceite» (6 casillas)          (415, 74) 108×64
+   l5             llave de la 08                             (297, 300) 28×28
+   k-l5           Llave: (325, 314) → (415, 107)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×144
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Movido { linea: 5 }       (18, 156) 325×48
+   t4             taquilla 08 «» (6 casillas)                (415, 74) 108×64 halo
+── Paso 8 · línea 4
+   aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 752×30 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×231
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Movido { linea: 5 }       (18, 156) 325×48
+   a10            bloque de la línea 4                       (18, 212) 325×83 halo
+   c11            casillero turno Vivo                       (28, 234) 305×48 halo
+   t4             taquilla 08 «» (6 casillas)                (415, 74) 108×64
+── Paso 9 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 46) 345×323
+   zona-consigna  zona «Consigna (montículo)»                (415, 46) 345×323
+   b1             bandeja de main                            (8, 74) 345×231
+   c3             casillero turnos Vivo                      (18, 100) 325×48
+   c6             casillero aceite Movido { linea: 5 }       (18, 156) 325×48 ✕
+   a10            bloque de la línea 4                       (18, 212) 325×83
+   c11            casillero turno Vivo                       (28, 234) 305×48
+   t4             taquilla 08 «» (6 casillas)                (415, 74) 108×64

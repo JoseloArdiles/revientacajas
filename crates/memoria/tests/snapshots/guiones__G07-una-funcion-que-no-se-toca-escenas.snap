@@ -1,0 +1,40 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `sala` (String) es dueño de la taquilla 08: «mapas», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 sala: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 3 · línea 7
+   Línea 7: Empieza `apuntar`: su bandeja se pone encima del mostrador. `lugar` recibe un pase de visita sobre `sala`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 sala: String, vivo, llave l4 de t3
+   bandeja b7 de apuntar
+     c9 lugar: &String, vivo, pase p6
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 7-7
+── Paso 4 · línea 2
+   Línea 2: `lugar` usa su pase de visita.
+   bandeja b1 de main
+     c5 sala: String, vivo, llave l4 de t3
+   bandeja b7 de apuntar
+     c9 lugar: &String, vivo, pase p6
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 7-7
+── Paso 5 · línea 3
+   Línea 3: Termina `apuntar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 sala: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 6 · línea 8
+   Línea 8: Artículo E0308: `apuntar` pide un `&String`, y un texto entre comillas es un `&str`.
+   bandeja b1 de main
+     c5 sala: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+   ✕ E0308 en la línea 8, relacionadas [], culpable None, piezas []
+cinta p6 (Some("lugar"), Visita): líneas 7 a 7

@@ -1,0 +1,57 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.60. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.60-el-presupuesto-mas-barato.toml
+---
+{
+  "reto": "R11.60",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Piano: 0\nLuz: 0\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 7: let menor = menores.entry(cosa).or_insert(precio);",
+      "compila": true,
+      "salida": "Piano: 70\nLuz: 40\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 7: let menor = menores.entry(cosa).or_insert(50);",
+      "compila": true,
+      "salida": "Piano: 50\nLuz: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 7: let menor = menores.get(cosa).or_insert(precio);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `or_insert` found for enum `Option<T>` in the current scope",
+          "linea": 7,
+          "columna": 39,
+          "texto": "error[E0599]: no method named `or_insert` found for enum `Option<T>` in the current scope\n --> src/main.rs:7:39\n  |\n7 |         let menor = menores.get(cosa).or_insert(precio);\n  |                                       ^^^^^^^^^\n  |\nhelp: there is a method `insert` with a similar name\n  |\n7 -         let menor = menores.get(cosa).or_insert(precio);\n7 +         let menor = menores.get(cosa).insert(precio);\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "there is a method `insert` with a similar name"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

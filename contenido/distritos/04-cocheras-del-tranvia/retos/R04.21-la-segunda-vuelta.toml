@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.21"
+tipo = "opcion_multiple"
+titulo = "La segunda vuelta"
+nivel = "N1"
+conceptos = ["C04.7", "C02.8"]
+estado = "publicado"
+enunciado = "La taquilla enseña sus precios uno a uno. ¿Cuánto vale `precio` en la segunda vuelta?"
+codigo = '''
+fn main() {
+    let precios = [8, 4, 6];
+    for precio in precios {
+        println!("Billete: {precio}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+El `for` pasa por las tres piezas en orden, y en cada [[vuelta]] `precio` **es** la pieza: 8, después 4 y después 6. No es su
+posición ni la fila entera. Por eso no hacen falta corchetes: el `for` ya trae la pieza.
+"""
+explicacion_facil = """
+El `for` pasa por las 3 piezas en orden.
+En cada [[vuelta]], `precio` **es** la pieza: 8, después 4 y después 6.
+
+`precio` no es la posición.
+Tampoco es el array entero.
+Por eso no hacen falta corchetes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué trae el `for` en cada vuelta: la fila, un número de casillero o lo que hay dentro?" },
+    { herramienta = "rayos_x", texto = "Apunta lo que sale en la pantalla en cada vuelta.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Con `for letra in ['x', 'y', 'z']`, en la tercera vuelta `letra` es `'z'`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Billete: 8
+Billete: 4
+Billete: 6
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`4`"
+correcta = true
+al_acertar = "Es la segunda pieza de la fila."
+
+[[opcion_multiple.opciones]]
+texto = "`1`"
+malentendido = "el-for-da-la-posicion"
+feedback = "Es la posición del segundo casillero, contando desde 0. Pero el `for` no trae la posición: trae lo que hay dentro, un 4."
+
+[[opcion_multiple.opciones]]
+texto = "`[8, 4, 6]`"
+malentendido = "el-for-lo-trae-todo-junto"
+feedback = "Eso es `precios`, la fila entera. `precio` es otra variable, y en cada vuelta guarda una sola pieza."
+
+[porque]
+razones = [
+    { texto = "`precio` es la posición que toca: 0, 1 y 2", malentendido = "el-for-da-la-posicion" },
+    { texto = "`precio` es otro nombre para toda la fila", malentendido = "el-for-lo-trae-todo-junto" },
+    { texto = "`precio` es la pieza que toca en cada vuelta", correcta = true },
+]

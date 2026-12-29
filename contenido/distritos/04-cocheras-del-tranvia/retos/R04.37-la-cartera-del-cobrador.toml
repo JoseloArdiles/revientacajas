@@ -1,0 +1,382 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.37"
+tipo = "escribir"
+titulo = "La cartera del cobrador"
+nivel = "N3"
+conceptos = ["C04.7", "C01.3"]
+estado = "publicado"
+enunciado = "En `billetes` están los que ha vendido el cobrador en cada parada. Súmalos con un `for` e imprime el resultado, `Total: 39`:"
+enunciado_facil = "`billetes` guarda los que ha vendido el cobrador en cada parada. Súmalos con un `for`. Imprime el resultado, `Total: 39`:"
+libro = "3.5"
+explicacion = """
+Antes del [[bucle]] hace falta una variable que empiece en 0 y pueda cambiar: `let mut total = 0;`. Si se creara dentro, volvería a 0
+en cada [[vuelta]]. El `for` va pieza por pieza, así que `n` ya es el número que hay que sumar. Y el `println!` va detrás de la llave
+del `for`, para que salga una sola vez.
+"""
+explicacion_facil = """
+Antes del [[bucle]] se crea una variable que empieza en 0 y puede cambiar: `let mut total = 0;`.
+Si se crea dentro, vuelve a 0 en cada [[vuelta]].
+
+El `for` va pieza por pieza.
+Con `for n in billetes`, `n` ya es el número que hay que sumar.
+
+El `println!` va detrás de la llave del `for`.
+Así sale una sola vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que tener apuntado antes de la primera vuelta? ¿Y qué se le hace en cada una?" },
+    { herramienta = "rayos_x", texto = "Son tres pasos: una variable en 0 que pueda cambiar, un `for` que le suma cada pieza y, ya fuera de sus llaves, el `println!`." },
+    { herramienta = "chuleta", texto = "Un caso parecido, que cuenta en vez de sumar:", codigo = '''
+fn main() {
+    let retrasos = [4, 9, 2, 7];
+    let mut largos = 0;
+    for minutos in retrasos {
+        if minutos > 5 {
+            largos += 1;
+        }
+    }
+    println!("Largos: {largos}");
+}
+''', salida = '''
+Largos: 2
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 39
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["billetes"]
+plantilla = '''
+fn main() {
+    let billetes = [12, 7, 20];
+}
+'''
+# Las mismas pocas ideas combinadas: pieza por pieza o por posiciones, cómo se suma, el tipo del total y cómo se imprime.
+aceptados = [
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..3 {
+        total += billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..3 {
+        total += billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..3 {
+        total = total + billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..3 {
+        total = total + billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: u32 = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for n in billetes {
+        total += n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for n in billetes {
+        total = total + n;
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total: i32 = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i];
+    }
+    println!("Total: {}", total);
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total += n
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for n in billetes {
+        total = total + n
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total += billetes[i]
+    }
+    println!("Total: {total}");
+}
+''',
+'''
+fn main() {
+    let billetes = [12, 7, 20];
+    let mut total = 0;
+    for i in 0..billetes.len() {
+        total = total + billetes[i]
+    }
+    println!("Total: {total}");
+}
+''',
+]

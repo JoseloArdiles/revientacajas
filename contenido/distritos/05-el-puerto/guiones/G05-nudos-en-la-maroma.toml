@@ -1,0 +1,135 @@
+# Guion G05-nudos-en-la-maroma: la lámina de R05.63, con su mismo código: un literal que se lee en cada vuelta y un
+# `String` que crece con él (C05.2). Compila.
+id = "G05-nudos-en-la-maroma"
+titulo = "Nudos en la maroma"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let nudo = "o";
+    let mut maroma = String::from(nudo);
+    for metro in 1..4 {
+        maroma.push_str("-");
+        maroma.push_str(nudo);
+        println!("{metro}: {maroma}");
+    }
+    println!("Suelto: {nudo}");
+}
+'''
+resultado = { tipo = "compila", salida = "1: o-o\n2: o-o-o\n3: o-o-o-o\nSuelto: o\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "nudo", valor = { literal = "o" } }]
+narracion = "`nudo` mira una letra que viene escrita en el programa. No tiene llave."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "nudo" },
+    { op = "declarar", variable = "maroma", tipo = "String", mutable = true, valor = { texto = "o" } },
+]
+narracion = "`String::from` copia esa letra en una taquilla. La llave es de `maroma`, que nace fuera del `for`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "vuelta", numero = 1 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "metro", tipo = "i32", valor = { entero = 1 } },
+]
+narracion = "Primera vuelta."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "maroma", nuevo = { texto = "o-" } }]
+narracion = "`push_str` escribe un guion en la taquilla, detrás de lo que había."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "nudo" },
+    { op = "modificar", variable = "maroma", nuevo = { texto = "o-o" } },
+]
+narracion = "Y detrás, un nudo. `nudo` solo se lee: sigue siendo una letra."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "metro" },
+    { op = "usar", variable = "maroma" },
+    { op = "imprimir", texto = "1: o-o" },
+]
+narracion = "Un metro y dos nudos."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "vuelta", numero = 2 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "metro", tipo = "i32", valor = { entero = 2 } },
+]
+narracion = "Se cierra la vuelta y se va `metro`. `maroma` se queda, con todo lo que lleva. Empieza la segunda."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "nudo" },
+    { op = "modificar", variable = "maroma", nuevo = { texto = "o-o-o" } },
+]
+narracion = "Otro guion y otro nudo, a continuación de los de antes."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "metro" },
+    { op = "usar", variable = "maroma" },
+    { op = "imprimir", texto = "2: o-o-o" },
+]
+narracion = "Dos metros."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "vuelta", numero = 3 },
+    { op = "abrir_ambito" },
+    { op = "declarar", variable = "metro", tipo = "i32", valor = { entero = 3 } },
+]
+narracion = "Tercera vuelta, y última: `1..4` no llega al 4."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "nudo" },
+    { op = "modificar", variable = "maroma", nuevo = { texto = "o-o-o-o" } },
+]
+narracion = "Se lee la misma letra por cuarta vez, y ahí sigue."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "metro" },
+    { op = "usar", variable = "maroma" },
+    { op = "imprimir", texto = "3: o-o-o-o" },
+]
+narracion = "Tres metros."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "cerrar_ambito" },
+    { op = "usar", variable = "nudo" },
+    { op = "imprimir", texto = "Suelto: o" },
+]
+narracion = "El rótulo no ha cambiado en todo el programa."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacía la taquilla de `maroma`. La letra de `nudo` es parte del programa."

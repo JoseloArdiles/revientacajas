@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.81"
+tipo = "encargo"
+titulo = "Rebajas en el mercado negro"
+nivel = "N1"
+conceptos = ["C10.2"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Los precios tienen su propio módulo. Haz que la noche empiece con 100 monedas y que el estetoscopio cueste 25, y después de comprarlo saldrá:"
+libro = "7.2"
+explicacion = """
+El módulo `ajustes` junta los números que se cambian a menudo. `tienda` y `jugador` los traen con `use`, así que no hay que
+buscarlos por todo el código. `pub` es lo que deja que se vean desde fuera: sin él, serían privados del módulo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca el primer `mod` de la etapa: dentro solo hay constantes." },
+    { herramienta = "rayos_x", texto = "Cambia `DINERO_INICIAL` y `PRECIO_ESTETOSCOPIO`. Nada más." },
+    { herramienta = "chuleta", texto = "`pub const DINERO_INICIAL: u32 = 100;` y `pub const PRECIO_ESTETOSCOPIO: u32 = 25;`." },
+]
+
+[encargo]
+etapa = "etapa09_modulos"
+validacion = "salida_contiene"
+texto = "Tienes 75 monedas."
+entrada = "1\n"

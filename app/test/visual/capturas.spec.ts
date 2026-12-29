@@ -116,8 +116,8 @@ for (const { modo, nombre, esquema } of modos) {
 
 		test(`portada`, async ({ page }) => {
 			await page.goto('/');
-			await expect(page.locator('#titulo-reto')).toBeVisible();
-			await esperarFuentes(page, ['Archivo', 'Besley', 'Recursive']);
+			await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
+			await esperarFuentes(page, ['Archivo', 'Besley']);
 			await expect(page).toHaveScreenshot(`portada-${modo}.png`, {
 				fullPage: true,
 				maxDiffPixelRatio: PANTALLA

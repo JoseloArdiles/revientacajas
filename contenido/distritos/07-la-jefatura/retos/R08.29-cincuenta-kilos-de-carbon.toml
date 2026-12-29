@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.29"
+tipo = "arreglar"
+titulo = "Cincuenta kilos de carbón"
+nivel = "N2"
+conceptos = ["C08.7", "C08.6"]
+estado = "publicado"
+enunciado = "Llega al depósito el primer saco de carbón y hay que darlo de alta. El programa no compila: según el Escribano, a la llamada de la línea 12 le falta un `&Saco`. ¿Qué cambio lo arregla?"
+enunciado_facil = "Llega al depósito el primer saco de carbón. El programa no compila. El Escribano dice que en la llamada de la línea 12 falta un `&Saco`. ¿Qué cambio lo arregla?"
+codigo = '''
+struct Saco {
+    kilos: u32,
+}
+
+impl Saco {
+    fn nuevo(@@pide:&self, kilos: u32@@) -> Self {
+        Self { kilos }
+    }
+}
+
+fn main() {
+    let carbon = @@alta:Saco::nuevo(50)@@;
+    println!("Carbón: {} kilos", carbon.kilos);
+}
+'''
+libro = "5.3"
+explicacion = """
+Con `&self`, `nuevo` es un método: trabaja sobre un saco que ya existe. Y este es el primero. Una ventanilla de altas no lleva `self`:
+pide los datos, rellena la ficha y la entrega. `Self` es otra cosa: el tipo del `impl`, que aquí es `Saco`.
+"""
+explicacion_facil = """
+Con `&self`, `nuevo` es un método: necesita un saco que ya exista.
+Pero este es el primer saco. Todavía no hay otro.
+
+Una función que crea fichas no lleva `self`.
+Pide los datos, rellena la ficha y la entrega.
+
+`Self`, con mayúscula, es otra cosa. Es el tipo del `impl`: aquí, `Saco`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos sacos hay antes de la línea 12? ¿Puede `nuevo` pedir que le enseñen uno?" },
+    { herramienta = "rayos_x", texto = "Cuenta lo que pide la firma y lo que se le da en la llamada.", lineas = [6, 12] },
+    { herramienta = "chuleta", texto = "La ventanilla de los paraguas es `fn nuevo(color: char) -> Self`, y se la llama con `Paraguas::nuevo('n')`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0061", linea = 12 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Carbón: 50 kilos
+'''
+
+[[arreglar.propuestas]]
+zonas = { pide = "&self, kilos: u32", alta = "Saco::nuevo(&carbon, 50)" }
+malentendido = "toda-funcion-lleva-self"
+feedback = "Es un `&Saco`, como pide la firma. Pero `carbon` se está creando en esa misma línea, y aún no existe: artículo E0425."
+
+[[arreglar.propuestas]]
+zonas = { pide = "kilos: u32", alta = "Saco::nuevo(50)" }
+correcta = true
+feedback = "Para dar de alta un saco bastan sus kilos."
+
+[[arreglar.propuestas]]
+zonas = { pide = "kilos: u32", alta = "Saco.nuevo(50)" }
+malentendido = "el-tipo-lleva-punto"
+feedback = "La firma ya está bien. Pero `Saco` es un tipo, no una ficha: detrás va `::`. Con un punto, artículo E0423."

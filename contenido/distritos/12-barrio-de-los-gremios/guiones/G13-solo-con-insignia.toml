@@ -1,0 +1,54 @@
+# Guion G13-solo-con-insignia: un genérico que pide una insignia a su tipo (C13.3). Compila.
+id = "G13-solo-con-insignia"
+titulo = "Solo con la insignia"
+escena = "insignias"
+codigo = '''
+fn mayor<T: PartialOrd>(lista: &[T]) -> &T {
+    let mut mayor = &lista[0];
+    for pieza in lista {
+        if pieza > mayor {
+            mayor = pieza;
+        }
+    }
+    mayor
+}
+
+fn main() {
+    println!("{}", mayor(&[3, 9, 4]));
+    println!("{}", mayor(&['f', 'r', 'a']));
+}
+'''
+resultado = { tipo = "compila", salida = "9\nr\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "coger el primero vale para cualquier tipo" },
+    { linea = 3, motivo = "recorrer la lista también" },
+    { linea = 5, motivo = "es lo que se hace cuando la comparación sale que sí" },
+    { linea = 8, motivo = "devuelve el mayor" },
+    { linea = 11, motivo = "aquí no se dibuja la bandeja de `main`" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "oferta", nombre = "mayor", firma = "fn mayor<T: PartialOrd>", pide = ["PartialOrd"] }]
+narracion = "La oferta pone una condición: solo con la insignia `PartialOrd`, la de quien sabe comparar."
+
+[[paso]]
+linea = 4
+ops = [{ op = "trabajar", quien = "mayor", con = ">", insignia = "PartialOrd" }]
+narracion = "Ahora `>` puede trabajar: quien se presente aquí ha prometido que se deja comparar."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "tallar", funcion = "mayor", tipo = "i32" },
+    { op = "imprimir", texto = "9" },
+]
+narracion = "Los números llevan esa insignia de fábrica. Se talla la copia para `i32`."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "tallar", funcion = "mayor", tipo = "char" },
+    { op = "imprimir", texto = "r" },
+]
+narracion = "Las letras, también: se comparan por su número de Unicode. El molde es el mismo, y la condición, una sola palabra."

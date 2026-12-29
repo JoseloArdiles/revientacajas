@@ -1,0 +1,74 @@
+# Guion G05-la-tasa-de-los-mapas: la lámina de R05.24, con su mismo código. La llave y un número, en una tupla (C05.9). Compila.
+id = "G05-la-tasa-de-los-mapas"
+titulo = "La tasa de los mapas"
+escena = "memoria"
+codigo = '''
+fn tasar(caja: String) -> (String, u32) {
+    println!("Se abre: {caja}");
+    let tasa = 30;
+    (caja, tasa)
+}
+
+fn main() {
+    let carga = String::from("mapas");
+    let nota = tasar(carga);
+    println!("{}: {}", nota.0, nota.1);
+}
+'''
+resultado = { tipo = "compila", salida = "Se abre: mapas\nmapas: 30\n" }
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "mapas" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "tasar", firma = 1, argumentos = [
+        { parametro = "caja", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "La llave pasa a `caja`. La firma promete un texto y un número a la vuelta."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "caja" },
+    { op = "imprimir", texto = "Se abre: mapas" },
+]
+narracion = "Se abre la caja y se lee. La llave sigue en `caja`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "tasa", tipo = "u32", valor = { entero = 30 } }]
+narracion = "La tasa es un número: cabe entera en su casillero, sin taquilla."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "volver", valor = { tupla = [
+        { mover = "caja" },
+        { copiar = "tasa" },
+    ] }, a = "nota" },
+]
+narracion = "Las dos cosas salen juntas: la llave se mueve y el 30 se copia. En `main` las recibe `nota`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "nota.0" },
+    { op = "usar", variable = "nota.1" },
+    { op = "imprimir", texto = "mapas: 30" },
+]
+narracion = "Con `nota.0` se abre la misma taquilla de antes, y `nota.1` es el número."
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar `main`, `nota` tiene la llave: su taquilla se vacía."

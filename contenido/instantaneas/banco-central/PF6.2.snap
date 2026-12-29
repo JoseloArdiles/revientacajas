@@ -1,0 +1,389 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF6.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF6.2-del-texto-a-las-pistas.toml
+---
+{
+  "reto": "PF6.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~.\nERROR sobra 'a'\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let pistas = Caja::nueva(secreto, 0).probar(intento)?;",
+      "compila": true,
+      "salida": "ERROR sin intentos\nERROR sin intentos\nERROR sin intentos\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "trampa Ok(pistas)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 12,
+          "columna": 8,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:12:8\n   |\n12 |     Ok(pistas)\n   |     -- ^^^^^^ expected `String`, found `Vec<Pista>`\n   |     |\n   |     arguments to this enum variant are incorrect\n   |\n   = note: expected struct `String`\n              found struct `Vec<Pista>`\nhelp: the type constructed contains `Vec<Pista>` due to the type of the argument passed\n  --> src/main.rs:12:5\n   |\n12 |     Ok(pistas)\n   |     ^^^------^\n   |        |\n   |        this argument influences the type of `Ok`\nnote: tuple variant defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:562:4",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `Vec<Pista>`",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this enum variant are incorrect",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `String`\n   found struct `Vec<Pista>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the type constructed contains `Vec<Pista>` due to the type of the argument passed"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this argument influences the type of `Ok`",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "tuple variant defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `let` statement",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: expected expression, found `let` statement\n --> src/main.rs:9:5\n  |\n9 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |     ^^^\n  |\n  = note: only supported directly in conditions of `if` and `while` expressions",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "only supported directly in conditions of `if` and `while` expressions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `secreto` in this scope",
+          "linea": 9,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `secreto` in this scope\n --> src/main.rs:9:36\n  |\n9 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |                                    ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `secreto` in this scope",
+          "linea": 9,
+          "columna": 45,
+          "texto": "error[E0425]: cannot find value `secreto` in this scope\n --> src/main.rs:9:45\n  |\n9 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |                                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←9,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `let` statement",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error: expected expression, found `let` statement\n --> src/main.rs:8:5\n  |\n8 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |     ^^^\n  |\n  = note: only supported directly in conditions of `if` and `while` expressions",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "only supported directly in conditions of `if` and `while` expressions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `linea`",
+          "linea": 8,
+          "columna": 59,
+          "texto": "error: expected `;`, found `linea`\n --> src/main.rs:8:59\n  |\n8 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |                                                           ^ help: add `;` here\n9 |         linea.split_once(' ').unwrap_or((linea, \"\"));\n  |         ----- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 10,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:10:9\n   |\n10 |         .map_err(ErrorCaja::Combinacion)?;\n   |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `secreto` in this scope",
+          "linea": 8,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find value `secreto` in this scope\n --> src/main.rs:8:36\n  |\n8 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |                                    ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `secreto` in this scope",
+          "linea": 8,
+          "columna": 45,
+          "texto": "error[E0425]: cannot find value `secreto` in this scope\n --> src/main.rs:8:45\n  |\n8 |     let secreto = leer_combinacion(secreto, secreto.len())\n  |                                             ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `Caja`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "warning: unused import: `Caja`\n --> src/main.rs:3:23\n  |\n3 | use cerradura::caja::{Caja, ErrorCaja};\n  |                       ^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unused import"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n --> src/main.rs:9:9\n  |\n9 |         .map_err(ErrorCaja::Combinacion)?;\n  |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `Caja`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "warning: unused import: `Caja`\n --> src/main.rs:3:23\n  |\n3 | use cerradura::caja::{Caja, ErrorCaja};\n  |                       ^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unused import"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_imports",
+          "mensaje": "unused import: `cerradura::entrada::leer_combinacion`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "warning: unused import: `cerradura::entrada::leer_combinacion`\n --> src/main.rs:4:5\n  |\n4 | use cerradura::entrada::leer_combinacion;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "remove the whole `use` item"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 10←11,11←10",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 9,
+          "columna": 59,
+          "texto": "error: expected `;`, found keyword `let`\n  --> src/main.rs:9:59\n   |\n 9 |     let secreto = leer_combinacion(secreto, secreto.len())\n   |                                                           ^ help: add `;` here\n10 |     let pistas = Caja::nueva(secreto, 1).probar(intento)?;\n   |     --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `.`",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: expected expression, found `.`\n  --> src/main.rs:11:9\n   |\n11 |         .map_err(ErrorCaja::Combinacion)?;\n   |         ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:30\n   |\n10 |     let pistas = Caja::nueva(secreto, 1).probar(intento)?;\n   |                  ----------- ^^^^^^^ expected `Vec<u8>`, found `Result<Vec<u8>, ErrorCombinacion>`\n   |                  |\n   |                  arguments to this function are incorrect\n   |\n   = note: expected struct `Vec<_>`\n                found enum `Result<Vec<_>, ErrorCombinacion>`\nnote: associated function defined here\n  --> src/caja.rs:36:12\n   |\n36 |     pub fn nueva(secreto: Vec<u8>, intentos: u32) -> Self {\n   |            ^^^^^\nhelp: use the `?` operator to extract the `Result<Vec<u8>, ErrorCombinacion>` value, propagating a `Result::Err` value to the caller\n   |\n10 |     let pistas = Caja::nueva(secreto?, 1).probar(intento)?;\n   |                                     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<u8>`, found `Result<Vec<u8>, ErrorCombinacion>`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<_>`\n     found enum `Result<Vec<_>, ErrorCombinacion>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "associated function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the `?` operator to extract the `Result<Vec<u8>, ErrorCombinacion>` value, propagating a `Result::Err` value to the caller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 11←12,12←11",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 11,
+          "columna": 55,
+          "texto": "error: expected `;`, found keyword `let`\n  --> src/main.rs:11:55\n   |\n11 |     Ok(pistas.iter().map(|p| p.to_string()).collect())\n   |                                                       ^ help: add `;` here\n12 |     let pistas = Caja::nueva(secreto, 1).probar(intento)?;\n   |     --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:30\n  |\n6 | fn responder(linea: &str) -> Result<String, ErrorCaja> {\n  |    ---------                 ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<String, ErrorCaja>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note:   expected enum `Result<String, ErrorCaja>`\n          found unit type `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<String, ErrorCaja>`, found `()`",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<String, ErrorCaja>`\nfound unit type `()`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

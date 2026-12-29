@@ -1,0 +1,87 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-una-ventanilla-para-todo a 360 de ancho, 314 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero nota Vivo                        (18, 62) 138×48 halo
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64 halo
+   l4             llave de la 08                             (120, 72) 28×28 halo
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b7             bandeja de anunciar                        (8, 36) 158×88 halo
+   c9             casillero texto Vivo                       (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero nota Vivo                        (18, 158) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   v0-p6          ventanilla Visita                          (198, 56) 148×26
+   p6             pase Visita                                (120, 72) 28×28 halo
+   l4             llave de la 08                             (120, 168) 28×28
+   k-p6           Visita: (148, 86) → (272, 82)
+   k-l4           Llave: (148, 182) → (194, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b7             bandeja de anunciar                        (8, 36) 158×88
+   c9             casillero texto Vivo                       (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero nota Vivo                        (18, 158) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   v0-p6          ventanilla Visita                          (198, 56) 148×26
+   p6             pase Visita                                (120, 72) 28×28
+   l4             llave de la 08                             (120, 168) 28×28
+   k-p6           Visita: (148, 86) → (272, 82)
+   k-l4           Llave: (148, 182) → (194, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero nota Vivo                        (18, 62) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   l4             llave de la 08                             (120, 72) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b11            bandeja de anunciar                        (8, 36) 158×88 halo
+   c13            casillero texto Vivo                       (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero nota Vivo                        (18, 158) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 244) 344×62
+   r10            rótulo «todo libre»                        (18, 272) 96×26 halo
+   l4             llave de la 08                             (120, 168) 28×28
+   k-r10-c13      Rotulo: (148, 86) → (66, 272)
+   k-l4           Llave: (148, 182) → (194, 69)
+── Paso 7 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b11            bandeja de anunciar                        (8, 36) 158×88
+   c13            casillero texto Vivo                       (18, 62) 138×48 halo
+   b1             bandeja de main                            (8, 132) 158×88
+   c5             casillero nota Vivo                        (18, 158) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 244) 344×62
+   r10            rótulo «todo libre»                        (18, 272) 96×26
+   l4             llave de la 08                             (120, 168) 28×28
+   k-r10-c13      Rotulo: (148, 86) → (66, 272)
+   k-l4           Llave: (148, 182) → (194, 69)
+── Paso 8 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 158×220
+   zona-consigna  zona «Consigna (montículo)»                (194, 8) 158×220
+   b1             bandeja de main                            (8, 36) 158×88
+   c5             casillero nota Vivo                        (18, 62) 138×48
+   t3             taquilla 08 «hay ronda» (9 casillas)       (194, 36) 156×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 244) 344×62
+   r10            rótulo «todo libre»                        (18, 272) 96×26
+   l4             llave de la 08                             (120, 72) 28×28
+   k-l4           Llave: (148, 86) → (194, 69)

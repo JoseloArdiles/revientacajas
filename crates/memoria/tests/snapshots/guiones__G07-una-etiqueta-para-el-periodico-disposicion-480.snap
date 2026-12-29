@@ -1,0 +1,41 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-una-etiqueta-para-el-periodico a 480 de ancho, 280 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×264
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×264
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×264
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×264
+   b1             bandeja de main                            (8, 36) 213×172
+   c6             casillero paginas Vivo                     (18, 62) 193×132 halo
+   f3             campo 0 Some("4")                          (26, 110) 177×26
+   f4             campo 1 Some("12")                         (26, 136) 177×26
+   f5             campo 2 Some("9")                          (26, 162) 177×26
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×264
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×264
+   b1             bandeja de main                            (8, 36) 213×228
+   c6             casillero paginas Vivo                     (18, 62) 193×132
+   f3             campo 0 Some("4")                          (26, 110) 177×26
+   f4             campo 1 Some("12")                         (26, 136) 177×26
+   f5             campo 2 Some("9")                          (26, 162) 177×26
+   c9             casillero seccion Vivo                     (18, 202) 193×48 halo
+   t7             taquilla 08 «Sucesos» (7 casillas)         (259, 36) 124×64 halo
+   l8             llave de la 08                             (175, 212) 28×28 halo
+   k-l8           Llave: (203, 226) → (259, 69)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×264
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×264
+   b1             bandeja de main                            (8, 36) 213×228
+   c6             casillero paginas Vivo                     (18, 62) 193×132
+   f3             campo 0 Some("4")                          (26, 110) 177×26
+   f4             campo 1 Some("12")                         (26, 136) 177×26
+   f5             campo 2 Some("9")                          (26, 162) 177×26
+   c9             casillero seccion Vivo                     (18, 202) 193×48 ✕
+   t7             taquilla 08 «Sucesos» (7 casillas)         (259, 36) 124×64
+   l8             llave de la 08                             (175, 212) 28×28
+   k-l8           Llave: (203, 226) → (259, 69)

@@ -1,0 +1,95 @@
+# Guion G05-tres-cargas-en-el-muelle: la lámina de R05.31, con su mismo código. Una llave entra en un bloque y su taquilla se
+# vacía antes que las demás (C05.8). Compila. La sonda dice el orden de verdad.
+id = "G05-tres-cargas-en-el-muelle"
+titulo = "Tres cargas en el muelle"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let ancla = String::from("hierro");
+    let bulto = String::from("seda");
+    {
+        let caja = ancla;
+        println!("Dentro: {caja}");
+    }
+    let saco = String::from("sal");
+    println!("Fuera: {bulto} y {saco}");
+}
+'''
+resultado = { tipo = "compila", salida = "Dentro: hierro\nFuera: seda y sal\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let ancla = Taquilla("ancla");
+    let bulto = Taquilla("bulto");
+    {
+        let caja = ancla;
+        println!("{}", caja.0);
+    }
+    let saco = Taquilla("saco");
+    println!("{} {}", bulto.0, saco.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "ancla", tipo = "String", valor = { texto = "hierro" } }]
+narracion = "El hierro, en la taquilla 08. La llave es de `ancla`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "bulto", tipo = "String", valor = { texto = "seda" } }]
+narracion = "La seda, en la 09. La llave es de `bulto`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque. Quien nazca aquí dentro se irá en su `}`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "ancla", a = "caja" }]
+narracion = "`ancla` da su llave a `caja`, que vive en el bloque. Desde ahora, la taquilla del hierro depende de cuándo se vaya `caja`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "caja" },
+    { op = "imprimir", texto = "Dentro: hierro" },
+]
+narracion = "`caja` tiene la llave: puede leer."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra el bloque, se va `caja` y se vacía la 08. La llave no vuelve a `ancla`. Es la primera taquilla que se vacía."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "saco", tipo = "String", valor = { texto = "sal" } }]
+narracion = "Llega la sal, la última. La llave es de `saco`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "bulto" },
+    { op = "usar", variable = "saco" },
+    { op = "imprimir", texto = "Fuera: seda y sal" },
+]
+narracion = "Quedan dos taquillas llenas, y sus dueños están en `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los dos en la misma `}`, y se recoge del revés: primero la sal, que llegó la última, y después la seda. `ancla` tiene el gancho vacío."

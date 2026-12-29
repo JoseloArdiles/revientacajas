@@ -1,0 +1,35 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.14-dos-lineas-seguidas.toml
+---
+{
+  "reto": "R00.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `println`",
+          "linea": 2,
+          "columna": 30,
+          "texto": "error: expected `;`, found `println`\n --> src/main.rs:2:30\n  |\n2 |     println!(\"Primera línea\")\n  |                              ^ help: add `;` here\n3 |     println!(\"Segunda línea\");\n  |     ------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

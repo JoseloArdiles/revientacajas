@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.17"
+tipo = "arreglar"
+titulo = "Seis de vuelta"
+nivel = "N2"
+conceptos = ["C10.3", "C10.2"]
+estado = "publicado"
+enunciado = "Has pagado con 20 una póliza de 14, y el cambio se pide en Caja. No compila, porque falta un `pub`. Ponlo donde hace falta:"
+enunciado_facil = "Has pagado con 20 una póliza de 14. El cambio se pide en Caja. El programa no compila, porque falta un `pub`. Ponlo donde hace falta:"
+codigo = '''
+@@fuera:mod@@ tesoreria {
+    @@dentro:mod@@ caja {
+        pub fn cambio() -> u32 {
+            20 - 14
+        }
+    }
+}
+
+fn main() {
+    println!("Cambio: {}", tesoreria::caja::cambio());
+}
+'''
+libro = "7.3"
+explicacion = """
+El camino pasa por tres nombres. `tesoreria` está en la entrada del edificio, como `main`, y desde ahí se ve. `cambio` ya lleva su
+letrero. Se para en la puerta del medio, `caja`: está dentro de `tesoreria`, y lo de dentro nace [[privado]], aunque sea un
+[[modulo|módulo]]. Con [[pub|`pub mod`]], se abre.
+"""
+explicacion_facil = """
+El camino pasa por 3 nombres:
+
+1. `tesoreria` está en la entrada del programa, igual que `main`. Desde ahí se ve.
+2. `caja` está dentro de `tesoreria`, y no lleva `pub`. Aquí se para el camino.
+3. `cambio` ya lleva su `pub`.
+
+Lo de dentro es [[privado]] mientras no lo abras. También un [[modulo|módulo]].
+`caja` se abre con [[pub|`pub mod`]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dentro de un departamento, ¿qué está cerrado por defecto: solo las funciones, o también otros departamentos?" },
+    { herramienta = "rayos_x", texto = "Haz este camino de puerta en puerta. ¿Cuáles se ven desde donde está `main`?", lineas = [10] },
+    { herramienta = "chuleta", texto = "Con `mod bar { pub mod cocina { pub fn menu() {} } }`, desde fuera se llega a `bar::cocina::menu()`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 10 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Cambio: 6
+'''
+
+[[arreglar.arreglos]]
+zonas = { fuera = "mod", dentro = "pub mod" }
+recomendado = true
+nota = "Era la única puerta cerrada del camino."
+
+[[arreglar.arreglos]]
+zonas = { fuera = "pub mod", dentro = "pub mod" }
+nota = "También vale, pero el primer `pub` sobra: la puerta de `tesoreria` ya se veía desde `main`."
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "pub mod", dentro = "mod" }
+malentendido = "el-modulo-de-al-lado-lleva-pub"
+feedback = "`tesoreria` y `main` están los dos en la entrada del edificio, y esa puerta ya se veía. El camino se para en la siguiente."
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 10 }]

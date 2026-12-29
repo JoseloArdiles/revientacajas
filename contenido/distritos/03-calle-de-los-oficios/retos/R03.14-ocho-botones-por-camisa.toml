@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.14"
+tipo = "arreglar"
+titulo = "Ocho botones por camisa"
+nivel = "N1"
+conceptos = ["C03.2"]
+estado = "publicado"
+enunciado = "Al parámetro de esta función le falta algo, y el Escribano no la deja pasar. Complétalo para que imprima `Botones: 40`:"
+enunciado_facil = "Al parámetro de esta función le falta algo. El Escribano (el compilador) no acepta la función. Completa el parámetro para que imprima `Botones: 40`:"
+codigo = '''
+fn botones(@@dato:camisas@@) -> u32 {
+    camisas * 8
+}
+
+fn main() {
+    println!("Botones: {}", botones(5));
+}
+'''
+libro = "3.3"
+explicacion = """
+Un [[parametro|parámetro]] sin tipo no pasa de la primera línea, aunque en la llamada se vea un 5. Se escribe `camisas: u32`:
+nombre, dos puntos y tipo. Tiene que ser un `u32` porque de él sale la cuenta, y eso es lo que promete la [[firma]].
+"""
+explicacion_facil = """
+Un [[parametro|parámetro]] lleva siempre su tipo.
+Rust no lo deduce, aunque la llamada entregue un 5.
+Se escribe `camisas: u32`: nombre, dos puntos y tipo.
+
+Tiene que ser un `u32`, porque la función devuelve `camisas * 8`.
+La [[firma]] promete que ese resultado es un `u32`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En una firma, ¿basta con decir cómo se llama lo que entra?" },
+    { herramienta = "rayos_x", texto = "La línea 2 multiplica lo que entra, y la 1 promete un `u32` a la salida. ¿Qué tiene que ser lo que entra?", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Una función que recibe una edad: `fn descuento(edad: u8) -> bool`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+rustfmt = false
+motivo_formato = "Al parámetro le falta el tipo: rustfmt no puede leerlo."
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Botones: 40
+'''
+
+[[arreglar.arreglos]]
+zonas = { dato = "camisas: u32" }
+recomendado = true
+nota = "El nombre, los dos puntos y el tipo: ya se sabe qué entra por esa ventanilla."
+
+[[arreglar.incorrectos]]
+zonas = { dato = "u32 camisas" }
+malentendido = "el-tipo-va-delante"
+feedback = "No falta nada más que el orden: en Rust va primero el nombre, luego dos puntos y luego el tipo."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[arreglar.incorrectos]]
+zonas = { dato = "camisas u32" }
+malentendido = "el-ordenador-adivina"
+feedback = "Casi: las dos cosas, y en su orden. Faltan los dos puntos que las separan, y Rust no los pone por su cuenta."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }, { codigo = "E0425", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { dato = "camisas: i32" }
+malentendido = "cualquier-tipo-sirve"
+feedback = "El parámetro ya está bien escrito. Ahora la cuenta sale en `i32`, y la firma promete un `u32`: los dos tienen que ser iguales."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { dato = "let camisas: u32" }
+malentendido = "el-parametro-se-crea-con-let"
+feedback = "Lo que va detrás del `let` está perfecto. Un parámetro se crea al escribirlo en la firma: esa palabra sobra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]

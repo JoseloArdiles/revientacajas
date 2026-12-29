@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.4-un-papel-para-la-tienda.toml
+---
+{
+  "reto": "R10.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `tienda`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `tienda`\n --> src/main.rs:1:5\n  |\n1 | use tienda::precio;\n  |     ^^^^^^ use of unresolved module or unlinked crate `tienda`\n  |\nhelp: to make use of source file src/tienda.rs, use `mod tienda` in this file to declare the module\n  |\n1 + mod tienda;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `tienda`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/tienda.rs, use `mod tienda` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

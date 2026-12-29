@@ -1,0 +1,69 @@
+# Guion G07-cerrado-o-abierto: la lámina de R07.53, con su mismo código. No compila, E0597: al cerrar el bloque se vacía la taquilla de
+# `hoja`, y el literal sigue en su pared (C07.2, C06.6).
+id = "G07-cerrado-o-abierto"
+titulo = "Cerrado o abierto"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let uno;
+    let otro;
+    {
+        let rotulo = "Cerrado";
+        let hoja = String::from("abierto ya");
+        uno = rotulo;
+        otro = &hoja[..7];
+    }
+    println!("{uno} o {otro}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 8 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "uno", tipo = "&str" }]
+narracion = "Un casillero en `main`, todavía sin nada dentro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "otro", tipo = "&str" }]
+narracion = "Y otro igual, del mismo tipo."
+
+[[paso]]
+linea = 4
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque. Las variables que nazcan aquí duran hasta su `}`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "rotulo", tipo = "&str", valor = { literal = "Cerrado" } }]
+narracion = "`rotulo` es un pase a unas letras de la pared. No tiene ninguna llave."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "hoja", tipo = "String", valor = { texto = "abierto ya" } }]
+narracion = "`hoja` sí: es la dueña de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [{ op = "asignar", variable = "uno", valor = { copiar = "rotulo" } }]
+narracion = "`uno` recibe una fotocopia del pase: mira la misma pared."
+
+[[paso]]
+linea = 8
+ops = [{ op = "asignar", variable = "otro", valor = { pase = { de = "hoja", tipo = "visita", tramo = [0, 7] } } }]
+narracion = "`otro` mira siete letras de la taquilla de `hoja`."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van las dos variables. La taquilla de `hoja` se vacía. La pared, no: ahí sigue poniendo `Cerrado`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "usar", variable = "uno" }, { op = "usar", variable = "otro" }]
+narracion = "`uno` se podría leer. `otro` miraría una taquilla vacía, así que el Escribano no deja pasar el préstamo de la línea 8: artículo E0597."

@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 3
+   Línea 3: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 4
+   Línea 4: `puertas` (u32) guarda 6 en la bandeja.
+   bandeja b1 de main
+     c3 puertas: u32, vivo, valor 6
+── Paso 3 · línea 5
+   Línea 5: Se lee `puertas`: vale 6. `total` (u32) guarda 24 en la bandeja.
+   bandeja b1 de main
+     c3 puertas: u32, vivo, valor 6
+     c4 total: u32, vivo, valor 24
+── Paso 4 · línea 6
+   Línea 6: Se lee `total`: vale 24.
+   bandeja b1 de main
+     c3 puertas: u32, vivo, valor 6
+     c4 total: u32, vivo, valor 24
+── Paso 5 · línea 7
+   Línea 7: Termina `main`: su bandeja se retira del mostrador.

@@ -1,0 +1,62 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 9 de la Línea 1 (canon c.1): el edificio (*crate*), sus departamentos (`mod`), las puertas cerradas (`pub`), el camino
+# de una a otra (`crate::`, `super::`), la tarjeta de visita (`use`) y el edificio de al lado (las dependencias).
+#
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va del edificio, sus departamentos y las puertas cerradas; el Registro, de tarjetas de visita,
+# sobres lacrados y dar de alta; Urbanismo, de los edificios de al lado y de lo mismo que el Registro, encadenando dos ideas.
+id = "09-el-ayuntamiento"
+parada = 9
+nombre = "El Ayuntamiento"
+publicado = true
+capitulos_libro = ["2", "7.1", "7.2", "7.3", "7.4", "7.5"]
+capitulos_temario = [10]
+conceptos = ["C10.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C10.8"]
+plan = "plan.md"
+etapa_relacionada = "etapa09_modulos"
+desbloqueo = { tras = ["08-casino-oriente"] }
+pestillo = "Cerrado por defecto"
+insignia = "atencion_al_publico"
+
+[[cajas]]
+id = "polizas"
+nombre = "La hucha de las pólizas"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C10.1", nivel = "N1", variantes = ["R10.7", "R10.11", "R10.12"] },
+    { concepto = "C10.2", nivel = "N1", variantes = ["R10.8", "R10.13", "R10.14"] },
+    { concepto = "C10.5", nivel = "N1", variantes = ["R10.9", "R10.15", "R10.16"] },
+    { concepto = "C10.3", nivel = "N2", variantes = ["R10.1", "R10.17", "R10.18"] },
+]
+
+[[cajas]]
+id = "registro"
+nombre = "La caja del Registro"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C10.6", nivel = "N1", variantes = ["R10.10", "R10.19", "R10.20"] },
+    { concepto = "C10.4", nivel = "N2", variantes = ["R10.2", "R10.6", "R10.21"] },
+    { concepto = "C10.7", nivel = "N2", variantes = ["R10.4", "R10.22", "R10.23"] },
+    { concepto = "C10.5", nivel = "N3", variantes = ["R10.3", "R10.24", "R10.25"] },
+]
+
+[[cajas]]
+id = "urbanismo"
+nombre = "La caja de Urbanismo"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C10.8", nivel = "N2", variantes = ["R10.5", "R10.26", "R10.27"] },
+    { concepto = "C10.6", nivel = "N2", variantes = ["R10.28", "R10.29", "R10.30"] },
+    { concepto = "C10.7", nivel = "N3", variantes = ["R10.31", "R10.32", "R10.33"] },
+    { concepto = "C10.4", nivel = "N3", variantes = ["R10.34", "R10.35", "R10.36"] },
+]
+
+[caja_del_distrito]
+montaje = "J10m"
+reto = "J10"

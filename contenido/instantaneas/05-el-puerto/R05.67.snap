@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.67. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.67-una-noche-sin-niebla.toml
+---
+{
+  "reto": "R05.67",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `carga`",
+          "linea": 8,
+          "columna": 30,
+          "texto": "error[E0382]: borrow of moved value: `carga`\n --> src/main.rs:8:30\n  |\n3 |     let carga = String::from(\"seda\");\n  |         ----- move occurs because `carga` has type `String`, which does not implement the `Copy` trait\n4 |     if niebla {\n5 |         let bodega = carga;\n  |                      ----- value moved here\n...\n8 |     println!(\"En el muelle: {carga}\");\n  |                              ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n5 |         let bodega = carga.clone();\n  |                           ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `carga` has type `String`, which does not implement the `Copy` trait",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

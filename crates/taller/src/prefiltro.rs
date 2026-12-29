@@ -14,6 +14,10 @@ pub const MAX_LINEAS: usize = 400;
 /// Hasta 6 archivos si el reto los admite (tabla de 6.10.5).
 pub const MAX_ARCHIVOS: usize = 6;
 
+/// En una etapa de `examples/` solo cuenta el código. Con sus comentarios ocupa más, así que el
+/// archivo entero lleva además este tope (plan 6.10.5): el triple de la etapa más larga.
+pub const MAX_BYTES_ETAPA: usize = 64 * 1024;
+
 /// Macros que leen archivos o variables al compilar, o meten ensamblador.
 const MACROS_PROHIBIDAS: &[&str] = &[
     "include_str",
@@ -93,13 +97,48 @@ pub fn revisar_archivos(archivos: &[Archivo]) -> Result<(), String> {
     Ok(())
 }
 
+/// Revisa la copia de una etapa. Los límites son los de siempre, pero no cuentan los comentarios, las
+/// líneas vacías ni el módulo `azar` que añade el taller.
+pub fn revisar_etapa(codigo: &str) -> Result<(), String> {
+    if codigo.len() > MAX_BYTES_ETAPA {
+        return Err(pesa_de_mas(codigo.len(), MAX_BYTES_ETAPA));
+    }
+    let suyo = codigo.replace(crate::azar::MODULO_AZAR, "\n");
+    let (bytes, lineas) = medir_codigo(&suyo);
+    revisar_tamano(bytes, lineas)?;
+    revisar_fichas(codigo, &[])
+}
+
+/// Cuántos bytes y líneas quedan sin comentarios ni líneas vacías.
+fn medir_codigo(codigo: &str) -> (usize, usize) {
+    let mut limpio = String::with_capacity(codigo.len());
+    let mut inicio = 0;
+    for token in tokenize(codigo, FrontmatterAllowed::No) {
+        let fin = inicio + token.len as usize;
+        let comentario = matches!(
+            token.kind,
+            TokenKind::LineComment { .. } | TokenKind::BlockComment { .. }
+        );
+        if !comentario {
+            limpio.push_str(&codigo[inicio..fin]);
+        }
+        inicio = fin;
+    }
+    let lineas = limpio.lines().map(str::trim_end).filter(|l| !l.is_empty());
+    lineas.fold((0, 0), |(b, n), l| (b + l.len() + 1, n + 1))
+}
+
+fn pesa_de_mas(bytes: usize, maximo: usize) -> String {
+    format!(
+        "Tu código ocupa {} KB y el taller admite hasta {} KB.",
+        bytes.div_ceil(1024),
+        maximo / 1024
+    )
+}
+
 fn revisar_tamano(bytes: usize, lineas: usize) -> Result<(), String> {
     if bytes > MAX_BYTES {
-        return Err(format!(
-            "Tu código ocupa {} KB y el taller admite hasta {} KB.",
-            bytes / 1024,
-            MAX_BYTES / 1024
-        ));
+        return Err(pesa_de_mas(bytes, MAX_BYTES));
     }
     if lineas > MAX_LINEAS {
         return Err(format!(
@@ -107,6 +146,16 @@ fn revisar_tamano(bytes: usize, lineas: usize) -> Result<(), String> {
         ));
     }
     Ok(())
+}
+
+/// La primera de esas `palabras` que sale en el código, y en qué línea. En los comentarios y en los textos no cuentan.
+pub fn buscar_palabra<'a>(codigo: &str, palabras: &'a [String]) -> Option<(usize, &'a str)> {
+    let fichas = fichas_utiles(codigo);
+    fichas.iter().find_map(|ficha| {
+        let nombre = nombre_ident(ficha)?;
+        let palabra = palabras.iter().find(|p| *p == nombre)?;
+        Some((ficha.linea, palabra.as_str()))
+    })
 }
 
 /// Lo que se mira ficha a ficha. `modulos`: los nombres que admiten `mod nombre;` sin cuerpo.
@@ -296,7 +345,7 @@ fn nombre_ident<'a>(ficha: &Ficha<'a>) -> Option<&'a str> {
 
 #[cfg(test)]
 mod pruebas {
-    use super::revisar;
+    use super::{buscar_palabra, revisar};
 
     fn rechaza(codigo: &str) {
         assert!(revisar(codigo).is_err(), "debería rechazar:\n{codigo}");
@@ -315,6 +364,15 @@ mod pruebas {
         rechaza("use std::include_str as leer;\nfn main() {}");
         rechaza("use std::env as e;\nfn main() { let p = e!(\"PATH\"); }");
         rechaza("#[doc = include_str!(\"x\")]\nfn main() {}");
+    }
+
+    #[test]
+    fn busca_palabras_solo_en_el_codigo() {
+        let palabras = ["for".to_string(), "loop".to_string()];
+        let busca = |codigo| buscar_palabra(codigo, &palabras);
+        let codigo = "// Sin for.\nfn f() {\n    for _ in 0..3 {}\n}\n";
+        assert_eq!(busca(codigo), Some((3, "for")));
+        assert_eq!(busca("fn f() { println!(\"for\"); let forma = 1; }"), None);
     }
 
     #[test]
@@ -391,6 +449,17 @@ mod pruebas {
             .map(|i| Archivo::new(format!("src/m{i}.rs"), ""))
             .collect();
         assert!(revisar_archivos(&siete).is_err());
+    }
+
+    #[test]
+    fn en_una_etapa_los_comentarios_no_cuentan() {
+        use super::revisar_etapa;
+        let comentada = "// x\n\n/* y */\nfn a() {}\n".repeat(300);
+        assert!(revisar(&comentada).is_err());
+        assert_eq!(revisar_etapa(&comentada), Ok(()));
+        assert!(revisar_etapa(&"fn a() {}\n".repeat(401)).is_err());
+        assert!(revisar_etapa(&"// x\n".repeat(20_000)).is_err());
+        assert!(revisar_etapa("fn main() { unsafe {} }").is_err());
     }
 
     #[test]

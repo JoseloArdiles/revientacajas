@@ -1,0 +1,60 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.36-dos-bultos-y-una-ventanilla.toml
+---
+{
+  "reto": "R05.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `farol`",
+          "linea": 11,
+          "columna": 22,
+          "texto": "error[E0382]: borrow of moved value: `farol`\n  --> src/main.rs:11:22\n   |\n 7 |     let farol = String::from(\"farol\");\n   |         ----- move occurs because `farol` has type `String`, which does not implement the `Copy` trait\n 8 |     let mapa = String::from(\"mapa\");\n 9 |     let vuelta = pasar(farol, mapa);\n   |                        ----- value moved here\n10 |     println!(\"Sale: {vuelta}\");\n11 |     println!(\"Sale: {farol}\");\n   |                      ^^^^^ value borrowed here after move\n   |\nnote: consider changing this parameter type in function `pasar` to borrow instead if owning the value isn't necessary\n  --> src/main.rs:1:13\n   |\n 1 | fn pasar(a: String, b: String) -> String {\n   |    -----    ^^^^^^ this parameter takes ownership of the value\n   |    |\n   |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n 9 |     let vuelta = pasar(farol.clone(), mapa);\n   |                             ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `farol` has type `String`, which does not implement the `Copy` trait",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "consider changing this parameter type in function `pasar` to borrow instead if owning the value isn't necessary"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter takes ownership of the value",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "in this function",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

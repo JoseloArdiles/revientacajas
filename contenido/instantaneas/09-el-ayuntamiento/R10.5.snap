@@ -1,0 +1,55 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.5-un-codigo-al-azar.toml
+---
+{
+  "reto": "R10.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `rand`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `rand`\n --> src/main.rs:1:5\n  |\n1 | use rand::Rng;\n  |     ^^^^ use of unresolved module or unlinked crate `rand`\n  |\n  = help: you might be missing a crate named `rand`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `rand`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `rand`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `rand` in this scope",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0433]: cannot find module or crate `rand` in this scope\n --> src/main.rs:4:18\n  |\n4 |     let codigo = rand::rng().random_range(0..10);\n  |                  ^^^^ use of unresolved module or unlinked crate `rand`\n  |\n  = help: you might be missing a crate named `rand`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `rand`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `rand`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

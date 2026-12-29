@@ -1,0 +1,118 @@
+#:schema ../../../esquema/reto.schema.json
+# Se elige en vez de escribir, al revés que en las cajas de antes: serían quince líneas, y doce no dicen nada nuevo. Y
+# solo hay dos equivocadas, para que quepan en un móvil: la tercera idea, que mande la última pregunta, sale en el porqué.
+id = "R04.48"
+tipo = "predecir_salida"
+titulo = "Los pisos 9, 10 y 15"
+nivel = "N1"
+conceptos = ["C04.1", "C04.2", "C04.6"]
+estado = "publicado"
+enunciado = "La ronda ya está montada. Calcula qué sale en los pisos 9, 10 y 15. ¿Cuál es la ronda entera?"
+codigo = '''
+fn main() {
+    for piso in 1..=15 {
+        if piso % 3 == 0 && piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+9 entre 3 no deja resto, pero entre 5 sobran 4: solo hay cámara. Con el 10 pasa al revés: solo guardia. El 15 cumple las dos, y como
+esa pregunta es la primera, sale `cámara y guardia` en una línea y ya no se mira nada más. En cada [[vuelta]] se imprime una vez.
+"""
+explicacion_facil = """
+- Piso 9: entre 3 no sobra nada, y entre 5 sobran 4. Solo hay cámara.
+- Piso 10: entre 5 no sobra nada, y entre 3 sobra 1. Solo hay guardia.
+- Piso 15: entre 3 y entre 5 no sobra nada. Sale `cámara y guardia` en una línea.
+
+La pregunta doble es la primera.
+Con el 15, el programa ya no mira las demás.
+En cada [[vuelta]] se imprime una sola vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son quince vueltas. ¿Cuántas líneas se imprimen en cada una?" },
+    { herramienta = "rayos_x", texto = "Pasa el 9, el 10 y el 15 por las tres preguntas, en orden, y párate en el primer sí.", lineas = [3, 5, 7] },
+    { herramienta = "chuleta", texto = "`6 % 3` da 0 y `6 % 5` da 1. Con el 6, `6 % 3 == 0 && 6 % 5 == 0` es `false`: hacen falta las dos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+1
+2
+cámara y guardia
+4
+cámara y guardia
+cámara y guardia
+7
+8
+cámara y guardia
+cámara y guardia
+11
+cámara y guardia
+13
+14
+cámara y guardia
+'''
+malentendido = "la-y-se-conforma-con-una"
+feedback = "El 15 está bien. Pero el 9 solo cumple una de las dos preguntas, y `&&` pide las dos: pasa a la siguiente, y sale `cámara`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+cámara
+guardia
+'''
+malentendido = "se-toman-todas-las-ramas"
+feedback = "Los pisos 9 y 10 están bien, y es verdad que el 15 cumple las tres preguntas. Pero al primer sí se deja de mirar: una línea por piso."
+
+[porque]
+razones = [
+    { texto = "Al 15 le valen las tres preguntas, y se hacen las tres", malentendido = "se-toman-todas-las-ramas" },
+    { texto = "Al 15 le valen las tres preguntas, y se toma la primera", correcta = true },
+    { texto = "Al 15 le valen las tres preguntas, y se toma la última", malentendido = "manda-la-ultima-condicion" },
+]

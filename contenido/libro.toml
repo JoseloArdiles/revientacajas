@@ -6,10 +6,46 @@
 # páginas en inglés están comprobadas; la web en español no admite consultas automáticas.
 
 [[seccion]]
+id = "1.2"
+titulo = "¡Hola, mundo!"
+es = "https://book.rustlang-es.org/ch01-02-hello-world.html"
+en = "https://doc.rust-lang.org/book/ch01-02-hello-world.html"
+
+[[seccion]]
+id = "1.3"
+titulo = "¡Hola, Cargo!"
+es = "https://book.rustlang-es.org/ch01-03-hello-cargo.html"
+en = "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html"
+
+[[seccion]]
+id = "2"
+titulo = "Programando un juego de adivinanzas"
+es = "https://book.rustlang-es.org/ch02-00-guessing-game-tutorial.html"
+en = "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html"
+
+[[seccion]]
 id = "3.1"
 titulo = "Variables y mutabilidad"
 es = "https://book.rustlang-es.org/ch03-01-variables-and-mutability.html"
 en = "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+
+[[seccion]]
+id = "3.2"
+titulo = "Tipos de datos"
+es = "https://book.rustlang-es.org/ch03-02-data-types.html"
+en = "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+
+[[seccion]]
+id = "3.3"
+titulo = "Funciones"
+es = "https://book.rustlang-es.org/ch03-03-how-functions-work.html"
+en = "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+
+[[seccion]]
+id = "3.4"
+titulo = "Comentarios"
+es = "https://book.rustlang-es.org/ch03-04-comments.html"
+en = "https://doc.rust-lang.org/book/ch03-04-comments.html"
 
 [[seccion]]
 id = "3.5"
@@ -34,3 +70,214 @@ id = "4.3"
 titulo = "El tipo slice"
 es = "https://book.rustlang-es.org/ch04-03-slices.html"
 en = "https://doc.rust-lang.org/book/ch04-03-slices.html"
+
+[[seccion]]
+id = "5.1"
+titulo = "Definir e instanciar structs"
+es = "https://book.rustlang-es.org/ch05-01-defining-structs.html"
+en = "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+
+[[seccion]]
+id = "5.2"
+titulo = "Un ejemplo de programa que usa structs"
+es = "https://book.rustlang-es.org/ch05-02-example-structs.html"
+en = "https://doc.rust-lang.org/book/ch05-02-example-structs.html"
+
+[[seccion]]
+id = "5.3"
+titulo = "Sintaxis de métodos"
+es = "https://book.rustlang-es.org/ch05-03-method-syntax.html"
+en = "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+
+[[seccion]]
+id = "6.1"
+titulo = "Definir un enum"
+es = "https://book.rustlang-es.org/ch06-01-defining-an-enum.html"
+en = "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+
+[[seccion]]
+id = "6.2"
+titulo = "El operador de control de flujo match"
+es = "https://book.rustlang-es.org/ch06-02-match.html"
+en = "https://doc.rust-lang.org/book/ch06-02-match.html"
+
+[[seccion]]
+id = "6.3"
+titulo = "Control de flujo conciso con if let y let else"
+es = "https://book.rustlang-es.org/ch06-03-if-let.html"
+en = "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+
+[[seccion]]
+id = "7.1"
+titulo = "Paquetes y crates"
+es = "https://book.rustlang-es.org/ch07-01-packages-and-crates.html"
+en = "https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html"
+
+[[seccion]]
+id = "7.2"
+titulo = "Módulos para controlar el ámbito y la privacidad"
+es = "https://book.rustlang-es.org/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+en = "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+
+[[seccion]]
+id = "7.3"
+titulo = "Rutas para nombrar un elemento del árbol de módulos"
+es = "https://book.rustlang-es.org/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+en = "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+
+[[seccion]]
+id = "7.4"
+titulo = "Traer rutas al ámbito con use"
+es = "https://book.rustlang-es.org/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html"
+en = "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html"
+
+[[seccion]]
+id = "7.5"
+titulo = "Separar los módulos en archivos distintos"
+es = "https://book.rustlang-es.org/ch07-05-separating-modules-into-different-files.html"
+en = "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
+
+[[seccion]]
+id = "8.1"
+titulo = "Guardar listas de valores con vectores"
+es = "https://book.rustlang-es.org/ch08-01-vectors.html"
+en = "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+
+[[seccion]]
+id = "8.2"
+titulo = "Guardar texto en UTF-8 con String"
+es = "https://book.rustlang-es.org/ch08-02-strings.html"
+en = "https://doc.rust-lang.org/book/ch08-02-strings.html"
+
+[[seccion]]
+id = "8.3"
+titulo = "Guardar claves con sus valores en hash maps"
+es = "https://book.rustlang-es.org/ch08-03-hash-maps.html"
+en = "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
+
+[[seccion]]
+id = "9.1"
+titulo = "Errores irrecuperables con panic!"
+es = "https://book.rustlang-es.org/ch09-01-unrecoverable-errors-with-panic.html"
+en = "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+
+[[seccion]]
+id = "9.2"
+titulo = "Errores recuperables con Result"
+es = "https://book.rustlang-es.org/ch09-02-recoverable-errors-with-result.html"
+en = "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+
+[[seccion]]
+id = "9.3"
+titulo = "Cuándo usar panic! y cuándo no"
+es = "https://book.rustlang-es.org/ch09-03-to-panic-or-not-to-panic.html"
+en = "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+
+[[seccion]]
+id = "10.1"
+titulo = "Tipos de datos genéricos"
+es = "https://book.rustlang-es.org/ch10-01-syntax.html"
+en = "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+
+[[seccion]]
+id = "10.2"
+titulo = "Traits: definir un comportamiento compartido"
+es = "https://book.rustlang-es.org/ch10-02-traits.html"
+en = "https://doc.rust-lang.org/book/ch10-02-traits.html"
+
+[[seccion]]
+id = "10.3"
+titulo = "Validar referencias con lifetimes"
+es = "https://book.rustlang-es.org/ch10-03-lifetime-syntax.html"
+en = "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+
+[[seccion]]
+id = "11.1"
+titulo = "Cómo escribir pruebas"
+es = "https://book.rustlang-es.org/ch11-01-writing-tests.html"
+en = "https://doc.rust-lang.org/book/ch11-01-writing-tests.html"
+
+[[seccion]]
+id = "11.2"
+titulo = "Controlar cómo se ejecutan las pruebas"
+es = "https://book.rustlang-es.org/ch11-02-running-tests.html"
+en = "https://doc.rust-lang.org/book/ch11-02-running-tests.html"
+
+[[seccion]]
+id = "11.3"
+titulo = "Organización de las pruebas"
+es = "https://book.rustlang-es.org/ch11-03-test-organization.html"
+en = "https://doc.rust-lang.org/book/ch11-03-test-organization.html"
+
+[[seccion]]
+id = "12.1"
+titulo = "Aceptar argumentos de la línea de órdenes"
+es = "https://book.rustlang-es.org/ch12-01-accepting-command-line-arguments.html"
+en = "https://doc.rust-lang.org/book/ch12-01-accepting-command-line-arguments.html"
+
+[[seccion]]
+id = "12.2"
+# lint: permitir codex-archivo (el del disco)
+titulo = "Leer un archivo"
+es = "https://book.rustlang-es.org/ch12-02-reading-a-file.html"
+en = "https://doc.rust-lang.org/book/ch12-02-reading-a-file.html"
+
+[[seccion]]
+id = "12.3"
+titulo = "Mejorar los módulos y el manejo de errores"
+es = "https://book.rustlang-es.org/ch12-03-improving-error-handling-and-modularity.html"
+en = "https://doc.rust-lang.org/book/ch12-03-improving-error-handling-and-modularity.html"
+
+[[seccion]]
+id = "12.4"
+titulo = "Añadir funciones con desarrollo guiado por pruebas"
+es = "https://book.rustlang-es.org/ch12-04-testing-the-librarys-functionality.html"
+en = "https://doc.rust-lang.org/book/ch12-04-testing-the-librarys-functionality.html"
+
+[[seccion]]
+id = "12.5"
+titulo = "Trabajar con variables de entorno"
+es = "https://book.rustlang-es.org/ch12-05-working-with-environment-variables.html"
+en = "https://doc.rust-lang.org/book/ch12-05-working-with-environment-variables.html"
+
+[[seccion]]
+id = "12.6"
+titulo = "Escribir los errores en la salida de error"
+es = "https://book.rustlang-es.org/ch12-06-writing-to-stderr-instead-of-stdout.html"
+en = "https://doc.rust-lang.org/book/ch12-06-writing-to-stderr-instead-of-stdout.html"
+
+[[seccion]]
+id = "13.1"
+titulo = "Closures: funciones sin nombre que usan su entorno"
+es = "https://book.rustlang-es.org/ch13-01-closures.html"
+en = "https://doc.rust-lang.org/book/ch13-01-closures.html"
+
+[[seccion]]
+id = "13.2"
+titulo = "Procesar una serie de elementos con iteradores"
+es = "https://book.rustlang-es.org/ch13-02-iterators.html"
+en = "https://doc.rust-lang.org/book/ch13-02-iterators.html"
+
+[[seccion]]
+id = "13.3"
+titulo = "Mejorar nuestro proyecto de E/S"
+es = "https://book.rustlang-es.org/ch13-03-improving-our-io-project.html"
+en = "https://doc.rust-lang.org/book/ch13-03-improving-our-io-project.html"
+
+[[seccion]]
+id = "13.4"
+titulo = "Rendimiento: bucles frente a iteradores"
+es = "https://book.rustlang-es.org/ch13-04-performance.html"
+en = "https://doc.rust-lang.org/book/ch13-04-performance.html"
+
+[[seccion]]
+id = "18.2"
+titulo = "Objetos trait: usar tipos distintos por lo que saben hacer"
+es = "https://book.rustlang-es.org/ch18-02-trait-objects.html"
+en = "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+
+[[seccion]]
+id = "19.3"
+titulo = "La sintaxis de los patrones"
+es = "https://book.rustlang-es.org/ch19-03-pattern-syntax.html"
+en = "https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html"

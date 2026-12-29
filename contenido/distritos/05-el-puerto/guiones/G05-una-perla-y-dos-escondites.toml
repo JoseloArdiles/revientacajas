@@ -1,0 +1,56 @@
+# Guion G05-una-perla-y-dos-escondites: de aquí sale la tabla de R05.25. Una llave con tres dueños, uno detrás de otro
+# (C05.3). Compila.
+id = "G05-una-perla-y-dos-escondites"
+titulo = "Una perla y dos escondites"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let ostra = String::from("perla");
+    let guante = ostra;
+    println!("En el guante: {guante}");
+    let maletin = guante;
+    println!("En el maletín: {maletin}");
+}
+'''
+resultado = { tipo = "compila", salida = "En el guante: perla\nEn el maletín: perla\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "ostra", tipo = "String", valor = { texto = "perla" } }]
+narracion = "La perla está en la taquilla 08, y la llave la tiene `ostra`. `guante` y `maletin` todavía no existen."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "ostra", a = "guante" }]
+narracion = "Nace `guante` y recibe la llave. En `ostra` queda el gancho vacío."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "guante" },
+    { op = "imprimir", texto = "En el guante: perla" },
+]
+narracion = "Imprimir solo mira. La llave sigue colgada en `guante`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "mover", de = "guante", a = "maletin" }]
+narracion = "Ahora es `guante` quien entrega. Van tres variables, y la llave es la misma de siempre."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "maletin" },
+    { op = "imprimir", texto = "En el maletín: perla" },
+]
+narracion = "`maletin` tiene la llave: puede leer la perla."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van las tres. `maletin` vacía la taquilla 08. `ostra` y `guante` tenían el gancho vacío y no vacían nada."

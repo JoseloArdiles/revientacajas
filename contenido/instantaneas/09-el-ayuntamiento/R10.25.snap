@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.25. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.25-el-recuento-de-las-escobas.toml
+---
+{
+  "reto": "R10.25",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "constant `ROTAS` is private",
+          "linea": 16,
+          "columna": 41,
+          "texto": "error[E0603]: constant `ROTAS` is private\n  --> src/main.rs:16:41\n   |\n16 |         println!(\"Rotas: {}\", trastero::ROTAS);\n   |                                         ^^^^^ private constant\n   |\nnote: the constant `ROTAS` is defined here\n  --> src/main.rs:7:9\n   |\n 7 |         const ROTAS: u32 = 4;\n   |         ^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private constant",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "the constant `ROTAS` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

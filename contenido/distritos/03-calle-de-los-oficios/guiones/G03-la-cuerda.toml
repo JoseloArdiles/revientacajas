@@ -1,0 +1,71 @@
+# Guion G03-la-cuerda: de aquí sale la tabla del reto R03.25. El paso por valor (C03.7), con una función que
+# devuelve su copia ya cambiada: el original sigue igual y el resultado va a otra variable. Compila.
+id = "G03-la-cuerda"
+titulo = "La copia que vuelve cambiada"
+escena = "taller"
+codigo = '''
+fn dar_cuerda(mut vueltas: u32) -> u32 {
+    vueltas += 5;
+    vueltas
+}
+
+fn main() {
+    let antes = 10;
+    let despues = dar_cuerda(antes);
+    println!("De {antes} a {despues}");
+}
+'''
+resultado = { tipo = "compila", salida = "De 10 a 15\n" }
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "dar_cuerda", parametros = ["mut vueltas: u32"], retorno = "u32" },
+]
+narracion = "El taller recibe un `u32` y entrega otro. El `mut` le deja cambiar lo que entre por la ventanilla."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "antes", tipo = "u32", valor = { entero = 10 } }]
+narracion = "`antes` nace lacrada, con un 10."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "dar_cuerda", firma = 1, argumentos = [
+        { parametro = "vueltas", tipo = "u32", mutable = true, valor = { copiar = "antes" } },
+    ] },
+]
+narracion = "La llamada pone otra bandeja y por la ventanilla entra una fotocopia del 10. `despues` todavía no existe: espera al resultado."
+
+[[paso]]
+linea = 2
+ops = [{ op = "calcular", variable = "vueltas", operador = "suma", numero = 5 }]
+narracion = "Se suma 5 a la copia: 15. `antes` está en la otra bandeja y sigue en 10."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "vueltas" },
+    { op = "entregar", valor = { entero = 15 } },
+]
+narracion = "La última línea no lleva `;`: el 15 pasa al mostrador de salida."
+
+[[paso]]
+linea = 4
+ops = [{ op = "volver", a = "despues" }]
+narracion = "La bandeja se retira, y `vueltas` desaparece con ella. El 15 llega a `main` y se guarda en `despues`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "antes" },
+    { op = "usar", variable = "despues" },
+    { op = "imprimir", texto = "De 10 a 15" },
+]
+narracion = "Quedan las dos: el original, sin tocar, y el resultado que alguien se ha molestado en guardar."

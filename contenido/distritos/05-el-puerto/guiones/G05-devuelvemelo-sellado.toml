@@ -1,0 +1,63 @@
+# Guion G05-devuelvemelo-sellado: la lámina de R05.6, con su mismo código. Compila.
+id = "G05-devuelvemelo-sellado"
+titulo = "Devuélvemelo sellado"
+escena = "memoria"
+codigo = '''
+fn marcar(mut paquete: String) -> String {
+    paquete.push_str(" [revisado]");
+    paquete
+}
+
+fn main() {
+    let paquete = String::from("caja 7");
+    let paquete = marcar(paquete);
+    println!("{paquete}");
+}
+'''
+resultado = { tipo = "compila", salida = "caja 7 [revisado]\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "paquete", tipo = "String", valor = { texto = "caja 7" } },
+]
+narracion = "`paquete` tiene la llave de la taquilla 08. No lleva `mut`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "marcar", firma = 1, argumentos = [
+        { parametro = "paquete", tipo = "String", mutable = true, valor = { mover = "paquete" } },
+    ] },
+]
+narracion = "La llave pasa al parámetro de `marcar`. Ese sí lleva `mut`: quien tiene la llave decide si se puede cambiar lo de dentro."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "modificar", variable = "paquete", nuevo = { texto = "caja 7 [revisado]" } },
+]
+narracion = "`push_str` añade letras en la taquilla. No hay ninguna otra: es la misma de `main`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "paquete" }, a = "paquete" }]
+narracion = "La última línea entrega la llave. El `let` de la línea 8 la guarda en un `paquete` nuevo, que tapa al anterior."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "paquete" },
+    { op = "imprimir", texto = "caja 7 [revisado]" },
+]
+narracion = "Este `paquete` es el nuevo, y tiene la llave."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacía la 08, una sola vez. El `paquete` de antes tenía el gancho vacío."

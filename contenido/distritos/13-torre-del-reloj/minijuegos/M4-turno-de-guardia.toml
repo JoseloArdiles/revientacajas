@@ -1,0 +1,21 @@
+id = "M4-turno-de-guardia"
+titulo = "El turno de guardia"
+enunciado = "Cada guardia tiene un pase para vigilar una cosa de la torre. Estira los pases para que de la hora 1 a la 8 haya siempre alguien, sin que ninguno dure más que lo que mira."
+explicacion = "El farol se va a la hora 3 y la campana, a la 7: por mucho que se estire su pase, ellos no duran más. Las horas que faltan las cubre quien mira algo que sigue ahí."
+
+[juego]
+tipo = "guardia"
+horas = 8
+cubrir = [1, 8]
+duenos = [
+    { nombre = "torre", desde = 1, hasta = 8 },
+    { nombre = "escalera", desde = 1, hasta = 5 },
+    { nombre = "farol", desde = 2, hasta = 3 },
+    { nombre = "campana", desde = 6, hasta = 7 },
+]
+pases = [
+    { nombre = "lola", sobre = "escalera", desde = 1 },
+    { nombre = "blas", sobre = "farol", desde = 3 },
+    { nombre = "olga", sobre = "campana", desde = 6 },
+    { nombre = "marta", sobre = "torre", desde = 7 },
+]

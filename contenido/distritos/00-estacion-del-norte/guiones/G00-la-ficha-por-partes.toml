@@ -1,0 +1,41 @@
+# Guion G00-la-ficha-por-partes (C00.9): una ficha de verdad, leída trozo a trozo. No compila: E0425. Lo que va
+# en inglés es lo que escribe `rustc`, letra por letra.
+id = "G00-la-ficha-por-partes"
+titulo = "La ficha, por partes"
+escena = "maquina"
+codigo = '''
+fn main() {
+    let maletas = 3;
+    println!("Llevo {maleta} maletas");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0425", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "Está bien escrita: la ficha no habla de ella." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "etapa", etapa = "codigo", texto = "Un programa con un despiste." }]
+narracion = "Este programa no compila, y el Escribano entrega su ficha. Va en inglés, pero siempre tiene las mismas partes. Se lee de una en una."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "etapa", etapa = "revision", texto = "Qué ha pasado:\nerror[E0425]: cannot find value `maleta` in this scope" },
+]
+narracion = "La primera línea dice qué ha pasado: aquí no hay nada que se llame `maleta`. Lo que va entre corchetes es el número del artículo."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "etapa", etapa = "revision", texto = "Dónde:\n--> src/main.rs:3:22\n^^^^^^" },
+]
+narracion = "La flecha dice dónde: línea 3, columna 22. Debajo, la ficha copia esa línea y pone `^^^^^^` justo bajo lo que no encaja."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "rechazar", codigo = "E0425", mensaje = "`help: a local variable with a similar name exists`. Hay una caja con un nombre casi igual." },
+]
+narracion = "`help:` propone un arreglo: hay una caja que se llama casi igual, `maletas`. Faltaba una `s`. Es una propuesta: quien decide eres tú."

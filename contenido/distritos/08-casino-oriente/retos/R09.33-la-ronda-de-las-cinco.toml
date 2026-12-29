@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.33"
+tipo = "ordenar"
+titulo = "La ronda de las cinco"
+nivel = "N3"
+conceptos = ["C09.5", "C04.6"]
+estado = "publicado"
+enunciado = "De 2 a 8, las dos incluidas, el casino está a oscuras. A las 5 pasa la ronda. Ordena las rampas para que imprima `Hay gente`, `Pasa la ronda` y `A oscuras`. Sobra una:"
+enunciado_facil = "De 2 a 8, el casino está a oscuras. El 2 y el 8 también cuentan. A las 5 pasa la ronda. Ordena los brazos para que imprima `Hay gente`, `Pasa la ronda` y `A oscuras`. Sobra uno:"
+codigo = '''
+fn mirar(hora: u32) {
+    match hora {
+        5 => println!("Pasa la ronda"),
+        2..=8 => println!("A oscuras"),
+        _ => println!("Hay gente"),
+    }
+}
+
+fn main() {
+    for hora in [23, 5, 8] {
+        mirar(hora);
+    }
+}
+'''
+libro = "6.2"
+explicacion = """
+Gana la primera rampa que encaja, así que la más exigente va arriba: el 5 también cabe en `2..=8`. El [[comodin|cajón de restos]] lo admite todo
+y va el último. Y el `=` importa: `2..8` se queda en el 7, igual que en un `for`, y las 8 caerían en `_`.
+"""
+explicacion_facil = """
+Gana el primer brazo que encaja. Por eso el más exigente va arriba:
+
+1. El `5`. También cabe en `2..=8`, así que tiene que ir antes.
+2. El rango `2..=8`.
+3. El `_`, que es el [[comodin|cajón de restos]]. Lo admite todo, y va el último.
+
+El signo `=` importa. `2..8` acaba en el 7, igual que en un `for`.
+Sin el `=`, las 8 caerían en `_`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las tres horas cabe en todas las rampas. ¿Cuál es, y por cuál tiene que caer?" },
+    { herramienta = "rayos_x", texto = "Suelta estas tres horas por tus rampas. La última cae justo en el borde.", lineas = [10] },
+    { herramienta = "chuleta", texto = "`match n { 0 => 'a', 0..=3 => 'b', _ => 'c' }`: el 0 entrega `a`; el 3, `b`; y el 4, `c`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hay gente
+Pasa la ronda
+A oscuras
+'''
+
+[ordenar]
+fijas = [1, 2, 6, 7, 9, 10, 11, 12, 13]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "2..8 => println!(\"A oscuras\"),"
+sustituye = 4
+malentendido = "el-rango-incluye-el-final"
+feedback = "Sin el `=`, el rango se queda en el 7. A las 8 saldría `Hay gente`."
+resultado = "compila"
+salida = '''
+Hay gente
+Pasa la ronda
+Hay gente
+'''

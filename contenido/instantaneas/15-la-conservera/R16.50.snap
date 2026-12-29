@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R16.50. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/15-la-conservera/retos/R16.50-el-gato-de-la-caja-7.toml
+---
+{
+  "reto": "R16.50",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "can't compare `&{integer}` with `{integer}`",
+          "linea": 4,
+          "columna": 14,
+          "texto": "error[E0277]: can't compare `&{integer}` with `{integer}`\n --> src/main.rs:4:14\n  |\n4 |         if n == 7 {\n  |              ^^ no implementation for `&{integer} == {integer}`\n  |\n  = help: the trait `PartialEq<{integer}>` is not implemented for `&{integer}`\nhelp: consider dereferencing here\n  |\n4 |         if *n == 7 {\n  |            +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `&{integer} == {integer}`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `PartialEq<{integer}>` is not implemented for `&{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider dereferencing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.7"
+tipo = "compila"
+titulo = "Comillas simples, comillas dobles"
+nivel = "N2"
+conceptos = ["C02.6", "C02.2"]
+estado = "publicado"
+enunciado = "El tasador apunta el nombre y la inicial de quien vende. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let nombre = "Gata";
+    let inicial: char = "G";
+    println!("{inicial} de {nombre}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Las comillas dobles hacen un texto, un tramo de cinta, tenga cuatro letras o una. Un `char` es una ficha suelta y va
+entre comillas simples: `'G'`. Son tipos distintos, así que no encajan: artículo E0308. En la ficha verás el tipo del
+texto con el nombre que le da Rust, `&str`.
+"""
+explicacion_facil = """
+Las comillas dobles crean un texto, aunque tenga una sola letra.
+Un `char` es un solo carácter.
+Va entre comillas simples: `'G'`.
+Un texto y un `char` son tipos distintos.
+Es el artículo E0308.
+
+En la ficha, el tipo del texto se llama `&str`.
+Es su nombre en Rust.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una cinta con una sola letra, ¿es una ficha suelta o sigue siendo una cinta?" },
+    { herramienta = "rayos_x", texto = "Compara las comillas de las líneas 2 y 3 con el tipo que pide la 3.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    // Comillas simples: un carácter.
+    let balda: char = 'B';
+    let calle = "Mayor";
+    println!("{calle}, balda {balda}");
+}
+''', salida = '''
+Mayor, balda B
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`\"G\"` es un texto, y la línea 3 pide un carácter"
+correcto = true
+
+[[compila.motivos]]
+texto = "En un `char` va la palabra entera, no una letra"
+malentendido = "varias-letras-en-un-char"
+feedback = "Es al revés: en un `char` cabe un solo carácter, y ni uno más. La `G` es lo que hace falta; el problema es cómo está escrita."
+
+[[compila.motivos]]
+texto = "A `nombre` le falta su tipo, como el que lleva `inicial`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Rust deduce el tipo por el valor, así que la línea 2 vale tal cual. En la 3 hay un tipo escrito, y ahí está el problema."
+
+[[compila.salidas]]
+salida = '''
+G de Gata
+'''
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "En la pantalla se verían igual, y por eso engaña. Pero un texto de una letra sigue siendo un texto: no cabe en un `char`."
+
+[[compila.salidas]]
+salida = '''
+"G" de Gata
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las comillas no se imprimen: solo dicen dónde empieza y dónde acaba. Y aquí importan por otra cosa: dobles o simples cambian el tipo."

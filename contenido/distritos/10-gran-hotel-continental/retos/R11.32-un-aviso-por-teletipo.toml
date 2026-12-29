@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.32"
+tipo = "compila"
+titulo = "Un aviso por teletipo"
+nivel = "N3"
+conceptos = ["C11.5", "C05.3"]
+estado = "publicado"
+enunciado = "Alguien manda un aviso al hotel, palabra por palabra. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut aviso = String::from("LLEGO");
+    for palabra in [" TARDE", " STOP"] {
+        aviso = aviso + palabra;
+    }
+    println!("{aviso}");
+}
+'''
+libro = "8.2"
+explicacion = """
+`+` se queda la cinta de `aviso`, le pega detrás la palabra y entrega la cinta más larga. En esa misma línea, `aviso =` la recoge: vuelve a
+tener una llave, y la vuelta siguiente puede empezar. Sin ese `aviso =`, sería el artículo E0382. `aviso += palabra;` y
+[[push-str|`aviso.push_str(palabra);`]] hacen lo mismo.
+"""
+explicacion_facil = """
+En cada vuelta, el `+` hace 3 cosas:
+
+1. Se queda con el texto de `aviso`.
+2. Le pega detrás la palabra.
+3. Entrega el texto más largo.
+
+En esa misma línea, `aviso =` guarda ese texto.
+Así, `aviso` ya tiene texto para la vuelta siguiente.
+Sin `aviso =`, sería el artículo E0382.
+
+`aviso += palabra;` y [[push-str|`aviso.push_str(palabra);`]] hacen lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`+` se queda con una cinta y entrega otra. ¿Quién recoge la que entrega?" },
+    { herramienta = "rayos_x", texto = "Lee primero lo de la derecha del `=` y después lo de la izquierda. ¿Cómo está `aviso` al acabar la línea?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 1;`, `n = n + 4;` deja un 5: primero se hace la cuenta, y después `n` guarda el resultado." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+LLEGO TARDE STOP
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`aviso` se entrega en la primera vuelta, y falta en la segunda"
+malentendido = "quien-entrega-no-recibe"
+feedback = "Se entrega, sí. Pero la suma da otra cinta, y `aviso`, que lleva `mut`, la recoge en la misma línea."
+
+[[compila.motivos]]
+texto = "A los dos lados del `+` tiene que haber un `String`"
+malentendido = "los-dos-lados-del-mas-son-iguales"
+feedback = "Solo en el izquierdo, que es el que crece. El derecho se copia, y para eso basta con mirarlo: vale un `&str`."
+
+[[compila.motivos]]
+texto = "`aviso` no puede estar a los dos lados del `=`"
+malentendido = "el-igual-es-una-ecuacion"
+feedback = "`=` guarda: primero se hace lo de la derecha, y después `aviso` recibe el resultado."
+
+[[compila.salidas]]
+salida = '''
+LLEGO STOP
+'''
+malentendido = "push-str-sustituye"
+feedback = "La segunda palabra no ocupa el sitio de la primera: se pega detrás de todo lo que ya hay en la cinta."
+
+[[compila.salidas]]
+salida = '''
+LLEGO TARDE STOP
+'''
+correcta = true

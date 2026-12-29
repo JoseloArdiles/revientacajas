@@ -4,6 +4,7 @@
 //! números redondeados son [`Redondeado`]: solo existen si son múltiplos de su paso y no pasan de su
 //! tope, así que el servidor rechaza un `tiempo_s` de 7 s igual que un id mal formado.
 
+use crate::ids::CodigoError;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -142,6 +143,39 @@ impl From<Eleccion> for Vec<u8> {
     }
 }
 
+/// Los errores distintos que han salido al compilar en el taller: hasta 10 (H15).
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(try_from = "Vec<CodigoError>", into = "Vec<CodigoError>")]
+pub struct Errores(Vec<CodigoError>);
+
+impl Errores {
+    pub const MAXIMO: usize = 10;
+
+    pub fn codigos(&self) -> &[CodigoError] {
+        &self.0
+    }
+}
+
+impl TryFrom<Vec<CodigoError>> for Errores {
+    type Error = NumeroIncorrecto;
+    fn try_from(codigos: Vec<CodigoError>) -> Result<Self, Self::Error> {
+        if codigos.len() <= Self::MAXIMO {
+            Ok(Self(codigos))
+        } else {
+            Err(NumeroIncorrecto {
+                paso: 1,
+                tope: Self::MAXIMO as u32,
+            })
+        }
+    }
+}
+
+impl From<Errores> for Vec<CodigoError> {
+    fn from(e: Errores) -> Vec<CodigoError> {
+        e.0
+    }
+}
+
 /// Define un enum de valores cerrados que viaja como texto (`"estrecha"`, `"1-2"`...).
 macro_rules! lista_cerrada {
     ($(#[$doc:meta])* $tipo:ident { $($variante:ident => $texto:literal),+ $(,)? }) => {
@@ -159,6 +193,12 @@ macro_rules! lista_cerrada {
             pub fn como_str(self) -> &'static str {
                 match self { $($tipo::$variante => $texto),+ }
             }
+        }
+
+        #[cfg(feature = "ts")]
+        impl crate::ts::Declarado for $tipo {
+            const DECL: &'static str =
+                concat!("export type ", stringify!($tipo), " =" $(, " | \"", $texto, "\"")+, ";");
         }
     };
 }
@@ -217,3 +257,32 @@ lista_cerrada!(
     /// Botín en tramos (canon d.6).
     TramoBotin { Cero => "0", Hasta49 => "1-49", Hasta99 => "50-99", Hasta199 => "100-199", Mas200 => "200_mas" }
 );
+lista_cerrada!(
+    /// Una parada del plano: de la 0 a la 15, o el Banco Central.
+    Parada {
+        P0 => "0", P1 => "1", P2 => "2", P3 => "3", P4 => "4", P5 => "5", P6 => "6", P7 => "7",
+        P8 => "8", P9 => "9", P10 => "10", P11 => "11", P12 => "12", P13 => "13", P14 => "14",
+        P15 => "15", Banco => "banco",
+    }
+);
+lista_cerrada!(
+    /// Desde dónde se abrió una lámina.
+    OrigenLamina { RayosX => "rayos_x", Cuaderno => "cuaderno", Plan => "plan", Reto => "reto" }
+);
+lista_cerrada!(ClaseAyuda {
+    RefuerzoReme => "refuerzo_reme", BajarMarcha => "bajar_marcha", RevisionJefe => "revision_jefe",
+    PistaOfrecida => "pista_ofrecida", PruebaAcceso => "prueba_acceso", ExamenAcceso => "examen_acceso",
+});
+lista_cerrada!(
+    /// Minutos de juego de la partida, en tramos.
+    MinutosPartida { Hasta30 => "0-30", Hasta60 => "31-60", Hasta90 => "61-90", Hasta180 => "91-180", Mas180 => "mas_180" }
+);
+lista_cerrada!(
+    /// Las monedas que quedan: una cifra exacta permitiría unir la sesión con la siguiente.
+    TramoMonedas { Hasta999 => "0-999", Hasta2999 => "1000-2999", Mas3000 => "3000_mas" }
+);
+lista_cerrada!(FaseRepaso { Empieza => "empieza", Termina => "termina" });
+lista_cerrada!(ResultadoTaller {
+    Resuelto => "resuelto", Dejado => "dejado", LimiteTiempo => "limite_tiempo",
+    LimiteMemoria => "limite_memoria", LimiteSalida => "limite_salida",
+});

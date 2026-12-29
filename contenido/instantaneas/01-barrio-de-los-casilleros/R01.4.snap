@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.4-mut-no-cambia-la-forma.toml
+---
+{
+  "reto": "R01.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:16\n  |\n2 |     let mut espacios = \"   \";\n  |                        ----- expected due to this value\n3 |     espacios = espacios.len();\n  |                ^^^^^^^^^^^^^^ expected `&str`, found `usize`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `usize`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this value",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "noche\n3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

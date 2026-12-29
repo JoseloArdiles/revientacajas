@@ -1,0 +1,96 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.62. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.62-cinco-sacos-de-dos-en-dos.toml
+---
+{
+  "reto": "R04.62",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while sacos >= 2 {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while sacos > 1 {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while 2 <= sacos {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while 1 < sacos {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while sacos != 1 {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: while viaje < 2 {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\nEn el andén: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: while sacos > 0 {",
+      "compila": true,
+      "salida": "Viaje 1: quedan 3\nViaje 2: quedan 1\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to subtract with overflow",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 5: sacos -= 1;",
+      "compila": true,
+      "salida": "Viaje 1: quedan 4\nViaje 2: quedan 3\nViaje 3: quedan 2\nViaje 4: quedan 1\nViaje 5: quedan 0\nEn el andén: 0\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

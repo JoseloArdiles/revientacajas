@@ -1,0 +1,100 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.15-la-alarma-del-puesto.toml
+---
+{
+  "reto": "R02.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let alarma: bool = 1;\n  |                 ----   ^ expected `bool`, found integer\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta molde=bool, valor=true",
+      "compila": true,
+      "salida": "¿Alarma? true\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta molde=bool, valor=\"true\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let alarma: bool = \"true\";\n  |                 ----   ^^^^^^ expected `bool`, found `&str`\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta molde=u8, valor=1",
+      "compila": true,
+      "salida": "¿Alarma? 1\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta molde=bool, valor=1 as bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0054",
+          "mensaje": "cannot cast `i32` as `bool`",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0054]: cannot cast `i32` as `bool`\n --> src/main.rs:2:24\n  |\n2 |     let alarma: bool = 1 as bool;\n  |                        ^^^^^^^^^\n  |\nhelp: compare with zero instead\n  |\n2 -     let alarma: bool = 1 as bool;\n2 +     let alarma: bool = 1 != 0;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "compare with zero instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

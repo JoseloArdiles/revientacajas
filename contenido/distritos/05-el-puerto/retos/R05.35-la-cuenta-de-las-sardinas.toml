@@ -1,0 +1,114 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.35"
+tipo = "hueco"
+titulo = "La cuenta de las sardinas"
+nivel = "N3"
+conceptos = ["C05.9", "C03.3", "C02.7"]
+estado = "publicado"
+enunciado = "La función cuenta cuatro filas de tres cajas y devuelve dos cosas: la cuenta y la carga. Escribe el tipo que promete la firma y la línea que lo entrega, para que imprima `12 cajas de sardinas`:"
+enunciado_facil = "La función cuenta 4 filas de 3 cajas. Devuelve la cuenta y la carga. Escribe el tipo que promete la firma y la línea que lo entrega. El programa tiene que imprimir `12 cajas de sardinas`:"
+codigo = '''
+fn contar(carga: String) -> @@sale@@ {
+    let total: u32 = 4 * 3;
+    @@entrega@@
+}
+
+fn main() {
+    let carga = String::from("sardinas");
+    let par = contar(carga);
+    println!("{} cajas de {}", par.0, par.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+El orden lo manda quien recibe la [[tupla]]: `par.0` sale donde va el número y `par.1`, donde va la carga. Por eso la [[firma]]
+promete `(u32, String)`, y la última línea entrega `(total, carga)`, en ese mismo orden y sin `;`. La llave entra por el parámetro y
+vuelve en la segunda pieza. Si solo volviera el número, la taquilla de las sardinas se vaciaría al acabar `contar`.
+"""
+explicacion_facil = """
+El orden de la [[tupla]] lo decide `main`.
+`par.0` sale donde va el número, y `par.1`, donde va la carga.
+
+- La [[firma]] promete `(u32, String)`.
+- La última línea entrega `(total, carga)`, en ese mismo orden y sin `;`.
+
+La llave de la carga entra por el parámetro y vuelve en la tupla.
+Si solo volviera el número, la taquilla de las sardinas se vaciaría al acabar `contar`.
+"""
+guion = "G05-la-cuenta-de-las-sardinas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función entrega una sola cosa, pero dentro caben varias. ¿Cómo se juntan? ¿Y quién dice cuál va primero?" },
+    { herramienta = "rayos_x", texto = "En la línea 9, las primeras `{}` se rellenan con la pieza `.0`. ¿Ahí hace falta un número o un texto?", lineas = [2, 9] },
+    { herramienta = "chuleta", texto = "`fn abrir(t: String) -> (bool, String) { (true, t) }` devuelve un `true` y una llave. Quien lo recibe tiene el `bool` en `.0` y la llave en `.1`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+12 cajas de sardinas
+'''
+
+[hueco]
+modo = "escribir"
+enlazados = true
+
+[[hueco.huecos]]
+id = "sale"
+ancho = 14
+
+[[hueco.huecos]]
+id = "entrega"
+ancho = 16
+
+[[hueco.soluciones]]
+valores = ["(u32, String)", "(total, carga)"]
+
+[[hueco.soluciones]]
+valores = ["(u32, String)", "return (total, carga);"]
+nota = "Funciona. En la última línea no hace falta el `return`: sin él y sin `;`, la función entrega lo mismo."
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["(String, u32)", "(carga, total)"]
+malentendido = "las-piezas-tienen-nombre"
+feedback = "Vuelven las dos cosas, y compila. Pero en una tupla cuenta el puesto: `par.0` es la primera pieza, y saldría `sardinas cajas de 12`."
+resultado = "compila"
+salida = '''
+sardinas cajas de 12
+'''
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["String", "carga"]
+malentendido = "la-llave-o-el-resultado"
+feedback = "La llave vuelve, y eso hace falta. Pero la cuenta se queda dentro de la función, y `main` pide dos piezas. En una tupla caben las dos."
+resultado = "no_compila"
+avisos = ["unused_variables"]
+errores = [{ codigo = "E0609", linea = 9 }, { codigo = "E0609", linea = 9 }]
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["u32", "total"]
+malentendido = "la-llave-o-el-resultado"
+feedback = "La cuenta vuelve, pero la llave se queda dentro y la taquilla se vacía. `main` pide dos piezas, y en una tupla caben las dos."
+resultado = "no_compila"
+avisos = ["unused_variables"]
+errores = [{ codigo = "E0610", linea = 9 }, { codigo = "E0610", linea = 9 }]
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["(u32, String)", "(total, carga);"]
+malentendido = "punto-y-coma-devuelve"
+feedback = "Las dos piezas están bien, y en su orden. Pero el `;` tira lo que valía la línea: la función entregaría el valor vacío, `()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["(u32, String)", "(carga, total)"]
+malentendido = "basta-con-la-firma"
+feedback = "La firma es la buena: primero el número. La última línea entrega las piezas al revés de lo que promete, y tienen que ir en el mismo orden."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }, { codigo = "E0308", linea = 3 }]
+
+[[hueco.combinaciones_incorrectas]]
+valores = ["(String, u32)", "(total, carga)"]
+malentendido = "basta-con-la-firma"
+feedback = "La última línea es la buena. La firma promete las piezas al revés, y tienen que ir en el mismo orden: primero el número y después el texto."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }, { codigo = "E0308", linea = 3 }]

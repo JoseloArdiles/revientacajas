@@ -1,0 +1,48 @@
+# Guion G01-grabado-en-la-placa: una constante no tiene casillero (C01.8). Compila.
+id = "G01-grabado-en-la-placa"
+titulo = "Una constante no tiene casillero"
+escena = "memoria"
+codigo = '''
+const PISOS: u32 = 4;
+
+fn main() {
+    let puertas = 6;
+    let total = PISOS * puertas;
+    println!("{total} puertas en {PISOS} pisos");
+}
+'''
+resultado = { tipo = "compila", salida = "24 puertas en 4 pisos\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "Una constante no ocupa casillero: su valor se escribe allí donde se usa." },
+]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main` con la bandeja vacía. La línea 1 no ha puesto ningún casillero: `PISOS` es un 4 grabado en la placa de la entrada, a la vista de todo el programa."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "puertas", tipo = "u32", valor = { entero = 6 } }]
+narracion = "`let` sí pide un casillero: `puertas`, con un 6. Es de `main`, y fuera de `main` nadie lo conoce."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "puertas" },
+    { op = "declarar", variable = "total", tipo = "u32", valor = { entero = 24 } },
+]
+narracion = "Donde pone `PISOS` se lee un 4, como si estuviera escrito ahí. 4 por 6 son 24, y ese resultado sí tiene casillero: `total`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "total" },
+    { op = "imprimir", texto = "24 puertas en 4 pisos" },
+]
+narracion = "En un cartel también vale: `{PISOS}` pone el 4. Mira la bandeja: hay dos casilleros y ninguno es `PISOS`. No hay dónde guardarle otro número, y por eso no cambia nunca."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se van sus dos casilleros. La placa no estaba en la bandeja: el 4 sigue grabado donde estaba."

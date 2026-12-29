@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R14.34"
+tipo = "opcion_multiple"
+titulo = "Siete minutos de diferencia"
+nivel = "N3"
+conceptos = ["C14.1", "C14.2"]
+estado = "publicado"
+enunciado = "`reloj` mira primero la hora de la torre, después la de la plaza, y al final otra vez la de la torre. ¿Qué pasa si se borra la línea 10?"
+enunciado_facil = "`reloj` mira la hora 3 veces: en la torre, en la plaza y otra vez en la torre. ¿Qué pasa si se borra la línea 10?"
+codigo = '''
+fn main() {
+    let torre = String::from("04:00");
+    let mut reloj = &torre;
+    println!("Arriba, las {reloj}");
+    {
+        let plaza = String::from("04:07");
+        reloj = &plaza;
+        println!("Abajo, las {reloj}");
+    }
+    reloj = &torre;
+    println!("Arriba otra vez, las {reloj}");
+}
+'''
+guion = "G14-siete-minutos"
+libro = "10.3"
+explicacion = """
+`reloj` es una variable, pero guarda tres pases, uno detrás de otro, y cada uno tiene su [[lifetime|cinta]]. La del pase a `plaza` acaba en la línea 8, y cabe. Sin la 10
+llegaría hasta la 11, y `plaza` se va en la 9: artículo E0597.
+"""
+explicacion_facil = """
+`reloj` es una variable que guarda 3 pases, uno detrás de otro.
+Cada pase tiene su [[lifetime|cinta]], que es el tiempo que vale.
+La del pase a `plaza` acaba en la línea 8, y cabe.
+
+Sin la línea 10, ese pase se usaría en la 11.
+Pero `plaza` desaparece en la 9: artículo E0597.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Sin esa línea, ¿a quién miraría `reloj` al llegar a la última?" },
+    { herramienta = "rayos_x", texto = "Cada una de estas líneas guarda un pase nuevo. Busca hasta dónde se usa cada uno.", lineas = [3, 7, 10] },
+    { herramienta = "chuleta", texto = "En `v = &a; leer(v); v = &b; leer(v);`, `a` ya no hace falta desde `v = &b;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Arriba, las 04:00
+Abajo, las 04:07
+Arriba otra vez, las 04:00
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Al final vuelve a salir `04:07`"
+malentendido = "un-pase-alarga-la-vida"
+feedback = "Para eso, `plaza` tendría que esperar a que nadie la mire. No espera: se va en su `}`."
+
+[[opcion_multiple.opciones]]
+texto = "El programa ya no compila"
+correcta = true
+al_acertar = "`reloj` seguiría mirando a `plaza` en la línea 11, y `plaza` se va en la 9."
+
+[[opcion_multiple.opciones]]
+texto = "Nada: al salir del bloque, `reloj` vuelve a mirar a `torre`"
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Volvería si la línea 7 llevara `let`: sería otro `reloj`. No lo lleva, y el de fuera se queda como ella lo dejó."
+
+[[opcion_multiple.opciones]]
+texto = "Al final no sale ninguna hora"
+malentendido = "lo-liberado-se-lee-vacio"
+feedback = "Leer algo que ya no está no da un texto vacío. En Rust no se puede ni intentar."
+
+[porque]
+razones = [
+    { texto = "`reloj` nació antes que `plaza`, y no puede mirarla", malentendido = "la-cinta-empieza-en-el-let" },
+    { texto = "`torre` dura hasta el final, y `reloj` nació mirándola", malentendido = "la-cinta-del-pase-es-la-del-dueno" },
+    { texto = "El pase a `plaza` se usaría después de que ella se vaya", correcta = true },
+]

@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R16.14"
+tipo = "opcion_multiple"
+titulo = "La revisión de medianoche"
+nivel = "N1"
+conceptos = ["C16.4", "C05.4"]
+estado = "publicado"
+enunciado = "Las latas se ponen en la cinta transportadora con `iter()`. ¿Qué pasa si en la línea 3 se escribe `into_iter()`?"
+codigo = '''
+fn main() {
+    let latas = vec!["bonito", "caballa"];
+    for lata in latas.iter() {
+        println!("Reviso: {lata}");
+    }
+    println!("En el estante: {}", latas.len());
+}
+'''
+libro = "13.2"
+explicacion = """
+`iter()` pone en la cinta pases de visita: las latas no salen del estante, y después se pueden contar. [[into-iter|`into_iter()`]] entrega las llaves. El estante
+queda con el sello Movido, y la línea 6 lo necesita: sería el artículo E0382. Un `for lata in latas`, a secas, hace lo mismo que `into_iter()`.
+"""
+explicacion_facil = """
+`iter()` presta las latas. El estante es el `Vec`: se queda entero, y después se puede contar.
+[[into-iter|`into_iter()`]] entrega las latas. El `Vec` ya no se puede usar.
+La línea 6 lo necesita: sería el artículo E0382.
+
+Un `for lata in latas`, sin `&`, hace lo mismo que `into_iter()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién tiene el estante cuando acaba el bucle?" },
+    { herramienta = "rayos_x", texto = "Mira si alguien necesita `latas` después de la `}` del `for`.", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "Tras `for n in v.iter()`, `v` sigue ahí. Tras `for n in v`, ya no se puede usar." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reviso: bonito
+Reviso: caballa
+En el estante: 2
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Nada: los dos recorren el estante entero"
+malentendido = "iter-e-into-iter-son-lo-mismo"
+feedback = "Dentro del bucle no se nota. Se nota al salir: con `into_iter()`, el estante ya no es tuyo."
+
+[[opcion_multiple.opciones]]
+texto = "La última línea dice que quedan 0"
+malentendido = "mover-vacia-el-original"
+feedback = "Tendría sentido si se fueran las latas y se quedara el estante. Pero se entrega entero, y no hay nada que contar."
+
+[[opcion_multiple.opciones]]
+texto = "Deja de compilar, por la última línea"
+correcta = true
+al_acertar = "El `for` se lleva el estante, y ahí se le pide el largo."
+
+[[opcion_multiple.opciones]]
+texto = "En el bucle se pueden cambiar las latas del estante"
+malentendido = "into-iter-deja-cambiar"
+feedback = "Para eso está `iter_mut()`, que da pases de obra. `into_iter()` se queda con todo."
+
+[porque]
+razones = [
+    { texto = "`iter()` presta el estante, e `into_iter()` lo entrega", correcta = true },
+    { texto = "`iter()` recorre el estante, e `into_iter()` lo vacía", malentendido = "mover-vacia-el-original" },
+    { texto = "`iter()` solo mira, e `into_iter()` deja cambiar", malentendido = "into-iter-deja-cambiar" },
+]

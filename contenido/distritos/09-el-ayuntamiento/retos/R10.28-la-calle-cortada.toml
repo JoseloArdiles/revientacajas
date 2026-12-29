@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.28"
+tipo = "compila"
+titulo = "La calle, cortada"
+nivel = "N2"
+conceptos = ["C10.6", "C10.5"]
+estado = "publicado"
+enunciado = "Para podar un árbol hay que cortar la calle, y de eso se encarga Obras. ¿Compila este programa?"
+enunciado_facil = "Para podar un árbol hay que cortar la calle. De eso se encarga Obras. ¿Compila este programa?"
+codigo = '''
+use obras::cortar;
+
+mod obras {
+    pub fn cortar() {
+        println!("Calle cortada");
+    }
+}
+
+mod jardines {
+    pub fn podar() {
+        cortar();
+        println!("Árbol podado");
+    }
+}
+
+fn main() {
+    cortar();
+    jardines::podar();
+}
+'''
+libro = "7.4"
+explicacion = """
+Cada departamento tiene sus tarjetas de visita. La de la línea 1 se hizo en la entrada, y vale para `main`. Dentro de `jardines` no hay ninguna, y
+un nombre no se sale a buscar fuera: artículo E0425. Hace falta otro [[use|`use`]] allí dentro, `use crate::obras::cortar;`, o decir la [[ruta]]
+entera.
+"""
+explicacion_facil = """
+Cada módulo tiene sus propios `use`.
+El de la línea 1 está en la entrada, y vale para `main`.
+
+`jardines` no tiene ningún `use`.
+Si un nombre no está en el módulo, Rust no lo busca fuera. Es el artículo E0425.
+
+Hay 2 arreglos:
+
+- Poner otro [[use|`use`]] dentro de `jardines`: `use crate::obras::cortar;`.
+- Escribir la [[ruta]] entera en la llamada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Para quién vale una tarjeta de visita: para todo el edificio o para el departamento en el que se hace?" },
+    { herramienta = "rayos_x", texto = "`cortar` se llama a secas en dos sitios. ¿En qué departamento está cada uno, y dónde está el `use`?", lineas = [1, 11, 17] },
+    { herramienta = "chuleta", texto = "En `mod bar { use crate::cocina::freir; pub fn tapa() { freir(); } }`, `freir` se puede decir a secas dentro de `bar`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 11 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `mod obras` le falta `pub`, y `jardines` no lo ve"
+malentendido = "el-modulo-de-al-lado-lleva-pub"
+feedback = "`obras` y `jardines` están los dos en la entrada del edificio, y desde uno se llega al otro. Con `crate::obras::cortar()` funcionaría."
+
+[[compila.motivos]]
+texto = "El `use` se lleva `cortar` a la entrada, y en `obras` ya no está"
+malentendido = "use-copia-el-codigo"
+feedback = "Una tarjeta no mueve nada: la función sigue en `obras`. Lo que falla es quién tiene la tarjeta."
+
+[[compila.motivos]]
+texto = "En `jardines` no hay ningún `use` para `cortar`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Calle cortada
+Calle cortada
+Árbol podado
+'''
+malentendido = "el-nombre-se-busca-fuera"
+feedback = "Sería así si `jardines` usara las tarjetas de la entrada. Pero en cada departamento solo valen las suyas."
+
+[[compila.salidas]]
+salida = '''
+Calle cortada
+Calle cortada
+Calle cortada
+Árbol podado
+'''
+malentendido = "use-ejecuta-lo-que-nombra"
+feedback = "El `use` no corta ninguna calle: nombra la función, pero no la llama. Y dentro de `jardines`, ni siquiera eso."

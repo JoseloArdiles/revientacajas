@@ -1,0 +1,329 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.49-un-taller-de-memoria.toml
+---
+{
+  "reto": "R03.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Parte: 333, sobra: 1\nCon bonus: 373\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta firma=fn bonus(intentos) -> u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `)`",
+          "linea": 9,
+          "columna": 18,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `)`\n --> src/main.rs:9:18\n  |\n9 | fn bonus(intentos) -> u32 {\n  |                  ^ expected one of `:`, `@`, or `|`\n  |\nhelp: if this is a parameter name, give it a type\n  |\n9 | fn bonus(intentos: TypeName) -> u32 {\n  |                  ++++++++++\nhelp: if this is a type, explicitly ignore the parameter name\n  |\n9 | fn bonus(_: intentos) -> u32 {\n  |          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a parameter name, give it a type"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a type, explicitly ignore the parameter name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta firma=fn bonus(u32 intentos) -> u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `intentos`",
+          "linea": 9,
+          "columna": 14,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `intentos`\n --> src/main.rs:9:14\n  |\n9 | fn bonus(u32 intentos) -> u32 {\n  |              ^^^^^^^^ expected one of `:`, `@`, or `|`\n  |\nhelp: declare the type after the parameter binding\n  |\n9 - fn bonus(u32 intentos) -> u32 {\n9 + fn bonus(<identifier>: <type>) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "declare the type after the parameter binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta firma=fn bonus(intentos: u32) {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:5\n   |\n 9 | fn bonus(intentos: u32) {\n   |                        - help: try adding a return type: `-> u32`\n10 |     intentos * 10\n   |     ^^^^^^^^^^^^^ expected `()`, found `u32`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found `u32`",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding a return type"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot add `()` to `u32`",
+          "linea": 18,
+          "columna": 37,
+          "texto": "error[E0277]: cannot add `()` to `u32`\n  --> src/main.rs:18:37\n   |\n18 |     println!(\"Con bonus: {}\", parte + bonus(4));\n   |                                     ^ no implementation for `u32 + ()`\n   |\n   = help: the trait `Add<()>` is not implemented for `u32`\nhelp: the following other types implement trait `Add<Rhs>`\n  --> <biblioteca estándar de Rust>/core/src/ops/arith.rs:98:8\n   |\n   = note: `u32` implements `Add`\n  ::: <biblioteca estándar de Rust>/core/src/ops/arith.rs:113:0\n   |\n   = note: in this macro invocation\n  --> <biblioteca estándar de Rust>/core/src/internal_macros.rs:22:8\n   |\n   = note: `&u32` implements `Add<u32>`\n  ::: <biblioteca estándar de Rust>/core/src/internal_macros.rs:33:8\n   |\n   = note: `u32` implements `Add<&u32>`\n  ::: <biblioteca estándar de Rust>/core/src/internal_macros.rs:44:8\n   |\n   = note: `&u32` implements `Add`\n   = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `u32 + ()`",
+              "linea": 18
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Add<()>` is not implemented for `u32`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Add<Rhs>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`&u32` implements `Add<u32>`",
+              "linea": 22,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`u32` implements `Add<&u32>`",
+              "linea": 33,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`&u32` implements `Add`",
+              "linea": 44,
+              "archivo": "<biblioteca estándar de Rust>/core/src/internal_macros.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`u32` implements `Add`",
+              "linea": 98,
+              "archivo": "<biblioteca estándar de Rust>/core/src/ops/arith.rs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta firma=fn bonus(intentos: u32): u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "return types are denoted using `->`",
+          "linea": 9,
+          "columna": 24,
+          "texto": "error: return types are denoted using `->`\n --> src/main.rs:9:24\n  |\n9 | fn bonus(intentos: u32): u32 {\n  |                        ^\n  |\nhelp: use `->` instead\n  |\n9 - fn bonus(intentos: u32): u32 {\n9 + fn bonus(intentos: u32) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "use `->` instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta firma=fn bonus(intentos: u32) -> u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 11,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n  --> src/main.rs:11:1\n   |\n 5 | fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n   |                                                   - this opening brace...\n 6 |     botin % ladrones\n 7 | }\n   | - ...matches this closing brace\n...\n11 | }\n   | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this opening brace...",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "...matches this closing brace",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta firma=bonus(intentos: u32) -> u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "missing `fn` for function definition",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: missing `fn` for function definition\n --> src/main.rs:9:1\n  |\n9 | bonus(intentos: u32) -> u32 {\n  | ^^^^^\n  |\nhelp: add `fn` here to parse `bonus` as a function\n  |\n9 | fn bonus(intentos: u32) -> u32 {\n  | ++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "add `fn` here to parse `bonus` as a function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada cuenta=10 * intentos",
+      "compila": true,
+      "salida": "Parte: 333, sobra: 1\nCon bonus: 373\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuenta=return intentos * 10;",
+      "compila": true,
+      "salida": "Parte: 333, sobra: 1\nCon bonus: 373\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada cuenta=return intentos * 10",
+      "compila": true,
+      "salida": "Parte: 333, sobra: 1\nCon bonus: 373\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta cuenta=intentos * 10;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:9:28\n   |\n 9 | fn bonus(intentos: u32) -> u32 {\n   |    -----                   ^^^ expected `u32`, found `()`\n   |    |\n   |    implicitly returns `()` as its body has no tail or `return` expression\n10 |     intentos * 10;\n   |                  - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cuenta=let total = intentos * 10;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:9:28\n   |\n 9 | fn bonus(intentos: u32) -> u32 {\n   |    -----                   ^^^ expected `u32`, found `()`\n   |    |\n   |    implicitly returns `()` as its body has no tail or `return` expression\n   |\nnote: consider returning one of these bindings\n  --> src/main.rs:9:10\n   |\n 9 | fn bonus(intentos: u32) -> u32 {\n   |          ^^^^^^^^\n10 |     let total = intentos * 10;\n   |         ^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "consider returning one of these bindings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta cuenta=println!(\"{}\", intentos * 10);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:9:28\n   |\n 9 | fn bonus(intentos: u32) -> u32 {\n   |    -----                   ^^^ expected `u32`, found `()`\n   |    |\n   |    implicitly returns `()` as its body has no tail or `return` expression\n   |\nhelp: consider returning the local binding `intentos`\n   |\n10 ~     println!(\"{}\", intentos * 10);\n11 +     intentos\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `intentos`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

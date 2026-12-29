@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.15"
+tipo = "senalar"
+titulo = "Tela para un abrigo"
+nivel = "N1"
+conceptos = ["C03.4"]
+estado = "publicado"
+enunciado = "El sastre hace la cuenta dentro de un bloque y guarda en `tela` lo que vale. Imprime `Tela: 5 metros`:"
+enunciado_facil = "El sastre hace la cuenta dentro de un bloque. Lo que vale el bloque se guarda en `tela`. El programa imprime `Tela: 5 metros`:"
+codigo = '''
+fn main() {
+    let tela = {
+        let cuerpo = 3;
+        let mangas = 2;
+        cuerpo + mangas
+    };
+    println!("Tela: {tela} metros");
+}
+'''
+libro = "3.3"
+explicacion = """
+Un bloque vale lo que su última línea, si no lleva `;`: `cuerpo + mangas`, que son 5. Los dos `let` preparan la cuenta,
+pero son [[sentencia|sentencias]] y no valen nada. El `;` de la línea 6 es de otro: cierra el `let` que empezó en la 2.
+"""
+explicacion_facil = """
+Un bloque vale lo mismo que su última línea, si no lleva `;`.
+Aquí es la línea 5: `cuerpo + mangas`, que son 5.
+
+Las líneas 3 y 4 preparan la cuenta.
+Son [[sentencia|sentencias]]: hacen algo, pero no valen nada.
+
+El `;` de la línea 6 cierra el `let` que empieza en la línea 2.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dentro de las llaves hay tres líneas, y una no es como las otras dos." },
+    { herramienta = "rayos_x", texto = "Mira cómo acaba cada una de estas tres líneas.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "En `let hilo = { let a = 6; a + 1 };`, `hilo` vale 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tela: 5 metros
+'''
+
+[senalar]
+pregunta = "Toca la línea que le da su valor al bloque."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "Es la última del bloque y no acaba en `;`", correcta = true },
+    { texto = "Es donde se guarda la última variable", malentendido = "el-bloque-vale-su-ultimo-let" },
+    { texto = "Un bloque vale todo lo que se guarda dentro", malentendido = "el-bloque-guarda-todo" },
+]

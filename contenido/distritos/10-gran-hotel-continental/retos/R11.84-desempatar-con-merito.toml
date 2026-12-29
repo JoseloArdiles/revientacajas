@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.84"
+tipo = "encargo"
+titulo = "Desempatar con mérito"
+nivel = "N3"
+conceptos = ["C11.9"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Con las mismas monedas, tiene más mérito quien las ganó en menos noches. ¿Escribes una prueba que lo pida, y después cambias `clasificacion` para que pase?"
+libro = "8.3"
+explicacion = """
+Un `HashMap` no guarda ningún orden, así que la lista se ordena al sacarla. `then_with` solo entra cuando lo anterior ha
+empatado, y se pueden encadenar varios: primero las monedas, luego las noches y al final el nombre. El nombre sigue haciendo
+falta: sin un último desempate, el orden cambiaría de una vez a otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hoy el empate se decide por orden alfabético. En tu prueba, haz que gane quien iría detrás." },
+    { herramienta = "rayos_x", texto = "Apunta dos noches a Ana y una a Zoe, con la misma mejor noche. El desempate nuevo va delante del que mira el nombre." },
+    { herramienta = "chuleta", texto = "`.then_with(|| a.1.noches.cmp(&b.1.noches))`, delante del que compara los nombres." },
+]
+
+[encargo]
+etapa = "etapa14_hashmap"
+validacion = "pruebas"
+pruebas_nuevas = 1

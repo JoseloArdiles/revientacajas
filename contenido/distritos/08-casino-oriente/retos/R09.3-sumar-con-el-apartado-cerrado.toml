@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.3"
+tipo = "compila"
+titulo = "Sumar con el apartado cerrado"
+nivel = "N2"
+conceptos = ["C09.6"]
+estado = "publicado"
+enunciado = "Reme ha recibido una pista por correo, y la siguiente es un número más. ¿Compila este programa?"
+enunciado_facil = "Reme ha recibido una pista por correo. La pista siguiente es ese número más 1. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let pista: Option<u32> = Some(7);
+    let siguiente = pista + 1;
+    println!("{siguiente}");
+}
+'''
+libro = "6.1"
+explicacion = """
+`pista` no es un 7: es un [[option|`Option`]], un apartado que hoy lleva un 7. Otro día podría ser `None`, y a eso no hay nada que sumarle.
+Por eso es un error, el artículo E0369, aunque esta vez sí haya carta. Primero se mira: `if let Some(n) = pista { ... }`, y dentro ya
+se puede sumar con `n`. `pista.unwrap() + 1` también compila, pero con un `None` el programa entraría en pánico.
+"""
+explicacion_facil = """
+`pista` no es un 7. Es un [[option|`Option`]] que hoy lleva un 7 dentro.
+Otro día podría ser `None`, que está vacío.
+Por eso Rust no deja sumarle un número. Es el artículo E0369.
+
+Primero miras lo de dentro: `if let Some(n) = pista { ... }`.
+Entre las llaves, `n` es un número y ya puedes sumar.
+
+`pista.unwrap() + 1` también compila.
+Pero con un `None`, el programa entraría en pánico.
+"""
+guion = "G09-el-apartado-cerrado"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué habría que sumar si `pista` fuera `None`?" },
+    { herramienta = "rayos_x", texto = "Lee el tipo que hay escrito en la línea 2. ¿Con qué se está haciendo la cuenta en la 3?", lineas = [2, 3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let sala: Option<u32> = Some(4);`, el doble se saca así: `if let Some(n) = sala { println!(\"{}\", n * 2); }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0369", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`pista` es un `Option<u32>`, y eso no es un número"
+correcto = true
+
+[[compila.motivos]]
+texto = "Hay que sumar otro `Option`: `pista + Some(1)`"
+malentendido = "un-option-es-su-valor"
+feedback = "Dos apartados tampoco se suman: cualquiera de los dos podría estar vacío. Hay que sacar antes el número."
+
+[[compila.motivos]]
+texto = "`pista` no lleva `mut`, y al sumarle 1 cambia de valor"
+malentendido = "leer-tambien-cambia"
+feedback = "La suma no cambia `pista`: el resultado iría a `siguiente`. El problema es con qué se intenta sumar."
+
+[[compila.salidas]]
+salida = '''
+8
+'''
+malentendido = "un-option-es-su-valor"
+feedback = "Con un `u32` saldría eso. Pero aquí el 7 está dentro de un apartado que podría estar vacío, y Rust pide que mires antes."
+
+[[compila.salidas]]
+salida = '''
+Some(8)
+'''
+malentendido = "la-cuenta-entra-en-el-apartado"
+feedback = "La suma no entra sola en el apartado. Hay que mirar si hay algo, sacarlo y hacer la cuenta fuera."

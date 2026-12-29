@@ -1,0 +1,139 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.26-un-aviso-por-megafonia.toml
+---
+{
+  "reto": "R09.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Te llaman de la mesa 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta mira=aviso = Some(mesa)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mesa` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `mesa` in this scope\n --> src/main.rs:3:25\n  |\n3 |     if let aviso = Some(mesa) {\n  |                         ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mesa` in this scope",
+          "linea": 4,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `mesa` in this scope\n --> src/main.rs:4:41\n  |\n4 |         println!(\"Te llaman de la mesa {mesa}\");\n  |                                         ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta mira=Some(mesa) == aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `=`, found `==`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error: expected `=`, found `==`\n --> src/main.rs:3:23\n  |\n3 |     if let Some(mesa) == aviso {\n  |                       ^^\n  |\nhelp: consider using `=` here\n  |\n3 -     if let Some(mesa) == aviso {\n3 +     if let Some(mesa) = aviso {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider using `=` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas mira=aviso = Some(mesa)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mesa` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `mesa` in this scope\n --> src/main.rs:3:25\n  |\n3 |     if let aviso = Some(mesa) {\n  |                         ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mesa` in this scope",
+          "linea": 4,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `mesa` in this scope\n --> src/main.rs:4:41\n  |\n4 |         println!(\"Te llaman de la mesa {mesa}\");\n  |                                         ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas mira=Some(mesa) = aviso",
+      "compila": true,
+      "salida": "Te llaman de la mesa 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas mira=Some(mesa) == aviso",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `=`, found `==`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error: expected `=`, found `==`\n --> src/main.rs:3:23\n  |\n3 |     if let Some(mesa) == aviso {\n  |                       ^^\n  |\nhelp: consider using `=` here\n  |\n3 -     if let Some(mesa) == aviso {\n3 +     if let Some(mesa) = aviso {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider using `=` here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

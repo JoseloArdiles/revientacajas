@@ -1,6 +1,6 @@
 [package]
 name = "nucleo"
-version = "0.0.1"
+version.workspace = true
 description = "Las reglas del juego: partida, retos y corrección. Rust puro, sin saber nada de la web."
 edition.workspace = true
 rust-version.workspace = true
@@ -14,11 +14,13 @@ ts = ["dep:tsify", "dep:wasm-bindgen"]
 superficie-completa = []
 
 [dependencies]
+# Para leer JSON: `serde_json` solo escribe.
+json = { path = "../json" }
 serde.workspace = true
 serde_json.workspace = true
 # El analizador léxico real de rustc. Versión exacta: no promete estabilidad (plan 6.3.1).
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
-tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }
 wasm-bindgen = { version = "=0.2.130", optional = true }
 
 [dev-dependencies]

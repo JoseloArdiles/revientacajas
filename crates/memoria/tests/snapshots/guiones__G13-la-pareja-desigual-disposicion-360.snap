@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-la-pareja-desigual a 360 de ancho, 152 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 324×46 halo
+── Paso 2 · línea 7
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 324×46
+   j2             Copia Par<i32> (copia del molde para i32) Bien (18, 90) 324×46 halo
+── Paso 3 · línea 9
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 344×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 324×46
+   j2             Copia Par<i32> (copia del molde para i32) Mal (18, 90) 324×46 ✕

@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.82"
+tipo = "encargo"
+titulo = "Comparar sin permiso"
+nivel = "N2"
+conceptos = ["C15.9"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "Que dos pistas sean iguales también hay que decirlo. ¿Qué hay que quitar del `derive` de `Pista` para que salga el artículo E0369?"
+libro = "11.1"
+explicacion = """
+`#[derive(PartialEq)]` escribe por ti la comparación de dos valores. Sin ella, `==` y `assert_eq!` no saben qué significa que
+dos pistas sean iguales, y el Escribano se niega a suponerlo. `Debug` es el otro que piden las pruebas, para poder enseñar
+los valores. Vuelve a poner `PartialEq` antes de seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Busca la línea que hay justo encima de `enum Pista`." },
+    { herramienta = "rayos_x", texto = "De los nombres de la lista, uno es el de comparar con `==`." },
+    { herramienta = "chuleta", texto = "`#[derive(Debug, Clone, Copy)]`" },
+]
+
+[encargo]
+etapa = "etapa11_pruebas"
+validacion = "sabotaje"
+errores_minimos = ["E0369"]

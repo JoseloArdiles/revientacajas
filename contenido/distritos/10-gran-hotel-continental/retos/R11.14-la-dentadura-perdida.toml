@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.14"
+tipo = "hueco"
+titulo = "La dentadura perdida"
+nivel = "N1"
+conceptos = ["C11.7"]
+estado = "publicado"
+enunciado = "En objetos perdidos, cada cosa lleva un resguardo. ¿Qué se pone en el `if` para saber si está el 40?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut perdidos = HashMap::new();
+    perdidos.insert(31, "guante");
+    perdidos.insert(40, "dentadura");
+    if perdidos.@@pregunta@@ {
+        println!("Aquí está");
+    } else {
+        println!("Aquí no está");
+    }
+}
+'''
+libro = "8.3"
+explicacion = """
+Un `if` necesita un `true` o un `false`, y eso contesta `contains_key(&40)`: dice si esa [[clave]] está. [[get|`get(&40)`]] busca lo mismo,
+pero da un [[option|`Option`]] con lo que cuelga de la percha. Los dos buscan por la clave, y no por lo que hay guardado.
+"""
+explicacion_facil = """
+Un `if` necesita un `true` o un `false`.
+`contains_key(&40)` contesta eso: dice si la [[clave]] está.
+
+[[get|`get(&40)`]] busca lo mismo, pero da un [[option|`Option`]] con lo guardado.
+Un `Option` no es `true` ni `false`.
+
+Los 2 buscan por la clave, que es el 40.
+Con `"dentadura"` no puedes buscar: es el valor.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El `if` solo entiende dos respuestas, sí o no. ¿Cuál de estas preguntas contesta así?" },
+    { herramienta = "rayos_x", texto = "En cada `insert`, lo primero es el resguardo, y lo segundo, lo que se cuelga. ¿Por cuál de los dos se busca?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Con `camas.insert('A', 2);`, `camas.contains_key(&'A')` es `true`, y `camas.contains_key(&'B')`, `false`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Aquí está
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["get(&40)", "contains_key(&40)", "contains_key(\"dentadura\")"]
+
+[[hueco.huecos]]
+id = "pregunta"
+ancho = 17
+aceptadas = [{ texto = "contains_key(&40)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "get(&40)"
+malentendido = "get-dice-si-esta"
+feedback = "`get` no contesta sí o no: da un `Option` con lo que cuelga de la percha, y el `if` pide un `true` o un `false`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "contains_key(\"dentadura\")"
+malentendido = "el-mapa-busca-por-el-valor"
+feedback = "Eso es lo que cuelga de la percha. Se busca por el resguardo, y aquí todos son números."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]

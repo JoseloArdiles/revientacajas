@@ -1,0 +1,127 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J10m: dice lo que tiene que salir. Es la pregunta de dónde empieza el camino. La copia lleva `self::` porque, sin nada
+# delante, la ayuda de `rustc` ya trae escrita la respuesta. Se cambia solo el principio, que en un móvil es lo que cabe.
+id = "R10.49"
+tipo = "arreglar"
+titulo = "Una tarjeta sin destino"
+nivel = "N2"
+conceptos = ["C10.5", "C10.6"]
+estado = "publicado"
+enunciado = "En su copia, el Palanca ha hecho para `tienda` una tarjeta que empieza por `self::`. No lleva a ningún sitio, y el programa no compila. ¿Por dónde tiene que empezar el camino?"
+enunciado_facil = "El Palanca ha escrito en `tienda` un `use` que empieza por `self::`. No lleva a ningún sitio. El programa no compila. ¿Por dónde tiene que empezar el camino?"
+codigo = '''
+mod ajustes {
+    pub const DINERO_INICIAL: u32 = 60;
+    pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+}
+
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        pub fn pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+
+mod tienda {
+    use @@camino:self::ajustes@@::PRECIO_ESTETOSCOPIO;
+    use crate::banda::Ladron;
+
+    pub fn comprar(cliente: &mut Ladron) -> String {
+        let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+            format!(
+                "compra un estetoscopio. Le quedan {}.",
+                cliente.dinero()
+            )
+        } else {
+            String::from("no tiene dinero suficiente.")
+        };
+        format!("{} {dice}", cliente.apodo)
+    }
+}
+
+fn main() {
+    let mut gato = banda::Ladron::nuevo("El Gato");
+    println!("{}", tienda::comprar(&mut gato));
+    println!("{}", tienda::comprar(&mut gato));
+}
+'''
+libro = "7.4"
+explicacion = """
+[[self-ruta|`self::`]] echa a andar en el departamento en el que se escribe. Es `tienda`, y dentro no hay ningún `ajustes`: artículo E0432.
+Con [[crate-ruta|`crate::`]] se empieza en la entrada, que es donde están los tres departamentos, y el camino vale igual se escriba donde se
+escriba.
+"""
+explicacion_facil = """
+[[self-ruta|`self::`]] empieza en el módulo en el que lo escribes. Aquí es `tienda`.
+Dentro de `tienda` no hay ningún `ajustes`. Es el artículo E0432.
+
+[[crate-ruta|`crate::`]] empieza en la entrada del programa.
+Ahí están los 3 módulos: `ajustes`, `banda` y `tienda`.
+Ese camino vale igual en cualquier parte del programa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde echa a andar un camino que empieza por `self::`? ¿Y en qué departamento está escrita esta tarjeta?" },
+    { herramienta = "rayos_x", texto = "Mira dónde se abre y dónde se cierra cada `mod`. ¿Está `ajustes` dentro de `tienda`, o al lado?", lineas = [1, 4, 34, 49] },
+    { herramienta = "chuleta", texto = "Con `mod bar` y `mod cine` en la entrada, desde dentro de `cine` se escribe `use crate::bar::Taza;` para usar la `Taza` del bar." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 35 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato no tiene dinero suficiente.
+'''
+
+[[arreglar.arreglos]]
+zonas = { camino = "crate::ajustes" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { camino = "super::ajustes" }
+nota = "También vale: `tienda` está justo debajo de la entrada, y subir un piso lleva allí. Si algún día la metes dentro de otro departamento, dejará de valer."
+
+[[arreglar.incorrectos]]
+zonas = { camino = "ajustes" }
+malentendido = "toda-ruta-empieza-en-la-entrada"
+feedback = "Sin nada delante se empieza donde se escribe, igual que con `self::`. En `main` valdría, porque está en la entrada. Dentro de `tienda` no hay ningún `ajustes`."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 35 }]
+
+[[arreglar.incorrectos]]
+zonas = { camino = "crate" }
+malentendido = "el-use-se-salta-el-camino"
+feedback = "Has empezado en la entrada, y está bien. Pero el precio no está ahí suelto: falta decir en qué departamento."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 35 }]
+
+[[arreglar.incorrectos]]
+zonas = { camino = "super" }
+malentendido = "el-use-se-salta-el-camino"
+feedback = "Con `super::` subes a la entrada, y está bien. Pero el precio no está ahí suelto: falta decir en qué departamento."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 35 }]

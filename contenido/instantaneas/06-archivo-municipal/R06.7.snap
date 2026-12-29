@@ -1,0 +1,118 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.7-las-letras-del-mensaje.toml
+---
+{
+  "reto": "R06.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "nos vemos en el muelle: 22 bytes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tipo=&str",
+      "compila": true,
+      "salida": "nos vemos en el muelle: 22 bytes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:27\n  |\n7 |     let n = contar_letras(&mensaje);\n  |             ------------- ^^^^^^^^ expected `String`, found `&String`\n  |             |\n  |             arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn contar_letras(texto: String) -> usize {\n  |    ^^^^^^^^^^^^^ -------------\nhelp: consider removing the borrow\n  |\n7 -     let n = contar_letras(&mensaje);\n7 +     let n = contar_letras(mensaje);\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:27\n  |\n7 |     let n = contar_letras(&mensaje);\n  |             ------------- ^^^^^^^^ types differ in mutability\n  |             |\n  |             arguments to this function are incorrect\n  |\n  = note: expected mutable reference `&mut String`\n                     found reference `&String`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn contar_letras(texto: &mut String) -> usize {\n  |    ^^^^^^^^^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=&mensaje",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `mensaje` in this scope",
+          "linea": 1,
+          "columna": 26,
+          "texto": "error[E0425]: cannot find type `mensaje` in this scope\n --> src/main.rs:1:26\n  |\n1 | fn contar_letras(texto: &mensaje) -> usize {\n  |                          ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

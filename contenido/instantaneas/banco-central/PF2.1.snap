@@ -1,0 +1,245 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF2.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF2.1-dos-preguntas-por-cifra.toml
+---
+{
+  "reto": "PF2.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "#~.\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta primero=secreto.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "##.\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta primero=intento.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "###\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta despues=cifra == buena",
+      "compila": true,
+      "salida": "#..\n...\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta despues=intento.contains(cifra)",
+      "compila": true,
+      "salida": "#~~\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=secreto.contains(cifra), primero=secreto.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "##.\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=cifra == buena, primero=secreto.contains(cifra)",
+      "compila": true,
+      "salida": "##.\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=intento.contains(cifra), primero=secreto.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "##~\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=secreto.contains(cifra), primero=cifra == buena",
+      "compila": true,
+      "salida": "#~.\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas despues=cifra == buena, primero=cifra == buena",
+      "compila": true,
+      "salida": "#..\n...\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=intento.contains(cifra), primero=cifra == buena",
+      "compila": true,
+      "salida": "#~~\n~~~\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=secreto.contains(cifra), primero=intento.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "###\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=cifra == buena, primero=intento.contains(cifra)",
+      "compila": true,
+      "salida": "###\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas despues=intento.contains(cifra), primero=intento.contains(cifra)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `buena`",
+          "linea": 9,
+          "columna": 23,
+          "texto": "warning: unused variable: `buena`\n --> src/main.rs:9:23\n  |\n9 |         .map(|(cifra, buena)| {\n  |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_buena`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "###\n###\n###\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

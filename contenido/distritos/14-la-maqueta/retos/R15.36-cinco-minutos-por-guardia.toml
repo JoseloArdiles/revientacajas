@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R15.36"
+tipo = "opcion_multiple"
+titulo = "Cinco minutos por guardia"
+nivel = "N3"
+conceptos = ["C15.8", "C15.3"]
+estado = "publicado"
+enunciado = "Por cada guardia de plomo se esperan cinco minutos, y sin guardias, ninguno. La última prueba es nueva. Se trabaja por orden: rojo, verde y mejorar. ¿Qué toca ahora?"
+enunciado_facil = "Por cada guardia de plomo se esperan 5 minutos. Sin guardias se esperan 0. La última prueba es nueva. Se trabaja por orden: rojo, verde y mejorar. ¿Qué toca ahora?"
+codigo = '''
+fn espera(guardias: u32) -> u32 {
+    if guardias > 2 {
+        return guardias * 5;
+    }
+    if guardias > 0 {
+        return guardias * 5;
+    }
+    1
+}
+
+#[test]
+fn con_tres_guardias() {
+    assert_eq!(espera(3), 15);
+}
+
+#[test]
+fn sin_guardias_no_se_espera() {
+    assert_eq!(espera(0), 0);
+}
+'''
+libro = "11.1"
+explicacion = """
+Hay una luz roja, y lleva razón: sin guardias da 1, y no hay nada que esperar. Toca ponerla verde con el cambio más pequeño, el de la línea 8. Los dos `if` repetidos se juntan
+**después**. Si entonces se rompe algo, avisarán las pruebas. En rojo no se sabría de qué es la culpa. Eso es el [[tdd|TDD]].
+"""
+explicacion_facil = """
+Hay una luz roja, y la prueba tiene razón: sin guardias no hay nada que esperar.
+
+1. Ahora toca ponerla verde, con el cambio más pequeño: el de la línea 8.
+2. **Después** se juntan los 2 `if` repetidos. Si algo se rompe, avisan las pruebas.
+
+Si juntas los `if` en rojo, no sabrás de qué es la culpa.
+Eso es el [[tdd|TDD]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué color está la lista? ¿Y qué viene detrás de ese color?" },
+    { herramienta = "rayos_x", texto = "Sigue `espera(0)` hasta que conteste. ¿Quién lleva razón, la función o la prueba?", lineas = [2, 5, 18] },
+    { herramienta = "chuleta", texto = "Si gotea el techo, primero se tapa la gotera. Los cubos se ordenan luego, con el suelo seco." },
+]
+
+[verificacion]
+resultado = "compila"
+pruebas = "detalle"
+se_ve = true
+salida = '''
+test con_tres_guardias ... ok
+test sin_guardias_no_se_espera ... FAILED
+
+---- sin_guardias_no_se_espera stdout ----
+panicked at src/lib.rs:18:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Juntar los dos `if`, que hacen lo mismo"
+malentendido = "se-ordena-en-rojo"
+feedback = "Hace falta, y le llegará el turno. Pero eso es mejorar, y la prueba seguiría roja: primero, el verde."
+
+[[opcion_multiple.opciones]]
+texto = "Pedir un 1 en la línea 18, en vez de un 0"
+malentendido = "el-fallo-esta-donde-avisa"
+feedback = "Quedaría verde, y se esperaría un minuto a nadie. La prueba dice lo que se quiere, y la que falla es la función."
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar el 1 de la línea 8 por un 0"
+correcta = true
+al_acertar = "Lo justo para el verde. Después se juntan los dos `if`, con las dos pruebas vigilando."
+
+[porque]
+razones = [
+    { texto = "El código repetido es lo que ha puesto roja la prueba", malentendido = "se-ordena-en-rojo" },
+    { texto = "Una prueba nueva se escribe con lo que da la función", malentendido = "la-funcion-da-lo-que-pide-la-prueba" },
+    { texto = "En rojo se cambia lo justo, y se ordena ya en verde", correcta = true },
+]

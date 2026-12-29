@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.23"
+tipo = "arreglar"
+titulo = "Tela para una persiana"
+nivel = "N2"
+conceptos = ["C08.1", "C06.7"]
+estado = "publicado"
+enunciado = "Se ha roto una persiana, y hay que calcular cuánta tela lleva. Pero el programa no compila. ¿Qué cambio lo arregla?"
+enunciado_facil = "Este programa calcula cuánta tela lleva una persiana rota. Pero no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+struct Persiana {
+    ancho: u32,
+    alto: u32,
+}
+
+fn tela(persiana: @@firma:Persiana@@) -> u32 {
+    persiana.ancho * persiana.alto
+}
+
+fn main() {
+    let rota = Persiana { ancho: 2, alto: 3 };
+    println!("Tela: {}", tela(@@llamada:rota@@));
+    println!("Alto: {}", rota.alto);
+}
+'''
+libro = "5.1"
+explicacion = """
+En la ficha solo hay dos números, pero la ficha no es un número: un [[struct]] tuyo no se fotocopia al darlo. En la línea 12, `rota`
+la entrega, y en la 13 ya no la tiene: artículo E0382. `tela` solo mira, así que basta con un pase: lo pide la firma, con
+`&Persiana`, y lo da la llamada, con `&rota`.
+"""
+explicacion_facil = """
+La ficha lleva 2 números dentro, pero la ficha no es un número.
+Un [[struct]] tuyo no se copia: se entrega.
+
+En la línea 12, `rota` entrega su ficha a `tela`.
+En la línea 13 ya no la tiene. Es el artículo E0382.
+
+`tela` solo necesita mirar. Basta con prestarle la ficha, con `&`.
+El `&` va en 2 sitios: `&Persiana` en la firma y `&rota` en la llamada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función hace una cuenta con la ficha. ¿Se la tiene que quedar para eso?" },
+    { herramienta = "rayos_x", texto = "La ficha se da en la línea 12 y se vuelve a pedir en la 13. ¿Qué dice la firma que se hace con ella?", lineas = [6, 12, 13] },
+    { herramienta = "chuleta", texto = "Si `fn peso(saco: &Saco) -> u32` se llama con `peso(&trigo)`, `trigo` se puede seguir usando." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 13 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Tela: 6
+Alto: 3
+'''
+
+[[arreglar.propuestas]]
+zonas = { firma = "Persiana", llamada = "rota.clone()" }
+malentendido = "toda-ficha-se-clona"
+feedback = "Con un `String` valdría. Pero nadie le ha dicho a Rust cómo se clona una `Persiana`: artículo E0599. Y para mirar no hace falta otra."
+
+[[arreglar.propuestas]]
+zonas = { firma = "&Persiana", llamada = "rota" }
+malentendido = "basta-con-la-firma"
+feedback = "La firma ya pide un pase, y eso está bien. Pero la llamada sigue dando la ficha: artículo E0308."
+
+[[arreglar.propuestas]]
+zonas = { firma = "&Persiana", llamada = "&rota" }
+correcta = true
+feedback = "La firma pide un pase y la llamada lo da. La ficha no sale de `main`."

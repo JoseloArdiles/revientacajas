@@ -1,0 +1,203 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R14.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/13-torre-del-reloj/retos/R14.18-la-hora-y-la-sirena.toml
+---
+{
+  "reto": "R14.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "06:00\n¡06:00 sirena!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta una=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn hora(parte: &str) -> String {\n  |                         ------ expected `String` because of return type\n2 |     let trozo = &parte[..5];\n3 |     trozo\n  |     ^^^^^ expected `String`, found `&str`\n  |\nhelp: try using a conversion method\n  |\n3 |     trozo.to_string()\n  |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `String` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta otra=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:5\n  |\n6 | fn susto(parte: &str) -> &str {\n  |                          ---- expected `&str` because of return type\n7 |     let grito = format!(\"¡{parte}!\");\n8 |     grito\n  |     ^^^^^ expected `&str`, found `String`\n  |\nhelp: consider borrowing here\n  |\n8 |     &grito\n  |     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `&str` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas otra=String, una=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn hora(parte: &str) -> String {\n  |                         ------ expected `String` because of return type\n2 |     let trozo = &parte[..5];\n3 |     trozo\n  |     ^^^^^ expected `String`, found `&str`\n  |\nhelp: try using a conversion method\n  |\n3 |     trozo.to_string()\n  |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `String` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas otra=&str, una=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:5\n  |\n1 | fn hora(parte: &str) -> String {\n  |                         ------ expected `String` because of return type\n2 |     let trozo = &parte[..5];\n3 |     trozo\n  |     ^^^^^ expected `String`, found `&str`\n  |\nhelp: try using a conversion method\n  |\n3 |     trozo.to_string()\n  |          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `String` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:5\n  |\n6 | fn susto(parte: &str) -> &str {\n  |                          ---- expected `&str` because of return type\n7 |     let grito = format!(\"¡{parte}!\");\n8 |     grito\n  |     ^^^^^ expected `&str`, found `String`\n  |\nhelp: consider borrowing here\n  |\n8 |     &grito\n  |     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `&str` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas otra=String, una=&str",
+      "compila": true,
+      "salida": "06:00\n¡06:00 sirena!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas otra=&str, una=&str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:5\n  |\n6 | fn susto(parte: &str) -> &str {\n  |                          ---- expected `&str` because of return type\n7 |     let grito = format!(\"¡{parte}!\");\n8 |     grito\n  |     ^^^^^ expected `&str`, found `String`\n  |\nhelp: consider borrowing here\n  |\n8 |     &grito\n  |     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `&str` because of return type",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

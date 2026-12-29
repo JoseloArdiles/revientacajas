@@ -1,0 +1,25 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.81"
+tipo = "encargo"
+titulo = "Una hucha más llena"
+nivel = "N1"
+conceptos = ["C02.1"]
+plataformas = ["escritorio"]
+estado = "publicado"
+enunciado = "La hucha de esta noche guarda 90 monedas. Pon el botín en una variable de tipo `u32` y enséñala en el mensaje, para que al acertar con el 7 salga:"
+libro = "3.2"
+explicacion = """
+Un `u32` guarda números enteros sin signo: desde 0 hasta más de cuatro mil millones, y nunca uno negativo. Para contar
+monedas es justo lo que hace falta. Y con el botín en una variable, cambiarlo mañana es tocar un solo sitio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las 50 monedas están escritas dentro de un mensaje. Busca el `println!` del ¡CLIC!" },
+    { herramienta = "rayos_x", texto = "Crea la variable antes del `if` y pon su nombre entre llaves donde ahora dice 50." },
+    { herramienta = "chuleta", texto = "`let botin: u32 = 90;` y, en el mensaje, `Te llevas {botin} monedas.`" },
+]
+
+[encargo]
+etapa = "etapa02_primera_caja"
+validacion = "salida_contiene"
+texto = "Te llevas 90 monedas."
+entrada = "7\n"

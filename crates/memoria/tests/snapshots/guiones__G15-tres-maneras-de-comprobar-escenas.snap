@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: El ensayo `dos_sacos_suben_ochenta` está en marcha. El ensayo `con_otro_se_sube_mas` está en marcha. El ensayo `con_tres_se_llega` está en marcha.
+── Paso 2 · línea 7
+   Línea 7: El ensayo `dos_sacos_suben_ochenta` sale verde.
+── Paso 3 · línea 12
+   Línea 12: El ensayo `con_otro_se_sube_mas` sale verde.
+── Paso 4 · línea 17
+   Línea 17: El ensayo `con_tres_se_llega` sale rojo. la claraboya está a 150.

@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.22"
+tipo = "encontrar_bug"
+titulo = "Las cuentas del crupier"
+nivel = "N2"
+conceptos = ["C09.4", "C09.3"]
+estado = "publicado"
+enunciado = "En esta mesa, el as es el número 1 y vale 11 puntos. Las figuras valen 10, y los demás números, lo que marcan. Tiene que salir `11`, `7` y `10`, pero el as solo suma 1. Toca la línea culpable y arréglala:"
+enunciado_facil = "En esta mesa, el as es el número 1 y vale 11 puntos. Las figuras valen 10. Los demás números valen lo que marcan. Tiene que salir `11`, `7` y `10`. Pero el as solo suma 1. Toca la línea culpable y arréglala:"
+codigo = '''
+enum Naipe {
+    Numero(u32),
+    Figura,
+}
+
+fn puntos(naipe: Naipe) -> u32 {
+    match naipe {
+        Naipe::Numero(11) => 1,
+        Naipe::Numero(n) => n,
+        Naipe::Figura => 10,
+    }
+}
+
+fn main() {
+    println!("{}", puntos(Naipe::Numero(1)));
+    println!("{}", puntos(Naipe::Numero(7)));
+    println!("{}", puntos(Naipe::Figura));
+}
+'''
+libro = "6.2"
+explicacion = """
+El número de dentro de un [[patron|patrón]] es el que llega, y lo que hay detrás de `=>`, lo que se entrega. En la línea 8 estaban cambiados:
+esa rampa espera un naipe con un 11, que nunca viene. El as pasa de largo, cae por `Numero(n)` y vale 1. Con `Naipe::Numero(1) => 11` entra por
+la suya.
+"""
+explicacion_facil = """
+Dentro del [[patron|patrón]] va el número que llega.
+Detrás de `=>` va lo que entrega el brazo.
+
+En la línea 8 están al revés. Ese brazo espera un 11, y nunca llega.
+El as es un 1. No encaja ahí, entra por `Numero(n)` y vale 1.
+
+Con `Naipe::Numero(1) => 11`, el as entra por su brazo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En una rampa, ¿a qué lado de la flecha se dice qué naipe entra? ¿Y a qué lado, cuánto vale?" },
+    { herramienta = "rayos_x", texto = "El as lleva dentro un 1. Suéltalo por estas rampas, de arriba abajo, y mira por cuál cae.", lineas = [8, 9, 15] },
+    { herramienta = "chuleta", texto = "Con `enum Boton { Piso(u32), Alarma }`, si el piso 0 está a 25 pasos se escribe `Boton::Piso(0) => 25`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1
+7
+10
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+11
+7
+10
+'''
+lineas_culpables = [8]
+modo_arreglo = "escribir"
+arreglos = [{ linea = 8, texto = "        Naipe::Numero(1) => 11," }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 8
+texto = "        Naipe::Numero(n) => 11,"
+malentendido = "el-patron-no-mira-el-dato"
+feedback = "Ya entrega un 11, pero con un nombre dentro admite cualquier número: el 7 también valdría 11."
+resultado = "compila"
+salida = '''
+11
+11
+10
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 9
+malentendido = "la-boca-dice-lo-que-sale"
+feedback = "Por aquí cae ahora el as, y por eso suma 1. Pero esta rampa está bien: es la de los demás números. ¿Por qué no ha entrado antes por la suya?"

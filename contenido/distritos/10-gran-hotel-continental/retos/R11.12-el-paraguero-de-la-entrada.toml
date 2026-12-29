@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.12"
+tipo = "hueco"
+titulo = "El paragüero de la entrada"
+nivel = "N1"
+conceptos = ["C11.1"]
+estado = "publicado"
+enunciado = "El portero guarda cada paraguas según llega. Completa el hueco para que imprima `3 paraguas: [\"negro\", \"rojo\", \"verde\"]`:"
+codigo = '''
+fn main() {
+    let mut paraguas = Vec::new();
+    for color in ["negro", "rojo", "verde"] {
+        paraguas.@@guardar@@;
+    }
+    println!("{} paraguas: {paraguas:?}", paraguas.len());
+}
+'''
+libro = "8.1"
+explicacion = """
+`Vec::new()` da un estante vacío, y en cada [[vuelta]] llega un color. [[push|`push(color)`]] lo guarda en el siguiente hueco: `"negro"` en el 0,
+`"rojo"` en el 1 y `"verde"` en el 2. El estante cambia, y por eso lleva `mut`.
+"""
+explicacion_facil = """
+`Vec::new()` crea una lista vacía.
+En cada [[vuelta]] llega un color. [[push|`push(color)`]] lo guarda en el hueco siguiente:
+
+- `"negro"` va al hueco 0.
+- `"rojo"` va al 1.
+- `"verde"` va al 2.
+
+La lista cambia. Por eso lleva `mut`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un estante crece por el final. ¿Con qué se guarda algo en el siguiente hueco?" },
+    { herramienta = "rayos_x", texto = "El estante empieza vacío, y cada vuelta trae un color. En el hueco se guarda el de esa vuelta.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let mut pisos = Vec::new();`, `pisos.push(7);` deja `[7]`. Con otro, `pisos.push(2);`, quedan `[7, 2]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 paraguas: ["negro", "rojo", "verde"]
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "guardar"
+ancho = 12
+aceptadas = [{ texto = "push(color)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "insert(color)"
+malentendido = "en-un-vec-se-guarda-con-insert"
+feedback = "Así se guarda en el guardarropa. El `insert` de un `Vec` pide además la posición. Al final se guarda con `push`."
+resultado = "no_compila"
+errores = [{ codigo = "E0061", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "push_str(color)"
+malentendido = "push-sirve-para-todo"
+feedback = "`push_str` pega texto en una cinta. `paraguas` es un estante, y cada color va en su hueco."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 4 }]

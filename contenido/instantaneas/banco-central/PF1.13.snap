@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de PF1.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/banco-central/retos/PF1.13-tres-partes-sobre-la-mesa.toml
+---
+{
+  "reto": "PF1.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `lines` found for enum `Result<T, E>` in the current scope",
+          "linea": 5,
+          "columna": 34,
+          "texto": "error[E0599]: no method named `lines` found for enum `Result<T, E>` in the current scope\n --> src/main.rs:5:34\n  |\n5 |     println!(\"{} partes\", partes.lines().count());\n  |                                  ^^^^^ method not found in `Result<String, std::io::Error>`\n  |\nnote: the method `lines` exists on the type `String`\n --> <biblioteca estándar de Rust>/core/src/str/mod.rs:1327:4\nhelp: consider using `Result::expect` to unwrap the `String` value, panicking if the value is a `Result::Err`\n  |\n5 |     println!(\"{} partes\", partes.expect(\"REASON\").lines().count());\n  |                                 +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Result<String, std::io::Error>`",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the method `lines` exists on the type `String`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Result::expect` to unwrap the `String` value, panicking if the value is a `Result::Err`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

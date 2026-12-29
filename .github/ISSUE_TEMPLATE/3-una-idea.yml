@@ -1,0 +1,15 @@
+name: Una idea
+description: Algo que haría el juego mejor
+title: "Idea: "
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué te gustaría poder hacer, o qué te ha costado?
+      description: Mejor el problema que la solución; de un problema salen varias.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Cómo lo resolverías?

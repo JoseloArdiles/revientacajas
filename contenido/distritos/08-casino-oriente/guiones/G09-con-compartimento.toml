@@ -1,0 +1,68 @@
+# Guion G09-con-compartimento: variantes sin datos, con un dato y con un campo con nombre (C09.2). Compila.
+id = "G09-con-compartimento"
+titulo = "Una posición puede llevar algo dentro"
+escena = "rampas"
+codigo = '''
+#[derive(Debug)]
+enum Mensaje {
+    Silencio,
+    Probar(u32),
+    Sonando { segundos: u32 },
+}
+
+fn main() {
+    let uno = Mensaje::Silencio;
+    let dos = Mensaje::Probar(1234);
+    let tres = Mensaje::Sonando { segundos: 3 };
+    println!("{uno:?}, {dos:?}, {tres:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "Silencio, Probar(1234), Sonando { segundos: 3 }\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 2" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 2" },
+    { linea = 5, motivo = "una posición del selector: se cuentan en la línea 2" },
+]
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar_selector", nombre = "Mensaje", variantes = ["Silencio", "Probar(u32)", "Sonando { segundos: u32 }"] },
+]
+narracion = "Los mensajes que se manda la banda por radio. Cada posición dice si lleva algo dentro, y qué."
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "declarar", variable = "uno", valor = { variante = { tipo = "Mensaje", nombre = "Silencio" } } },
+]
+narracion = "`Silencio` no lleva nada. Se escribe a secas."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "dos", valor = { variante = { tipo = "Mensaje", nombre = "Probar", datos = [{ entero = 1234 }] } } },
+]
+narracion = "`Probar` tiene un compartimento sin rótulo. Se llena entre paréntesis, al crear el valor."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "declarar", variable = "tres", valor = { variante = { tipo = "Mensaje", nombre = "Sonando", datos = [{ entero = 3 }] } } },
+]
+narracion = "El de `Sonando` lleva rótulo, `segundos`, y se llena entre llaves, como una ficha."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "usar", variable = "uno" },
+    { op = "usar", variable = "dos" },
+    { op = "usar", variable = "tres" },
+    { op = "imprimir", texto = "Silencio, Probar(1234), Sonando { segundos: 3 }" },
+]
+narracion = "Cada uno lleva algo distinto y, aun así, los tres son del mismo tipo: `Mensaje`."

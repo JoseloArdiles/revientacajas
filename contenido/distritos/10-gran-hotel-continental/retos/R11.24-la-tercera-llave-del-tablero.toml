@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.24"
+tipo = "compila"
+titulo = "La tercera llave del tablero"
+nivel = "N2"
+conceptos = ["C11.2"]
+estado = "publicado"
+enunciado = "En Recepción piden la tercera llave del tablero. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let llaves = vec![201, 202, 203];
+    println!("Hay {} llaves", llaves.len());
+    println!("La tercera: {}", llaves[3]);
+}
+'''
+libro = "8.1"
+explicacion = """
+Compila: un `Vec` puede crecer, y el Escribano no lleva la cuenta de cuánto guarda. Al ejecutar sale la primera línea, y en la otra llega la
+inspectora: los huecos son el 0, el 1 y el 2, y `llaves[3]` es un [[panico|pánico]]. La tercera llave es `llaves[2]`. Si no se sabe cuántas
+hay, [[get|`get`]] contesta `None` en lugar de detenerse.
+"""
+explicacion_facil = """
+El programa compila. Un `Vec` puede crecer, y el Escribano (el compilador) no sabe cuánto guarda.
+
+Al ejecutar, sale la primera línea.
+Después, `llaves[3]` pide un hueco que no existe. Los huecos son el 0, el 1 y el 2.
+Es un [[panico|pánico]]: el programa se para.
+
+La tercera llave es `llaves[2]`.
+Si no sabes cuántas hay, usa [[get|`get`]]. Contesta `None`, y el programa sigue.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién sabe cuántos huecos tiene un `Vec`: el que lee el código o el que lo ejecuta?" },
+    { herramienta = "rayos_x", texto = "Pon el dedo en la primera llave y numera los huecos. ¿Cuál es el número de la última?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `let camas = vec![7, 9];`, `camas[1]` es 9. `camas[2]` también compila, pero al ejecutar detiene el programa." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Hay 3 llaves
+'''
+panico = { linea = 4, mensaje = "index out of bounds: the len is 3 but the index is 3" }
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "No hay ningún hueco 3, y el Escribano se da cuenta"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "Con un array se la daría, porque su tamaño no cambia nunca. Un `Vec` puede crecer, y eso solo se sabe al ejecutar."
+
+[[compila.motivos]]
+texto = "`llaves[3]` es un `Option`, y no se imprime con `{}`"
+malentendido = "el-hueco-que-falta-da-nada"
+feedback = "El que da un `Option` es `llaves.get(3)`. Los corchetes dan el número, sin preguntar si está."
+
+[[compila.motivos]]
+texto = "`llaves` ya se ha gastado en el primer `println!`"
+malentendido = "imprimir-consume"
+feedback = "Imprimir solo mira, y `len()` también. El estante sigue siendo de `llaves`."
+
+[[compila.salidas]]
+salida = '''
+Hay 3 llaves
+La tercera: 203
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "La tercera es la 203, sí, pero está en el hueco 2: se cuenta desde el 0."
+
+[[compila.salidas]]
+salida = '''
+Hay 3 llaves
+'''
+panico = true
+correcta = true
