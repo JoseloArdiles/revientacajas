@@ -86,6 +86,12 @@ test.beforeEach(async ({ page }) => {
 	sinExcepciones(page);
 });
 
+/** Entra y espera al editor, que llega después y empuja lo que tiene debajo: un clic de antes puede caer al lado. */
+async function alEditor(page: Page, ruta: string) {
+	await page.goto(ruta);
+	await expect(page.getByRole('textbox', { name: 'Tu código' })).toBeVisible();
+}
+
 test('en la web se dice dónde está, y la caja del distrito se monta por piezas', async ({ page }) => {
 	await page.goto('/taller');
 	await expect(page.getByText('Solo está en la versión de escritorio')).toBeVisible();
@@ -201,7 +207,7 @@ test('práctica libre: se escribe, se guarda, se compila y se ejecuta', async ({
 
 test('lo que se cambia en otro editor vuelve al volver', async ({ page }) => {
 	const app = await Escritorio.en(page, { etapas_del_taller: () => [] });
-	await page.goto('/taller');
+	await alEditor(page, '/taller');
 	await page.getByRole('button', { name: 'Abrir en mi editor' }).click();
 	await expect(page.getByText('Abierto en Visual Studio Code.')).toBeVisible();
 	app.trabajos.set('libre', [{ ruta: 'src/main.rs', codigo: 'fn main() {}\n// Desde fuera.\n' }]);
@@ -232,7 +238,7 @@ test('desde el repaso de una parada se va al taller y se vuelve al mismo repaso'
 
 test('taparse la ventana no pisa lo que se ha guardado en el otro editor', async ({ page }) => {
 	const app = await Escritorio.en(page, { etapas_del_taller: () => [] });
-	await page.goto('/taller');
+	await alEditor(page, '/taller');
 	await page.getByRole('button', { name: 'Abrir en mi editor' }).click();
 	await expect(page.getByText('Abierto en Visual Studio Code.')).toBeVisible();
 	const fuera = 'fn main() {}\n// Desde fuera.\n';
@@ -276,7 +282,7 @@ test('una etapa se ejecuta, pasa sus pruebas y cuenta para el expediente', async
 		ejecutar_etapa: () => informe([]),
 		probar_etapa: () => informe([propia('acierta', true), propia('falla', false)])
 	});
-	await page.goto('/taller');
+	await alEditor(page, '/taller');
 	await page.getByRole('link', { name: 'Pruebas, o el ensayo del golpe' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Etapa 11' })).toBeVisible();
 	const resultado = page.getByRole('region', { name: 'Resultado', exact: true });
@@ -300,9 +306,7 @@ test('el fallo de una etapa que ya se ha dejado no sale en la siguiente', async 
 		copia_de_etapa: ({ etapa }: { etapa: string }) =>
 			etapa === 'etapa1' ? 'fn main() {}\n' : new Promise((_, no) => (fallar = () => no('No se puede leer.')))
 	});
-	await page.goto('/taller/etapa/1');
-	// El editor llega después y empuja el enlace hacia abajo: si se pulsa entonces, el clic cae al lado.
-	await expect(page.getByRole('textbox', { name: 'Tu código' })).toBeVisible();
+	await alEditor(page, '/taller/etapa/1');
 	await page.getByRole('link', { name: 'Etapa 2' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Etapa 2' })).toBeVisible();
 	await expect(page.getByText('Abriendo la etapa…')).toBeVisible();

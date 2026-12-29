@@ -15,7 +15,7 @@
 // WebKit de Playwright no es Safari: lo que vale para Safari se mira en un Safari real
 // (docs/plan/spikes/s7-prueba-safari.md).
 
-import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page, type Request, type TestInfo } from '@playwright/test';
 
 /** Un recorrido por las pantallas que hay hoy: lo que se espera ver en cada una. */
 const RECORRIDO = [
@@ -42,7 +42,13 @@ function apuntar(info: TestInfo, tipo: string, texto: string) {
 async function vigilar(context: BrowserContext, page: Page) {
 	const peticiones: string[] = [];
 	const errores: string[] = [];
-	context.on('request', (r) => peticiones.push(r.url()));
+	const enCurso = new Set<Request>();
+	context.on('request', (r) => {
+		peticiones.push(r.url());
+		enCurso.add(r);
+	});
+	context.on('requestfinished', (r) => enCurso.delete(r));
+	context.on('requestfailed', (r) => enCurso.delete(r));
 	page.on('console', (m) => {
 		if (m.type() === 'error') errores.push(m.text());
 	});
@@ -56,7 +62,19 @@ async function vigilar(context: BrowserContext, page: Page) {
 	});
 	const violaciones = async () =>
 		page.evaluate(() => (window as unknown as { __violacionesCsp: string[] }).__violacionesCsp ?? []);
-	return { peticiones, errores, violaciones };
+	/**
+	 * Medio segundo sin descargas, o cinco en total. `networkidle` no sirve: solo cuenta la primera pausa, y la portada pide
+	 * sus adornos después.
+	 */
+	const enCalma = async () => {
+		const hasta = Date.now() + 5000;
+		let desde = Date.now();
+		while (Date.now() - desde < 500 && Date.now() < hasta) {
+			await page.waitForTimeout(50);
+			if (enCurso.size > 0) desde = Date.now();
+		}
+	};
+	return { peticiones, errores, violaciones, enCalma };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -134,7 +152,7 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 	baseURL
 }, info) => {
 	const origen = new URL(baseURL!).origin;
-	const { peticiones, errores, violaciones } = await vigilar(context, page);
+	const { peticiones, errores, violaciones, enCalma } = await vigilar(context, page);
 	const todasLasViolaciones: string[] = [];
 
 	for (const { ruta, lista } of RECORRIDO) {
@@ -160,7 +178,7 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 		}
 		todasLasViolaciones.push(...(await violaciones()));
 		// Irse con una descarga a medias la corta, y Firefox lo apunta como error en la consola.
-		await page.waitForLoadState('networkidle');
+		await enCalma();
 	}
 
 	const ajenas = peticiones.filter((u) => {
