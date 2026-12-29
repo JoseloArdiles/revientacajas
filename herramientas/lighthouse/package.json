@@ -4,6 +4,6 @@
   "description": "Lighthouse CI: cuánto tarda la web en un móvil medio (plan 7.6.9). Aparte de app/, que no lo necesita para nada.",
   "license": "MIT OR Apache-2.0",
   "devDependencies": {
-    "@lhci/cli": "0.17.0"
+    "@lhci/cli": "0.18.0"
   }
 }
